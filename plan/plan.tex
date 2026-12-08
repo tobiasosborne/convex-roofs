@@ -196,7 +196,7 @@ lower end can exceed the upper (two-pole qubit grid). --- A2 --- \stt{drafted} -
 $D_N=\binom{N+r-1}{r-1}$ (squared, for a state), the grid of A8 needs a net on the $(2r-2)$-dimensional
 manifold of rays (the Bloch sphere for $r=2$), and deciding separability is strongly NP-hard (Gharibian 2008, revised Thm.~1);
 deciding $\EF(\rho)\le a$ against $\EF(\rho)\ge a+\epsilon$ with $\epsilon=1/\mathrm{poly}$ is NP-complete, and
-likewise for $\EC$ (Huang 2014, Thm.~1). No statement here
+the same problem for $\EC$ is NP-hard (Huang 2014, Thm.~1). No statement here
 promises speed in $r$; the open question is typical-case behaviour.
 
 \subsection*{Line B. Many bosons}
@@ -365,8 +365,9 @@ Schmidt law sampled on a lattice (Section~\ref{sec:dh}). \stt{drafted}.
 smoothed roofs of affine costs) are the classical limits of free-boson thermal states (B9).
 \stt{verified}. For a nonlinear cost the smoothed law has log density $-f/\tau$ plus an affine
 term, which no free field produces; interacting bosons do. For a quadratic cost, Gottlieb 2005
-Prop.~4 gives every fixed-order marginal of the interacting Gibbs state at inverse temperature
-$\beta/N$ as the condensate mixture with that density \stt{cited}. For a continuous cost at fixed
+Prop.~4 gives, in the limit $N\to\infty$, every fixed-order marginal of the interacting Gibbs state at
+inverse temperature $\beta/N$ as the condensate mixture with that density \stt{cited}; at finite $N$ the
+Gibbs state need not be a condensate mixture at all. For a continuous cost at fixed
 $\tau$, $\norm{e^{-T_N(g)/\tau}-T_N(e^{-g/\tau})}_{\rm op}\to0$ ($g=f-y_W$), from the Toeplitz product estimate of
 Aschieri's thesis ch.~4 Thm.~2 \stt{guess} (Astra seat, round 2); a node target.
 \item \emph{Analysis $\to$ Shannon.} E5 prices rare sample means by the roof; it counts independent
