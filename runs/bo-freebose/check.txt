@@ -1,0 +1,33 @@
+# question: Do the fixed-ray sum, finite condensate law and whole-state bound agree with direct checks?
+# command (from the repository root): bin/light -- .venv/bin/python test/bo-freebose/check_bo-freebose.py
+# parameters: seed 18473 with 240,000 Gaussian draws (cutoff 5 standard errors) for the sampling comparison; all other checks exact or by deterministic quadrature, with the tolerances printed in the output
+# commit: fc61104 (this script differs from that commit)
+# written: 2026-12-08T11:21Z, python 3.12.3, numpy 2.3.5, scipy 1.17.0, sympy 1.14.0
+# the script ran to completion (every assertion in it passed); its output follows
+qubit t=1.25, Z=1.2815352642, Bloch quadrature error=0.00e+00, tol=1e-12
+qutrit (0,0,1) confluent Z=-4 + 2*E (exact)
+qutrit Z=1.086161270, Gaussian MC=1.087697748, SE=9.18e-04, z-score=+1.67, draws=240000, seed=18473, cutoff=5 SE
+qutrit b=('3/5', '5/4', '7/3'), N=1,2,5,20: trace minus fixed-ray sum = 0 (exact)
+N=   1 trace/D_N=1.362053757, simplex Z=1.086161270, gap=2.76e-01
+N=   8 trace/D_N=1.119869569, simplex Z=1.086161270, gap=3.37e-02
+N=  64 trace/D_N=1.090340331, simplex Z=1.086161270, gap=4.18e-03
+N= 512 trace/D_N=1.086683072, simplex Z=1.086161270, gap=5.22e-04
+N=4096 trace/D_N=1.086226486, simplex Z=1.086161270, gap=6.52e-05
+qutrit k=(-1, 0, 1), N=4096: max individual ray error=1.46e-03, tolerances: lattice=1e-12, limiting sum=1e-4, limiting ray=2e-3
+qutrit k=(0,0,1), N=8192: trace/D_N=1.436579144, simplex Z=1.436563657, tol=1e-4
+N=1 qubit diagonal=[2/3, 1/3] (exact)
+Scrooge second population moment=-5/3 + 8*log(2)/3 (exact)
+N=2 qubit diagonal=[4/7, 2/7, 1/7] (exact)
+N=3 qubit diagonal=[8/15, 4/15, 2/15, 1/15] (exact)
+rotated qubit N=2, x/phase nodes=64/128, max matrix-entry error=6.66e-16, entry (0,1)=0.142857+0.142857j, tol=1e-12
+qubit K=1.25Z, trace-norm/2TV/bound comparison tol=1e-11
+N= 2 trace-norm=0.38558806, 2TV=0.58435940, bound=1.44531250
+N= 4 trace-norm=0.21536691, 2TV=0.29738760, bound=0.72265625
+N= 8 trace-norm=0.12698030, 2TV=0.14922355, bound=0.36132812
+N=16 trace-norm=0.06874169, 2TV=0.07464560, bound=0.18066406
+N=32 trace-norm=0.03571270, 2TV=0.03731897, bound=0.09033203
+N=64 trace-norm=0.01824537, 2TV=0.01865700, bound=0.04516602
+qutrit k=(-0.7, 0.2, 1.4), triangle orders 96,192, 2TV refinement tol=3e-5
+N= 2 trace-norm=0.34149504, 2TV=0.52600508, bound=1.71281250, 2TV refinement=2.06e-06
+N= 8 trace-norm=0.11380632, 2TV=0.13420515, bound=0.42820312, 2TV refinement=5.41e-07
+N=16 trace-norm=0.06149759, 2TV=0.06715979, bound=0.21410156, 2TV refinement=5.10e-07

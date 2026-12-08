@@ -2,6 +2,7 @@
 
 Run from the repository root:
 bin/light -- .venv/bin/python test/bo-freebose/check_bo-freebose.py
+It writes its output, with parameters and commit, to runs/bo-freebose/check.txt (quoted by the node).
 """
 
 from fractions import Fraction
@@ -228,10 +229,59 @@ def test_qutrit_bound():
               f"bound={bound:.8f}, 2TV refinement={refinement:.2e}")
 
 
-if __name__ == "__main__":
+def main():
     test_partitions()
     test_finite_trace()
     test_exact_qubit_states()
     test_rotated_qubit_state()
     test_qubit_bound()
     test_qutrit_bound()
+
+
+# Rule 6: the node's Check paragraph quotes RUN_FILE, which this block writes.
+RUN_FILE = "runs/bo-freebose/check.txt"
+RUN_COMMAND = "bin/light -- .venv/bin/python test/bo-freebose/check_bo-freebose.py"
+RUN_PARAMETERS = "seed 18473 with 240,000 Gaussian draws (cutoff 5 standard errors) for the sampling comparison; all other checks exact or by deterministic quadrature, with the tolerances printed in the output"
+
+
+def write_run(run):
+    """Call run(), echo what it prints, and write it with its provenance to RUN_FILE."""
+    import contextlib
+    import io
+    import platform
+    import subprocess
+    import sys
+    from datetime import datetime, timezone
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[2]
+
+    def git(*args):
+        return subprocess.run(["git", *args], cwd=root, capture_output=True, text=True).stdout.strip()
+
+    buffer = io.StringIO()
+    try:
+        with contextlib.redirect_stdout(buffer):
+            run()
+    finally:
+        sys.stdout.write(buffer.getvalue())
+    script = Path(__file__).resolve().relative_to(root)
+    modified = " (this script differs from that commit)" if git("status", "--porcelain", "--", str(script)) else ""
+    versions = ", ".join(f"{name} {sys.modules[name].__version__}"
+                         for name in ("numpy", "scipy", "sympy") if name in sys.modules)
+    header = [
+        f"# question: {__doc__.strip().splitlines()[0]}",
+        f"# command (from the repository root): {RUN_COMMAND}",
+        f"# parameters: {RUN_PARAMETERS}",
+        f"# commit: {git('rev-parse', '--short', 'HEAD')}{modified}",
+        f"# written: {datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%MZ')}, "
+        f"python {platform.python_version()}" + (f", {versions}" if versions else ""),
+        "# the script ran to completion (every assertion in it passed); its output follows",
+    ]
+    path = root / RUN_FILE
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text("\n".join(header) + "\n" + buffer.getvalue())
+
+
+if __name__ == "__main__":
+    write_run(main)

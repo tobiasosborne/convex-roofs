@@ -1,0 +1,14 @@
+# question: Which reference measurements attain formation on one and two qubit pairs?
+# command (from the repository root): bin/light -- .venv/bin/python test/sh-reference/check_sh-reference.py
+# parameters: seed 20040310; four starts per optimisation; source rho_s=(I+sX)/2 on span{|00>,|11>} with s=0 (fair classical source) and s=0.6; n=1,2 copies; tolerances 1e-8 bits (minima against analytic values) and 1e-12 (exact identities); singular-value threshold 1e-10
+# commit: fc61104 (this script differs from that commit)
+# written: 2026-12-08T11:22Z, python 3.12.3, numpy 2.3.5, scipy 1.17.0
+# the script ran to completion (every assertion in it passed); its output follows
+seed=20040310  starts=4  tolerance=1e-08 bits
+two-copy dimension of permutation-invariant Hermitian matrices=10
+s=0.0 n=2  search=0.0000000000  exact target=0.0000000000  J=2.0000000000
+  random frame before/after recording swap: 1.5731369530 / 1.5731369530
+  swap sector first=0.5000000000  exact target=0.5000000000  J at sector optimum=1.5000000000
+s=0.6 n=1  search=0.4689955936  exact target=0.4689955936  J=0.5310044064
+s=0.6 n=2  search=0.9379911872  exact target=0.9379911872  J=1.0620088128
+  random frame before/after recording swap: 1.7887304721 / 1.7887304721

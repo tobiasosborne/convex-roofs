@@ -14,7 +14,24 @@ All operators act on its support $V$ or a symmetric power of $V$.}
 \hyp{H2}{$N\ge2$ is an integer and $K_2$ is Hermitian on $\Sym^2 V$.
 The cost is $f(z)=\bra{z;2}K_2\ket{z;2}$ and $H_N$ is its average over pairs.}
 
-\begin{statement}[Two-body error]
+\begin{statement}[Two particles with the prescribed one-body density: a fixed-density de~Finetti bound]
+Under \usehyp{H1}--\usehyp{H2}, every state $\Gamma$ on $\Sym^N V$ with
+$\Gamma^{(1)}=\rho$ admits a single $\mu\in\mathcal M(\rho)$ such that
+\begin{equation}\label{eq:bo-twobody-marginal}
+  \left\|\Gamma^{(2)}-\Gamma_2[\mu]\right\|_1
+    \le \varepsilon_N=\frac{\sqrt{r-1}}{N-1}.
+\end{equation}
+This is the full trace norm (sum of singular values), and $\Gamma_2[\mu]$ is the
+dictionary's lift at $N=2$. At fixed $\rho$ and $N$ the following are
+equivalent: (a) the bound \eqref{eq:bo-twobody-marginal} for every such $\Gamma$;
+(b) $\roof_{f_K}(\rho)-L_N^{\rm pol}(f_K;\rho)\le\varepsilon_N\|K\|_{\rm op}$ for
+every Hermitian $K$ on $\Sym^2V$; (b$'$) the same with
+$\inf_W\|K-D_W\|_{\rm op}$ in place of $\|K\|_{\rm op}$, where $D_W=\tfrac12\dG(W)|_{\Sym^2V}$. The sharper bound with
+$t(K)$ of Statement~2 is not equivalent to (a). The balanced qubit occupation at even $N$
+attains the distance $\varepsilon_N$ from the closest mixture of the same mean.
+\end{statement}
+
+\begin{statement}[Two-body error: the cost-dependent refinement]
 Under \usehyp{H1}--\usehyp{H2},
 \begin{equation}\label{eq:bo-twobody-gap}
  0\le \roof_f(\rho)-L_N^{\rm pol}(f;\rho)
@@ -36,6 +53,9 @@ $f(P)=(\Tr(ZP))^2$ and the two upper bounds are attained at every even $N$; at
 odd $N$ the gap there is $1/N$. Whether the factor $\sqrt{r-1}$ is attained for
 $r\ge3$ is open.
 \end{statement}
+
+The proof of Statement~1 uses the energy bound of Statement~2 at $W=0$, so Statement~2
+is proved first.
 
 \paragraph{The unconstrained estimate.}
 For a Hermitian $M$ on $\Sym^2 V$ let $M^{[N]}$ denote its average over pairs
@@ -108,7 +128,7 @@ Cauchy--Schwarz gives $\sum_j s_j\le\sqrt{r-1}(\sum_j s_j^2)^{1/2}
 =\sqrt{r-1}\|B_u\|\le\sqrt{r-1}\|M\|_{\rm op}$ at every $u$.
 \end{proof}
 
-\begin{proof}[Proof at fixed density]
+\begin{proof}[Proof of Statement~2 at fixed density]
 \step{1}{1} Subtracting a one-body field leaves the double excitation unchanged.
 \pf For Hermitian $W$ on $V$ abbreviate $D_W=\tfrac12\dG(W)|_{\Sym^2 V}$.
 Acting on $z^{\otimes2}$ gives $(Wz\otimes z+z\otimes Wz)/2$. Applying
@@ -157,24 +177,7 @@ bosons in each mode has $\dG(Z)=0$, marginal $I/2$, and energy $-1/(N-1)$
 \eqref{eq:bo-twobody-gap}, and step $\langle1\rangle4$ attains both upper bounds.
 \end{proof}
 
-\begin{statement}[Two particles with the prescribed one-body density]
-Under \usehyp{H1}--\usehyp{H2}, every state $\Gamma$ on $\Sym^N V$ with
-$\Gamma^{(1)}=\rho$ admits a single $\mu\in\mathcal M(\rho)$ such that
-\begin{equation}\label{eq:bo-twobody-marginal}
-  \left\|\Gamma^{(2)}-\Gamma_2[\mu]\right\|_1
-    \le \varepsilon_N=\frac{\sqrt{r-1}}{N-1}.
-\end{equation}
-This is the full trace norm (sum of singular values), and $\Gamma_2[\mu]$ is the
-dictionary's lift at $N=2$. At fixed $\rho$ and $N$ the following are
-equivalent: (a) the bound \eqref{eq:bo-twobody-marginal} for every such $\Gamma$;
-(b) $\roof_{f_K}(\rho)-L_N^{\rm pol}(f_K;\rho)\le\varepsilon_N\|K\|_{\rm op}$ for
-every Hermitian $K$ on $\Sym^2V$; (b$'$) the same with
-$\inf_W\|K-D_W\|_{\rm op}$ in place of $\|K\|_{\rm op}$. The sharper bound with
-$t(K)$ is not equivalent to (a). The balanced qubit occupation at even $N$
-attains the distance $\varepsilon_N$ from the closest mixture of the same mean.
-\end{statement}
-
-\begin{proof}
+\begin{proof}[Proof of Statement~1]
 \step{1}{1} Let $C$ be the set of $\Gamma_2[\mu]$ with $\mu\in\mathcal M(\rho)$.
 It is compact and convex.
 \pf By the constrained search of \texttt{bo-lift} at level two, it is the closed
@@ -225,8 +228,9 @@ constraint. No fixed-marginal version appears in their paper; nothing beyond
 \end{remark}
 
 \paragraph{Check (numerical).}
-The numbers below are the printed output of
-\verb|bin/light -- .venv/bin/python test/bo-twobody/check_bo-twobody.py|.
+The script \texttt{test/bo-twobody/check\_bo-twobody.py} writes its output, with the
+command, parameters and commit, to \texttt{runs/bo-twobody/check.txt}; the numbers below
+are quoted from that file.
 The script reproduces both
 qubit parities for $2\le N\le8$ to $1.67\times10^{-16}$ and returns
 $1.414213562$ for the labelled qutrit pair in the statement.
@@ -255,8 +259,8 @@ Adding $D_W$ shifts every admissible energy, including the roof, by exactly
 $\Tr(W\rho)$. The vector $(Q_z\otimes Q_z)K_2\ket{z;2}$ is unchanged for
 each $z$. Its singular-value sum keeps this symmetry and gives the exact
 error constant for the balanced qubit at even $N$.
-A sharper presentation would lead with Statement~2, the fixed-density
-de~Finetti bound with the constant of Jeronimo--Wu--Xu, and present the
+The node therefore leads with Statement~1, the fixed-density
+de~Finetti bound with the constant of Jeronimo--Wu--Xu, and presents the
 $t(K_2)$ bound as its cost-dependent refinement. The trace-norm formulation
 gives one approximating ensemble that can be used for every pair observable.
 \end{remark}

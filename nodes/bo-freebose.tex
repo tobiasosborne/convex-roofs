@@ -275,13 +275,15 @@ the limit of fixed marginals as $N\to\infty$.
 \end{remark}
 
 \paragraph{Check.}
-Run \verb|bin/light -- .venv/bin/python| \path{test/bo-freebose/check_bo-freebose.py}.\par
+The script \path{test/bo-freebose/check_bo-freebose.py} writes its output, with the command,
+parameters and commit, to \path{runs/bo-freebose/check.txt}.\par
 The script prints the exact occupation and Scrooge checks, the finite trace per
 occupation beside its limit, and the qubit and qutrit comparisons in \eqref{eq:bfb-bound}.
 It checks coalescing eigenvalues, compares the vertex sum with Bloch-sphere quadrature
 and seeded Gaussian sampling, and integrates the full two-boson matrix for a complex
-off-diagonal one-body matrix. The script prints the values, sizes and
-tolerances when run.
+off-diagonal one-body matrix. The values, sizes and
+tolerances are in that file; in every row of both comparisons the trace-norm distance lies
+below the bound \eqref{eq:bfb-bound}.
 
 \begin{remark}[Proposed dictionary entries]
 Add $\omega_N(B)$ and $\mu_{N,B}$ for the free thermal state and its condensate

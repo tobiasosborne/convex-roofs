@@ -1,0 +1,15 @@
+# question: Does the Schur yield satisfy the condensate and block bounds for two qubits?
+# command (from the repository root): bin/light -- .venv/bin/python test/bo-schur/check_bo-schur.py
+# parameters: two qubits; exact integer arithmetic for N=1..6 and the nine block splits 1<=k,l<=3; 32 complex Gaussian orbitals with seed 20261208 at absolute tolerance 1e-10
+# commit: fc61104 (this script differs from that commit)
+# written: 2026-12-08T11:21Z, python 3.12.3, numpy 2.3.5
+# the script ran to completion (every assertion in it passed); its output follows
+N=1: Bell weights [2]/2, yield per pair 0.000000000000, delta = log2(2)/1
+N=2: Bell weights [3, 1]/4, yield per pair 0.000000000000, delta = log2(4)/2
+N=3: Bell weights [4, 4]/8, yield per pair 0.166666666667, delta = log2(6)/3
+N=4: Bell weights [5, 9, 2]/16, yield per pair 0.254135351664, delta = log2(9)/4
+N=5: Bell weights [6, 16, 10]/32, yield per pair 0.345120505930, delta = log2(12)/5
+N=6: Bell weights [7, 25, 27, 5]/64, yield per pair 0.404285984077, delta = log2(16)/6
+Exact for N=1..6: Bell gap within delta; product gap = 0; delta within binomial.
+Seed 20261208, 192 condensate bounds passed; max yield discrepancy 6.106e-16.
+All 9 block minima exactly 0; max absolute numerical minimum 6.021e-16.

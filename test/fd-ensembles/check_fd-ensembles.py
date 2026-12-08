@@ -2,6 +2,7 @@
 
 From the repository root, run
 bin/light -- .venv/bin/python test/fd-ensembles/check_fd-ensembles.py
+It writes its output, with parameters and commit, to runs/fd-ensembles/check.txt.
 """
 
 import numpy as np
@@ -136,12 +137,62 @@ def check_continuous_qubit():
     assert np.max(np.abs(wrong_event - event_state)) > 0.1
 
 
-for case in [(1, 3), (2, 5), (3, 7), (4, 9)]:
-    check_finite_case(*case)
-check_continuous_qubit()
-print(f"Numerical checks. Seed 14067. Entrywise absolute tolerance {TOLERANCE:g}.")
-print("Four finite (rank, labels) cases: (1,3), (2,5), (3,7), (4,9).")
-print("One upper-semicircle quadrature at rho=diag(3/4,1/4).")
-for label, discrepancy in errors.items():
-    print(f"{label}: {discrepancy:.3e}")
-print(f"Maximum absolute discrepancy: {max(errors.values()):.3e}")
+def main():
+    for case in [(1, 3), (2, 5), (3, 7), (4, 9)]:
+        check_finite_case(*case)
+    check_continuous_qubit()
+    print(f"Numerical checks. Seed 14067. Entrywise absolute tolerance {TOLERANCE:g}.")
+    print("Four finite (rank, labels) cases: (1,3), (2,5), (3,7), (4,9).")
+    print("One upper-semicircle quadrature at rho=diag(3/4,1/4).")
+    for label, discrepancy in errors.items():
+        print(f"{label}: {discrepancy:.3e}")
+    print(f"Maximum absolute discrepancy: {max(errors.values()):.3e}")
+
+
+# Rule 6: the node's Check paragraph quotes RUN_FILE, which this block writes.
+RUN_FILE = "runs/fd-ensembles/check.txt"
+RUN_COMMAND = "bin/light -- .venv/bin/python test/fd-ensembles/check_fd-ensembles.py"
+RUN_PARAMETERS = "seed 14067; entrywise absolute tolerance 2e-12; finite (rank, labels) cases (1,3), (2,5), (3,7), (4,9); one quadrature at rho=diag(3/4,1/4)"
+
+
+def write_run(run):
+    """Call run(), echo what it prints, and write it with its provenance to RUN_FILE."""
+    import contextlib
+    import io
+    import platform
+    import subprocess
+    import sys
+    from datetime import datetime, timezone
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[2]
+
+    def git(*args):
+        return subprocess.run(["git", *args], cwd=root, capture_output=True, text=True).stdout.strip()
+
+    buffer = io.StringIO()
+    try:
+        with contextlib.redirect_stdout(buffer):
+            run()
+    finally:
+        sys.stdout.write(buffer.getvalue())
+    script = Path(__file__).resolve().relative_to(root)
+    modified = " (this script differs from that commit)" if git("status", "--porcelain", "--", str(script)) else ""
+    versions = ", ".join(f"{name} {sys.modules[name].__version__}"
+                         for name in ("numpy", "scipy", "sympy") if name in sys.modules)
+    header = [
+        f"# question: {__doc__.strip().splitlines()[0]}",
+        f"# command (from the repository root): {RUN_COMMAND}",
+        f"# parameters: {RUN_PARAMETERS}",
+        f"# commit: {git('rev-parse', '--short', 'HEAD')}{modified}",
+        f"# written: {datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%MZ')}, "
+        f"python {platform.python_version()}" + (f", {versions}" if versions else ""),
+        "# the script ran to completion (every assertion in it passed); its output follows",
+    ]
+    path = root / RUN_FILE
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text("\n".join(header) + "\n" + buffer.getvalue())
+
+
+if __name__ == "__main__":
+    write_run(main)

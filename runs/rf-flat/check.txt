@@ -1,0 +1,10 @@
+# question: Do the spectral witness, its contact rays and direct minimisation give two-qubit formation?
+# command (from the repository root): bin/light -- .venv/bin/python test/rf-flat/check_rf-flat.py
+# parameters: seeds 701, 702, 703 for the three random states (rank two, full rank, product mixture) and their minimisation starts; seed 704 for support and contact rays; 4096 support rays per state; tolerances 1e-11 (witness, means) and 5e-7 bits (formation)
+# commit: fc61104 (this script differs from that commit)
+# written: 2026-12-08T11:22Z, python 3.12.3, numpy 2.3.5, scipy 1.17.0
+# the script ran to completion (every assertion in it passed); its output follows
+rank two        seed=701  C=0.3908447  formula=0.241244369  minimum=0.241244369  delta=+7.77e-16  mean error=2.67e-16  entropy SD=3.73e-08
+full rank       seed=702  C=0.2153758  formula=0.092083355  minimum=0.092083355  delta=+5.83e-16  mean error=1.94e-16  entropy SD=8.13e-09
+product mixture seed=703  C=0.0000000  formula=0.000000000  minimum=0.000000000  delta=+4.86e-15  mean error=2.19e-16  entropy SD=4.52e-15
+9 constructed ensembles, ranks 1-4: max witness difference 9.11e-15, flat concurrence error 3.67e-15, barycentre error 6.21e-16

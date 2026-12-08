@@ -1,0 +1,12 @@
+# question: Does the fixed-density two-body gap obey the double-excitation bound?
+# command (from the repository root): bin/light -- .venv/bin/python test/bo-twobody/check_bo-twobody.py
+# parameters: seed 26081207; two Hermitian costs of operator norm one and two full-rank means per dimension r=2,3; N=2,4,8; 6000 Bloch directions or 8000 qutrit rays in the grid LP; stopping width 2e-6; LP feasibility tolerance 1e-9
+# commit: fc61104 (this script differs from that commit)
+# written: 2026-12-08T11:21Z, python 3.12.3, numpy 2.3.5, scipy 1.17.0
+# the script ran to completion (every assertion in it passed); its output follows
+Z tensor Z, even gaps: 1.000000000, 0.333333333, 0.200000000, 0.142857143
+both parities N=2..8, largest endpoint error 1.67e-16
+labelled qutrit pair at |0>: 1.414213562
+r=2, six levels: max conservative ratio 0.656401, max dual interval width 1.35e-06
+qubit LP: max excess over analytic roof 1.14e-04
+r=3, six levels: max conservative ratio 0.213861, max dual interval width 1.99e-06

@@ -18,19 +18,22 @@ Both hypotheses apply throughout. For a labelled decomposition $(q,P)$ we identi
 assignments that agree outside a set of $q$-probability zero. For a rank-one measurement $M$
 write $s(B)=\Tr M(B)$ and $Q(x)$ for its density, so $M(B)=\int_B Q(x)\,\dd s(x)$.
 
-\begin{statement}[Ensembles as measurements]
-Labelled decompositions of $\rho$ and rank-one measurements on $V$ with
-the same labels determine each other uniquely by
+\begin{statement}[Ensembles are measurements on a purification]
+Fix an orthonormal eigenbasis $e_a$ of $\rho$ on $V$, with eigenvalues $s_a$, and the
+dictionary's standard purification $\Psi$ on $V\otimes V$ in this eigenbasis.
+Let $M$ be a rank-one measurement on $V$, and measure $M(B)^{\mathsf T}$ on the partner,
+transposing in this same basis. This prepares on the first system the labelled
+decomposition $(q,P)$ of $\rho$, with the same labels, given by
 \begin{equation}\label{eq:fd-event}
   \boxed{\displaystyle \sqrt\rho\,M(B)\sqrt\rho=\int_B P(x)\,\dd q(x)}
-  \qquad\text{for every event } B .
+  \qquad\text{for every event } B :
 \end{equation}
-Fix an orthonormal eigenbasis $e_a$ of $\rho$ on $V$, with eigenvalues $s_a$.
-For the dictionary's standard purification $\Psi$ on $V\otimes V$ in this eigenbasis,
-measure $M(B)^{\mathsf T}$ on the partner, transposing in this same basis.
-The label has law $q$. On an event with $q(B)>0$ the first system has state
-$\int_B P(x)\,\dd q(x)/q(B)$. Its conditional state given $x$ is $P(x)$ $q$-almost surely,
+the label has law $q$; on an event with $q(B)>0$ the first system has state
+$\int_B P(x)\,\dd q(x)/q(B)$; its conditional state given $x$ is $P(x)$ $q$-almost surely,
 meaning that $P$ is the density of the unnormalised event states with respect to $q$ even for continuous labels.
+Every labelled decomposition of $\rho$ arises in this way from exactly one measurement:
+through \eqref{eq:fd-event}, labelled decompositions of $\rho$ and rank-one measurements on $V$
+with the same labels determine each other uniquely.
 
 A Borel probability $\mu$ on the ambient rays (the rays of the whole space on which $\rho$ acts)
 has barycentre $\rho$ exactly when it gives
@@ -45,16 +48,26 @@ to $\rho^{-1/2}P\rho^{-1/2}$ for $s$-almost every $P$.
 \end{statement}
 
 \begin{proof}
-\step{1}{1} All prepared rays lie in $V$ almost surely.
+\step{1}{1} The first system's unnormalised state on $B$ is the event matrix.
+\pf For every first-system observable $D$, the joint measurement rule gives
+\[
+ \bra\Psi D\otimes M(B)^{\mathsf T}\ket\Psi
+ =\sum_{a,b}\sqrt{s_as_b}\,D_{ab}M(B)_{ba}
+ =\Tr\big(D\sqrt\rho\,M(B)\sqrt\rho\big).
+\]
+Taking $D=I_V$ gives the event probability. Dividing by $q(B)>0$ gives the conditional
+expectation of every $D$ and hence, once \eqref{eq:fd-event} holds (step $\langle1\rangle3$), the stated conditional state.
+
+\step{1}{2} All prepared rays lie in $V$ almost surely.
 \pf If $K$ projects onto $\ker\rho$, then $\Tr(KP_z)=\norm{Kz}^2$ is nonnegative with
 mean $\Tr(K\rho)=0$. On the exceptional $q$-null set choose any fixed ray in $V$.
 
-\step{1}{2} The event matrix determines both descriptions.
+\step{1}{3} The event matrix determines both descriptions.
 \step{2}{1} From the labelled decomposition, multiply \eqref{eq:fd-event} on both sides by
 $\rho^{-1/2}$.
 \pf The resulting $M$ is positive and countably additive, with total $I_V$. Writing
 $A(x)=\rho^{-1/2}P(x)\rho^{-1/2}$ gives $\dd s=\Tr(A)\,\dd q$ and $Q=A/\Tr A$.
-By step $\langle1\rangle1$, each $A$ has rank one and positive trace.
+By step $\langle1\rangle2$, each $A$ has rank one and positive trace.
 \step{2}{2} From the measurement, put $t(x)=\Tr(\rho Q(x))$. Then
 \[
    \dd q=t\,\dd s,\qquad P(x)=\sqrt\rho\,Q(x)\sqrt\rho/t(x).
@@ -71,16 +84,8 @@ proportionality constant, so step $\langle2\rangle2$ returns $P$ at that label. 
 carried by $V$, the total $M_\mu(\Omega)=I_V$ gives barycentre $\rho$ by multiplication
 on both sides by $\sqrt\rho$.
 
-\step{1}{3} The first system's unnormalised state on $B$ is the event matrix.
-\pf For every first-system observable $D$, the joint measurement rule gives
-\[
- \bra\Psi D\otimes M(B)^{\mathsf T}\ket\Psi
- =\sum_{a,b}\sqrt{s_as_b}\,D_{ab}M(B)_{ba}
- =\Tr\big(D\sqrt\rho\,M(B)\sqrt\rho\big).
-\]
-Taking $D=I_V$ gives the event probability. Dividing by $q(B)>0$ gives the conditional
-expectation of every $D$ and hence the stated conditional state.
-\qedstep{1} \pf Steps $\langle1\rangle1$--$\langle1\rangle3$ give the bijections and the preparation rule.
+\qedstep{1} \pf Steps $\langle1\rangle1$ and $\langle1\rangle3$ give the preparation rule, and steps
+$\langle1\rangle2$--$\langle1\rangle3$ the bijections.
 \end{proof}
 
 The Bell pair $(\ket{00}+\ket{11})/\sqrt2$ purifies $I/2$, since tracing out its second
@@ -243,6 +248,13 @@ Eq.~(18). The event formulas above give the inverse for arbitrary laws,
 including those with atoms, on the support of $\rho$.
 \end{remark}
 
+\paragraph{Check (numerical).}
+The script \texttt{test/fd-ensembles/check\_fd-ensembles.py} tests the three statements on four
+random finite cases (seed 14067) and on one continuous qubit law, entrywise against the exact
+identities with absolute tolerance $2\cdot10^{-12}$. Its output, with the command, parameters and
+commit, is the file \texttt{runs/fd-ensembles/check.txt}; the largest discrepancy there is
+$3.1\cdot10^{-15}$.
+
 \paragraph{Proposed dictionary entries.}
 Two labelled decompositions on the same label space with the same law $q$ are equal
 when their ray assignments agree $q$-almost surely.
@@ -252,6 +264,8 @@ The numbered results above were read in the local copies of Halvorson (quant-ph/
 Nielsen (quant-ph/9909020) and Wootters (arXiv:1808.05179).
 
 \begin{remark}[Is this the natural form?]
+The node leads with the operational picture: a measurement on the partner of a purification
+prepares an ensemble, and every ensemble is prepared so, by exactly one measurement.
 The boxed identity \eqref{eq:fd-event} gives the whole preparation rule, since the trace
 of the event matrix is its probability and division by a positive trace gives its conditional state.
 Writing the effects as $J^*\mathbf1_BJ$ gives the unitary freedom in the choice of $J$,

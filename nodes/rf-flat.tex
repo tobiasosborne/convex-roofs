@@ -190,12 +190,10 @@ The spectral witness above makes the equality test explicit for arbitrary laws.
 \end{remark}
 
 \paragraph{Check (numerical).}
-Run \verb|bin/light -- .venv/bin/python test/rf-flat/check_rf-flat.py|.
-The following is script output, with seed 704 for the support and contact rays:
-\begin{quote}\small\raggedright\ttfamily
-9 constructed ensembles, ranks 1-4: max witness difference 9.11e-15,\\
-flat concurrence error 3.67e-15, barycentre error 6.21e-16
-\end{quote}
+The script \texttt{test/rf-flat/check\_rf-flat.py} writes its output, with the command,
+parameters and commit, to \texttt{runs/rf-flat/check.txt}; the numbers below are quoted from
+that file. On $9$ constructed ensembles of ranks $1$--$4$ (seed 704 for the support and contact
+rays) the largest witness difference is $9.11\cdot10^{-15}$.
 The check compares the closed matrix with the signed quadratic form, tests
 complex coefficients on zero-$d_j$ directions and checks the lower bounds
 on 4\,096 support rays per state (absolute tolerance $10^{-11}$).
@@ -227,9 +225,16 @@ More generally, if a witness $\ell\le c$ touches on a flat optimal law
 (as in \texttt{rf-duality}, Statement 1) and $h$ has a finite supporting
 slope $a\ge0$ at $\roof_c(\rho)$, then
 $h(\roof_c(\rho))+a(\ell-\roof_c(\rho))$ touches $h(c)$ on the same law.
-Statement~2 holds verbatim for $c(P_z)=\abs{\bra zJ\ket{\bar z}}/\norm z^2$ with
-$J$ any complex symmetric matrix (Uhlmann's Hermitian antilinear map): only
-step $\langle1\rangle1$, which ties $c$ to $2|\det Z|$ and to the entropy, is
-specific to two qubits.
+Should Statement~2 be stated for $c(P_z)=\abs{\bra zJ\ket{\bar z}}/\norm z^2$ with $J$ any
+complex symmetric matrix on $\C^d$ (Uhlmann's Hermitian antilinear map $z\mapsto J\bar z$)?
+Not at no cost, so the node keeps two qubits. For $\kappa>0$, steps
+$\langle1\rangle2$, $\langle1\rangle3$ and $\langle2\rangle1$ go through word for word once
+$\widetilde\rho$ is read as $J\overline\rho J^\dagger$ (equal to $J\overline\rho J$ for the real
+matrix $Y\otimes Y$), with at most $r$ rays in place of four. Three parts do not: step
+$\langle1\rangle1$, which ties $c$ to $2|\det Z|$ and to the entropy, so the formation part; at
+$\kappa=0$ the contact rays are those with $\bra zJ\ket{\bar z}=0$, not the product rays; and step
+$\langle2\rangle2$ mixes four columns by a $4\times4$ matrix with entries $\pm\tfrac12$, which for
+rank $r$ needs a real orthogonal matrix of equal-modulus entries of size at least $r$ (Uhlmann,
+Props.~4.1--4.2).
 Which other costs admit an explicit witness and contact ensemble remains open.
 \end{remark}

@@ -1,0 +1,12 @@
+# question: Check transport, the trace-norm modulus, the sharp exponent and the uniform cost bound.
+# command (from the repository root): bin/light -- .venv/bin/python test/rf-continuity/check_rf-continuity.py
+# parameters: qubit cost f=-dist(P,|0>), perturbation g=f+y_X/8, t=4^-k and phase 0.37k for k=1..10; random frames in dimensions 2,3,5 for every rank pair, seed 42; absolute tolerance 1e-12
+# commit: fc61104 (this script differs from that commit)
+# written: 2026-12-08T11:21Z, python 3.12.3, numpy 2.3.5
+# the script ran to completion (every assertion in it passed); its output follows
+10 full-rank qubits, roof error 0.5 to 0.0009765625.
+Max primal/dual gap 5.55e-17, max mean residual 4.44e-16.
+Final fixed-list cost magnitude 0.000488694, endpoint 0.
+Max perturbation 0.125, uniform norm 0.125.
+38 frame pairs, max column ratio 0.315752, max square-root ratio 0.996378.
+Diagonal qubit boundary ratio 0.707106781187.

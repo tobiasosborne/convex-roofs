@@ -1,0 +1,8 @@
+# question: What is the exact qubit minimum at I/2 for each N from 2 through 12?
+# command (from the repository root): bin/light -- .venv/bin/python test/bo-gap/check_bo-gap.py
+# parameters: exact rational arithmetic (no seeds, no tolerances); qubit at I/2, N=2..12
+# commit: fc61104 (this script differs from that commit)
+# written: 2026-12-08T11:21Z, python 3.12.3
+# the script ran to completion (every assertion in it passed); its output follows
+N=2..12, exact minima: -1, -1/3, -1/3, -1/5, -1/5, -1/7, -1/7, -1/9, -1/9, -1/11, -1/11
+All 11 diagonal optimisers have the expected occupations, weights and marginal I/2.

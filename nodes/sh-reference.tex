@@ -1,7 +1,7 @@
 \nodehead{sh-reference}{What an exchange of copies does to a reference measurement}{accepted (with its companion research note \texttt{nodes/sh-reference.md})}
-  {\texttt{fd-ensembles}, Statement 1 (Ensembles as measurements) and Statement 2
+  {\texttt{fd-ensembles}, Statement 1 (Ensembles are measurements on a purification) and Statement 2
    (Amplitudes of the outcome law); Carath\'eodory's theorem on convex hulls;
-   Hayden--Horodecki--Terhal, Thm.~1, Eq.~(7)}
+   Koashi--Winter, Thm.~1, Eqs.~(2)--(5); Hayden--Horodecki--Terhal, Thm.~1, Eq.~(7)}
 \hyp{H1}{A unit vector $\Psi$ on $A\otimes B\otimes R$ purifies a finite-dimensional
 state $\rho$ of $AB$. Put $V=\supp\rho$, $r=\dim V$, and use $n=n_{\rm uses}\ge1$
 copies. Work on the support of the reference marginal. Choose paired Schmidt bases,
@@ -10,6 +10,41 @@ source use their product bases. All entropies are in bits.}
 \hyp{H2}{In the example, both parties have the same finite alphabet, with orthonormal
 basis $\ket i$, probabilities $t_i>0$ summing to one, and
 $\Psi=\sum_i\sqrt{t_i}\ket i_A\ket i_B\ket i_R$.}
+
+\begin{statement}[The finite-block identity]
+\textup{[Cited, read locally: Koashi--Winter, Thm.~1, Eqs.~(2)--(5); the proof below is the
+one in the companion note, section ``What the classical correlation measures'', written as
+steps]} Under \usehyp{H1}, with $\rho_{AR}=\Tr_B P_\Psi$ and $J$ as in the dictionary (the largest
+decrease of the mean entropy of $A^{\otimes n}$ on learning the outcome of a measurement on the
+references),
+\[
+  \EF(\rho^{\otimes n})+J(A^n\mid R^n)_{\rho_{AR}^{\otimes n}}=n\,S(\rho_A).
+\]
+\end{statement}
+
+\begin{proof}
+\step{1}{1} The least mean entropy left on $A^{\otimes n}$ by a rank-one measurement on the
+references is $\EF(\rho^{\otimes n})$.
+\pf By Statement~1, step $\langle1\rangle1$ below (\texttt{fd-ensembles}, Statement~1, applied to
+$\Psi^{\otimes n}$), the rank-one reference measurements prepare exactly the pure ensembles of
+$\rho_n=\rho^{\otimes n}$, and the state of $A^{\otimes n}$ at outcome $x$ is the marginal
+$\sigma_x=\Tr_{B^{\otimes n}}P_x$ of the conditional ray. Its entropy is the entanglement of that
+ray, and minimising the mean over pure ensembles of $\rho_n$ is the definition of $\EF$.
+
+\step{1}{2} Splitting each effect into rank-one summands can only decrease the mean conditional
+entropy of $A^{\otimes n}$.
+\pf The unnormalised conditional state of an effect is the sum of those of its summands, so its
+normalised state is their probability-weighted mixture. Entropy is concave.
+
+\qedstep{1} \pf By definition $J(A^n|R^n)=S(\rho_A^{\otimes n})-\min_F\sum_xp_xS(\sigma_x)$ over
+all reference measurements $F$, and $S(\rho_A^{\otimes n})=nS(\rho_A)$. By step
+$\langle1\rangle2$ the minimum may be taken over rank-one measurements; by step $\langle1\rangle1$
+it is $\EF(\rho^{\otimes n})$, attained by a finite measurement.
+\end{proof}
+Dividing by $n$ and letting $n\to\infty$ gives the Koashi--Winter formula
+$\EC=S(\rho_A)-C_{\rm cr}^{R\to A}$ of the dictionary; the citations for this limit are collected
+in the companion note, Eq.~(3). The rest of this node asks what the symmetry of the $n$ copies
+does to the measurement in this identity.
 
 \begin{statement}[1. An optimal measurement with permuted outcomes]
 \textup{[Proved here, draft argument]} Under \usehyp{H1} there is an optimal finite
@@ -140,9 +175,10 @@ Thm.~1, Eqs.~(2)--(3), give the one-copy and regularised correlation identities.
 of starting vectors for the copy permutations and places the construction on
 the purifying reference. Statement 2 quantifies the effect of reading a
 permutation sector in advance.
-\textup{[Numerical]} The two-qubit check in \texttt{test/sh-reference/} at
-$t_0=t_1=1/2$ gives $0.0000000000$ without the projection and $0.5000000000$
-with it, with comparison tolerance $10^{-8}$ bits.
+\textup{[Numerical]} The two-qubit check \texttt{test/sh-reference/check\_sh-reference.py}
+writes its output, with the command, parameters and commit, to
+\texttt{runs/sh-reference/check.txt}. At $t_0=t_1=1/2$ it gives $0.0000000000$ without the
+projection and $0.5000000000$ with it, with comparison tolerance $10^{-8}$ bits.
 \end{remark}
 
 \paragraph{Proposed dictionary entries.}
@@ -156,11 +192,10 @@ Local copies are listed in the companion note for Koashi--Winter
 (quant-ph/0010095).
 
 \begin{remark}[Is this the natural form?]
-A better arrangement of this node would lead with the finite-block identity
-$\EF(\rho^{\otimes n})+J(A^n|R^n)=nS(\rho_A)$ of the companion note (its proof
-from \texttt{fd-ensembles} takes three lines; $J(A^n|R^n)$ is the largest reduction of the entropy of $A^{\otimes n}$ when
-the outcome of a measurement on the references is learned), then give the sector
-formula of Statement~2 as the price of reading a permutation sector first, with
+The node now leads with the finite-block identity
+$\EF(\rho^{\otimes n})+J(A^n|R^n)=nS(\rho_A)$ of the companion note, whose proof
+from \texttt{fd-ensembles} takes three steps. A further step of the same kind would give the sector
+formula of Statement~2 next, as the price of reading a permutation sector first, with
 the $k$-pair value $k(1-\sum_i t_i^2)$ as its headline example. Statement~1 is
 Vollbrecht--Werner, Eq.~(41), for the copy permutations, plus Carath\'eodory in
 the invariant subspace.

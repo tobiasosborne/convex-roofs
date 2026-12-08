@@ -1,0 +1,23 @@
+# question: Do the Haar weight law, Born-selected ray law and majorisation criterion agree with the formulas?
+# command (from the repository root): bin/light -- .venv/bin/python test/sy-count/check_sy-count.py
+# parameters: seed 20261208; 80,000 Haar frames per case; 800,000 simplex and length proposals per chain case; cell tolerance 5.5 standard errors; algebra tolerance 1e-12
+# commit: fc61104 (this script differs from that commit)
+# written: 2026-12-08T11:21Z, python 3.12.3, numpy 2.3.5, scipy 1.17.0
+# the script ran to completion (every assertion in it passed); its output follows
+Seed 20261208; 80000 independent frames per case; cell tolerance 5.5 SE
+Majorisation: constructed 559, rejected 246 (15 first fail beyond k=1); max weight/barycentre error 3.19e-16
+m=2, a=0.80: weights 1.88 SE (max SE 0.00167); Scrooge 1.86 SE (max SE 0.00130)
+m=2, a=0.50: weights point mass; Scrooge 2.71 SE (max SE 0.00077)
+m=3, a=0.60: weights 1.73 SE (max SE 0.00158); Scrooge 1.36 SE (max SE 0.00095)
+m=3, a=0.80: weights 2.09 SE (max SE 0.00132); Scrooge 1.51 SE (max SE 0.00130)
+m=3, a=0.50: weights 1.51 SE (max SE 0.00159); Scrooge 1.54 SE (max SE 0.00077)
+m=5, a=0.80: Scrooge 2.27 SE (max SE 0.00130)
+Six orbit spectra: interlacing mass/cells 2.47 SE; signed Laplace transform 2.12 SE
+Chain m=4, a=0.80: mass/cells 1.55 SE; conditional length 0.72 SE
+Chain m=4, a=0.50: mass/cells 0.48 SE; conditional length 0.10 SE
+Chain m=5, a=0.80: mass/cells 2.06 SE; conditional length 1.97 SE
+Chain m=5, a=0.50: mass/cells 0.75 SE; conditional length 0.04 SE
+Qutrit Scrooge m=3: cell 0.19449 vs 0.19425 (0.17 SE)
+Qutrit Scrooge m=4: cell 0.19189 vs 0.19425 (1.69 SE)
+Qutrit Scrooge m=6: cell 0.19654 vs 0.19425 (1.63 SE)
+Three-level corollary 2.40 SE; one-weight spline 0.88 SE

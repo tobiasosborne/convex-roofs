@@ -1,0 +1,10 @@
+# question: Does the ratio witness agree with grid roofs, its eigenbasis ensemble and SLD variance?
+# command (from the repository root): bin/light -- .venv/bin/python test/rf-ratio/check_rf-ratio.py
+# parameters: seeds 205-207 for each rank r=2,3; grid LP on 20,000 qubit rays (allowed excess range [-1e-8, 8e-4]); 8,192 extra rays per state; matrix and variance tolerance 1e-10
+# commit: fc61104 (this script differs from that commit)
+# written: 2026-12-08T11:22Z, python 3.12.3, numpy 2.3.5, scipy 1.17.0
+# the script ran to completion (every assertion in it passed); its output follows
+r=2  max mean 7.657e-16  max cost 1.332e-15  max contact 6.661e-16  min sampled slack 6.102e-05
+qubit grid excesses: 2.135e-04 2.762e-05 8.590e-05
+r=3  max mean 9.087e-16  max cost 8.882e-16  max contact 2.665e-15  min sampled slack 3.508e-03
+max |variance roof - SLD/4| 1.277e-15 (10 cases)

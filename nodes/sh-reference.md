@@ -105,7 +105,7 @@ At fixed $N$ the limit in $n$ is zero. For these Schur readings to converge alon
 
 ## What was built
 
-The companion theory node contains the labelled permutation construction, orbit count, sector formula and sharp swap example. The script constructs rank-one reference measurements and checks the conditional states and the complementary correlation separately. [Theory node](sh-reference.tex) · [Numerical check](../test/sh-reference/check_sh-reference.py) · [Raw output](../scratch/sh-reference/check.txt)
+The companion theory node contains the labelled permutation construction, orbit count, sector formula and sharp swap example. The script constructs rank-one reference measurements and checks the conditional states and the complementary correlation separately. [Theory node](sh-reference.tex) · [Numerical check](../test/sh-reference/check_sh-reference.py) · [Raw output](../runs/sh-reference/check.txt)
 
 ## How it was checked
 
@@ -116,6 +116,8 @@ The companion theory node contains the labelled permutation construction, orbit 
 ~~~sh
 bin/light -- .venv/bin/python test/sh-reference/check_sh-reference.py
 ~~~
+
+The script writes its output, with the command, parameters and commit, to `runs/sh-reference/check.txt`; every number in Results below is quoted from that file.
 
 ## Results
 
@@ -128,7 +130,7 @@ bin/light -- .venv/bin/python test/sh-reference/check_sh-reference.py
 | 0.6 | 1 | Joint | 0.4689955936 | $h_2(0.1)$ | 0.5310044064 |
 | 0.6 | 2 | Joint | 0.9379911872 | $2h_2(0.1)$ | 1.0620088128 |
 
-**[Numerical]** For a random complex measurement at $s=0.6$, appending a uniformly random swap and retaining its label gave 1.7887304721 bits both before and after. The test verifies equality also on an optimised frame and on the classical source. [Raw output](../scratch/sh-reference/check.txt)
+**[Numerical]** For a random complex measurement at $s=0.6$, appending a uniformly random swap and retaining its label gave 1.7887304721 bits both before and after. The test verifies equality also on an optimised frame and on the classical source. [Raw output](../runs/sh-reference/check.txt)
 
 ## Domain of validity
 

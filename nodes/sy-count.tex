@@ -19,56 +19,12 @@ repeated rays keep their labels, and assignments at a zero weight are identified
 (Haar probability, invariant under multiplication by any fixed unitary on either side).}
 \hyp{H3}{For the roof bound, $f$ is real and continuous on the rays of $V$.}
 
-\begin{statement}[Which weights]
-Under H1 a probability list $p$ occurs precisely when $p\prec s$. This means
-that after sorting $p$ in decreasing order, its first $k$ entries sum to at most
-$\sum_{a=1}^k s_a$ for each $1\le k<m$, with equal totals at $k=m$
-(majorisation, as in the dictionary). Under H2 this entire closed set is the support of the weight law.
-\end{statement}
-
-\begin{proof}
-\step{1}{1} The possible Gram matrices are exactly the Hermitian matrices with spectrum $s$.
-\pf Put $y_i=\sqrt{p_i}z_i$ in the columns of $Y$, where $P_i=P_{z_i}$.
-Then $YY^*=\rho$ and $G=Y^*Y$ has entries
-$\sqrt{p_i p_j}\ip{z_i}{z_j}$. The singular values of $Y$ give the same positive
-eigenvalues for both products. Conversely, for $G=U\operatorname{diag}(s)U^*$,
-let $J$ be the first $r$ columns of $U$ in the chosen bases and set $Y=\sqrt\rho J^*$.
-Both products have the required values. Dividing each nonzero column by its length
-gives its ray. In particular
-\begin{equation}\label{eq:sycount-diag}
-  y_i=\sum_{a=1}^r\overline{U_{ia}}\sqrt{s_a}\,e_a,\qquad
-  p_i=G_{ii}=\sum_{a=1}^r |U_{ia}|^2 s_a .
-\end{equation}
-This is the unitary freedom of \texttt{fd-ensembles}, Statement 2.
-
-\step{1}{2} The diagonals in step $\langle1\rangle1$ are exactly the lists majorised by $s$.
-\pf Necessity can be seen by adding the entries over any $k$ labels in
-\eqref{eq:sycount-diag}. The coefficients of the $s_a$ (including padded zeros)
-lie in $[0,1]$ and sum to $k$, so the result is at most the sum of the $k$ largest.
-
-\step{2}{1} For sufficiency, sort the labels. If $m>1$, choose adjacent entries
-$s_j\ge p_1\ge s_{j+1}$, possible since $s_1\ge p_1\ge1/m\ge s_m$.
-Rotate the corresponding two basis vectors so the first new vector has
-expectation $p_1$.
-\pf For a positive gap take squared coefficients $(p_1-s_{j+1})/(s_j-s_{j+1})$
-and its complement. At a zero gap take the original vector. In the perpendicular
-space the compressed matrix has sorted spectrum obtained by replacing $s_j,s_{j+1}$
-by their unused sum $s_j+s_{j+1}-p_1$.
-\step{2}{2} The remaining list $(p_2,\ldots,p_m)$ is majorised by this spectrum.
-\pf For $k<j$ its first $k$ terms sum to at most $\sum_{i=1}^k p_i$, already
-bounded by $\sum_{i=1}^k s_i$. For $k\ge j$ subtract $p_1$ from the original
-inequality at $k+1$, using equality at the total. Repeat in the perpendicular
-space (with its common remaining trace, or renormalise when positive).
-If that trace vanishes, all remaining entries are zero. The last vector has
-the required expectation by trace. Restoring the original label order gives
-the desired diagonal. This is the diagonal form of Schur--Horn (Nielsen,
-Thm.~1). Step $\langle1\rangle1$ turns the resulting basis into an ensemble,
-as in Nielsen's Thm.~3, Eq.~(2.3).
-
-\qedstep{1} \pf The continuous diagonal map has compact image. Every neighbourhood of
-an image point has a nonempty open preimage. Finitely many translates of that preimage
-cover the compact group, so Haar probability assigns it positive mass.
-\end{proof}
+\paragraph{The Gram matrix.}
+An ordered ensemble with weights $p_i$ and rays $P_{z_i}$ has the Gram matrix $G$ with entries
+$\sqrt{p_ip_j}\ip{z_i}{z_j}$; its diagonal is the weight list. Under H2 the random ensemble is the
+one with Gram matrix $U\operatorname{diag}(s)U^*$ (step $\langle1\rangle1$ of ``Which weights''
+below). The qubit chain comes first; the law for any spectrum is its generalisation, and the
+majorisation criterion describes the support of that law.
 
 \hyp{H4}{For a qubit let $r=2$, $a=s_1$, $b=s_2$, $R=a-b$ and
 $\mathbf r$ be the Bloch vector of $\rho$, of length $R$. These symbols are local.
@@ -105,7 +61,8 @@ $\sum_i p_i\mathbf n_i=\mathbf r$. Starting with the first arrow, attach
 each next one at an angle that gives the prescribed resultant length. Such an
 angle exists by the triangle inequalities, including zero and collinear
 resultants. Rotate the finished chain to $\mathbf r$ if $R>0$. The weight
-criterion is the preceding statement since $s_1+s_2=1$.
+criterion is the statement ``Which weights'' below, whose proof does not use
+this one, since $s_1+s_2=1$.
 
 \step{1}{2} The eigenvalues of the leading $k$-label Gram matrix encode the
 partial-sum length.
@@ -170,22 +127,6 @@ arrows close a triangle, which flattens when $\max_i p_i=1/2$. Zero-weight
 labels may be omitted.
 \end{remark}
 
-\begin{statement}[Corollary for three levels]
-For H1--H2 with $m=3$ put $\gamma=1-3s_3$. If $\gamma>0$, evaluate the
-three-label density at $p'_i=(p_i-s_3)/\gamma$ for spectrum
-$(a',b',0)=((s_1-s_3)/\gamma,(s_2-s_3)/\gamma,0)$ and divide by $\gamma^2$,
-using zero off its support. When $b'=0$ the density in $p'$ is $2$ on the
-simplex. At $\gamma=0$ the law is a point mass.
-\end{statement}
-\begin{proof}
-\step{1}{1} Conjugate the rescaled spectrum. \pf Unitary conjugation commutes
-with subtracting $s_3I$ and dividing by $\gamma$. Its diagonal is therefore
-$p'$. For $b'>0$ use the two positive eigenvalues above, including $a'=b'$.
-For $b'=0$ the diagonal consists of the squared coordinates of one uniform vector.
-\qedstep{1} \pf Both independent coordinates transform with scale $\gamma$.
-At $\gamma=0$ the original matrix is $I/3$.
-\end{proof}
-
 \paragraph{Counting by successive block spectra.}
 Let row $x^{(k)}$ list in decreasing order the eigenvalues of the leading
 $k\times k$ block of $G$. Set $x^{(m)}=s$. An interlacing array
@@ -197,7 +138,7 @@ These linear inequalities describe a bounded polytope. Delete coordinates
 forced by equal upper entries: $x_i^{(k)}=s_i$ if $s_i=s_{i+m-k}$.
 Use ordinary product length on the remaining coordinates.
 
-\begin{statement}[The weight density for any spectrum]
+\begin{statement}[The weight density for any spectrum: the chain generalised]
 Under H1--H2 the array is uniform on this polytope, including for repeated or
 padded spectra. Its dimension and volume in these coordinates are the local quantities
 \begin{equation}\label{eq:sycount-orbitvol}
@@ -314,6 +255,73 @@ cannot change while it stays nondegenerate. Lower-dimensional fibres have
 zero $q$-volume for $q>0$; for $q=0$ use the feasibility indicator.
 \qedstep{1} \pf Integration gives the probability of every weight window.
 Normalisation can introduce inverse gaps, as $1/R$ already shows for two labels.
+\end{proof}
+
+\begin{statement}[Which weights]
+Under H1 a probability list $p$ occurs precisely when $p\prec s$. This means
+that after sorting $p$ in decreasing order, its first $k$ entries sum to at most
+$\sum_{a=1}^k s_a$ for each $1\le k<m$, with equal totals at $k=m$
+(majorisation, as in the dictionary). Under H2 this entire closed set is the support of the weight law.
+\end{statement}
+
+\begin{proof}
+\step{1}{1} The possible Gram matrices are exactly the Hermitian matrices with spectrum $s$.
+\pf Put $y_i=\sqrt{p_i}z_i$ in the columns of $Y$, where $P_i=P_{z_i}$.
+Then $YY^*=\rho$ and $G=Y^*Y$ has entries
+$\sqrt{p_i p_j}\ip{z_i}{z_j}$. The singular values of $Y$ give the same positive
+eigenvalues for both products. Conversely, for $G=U\operatorname{diag}(s)U^*$,
+let $J$ be the first $r$ columns of $U$ in the chosen bases and set $Y=\sqrt\rho J^*$.
+Both products have the required values. Dividing each nonzero column by its length
+gives its ray. In particular
+\begin{equation}\label{eq:sycount-diag}
+  y_i=\sum_{a=1}^r\overline{U_{ia}}\sqrt{s_a}\,e_a,\qquad
+  p_i=G_{ii}=\sum_{a=1}^r |U_{ia}|^2 s_a .
+\end{equation}
+This is the unitary freedom of \texttt{fd-ensembles}, Statement 2.
+
+\step{1}{2} The diagonals in step $\langle1\rangle1$ are exactly the lists majorised by $s$.
+\pf Necessity can be seen by adding the entries over any $k$ labels in
+\eqref{eq:sycount-diag}. The coefficients of the $s_a$ (including padded zeros)
+lie in $[0,1]$ and sum to $k$, so the result is at most the sum of the $k$ largest.
+
+\step{2}{1} For sufficiency, sort the labels. If $m>1$, choose adjacent entries
+$s_j\ge p_1\ge s_{j+1}$, possible since $s_1\ge p_1\ge1/m\ge s_m$.
+Rotate the corresponding two basis vectors so the first new vector has
+expectation $p_1$.
+\pf For a positive gap take squared coefficients $(p_1-s_{j+1})/(s_j-s_{j+1})$
+and its complement. At a zero gap take the original vector. In the perpendicular
+space the compressed matrix has sorted spectrum obtained by replacing $s_j,s_{j+1}$
+by their unused sum $s_j+s_{j+1}-p_1$.
+\step{2}{2} The remaining list $(p_2,\ldots,p_m)$ is majorised by this spectrum.
+\pf For $k<j$ its first $k$ terms sum to at most $\sum_{i=1}^k p_i$, already
+bounded by $\sum_{i=1}^k s_i$. For $k\ge j$ subtract $p_1$ from the original
+inequality at $k+1$, using equality at the total. Repeat in the perpendicular
+space (with its common remaining trace, or renormalise when positive).
+If that trace vanishes, all remaining entries are zero. The last vector has
+the required expectation by trace. Restoring the original label order gives
+the desired diagonal. This is the diagonal form of Schur--Horn (Nielsen,
+Thm.~1). Step $\langle1\rangle1$ turns the resulting basis into an ensemble,
+as in Nielsen's Thm.~3, Eq.~(2.3).
+
+\qedstep{1} \pf The continuous diagonal map has compact image. Every neighbourhood of
+an image point has a nonempty open preimage. Finitely many translates of that preimage
+cover the compact group, so Haar probability assigns it positive mass.
+\end{proof}
+
+\begin{statement}[Corollary for three levels]
+For H1--H2 with $m=3$ put $\gamma=1-3s_3$. If $\gamma>0$, evaluate the
+three-label density at $p'_i=(p_i-s_3)/\gamma$ for spectrum
+$(a',b',0)=((s_1-s_3)/\gamma,(s_2-s_3)/\gamma,0)$ and divide by $\gamma^2$,
+using zero off its support. When $b'=0$ the density in $p'$ is $2$ on the
+simplex. At $\gamma=0$ the law is a point mass.
+\end{statement}
+\begin{proof}
+\step{1}{1} Conjugate the rescaled spectrum. \pf Unitary conjugation commutes
+with subtracting $s_3I$ and dividing by $\gamma$. Its diagonal is therefore
+$p'$. For $b'>0$ use the two positive eigenvalues above, including $a'=b'$.
+For $b'=0$ the diagonal consists of the squared coordinates of one uniform vector.
+\qedstep{1} \pf Both independent coordinates transform with scale $\gamma$.
+At $\gamma=0$ the original matrix is $I/3$.
 \end{proof}
 
 \begin{statement}[Which ensembles does a Gram class count?]
@@ -493,17 +501,13 @@ Here the same experiment connects the distribution of label weights to the
 distribution of one reported ray and to the strictness of the roof bound.
 
 \paragraph{Check (numerical).}
-Run \verb|bin/light -- .venv/bin/python test/sy-count/check_sy-count.py|.
-\par With seed $20261208$ and $80{,}000$ frames per case, the script reports
-\begin{quote}\small\raggedright\ttfamily
-Majorisation: constructed 559, rejected 246 (15 first fail beyond k=1);\\
-max weight/barycentre error 3.19e-16\\
-Six orbit spectra: interlacing mass/cells 2.47 SE; signed Laplace transform 2.12 SE\\
-Chain m=5, a=0.80: mass/cells 2.06 SE; conditional length 1.97 SE\\
-Qutrit Scrooge m=4: cell 0.19189 vs 0.19425 (1.69 SE)
-\end{quote}
+The script \texttt{test/sy-count/check\_sy-count.py} (seed $20261208$, $80{,}000$ Haar frames
+per case) writes its output, with the command, parameters and commit, to
+\texttt{runs/sy-count/check.txt}.
 The algebra tolerance is $10^{-12}$ and the cell tolerance is $5.5$ standard
-errors (SE). For the six orbit spectra, including repeated and zero eigenvalues,
+errors (SE). The majorisation test reports $559$ lists constructed and $246$ rejected (largest weight or
+barycentre error $3.19\cdot10^{-16}$).
+For the six orbit spectra, including repeated and zero eigenvalues,
 the script integrates the interlacing coordinates by sampling one point in
 each open gap at every deletion and weighting by the product of the gap widths.
 It compares total mass and weight windows to Haar draws and separately tests
@@ -512,11 +516,11 @@ $800{,}000$ independent simplex and length proposals test the triangle volumes.
 For those frames it also checks the conditional first quartile of $\ell_2$
 given the neighbouring lengths, on the window $p_1<.25$. Independent
 Monte Carlo variances add in comparisons of two sampled integrals.
-For two and three labels the largest weight-cell discrepancy was $2.09$ SE.
-The largest Scrooge population-and-phase discrepancies were $2.71$ SE for a
-qubit and $1.69$ SE across the qutrit cases $m=3,4,6$, using Wootters' Eq.~(18).
-The two corollaries gave the output
-\emph{Three-level corollary 2.40 SE; one-weight spline 0.88 SE}.
+It tests the Scrooge population-and-phase law for a qubit and for the qutrit cases $m=3,4,6$,
+using Wootters' Eq.~(18), and the two corollaries.
+Every comparison in the file is within the cell tolerance; the largest discrepancy is
+$2.71$ SE (qubit Scrooge law), and the next are $2.47$ SE (interlacing mass and cells) and
+$2.40$ SE (three-level corollary).
 
 \begin{remark}[Proposed dictionary entries]
 None. The local symbols $D,v(s),B_s(p)$ and
@@ -537,6 +541,9 @@ classical and are claimed as known, not new; the proofs here are self-contained
 and no step rests on those sources.
 \end{remark}
 \begin{remark}[Is this the natural form?]
+The node leads with the qubit chain, where the law can be seen: partial Bloch lengths uniform
+under the triangle inequalities. The interlacing law for any spectrum is its first
+generalisation, and majorisation is the support of that law.
 The interlacing array keeps both the weights, as increments of its row sums,
 and the volume left once those sums are fixed. For a qubit those remaining
 coordinates are the allowed lengths of the partial Bloch arrows, with a

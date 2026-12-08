@@ -1,0 +1,15 @@
+# question: Do the lifted harmonic spaces split orthogonally with the predicted trace and symbol norms?
+# command (from the repository root): bin/light -- .venv/bin/python test/fd-fock/check_fd_fock.py
+# parameters: exact arithmetic (no seeds, no tolerances); symbol Gram matrices at r=2 degrees 1-3 and r=3 degree 2; lifted spaces at r=2,3 for N=0..3 and r=4 for N=0,1
+# commit: fc61104 (this script differs from that commit)
+# written: 2026-12-08T11:21Z, python 3.12.3, sympy 1.14.0
+# the script ran to completion (every assertion in it passed); its output follows
+r=2, degree=1: symbol rank=4, pair-free dimension=3, c=1/6
+r=2, degree=2: symbol rank=9, pair-free dimension=5, c=1/30
+r=2, degree=3: symbol rank=16, pair-free dimension=7, c=1/140
+r=3, degree=2: symbol rank=36, pair-free dimension=27, c=1/90
+qubit Z: integral of squared symbol = 1/3
+N=2 adjoint: both pairings = 2/5 + 2*I/15
+r=2, N=0..3: orthogonal, full rank; trace after one lift (degrees 0..3) = 2, 1, 2/3, 1/2
+r=3, N=0..3: orthogonal, full rank; trace after one lift (degrees 0..3) = 3, 5/4, 7/9, 9/16
+r=4, N=0..1: orthogonal, full rank; trace after one lift (degrees 0..1) = 4, 3/2

@@ -18,15 +18,26 @@ with values at least $\epsilon$ apart. A subsequence of both points would
 then tend to the same limit, contradicting continuity. The qubit state
 space, the closed Bloch ball, is one example.
 
-\begin{statement}[Continuity in the state and in the cost]
-The function $\rho\mapsto\roof_f(\rho)$ is continuous on the whole state
+\begin{statement}[The roof is Lipschitz in the Bures distance]
+Under H3, with $K_f=\osc f+\operatorname{Lip}(f)$, for all states $\sigma,\rho$,
+\[
+  \boxed{\ \abs{\roof_f(\sigma)-\roof_f(\rho)}\le K_f\,d_B(\sigma,\rho)\ },
+\]
+where $d_B(\sigma,\rho)=\min_U\norm{\sqrt\sigma U-\sqrt\rho}_2$ is the dictionary's Bures
+distance, the least distance between purifications. The estimate holds at every rank with no
+dimension factor.
+
+Without H3, the function $\rho\mapsto\roof_f(\rho)$ is continuous on the whole state
 space, including limits at which the rank drops. For every state $\rho$,
 \[
   \abs{\roof_f(\rho)-\roof_g(\rho)}\le\norm{f-g}_\infty,
   \qquad \sup_{\rho}\abs{\roof_f(\rho)-\roof_g(\rho)}=\norm{f-g}_\infty .
 \]
 Here the norm on the right is the maximum over pure states.
-Under H3, with $K_f=\osc f+\operatorname{Lip}(f)$,
+\end{statement}
+
+\begin{statement}[Corollary: trace norm]
+Under H3,
 \[
   \abs{\roof_f(\sigma)-\roof_f(\rho)}
       \le K_f\norm{\sqrt\sigma-\sqrt\rho}_2
@@ -37,15 +48,9 @@ singular values. The estimate holds at every rank with no dimension factor.
 The exponent $1/2$ is optimal for the trace norm, even for one $1$-Lipschitz
 qubit cost.
 \end{statement}
-The exponent $1/2$ is the price of the trace norm, not of the roof. Step
-$\langle2\rangle1$ works unchanged with the list $(Uv_i)$ for any unitary $U$,
-since $\sum_iUv_i(Uv_i)^\dagger=I$; minimising over $U$ gives
-$\abs{\roof_f(\sigma)-\roof_f(\rho)}\le K_f\,d_B(\sigma,\rho)$ with the Bures
-distance $d_B=\min_U\norm{\sqrt\sigma U-\sqrt\rho}_2$, the least distance between
-purifications. So the roof is $K_f$-Lipschitz for that distance, and
-$d_B\le\norm{\sqrt\sigma-\sqrt\rho}_2\le\norm{\sigma-\rho}_1^{1/2}$ recovers the
-display. In the example of step $\langle1\rangle6$, both $\abs{\Delta\roof}$ and
-$d_B$ are of order $\sqrt t$.
+The exponent $1/2$ is the price of the trace norm, not of the roof: in the
+example of step $\langle1\rangle6$, both $\abs{\Delta\roof}$ and $d_B$ are of
+order $\sqrt t$.
 
 \begin{proof}
 \step{1}{1} All states can use the same compact set of lists of vectors.
@@ -106,7 +111,7 @@ Minimise and interchange $f,g$. At a pure state attaining the maximum of
 $\abs{f-g}$ each roof equals its pure-state cost by \texttt{rf-duality},
 first proof, step $\langle1\rangle2$. This gives equality in the supremum.
 
-\step{1}{5} Under H3, a common list gives the quantitative estimate.
+\step{1}{5} Under H3, a common list gives the quantitative estimates.
 \step{2}{1} The column costs differ by at most $K_f\norm{\sqrt\sigma-\sqrt\rho}_2$
 after summation.
 \pf Subtract $(\max f+\min f)/2$ from $f$. This shifts every list cost by
@@ -132,7 +137,14 @@ Across the slots $\sum_i a_i^2=\sum_i b_i^2=1$ and
 Apply Cauchy--Schwarz to the sums weighted by $a_i$ and by $b_i$, and
 then use the inequality for the two minima in step $\langle1\rangle3$.
 
-\step{2}{2} $\norm{\sqrt\sigma-\sqrt\rho}_2^2\le\norm{\sigma-\rho}_1$ (the
+\step{2}{2} The roof changes by at most $K_f\,d_B(\sigma,\rho)$.
+\pf Step $\langle2\rangle1$ works unchanged with the list $(Uv_i)$ for $\sigma$ and
+$(v_i)$ for $\rho$, for any unitary $U$, since $\sum_iUv_i(Uv_i)^\dagger=I$ and
+$v\mapsto Uv$ maps $\mathcal U$ onto itself; the sum of squared column differences
+becomes $\norm{\sqrt\sigma U-\sqrt\rho}_2^2$. Minimising over $U$ gives the Bures distance.
+Taking $U=I$ shows $d_B(\sigma,\rho)\le\norm{\sqrt\sigma-\sqrt\rho}_2$.
+
+\step{2}{3} $\norm{\sqrt\sigma-\sqrt\rho}_2^2\le\norm{\sigma-\rho}_1$ (the
 Powers--St{\o}rmer inequality).
 \pf Write $A=\sqrt\sigma$, $B=\sqrt\rho$. In an orthonormal eigenbasis of
 $A-B$ with eigenvalues $s_i$, the identity $A^2-B^2=A(A-B)+(A-B)B$
@@ -172,7 +184,7 @@ countable ensembles equals the minimum over Borel laws. His proof uses
 compactness of laws with means in a compact set and openness of the map
 sending a pure-state law to its mean. In finite dimension H2 guarantees
 boundedness. Our fixed finite list gives an elementary proof, the explicit
-dimension-independent estimate of step $\langle1\rangle5$, and its sharp
+dimension-independent estimates of step $\langle1\rangle5$, and their sharp
 exponent at the boundary. Quantitative continuity bounds for convex roofs
 through fidelity and purifications exist in the literature (for the entanglement
 of formation, and in later papers of Shirokov); none is in \texttt{refs/}, so the
@@ -197,7 +209,7 @@ give an elementary proof of the conclusion of their Thm.~6.1 for any continuous
 pure-state cost, a conclusion already known from Shirokov's Cor.~2.
 \end{remark}
 
-\paragraph{Check.}
+\paragraph{Check (numerical).}
 The numerical script \texttt{test/rf-continuity/check\_rf-continuity.py}
 uses the cost of step $\langle1\rangle6$ and its perturbation $g=f+y_X/8$.
 It compares two rays of opposite azimuth and weights $3/4,1/4$ with the
@@ -210,13 +222,10 @@ the column ratio is the absolute list-cost change divided by $2\norm D_2$
 and the square-root ratio is $\norm D_2^2/\norm{\sigma-\rho}_1$.
 Both are bounded by one. The diagonal boundary ratio is the roof change
 divided by $\sqrt{2t}$, predicted to be $1/\sqrt2$.
-The following values are the script's output, with absolute tolerance $10^{-12}$.
-\begingroup
-\small\ttfamily\raggedright\obeylines
-\InputIfFileExists{test/rf-continuity/rf-continuity-output.txt}{}{%
-  \InputIfFileExists{../test/rf-continuity/rf-continuity-output.txt}{}{%
-    \input{../../test/rf-continuity/rf-continuity-output.txt}}}
-\par\endgroup
+The script's output, with the command, parameters and commit, is the file
+\texttt{runs/rf-continuity/check.txt} (absolute tolerance $10^{-12}$). On its 38 frame
+pairs the largest column ratio is $0.316$ and the largest square-root ratio $0.996$,
+both below one; the boundary ratio is $0.707106781187$.
 
 \begin{remark}[References fetched]
 M.~E.~Shirokov, \emph{On properties of the space of quantum states and their
@@ -238,6 +247,10 @@ boundary assumption in the entanglement argument of Bucicovschi and Lebl.
 \end{remark}
 
 \begin{remark}[Is this the natural form?]
+The Bures form leads because it is what the proof gives: a preparation is a list of columns
+$\sqrt\sigma\,v_i$, and $d_B(\sigma,\rho)^2$ is the least sum of squared column changes over the
+pairs of lists $(Uv_i)$ and $(v_i)$ of step $\langle2\rangle2$. The trace-norm exponent $1/2$ only
+measures how far the square root is from Lipschitz at a rank change.
 Openness of the ensemble average has a concrete meaning here.
 Each finite preparation can be moved to preparations of every nearby state,
 with its column vectors changing continuously. Indeed any given finite

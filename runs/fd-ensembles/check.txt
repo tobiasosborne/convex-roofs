@@ -1,0 +1,34 @@
+# question: Do the event identity, isometries, and both weights agree with the exact matrix identities?
+# command (from the repository root): bin/light -- .venv/bin/python test/fd-ensembles/check_fd-ensembles.py
+# parameters: seed 14067; entrywise absolute tolerance 2e-12; finite (rank, labels) cases (1,3), (2,5), (3,7), (4,9); one quadrature at rho=diag(3/4,1/4)
+# commit: fc61104 (this script differs from that commit)
+# written: 2026-12-08T11:21Z, python 3.12.3, numpy 2.3.5, scipy 1.17.0
+# the script ran to completion (every assertion in it passed); its output follows
+Numerical checks. Seed 14067. Entrywise absolute tolerance 2e-12.
+Four finite (rank, labels) cases: (1,3), (2,5), (3,7), (4,9).
+One upper-semicircle quadrature at rho=diag(3/4,1/4).
+support barycentre: 3.334e-16
+support isometry: 3.331e-16
+event effect: 6.662e-16
+event probability: 2.226e-16
+finite amplitude matrix: 5.467e-16
+forward mass: 1.110e-16
+inverse mass: 2.776e-16
+forward ray: 4.463e-16
+inverse ray: 6.671e-16
+split label: 1.412e-17
+comparison on the range: 5.661e-16
+comparison on the complement: 4.047e-16
+repeated labelled ray: 2.001e-16
+labelled isometry: 3.109e-15
+first label effect: 8.675e-17
+finite spectral formula: 5.929e-17
+padded unitary: 1.332e-15
+padded list mixing: 4.005e-16
+equator half-circle: 5.552e-17
+filtered half-circle: 1.388e-17
+half-circle probability: 5.551e-17
+remote preparation with transpose: 5.551e-17
+rotated event probability: 5.551e-16
+rotated conditional state: 3.332e-16
+Maximum absolute discrepancy: 3.109e-15

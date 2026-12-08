@@ -1,5 +1,6 @@
 """Do the Haar weight law, Born-selected ray law and majorisation criterion agree with the formulas?
 Run from the repository root: bin/light -- .venv/bin/python test/sy-count/check_sy-count.py
+It writes its output, with parameters and commit, to runs/sy-count/check.txt (quoted by the node).
 """
 
 from itertools import permutations, product
@@ -356,7 +357,7 @@ def check_qutrit_ray(rng):
         print(f"Qutrit Scrooge m={m}: cell {count/DRAWS:.5f} vs {expected:.5f} ({z:.2f} SE)")
 
 
-if __name__ == "__main__":
+def main():
     rng = np.random.default_rng(SEED)
     print(f"Seed {SEED}; {DRAWS} independent frames per case; cell tolerance {Z_TOL} SE")
     check_majorisation(rng)
@@ -367,3 +368,52 @@ if __name__ == "__main__":
         check_chain(rng, m, a)
     check_qutrit_ray(rng)
     check_three_levels_and_marginal(rng)
+
+
+# Rule 6: the node's Check paragraph quotes RUN_FILE, which this block writes.
+RUN_FILE = "runs/sy-count/check.txt"
+RUN_COMMAND = "bin/light -- .venv/bin/python test/sy-count/check_sy-count.py"
+RUN_PARAMETERS = "seed 20261208; 80,000 Haar frames per case; 800,000 simplex and length proposals per chain case; cell tolerance 5.5 standard errors; algebra tolerance 1e-12"
+
+
+def write_run(run):
+    """Call run(), echo what it prints, and write it with its provenance to RUN_FILE."""
+    import contextlib
+    import io
+    import platform
+    import subprocess
+    import sys
+    from datetime import datetime, timezone
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[2]
+
+    def git(*args):
+        return subprocess.run(["git", *args], cwd=root, capture_output=True, text=True).stdout.strip()
+
+    buffer = io.StringIO()
+    try:
+        with contextlib.redirect_stdout(buffer):
+            run()
+    finally:
+        sys.stdout.write(buffer.getvalue())
+    script = Path(__file__).resolve().relative_to(root)
+    modified = " (this script differs from that commit)" if git("status", "--porcelain", "--", str(script)) else ""
+    versions = ", ".join(f"{name} {sys.modules[name].__version__}"
+                         for name in ("numpy", "scipy", "sympy") if name in sys.modules)
+    header = [
+        f"# question: {__doc__.strip().splitlines()[0]}",
+        f"# command (from the repository root): {RUN_COMMAND}",
+        f"# parameters: {RUN_PARAMETERS}",
+        f"# commit: {git('rev-parse', '--short', 'HEAD')}{modified}",
+        f"# written: {datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%MZ')}, "
+        f"python {platform.python_version()}" + (f", {versions}" if versions else ""),
+        "# the script ran to completion (every assertion in it passed); its output follows",
+    ]
+    path = root / RUN_FILE
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text("\n".join(header) + "\n" + buffer.getvalue())
+
+
+if __name__ == "__main__":
+    write_run(main)

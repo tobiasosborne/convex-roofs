@@ -410,7 +410,9 @@ expectations.
 \end{remark}
 
 \paragraph{Exact check.}
-Run \texttt{bin/light -- .venv/bin/python test/fd-fock/check\_fd\_fock.py} from the repository root.
+The script \texttt{test/fd-fock/check\_fd\_fock.py} (exact arithmetic) writes its output, with the
+command, parameters and commit, to \texttt{runs/fd-fock/check.txt}. Every number below is in that
+file, except the operator $T_2(g)$, which the script asserts exactly.
 Integrating products of the symbols of the occupation matrix units gives a matrix of
 pairwise inner products. Its ranks at qubit degrees $1,2,3$ are $4,9,16$, and its
 values as a multiple of the trace inner product on $A_\ell$ are $1/6,1/30,1/140$

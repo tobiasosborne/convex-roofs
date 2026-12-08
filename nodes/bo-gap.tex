@@ -86,7 +86,7 @@ T\'oth--Moroder--G\"uhne (2015), Eq.~(10), concerns the condensate search,
 not this example.
 \end{remark}
 
-\paragraph{Check.}
+\paragraph{Check (exact).}
 The exact rational calculation in \texttt{test/bo-gap/check\_bo-gap.py} counts
 the first two bits of every length-$N$ string, grouped by occupation.
 Erasing the entries between different occupations preserves the energy and the
@@ -94,8 +94,9 @@ diagonal of the marginal. The resulting marginal is diagonal, so a feasible
 state stays feasible. The remaining probabilities have fixed sum and fixed mean
 occupation. With three positive weights one may vary them keeping both sums
 fixed until a weight vanishes, choosing the sign that does not increase energy.
-Thus it suffices to enumerate single occupations and pairs. In order $N=2$ through
-$12$ the minima were
+Thus it suffices to enumerate single occupations and pairs. Its output, with the
+command, parameters and commit, is the file \texttt{runs/bo-gap/check.txt}. In order $N=2$ through
+$12$ the minima there are
 \[
  -1,\quad -1/3,\quad -1/3,\quad -1/5,\quad -1/5,\quad -1/7,\quad -1/7,\quad
  -1/9,\quad -1/9,\quad -1/11,\quad -1/11 .
