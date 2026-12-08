@@ -1,0 +1,30 @@
+# Dispatch log, wave 3
+
+Task texts: the files in this folder (`_author-common.md`, `_code-common.md`, one file per job).
+Targets: Opus = Claude Opus 5.5 (`claudeAgent`, effort high); Astra = GPT-6.2 Astra (`codex`, xhigh).
+
+| Time (UTC) | Job | Target | Task id (suffix) | Outcome |
+|---|---|---|---|---|
+| 11:09 | author an-equation (E1, vital) | Opus | …39564325 | running |
+| 11:09 | author an-fieldfit + an-curvature (E2) | Opus | …be661d1c | running |
+| 11:09 | author al-entropic (E3) | Opus | …a6903220 | running |
+| 11:09 | author al-flow (E4) | Opus | …9adfbddd | running |
+| 11:09 | author rf-width (A4) | Opus | …a954d763 | running |
+| 11:09 | author al-grid (A8) | Opus | …61cab91e | running |
+| 11:09 | author bo-toeplitz (B8) | Opus | …68eb5198 | running |
+| 11:09 | author bo-hbar (D2) | Opus | …5f44432a | running |
+| 11:09 | author rf-fisher (Br3) | Opus | …a6bf5450 | running |
+| 11:09 | author bo-limits (C6, vital) | Opus | …eaf40a71 | running |
+| 11:09 | author sh-series (C3, C4) | Opus | …ecb9c69f | running |
+| 11:09 | author sh-rates (C5, C9) | Opus | …3df447a1 | running |
+| 11:09 | author bo-locc (C8) | Opus | …e392eae3 | running |
+| 11:09 | author bo-rate | Astra | …a2a07f42 | running |
+| 11:09 | author bo-lastparticle sharpening (k/N) | Astra | …19399db4 | running |
+| 11:09 | code co-level | Opus | …f88a7b60 | running |
+| 11:09 | code co-grid | Opus | …4a273501 | running |
+| 11:09 | code co-interval | Opus | …9961bfcf | running |
+| 11:09 | Book-pass editor | Opus | …1f72f927 | running |
+| 11:09 | symplectic explorer opus-a | Opus | …d73dae1b | running |
+| 11:09 | symplectic explorer opus-b (leads in reverse order) | Opus | …cf68c9b1 | running |
+| 11:09 | overview v0 writer | Opus | …9eb26f5e | running |
+| 11:09 | prior work nv-novelty | Opus | …cae04539 | running |
