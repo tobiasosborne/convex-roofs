@@ -373,6 +373,40 @@ $\sqrt t$, a smooth coordinate, it behaves like $t\ln(1/t)$, which suggests it i
 differentiable with a logarithmically divergent second derivative.
 \end{itemize}
 
+\paragraph{Citations.} One reader checked every source the drafters fetched against its local copy
+(\texttt{refs/README.md}, Part~4). All cited theorem numbers exist; four citations are loose and
+are corrected before any node uses them: Matsumoto 2007 eqs.~(5), (7) are the standard form of a
+symmetric state, the rates are Thms.~5 and~9 and hold for symmetric states only (\src{form}~9);
+Shor 2003 Thm.~1 is an equivalence of conjectures, the counterexample is Hastings 2008 Thm.~1,
+eq.~(8) (\src{form}~11); Mkrtchyan 2011 Thm.~2.1 is Biane's theorem restated (\src{form}~12);
+the Scrooge density is Wootters 2018 eq.~(18), not~(13) (\src{symp}~10).
+
+%======================================================================
+\section{Points of view the drafts missed}\label{sec:missed}
+%======================================================================
+The alternative take (\src{muse}, \S9) names six. All are \stt{guess}; each is one sentence here,
+with where it touches the chains.
+\begin{enumerate}[label=M\arabic*.,leftmargin=2em]
+\item \emph{What does it cost to check?} Which roofs have short certificates: small $N$ in B4, few
+contacts in A2. This may be the honest form of the classification question (\texttt{rf-class}).
+\item \emph{Counting contacts by degree.} For a polynomial cost and witness, the contact set is
+the solution set of polynomial equations; the number of isolated solutions is bounded by the
+product of the degrees. That would bound the size of optimal ensembles by the degree of $f$,
+next to the bound $r^2$ of A3.
+\item \emph{One large-deviation law.} The errors of B6, B8 and C2 are all laws of large numbers;
+their rates may be one rate function built from $f-y_W$. E5 is the first instance.
+\item \emph{Transport.} Moving the condensate's measured law to an exactly feasible one at least
+cost is a transport problem; it would give stability of $R_f$ in $\rho$. The caution of
+\src{symp}~2 applies: moving atoms along great circles does not keep the average.
+\item \emph{Fermions.} Replacing $\mathrm{Sym}^N$ by the antisymmetric part replaces rays by
+$k$-planes. Expected outcome: a clean no-go, or roofs of subspace-valued costs.
+\item \emph{Extra linear constraints.} Fix $\int\Phi(P)\,d\mu$ for a channel $\Phi$ instead of
+$\int P\,d\mu$; A1--A3 go through unchanged with $y_W$ replaced by the constrained observables,
+and $\Phi^{\otimes N}$ acts on bosons. Holevo-type quantities are of this kind.
+\end{enumerate}
+Our ruling: M2 and M6 are cheap and concrete (one node each, wave~3 or later); M3 is a research
+direction, folded into \texttt{an-ldp}; M1, M4, M5 are recorded, not scheduled.
+
 %======================================================================
 \section{Open questions for the advisor}\label{sec:open}
 %======================================================================
