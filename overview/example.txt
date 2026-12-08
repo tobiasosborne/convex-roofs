@@ -1,0 +1,68 @@
+Running example of the overview: rho_s = (I + s X)/2 on span{|00>,|11>}
+s = 0.6
+nonzero eigenvalues of rho_s: [0.8 0.2]  (lambda_min = 0.200000)
+rf-flat: eigenvalues d_j of R = [0.8 0.2 0.  0. ], kappa = 0.600000000000
+t_* = 0.100000;  E_F(rho_s) = F(kappa) = h2(t_*) = 0.468996 bits
+optimal ensemble: rays sqrt(1-t*)|00>+sqrt(t*)|11> and sqrt(t*)|00>+sqrt(1-t*)|11>, weights 1/2; barycentre error 5.55e-17
+  entanglement of each ray: 0.468996, 0.468996 bits; concurrence 0.600000, 0.600000
+eigen-ensemble (Phi+, Phi-) with weights 0.8, 0.2: mean entanglement 1.000000 bits
+b = F'(s) = 1.188722 (closed form of rf-flat); central difference 1.188722
+  note: F'(0.6) = (3/4) log2 3 = 1.188722
+formation witness W = b X + (F(s) - s b) I_V,  F(s) - s b = -0.244238
+  eigenvalues of W on V: [ 0.94448434 -1.43295941]
+  Tr(W rho_s) = 0.468996  (= E_F)
+grid 1201 x 2402 on the logical sphere: min of f - y_W = 1.11e-16 at n_z = -0.8000, n_x = 0.6000
+  grid points with slack < 1e-4 have |n_z| in [0.788, 0.810], n_x in [0.586, 0.615]
+rf-duality witness bound: eigenvalues of M I - W: 0.055516, 2.432959; bound osc f / lambda_min = 5.0
+fd-ensembles: effects M_+-; M_+ + M_- - I = 5.55e-16; eigenvalues of M_+ = [-0.  1.]
+  M_+ is a projector with Bloch vector [-0. -0.  1.] (unit length 1.000000)
+S(rho_A) = 1.000000 bit; J(A|R) = S(rho_A) - E_F = 0.531004 bits (sh-reference note, eq. (1), n = 1)
+sy-count, m = 2 labels, 200000 Haar frames (seed 20261208): p_1 in [0.2000, 0.8000]; predicted uniform on [0.2, 0.8]
+  Kolmogorov distance to that uniform law: 0.0017 (sampling scale 1/sqrt(n) = 0.0022)
+sy-count / bo-freebose: Scrooge-law mean entanglement (upper bound on E_F) = 0.811405 bits (grids 1201 and 2401 differ by 1.4e-07)
+bo-freebose: largest-entropy law pi_K with mean rho_s: K = k X, coth k - 1/k = s gives k = 2.400504; Z_1 = sinh k / k = 2.278284; fixed-ray sum = 2.278284
+  quadrature check: mass 1.000000, mean n_x 0.600000; mean entanglement 0.796000 bits (upper bound on E_F)
+  bo-freebose classical limit: ||omega_N(e^(K/N)) - Gamma_N[pi_K]||_1 <= (r Delta + Delta^2/8)/(2N) = 6.2416/N (Delta_K = 2k = 4.8010, r = 2)
+
+Tangle tau = c^2 = 1 - (Tr Z P)^2 on the logical sphere; roof R_tau(rho_s) = s^2 (rf-flat, Statement 1 with h(x)=x^2)
+ N   L_N^pol      gap R-L      t(K2)/(N-1)  bo-lift bound  |primal-dual|  <X>/N   <n>/N
+  2  0.200000   0.160000    1.000000     0.202050       4.3e-09     0.6000  0.5000
+  3  0.270850   0.089150    0.500000     0.115702       3.7e-09     0.6000  0.5000
+  4  0.302782   0.057218    0.333333     0.076027       4.7e-09     0.6000  0.5000
+  6  0.331537   0.028463    0.200000     0.038417       4.4e-09     0.6000  0.5000
+  8  0.343774   0.016226    0.142857     0.021468       1.2e-09     0.6000  0.5000
+ 16  0.356275   0.003725    0.066667     0.004128       1.2e-08     0.6000  0.5000
+ 32  0.358633   0.001367    0.032258     0.001396       1.1e-08     0.6000  0.5000
+ 64  0.359349   0.000651    0.015873     0.000658       9.2e-09     0.6000  0.5000
+128  0.359681   0.000319    0.007874     0.000320       7.6e-11     0.6000  0.5000
+t(K_2) for K_2 = I - Z(x)Z: 1.000000 (maximum over 2001 real rays; phases do not change it)
+
+Schur yield M_N on span(00,11): counting formula vs brute force (total spin on 2^N), N = 1..8: max difference 7.8e-16
+Formation levels L_N^S(rho_s) (dual over beta X; primal = ground state of M_N - beta dGamma(X)/N)
+   N   L_N^S      E_F - L_N^S   N(E_F-L)/log2 N   bo-formation bound   |primal-dual|  <X>/N
+    2  0.000000   0.468996      0.9380            1.0000             0.0e+00     0.60000
+    4  0.082281   0.386715      0.7734            1.0000             2.4e-09     0.60000
+    8  0.192843   0.276153      0.7364            1.0000             8.4e-09     0.60000
+   16  0.289748   0.179248      0.7170            1.0000             1.6e-09     0.60000
+   32  0.360121   0.108874      0.6968            1.0000             1.9e-08     0.60000
+   64  0.405715   0.063281      0.6750            1.0000             1.8e-08     0.60000
+  128  0.433224   0.035772      0.6541            0.9237             1.1e-09     0.60000
+  256  0.449107   0.019888      0.6364            0.7555             1.1e-08     0.60000
+  512  0.458063   0.010932      0.6219            0.6217             5.8e-09     0.60000
+ 1024  0.463038   0.005957      0.6100            0.4900             1.3e-09     0.60000
+ 2048  0.465772   0.003224      0.6002            0.3944             2.7e-08     0.60000
+primal mixtures: largest violation of <dGamma(X)>/N = s is 1.0e-08 (tangle), 2.3e-08 (formation); <n>/N = 1/2 and <dGamma(Y)> = 0 hold exactly by the reflection
+smallest N with bo-formation bound < E_F (every N scanned): 1170
+first tabulated N with computed gap below 10% of E_F: 128
+check of bo-formation's opening example: three Bell pairs in a condensate yield 0.166667 bit per pair (the node says 1/6 = 0.166667)
+
+logical ball, 200 random states (seed 20261209): max |kappa - sqrt(x^2+y^2)| = 1.9e-14
+Cooling (numerical): R_tau(rho_s), Gibbs field beta X, mean entanglement of the Gibbs law
+  tau    R_tau      R_tau - E_F   beta      mean f     grid change
+  0.3    0.91108    0.44209      1.2355    0.66176    1.2e-06
+  0.1    0.70091    0.23191      1.0506    0.55612    4.6e-07
+  0.03   0.57309    0.10409      1.1155    0.49976    8.1e-08
+  0.01   0.51512    0.04613      1.1642    0.47931    7.8e-14
+  0.003  0.48650    0.01751      1.1819    0.47202    0.0e+00
+
+git HEAD at run time: ebc195b; numpy 2.3.5

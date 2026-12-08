@@ -1,0 +1,655 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,bm}
+\usepackage[margin=1in]{geometry}
+\usepackage{microtype,enumitem,booktabs,array}
+\usepackage[hidelinks]{hyperref}
+\input{../nodes/macros}
+\input{example-numbers}
+% Citation of an accepted node: \nd{id}{which statement, by content}
+\newcommand{\nd}[2]{(\texttt{#1}: #2)}
+% A statement that is not yet proved: \nyp{id}{status from dag.md}
+\newcommand{\nyp}[2]{\textbf{[not yet proved;} \texttt{#1} #2\textbf{]}}
+% A theorem from the literature, read locally, not proved in this repo: \lit{dag row}{source}
+\newcommand{\lit}[2]{(literature, not proved here: #2; \texttt{#1}, status \emph{input})}
+% Numerical illustration computed by overview/example.py
+\newcommand{\numl}{(numerical, \texttt{example.py})}
+\newcommand{\placeholder}[2]{\par\medskip\noindent\fbox{\parbox{0.96\textwidth}{\small
+  \textbf{Place kept for wave 3: #1.}\ #2}}\par\medskip}
+\title{The entanglement of formation from four points of view\\[2pt]
+\large Overview, version 0}
+\author{}\date{8 December 2026, wave 3 (written from the fifteen nodes accepted in wave 2;
+to be revised once at the end of wave 3)}
+\begin{document}\maketitle
+
+\paragraph{How to read this text.}
+It explains one quantity, the entanglement of formation, in four ways, and says how the four
+fit. It is written for a reader who knows linear algebra, probability, basic quantum mechanics
+and what a Fock space is. Every other notion is defined where it is used. Notation is that of
+\texttt{dictionary.tex}, the project's single list of definitions; nothing here redefines it.
+
+The rule of the text is strict. \textbf{Every mathematical statement either names an accepted
+node of \texttt{dag.md}} in the form \nd{rf-duality}{the duality}, \textbf{or carries the words
+``not yet proved''} and the status of the node that is meant to prove it. A statement copies
+the hypotheses and constants of its node and is never stronger. Theorems of the literature
+that the project uses without proving are marked \emph{literature} with their source. Numbers
+come from one script, \texttt{overview/example.py}; its output is \texttt{overview/example.txt},
+and the numbers in this text are read from a file that the script writes (so none is typed by
+hand). They are floating-point numbers and are marked \emph{numerical}.
+
+Two of the four views rest on accepted theorems (Sections~\ref{sec:prob} and~\ref{sec:bose}).
+The phase-space view (Section~\ref{sec:symp}) is \textbf{the thinnest}: its accepted nodes
+compute no roof. The analysis view (Section~\ref{sec:anal}) has one accepted theorem and its
+other statements are being written now. Boxes mark the places that the revision at the end of
+wave~3 will fill. Statements inside a node are cited by their content, not by number, because
+the editing pass of wave~3 is reordering them.
+
+\section{The running example}\label{sec:example}
+
+Two qubits, Alice's and Bob's, share the state
+\[
+  \rho_s=\tfrac12\big(I+sX\big)\qquad\text{on }V=\operatorname{span}\{\ket{00},\ket{11}\},
+  \qquad s=\exs ,
+\]
+where $X=\ket{00}\bra{11}+\ket{11}\bra{00}$ (the dictionary's two-qubit family). The two vectors
+$\ket{00},\ket{11}$ behave like the two states of one qubit, the \emph{logical qubit}, and every
+state on $V$ is a point of a Bloch ball, with logical Pauli matrices $X,Y,Z$. Our state is the
+point $(s,0,0)$. Its eigenvalues are $\exlmax$ and $\exlmin$, with the Bell vectors
+$(\ket{00}\pm\ket{11})/\sqrt2$ as eigenvectors.
+
+A pure state of $V$, up to phase, is
+$z=\sqrt{1-t}\,\ket{00}+e^{\ii\phi}\sqrt t\,\ket{11}$, with logical Bloch vector
+$(x(t)\cos\phi,\,x(t)\sin\phi,\,1-2t)$, where $x(t)=2\sqrt{t(1-t)}$. Its entanglement, the
+entropy of Alice's half, is the binary entropy $h_2(t)=-t\log_2t-(1-t)\log_2(1-t)$ bits, and its
+concurrence $c=2\abs{\det Z}$ (write $z=\sum_{ab}Z_{ab}\ket{ab}$) is $x(t)$, the distance of its
+Bloch vector from the $z$-axis. A product state has $t\in\{0,1\}$: the two poles. A Bell vector
+has $t=\tfrac12$: the equator.
+
+The \emph{entanglement of formation} asks: if a source must hand out $\rho_s$ by drawing pure
+states at random, how little entanglement can it spend on average?
+\[
+  \EF(\rho_s)=\min\Big\{\textstyle\sum_ip_ih_2(t_i)\ :\ \sum_ip_i\ket{z_i}\bra{z_i}=\rho_s\Big\}.
+\]
+Two answers come to mind. The eigenvectors: two Bell vectors with weights $\exlmax,\exlmin$,
+cost $\excosteig$ bit. Or two rays straight above and below the point $(s,0,0)$ on the Bloch
+sphere, at $(s,0,\pm\exnz)$, that is $t=\extstar$ and $t=\extstarcomp$, weights one half each,
+each of concurrence $s$ and cost $h_2(\extstar)$. The second is optimal:
+\begin{equation}\label{eq:ef}
+ \EF(\rho_s)=F(s)=h_2\Big(\tfrac{1-\sqrt{1-s^2}}2\Big)=\exEFlong\ \text{bits},
+\end{equation}
+and the equal mixture of those two rays is the \emph{only} optimal preparation
+\nd{rf-flat}{witness, contact rays and optimal ensembles, and the paragraph ``The logical
+qubit''}. The node proves Wootters' formula for all two-qubit states: with $\kappa$ the
+concurrence of the state (an explicit function of its eigenvalues), $\EF=F(\kappa)$; here
+$\kappa=\exkappa=s$ \numl.
+
+The whole text keeps returning to this one state, and to one more cost that is a polynomial:
+the \emph{tangle} $c^2=1-n_z^2$, whose roof is $s^2=\extangle$ (Section~\ref{sec:bose}). The
+same number $\EF(\rho_s)=\exEF$ will be met in each view: as the cost of a mixture
+(Section~\ref{sec:prob}), as the limit of a many-boson minimum (Section~\ref{sec:bose}), only from
+above, through laws drawn from the sphere of pure states (Section~\ref{sec:symp}), and as the value
+of a convex function at the end of a cooling (Section~\ref{sec:anal}).
+
+\section{First view: the cheapest way of mixing}\label{sec:prob}
+
+\subsection{A way of mixing is a probability law, and a measurement on a partner}
+Write $P_z=\ket z\bra z$. A preparation of a state $\rho$ draws a pure state at random; what
+matters is the law $\mu$ of the draw, a probability measure on the pure states (for a qubit, on
+the Bloch sphere). The source hands out the average $\int P\,\dd\mu(P)$, the
+\emph{barycentre}; $\mathcal M(\rho)$ is the set of laws with barycentre $\rho$. Finite
+ensembles $\sum_ip_iP_{z_i}$ are the laws carried by finitely many points.
+
+Every such law comes from a measurement. Let $\Psi$ purify $\rho$ on $V\otimes V$ (the
+dictionary's standard purification, $\Psi=\sum_a\sqrt{s_a}\,e_a\otimes e_a$ over an
+eigenbasis). Measure the second factor, the \emph{partner}, with any measurement whose outcomes
+are rank-one; the first factor is left in a pure state, and the law of that pure state has
+barycentre $\rho$. Conversely every law in $\mathcal M(\rho)$ arises this way, from exactly one
+such measurement once the outcome is taken to be the ray it prepares: the effect of an event
+$B$ is
+\[
+ M_\mu(B)=\rho^{-1/2}\Big(\int_BP\,\dd\mu(P)\Big)\rho^{-1/2}
+\]
+\nd{fd-ensembles}{ensembles are measurements on a purification}. For finite lists this is the
+classical unitary freedom: two lists of weighted vectors give the same $\rho$ exactly when a
+unitary matrix mixes one into the other; for arbitrary laws the unitary becomes an isometry
+from $V$ into the square-integrable functions of the outcome \nd{fd-ensembles}{amplitudes of
+the outcome law}. Every ensemble of $\rho$ is also the image of an ensemble of the maximally
+mixed state $I_V/r$ under the ray map $F_\rho(Q)=\sqrt\rho Q\sqrt\rho/\Tr(\rho Q)$ with the new
+weight $r\Tr(\rho Q)$ \nd{fd-ensembles}{changing the input state}.
+
+\emph{In the example} the two preparations of Section~\ref{sec:example} are two measurements of
+the partner. The eigen-ensemble is the measurement in the eigenbasis. The optimal ensemble has
+effects $M_\mu=\tfrac12\rho_s^{-1/2}P_{z_\pm}\rho_s^{-1/2}$, and these are exactly the
+projectors onto $\ket{00}$ and $\ket{11}$ \numl: the cheapest preparation of $\rho_s$ is obtained
+by measuring the partner in the basis that corresponds to $\ket{00},\ket{11}$.
+
+\subsection{The roof is a linear programme with a dual}
+For a continuous function $f$ on pure states (the \emph{cost}), the convex roof is
+$\roof_f(\rho)=\min_{\mu\in\mathcal M(\rho)}\int f\,\dd\mu$. The unknown is a probability law,
+the cost is linear in it, and the constraint fixes only its average: a linear programme.
+For formation the cost is the entanglement entropy of a pure state, $f(Z)=S(ZZ^\dagger)$, and
+$\EF=\roof_f$.
+
+Linear programmes have duals. A \emph{witness} is a Hermitian matrix $W$ on the support $V$ of
+$\rho$; it defines the linear function $y_W(P)=\Tr(WP)$ on pure states (for a qubit, an affine
+function of the Bloch vector). Put $e(W)=\min_P\,(f-y_W)(P)$. Since $f\ge y_W+e(W)$ on every
+pure state, every preparation costs at least $\Tr(W\rho)+e(W)$, and the best such bound is
+exact:
+\[
+ \roof_f(\rho)=\max_{W}\{\Tr(W\rho)+e(W)\},
+\]
+with both the minimum and the maximum attained \nd{rf-duality}{fixed-average duality;
+hypotheses: $\rho$ of finite rank, $f$ real and continuous on the rays of $V$}. The
+\emph{contact set} $\mathcal C(W)$ is where the bound touches, $f-y_W=e(W)$. A law of
+barycentre $\rho$ is optimal exactly when it lives on the contact set of some optimal witness,
+equivalently of every optimal witness; some optimal law uses at most $r^2$ rays, and for every
+$r$ some cost needs all $r^2$ \nd{rf-duality}{fixed-average duality, and extreme laws and the
+count $r^2$}. Every optimal witness, shifted to $H=W+e(W)I_V$, satisfies
+$0\le(\max f)I_V-H\le(\osc f/\lambda_{\min})I_V$, where $\osc f=\max f-\min f$ and
+$\lambda_{\min}$ is the least nonzero eigenvalue of $\rho$, and this constant is attained
+\nd{rf-duality}{fixed-average duality}. The duality itself is known (Carrijo, Cardoso and
+Avelar, 2021, as recorded in the node); the contact characterisation and the sharp bound are
+the node's own.
+
+\emph{In the example} the witness is
+\[
+  W=F'(s)\,X+\big(F(s)-sF'(s)\big)I_V,\qquad F'(s)=\exb,\quad F(s)-sF'(s)=\excnought
+\]
+\nd{rf-flat}{witness, contact rays and optimal ensembles}. Its dual value is
+$\Tr(W\rho_s)=F(s)$, and $f-y_W$ is, in the orbital coordinates, the dictionary's function
+$g(t,\phi)=h_2(t)-F'(s)\,x(t)\cos\phi$ shifted by a constant. On a grid of the sphere its minimum
+is $0$, reached only near $(n_x,n_z)=(s,\pm\exnz)$ \numl: the contact set is the two optimal
+rays, as the node proves. The witness bound reads: the eigenvalues of $I_V-W$ are $\exMWlo$ and
+$\exMWhi$, inside $[0,\exwitbound]$, since $\max f=\osc f=1$ and $\lambda_{\min}=\exlmin$
+\numl.
+
+\subsection{Why formation has a closed form for two qubits: flat preparations}
+The optimal preparation of $\rho_s$ has a special property: every ray in it has the same
+concurrence, $s$. Call an optimal law \emph{flat} if the cost is constant on it.
+\begin{quote}
+If an optimal law for a cost $c$ is flat, then for every continuous, convex and nondecreasing
+$h$ the same law is optimal for $h\circ c$, and $\roof_{h\circ c}=h(\roof_c)$; if $h$ is strictly
+convex, the optimal laws for $h\circ c$ are exactly the flat optimal laws for $c$
+\nd{rf-flat}{changing the cost of a flat preparation}.
+\end{quote}
+The concurrence $c$ has a flat optimal law at every two-qubit state, with roof $\kappa$, and the
+entanglement entropy of a pure state is $F(c)$ with $F$ increasing and strictly convex; hence
+$\EF=F(\kappa)$, and the optimal preparations for formation are those carried by the contact
+rays of the concurrence witness with $c=\kappa$ \nd{rf-flat}{witness, contact rays and
+optimal ensembles}. The flatness of the concurrence roof and the value are Uhlmann's and
+Wootters'; the explicit witness, its full contact set and the list of all optimal laws are the
+node's. The same mechanism, a computed linear lower bound whose contact set carries a law of
+barycentre $\rho$, gives the closed form of the roof of every cost $y_B-y_A^2/y_C$ with $C>0$,
+and with it Yu's identity: the roof of the variance of an observable $A$ is a quarter of the
+quantum Fisher information \nd{rf-ratio}{a ratio and all its optimal preparations; variance and
+Fisher information}.
+
+\emph{In the example} the tangle $c^2$ is $h\circ c$ with $h(x)=x^2$, so its roof at $\rho_s$
+is $s^2=\extangle$, carried by the same two rays \nd{rf-flat}{changing the cost of a flat
+preparation}. We use this in Section~\ref{sec:bose}.
+
+\subsection{Continuity}
+The roof is a continuous function on all states, also where the rank drops, and roofs of two
+costs differ by at most the largest difference of the costs,
+$\sup_\rho\abs{\roof_f(\rho)-\roof_g(\rho)}=\norm{f-g}_\infty$ \nd{rf-continuity}{the roof is
+Lipschitz in the Bures distance, its second half; the same identity is in \texttt{fd-fock}, the
+uniform isometry for roofs}. If $f$ is Lipschitz, $\abs{f(P)-f(Q)}\le\operatorname{Lip}(f)\operatorname{dist}(P,Q)$ for the
+distance $\operatorname{dist}(P,Q)=\sqrt{1-\Tr PQ}$ (for a qubit, the sine of half the angle between
+the Bloch vectors), then
+$\abs{\roof_f(\sigma)-\roof_f(\rho)}\le(\osc f+\operatorname{Lip}(f))\,d_B(\sigma,\rho)$ in the
+Bures distance (the least distance between purifications), hence at most
+$(\osc f+\operatorname{Lip}(f))\norm{\sigma-\rho}_1^{1/2}$, where $\norm\cdot_1$ (the trace norm) is
+the sum of the absolute eigenvalues, with no dimension factor; the
+exponent $\tfrac12$ cannot be improved for the trace norm, even for one qubit cost with
+$\operatorname{Lip}(f)=1$ \nd{rf-continuity}{the roof is Lipschitz in the Bures distance, and its
+trace-norm corollary; hypothesis: all states on one $\C^d$}. (We have not computed a
+Lipschitz constant for the entanglement entropy, so this text quotes no number for formation.)
+
+\subsection{The environment's view: what a measurement on the reference learns}
+Purify $\rho$ on $A\otimes B\otimes R$; the reference $R$ is everything else. By the
+measurement picture above, a preparation of $\rho^{\otimes n}$ is a rank-one measurement of the
+$n$ references, and the entanglement it leaves is the entropy left on Alice's $n$ systems. Let
+$J(A^n|R^n)$ be the largest decrease of the mean entropy of Alice's systems on learning the
+outcome of a measurement on the references. Then
+\[
+  \EF(\rho^{\otimes n})+J(A^n|R^n)=n\,S(\rho_A)
+\]
+\nd{sh-reference}{the finite-block identity, research note Eq.~(1), derived there from
+\texttt{fd-ensembles}; Koashi--Winter, Thm.~1}. The entanglement of formation is the entropy of
+Alice's half that \emph{no} measurement on the environment explains. Dividing by $n$ and taking
+the limit gives the entanglement cost, the number of Bell pairs per copy needed to make many
+copies of $\rho$ by local operations and classical communication:
+$\EC(\rho)=S(\rho_A)-C_{\rm cr}^{R\to A}$, where $C_{\rm cr}^{R\to A}$ is the best rate of shared
+randomness that a one-way message from the reference can create beyond its own length
+\lit{in-ecost}{Hayden--Horodecki--Terhal, Thm.~1; Koashi--Winter, Thm.~1; Devetak--Winter, as
+read in the \texttt{sh-reference} note}.
+
+\emph{In the example} Alice's half is maximally mixed, $S(\rho_A)=1$ bit, so one reference
+measurement (the one in $\ket{00},\ket{11}$ above) explains $J(A|R)=1-\EF(\rho_s)=\exJ$ bits
+of it. For this family formation is additive, so $\EC(\rho_s)=\EF(\rho_s)=\exEF$ bits
+\lit{in-ecost}{Vidal--D\"ur--Cirac, Theorem and Example~1; Hayden--Horodecki--Terhal, Thm.~1}.
+
+\section{Second view: the lowest energy of many bosons}\label{sec:bose}
+
+\subsection{Functions on pure states are observables of many bosons}
+Put $N$ bosons in the one-particle space $V$: the space is $\Sym^NV$, the symmetric vectors of
+$V^{\otimes N}$. All $N$ bosons in one state $z$ is the \emph{condensate} $\ket{z;N}=\ket
+z^{\otimes N}$. An operator $K$ on $\Sym^NV$ defines a function on pure states, its
+\emph{symbol} $s_N(K)(z)=\bra{z;N}K\ket{z;N}$. The symbols at level $N$ are exactly the
+polynomials of degree at most $N$ in the entries of $P$, one-to-one with the operators; they are
+uniformly dense in the continuous functions \nd{fd-fock}{finite symbols, and the uniform
+isometry for roofs}. Read as vectors, the square-integrable functions on pure states (for the
+uniformly random pure state $\nu$) are the part of the Fock space over $V\oplus\bar V$, a
+particle and an antiparticle for each mode, with as many particles as antiparticles and no pair
+that the operator $\sum_ia_ib_i$ annihilates; the inner products match with the explicit
+constant $c_\ell=1/(D_{2\ell}\binom{2\ell}\ell)$ at degree $\ell$ \nd{fd-fock}{finite orthogonal
+decomposition, one-particle trace in Fock notation, and the mean-square completion}. For roofs
+the norm that matters is the largest value, not the mean square, because
+$\sup_\rho\abs{\roof_f-\roof_g}=\norm{f-g}_\infty$ \nd{fd-fock}{uniform isometry for roofs}.
+
+\emph{In the example} the tangle $c^2=1-n_z^2=1-y_Z(P)^2$ is a polynomial of degree two. It is
+the symbol at level $2$ of $K_2=I-Z\otimes Z$ on $\Sym^2V$, and at level $N$ of
+$H_N=I-(\dG(Z)^2-N)/(N(N-1))$, the average of $K_2$ over the pairs of particles
+(the identity $\dG(Z)^2=N+N(N-1)\cdot[\text{average of }Z\otimes Z]$ is step
+$\langle1\rangle2$ of the proof in \texttt{bo-gap}).
+Here $\dG(A)=\sum_iA_i$ is the total of a one-particle observable.
+
+\subsection{A mixture of condensates carries a law, and the roof is its lowest energy}
+Draw a ray from $\mu$ and put all $N$ bosons in it: the state is
+$\Gamma_N[\mu]=\int P^{\otimes N}\,\dd\mu(P)$, a \emph{mixture of condensates}. Its one-body
+density (the state of one particle, $\Gamma^{(1)}$) is the barycentre of $\mu$, and its energy
+for $H_N$ is the mean cost $\int f\,\dd\mu$. Hence, for a cost of degree $k\le N$,
+\[
+ \roof_f(\rho)=\min\big\{\Tr(H_N\Gamma):\ \Gamma=\Gamma_N[\mu],\ \Gamma^{(1)}=\rho\big\},
+ \qquad
+ L_N^{\rm pol}(f;\rho)\le L_{N+1}^{\rm pol}(f;\rho)\le\roof_f(\rho),
+\]
+where $L_N^{\rm pol}$ is the same minimum over \emph{all} states of $N$ bosons with one-body
+density $\rho$ \nd{bo-lift}{the constrained search; hypotheses: $\rho$ with support $V$, $f$ of
+degree at most $k$, $1\le k\le N$}. (Exactness over condensate mixtures is T\'oth, Moroder and
+G\"uhne's, as the node records.) Both minima are dual to a one-body field $W$, a matrix chemical
+potential that enforces the density:
+$L_N^{\rm pol}(f;\rho)=\max_W\{\Tr(W\rho)+\lambda_{\rm low}(H_N-\dG(W)/N)\}$, the roof being
+the same formula with the least eigenvalue replaced by the least value of the symbol, $e(W)$.
+For a polynomial cost the optimal roof witness is unique up to a multiple of $I_V$, the level is
+exact exactly when $H_N-\dG(W)/N\succeq e(W)$ for that witness, and in any case
+$\roof_f(\rho)-L_N^{\rm pol}(f;\rho)\le e(W_*)-\lambda_{\rm low}(H_N-\dG(W_*)/N)$
+\nd{bo-lift}{a one-body field and the equality test}.
+
+So the roof is the lowest energy of a Bose system at a fixed one-particle density, provided
+the bosons are forced into a common random state. Without that constraint the energy is lower,
+at every $N$: for one qubit, $f=y_Z^2$ and $\rho=I/2$, the roof is $0$ and the bosonic minimum is
+$-1/(N-1)$ for even $N$ and $-1/N$ for odd $N$, reached by the balanced Dicke state $\ket{N/2,N/2}$
+($N/2$ bosons in each of the two modes; for odd $N$, the equal mixture of the two most balanced
+ones) \nd{bo-gap}{the gap at both parities}. Bosons in a state that no common
+pure state can produce pay less.
+
+\subsection{The gap closes like $1/N$}
+The constraint can be dropped in the limit. Take any state $\Gamma$ of $N\ge2$ bosons on
+$\Sym^NV$. Measure $N-1$ of the bosons with the condensate
+measurement $D_{N-1}P_z^{\otimes(N-1)}\dd\nu(z)$ and draw a pure state $w$ from the conditional
+state of the last particle. The law $\mu$ of $w$ has barycentre \emph{exactly} $\Gamma^{(1)}$,
+and $\norm{\Gamma^{(k)}-\Gamma_k[\mu]}_1\le
+\min\{2,\,2k(k-1)\theta_N+4rk(k-1)/(N-1)\}$ for $k<N$, with $\theta_N=(r-1)/(N+r-1)$; no
+$\lambda_{\min}$ enters. For a polynomial cost of degree $k$ this gives
+$0\le\roof_f(\rho)-L_N^{\rm pol}(f;\rho)\le b\,\min_c\norm{K_k-cI}_{\rm op}$, with $b$ the
+right side of that bound (or of the companion bound $2r(k-1)/(N-1)+2\sqrt{(k-1)\theta_N}$),
+so the gap is $O(1/N)$ at fixed $r,k,K_k$ \nd{bo-lastparticle}{keep the last particle; polynomial
+energy at the prescribed density}. For a two-body cost the constant is better:
+$0\le\roof_f(\rho)-L_N^{\rm pol}(f;\rho)\le t(K_2)/(N-1)$, where $t(K_2)$ measures only the part
+of the interaction that moves both particles out of a common state; equivalently, every $N$-boson
+state with one-body density $\rho$ has two-body marginal within $\sqrt{r-1}/(N-1)$ in trace norm
+of a mixture of condensate pairs with exactly that density. The bound is attained by the qubit
+example above at every even $N$ \nd{bo-twobody}{the fixed-density two-particle bound and the
+two-body error}. Whether the factor $\sqrt{r-1}$ is attained for $r\ge3$ is open (stated in
+the node). Whether the error of last-particle rounding is linear in $k$ is \nyp{bo-lastparticle,
+new statement}{is being written by Astra in wave 3 (draft \texttt{nodes/bo-lastparticle-sharp.tex})}.
+
+\emph{In the example}, for the tangle at $\rho_s$: $t(K_2)=\extK$ \numl, so the gap is at most
+$1/(N-1)$. The computed levels are \numl:
+\begin{center}\small
+\begin{tabular}{@{}lcccc@{}}\toprule
+$N$ & $2$ & $4$ & $16$ & $128$\\\midrule
+$L_N^{\rm pol}(c^2;\rho_s)$ & \extanLii & \extanLiv & \extanLxvi & \extanLcxxviii\\
+gap $s^2-L_N^{\rm pol}$ & \extanGii & \extanGiv & \extanGxvi & \extanGcxxviii\\
+bound $t(K_2)/(N-1)$ \ (\texttt{bo-twobody}) & \extanBii & \extanBiv & \extanBxvi & \extanBcxxviii\\
+bound $e(W_*)-\lambda_{\rm low}(H_N-\dG(W_*)/N)$ \ (\texttt{bo-lift}) & \extanLBii & \extanLBiv & \extanLBxvi & \extanLBcxxviii\\
+\bottomrule\end{tabular}
+\end{center}
+Here $W_*=2sX-s^2I_V$, the optimal witness of the tangle (it touches $c^2$ at the two optimal
+rays). The levels are computed from the dual restricted to fields $\beta X$: any field gives a
+lower bound on the level (the easy half of the duality, the same one-line argument as in
+\texttt{bo-lift}), and the script exhibits a state with the prescribed density and the same
+energy, to within \exresid in the density. The gap is strictly positive at every tabulated $N$
+and much smaller than the worst case of \texttt{bo-gap}: the bound of \texttt{bo-lift} with the
+known witness is nearly tight here.
+
+\subsection{Formation itself: a permutation measurement}
+The entanglement entropy is not a polynomial, so the levels above do not apply to formation
+directly. A different observable does. Let each boson be a whole pair $AB$. Alice measures the
+\emph{permutation type} of her $N$ halves: how her $N$ particles behave under exchanges, labelled
+by a Young diagram $\lambda$ (a list of at most $d_A$ decreasing row lengths with sum $N$; for
+a qubit, the total spin $N/2-j$ for $\lambda=(N-j,j)$). In the sector $\lambda$ the permutations
+act on a space of dimension $f^\lambda$, and on a condensate Alice and Bob then share a maximally
+entangled state of two systems of dimension $f^\lambda$ each: $\log_2f^\lambda$ bits (Matsumoto--Hayashi, Lemma~1,
+as read in \texttt{bo-schur}). The yield per particle, averaged, is the observable $M_N$ of the
+dictionary, and
+\[
+ 0\le S(\sigma)-\bra{z;N}M_N\ket{z;N}\le\delta_N^S\le\tfrac1N\log_2\tbinom{N+d_A^2-1}{N}
+\]
+on a condensate whose pair has reduced state $\sigma$ on Alice's side \nd{bo-schur}{yield on one
+condensate}. With $L_N^S(\rho)$ the least expected yield over all $N$-boson states supported on
+$\Sym^NV$ with one-body density $\rho$,
+\[
+ 0\le L_N^S(\rho)\le\EF(\rho),\qquad \lim_{N\to\infty}L_N^S(\rho)=\sup_NL_N^S(\rho)=\EF(\rho),
+\]
+and for every $1\le k<N$, with $m=N\bmod k$,
+$\EF(\rho)-L_N^S(\rho)\le\delta_k^S+\big(\min\{1,\tfrac{r(k-1)}{N-1}+\sqrt{(k-1)\theta_N}\}
++\tfrac mN\big)\log_2d_A$, uniformly in the eigenvalues of $\rho$
+\nd{bo-formation}{formation from a one-particle constraint; uses \texttt{bo-schur} and
+\texttt{bo-lastparticle}}. Each $L_N^S$ is the minimum of a linear function over density matrices
+with one linear constraint, a computable lower bound. \emph{The entanglement of formation is the
+least entanglement that a permutation measurement can extract per pair from $N$ pairs prepared
+with one-pair state $\rho$, in the limit of many pairs.}
+
+\emph{In the example} $\Sym^NV$ is spanned by the occupation vectors $\ket{N-n,n}$ ($n$ pairs in
+$\ket{11}$), and $M_N$ is diagonal in them; its entries are computed by counting and checked
+against a brute-force construction on $2^N$ dimensions for $N\le8$, agreeing to \exbferr
+\numl. (The diagonal form and the counting formula are not a node: they are the session's
+formula, row \texttt{bo-twoqubit}, status open, and are used here only as a computation that the
+brute force checks.) The levels, computed as for the tangle, are \numl:
+\begin{center}\small
+\begin{tabular}{@{}lcccccc@{}}\toprule
+$N$ & $2$ & $8$ & $32$ & $128$ & $512$ & $2048$\\\midrule
+$L_N^S(\rho_s)$ & \exLSii & \exLSviii & \exLSxxxii & \exLScxxviii & \exLSdxii & \exLSmmxlviii\\
+$\EF-L_N^S$ & \exGSii & \exGSviii & \exGSxxxii & \exGScxxviii & \exGSdxii & \exGSmmxlviii\\
+$N(\EF-L_N^S)/\log_2N$ & \exRSii & \exRSviii & \exRSxxxii & \exRScxxviii & \exRSdxii & \exRSmmxlviii\\
+proved bound, best $k$ (\texttt{bo-formation}) & \exBSii & \exBSviii & \exBSxxxii & \exBScxxviii & \exBSdxii & \exBSmmxlviii\\
+\bottomrule\end{tabular}
+\end{center}
+The levels rise to $\EF(\rho_s)=\exEF$. The proved bound says nothing (it exceeds $\EF$ itself)
+until $N=\exNnonvac$ \numl; the computed gap falls below a tenth of $\EF$ by $N=\exNtenpc$.
+The computed gap behaves like a constant times $\log_2N/N$, and the constant is still drifting
+down at $N=\exNform$. That the true order is $\log N/N$ is \nyp{bo-rate}{is being written by
+Astra in wave 3 (dag: open)}.
+
+\subsection{Where this picture stops: the cost}
+The cost $\EC$ concerns many copies of $\rho$, so a second index enters: one boson would carry
+a block of $n$ copies. The expected statement is
+$\EC(\rho)=\lim_n\frac1n\lim_NL_N^S(\rho^{\otimes n})$, while at fixed $N$,
+$L_N^S(\rho^{\otimes n})/n\le\log_2(N!)/(2Nn)\to0$: the two limits do not commute, and the
+bosons must be exponentially many in the number of copies. All of this is \nyp{bo-limits}{is
+being written in wave 3 (dag: open; vital; a draft is in \texttt{nodes/bo-limits.tex})}. What is
+accepted is negative and precise: $n$ copies of a purification are a condensate only by
+relabelling, since exchange symmetry gives no access to the separate references; measurements on
+the references whose rank-one effects are each unchanged by permuting the copies cannot be
+complete from three copies on, for a reference of rank at least two;
+and reading a permutation sector first costs extra, $k(1-\sum_it_i^2)$ bits for $k$ pair-swaps of
+a classically correlated source with letter weights $t_i$ \nd{sh-reference}{research note,
+answer to question (j) and the symmetry obstruction; reading a sector first}. The natural
+statement of cost found so far is the environment's one of Section~\ref{sec:prob}.
+\placeholder{\texttt{bo-limits}}{If accepted: the iterated-limit formula for $\EC$, the fixed-$N$
+cap, the pure crossover $\min(S,a/2)$ when $\log_2N/n\to a$, and a sufficient number of bosons;
+with the running example's cost $\EC(\rho_s)=\exEF$ as the check.}
+
+\section{Third view: a phase space with $\hbar=1/N$}\label{sec:symp}
+
+\textbf{This is the thinnest of the four views.} Its two accepted nodes are exact and they
+compute no roof; the statement that makes the pure states a phase space and $1/N$ a Planck
+constant is not yet proved; and the user's wish, a use of the Duistermaat--Heckman theorem that
+does real work, is not met.
+
+\subsection{The picture}
+For a qubit the pure states are the Bloch sphere; in general they form $\CP^{r-1}$. A linear
+function $y_A(P)=\Tr(AP)$ is the expectation of an observable; the averages
+$\dG(A)/N$ of many bosons behave like classical coordinates, their commutators being of order
+$1/N$: $[\dG(A)/N,\dG(B)/N]=\dG([A,B])/N^2$. In a condensate the average $\dG(A)/N$ has mean
+$y_A(z)$ and variance $\Var_P(A)/N$; two condensates overlap as $(1-\operatorname{dist}^2)^N$;
+near a fixed ray the condensates become the coherent states of harmonic oscillators (their
+minimum-uncertainty states). The phase space is
+the set of pure states and $\hbar_{\rm eff}=1/N$. All of this is \nyp{bo-hbar}{is being written
+in wave 3 (dag: open; a draft is in \texttt{nodes/bo-hbar.tex})}. In that language the roof of
+Section~\ref{sec:prob} is a classical problem (a measure on phase space with prescribed averages
+of the coordinates $y_A$), and the bosonic levels of Section~\ref{sec:bose} are its quantisation,
+the gap of order $1/N$ being a quantum correction of order $\hbar_{\rm eff}$; this reading is an
+interpretation, not a theorem of this text.
+\placeholder{\texttt{bo-hbar} and the exploration \texttt{explore/symplectic-2/}}{If accepted:
+the area form on pure states, Dirac's rule $[\dG(A)/N,\dG(B)/N]=\ii\hbar_{\rm eff}\dG(-\ii[A,B])/N$,
+the condensate variance and overlap, the coherent-state limit. For the example: the logical
+Bloch sphere as phase space and the two optimal rays as the classical minima of
+$g(t,\phi)$. From the exploration: whatever strongest true statement about roofs needs the
+phase-space structure, and whether the Duistermaat--Heckman theorem does work there that nothing
+simpler does. Nothing from the exploration is a node until the advisor says so.}
+
+\subsection{What is accepted: free bosons and counting ensembles}
+\emph{Free bosons are mixtures of condensates.} For a positive definite matrix $B$ on $V$, the thermal
+state of $N$ free bosons with one-particle Hamiltonian $-\ln B$ is exactly a mixture of
+condensates, $\omega_N(B)=\Gamma_N[\mu_{N,B}]$, with density proportional to
+$y_{B^{-1}}^{-(N+r)}$ with respect to $\nu$; at $N=1$, $B=\rho$ it is the Scrooge law of $\rho$
+(the image of $\nu$ under the ray map of Section~\ref{sec:prob}) \nd{bo-freebose}{exact
+condensate preparation}. With $B=e^{K/N}$ and $N\to\infty$ the whole state approaches the
+condensates drawn from the Gibbs law $\pi_K=e^{y_K}\nu/Z_1(K)$, $Z_1(K)=\int e^{y_K}\dd\nu$, within
+$(r\Delta_K+\Delta_K^2/8)/(2N)$ in trace norm, where $\Delta_K$ is the spread of the eigenvalues
+of $K$; $\pi_K$ is the law of largest entropy (relative to $\nu$) at its barycentre; and
+\[
+ Z_1(K)=(r-1)!\sum_i\frac{e^{k_i}}{\prod_{j\ne i}(k_i-k_j)}
+\]
+for distinct eigenvalues $k_i$ of $K$ \nd{bo-freebose}{the same fixed rays at finite
+occupation and in the limit; classical limit of the whole state}. The formula has one term
+per eigenray of $K$. The Duistermaat--Heckman theorem predicts exactly this shape (for the group
+of diagonal phases, ``stationary phase is exact''), but the proof does not need it: partial
+fractions already give one term per eigenray at every finite $N$ (\texttt{bo-freebose}, and the
+finding recorded in row \texttt{sy-dh} of \texttt{dag.md}). What the proof does use is the
+\emph{hat-box law}: the populations $\abs{\ip{e_j}z}^2$ of a uniformly random pure state are
+uniform on the probability simplex (for a qubit: the height of a random point of the sphere is
+uniform, Archimedes) \nd{bo-freebose}{the same fixed rays}.
+
+\emph{Counting ensembles.} Which weights can an ensemble of $\rho$ have, and how many ensembles
+have them? A list $p$ occurs exactly when it is majorised by the spectrum of $\rho$ (both sorted
+decreasingly and padded with zeros, each partial sum of $p$ is at most the corresponding partial sum
+of the spectrum); under a
+uniformly random unitary frame the weights have an explicit piecewise polynomial density, and for
+a qubit an ensemble is a chain of weighted Bloch arrows whose partial lengths are uniform on the
+region the triangle inequalities allow; choosing a label with its own weight (Born selection)
+reports a ray with the Scrooge law, so $\roof_f(\rho)\le r\int\Tr(\rho Q)f(F_\rho(Q))\,\dd\nu(Q)$,
+with equality only for costs affine on the support \nd{sy-count}{the qubit chain, which weights,
+and picking a ray from a random frame}.
+
+\emph{In the example.} (i) Two-ray ensembles of $\rho_s$ from a random frame: the qubit chain
+with $m=2$ labels says that the first weight is uniform on $[\exlmin,\exlmax]$; $\exnmc$ random
+frames give a largest difference $\exks$ between the empirical and the predicted distribution
+functions \numl. The optimal ensemble sits at the
+centre, weight $\tfrac12$, and has probability zero. (ii) The Scrooge law of $\rho_s$ spends
+$\exscrooge$ bits on average \numl, an upper bound on $\EF=\exEF$. (iii) The largest-entropy law
+with barycentre $\rho_s$ is $\pi_K$ with $K=kX$, where $\coth k-1/k=s$ gives $k=\exkK$, and
+$Z_1(K)=\sinh k/k=\exZone$ (the formula above with $k_{1,2}=\pm k$; quadrature agrees) \numl. It
+spends $\excostpi$ bits. By \texttt{bo-freebose}, $N$ free bosons at field $K/N$ are within
+$\exfbcoef/N$ in trace norm of the condensate mixture $\Gamma_N[\pi_K]$, whose one-body density is
+the barycentre of $\pi_K$ by \texttt{bo-lift}, that is $\rho_s$ \numl. Neither law is optimal; the phase-space nodes bound the roof from
+above and do not compute it.
+
+\section{Fourth view: the largest convex function below the entropy}\label{sec:anal}
+
+\subsection{The roof as a convex function}
+Plot the pairs $(\int P\,\dd\mu,\int f\,\dd\mu)$ over all laws $\mu$: they fill the convex hull
+of the graph of $f$, a compact convex set, and the roof is its lower boundary. As a function of
+the state, $\roof_f$ equals $f$ on pure states and is \emph{the largest convex function on states
+that lies below $f$ on pure states} \nd{rf-duality}{the roof as a convex function}. So formation
+is the largest convex function on two-qubit states that does not exceed the entanglement entropy
+on pure states. This is the starting point of the analysis view: a convex function is determined
+by its graph's lower boundary, and one can ask which equation that boundary satisfies and how a
+smoothing flow approaches it.
+
+\emph{In the example} the whole logical Bloch ball can be drawn. At the state with logical Bloch
+vector $(x,y,z)$ the concurrence of \texttt{rf-flat} is $\kappa=\sqrt{x^2+y^2}$ (checked at 200
+random states, largest deviation \exkapdev \numl), so the formation roof on the logical ball is
+\[
+  u(x,y,z)=F\big(\sqrt{x^2+y^2}\big)
+\]
+by \texttt{rf-flat}. It does not depend on $z$: on every vertical chord of the ball, which joins
+two pure states with the same concurrence, the roof is constant. The two ends of the chord through
+$\rho_s$ are its optimal rays. (That $\kappa=\sqrt{x^2+y^2}$ on the whole logical ball, and not
+only on the axis treated in the node, is our reading of \texttt{rf-flat}, checked numerically;
+it is not yet stated in a node.) So at every interior state $u$ is affine along one direction:
+its matrix of second derivatives, wherever it exists, has a zero eigenvalue.
+
+\subsection{The equation the roof solves}
+That is the general rule one expects: at every state $\sigma$ of rank at least two, the roof is
+affine along a segment through $\sigma$ inside the face of $\sigma$ (the states with the same
+support), so the smallest eigenvalue of its second derivative vanishes, $\lambda_{\rm
+low}(D^2u)=0$, in a sense that does not need derivatives (test functions touching from below or
+above); and the roof is the only continuous function equal to $f$ on pure states that solves this
+equation on every face of rank at least two; for $d\ge3$ the full-rank states alone do not
+determine it. This is \nyp{an-equation}{is being written in wave 3 (dag: open; vital; a draft is
+in \texttt{nodes/an-equation.tex})}.
+\placeholder{\texttt{an-equation}}{If accepted: the face equation, uniqueness, the qutrit example
+where full rank is not enough, and the form without derivatives (convex, equal to $f$ on pure
+states, affine on a segment through every state of rank at least two). For the example: $u$
+above, affine along the vertical chords.}
+
+\subsection{Cooling}
+Add a temperature $\tau>0$ (a parameter of the algorithm, not a physical temperature) and
+penalise laws far from uniform:
+$\roof_\tau(\rho)=\min_{\mu\in\mathcal M(\rho)}\{\int f\,\dd\mu+\tau D(\mu\Vert\nu)\}$, with
+$D(\mu\Vert\nu)=\int p\ln p\,\dd\nu$ if $\mu$ has density $p$ with respect to the uniform law $\nu$,
+and $+\infty$ otherwise (the relative entropy, in nats). The minimiser should be a Gibbs density
+$\propto\exp(-(f-y_{W_\tau})/\tau)$ with a field $W_\tau$ fitted so that the barycentre is exactly
+$\rho$; $\roof_\tau$ should be smooth and decrease to $\roof_f$ as $\tau\to0$ at an explicit rate,
+and a path in $\tau$ should carry the uniform law to optimal ones. The existence and uniqueness of
+the fitted field, the bound on $\roof_\tau-\roof_f$ and the path are \nyp{an-fieldfit,
+\texttt{al-entropic}, \texttt{al-flow}}{are being written in wave 3 (dag: open; drafts of
+\texttt{an-fieldfit} and \texttt{al-flow} are in \texttt{nodes/})}. What is accepted is the case
+$f=0$ at a state that is already the barycentre of some Gibbs law $\pi_K$: there $\pi_K$ is the
+unique law of largest entropy \nd{bo-freebose}{classical limit of the whole state}; that every
+state of full rank is such a barycentre is part of \texttt{an-fieldfit}.
+
+\emph{In the example} the script fits the field $\beta X$ and evaluates $\roof_\tau(\rho_s)$ by
+quadrature on the logical sphere \numl:
+\begin{center}\small
+\begin{tabular}{@{}lccccc@{}}\toprule
+$\tau$ & \extaua & \extaub & \extauc & \extaud & \extaue\\\midrule
+$\roof_\tau(\rho_s)$ & \exRtaua & \exRtaub & \exRtauc & \exRtaud & \exRtaue\\
+$\roof_\tau(\rho_s)-\EF(\rho_s)$ & \exGtaua & \exGtaub & \exGtauc & \exGtaud & \exGtaue\\
+fitted field $\beta$ & \exbtaua & \exbtaub & \exbtauc & \exbtaud & \exbtaue\\
+$\tau\ln(1/\tau)$, for comparison & \exLtaua & \exLtaub & \exLtauc & \exLtaud & \exLtaue\\
+\bottomrule\end{tabular}
+\end{center}
+The values fall to $\EF(\rho_s)=\exEF$ and the field tends to the slope $F'(s)=\exb$ of the
+witness of Section~\ref{sec:prob}: cooling the uniform law towards the two optimal rays. The
+excess is close to $\tau\ln(1/\tau)$ at these temperatures (last row); no node says so yet.
+\placeholder{\texttt{an-fieldfit}, \texttt{an-curvature}, \texttt{al-entropic}, \texttt{al-flow}}{If
+accepted: the fitted Gibbs density and the second derivative of $\roof_\tau$; the two-sided bound
+on $\roof_\tau-\roof_f$ with its explicit terms; the reweighting path and its excess cost. The
+table above becomes a check of those bounds.}
+
+\section{How the views fit together}\label{sec:fit}
+
+The same objects, in four languages. Each cell names the accepted node that states it, or says
+``not yet'' with the node meant to. ``Lit.'' marks a literature input.
+
+\begin{center}\footnotesize
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.13\textwidth}
+ >{\raggedright\arraybackslash}p{0.19\textwidth}>{\raggedright\arraybackslash}p{0.2\textwidth}
+ >{\raggedright\arraybackslash}p{0.19\textwidth}>{\raggedright\arraybackslash}p{0.18\textwidth}@{}}
+\toprule
+ & Probability, convexity & Many bosons & Phase space, $\hbar=1/N$ & Analysis\\\midrule
+A preparation of $\rho$ &
+a law $\mu\in\mathcal M(\rho)$; a rank-one measurement on the partner (\texttt{fd-ensembles}) &
+a mixture of condensates $\Gamma_N[\mu]$ with $\Gamma^{(1)}=\rho$ (\texttt{bo-lift}) &
+a measure on the phase space with prescribed averages of the $y_A$; counted by weights
+(\texttt{sy-count}) &
+a point of the graph hull above $\rho$ (\texttt{rf-duality})\\
+$\EF(\rho)$ &
+least mean entanglement, attained (\texttt{rf-duality}); $nS(\rho_A)-J(A^n|R^n)$ at $n$ copies
+(\texttt{sh-reference}) &
+$\lim_NL_N^S=\sup_NL_N^S$ (\texttt{bo-formation}); a polynomial cost: least energy of condensate
+mixtures (\texttt{bo-lift}) &
+not yet (\texttt{bo-hbar}; exploration) &
+largest convex function below the entropy (\texttt{rf-duality}); its equation: not yet
+(\texttt{an-equation})\\
+The witness $W$ &
+dual variable; the affine lower bound $y_W+e(W)$ (\texttt{rf-duality}) &
+one-body field, Lagrange multiplier of the density (\texttt{bo-lift}) &
+a linear function $y_W$, the generator of a rotation; Gibbs law $e^{y_K}\nu/Z_1$
+(\texttt{bo-freebose}); Hamiltonian reading not yet (\texttt{bo-hbar}) &
+tangent plane, unique for a polynomial cost (\texttt{bo-lift}); limit of the fitted field: not yet
+(\texttt{an-fieldfit})\\
+Optimal ensembles &
+laws on the contact set (\texttt{rf-duality}); flat laws (\texttt{rf-flat}) &
+at finite $N$ the minimisers need not be condensate mixtures (example: \texttt{bo-gap}); rounding to a law
+with exact mean (\texttt{bo-lastparticle}) &
+minima of $f-y_W$ on the sphere (\texttt{rf-duality}); coherent states near them: not yet
+(\texttt{bo-hbar}) &
+segments where the roof is affine: not yet (\texttt{an-equation}); limits of cooling: not yet
+(\texttt{al-entropic})\\
+Corrections &
+--- &
+gap $\le t(K_2)/(N-1)$, attained (\texttt{bo-twobody}, \texttt{bo-gap}); formation bound
+(\texttt{bo-formation}); order $\log N/N$: not yet (\texttt{bo-rate}) &
+free bosons within $(r\Delta_K+\Delta_K^2/8)/(2N)$ (\texttt{bo-freebose}); $\hbar=1/N$: not yet
+(\texttt{bo-hbar}) &
+temperature $\tau$: not yet (\texttt{al-entropic})\\
+Cost $\EC$ &
+$S(\rho_A)-C_{\rm cr}^{R\to A}$ (Lit.\ \texttt{in-ecost}, Koashi--Winter, via
+\texttt{sh-reference}) &
+no literal Bose system (\texttt{sh-reference}); two limits that do not commute: not yet
+(\texttt{bo-limits}) &
+--- &
+---\\
+Example $\rho_s$ &
+$\EF=F(s)=\exEF$, unique optimal pair of rays (\texttt{rf-flat}) &
+$L_N^S\uparrow\exEF$; tangle levels $\uparrow s^2$ (numerical) &
+upper bounds $\exscrooge$, $\excostpi$ (numerical) &
+$F(\sqrt{x^2+y^2})$ on the ball (numerical); $\roof_\tau\downarrow\exEF$ (numerical)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{The thread through the table.} One object runs through every column: a probability law
+on pure states with a fixed average. In the first column it is a preparation and a measurement on
+a partner; in the second it is the common state of a condensate, and the fixed average is the
+one-body density; in the third it is a distribution on phase space; in the fourth it is a point of
+a convex set whose lower boundary is the roof. The witness $W$ is the second object that runs
+through every column: dual variable, chemical potential, linear Hamiltonian, tangent plane. What
+the views add to each other is so far this: the bosonic view turns the roof into a sequence of
+computable lower bounds that converge (\texttt{bo-lift}, \texttt{bo-formation}); the probability
+view gives the exact answer when a flat law exists (\texttt{rf-flat}, \texttt{rf-ratio}); the
+phase-space view gives upper bounds from random frames and from the laws of free bosons
+(\texttt{sy-count}, \texttt{bo-freebose}), and computes no roof; the analysis view promises the equation and the
+cooling, not yet proved.
+
+\section{What is not yet proved}\label{sec:open}
+Every statement of this text marked ``not yet proved'', with the node meant to prove it and its
+status in \texttt{dag.md} on 8 December 2026:
+\begin{enumerate}[leftmargin=2em,itemsep=1pt]
+\item $\EC(\rho)=\lim_n\frac1n\lim_NL_N^S(\rho^{\otimes n})$; the fixed-$N$ cap
+$\log_2(N!)/(2Nn)$; the two limits do not commute; how many bosons are needed: \texttt{bo-limits},
+open (vital; draft file exists).
+\item The order $\log N/N$ of $\EF-L_N^S$: \texttt{bo-rate}, open (author Astra).
+\item An error linear in $k$ for last-particle rounding: new statement of
+\texttt{bo-lastparticle}, being written (author Astra).
+\item The phase-space structure: commutators of order $1/N$, condensate variance $\Var_P(A)/N$,
+overlap $(1-\operatorname{dist}^2)^N$, coherent states, $\hbar_{\rm eff}=1/N$: \texttt{bo-hbar},
+open (draft file exists).
+\item The face equation $\lambda_{\rm low}(D^2u)=0$ and uniqueness: \texttt{an-equation}, open
+(vital; draft file exists).
+\item The fitted Gibbs density, the smoothed roof and its second derivative:
+\texttt{an-fieldfit} and \texttt{an-curvature}, open.
+\item The bound on $\roof_\tau-\roof_f$ and the limit of cooling: \texttt{al-entropic}, open.
+\item The reweighting path and its excess cost: \texttt{al-flow}, open (draft file exists).
+\item The concurrence $\kappa=\sqrt{x^2+y^2}$ on the whole logical ball (used in
+Section~\ref{sec:anal}): our reading of \texttt{rf-flat}, numerical only, in no node.
+\item The diagonal form of $M_N$ on $\operatorname{span}\{\ket{00},\ket{11}\}$ and its counting
+formula (used to compute the example): \texttt{bo-twoqubit}, open; checked by brute force for
+$N\le8$.
+\item A use of the Duistermaat--Heckman theorem that does real work: the user's wish,
+\texttt{sy-dh}, open; the exploration of wave 3 is looking.
+\end{enumerate}
+Every number of the example is floating-point output of \texttt{overview/example.py}, run from
+the repository root with
+\[\texttt{bin/light -{}- .venv/bin/python overview/example.py}\]
+and logged with its grid sizes, seeds and tolerances in \texttt{overview/example.txt}. None is
+certified in the sense of rule~6 of \texttt{CLAUDE.md}.
+
+\end{document}
