@@ -1,74 +1,76 @@
 \nodehead{bo-hbar}{Why $1/N$ is Planck's constant for a condensate}{draft}
-  {Dictionary entries on pure states, distance, mode operators, condensate, symbol,
-  second quantisation, variance, lift of a measure, Hessian at a contact (its chart) and
-  effective Planck constant. Node \texttt{fd-fock} for the symbols only.
-  Literature, read locally: Lieb--Solovej 2015, \S2 and eq.~(10); Lieb--Solovej 2012, eq.~(2)
-  and Appendix~A; Nam--Seiringer 2015, eqs.~(7)--(8) and the three identities after (8)}
+  {Dictionary entries on pure states, distance, mode operators, counting notation $(N)_k$,
+  condensate, symbol, second quantisation, variance, lift of a measure, Hessian at a contact (its
+  chart), Toeplitz operator and Berezin transform, and effective Planck constant. Node \texttt{fd-fock}
+  for the symbols only. Literature, read locally: Lieb--Solovej 2015, \S2 and eq.~(10); Lieb--Solovej
+  2012, eq.~(2) and Appendix~A; Nam--Seiringer 2015, eqs.~(7)--(8) and the three identities after (8)}
 
 Put $N$ spin-$\tfrac12$ particles in the same state, with Bloch vector $\mathbf n$. The
 average of $X$ over the particles reads $n_x$, the average of $Y$ reads $n_y$. For one
 particle $X$ and $Y$ do not commute; for the two averages the commutator is
 $2\ii\,\dG(Z)/N^2$, smaller by a factor $N$. The averages also stop fluctuating: their
 variance is $1/N$ of one particle's. So the averages behave more and more like the
-numbers $n_x,n_y$ of a classical spin. This node makes the statement exact. It fixes the
-area form on the pure states, shows that $\hbar_{\rm eff}=1/N$ is the Planck constant for
-which Dirac's rule ``commutator $=\ii\hbar\times$ Poisson bracket'' holds with no
-correction, and shows that seen through a magnifying glass of power $\sqrt N$ the
-condensates near one ray are the coherent states of $r-1$ harmonic oscillators.
+numbers $n_x,n_y$ of a classical spin. This node makes the statement exact. It fixes an
+area form on the pure states (plan item D1), shows that with this area form Dirac's rule
+``commutator $=\ii\hbar\times$ Poisson bracket'' holds with no correction exactly when
+$\hbar=\hbar_{\rm eff}=1/N$, and shows that seen through a magnifying glass of power $\sqrt N$ the
+condensates near one ray are the coherent states of $r-1$ harmonic oscillators. Only the ratio of the
+area form to $\hbar$ is fixed by the physics; the split is a convention (last remark but one).
 
 \hyp{H1}{$V$ is a complex Hilbert space of dimension $r\ge2$, with inner product
 $\ip uv$ antilinear in $u$. $N\ge1$ is an integer. A pure state is written by a unit vector $z$
 or its projector $P=\ket z\bra z$; $y_A(z)=\Tr(AP)=\bra zA\ket z$ for every operator $A$ on $V$.}
 \hyp{H2}{(Only in Statement~5.) $z_*$ is a fixed unit vector of $V$ (its phase is fixed
 once and for all), $e_2,\dots,e_r$ is an orthonormal basis of its orthogonal complement
-$z_*^\perp$, and $v\in z_*^\perp$, $v'\in z_*^\perp$ with $s=\norm v^2$, $s'=\norm{v'}^2$,
+$z_*^\perp$, and $v\in z_*^\perp$, $v'\in z_*^\perp$ with $\varsigma=\norm v^2$, $\varsigma'=\norm{v'}^2$,
 $v_k=\ip{e_k}{v}$.}
 
 \paragraph{Tangent vectors and the area form.}
 A small change of the pure state $z$ is described by a vector $u\perp z$: it is the velocity
-of the curve of rays $t\mapsto z+tu$ (normalised). The component of a change along $z$ only
+of the curve of rays $t\mapsto z+tu$ (normalised). For any curve $t\mapsto z(t)$ of unit vectors,
+the change of the ray is the part of $\dot z$ orthogonal to $z$; the component along $z$ only
 changes the phase and is not seen by $P$. The derivative of a function $f$ of pure states
 along $u$ is $\dd f(u)=\frac{\dd}{\dd t}f\big((z+tu)/\norm{z+tu}\big)\big|_{t=0}$.
 Replacing $z$ by $e^{\ii\theta}z$ replaces $u$ by $e^{\ii\theta}u$. For $u,u'\perp z$ put
 \begin{equation}\label{eq:bh-Omega}
- \Omega(u,u')=2\operatorname{Im}\ip u{u'} .
+ \varpi(u,u')=2\operatorname{Im}\ip u{u'} .
 \end{equation}
 Write $u_k=x_k+\ii y_k$ in any orthonormal basis. Then
 $\operatorname{Im}\ip u{u'}=\sum_k(x_ky'_k-y_kx'_k)$: it is the sum over the $r$ coordinate
 planes of the signed area of the projection of the parallelogram spanned by $u,u'$.
-A function $h$ of pure states \emph{generates} the flow whose velocity $X_h(z)\perp z$
-satisfies $\Omega(X_h,u)=\dd h(u)$ for all $u\perp z$. The bracket of two functions is the
+A function $f$ of pure states \emph{generates} the flow whose velocity $X_f(z)\perp z$
+satisfies $\varpi(X_f,u)=\dd f(u)$ for all $u\perp z$. The bracket of two functions is the
 rate of change of the first along the flow of the second,
-$\{f,h\}=\dd f(X_h)$, so that $\dot f=\{f,h\}$ along that flow (the literature's
-Poisson bracket; $\Omega$ is the Fubini--Study, or Kirillov--Kostant, form in this normalisation).
+$\{f_1,f_2\}=\dd f_1(X_{f_2})$, so that $\dot f_1=\{f_1,f_2\}$ along that flow (the literature's
+Poisson bracket; $\varpi$ is the Fubini--Study, or Kirillov--Kostant, form in this normalisation).
 
 \begin{statement}[1. The area form; plan item D1]
 Under \usehyp{H1}:
 \begin{enumerate}
-\item $\Omega$ does not depend on the phase chosen for $z$, and it is nondegenerate:
- $\Omega(u,\ii u)=2\norm u^2$. So $X_h$ is unique when it exists.
+\item $\varpi$ does not depend on the phase chosen for $z$, and it is nondegenerate:
+ $\varpi(u,\ii u)=2\norm u^2$. So $X_f$ is unique when it exists.
 \item For Hermitian $A$, the function $y_A$ generates the flow $z\mapsto e^{-\ii tA}z$:
  $X_{y_A}(z)=-\ii(A-y_A(z))z$, the part of $\frac{\dd}{\dd t}e^{-\ii tA}z|_{t=0}$
  orthogonal to $z$.
 \item For Hermitian $A,B$: $\{y_A,y_B\}=y_{-\ii[A,B]}$.
 \item Qubit. In the Bloch angles, $z=(\cos\tfrac\theta2,e^{\ii\phi}\sin\tfrac\theta2)$, one has
- $\Omega(\partial_\theta z,\partial_\phi z-\ip z{\partial_\phi z}z)=\tfrac12\sin\theta$. So $\Omega$ is
+ $\varpi(\partial_\theta z,\partial_\phi z-\ip z{\partial_\phi z}z)=\tfrac12\sin\theta$. So $\varpi$ is
  half the area element of the unit Bloch sphere: the sphere, of area $4\pi$, has
- $\Omega$-area $2\pi$. With $n_x=y_X$, $n_y=y_Y$, $n_z=y_Z$: $\{n_x,n_y\}=2n_z$ and cyclically.
- The rays of any two-dimensional subspace of $V$ form such a sphere, of $\Omega$-area $2\pi$.
+ $\varpi$-area $2\pi$. With $n_x=y_X$, $n_y=y_Y$, $n_z=y_Z$: $\{n_x,n_y\}=2n_z$ and cyclically.
+ The rays of any two-dimensional subspace of $V$ form such a sphere, of $\varpi$-area $2\pi$.
 \end{enumerate}
 \end{statement}
 
 \begin{proof}
 \step{1}{1} Phase and nondegeneracy.
 \pf $\ip{e^{\ii\theta}u}{e^{\ii\theta}u'}=\ip u{u'}$. And $\ip u{\ii u}=\ii\norm u^2$. If
-two vectors $X,X'$ both satisfy the defining identity, $\Omega(X-X',\ii(X-X'))=0$ forces $X=X'$.
+two vectors $X,X'$ both satisfy the defining identity, $\varpi(X-X',\ii(X-X'))=0$ forces $X=X'$.
 
 \step{1}{2} $y_A$ generates $e^{-\ii tA}$.
 \pf The velocity of $e^{-\ii tA}z$ at $t=0$ is $-\ii Az$; its component along $z$ is
 $\ip z{-\ii Az}z=-\ii y_Az$, so the orthogonal part is $X=-\ii(A-y_A)z$. For $u\perp z$, since
 $\ip{-\ii w}{u}=\ii\ip wu$,
-$\Omega(X,u)=2\operatorname{Im}\big(\ii\ip{(A-y_A)z}{u}\big)=2\operatorname{Re}\ip{Az}{u}$, using
+$\varpi(X,u)=2\operatorname{Im}\big(\ii\ip{(A-y_A)z}{u}\big)=2\operatorname{Re}\ip{Az}{u}$, using
 $\ip zu=0$. On the other side, $\norm{z+tu}^2=1+t^2\norm u^2$, so
 $\dd y_A(u)=\frac{\dd}{\dd t}\ip{z+tu}{A(z+tu)}|_{0}=\ip u{Az}+\ip z{Au}=2\operatorname{Re}\ip{Az}u$.
 
@@ -109,8 +111,9 @@ For Hermitian $A,B$, with $\hbar_{\rm eff}=1/N$ and $C=-\ii[A,B]$ (so that $y_C=
 For Hermitian $H$ and real $t$, $e^{\ii t\dG(H)}\dG(A)e^{-\ii t\dG(H)}=\dG(A_t)$ with
 $A_t=e^{\ii tH}Ae^{-\ii tH}$, and $y_{A_t}(z)=y_A(e^{-\ii tH}z)$: the exact quantum
 motion of a one-body average, generated by the intensive energy $\dG(H)/N$ with Planck
-constant $1/N$ (Heisenberg's equation: the time derivative of $\dG(A_t)/N$ is $\tfrac{\ii}{\hbar_{\rm eff}}[\dG(H)/N,\dG(A_t)/N]$),
-is the classical flow generated by $y_H$, for all times and with no error.
+constant $1/N$ (Heisenberg's equation: at every $t$, the time derivative of $\dG(A_t)/N$ is
+$\tfrac{\ii}{\hbar_{\rm eff}}[\dG(H)/N,\dG(A_t)/N]$), is the classical flow generated by $y_H$, for all
+times and with no error.
 \end{statement}
 
 \begin{proof}
@@ -128,8 +131,9 @@ $\bra{z^{\otimes N}}A_i\ket{z^{\otimes N}}=y_A(z)$ for each $i$.
 \step{1}{3} The motion.
 \pf On $V^{\otimes N}$, $e^{-\ii t\sum_iH_i}=(e^{-\ii tH})^{\otimes N}$ because the $H_i$ commute, and
 conjugating $A_i$ by it gives $(A_t)_i$. Then $y_{A_t}(z)=\bra z e^{\ii tH}Ae^{-\ii tH}\ket z$, which is
-$y_A$ along the flow of $y_H$ by Statement~1(2). Differentiating at $t=0$ gives
-$\frac{\dd}{\dd t}\dG(A_t)/N=\ii[\dG(H),\dG(A)/N]=\frac{\ii}{1/N}[\dG(H)/N,\dG(A)/N]$.
+$y_A$ along the flow of $y_H$ by Statement~1(2). By the group law $A_{t+h}=(A_t)_h$, the derivative at
+time $t$ is the derivative at $h=0$ with $A$ replaced by $A_t$:
+$\frac{\dd}{\dd t}\dG(A_t)/N=\ii[\dG(H),\dG(A_t)/N]=\frac{\ii}{1/N}[\dG(H)/N,\dG(A_t)/N]$.
 \qedstep{1} \pf Steps $\langle1\rangle1$--$\langle1\rangle3$.
 \end{proof}
 
@@ -148,7 +152,8 @@ Under \usehyp{H1}, let $A,B$ be Hermitian and $z$ a unit vector.
  which is Robertson's bound for the two averages in this state, with equality exactly when
  equality holds for one particle. Qubit: at the north pole, $A=X$, $B=Y$, both sides equal $1/N^2$.
 \item In a mixture of condensates $\Gamma_N[\mu]$ the mean of $\dG(A)/N$ is $\int y_A\,\dd\mu$ and its
- variance is $\Var_\mu(y_A)+N^{-1}\int\Var_P(A)\,\dd\mu(P)$: the randomness of the ray, plus the
+ variance is $\Var_\mu(y_A)+N^{-1}\int\Var_P(A)\,\dd\mu(P)$, where $\Var_\mu(y_A)$ is the variance of the
+ number $y_A(P)$ when the ray $P$ is drawn from $\mu$: the randomness of the ray, plus the
  quantum noise of order $\hbar_{\rm eff}$.
 \end{enumerate}
 \end{statement}
@@ -202,134 +207,161 @@ coefficient of $\ket\alpha$ in $z^{\otimes N}$.) The \emph{transverse modes} are
 number operator $\mathcal N_+=\sum_{k\ge2}a_k^\dagger a_k$, Fock space $\mathcal F_+$ (over $z_*^\perp$) and
 its part $\mathcal F_+^{\le N}$ with at most $N$ transverse bosons. Define:
 \begin{itemize}
-\item the ray $\hat z_N(v)=(z_*+v/\sqrt N)/\sqrt{1+s/N}$ (the dictionary's chart of the entry
+\item the ray $\hat z_N(v)=(z_*+v/\sqrt N)/\sqrt{1+\varsigma/N}$ (the dictionary's chart of the entry
  ``Hessian at a contact'', with $w=v/\sqrt N$);
-\item the \emph{excitation map} $U_N:\Sym^NV\to\mathcal F_+^{\le N}$, the unitary that forgets the bosons in
- $z_*$: it sends the occupation vector with $N-|n|$ bosons in $z_*$ and $n_k$ in $e_k$ to the
- transverse occupation vector $\ket n$ (Nam--Seiringer, eqs.~(7)--(8); the literature's
- multimode Holstein--Primakoff map);
-\item the \emph{rescaled transverse operators} $B_k=\dG(\ket{z_*}\bra{e_k})/\sqrt N=a_1^\dagger a_k/\sqrt N$,
+\item the \emph{excitation map} $\mathcal E_N:\Sym^NV\to\mathcal F_+^{\le N}$, the unitary that forgets the
+ bosons in $z_*$: it sends the occupation vector with $N-|n|$ bosons in $z_*$ and $n_k$ in $e_k$ to the
+ transverse occupation vector $\ket n$ (Nam--Seiringer, eqs.~(7)--(8), where it is called $U_N$; the
+ literature's multimode Holstein--Primakoff map);
+\item the \emph{rescaled transverse operators} $\tilde a_k=\dG(\ket{z_*}\bra{e_k})/\sqrt N=a_1^\dagger a_k/\sqrt N$,
  that is $\sqrt N$ times the one-body average of $\ket{z_*}\bra{e_k}$; they conserve the number of bosons;
-\item the oscillator coherent state $\ket{\alpha_v}=e^{-s/2}e^{a^\dagger(v)}\ket0\in\mathcal F_+$
+\item the oscillator coherent state $\ket{\alpha_v}=e^{-\varsigma/2}e^{a^\dagger(v)}\ket0\in\mathcal F_+$
  (the literature's Glauber coherent state), with $a_k\ket{\alpha_v}=v_k\ket{\alpha_v}$ and
- $\ip{\alpha_v}{\alpha_{v'}}=\exp(-\tfrac s2-\tfrac{s'}2+\ip v{v'})$.
+ $\ip{\alpha_v}{\alpha_{v'}}=\exp(-\tfrac\varsigma2-\tfrac{\varsigma'}2+\ip v{v'})$.
 \end{itemize}
-For multi-indices $m=(m_k)$, $n=(n_k)$ with $|m|=M$, $|n|=L$ write $B^n=\prod_kB_k^{n_k}$,
-$B^{\dagger m}=\prod_k(B_k^\dagger)^{m_k}$, $v^n=\prod_kv_k^{n_k}$, and $(j)_M=j(j-1)\cdots(j-M+1)$. Let
-$J$ be a Poisson random variable of mean $s$ and
+For multi-indices $m=(m_k)$, $n=(n_k)$ with $|m|=M$, $|n|=L$ write $\tilde a^n=\prod_k\tilde a_k^{n_k}$,
+$\tilde a^{\dagger m}=\prod_k(\tilde a_k^\dagger)^{m_k}$, $v^n=\prod_kv_k^{n_k}$; the product
+$\tilde a^{\dagger m}\tilde a^n$, with every $\tilde a_k^\dagger$ to the left of every $\tilde a_l$, is a
+\emph{normally ordered} monomial. $(j)_M$ is the dictionary's counting notation. For $x\ge0$ let
+$J_x$ be a Poisson random variable of mean $x$ and
 \[
- A_M(s)=\Big(\E\big[(J)_M\big(\tfrac{s^2}4+\tfrac{J(J-1)}2\big)^2\big]\Big)^{1/2}
- +M\Big(\E\big[(J)_MJ^2\big]\Big)^{1/2},\qquad A_0(s)=\Big(\tfrac9{16}s^4+s^3+\tfrac12s^2\Big)^{1/2}.
+ \Xi_M(x)=\Big(\E\big[(J_x)_M\big(\tfrac{x^2}4+\tfrac{J_x(J_x-1)}2\big)^2\big]\Big)^{1/2}
+ +M\Big(\E\big[(J_x)_MJ_x^2\big]\Big)^{1/2},\qquad \Xi_0(x)=\Big(\tfrac9{16}x^4+x^3+\tfrac12x^2\Big)^{1/2}.
 \]
-Each $A_M$ is a sum of two square roots of polynomials in $s$, and $A_M(0)=0$.
+Each $\Xi_M$ is a sum of two square roots of polynomials in $x$, and $\Xi_M(0)=0$.
 
 \begin{statement}[5. Near a ray, condensates are oscillator coherent states]
 Under \usehyp{H1}, \usehyp{H2}:
 \begin{enumerate}
 \item (Exact form.) With $c_{N,j}=\sqrt{(N)_j/N^j}\in(0,1]$,
  \[
- U_N\ket{\hat z_N(v);N}=(1+s/N)^{-N/2}\sum_{j=0}^Nc_{N,j}\,\frac{a^\dagger(v)^j}{j!}\ket0 .
+ \mathcal E_N\ket{\hat z_N(v);N}=(1+\varsigma/N)^{-N/2}\sum_{j=0}^Nc_{N,j}\,\frac{a^\dagger(v)^j}{j!}\ket0 .
  \]
- It lies in the Fock space of the single transverse mode $v/\norm v$; the vacuum if $v=0$.
-\item (The states converge, at rate $1/N$, and the rate is sharp.)
+ It lies in the Fock space of the single transverse mode $v/\norm v$; it is the vacuum if $v=0$.
+\item (The states converge at rate $1/N$; for $v\ne0$ the rate is sharp.)
  \[
- \big\|U_N\ket{\hat z_N(v);N}-\ket{\alpha_v}\big\|\le e^{s^2/(4N)}\frac{A_0(s)}N,
- \qquad\lim_{N\to\infty}N\big\|U_N\ket{\hat z_N(v);N}-\ket{\alpha_v}\big\|=\frac s2\sqrt{s+\tfrac12}.
+ \big\|\mathcal E_N\ket{\hat z_N(v);N}-\ket{\alpha_v}\big\|\le e^{\varsigma^2/(4N)}\frac{\Xi_0(\varsigma)}N,
+ \qquad\lim_{N\to\infty}N\big\|\mathcal E_N\ket{\hat z_N(v);N}-\ket{\alpha_v}\big\|=\frac\varsigma2\sqrt{\varsigma+\tfrac12}.
  \]
-\item (Canonical commutation up to $1/N$.) $[B_k,B_l]=0$ and
- $[B_k,B_l^\dagger]=\delta_{kl}\,\dG(\ket{z_*}\bra{z_*})/N-\dG(\ket{e_l}\bra{e_k})/N$; in
- $\ket{\hat z_N(v);N}$ its mean is $\delta_{kl}-(\delta_{kl}s+\bar v_lv_k)/(N+s)$.
- Moreover $U_NB_kU_N^\dagger=\sqrt{1-\mathcal N_+/N}\;a_k$ on $\mathcal F_+^{\le N}$.
-\item (Normally ordered polynomials.) For all multi-indices $m,n$,
+ For $v=0$ both sides are $0$ for every $N$.
+\item (Canonical commutation up to $1/N$.) $[\tilde a_k,\tilde a_l]=0$ and
+ $[\tilde a_k,\tilde a_l^\dagger]=\delta_{kl}\,\dG(\ket{z_*}\bra{z_*})/N-\dG(\ket{e_l}\bra{e_k})/N$; in
+ $\ket{\hat z_N(v);N}$ its mean is $\delta_{kl}-(\delta_{kl}\varsigma+\bar v_lv_k)/(N+\varsigma)$.
+ Moreover $\mathcal E_N\tilde a_k\mathcal E_N^\dagger=\sqrt{1-\mathcal N_+/N}\;a_k$ on $\mathcal F_+^{\le N}$.
+\item (Normally ordered monomials: an upper bound of order $1/N$.) For all multi-indices $m,n$,
  \[
- \Big|\bra{\hat z_N(v);N}B^{\dagger m}B^n\ket{\hat z_N(v');N}-\bar v^{\,m}v'^{\,n}\ip{\alpha_v}{\alpha_{v'}}\Big|
- \le e^{(s^2+s'^2)/(4N)}\,\frac{A_M(s)\,s'^{L/2}+s^{M/2}A_L(s')}N .
+ \Big|\bra{\hat z_N(v);N}\tilde a^{\dagger m}\tilde a^n\ket{\hat z_N(v');N}-\bar v^{\,m}v'^{\,n}\ip{\alpha_v}{\alpha_{v'}}\Big|
+ \le e^{(\varsigma^2+\varsigma'^2)/(4N)}\,\frac{\Xi_M(\varsigma)\,\varsigma'^{L/2}+\varsigma^{M/2}\,\Xi_L(\varsigma')}N .
  \]
  In particular ($m=n=0$) $|\ip{\hat z_N(v);N}{\hat z_N(v');N}|^2\to e^{-\norm{v-v'}^2}=|\ip{\alpha_v}{\alpha_{v'}}|^2$.
-\item (The area form.) The derivative of $v\mapsto\hat z_N(v)$ at $v=0$ is $v\mapsto v/\sqrt N$, so
- at $z_*$, $\Omega(u/\sqrt N,u'/\sqrt N)=\hbar_{\rm eff}\cdot2\operatorname{Im}\ip u{u'}$. In one mode,
- with $u=(q+\ii p)/\sqrt2$, $2\operatorname{Im}(\bar uu')=qp'-pq'$: the oscillator's area form $\dd q\wedge\dd p$,
- in the units in which $[a,a^\dagger]=1$ and $\ket{\alpha}$ is centred at $(q,p)$.
+ No lower bound is claimed: the error can vanish identically (for $v=v'=0$, or $m=n=0$ and $v=v'$).
+\item (The area form becomes flat.) For $u\in z_*^\perp$ let $\dd\hat z(u)$ be the change of the ray along
+ $t\mapsto\hat z_N(v+tu)$ at $t=0$ (the part of the velocity orthogonal to $\hat z_N(v)$). Then
+ \[
+ N\,\varpi\big(\dd\hat z(u),\dd\hat z(u')\big)
+ =2\operatorname{Im}\Big[\frac{\ip u{u'}}{1+\varsigma/N}-\frac{\ip uv\ip v{u'}}{N(1+\varsigma/N)^2}\Big],
+ \]
+ which differs from $2\operatorname{Im}\ip u{u'}$ by at most $4\varsigma\norm u\norm{u'}/N$ and equals it at
+ $v=0$. So $\varpi/\hbar_{\rm eff}$ in the coordinates $v$ is the flat form $2\operatorname{Im}\ip u{u'}$ up to
+ $O(\varsigma/N)$. In one mode, with $u=(q+\ii p)/\sqrt2$, $2\operatorname{Im}(\bar uu')=qp'-pq'$: the
+ oscillator's area form $\dd q\wedge\dd p$, in the units in which $[a,a^\dagger]=1$ and $\ket{\alpha}$ is
+ centred at $(q,p)$.
 \end{enumerate}
 \end{statement}
 
 \begin{proof}
 \step{1}{1} The exact form (item 1).
-\pf Put $u=z_*+v/\sqrt N$, of squared norm $1+s/N$ since $v\perp z_*$. Then
-$\ket{\hat z_N(v);N}=(1+s/N)^{-N/2}a^\dagger(u)^N\ket0/\sqrt{N!}$ and $a^\dagger(u)=a_1^\dagger+a^\dagger(v)/\sqrt N$, two
+\pf Put $u=z_*+v/\sqrt N$, of squared norm $1+\varsigma/N$ since $v\perp z_*$. Then
+$\ket{\hat z_N(v);N}=(1+\varsigma/N)^{-N/2}a^\dagger(u)^N\ket0/\sqrt{N!}$ and $a^\dagger(u)=a_1^\dagger+a^\dagger(v)/\sqrt N$, two
 commuting operators, so the binomial formula gives
 $\sum_j\binom Nj N^{-j/2}(a_1^\dagger)^{N-j}a^\dagger(v)^j\ket0/\sqrt{N!}$. The vector
 $(a_1^\dagger)^{N-j}a^\dagger(v)^j\ket0$ is $\sqrt{(N-j)!}$ times ($N-j$ bosons in $z_*$, normalised) times
-$a^\dagger(v)^j\ket0$, and $U_N$ sends it to $\sqrt{(N-j)!}\,a^\dagger(v)^j\ket0$ (Nam--Seiringer eq.~(8),
+$a^\dagger(v)^j\ket0$, and $\mathcal E_N$ sends it to $\sqrt{(N-j)!}\,a^\dagger(v)^j\ket0$ (Nam--Seiringer eq.~(8),
 or directly from the occupation vectors). The coefficient is
 $\binom Nj\sqrt{(N-j)!/N!}\,N^{-j/2}=c_{N,j}/j!$. If $v\neq0$, $a^\dagger(v)=\norm v\,a^\dagger(v/\norm v)$.
 
-\step{1}{2} Coefficients. Let $\eta_j=a^\dagger(\hat v)^j\ket0/\sqrt{j!}$ with $\hat v=v/\norm v$ (orthonormal,
-$\mathcal N_+\eta_j=j\eta_j$). Then $U_N\ket{\hat z_N(v);N}=\sum_jh_j\eta_j$ and $\ket{\alpha_v}=\sum_jg_j\eta_j$ with
+\step{1}{2} Coefficients. Let $\ket j_{\hat v}=a^\dagger(\hat v)^j\ket0/\sqrt{j!}$ with $\hat v=v/\norm v$
+(orthonormal, $\mathcal N_+\ket j_{\hat v}=j\ket j_{\hat v}$). Then
+$\psi:=\mathcal E_N\ket{\hat z_N(v);N}=\sum_j\psi_j\ket j_{\hat v}$ and
+$\psi^\infty:=\ket{\alpha_v}=\sum_j\psi^\infty_j\ket j_{\hat v}$ with
 \[
- g_j=e^{-s/2}\frac{s^{j/2}}{\sqrt{j!}},\qquad h_j=\kappa_Nc_{N,j}\frac{s^{j/2}}{\sqrt{j!}}\ (j\le N),\quad
- h_j=0\ (j>N),\qquad \kappa_N=(1+s/N)^{-N/2},
+ \psi^\infty_j=e^{-\varsigma/2}\frac{\varsigma^{j/2}}{\sqrt{j!}},\qquad
+ \psi_j=\kappa_Nc_{N,j}\frac{\varsigma^{j/2}}{\sqrt{j!}}\ (j\le N),\quad
+ \psi_j=0\ (j>N),\qquad \kappa_N=(1+\varsigma/N)^{-N/2},
 \]
-and for all $j\ge0$: $0\le h_j\le e^{s^2/(4N)}g_j$ and
-$|h_j-g_j|\le e^{s^2/(4N)}g_j\big(\tfrac{s^2}{4N}+\tfrac{j(j-1)}{2N}\big)$.
-\step{2}{1} $e^{-s/2}\le\kappa_N\le e^{-s/2}e^{s^2/(4N)}$.
-\pf $x-x^2/2\le\ln(1+x)\le x$ for $x\ge0$, applied to $x=s/N$ and multiplied by $-N/2$.
+and for all $j\ge0$: $0\le\psi_j\le e^{\varsigma^2/(4N)}\psi^\infty_j$ and
+$|\psi_j-\psi^\infty_j|\le e^{\varsigma^2/(4N)}\psi^\infty_j\big(\tfrac{\varsigma^2}{4N}+\tfrac{j(j-1)}{2N}\big)$.
+\step{2}{1} $e^{-\varsigma/2}\le\kappa_N\le e^{-\varsigma/2}e^{\varsigma^2/(4N)}$.
+\pf $x-x^2/2\le\ln(1+x)\le x$ for $x\ge0$, applied to $x=\varsigma/N$ and multiplied by $-N/2$.
 \step{2}{2} $0\le1-c_{N,j}\le j(j-1)/(2N)$ for $j\le N$.
 \pf $c_{N,j}^2=\prod_{i<j}(1-i/N)$, and $1-\prod(1-x_i)\le\sum x_i$ for $x_i\in[0,1]$; and $1-c\le1-c^2$.
 \step{2}{3} The bounds.
-\pf For $j\le N$, $|\kappa_Nc_{N,j}-e^{-s/2}|\le(\kappa_N-e^{-s/2})+\kappa_N(1-c_{N,j})$, and
-$e^x-1\le xe^x$ with $x=s^2/(4N)$; multiply by $s^{j/2}/\sqrt{j!}$. For $j>N$, $|h_j-g_j|=g_j$ and
-$j(j-1)/(2N)\ge j/2\ge1$ because $N\le j-1$ and $j\ge2$.
+\pf For $j\le N$, $|\kappa_Nc_{N,j}-e^{-\varsigma/2}|\le(\kappa_N-e^{-\varsigma/2})+\kappa_N(1-c_{N,j})$, and
+$e^x-1\le xe^x$ with $x=\varsigma^2/(4N)$; multiply by $\varsigma^{j/2}/\sqrt{j!}$. For $j>N$,
+$|\psi_j-\psi^\infty_j|=\psi^\infty_j$ and $j(j-1)/(2N)\ge j/2\ge1$ because $N\le j-1$ and $j\ge2$.
 
 \step{1}{3} Item 2.
-\pf By $\langle1\rangle2$, $N^2\norm{h-g}^2\le e^{s^2/(2N)}\E[(s^2/4+J(J-1)/2)^2]$, where the
-weights $g_j^2$ are the Poisson law of mean $s$. With $\E[(J)_k]=s^k$ and
-$(J(J-1))^2=(J)_4+4(J)_3+2(J)_2$ the expectation is $\tfrac9{16}s^4+s^3+\tfrac12s^2=A_0(s)^2$. For
-the limit: for fixed $j$, $N(\kappa_N-e^{-s/2})\to e^{-s/2}s^2/4$ (since
-$\ln\kappa_N=-s/2+s^2/(4N)+O(N^{-2})$) and $N(c_{N,j}-1)\to-j(j-1)/4$, so
-$N(h_j-g_j)\to g_j(s^2-j(j-1))/4$. Step $\langle1\rangle2$ dominates $N|h_j-g_j|$ by
-$e^{s^2/4}g_j(s^2/4+j(j-1)/2)$, which is square-summable, so by dominated convergence
-$N\norm{h-g}\to\tfrac14(\E[(s^2-(J)_2)^2])^{1/2}=\tfrac14\big(\E[(J)_2^2]-s^4\big)^{1/2}
-=\tfrac14(4s^3+2s^2)^{1/2}$.
+\pf By $\langle1\rangle2$, $N^2\norm{\psi-\psi^\infty}^2\le e^{\varsigma^2/(2N)}\E[(\varsigma^2/4+J(J-1)/2)^2]$ with
+$J=J_\varsigma$, since the weights $(\psi^\infty_j)^2$ are the Poisson law of mean $\varsigma$. With
+$\E[(J)_k]=\varsigma^k$ and $(J(J-1))^2=(J)_4+4(J)_3+2(J)_2$ the expectation is
+$\tfrac9{16}\varsigma^4+\varsigma^3+\tfrac12\varsigma^2=\Xi_0(\varsigma)^2$. For the limit: for fixed $j$,
+$N(\kappa_N-e^{-\varsigma/2})\to e^{-\varsigma/2}\varsigma^2/4$ (since
+$\ln\kappa_N=-\varsigma/2+\varsigma^2/(4N)+O(N^{-2})$) and $N(c_{N,j}-1)\to-j(j-1)/4$, so
+$N(\psi_j-\psi^\infty_j)\to\psi^\infty_j(\varsigma^2-j(j-1))/4$. Step $\langle1\rangle2$ bounds $N|\psi_j-\psi^\infty_j|$,
+for every $N\ge1$, by $d_j=e^{\varsigma^2/4}\psi^\infty_j(\varsigma^2/4+j(j-1)/2)$, and $\sum_jd_j^2<\infty$. A sum
+$\sum_j|t_{N,j}|^2$ whose terms converge for each $j$ and satisfy $|t_{N,j}|\le d_j$ converges to the sum of
+the limits (cut the sum at a large $j_0$: the finite part converges, the tail is below
+$\sum_{j>j_0}d_j^2$ uniformly in $N$; the literature's dominated convergence). So
+$N\norm{\psi-\psi^\infty}\to\tfrac14(\E[(\varsigma^2-(J)_2)^2])^{1/2}=\tfrac14\big(\E[(J)_2^2]-\varsigma^4\big)^{1/2}
+=\tfrac14(4\varsigma^3+2\varsigma^2)^{1/2}$, which is positive for $v\ne0$. For $v=0$, $\psi=\psi^\infty=\ket0$
+by item 1.
 
 \step{1}{4} Item 3.
-\pf $B_k=\dG(\ket{z_*}\bra{e_k})/\sqrt N$ by the dictionary's $\dG(W)=\sum W_{ij}a_i^\dagger a_j$. By
-Statement~2, $[B_k,B_l]=\dG([\ket{z_*}\bra{e_k},\ket{z_*}\bra{e_l}])/N=0$ because $\ip{e_k}{z_*}=0$, and
-$[B_k,B_l^\dagger]=\dG(\delta_{kl}\ket{z_*}\bra{z_*}-\ket{e_l}\bra{e_k})/N$. Its mean in a condensate is the
-symbol (Statement~2): $\delta_{kl}|\ip{z_*}{\hat z}|^2-\ip{\hat z}{e_l}\ip{e_k}{\hat z}$ with
-$\hat z=\hat z_N(v)$, i.e. $\delta_{kl}N/(N+s)-\bar v_lv_k/(N+s)$. For the last claim, on the occupation
-vector with $N-|n|$ bosons in $z_*$ and $n$ transverse, $a_1^\dagger a_k$ gives
-$\sqrt{N-|n|+1}\sqrt{n_k}$ times the vector with $n-e_k$ transverse; under $U_N$ this is
-$\sqrt{N-\mathcal N_+}\,a_k\ket n$, since after the annihilation $\mathcal N_+=|n|-1$. (These are the
-identities after Nam--Seiringer eq.~(8).)
+\pf $\tilde a_k=\dG(\ket{z_*}\bra{e_k})/\sqrt N$ by the dictionary's $\dG(W)=\sum W_{ij}a_i^\dagger a_j$. By
+Statement~2, $[\tilde a_k,\tilde a_l]=\dG([\ket{z_*}\bra{e_k},\ket{z_*}\bra{e_l}])/N=0$ because $\ip{e_k}{z_*}=0$, and
+$[\tilde a_k,\tilde a_l^\dagger]=\dG(\delta_{kl}\ket{z_*}\bra{z_*}-\ket{e_l}\bra{e_k})/N$. Its mean in a condensate is
+the symbol (Statement~2): $\delta_{kl}|\ip{z_*}{\hat z}|^2-\ip{\hat z}{e_l}\ip{e_k}{\hat z}$ with
+$\hat z=\hat z_N(v)$, i.e. $\delta_{kl}N/(N+\varsigma)-\bar v_lv_k/(N+\varsigma)$. For the last claim, on the
+occupation vector with $N-|n|$ bosons in $z_*$ and $n$ transverse, $a_1^\dagger a_k$ gives
+$\sqrt{N-|n|+1}\sqrt{n_k}$ times the vector with $n-e_k$ transverse; under $\mathcal E_N$ this is
+$\sqrt{N-\mathcal N_+}\,a_k\ket n$, since after the annihilation $\mathcal N_+=|n|-1$. (This is the adjoint of the
+second identity after Nam--Seiringer eq.~(8), $U_Na_m^\dagger a_0U_N^\dagger=a_m^\dagger\sqrt{N-\mathcal N_+}$ in their notation.)
 
 \step{1}{5} Item 4.
-\step{2}{1} Under $U_N$, $B^n\mapsto a^n\Phi_L(\mathcal N_+)$ and $B^{\dagger m}\mapsto\Phi_M(\mathcal N_+)a^{\dagger m}$,
+\step{2}{1} Under $\mathcal E_N$, $\tilde a^n\mapsto a^n\Phi_L(\mathcal N_+)$ and $\tilde a^{\dagger m}\mapsto\Phi_M(\mathcal N_+)a^{\dagger m}$,
 with $\Phi_L(j)=\prod_{i=1}^L(1-(j-i)/N)^{1/2}$. For $L\le j\le N$ it lies in $[0,1]$ and
 $1-\Phi_L(j)\le Lj/N$; for $j<L$ the factor $a^n$ annihilates the vector, so those $j$ never enter.
 \pf Each factor is $\sqrt{1-\mathcal N_+/N}\,a_k$ by $\langle1\rangle4$, and
 $f(\mathcal N_+)a_k=a_kf(\mathcal N_+-1)$; move every function to the right. The second map is the
 adjoint. On $j<L$ the operator $a^n$ annihilates anyway. The bound is $1-\Phi\le1-\Phi^2\le\sum_i(j-i)/N$.
-\step{2}{2} $\norm{a^m\chi}^2\le\bra\chi(\mathcal N_+)_M\ket\chi$ for every $\chi\in\mathcal F_+$.
+\step{2}{2} $\norm{a^m\xi}^2\le\bra\xi(\mathcal N_+)_M\ket\xi$ for every $\xi\in\mathcal F_+$.
 \pf Both $a^{\dagger m}a^m=\prod_k(n_k)_{m_k}$ and $(\mathcal N_+)_M$ are diagonal in the transverse
 occupation basis, and $\prod_k(n_k)_{m_k}\le(\sum_kn_k)_M$: choosing $m_k$ ordered distinct items
 from each of disjoint sets of sizes $n_k$ is a way of choosing $M$ ordered distinct items from their union.
 \step{2}{3} The estimate.
-\pf Let $\psi=U_N\ket{\hat z_N(v);N}$, $\psi'$ likewise for $v'$, $g=\ket{\alpha_v}$, $g'=\ket{\alpha_{v'}}$. The
+\pf Let $\psi,\psi^\infty$ be as in $\langle1\rangle2$ and $\psi',\psi'^\infty$ the same for $v'$. The
 matrix element is $\ip xy$ with $x=a^m\Phi_M\psi$, $y=a^n\Phi_L\psi'$, and the target is $\ip{x_0}{y_0}$ with
-$x_0=a^mg=v^mg$, $y_0=a^ng'=v'^ng'$. Then
-$|\ip xy-\ip{x_0}{y_0}|\le\norm{x-x_0}\norm y+\norm{x_0}\norm{y-y_0}$, with $\norm{x_0}=|v^m|\le s^{M/2}$.
-By $\langle2\rangle2$ and $\langle1\rangle2$ (the $\eta_j$ are eigenvectors of $\mathcal N_+$), and $\Phi\le1$:
-$\norm y^2\le\sum_j(j)_Lh_j'^2\le e^{s'^2/(2N)}\E[(J')_L]=e^{s'^2/(2N)}s'^L$;
-$\norm{a^m(\psi-g)}^2\le\sum_j(j)_M(h_j-g_j)^2\le e^{s^2/(2N)}N^{-2}\E[(J)_M(s^2/4+J(J-1)/2)^2]$;
-$\norm{a^m(1-\Phi_M)\psi}^2\le\sum_j(j)_M(Mj/N)^2h_j^2\le e^{s^2/(2N)}M^2N^{-2}\E[(J)_MJ^2]$. Since
-$x-x_0=a^m(\Phi_M-1)\psi+a^m(\psi-g)$, $\norm{x-x_0}\le e^{s^2/(4N)}A_M(s)/N$; likewise
-$\norm{y-y_0}\le e^{s'^2/(4N)}A_L(s')/N$. Finally $|\ip{\alpha_v}{\alpha_{v'}}|^2=e^{-s-s'+2\operatorname{Re}\ip v{v'}}
-=e^{-\norm{v-v'}^2}$.
+$x_0=a^m\psi^\infty=v^m\psi^\infty$, $y_0=a^n\psi'^\infty=v'^n\psi'^\infty$. Then
+$|\ip xy-\ip{x_0}{y_0}|\le\norm{x-x_0}\norm y+\norm{x_0}\norm{y-y_0}$, with $\norm{x_0}=|v^m|\le\varsigma^{M/2}$.
+By $\langle2\rangle2$ and $\langle1\rangle2$ (the $\ket j_{\hat v}$ are eigenvectors of $\mathcal N_+$), and $\Phi\le1$:
+$\norm y^2\le\sum_j(j)_L\psi_j'^2\le e^{\varsigma'^2/(2N)}\E[(J_{\varsigma'})_L]=e^{\varsigma'^2/(2N)}\varsigma'^L$;
+$\norm{a^m(\psi-\psi^\infty)}^2\le\sum_j(j)_M(\psi_j-\psi^\infty_j)^2\le
+e^{\varsigma^2/(2N)}N^{-2}\E[(J)_M(\varsigma^2/4+J(J-1)/2)^2]$;
+$\norm{a^m(1-\Phi_M)\psi}^2\le\sum_j(j)_M(Mj/N)^2\psi_j^2\le e^{\varsigma^2/(2N)}M^2N^{-2}\E[(J)_MJ^2]$, with
+$J=J_\varsigma$. Since $x-x_0=a^m(\Phi_M-1)\psi+a^m(\psi-\psi^\infty)$,
+$\norm{x-x_0}\le e^{\varsigma^2/(4N)}\Xi_M(\varsigma)/N$; likewise $\norm{y-y_0}\le e^{\varsigma'^2/(4N)}\Xi_L(\varsigma')/N$.
+Finally $|\ip{\alpha_v}{\alpha_{v'}}|^2=e^{-\varsigma-\varsigma'+2\operatorname{Re}\ip v{v'}}=e^{-\norm{v-v'}^2}$. The two
+vanishing cases: for $v=v'=0$ both states are the vacuum (item 1), so both sides are $0$ for $M+L\ge1$ and
+$1$ for $m=n=0$; for $m=n=0$ and $v=v'$ both sides equal $1$.
 
 \step{1}{6} Item 5.
-\pf $\frac{\dd}{\dd t}\hat z_N(tu)|_{t=0}=u/\sqrt N$, orthogonal to $z_*$, so by \eqref{eq:bh-Omega}
-$\Omega=\frac2N\operatorname{Im}\ip u{u'}$. In one mode with $u=(q+\ii p)/\sqrt2$:
+\pf Write $\vartheta=1+\varsigma/N$ and $\hat z=\hat z_N(v)$. Differentiating
+$(z_*+(v+tu)/\sqrt N)\,\norm{z_*+(v+tu)/\sqrt N}^{-1}$ at $t=0$ gives $b=u/\sqrt{N\vartheta}$ plus a multiple of
+$\hat z$, so $\dd\hat z(u)=b-\ip{\hat z}b\hat z$, with $\ip{\hat z}b=\ip vu/(N\vartheta)$ because $\ip{z_*}u=0$.
+Then $\ip{\dd\hat z(u)}{\dd\hat z(u')}=\ip b{b'}-\ip b{\hat z}\ip{\hat z}{b'}
+=\ip u{u'}/(N\vartheta)-\ip uv\ip v{u'}/(N\vartheta)^2$; take twice the imaginary part and multiply by $N$.
+The deviation: $1-1/\vartheta\le\varsigma/N$ and $|\ip uv\ip v{u'}|\le\varsigma\norm u\norm{u'}$, each term
+contributing at most $2\varsigma\norm u\norm{u'}/N$. One mode, $u=(q+\ii p)/\sqrt2$:
 $2\operatorname{Im}(\bar uu')=qp'-pq'$.
 \qedstep{1} \pf Steps $\langle1\rangle1$--$\langle1\rangle6$.
 \end{proof}
@@ -342,17 +374,19 @@ $\hbar=1/N$ and the area form \eqref{eq:bh-Omega}: Statement~2 (exactly, with no
 the motion is exactly classical); Statements~3--4 (a condensate pins every average to its classical
 value within $\sqrt{\hbar\Var_P(A)}$ and is orthogonal to condensates farther than about $\sqrt\hbar$
 away); and the qubit count, where $\Sym^N\C^2$ has dimension $N+1$ and the Bloch sphere has
-$\Omega$-area $2\pi=N\cdot2\pi\hbar_{\rm eff}$. Statement~5 then zooms in by $\sqrt N$: the pure states
-near $z_*$ become the flat phase space $\C^{r-1}$ of $r-1$ oscillators with $\hbar=1$, the
-condensates become their coherent states, and the rescaled one-body averages $B_k$ become their
-annihilators. As $N\to\infty$, the condensate at $z$ is a point of the phase space of pure states.
-The dictionary's Berezin kernel $D_N|\ip{z;N}{w;N}|^2$ is the square of the overlap of Statement~4,
-which is why $B_N$ blurs over caps of radius $N^{-1/2}$.
+$\varpi$-area $2\pi=N\cdot2\pi\hbar_{\rm eff}$. Statement~5 then zooms in by $\sqrt N$: near $z_*$ the
+pure states, with $\varpi/\hbar_{\rm eff}$, become the flat phase space $\C^{r-1}$ of $r-1$ oscillators with
+$\hbar=1$, up to $O(\norm v^2/N)$ (item 5), the condensates become their coherent states, and the
+rescaled one-body averages $\tilde a_k$ become their annihilators. As $N\to\infty$, the condensate at $z$
+is a point of the phase space of pure states. The dictionary's Berezin transform is
+$B_Nf(z)=s_N(T_N(f))(z)=D_N\int f(Q)\,|\ip{z;N}{w;N}|^2\,\dd\nu(Q)$ with $Q=\ket w\bra w$: its weight is $D_N$
+times the squared modulus of the overlap of Statement~4, which is why $B_N$ blurs over caps of radius
+$N^{-1/2}$.
 
-\emph{Not proved here.} For general $r$ the $\Omega$-volume of all pure states,
-$\int\Omega^{r-1}/(r-1)!$, should be $(2\pi)^{r-1}/(r-1)!$, which would give
+\emph{Not proved here.} For general $r$ the $\varpi$-volume of all pure states,
+$\int\varpi^{r-1}/(r-1)!$, should be $(2\pi)^{r-1}/(r-1)!$, which would give
 $D_N(2\pi\hbar_{\rm eff})^{r-1}/\mathrm{vol}=\prod_{j=1}^{r-1}(1+j/N)$; only $r=2$ is shown (Statement~1(4)).
-The bounds of Statement~5 hold for every $N\ge1$, but they are small only while $s^2\ll N$, that is
+The bounds of Statement~5 hold for every $N\ge1$, but they are small only while $\norm v^4\ll N$, that is
 $\norm v\ll N^{1/4}$; nothing is claimed about larger displacements.
 \end{remark}
 
@@ -363,67 +397,83 @@ $D_N\int\ket{z;N}\bra{z;N}\dd\nu=I$ (Lieb--Solovej 2015, \S2 and eq.~(10), whose
 $N$; for a qubit, the Bloch coherent states with the factor $(2J+1)/4\pi$, $2J=N$, of Lieb--Solovej
 2012, eq.~(2)). Lieb--Solovej 2012, Appendix~A, shows for one transverse mode that Bloch coherent states
 with parameter rescaled by $(2/J)^{1/2}$ converge to Glauber coherent states, in the matrix elements of
-a fixed finite-rank operator, with no rate. The unitary $U_N$ and its identities are Nam--Seiringer 2015,
-eqs.~(7)--(8) and the three relations after them (credited there to Lewin--Nam--Serfaty--Solovej,
-Prop.~14, which is not on disk). The one-mode version is the Holstein--Primakoff representation of a
-spin; the 1940 paper and the coherent-spin-state papers of Radcliffe and Arecchi et al.\ are not on
-disk and no statement is taken from them. What this node adds: the conventions made consistent
-(the dictionary's $\operatorname{dist}$, the area form of plan item D1, and $\hbar_{\rm eff}=1/N$ fit Dirac's rule
-with no correction and the qubit count), the reduction of the $(r-1)$-mode limit to one mode
-(Statement~5(1)), and explicit constants with the sharp rate $1/N$ for states and for all normally
-ordered polynomials.
+a fixed finite-rank operator, with no rate. The unitary $\mathcal E_N$ (their $U_N$) and its identities are
+Nam--Seiringer 2015, eqs.~(7)--(8) and the three relations after them (credited there to
+Lewin--Nam--Serfaty--Solovej, Prop.~14, which is not on disk). The one-mode version is the
+Holstein--Primakoff representation of a spin; the 1940 paper and the coherent-spin-state papers of
+Radcliffe and Arecchi et al.\ are not on disk and no statement is taken from them. What this node adds:
+the conventions made consistent (the dictionary's $\operatorname{dist}$, the area form of plan item D1, and
+$\hbar_{\rm eff}=1/N$ fit Dirac's rule with no correction and the qubit count; see the next-but-one remark
+for what is convention), and explicit constants: the rate $1/N$ for the states, sharp for $v\ne0$
+(Statement~5(2)); an upper bound of order $1/N$ with explicit constants for every normally ordered
+monomial (Statement~5(4)), where $N$ times the error is observed, numerically, to settle to a nonzero
+constant in every generic case computed; and the flatness of $\varpi/\hbar_{\rm eff}$ to order $1/N$
+(Statement~5(5)).
 \end{remark}
 
-\paragraph{Check.} Script \texttt{test/bo-hbar/check\_bo-hbar.py}, run from the repository root as
+\paragraph{Check.} Script \texttt{test/bo-hbar/check\_bo-hbar.py}. Run from the repository root as
 \begin{center}\texttt{bin/light -{}- .venv/bin/python test/bo-hbar/check\_bo-hbar.py}\end{center}
-(about one second, seed
-20261208); all numbers below are in \texttt{runs/bo-hbar/check\_bo-hbar.txt} and \texttt{.json}, and all
-checks passed. \emph{Exact} (integer and rational arithmetic, one qubit, every $N=1,\dots,40$): the
-commutator identity \eqref{eq:bh-comm} for two random Gaussian-integer matrices has residual exactly $0$,
-computed in the polynomial representation $a_i^\dagger=x_i$, $a_i=\partial_i$ (also for $r=3$, $N\le12$);
-the mean and the variance of $\dG(A)/N$ in a condensate equal $y_A$ and $\Var_P(A)/N$ exactly; and
-$|\ip{z;N}{w;N}|^2=(1-\operatorname{dist}^2)^N$ exactly. The orthonormal occupation basis, an independent
-implementation in floating point, gives commutator residual $8.85\cdot10^{-17}$. \emph{Numerical}: the
-qubit area density $\Omega(\partial_\theta,\partial_\phi)$ differs from $\tfrac12\sin\theta$ by at most
-$1.2\cdot10^{-10}$ at 20 random points (finite differences, step $10^{-6}$), and $\Omega(X_{y_A},u)=\dd y_A(u)$
-and $\{y_A,y_B\}=y_{-\ii[A,B]}$ hold to $1.1\cdot10^{-9}$ and $6.9\cdot10^{-10}$ ($r=2,3,4$). Statement~5, qubit,
-$v=0.7$ ($s=0.49$): $N\norm{U_N\ket{\hat z_N(v);N}-\ket{\alpha_v}}=0.246225,\ 0.243829,\ 0.243772$ at
-$N=5,40,2560$, against the predicted limit $0.243772$; at $N=40$ the distance is $6.095719\cdot10^{-3}$
-and the bound $1.301292\cdot10^{-2}$. For $v=1.5+0.5\ii$ ($s=2.5$): $1.832960,\ 2.112385,\ 2.164218$ against
-$2.165064$. All 20 state distances, all 160 matrix elements of $B^{\dagger m}B^n$ (eight monomials up to
-$(m,n)=(3,1)$, pairs $(v,v')=(0.7,1.5+0.5\ii)$ and $(1.5+0.5\ii,1.5+0.5\ii)$, ten values of $N$ from $5$ to
-$2560$), and four three-mode cases ($r=3$, $v=(0.6,0.4\ii)$, $s=0.52$, $N\le40$; $N\cdot$distance $0.2626$
-at $N=20$ and $40$, against the limit $\tfrac s2\sqrt{s+1/2}=0.262587$) lie within the bounds of
-Statement~5. The error times $N$ settles to a constant in every case shown, so the rate $1/N$ is attained;
-at $N=2560$ the bound exceeds the error by a factor of at least $2.13$.
+it writes only to \texttt{scratch/bo-hbar/check-output/}; with the flag \texttt{-{}-write-runs} it writes
+\texttt{runs/bo-hbar/check\_bo-hbar.txt} and \texttt{.json}, whose numbers are quoted here (about one
+second, seed 20261208; all checks passed). \emph{Exact} (integer and rational arithmetic, one qubit, every
+$N=1,\dots,40$): the commutator identity \eqref{eq:bh-comm} for two random Gaussian-integer matrices has
+residual exactly $0$, computed in the polynomial representation $a_i^\dagger=x_i$, $a_i=\partial_i$ (also for
+$r=3$, $N\le12$); the mean and the variance of $\dG(A)/N$ in a condensate equal $y_A$ and $\Var_P(A)/N$
+exactly; and $|\ip{z;N}{w;N}|^2=(1-\operatorname{dist}^2)^N$ exactly. The orthonormal occupation basis, an
+independent implementation in floating point, gives commutator residual $8.85\cdot10^{-17}$.
+\emph{Numerical}: the qubit area density $\varpi(\partial_\theta,\partial_\phi)$ differs from
+$\tfrac12\sin\theta$ by at most $1.2\cdot10^{-10}$ at 20 random points (finite differences, step
+$10^{-6}$), and $\varpi(X_{y_A},u)=\dd y_A(u)$ and $\{y_A,y_B\}=y_{-\ii[A,B]}$ hold to $1.1\cdot10^{-9}$ and
+$6.9\cdot10^{-10}$ ($r=2,3,4$). Statement~5, qubit, $v=0.7$ ($\varsigma=0.49$):
+$N\norm{\mathcal E_N\ket{\hat z_N(v);N}-\ket{\alpha_v}}=0.246225,\ 0.243829,\ 0.243772$ at $N=5,40,2560$, against
+the predicted limit $0.243772$; at $N=40$ the distance is $6.095719\cdot10^{-3}$ and the bound
+$1.301292\cdot10^{-2}$. For $v=1.5+0.5\ii$ ($\varsigma=2.5$): $1.832960,\ 2.112385,\ 2.164218$ against
+$2.165064$. All 20 qubit state distances, all 160 qubit matrix elements of $\tilde a^{\dagger m}\tilde a^n$
+(eight monomials up to $(m,n)=(3,1)$, pairs $(v,v')=(0.7,1.5+0.5\ii)$ and $(1.5+0.5\ii,1.5+0.5\ii)$, ten
+values of $N$ from $5$ to $2560$), four three-mode state distances ($r=3$, $v=(0.6,0.4\ii)$,
+$\varsigma=0.52$, $N\le40$; $N\cdot$distance $0.2626$ at $N=20$ and $40$, against the limit $0.262587$), and
+CHECK-R3-ME lie within the bounds of Statement~5. In the cases shown, $N$ times the error settles to a
+nonzero constant (numerical evidence that the order $1/N$ of item~4 is attained in generic cases; not a
+proof); at $N=2560$ the bound exceeds the error by a factor of at least $2.13$.
 
 \begin{remark}[Is this the natural form?]
 Yes for Statements~2--4: they are one-line consequences of the product structure of $z^{\otimes N}$,
-and the clean form is Dirac's rule with no remainder, which singles out $\hbar_{\rm eff}=1/N$ together with
-$\Omega=2\operatorname{Im}\ip\cdot\cdot$ (any pair $(c\,\Omega,c\,\hbar_{\rm eff})$ would do equally well; the
-qubit count $N+1\approx\Omega\text{-area}/2\pi\hbar$ is what fixes $c=1$). For Statement~5 a more natural
-form may be the operator statement behind it: $U_NB_kU_N^\dagger=\sqrt{1-\mathcal N_+/N}\,a_k$ says that
-on states with few transverse bosons the many-boson system \emph{is} $r-1$ oscillators, and the
-coherent-state convergence is that statement applied to one family of states. A Book form might state
-the limit as convergence of the whole map $A\mapsto\dG(A)$, centred at $Nz_*$ and scaled by $\sqrt N$, to
-the oscillator's position and momentum operators (the literature's quantum central limit), of which
-items 3--4 are the matrix-element version.
+and the clean form is Dirac's rule with no remainder. That rule fixes only the ratio
+$\varpi/\hbar_{\rm eff}=2N\operatorname{Im}\ip\cdot\cdot$: every pair $(c\,\varpi,c\,\hbar_{\rm eff})$ satisfies it
+equally well, and so do the qubit count ($\varpi$-area$/2\pi\hbar_{\rm eff}=N$ for every $c$) and the zoom of
+Statement~5(5). The split $c=1$ is a convention: plan item D1's $\varpi=2\operatorname{Im}\ip\cdot\cdot$, which
+with the dictionary's $\hbar_{\rm eff}=1/N$ gives the stated rule. The dictionary's distance suggests the
+other natural choice. Since $\operatorname{dist}(z,(z+u)/\norm{z+u})^2=\norm u^2/(1+\norm u^2)$, its length on
+tangent vectors is $\norm u$, with inner product $\operatorname{Re}\ip u{u'}$; the area form that goes with that
+length (the area of the parallelogram of $u$ and $\ii u$ is $\norm u^2$) is $\operatorname{Im}\ip u{u'}=\varpi/2$, under
+which the Bloch sphere has area $\pi$ (a sphere of radius $\tfrac12$, as $\operatorname{dist}=\sin(\theta/2)$ says)
+and Planck's constant would be $1/(2N)$. For Statement~5 a more natural form may be the operator
+statement behind it: $\mathcal E_N\tilde a_k\mathcal E_N^\dagger=\sqrt{1-\mathcal N_+/N}\,a_k$ says that on states with
+few transverse bosons the many-boson system \emph{is} $r-1$ oscillators, and the coherent-state
+convergence is that statement applied to one family of states. A Book form might state the limit as
+convergence of the whole map $A\mapsto\dG(A)$, centred at $Nz_*$ and scaled by $\sqrt N$, to the
+oscillators' position and momentum operators, of which items 3--4 are the matrix-element version.
 \end{remark}
 
 \begin{remark}[Proposed dictionary entries]
+Each symbol below was chosen to avoid an existing entry; the clash it avoids is named.
 \begin{description}
-\item[Area form.] For $u,u'\perp z$, $\Omega(u,u')=2\operatorname{Im}\ip u{u'}$; the bracket $\{f,h\}=\dd f(X_h)$
- with $\Omega(X_h,\cdot)=\dd h$; $\{y_A,y_B\}=y_{-\ii[A,B]}$. Qubit: half the area of the unit Bloch
- sphere, total $2\pi$. (Plan item D1; \texttt{bo-hbar}.)
-\item[Excitation map.] For a fixed unit $z_*$, $U_N:\Sym^NV\to\mathcal F_+^{\le N}$ forgets the bosons in
- $z_*$; $\mathcal N_+$ counts transverse bosons. (\texttt{bo-hbar}; Nam--Seiringer eqs.~(7)--(8).)
-\item[Rescaled transverse operators.] $B_k=\dG(\ket{z_*}\bra{e_k})/\sqrt N$. Local symbol; $B_N$ (Berezin
- transform) and $B$ (a positive matrix in \texttt{bo-freebose}) are different objects, so the
- dictionary may prefer another letter.
+\item[Area form $\varpi$.] For $u,u'\perp z$, $\varpi(u,u')=2\operatorname{Im}\ip u{u'}$; the bracket
+ $\{f_1,f_2\}=\dd f_1(X_{f_2})$ with $\varpi(X_f,\cdot)=\dd f$; $\{y_A,y_B\}=y_{-\ii[A,B]}$. Qubit: half the
+ area of the unit Bloch sphere, total $2\pi$. Convention: with $\hbar_{\rm eff}=1/N$; only
+ $\varpi/\hbar_{\rm eff}$ is fixed. (Plan item D1 writes $\Omega$, which is the dictionary's label space.)
+\item[Excitation map $\mathcal E_N$.] For a fixed unit $z_*$, $\mathcal E_N:\Sym^NV\to\mathcal F_+^{\le N}$ forgets the
+ bosons in $z_*$; $\mathcal N_+$ counts transverse bosons. (Nam--Seiringer's $U_N$, eqs.~(7)--(8); $U_N$ is the
+ dictionary's level minimum.)
+\item[Rescaled transverse operators $\tilde a_k$.] $\tilde a_k=\dG(\ket{z_*}\bra{e_k})/\sqrt N$. ($B_k$ would clash with
+ the Berezin transform $B_N$, with $B$ in \texttt{bo-freebose} and with $B$ in the Gram certificate.)
 \item[Oscillator coherent state.] $\ket{\alpha_v}=e^{-\norm v^2/2}e^{a^\dagger(v)}\ket0$ in the Fock space over
  $z_*^\perp$, and $a^\dagger(u)=\sum_iu_ia_i^\dagger$.
 \item[Near-ray condensate.] $\hat z_N(v)=(z_*+v/\sqrt N)/\sqrt{1+\norm v^2/N}$, the Hessian chart at
  $w=v/\sqrt N$.
+\item[Local to this node.] $\varsigma=\norm v^2$ (not $s$, which would collide with the symbol $s_N$),
+ $\Xi_M$ (not $A_M$, which would collide with $A_\ell$), $\ket j_{\hat v}$ (not $\eta_j$, which would collide with
+ $\eta_N$), $\psi_j$ and $\psi_j^\infty$, $c_{N,j}$, $\kappa_N$, $\Phi_L$.
 \end{description}
 \end{remark}
 

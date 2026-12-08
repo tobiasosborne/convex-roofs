@@ -1,0 +1,6 @@
+r = 4: minimum found of lambda_3(C_mu)/lambda_min; conjectured bound 1/(r+1) = 0.200000, proved bound 1/(r^2-r+1) = 0.076923
+spectrum [0.25, 0.25, 0.25, 0.25]: min ratio found 0.200339
+spectrum [0.4, 0.3, 0.2, 0.1]: min ratio found 0.244736
+spectrum [0.7, 0.1, 0.1, 0.1]: min ratio found 0.212570
+spectrum [0.55, 0.15, 0.15, 0.15]: min ratio found 0.208829
+seconds: 195; command: bin/light -- .venv/bin/python test/an-curvature/search_r4.py

@@ -1,0 +1,317 @@
+\nodehead{an-fieldfit}{The smoothed roof: a fitted field and its Gibbs law}{draft}
+  {Dictionary entries on states, the invariant measure $\nu$, ensemble measures, witnesses,
+  covariance $C_\mu$, regularised roof $\roof_\tau$ and Gibbs density; no other node}
+
+Take a qubit at $\rho=\tfrac12(I+sZ)$, $0\le s<1$, the cost $f=0$, and ask for the ensemble
+measure of $\rho$ that is as spread out as possible over the Bloch sphere: the one with the least
+relative entropy to the uniform law $\nu$. Weighting the sphere by $e^{\kappa n_z}$ (with $n_z$
+the height of the Bloch vector) gives mean height $\coth\kappa-1/\kappa$, which runs over $[0,1)$
+as $\kappa$ runs over $[0,\infty)$, so exactly one $\kappa$ fits the mean $s$. The node shows that
+the same thing happens for every continuous cost, every rank and every state of full rank: the
+cheapest smoothed ensemble is a Gibbs law $\propto e^{-(f-y_W)/\tau}\nu$ in a one-body field $W$,
+the field is fixed (up to adding a multiple of $I$) by the requirement that the mean be exactly
+$\rho$, and the second derivative of the smoothed roof is $\tau$ times the inverse of the
+covariance of that law.
+
+\hyp{H1}{$V$ is a complex Hilbert space of dimension $r\ge2$, $\nu$ is the dictionary's uniform law
+on the rays of $V$, and $\rho$ is a state on $V$. ``Full rank'' means full rank on $V$; then
+$\supp\rho=V$ and $\lambda_{\min}$ is its least eigenvalue.}
+\hyp{H2}{$f$ is a real continuous cost on the rays of $V$ and $\tau>0$.}
+
+\noindent\emph{Conventions.} $\roof_\tau(\rho)=\min_{\mu\in\mathcal M(\rho)}\{\int f\,\dd\mu+\tau
+D(\mu\Vert\nu)\}$ is the dictionary's regularised roof, with $D(\mu\Vert\nu)=\int p\ln p\,\dd\nu$ if
+$\mu=p\,\nu$ and $+\infty$ otherwise. When $\rho$ is not of full rank on $V$, $\nu$ is still the
+uniform law of $V$ (the dictionary's own convention puts $\nu$ on the rays of $\supp\rho$, which is
+the same problem on the smaller space; see Statement~1(iv)). For Hermitian $W$ on $V$ put
+\[
+  \Lambda_\tau(W)=\tau\ln\int e^{-g_W/\tau}\,\dd\nu,\qquad
+  q_W=\frac{e^{-g_W/\tau}}{\int e^{-g_W/\tau}\dd\nu},\qquad
+  \Phi_\tau(W)=\Tr(W\rho)-\Lambda_\tau(W),
+\]
+with $g_W=f-y_W$ the dictionary's witness-adjusted cost. $q_W\nu$ is a probability law with a
+continuous, strictly positive density; we call it the Gibbs law of $W$, and $m(W)=\int P\,q_W\dd\nu$
+its mean. As $\tau\to0$, $-\Lambda_\tau(W)\to e(W)$, so $\Phi_\tau(W)$ is a smoothed form of the
+dual value $\Tr(W\rho)+e(W)$ of \texttt{rf-duality}. Adding $cI$ to $W$ changes neither
+$\Phi_\tau$ nor $q_W$. ``Traceless'' means traceless Hermitian; $s(W)=\lambda_{\max}(W)-\lambda_{\rm
+low}(W)$ is the spread of $W$. All logarithms in this node are natural ($\tau D$ is in the units of
+$f$).
+
+\paragraph{One fact about $\nu$.} For a unit vector $u$ and a ray $P$ drawn from $\nu$, the overlap
+$t=\Tr(P\,P_u)$ satisfies
+\begin{equation}\label{eq:anf-beta}
+  \Pr\{t>x\}=(1-x)^{r-1}\qquad(0\le x\le1),
+\end{equation}
+so $t$ has density $(r-1)(1-x)^{r-2}$ on $[0,1]$ (for a qubit, $t$ is uniform: Archimedes' theorem
+on the sphere). Indeed write $P$ as the ray of a vector $g$ of $r$ independent standard complex
+Gaussian amplitudes with $u$ as first basis vector; then $E_j=\abs{g_j}^2$ are independent
+exponential variables of mean one, $t=E_1/(E_1+S)$ with $S=E_2+\dots+E_r$, and
+$\Pr\{t\le x\}=\Pr\{E_1\le aS\}=1-\E e^{-aS}=1-(1+a)^{-(r-1)}$ with $a=x/(1-x)$, which is
+$1-(1-x)^{r-1}$. In particular every cap $\{P:\Tr(PP_u)>1-h^2\}$ has $\nu$-mass $h^{2(r-1)}>0$, so
+$\nu$ gives positive mass to every nonempty open set of rays, and a continuous function that is
+constant $\nu$-almost surely is constant.
+
+\begin{statement}[1. The fitted field]
+Assume H1--H2.
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+\item (Gap identity.) For every Hermitian $W$ and every $\mu\in\mathcal M(\rho)$,
+\begin{equation}\label{eq:anf-gap}
+  \int f\,\dd\mu+\tau D(\mu\Vert\nu)=\Phi_\tau(W)+\tau D(\mu\Vert q_W\nu)
+\end{equation}
+(both sides $+\infty$ when $\mu$ has no density). Hence $\roof_\tau(\rho)\ge\sup_W\Phi_\tau(W)$.
+\item (Existence, uniqueness, form.) Let $\rho$ have full rank. Then there is a Hermitian $W_\tau$
+whose Gibbs law has mean exactly $\rho$, and the Hermitian matrices with this property are exactly
+$W_\tau+cI$, $c\in\R$. The minimum defining $\roof_\tau(\rho)$ is attained at exactly one law, the
+Gibbs law $p_\tau\nu$ with $p_\tau=q_{W_\tau}\propto e^{-(f-y_{W_\tau})/\tau}$, and
+\[
+  \roof_\tau(\rho)=\Phi_\tau(W_\tau)=\max_{W}\Phi_\tau(W);
+\]
+the maximisers of $\Phi_\tau$ are exactly the fitted fields $W_\tau+cI$.
+\item (Size of the field.) The fitted field and the smoothed roof satisfy
+\[
+  s(W_\tau)\le\frac2{\lambda_{\min}}\Big(\osc f+(r-1)\tau\ln\frac2{\lambda_{\min}}\Big),\qquad
+  \roof_\tau(\rho)\le\max f+(r-1)\tau\ln\frac2{\lambda_{\min}} .
+\]
+\item (The boundary.) If $\rho$ is not of full rank, every $\mu\in\mathcal M(\rho)$ is carried by
+the rays of $\supp\rho$, a $\nu$-null set, and $\roof_\tau(\rho)=+\infty$. Near the boundary, for
+every state with least eigenvalue $\lambda=\lambda_{\rm low}(\rho)>0$,
+\[
+  \roof_\tau(\rho)\ge\min f+\tau\Big(\ln\frac1{(r-1)\lambda}-1\Big),
+\]
+which tends to $+\infty$ as $\lambda\to0$. With the dictionary's convention ($\nu$ on the rays of
+$\supp\rho$) a state of a smaller face is treated by (i)--(iii) on its own support, where it has full
+rank; the smoothed roofs of different faces do not join continuously.
+\item (Temperature.) For $0<\tau_1<\tau_2$, writing $\mu_i$ for the minimiser at $\tau_i$,
+\[
+  (\tau_2-\tau_1)\,D(\mu_2\Vert\nu)\le\roof_{\tau_2}(\rho)-\roof_{\tau_1}(\rho)\le(\tau_2-\tau_1)\,D(\mu_1\Vert\nu).
+\]
+So $\tau\mapsto\roof_\tau(\rho)$ is nondecreasing and concave, $\roof_\tau(\rho)\ge\roof_f(\rho)$,
+$\roof_\tau(\rho)$ decreases as $\tau\downarrow0$, and $D(\mu_\tau\Vert\nu)$ is nonincreasing in
+$\tau$. The increase is strict unless $\rho=I/r$ and $f$ is affine ($f=y_K+c$), in which case
+$\roof_\tau(\rho)$ does not depend on $\tau$.
+\end{enumerate}
+\end{statement}
+
+\begin{proof}
+\step{1}{1} The gap identity \eqref{eq:anf-gap} holds, and $D(\mu\Vert q_W\nu)\ge0$ with equality
+only for $\mu=q_W\nu$.
+\pf If $\mu$ has no density with respect to $\nu$, neither does it with respect to $q_W\nu$ (whose
+density is positive), and both sides are $+\infty$. Let $\mu=p\nu$ with $\int p\ln p\,\dd\nu<\infty$.
+Since $f$ and $y_W$ are continuous on the compact set of rays, $\ln q_W=(y_W-f-\Lambda_\tau(W))/\tau$
+is bounded, so $p\ln q_W$ is integrable and
+\[
+  \tau\int p\ln\frac p{q_W}\,\dd\nu=\tau\int p\ln p\,\dd\nu-\int p\,y_W\,\dd\nu+\int pf\,\dd\nu+\Lambda_\tau(W).
+\]
+The barycentre condition gives $\int p\,y_W\dd\nu=\Tr(W\rho)$; this is \eqref{eq:anf-gap}. For
+the sign, $u\ln u\ge u-1$ for $u\ge0$ with equality only at $u=1$; with $u=p/q_W$,
+$\int p\ln(p/q_W)\dd\nu=\int q_W\,u\ln u\,\dd\nu\ge\int(p-q_W)\dd\nu=0$, with equality only if $p=q_W$
+$\nu$-almost surely. Minimising \eqref{eq:anf-gap} over $\mu$ gives $\roof_\tau(\rho)\ge\Phi_\tau(W)$.
+
+\step{1}{2} $\Lambda_\tau$ is infinitely differentiable on Hermitian matrices, with
+\[
+  D\Lambda_\tau(W)[X]=\Tr\big(X\,m(W)\big),\qquad
+  D^2\Lambda_\tau(W)[X,Y]=\tfrac1\tau\,\mathrm{Cov}_{q_W\nu}(y_X,y_Y),
+\]
+and $D^2\Lambda_\tau(W)[X,X]>0$ for every nonzero traceless $X$.
+\pf The integrand $e^{(y_W-f)/\tau}$ is infinitely differentiable in $W$; each derivative is a
+polynomial in the $y_X$ times the integrand, continuous in $(W,P)$, hence bounded on bounded sets
+of $W$ uniformly in $P$. So difference quotients converge uniformly in $P$ and the integral may be
+differentiated under the sign. The first derivative of $\ln\int e^{(y_W-f)/\tau}\dd\nu$ in direction
+$X$ is the $q_W\nu$-mean of $y_X/\tau$, and the second is the covariance of $y_X/\tau,y_Y/\tau$; multiply
+by $\tau$. If $X$ is traceless and nonzero it has two different eigenvalues, so $y_X$ is a
+continuous non-constant function of the ray; by \eqref{eq:anf-beta} it is not constant
+$q_W\nu$-almost surely (the density $q_W$ is positive), and its variance is positive.
+
+\step{1}{3} For every Hermitian $W$, $\Phi_\tau(W)\le\max f-\tfrac12\lambda_{\min}s(W)+(r-1)\tau\ln(2/\lambda_{\min})$.
+\pf Let $u$ be a unit eigenvector for the largest eigenvalue $w_{\max}$ of $W$, $w_{\rm low}$ the
+least, $s=w_{\max}-w_{\rm low}$, and $0<h<1$. On the cap $\{P:\Tr(PP_u)\ge1-h^2\}$ the weight of $u$
+in $P$ is at least $1-h^2$, so $y_W(P)\ge w_{\max}-sh^2$; the cap has $\nu$-mass $h^{2(r-1)}$ by
+\eqref{eq:anf-beta}. Hence
+\[
+  \Lambda_\tau(W)\ge\tau\ln\big(h^{2(r-1)}e^{(w_{\max}-sh^2-\max f)/\tau}\big)
+  =w_{\max}-sh^2-\max f-2(r-1)\tau\ln\tfrac1h .
+\]
+On the other side $\Tr(W\rho)=w_{\max}-\Tr\big((w_{\max}I-W)\rho\big)\le w_{\max}-\lambda_{\min}
+\Tr(w_{\max}I-W)\le w_{\max}-\lambda_{\min}s$, since $w_{\max}I-W\ge0$ has trace at least its largest
+eigenvalue $s$. Subtract and take $h^2=\lambda_{\min}/2$ ($\le1/4$, since $\lambda_{\min}\le1/r$).
+
+\step{1}{4} $\Phi_\tau$ has a maximiser $W_\tau$, and every maximiser $W$ has $m(W)=\rho$.
+\pf $\Phi_\tau(W+cI)=\Phi_\tau(W)$, so it suffices to maximise over traceless $W$. For traceless
+$W$, $w_{\max}\ge0\ge w_{\rm low}$, so $s(W)\ge\norm W_{\rm op}$. By step $\langle1\rangle3$ the set
+$\{W\text{ traceless}:\Phi_\tau(W)\ge\Phi_\tau(0)\}$ is bounded; it is closed since $\Phi_\tau$ is
+continuous (step $\langle1\rangle2$); so the continuous $\Phi_\tau$ attains its maximum on it, which
+is its maximum over all Hermitian matrices. At any maximiser the derivative vanishes:
+$\Tr(X(\rho-m(W)))=0$ for all Hermitian $X$ by step $\langle1\rangle2$, hence $m(W)=\rho$.
+
+\step{1}{5} Statement (ii).
+\pf Let $W_\tau$ be a maximiser. Its Gibbs law lies in $\mathcal M(\rho)$ (step $\langle1\rangle4$)
+and has finite relative entropy, so \eqref{eq:anf-gap} with $W=W_\tau$ says that every
+$\mu\in\mathcal M(\rho)$ costs $\Phi_\tau(W_\tau)+\tau D(\mu\Vert q_{W_\tau}\nu)$, which is least,
+and equal to $\Phi_\tau(W_\tau)$, exactly at $\mu=q_{W_\tau}\nu$ (step $\langle1\rangle1$). So the
+minimum is attained, uniquely, and $\roof_\tau(\rho)=\Phi_\tau(W_\tau)$, which is $\max\Phi_\tau$ by
+step $\langle1\rangle1$. If now $W'$ is any Hermitian matrix with $m(W')=\rho$, the same argument
+with $W'$ in place of $W_\tau$ shows that $q_{W'}\nu$ is also the unique minimiser, so $q_{W'}=q_{W_\tau}$
+$\nu$-almost surely, hence everywhere (both are continuous; \eqref{eq:anf-beta}). Taking logarithms,
+$y_{W'-W_\tau}$ is a constant $c$ on all rays: $\bra z(W'-W_\tau-cI)\ket z=0$ for every unit $z$,
+which for a Hermitian matrix forces $W'-W_\tau=cI$. Conversely $W_\tau+cI$ has the same Gibbs law.
+In particular every maximiser is of this form, and every fitted field is a maximiser.
+
+\step{1}{6} Statement (iii).
+\pf $\Phi_\tau(W_\tau)\ge\Phi_\tau(0)=-\tau\ln\int e^{-f/\tau}\dd\nu\ge\min f$. Combined with step
+$\langle1\rangle3$ at $W=W_\tau$ this gives $\tfrac12\lambda_{\min}s(W_\tau)\le\osc f+(r-1)\tau\ln(2/\lambda_{\min})$.
+Dropping the nonpositive term $-\tfrac12\lambda_{\min}s$ in step $\langle1\rangle3$ bounds
+$\roof_\tau(\rho)=\max\Phi_\tau$.
+
+\step{1}{7} Statement (iv).
+\pf If $K$ projects onto $\ker\rho\ne0$, then $\Tr(KP)\ge0$ has $\mu$-mean $\Tr(K\rho)=0$, so $\mu$ is
+carried by the rays $P$ with $KP=0$, the rays of $\supp\rho$. That set is contained in
+$\{P:\Tr(PP_u)=0\}$ for a unit $u\in\ker\rho$, which is $\nu$-null by \eqref{eq:anf-beta}. So $\mu$ has
+no density and $D(\mu\Vert\nu)=+\infty$. For the bound, let $\lambda>0$ and let $u$ be a unit
+eigenvector of $\rho$ with eigenvalue $\lambda$. Apply step $\langle1\rangle1$ with $f$ replaced by
+the continuous function $\sigma\Tr(PP_u)$ (any $\sigma>0$), $\tau=1$ and $W=0$, to a law $\mu=p\nu$ of
+mean $\rho$: $D(\mu\Vert\nu)\ge-\sigma\lambda-\ln\int e^{-\sigma t}\dd\nu$, with $t=\Tr(PP_u)$. By
+\eqref{eq:anf-beta}, $\int e^{-\sigma t}\dd\nu=\int_0^1(r-1)(1-x)^{r-2}e^{-\sigma x}\dd x\le(r-1)/\sigma$.
+Take $\sigma=1/\lambda$: $D(\mu\Vert\nu)\ge\ln\frac1{(r-1)\lambda}-1$. Add $\int f\dd\mu\ge\min f$ and
+minimise over $\mu$. The last sentence: approaching a state of a smaller face from inside the
+larger one, $\roof_\tau\to+\infty$, while the face's own smoothed roof is finite there by (iii).
+
+\step{1}{8} Statement (v).
+\pf For each fixed $\mu$, $\tau\mapsto\int f\dd\mu+\tau D(\mu\Vert\nu)$ is affine and nondecreasing
+($D\ge0$, by step $\langle1\rangle1$ with $f=0$, $W=0$). The minimum over $\mu$ of such functions is
+nondecreasing and concave. Evaluating the objective at $\tau_1$ on $\mu_2$, and at $\tau_2$ on $\mu_1$,
+gives $\roof_{\tau_1}\le\roof_{\tau_2}-(\tau_2-\tau_1)D(\mu_2\Vert\nu)$ and $\roof_{\tau_2}\le\roof_{\tau_1}+(\tau_2-\tau_1)D(\mu_1\Vert\nu)$.
+Comparing the two bounds gives $D(\mu_2\Vert\nu)\le D(\mu_1\Vert\nu)$. Every $\mu$ with finite $D$
+is in the feasible set of $\roof_f$ and $D\ge0$, so $\roof_\tau\ge\roof_f$. If the increase is not
+strict, the lower bound forces $D(\mu_{\tau_2}\Vert\nu)=0$ for some $\tau_2$, that is $p_{\tau_2}=1$ and
+$\nu\in\mathcal M(\rho)$; so $\rho=\int P\dd\nu=I/r$ (the mean of $\nu$ commutes with every unitary)
+and $(y_W-f)/\tau_2$ is constant, i.e.\ $f$ is affine. Conversely if $\rho=I/r$ and $f=y_K+c$, every
+$\mu\in\mathcal M(I/r)$ costs $\Tr(K)/r+c$ and $\nu$ is feasible with $D=0$, so
+$\roof_\tau(I/r)=\Tr(K)/r+c$ for all $\tau$.
+\qedstep{1} \pf Steps $\langle1\rangle1$--$\langle1\rangle8$.
+\end{proof}
+
+\begin{statement}[2. The second derivative of the smoothed roof]
+Assume H1--H2 and let $\mathcal S^\circ$ be the full-rank states on $V$, an open subset of the
+trace-one Hermitian matrices, whose directions are the traceless matrices. For $\rho\in\mathcal
+S^\circ$ let $W_\tau(\rho)$ be the traceless fitted field of Statement~1. Then $\rho\mapsto
+W_\tau(\rho)$ and $\roof_\tau$ are infinitely differentiable on $\mathcal S^\circ$, and for
+traceless $\Delta,\Delta'$
+\[
+  D\roof_\tau(\rho)[\Delta]=\Tr\big(W_\tau(\rho)\Delta\big),\qquad
+  D^2\roof_\tau(\rho)[\Delta,\Delta']=\tau\,\big\langle\Delta,C_{p_\tau\nu}^{-1}\Delta'\big\rangle ,
+\]
+where $C_{p_\tau\nu}$ is the dictionary's covariance of the optimal law $p_\tau\nu\in\mathcal M(\rho)$,
+read as a positive definite operator on traceless matrices with the inner product
+$\langle X,Y\rangle=\Tr(XY)$. In words: the fitted field is the slope of the smoothed roof, and
+its curvature is $\tau$ divided by the variance of the optimal law in that direction (exactly so
+along the eigenvectors of $C_{p_\tau\nu}$). Every curvature is at least $2\tau$: $D^2\roof_\tau(\rho)\ge2\tau$.
+\end{statement}
+
+\begin{proof}
+\step{1}{1} The mean map $G(W)=m(W)$, from traceless $W$ to states, is an infinitely differentiable
+bijection onto $\mathcal S^\circ$ whose derivative $DG(W)X=\tfrac1\tau C_{q_W\nu}X$ is invertible.
+\pf $m(W)$ has full rank: $\bra v m(W)\ket v=\int\abs{\ip vz}^2q_W\,\dd\nu>0$ for every unit $v$
+(the integrand is continuous, positive away from a $\nu$-null set). It is onto $\mathcal S^\circ$ and
+one-to-one on traceless matrices by Statement~1(ii). Smoothness and the derivative come from step
+$\langle1\rangle2$ of Statement~1, since $\Tr(Y\,DG(W)X)=D^2\Lambda_\tau(W)[X,Y]=\tfrac1\tau
+\mathrm{Cov}_{q_W\nu}(y_X,y_Y)$, which is $\tfrac1\tau C_{q_W\nu}(X,Y)$ in the dictionary's notation; it is
+positive definite on traceless matrices by the same step.
+
+\step{1}{2} $W_\tau=G^{-1}$ is infinitely differentiable with $DW_\tau(\rho)=\tau C_{p_\tau\nu}^{-1}$.
+\pf The inverse function theorem of calculus, applied to $G$ at each point (step $\langle1\rangle1$),
+gives a smooth local inverse, which is the global inverse $G^{-1}$ restricted to a neighbourhood; its
+derivative is the inverse of $DG$. At $W=W_\tau(\rho)$, $q_W\nu=p_\tau\nu$.
+
+\step{1}{3} The derivatives of $\roof_\tau$.
+\pf By Statement~1(ii), $\roof_\tau(\rho)=\Tr(W_\tau(\rho)\rho)-\Lambda_\tau(W_\tau(\rho))$. With
+$\dot W=DW_\tau(\rho)[\Delta]$ (traceless), the chain rule and step $\langle1\rangle2$ of Statement~1 give
+$D\roof_\tau(\rho)[\Delta]=\Tr(W_\tau\Delta)+\Tr(\dot W\rho)-\Tr(\dot W\,m(W_\tau))=\Tr(W_\tau\Delta)$,
+since $m(W_\tau)=\rho$. Differentiating once more, $D^2\roof_\tau(\rho)[\Delta,\Delta']=\Tr(\Delta'\,DW_\tau(\rho)[\Delta])$,
+which is the stated form by step $\langle1\rangle2$ (the operator $C^{-1}$ is symmetric).
+
+\step{1}{4} $C_{p_\tau\nu}\le\tfrac12$, so $D^2\roof_\tau\ge2\tau$.
+\pf For a unit traceless $X$, $y_X$ takes values between its extreme eigenvalues $x_{\max},x_{\rm
+low}$, and a random variable with values in an interval of length $\ell$ has variance at most
+$\ell^2/4$. Here $\ell^2\le2(x_{\max}^2+x_{\rm low}^2)\le2\Tr X^2=2$.
+\qedstep{1} \pf Steps $\langle1\rangle1$--$\langle1\rangle4$.
+\end{proof}
+
+\paragraph{One qubit.} At $\rho=\tfrac12(I+sZ)$, $0\le s<1$, and $f=0$, symmetry under rotations
+about the $z$-axis and uniqueness give $W_\tau=\tau\kappa Z$ (traceless gauge), $p_\tau\propto
+e^{\kappa n_z}$, where $\kappa$ solves $L(\kappa)=s$ for the Langevin function
+$L(\kappa)=\coth\kappa-1/\kappa$ (the height is uniform on $[-1,1]$ under $\nu$, by \eqref{eq:anf-beta}).
+Then $\roof_\tau(\rho)=\tau\big(\kappa s-\ln(\sinh\kappa/\kappa)\big)$. In the unit directions
+$Z/\sqrt2$ and $X/\sqrt2,Y/\sqrt2$ the covariance is $L'(\kappa)/2$ and $L(\kappa)/(2\kappa)$ (use
+$\E n_z^2=L'+L^2=1-2L/\kappa$), so the curvatures are $2\tau/L'(\kappa)$ along the axis and
+$2\tau\kappa/L(\kappa)=2\tau\kappa/s$ across it. As $s\to1$, $\sinh\kappa=\tfrac12e^\kappa(1-e^{-2\kappa})$ and
+$1-s=1/\kappa-(\coth\kappa-1)$ give $2\lambda_{\min}=1/\kappa$ and
+$\roof_\tau(\rho)=\tau(\ln(1/\lambda_{\min})-1)$ up to errors of order $\kappa e^{-2\kappa}$: the lower bound of
+Statement~1(iv) is attained in the limit, so it cannot be improved for $r=2$. The axial curvature
+grows like $\tau/(2\lambda_{\min}^2)$ and the two transverse ones like $\tau/\lambda_{\min}$.
+
+\paragraph{Check.} The script \texttt{test/an-fieldfit/check\_an-fieldfit.py} (command in its header)
+works on one qubit with a cost without symmetry and a mean of full rank, integrating over the Bloch
+sphere by Gauss--Legendre nodes in the height and equally spaced azimuths. It fits $W_\tau$ by
+Newton's method on $\Phi_\tau$, checks the mean, compares the gap identity \eqref{eq:anf-gap} on
+other laws of the same mean, compares the gradient and Hessian of $\roof_\tau$ by central finite
+differences with $W_\tau$ and $\tau C_{p_\tau\nu}^{-1}$, checks the bounds of Statement~1(iii)--(v)
+and the closed qubit formulas for $f=0$. Its output is \texttt{runs/an-fieldfit/check.txt}:
+\begingroup
+\small\ttfamily\raggedright\obeylines\catcode`\_=12 \catcode`\^=12
+\InputIfFileExists{runs/an-fieldfit/check.txt}{}{%
+  \InputIfFileExists{../runs/an-fieldfit/check.txt}{}{%
+    \InputIfFileExists{../../runs/an-fieldfit/check.txt}{}{(output file not found)}}}
+\par\endgroup
+
+\begin{remark}[What is not established here]
+That $\roof_\tau(\rho)\downarrow\roof_f(\rho)$ as $\tau\downarrow0$, with a rate, and what the limit
+of $p_\tau\nu$ is, are not proved here (Statement~1(v) gives only monotonicity and
+$\roof_\tau\ge\roof_f$); that is the cooling node of line E. Nothing is said about the dependence of
+$W_\tau$ on $f$, nor about $\tau\to\infty$. The bounds in Statement~1(iii) are not claimed sharp;
+the factor~$2$ in the spread bound comes from the choice $h^2=\lambda_{\min}/2$.
+\end{remark}
+
+\begin{remark}[Closest prior results]
+Statement~1 is the classical theory of exponential families, specialised. Read
+$e^{-f/\tau}\nu$ (normalised) as a base law on the rays and the real coordinates of $P$ in a basis of
+traceless matrices as the statistics; the family $q_W\nu$ is then an exponential family, minimal
+because no nonzero traceless $X$ has $y_X$ constant. Wainwright and Jordan (author edition), Prop.~2,
+Eqs.~(3.40)--(3.41b), give smoothness of the log-partition function and the mean and covariance as
+its first two derivatives (step $\langle1\rangle2$); Prop.~3 the injectivity of the mean map for a
+minimal family; Thm.~1 that the mean map is onto the interior of the set of achievable means (here
+the full-rank states); Thm.~2, Eqs.~(3.43)--(3.46), the conjugate duality, with the minimiser the
+family member of matching mean. Statement~2 is the standard fact that the Hessians of a smooth
+strictly convex function and of its conjugate are inverse. What this node adds is the elementary
+proof in this setting (the gap identity \eqref{eq:anf-gap} replaces the general duality theorem and
+the cap estimate replaces the appeal to the interior), the explicit bound on the fitted field and
+on the smoothed roof in terms of $\osc f$, $r$, $\tau$, $\lambda_{\min}$, the behaviour at the
+boundary of the state space (with a lower bound that is attained in the limit for a qubit), and the
+reading of the dual objective as a smoothed dual value of \texttt{rf-duality}. Nothing in
+Statements~1--2 is claimed as new mathematics.
+\end{remark}
+
+\begin{remark}[Proposed dictionary entries]
+$\Lambda_\tau(W)=\tau\ln\int e^{-g_W/\tau}\dd\nu$ (smoothed minimum of $g_W$: $-\Lambda_\tau(W)\to e(W)$
+as $\tau\to0$); $\Phi_\tau(W)=\Tr(W\rho)-\Lambda_\tau(W)$, the smoothed dual value; the Gibbs law
+$q_W\nu$ of a field $W$ at temperature $\tau$ and its mean $m(W)$. The dictionary's
+\emph{Gibbs density} entry may then read ``$p_\tau=q_{W_\tau}$, $W_\tau$ unique up to $cI$, existence
+for $\rho$ of full rank on the support of $\nu$''. The spread $s(W)=\lambda_{\max}(W)-\lambda_{\rm
+low}(W)$. The convention that $\roof_\tau$ uses $\nu$ on the rays of $\supp\rho$ should say that
+the smoothed roofs of different faces do not join continuously (Statement~1(iv)).
+\end{remark}
+
+\begin{remark}[References fetched]
+None. The exponential-family source was already in \texttt{refs/}, folder
+\texttt{wainwright-2008-}\allowbreak\texttt{exponential-families}, and was read there (author edition,
+Sections~3.5--3.6).
+\end{remark}
+
+\begin{remark}[Is this the natural form?]
+Yes in substance: the smoothed roof is the conjugate of the smoothed minimum $\Lambda_\tau$, exactly
+as the roof is the conjugate of $-e(W)$ (\texttt{rf-duality}), and the gap identity
+\eqref{eq:anf-gap} is the smoothed form of the gap identity there (whose gap is the mean of
+$g_W-e(W)$, here a relative entropy). A more symmetric statement would treat the roof and the
+smoothed roof as one family, with the dual value $\Tr(W\rho)-\Lambda_\tau(W)$ for $\tau\ge0$ and
+$\Lambda_0=-e$; the cooling node would then be the statement that this family is continuous at
+$\tau=0$. The one choice made here is to fix $\nu$ on a fixed space and let the boundary be
+infinite; following the faces instead (the dictionary's convention) is the same theorem on each face.
+\end{remark}

@@ -1,0 +1,40 @@
+an-curvature check. Random ensembles: m rays from Haar isometries, seed 7.
+
+r = 2: 1200 ensembles (spectra [[0.5, 0.5], [0.7, 0.3], [0.95, 0.05], [0.999, 0.001]], m in r, r+1, r^2, 2r^2, 40)
+  max violation of C <= V_rho: 5.4e-16; max |trace C - (1 - Tr rho^2)|: 1.4e-15
+  max |Tr(Y_D C) - kappa_D/(r+1)| + |Tr Y_D - 1| over random unit D: 9.4e-16; min kappa_D/lambda_min = 1.0000 (>= 1)
+  min lambda_1/(lambda_min/(r+1)) = 1.1332 (>= 1)
+  min lambda_(r-1)/(lambda_min/(r^2-r+1)) = 1.1332 (>= 1); min lambda_(r-1)/(lambda_min/(r+1)) = 1.1332 (conjecture: >= 1)
+  min lambda_1/((1 - Tr rho^2)/3) = 1.0718 (>= 1)
+
+r = 3: 1500 ensembles (spectra [[0.3333333333333333, 0.3333333333333333, 0.3333333333333333], [0.5, 0.3, 0.2], [0.8, 0.1, 0.1], [0.98, 0.01, 0.01], [0.45, 0.45, 0.1]], m in r, r+1, r^2, 2r^2, 40)
+  max violation of C <= V_rho: 5.5e-16; max |trace C - (1 - Tr rho^2)|: 1.9e-15
+  max |Tr(Y_D C) - kappa_D/(r+1)| + |Tr Y_D - 1| over random unit D: 7.9e-16; min kappa_D/lambda_min = 1.0000 (>= 1)
+  min lambda_1/(lambda_min/(r+1)) = 1.3832 (>= 1)
+  min lambda_2/(lambda_min/(r+1)) = 1.2984 (>= 1)
+  min lambda_(r-1)/(lambda_min/(r^2-r+1)) = 2.2723 (>= 1); min lambda_(r-1)/(lambda_min/(r+1)) = 1.2984 (conjecture: >= 1)
+
+r = 4: 1200 ensembles (spectra [[0.25, 0.25, 0.25, 0.25], [0.4, 0.3, 0.2, 0.1], [0.7, 0.1, 0.1, 0.1], [0.97, 0.01, 0.01, 0.01]], m in r, r+1, r^2, 2r^2, 40)
+  max violation of C <= V_rho: 6.8e-16; max |trace C - (1 - Tr rho^2)|: 2.4e-15
+  max |Tr(Y_D C) - kappa_D/(r+1)| + |Tr Y_D - 1| over random unit D: 8.5e-16; min kappa_D/lambda_min = 1.0000 (>= 1)
+  min lambda_1/(lambda_min/(r+1)) = 1.8992 (>= 1)
+  min lambda_2/(lambda_min/(r+1)) = 1.6415 (>= 1)
+  min lambda_(r-1)/(lambda_min/(r^2-r+1)) = 3.7241 (>= 1); min lambda_(r-1)/(lambda_min/(r+1)) = 1.4324 (conjecture: >= 1)
+
+Equality cases.
+qubit, five rays, s = 0.0: mean error 4.7e-17; eigenvalues of C = [0.166666666667, 0.166666666667, 0.166666666667], (1 - Tr rho^2)/3 = 0.166666666667
+qubit, five rays, s = 0.3: mean error 1.1e-16; eigenvalues of C = [0.151666666667, 0.151666666667, 0.151666666667], (1 - Tr rho^2)/3 = 0.151666666667
+qubit, five rays, s = 0.8: mean error 1.1e-16; eigenvalues of C = [0.06, 0.06, 0.06], (1 - Tr rho^2)/3 = 0.060000000000
+qutrit, 12 rays of four mutually unbiased bases: mean error 1.1e-16; eigenvalues of C in [0.083333333333, 0.083333333333], 1/12 = 0.083333333333
+
+SDP at I/3 over ensembles on 712 rays (700 uniform + the 12 above), solver Clarabel:
+  X_1 = diag[0.8165, -0.4082, -0.4082]: least largest variance on X_1-perp = 0.08333333 (prediction 1/12 = 0.08333333)
+  X_1 = diag[0.78, -0.1811, -0.599]: least largest variance on X_1-perp = 0.08333333 (prediction 1/12 = 0.08333333)
+  X_1 = diag[0.7071, 0.0, -0.7071]: least largest variance on X_1-perp = 0.08333333 (prediction 1/12 = 0.08333333)
+
+qutrit Gibbs reweighting of 3000 uniform rays (seed 7), tau = 0.05, spectrum (0.6, 0.3, 0.1):
+  mean error 6.7e-16; max |finite-difference Hessian - tau C^-1| / max |tau C^-1| = 1.4e-05
+  curvatures (eigenvalues of tau C^-1) = [0.3248, 0.39144, 0.54843, 0.90391, 1.07114, 1.45767, 2.98573, 3.54271]
+  two smallest <= 4 tau/lambda_min = 2.0000: True; all >= 2 tau = 0.1: True
+
+command: bin/light -- .venv/bin/python test/an-curvature/check_an-curvature.py; commit 9e4e1fa

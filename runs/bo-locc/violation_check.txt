@@ -1,0 +1,6 @@
+# verify_violation.py: independent re-check of finite-N violations (node bo-locc)
+# command: bin/light -- .venv/bin/python test/bo-locc/verify_violation.py ; commit e5ddd7f
+# M_3 = (I - Alice symmetriser)/3, occupation basis, Clarabel; floating point, not certified
+violation_N3_trial20.npz: party B, outcomes 2, p = [0.3814, 0.6186], L_3(rho) <= 0.00003896 (t = 1.9e-06), sum_x p_x L_3(rho_x) >= 0.00020824, margin +1.693e-04
+violation_N3_trial32.npz: party A, outcomes 3, p = [0.2282, 0.3479, 0.4239], L_3(rho) <= 0.00175453 (t = 1.2e-06), sum_x p_x L_3(rho_x) >= 0.00201780, margin +2.633e-04
+violation_N3_trial33.npz: party B, outcomes 2, p = [0.4541, 0.5459], L_3(rho) <= 0.00008220 (t = 2.0e-07), sum_x p_x L_3(rho_x) >= 0.00016294, margin +8.074e-05

@@ -1,0 +1,373 @@
+\nodehead{bo-rate}{The logarithmic loss in the formation level}{draft}
+  {\texttt{bo-lastparticle}, Statement~1; \texttt{bo-schur}, Statements~1--2;
+   \texttt{rf-duality}, Statement~1; \texttt{rf-flat}, Statement~2.
+   Matsumoto--Hayashi, Lemma~1 and Eqs.~(3), (C1); Keyl--Werner, Eq.~(16)
+   and the weight following it; Ruskai, Thms.~3 and~6}
+
+For two qubits in the span of $\ket{00},\ket{11}$, the number of ones on
+Alice's side fluctuates even when every pair occupies the same entangled ray.
+The uncertainty of that count costs about half a logarithm of the number of
+pairs. The level also allows the pairs to be correlated. To bound how much
+that can save, measure all but one pair and use the measurement to predict
+Alice's state on the remaining pair.
+
+\hyp{H1}{$\rho$ is a density matrix on finite-dimensional $A\otimes B$ and
+$N\ge1$ is an integer. Write $a=d_A$, $B_0=\supp(\Tr_A\rho)$ and
+$q=a\dim B_0$. Write $\Delta(\rho)$ for the least trace distance
+$\frac12\norm{\rho-\xi}_1$ to a mixture $\xi$ of pure product states.}
+\hyp{H2}{For the two-qubit refinement take the dictionary's logical
+state $\rho_s$ with fixed $0<s<1$.}
+
+\begin{statement}[Finite bounds at every state]
+Under \usehyp{H1},
+\begin{equation}\label{eq:bor-rate}
+ \frac{\Delta(\rho)^2}{2}\,\frac{\log_2(N+1)}{N}
+ \ \le\ \EF(\rho)-L_N^S(\rho)
+ \ \le\ \log_2\!\left(1+\frac{q-1}{N}\right)
+   +\frac{q-1}{N+q-1}\log_2N
+   +\frac{(a-1)(a+2)}{2N}\log_2(N+a).
+\end{equation}
+Thus the gap is zero for a separable state and of order $\log N/N$ for
+every fixed entangled state. For $N\ge2$ an explicit upper coefficient
+multiplying $\log_2N/N$ is
+\[
+  (1+1/\ln2)(q-1)
+   +\tfrac12 (a-1)(a+2)\big[1+\log_2(1+a/2)\big].
+\]
+Here $q\le a\min(d_B,ar)$. The estimate is uniform as $\lambda_{\min}$
+tends to zero.
+\end{statement}
+
+\begin{proof}
+\step{1}{1} Turn the prediction on the last pair into a linear observable.
+\pf Positivity and the vanishing expectation of the projector onto
+$A\otimes B_0^\perp$ in $\rho$ put every orbital of $V$ in $A\otimes B_0$. The $r$ eigenvectors
+spanning $V$ have at most $ar$ Schmidt vectors on Bob's side in total.
+Use the full space $A\otimes B_0$ for the measurement, including for
+inputs supported in $\Sym^N V$. At outcome $z$ predict the pair state
+\[
+ T_z=\frac{I+(N-1)P_z}{N+q-1},\qquad T_{z,A}=\Tr_{B_0}T_z .
+\]
+Measure $N-1$ pairs by the condensate measurement and draw a pure ray $w$
+from the conditional state of the last pair. By \texttt{bo-lastparticle},
+Statement~1, in dimension $q$,
+\begin{equation}\label{eq:bor-fidelity}
+  \E P_w=\Gamma^{(1)},\qquad \E\Tr(P_wP_z)=\frac{N}{N+q-1}.
+\end{equation}
+For $N=1$ draw $z$ uniformly, independently of a pure decomposition of the
+input. Then $\E P_z=I/q$ gives the same identities.
+Write $\sigma_w=\Tr_{B_0} P_w$. The expected value of
+$-\Tr(\sigma_w\log_2 T_{z,A})$ is $\Tr(K\Gamma)$, where on the ambient symmetric space $K$ is the
+compression of
+\[
+  \binom{N+q-2}{N-1}
+  \int \big[(-\log_2 T_{z,A})\otimes I_{B_0}\big]\otimes P_z^{\otimes(N-1)}
+              \,\dd\nu(z).
+\]
+Here $\nu$ is uniform on the rays of the $q$-dimensional space.
+This is the measurement rule on the first displayed pair and the remaining
+$N-1$ pairs. The term in brackets uses only the conditional mean of $P_w$.
+
+\step{1}{2} For every ambient bosonic input, the price of this prediction
+over the mean orbital entropy is at most
+\[
+ e_N=\log_2\!\left(1+\frac{q-1}{N}\right)
+                +\frac{q-1}{N+q-1}\log_2N .
+\]
+\pf The excess at $(z,w)$ is the relative entropy
+$D(\sigma_w\Vert T_{z,A})$. It is nonnegative, and discarding Bob can
+only decrease it (Ruskai, Thm.~3, Eq.~(16), and Thm.~6, Eq.~(32)).
+These inequalities extend to a singular first input by replacing $P_w$ with
+$(1-\epsilon)P_w+\epsilon I/q$ and taking $\epsilon\downarrow0$, since
+$T_z$ is strictly positive and entropy is continuous in finite dimension. On the full pair the relative entropy of the pure input is
+\[
+ D(P_w\Vert T_z)=-\bra w\log_2 T_z\ket w
+     =\log_2(N+q-1)-\Tr(P_wP_z)\log_2 N .
+\]
+Its mean is exactly $e_N$ by \eqref{eq:bor-fidelity}. In particular
+\begin{equation}\label{eq:bor-predict}
+ \EF(\Gamma^{(1)})\le\E S(\sigma_w)
+           \le\Tr(K\Gamma)\le\E S(\sigma_w)+e_N .
+\end{equation}
+The first inequality uses the exact ensemble in \eqref{eq:bor-fidelity}.
+
+\step{1}{3} On an ambient sector $\lambda$, $K$ is scalar, with value
+at most $H(\lambda/N)+e_N$.
+\step{2}{1} There is just one sector for each pair of matching local labels.
+\pf In the separate Schur decompositions on $A$ and $B_0$, the vectors fixed
+by simultaneous permutations select the invariant lines in
+$[\lambda]\otimes[\mu]$. The permutation representations can be taken
+real orthogonal. An invariant tensor is therefore a matrix intertwining
+the two permutation actions. Between inequivalent irreducible actions
+this matrix vanishes, and for equal actions it is scalar, since its kernel and
+image are invariant, and one can subtract an eigenvalue in the equal case.
+This gives one copy of $U_\lambda^A\otimes U_\lambda^{B_0}$ for each diagram
+present on both sides (Matsumoto--Hayashi, Eq.~(1), Lemma~1 and its proof).
+The measurement and prediction in step $\langle1\rangle1$ are unchanged
+as an observable by independent changes of basis on the two spaces.
+Indeed $z$ changes variables, and $T_{z,A}$ conjugates by Alice's change of basis.
+A matrix commuting with Alice's unitaries has zero blocks between
+inequivalent $U_\lambda^A$ and is identity on each such factor times
+a matrix on Bob's factor, by the same kernel argument applied to its
+matrix entries. Commutation with Bob's unitaries makes that matrix scalar.
+
+\step{2}{2} Evaluate this scalar on a vector with known one-site Alice state.
+\pf In $U_\lambda^A$ there is a vector on which every diagonal unitary
+$\operatorname{diag}(e^{\ii t_i})$ acts by $e^{\ii\sum_i\lambda_i t_i}$
+(the highest weight, Keyl--Werner, text following Eq.~(16)).
+Take this vector times any unit vector of $U_\lambda^{B_0}$ in the sector.
+Its one-site Alice state is diagonal by phase invariance. The total number
+of particles in basis vector $i$ has value $\lambda_i$, by differentiating
+the phase in $t_i$. Permutation symmetry divides this expectation equally
+among the sites, so the one-site state is $\operatorname{diag}(\lambda/N)$.
+Entropy concavity now gives $\E S(\sigma_w)\le H(\lambda/N)$ by
+\eqref{eq:bor-fidelity}. Applying \eqref{eq:bor-predict} gives the claim.
+
+\step{1}{4} Compare each scalar to the actual reading of the sector.
+\pf Pad $\lambda$ to $a$ rows. The dimension determinant of Matsumoto--Hayashi,
+Eq.~(C1), gives, with $1/k!=0$ for negative integers $k$,
+\[
+ f^\lambda=N!\det\!\left[\frac1{(\lambda_i-i+j)!}\right]_{i,j=1}^a
+  =\frac{N!\prod_{i<j}(\lambda_i-\lambda_j+j-i)}
+          {\prod_i(\lambda_i+a-i)!}
+  \ \ge\ \binom N{\lambda_1,\ldots,\lambda_a}(N+a)^{-a(a-1)/2}.
+\]
+Indeed, multiplying row $i$ by $(\lambda_i+a-i)!$ leaves the monic falling
+factorials in $\lambda_i+a-i$ of degrees $a-1,\ldots,0$. Their determinant
+is the displayed product of differences. Each difference is an integer at
+least one, and replacing the larger factorials by $\lambda_i!$ costs at
+most $a(a-1)/2$ factors bounded by $N+a$.
+In $N$ independent draws with probabilities $\lambda_i/N$, the count
+$\lambda$ is a mode. Moving an excess count $k_i>\lambda_i$ to a deficient
+$k_j<\lambda_j$ multiplies the mass by
+$k_i\lambda_j/[(k_j+1)\lambda_i]\ge1$ on the positive-probability counts.
+There are at most $(N+1)^{a-1}$ counts, since the first $a-1$ fix the last.
+The mass at the mode is therefore at least $(N+1)^{1-a}$, while its exact
+value is $\binom N{\lambda_1,\ldots,\lambda_a}2^{-NH(\lambda/N)}$.
+Combining these bounds gives the sector comparison
+\[
+ H(\lambda/N)\le \frac{\log_2 f^\lambda}{N}
+                      +\frac{(a-1)(a+2)}{2N}\log_2(N+a).
+\]
+The scalar inequalities of step
+$\langle1\rangle3$ now hold as an operator upper bound on $K$ by $M_N$
+plus the right-hand side of \eqref{eq:bor-rate} times the identity.
+They remain true in expectation on $\Sym^N V$. Apply \eqref{eq:bor-predict}
+to a minimiser there to obtain the upper bound. The stated coefficient
+uses $\ln(1+x)\le x$ and $N+a\le N(1+a/2)$ for $N\ge2$.
+
+\step{1}{5} A Schmidt occupation count contributes its whole uncertainty to
+the loss on a condensate.
+\pf Let $\sigma$ be Alice's state on the orbital and let a subset of its
+eigenbasis carry mass $p$. In $\sigma^{\otimes N}$ the number of sites in
+that subset has the binomial law $\operatorname{Bin}(N,p)$ (the number of
+successes in $N$ independent trials). It commutes with the state and with
+permutations. On a Schur block it acts only on $U_\lambda^A$, tensored with
+identity on $[\lambda]$. The entropy identity in the proof of
+\texttt{bo-schur}, Statement~1, says that $NS(\sigma)-\langle C_N\rangle$
+is the entropy after the maximally mixed $[\lambda]$ factors are discarded
+and the label is kept. The count still commutes with that remaining state
+and has the same law there. In a joint eigenbasis, grouping its eigenvalues
+by count can only decrease their Shannon entropy. Thus
+\begin{equation}\label{eq:bor-count}
+ NS(\sigma)-\langle C_N\rangle\ \ge\ H(\operatorname{Bin}(N,p)).
+\end{equation}
+
+\step{1}{6} With $v=2\min(p,1-p)$ the count entropy is at least
+$\tfrac v2\log_2(N+1)$, and for $v>0$ it is also at least
+$\tfrac12\log_2((N+1)v)$.
+\pf By exchanging success and failure take $p\le1/2$. In each slot
+toss a fair coin with probability $v$ and otherwise report zero. Given
+the number $J$ of tossed coins, the count is $\operatorname{Bin}(J,1/2)$.
+The largest mass for $2k$ fair coins is
+$\prod_{i=1}^k(2i-1)/(2i)\le1/\sqrt{2k+1}$: square the product and
+use $(2i)^2\ge(2i-1)(2i+1)$. For $2k-1$ coins the largest mass is the
+same as for $2k$. Hence conditional entropy is at least
+$\tfrac12\log_2(J+1)$. Forgetting $J$ increases entropy, and
+$\log_2(J+1)\ge (J/N)\log_2(N+1)$ by concavity. This gives the first
+bound since $\E J=Nv$. For the second, integrating $(1-v+vx)^N$
+over $0\le x\le1$ gives
+$\E[1/(J+1)]=[1-(1-v)^{N+1}]/[(N+1)v]$.
+Jensen's inequality for $-\log_2$ gives the result.
+
+\step{1}{7} Use the distance to product preparations to make the lower
+coefficient explicit.
+\pf Take a finite optimal ensemble, which exists by \texttt{rf-duality},
+Statement~1. On each orbital let $m$ be its largest Schmidt weight. Among the
+partial sums of all Schmidt weights, starting at zero, one is within $m/2$
+of $1/2$: the interval crossing $1/2$ has length at most $m$. The corresponding
+subset satisfies $v\ge1-m$. Replacing each orbital by the product of its
+leading Schmidt vectors gives a separable mixture at trace distance at most
+$\E\sqrt{1-m}$ from $\rho$, by the dictionary's pure-state distance and
+the triangle inequality. Hence $\E(1-m)\ge\Delta(\rho)^2$.
+The lift of the optimal ensemble is feasible for $L_N^S$. Average
+\eqref{eq:bor-count} and use step $\langle1\rangle6$ to obtain the lower
+bound in \eqref{eq:bor-rate}.
+\qedstep{1} \pf The separable states form a compact convex hull of product
+rays (the finite-mixture reduction of \texttt{rf-duality}, Statement~1,
+applies to this compact set), so $\Delta(\rho)>0$ at every entangled state.
+For separable states $\EF=0$ and $0\le L_N^S\le\EF$ by \texttt{bo-schur},
+Statement~2.
+\end{proof}
+
+\begin{statement}[Half a logarithm for the logical qubit]
+Under \usehyp{H2},
+\begin{equation}\label{eq:bor-half}
+ N\big[F(s)-L_N^S(\rho_s)\big]=\tfrac12\log_2N+O_s(1).
+\end{equation}
+The following choices make the remainder and its range explicit. Set
+$t_-=t_*/2$, $t_+=(t_*+1/2)/2$, $\gamma=t_+/(1-t_+)$ and
+\[
+ h_\gamma=-\log_2(1-\gamma)-\frac{\gamma}{1-\gamma}\log_2\gamma,\qquad
+ \kappa_s=\min\{g(t_-,0),g(t_+,0)\}-g(t_*,0)>0 .
+\]
+For $N\ge[(1/\ln2+\sqrt 2\,b)/\kappa_s]^2$,
+\begin{equation}\label{eq:bor-remainder}
+ \tfrac12\log_2(2t_*)
+ \ \le\ N\big[F(s)-L_N^S(\rho_s)\big]-\tfrac12\log_2N
+ \ \le\ 2+h_\gamma+\frac{b}{2\sqrt{t_-(1-t_-)}} .
+\end{equation}
+The lower inequality holds for every $N\ge1$.
+\end{statement}
+
+\begin{proof}
+\step{1}{1} On occupation $n$, the exact extensive yield is a binomial
+logarithm less the uncertainty of the permutation type.
+\pf The logical occupation vector is the uniform superposition of
+$\ket{x}_A\ket{x}_B$ over strings $x$ with $n$ ones. Tracing out Bob kills
+the cross terms, also between different occupations. Fold by reversal to
+$m=\min(n,N-n)$ and put $B_j=\binom Nj$, $B_{-1}=0$. Alice's spin
+$N/2-j$ ranges over the magnetic quantum numbers $-(N/2-j),\ldots,N/2-j$
+once in each spin multiplet. Thus there are $f_j$ states of the required
+magnetic quantum number $N/2-n$ for each $0\le j\le m$
+(Matsumoto--Hayashi, Eq.~(2) and the text below it).
+Equivalently, the multiplicities are the successive differences
+$B_j-B_{j-1}$, since summing them up to $j$ counts all $B_j$ strings.
+With $w_j=f_j/B_m$ for $0\le j\le m$,
+\begin{equation}\label{eq:bor-diagonal}
+ c_{N,n}=\sum_{j=0}^m w_j\log_2 f_j=\log_2 B_m-H(w).
+\end{equation}
+
+\step{1}{2} For all $t=m/N$ the binomial term satisfies
+$\log_2 B_m\ge Nh_2(t)-\frac12\log_2 N-2$.
+\pf For $0<m<N$, $m$ is a mode of $\operatorname{Bin}(N,m/N)$ by the
+ratio of successive probabilities. Its variance is at most $N/4$, so the
+interval within $\sqrt N$ of $m$ has probability at least $3/4$ by
+Chebyshev's inequality. It has at most $2\sqrt N+1$ integers, hence the
+mode has probability at least $1/(4\sqrt N)$. Its probability is
+$B_m\,2^{-Nh_2(t)}$. The endpoint $m=0$ gives the inequality directly.
+
+\step{1}{3} $H(w)\le \log_2(N+1)$ everywhere and $H(w)\le h_\gamma$
+whenever $t\in[t_-,t_+]$.
+\pf The first bound counts the possible labels. For the second, the
+number $k=m-j$ has tail
+\[
+ \Pr\{m-j\ge l\}=\frac{B_{m-l}}{B_m}\le
+       \left(\frac{m}{N-m+1}\right)^l\le\gamma^l
+       \qquad(1\le l\le m).
+\]
+The equality telescopes the multiplicities. Summing the tail bounds the
+mean by $\gamma/(1-\gamma)$. Nonnegativity of the relative entropy from
+the geometric probabilities $(1-\gamma)\gamma^k$ gives
+$H(w)\le-\log_2(1-\gamma)-\E k\log_2\gamma\le h_\gamma$.
+
+\step{1}{4} A fixed one-body field gives the required lower bound on $L_N^S$.
+\step{2}{1} Subtracting $b\,\dG(X)/N$ from $M_N$ reduces its mean on every
+feasible state by $bs$. The neighbouring off-diagonal entries
+of this new matrix are $-b\sqrt{(n+1)(N-n)}/N$, since flipping a logical
+mode removes a boson from one occupation and adds it to the other.
+For a unit vector, $2|v_n v_{n+1}|\le |v_n|^2+|v_{n+1}|^2$ bounds the
+expectation below by the minimum, over rows, of the diagonal entry less the
+sum of the absolute off-diagonal entries. Folding gives
+\[
+ \min_{t=m/N}\left[\frac{c_{N,m}}{N}-b\,R_N(t)\right],\qquad
+ R_N(t)=\sqrt{t(1-t)+(1-t)/N}+\sqrt{t(1-t)+t/N}.
+\]
+\pf The two root terms are the right and left entries of the original
+full matrix, with a missing neighbour contributing zero at a pole.
+Globally $R_N(t)-x(t)\le\sqrt{2/N}$ by $\sqrt{y+z}\le\sqrt y+\sqrt z$.
+For $0<t\le1/2$ rationalising each difference improves the excess to
+$1/[2N\sqrt{t(1-t)}]$.
+
+\step{2}{2} Localise the minimum using the classical field.
+\pf On $[0,1/2]$, $g(t,0)=F(x(t))-b\,x(t)$ decreases to its unique
+minimum $F(s)-bs$ at $t_*$ and then increases. Indeed $x$ increases,
+$b=F'(s)>0$ and $F$ is strictly convex by \texttt{rf-flat}, Statement~2,
+proof step $\langle1\rangle1$. Outside $[t_-,t_+]$ the excess is at least
+$\kappa_s$. There it pays for the type entropy and the row-sum error:
+\[
+ \frac{H(w)}N+b(R_N(t)-x(t))
+   \le \frac{1/\ln2+\sqrt2\,b}{\sqrt N}\le\kappa_s,
+\]
+where $\ln(1+N)\le\sqrt N$ follows by integrating
+$1/(1+x)\le1/(2\sqrt x)$. Inside the interval, steps
+$\langle1\rangle3$ and $\langle2\rangle1$ bound the same cost by
+$[h_\gamma+b/(2\sqrt{t_-(1-t_-)})]/N$.
+Combining these estimates with \eqref{eq:bor-diagonal} and step
+$\langle1\rangle2$, then restoring $bs$, gives the upper inequality
+of \eqref{eq:bor-remainder}.
+
+\step{1}{5} The two condensates in a flat optimal preparation attain the
+opposite bound to within a constant per block.
+\pf Mix the two zero-phase orbitals of populations $t_*$ and $1-t_*$
+equally. Their mean is $\rho_s$ and both entropies are $\EF(\rho_s)=F(s)$
+by \texttt{rf-flat}, Statement~2. Their lifted mixture is feasible. On
+either orbital the less frequent Schmidt basis state has mass $t_*$.
+Equation~\eqref{eq:bor-count} and the second estimate of step
+$\langle1\rangle6$ of the first proof give a loss of at least
+$\tfrac12\log_2((N+1)2t_*)$ bits per block.
+\qedstep{1} \pf Steps $\langle1\rangle4$ and $\langle1\rangle5$ give
+\eqref{eq:bor-remainder}, hence \eqref{eq:bor-half}.
+\end{proof}
+
+\paragraph{Check.}
+At $s=4/5$ the exact formation is $\log_2 5-8/5$. The fair mixture of the
+two basis poles is at trace distance $s/2$. The Bell projector has
+probability $(1+s)/2$ on $\rho_s$ and at most $1/2$ on any product state
+by Cauchy--Schwarz, so $\Delta(\rho_s)=s/2$.
+The deterministic \texttt{test/bo-rate/check\_bo-rate.py} proposes a
+field and a real, reversal-even trial vector. The independent integer
+checker encloses every logarithm in \eqref{eq:bor-diagonal}.
+Positive elimination pivots of the full tridiagonal matrix certify
+the proposed lower field bound. For the upper bound the checker
+encloses the trial vector's $X$-mean. A mixture with the fair poles
+or with the $+X$ condensate gives exactly $s$, and reality and reversal
+give zero $Y$- and $Z$-means. For both $N=1$ and $N=2$ the interval reduces to zero. At $N=3$, if $y$ is the probability of the two middle
+occupations, the energy is $2y/9$ and
+$s\le 2y/3+2\sqrt{y(1-y)/3}$ by Cauchy--Schwarz on the adjacent
+amplitudes (and convexity of the constraint region for mixtures).
+An even nonnegative vector attains equality. Solving for the least
+$y$ gives $(9-\sqrt{17})/60$ for the level, as checked independently.
+All sizes, solver tolerances, outward-rounded intervals and the fit
+are in \texttt{runs/bo-rate/levels.csv}.
+\IfFileExists{../runs/bo-rate/check.tex}{\input{../runs/bo-rate/check.tex}}{%
+  \IfFileExists{runs/bo-rate/check.tex}{\input{runs/bo-rate/check.tex}}{\input{../../runs/bo-rate/check.tex}}}
+
+\begin{remark}[Closest prior results and the remaining coefficient]
+Matsumoto--Hayashi, Eq.~(3), compare a single sector's log dimension with
+its row entropy. For copies of a pure state with distinct positive Schmidt
+weights, the discussion of Eq.~(8) and Appendices B--C give the logarithmic
+term of the mean yield. In \texttt{bo-formation}, Statement~1, comparing
+smaller blocks gives the convergence bound of order $(\log N/N)^{1/3}$ after
+minimisation at fixed marginal. Here \eqref{eq:bor-predict} compares one
+linear observable with the entropy of an exact preparation at that marginal.
+The coefficient $1/2$ in \eqref{eq:bor-half} survives minimisation over all
+bosonic preparations. The general state-dependent leading coefficient and
+the constant term in \eqref{eq:bor-half} remain open here.
+\end{remark}
+
+\begin{remark}[Proposed dictionary entries]
+$\Delta(\rho)$ in this node is the trace distance to the bipartite separable
+states. If used across nodes, a subscript denoting separability would
+distinguish it from other local uses of $\Delta$. The predictor $T_z$,
+its observable $K$ and the constants in \eqref{eq:bor-remainder} are local.
+\end{remark}
+
+\begin{remark}[Is this the natural form?]
+The measured orbital predicts the retained pair with a known mean squared
+overlap. Giving the orthogonal directions their share of the prediction
+error makes its mean logarithmic cost explicit, while the retained pair
+carries the exact marginal. On the logical qubit, \eqref{eq:bor-diagonal}
+isolates the half logarithm: near either optimal population the type has
+bounded entropy, and the loss comes from having to specify a binomial count.
+\end{remark}

@@ -16,7 +16,9 @@ Question.
       full rank (so both tests hold there), u(I/3) = -1/3; on the face of span{e1,e2} it has a
       cone at the centre (a lower test with positive Hessian), and on a random face not
       containing e3 a cone at the predicted point; on faces containing e3 it vanishes.
-      The same construction in dimension 4.
+      The same construction in dimension 4. Sharp counts of nonpositive eigenvalues of lower
+      tests at full rank: d^2-3 at generic states, d^2-4 at states whose block is a multiple of I.
+      Statement 2(a) also at lower ranks.
 
 Command (from the repository root):
   bin/light -- .venv/bin/python test/an-equation/check_an-equation.py
@@ -222,6 +224,18 @@ say(f"Sharpness (qutrit, f = ||offdiag P||^2, sigma = diag(0.5,0.3,0.2)): Hessia
     f"test has {nz} zero and {int(np.sum(ev > 1e-6))} positive eigenvalues "
     f"(least positive {ev[ev > 1e-6].min():.4f}).")
 assert nz == 2 and np.sum(ev > 1e-6) == 6
+lr = []
+for dd, rr in [(3, 2), (4, 2), (4, 3), (4, 4)]:
+    w = np.arange(rr, 0, -1, dtype=float)
+    sig = np.zeros((dd, dd), complex)
+    sig[np.arange(rr), np.arange(rr)] = w / w.sum()
+    basisU = [np.pad(B, ((0, dd - rr), (0, dd - rr))) for B in herm_basis(rr)]
+    ev = np.linalg.eigvalsh(hessian_matrix(offd, sig, basisU))
+    nz_ = int(np.sum(np.abs(ev) < 1e-6)); npos = int(np.sum(ev > 1e-6))
+    assert nz_ == rr - 1 and npos == rr * rr - rr and np.allclose(ev[ev > 1e-6], 2, atol=1e-6)
+    lr.append(f"(d,r)=({dd},{rr}): {nz_} zero, {npos} positive")
+say("Sharpness at lower ranks (diagonal states, Hessian on the face of sigma): " + "; ".join(lr)
+    + "; all positive eigenvalues equal 2 to 1e-6.")
 
 # ---------------------------------------------------------------- the qutrit second solution
 def u_block(S):
@@ -308,6 +322,41 @@ Qc = np.stack([v, np.array([0, 0, 1])], axis=1)
 mx = max(abs(u_block(Qc @ random_state(2) @ Qc.conj().T)) for _ in range(500))
 say(f"Face spanned by (e1+i e2)/sqrt2 and e3: max |u| over 500 random states {mx:.1e}.")
 assert mx < 1e-12
+
+# sharp counts at full rank: generic d^2-3 zero / 2 positive (u itself is a lower test);
+# vertex states (block a multiple of I): lower test phi = u(s) - tr(X_E)/2 + ||(X_E)_0||^2,
+# with exactly 3 positive eigenvalues
+def traceless_block(X):
+    B = X[:2, :2]
+    return B - np.trace(B) / 2 * np.eye(2)
+
+
+for d in (3, 4):
+    S = random_state(d)
+    ev = np.linalg.eigvalsh(hessian_matrix(u_block, S, herm_basis(d)))
+    nzg = int(np.sum(np.abs(ev) < 1e-5)); npg = int(np.sum(ev > 1e-5))
+    assert nzg == d * d - 3 and npg == 2
+    diagv = np.array([0.3, 0.3, 0.4]) if d == 3 else np.array([0.2, 0.2, 0.35, 0.25])
+    Sv = np.diag(diagv).astype(complex)
+    phi = lambda T, Sv=Sv: (u_block(Sv) - np.trace((T - Sv)[:2, :2]).real / 2
+                            + float(np.sum(np.abs(traceless_block(T - Sv)) ** 2)))
+    evv = np.linalg.eigvalsh(hessian_matrix(phi, Sv, herm_basis(d)))
+    nzv = int(np.sum(np.abs(evv) < 1e-5)); npv = int(np.sum(evv > 1e-5))
+    assert nzv == d * d - 4 and npv == 3
+    worst_v = np.inf
+    for _ in range(3000):
+        X = rng.normal(size=(d, d)) + 1j * rng.normal(size=(d, d))
+        X = X + X.conj().T
+        X -= np.trace(X) / d * np.eye(d)
+        X *= 0.15 * rng.random() / np.linalg.norm(X)
+        if psd_min(Sv + X) <= 0:
+            continue
+        worst_v = min(worst_v, u_block(Sv + X) - phi(Sv + X))
+    assert worst_v > -1e-12
+    say(f"Sharp counts, d = {d}: at a random full-rank state the Hessian of u has {nzg} zero and "
+        f"{npg} positive eigenvalues (d^2-3 = {d*d-3}); at the vertex state diag({", ".join(f"{x:g}" for x in diagv)}) the "
+        f"lower test phi has {nzv} zero and {npv} positive (d^2-4 = {d*d-4}); min of u - phi over "
+        f"3000 random moves of size <= 0.15: {worst_v:.2e}.")
 
 # ---------------------------------------------------------------- write
 try:

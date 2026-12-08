@@ -1,0 +1,19 @@
+{
+ "case": "q2",
+ "command": "bin/light -m 6 -- .venv/bin/python src/co-grid/run_grid.py q2",
+ "git": "20e68da",
+ "code": "src/co-grid/grid.py (grid_bound, refine=True, seed=0), src/co-grid/check.py",
+ "rho": [
+  [
+   "(0.75+0j)",
+   "(0.15+0.1j)"
+  ],
+  [
+   "(0.15-0.1j)",
+   "(0.25+0j)"
+  ]
+ ],
+ "exact_roof": 0.17249999999999993,
+ "exact_source": "F_Q/4 (rf-ratio, Statement 2)",
+ "columns": "upper/lower/upper_grid certified (exact rationals rounded outward) when certified=True; exact is a float; times on 2 threads"
+}

@@ -1,0 +1,58 @@
+# explore_levels.py: finite-N monotonicity of L_N^S under one local Kraus map (two qubits)
+# command: bin/light -- .venv/bin/python test/bo-locc/explore_levels.py ; commit d7c8ef8
+# numerical (SDP, floating point, not certified); solver SCS eps=1e-9 unless stated
+# columns: N, trial, map kind, party, outcomes, L(rho), sum_x p_x L(rho_x), difference, E_F(rho), solver statuses
+3  0 random A 2 0.00212805 0.00069594 +1.432e-03 0.1815 optimal
+3  1 weak   A 2 0.05271662 0.05245916 +2.575e-04 0.6208 optimal
+3  2 random B 3 0.05668964 0.01908062 +3.761e-02 0.6677 optimal
+3  3 weak   B 2 -0.00000000 0.00000000 -1.805e-12 0.0656 optimal
+3  4 random A 3 0.01832292 0.00278891 +1.553e-02 0.3434 optimal
+3  5 weak   B 2 0.01830381 0.01755882 +7.450e-04 0.3528 optimal
+3  6 random B 2 0.00000000 0.00000000 -1.386e-14 0.0137 optimal
+3  7 weak   B 2 0.01893853 0.01751739 +1.421e-03 0.3854 optimal
+3  8 random A 3 0.00268699 0.00122969 +1.457e-03 0.1368 optimal
+3  9 weak   A 2 0.02946735 0.02925089 +2.165e-04 0.4870 optimal
+3 10 random B 3 -0.00000000 0.00000000 -5.950e-12 0.0032 optimal
+3 11 weak   B 2 0.03991187 0.03679634 +3.116e-03 0.5457 optimal
+3 12 random B 3 0.00854708 0.00497084 +3.576e-03 0.2494 optimal
+3 13 weak   B 2 0.00000000 -0.00000000 +3.330e-12 0.0000 optimal
+3 14 random B 2 0.01703941 0.00786105 +9.178e-03 0.3850 optimal
+3 15 weak   B 2 0.00438036 0.00422973 +1.506e-04 0.2405 optimal
+3 16 random A 2 0.06305637 0.02082666 +4.223e-02 0.7250 optimal
+3 17 weak   B 2 0.00278853 0.00280299 -1.446e-05 0.1848 optimal
+3 18 random B 3 0.07559785 0.06396624 +1.163e-02 0.7669 optimal
+3 19 weak   B 2 0.01038135 0.01004493 +3.364e-04 0.3281 optimal
+3 20 random B 2 0.00003833 0.00020824 -1.699e-04 0.0424 optimal
+3 21 weak   B 2 0.03347573 0.03329353 +1.822e-04 0.5491 optimal
+3 22 random A 3 0.01507190 0.00979655 +5.275e-03 0.3954 optimal
+3 23 weak   A 2 0.00678304 0.00640261 +3.804e-04 0.2586 optimal
+3 24 random A 2 0.01976017 0.01779251 +1.968e-03 0.3581 optimal
+3 25 weak   A 2 0.00090419 0.00083502 +6.917e-05 0.1576 optimal
+3 26 random A 2 0.00353529 0.00022747 +3.308e-03 0.1805 optimal
+3 27 weak   A 2 -0.00000000 0.00000000 -1.402e-10 0.0000 optimal
+3 28 random B 3 0.00123345 0.00012414 +1.109e-03 0.1640 optimal
+3 29 weak   A 2 0.02921047 0.02912290 +8.758e-05 0.3968 optimal
+3 30 random B 2 0.01609898 0.01370262 +2.396e-03 0.3573 optimal
+3 31 weak   B 2 0.00456943 0.00442739 +1.420e-04 0.2293 optimal
+3 32 random A 3 0.00175413 0.00201780 -2.637e-04 0.1932 optimal
+3 33 weak   B 2 0.00008213 0.00016294 -8.081e-05 0.1115 optimal
+3 34 random A 3 -0.00000000 -0.00000000 +1.603e-11 0.0000 optimal
+3 35 weak   B 2 -0.00000000 -0.00000000 +5.121e-12 0.0000 optimal
+3 36 random B 2 0.00007159 0.00000883 +6.277e-05 0.1037 optimal
+3 37 weak   B 2 0.02657981 0.02559147 +9.883e-04 0.4382 optimal
+3 38 random A 3 0.01311649 0.01094234 +2.174e-03 0.3147 optimal
+3 39 weak   A 2 0.00000000 0.00000000 +2.977e-11 0.0066 optimal
+# N=3 trial 32: duality check: L(rho) <= 0.00175413 (mixing weight t = 1.2e-08); sum_x p_x L(rho_x) >= 0.00201780; violation margin +2.637e-04
+# N=3 trial 20: duality check: L(rho) <= 0.00003839 (mixing weight t = 1.6e-07); sum_x p_x L(rho_x) >= 0.00020824; violation margin +1.699e-04
+# N=3 trial 33: duality check: L(rho) <= 0.00008213 (mixing weight t = 1.7e-08); sum_x p_x L(rho_x) >= 0.00016294; violation margin +8.081e-05
+# N=3: trials=40, min difference = -2.637e-04, min over weak maps = -8.081e-05, trials with difference < -1e-6: 4
+# N=3: SCS vs Clarabel max |difference| on 3 states = 9.99e-09; local-unitary invariance max |difference| = 3.53e-10
+4  0 random B 2 0.03356944 0.03158545 +1.984e-03 0.3668 optimal
+4  1 weak   B 2 0.06665660 0.06567844 +9.782e-04 0.4546 optimal
+4  2 random B 2 0.00368385 0.00030010 +3.384e-03 0.1437 optimal
+4  3 weak   B 2 0.07473477 0.06982898 +4.906e-03 0.4628 optimal
+4  4 random A 2 0.00891625 0.00469618 +4.220e-03 0.1859 optimal
+4  5 weak   B 2 0.00000000 0.00000000 -5.059e-12 0.0063 optimal
+# N=4: trials=6, min difference = -5.059e-12, min over weak maps = -5.059e-12, trials with difference < -1e-6: 0
+# N=4: SCS vs Clarabel max |difference| on 3 states = 1.84e-08; local-unitary invariance max |difference| = 1.61e-10
+# runtime 303.3 s

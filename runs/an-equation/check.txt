@@ -1,8 +1,8 @@
 # question: the roof equation face by face: qubit closed forms vs LP and the Hessian test; sharpness of r-1; the qutrit second solution
 # command (from the repository root): bin/light -- .venv/bin/python test/an-equation/check_an-equation.py
 # parameters: seed 20261208; qubit grid 3000 Fibonacci rays, 40 interior points per cost, LP by scipy HiGHS (mean residual < 1e-9); finite-difference steps 1e-3 (qubit), 1e-4 (matrices); slab a = 1/2 along a random axis m; polynomial cost on the axis s = -0.8..0.8 step 0.2; zero tolerances 1e-6 (Hessian counts), 1e-12 (exact identities)
-# commit: 3beb807 (this script is not yet committed)
-# written: 2026-12-08T11:16Z, python 3.12.3, numpy 2.3.5, scipy 1.17.0
+# commit: 2e9539a (this script is not yet committed)
+# written: 2026-12-08T11:43Z, python 3.12.3, numpy 2.3.5, scipy 1.17.0
 # the script ran to completion (every assertion in it passed); its output follows
 Qubit: grid of 3000 Fibonacci rays, 40 random interior points per cost (radius <= 0.95), seed 20261208.
 [quadratic] LP minus closed-form roof: min 3.23e-04, max 2.40e-03 (the LP is an upper bound).
@@ -13,9 +13,12 @@ Qubit: grid of 3000 Fibonacci rays, 40 random interior points per cost (radius <
 [slab] second difference quotient of the closed form along the principal direction of the LP atoms (step 0.05): max 2.210e-05 (largest Hessian eigenvalue of this roof: 2.000).
 [polynomial (1+s)s^2, s = m.n] LP on the axis s = -0.8..0.8 minus (s_+)^2(1+s): min 9.73e-07, max 5.00e-04; second difference quotients of the LP values (step 0.2): left of 0 0.0000, right of 0 3.2000 (exact 0.0000 and 3.2000).
 Sharpness (qutrit, f = ||offdiag P||^2, sigma = diag(0.5,0.3,0.2)): Hessian of the lower test has 2 zero and 6 positive eigenvalues (least positive 2.0000).
+Sharpness at lower ranks (diagonal states, Hessian on the face of sigma): (d,r)=(3,2): 1 zero, 2 positive; (d,r)=(4,2): 1 zero, 2 positive; (d,r)=(4,3): 2 zero, 6 positive; (d,r)=(4,4): 3 zero, 12 positive; all positive eigenvalues equal 2 to 1e-6.
 Second solution, d = 3: max |u| on 2000 random pure states 2.8e-16; u(I/3) = -0.333333 (roof 0); least midpoint-convexity slack over 2000 random pairs 1.8e-05; max change along coupling directions at 300 full-rank states 0.0e+00.
 Second solution, d = 4: max |u| on 2000 random pure states 2.8e-16; u(I/4) = -0.250000 (roof 0); least midpoint-convexity slack over 2000 random pairs 8.3e-06; max change along coupling directions at 300 full-rank states 0.0e+00.
 Second solution, d = 3, random full-rank state: Hessian eigenvalues [-0.      0.      0.      0.      0.      0.      4.0947  4.0947] (6 zero, least -3.9e-17).
 Face span{e1,e2}: u(centre) = -0.500000, roof 0; lower test phi = u(centre) + ||X||_2^2 (Hessian 2 I > 0): min of u - phi over 5000 random face moves of size <= 0.3: 3.30e-06 (>= 0 means phi touches from below).
 Random face U (e3 not in U): block of the predicted point is a multiple of I up to 4.2e-17; min over 2000 unit face directions of the second difference divided by the step (a cone has this > 0): 0.7682.
 Face spanned by (e1+i e2)/sqrt2 and e3: max |u| over 500 random states 0.0e+00.
+Sharp counts, d = 3: at a random full-rank state the Hessian of u has 6 zero and 2 positive eigenvalues (d^2-3 = 6); at the vertex state diag(0.3, 0.3, 0.4) the lower test phi has 5 zero and 3 positive (d^2-4 = 5); min of u - phi over 3000 random moves of size <= 0.15: 4.73e-06.
+Sharp counts, d = 4: at a random full-rank state the Hessian of u has 13 zero and 2 positive eigenvalues (d^2-3 = 13); at the vertex state diag(0.2, 0.2, 0.35, 0.25) the lower test phi has 12 zero and 3 positive (d^2-4 = 12); min of u - phi over 3000 random moves of size <= 0.15: 3.33e-06.

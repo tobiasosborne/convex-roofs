@@ -1,0 +1,60 @@
+an-fieldfit check, one qubit. f(n) = n_z^2 + 0.3 n_x + 0.2 n_x n_y.
+Quadrature: 160 Gauss-Legendre heights x 240 azimuths (cross-checked on 400 x 600).
+max f = 1.022723, min f = -0.348474 (on the 400 x 600 grid)
+
+== tau = 0.3, Bloch vector b = [0.3, -0.2, 0.4], lambda_min = 0.230742
+fitted field W = w.sigma, w = [0.5526177379, -0.1483971667, 0.9880650933]
+mean error |m(W) - b| = 2.28e-15; change of w and R on the finer grid: 0.0e+00, 5.6e-15
+R_tau = Phi(W) = 0.533890646610;  int f dp + tau D = 0.533890646610
+gap identity, law 1: cost - R = 0.0685068876, tau D(mu||p_tau) = 0.0685068876
+gap identity on 4 other laws of mean b: worst |difference| = 8.6e-15 (all >= 0)
+gradient (finite diff.) = [0.78152026, -0.20986573, 1.39733721]; Tr(W sigma_k/sqrt2) = sqrt2 w = [0.7815195, -0.20986529, 1.39733506]
+Hessian: max |finite diff. - tau C^-1| = 8.84e-06, relative 1.5e-06
+eigenvalues of tau C^-1 = [1.841377, 2.110238, 6.010293]  (all >= 2 tau = 0.6)
+spread s(W) = 2.283577 <= bound 17.500762;  R_tau = 0.533891 <= 1.670604
+boundary lower bound min f + tau(ln(1/lambda) - 1) = -0.208537 <= R_tau
+
+== tau = 0.1, Bloch vector b = [0.3, -0.2, 0.4], lambda_min = 0.230742
+fitted field W = w.sigma, w = [0.3714524549, -0.0279509947, 0.8464232126]
+mean error |m(W) - b| = 1.11e-15; change of w and R on the finer grid: 0.0e+00, 2.9e-15
+R_tau = Phi(W) = 0.374715805425;  int f dp + tau D = 0.374715805425
+gap identity, law 1: cost - R = 0.1313183437, tau D(mu||p_tau) = 0.1313183437
+gap identity on 4 other laws of mean b: worst |difference| = 8.1e-15 (all >= 0)
+gradient (finite diff.) = [0.52531329, -0.03952877, 1.19702359]; Tr(W sigma_k/sqrt2) = sqrt2 w = [0.5253131, -0.03952868, 1.19702319]
+Hessian: max |finite diff. - tau C^-1| = 2.98e-06, relative 6.9e-07
+eigenvalues of tau C^-1 = [0.45863, 0.877195, 4.355498]  (all >= 2 tau = 0.2)
+spread s(W) = 1.849530 <= bound 13.757004;  R_tau = 0.374716 <= 1.238684
+boundary lower bound min f + tau(ln(1/lambda) - 1) = -0.301829 <= R_tau
+
+== tau = 0.05, Bloch vector b = [0.3, -0.2, 0.4], lambda_min = 0.230742
+fitted field W = w.sigma, w = [0.3375018935, -0.0029544379, 0.8540009218]
+mean error |m(W) - b| = 1.70e-15; change of w and R on the finer grid: 0.0e+00, 1.5e-15
+R_tau = Phi(W) = 0.307292641289;  int f dp + tau D = 0.307292641289
+gap identity, law 1: cost - R = 0.1746506616, tau D(mu||p_tau) = 0.1746506616
+gap identity on 4 other laws of mean b: worst |difference| = 8.3e-15 (all >= 0)
+gradient (finite diff.) = [0.47729978, -0.00417822, 1.20773968]; Tr(W sigma_k/sqrt2) = sqrt2 w = [0.47729976, -0.00417821, 1.20773969]
+Hessian: max |finite diff. - tau C^-1| = 2.28e-07, relative 5.4e-08
+eigenvalues of tau C^-1 = [0.184346, 0.694741, 4.236878]  (all >= 2 tau = 0.1)
+spread s(W) = 1.836555 <= bound 12.821065;  R_tau = 0.307293 <= 1.130703
+boundary lower bound min f + tau(ln(1/lambda) - 1) = -0.325151 <= R_tau
+
+== temperature, same b: tau, R_tau, D(p_tau||nu)
+tau =  0.02: R_tau = 0.2429305097, D = 2.7492709898, mean error 1.3e-15
+tau =  0.05: R_tau = 0.3072926413, D = 1.7063815211, mean error 1.8e-15
+tau =  0.10: R_tau = 0.3747158054, D = 1.1054417646, mean error 6.8e-15
+tau =  0.20: R_tau = 0.4643205174, D = 0.7618713886, mean error 6.2e-16
+tau =  0.50: R_tau = 0.6525647267, D = 0.5577188363, mean error 3.0e-15
+tau =  1.00: R_tau = 0.9144374732, D = 0.5048737930, mean error 3.4e-15
+(tau2-tau1) D(mu2) <= R_tau2 - R_tau1 <= (tau2-tau1) D(mu1) for all consecutive pairs: True
+
+== f = 0 at b = (0,0,s): kappa solves coth k - 1/k = s; W = tau kappa Z;
+   R = tau (kappa s - ln(sinh k / k)); curvatures 2 tau / L'(k) (axis), 2 tau k / L(k) (across)
+s = 0.2: kappa = 0.6149666002; w_z/tau = 0.6149666002; R: solver 0.006073868557, formula 0.006073868557; curvatures solver [0.614967, 0.614967, 0.646082], formula [0.614967, 0.614967, 0.646082]
+s = 0.6: kappa = 2.4005037749; w_z/tau = 2.4005037749; R: solver 0.061687973406, formula 0.061687973406; curvatures solver [0.800168, 0.800168, 1.427502], formula [0.800168, 0.800168, 1.427502]
+s = 0.9: kappa = 9.9999995878; w_z/tau = 9.9999995878; R: solver 0.199573227562, formula 0.199573227562; curvatures solver [2.222222, 2.222222, 20.000015], formula [2.222222, 2.222222, 20.000015]
+near the boundary (closed formulas only): R_tau/tau versus ln(1/lambda_min) - 1
+s = 0.99: lambda_min = 5.00e-03, R_tau/tau = 4.298317, ln(1/lambda) - 1 = 4.298317; transverse curvature * lambda_min / tau = 1.010101
+s = 0.999: lambda_min = 5.00e-04, R_tau/tau = 6.600902, ln(1/lambda) - 1 = 6.600902; transverse curvature * lambda_min / tau = 1.001001
+s = 0.9999: lambda_min = 5.00e-05, R_tau/tau = 8.903488, ln(1/lambda) - 1 = 8.903488; transverse curvature * lambda_min / tau = 1.000100
+
+command: bin/light -- .venv/bin/python test/an-fieldfit/check_an-fieldfit.py; commit afedb58

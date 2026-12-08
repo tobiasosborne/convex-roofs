@@ -1,0 +1,334 @@
+\nodehead{an-curvature}{No ensemble is narrow in many directions; the smoothed roof is nearly flat in $r-1$}{draft}
+  {Dictionary entries on states, ensemble measures, covariance $C_\mu$, regularised roof; \texttt{rf-duality}
+  Statement ``Graph, witnesses and optimal laws'' of the accepted text (Statement~1(c)--(d) in its Book-pass
+  revision): convexity of the roof and an optimal finite ensemble; the second-derivative formula of \texttt{an-fieldfit} (a draft), used only as Hypothesis~H2}
+
+At $I/2$ a qubit can be prepared from the two poles $\ket0,\ket1$. The height $n_z$ of the Bloch
+vector then has variance $1$ and the two horizontal coordinates have variance $0$: the ensemble is
+as narrow as it can be in two of the three directions. It cannot be narrow in all three, since the
+three variances add up to $\E\abs{\mathbf n}^2-0=1$; the most even split, $1/3$ each, is the
+uniform law. In the dictionary's normalisation (unit traceless directions $\sigma_k/\sqrt2$) the
+largest variance is at least $1/6$. This node shows that in rank $r$ every ensemble of $\rho$ has
+at least $r-1$ directions of variance at least $\lambda_{\min}/(r^2-r+1)$, and at least two
+directions (for $r\ge3$) of variance at least $\lambda_{\min}/(r+1)$; for a qutrit the latter is the
+sharp form of the former. It reads this through the second derivative of the smoothed roof: at
+temperature $\tau$ the smoothed roof has at least $r-1$ small curvatures, the trace at positive
+temperature of the $r-1$ flat directions of the roof itself.
+
+\hyp{H1}{$V$ has dimension $r\ge2$, $\rho$ is a state of full rank on $V$ with least eigenvalue
+$\lambda_{\min}$ and eigenvalues $s_1,\dots,s_r$, and $\mu\in\mathcal M(\rho)$ is any ensemble
+measure. $C_\mu$ is the dictionary's covariance on traceless Hermitian matrices with
+$\langle X,Y\rangle=\Tr(XY)$; $\lambda_1^\downarrow(C_\mu)\ge\lambda_2^\downarrow(C_\mu)\ge\dots$ are its
+eigenvalues in decreasing order, $\lambda_k^\uparrow$ in increasing order.}
+\hyp{H2}{(Used only in Statement~2.) $f$ is a real continuous cost, $\tau>0$, and the conclusion of
+\texttt{an-fieldfit}, Statement~2, holds: $\roof_\tau$ is twice differentiable at $\rho$ with
+$D^2\roof_\tau(\rho)=\tau\,C_{p_\tau\nu}^{-1}$ on traceless directions, for a law $p_\tau\nu\in\mathcal M(\rho)$.
+\texttt{an-fieldfit} is a draft; until it is accepted Statement~2 is conditional on it.}
+
+\noindent\emph{Local notation.} For a state $\sigma$ and Hermitian $X$, $\Var_\sigma(X)=\Tr(\sigma
+X^2)-\Tr(\sigma X)^2$ (the dictionary defines it for pure $\sigma$); $V_\rho$ is the quadratic form
+$X\mapsto\Var_\rho(X)$ on traceless matrices. A quadratic form $Y\ge0$ on traceless matrices is
+written $Y(X)=Y(X,X)$; its trace is the sum of its eigenvalues. For a traceless $D$ put
+\[
+  Y_D(X)=\frac1{r+1}\Big(\tfrac12\norm{[D,X]}_2^2+\Tr(DX)^2\Big),\qquad
+  \kappa_D(\rho)=\Var_\rho(D)-\tfrac12\norm{[D,\rho]}_2^2 .
+\]
+$Y_D$ is a sum of squares of real linear functions of $X$, so $Y_D\ge0$; it vanishes exactly on the
+traceless $X$ that commute with $D$ and are orthogonal to it.
+
+\begin{statement}[1. The covariance of an ensemble]
+Assume H1.
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+\item (Splitting the variance.) For every traceless $X$,
+\[
+  \Var_\rho(X)=C_\mu(X,X)+\int\Var_P(X)\,\dd\mu(P).
+\]
+Hence $0\le C_\mu\le V_\rho$, and the trace of $C_\mu$ is $1-\Tr\rho^2$.
+\item (Test forms that see only $\rho$.) For every unit traceless $D$, $Y_D$ has trace $1$ and
+\[
+  \sum_{k,l}Y_D(X_k,X_l)\,C_\mu(X_k,X_l)=\frac{\kappa_D(\rho)}{r+1}\ \ge\ \frac{\lambda_{\min}}{r+1}
+\]
+for every orthonormal basis $X_k$ of traceless matrices: the left side does not depend on $\mu$.
+Consequently, if $U$ is a space of traceless matrices and some unit traceless $D\perp U$ commutes with
+every element of $U$, then $C_\mu(X,X)\ge\frac{\lambda_{\min}}{r+1}\norm X_2^2$ for some nonzero
+$X\perp U$.
+\item (Two wide directions.) $\lambda_1^\downarrow(C_\mu)\ge\lambda_{\min}/(r+1)$, and for $r\ge3$
+also $\lambda_2^\downarrow(C_\mu)\ge\lambda_{\min}/(r+1)$. At $\rho=I/r$ the uniform law has
+$C_\nu=I/(r(r+1))$, so both are equalities there: the constant $1/(r+1)$ is sharp. More generally
+$\lambda_{r-1}^\downarrow(C_\mu)\ge\lambda_{\min}/(r+1)$ whenever the eigenvectors of $C_\mu$ for its
+$r-2$ largest eigenvalues can be chosen to commute with each other.
+\item (The bound of the plan.) $\displaystyle\lambda^\downarrow_{r-1}(C_\mu)\ge\frac{\lambda_{\min}}{r^2-r+1}$
+for every $r\ge2$, and the inequality is strict for $r\ge3$. For $r=3$, (iii) replaces $1/7$ by the
+sharp $1/4$.
+\item (One qubit, sharp.) For $r=2$, $\lambda_1^\downarrow(C_\mu)\ge(1-\Tr\rho^2)/3=\tfrac23\det\rho$,
+and for every $\rho$ some ensemble of five rays attains equality. Since
+$\tfrac23\det\rho=\tfrac23\lambda_{\min}(1-\lambda_{\min})\ge\lambda_{\min}/3$, with equality only at
+$\rho=I/2$, the bounds (iii) and (iv) are attained for a qubit exactly at $\rho=I/2$ (by $\nu$, by the
+six poles of an octahedron, or by any law whose Bloch vector has covariance $I/3$).
+\end{enumerate}
+\end{statement}
+
+\begin{proof}
+\step{1}{1} Statement (i).
+\pf For a unit vector $z$ with $P=\ket z\bra z$, $\Var_P(X)=\bra zX^2\ket z-\bra zX\ket z^2$.
+Integrating against $\mu$ and using $\int P\,\dd\mu=\rho$,
+$\int\Var_P(X)\dd\mu=\Tr(\rho X^2)-\int\Tr(XP)^2\dd\mu$, and
+$\Var_\rho(X)-\int\Var_P(X)\dd\mu=\int\Tr(XP)^2\dd\mu-\Tr(X\rho)^2=C_\mu(X,X)$. Both terms on the
+right are nonnegative. For the trace take an orthonormal basis $X_k$ of traceless matrices; then
+$\sum_k\Tr(X_kA)^2=\norm{A-\Tr(A)I/r}_2^2$ for Hermitian $A$, so
+$\sum_kC_\mu(X_k,X_k)=\int\norm{P-I/r}_2^2\dd\mu-\norm{\rho-I/r}_2^2=(1-\tfrac1r)-(\Tr\rho^2-\tfrac1r)$.
+
+\step{1}{2} The identity in (ii).
+\pf Since $C_\mu(X_k,X_l)=\int\Tr(X_k(P-\rho))\Tr(X_l(P-\rho))\,\dd\mu$ and $\sum_k\Tr(X_kA)X_k=A$ for
+traceless $A$, the left side is $\int Y_D(P-\rho)\,\dd\mu(P)$. Extend $Y_D$ by the same formula to all
+Hermitian matrices. Since
+$Y_D$ is quadratic and $\int P\dd\mu=\rho$, this is $\int Y_D(P)\dd\mu-Y_D(\rho)$. For a ray,
+$\tfrac12\norm{[D,P]}_2^2=-\tfrac12\Tr([D,P]^2)=\Tr(D^2P)-\Tr(DPDP)=\Tr(D^2P)-\Tr(DP)^2$, so
+$(r+1)Y_D(P)=\Tr(D^2P)$, which is linear in $P$: its mean is $\Tr(D^2\rho)$. Subtracting
+$(r+1)Y_D(\rho)=\tfrac12\norm{[D,\rho]}_2^2+\Tr(D\rho)^2$ gives $\kappa_D(\rho)$. For the trace of $Y_D$:
+over an orthonormal basis $X_k$ of traceless matrices, $\sum_k\Tr(DX_k)^2=\norm D_2^2=1$, and
+$\sum_k\norm{[D,X_k]}_2^2=2r\Tr D^2-2(\Tr D)^2=2r$, because adding $I/\sqrt r$ (which commutes with $D$)
+gives a basis of all complex matrices, over which the sum is the squared Hilbert--Schmidt norm of
+$X\mapsto DX-XD$, namely $\sum_{a,b}\abs{d_a-d_b}^2$ in an eigenbasis of $D$. So the trace is
+$(r+1)/(r+1)$.
+
+\step{1}{3} $\kappa_D(\rho)\ge\lambda_{\min}\norm D_2^2$ for every traceless $D$.
+\pf In an eigenbasis of $\rho$, $\Tr(D^2\rho)=\sum_{a,b}s_a\abs{D_{ab}}^2$ and
+$\tfrac12\norm{[D,\rho]}_2^2=\tfrac12\sum_{a,b}(s_a-s_b)^2\abs{D_{ab}}^2$, so
+\[
+  \kappa_D(\rho)=\sum_{a<b}2\abs{D_{ab}}^2g_{ab}+\Big(\sum_as_aD_{aa}^2-\big(\textstyle\sum_as_aD_{aa}\big)^2\Big),
+  \qquad g_{ab}=\tfrac12(s_a+s_b)-\tfrac12(s_a-s_b)^2 .
+\]
+Order $s_a\ge s_b$. Since $s_a+s_b\le1$, $s_a-s_b\le1-2s_b$, so
+$(s_a-s_b)^2\le(s_a-s_b)(1-2s_b)$ and $g_{ab}\ge s_b(1+s_a-s_b)\ge s_b\ge\lambda_{\min}$. The bracket is
+the variance of $a\mapsto D_{aa}$ under the weights $s_a$, at least
+$\lambda_{\min}\sum_a(D_{aa}-c)^2$ for the weighted mean $c$, hence at least $\lambda_{\min}\sum_aD_{aa}^2$
+since $\sum_aD_{aa}=0$ makes $c=0$ the minimiser of $\sum_a(D_{aa}-c)^2$. Add.
+
+\step{1}{4} The consequence in (ii).
+\pf $Y_D\ge0$ vanishes on $U$ (each $X\in U$ commutes with $D$ and is orthogonal to it), so its
+eigenvectors with nonzero eigenvalue lie in $U^\perp$. Writing the left side of (ii) in an
+eigenbasis of $Y_D$ shows that it is at most $\max\{C_\mu(X,X):X\perp U,\ \norm X_2=1\}$ times the trace
+of $Y_D$, which is $1$. Steps $\langle1\rangle2$--$\langle1\rangle3$ finish.
+
+\step{1}{5} Statement (iii).
+\pf By the min-max principle, $\lambda_k^\downarrow(C_\mu)$ is the least, over spaces $U$ of dimension
+$k-1$, of the largest value of $C_\mu$ on unit vectors orthogonal to $U$. For $k=1$, $U=0$ and any
+unit traceless $D$ serves in (ii). For $k=2$, $U$ is spanned by one traceless $X_1$; in an eigenbasis
+of $X_1$ take $D$ diagonal, with diagonal orthogonal to that of $X_1$ and to $(1,\dots,1)$, which is
+possible for $r\ge3$ (two conditions on $r$ numbers). For $k=r-1$, when the top $r-2$ eigenvectors
+commute, diagonalise them together and take $D$ diagonal orthogonal to the $r-1$ diagonals of these
+eigenvectors and of $I$. At $\rho=I/r$: in an eigenbasis of a traceless $X$ with eigenvalues $x_a$,
+$\Tr(XP)=\sum_ax_ap_a$ with $p_a=\abs{z_a}^2$. A uniform ray has $\Pr\{p_a>x\}=(1-x)^{r-1}$
+(\texttt{an-fieldfit}, the paragraph ``One fact about $\nu$'', a two-line computation from the Gaussian
+description of $\nu$), so $\E p_a^2=\int_0^12x(1-x)^{r-1}\dd x=2/(r(r+1))$; then
+$\E p_a\sum_bp_b=1/r$ gives $\E p_ap_b=1/(r(r+1))$ for $a\ne b$. Hence
+$C_\nu(X,X)=\E(\sum_ax_ap_a)^2=(\sum_ax_a^2+(\sum_ax_a)^2)/(r(r+1))=\norm X_2^2/(r(r+1))$, and
+$\lambda_{\min}=1/r$.
+
+\step{1}{6} Pass to complex matrices for (iv). On all complex $r\times r$ matrices $B$, with
+$\norm B_2^2=\Tr(B^\dagger B)$, put $c(B)=\int\abs{\Tr(B^\dagger P)}^2\dd\mu-\abs{\Tr(B^\dagger\rho)}^2$.
+Then $c$ and $C_\mu$ have the same nonzero eigenvalues, with multiplicities.
+\pf Write $B=X+\ii Y$ with $X,Y$ Hermitian. Since $\Tr(XP)$, $\Tr(YP)$ are real,
+$c(B)=C(X)+C(Y)$ with $C(X)=\int\Tr(XP)^2\dd\mu-\Tr(X\rho)^2$ on all Hermitian $X$, and
+$\norm B_2^2=\norm X_2^2+\norm Y_2^2$. A real orthonormal eigenbasis $X_k$ of $C$ is a complex
+orthonormal basis of all matrices, and $c(\sum_k\beta_kX_k)=\sum_k\gamma_k\abs{\beta_k}^2$ with the same
+eigenvalues $\gamma_k$. Finally $C(I+X)=C(X)$, so $C$ is $C_\mu$ on traceless matrices plus a zero on $I$.
+
+\step{1}{7} In the coordinates $A=B\rho^{1/2}$ the form
+$\tilde m(A)=\int\abs{\Tr(\rho^{-1/2}A^\dagger P)}^2\dd\mu$ satisfies $0\le\tilde m(A)\le\norm A_2^2$,
+has trace $r$, and $A_0=\rho^{1/2}$ is an eigenvector with eigenvalue $1$. On the orthogonal
+complement $\mathcal A$ of $A_0$ its eigenvalues $1\ge t_1\ge\dots\ge t_{r^2-1}\ge0$ sum to $r-1$, and
+$t_{r-1}\ge1/(r^2-r+1)$.
+\pf With $P=\ket z\bra z$, $\Tr(\rho^{-1/2}A^\dagger P)=\bra z\rho^{-1/2}A^\dagger\ket z$, and the
+Cauchy--Schwarz inequality bounds its square by $\norm{A\rho^{-1/2}z}^2$, of $\mu$-mean
+$\Tr(A\rho^{-1/2}\rho\rho^{-1/2}A^\dagger)=\norm A_2^2$. As $\tilde m(A)=\int\abs{\Tr(A^\dagger P\rho^{-1/2})}^2\dd\mu$,
+its trace is $\int\norm{P\rho^{-1/2}}_2^2\dd\mu=\int\Tr(P\rho^{-1})\dd\mu=r$. At $A_0$,
+$\tilde m(A_0)=1=\norm{A_0}_2^2$, so $A_0$ is in the kernel of the nonnegative form
+$\norm\cdot_2^2-\tilde m$, hence an eigenvector. Then $t_{r-1}+\dots+t_{r^2-1}\ge(r-1)-(r-2)=1$ is a sum of
+$r^2-r+1$ terms, each at most $t_{r-1}$.
+
+\step{1}{8} The bound in (iv).
+\pf $A=B\rho^{1/2}$ lies in $\mathcal A$ exactly when $\Tr(B^\dagger\rho)=0$, and then $\tilde m(A)=c(B)$.
+Let $\mathcal S\subseteq\mathcal A$ be spanned by eigenvectors for $t_1,\dots,t_{r-1}$ and
+$\mathcal S'=\mathcal S\rho^{-1/2}$. For $B\in\mathcal S'$,
+$c(B)\ge t_{r-1}\norm{B\rho^{1/2}}_2^2=t_{r-1}\Tr(B\rho B^\dagger)\ge t_{r-1}\lambda_{\min}\norm B_2^2$.
+A Hermitian form that is at least $\gamma\norm\cdot_2^2$ on a space of dimension $r-1$ has at least
+$r-1$ eigenvalues $\ge\gamma$ (otherwise that space would meet the span of the eigenvectors of the
+eigenvalues $<\gamma$). So $\lambda_{r-1}^\downarrow(C_\mu)=\lambda_{r-1}^\downarrow(c)\ge t_{r-1}\lambda_{\min}$
+(step $\langle1\rangle6$).
+
+\step{1}{9} Strictness in (iv) for $r\ge3$.
+\step{2}{1} Equality forces $t_1=\dots=t_{r-2}=1$ and $t_{r-1}=\dots=t_{r^2-1}=1/(r^2-r+1)>0$, so
+$C_\mu$ has no zero eigenvalue.
+\pf Equality forces $t_{r-1}=1/(r^2-r+1)$ in step $\langle1\rangle8$, which in the count of step
+$\langle1\rangle7$ forces the rest. All $t_k>0$ makes $c$ positive definite on
+$\{B:\Tr(B^\dagger\rho)=0\}$, hence $C_\mu$ positive definite (step $\langle1\rangle6$).
+\step{2}{2} If $t_1=1$, then $C_\mu$ has a zero eigenvalue.
+\pf Let $A_1=B_1\rho^{1/2}\in\mathcal A$ have $\tilde m(A_1)=\norm{A_1}_2^2$. Equality in the
+Cauchy--Schwarz step for $\mu$-almost every $z$ means that $B_1z$ is a multiple of $z$: almost every
+ray of $\mu$ is an eigenvector of $B_1$, which is not scalar ($\Tr(B_1^\dagger\rho)=0$, $B_1\ne0$). Its
+eigenspaces $E_1,\dots,E_k$, of dimensions $d_j$, are independent and their union carries $\mu$, so
+their sum contains the range of $\rho$, which is $V$: $\sum_jd_j=r$, and $k\ge2$. The projectors onto
+rays of $E_j$ span at most $d_j^2$ real dimensions, so the rays of $\mu$ lie in a space $\Sigma$ of
+Hermitian matrices of dimension at most $(r-1)^2+1$. Each $X\perp\Sigma$ has $\Tr(XP)=0$ almost
+surely, so $C(X)=0$; with $I\notin\Sigma^\perp$ this gives a kernel of $C$ of dimension at least
+$2r-1$, and a kernel of $C_\mu$ of dimension at least $2r-2\ge1$.
+\qedstep{2} \pf For $r\ge3$ equality needs $t_1=1$, hence a zero eigenvalue, contradicting step
+$\langle2\rangle1$.
+
+\step{1}{10} Statement (v).
+\pf For $r=2$ the traceless matrices have dimension $3$, so the largest eigenvalue is at least
+$(1-\Tr\rho^2)/3$ by (i); for eigenvalues $\lambda,1-\lambda$, $1-\Tr\rho^2=2\lambda(1-\lambda)=2\det\rho$.
+Equality means $C_\mu$ is a multiple of the identity. Choose axes with $\rho=\tfrac12(I+sZ)$,
+$0\le s<1$; in the unit basis $\sigma_k/\sqrt2$, $C_\mu$ is half the covariance matrix of the Bloch
+vector. Take the poles $\pm\mathbf e_z$ with masses $\tfrac16(1\pm s)$ and three rays at height $s$
+and azimuths $0,2\pi/3,4\pi/3$ with mass $\tfrac29$ each. The mean Bloch vector is $s\mathbf e_z$; the
+height has variance $\tfrac13(1-s^2)$; by $\sum_j\cos^2(2\pi j/3)=\tfrac32$ and the vanishing of the
+other trigonometric sums, $\E n_x^2=\E n_y^2=\tfrac13(1-s^2)$ and all mixed moments vanish. So
+$C_\mu=\tfrac16(1-s^2)I=\tfrac13(1-\Tr\rho^2)I$. Finally $2\lambda(1-\lambda)\ge\lambda$ iff
+$\lambda\le\tfrac12$, with equality iff $\lambda=\tfrac12$.
+\qedstep{1} \pf Steps $\langle1\rangle1$--$\langle1\rangle10$.
+\end{proof}
+
+\paragraph{What is sharp for $r\ge4$ (open).} The best constant $c_r$ in
+$\lambda^\downarrow_{r-1}(C_\mu)\ge c_r\lambda_{\min}$ satisfies $1/(r^2-r+1)\le c_r\le1/(r+1)$ (the
+upper bound from $\nu$ at $I/r$), with $c_2=1/3$ and $c_3=1/4$ proved above. We \emph{conjecture},
+on numerical evidence only (Check), that $c_r=1/(r+1)$ in every rank, i.e.\
+$\lambda^\downarrow_{r-1}(C_\mu)\ge\lambda_{\min}/(r+1)$, with the uniform law extremal at $I/r$. The proof
+of (iii) gives it whenever the $r-2$ widest directions commute; what is missing for $r\ge4$ is a
+test form as in (ii) that vanishes on $r-2$ directions that do not commute. Step $\langle1\rangle9$
+shows where the proof of (iv) loses: it charges $r-2$ directions with the largest possible variance,
+which only ensembles carried by the eigenvectors of one matrix achieve, and those are narrow in
+$2r-2$ other directions.
+
+\begin{statement}[2. Curvature of the smoothed roof]
+Assume H1 and H2. Then, with the eigenvalues of $D^2\roof_\tau(\rho)$ in increasing order,
+\[
+  \lambda_k^\uparrow\big(D^2\roof_\tau(\rho)\big)\le\frac{(r^2-r+1)\,\tau}{\lambda_{\min}}\quad(k\le r-1),
+  \qquad
+  \lambda_k^\uparrow\big(D^2\roof_\tau(\rho)\big)\le\frac{(r+1)\,\tau}{\lambda_{\min}}\quad(k\le2,\ r\ge3).
+\]
+So a qutrit has two curvatures at most $4\tau/\lambda_{\min}$; a qubit has one at most
+$3\tau/(1-\Tr\rho^2)=3\tau/(2\det\rho)$. In every direction $D^2\roof_\tau(\rho)\ge\tau V_\rho^{-1}\ge2\tau$.
+The order $\tau/\lambda_{\min}$ is attained: for a qubit and $f=0$ the two curvatures across the
+Bloch vector are $\tau/(\lambda_{\min}s)$, $s=1-2\lambda_{\min}$ its length, up to a relative error
+exponentially small in $1/\lambda_{\min}$.
+\end{statement}
+
+\begin{proof}
+\step{1}{1} The upper bounds.
+\pf By H2 the eigenvalues of $D^2\roof_\tau(\rho)$ are $\tau/\gamma$ for the eigenvalues $\gamma$ of
+$C=C_{p_\tau\nu}$, in reverse order, so $\lambda_k^\uparrow(D^2\roof_\tau)=\tau/\lambda_k^\downarrow(C)$.
+Apply Statement~1(iii)--(v).
+\step{1}{2} The lower bound.
+\pf $V_\rho$ is positive definite: $\Var_\rho(X)=0$ would put the full-rank $\rho$ inside one
+eigenspace of $X$, so $X$ would be scalar, hence $0$. $C$ is positive definite, being invertible by
+H2. By Statement~1(i), $C\le V_\rho$, so $M=V_\rho^{-1/2}CV_\rho^{-1/2}$ has its eigenvalues in $(0,1]$;
+then $M^{-1}=V_\rho^{1/2}C^{-1}V_\rho^{1/2}$ has them in $[1,\infty)$, i.e.\ $C^{-1}\ge V_\rho^{-1}$. For a
+unit traceless $X$ with extreme eigenvalues $x_{\max},x_{\rm low}$,
+$\Var_\rho(X)\le\tfrac14(x_{\max}-x_{\rm low})^2\le\tfrac12$.
+\step{1}{3} The qubit example.
+\pf By \texttt{an-fieldfit} (its one-qubit paragraph), at $\rho=\tfrac12(I+sZ)$ and $f=0$ the
+transverse curvatures are $2\tau\kappa/s$ with $\coth\kappa-1/\kappa=s$, and
+$1/\kappa=2\lambda_{\min}+O(\kappa e^{-2\kappa})$.
+\qedstep{1} \pf Steps $\langle1\rangle1$--$\langle1\rangle3$.
+\end{proof}
+
+\begin{statement}[3. At zero temperature the roof is flat in $r-1$ directions]
+Under H1, with $f$ a real continuous cost: there is a convex set $K$ of states of affine dimension
+at least $r-1$, containing $\rho$ in its relative interior, on which $\roof_f$ is affine.
+\end{statement}
+
+\begin{proof}
+\step{1}{1} Take an optimal ensemble $\sum_ip_iP_i$ with all $p_i>0$ (it exists, with finitely many
+rays, by \texttt{rf-duality}, as cited in the header), and let $K$ be the
+convex hull of the $P_i$. Then $\rho$ is in the relative interior of $K$.
+\pf All weights are positive.
+\step{1}{2} $K$ has affine dimension at least $r-1$.
+\pf The vectors $z_i$ of the rays span the range of $\rho=\sum_ip_i\ket{z_i}\bra{z_i}$, which is
+$V$. Choose $r$ independent ones and the dual basis $w_j$, $\ip{z_i}{w_j}=\delta_{ij}$; applying
+$\sum_ic_i\ket{z_i}\bra{z_i}=0$ to $w_j$ gives $c_jz_j=0$. So $r$ of the projectors are linearly
+independent, and (having trace one) affinely independent.
+\step{1}{3} $\roof_f$ is affine on $K$.
+\pf For weights $q$ on the atoms put $a(q)=\sum_iq_if(P_i)$ and $g(q)=\roof_f(\sum_iq_iP_i)$. Then
+$g\le a$, $g$ is convex (\texttt{rf-duality}, same statement), and $g(p)=a(p)$. For any $q$ write
+$p=\theta q+(1-\theta)q'$ with $\theta\in(0,1)$ and $q'$ a weight vector (possible since $p$ has positive
+entries); then $a(p)=g(p)\le\theta g(q)+(1-\theta)g(q')\le\theta a(q)+(1-\theta)a(q')=a(p)$, so
+$g(q)=a(q)$. Thus $\roof_f(\sigma)=a(q)$ for every representation $\sigma=\sum_iq_iP_i$; the value does not
+depend on the representation, and mixing representations shows that $\roof_f$ is affine on $K$.
+\qedstep{1} \pf Steps $\langle1\rangle1$--$\langle1\rangle3$.
+\end{proof}
+
+\paragraph{In words.} The roof is flat along its optimal ensembles: through every full-rank $\rho$
+passes a patch of dimension at least $r-1$ on which it is affine (Statement~3), so where it is twice
+differentiable at least $r-1$ of its curvatures vanish. At positive temperature nothing is exactly
+flat (every curvature is at least $2\tau$), but the fitted Gibbs law, like every ensemble of $\rho$,
+is wide in at least $r-1$ directions (Statement~1), and the curvature in a direction is $\tau$ divided
+by the width there. So at least $r-1$ curvatures of the smoothed roof are at most
+$(r^2-r+1)\tau/\lambda_{\min}$, two of them (for $r\ge3$) at most $(r+1)\tau/\lambda_{\min}$, and they vanish
+linearly as the temperature goes to zero. The bounds do not depend on the cost; for a qubit and a
+qutrit and a constant cost they are attained at the maximally mixed state (there $p_\tau\nu=\nu$), and
+the order $\tau/\lambda_{\min}$ near the boundary is attained already for $f=0$.
+
+\paragraph{Check.} The script \texttt{test/an-curvature/check\_an-curvature.py} (command in its
+header) tests Statement~1 on random ensembles of a qubit, a qutrit and rank four (Haar-random
+isometries, the dictionary's construction of an ensemble from a unitary, several spectra, fixed
+seed): the splitting (i) and the trace, the identity (ii) for random $D$ and $\kappa_D\ge\lambda_{\min}$,
+the bounds (iii)--(v), and the five-ray qubit ensembles that attain (v). At $I/3$ it solves, for
+three directions $X_1$, the semidefinite programme ``least largest variance orthogonal to $X_1$''
+over ensembles on a grid of rays, which returns $1/12$ as (iii) predicts. It checks Statement~2 on a
+qutrit Gibbs reweighting of sampled rays with exact mean. Its output is
+\texttt{runs/an-curvature/check.txt}:
+\begingroup
+\small\ttfamily\raggedright\obeylines\catcode`\_=12 \catcode`\^=12
+\InputIfFileExists{runs/an-curvature/check.txt}{}{%
+  \InputIfFileExists{../runs/an-curvature/check.txt}{}{%
+    \InputIfFileExists{../../runs/an-curvature/check.txt}{}{(output file not found)}}}
+\par\endgroup
+\noindent A separate local search for rank four (\texttt{test/an-curvature/search\_r4.py}, output
+\texttt{runs/an-curvature/search\_r4.txt}) minimises $\lambda_3^\downarrow(C_\mu)/\lambda_{\min}$ over
+ensembles of $16$ rays from random starts; it is the numerical evidence for the conjecture:
+\begingroup
+\small\ttfamily\raggedright\obeylines\catcode`\_=12 \catcode`\^=12
+\InputIfFileExists{runs/an-curvature/search_r4.txt}{}{%
+  \InputIfFileExists{../runs/an-curvature/search_r4.txt}{}{%
+    \InputIfFileExists{../../runs/an-curvature/search_r4.txt}{}{(output file not found)}}}
+\par\endgroup
+
+\begin{remark}[Closest prior results]
+Statement~1(i) is the law of total variance, applied to the outcome of measuring $X$ on a random
+ray. Together with Yu (2013), Eq.~(4) (the least mean variance $\int\Var_P(X)\dd\mu$ over ensembles
+of $\rho$ is $\FQ(\rho,X)/4$, with $\FQ$ as in his Eq.~(1)) and attainment by a finite ensemble
+(\texttt{rf-duality}), it gives the largest variance of one ensemble in a single direction:
+$\max_\mu C_\mu(X,X)=\Var_\rho(X)-\FQ(\rho,X)/4$. The bounds (ii)--(iv) concern many directions at
+once; we did not find them in \texttt{refs/} and did not search further, so they are not claimed new.
+The proof of (iv) is the one of the drafted plan, re-derived; the test forms $Y_D$ of (ii), the sharp
+constants for $r=2,3$, and the strictness for $r\ge3$ are added here. That a roof is affine on the
+convex hull of an optimal ensemble (Statement~3) is in \texttt{rf-duality} in the form ``on the convex
+hull of the contact set the roof is $\Tr(W\cdot)+e(W)$''; the count $r-1$ is the elementary addition.
+\end{remark}
+
+\begin{remark}[Proposed dictionary entries]
+Extend \emph{Variance} to mixed states: $\Var_\sigma(A)=\Tr(\sigma A^2)-\Tr(\sigma A)^2$, with the
+splitting of Statement~1(i). $V_\rho$, the variance form of $\rho$ on traceless matrices. Eigenvalue
+order: $\lambda_k^\downarrow$, $\lambda_k^\uparrow$ for the $k$-th largest and smallest eigenvalue of a
+symmetric form (the plan already uses them). $Y_D$ and $\kappa_D$ stay local.
+\end{remark}
+
+\begin{remark}[References fetched]
+None. Yu (2013) was read in \texttt{refs/}, folder
+\texttt{yu-2013-qfi-convex-roof-}\allowbreak\texttt{variance-1302.5311}.
+\end{remark}
+
+\begin{remark}[Is this the natural form?]
+Not yet, but the test forms point to it. $Y_D$ is a quadratic form whose value on a ray,
+$\Tr(D^2P)/(r+1)$, is linear in the ray, so its pairing with the covariance is the same for every
+ensemble of $\rho$; such forms are exactly the certificates for lower bounds on covariance
+eigenvalues, and the sharp statement is the existence of one that vanishes on any $r-2$ given
+directions. The natural headline is therefore the conjectured
+$\lambda^\downarrow_{r-1}(C_\mu)\ge\lambda_{\min}/(r+1)$, with the uniform law extremal at $I/r$; the bound
+$\lambda_{\min}/(r^2-r+1)$ of the plan is a weaker shadow of it. For the curvature, ``$D^2\roof_\tau=\tau
+C^{-1}$ with $V_\rho\ge C$ and $C$ wide in $r-1$ directions'' is the right shape: the positive-temperature
+form of the $r-1$ flat directions of Statement~3.
+\end{remark}
