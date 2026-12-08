@@ -12,6 +12,8 @@ Status lives in `dag.md`; nothing below is "proved" unless its row says accepted
 - 11:09Z: 23 jobs dispatched (13 Opus node authors, 2 Astra, 3 code, Book pass, 2 explorers, overview, prior work).
 - 11:12Z: Book pass and Astra's `bo-lastparticle` sharpening steered off the four nodes that wave 2 is revising for the two standards.
 
+- 11:19Z: `an-equation` draft landed (commit 4b3f50a). Plan correction: full-rank states alone fail to determine the roof only for d ≥ 3; for a qubit they suffice. Attacker dispatched 11:20Z.
+
 ## Verdicts
 
 | Node | Author | Reviewer | Rounds | Verdict |

@@ -5,7 +5,7 @@ Targets: Opus = Claude Opus 5.5 (`claudeAgent`, effort high); Astra = GPT-6.2 As
 
 | Time (UTC) | Job | Target | Task id (suffix) | Outcome |
 |---|---|---|---|---|
-| 11:09 | author an-equation (E1, vital) | Opus | …39564325 | running |
+| 11:09 | author an-equation (E1, vital) | Opus | …39564325 | done 11:19; draft committed 4b3f50a; plan's qutrit claim true only for d ≥ 3 |
 | 11:09 | author an-fieldfit + an-curvature (E2) | Opus | …be661d1c | running |
 | 11:09 | author al-entropic (E3) | Opus | …a6903220 | running |
 | 11:09 | author al-flow (E4) | Opus | …9adfbddd | running |
@@ -28,3 +28,4 @@ Targets: Opus = Claude Opus 5.5 (`claudeAgent`, effort high); Astra = GPT-6.2 As
 | 11:09 | symplectic explorer opus-b (leads in reverse order) | Opus | …cf68c9b1 | running |
 | 11:09 | overview v0 writer | Opus | …9eb26f5e | running |
 | 11:09 | prior work nv-novelty | Opus | …cae04539 | running |
+| 11:20 | attack an-equation | Opus | …93edca1a | running |
