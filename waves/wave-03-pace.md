@@ -22,3 +22,4 @@ task file (11:13Z); the 23 jobs of 11:09Z get it when next heard from, if still 
 **Advisor 11:20Z.** Design specimens (amendment item 5) withdrawn: never dispatched, nothing to cancel;
 `design/`, `print/` and `bin/roofs-pdf` belong to the typesetting lead. Two committers share the checkout:
 from now on every commit is by path (`git commit -m … -- <paths>`).
+| 11:23:01 | go (95%/97.3%; exempt until 16:00Z) | go (38%/40.4%, +2.4) | hold (weekly 34%/30.8%) | go (weekly 22%/21.1%; T3 cache of 09:48Z) | symplectic explorer (Muse, one job at a time); attackers of an-equation, rf-width, al-grid, bo-hbar (Opus) |
