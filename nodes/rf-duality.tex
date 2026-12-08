@@ -1,299 +1,521 @@
 \nodehead{rf-duality}{The least cost at a fixed average}{accepted}
-  {Dictionary entries on states, ensemble measures, costs and witnesses}
+  {Dictionary entries on states, ensemble measures, roofs and witnesses}
 
-For a qubit let $f(P)=y_Z(P)^2$. If the mean has height $s$ in the Bloch ball,
-the mean squared height is at least $s^2$. The horizontal disk at height $s$
-is the convex hull of its rim, so every point of the disk has a preparation
-of cost $s^2$. The identity $z^2-(2sz-s^2)=(z-s)^2$ gives both the lower
-bound and all its equality cases. The following construction finds such a
-supporting plane for any continuous cost.
+For a qubit write $z=y_Z(P)=\Tr(ZP)$, the height of the Bloch vector of a ray
+$P$, and let $f(P)=z^2$. Let $\rho$ have Bloch height $s$. The function
+$2sz-s^2$ is affine in the Bloch vector, so its average over any law of mean
+$\rho$ is $2s\cdot s-s^2=s^2$. Since $z^2-(2sz-s^2)=(z-s)^2\ge0$, every law of
+mean $\rho$ costs at least $s^2$. Equality holds exactly when the law lives on
+the circle $z=s$, and the horizontal disk at height $s$ through $\rho$ is the
+convex hull of that circle, so $\roof_f(\rho)=s^2$. In the language below,
+$H=2sZ-s^2I$ satisfies $\Tr(HP)\le f(P)$ at every ray and $\Tr(H\rho)=s^2$: it
+is an optimal witness, and the circle is its contact set. Statement~3 finds
+such an $H$ for every continuous cost.
 
-\hyp{H1}{$\rho$ is a density matrix of finite rank $r\ge1$ and $V=\supp\rho$.}
-\hyp{H2}{$f$ is a real continuous cost on the rays of $V$. Laws are Borel probabilities.}
+\hyp{H1}{$\rho$ is a density matrix of finite rank $r\ge1$, $V=\supp\rho$, and
+$\lambda_{\min}>0$ is its least eigenvalue on $V$.}
+\hyp{H2}{$f$ is a real continuous cost on the rays of $V$.}
 
-In finite-dimensional real coordinates, a set is \emph{compact} if it is
-closed and bounded. Every sequence in it has a subsequence converging in
-the set, and finitely many balls of any given positive radius cover it.
-Continuous images are compact, so a continuous real function on a nonempty
-compact set attains its extrema. For example, the ray projectors form such
-a set of matrices (the sphere for a qubit).
+A \emph{law} is an ensemble measure (dictionary): the probability distribution
+of a random ray, defined on the Borel sets. Its mean is $\int P\,\dd\mu$, and
+$\mathcal M(\sigma)$ is the set of laws of mean $\sigma$. For Hermitian $A,B$,
+$A\le B$ means that $B-A$ is positive semidefinite. Hermitian matrices carry
+the real inner product $\Tr(AB)$, pairs $(A,s)$ of a Hermitian matrix and a
+number carry $(A,s)\cdot(B,t)=\Tr(AB)+st$, and $\norm\cdot$ is the
+corresponding length; $\norm\cdot_{\rm op}$ is the largest singular value.
 
-\begin{statement}[Graph, witnesses and optimal laws]
-The pairs $(\int P\,\dd\mu,\int f\,\dd\mu)$ for all laws on rays of $V$ form the
-compact convex hull of the graph $(P,f(P))$. Above any state $\sigma$ of $V$
-the heights fill the closed interval
-$[\roof_f(\sigma),-\roof_{-f}(\sigma)]$. A law of mean $\sigma$ gives full
-mass to rays of $\supp\sigma$, so these endpoints use the dictionary's roofs
-even at smaller rank. The lower endpoint is attained.
-As a function of $\sigma$ it equals $f$ on rays and is the largest convex function
-on states bounded above by $f$ on rays.
+In finite-dimensional real coordinates a set is \emph{closed} if it contains
+the limit of each of its convergent sequences, and \emph{compact} if it is
+closed and bounded. Every sequence in a compact set has a subsequence
+converging in the set. Products of compact sets are compact, continuous
+images of compact sets are compact, and a continuous real function on a
+nonempty compact set attains its extrema. For example, the ray projectors
+of $V$ form a compact set of matrices (the Bloch sphere for a qubit).
 
-At $\rho$ there is an optimal witness, and
-\[
-  \roof_f(\rho)=\max_{W=W^\dagger\ {\rm on}\ V}\{\Tr(W\rho)+e(W)\}.
-\]
-For every optimal $W$, its normalisation $H=W+e(W)I_V$ satisfies $e(H)=0$ and,
-with $M=\max f$,
-\[
-  0\le MI_V-H\le \frac{\osc f}{\lambda_{\min}} I_V .
-\]
-The constant cannot be improved, in any rank: if $Q$ projects on an eigenvector
-of $\rho$ with eigenvalue $\lambda_{\min}$ and
-$f(P)=\max(0,1-\Tr(QP)/\lambda_{\min})$, then $H=I_V-Q/\lambda_{\min}$ is an
-optimal witness with $\norm{MI_V-H}=\osc f/\lambda_{\min}$.
-A law $\mu\in\mathcal M(\rho)$ is optimal exactly when
-$\mu(\mathcal C(W))=1$ for some optimal $W$, equivalently for every optimal $W$.
-An optimal ensemble can be chosen with at most $r^2$ rays with linearly
-independent projectors. For each $r$ some continuous cost and rank-$r$ mean
-require all $r^2$.
-
-If the cost is given on the rays of a larger finite-dimensional space, the
-same roof value at $\rho$ is the supremum over ambient Hermitian matrices,
-with $e(W)$ then computed on all ambient rays. This supremum can fail to be attained.
+\begin{statement}[Nearest point (a lemma)]
+Let $C$ be a nonempty closed convex set in a finite-dimensional real
+inner-product space and $b\notin C$. Then $C$ has a point $q$ nearest to $b$,
+and $u=q-b\ne0$ satisfies $u\cdot x\ge u\cdot q=u\cdot b+\norm u^2$ for every
+$x\in C$.
 \end{statement}
-For the claimed optimality of $H=I_V-Q/\lambda_{\min}$: $y_H=1-\Tr(QP)/\lambda_{\min}\le f$
-with equality where $\Tr(QP)\le\lambda_{\min}$, so $e(H)=0$ and $\Tr(H\rho)=0$; the
-roof is $0$ because $\rho$ has a preparation by rays with $\Tr(QP)=\lambda_{\min}$
-exactly: if $u_1,\ldots,u_r$ is a basis with $|\ip{e_j}{u_i}|^2=1/r$ for an
-eigenbasis $e_j$ of $\rho$ (the discrete Fourier basis), the unit vectors
-$\sqrt{r\rho}\,u_i$ with weights $1/r$ average to $\rho$, and each has
-$\Tr(QP)=r\lambda_{\min}/r=\lambda_{\min}$.
 
 \begin{proof}
-\step{1}{1} All averages give points of the graph hull $K$, and each point of
-$K$ is a finite average.
-\step{2}{1} In an affine space of real dimension $m$, every finite mixture
-can be reduced to at most $m+1$ points (Carath\'eodory's argument).
-\pf Discard zero weights. If the points $x_i$ are affinely dependent, choose
-real $c_i$, not all zero, with $\sum_i c_i x_i=0$ and $\sum_i c_i=0$.
-Replace $p_i$ by $p_i-tc_i$, with $t=\min_{c_i>0}p_i/c_i$.
-The mean and total weight are preserved and at least one point drops out.
-Continue to affine independence, which allows at most $m+1$ points.
-\step{2}{2} $K$ is compact and contains the integrals of the graph.
-\pf Trace-one Hermitian matrices have real affine dimension $r^2-1$.
-Adding the cost gives $m=r^2$. By step $\langle2\rangle1$, $K$ is the
-continuous image of $r^2+1$ graph points and their nonnegative weights
-summing to one. The graph is compact by H2 and compactness of the rays,
-so this parameter set is compact. The only approximation of a law needed
-here concerns the averages of the matrix entries of $P$ and of $f(P)$
-simultaneously. Partition the graph into finitely many
-Borel pieces of diameter at most $\epsilon$ in the Euclidean norm of
-$(P,f(P))$, with $\Tr(AB)$ on matrices (use a finite cover by balls
-of radius $\epsilon/2$, removing earlier balls from each). Replace each
-piece of positive mass (the probability that $(P,f(P))$ lies there) by one
-representative with that mass. The norm of the change in the integral is
-bounded by the mean displacement, at most $\epsilon$, so closedness
-puts the integral in $K$. Conversely each finite mixture is an atomic law.
-
-\step{1}{2} The lower endpoint gives the stated convex extension.
-\pf The spectral decomposition supplies a law at each $\sigma$.
-The heights over it form a nonempty compact interval by step $\langle1\rangle1$
-and convexity. Minimising $f$ and $-f$ gives its two endpoints.
-If $J$ projects onto $\ker\sigma$, then $\Tr(JP)\ge0$ has mean
-$\Tr(J\sigma)=0$. Thus almost every ray lies in $\supp\sigma$.
-At a pure $\sigma$ this forces the law $\delta_\sigma$.
-Mixing two lowest points shows convexity of the lower endpoint.
-Any convex function bounded above by $f$ on rays is bounded by the cost
-of each finite mixture, including a lowest one.
-
-\step{1}{3} Affine lower bounds approach the roof at every state and attain
-it at a state of full rank in the chosen space.
-\step{2}{1} Fix any state $\sigma$, write $a=\roof_f(\sigma)$ and take
-$\epsilon>0$. There is an affine function $\ell$ below $f$ on rays with
-$\ell(\sigma)>a-\epsilon$.
-\pf Add the upward vertical half-line to $K$ to get the region $E$ above
-the roof. It is convex. If $(X_n,h_n)\in E$ tends to $(X,h)$, choose
-$(X_n,k_n)\in K$ with $k_n\le h_n$. Compactness of $K$ gives a subsequence
-tending to $(X,k)\in K$ with $k\le h$, so $E$ is closed. In trace-one
-matrix coordinates with the Euclidean inner product $\Tr(AB)$ on differences,
-and the usual height coordinate, let $q$ be a nearest point of $E$ to
-$b=(\sigma,a-\epsilon)$. A nearest point exists by minimising distance
-inside a sufficiently large closed ball. The vector $u=q-b\ne0$ satisfies
-$u\cdot(x-q)\ge0$ for every $x\in E$, by differentiating the squared
-distance from $b$ along the segment from $q$ to $x$ at $q$.
-Also $u\cdot(b-q)=-\norm{u}^2<0$. Subtract these inequalities using
-$x=(\sigma,a)$ to see that $\epsilon$ times the height component of $u$
-is positive. The plane $u\cdot(x-q)=0$ therefore has height $\ell$ as
-a function of the matrix, with $E$ on or above it and $b$ strictly below it.
-\step{2}{2} At $\rho$ a supporting plane cannot be vertical.
-\pf Apply the preceding construction with $\sigma=\rho$ and $\epsilon\downarrow0$.
-Since $\norm{q-b}\le\epsilon$, the points $q$ tend to $(\rho,a)$.
-The unit normals $u/\norm u$ have a subsequence tending to a unit pair
-$(A,s)$, with $A$ traceless Hermitian (the matrix differences are traceless)
-and $s\ge0$. Passing to the limit gives a plane through the lowest point,
-with all $(X,h)\in E$ satisfying
-\[
-   \Tr[A(X-\rho)]+s(h-a)\ge0 .
-\]
-If $s=0$, a ray at the least eigenvalue $m$ of $A$ gives $m\ge\Tr A\rho$.
-But $A-mI_V\ge0$ and
-$0\ge\Tr[\rho(A-mI_V)]\ge\lambda_{\min}\Tr(A-mI_V)$.
-Thus $A=mI_V$, and tracelessness gives $A=0$, contradicting unit length.
-This excludes every vertical supporting plane of $E$ (equivalently of $K$, since
-only rays are used) at this mean.
-Since $s>0$, the limiting plane is the graph of an affine lower bound of
-height exactly $a$ at $\rho$. Write its height as $\Tr(HX)$, absorbing the
-constant in $I_V$ since $\Tr X=1$.
-
-\step{1}{4} The gap for a witness is the mean of a nonnegative function.
-\pf For each feasible law and each Hermitian $W$,
-\[
-  \int f\,\dd\mu-\bigl[\Tr(W\rho)+e(W)\bigr]
-       =\int \bigl[g_W(P)-e(W)\bigr]\,\dd\mu(P)\ge0 .
-\]
-The supporting $H$ of step $\langle1\rangle3$ has $e(H)\ge0$.
-Applying this inequality to a lowest law forces $e(H)=0$, giving the maximum.
-For any optimal $W$ the gap vanishes exactly when $\mu(\mathcal C(W))=1$.
-Existence of such a $W$ gives both quantifiers in the statement.
-More generally, on the convex hull of $\mathcal C(W)$ the roof is
-$\Tr(W\,\cdot)+e(W)$, since mixing contact rays attains that lower bound.
-For every optimal $W$, $H=W+e(W)I_V$ has $y_H\le f$, $e(H)=0$ and
-$\Tr(H\rho)=\roof_f(\rho)$. Then $D=MI_V-H\ge0$, and
-\[
-  \lambda_{\min}\Tr D\le\Tr(\rho D)=M-\roof_f(\rho)\le\osc f .
-\]
-Each eigenvalue of $D$ is at most $\Tr D$, giving the stated bound.
-
-\step{1}{5} The sharp bound at a lowest point is $r^2$.
-\pf Take a finite lowest law from steps $\langle1\rangle1$--$\langle1\rangle2$.
-By step $\langle1\rangle4$ its rays are contacts of a single witness. Their
-costs are affine in their projectors. Apply the weight reduction of step $\langle1\rangle1$ to the
-projectors alone, in dimension $r^2-1$, preserving both mean and cost.
-Affine independence on the trace-one plane gives real linear independence,
-since the trace of any linear relation gives the sum of its coefficients.
-
-For sharpness take the $r^2$ rays $Q_j$ of the basis vectors $e_a$ and of
-$(e_a+e_b)/\sqrt2$, $(e_a+\ii e_b)/\sqrt2$ for every $a<b$. The real
-and imaginary parts of each off-diagonal entry force the coefficients of the
-corresponding pair of projectors in a zero relation to vanish. The diagonal
-then forces the remaining coefficients to vanish. Set
-$f(P)=\min_j\operatorname{dist}(P,Q_j)$ and take the equally weighted mean
-of the $Q_j$, of full rank since all basis rays occur. The minimum cost is
-zero and forces the law onto these $r^2$ rays. Independence fixes every mass
-at $1/r^2$.
-
-\step{1}{6} In a larger space the supremum is still the roof, and its
-attainment can fail already for a qubit.
-\pf The kernel argument in step $\langle1\rangle2$ fixes the primal value
-on the support. Apply the separating-plane construction of step $\langle1\rangle3$ to the ambient graph.
-The resulting Hermitian $H$ has ambient $e(H)\ge0$, so its dual value is
-within $\epsilon$ of the roof by step $\langle1\rangle4$'s gap identity.
-At a proper support, the projector $J$ onto the kernel gives a vertical
-supporting plane $\Tr(JX)=0$, since $\Tr(JX)\ge0$ at every state.
-A witness exists precisely when there is also a supporting plane from below
-whose height is a function of $X$. For a case with only vertical supports
-of $E$ at the lowest point, let $\rho=P_0=\ket0\bra0$, $Q=\ket1\bra1$ and
-$f(P)=-\sqrt{\Tr(QP)}=-\operatorname{dist}(P,P_0)$, a $1$-Lipschitz cost.
-The roof at $P_0$ is zero. An attaining ambient
-$W$ would give $H=W+e(W)I$ with $y_H\le f$ and $H_{00}=0$.
-Average this inequality on the two rays of
-$\sqrt{1-t}\ket0\pm\sqrt t\ket1$, $0<t<1$. It gives
-$tH_{11}\le-\sqrt t$, impossible for a finite $H_{11}$ as $t\downarrow0$.
-The supremum is approached only by witnesses that blow up: for
-$H_h=\operatorname{diag}(0,h)$ with $h\le-1/2$,
-$e(H_h)=\min_{0\le q\le1}(-\sqrt q+|h|q)=-1/(4|h|)$, which tends to the roof $0$
-as $|h|\to\infty$.
-\qedstep{1} \pf Steps $\langle1\rangle1$--$\langle1\rangle6$ give the
-graph description, dual formula, equality cases and sharp count.
+\step{1}{1} A nearest point exists.
+\pf Pick $c\in C$. The points of $C$ within distance $\norm{c-b}$ of $b$ form
+a nonempty compact set, on which the distance to $b$ attains its minimum.
+Points of $C$ outside it are farther from $b$.
+\step{1}{2} The inequality holds.
+\pf For $x\in C$ and $0<t\le1$, $q+t(x-q)\in C$ by convexity, so
+$\norm{q+t(x-q)-b}^2=\norm u^2+2t\,u\cdot(x-q)+t^2\norm{x-q}^2\ge\norm u^2$.
+Divide by $t$ and let $t\to0$: $u\cdot(x-q)\ge0$. Finally
+$u\cdot q-u\cdot b=u\cdot u=\norm u^2$, and $u\ne0$ since $b\notin C$.
+\qedstep{1} \pf Steps $\langle1\rangle1$--$\langle1\rangle2$.
 \end{proof}
 
-\begin{remark}[Scalar witnesses]
-Adding $cI_V$ to $W$ subtracts $c$ from $e(W)$, preserving its value and
-contacts. For $f=1$ the dual value is $1+\Tr(W\rho)-\max_P y_W(P)$.
-At full rank the average eigenvalue $\Tr(W\rho)$ equals the largest only
-for a scalar $W$. Among these optimal witnesses, $I_V$ has $e(W)=0$.
-\end{remark}
+\begin{statement}[1. The roof as a convex function]
+Under \usehyp{H1}--\usehyp{H2}:
+(a) The pairs $(\int P\,\dd\mu,\int f\,\dd\mu)$, over all laws $\mu$ on the
+rays of $V$, form the set $K$ of finite averages of graph points $(P,f(P))$
+(the convex hull of the graph; a set of pairs, not the roof). $K$ is compact,
+and each of its points is an average of at most $r^2+1$ graph points.
+(b) A law of mean $\sigma$ is carried by the rays of $\supp\sigma$: it gives
+them probability one. So the roof at $\sigma$ is the same whether computed with
+laws on the rays of $V$ or of $\supp\sigma$.
+(c) Above each state $\sigma$ of $V$ the heights $h$ with $(\sigma,h)\in K$ fill
+the closed interval from $\roof_f(\sigma)$ to the largest average cost
+$-\roof_{-f}(\sigma)$ (the literature's concave roof). The roof is attained by
+an ensemble of at most $r^2+1$ rays.
+(d) $\roof_f=f$ on rays, and $\roof_f$ is the largest convex function on the
+states of $V$ that is at most $f$ on rays.
+\end{statement}
 
-\begin{statement}[Which feasible laws are extreme?]
-Under H1, a law $\mu\in\mathcal M(\rho)$ is extreme, meaning it cannot be
-a mixture of two distinct feasible laws with positive weights, exactly when
-it is carried by finitely many distinct rays of positive mass whose projectors
-are real-linearly independent. In particular it has at most $r^2$ atoms.
+\begin{proof}
+\step{1}{1} Weight reduction. Let $x_1,\dots,x_n$ lie in a real vector space of
+dimension $m$ on which a linear function $\tau$ equals $1$ at every $x_i$.
+Every average $\sum_ip_ix_i$ is an average of a linearly independent subfamily,
+hence of at most $m$ of the $x_i$ (Carath\'eodory's argument).
+\pf Discard zero weights. If the $x_i$ are linearly dependent, choose real
+$c_i$, not all zero, with $\sum_ic_ix_i=0$. Applying $\tau$ gives
+$\sum_ic_i=0$, so some $c_i$ is positive. With $t=\min_{c_i>0}p_i/c_i$ the
+weights $p_i-tc_i$ are nonnegative, sum to one, give the same average, and at
+least one of them is zero. Repeat until the remaining points are independent.
+
+\step{1}{2} $K$ is convex and compact, with at most $r^2+1$ graph points per average.
+\pf An average of averages is an average, so $K$ is convex. Apply
+$\langle1\rangle1$ to $x_i=(P_i,f(P_i))$ in the pairs, of real dimension
+$m=r^2+1$, with $\tau$ the trace of the matrix part. So $K$ is the image of the
+compact set $G^{r^2+1}\times\{p_i\ge0,\ \sum_ip_i=1\}$ under the continuous map
+that forms the weighted average. Here the graph $G$ is compact as the
+continuous image of the compact set of rays under $P\mapsto(P,f(P))$.
+
+\step{1}{3} $K$ is the set of pairs $(\int P\,\dd\mu,\int f\,\dd\mu)$.
+\pf A finite average is the pair of a law carried by finitely many rays (an
+ensemble). Conversely let $b=(\int P\,\dd\mu,\int f\,\dd\mu)$ and suppose
+$b\notin K$. The nearest-point lemma gives $u$ with
+$u\cdot(P,f(P))\ge u\cdot b+\norm u^2$ at every ray. The left side is linear
+in the pair, so its average over $\mu$ is $u\cdot b$. Averaging gives
+$u\cdot b\ge u\cdot b+\norm u^2$, which is impossible.
+
+\step{1}{4} Part (b).
+\pf Let $J$ project onto $\ker\sigma$. Then $\Tr(JP)\ge0$ at every ray, and its
+average under a law of mean $\sigma$ is $\Tr(J\sigma)=0$. A nonnegative
+continuous function with average zero vanishes with probability one, since the
+event where it exceeds $1/n$ has probability at most $n$ times the average,
+and these events increase to the event where it is positive. So with
+probability one $\Tr(JP)=0$, that is, the ray lies in $\supp\sigma$.
+
+\step{1}{5} Part (c).
+\pf The heights above $\sigma$ are the intersection of $K$ with a vertical line,
+a compact interval by $\langle1\rangle2$. It is nonempty, since a spectral
+decomposition of $\sigma$ is an ensemble of mean $\sigma$. By
+$\langle1\rangle3$ its least element is $\min_{\mu\in\mathcal M(\sigma)}\int
+f\,\dd\mu=\roof_f(\sigma)$ and its largest is $-\roof_{-f}(\sigma)$. The point
+$(\sigma,\roof_f(\sigma))\in K$ is an average of at most $r^2+1$ graph points
+by $\langle1\rangle2$, that is, an ensemble of mean $\sigma$ and cost
+$\roof_f(\sigma)$.
+
+\step{1}{6} Part (d).
+\pf At a ray $P$, $\supp P$ is one-dimensional, so by $\langle1\rangle4$ the
+only law of mean $P$ is the point mass at $P$, and $\roof_f(P)=f(P)$. If laws
+$\mu_1,\mu_2$ attain the roof at $\sigma_1,\sigma_2$, then $t\mu_1+(1-t)\mu_2$
+has mean $t\sigma_1+(1-t)\sigma_2$ and cost
+$t\roof_f(\sigma_1)+(1-t)\roof_f(\sigma_2)$, which therefore bounds the roof
+there: the roof is convex. If $\varphi$ is convex and $\varphi\le f$ on rays,
+take an optimal ensemble $\sum_ip_iP_i$ of $\sigma$ from $\langle1\rangle5$.
+Then $\varphi(\sigma)\le\sum_ip_i\varphi(P_i)\le\sum_ip_if(P_i)=\roof_f(\sigma)$.
+\qedstep{1} \pf Steps $\langle1\rangle2$--$\langle1\rangle3$ give (a), and
+$\langle1\rangle4$--$\langle1\rangle6$ give (b)--(d).
+\end{proof}
+
+The next statement is the duality in a form that does not mention rays. Node
+\texttt{bo-lift} uses it a second time, with $N$-boson states as configurations.
+
+\begin{statement}[2. Fixed-average duality]
+Let $U$ be a finite-dimensional complex Hilbert space. Let $X$ be a nonempty
+compact convex set in a finite-dimensional real vector space (the
+configurations), $\Phi$ a continuous affine map from $X$ onto the states of
+$U$ (the average), and $E$ a continuous convex real function on $X$ (the
+energy). For a state $\sigma$ of $U$ let
+$m(\sigma)=\min\{E(x):x\in X,\ \Phi(x)=\sigma\}$. Call a Hermitian $H$ on $U$
+\emph{below $E$} if $\Tr(H\Phi(x))\le E(x)$ for every $x\in X$, and call
+$Z(H)=\{x:E(x)=\Tr(H\Phi(x))\}$ its contact set. Then:
+(a) If $H$ is below $E$, then $\Tr(H\sigma)\le m(\sigma)$ at every state
+$\sigma$, and a configuration of average $\sigma$ has energy $\Tr(H\sigma)$
+exactly when it lies in $Z(H)$. In particular $m=\Tr(H\,\cdot)$ on $\Phi(Z(H))$.
+(b) At every state $\sigma$ of $U$,
+$m(\sigma)=\sup\{\Tr(H\sigma): H\text{ below }E\}$.
+(c) If $\sigma$ has full rank on $U$, the supremum is a maximum, and the
+minimisers at $\sigma$ are exactly the configurations of average $\sigma$ in
+$Z(H)$, for any one maximiser $H$.
+(d) Equivalently, $m(\sigma)=\sup_W\{\Tr(W\sigma)+\min_{x\in X}(E(x)-\Tr(W\Phi(x)))\}$
+over all Hermitian $W$ on $U$, attained exactly when (b) is. The two forms
+correspond through $H=W+\min_x(E(x)-\Tr(W\Phi(x)))\,I_U$.
+\end{statement}
+
+\begin{proof}
+\step{1}{1} The minimum $m(\sigma)$ exists.
+\pf The configurations of average $\sigma$ form a closed subset of $X$, since
+$\Phi$ is continuous, and it is nonempty since $\Phi$ is onto. The continuous
+$E$ attains its minimum there.
+
+\step{1}{2} Part (a).
+\pf If $\Phi(x)=\sigma$, then $E(x)-\Tr(H\sigma)=E(x)-\Tr(H\Phi(x))\ge0$, with
+equality exactly when $x\in Z(H)$. At a minimiser this gives
+$m(\sigma)\ge\Tr(H\sigma)$. If $x\in Z(H)$, then
+$E(x)=\Tr(H\sigma)\le m(\sigma)\le E(x)$.
+
+\step{1}{3} The set $A=\{(\Phi(x),t):x\in X,\ t\ge E(x)\}$ (the epigraph of
+$m$) is closed and convex, and $(\sigma,t)\in A$ exactly when $\sigma$ is a
+state of $U$ and $t\ge m(\sigma)$.
+\pf For a mixture $y=px+(1-p)x'$ with $0\le p\le1$, $\Phi(y)=p\Phi(x)+(1-p)\Phi(x')$
+and $E(y)\le pE(x)+(1-p)E(x')$, so $A$ is convex. If $(\Phi(x_n),t_n)\to(\sigma,t)$,
+a subsequence of $x_n$ converges to some $x\in X$; then $\Phi(x)=\sigma$ and
+$E(x)=\lim E(x_n)\le t$. The last claim restates the definition of $m$, since
+$\Phi$ is onto.
+
+\step{1}{4} Part (b): for each $\varepsilon>0$ some $H$ below $E$ has
+$\Tr(H\sigma)>m(\sigma)-\varepsilon$.
+\pf Put $b=(\sigma,m(\sigma)-\varepsilon)\notin A$. The nearest-point lemma
+gives $q=(\tau,k)\in A$ and $u=q-b=(B,s)$ with $u\cdot y\ge u\cdot b+\norm u^2$
+for $y\in A$. The matrix $B=\tau-\sigma$ is traceless, both being states. At
+$y=(\Phi(x),t)$ the inequality reads $\Tr(B\Phi(x))+st\ge u\cdot b+\norm u^2$.
+Letting $t\to\infty$ forces $s\ge0$. At $y=(\sigma,m(\sigma))$ it reads
+$\Tr(B\sigma)+sm(\sigma)\ge\Tr(B\sigma)+s(m(\sigma)-\varepsilon)+\norm u^2$,
+so $s\varepsilon\ge\norm u^2>0$ and $s>0$. Put
+$H=cI_U-B/s$ with $c=(u\cdot b+\norm u^2)/s$. Since $\Tr\Phi(x)=1$, taking
+$t=E(x)$ gives $\Tr(H\Phi(x))=c-\Tr(B\Phi(x))/s\le E(x)$: $H$ is below $E$.
+Finally $\Tr(H\sigma)=c-\Tr(B\sigma)/s=m(\sigma)-\varepsilon+\norm u^2/s$.
+With (a), this proves (b).
+
+\step{1}{5} Part (c).
+\pf Take $\varepsilon=1/n$ in $\langle1\rangle4$, and divide each $u_n$ by its
+length; the inequality $u_n\cdot(y-q_n)\ge0$ of the lemma is kept. Since
+$(\sigma,m(\sigma))\in A$, $\norm{q_n-b_n}\le\norm{(\sigma,m(\sigma))-b_n}=1/n$,
+so $q_n\to(\sigma,m(\sigma))$. A subsequence of the unit vectors converges to
+a unit vector $(B,s)$ with $B$ traceless and $s\ge0$, and in the limit
+\begin{equation}\label{eq:rfd-plane}
+ \Tr\big(B(y-\sigma)\big)+s\big(t-m(\sigma)\big)\ge0\qquad\text{for all }(y,t)\in A .
+\end{equation}
+Suppose $s=0$ (a vertical plane). Then $\Tr(B(y-\sigma))\ge0$ for every state $y$
+of $U$, each being an average. Let $\lambda>0$ be the least eigenvalue of
+$\sigma$ on $U$. Since $\sigma\ge\lambda I_U$ and $B\le\norm B_{\rm op}I_U$, the
+matrix $y=\sigma-\lambda B/\norm B_{\rm op}$ is positive with trace one, a
+state. It gives $-\lambda\Tr(B^2)/\norm B_{\rm op}\ge0$, so $B=0$, contradicting
+unit length. Hence $s>0$. Dividing \eqref{eq:rfd-plane} by $s$ at
+$(\Phi(x),E(x))$ gives $E(x)\ge\Tr(H\Phi(x))$ with
+$H=(m(\sigma)+\Tr(B\sigma)/s)I_U-B/s$, and $\Tr(H\sigma)=m(\sigma)$. The
+description of the minimisers is (a).
+
+\step{1}{6} Part (d).
+\pf For Hermitian $W$ let $e_W=\min_x(E(x)-\Tr(W\Phi(x)))$, attained since $X$
+is compact. Then $H=W+e_WI_U$ is below $E$ and $\Tr(H\sigma)=\Tr(W\sigma)+e_W$.
+Conversely an $H$ below $E$ has $e_H\ge0$, so its value in (d) is at least
+$\Tr(H\sigma)$. So the two suprema agree, and one is attained when the other is.
+\qedstep{1} \pf Steps $\langle1\rangle2$ and $\langle1\rangle4$--$\langle1\rangle6$.
+\end{proof}
+
+A vertical plane at $\sigma$ would support the set of states at $\sigma$. The
+step that excludes it, $\langle1\rangle5$, uses only that a state of full rank
+is an interior point of the states (dictionary, \emph{Face}). A state of lower
+rank is not, and there attainment can fail (Statement~6).
+
+\begin{statement}[3. The roof is the best linear lower bound]
+Under \usehyp{H1}--\usehyp{H2},
+\[
+ \roof_f(\rho)=\max\{\Tr(H\rho):\ H=H^\dagger\text{ on }V,\ \Tr(HP)\le f(P)
+ \text{ for every ray $P$ of $V$}\}.
+\]
+The maximum is attained; its maximisers $H$ are the optimal witnesses with
+$e(H)=0$. They are exactly the matrices for which the plane $\sigma\mapsto\Tr(H\sigma)$
+lies below $\roof_f$ on the states of $V$ and touches it at $\rho$.
+(a) A law $\mu\in\mathcal M(\rho)$ is optimal exactly when $\mu(\mathcal C(H))=1$
+for some optimal $H$, equivalently for every optimal $H$, where
+$\mathcal C(H)=\{P:\Tr(HP)=f(P)\}$.
+(b) For every Hermitian $W$ on $V$, the roof equals $\Tr(W\,\cdot)+e(W)$ on the
+convex hull of the contact set $\mathcal C(W)$.
+(c) Equivalently, $\roof_f(\rho)=\max_W\{\Tr(W\rho)+e(W)\}$ over Hermitian $W$
+on $V$; the maximisers are the $H+cI_V$ with $H$ as above and $c$ real.
+(d) With $M=\max f$, every optimal $H$ satisfies
+\[
+  0\le MI_V-H\le \frac{\osc f}{\lambda_{\min}}\, I_V .
+\]
+The constant cannot be improved, in any rank: if $Q$ projects on an
+eigenvector of $\rho$ with eigenvalue $\lambda_{\min}$ and
+$f(P)=\max(0,1-\Tr(QP)/\lambda_{\min})$, then $H=I_V-Q/\lambda_{\min}$ is
+optimal and $\norm{MI_V-H}_{\rm op}=\osc f/\lambda_{\min}$.
+For a qubit state of full rank, the opening is the smallest case:
+$H=2sZ-s^2I$, with contact set the circle $z=s$.
+\end{statement}
+
+\begin{proof}
+\step{1}{1} The displayed formula, with attainment.
+\pf Apply Statement~2 with $U=V$, $X=K$, $\Phi(\bar P,h)=\bar P$ and
+$E(\bar P,h)=h$. $K$ is compact and convex, $\Phi$ and $E$ are affine, and
+$\Phi$ is onto the states by Statement~1(c). By Statement~1(c),
+$m=\roof_f$. Both sides of $\Tr(H\bar P)\le h$ are affine in the pair, so it
+holds on $K$ exactly when it holds on the graph: $H$ is below $E$ exactly when
+$\Tr(HP)\le f(P)$ at every ray. Since $\rho$ has full rank on $V$, Statement~2(c)
+gives the maximum. A maximiser $H$ has $e(H)\ge0$. Also $H+e(H)I_V$ is below
+$E$, so Statement~2(a) gives $\Tr(H\rho)+e(H)\le\roof_f(\rho)=\Tr(H\rho)$.
+Hence $e(H)=0$ and the dual value of $H$ is $\roof_f(\rho)$: $H$ is an optimal
+witness. Conversely an optimal witness with $e(H)=0$ is below $f$ on rays and
+has $\Tr(H\rho)=\roof_f(\rho)$.
+For the planes: if $\Tr(HP)\le f(P)$ at every ray, Statement~2(a) gives
+$\Tr(H\sigma)\le\roof_f(\sigma)$ at every state. Conversely a plane below the
+roof is below $f$ on rays, where the roof equals $f$ (Statement~1(d)).
+
+\step{1}{2} Part (a).
+\pf Let $\Tr(HP)\le f(P)$ at every ray and $\mu\in\mathcal M(\rho)$. Since
+$P\mapsto\Tr(HP)$ is linear, its average under $\mu$ is $\Tr(H\rho)$, so
+\[
+  \int f\,\dd\mu-\Tr(H\rho)=\int\big(f(P)-\Tr(HP)\big)\,\dd\mu(P).
+\]
+The integrand is continuous and nonnegative, so the integral vanishes exactly
+when $\mu(\mathcal C(H))=1$ (as in Statement~1, step $\langle1\rangle4$). For an
+optimal $H$ the left side is $\int f\,\dd\mu-\roof_f(\rho)$. An optimal $H$
+exists by $\langle1\rangle1$, so ``some'' and ``every'' agree.
+
+\step{1}{3} Part (b).
+\pf $H=W+e(W)I_V$ has $\Tr(HP)\le f(P)$ at every ray and the same contact set.
+For $\sigma=\sum_ip_iP_i$ with $P_i\in\mathcal C(W)$, the ensemble costs
+$\sum_ip_i\Tr(HP_i)=\Tr(H\sigma)$, which is at most $\roof_f(\sigma)$ by
+Statement~2(a), while the roof is at most the cost of this ensemble.
+
+\step{1}{4} Part (c).
+\pf Statement~2(d), with $\min_{(\bar P,h)\in K}(h-\Tr(W\bar P))=e(W)$, the
+minimum of an affine function on $K$ being taken on the graph. If $W$ attains,
+$H=W+e(W)I_V$ is a maximiser and $W=H-e(W)I_V$. Conversely, a maximiser $H$
+has $e(H)=0$, and $e(H+cI_V)=-c$ gives $H+cI_V$ the same dual value.
+
+\step{1}{5} The bound in (d).
+\pf Let $D=MI_V-H$. At an eigenvector of $H$ for its top eigenvalue,
+$\Tr(HP)\le f(P)\le M$, so $D\ge0$. Since $\rho\ge\lambda_{\min}I_V$ and $D\ge0$,
+$\Tr(\rho D)=\Tr(D^{1/2}\rho D^{1/2})\ge\lambda_{\min}\Tr D$. Also
+$\Tr(\rho D)=M-\roof_f(\rho)\le M-\min f=\osc f$. Each eigenvalue of $D$ is
+at most $\Tr D\le\osc f/\lambda_{\min}$.
+
+\step{1}{6} The example in (d) attains the bound.
+\pf Here $\Tr(HP)=1-\Tr(QP)/\lambda_{\min}\le f(P)$, and
+$\Tr(H\rho)=1-\Tr(Q\rho)/\lambda_{\min}=0$. As $f\ge0$, $H$ is optimal once an
+ensemble of $\rho$ has cost $0$. Let $e_1,\dots,e_r$ be an eigenbasis of $\rho$
+with $Q=\ket{e_1}\bra{e_1}$, and $u_k=r^{-1/2}\sum_je^{2\pi\ii jk/r}e_j$,
+$k=1,\dots,r$ (the discrete Fourier basis). The vectors
+$x_k=\sqrt{r\rho}\,u_k$ are unit vectors, since
+$\bra{u_k}r\rho\ket{u_k}=\sum_j\lambda_j=1$, and
+$\frac1r\sum_k\ket{x_k}\bra{x_k}=\sqrt\rho\,\big(\sum_k\ket{u_k}\bra{u_k}\big)\sqrt\rho=\rho$.
+(This is the dictionary's ray map $F_\rho$ applied to the uniform ensemble of
+$I/r$ on the $u_k$.) Each has $\Tr(QP_{x_k})=r\lambda_{\min}\abs{\ip{e_1}{u_k}}^2=\lambda_{\min}$,
+so $f=0$ on it. For $r\ge2$, $f$ is $1$ on rays orthogonal to $Q$ and $0$ at
+$Q$, so $M=\osc f=1$ and $MI_V-H=Q/\lambda_{\min}$ has operator norm
+$1/\lambda_{\min}$. For $r=1$ both sides are $0$. For a qubit with
+$\rho=\operatorname{diag}(1-\lambda,\lambda)$, $\lambda\le\frac12$, and
+$Q=\ket1\bra1$, the optimal ensemble is the two rays
+$\sqrt{1-\lambda}\ket0\pm\sqrt\lambda\ket1$ with weights $\frac12$, the same
+pair of rays that shows the failure of attainment in Statement~6.
+
+\step{1}{7} The qubit case.
+\pf The opening shows $\Tr(HP)=2sz-s^2\le z^2$ with equality exactly on the
+circle $z=s$, and $\Tr(H\rho)=s^2=\roof_f(\rho)$.
+\qedstep{1} \pf Steps $\langle1\rangle1$--$\langle1\rangle7$.
+\end{proof}
+
+\begin{statement}[4. One optimal witness for a differentiable cost]
+Under \usehyp{H1}--\usehyp{H2}, suppose $f$ is differentiable at every ray:
+for each unit $z\in V$ and $u\perp z$, $t\mapsto f\big((z+tu)/\norm{z+tu}\big)$
+is differentiable at $t=0$ (a polynomial in the entries of $P$ is). Then the
+optimal $H$ of Statement~3 is unique, and the optimal witnesses are the
+$H+cI_V$. In terms of the graph, the roof has exactly one supporting plane at
+$\rho$ over the states of $V$ (Statement~3).
+Neither hypothesis can be dropped. For a qubit with $f=\abs{y_Z}$ at
+$\rho=I/2$, every $H=cZ$ with $\abs c\le1$ is optimal. For $f=0$ on the rays
+of $\C^2$ and $\rho=\ket0\bra0$, every ambient $H=\operatorname{diag}(0,h)$
+with $h\le0$ attains the supremum of Statement~6.
+\end{statement}
+
+\begin{proof}
+\step{1}{1} Two optimal $H,H'$ agree on the rays of an optimal ensemble, to
+first order.
+\pf Take an optimal ensemble $\sum_ip_iP_{z_i}$ with all $p_i>0$
+(Statement~1(c)). By Statement~3(a) each $z_i$ is a contact of both, so
+$g=f-y_H\ge0$ and $g'=f-y_{H'}\ge0$ vanish at $z_i$. Along
+$z(t)=(z_i+tu)/\norm{z_i+tu}$, $u\perp z_i$, both have a minimum at $t=0$ and
+are differentiable there, so both derivatives vanish there. Hence $D=H-H'$
+has $y_D=g'-g$ zero at $z_i$, with zero derivative along each such curve.
+\step{1}{2} $D=0$.
+\pf Since $\norm{z_i+tu}^2=1+t^2\norm u^2$,
+$y_D(z(t))=\bra{z_i+tu}D\ket{z_i+tu}/(1+t^2\norm u^2)$, whose derivative at
+$t=0$ is $2\operatorname{Re}\bra uD\ket{z_i}$. Replacing $u$ by $\ii u$ gives
+$2\operatorname{Im}\bra uD\ket{z_i}$. So $\bra uD\ket{z_i}=0$ for every
+$u\perp z_i$, and $\bra{z_i}D\ket{z_i}=y_D(z_i)=0$: $Dz_i=0$. The $z_i$ span
+$V$, because $\sum_ip_i\ket{z_i}\bra{z_i}=\rho$ has range $V$.
+\step{1}{3} The examples.
+\pf For $f=\abs{y_Z}$: the equator laws of mean $I/2$ cost $0$ and $f\ge0$, so
+$\roof_f(I/2)=0$; $\Tr(cZP)=cy_Z(P)\le\abs{y_Z(P)}$ for $\abs c\le1$, and
+$\Tr(cZ\,I/2)=0$. For $f=0$ at $\ket0\bra0$: the roof is $0$,
+$\Tr(HP)=h\abs{\ip1z}^2\le0$, and $\Tr(H\ket0\bra0)=0$.
+\qedstep{1} \pf Steps $\langle1\rangle1$--$\langle1\rangle3$, and Statement~3(c)
+for the witnesses $H+cI_V$.
+\end{proof}
+
+The smallest example is a constant cost, $f=1$. Then $\Tr(HP)\le1$ at every
+ray means that every eigenvalue of $H$ is at most $1$, and $\Tr(H\rho)=1$ with
+$\rho$ of full rank forces all of them to equal $1$: $H=I_V$, and the optimal
+witnesses are the $cI_V$.
+
+\begin{statement}[5. Extreme laws and the count $r^2$]
+Under \usehyp{H1}:
+(a) A law $\mu\in\mathcal M(\rho)$ is extreme, meaning it is not a mixture with
+positive weights of two distinct laws of $\mathcal M(\rho)$, exactly when it is
+carried by finitely many rays of positive mass whose projectors are
+linearly independent over the reals. In particular it has at most $r^2$ atoms.
+(b) Under \usehyp{H2}, some optimal law is an ensemble of at most $r^2$ rays
+with independent projectors; it is extreme.
+(c) For each $r$, some continuous cost and full-rank mean have every optimal law
+on exactly $r^2$ rays.
 \end{statement}
 
 \begin{proof}
 \step{1}{1} A dependence between the average matrices of disjoint events of
 positive mass splits the law.
-\pf For such events $B_i$ choose real coefficients $c_i$, normalised by
-$\max_i\abs{c_i}=1$, with $\sum_i c_i\int_{B_i}P\,\dd\mu=0$.
-Set $h=\sum_i c_i\mathbf1_{B_i}$. The laws with densities $1+h$ and $1-h$
-relative to $\mu$ are nonnegative and have the same mean matrix $\rho$, hence
-mass one by its trace. They differ on an event with $c_i\ne0$ and average to $\mu$.
+\pf For such events $B_i$ choose real $c_i$, normalised by $\max_i\abs{c_i}=1$,
+with $\sum_ic_i\int_{B_i}P\,\dd\mu=0$. Let $h=\sum_ic_i\mathbf1_{B_i}$. The
+laws $B\mapsto\int_B(1\pm h)\,\dd\mu$, that is $\mu$ reweighted by $1\pm h$,
+are nonnegative and have mean $\rho$, hence mass one by its trace. They differ
+on an event with $c_i\ne0$, and their average is $\mu$.
 
 \step{1}{2} Every law outside the stated class admits this splitting.
-\pf The support of a law consists of points all of whose open neighbourhoods
-have positive mass. Its complement has mass zero, being covered by the
-zero-mass balls with rational centres and radii in real matrix coordinates
-(intersect each ball with the rays). Each point outside the support lies in
-one such ball inside a zero-mass neighbourhood, and there are only countably
-many rational choices, so their union has mass zero. If the support contains $r^2+1$ points, take small
-disjoint balls around them. Their matrix integrals in real dimension $r^2$
-are dependent. Otherwise the support is finite and each of its points has
-positive mass, by isolating it with a ball. A dependence among its projectors
-gives a dependence among their positive multiples, the singleton integrals.
-Step $\langle1\rangle1$ applies in both cases.
+\pf The support of a law is the set of rays all of whose neighbourhoods have
+positive mass. Every ray outside the support lies in an open ball of mass zero
+with rational centre and rational radius in real matrix coordinates. There are
+countably many such balls, so the complement of the support has mass zero. If
+the support contains $r^2+1$ points, take small disjoint balls around them;
+their matrix integrals, in real dimension $r^2$, are dependent. Otherwise the
+support is finite and each of its points has positive mass, by isolating it
+with a ball. A dependence among its projectors gives a dependence among their
+positive multiples, the singleton integrals. Step $\langle1\rangle1$ applies
+in both cases.
 
 \step{1}{3} An independent finite law admits only trivial splittings.
 \pf In a positive mixture giving this law, each component gives zero mass
-outside its atoms. The common mean matrix and independence fix every component
-weight uniquely, so both components are $\mu$.
-\qedstep{1} \pf Steps $\langle1\rangle2$ and $\langle1\rangle3$ exhaust the cases.
+outside its atoms. The common mean and independence fix every component
+weight, so both components are $\mu$.
+
+\step{1}{4} Part (b).
+\pf Take an optimal ensemble $\sum_ip_iP_i$ (Statement~1(c)) and an optimal $H$.
+By Statement~3(a) every $P_i$ is a contact, so $f(P_i)=\Tr(HP_i)$, and every
+ensemble of mean $\rho$ on these rays costs $\Tr(H\rho)=\roof_f(\rho)$. Apply
+the weight reduction of Statement~1, step $\langle1\rangle1$, to the $P_i$
+alone, in the Hermitian matrices of real dimension $r^2$ with $\tau=\Tr$. It
+keeps the mean, hence the cost, and leaves independent projectors. By (a)
+the result is extreme.
+
+\step{1}{5} Part (c).
+\pf Take the $r^2$ rays $Q_j$ of the basis vectors $e_a$ and of
+$(e_a+e_b)/\sqrt2$, $(e_a+\ii e_b)/\sqrt2$ for $a<b$. In a real relation
+$\sum_jc_jQ_j=0$, the $(a,b)$ entry is $\frac12(c-\ii c')$, with $c,c'$ the
+coefficients of the two rays of the pair $a<b$ (no other $Q_j$ has a nonzero
+$(a,b)$ entry), so both vanish; the diagonal then forces the remaining
+coefficients to vanish. Let $f(P)=\min_j\operatorname{dist}(P,Q_j)$ and
+$\sigma=r^{-2}\sum_jQ_j\ge r^{-2}I_V$, of full rank. The ensemble on the $Q_j$
+costs $0$ and $f\ge0$, so the roof is $0$. A law of cost $0$ lives on the zero
+set $\{Q_j\}$ (as in Statement~1, step $\langle1\rangle4$), and independence
+fixes every weight at $r^{-2}$. For a qubit the four rays have Bloch vectors
+$e_z,-e_z,e_x,e_y$, the corners of a tetrahedron, and the mean has Bloch vector
+$(\frac14,\frac14,0)$.
+\qedstep{1} \pf Steps $\langle1\rangle2$--$\langle1\rangle3$ give (a);
+$\langle1\rangle4$--$\langle1\rangle5$ give (b) and (c).
 \end{proof}
 
 At $I/2$ the two-pole law is extreme because its projectors are independent.
-The uniform equator law for $f=y_Z^2$ is optimal and splits explicitly.
-With angle $\phi$ its two components have densities $1\pm\tfrac12\cos(2\phi)$
-relative to the uniform law. They have mass one and the same mean since
-$\cos(2\phi)$ is orthogonal on the circle to $1,\cos\phi,\sin\phi$.
+The uniform equator law, optimal for $f=y_Z^2$, splits explicitly: with angle
+$\phi$, its two components are reweighted by $1\pm\frac12\cos(2\phi)$. They
+have mass one and the same mean, since $\cos(2\phi)$ is orthogonal on the
+circle to $1,\cos\phi,\sin\phi$.
+
+\begin{statement}[6. A larger space]
+Under \usehyp{H1}, let $f$ be continuous on the rays of a finite-dimensional
+space $V'\supseteq V$. Laws of mean $\rho$ on the rays of $V'$ are carried by
+$V$, and
+\[
+ \roof_f(\rho)=\sup\{\Tr(H\rho):\ H=H^\dagger\text{ on }V',\ \Tr(HP)\le f(P)
+ \text{ for every ray $P$ of $V'$}\}.
+\]
+If $V'\ne V$ the supremum need not be attained: for a qubit,
+$\rho=\ket0\bra0$ and $f(P)=-\sqrt{\Tr(QP)}=-\operatorname{dist}(P,\rho)$ with
+$Q=\ket1\bra1$ (a $1$-Lipschitz cost), no $H$ attains it.
+\end{statement}
+
+\begin{proof}
+\step{1}{1} The formula.
+\pf A law of mean $\rho$ is carried by $\supp\rho=V$ (the argument of
+Statement~1, step $\langle1\rangle4$, in $V'$), so the roof is the same in $V$
+and in $V'$. Apply Statement~2(b) with $U=V'$, as in Statement~3, step
+$\langle1\rangle1$.
+\step{1}{2} The example is not attained.
+\pf The only law of mean $\rho$ is the point mass at $\ket0$, so
+$\roof_f(\rho)=f(\rho)=0$. An attaining $H$ would have $\Tr(HP)\le f(P)$ and
+$H_{00}=0$. Average this inequality over the two rays
+$\sqrt{1-t}\ket0\pm\sqrt t\ket1$, $0<t<1$, of mean $\operatorname{diag}(1-t,t)$:
+$tH_{11}\le-\sqrt t$, impossible for a finite $H_{11}$ as $t\downarrow0$.
+The supremum is approached by $H_h=\operatorname{diag}(0,h)+e(H_h)I$ with
+$h\le-\frac12$, since
+$e(\operatorname{diag}(0,h))=\min_{0\le q\le1}(-\sqrt q+\abs hq)=-1/(4\abs h)\to0$.
+\qedstep{1} \pf Steps $\langle1\rangle1$--$\langle1\rangle2$.
+\end{proof}
+
+In the example, $\Tr(QX)\ge0$ at every state $X$, with equality at $\rho$:
+the kernel projector $Q$ of $\rho$ gives a vertical supporting plane, the case
+$s=0$ of Statement~2, step $\langle1\rangle5$, which full rank excludes. Here
+every supporting plane at $(\rho,\roof_f(\rho))$ is vertical, since a
+non-vertical one would be an attaining $H$.
 
 \begin{remark}[Closest prior results]
 Uhlmann (2010), Prop.~3.5, Eqs.~(31)--(34), gives the graph hull and its
 vertical intervals, and, in the paragraph after its proof, the dimension-squared
-count at their endpoints.
-In the proof of Prop.~3.6, Eq.~(35) asserts an affine minorant touching
-the roof at every state. The rank-one qubit example in the first proof,
-step $\langle1\rangle6$, refutes this ambient assertion. Equation~(35) holds
-at full rank and, for every state, on its own support face by step
-$\langle1\rangle3$ of that proof. Prop.~3.6 itself is unaffected: applying (35)
-inside the face of the state gives a complete leaf, because optimal
-decompositions of a state of a face stay in that face.
+count at their endpoints. In the proof of Prop.~3.6, Eq.~(35) asserts an
+affine minorant touching the roof at every state. Statement~6 refutes this
+ambient assertion at a rank-one qubit state. Equation~(35) holds at full rank,
+and for every state on its own support, by Statement~3. Prop.~3.6 itself is
+unaffected: applying (35) inside the support of the state gives a complete
+leaf, because optimal decompositions of a state stay in its support.
 
 Carrijo, Cardoso and Avelar, p.~3 after Eq.~(4), give equality of primal and
 dual values, existence and boundedness of the optimal dual solutions on the
 range, and the finite-ensemble contact criterion $\rho\in\operatorname{conv}
-\mathcal C(W)$. Their feasible variable $X$ corresponds to $-H$ here.
-They treat nonnegative costs (one can always add a constant).
-For $0\le f\le1$ and $r\ge2$, App.~B, Lemma~1 bounds $\norm X$ by
+\mathcal C(W)$. Their feasible variable $X$ corresponds to $-H$ here. They
+treat nonnegative costs (one can always add a constant). For $0\le f\le1$ and
+$r\ge2$, App.~B, Lemma~1 bounds $\norm X$ by
 $(r-1)\lambda_{\max}(\rho)/\lambda_{\min}$. The same trace argument as their
-App.~B gives $0\le MI_V-H\le(\osc f/\lambda_{\min})I_V$ for every optimal witness,
-at every rank and for every continuous cost; the two bounds bound different
-quantities and neither is smaller in every case (theirs is smaller at $r=2$).
-The plane argument treats arbitrary
-Borel laws and both contact quantifiers, gives examples requiring all
-$r^2$ rays, and explains the possible loss of ambient attainment.
-Pinelis, Cor.~11, gives the extreme laws with a fixed vector of moments.
-Here the moments are the means of $r^2$ real coordinates of $P$.
-Taking the trace as one coordinate fixes the total mass.
+App.~B gives Statement~3(d) for every optimal witness, at every rank and for
+every continuous cost; the two bounds bound different quantities and neither
+is smaller in every case (theirs is smaller at $r=2$). The plane argument here
+treats arbitrary Borel laws and both contact quantifiers, gives examples
+requiring all $r^2$ rays, and explains the possible loss of ambient attainment.
+Pinelis, Cor.~11, gives the extreme laws with a fixed vector of moments. Here
+the moments are the means of $r^2$ real coordinates of $P$; taking the trace
+as one coordinate fixes the total mass.
 \end{remark}
 
 \paragraph{Check.}
-The numerical script \texttt{test/rf-duality/check\_rf-duality.py} compares
-a grid linear programme with the exact tangents of $z^2$ and $\exp(z)$ on
-the qubit sphere. At the off-grid height $1/64$ the predicted quadratic
-excess is $1/4096$. It also checks the sharp atom count and the two
-splitting examples. In dimension three it assigns independent heights $c_j$
-to 32 random rays $Q_j$ (seed 81), with ambient cost
-$f(P)=\min\{4,\min_j(c_j+20\operatorname{dist}(P,Q_j))\}$.
-At each of three random means it compares an ensemble on the sites with a
-witness fitted on the sites and 256 extra rays. The spectral spread of the
-witness bounds the Lipschitz constant of its symbol. This follows by
-subtracting the midpoint of its extreme eigenvalues and using
-$\norm{P-Q}_1=2\operatorname{dist}(P,Q)$.
-Once the spread is at most 20, checking the site heights and the cap bounds
-the symbol on every ray. The script corrects the intercept for the largest
-violation and checks the active projectors and the support witness bound.
-The feasibility tolerance is $10^{-10}$ and the comparison tolerance $10^{-8}$.
-The following values are the script's output.
+The numerical script \texttt{test/rf-duality/check\_rf-duality.py} compares,
+on the qubit sphere, the least cost over laws on a finite grid of rays (a
+linear programme: nonnegative weights, a linear cost, and the linear constraint
+that the mean is $\rho$) with the exact roofs of $z^2$ and $\exp(z)$, whose
+witnesses are the tangents $H=f'(s)Z+(f(s)-sf'(s))I$ at the mean height $s$. At
+the height $1/64$, which lies between grid rings, the grid's excess over $s^2$
+is predicted to be $1/4096$. The script also checks the sharp atom count and
+the two splitting examples. In dimension three it assigns independent heights
+$c_j$ to 32 random rays $Q_j$ (seed 81), with cost
+$f(P)=\min\{4,\min_j(c_j+20\operatorname{dist}(P,Q_j))\}$. At each of three
+random means it compares an ensemble on the $Q_j$ with a witness $W$ fitted on
+the $Q_j$ and 256 extra rays. Since $\lambda_{\max}(W)-\lambda_{\rm low}(W)$
+bounds the Lipschitz constant of $y_W$ (subtract the midpoint of the extreme
+eigenvalues and use $\norm{P-Q}_1=2\operatorname{dist}(P,Q)$), once it is at most
+$20$, checking $y_W\le f$ at the $Q_j$ and against the cap $4$ proves it at
+every ray. The script lowers the constant term of $W$ by the largest violation,
+then checks the contacts of the optimal ensemble and the witness bound of
+Statement~3(d). The feasibility tolerance is $10^{-10}$ and the comparison
+tolerance $10^{-8}$. The following values are the script's output.
 \begingroup
 \small\ttfamily\raggedright\obeylines
 \InputIfFileExists{test/rf-duality/rf-duality-output.txt}{}{%
@@ -301,24 +523,41 @@ The following values are the script's output.
     \input{../../test/rf-duality/rf-duality-output.txt}}}
 \par\endgroup
 
-\begin{remark}[Proposed dictionary entries]
-Add \emph{extreme ensemble law} as defined in the second statement. For
-the qubit at $I/2$, the two-pole law and the uniform equator law exhibit
-the two cases.
-\end{remark}
-
-\begin{remark}[Changes after review round 1]
-The supporting-plane proof now identifies where full rank enters. The
-statement records the bound for normalised witnesses and the support of
-every feasible law. The prior-work comparison and asymmetric qutrit check
-address the scope of the duality and the ambient counterexample.
-\end{remark}
-
 \begin{remark}[Is this the natural form?]
-One can phrase both statements in terms of feasible laws. The optimal laws
-form a face because both components of an optimal positive mixture must have
-minimum cost. A supporting plane describes that face by a single condition,
-full mass on its contacts. On those contacts, eliminating a dependent
-projector preserves the cost along with the mean. This gives an extreme
-optimal law and explains the saving of one atom.
+Yes for the duality, in the form of Statement~3: the roof at $\rho$ is the
+largest value at $\rho$ of a linear function $\Tr(H\,\cdot)$ that lies below
+$f$ on rays. The roof is the lower boundary of the convex hull of the graph,
+and duality says that at an interior point this boundary is touched by such a
+plane. Statement~2 shows that nothing here is about rays: any least energy at
+a fixed average is a supremum of planes, attained at full rank, and the roof
+(laws on rays) and the level minimum of \texttt{bo-lift} ($N$-boson states) are
+two cases of it. The only input beyond convexity is that a full-rank state is
+interior, which is also exactly what fails in Statement~6. The unconstrained
+form of Statement~3(c) is the one an algorithm wants, being concave in $W$.
+
+The laws come in through the contact set: the optimal laws are those carried
+by it. They are closed under taking components of a mixture (if a positive
+mixture of two laws of mean $\rho$ is optimal, so is each component, since the
+cost is linear and each is at least the roof). Weight reduction on the
+contacts keeps the cost, because there the cost is linear in $P$, and yields
+an optimal law with independent projectors. So both appearances of $r^2$ are
+the real dimension of the Hermitian matrices on $V$.
+\end{remark}
+
+\begin{remark}[Changes after the standards reading]
+Following \texttt{reviews/rf-duality-standards.md}: the dual is stated in its
+$H$-form, with the $W$-form a corollary (2.1); the first statement is split
+into Statements~1, 3, 5 and 6 (2.2); vertical planes are excluded with the
+state $\sigma-\lambda B/\norm B_{\rm op}$ (2.3); one nearest-point lemma
+replaces the partition argument and the first separation (2.4), and is used
+in the general fixed-average duality, Statement~2, shared with \texttt{bo-lift};
+the sharpness example is a proof step with its qubit case (2.5, 1.7, 1.8);
+the closing remark answers its question and no longer calls a set of laws a
+face (2.7); flatness over a contact set is stated (1.20); the uniqueness of
+the witness for a differentiable cost moved here from \texttt{bo-lift}
+(Statement~4). Items 1.1--1.29 are applied, except: 1.4 is shortened to
+``a set of pairs, not the roof''; 1.16--1.17 and 1.18 lapse with the passage
+they concern; 1.25 became the constant-cost example after Statement~4; 1.29
+removed the two process remarks, whose content is in \texttt{reviews/}. The
+extreme-law statement keeps its proof (2.6, as the reader advised).
 \end{remark}

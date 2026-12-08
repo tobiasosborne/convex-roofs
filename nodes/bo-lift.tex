@@ -1,221 +1,301 @@
 \nodehead{bo-lift}{The energy of a common orbital}{accepted}
-  {Dictionary entries on polynomial costs, condensates, marginals and one-body fields.
-  Self-contained: Statement~2 with $C$ the hull of condensates reproves the roof dual
-  of \texttt{rf-duality}, Statement~1. Prior formulation: T\'oth--Moroder--G\"uhne,
-  Eq.~(10) and Supplement, Observation~3}
+  {\texttt{fd-fock}, Lemma on finite symbols; \texttt{rf-duality}, Statements~1--4
+  (attained roof; fixed-average duality; the roof dual; one optimal witness);
+  dictionary entries on polynomial costs, condensates, marginals and fields.
+  Prior formulation: T\'oth--Moroder--G\"uhne, Eq.~(10)}
 
-Draw one ray $P$ and prepare $N$ particles in it. For a qubit, measuring $Z$ on
-two of them gives a product of outcomes with conditional mean $\Tr(ZP)^2$.
-Thus a two-particle measurement can read the average of a quadratic cost even
-when the only prescribed data are the one-particle density $\rho$.
+Take a qubit, $\rho=I/2$ and $f(P)=\Tr(ZP)^2$, and prepare two bosons in one
+random ray $P$. Measure $Z$ on each boson. Given $P$, the two outcomes $\pm1$
+are independent with mean $\Tr(ZP)$, so their product has mean $f(P)$.
+Averaged over the preparation, this is the cost of the ensemble. The cost is
+not fixed by $\rho$: the two poles give $1$, and any equator law of mean zero
+gives $0$, which is the roof. A two-boson state need not come from a common
+ray, though. The state $\ket{1,1}=(\ket{01}+\ket{10})/\sqrt2$, one boson in
+each mode, also has one-body density $I/2$, and its product of outcomes is $-1$
+every time. Statement~1 says that the common-ray states reproduce the roof
+exactly. Statement~3 says how one matrix detects whether the other states do
+better; this example is worked out after it.
 
-\hyp{H1}{Work on the finite-dimensional support $V=\supp\rho$ of the trace-one
-state $\rho$. Its least eigenvalue on $V$ is $\lambda_{\min}>0$. All fields
-act on $V$ and all bosonic states have trace one.}
-\hyp{H2}{The real cost $f$ has degree at most $k$, with Hermitian representative
-$K_k$ on $\Sym^k V$. The particle numbers satisfy $1\le k\le N$. Constants
-are included by taking $k=1$.}
+\hyp{H1}{$V=\supp\rho$ for a density matrix $\rho$ with least eigenvalue
+$\lambda_{\min}>0$ on $V$. All fields act on $V$, and all bosonic states have
+trace one.}
+\hyp{H2}{The real cost $f$ has degree at most $k$, with Hermitian
+representative $K_k$ on $\Sym^kV$, and $1\le k\le N$.}
 
-\begin{statement}[The constrained search]
-For every probability law $\mu$ on rays of $V$,
+The representative is unique, and $H_N$ is the unique operator on $\Sym^NV$
+whose symbol is $f$, by \texttt{fd-fock}, Lemma on finite symbols (an operator
+on $\Sym^NV$ is determined by its condensate expectations). A constant $c$ has
+degree $1$ with $K_1=cI_V$, since $\Tr P=1$; so $k\ge1$ costs nothing. Call
+$L_N^{\rm pol}(f;\rho)$ the level-$N$ minimum, or the \emph{level}: the least
+energy $\Tr(H_N\Gamma)$ over all states $\Gamma$ on $\Sym^NV$ with
+$\Gamma^{(1)}=\rho$. It is attained, the admissible states forming a nonempty
+compact set. For Hermitian $A,B$, $A\succeq B$ means that $A-B$ is positive
+semidefinite.
+
+For a field (a Hermitian $W$ on $V$) let
+\[
+  G_N(W)=H_N-\dG(W)/N ,
+\]
+the energy with the one-body field term $\dG(W)/N$ subtracted. In the condensate
+$\ket{z;N}$ each of the $N$ terms of $\dG(W)$ has expectation $y_W(z)$, so the
+symbol of $G_N(W)$ is the witness-adjusted cost $g_W=f-y_W$, and $G_N(W)$ is
+the unique operator on $\Sym^NV$ with this symbol. Its least condensate energy
+is $e(W)=\min g_W$, the mean-field (Hartree) energy; its least eigenvalue
+$\lambda_{\rm low}(G_N(W))$ is the ground-state energy.
+
+\begin{statement}[1. Condensates reproduce the roof; all bosons relax it]
+For every ensemble measure $\mu$ on the rays of $V$,
 \[
   (\Gamma_N[\mu])^{(1)}=\int P\,\dd\mu(P),\qquad
   \Tr(H_N\Gamma_N[\mu])=\int f\,\dd\mu .
 \]
-Consequently the roof is the least energy of a mixture of condensates,
+Consequently the roof is the least energy of a mixture of condensates with
+one-body density $\rho$, attained, and
 \[
- \roof_f(\rho)=
- \min_{\substack{\Gamma=\Gamma_N[\mu]\\\Gamma^{(1)}=\rho}}\Tr(H_N\Gamma),
- \qquad
  L_N^{\rm pol}(f;\rho)\le L_{N+1}^{\rm pol}(f;\rho)\le\roof_f(\rho).
 \]
 \end{statement}
 
 \begin{proof}
-\step{1}{1} On a bosonic state $\Gamma$, $\Tr(H_N\Gamma)=\Tr(K_k\Gamma^{(k)})$.
-\pf By permutation symmetry each of the $\binom Nk$ terms in the dictionary's
-average has this expectation. Tracing out $N-j$ factors of $P^{\otimes N}$
-leaves $P^{\otimes j}$ since $\Tr P=1$. Taking $j=1$ and $j=k$, using
-$\Tr(K_kP^{\otimes k})=f(P)$ and integrating gives both identities.
+\step{1}{1} On a state $\Gamma$ on $\Sym^NV$,
+$\Tr(H_N\Gamma)=\Tr(K_k\Gamma^{(k)})$ and $\Tr(\dG(W)\Gamma)/N=\Tr(W\Gamma^{(1)})$;
+and the two identities of the statement hold.
+\pf A state on $\Sym^NV$ is unchanged by permuting the particles, so its
+marginal on any $k$ of them is $\Gamma^{(k)}$, and each of the $\binom Nk$
+terms $(K_k)_I$ of $H_N$ has expectation $\Tr(K_k\Gamma^{(k)})$. The same with
+$k=1$ applies to the $N$ terms $W_i$ of $\dG(W)$. Tracing out $N-1$ factors of
+$P^{\otimes N}$ leaves $P$, since $\Tr P=1$; integrating gives the marginal.
+Finally $\Tr(H_N\Gamma_N[\mu])=\int\bra{z;N}H_N\ket{z;N}\,\dd\mu=\int f\,\dd\mu$,
+because the symbol of $H_N$ is $f$.
 
-\step{1}{2} The two searches over preparations have the same feasible costs and a minimum.
-\pf By step $\langle1\rangle1$, a law belongs to $\mathcal M(\rho)$ exactly when
-its lift has first marginal $\rho$, and the energy is independent of which law
-represents the lift. The lifts form the compact convex hull of the projectors
-$P^{\otimes N}$. Indeed, in a real affine space of dimension $s$, a finite
-mixture with more than $s+1$ points has an affine dependence. Varying the weights
-along it until one vanishes preserves the mixture. The hull is thus a continuous
-image of a compact set of points and weights. Integrals belong to it by approximation
-by finite sums. The closed slice at $\rho$ is nonempty by its spectral decomposition.
+\step{1}{2} The roof is the least energy of a mixture of condensates with
+one-body density $\rho$.
+\pf A mixture of condensates $\Gamma_N[\mu]$ with one-body density $\rho$ has
+$\mu\in\mathcal M(\rho)$ by $\langle1\rangle1$, so its energy is
+$\int f\,\dd\mu\ge\roof_f(\rho)$. Conversely, by \texttt{rf-duality},
+Statement~1(c), the roof is attained by an ensemble; its lift has one-body
+density $\rho$ and energy $\roof_f(\rho)$.
 
-\step{1}{3} Discarding one particle preserves both the prescribed density and the energy.
-\pf For a state $\Gamma$ on $\Sym^{N+1}V$, its marginal $\Gamma^{(N)}$ is
-supported on $\Sym^N V$ since the first $N$ factors already lie there. Its first
-and $k$th marginals agree with those of $\Gamma$. Step $\langle1\rangle1$ gives
-\[
- \Tr(H_{N+1}\Gamma)=\Tr(K_k\Gamma^{(k)})=\Tr(H_N\Gamma^{(N)}).
-\]
-\qedstep{1} \pf Taking the minimum in step $\langle1\rangle3$ gives the level
-ordering. Each level admits every lifted preparation from step $\langle1\rangle2$.
+\step{1}{3} Discarding one particle preserves the one-body density and the energy.
+\pf Since $\Sym^{N+1}V\subseteq\Sym^NV\otimes V$, tracing out the last factor
+of a state $\Gamma$ on $\Sym^{N+1}V$ leaves a state $\Gamma^{(N)}$ on
+$\Sym^NV$, with the same one- and $k$-particle marginals. By $\langle1\rangle1$,
+$\Tr(H_{N+1}\Gamma)=\Tr(K_k\Gamma^{(k)})=\Tr(H_N\Gamma^{(N)})$.
+\qedstep{1} \pf If $\Gamma$ attains $L_{N+1}^{\rm pol}$, then $\Gamma^{(N)}$ is
+admissible at level $N$ with the same energy by $\langle1\rangle3$, so
+$L_N^{\rm pol}\le L_{N+1}^{\rm pol}$. Every mixture of condensates with one-body
+density $\rho$ is admissible at every level, so $L_N^{\rm pol}\le\roof_f(\rho)$
+by $\langle1\rangle2$.
 \end{proof}
 
-\begin{statement}[A one-body field and the equality test]
-Under \usehyp{H1}--\usehyp{H2} the maximum is attained in
-\begin{equation}\label{eq:bo-lift-field}
- L_N^{\rm pol}(f;\rho)=\max_{W=W^\dagger}
- \big\{\Tr(W\rho)+\lambda_{\rm low}(H_N-\dG(W)/N)\big\}.
-\end{equation}
-The field $W$ is a one-body external field, a matrix chemical potential: the
-Lagrange multiplier of the constraint $\Gamma^{(1)}=\rho$. The level equals $\roof_f(\rho)$ exactly when
-some optimal roof witness $W$ satisfies
-\begin{equation}\label{eq:bo-lift-test}
- H_N-\dG(W)/N\succeq e(W)I_{\Sym^N V},
- \qquad e(W)=\min_P\{f(P)-\Tr(WP)\}.
-\end{equation}
-Because $f$ is differentiable on the rays of $V$ (it is a polynomial), the
-optimal roof witness on $V$ is unique up to adding a multiple of $I_V$:
-equivalently, the roof has a unique tangent plane at $\rho$ within the face of
-$\rho$. Hence whenever the level is exact, every optimal roof witness on $V$
-satisfies \eqref{eq:bo-lift-test}, and
-\begin{equation}\label{eq:bo-lift-gap}
- \roof_f(\rho)-L_N^{\rm pol}(f;\rho)\le e(W_*)-\lambda_{\rm low}(H_N-\dG(W_*)/N)
-\end{equation}
-for the optimal roof witness $W_*$.
+\begin{statement}[2. Two duals, one word apart]
+Under \usehyp{H1}--\usehyp{H2} both maxima are attained, at fields on $V$:
+\begin{align}
+ \roof_f(\rho)&=\max_{W}\Big\{\Tr(W\rho)+\min_z\bra{z;N}G_N(W)\ket{z;N}\Big\},
+ \label{eq:bo-lift-roofdual}\\
+ L_N^{\rm pol}(f;\rho)&=\max_{W}\big\{\Tr(W\rho)+\lambda_{\rm low}(G_N(W))\big\}.
+ \label{eq:bo-lift-field}
+\end{align}
+The first inner minimum is $e(W)$, the least energy of a condensate; the second
+is the ground-state energy. The field $W$ is the Lagrange multiplier of the
+constraint $\Gamma^{(1)}=\rho$, a one-body external field (physicists: a matrix
+chemical potential). The two formulas minimise the same adjusted energy, the
+first over condensates and the second over all states of $N$ bosons.
 \end{statement}
-Differentiability is what the uniqueness uses. Without it uniqueness fails: for a
-qubit with $f=|n_z|$ at $\rho=I/2$, every $W=cZ$ with $|c|\le1$ has $e(W)=0$ and
-dual value $0=\roof_f(I/2)$. It also fails for witnesses on a space larger than
-$V$, which \texttt{rf-duality} allows; there an optimal witness may fail
-\eqref{eq:bo-lift-test} even when the level is exact, and on a larger space
-\eqref{eq:bo-lift-field} holds as a supremum that need not be attained.
 
 \begin{proof}
-\step{1}{1} A plane supports the minimum energy at $\rho$, for either search.
-\step{2}{1} Let $C$ be all bosonic states, or the convex hull of the condensates.
-Write $m_C$ for its minimum at $\rho$. The pairs
-$(\Gamma^{(1)},t)$ with $\Gamma\in C$ and $t\ge\Tr(H_N\Gamma)$ form a closed
-convex set whose first coordinates include every state on $V$.
-\pf Both choices of $C$ are compact and convex by finite dimension and the first
-proof. The set of pairs is the compact image at $t=\Tr(H_N\Gamma)$ plus an
-upward ray. Lifting a spectral decomposition gives each desired first coordinate.
-\step{2}{2} Some Hermitian $W$ satisfies
-$t\ge m_C+\Tr(W(\sigma-\rho))$ for every such pair $(\sigma,t)$.
-\pf In the affine space $\Tr\sigma=1$ (the traceless Hermitian matrices times
-$\R$, where the normal below is taken), the set has a supporting plane at its
-boundary point $(\rho,m_C)$. To see this, project $(\rho,m_C-1/j)$ onto the
-closed convex set. The unit vector from the exterior point to the nearest point
-has nonnegative inner product with every displacement from the nearest point
-into the set (differentiate squared distance along the segment). The nearest
-points tend to $(\rho,m_C)$, and a subsequence of unit normals converges.
-The limiting normal has nonnegative vertical coefficient by the upward ray.
-If that coefficient were zero, its nonzero horizontal part would support the
-set of states at $\rho$. But $\rho\pm A$ are both states for every traceless
-Hermitian $A$ of operator norm less than $\lambda_{\min}$. Dividing by the
-positive vertical coefficient gives the claimed plane, using the trace inner
-product on Hermitian matrices.
-
-\step{1}{2} The plane gives an attaining field in each search.
-\pf By symmetry, $\Tr(\Gamma\,\dG(W)/N)=\Tr(W\Gamma^{(1)})$.
-Hence for every $W$,
-\[
- \Tr(W\rho)+\min_{\Gamma\in C}\Tr\big((H_N-\dG(W)/N)\Gamma\big)\le m_C .
-\]
-Step $\langle2\rangle2$ gives the reverse inequality for its field.
-Over all states the inner minimum is the lowest eigenvalue, giving
-\eqref{eq:bo-lift-field}. Over mixtures of condensates a linear function attains
-its minimum on one condensate, giving $e(W)$ and the roof dual.
-
-\step{1}{3} Equality of the searches is equivalent to the test for some roof witness.
-\pf For every $W$, testing condensates gives
-$\lambda_{\rm low}(H_N-\dG(W)/N)\le e(W)$. Choose an attaining level field
-$W$ from step $\langle1\rangle2$. Then
-\[
- L_N^{\rm pol}(f;\rho)=\Tr(W\rho)+\lambda_{\rm low}(H_N-\dG(W)/N)
- \le\Tr(W\rho)+e(W)\le\roof_f(\rho).
-\]
-If the searches agree, both inequalities are equalities. This gives roof
-optimality of $W$ and \eqref{eq:bo-lift-test}.
-Conversely, taking the expectation of \eqref{eq:bo-lift-test} in any state of
-marginal $\rho$ bounds its energy below by $\Tr(W\rho)+e(W)=\roof_f(\rho)$
-for a roof-optimal $W$. The first statement gives the upper bound.
-
-\step{1}{4} All optimal roof fields differ only by a scalar on $V$.
-\pf Choose a finite optimal preparation from the first proof. For each optimal
-field $W$, the nonnegative function $f-y_W-e(W)$ has mean zero in it.
-Every ray $z$ of positive weight is therefore a minimum with value zero.
-For two optimal fields $W,W'$, put
-$D=W-W'+(e(W)-e(W'))I$. At each such $z$, $\bra zD\ket z=0$, and its first
-derivatives along rays vanish as the difference of two differentiable functions
-at their minima (\usehyp{H2}). Vary $z$ along $(z+t u)/\norm{z+t u}$ for
-$u\perp z$ and real $t$. The derivative is $2\operatorname{Re}\bra uD\ket z$.
-Using $\ii u$ as well gives $\bra uD\ket z=0$, hence $Dz=0$.
-These $z$ span $V$ because their weighted projectors sum to $\rho$.
-Thus $D=0$ on $V$.
-\qedstep{1} \pf Adding $cI$ to $W$ increases $\dG(W)/N$ by $cI$ and
-decreases $e(W)$ by $c$. Step $\langle1\rangle4$ is the uniqueness;
-steps $\langle1\rangle3$--$\langle1\rangle4$ give the assertion for every optimal
-roof witness. For \eqref{eq:bo-lift-gap}, insert $W_*$ in
-\eqref{eq:bo-lift-field} and use $\roof_f(\rho)=\Tr(W_*\rho)+e(W_*)$.
+\step{1}{1} For every field $W$ and every state $\Gamma$ on $\Sym^NV$,
+$\Tr(H_N\Gamma)-\Tr(W\Gamma^{(1)})=\Tr(G_N(W)\Gamma)$.
+\pf Statement~1, step $\langle1\rangle1$.
+\step{1}{2} The first formula.
+\pf The symbol of $G_N(W)$ is $g_W$, so the inner minimum is $e(W)$, and
+\eqref{eq:bo-lift-roofdual} is \texttt{rf-duality}, Statement~3(c). It is
+also \texttt{rf-duality}, Statement~2, with the finite mixtures of condensates
+as configurations, set up as in the next step. They form a compact convex set
+(by the weight reduction of \texttt{rf-duality}, Statement~1, step
+$\langle1\rangle1$, a finite mixture needs at most $D_N^2$ condensates); their
+least energy at one-body density $\rho$ is the roof by Statement~1, as the
+roof is attained by an ensemble; and by $\langle1\rangle1$ the inner minimum is
+the least energy of a condensate, which no mixture goes below.
+\step{1}{3} The second formula.
+\pf Apply \texttt{rf-duality}, Statement~2(c)--(d), with $U=V$, the states on
+$\Sym^NV$ as configurations $X$ (compact and convex), $\Phi(\Gamma)=\Gamma^{(1)}$
+(linear, and onto the states of $V$, since the lift of a spectral decomposition
+of $\sigma$ has one-body density $\sigma$), and $E(\Gamma)=\Tr(H_N\Gamma)$ (linear).
+Then $m(\rho)=L_N^{\rm pol}(f;\rho)$ and, by $\langle1\rangle1$,
+$\min_\Gamma(E(\Gamma)-\Tr(W\Phi(\Gamma)))=\min_\Gamma\Tr(G_N(W)\Gamma)=\lambda_{\rm low}(G_N(W))$,
+the least expectation over unit vectors, which mixing cannot lower. Since
+$\rho$ has full rank on $V$, the maximum is attained.
+\qedstep{1} \pf Steps $\langle1\rangle2$--$\langle1\rangle3$.
 \end{proof}
 
-\begin{remark}[Closest prior result]
-T\'oth--Moroder--G\"uhne (2015), Eqs.~(6)--(7) and (10), give the exact
-polynomial search with fixed first marginal over symmetric, fully separable
-states. Here \emph{fully separable} means a mixture of products over the particles.
-If the mixture is supported on $\Sym^N V$, each contributing pure product has
-zero weight outside that space. Swapping two factors leaves it fixed, so the two
-one-particle projectors agree. These products are precisely condensates.
-Their Eq.~(8) and the symmetric extensions (a state on more copies, symmetric
-under permutations, whose two-copy marginal is the given state) discussed after
-Observation~2 impose positivity after transposing the matrix indices of a group
-of copies. Their Supplement, Observation~3 with Eqs.~(S3), (S7)--(S9), already
-has a dual with a one-copy witness and remarks that the witness should be
-restricted to the range of $\rho$, as in \usehyp{H1}; theirs is for the
-two-copy PPT relaxation of the linear entropy. New here: the $N$-boson
-relaxation of any polynomial cost, an elementary proof, and the exactness
-criterion \eqref{eq:bo-lift-test}.
-Here the $k$-particle state need only be the marginal of an $N$-boson state.
-Increasing $N$ tightens that requirement. Equation~\eqref{eq:bo-lift-test}
-identifies when this requirement already suffices for the chosen cost and density.
-\end{remark}
+\begin{statement}[3. The gap and the exactness test]
+Under \usehyp{H1}--\usehyp{H2}, every optimal witness $W_*$ on $V$
+(\texttt{rf-duality}, Statement~3) gives
+\begin{equation}\label{eq:bo-lift-gap}
+ 0\le\roof_f(\rho)-L_N^{\rm pol}(f;\rho)\le e(W_*)-\lambda_{\rm low}(G_N(W_*)).
+\end{equation}
+The level equals $\roof_f(\rho)$ exactly when some optimal witness $W$ satisfies
+\begin{equation}\label{eq:bo-lift-test}
+ G_N(W)=H_N-\dG(W)/N\succeq e(W)\,I_{\Sym^N V},
+\end{equation}
+that is, when in the field $W$ the best condensate is a ground state. Since $f$
+is a polynomial, the optimal witness on $V$ is unique up to adding $cI_V$
+(\texttt{rf-duality}, Statement~4), which changes neither side of the gap bound
+nor the test; so ``some'' may be replaced by ``every''. In physical terms: the
+level is exact exactly when mean-field theory is exact for $N$ bosons in the
+optimal field, and the gap is at most the mean-field energy minus the
+ground-state energy in that field.
+\end{statement}
+
+\begin{proof}
+\step{1}{1} The gap bound.
+\pf The left inequality is Statement~1. For every field $W$ and every admissible
+$\Gamma$, Statement~2, step $\langle1\rangle1$, gives
+$\Tr(H_N\Gamma)=\Tr(W\rho)+\Tr(G_N(W)\Gamma)\ge\Tr(W\rho)+\lambda_{\rm low}(G_N(W))$.
+At $W=W_*$ subtract this from $\roof_f(\rho)=\Tr(W_*\rho)+e(W_*)$.
+\step{1}{2} The test is sufficient.
+\pf Condensates are states, so $\lambda_{\rm low}(G_N(W))\le e(W)$ for every
+$W$, and \eqref{eq:bo-lift-test} says that equality holds: a condensate of
+least energy is a ground state. For an optimal $W$ satisfying it, the right
+side of \eqref{eq:bo-lift-gap} is $0$.
+\step{1}{3} The test is necessary.
+\pf Take a field $W$ attaining \eqref{eq:bo-lift-field}. Then
+\[
+ L_N^{\rm pol}(f;\rho)=\Tr(W\rho)+\lambda_{\rm low}(G_N(W))
+ \le\Tr(W\rho)+e(W)\le\roof_f(\rho),
+\]
+the last by \texttt{rf-duality}, Statement~3(c). If the level is exact, both
+are equalities: $W$ is an optimal witness, and it satisfies \eqref{eq:bo-lift-test}.
+\step{1}{4} Some and every.
+\pf On $\Sym^NV$, $\dG(I_V)=N\,I$, so $G_N(W+cI_V)=G_N(W)-cI$, while
+$e(W+cI_V)=e(W)-c$. Both sides of \eqref{eq:bo-lift-test} shift by $-c$, and
+the right side of \eqref{eq:bo-lift-gap} is unchanged.
+\qedstep{1} \pf Steps $\langle1\rangle1$--$\langle1\rangle4$.
+\end{proof}
+
+Both hypotheses on the witness are needed for ``every''. Without
+differentiability the optimal witness need not be unique (\texttt{rf-duality},
+Statement~4: $f=\abs{y_Z}$ at $I/2$). On a space $V'$ larger than $V$, the
+formulas of Statement~2 hold with a supremum over fields on $V'$
+(\texttt{rf-duality}, Statement~2(b)); attainment is proved only for fields on
+$V$. There an optimal field may fail the test although the level is exact.
+Take $V'=\C^3$, $\rho=\ket0\bra0$, $f(P)=\Tr(Z'P)^2$ with
+$Z'=\ket1\bra1-\ket2\bra2$, and $N=2$. The only state on $\Sym^2V'$ with
+one-body density $\ket0\bra0$ is $\ket{00}$ (by the kernel argument of
+\texttt{rf-duality}, Statement~1(b), applied to each particle), of energy $f(\ket0)=0=\roof_f(\rho)$,
+so the level is exact. The field $W=0$ has $e(0)=\min f=0$ and dual value $0$,
+so it is optimal, but $G_2(0)=Z'\otimes Z'$ has the eigenvalue $-1$ at
+$(\ket{12}+\ket{21})/\sqrt2$. The optimal field $W=-\ket1\bra1-\ket2\bra2$
+passes: $G_2(W)$ is diagonal in the occupation basis with entries
+$0,\frac12,\frac12,2,2,0$ at $\ket{00}$, $\ket{01}$, $\ket{02}$, $\ket{11}$,
+$\ket{22}$, $\ket{12}$ (symmetrised), and $e(W)=\min(f+\Tr(QP))=0$, with
+$Q=I-\ket0\bra0$.
+
+\paragraph{The smallest example.}
+Qubit, $\rho=I/2$, $f(P)=\Tr(ZP)^2$, $N=2$. Here $k=2$ and
+$H_2=K_2=Z\otimes Z$ on $\Sym^2\C^2$, with eigenvalues $1,-1,1$ at the
+occupation vectors $\ket{2,0},\ket{1,1},\ket{0,2}$. The roof is $0$: $f\ge0$,
+and the two rays $(\ket0\pm\ket1)/\sqrt2$ with weights $\frac12$ cost $0$.
+The witness $W_*=0$ is optimal, with $e(0)=\min f=0$ and dual value $0$; it is
+the only traceless one, as the cost is a polynomial. The level is $-1$: every
+state has energy at least $\lambda_{\rm low}(H_2)=-1$, and $\ket{1,1}$ has
+one-body density $I/2$ and energy $-1$. So
+$\roof_f-L_2^{\rm pol}=1=e(0)-\lambda_{\rm low}(G_2(0))$: the gap bound
+\eqref{eq:bo-lift-gap} holds with equality, and the test
+\eqref{eq:bo-lift-test} fails. In the optimal field, zero, the best condensates
+(the equator rays, energy $0$) are not ground states. Node \texttt{bo-gap}
+treats every $N$.
 
 \begin{remark}[The Gram certificate]
-In the occupation basis the residual
-$H_N-\dG(W)/N-e(W)I$ is a $D_N\times D_N$ matrix,
-$D_N=\binom{N+r-1}{r-1}$. Positivity means it factors as $B^\dagger B$.
-Testing on $\ket{z;N}$ then writes $f(z)-y_W(z)-e(W)$ as
-$\norm{B\ket{z;N}}^2$, a sum of squares of absolute values. This matrix
-factorisation is the Gram certificate at level $N$.
+In the occupation basis $\ket\alpha$, $\abs\alpha=N$ (dictionary,
+\emph{Counting notation}; qubit: $\ket{N-j,j}$), the residual
+$G_N(W)-e(W)I$ is a $D_N\times D_N$ matrix, $D_N=\binom{N+r-1}{r-1}$. It is
+positive semidefinite exactly when it factors as $B^\dagger B$. Testing on
+$\ket{z;N}$ then writes $g_W(z)-e(W)$ as $\norm{B\ket{z;N}}^2$, a sum of
+squares of absolute values. So the factorisation is a proof that
+$g_W\ge e(W)$ at every ray (the literature's sum-of-squares certificate), and
+\eqref{eq:bo-lift-test} asks that such a proof exist at level $N$.
+\end{remark}
+
+\begin{remark}[Closest prior result]
+T\'oth, Moroder and G\"uhne (2015), Eqs.~(6)--(7) and (10), write the roof of
+a polynomial cost as a minimum over symmetric, fully separable $N$-copy states
+with one-copy marginal $\rho$. Fully separable means a mixture of products over
+the copies. Symmetric means supported on $\Sym^NV$; then each pure product in
+the mixture is unchanged by swapping two factors, so its one-particle
+projectors agree, and the products are condensates. Their Eq.~(10) is thus
+Statement~1. For lower bounds they relax the problem, that is, enlarge the
+feasible set, which can only lower a minimum: to states that stay positive after
+transposing the matrix indices of a group of copies (positive partial
+transpose, PPT), Eq.~(8), and to PPT symmetric extensions, after
+Observation~2. Their Supplement, Observation~3 with Eqs.~(S3), (S7)--(S9), has
+a dual with a one-copy witness, for the two-copy PPT relaxation of the linear
+entropy of entanglement (the roof of $1-\Tr\sigma^2$, $\sigma$ the reduced
+state), and remarks that the witness should be restricted to the range of
+$\rho$, as in \usehyp{H1}. The level drops separability and keeps symmetry
+only: the $k$-particle marginal must extend to an $N$-boson state. This
+bosonic extension is the setting of the quantum de Finetti theorem
+(Lewin--Nam--Rougerie, Thm.~2.1: the $k$-particle marginals of an $N$-boson
+state are close to a mixture of condensates, which they call Hartree states,
+for large $N$). Jeronimo--Wu--Xu, Eqs.~(1.1) and (1.3), compare the mixtures
+of condensates with the marginals of $N$-boson states as sets, without a
+prescribed one-body density. The level at a prescribed one-body density, its
+dual \eqref{eq:bo-lift-field} and the test with the gap bound
+\eqref{eq:bo-lift-gap} were not found in the sources we read for them:
+T\'oth--Moroder--G\"uhne, Lewin--Nam--Rougerie and Jeronimo--Wu--Xu, all in
+\texttt{refs/}.
 \end{remark}
 
 \paragraph{Check.}
-For a qubit take $\rho=\operatorname{diag}(3/4,1/4)$, $W=X+Z$ and
-$f=1-y_Z^2+y_W+1/2$. Here $e(W)=1/2$ since $|y_Z|\le1$ with equality at the poles.
-The exact-arithmetic script \texttt{test/bo-lift/check\_bo-lift.py} gives
-residual diagonals $(0,2,0)$, $(0,4/3,4/3,0)$ and $(0,1,4/3,1,0)$
-for $N=2,3,4$. At each level the pole mixture costs $1$, equal to the field
-bound. The equal mixture of the rays $(\sqrt3\,\ket0\pm\ket1)/2$ has the same
-marginal and costs $7/4$ at all three levels. The script also checks the
-one-particle trace identity between successive Hamiltonians.
-
-\paragraph{Proposed dictionary entries.}
-Add \emph{Gram certificate at level $N$} for the positive matrix in
-\eqref{eq:bo-lift-test} after moving its right side to the left.
+The exact-arithmetic script \texttt{test/bo-lift/check\_bo-lift.py} first
+verifies the smallest example: the eigenvalues $1,-1,1$ of $H_2$, the one-body
+density $I/2$ and energy $-1$ of $\ket{1,1}$, the cost $0$ of the equator pair,
+and, for each of the $4912$ traceless fields $W=aX+bY+cZ\ne0$ with $a,b,c$ in
+$\{-2,-\frac74,\dots,2\}$, a ray with $g_W<0$, so that $e(W)<0$ and only
+$W_*=0$ is optimal among them. It checks the diagonal of $G_2$ in the qutrit
+example above. It then checks an exact case. For
+$\rho=\operatorname{diag}(3/4,1/4)$ and $W=X+Z$, the cost
+$f=1-y_Z^2+y_W+\frac12$ is built so that $g_W=\frac32-y_Z^2$, whose minimum
+$e(W)=\frac12$ is at the poles. The residual $G_N(W)-e(W)I$ is then the
+level-$N$ operator of $1-y_Z^2$, diagonal in the occupation basis, with
+diagonals $(0,2,0)$, $(0,4/3,4/3,0)$ and $(0,1,4/3,1,0)$ for $N=2,3,4$. All
+are nonnegative, so the level is exact. The pole mixture costs
+$1=\Tr(W\rho)+e(W)$, the dual value, and the equal mixture of the rays
+$(\sqrt3\,\ket0\pm\ket1)/2$ has the same one-body density and costs $7/4$, at
+all three levels. The script also checks the one-particle trace identity
+between successive Hamiltonians.
 
 \begin{remark}[Is this the natural form?]
-A sharper shape: write $G_N(W)=H_N-\dG(W)/N$, the level-$N$ operator whose
-condensate symbol is the adjusted cost $f-y_W$. Then the whole node is two lines
-that differ in one word,
-$\roof_f(\rho)=\max_W\{\Tr W\rho+\min_z s_N(G_N(W))(z)\}$ and
-$L_N^{\rm pol}(f;\rho)=\max_W\{\Tr W\rho+\lambda_{\rm low}(G_N(W))\}$;
-since the optimal witness $W_*$ is unique, the level is exact if and only if the
-single nonnegative function $f-y_{W_*}-e(W_*)$ is the symbol of a positive
-operator at level $N$, and \eqref{eq:bo-lift-gap} is the form in which
-\texttt{bo-twobody} uses the criterion. The uniqueness of $W_*$ is the
-differentiability of the roof along the face of $\rho$.
-The observable reads only the $k$-particle marginal. A preparation by a common
-orbital supplies such a marginal for every $N$ at once. Allowing all bosonic
-states asks how far the energy can fall when the particles may correlate in
-other ways. For a fixed field $W$, the two dual formulas minimise the same
-adjusted energy, first on condensates and then on all bosonic unit vectors.
+We think so. For a fixed field the roof and the level minimise the same
+adjusted energy $G_N(W)$, the roof over condensates and the level over all
+$N$-boson states; in the proofs this is the same fixed-average duality
+(\texttt{rf-duality}, Statement~2) with two sets of configurations. The level
+is exact exactly when, in the optimal field, a best condensate is a ground
+state: the unique operator at level $N$ with symbol $g_{W_*}-e(W_*)$
+(\texttt{fd-fock}) is positive semidefinite. The gap bound is weak duality at
+the optimal witness, so it comes first and needs no uniqueness; uniqueness
+only turns ``some'' into ``every''. Node \texttt{bo-twobody} bounds the same
+difference, mean-field minus ground-state energy in the optimal field, by
+$t(K_2)/(N-1)$.
+\end{remark}
+
+\begin{remark}[Changes after the standards reading]
+Following \texttt{reviews/bo-lift-standards.md}: the statements take the form
+of A, with $G_N(W)$ named and unique by \texttt{fd-fock}, the two duals side by
+side, and the gap bound before the test; the proofs cite \texttt{rf-duality},
+Statements~1--4, instead of repeating the weight reduction and the supporting
+plane (B); the uniqueness of the witness moved to \texttt{rf-duality},
+Statement~4, with its counterexample (C); the opening is the smallest example,
+worked after Statement~3 and in the check (1.1, 1.17); the prior-work remark
+defines PPT, relaxation and linear entropy and names the bosonic extension and
+the de Finetti theorem (1.15). The remaining items 1.2--1.18 and D are applied.
+The stale dictionary paragraph is removed (1.18). Not adopted: the
+``differentiable along the face'' wording of the old remark (D.4), replaced by
+``unique supporting plane'' in \texttt{rf-duality}, Statement~4. The accepted
+sentence that on a larger space the field formula ``need not be attained'' is
+now stated as what is proved: a supremum, with attainment proved only on $V$;
+the non-attainment example of \texttt{rf-duality}, Statement~6, uses a cost
+that is not a polynomial. Label and numbering: \eqref{eq:bo-lift-field},
+\eqref{eq:bo-lift-test}, \eqref{eq:bo-lift-gap} and Statement~1 are kept.
 \end{remark}

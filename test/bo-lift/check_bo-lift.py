@@ -1,4 +1,7 @@
 """Do the lift, partial trace and field test agree on a non-affine qubit cost?
+Also: the smallest example (qubit, rho = I/2, f = Tr(ZP)^2, N = 2), where the gap
+bound holds with equality and the test fails, and the qutrit example where an
+ambient optimal field fails the test although the level is exact. Exact arithmetic.
 Run: bin/light -- .venv/bin/python test/bo-lift/check_bo-lift.py
 """
 
@@ -35,7 +38,69 @@ def check_preparation(n, law, rho, hamiltonian, basis, field, z_matrix, expected
     assert energy == cost == expected
 
 
+def smallest_example():
+    """Qubit, rho = I/2, f = <Z>^2, N = 2: roof 0, level -1, W_* = 0, gap bound 1."""
+    z_matrix = diag(1, -1)
+    basis = occupation_basis(2)  # columns |2,0>, |1,1>, |0,2> in bit order
+    h2 = basis.H * kronecker_product(z_matrix, z_matrix) * basis
+    assert h2 == diag(1, -1, 1)
+    dicke = basis[:, 1]
+    gamma = dicke * dicke.H
+    marginal = Matrix(2, 2, lambda i, j: gamma[2 * i, 2 * j] + gamma[2 * i + 1, 2 * j + 1])
+    assert marginal == eye(2) / 2
+    energy = (kronecker_product(z_matrix, z_matrix) * gamma).trace()
+    assert energy == -1 == min(h2.diagonal())
+    # Roof 0: f >= 0 and the equator pair (|0> +- |1>)/sqrt2 has mean I/2 and cost 0.
+    pair = [Matrix([1, sign]) / sqrt(2) for sign in (1, -1)]
+    assert sum((v * v.H for v in pair), zeros(2)) / 2 == eye(2) / 2
+    assert all((z_matrix * v * v.H).trace() == 0 for v in pair)
+    # Every traceless field W = aX + bY + cZ != 0 on a grid has a ray with g_W < 0,
+    # so e(W) < 0 = e(0) and its dual value e(W) is below the roof.
+    grid = [Rational(n, 4) for n in range(-8, 9)]
+    checked = 0
+    for a in grid:
+        for b in grid:
+            for c in grid:
+                if a == b == c == 0:
+                    continue
+                if a != 0 or b != 0:
+                    norm = sqrt(a**2 + b**2)
+                    x, y, z = a / norm, b / norm, 0
+                else:
+                    z = c / 2 if abs(c) <= 2 else (1 if c > 0 else -1)
+                    x, y = sqrt(1 - z**2), 0
+                assert (z**2 - (a * x + b * y + c * z)).simplify() < 0
+                checked += 1
+    gap_bound = 0 - min(h2.diagonal())
+    assert gap_bound == 1 == 0 - energy
+    return checked
+
+
+def ambient_example():
+    """V' = C^3, rho = |0><0|, f = <Z'>^2: W = 0 is optimal and fails the test, W' passes."""
+    zp = diag(0, 1, -1)
+    q = diag(0, 1, 1)
+    labels = [(0, 0), (0, 1), (0, 2), (1, 1), (2, 2), (1, 2)]
+    basis = zeros(9, 6)
+    for col, (i, j) in enumerate(labels):
+        if i == j:
+            basis[3 * i + j, col] = 1
+        else:
+            basis[3 * i + j, col] = basis[3 * j + i, col] = 1 / sqrt(2)
+    h2 = basis.H * kronecker_product(zp, zp) * basis
+    assert h2 == diag(0, 0, 0, 1, 1, -1)
+    field = -q
+    one_body = basis.H * (kronecker_product(field, eye(3)) + kronecker_product(eye(3), field)) * basis / 2
+    g2 = h2 - one_body
+    assert g2 == diag(0, Rational(1, 2), Rational(1, 2), 2, 2, 0)
+    return list(g2.diagonal())
+
+
 def main():
+    checked = smallest_example()
+    print(f"Smallest example: H_2 = diag(1,-1,1), Dicke marginal I/2, level -1, roof 0, "
+          f"gap bound 1; {checked} traceless fields W != 0 have e(W) < 0.")
+    print(f"Ambient qutrit: G_2(0) has eigenvalue -1, G_2(-Q) diagonal {ambient_example()}.")
     x_matrix = Matrix([[0, 1], [1, 0]])
     z_matrix = diag(1, -1)
     field = x_matrix + z_matrix

@@ -147,7 +147,19 @@ kept current; `dictionary.tex` v2 (start of wave) and v3 (entries proposed by th
 
 ## The two standards: further readers for vital nodes
 
-(See the section at the end; filled in as the readers return.)
+Each vital node, once accepted, was read for "The two standards" only by a reader that had not seen it.
+
+| Node | Reader | Verdict | Main items | Revision | Check |
+|---|---|---|---|---|---|
+| fd-fock | Muse (09:40Z) | FIXES NEEDED | one orthogonal decomposition `End(Sym^N V) = ⊕ Λ^{N−ℓ}A_ℓ` carrying both statements; all-charge sphere cited, not claimed | Astra | Opus: ACCEPT, nine minor fixes |
+| rf-duality | fresh Opus (10:59Z) | FIXES NEEDED | dual as "best linear lower bound", attained; shorter full-rank step; one nearest-point lemma; closing remark that answers its question | fresh Opus, together with bo-lift: one fixed-average duality lemma proved once | Astra: CHECK_RF |
+| bo-lift | fresh Opus (10:59Z) | FIXES NEEDED | the closing remark's form as the statement (gap bound first, for every optimal witness); no repeated separation argument; smallest example (qubit, I/2, N = 2) | same Opus author | Astra: CHECK_BL |
+| bo-lastparticle | fresh Opus (10:59Z) | FIXES NEEDED | pure input first, mixed by mixing; worked qubit example and Chiribella's small case; one parameter x = r(k−1)/(N−1) | fresh Opus, together with bo-formation | Astra: CHECK_LP |
+| bo-formation | fresh Opus (10:59Z) | FIXES NEEDED | limit without the rate or Fekete (fix k, N → ∞, k → ∞); honest closing remark (Husimi route has the better exponent at fixed ρ); smallest case named | same Opus author | Astra: CHECK_BF |
+
+Gemini was on hold for the whole wave and Muse only briefly, so the four later readers were fresh Opus
+delegates (advisor's amendment of 10:58Z). No reader questioned the mathematics; all four asked for a
+more natural statement, and in each case the reader's statement was adopted.
 
 ## What is still open
 

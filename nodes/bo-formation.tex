@@ -1,60 +1,99 @@
 \nodehead{bo-formation}{Formation from the least yield at a fixed one-particle density}{accepted}
   {\texttt{bo-schur}, Statements 1--2; \texttt{bo-lastparticle}, Statement 1}
 
-For two qubits, a Bell pair has one bit of pure-state entanglement. Three
-Bell pairs in a condensate leave Alice's three halves maximally mixed. Her
-permutation type is then $(3)$ or $(2,1)$ with probability $\tfrac12$ each, of
-dimensions $1$ and $2$, so measuring the type yields
-$\tfrac13\cdot\tfrac12\log_2 2=\tfrac16$ bit per pair, against one bit of
-entanglement. How much does this measurement
-yield per pair when many pairs share a prescribed one-pair state $\rho$?
-Preparing all the pairs in a common random orbital is one possibility.
-The minimum below allows every bosonic preparation with that same marginal.
+For two qubits, a Bell pair carries one bit of entanglement. Put three Bell
+pairs in a condensate, all in the same two-qubit state. Alice's three halves
+are then maximally mixed. They have total spin $3/2$ (one quartet, which every
+permutation of the qubits leaves alone) or total spin $1/2$ (two doublets,
+which the permutations mix with each other), each with probability $\tfrac12$.
+If Alice measures the total spin and announces it, she and Bob are left with
+one ebit on spin $1/2$ and none on spin $3/2$ (the reason is given below). So
+three pairs yield $\tfrac12$ ebit, or $\tfrac16$ per pair, against one bit of
+formation each. This is the smallest case of the theorem. A Bell pair has rank
+one, so $\Sym^NV$ is one-dimensional and the condensate is the only allowed
+state: $L_3^S$ of a Bell pair is $\tfrac16$. Nothing is optimised here, and the
+yield per pair is $0.501$, $0.938$ and $0.994$ at $N=8$, $128$ and $2048$. The
+theorem says that the gap to formation closes for every one-pair state $\rho$.
+
+For a mixed state there is something to choose. Take the dictionary's
+two-qubit family $\rho_s=(I+sX)/2$ on the logical basis $\ket{00},\ket{11}$, and
+let $n$ count the pairs in $\ket{11}$. At $N=3$ the yield of the occupation
+vector with $n$ such pairs is $2/9$ for $n=1,2$ and $0$ for $n=0,3$. A real
+vector with weights $a,b,b,a$ on $n=0,\dots,3$ has $2a+2b=1$, logical
+$X$-mean $(4\sqrt3\sqrt{ab}+4b)/3$, and yield $4b/9$. Setting the $X$-mean to
+$s$ and taking the smaller root of the resulting quadratic gives
+$b=\tfrac3{16}\bigl(1+s-\sqrt{(1-s)(1+3s)}\bigr)$, so
+\[
+ L_3^S(\rho_s)=\tfrac1{12}\bigl(1+s-\sqrt{(1-s)(1+3s)}\bigr),
+\]
+from $0$ at $s=0$ to the Bell value $\tfrac16$ at $s=1$. (That this vector is
+optimal is certified numerically by the dual field in the check below.)
 
 \hyp{H1}{$A,B$ are finite-dimensional complex Hilbert spaces of positive
-dimensions $d_A,d_B$. The density matrix $\rho$ on $A\otimes B$ has
+dimensions $d_A\le d_B$. The density matrix $\rho$ on $A\otimes B$ has
 support $V$ of dimension $r\ge1$. Entropies and yields are in bits.}
 \hyp{H2}{The $N\ge1$ particles are whole $AB$ pairs. A feasible state
 $\Gamma$ is supported on $\Sym^N V$ and has $\Gamma^{(1)}=\rho$.
 For a block estimate take an integer $1\le k<N$ and put $m=N\bmod k$.}
 
-Alice's permutation type $\lambda$ labels a subspace of her $N$ halves
-in which the permutations mix $f^\lambda$ coordinates. The reading on that
-outcome is $\log_2 f^\lambda$ bits. The dictionary's $M_N$ averages this
-reading per particle, and $L_N^S(\rho)$ is its least expectation under
-\usehyp{H2}. The formation roof $\EF(\rho)$ is the least average entropy
-of Alice's half of a pure orbital drawn with mean $\rho$. The expectation
-$\Tr(M_N\Gamma)$ is called the \emph{yield}; it plays the role of the energy in
-step~4 of \texttt{NORTHSTAR.md}. For a qubit Alice, $M_N$ is a function of the
-total spin of her $N$ halves, since the type $(N-j,j)$ is total spin $N/2-j$.
-The trace norm $\norm X_1$ of a Hermitian matrix is the sum of the absolute
-values of its eigenvalues.
+Alice's halves of the $N$ pairs live in $A^{\otimes N}$, which splits into
+blocks $U_\lambda\otimes[\lambda]$ (dictionary, \emph{Schur sectors}).
+Permutations of her halves act only on $[\lambda]$, of dimension $f^\lambda$,
+and no smaller nonzero subspace of $[\lambda]$ is mapped into itself by all of
+them. The label $\lambda$ is Alice's permutation type; for a qubit Alice the
+type $(N-j,j)$ is total spin $N/2-j$. On a condensate, after Alice announces
+$\lambda$, she and Bob share, apart from parts they can discard, a maximally
+entangled state with $f^\lambda$ equal Schmidt weights, which is
+$\log_2f^\lambda$ ebits (\texttt{bo-schur}, after Matsumoto--Hayashi, Lemma~1;
+Matsumoto, 2007, Eqs.~(5), (7)). The dictionary's $M_N$ reads this value per
+particle on any bosonic state, and its expectation $\Tr(M_N\Gamma)$ is the
+\emph{yield}; it plays the role of the energy in step~4 of
+\texttt{NORTHSTAR.md}. So $L_N^S(\rho)$ is the least expected $\log_2f^\lambda$
+per pair among all $N$-boson states of one-pair density $\rho$. The formation
+roof $\EF(\rho)$ is the least average entropy of Alice's half of a pure orbital
+drawn with mean $\rho$.
+
+\emph{Why $L_N^S\le\EF$, and why the limit is natural.} $L_N^S$ relaxes the
+roof twice. On one condensate it reads the yield instead of the entropy, and
+the yield is never larger (\texttt{bo-schur}, Statement~1). It also minimises
+over all bosonic states, not only mixtures of condensates. The theorem says
+that, per particle, neither relaxation costs anything in the limit. The bound
+\eqref{eq:bof-block} undoes the relaxations in three steps, each with its own
+price: leftover particles ($m/N$), replacing the $k$-particle marginal by a
+mixture of condensates with mean exactly $\rho$ (the term with the minimum),
+and reading an
+entropy with $k$ particles ($\delta_k^S$).
+
+\emph{Why $d_A\le d_B$ is no loss.} Alice's and Bob's types agree on every
+condensate (\texttt{bo-schur}, after Matsumoto--Hayashi, Lemma~1), so
+$\Pi_\lambda^A$ and $\Pi_\lambda^B$ agree on condensates. Condensates span
+$\Sym^N(A\otimes B)$: if $\Phi$ is orthogonal to every $\ket{z;N}$, then
+$\ip{z;N}\Phi$, a homogeneous polynomial of degree $N$ in the conjugate
+coordinates of $z$ whose coefficients are those of $\Phi$ up to nonzero
+factors, vanishes on unit vectors, hence everywhere, so $\Phi=0$. So
+$M_N$ is the same whether read by Alice or by Bob, and
+$S(ZZ^\dagger)=S(Z^\dagger Z)$ makes $\EF$ symmetric. Relabelling the parties
+changes nothing but the bound, which uses the smaller dimension.
 
 \begin{statement}[Formation from a one-particle constraint]
-Under \usehyp{H1}--\usehyp{H2},
-\begin{equation}\label{eq:bof-limit}
-  0\le L_N^S(\rho)\le\EF(\rho)\quad(N\ge1),\qquad
-  \lim_{N\to\infty} L_N^S(\rho)=\sup_N L_N^S(\rho)=\EF(\rho).
-\end{equation}
-Each $L_N^S(\rho)$ is the minimum of a linear function over the density
-matrices on $\Sym^N V$ (dimension $\binom{N+r-1}{r-1}$) with one linear
-constraint on the first marginal, so it is a computable lower bound on
-$\EF(\rho)$, and these bounds converge.
-For every $1\le k<N$, using $\theta_N=(r-1)/(N+r-1)$,
+Under \usehyp{H1}--\usehyp{H2}, $0\le L_N^S(\rho)\le\EF(\rho)$ for every
+$N\ge1$, and for every $1\le k<N$, using $\theta_N=(r-1)/(N+r-1)$,
 \begin{equation}\label{eq:bof-block}
  0\le\EF(\rho)-L_N^S(\rho)
  \le \delta_k^S+
  \left(\min\left\{1,\frac{r(k-1)}{N-1}+\sqrt{(k-1)\theta_N}\right\}
                     +\frac{m}{N}\right)\log_2 d_A .
 \end{equation}
-In particular, for $N\ge2$ write $u=(\log_2 N/(N-1))^{1/3}$. Then
-\begin{equation}\label{eq:bof-rate}
- \EF(\rho)-L_N^S(\rho)
- \le \big(d_A^2-1+\sqrt{r-1}\,\log_2 d_A\big)u
-          +(r+1)(\log_2 d_A)u^2 .
+Hence
+\begin{equation}\label{eq:bof-limit}
+  0\le L_N^S(\rho)\le\EF(\rho)\quad(N\ge1),\qquad
+  \lim_{N\to\infty} L_N^S(\rho)=\sup_N L_N^S(\rho)=\EF(\rho).
 \end{equation}
-The rate $O((\log N/N)^{1/3})$ at fixed $r,d_A$ is uniform in the nonzero
-eigenvalues of $\rho$.
+Each $L_N^S(\rho)$ is the minimum of a linear function over the density
+matrices on $\Sym^N V$ (dimension $\binom{N+r-1}{r-1}$) under one matrix
+equation for the first marginal (a semidefinite programme: a linear cost over
+positive matrices under linear equality constraints), so it is a computable
+lower bound on $\EF(\rho)$, and these bounds converge.
 \end{statement}
 
 \begin{proof}
@@ -63,34 +102,39 @@ every level $n$, $0\le M_n\le(\log_2 d_A)I$.
 \pf The two inequalities are \eqref{eq:bo-schur-formation} of
 \texttt{bo-schur}, Statement~2. The feasible matrices form a nonempty closed
 and bounded set in finite dimension, so the continuous yield attains its
-minimum. At every level $n$ each sector dimension satisfies
-$1\le f^\lambda\le d_A^n$ since its permutation space fits in $A^{\otimes n}$.
-Thus $0\le M_n\le(\log_2 d_A)I$ also after restricting its matrix elements
-to $\Sym^n V$.
+minimum. At every level $n$ each permutation dimension satisfies
+$1\le f^\lambda\le d_A^n$, since $[\lambda]$ fits in $A^{\otimes n}$. So
+$0\le C_n/n\le(\log_2 d_A)I$, and compression to $\Sym^nV$ keeps both bounds.
 
-\step{1}{2} A minimiser $\Gamma$ pays for $\lfloor N/k\rfloor$ complete blocks.
+\step{1}{2} A minimiser $\Gamma$ pays for $q=\lfloor N/k\rfloor$ complete blocks:
+$L_N^S(\rho)\ge(1-m/N)\Tr(M_k\Gamma^{(k)})$.
 \pf Apply \eqref{eq:bo-schur-operator} of \texttt{bo-schur}, Statement~2,
-repeatedly to disjoint groups of $k$ slots and, if $m>0$, one group of $m$.
-Take expectations in $\Gamma$ before using symmetry. Each complete group has
-the same $k$-particle marginal, and the remaining group has nonnegative yield
-by step $\langle1\rangle1$. Dividing the total yield by $N$ gives
+repeatedly to $q$ disjoint groups of $k$ slots and, if $m>0$, one group of $m$
+slots, and take the expectation in $\Gamma$:
 \[
-  L_N^S(\rho)\ge (1-m/N)\Tr(M_k\Gamma^{(k)}).
+ N\Tr(M_N\Gamma)\ge qk\Tr(M_k\Gamma^{(k)})+m\Tr(M_m\Gamma^{(m)}).
 \]
+Every group of $k$ has the same marginal $\Gamma^{(k)}$, because $\Gamma$ is
+unchanged by permuting particles. The last term is nonnegative by step
+$\langle1\rangle1$, and $qk=N-m$.
 
 \step{1}{3} The block yield can be read on a mixture with mean exactly $\rho$.
-\step{2}{1} Measure $N-1$ particles and draw a pure ray from a decomposition
-of the conditional state of the last one. Call its law $\mu$.
-\pf Forgetting the measurement gives the last particle back its original
-density. Statement~1 of \texttt{bo-lastparticle} gives both the mean and
-the following error estimate, including for mixed $\Gamma$.
+\step{2}{1} Draw the law $\mu$ of \texttt{bo-lastparticle}, Statement~1: write
+$\Gamma=\sum_at_a\ket{\Psi_a}\bra{\Psi_a}$, pick $a$ with probability $t_a$,
+measure $N-1$ particles of $\Psi_a$ with the condensate measurement
+$D_{N-1}P_z^{\otimes(N-1)}\dd\nu(z)$, and keep the ray $w$ of the last one.
+Then
 \[
   \mu\in\mathcal M(\rho),\qquad
   \tfrac12\norm{\Gamma^{(k)}-\Gamma_k[\mu]}_1
-    \le \min\left\{1,\frac{r(k-1)}{N-1}+\sqrt{(k-1)\theta_N}\right\}.
+    \le \min\left\{1,\frac{r(k-1)}{N-1}+\sqrt{(k-1)\theta_N}\right\}=:\epsilon,
 \]
-The cap follows because each state has trace norm one. Denote the minimum
-on the right by $\epsilon$ for this proof.
+where $\Gamma_k[\mu]=\int P_w^{\otimes k}\dd\mu(w)$ is the $k$-particle mixture
+of condensates, and $\theta_N$ is the mean squared distance between the
+measured ray $z$ and the kept ray $w$.
+\pf The mean is \eqref{eq:bolp-mean} of \texttt{bo-lastparticle}; the second
+entry of the minimum is \eqref{eq:bolp-growing} halved. The first holds because
+each state has trace norm one.
 \step{2}{2} Replacing the marginal costs at most $\epsilon\log_2 d_A$ per particle.
 \pf Their difference $X$ has trace zero, so
 $\Tr(M_k X)=\Tr((M_k-\tfrac12(\log_2 d_A)I)X)$.
@@ -103,7 +147,8 @@ most $\delta_k^S$ (\texttt{bo-schur}, Statement~1). Integrate against $\mu$
 and use its exact mean, $\mu\in\mathcal M(\rho)$, to bound the average
 entropy below by $\EF(\rho)$, the infimum over $\mathcal M(\rho)$.
 
-\step{1}{4} Account for the discarded fraction of the particles.
+\step{1}{4} Account for the discarded fraction of the particles: this gives
+\eqref{eq:bof-block}.
 \pf Steps $\langle1\rangle2$--$\langle1\rangle3$ give the more precise bound
 \[
  \EF(\rho)-L_N^S(\rho)
@@ -114,7 +159,28 @@ Every orbital entropy is at most $\log_2 d_A$. This yields
 \eqref{eq:bof-block}, hence also its version with $k$ in place of $k-1$
 in both terms of the minimum.
 
-\step{1}{5} Balance the block's entropy error against its rounding error.
+\qedstep{1} \pf The bounds $0\le L_N^S\le\EF$ are step $\langle1\rangle1$. Fix
+$k$. As $N\to\infty$, the terms $r(k-1)/(N-1)$, $\theta_N$ and
+$m/N\le(k-1)/N$ tend to zero, so the right side of \eqref{eq:bof-block} tends
+to $\delta_k^S$ and $\liminf_NL_N^S(\rho)\ge\EF(\rho)-\delta_k^S$. Then
+$\delta_k^S\to0$ as $k\to\infty$ (\texttt{bo-schur}, Statement~1), so the
+limit exists and equals $\EF(\rho)$. Since every $L_N^S(\rho)\le\EF(\rho)$, the
+limit is also the supremum.
+\end{proof}
+
+\begin{statement}[Corollary: uniform rate]
+Under \usehyp{H1}--\usehyp{H2}, for $N\ge2$ write $u=(\log_2 N/(N-1))^{1/3}$. Then
+\begin{equation}\label{eq:bof-rate}
+ \EF(\rho)-L_N^S(\rho)
+ \le \big(d_A^2-1+\sqrt{r-1}\,\log_2 d_A\big)u
+          +(r+1)(\log_2 d_A)u^2 .
+\end{equation}
+The rate $O((\log N/N)^{1/3})$ at fixed $r,d_A$ is uniform in the nonzero
+eigenvalues of $\rho$.
+\end{statement}
+
+\begin{proof}
+\step{1}{1} Balance the block's entropy error against its rounding error.
 \pf Write $D=d_A^2-1$. Statement~1 of \texttt{bo-schur} gives
 $\delta_k^S\le k^{-1}\log_2\binom{k+D}{D}\le D\log_2(k+1)/k$.
 Indeed, the binomial counts lists of $D+1$ nonnegative integers of sum $k$, and
@@ -125,44 +191,37 @@ As $1\le\log_2 N\le N-1$, we have $1\le k\le N-1$. Now
 $\log_2(k+1)/k\le\log_2(t+1)/t\le(\log_2 N)/t=u$, because
 $x\mapsto\log(1+x)/x$ decreases on $x>0$ and $t+1\le N$; and
 $(k-1)/(N-1)\le t/(N-1)=u^2$. Also $m\le k-1$ and
-$\theta_N\le(r-1)/(N-1)$. Substituting these three bounds into
-\eqref{eq:bof-block} gives \eqref{eq:bof-rate}.
-\qedstep{1} \pf Step $\langle1\rangle1$ gives the finite upper bound, and
-$u\to0$ in step $\langle1\rangle5$ gives the limit. The limit equals the
-supremum by Fekete's lemma: $a_N=NL_N^S(\rho)$ is superadditive by
-\eqref{eq:bo-schur-levels} and $a_N\le N\log_2 d_A$; writing $N=qk+m'$ with
-$0\le m'<k$ gives $a_N\ge qa_k$, so $\liminf_N a_N/N\ge a_k/k$ for every $k$.
+$\theta_N\le(r-1)/(N-1)$.
+\qedstep{1} \pf Substituting these three bounds into \eqref{eq:bof-block}
+gives \eqref{eq:bof-rate}; nothing in it depends on the eigenvalues of $\rho$.
 \end{proof}
 
-\begin{remark}[Measuring every particle instead]
+\begin{remark}[Measuring every particle instead: a sketch]
 Measuring all $N$ particles with the condensate measurement gives the
 Husimi law. In our notation, Lewin--Nam--Rougerie, Thms.~2.1--2.2,
 Eqs.~(2.5), (2.7)--(2.8), give a $k$-particle trace-norm error at most
-$\min\{2,4kr/N\}$ and mean $\bar\rho=(N\rho+I_V)/(N+r)$.
-To obtain mean $\rho$, one can mix that law with a spectral ensemble of
-the residual state. The least mixing weight is the dictionary's
-$\eta_N=(1-r\lambda_{\min})/(1+N\lambda_{\min})$, since it is the least
-$\eta$ with $(1-\eta)\bar\rho\le\rho$. If $\eta_N=0$ the original law
-already has the required mean. The correction raises the mean orbital
-entropy by at most $\eta_N\log_2 d_A$. With the same block comparison,
-this gives
+$\min\{2,4kr/N\}$ and mean $\bar\rho=(N\rho+I_V)/(N+r)$. To obtain mean $\rho$,
+mix that law, with weight $1-\eta$, with the eigenvectors of
+$(\rho-(1-\eta)\bar\rho)/\eta$ weighted by their eigenvalues. The dictionary's
+$\eta_N=(1-r\lambda_{\min})/(1+N\lambda_{\min})$ is the least $\eta$ for which
+this matrix is positive semidefinite; if $\eta_N\le0$ the Husimi law already has
+mean $\rho$. The mixture's halved $k$-particle error is at most
+$\min\{1,2kr/N\}+\eta_N$, so the same block comparison gives
 \[
   \EF(\rho)-L_N^S(\rho)
   \le \delta_k^S+
      \big(\min\{1,2kr/N\}+\eta_N+m/N\big)\log_2 d_A .
 \]
-When a support eigenvalue approaches zero at fixed rank, $\eta_N$ can
-approach one at fixed $N$. Drawing the last particle's ray avoids this
-correction altogether.
+This rests on Lewin--Nam--Rougerie's bounds as read here, not re-derived, and
+is not part of the statement. At fixed $\rho$, taking $k$ near
+$\sqrt{N\log_2N}$ makes it $O(\sqrt{\log N/N})$, a better exponent than
+\eqref{eq:bof-rate}. At $\rho_{4/5}$ ($\lambda_{\min}=0.1$), the two bounds,
+each minimised over $k$, are $0.5203$ by this route against $0.6217$ by
+\eqref{eq:bof-block} at $N=512$, $0.2865$ against $0.3944$ at $N=2048$, and
+$0.0853$ against $0.1568$ at $N=32768$. But as a support eigenvalue approaches
+zero at fixed rank, $\eta_N$ approaches one at fixed $N$. Drawing the last
+particle's ray trades the exponent for uniformity.
 \end{remark}
-
-\paragraph{Operational reading.}
-When Alice measures the permutation type of her $N$ halves and announces
-$\lambda$, the parties can discard the other coordinates to leave a
-maximally entangled pair with $f^\lambda$ equal Schmidt weights
-(Matsumoto, 2007, Eqs.~(5), (7)). The least expected $\log_2 f^\lambda$
-per particle among all $N$-boson states of one-body density $\rho$ is
-$L_N^S(\rho)$, and its limit is $\EF(\rho)$.
 
 \begin{remark}[Closest prior results]
 Matsumoto--Hayashi, Lemma~1, identify the shared maximally entangled
@@ -174,10 +233,8 @@ measurement with the one-pair formation roof at finite $N$.
 \end{remark}
 
 \paragraph{Two-qubit check.}
-Take $\rho_s$ in the logical basis $\ket{00},\ket{11}$ at $s=4/5$.
-Its concurrence is $s$, so the dictionary's two-qubit formula
-(\texttt{in-wootters}, Wootters' Eqs.~(5), (8)--(10)) gives
-$\EF(\rho_s)=F(s)=h_2(1/5)\simeq0.72192809$.
+Take $\rho_s$ at $s=4/5$. By the dictionary's rate function
+(\texttt{in-wootters}), $\EF(\rho_s)=F(s)=h_2(1/5)\simeq0.72192809$.
 The logical occupation vector with $n$ pairs in $\ket{11}$ is the equal
 superposition of $\ket{x}_A\ket{x}_B$ over strings $x$ with $n$ ones.
 Tracing out Bob kills cross terms between strings and leaves Alice uniform
@@ -194,34 +251,44 @@ $f_j/\binom Nn$. With the dictionary's $f_j$ and $c_{N,n}$ this gives
  \qquad f_j=\binom Nj-\binom N{j-1},\quad \binom N{-1}=0 .
 \]
 
-The script \texttt{test/bo-formation/check\_bo-formation.py} fits a scalar
-field $vX$. The operator $M_N-v\,\dG(X)/N$ has off-diagonal entries
-$-v\sqrt{(n+1)(N-n)}/N$ between neighbouring occupations, since $X$
-changes one logical mode into the other. Its least eigenvalue plus $vs$
-bounds the level below. The script chooses $v$ so a real lowest
-eigenvector has $X$-mean $s$, then averages its projector with its
-occupation reversal $n\mapsto N-n$. This preserves the yield and
-$X$-mean, cancels the $Z$-mean, and the $Y$-mean vanishes by reality.
-Thus the state tests the matching upper bound. At $N=1,2$ all yields
-are zero. The deterministic calculation gives, in bits per pair,
+The script \nolinkurl{test/bo-formation/check_bo-formation.py} computes the
+level by duality. For a real number $v$ and every feasible $\Gamma$,
+$\Tr(\dG(X)\Gamma)/N=\Tr(X\rho_s)=s$, so
+\[
+ \Tr(M_N\Gamma)=\Tr\bigl((M_N-v\,\dG(X)/N)\Gamma\bigr)+vs
+ \ge\lambda_{\rm low}\bigl(M_N-v\,\dG(X)/N\bigr)+vs .
+\]
+The operator on the right has off-diagonal entries $-v\sqrt{(n+1)(N-n)}/N$
+between neighbouring occupations, since $X$ changes one logical mode into the
+other. The script chooses $v$ so that a real lowest eigenvector has $X$-mean
+$s$, then averages its projector with its occupation reversal $n\mapsto N-n$,
+which swaps the two logical modes. This keeps the yield and the $X$-mean,
+cancels the $Z$-mean, and the $Y$-mean vanishes by reality. The averaged state
+is feasible and attains the lower bound, so both numbers equal
+$L_N^S(\rho_s)$. At $N=1,2$ all yields are zero. The deterministic
+calculation gives, in bits per pair,
 \[
 \begin{array}{c|rrrrrrrr}
  N & 1&2&3&4&5&6&7&8\\ \hline
  L_N^S(\rho_s)&0&0&0.08128&0.14018&0.19939&0.24374&0.28411&0.31629
 \end{array}
 \]
-For $\delta_k^S$ the sector dimensions are
-$\dim U_{(k-j,j)}^A=k-2j+1$ (Matsumoto, Eq.~(22)).
-Minimising the right side of \eqref{eq:bof-block} over $k$ gives the
+For $\delta_k^S$ the dimensions are $\dim U_{(k-j,j)}^A=k-2j+1$ (Matsumoto,
+Eq.~(22)). Minimising the right side of \eqref{eq:bof-block} over $k$ gives the
 trivial $k=1$ value, one bit, for $N=2,\ldots,8$, while the gap at $N=8$ is
-$0.40563939$.
-At $N=32,128,512$ the gaps are $0.14790188,\ 0.04433675,\ 0.01297722$,
-against bounds $1,\ 0.92366366,\ 0.62166796$, respectively.
-The largest one-pair constraint error was below $3.5\times10^{-14}$ and
-the state and field yields agreed within $2.0\times10^{-14}$ (absolute
-comparison tolerance $10^{-10}$, field root tolerance $10^{-13}$).
-The script also compares the numerical minimum at $N=3$ with the
-closed form $(1+s-\sqrt{(1-s)(1+3s)})/12$.
+$0.40563939$. At $N=32,128,512$ the gaps are $0.14790188,\ 0.04433675,\
+0.01297722$, against bounds $1,\ 0.92366366,\ 0.62166796$, respectively. The
+largest one-pair constraint error was below $3.5\times10^{-14}$ and the state
+and field yields agreed within $2.0\times10^{-14}$ (absolute comparison
+tolerance $10^{-10}$, field root tolerance $10^{-13}$). The script also
+compares the numerical minimum at $N=3$ with the closed form of the opening.
+
+A second script, \nolinkurl{test/bo-formation/check_standards.py}, checks the
+other numbers quoted here. It computes the Bell condensate's yield two ways (by
+Alice's types and by logical occupations, agreeing to $10^{-40}$ in 50-digit
+arithmetic), confirms the $N=3$ calculation of the opening in exact
+arithmetic (value $0.0812815729$ at $s=4/5$), and evaluates both bounds of the
+remark above and the first $N$ at which each bound drops below $\EF(\rho_{4/5})$.
 
 \begin{remark}[Proposed dictionary entries]
 The existing entries cover the result. The block length $k$, the remainder
@@ -233,16 +300,34 @@ A single number $k$ answers two questions. How many particles does Alice
 need to read an orbital's entropy, and how many can the last particle's
 ensemble describe accurately? Equation~\eqref{eq:bof-block} keeps those
 errors visible. At rank one the only feasible preparation is the condensate,
-so the entire gap is already bounded by $\delta_N^S$. The natural headline
-is $\EF=\sup_NL_N^S=\lim_NL_N^S$, which needs only superadditivity and the
-last particle; the rate is a by-product of the route. It is not the truth:
-for two qubits the block bound drops below $\EF(\rho_s)$ only from about
-$N=300$ and the rate \eqref{eq:bof-rate} only from about $N=2700$, while the
-computed gaps satisfy $\text{gap}\cdot N/\log_2N\approx0.81$ at $N=128$ and
-$0.74$ at $N=512$ (the reviewer found $0.15$--$1.16$ on fourteen states up to
-$N=2048$). The gap behaves like $\log N/N$; the cube root is an artefact of
-passing through the trace norm. Proving the true order is \texttt{bo-rate}.
-The bound is also asymmetric in Alice and Bob; since their permutation types
-coincide on $\Sym^N(A\otimes B)$, $\log_2d_A$ may be replaced by
-$\log_2\min(d_A,d_B)$ throughout.
+so the entire gap is already bounded by $\delta_N^S$ (the Bell example of the
+opening). The natural headline is $\EF=\sup_NL_N^S=\lim_NL_N^S$. It needs
+three things: the operator inequality \eqref{eq:bo-schur-operator} for the
+block step, the one-condensate bound (\texttt{bo-schur}, Statement~1) and the
+last particle. It needs neither the rate nor the superadditivity of the
+levels in \texttt{bo-schur}, Statement~2.
+
+The rate is a by-product of the route, and the computed gaps suggest it is
+not the truth. For two qubits the block bound drops below $\EF(\rho_{4/5})$
+only from $N=300$, and \eqref{eq:bof-rate} only from $N=2736$. Yet
+$\text{gap}\cdot N/\log_2N$ is $0.81$ at $N=128$ and $0.74$ at $N=512$ for
+$\rho_{4/5}$, $1.14$ at $N=128$ and $1.09$ at $N=2048$ for the Bell condensate,
+and between $0.15$ and $1.16$ for the accepted review's dual bounds on fourteen
+two-qubit states up to $N=2048$. This is a numerical observation, not a
+theorem: the computed gaps behave like $\log N/N$, and the cube root appears to
+be an artefact of passing through the trace norm. Proving the true order is
+\texttt{bo-rate}. The Husimi route of the sketch above has the better exponent
+$\sqrt{\log N/N}$ at fixed $\rho$, but not uniformly in its eigenvalues.
+\end{remark}
+
+\begin{remark}[Changes after the standards reading]
+The limit is now proved at fixed $k$, then $k\to\infty$; the rate is a
+corollary with its proof unchanged, and Fekete's lemma and the superadditivity
+of the levels are no longer used. The parties are labelled with $d_A\le d_B$,
+with its justification. The opening defines the types by total spin, says why
+a type is worth $\log_2f^\lambda$ bits, and names the Bell and $N=3$ cases;
+the operational reading moved there. The duality step of the check is spelled
+out. Declined: the optional sentence on Casimir operators for general $d_A$
+(item B5), which the argument does not use and which would need its own proof
+or source.
 \end{remark}
