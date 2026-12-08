@@ -34,6 +34,6 @@
 | 09:45 | revise rf-flat + sy-count after r1 | Astra | …29c83710 | done 09:57 |
 | 09:50 | revise fd-fock for the two standards | Astra | …d2008747 | done 09:58 (446 lines, was 289) |
 | 09:50 | revise sh-reference note after r1 | Astra | …cd06c416 | done 09:56 |
-| 09:56 | review sh-reference note r2 (final) | Opus 5.5 (high) | …48cdf0a5 | running |
+| 09:56 | review sh-reference note r2 (final) | Opus 5.5 (high) | …48cdf0a5 | ACCEPT (10:16); three-copy value proved exact |
 | 09:57 | review rf-flat + sy-count r2 (final) | Opus 5.5 (high) | …ab87b3af | ACCEPT ×2 (10:11) |
 | 09:58 | check fd-fock standards revision | Opus 5.5 (high) | …b968ddca | ACCEPT, nine minor fixes applied by the orchestrator |
