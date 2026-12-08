@@ -7,7 +7,7 @@
 | 09:15 | author fd-fock | Astra | …bd013530 | done 09:22 |
 | 09:15 | author bo-lift + bo-gap | Astra | …d13282f1 | done 09:23 |
 | 09:15 | author bo-freebose | Astra | …9f32a926 | done 09:24 |
-| 09:15 | author sy-count | Astra | …a5e2179e | running |
+| 09:15 | author sy-count | Astra | …a5e2179e | done 09:32 |
 | 09:20 | author bo-lastparticle | Astra | …19cd159d | done 09:29 |
 | 09:20 | author bo-twobody | Astra | …847203db | done 09:27 |
 | 09:20 | author bo-schur | Astra | …8a26d2a2 | done 09:26 |
@@ -17,9 +17,11 @@
 | 09:22 | review fd-fock r1 | Opus 5.5 (high) | …997292c9 | ACCEPT (09:28), seven minor fixes |
 | 09:23 | review rf-duality + rf-continuity r1 | Opus 5.5 (high) | …e03e9589 | running |
 | 09:24 | review bo-lift + bo-gap r1 | Opus 5.5 (high) | …b0d4a92c | running |
-| 09:24 | review bo-freebose r1 | Opus 5.5 (high) | …c9fab7d9 | running |
+| 09:24 | review bo-freebose r1 | Opus 5.5 (high) | …c9fab7d9 | FIX NEEDED (09:31): three majors, all on the DH step |
 | 09:27 | review bo-schur r1 | Opus 5.5 (high) | …40c7a1b4 | running |
 | 09:27 | review bo-twobody r1 | Opus 5.5 (high) | …f4b14f84 | running |
 | 09:29 | review rf-ratio + rf-flat r1 | Opus 5.5 (high) | …0ae57825 | running |
 | 09:29 | review bo-lastparticle r1 | Opus 5.5 (high) | …c40a6fa4 | running |
 | 09:29 | author bo-formation (batch 3) | Astra | …fa05feb1 | running |
+| 09:31 | revise bo-freebose after r1 | Astra | …fac596b4 | running |
+| 09:32 | review sy-count r1 | Opus 5.5 (high) | …84915b2f | running |
