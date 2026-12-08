@@ -1,0 +1,25 @@
+# Wave 3 report (running file)
+
+Orchestrator: Claude Opus 5.5. Date: 2026-12-08, from 11:03Z. Brief: `waves/wave-03.md` with the
+amendment of 11:12Z (spend Claude's week; hard stop before 16:00Z). Dispatch log:
+`waves/wave-03-tasks/LOG.md`. Pace log: `waves/wave-03-pace.md`.
+
+This file is kept current after every result, so that nothing is lost if work stops early.
+Status lives in `dag.md`; nothing below is "proved" unless its row says accepted.
+
+## State (updated as results arrive)
+
+- 11:09Z: 23 jobs dispatched (13 Opus node authors, 2 Astra, 3 code, Book pass, 2 explorers, overview, prior work).
+- 11:12Z: Book pass and Astra's `bo-lastparticle` sharpening steered off the four nodes that wave 2 is revising for the two standards.
+
+## Verdicts
+
+| Node | Author | Reviewer | Rounds | Verdict |
+|---|---|---|---|---|
+
+## Decisions
+
+- `cvxpy` 1.9.4 and `clarabel` 0.11.1 added to `requirements.txt` and `.venv` (11:06Z).
+- Clash with wave 2's standards revisions resolved by scope (pace log, 11:12Z).
+
+## Open
