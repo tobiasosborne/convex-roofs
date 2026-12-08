@@ -16,7 +16,7 @@ Main line (vital, in order): `fd-ensembles` → `rf-duality` → `fd-fock` → `
 | fd-fock | **restate** as B1: the condensate symbol $s_N$ is a bijection from operators on $\mathrm{Sym}^N V$ onto polynomials of degree $\le N$; $L^2(\nu)$ is the closure of their union; wave functions are not functions on pure states. **Vital** | four drafts agree that the thesis' "L² = Fock space" is an operator statement, not a vector one |
 | fd-field ★ | **restate** as the pair B4 + B7: the roof is the fixed-density ground energy over condensate mixtures exactly, and over all bosonic states up to $t(K_2)/(N-1)$; finite equality criterion | step 4 of the north star made precise; strict finite gap is a theorem (B5) |
 | fd-views ★ | keep | the target |
-| sy-dh ★ | **split** into `sy-sectors` (D3 and the lattice formula), `bo-freebose` (B9), `sy-smoothed-ef` (the $I/(ab)$ asymptotic) | the three natural uses found in wave 1 (plan §5) |
+| sy-dh ★ | **split** into `bo-freebose` (B9) and `sy-smoothed-ef` (the $I/(ab)$ asymptotic), the two natural uses; `sy-sectors` (D3, the lattice formula) is kept but records that its proof is Weyl's dimension formula and the theorem only names the limit | plan §5, after the verifiers (`neon-verify-1` V5, `neon-verify-2` V1–V2) |
 | in-yu, in-wootters, in-definetti, in-mh, in-ecost, in-msw, in-hsos, in-berezin, in-bogoliubov, in-prior | keep | still inputs; `in-definetti` (ii) is now used only as a cross-check, B6 replaces it on the main line |
 | rf-duality | **keep**, statement A2 (+ A3 extreme laws). **Vital** | proved in five drafts with the same argument; first node after the warm-up |
 | rf-fisher | **restate** as Br3 (Fisher = least within-condensate noise) plus the residual identity of `symp` 15 | the separable two-copy formulation is a special case of B4 at $N=2$ |
@@ -53,7 +53,7 @@ Main line (vital, in order): `fd-ensembles` → `rf-duality` → `fd-fock` → `
 | rf-width | A4: the maximal spread of mean costs at one average is $2\min_W\lVert f-y_W\rVert_\infty$ | rf-duality | `meas` 7 |
 | rf-additive | A6: ratio roofs add iff the $X_j$ commute; commutator penalty | rf-ratio | `meas` 14, `symp` 15 |
 | rf-flat | A7: flat optimal ensembles and $R_{h\circ c}=h(R_c)$; two-qubit $\mathrm{E_F}$ | rf-duality, in-wootters | `meas` 15 |
-| bo-gap | B5: the qubit $y_Z^2$ example, $L_N^{\rm pol}=-1/(N-1)$ | bo-lift | four drafts |
+| bo-gap | B5: the qubit $y_Z^2$ example, $L_N^{\rm pol}=-1/(N-1)$ | bo-lift | four drafts; verified |
 | bo-lastparticle | B6: keep the last particle, exact mean, $O(k^2/N)$ marginal error, no $\lambda_{\min}$. **Vital** | fd-fock, in-chiribella | `bos` 6 |
 | bo-twobody | B7: $R_f-L_N^{\rm pol}\le t(K_2)/(N-1)$, attained | bo-lift, in-jwx | `bos` 7–8 |
 | bo-toeplitz | B8: two-sided bound for continuous costs | bo-lastparticle | `bos` 9 |

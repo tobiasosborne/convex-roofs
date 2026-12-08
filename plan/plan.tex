@@ -21,7 +21,8 @@ statement carries a status word, and only the first one means proved.
 \texttt{refs/}. \stt{guess}: an expectation. \stt{failed}: shown false, with the counterexample.
 Sources are the drafts in \texttt{plan/drafts/}: \src{meas}, \src{bos}, \src{form}, \src{symp},
 \src{anal} (Astra), \src{neon} (Neon), \src{muse} (Muse); a number after the name is the draft's
-statement number.
+statement number. \src{neon-verify-1}, \src{neon-verify-2} are the two independent verifications
+(Neon), with claim numbers V1--V6.
 
 %======================================================================
 \section{The story}
@@ -126,7 +127,7 @@ measurements on the rays of $V$ whose outcome is the ray they prepare; for label
 decompositions, $\sqrt\rho M(B)\sqrt\rho=\int_BP(x)\dd q(x)$. The finite unitary freedom becomes an
 isometry $J_\mu:V\to L^2(\mu)$ with $M_\mu(B)=J_\mu^*\mathbf 1_BJ_\mu$; every ensemble of $\rho$ is
 the image of one of $I/r$ under $Q\mapsto\sqrt\rho Q\sqrt\rho/\Tr\rho Q$ with weight $r\Tr\rho Q$. ---
-none --- \stt{drafted} (node in progress) --- \src{meas}~1--3, \src{muse}~S1; prior: Nielsen 1999
+none --- \stt{drafted} (node \texttt{fd-ensembles}, in review); the weight $r\Tr\rho Q$ and its inverse $\Tr(\rho^{-1}P)/r$ \stt{verified} --- \src{meas}~1--3, \src{muse}~S1 (its exponent fails, \S\ref{sec:verify}); \src{neon-verify-1}~V6; prior: Nielsen 1999
 Thm.~2, Halvorson 2003 Thms.~1--2.
 \item \textbf{Graph hull and duality.} The pairs $(\int P\dd\mu,\int f\dd\mu)$ are the convex hull
 of the graph of $f$, compact; $\roof_f$ is its lower boundary, the largest convex function below $f$
@@ -138,7 +139,7 @@ Carrijo et al.\ 2020 eqs.~(2)--(3).
 independent projectors. --- A2 --- \stt{drafted} --- \src{meas}~6; prior: Pinelis 2016 Cor.~11.
 \item \textbf{Width of the unseen moments.} With $a=\min_W\norm{f-y_W}_\infty$: $\max_\sigma
 [-\roof_{-f}(\sigma)-\roof_f(\sigma)]=2a$ and $2\lambda_{\min}a\le-\roof_{-f}(\rho)-\roof_f(\rho)\le
-2a$. --- A2 --- \stt{drafted} --- \src{meas}~7.
+2a$ (the maximum over all averages $\sigma$ on $V$ is attained). --- A2 --- \stt{verified} --- \src{meas}~7; \src{neon-verify-2}~V6.
 \item \textbf{Closed formulas by saturation.} For $f=y_B-y_A^2/y_C$ ($C>0$), with $D=\sqrt\rho
 C\sqrt\rho$, $E=\sqrt\rho A\sqrt\rho$, $DX+XD=2E$: $\roof_f(\rho)=\Tr\rho B-\Tr DX^2$, because
 $f-y_W=\min_t\norm{D^{1/2}(X-t)\rho^{-1/2}z}^2$ vanishes on the transformed eigenrays of $X$. Fisher:
@@ -174,23 +175,23 @@ L_{N+1}^{\rm pol}\le\roof_f$; finite equality iff some optimal $W$ has $H_N-\dG(
 --- B3, A2 --- \stt{drafted} --- \src{bos}~5, \src{form}~3, \src{meas}~10; prior: T\'oth--Moroder--G\"uhne
 2015 eq.~(10).
 \item \textbf{The gap example.} Qubit, $f=y_Z^2$, $\rho=I/2$: $\roof_f=0$, $L_N^{\rm
-pol}=-1/(N-1)$ ($N$ even), $-1/N$ ($N$ odd). --- B4 --- \stt{drafted} independently in four drafts
---- \src{muse}~S6, \src{bos}~8, \src{meas}~10, \src{form}~3.
+pol}=-1/(N-1)$ ($N$ even), $-1/N$ ($N$ odd). --- B4 --- \stt{verified} ($N\le12$), drafted in four drafts
+--- \src{muse}~S6, \src{bos}~8, \src{meas}~10, \src{form}~3; \src{neon-verify-1}~V1.
 \item \textbf{Keep the last particle.} For any state $\Gamma$ on $\Sym^NV$, measuring $N-1$ particles
 with the condensate measurement and keeping the conditional state of the last gives $\mu$ with
 $\int P\dd\mu=\Gamma^{(1)}$ \emph{exactly} and $\norm{\Gamma^{(k)}-\Gamma_k[\mu]}_1\le
-2k(k-1)\theta_N+4rk(k-1)/(N-1)$. Hence $0\le\roof_f-L_N^{\rm pol}\le$ that bound times
-$\min_c\norm{K_k-c}$, with no $\lambda_{\min}$. --- B3, B4 --- \stt{drafted} --- \src{bos}~6;
+\min\{2,\,2k(k-1)\theta_N+4rk(k-1)/(N-1)\}$. Hence $0\le\roof_f-L_N^{\rm pol}\le$ that bound times
+$\min_c\norm{K_k-c}$, with no $\lambda_{\min}$. --- B3, B4 --- \stt{verified} --- \src{bos}~6; \src{neon-verify-1}~V3;
 input: Chiribella 2010 Thm.~3 eq.~(13).
 \item \textbf{Sharp two-body error.} $0\le\roof_f-L_N^{\rm pol}\le t(K_2)/(N-1)$, $t$ the norm of
-the double-excitation part of $K_2$; attained by B5 at every even $N$. --- B4, B5 --- \stt{drafted}
---- \src{bos}~7--8; input: Jeronimo--Wu--Xu 2026 Prop.~3.5.
+the double-excitation part of $K_2$; attained by B5 at every even $N$. --- B4, B5 --- \stt{verified}
+--- \src{bos}~7--8; \src{neon-verify-1}~V2; input: Jeronimo--Wu--Xu 2026 Prop.~3.5.
 \item \textbf{Every continuous cost.} $L_N^T(f;\rho)-\varepsilon_N\le\roof_f(\rho)\le L_N^T(f;\rho)+b_N$
 with an explicit $b_N\to0$. --- B6 --- \stt{drafted} --- \src{bos}~9, \src{form}~17.
 \item \textbf{Free bosons are condensate mixtures.} $B^{\otimes N}|_{\Sym^NV}/\Tr=\Gamma_N[\mu_{N,B}]$
 with $\dd\mu_{N,B}\propto y_{B^{-1}}^{-(N+r)}\dd\nu$; Scrooge law at $N=1$, $B=\rho$; tends to the
 largest-entropy law under $B=e^{K/N}$ with a trace-norm bound on the whole state. --- B1 ---
-\stt{drafted} --- \src{anal}~12, \src{symp}~11; prior: Gottlieb 2005 Prop.~3(i).
+\stt{verified} --- \src{anal}~12, \src{symp}~11; \src{neon-verify-2}~V1; prior: Gottlieb 2005 Prop.~3(i).
 \end{enumerate}
 
 \subsection*{Line C. Quantum Shannon theory}
@@ -218,8 +219,8 @@ $\EF(\rho)=\lim_N\frac1N\inf\{Q(\Gamma):\Gamma^{(1)}=\rho\}$ for each of these $
 \item \textbf{Cost, and the order of limits.} $\EC(\rho)=\lim_{n}\frac1n\lim_NL_N^S(\rho^{\otimes n})$
 ($n=n_{\rm uses}$); for fixed $N$, $L_N^S(\rho^{\otimes n})/n\le\log_2(N!)/(2Nn)\to0$; for a pure
 block of entropy $S$ and $\log_2N/n\to a$, $L_N^S(P^{\otimes n})/n\to\min(S,a/2)$; $\log_2N(n)/n\ge
-\log_2r+2\log_2d_A$ suffices for every $\rho$. --- C2 --- \stt{drafted} in two drafts ---
-\src{form}~10, 12, \src{bos}~13--15; Hayden--Horodecki--Terhal Thm.~1.
+\log_2r+2\log_2d_A$ suffices for every $\rho$. --- C2 --- \stt{verified} (the bound at fixed $N$ and the two crossovers), drafted in two drafts that agree ---
+\src{form}~10, 12, \src{bos}~13--15; \src{neon-verify-1}~V4; Hayden--Horodecki--Terhal Thm.~1.
 \item \textbf{Non-additivity lives inside one boson.} Ensembles of product pure states across uses
 cost at least $\sum\EF$; a strict saving needs orbitals entangled across uses; a flagged mixture
 turns a pairwise failure into $\EC(\omega)\le\EF(\omega)-\Delta/4$. --- C6 --- \stt{drafted} +
@@ -243,7 +244,7 @@ $\Var_P(A)/N$; overlap $(1-\operatorname{dist}^2)^N$. --- B1 --- \stt{drafted} -
 \item \textbf{Sector identity.} On the full space $A\otimes B$, each Schur sector $Q_\lambda$ of
 $\Sym^N(A\otimes B)$ has $\Pr(\lambda)=d_\lambda/D_N$ under $\nu$, and $T_N(S(\sigma))|_{Q_\lambda}=
 \E[S(\sigma_z)\mid\lambda]\,I$, $M_N|_{Q_\lambda}=N^{-1}\log_2f^\lambda I$; hence
-$\norm{T_N(S)-M_N}_{\rm op}\to0$. --- C1 --- \stt{drafted} --- \src{symp}~8--9.
+$\norm{T_N(S)-M_N}_{\rm op}\to0$. --- C1 --- \stt{verified} (the two identities; exact matrices, two qubits, $N\le4$) --- \src{symp}~8--9; \src{neon-verify-2}~V3.
 \item \textbf{Random frames give the Scrooge law.} Haar isometry plus Born selection gives the Scrooge
 law for every number $m\ge r$ of outcomes, hence $\roof_f\le r\int\Tr(\rho Q)f(F_\rho(Q))\dd\nu$;
 strict for non-affine $f$. --- A1 --- \stt{drafted} + \stt{cited} --- \src{meas}~9, \src{symp}~6;
@@ -261,7 +262,7 @@ states only loses uniqueness (qutrit example). --- A2 --- \stt{drafted} --- \src
 Oberman--Silvestre 2011.
 \item \textbf{Curvature at positive temperature.} $D^2\roof_\tau=\tau C_{p_\tau\nu}^{-1}$ and, for every
 $\mu\in\mathcal M(\rho)$, $\lambda^\downarrow_{r-1}(C_\mu)\ge\lambda_{\min}/(r^2-r+1)$; equality for the
-uniform qubit. --- A2 --- \stt{drafted} --- \src{anal}~5--6.
+uniform qubit. --- A2 --- \stt{verified} (the covariance bound) --- \src{anal}~5--6; \src{neon-verify-2}~V4.
 \item \textbf{Cooling.} $0\le\roof_\tau-\roof_f\le m_f(h)+\alpha\osc f+2(r-1)\tau\ln(1/h)$; weak limits
 optimal; the limit need not be atomic. --- E2 --- \stt{drafted} --- \src{anal}~7, \src{symp}.
 \item \textbf{Exact reweighting path.} $\partial_\beta p=-p(f-\Pi_pf)$ with $\Pi_p$ the least-squares
@@ -325,26 +326,36 @@ recursion and the qutrit counterexample.
 In elementary terms: when commuting unitaries act on pure states and one records the expectations of
 their generators, the uniform law on pure states is carried to a law of the readings whose density is
 a polynomial on each of finitely many regions; and averages of $e^{y_W}$ are finite sums over the
-eigenvectors of $W$. The standard is non-artificial. Verdicts, from four drafts and the verifiers:
+eigenvectors of $W$. The simplest case is Archimedes' hat-box theorem: for a uniformly random unit
+vector $z\in\C^r$ the populations $(\abs{z_1}^2,\dots,\abs{z_r}^2)$ are uniform on the simplex. The
+standard is non-artificial: a use counts as natural only if the theorem is what one would reach for,
+and a use is reported as forced if the proof never needs it. Verdicts, from four drafts and the two
+verifiers:
 
 \paragraph{Natural.}
 \begin{itemize}
-\item \emph{The density of states of the formation operator.} The sector weights of $M_N$ on
-$\Sym^N(A\otimes B)$ are exactly the classical Schmidt density $\prod_i s_i^{b-a}\prod_{i<j}(s_i-s_j)^2$
-evaluated on a shifted lattice $x_i=\lambda_i+a-i$ (for $a=b$; rising factorials otherwise), and the
-energy histogram tends to the entropy law of a uniformly random pure state; at finite $N$ the two
-already differ for two qubits. \stt{drafted} (\src{form}~15; \src{symp}~8--9). It counts energies; it
-does not solve the constrained problem (all $\rho_s$ share one histogram).
-\item \emph{Free bosons and the canonical ensemble} (B9). The exact sum
-$\int e^{y_K}\dd\nu=(r-1)!\sum_ie^{k_i}/\prod_{j\ne i}(k_i-k_j)$ is the one-body partition function; the
-$N$-boson thermal state is an exact mixture of condensates. \stt{drafted} (\src{anal}~11--12,
-\src{symp}~10--11).
+\item \emph{Free bosons and the canonical ensemble} (B9). The hat-box law gives at once the exact
+sum $Z_1(K)=\int e^{y_K}\dd\nu=(r-1)!\sum_ie^{k_i}/\prod_{j\ne i}(k_i-k_j)$, the one-body partition
+function; the $N$-boson thermal state $B^{\otimes N}|_{\Sym^NV}/\Tr$ is an exact mixture of
+condensates with density $\propto y_{B^{-1}}^{-(N+r)}$, the Scrooge law at $N=1$. \stt{verified}
+(\src{neon-verify-2}~V1; \src{anal}~11--12, \src{symp}~10--11). The verifier's proof of the density
+uses a Gaussian integral instead; the theorem is the natural route to $Z_1$, not the only one.
 \item \emph{A smoothed formation roof computed by the Schmidt law.} At $\rho=I/(ab)$,
 $\roof_\tau=k\tau\ln(1/\tau)+k\tau\ln\ln(1/\tau)+O(\tau)$, $k=(a-1)(b-1)$; the formation roof itself
-is $0$. \stt{drafted} (\src{symp}~13).
+is $0$. \stt{verified} (\src{neon-verify-2}~V2, for $(a,b)=(2,2),(2,3),(3,3)$; \src{symp}~13). The
+input is the law of the Schmidt coefficients of a uniformly random pure state, which is the
+non-commutative form of the theorem (Christandl et al.\ 2014 eq.~(2.5)); $k$ is the number of
+directions in which that law vanishes at the maximally entangled point.
 \end{itemize}
 \paragraph{Forced or limited.}
 \begin{itemize}
+\item \emph{The density of states of the formation operator} (D3). The sector weights of $M_N$ on
+$\Sym^N(A\otimes B)$ are exactly the Schmidt density $\prod_i s_i^{b-a}\prod_{i<j}(s_i-s_j)^2$
+evaluated on a shifted lattice $x_i=\lambda_i+a-i$ ($a=b$; rising factorials otherwise); two qubits:
+mass $(N-2j+1)^2/\binom{N+3}3$ at sector $j$. \stt{verified} (\src{neon-verify-1}~V5, $N\le10$;
+\src{form}~15). But the proof is Weyl's dimension formula, and the theorem is never used: it only
+names the limit law. Reported as \emph{forced} as a tool, and correct as a remark. It also counts
+energies without solving the constrained problem (all $\rho_s$ share one histogram).
 \item \emph{Counting ensembles with given weights} (candidate~1). The unnormalised volume is jointly
 piecewise polynomial in the weights and the spectrum \stt{cited}; the normalised density is not
 (qubit: $1/(s_1-s_2)$ on an interval) \stt{drafted}; and the weights cannot see the cost (pole and
@@ -357,20 +368,43 @@ evaluation, does not compute the roof.
 classification: too broad, and the variance needs the extra observable $A^2$ \stt{drafted}
 (\src{form}~14, \src{symp}~7). \emph{Fails} as a criterion.
 \end{itemize}
+\noindent\emph{Summary.} The theorem is natural where the problem is a partition function on pure
+states (free bosons, entropic smoothing) and nowhere else so far; the only roof computed with it
+is the smoothed one at the maximally mixed state.
 
 %======================================================================
 \section{What the verifiers found}\label{sec:verify}
 %======================================================================
-\emph{(To be filled from \texttt{plan/drafts/neon-verify-1.md} and \texttt{neon-verify-2.md}.)}
+Two Neon verifiers re-derived twelve claims from five drafts independently and tested each
+numerically (\texttt{plan/drafts/neon-verify-1.md}, \texttt{-2.md}; scripts in \texttt{plan/scratch/}).
+\begin{center}\small
+\begin{tabular}{@{}llll@{}}\toprule
+Claim & Plan & Verdict & Remark\\\midrule
+finite-$N$ gap $-1/(N-1)$ & B5 & holds & exact, $N\le12$; four drafts agree\\
+two-body error $t(K_2)/(N-1)$, attained & B7 & holds & citation checked\\
+keep the last particle & B6 & holds & bound needs $\min\{2,\cdot\}$\\
+limits do not commute, crossovers & C6 & holds & two drafts agree\\
+sector weights on a lattice & D3, \S\ref{sec:dh} & holds & the DH reading is forced\\
+weight $\Tr(\rho^{-1}P)/r$ & A1 & holds & \src{muse}~S1(d) \textbf{fails}\\
+free bosons, $Z_1$ & B9 & holds & DH-natural\\
+smoothed $\EF$ at $I/(ab)$ & \S\ref{sec:dh} & holds & draft's own numerics were weak\\
+sector identity $T_N(S)|_{Q_\lambda}$ & D3 & holds & exact, two qubits, $N\le4$\\
+covariance bound & E2 & holds & 18\,000 random trials\\
+regularity of the entanglement entropy & --- & \src{muse}~W3 \textbf{fails} & see below\\
+width $2\min_W\norm{f-y_W}_\infty$ & A4 & holds & max over all averages\\
+\bottomrule\end{tabular}\end{center}
 
-\paragraph{Contradictions between drafts.}
+\paragraph{Failed claims.}
 \begin{itemize}
-\item The weight in A1 for passing to $I/r$: \src{muse}~S1(d) writes $\norm{\rho^{-1/2}z}^{-2}/r$,
-\src{meas}~3 and \src{symp}~4 write $\Tr(\rho^{-1}P)/r=\norm{\rho^{-1/2}z}^2/r$.
-\item Regularity of the entropy of entanglement on pure states: \src{muse} W3 says it is not
-differentiable at product states and $\operatorname{Lip}=\infty$; in the Schmidt amplitude
-$\sqrt t$, a smooth coordinate, it behaves like $t\ln(1/t)$, which suggests it is continuously
-differentiable with a logarithmically divergent second derivative.
+\item \stt{failed} \src{muse}~S1(d): the weight that moves an ensemble of $\rho$ to one of $I/r$ is
+$\norm{\rho^{-1/2}z}^{+2}/r$, not $\norm{\rho^{-1/2}z}^{-2}/r$. Counterexample: $\rho=\mathrm{diag}(3/4,1/4)$,
+$\mu=\frac34\delta_{\ket0}+\frac14\delta_{\ket1}$; the reversed weights have total mass $5/16$. The
+converse in \src{muse}~\S3.1 also omits the ray map $F_\rho$.
+\item \stt{failed} \src{muse}~W3: the entanglement entropy $S(ZZ^\dagger)$ on pure states is
+continuously differentiable, with zero derivative at product states, and Lipschitz (constant at most
+$3.0$ for two qubits). It is not twice differentiable there: transversally it grows like
+$\epsilon^2\log(1/\epsilon)$. The consequence W3 draws for harmonic pictures survives in this weaker
+form (the second derivative diverges logarithmically).
 \end{itemize}
 
 \paragraph{Citations.} One reader checked every source the drafters fetched against its local copy
