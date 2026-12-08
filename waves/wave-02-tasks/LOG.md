@@ -16,7 +16,7 @@
 | 09:21 | fd-ensembles minor fixes | Astra | …6df664f0 | done 09:24, all ten applied |
 | 09:22 | review fd-fock r1 | Opus 5.5 (high) | …997292c9 | ACCEPT (09:28), seven minor fixes |
 | 09:23 | review rf-duality + rf-continuity r1 | Opus 5.5 (high) | …e03e9589 | FIX NEEDED ×2 (09:36): compactness undefined; prior-work remarks wrong |
-| 09:24 | review bo-lift + bo-gap r1 | Opus 5.5 (high) | …b0d4a92c | running |
+| 09:24 | review bo-lift + bo-gap r1 | Opus 5.5 (high) | …b0d4a92c | ACCEPT ×2 (10:10); uniqueness of the witness needs differentiability (|n_z| counterexample) |
 | 09:24 | review bo-freebose r1 | Opus 5.5 (high) | …c9fab7d9 | FIX NEEDED (09:31): three majors, all on the DH step |
 | 09:27 | review bo-schur r1 | Opus 5.5 (high) | …40c7a1b4 | ACCEPT (09:38) |
 | 09:27 | review bo-twobody r1 | Opus 5.5 (high) | …f4b14f84 | running |
@@ -35,5 +35,5 @@
 | 09:50 | revise fd-fock for the two standards | Astra | …d2008747 | done 09:58 (446 lines, was 289) |
 | 09:50 | revise sh-reference note after r1 | Astra | …cd06c416 | done 09:56 |
 | 09:56 | review sh-reference note r2 (final) | Opus 5.5 (high) | …48cdf0a5 | running |
-| 09:57 | review rf-flat + sy-count r2 (final) | Opus 5.5 (high) | …ab87b3af | running |
+| 09:57 | review rf-flat + sy-count r2 (final) | Opus 5.5 (high) | …ab87b3af | ACCEPT ×2 (10:11) |
 | 09:58 | check fd-fock standards revision | Opus 5.5 (high) | …b968ddca | ACCEPT, nine minor fixes applied by the orchestrator |

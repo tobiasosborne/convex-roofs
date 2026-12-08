@@ -1,6 +1,8 @@
-\nodehead{bo-lift}{The energy of a common orbital}{draft}
+\nodehead{bo-lift}{The energy of a common orbital}{accepted}
   {Dictionary entries on polynomial costs, condensates, marginals and one-body fields.
-  Prior formulation: T\'oth--Moroder--G\"uhne, Eq.~(10)}
+  Self-contained: Statement~2 with $C$ the hull of condensates reproves the roof dual
+  of \texttt{rf-duality}, Statement~1. Prior formulation: T\'oth--Moroder--G\"uhne,
+  Eq.~(10) and Supplement, Observation~3}
 
 Draw one ray $P$ and prepare $N$ particles in it. For a qubit, measuring $Z$ on
 two of them gives a product of outcomes with conditional mean $\Tr(ZP)^2$.
@@ -33,7 +35,7 @@ Consequently the roof is the least energy of a mixture of condensates,
 \step{1}{1} On a bosonic state $\Gamma$, $\Tr(H_N\Gamma)=\Tr(K_k\Gamma^{(k)})$.
 \pf By permutation symmetry each of the $\binom Nk$ terms in the dictionary's
 average has this expectation. Tracing out $N-j$ factors of $P^{\otimes N}$
-leaves $P^{\otimes j}$ since $\Tr P=1$. Taking $j=1,k$, using
+leaves $P^{\otimes j}$ since $\Tr P=1$. Taking $j=1$ and $j=k$, using
 $\Tr(K_kP^{\otimes k})=f(P)$ and integrating gives both identities.
 
 \step{1}{2} The two searches over preparations have the same feasible costs and a minimum.
@@ -63,16 +65,29 @@ Under \usehyp{H1}--\usehyp{H2} the maximum is attained in
  L_N^{\rm pol}(f;\rho)=\max_{W=W^\dagger}
  \big\{\Tr(W\rho)+\lambda_{\rm low}(H_N-\dG(W)/N)\big\}.
 \end{equation}
-The field $W$ is a one-body external field, a matrix chemical potential holding
-the one-body density at $\rho$. The level equals $\roof_f(\rho)$ exactly when
+The field $W$ is a one-body external field, a matrix chemical potential: the
+Lagrange multiplier of the constraint $\Gamma^{(1)}=\rho$. The level equals $\roof_f(\rho)$ exactly when
 some optimal roof witness $W$ satisfies
 \begin{equation}\label{eq:bo-lift-test}
  H_N-\dG(W)/N\succeq e(W)I_{\Sym^N V},
  \qquad e(W)=\min_P\{f(P)-\Tr(WP)\}.
 \end{equation}
-Whenever the level is exact, every optimal roof witness on $V$ satisfies
-\eqref{eq:bo-lift-test}.
+Because $f$ is differentiable on the rays of $V$ (it is a polynomial), the
+optimal roof witness on $V$ is unique up to adding a multiple of $I_V$:
+equivalently, the roof has a unique tangent plane at $\rho$ within the face of
+$\rho$. Hence whenever the level is exact, every optimal roof witness on $V$
+satisfies \eqref{eq:bo-lift-test}, and
+\begin{equation}\label{eq:bo-lift-gap}
+ \roof_f(\rho)-L_N^{\rm pol}(f;\rho)\le e(W_*)-\lambda_{\rm low}(H_N-\dG(W_*)/N)
+\end{equation}
+for the optimal roof witness $W_*$.
 \end{statement}
+Differentiability is what the uniqueness uses. Without it uniqueness fails: for a
+qubit with $f=|n_z|$ at $\rho=I/2$, every $W=cZ$ with $|c|\le1$ has $e(W)=0$ and
+dual value $0=\roof_f(I/2)$. It also fails for witnesses on a space larger than
+$V$, which \texttt{rf-duality} allows; there an optimal witness may fail
+\eqref{eq:bo-lift-test} even when the level is exact, and on a larger space
+\eqref{eq:bo-lift-field} holds as a supremum that need not be attained.
 
 \begin{proof}
 \step{1}{1} A plane supports the minimum energy at $\rho$, for either search.
@@ -85,7 +100,8 @@ proof. The set of pairs is the compact image at $t=\Tr(H_N\Gamma)$ plus an
 upward ray. Lifting a spectral decomposition gives each desired first coordinate.
 \step{2}{2} Some Hermitian $W$ satisfies
 $t\ge m_C+\Tr(W(\sigma-\rho))$ for every such pair $(\sigma,t)$.
-\pf In the affine space $\Tr\sigma=1$, the set has a supporting plane at its
+\pf In the affine space $\Tr\sigma=1$ (the traceless Hermitian matrices times
+$\R$, where the normal below is taken), the set has a supporting plane at its
 boundary point $(\rho,m_C)$. To see this, project $(\rho,m_C-1/j)$ onto the
 closed convex set. The unit vector from the exterior point to the nearest point
 has nonnegative inner product with every displacement from the nearest point
@@ -136,8 +152,10 @@ Using $\ii u$ as well gives $\bra uD\ket z=0$, hence $Dz=0$.
 These $z$ span $V$ because their weighted projectors sum to $\rho$.
 Thus $D=0$ on $V$.
 \qedstep{1} \pf Adding $cI$ to $W$ increases $\dG(W)/N$ by $cI$ and
-decreases $e(W)$ by $c$. Steps $\langle1\rangle3$--$\langle1\rangle4$ give
-the assertion for every optimal roof witness.
+decreases $e(W)$ by $c$. Step $\langle1\rangle4$ is the uniqueness;
+steps $\langle1\rangle3$--$\langle1\rangle4$ give the assertion for every optimal
+roof witness. For \eqref{eq:bo-lift-gap}, insert $W_*$ in
+\eqref{eq:bo-lift-field} and use $\roof_f(\rho)=\Tr(W_*\rho)+e(W_*)$.
 \end{proof}
 
 \begin{remark}[Closest prior result]
@@ -147,8 +165,15 @@ states. Here \emph{fully separable} means a mixture of products over the particl
 If the mixture is supported on $\Sym^N V$, each contributing pure product has
 zero weight outside that space. Swapping two factors leaves it fixed, so the two
 one-particle projectors agree. These products are precisely condensates.
-Their Eq.~(8) and the symmetric extensions discussed after Observation~2 impose
-positivity after transposing the matrix indices of a group of copies.
+Their Eq.~(8) and the symmetric extensions (a state on more copies, symmetric
+under permutations, whose two-copy marginal is the given state) discussed after
+Observation~2 impose positivity after transposing the matrix indices of a group
+of copies. Their Supplement, Observation~3 with Eqs.~(S3), (S7)--(S9), already
+has a dual with a one-copy witness and remarks that the witness should be
+restricted to the range of $\rho$, as in \usehyp{H1}; theirs is for the
+two-copy PPT relaxation of the linear entropy. New here: the $N$-boson
+relaxation of any polynomial cost, an elementary proof, and the exactness
+criterion \eqref{eq:bo-lift-test}.
 Here the $k$-particle state need only be the marginal of an $N$-boson state.
 Increasing $N$ tightens that requirement. Equation~\eqref{eq:bo-lift-test}
 identifies when this requirement already suffices for the chosen cost and density.
@@ -178,6 +203,16 @@ Add \emph{Gram certificate at level $N$} for the positive matrix in
 \eqref{eq:bo-lift-test} after moving its right side to the left.
 
 \begin{remark}[Is this the natural form?]
+A sharper shape: write $G_N(W)=H_N-\dG(W)/N$, the level-$N$ operator whose
+condensate symbol is the adjusted cost $f-y_W$. Then the whole node is two lines
+that differ in one word,
+$\roof_f(\rho)=\max_W\{\Tr W\rho+\min_z s_N(G_N(W))(z)\}$ and
+$L_N^{\rm pol}(f;\rho)=\max_W\{\Tr W\rho+\lambda_{\rm low}(G_N(W))\}$;
+since the optimal witness $W_*$ is unique, the level is exact if and only if the
+single nonnegative function $f-y_{W_*}-e(W_*)$ is the symbol of a positive
+operator at level $N$, and \eqref{eq:bo-lift-gap} is the form in which
+\texttt{bo-twobody} uses the criterion. The uniqueness of $W_*$ is the
+differentiability of the roof along the face of $\rho$.
 The observable reads only the $k$-particle marginal. A preparation by a common
 orbital supplies such a marginal for every $N$ at once. Allowing all bosonic
 states asks how far the energy can fall when the particles may correlate in

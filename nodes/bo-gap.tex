@@ -1,6 +1,7 @@
-\nodehead{bo-gap}{How much can opposite spins save?}{draft}
-  {\texttt{bo-lift} for the interpretation of the condensate minimum.
-  Dictionary entries on polynomial Hamiltonians and occupation vectors}
+\nodehead{bo-gap}{How much can opposite spins save?}{accepted}
+  {Dictionary entries on polynomial Hamiltonians, occupation vectors and Dicke
+  states. No result of \texttt{bo-lift} is used; the remark after the proof reads
+  the example through its criterion}
 
 Two qubits prepared in $(\ket{01}+\ket{10})/\sqrt2$ each have density $I/2$.
 Measuring both along $Z$ gives opposite results with certainty. How negative can
@@ -15,12 +16,15 @@ ones (a Dicke vector).}
 \begin{statement}[The gap at both parities]
 The roof is zero. The least energy among all $N$-boson states of marginal $I/2$ is
 \[
- L_N^{\rm pol}(f;I/2)=
+ L_N^{\rm pol}(f;I/2)=\frac{s_N-N}{N(N-1)}=
  \begin{cases}
  -1/(N-1),&N\text{ even},\\
- -1/N,&N\text{ odd}.
+ -1/N,&N\text{ odd},
  \end{cases}
 \]
+where $s_N\in\{0,1\}$ is the parity of $N$, the least square of an integer
+$N-2j$; it is attained exactly on the states of least $\abs{\dG(Z)}$ whose
+marginal is $I/2$.
 For $N=2m$ the unique minimiser is the projector onto $\ket{m,m}$.
 For $N=2m+1$ it is the equal mixture of the projectors onto
 $\ket{m+1,m}$ and $\ket{m,m+1}$.
@@ -48,7 +52,7 @@ eigenvalue is zero, by the spectral decomposition and positivity.
 \step{1}{3} The marginal selects one state on each lowest-energy space.
 \step{2}{1} Each occupation projector has marginal $\operatorname{diag}(N-j,j)/N$.
 \pf A selected particle is equally likely to be in any slot. Changing its mode
-changes the total occupation, so the off-diagonal expectation is zero. This
+changes the occupation vector $(N-j,j)$, so the off-diagonal expectation is zero. This
 gives $I/2$ for the single middle vector in the even case.
 \step{2}{2} In the odd case the required marginal fixes both the weights and the coherence.
 \pf Order the two middle vectors as in the statement. If the first has weight
@@ -66,13 +70,20 @@ Conditional on any common orbital, the two $Z$ outcomes are independent and
 their mean product is the square of their common mean. The correlated bosons
 keep the total numbers up and down as nearly equal as parity allows, making
 opposite outcomes more likely for a pair drawn from different slots.
+In the language of \texttt{bo-lift}, the bound of step $\langle1\rangle2$ is its
+dual formula with the field $W=0$, which is optimal for the level; $W=0$ is also
+the optimal roof witness, with $e(0)=0$, and the equality test of \texttt{bo-lift}
+fails because $\lambda_{\rm low}(H_N)<0=e(0)$.
 
 \begin{remark}[Closest prior result]
-T\'oth--Moroder--G\"uhne (2015), Eq.~(10), give the fixed-marginal search
-over symmetric mixtures of product states for polynomial costs. Here the
-unrestricted bosonic search for a particular quadratic cost can be evaluated
-at every $N$, including its marginal constraint when the lowest energy is
-twofold degenerate.
+The even case is old in substance and elementary: $N$ exchangeable $\pm1$
+outcomes have pair correlation at least $-1/(N-1)$, because the mean square of
+their sum is nonnegative, which is the identity
+$\dG(Z)^2=NI+N(N-1)H_N$ used here (no source for it is in \texttt{refs/}).
+The part worth stating is the odd case, where the marginal constraint forces
+equal weights and zero coherence on the twofold degenerate lowest space.
+T\'oth--Moroder--G\"uhne (2015), Eq.~(10), concerns the condensate search,
+not this example.
 \end{remark}
 
 \paragraph{Check.}
@@ -90,9 +101,12 @@ $12$ the minima were
  -1/9,\quad -1/9,\quad -1/11,\quad -1/11 .
 \]
 All eleven minimising distributions gave the claimed weights and marginal.
+This covers diagonal states only; uniqueness among all states is the analytic
+step $\langle1\rangle3$.
 
 \paragraph{Proposed dictionary entries.}
-Add \emph{Dicke vector} as the qubit name for the occupation vector $\ket{N-j,j}$.
+None: Dicke vectors are the dictionary's Dicke states (entry ``Mixture of
+condensates'').
 
 \begin{remark}[Is this the natural form?]
 The identity $\dG(Z)^2=NI+N(N-1)H_N$ explains the sign and both denominators.
