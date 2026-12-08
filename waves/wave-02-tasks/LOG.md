@@ -8,3 +8,8 @@
 | 09:15 | author bo-lift + bo-gap | Astra | …d13282f1 | running |
 | 09:15 | author bo-freebose | Astra | …9f32a926 | running |
 | 09:15 | author sy-count | Astra | …a5e2179e | running |
+| 09:20 | author bo-lastparticle | Astra | …19cd159d | running |
+| 09:20 | author bo-twobody | Astra | …847203db | running |
+| 09:20 | author bo-schur | Astra | …8a26d2a2 | running |
+| 09:20 | author rf-ratio + rf-flat | Astra | …cb18aab5 | running |
+| 09:20 | research sh-reference | Astra | …7ed0fbc5 | running |
