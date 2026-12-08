@@ -217,7 +217,7 @@ more natural statement, and in each case the reader's statement was adopted.
 
 (start and end readings; see the end of this file.)
 
-## Paused (12:05Z, advisor's wind-up: Claude quota)
+## Paused (11:57Z, advisor's wind-up: Claude quota)
 
 - No delegate of wave 2 is running; nothing was dispatched after the wind-up. No final pace reading was taken.
 - `rf-duality`, `bo-lift`: standards revision complete on disk; checked by Astra (FIX NEEDED, specific); the orchestrator applied Astra's corrections and verified them (commit 3d9c6f4, after the advisor's snapshot 9eede86).
