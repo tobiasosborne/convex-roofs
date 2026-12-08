@@ -1,0 +1,10 @@
+N= 1  largest Haar weight discrepancy=2.22e-16
+N= 2  largest Haar weight discrepancy=1.11e-16
+N= 3  largest Haar weight discrepancy=0
+N= 6  largest Haar weight discrepancy=0
+N=12  largest Haar weight discrepancy=5.55e-17
+N=24  largest Haar weight discrepancy=1.11e-16
+N= 4  per-use Bell yields for m=1,2,4,8: 0.254135352 0.158834595 0.084380878 0.042355246
+N= 8  per-use Bell yields for m=1,2,4,8: 0.501403312 0.338071195 0.182732490 0.091819361
+N=16  per-use Bell yields for m=1,2,4,8: 0.688805188 0.525771134 0.295446677 0.148824606
+N=24  per-use Bell yields for m=1,2,4,8: 0.768369741 0.627233876 0.365140018 0.184321582
