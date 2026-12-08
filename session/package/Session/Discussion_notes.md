@@ -1,0 +1,45 @@
+# Discussion notes in session order
+
+These are reconstructed technical notes for user messages 1–17. The complete original wording of the earlier assistant replies was unavailable. The user messages are transcribed in [User_messages.md](User_messages.md); the final research reply is preserved separately in [Final_research_reply.md](Final_research_reply.md). Mathematical notation is normalized in these notes.
+
+## 1–4. Fixed marginals, Fisher information and thermal witnesses
+
+For a Hermitian observable \(A\), the two-copy observable is \(K_A=(A\otimes I-I\otimes A)^2/2\). On a product of pure states its expectation is one half the sum of their variances, plus one half the squared difference of their means. If both marginals of a separable coupling equal \(\rho\), each of the two variances averaged over product components is bounded below by the variance roof. Conversely, copying the same optimal ensemble member on both sites achieves that roof exactly.
+
+The direct SLD argument takes \((\rho L+L\rho)/2=-i[A,\rho]\) and \(M=A-iL/2\). For any pure decomposition, the mean variance minus \(F_Q/4\) equals \(\sum_j p_j\|(M-\langle A\rangle_j)\psi_j\|^2\). The identity \(M\rho=\rho M^\dagger\) makes \(\rho^{-1/2}M\sqrt{\rho}\) Hermitian on the support. Its eigenvectors, multiplied by \(\sqrt\rho\) and normalized, give an ensemble on which every square vanishes. This identifies the constrained separable energy with \(F_Q/4\). The matched-marginal condition is essential when using unrestricted separable couplings.
+
+With \(k_B=1\) and natural-log entropy, minimizing \(\mathrm{Tr}(K_A\omega)-TS(\omega)\) over the same couplings gives \(-2TS(\rho)+\Phi_T\), where
+\[
+\Phi_T=\min_{\omega\in{\rm Sep}(\rho,\rho)} \{\mathrm{Tr}(K_A\omega)+T I(1:2)_\omega\}.
+\]
+\(\Phi_T\) is increasing and concave. It starts at the Fisher roof and tends to \(\mathrm{Var}_\rho(A)\) as the product coupling wins at high temperature. Its right derivative at zero selects the smallest mutual information among energy minimizers.
+
+For unrestricted marginals, define \(F_{\rm sep}(H,T)=\min_{\sigma\in{\rm Sep}}F_H(\sigma)\). Writing \(\gamma_T=e^{-H/T}/Z\), one has \(F_{\rm sep}-F_H(\gamma_T)=T\min_{\sigma\in{\rm Sep}}D(\sigma\Vert\gamma_T)\) for \(T>0\). A state with free energy strictly below the separable threshold is entangled. For the equilibrium Gibbs state the test is exact if the threshold is known exactly.
+
+## 5–7. Higher moments and exact-roof families
+
+A pure central moment of order \(k\) expands into a polynomial in expectation values, hence an expectation on at most \(k\) identical copies. The natural feasible measures for its roof lift to convex combinations of \(P^{\otimes k}\). Allowing independently chosen product factors changes the feasible set. Higher moments can depend on extra data even at a pure state: for \(\rho=|0\rangle\langle0|\) and \(A=\left(\begin{smallmatrix}0&1\\1&b\end{smallmatrix}\right)\), the variance is 1 and the fourth central moment is \(1+b^2\). For the qubit family \((I+rX)/2\) and \(A=Z\), the fourth-moment calculation led to the lower convex envelope of \(4t^2-3t^4\) on \(0\le t\le1\).
+
+One exactly soluble family in the discussion was \(f(P)=\langle B\rangle_P-\langle A\rangle_P^2/\langle C\rangle_P\), with \(A,B\) Hermitian and \(C>0\). Put \(D=\sqrt\rho C\sqrt\rho\), \(E=\sqrt\rho A\sqrt\rho\). The Hermitian solution of \(DX+XD=2E\) on the support gives \(f^\cup(\rho)=\mathrm{Tr}(\rho B)-\mathrm{Tr}(DX^2)\). The eigenvectors of \(X\) generate an attaining ensemble by the same \(\sqrt\rho\) construction. A more general diagnostic is the simultaneous construction of a global affine minorant and a feasible decomposition on its contact rays.
+
+For rank three the discussion specialized to pure-state functions quadratic in \(P\), or bidegree \((2,2)\) in normalized amplitudes. They correspond to Hermitian operators on \(\mathrm{Sym}^2\mathbb C^3\), giving 36 real dimensions, including 9 affine dimensions and 27 nonlinear directions. The earlier reply described two narrower classifications: roofs which extend as a global quadratic (an affine part plus squares of up to two expectations, with 24 parameters generically), and affine-plus-positive-QFI formulas (a single variance up to an affine part, with 17 parameters generically). Those classifications are recorded here as earlier discussion; the package does not contain a separate proof manuscript for them. The 36-dimensional count concerns quadratic inputs only. The test function \(|z_1^2-z_2^2|^2+|z_2^2-z_3^2|^2\) has four zero rays \((1,\pm1,\pm1)/\sqrt3\). Their uniform average is \(I/3\), with roof zero. This supplies one of the packaged test instances.
+
+## 8–12. A general certified algorithm on projective space
+
+The primal variable is a probability measure on \(\mathbb{CP}^{r-1}\) with barycentre \(\rho\). The dual is a Hermitian affine minorant of the pure-state cost. A feasible ensemble bounds the answer from above; a globally feasible witness bounds it from below. The package provides three representations: a convergent covering-grid method for a pointwise interval oracle and known modulus, a polynomial-and-Gram-matrix implementation with exact certificates, and a positive-density hierarchy in a finite projective harmonic basis. For a first run see [the projective README](../Projective_Roofs/README.md); definitions and proofs are in [THEORY.md](../Projective_Roofs/THEORY.md).
+
+Entropy regularization leads to a smooth density proportional to \(\exp[(\mathrm{Tr}(WP)-f(P))/\tau]\). The marginal fixes the constant and first density moments. In the log-density the higher harmonics are fixed by the cost divided by \(-\tau\). Following this family to small \(\tau\) suggests candidate contact rays. For a nondegenerate well the Hessian of the witness-adjusted cost gives local covariance \(\tau H^{-1}\); integrated basin mass determines the candidate weight. A flat contact can have a small peak height and appreciable mass. The barycentre and a global witness remain the accuracy checks.
+
+## 13. Experiments on more difficult examples
+
+The earlier projective benchmarks include 32 random qutrit quadratics alongside a variance control and a four-ray control. Every polynomial instance has a saved certificate. Additional experiments used a four-level variance roof, a six-contact qutrit polynomial, its quartically flat perturbation, and a random instance without planted contacts. On the flat control the observed width exponent was about 0.254, against 0.501 for the original quadratic well. Early pruning discarded states needed to recover the marginal; retaining the candidate wells recovered six occupied rays. The two independent runs for the unplanted instance yielded a combined outward-rounded interval \([-0.09491473,-0.08985601]\). See [the annealing report](../Roof_Annealing_Tests/README.md) for precise protocols and per-instance limitations.
+
+## 14–17. Second quantization, formation, LOCC and fluctuations
+
+A draw of \(P\) followed by \(N\) repetitions gives \(\int P^{\otimes N}d\mu\) on the symmetric sector. Barycentres become one-body densities. A balanced pure-state polynomial of degree \(k\) in \(P\) becomes a \(k\)-body interaction. Harmonic degree labels the expansion of a function on projective space, whereas the occupation \(N\) labels the space on which a quantized operator acts. The common-tangent construction gives a one-body field selecting the occupied Hartree wells.
+
+For formation, the entanglement concentration yield \(\log_2\dim[\lambda]\) in a local Schur sector is a many-body observable. Minimizing its expectation per boson at fixed one-body density converges to the entanglement of formation. The [formation note](../Formation_Fock/Formation_Fock.md) derives the Schur hierarchy and finite-size bounds, and compresses a two-qubit model to a tridiagonal matrix. Its script certifies the numerical lower endpoints in the saved table using integer arithmetic.
+
+A fine-grained local instrument sends an orbital into a superposition of classically flagged output modes. For a condensate, recording counts gives a multinomial distribution. The conditional orbital in each occupied flag sector is the normalized postmeasurement state. A subsequent local operation can depend on the transmitted record. Schur multiplicity registers and the resolution of the outcomes determine how much entanglement survives conditioning. The number of auxiliary bosons in a roof experiment and the physical coding block length in an LOCC rate are independent limits.
+
+Finally the bosonic witness Hamiltonian has a fluctuation expansion about each isolated minimizing orbital. Population and phase are a canonical pair. On a two-qubit maximally correlated family the intrawell oscillator frequency is determined by the slope and curvature of the exact formation cost. The [final research reply](Final_research_reply.md) gives the formula, and the [research note](../Bosonic_Shannon_Dictionary/Bosonic_Shannon_Dictionary.pdf) gives a spectral localization argument and numerical tests.

@@ -1,0 +1,307 @@
+{
+  "variance4": {
+    "seeds": [
+      173,
+      2407,
+      8429,
+      947
+    ],
+    "temperatures": [
+      0.16,
+      0.055,
+      0.018,
+      0.006,
+      0.002,
+      0.0007,
+      0.00024,
+      8e-05,
+      2.5e-05,
+      8e-06,
+      2.4e-06
+    ],
+    "worst_matched_ray_distance": {
+      "min": 4.042363982330501e-06,
+      "median": 5.659317751220679e-06,
+      "max": 8.284174556875558e-06
+    },
+    "max_basin_weight_error": {
+      "min": 0.00036459037969927,
+      "median": 0.0005802326659665458,
+      "max": 0.0010728115261541271
+    },
+    "max_refit_weight_error": {
+      "min": 8.096201226104327e-08,
+      "median": 3.6416031430619444e-07,
+      "max": 7.334314535423214e-07
+    },
+    "first_ray_basin_weight": {
+      "min": 0.41892718847384586,
+      "median": 0.4194197673340334,
+      "max": 0.4199056522128661
+    },
+    "first_ray_gaussian_weight": {
+      "min": 0.41927933573936305,
+      "median": 0.41961806465674967,
+      "max": 0.4198236268573897
+    },
+    "first_ray_normalized_height": {
+      "min": 0.7925681055956285,
+      "median": 0.7927571358212231,
+      "max": 0.7928752535920607
+    },
+    "first_ray_width_exponent": {
+      "min": 0.4999152877747415,
+      "median": 0.5001152657688883,
+      "max": 0.5003491078589227
+    },
+    "maxmin_depth_over_tau_log_slope": {
+      "min": -0.0008100347100887332,
+      "median": -0.00042796621413438487,
+      "max": -0.00024533568339418066
+    },
+    "covariance_rank": [
+      3,
+      3,
+      3,
+      3
+    ],
+    "covariance_distinct_ray_candidates": [
+      4,
+      4,
+      4,
+      4
+    ],
+    "largest_cov_only_missed_distance": {
+      "min": 3.979837660397376e-06,
+      "median": 7.088801466101424e-06,
+      "max": 7.83465305810479e-06
+    },
+    "subspace_error_degrees_at_true_rank": {
+      "min": 0.0005069215867806788,
+      "median": 0.0007699694298592755,
+      "max": 0.0007780815431173651
+    },
+    "independent_marginal_error": {
+      "min": 0.0005126741728155215,
+      "median": 0.0007008620382878568,
+      "max": 0.0012189531343202195
+    },
+    "largest_decoy_hull_distance": null,
+    "first_to_highest_peak_height_ratio": null,
+    "certified_roof_gaps": [
+      1.10843e-11,
+      1.11868e-11,
+      2.1608e-11,
+      1.79624e-11
+    ]
+  },
+  "six3": {
+    "seeds": [
+      173,
+      2407,
+      8429,
+      947
+    ],
+    "temperatures": [
+      0.16,
+      0.055,
+      0.018,
+      0.006,
+      0.002,
+      0.0007,
+      0.00024,
+      8e-05,
+      2.5e-05,
+      8e-06,
+      2.4e-06
+    ],
+    "worst_matched_ray_distance": {
+      "min": 3.7446413507331582e-06,
+      "median": 4.02501757445344e-06,
+      "max": 5.779345780557079e-06
+    },
+    "max_basin_weight_error": {
+      "min": 0.0004090527525537624,
+      "median": 0.0005777693258588179,
+      "max": 0.0007195965017027239
+    },
+    "max_refit_weight_error": {
+      "min": 2.9250548099213347e-06,
+      "median": 2.939430434570345e-06,
+      "max": 2.9452796666273873e-06
+    },
+    "first_ray_basin_weight": {
+      "min": 0.2792804034982973,
+      "median": 0.2798798043846312,
+      "max": 0.28068391020854916
+    },
+    "first_ray_gaussian_weight": {
+      "min": 0.27959673438836163,
+      "median": 0.27995054599270597,
+      "max": 0.2803371007543143
+    },
+    "first_ray_normalized_height": {
+      "min": 0.3056086324122908,
+      "median": 0.3059765250737915,
+      "max": 0.3063369918233557
+    },
+    "first_ray_width_exponent": {
+      "min": 0.5003382243610064,
+      "median": 0.5005090184245924,
+      "max": 0.5005947843093653
+    },
+    "maxmin_depth_over_tau_log_slope": {
+      "min": -0.001336085439313215,
+      "median": -0.0009649007961646081,
+      "max": -0.0006513654665154952
+    },
+    "covariance_rank": [
+      5,
+      5,
+      5,
+      5
+    ],
+    "covariance_distinct_ray_candidates": [
+      100,
+      100,
+      100,
+      100
+    ],
+    "largest_cov_only_missed_distance": {
+      "min": 0.18051533335818837,
+      "median": 0.2056448799965172,
+      "max": 0.26545906988602286
+    },
+    "subspace_error_degrees_at_true_rank": {
+      "min": 0.00041854680179812757,
+      "median": 0.0006062027197642431,
+      "max": 0.0009230205289838089
+    },
+    "independent_marginal_error": {
+      "min": 0.00048822629060055905,
+      "median": 0.0006431163615252217,
+      "max": 0.000756352744877893
+    },
+    "largest_decoy_hull_distance": 1.0425779438516267e-05,
+    "first_to_highest_peak_height_ratio": null,
+    "certified_roof_gaps": [
+      1.23681e-11,
+      1.14873e-11,
+      1.11809e-11,
+      1.59808e-11
+    ]
+  },
+  "flat6": {
+    "seeds": [
+      173,
+      2407,
+      8429,
+      947
+    ],
+    "temperatures": [
+      0.16,
+      0.055,
+      0.018,
+      0.006,
+      0.002,
+      0.0007,
+      0.00024,
+      8e-05,
+      2.5e-05,
+      8e-06,
+      2.4e-06
+    ],
+    "worst_matched_ray_distance": {
+      "min": 0.01918081520124175,
+      "median": 0.019182671362311967,
+      "max": 0.0191873554445313
+    },
+    "max_basin_weight_error": {
+      "min": 0.0019721603496222484,
+      "median": 0.0025091979477973453,
+      "max": 0.003898951107902837
+    },
+    "max_refit_weight_error": {
+      "min": 0.008025928625099543,
+      "median": 0.00802700867195251,
+      "max": 0.00802972471761107
+    },
+    "first_ray_basin_weight": {
+      "min": 0.2817923021097456,
+      "median": 0.28230099440339396,
+      "max": 0.28389895110790286
+    },
+    "first_ray_gaussian_weight": {
+      "min": 0.7214706334273897,
+      "median": 0.722063014115178,
+      "max": 0.72346426818546
+    },
+    "first_ray_normalized_height": {
+      "min": 3.070458636236906e-06,
+      "median": 3.079993918744466e-06,
+      "max": 3.099602661511227e-06
+    },
+    "first_ray_width_exponent": {
+      "min": 0.253648437600456,
+      "median": 0.2541184996320916,
+      "max": 0.2545424118815082
+    },
+    "maxmin_depth_over_tau_log_slope": {
+      "min": 0.9870106376434358,
+      "median": 0.9879965719059853,
+      "max": 0.9887227631816857
+    },
+    "covariance_rank": [
+      5,
+      5,
+      5,
+      5
+    ],
+    "covariance_distinct_ray_candidates": [
+      99,
+      100,
+      100,
+      98
+    ],
+    "largest_cov_only_missed_distance": {
+      "min": 0.19936135741576563,
+      "median": 0.22397652900291395,
+      "max": 0.26545619013631927
+    },
+    "subspace_error_degrees_at_true_rank": {
+      "min": 0.007193661059691369,
+      "median": 0.011732877363640657,
+      "max": 0.018139543238079966
+    },
+    "independent_marginal_error": {
+      "min": 0.0004685108259835902,
+      "median": 0.0007961883976250227,
+      "max": 0.001505942614689945
+    },
+    "largest_decoy_hull_distance": 0.0001548913882550095,
+    "first_to_highest_peak_height_ratio": {
+      "min": 7.1198667934100134e-06,
+      "median": 7.154959633824547e-06,
+      "max": 7.194439703968437e-06
+    },
+    "certified_roof_gaps": [
+      5.46265291e-08,
+      4.71870058e-08,
+      4.18571838e-08,
+      4.8820118e-08
+    ]
+  },
+  "pruned_flat": {
+    "final_mode_counts": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "independent_marginal_errors": {
+      "min": 0.7261744300798905,
+      "median": 0.8454944016929229,
+      "max": 0.846288826239837
+    }
+  }
+}

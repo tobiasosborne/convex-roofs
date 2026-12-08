@@ -1,0 +1,285 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=22mm]{geometry}
+\usepackage{amsmath,amssymb,unicode-math,lmodern,xcolor,hyperref}
+\setmainfont{P052}
+\setmathfont{Latin Modern Math}
+\setlength{\emergencystretch}{3em}
+\definecolor{ink}{HTML}{123A48}\definecolor{accent}{HTML}{006769}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent,pdftitle={The bosonic dictionary for quantum convex roofs}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\sect}[2]{\noindent{\small\itshape\color{accent}#1}\par\vspace{2pt}{\LARGE\bfseries\color{ink}#2}\par\medskip}
+\newcommand{\sub}[1]{\par\smallskip{\large\bfseries\color{ink}#1}\par}
+\newcommand{\Tr}{\operatorname{tr}}\newcommand{\Sym}{\operatorname{Sym}}\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\cP}{\mathbb{CP}}\newcommand{\E}{\mathbb E}\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\dG}{\mathrm d\Gamma}\newcommand{\R}{\mathcal R}\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\osc}{\operatorname{osc}}
+\raggedbottom
+\begin{document}
+\sect{Research note \quad / \quad December 2026}{The bosonic dictionary for quantum convex roofs}
+A prescribed density matrix is a prescribed one-particle density. A convex roof is the least energy density compatible with it. An optimal pure-state decomposition is a mixture of Hartree minimizers selected by a single one-body field. The locations and weights of the minimizing phases solve the roof. Their tangent dynamics can encode derivatives of an operational rate. For one two-qubit family we find an explicit frequency in terms of the entanglement cost and test it by diagonalization.
+
+\sub{From preparations to bosons and back}
+Work on $V=\supp\rho$, of dimension $r$. Write $P_z=\ket z\langle z|$ for a unit vector modulo phase and take $f$ real and continuous on $\cP^{r-1}$. Positivity of any decomposition of $\rho$ puts every occupied ray in $V$. An ensemble measure $\mu$ defines a compatible family
+\[
+  \Gamma_N[\mu]=\int P_z^{\otimes N}\,d\mu(z),\qquad
+  \ket{z;N}=\frac{a^\dagger(z)^N}{\sqrt{N!}}\ket0,\qquad
+  \Gamma_N[\mu]^{(1)}=\int P_z\,d\mu(z).
+\]
+The source draws one ray and repeats it $N$ times. Independent redraws give $\rho^{\otimes N}$ and generally populate additional permutation sectors. Conversely, every compatible family of density operators supported on $\Sym^N V$ has a unique representing measure $\mu$, by bosonic de Finetti [1]. A single finite level retains finitely many moments.
+
+For a Hermitian field $W$ let $y_W(z)=\langle z|W|z\rangle$ and $e(W)=\min_z [f(z)-y_W(z)]$. Then
+\[
+ \boxed{\quad\R_f(\rho)=\min_{\int P_z d\mu=\rho}\int f\,d\mu
+       =\sup_{W=W^\dagger}\{\Tr W\rho+e(W)\}.\quad}                  \tag{1}
+\]
+Every field gives an affine minorant. Conversely the lower boundary of the convex hull of $(P_z,f(z))$ is the graph of the convex roof. On $V$, $\rho$ is in the relative interior of state space, so this finite convex function has a supporting affine functional there. For an optimal field, equality holds precisely when $\mu$ is supported on the global minima of $g_W=f-y_W$ and has the specified barycentre. The face is the convex hull of those projectors. Carath\'eodory gives at most $r^2$ occupied rays. Several decompositions can realize the same face.
+
+This is the common-tangent or Maxwell construction. Phases have overlap $|\langle w|z\rangle|^N$. They become distinguishable macroscopically, while the mean one-particle density fixes the allowed mixing proportions. Phase coexistence here takes place in the space of internal orbitals.
+
+\newpage
+\sect{01 \quad / \quad Quantization and computation}{A Hamiltonian for every continuous roof}
+For a homogeneous balanced polynomial $f(z)=\langle z^{\otimes k}|K_k|z^{\otimes k}\rangle$, take the intensive observable $H_N=\binom Nk^{-1}\sum_{|I|=k}(K_k)_I$ on $\Sym^N V$. Its condensate symbol is $f$. In creation and annihilation operators it is the normally ordered $k$-body expression divided by $(N)_k=N(N-1)\cdots(N-k+1)$. The extensive Hamiltonian in a witness field is $NH_N-\dG(W)$, with $\dG(W)=\sum_{ij}W_{ij}a_i^\dagger a_j$.
+
+The minimum $L_N=\min_{\Gamma^{(1)}=\rho}\Tr(H_N\Gamma)$ over bosonic states is a lower bound. Partial trace makes these minima nondecreasing. To see convergence, extract convergent subsequences of each fixed-order marginal of minimizers and take a diagonal subsequence. De Finetti recovers $\mu$, its first moment is $\rho$, and the energy limit is its $k$th moment tested against $K_k$. This proves $L_N\uparrow\R_f(\rho)$, using the symmetric-copy viewpoint of [2]. In reverse, any fixed-order mean-field interaction gives a roof by taking its condensate symbol and imposing the one-body constraint.
+
+\sub{A general algorithm with a finite-level certificate}
+Use normalized invariant measure $dz$ and $D_N=\binom{N+r-1}{r-1}$. Put $T_N(f)=D_N\int f(z)P_z^{\otimes N} dz$ and $L_N^T=\min_{\Gamma^{(1)}=\rho}\Tr(T_N(f)\Gamma)$. Suppose $|f(z)-f(w)|\le m_f(\sqrt{1-|\langle z|w\rangle|^2})$ for a known nondecreasing modulus $m_f$. For $r>1$ set
+\[
+ \epsilon_N=\E m_f(\sqrt{1-U}),\quad U\sim{\rm Beta}(N+1,r-1),\qquad
+ \eta_N=\frac{1-rm}{1+Nm},\quad m=\lambda_{\min}(\rho|_V).
+\]
+The following interval is valid at every $N$:
+\[
+ \boxed{\quad L_N^T-\epsilon_N\ \le\ \R_f(\rho)\
+                  \le\ L_N^T+\eta_N\,\osc f .\quad}                 \tag{2}
+\]
+The coherent-state expectation of $T_N(f)$ averages $f$ against $D_N|\langle z|w\rangle|^{2N}dw$. The squared overlap has the beta law above after weighting. Lifting a roof optimizer proves the lower endpoint. For the upper endpoint use the probability $d\nu=D_N\langle z;N|\Gamma|z;N\rangle dz$ of a level optimizer. Its barycentre is $\rho'=(N\rho+I)/(N+r)$, from $\int P_z^{\otimes(N+1)} dz=\Pi_{\rm sym}/D_{N+1}$ and partial trace. Its cost equals $L_N^T$. Since $\rho\succeq(1-\eta_N)\rho'$, mixing in the residual state costs at most $\eta_N\osc f$.
+
+For a Lipschitz constant $L$ one may take $\epsilon_N\le L\sqrt{(r-1)/(N+r)}$. For $r=1$ the input is pure. A certified matrix integration error in operator norm enlarges both endpoints by that error; dual and primal SDP bounds replace $L_N^T$ on the lower and upper sides respectively. An effective modulus or equivalent approximation data make this an algorithm. Its matrix dimension is $D_N$.
+
+A basis on projective space is furnished by traceless, separately symmetric tensors of bidegree $(j,j)$ (every contraction between a holomorphic and an antiholomorphic index vanishes). Their Hilbert direct sum is $L^2(\cP^{r-1})$. Symbols of operators on $\Sym^N V$ contain exactly the degrees $0\le j\le N$: taking traces removes factors of $\langle z|z\rangle=1$. The harmonic degree, the occupation $N$, and the number of encoded channel uses are separate indices.
+
+\newpage
+\sect{02 \quad / \quad Information observables}{What a Schur-sector energy measures}
+One boson now carries a complete bipartite quantum system $A\otimes B$. An orbital has coefficient matrix $Z$ with $\Tr ZZ^\dagger=1$. Its entropy of entanglement is $f(Z)=S(ZZ^\dagger)$ in bits. Across $A^N:B^N$, Schur--Weyl duality decomposes each tensor power into unitary-group registers and permutation-group registers. Joint bosonic symmetry pairs identical diagrams $\lambda$. The two permutation registers are in their unique invariant maximally entangled vector. Its Schmidt rank is $f^\lambda=\dim[\lambda]$. Local Schur measurements on a pure condensate therefore yield exactly $\log_2 f^\lambda$ bits of log Schmidt rank, conditional on the diagram [3]. Define
+\[
+ C_N^A=\sum_{\lambda\vdash N}\log_2 f^\lambda\,\Pi_\lambda^A,\qquad
+ M_N^A=C_N^A/N .
+\]
+The local projector on $A^N$ is tensored with identity. Compress to $\Sym^N V$ when using the lift of a restricted physical support.
+
+On a condensate, the marginal is $\sigma^{\otimes N}$ with $\sigma=ZZ^\dagger$. Its local Schur blocks have the form $p_\lambda \tau_\lambda\otimes I_{[\lambda]}/f^\lambda$. With $U_\lambda$ the local unitary-group register,
+\[
+ 0\le S(\sigma)-\langle M_N^A\rangle
+ =\frac{H(p)+\sum_\lambda p_\lambda S(\tau_\lambda)}N
+ \le\frac{\log_2\sum_\lambda\dim U_\lambda}N
+ =O_{\dim A}(\log(N+1)/N).
+\]
+The same proof reads the entropy of any subsystem of a pure orbital. Independent measurements of such observables give entropy combinations, including conditional mutual information. The terms may refer to overlapping subsystems. For a known full-rank reference $\tau$, relative entropy is the one-body expectation of $-\log_2\tau$ minus the entropy of the source.
+
+\sub{Why the constrained Schur minimum gives formation}
+Set $L_N^S=\min_{\Gamma^{(1)}=\rho}\Tr(M_N^A\Gamma)$ on the symmetric sector. A condensate mixture gives $L_N^S\le E_F$. Restriction of a permutation irrep $[\lambda]$ to $S_k\times S_l$ can contain $[\mu]\otimes[\nu]$ only if $f^\lambda\ge f^\mu f^\nu$. The central projectors commute with the block projectors. Thus $C_{k+l}^A\ge C_k^A+C_l^A$ on disjoint blocks. Split $N$ into fixed $k$-blocks and a residual block of nonnegative cost. Any subsequence of optimizers has a further subsequence with a de Finetti limit. The limit inferior of its cost is at least $\int\langle z;k|M_k^A|z;k\rangle\,d\mu(z)$. Sending $k\to\infty$ proves $L_N^S\to E_F(\rho)$, and superadditivity gives monotonicity on dyadic levels. This argument controls an observable whose body order grows with $N$.
+
+Given a channel $\Phi$ and a Stinespring isometry $J:X\longrightarrow B\otimes E$, every decomposition of $J\rho J^\dagger$ lies in its range. Hence the best Holevo information at prescribed average input [4] is exactly
+\[
+ \chi_\Phi(\rho)=S(\Phi(\rho))-E_F(J\rho J^\dagger;B:E).
+\]
+It is the total output entropy minus the least mean entropy carried within the chosen signal orbitals. This gives a communication meaning to the ground-state calculation.
+\newpage
+\sect{03 \quad / \quad Local operations}{Instruments, records and coding blocks}
+A one-particle isometry $J$ lifts by $\ket{z;N}\mapsto\ket{Jz;N}$. A physical local change of basis rotates orbital modes by $U_A\otimes U_B$. For fixed local dimensions the group acting identically on every copy is $U(d_A)\times U(d_B)$ for all $N$. The Young diagrams grow with $N$. Collective local operations on $m$ physical inputs can act on all of $A^{\otimes m}$ or $B^{\otimes m}$.
+
+Let a fine-grained measurement by Alice have Kraus operators $K_x$ (identities on Bob are implicit). Define $q_x(z)=\|K_xz\|^2$ and $z_x=K_xz/\sqrt{q_x(z)}$ for positive probability. The flagged isometry $Jz=\sum_x\sqrt{q_x(z)}\,z_x\otimes\ket x$ sends a condensate into a superposition of flag occupations. Measuring all flag counts on that condensate produces
+\[
+ \Pr(\{n_x\}\mid z)=\frac{N!}{\prod_x n_x!}\prod_x q_x(z)^{n_x}.
+\]
+Within the sector with these counts the orbital state is $\bigotimes_x\ket{z_x;n_x}$. This is the occupation decomposition of the symmetric power of a direct sum of flag spaces. Sending the record permits Bob to choose the next instrument. Conditional on $z$, postselecting $N$ identical outcomes weights by $q_x(z)^N$. A single-outcome branch in a one-use protocol weights by $q_x(z)$.
+
+There is an exact Fock formula for measuring and discarding just one carrier. Choose any orthonormal output basis $e_j$. After outcome $x$, the unnormalized state of the other $N$ carriers from a common draw is
+\[
+  \frac1{N+1}\sum_j a(K_x^\dagger e_j)\Gamma_{N+1}[\mu]\,
+                      a^\dagger(K_x^\dagger e_j)
+          =\int q_x(z)P_z^{\otimes N}\,d\mu(z).
+\]
+It follows from $a(v)\ket{z;N+1}=\sqrt{N+1}\langle v|z\rangle\ket{z;N}$. The record performs a Bayesian update of the condensate measure. On the carrier actually measured, its new orbital is $z_x$. Alice's one-step entanglement loss on a pure input has the exact information balance
+\[
+  S(B)-\sum_x q_x S(\sigma_{B|x})=I(X:B)_{\sum_x q_x \ket x\langle x|\otimes\sigma_{B|x}},
+\]
+because the nonselective operation preserves Bob's state. Iterating this balance on branches accounts for the mean loss in a fine-grained pure-state LOCC tree. Keeping the record and environment matters when the reduced output leaves the symmetric subspace.
+
+For example, on $\sqrt{1-t}\ket{00}+\sqrt t\ket{11}$ with $0<t<1/2$, Alice's success filter $\operatorname{diag}(\sqrt{t/(1-t)},1)$ produces a Bell pair with probability $2t$. The complementary branch gives $\ket{00}$. In the flag occupation basis the successful mode contains a binomial number of Bell pairs with mean $2Nt$. This is an explicit one-round LOCC instrument in bosonic variables.
+
+\sub{Two independent large-number limits}
+Take $m$ genuine source emissions as the internal state of one orbital. Regularized entanglement of formation equals the asymptotic LOCC preparation cost [5]. Thus
+\[
+ E_C(\rho)=\lim_{m\to\infty}\frac1m\lim_{N\to\infty} L_N^S(\rho^{\otimes m}).
+\]
+The inner problem permits an arbitrary pure state of $A^m B^m$ as an orbital. Reversing the displayed order of limits would require uniform control. Similarly, maximizing $\chi_{\Phi^{\otimes m}}$ and regularizing gives classical capacity. Regularized maximum coherent information uses the entropy difference $S(B^m)-S(E^m)$. Entanglement-assisted classical capacity maximizes $I(R:B)$ on a one-use purification. The code, error criterion and classical transcript still belong to the physical protocol [6].
+
+\newpage
+\sect{04 \quad / \quad Semiclassical mechanics}{The Hessian at a roof contact}
+The time-dependent condensate variational principle gives the action
+\[
+  N\int \left(i\langle z|\dot z\rangle -g_W(z)\right)dt
+\]
+for an exact intensive condensate symbol $g_W$, up to boundary gauge and choice of time unit. Its phase space is projective space with the Fubini--Study symplectic structure. The effective Planck constant is $1/N$. In fixed dimension this is quantum mechanics of finitely many modes, a $0+1$ dimensional field theory.
+
+At an isolated smooth minimum $z_*$ take tangent vectors $u,v\perp z_*$. Set $z_N(v)=(z_*+v/\sqrt N)/\sqrt{1+\|v\|^2/N}$. A direct overlap calculation gives
+\[
+ \lim_{N\to\infty}\langle z_N(u);N|z_N(v);N\rangle
+    =\exp(\langle u|v\rangle-\|u\|^2/2-\|v\|^2/2).
+\]
+These are exactly the coherent states of $r-1$ ordinary oscillator modes. They describe the statistical distinguishability of nearby pure sources even before an energy is specified. The energy determines which oscillator state is selected.
+
+In real Darboux coordinates $\xi$ let $g_W=e+\tfrac12\xi^T G\xi+O(|\xi|^3)$ and $J$ be the standard symplectic matrix. With $G>0$ the positive frequencies are the symplectic eigenvalues of $G$, equivalently the positive eigenvalues of $iJG$. In a number-conserving Fock expansion, transfer out of the occupied orbital acts as $a_j^\dagger a_0=b_j^\dagger\sqrt{N-\sum b_i^\dagger b_i}$. Substituting it in a smooth mean-field Hamiltonian leaves a quadratic bosonic Hamiltonian at order one. Its spectrum above each well consists, at this order, of sums of the frequencies. The ground energy includes the zero-point contribution and the scalar fixed by the quantization prescription. Rigorous Bogoliubov theorems require hypotheses on the Hamiltonian and wells [7]. Tunnelling splittings and degenerate contacts require additional information.
+
+\sub{An information-theoretic expression for the Hessian}
+For formation take a tangent amplitude matrix $Y$ with $\Tr Z^\dagger Y=0$, and $\sigma=ZZ^\dagger>0$ on Alice's space. Put $\dot\sigma=YZ^\dagger+ZY^\dagger$, $K=-\log_2\sigma$, and $D=K\otimes I-W$ (compressed to the physical support if appropriate). Along the normalized ray $Z(t)=(Z+tY)/\sqrt{1+t^2\|Y\|^2}$ with Hilbert--Schmidt norm,
+\begin{align*}
+ \left.\frac{d^2g_W}{dt^2}\right|_0&=
+  2\big(\langle Y|D|Y\rangle-\|Y\|^2\langle Z|D|Z\rangle\big)
+  -\frac{\Tr[\dot\sigma\,{\cal T}_\sigma(\dot\sigma)]}{\ln 2},\\
+ {\cal T}_\sigma(X)&=\int_0^\infty(\sigma+sI)^{-1}X(\sigma+sI)^{-1}ds .
+\end{align*}
+Indeed $\ddot\sigma=2(YY^\dagger-\|Y\|^2\sigma)$ and $\mathcal T_\sigma$ is the derivative of the logarithm. The formation Hessian contains the Bogoliubov--Kubo--Mori information metric of the reduced state, together with the modular Hamiltonian and the witness. At a stationary contact $D\ket Z=e\ket Z$. This formula and polarization compute the frequencies from one-copy data. The supporting-field condition itself has a modular form: $W+eI\preceq(-\log_2\tau)\otimes I$ on $V$ for every full-rank density matrix $\tau$ on Alice. This follows by taking the infimum of $-\Tr\sigma\log_2\tau$ over $\tau$. Rank-changing paths at singular reduced states can introduce logarithms and need their own expansion.
+
+\newpage
+\sect{05 \quad / \quad Fluctuation observables}{Which fluctuations does the source see?}
+For a one-particle observable $A$ put $\bar A_N=\dG(A)/N$. Drawing $z$ once and making repeated measurements gives the exact law of total variance
+\[
+ \Var_{\Gamma_N[\mu]}(\bar A_N)
+ = \Var_\mu(y_A)+\frac1N\int\Var_z(A)\,d\mu(z).
+\]
+The first term survives macroscopically if different condensates have different means. The second is the intrinsic quantum noise conditional on the preparation. For two carriers from the same draw,
+\[
+ \frac12\Tr\big[(A_1-A_2)^2\Gamma_2[\mu]\big]=\int\Var_z(A)d\mu.
+\]
+Minimizing this last quantity at fixed $\rho$ gives $F_Q(\rho,A)/4$ by the exact variance-roof theorem [8], using the symmetric logarithmic derivative convention. The result holds for ambient observables as written: when restricting to $\supp\rho$, compress the complete squared operator. Thus the original Fisher problem literally asks for the least mean within-phase noise among compatible condensate mixtures.
+
+\sub{Response, annealing and finite-block statistics}
+Perturb the witness by $W+\lambda A$. Within a smooth branch of nondegenerate minimizing orbitals, define $v=\nabla y_A(z_*)$ in Darboux coordinates. Differentiating stationarity gives $G\,d\xi_*/d\lambda=v$. Thus
+\[
+ -\frac{d^2e_{\rm branch}}{d\lambda^2}=v^TG^{-1}v .
+\]
+This measures static susceptibility to a change in the one-particle constraint field. The same $G$ sets the real-time oscillator frequencies through the symplectic form. Perturbations that exchange the global minimizing branch can instead produce a cusp in $e$.
+
+In entropy-regularized ensemble search with invariant reference volume, the tilted density has the form $p_\tau\propto\exp[-(f-y_{W_\tau})/\tau]$. Near an isolated interior well its leading conditional covariance is $\tau G^{-1}$ in local coordinates when $W_\tau\to W$ and one centers on the current well. Peaks can locate candidate rays. Witness feasibility and the barycentre condition certify them. The oscillator ground state in the same well generally has a different covariance, fixed by both $G$ and the commutation relations. For the canonical pair with energy $(a q^2+d p^2)/2$, it has $N\Var(q)=\sqrt{d/a}/2$ for the original macroscopic coordinate.
+
+For an i.i.d.\ pure bipartite source with Schmidt probabilities $p_i$, the information per Schmidt outcome is $-\log_2 p_i$. Its variance $V(p)=\Var_{i\sim p}[-\log_2 p_i]$ enters the second-order fixed-error entanglement concentration and dilution rates [9]. This is a measurement statistic of a particular source and protocol. A Bogoliubov frequency instead describes a perturbation of the ensemble optimization. The next pages exhibit a case in which it is related directly to the rate's derivatives.
+
+A zero Hessian can change the scaling altogether. For a two-mode cost $f(z)=|\langle1|z\rangle|^4$, its extensive normal quantization for $N\ge2$ is $\hat n(\hat n-1)/(N-1)$. Occupations $0,1$ both have zero energy; the first positive gap is $2/(N-1)$. The classical annealing width in the complex amplitude near the quartic minimum scales as $\tau^{1/4}$.
+\newpage
+\sect{06 \quad / \quad An exactly soluble roof}{The oscillator of a two-qubit formation rate}
+In the logical basis $\ket{00},\ket{11}$ write $\rho_s=(I+sX)/2$ for $0<s<1$, with $X$ the logical Pauli operator. In physical terms it is a mixture of $\Phi^\pm$ with weights $(1\pm s)/2$. Its formation and operational entanglement cost are
+\[
+ F(s)=E_F(\rho_s)=E_C(\rho_s)=h_2(t_*),\qquad
+ t_*=\frac{1-\sqrt{1-s^2}}2 .
+\]
+The two-qubit formula is due to Wootters [10]. Additivity of formation on this maximally correlated family gives the cost equality [5,11]. There is also a communication interpretation. For the complete dephasing channel on the logical qubit, the isometry $\ket i\mapsto\ket{ii}$ and (1) give $\chi_\Delta((I+sX)/2)=1-F(s)$ at this prescribed average input.
+
+On the orbital $\sqrt{1-t}\ket{00}+e^{i\phi}\sqrt t\ket{11}$, write $u(t)=\sqrt{t(1-t)}$ and $x(t)=2u(t)$. The entanglement is $h_2(t)=F(x(t))$. The field $W=bX$ gives the intensive energy
+\[
+ g(t,\phi)=h_2(t)-b\,x(t)\cos\phi,\qquad b=F'(s)>0 .
+\]
+Convexity and strict curvature of $F$ give $g\ge F(s)-bs$, with equality at $x(t)=s$, $\phi=0$. Equal weights on the two solutions $t_*,1-t_*$ realize $\rho_s$. Thus the two pure states in the optimal ensemble are the two minima of a single Hamiltonian. For $s=0.6$ their populations are $0.1,0.9$ and $F(s)=0.468995593589$ ebits.
+
+The Berry form in these coordinates has magnitude $dt\wedge d\phi$. At either minimum the Hessian is diagonal and its entries have a particularly simple form:
+\[
+ a=g_{tt}=F''(s)[x'(t_*)]^2,\qquad d=g_{\phi\phi}=sF'(s).
+\]
+Since $[x'(t_*)]^2=4(1-s^2)/s^2$, the harmonic prediction for the intra-well frequency in the extensive Hamiltonian is
+\[
+ \boxed{\qquad \omega(s)^2=\frac{4(1-s^2)}s F'(s)F''(s).\qquad}      \tag{3}
+\]
+A slope is the supporting one-body field, and a curvature measures how much the formation cost changes as one moves between neighbouring mixed states. The Berry form pairs population with relative phase. Together they fix a dynamical frequency of the auxiliary many-body problem. If the two minima give a nearly degenerate ground doublet, the relevant oscillator excitation is the next doublet.
+
+For $s=0.6$, $b=1.188721876$, $\omega=2.065811125$, and the oscillator predicts $N\Var(t)\to\tfrac12\sqrt{d/a}=0.172627864$ within either well. Repeating either optimal pure state gives the binomial population variance $N\Var(t)=0.09$ exactly. Relative to a pure source the low-energy packet broadens in population and squeezes its conjugate phase.
+
+There is a soft mode already visible from the rate curve. As $s\uparrow1$, $F'(s)\to1/\ln2$, $F''(s)\to1/(3\ln2)$ and $\omega(s)\to0$. In the fixed two-mode space, setting $b=1/\ln2$ and $\phi=0$ makes the first population-dependent term in $g$ equal to $(1-2t)^4/(24\ln2)$. The two wells merge. The harmonic approximation at an isolated well ceases to apply at this point.
+
+\newpage
+\sect{07 \quad / \quad Finite occupation}{Where the first energy correction comes from}
+Use the physical Schur yield $C_N^A$ from section 02. Write $\hat K_N=C_N^A-b\,\dG(X)$ after compression to the two logical modes. Its exact occupation matrix is tridiagonal. Let $n$ count $\ket{11}$, $k=\min(n,N-n)$, and $f_j=\binom Nj-\binom N{j-1}$ with $\binom N{-1}=0$. Then
+\[
+ (\hat K_N)_{nn}=c_{N,n}=\sum_{j=0}^k\frac{f_j\log_2 f_j}{\binom Nk},\qquad
+ (\hat K_N)_{n,n+1}=-b\sqrt{(n+1)(N-n)} .
+\]
+Indeed the reduced state on $A$ of the occupation vector is uniform on strings of weight $n$. The spin $N/2-j$ occurs $f_j$ times and each occurrence contains exactly one vector of that weight when $j\le k$. Off-diagonal occupation terms vanish on tracing $B$. The hopping element is the number-conserving one-particle transfer.
+
+For $n/N=t$ in a compact subinterval of $(0,1/2)$, define $\alpha=t/(1-t)$ and $v_S(t)=-\tfrac12\log_2(2\pi t(1-t))-H_2({\rm Geom}_0(\alpha))$, where the geometric mass is $(1-\alpha)\alpha^l$ at $l\ge0$. The diagonal asymptotics are
+\[
+ c_{N,n}=Nh_2(t)-\tfrac12\log_2 N+v_S(t)+o(1).
+\]
+To see this, let $\pi_j=f_j/\binom Nn$. The diagonal equals $\log_2\binom Nn-H_2(\pi)$. Under $\pi$ the tail probability for $n-j\ge l$ is exactly $\binom N{n-l}/\binom Nn$. The tail converges geometrically, with a uniform exponential bound on the chosen interval, giving convergence of the entropy. Stirling's formula gives the other term.
+
+Set $y=(n-Nt_*)/\sqrt N$. The two positive hopping square roots in a row sum to $2Nu+1/(2u)+O(1/N)$. On a smooth localized packet the second difference contributes $-b u_*\,\partial_y^2$. Expanding the row-sum potential about the minimum gives the local operator
+\[
+ N[F(s)-bs]-\tfrac12\log_2 N+v_S(t_*)-\frac{b}{2u_*}
+   -\frac d2\,\partial_y^2+\frac a2\,y^2+o(1),\qquad u_*=u(t_*).
+\]
+The displayed local expansion is on smooth packets at bounded scaled distance. The localization argument on the next page identifies its bottom levels in the full matrix. The two wells give a common oscillator spectrum.
+
+Put $\ell_N(b)=bs+\lambda_{\min}(\hat K_N)/N$. This is a fixed-field lower bound to $E_F$ because a minimizing condensate ensemble is feasible for the Schur relaxation. The predicted finite-size bias is
+\[
+ N[F(s)-\ell_N(b)]-\tfrac12\log_2 N
+ \ \longrightarrow\ \frac{b}{2u_*}-v_S(t_*)-\frac{\omega}{2}
+ =1.103245660\quad(s=0.6).                                         \tag{4}
+\]
+For comparison, take the empirical-type diagonal $Nh_2(n/N)$ with exactly the same hopping. Its principal Hartree function and oscillator are the same, while the logarithmic shift disappears. With its own $\ell_N$, the predicted uncentered bias tends to $b/(2u_*)-\omega/2=0.948297563$. Thus the same information function can have the same leading oscillator for these two quantizations and a different subleading energy.
+
+\newpage
+\sect{08 \quad / \quad Spectral justification}{Harmonic convergence for the Schur Hamiltonian}
+Fix $0<s<1$ and order the eigenvalues of $\hat K_N$ from index zero, counting multiplicities. Write $e=F(s)-bs$, $v_0=v_S(t_*)-b/(2u_*)$. For every fixed oscillator index $j\ge0$ and $l=0,1$,
+\[
+ \lambda_{2j+l}(\hat K_N)=Ne-\tfrac12\log_2N+v_0
+                          +(j+\tfrac12)\omega(s)+o(1).
+\]
+Consequently the centroids of the ground doublet and the next doublet have asymptotic separation $\omega(s)$, and (4) follows for the fixed witness. Here is a localization proof. All estimates are for fixed $s$.
+
+\textbf{1. Confine the low levels.}
+Set $w_n=b\sqrt{(n+1)(N-n)}$ with $w_{-1}=w_N=0$. The exact quadratic form is
+\[
+  \sum_{n=0}^{N-1} w_n|\psi_{n+1}-\psi_n|^2+
+       \sum_{n=0}^N V_n|\psi_n|^2,\qquad V_n=c_{N,n}-w_n-w_{n-1}.
+\]
+Uniformly in $n$, $c_{N,n}=Nh_2(n/N)+O(\log(N+1))$: apply the binary type bounds to $\binom Nn$ and $H_2(\pi)\le\log_2(N+1)$. The row-sum hopping differs from $2bNu$ by $O(\sqrt N)$ globally, using $|\sqrt{x+y}-\sqrt x|\le\sqrt y$. Hence $V_n/N\to g(n/N,0)$ uniformly. Outside fixed small neighborhoods of the two minima the energy relative to $Ne$ grows at least linearly in $N$. Inside each neighborhood the sharper expansion on the preceding page is uniform, with the right well obtained by reflection.
+
+\textbf{2. Separate the wells.}
+Take $1/3<\gamma<1/2$ and $R_N=N^{-\gamma}$ in the population variable. Partition unity by three smooth real functions with sum of squares one, two supported within $2R_N$ of the wells and the exterior supported at distances at least $R_N$. Their individual Lipschitz constants are $O(1/R_N)$. In the quadratic-form localization identity each edge error is bounded by $w_n\sum_i|\chi_i(n+1)-\chi_i(n)|^2$ times the average of the two endpoint masses. Summing costs $O(N^{2\gamma-1})\|\psi\|^2=o(1)\|\psi\|^2$. The centered exterior potential $V_n-Ne+\tfrac12\log_2N$ is bounded below by $cNR_N^2-O(1)$ for some $c>0$, by the positive curvature in the fixed well neighborhoods and the previous exterior estimate. Thus the exterior contributes no bounded centered levels.
+
+\textbf{3. Take the local oscillator limit.}
+In either well the centered potential is $v_0+a y^2/2+o(1)$ uniformly, for $y=\sqrt N(t-t_i)$, since $NR_N^3=o(1)$. The kinetic coefficient $w_n/N=b u_*+O(R_N)$ tends uniformly to $d/2>0$. The rescaled mesh is $1/\sqrt N$ and the box half-width $2\sqrt N R_N$ diverges. Sample smooth compactly supported oscillator trial functions to obtain the upper eigenvalue bounds. For the lower bounds, normalize lattice values by the inverse square root of the mesh and interpolate linearly. A bounded kinetic form bounds the interpolants in $H^1$; it also makes their $L^2$ difference from the piecewise constants vanish. The quadratic potential bounds the mass outside $|y|\le M$ by $O(M^{-2})$. Local compactness and this tail estimate give strong $L^2$ subsequences. Weak lower semicontinuity of the derivative norm and truncation of the nonnegative quadratic potential give the oscillator form as a lower bound. Applying this argument to finite orthonormal sets preserves orthogonality and proves convergence by min--max. Localization is an isometry into the direct sum of the boxes and the exterior, while upper trial functions in different wells have disjoint support. Each limiting oscillator level therefore occurs twice. The proof gives an $o(1)$ energy remainder and leaves the smaller splitting inside a doublet undetermined.
+
+\newpage
+\sect{09 \quad / \quad Numerical test and references}{The occupation distribution inside one well}
+\begin{center}\XeTeXpdffile "Formation_fluctuations.pdf" width .99\linewidth\end{center}
+{Left: conditional occupation law of the Schur ground doublet at $N=4096$, compared with its harmonic limit and the same logical-basis measurement on an optimal i.i.d.\ source. Right: separation of doublet centroids for two finite-$N$ operators. The frequency is computed from the exact roof, independently of the spectra.}
+
+\begin{center}
+\begin{tabular}{r r r r}
+$N$ & Schur spacing & $N\,\E\min_i(t-t_i)^2$ & centered bias (4)\\ \hline
+256    & 1.904741 & 0.215327 & 1.144525\\
+1,024  & 2.027367 & 0.182254 & 1.113184\\
+4,096  & 2.056294 & 0.174978 & 1.105708\\
+16,384 & 2.063438 & 0.173212 & 1.103860\\
+65,536 & 2.065218 & 0.172774 & 1.103399\\ \hline
+harmonic prediction & 2.065811 & 0.172628 & 1.103246
+\end{tabular}
+\end{center}
+The mean square uses the equal mixture of the lowest two levels and the distance to the nearer well. It is insensitive to the basis returned inside an unresolved doublet. The CSV also records the empirical-type results. The script computes ordinary double-precision eigenpairs; the numbers test the harmonic expansion. Equation (2) is an analytical certificate for general roofs.
+
+\sub{Sources}
+{\footnotesize\setlength{\parskip}{0.8pt}
+[1] M. Lewin, P. T. Nam and N. Rougerie, \href{https://arxiv.org/abs/1310.2200}{Remarks on the quantum de Finetti theorem for bosonic systems} (2014).\par
+[2] G. T\'oth, T. Moroder and O. G\"uhne, \href{https://arxiv.org/abs/1409.3806}{Evaluating convex roof entanglement measures} (2015).\par
+[3] K. Matsumoto and M. Hayashi, \href{https://arxiv.org/abs/quant-ph/0509140}{Universal entanglement concentration} (2007).\par
+[4] K. Matsumoto, T. Shimono and A. Winter, \href{https://arxiv.org/abs/quant-ph/0206148}{Remarks on additivity of the Holevo channel capacity and of the entanglement of formation} (2004).\par
+[5] P. M. Hayden, M. Horodecki and B. M. Terhal, \href{https://arxiv.org/abs/quant-ph/0008134}{The asymptotic entanglement cost of preparing a quantum state} (2001).\par
+[6] J. Watrous, \href{https://cs.uwaterloo.ca/~watrous/TQI/}{The Theory of Quantum Information}, chapter 8 (2018). M. Wilde, \href{https://arxiv.org/abs/1106.1445}{From Classical to Quantum Shannon Theory}.\par
+[7] P. T. Nam and R. Seiringer, \href{https://arxiv.org/abs/1402.1153}{Collective excitations of Bose gases in the mean-field regime} (2015).\par
+[8] S. Yu, \href{https://arxiv.org/abs/1302.5311}{Quantum Fisher information as the convex roof of variance} (2013).\par
+[9] N. Datta and F. Leditzky, \href{https://arxiv.org/abs/1403.2543}{Second-order asymptotics for source coding, dense coding, and pure-state entanglement conversions} (2015; corrected version 2021).\par
+[10] W. K. Wootters, \href{https://arxiv.org/abs/quant-ph/9709029}{Entanglement of formation of an arbitrary state of two qubits} (1998).\par
+[11] G. Vidal, W. D\"ur and J. I. Cirac, \href{https://arxiv.org/abs/quant-ph/0112131}{Entanglement cost of bipartite mixed states} (2002). See also A. Winter and D. Yang, \href{https://arxiv.org/abs/1506.07975}{Operational resource theory of coherence}, Lemma 17 (2016).
+}
+\end{document}
