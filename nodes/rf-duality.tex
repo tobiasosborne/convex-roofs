@@ -457,14 +457,20 @@ $\roof_f(\rho)=f(\rho)=0$. An attaining $H$ would have $\Tr(HP)\le f(P)$ and
 $H_{00}=0$. Average this inequality over the two rays
 $\sqrt{1-t}\ket0\pm\sqrt t\ket1$, $0<t<1$, of mean $\operatorname{diag}(1-t,t)$:
 $tH_{11}\le-\sqrt t$, impossible for a finite $H_{11}$ as $t\downarrow0$.
-The supremum is approached by $H_h=\operatorname{diag}(0,h)+e(H_h)I$ with
-$h\le-\frac12$, since
-$e(\operatorname{diag}(0,h))=\min_{0\le q\le1}(-\sqrt q+\abs hq)=-1/(4\abs h)\to0$.
+The supremum is approached: for $h\le-\frac12$ put $W_h=\operatorname{diag}(0,h)$ and
+$H_h=W_h+e(W_h)I$. With $q=\Tr(QP)$,
+$e(W_h)=\min_{0\le q\le1}(-\sqrt q+\abs hq)=-1/(4\abs h)$, attained at $q=1/(4h^2)$,
+so $\Tr(H_hP)\le f(P)$ for every ray and $\Tr(H_h\rho)=-1/(4\abs h)\uparrow0$.
+Every sequence of feasible $H$ with $\Tr(H\rho)\to0$ is unbounded: a bounded one
+has a convergent subsequence, whose limit is feasible (each constraint is closed)
+and attains.
+\par
+\emph{Check at $h=-1$, $q=\frac14$:} $\Tr(H_hP)=-\frac14-\frac14=-\frac12=f(P)$, a contact.
 \qedstep{1} \pf Steps $\langle1\rangle1$--$\langle1\rangle2$.
 \end{proof}
 
 In the example, $\Tr(QX)\ge0$ at every state $X$, with equality at $\rho$:
-the kernel projector $Q$ of $\rho$ gives a vertical supporting plane, the case
+the kernel projector $Q$ of $\rho$ gives a vertical supporting plane of the epigraph, the case
 $s=0$ of Statement~2, step $\langle1\rangle5$, which full rank excludes. Here
 every supporting plane at $(\rho,\roof_f(\rho))$ is vertical, since a
 non-vertical one would be an attaining $H$.
@@ -487,8 +493,10 @@ treat nonnegative costs (one can always add a constant). For $0\le f\le1$ and
 $r\ge2$, App.~B, Lemma~1 bounds $\norm X$ by
 $(r-1)\lambda_{\max}(\rho)/\lambda_{\min}$. The same trace argument as their
 App.~B gives Statement~3(d) for every optimal witness, at every rank and for
-every continuous cost; the two bounds bound different quantities and neither
-is smaller in every case (theirs is smaller at $r=2$). The plane argument here
+every continuous cost, for normalised optimal witnesses; the two bounds bound
+different quantities and neither is smaller in every case (for costs with values
+in $[0,1]$ at $r=2$ their worst-case constant is the smaller; at $\rho=I/2$ and
+$f=(1+y_Z)/8$ theirs is $1$ and ours $\frac12$). The plane argument here
 treats arbitrary Borel laws and both contact quantifiers, gives examples
 requiring all $r^2$ rays, and explains the possible loss of ambient attainment.
 Pinelis, Cor.~11, gives the extreme laws with a fixed vector of moments. Here
@@ -523,6 +531,24 @@ tolerance $10^{-8}$. The following values are the script's output.
     \input{../../test/rf-duality/rf-duality-output.txt}}}
 \par\endgroup
 
+\begin{remark}[Changes after the standards reading]
+Following \texttt{reviews/rf-duality-standards.md}: the dual is stated in its
+$H$-form, with the $W$-form a corollary (2.1); the first statement is split
+into Statements~1, 3, 5 and 6 (2.2); vertical planes are excluded with the
+state $\sigma-\lambda B/\norm B_{\rm op}$ (2.3); one nearest-point lemma
+replaces the partition argument and the first separation (2.4), and is used
+in the general fixed-average duality, Statement~2, shared with \texttt{bo-lift};
+the sharpness example is a proof step with its qubit case (2.5, 1.7, 1.8);
+the closing remark answers its question and no longer calls a set of laws a
+face (2.7); flatness over a contact set is stated (1.20); the uniqueness of
+the witness for a differentiable cost moved here from \texttt{bo-lift}
+(Statement~4). Items 1.1--1.29 are applied, except: 1.4 is shortened to
+``a set of pairs, not the roof''; 1.16--1.17 and 1.18 lapse with the passage
+they concern; 1.25 became the constant-cost example after Statement~4; 1.29
+removed the two process remarks, whose content is in \texttt{reviews/}. The
+extreme-law statement keeps its proof (2.6, as the reader advised).
+\end{remark}
+
 \begin{remark}[Is this the natural form?]
 Yes for the duality, in the form of Statement~3: the roof at $\rho$ is the
 largest value at $\rho$ of a linear function $\Tr(H\,\cdot)$ that lies below
@@ -544,20 +570,3 @@ an optimal law with independent projectors. So both appearances of $r^2$ are
 the real dimension of the Hermitian matrices on $V$.
 \end{remark}
 
-\begin{remark}[Changes after the standards reading]
-Following \texttt{reviews/rf-duality-standards.md}: the dual is stated in its
-$H$-form, with the $W$-form a corollary (2.1); the first statement is split
-into Statements~1, 3, 5 and 6 (2.2); vertical planes are excluded with the
-state $\sigma-\lambda B/\norm B_{\rm op}$ (2.3); one nearest-point lemma
-replaces the partition argument and the first separation (2.4), and is used
-in the general fixed-average duality, Statement~2, shared with \texttt{bo-lift};
-the sharpness example is a proof step with its qubit case (2.5, 1.7, 1.8);
-the closing remark answers its question and no longer calls a set of laws a
-face (2.7); flatness over a contact set is stated (1.20); the uniqueness of
-the witness for a differentiable cost moved here from \texttt{bo-lift}
-(Statement~4). Items 1.1--1.29 are applied, except: 1.4 is shortened to
-``a set of pairs, not the roof''; 1.16--1.17 and 1.18 lapse with the passage
-they concern; 1.25 became the constant-cost example after Statement~4; 1.29
-removed the two process remarks, whose content is in \texttt{reviews/}. The
-extreme-law statement keeps its proof (2.6, as the reader advised).
-\end{remark}

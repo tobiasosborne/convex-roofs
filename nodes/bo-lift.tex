@@ -116,7 +116,12 @@ as configurations, set up as in the next step. They form a compact convex set
 $\langle1\rangle1$, a finite mixture needs at most $D_N^2$ condensates); their
 least energy at one-body density $\rho$ is the roof by Statement~1, as the
 roof is attained by an ensemble; and by $\langle1\rangle1$ the inner minimum is
-the least energy of a condensate, which no mixture goes below.
+the least energy of a condensate, which no mixture goes below. Every condensate
+mixture, also an integral $X=\int P^{\otimes N}\dd\mu(P)$, lies in this compact
+hull: otherwise the nearest-point lemma of \texttt{rf-duality} gives a Hermitian
+$B$ with $\Tr(BX)>\max\Tr(BY)$ over the hull, while $\Tr(BX)$ is an average of
+values $\Tr(BP^{\otimes N})$ at points of the hull. Intersecting with the closed
+constraint $\Gamma^{(1)}=\rho$ keeps it compact.
 \step{1}{3} The second formula.
 \pf Apply \texttt{rf-duality}, Statement~2(c)--(d), with $U=V$, the states on
 $\Sym^NV$ as configurations $X$ (compact and convex), $\Phi(\Gamma)=\Gamma^{(1)}$
@@ -174,18 +179,34 @@ the right side of \eqref{eq:bo-lift-gap} is unchanged.
 \qedstep{1} \pf Steps $\langle1\rangle1$--$\langle1\rangle4$.
 \end{proof}
 
-Both hypotheses on the witness are needed for ``every''. Without
-differentiability the optimal witness need not be unique (\texttt{rf-duality},
-Statement~4: $f=\abs{y_Z}$ at $I/2$). On a space $V'$ larger than $V$, the
-formulas of Statement~2 hold with a supremum over fields on $V'$
-(\texttt{rf-duality}, Statement~2(b)); attainment is proved only for fields on
-$V$. There an optimal field may fail the test although the level is exact.
+Differentiability gives one optimal witness on the support
+(\texttt{rf-duality}, Statement~4); without it uniqueness fails ($f=\abs{y_Z}$
+at $I/2$, which has no polynomial representative, so no test applies). The
+restriction to the support is essential, for attainment and for ``every''. On a
+space $V'$ larger than $V$, the formulas of Statement~2 hold with a supremum over
+fields on $V'$ (\texttt{rf-duality}, Statement~2(b)).
+
+\emph{The supremum need not be attained, even for a polynomial cost.} Qubit,
+$\rho=\ket0\bra0$ (so $V=\C\ket0$, $V'=\C^2$), $N=k=2$, and
+$H_2=\ket{00}\bra{11}+\ket{11}\bra{00}$ on $\Sym^2\C^2$, the representative of
+the real polynomial $f(P)=2\operatorname{Re}(P_{01}^2)$. The one-body density
+$\ket0\bra0$ forces the state $\ket{00}\bra{00}$, of energy $0=f(\ket0)=\roof_f(\rho)$.
+For a field $W$ on $V'$, $\bra{00}G_2(W)\ket{00}=-W_{00}$ while
+$\bra{11}G_2(W)\ket{00}=1$, because a one-body term cannot move both particles.
+So the dual value $W_{00}+\lambda_{\rm low}(G_2(W))$ is at most $0$, with equality
+only if $\ket{00}$ is a ground state, hence an eigenvector, which the
+off-diagonal $1$ forbids: no field attains. The fields $W=-t\ket1\bra1$, $t>0$,
+give $G_2(W)$ the block $\left(\begin{smallmatrix}0&1\\1&t\end{smallmatrix}\right)$
+on $\ket{00},\ket{11}$ and the entry $t/2$ at the symmetrised $\ket{01}$, so the
+dual value is $-2/(t+\sqrt{t^2+4})\uparrow0$.
+
+\emph{A roof-optimal field on $V'$ may fail the test although the level is exact.}
 Take $V'=\C^3$, $\rho=\ket0\bra0$, $f(P)=\Tr(Z'P)^2$ with
 $Z'=\ket1\bra1-\ket2\bra2$, and $N=2$. The only state on $\Sym^2V'$ with
 one-body density $\ket0\bra0$ is $\ket{00}$ (by the kernel argument of
 \texttt{rf-duality}, Statement~1(b), applied to each particle), of energy $f(\ket0)=0=\roof_f(\rho)$,
-so the level is exact. The field $W=0$ has $e(0)=\min f=0$ and dual value $0$,
-so it is optimal, but $G_2(0)=Z'\otimes Z'$ has the eigenvalue $-1$ at
+so the level is exact. The field $W=0$ on $V'$ has $e(0)=\min f=0$ and roof
+dual value $0$, so it is roof-optimal (its level dual value is $-1$), but $G_2(0)=Z'\otimes Z'$ has the eigenvalue $-1$ at
 $(\ket{12}+\ket{21})/\sqrt2$. The optimal field $W=-\ket1\bra1-\ket2\bra2$
 passes: $G_2(W)$ is diagonal in the occupation basis with entries
 $0,\frac12,\frac12,2,2,0$ at $\ket{00}$, $\ket{01}$, $\ket{02}$, $\ket{11}$,
@@ -240,11 +261,15 @@ bosonic extension is the setting of the quantum de Finetti theorem
 state are close to a mixture of condensates, which they call Hartree states,
 for large $N$). Jeronimo--Wu--Xu, Eqs.~(1.1) and (1.3), compare the mixtures
 of condensates with the marginals of $N$-boson states as sets, without a
-prescribed one-body density. The level at a prescribed one-body density, its
-dual \eqref{eq:bo-lift-field} and the test with the gap bound
-\eqref{eq:bo-lift-gap} were not found in the sources we read for them:
-T\'oth--Moroder--G\"uhne, Lewin--Nam--Rougerie and Jeronimo--Wu--Xu, all in
-\texttt{refs/}.
+prescribed one-body density. The least $N$-boson energy at a prescribed
+one-body density is the bosonic reduced-density-matrix functional of
+Benavides-Riveros, Wolff, Marques and Schilling (2020), Eq.~(4) (their one-body
+matrix has trace $N$); their Eq.~(A11) writes the ground energy in a one-body
+potential as a minimum over one-body matrices, the Legendre form behind
+\eqref{eq:bo-lift-field}. Its comparison with the roof, the exactness test and
+the gap bound \eqref{eq:bo-lift-gap} were not found in the sources we read for
+them: T\'oth--Moroder--G\"uhne, Lewin--Nam--Rougerie, Jeronimo--Wu--Xu and
+Benavides-Riveros et al., all in \texttt{refs/}.
 \end{remark}
 
 \paragraph{Check.}
@@ -266,20 +291,6 @@ $(\sqrt3\,\ket0\pm\ket1)/2$ has the same one-body density and costs $7/4$, at
 all three levels. The script also checks the one-particle trace identity
 between successive Hamiltonians.
 
-\begin{remark}[Is this the natural form?]
-We think so. For a fixed field the roof and the level minimise the same
-adjusted energy $G_N(W)$, the roof over condensates and the level over all
-$N$-boson states; in the proofs this is the same fixed-average duality
-(\texttt{rf-duality}, Statement~2) with two sets of configurations. The level
-is exact exactly when, in the optimal field, a best condensate is a ground
-state: the unique operator at level $N$ with symbol $g_{W_*}-e(W_*)$
-(\texttt{fd-fock}) is positive semidefinite. The gap bound is weak duality at
-the optimal witness, so it comes first and needs no uniqueness; uniqueness
-only turns ``some'' into ``every''. Node \texttt{bo-twobody} bounds the same
-difference, mean-field minus ground-state energy in the optimal field, by
-$t(K_2)/(N-1)$.
-\end{remark}
-
 \begin{remark}[Changes after the standards reading]
 Following \texttt{reviews/bo-lift-standards.md}: the statements take the form
 of A, with $G_N(W)$ named and unique by \texttt{fd-fock}, the two duals side by
@@ -299,3 +310,18 @@ the non-attainment example of \texttt{rf-duality}, Statement~6, uses a cost
 that is not a polynomial. Label and numbering: \eqref{eq:bo-lift-field},
 \eqref{eq:bo-lift-test}, \eqref{eq:bo-lift-gap} and Statement~1 are kept.
 \end{remark}
+
+\begin{remark}[Is this the natural form?]
+We think so. For a fixed field the roof and the level minimise the same
+adjusted energy $G_N(W)$, the roof over condensates and the level over all
+$N$-boson states; in the proofs this is the same fixed-average duality
+(\texttt{rf-duality}, Statement~2) with two sets of configurations. The level
+is exact exactly when, in the optimal field, a best condensate is a ground
+state: the unique operator at level $N$ with symbol $g_{W_*}-e(W_*)$
+(\texttt{fd-fock}) is positive semidefinite. The gap bound is weak duality at
+the optimal witness, so it comes first and needs no uniqueness; uniqueness
+only turns ``some'' into ``every''. Node \texttt{bo-twobody} bounds the same
+difference, mean-field minus ground-state energy in the optimal field, by
+$t(K_2)/(N-1)$.
+\end{remark}
+

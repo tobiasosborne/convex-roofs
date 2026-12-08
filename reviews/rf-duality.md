@@ -300,3 +300,69 @@ approached by witnesses whose size tends to infinity, which is the same phenomen
   - Strong duality on asymmetric qutrit costs was tested in round 1 (cutting planes, gaps ≤ 8.3e-7)
     and is now in the author's script. I did not repeat it.
 - I found no statement of the node that fails.
+
+# Check of the standards revision
+
+Reviewer: GPT-6.2 Astra
+
+Verdict: FIX NEEDED
+
+The nearest-point lemma and the six numbered statements hold. One explicit family claimed to be feasible in the proof of Statement 6 violates the constraint. The correction is confined to that example.
+
+## Blockers
+
+None.
+
+## Major issues
+
+1. **Statement 6, proof step ⟨1⟩2, lines 460–462.** Write $W_h=\operatorname{diag}(0,h)$. For $h\le-1/2$, minimising $|h|x^2-x$ with $x=\sqrt q\in[0,1]$ gives $e(W_h)=-1/(4|h|)$ at $q=1/(4h^2)$. The printed definition $H_h=W_h+e(H_h)I$ sets the shift to $e(W_h)/2$, since $e(W_h+cI)=e(W_h)-c$. At $h=-1$ and $q=1/4$ this gives $y_{H_h}=-3/8$ while $f=-1/2$. It exceeds the cost by $1/8$. Use $H_h=W_h+e(W_h)I$ instead. Then $e(H_h)=0$ and $\operatorname{Tr}(H_h\rho)=-1/(4|h|)\uparrow0$. The separate proof of nonattainment, averaging the two signs to get $H_{11}\le-1/\sqrt t$, is valid for *all* Hermitian fields.
+
+## Minor issues and nits
+
+- In lines 466–470 specify a supporting plane **of the epigraph**. The graph hull itself also has the horizontal upper support $h=0$ at this state. The accepted proof explicitly named the epigraph.
+- The accepted example also said that *every* approaching sequence escapes to infinity. Restore this quantifier if preserving the full content. A bounded subsequence would converge along a further subsequence to a feasible attaining matrix by closedness and continuity. For the unconstrained $W$ form the same argument applies after scalar normalisation, since $|e(W)-e(W')|\le\|W-W'\|_{\rm op}$. Statement 2(d) already supplies the ambient $W$ formula.
+- Lines 486–491 retain an older imprecision in the comparison with Carrijo–Cardoso–Avelar. At $r=2$ their numerical constant is smaller if $\operatorname{osc}f=1$, or when comparing worst-case bounds for costs in $[0,1]$. It need not be smaller for the actual oscillation in 3(d). At $\rho=I/2$, $f=(1+y_Z)/8$ gives their constant $1$ and the node's $1/2$, for different bounded operators. Also specify *normalised* optimal witnesses there. Rank one in 3(d) is the trivial equality $0=0$.
+- Uhlmann's complete leaf can be glossed as the convex hull of contact rays, with the roof affine there and all optimal decompositions of its points staying there. Holevo–Shirokov, Prop. 3, Eq. (13), already give ambient nonattainment for entanglement of formation at a rank-two state. Their Lemma 8 treats a bound on a support witness. Both are in the local copy. The node's one-qubit example is shorter.
+
+## The two standards
+
+**Elementary.** The opening explains why the affine function averages exactly. Weight reduction, a zero integral, and contact slopes are now worked out. The nearest-point inequality follows from the segment calculation alone. At first use, give the mixture rules for a convex set, an affine map and a convex function. The proofs use and display these rules, but an introductory reader meets the words earlier. “Complete leaf” occurs only in the literature remark. In Statement 4, call the stated regularity two-sided directional differentiability along the displayed curves. This is precisely what the proof needs.
+
+**From the Book.** Keep the shared lemma, the normalised $H$ formulation, and the split into graph, witnesses, counting and boundary. The node grew from 324 to 563 source lines, partly from absorbing the general lemma and uniqueness from the boson node. The same gauge change is derived in 2(d) and twice in 3. Cite 2(d) once and apply the gap identity to $H=W+e(W)I$. In step 2⟨1⟩4, evaluating at $(\sigma,m(\sigma))$ already proves $s>0$. The separate upward-ray argument there is redundant. Keep the requested full-rank perturbation in the next step. Compactness and continuity supply closedness and attainment, so qualify “the only input beyond convexity”. Move the requested change log before “Is this the natural form?” so that the mathematical remark closes the node.
+
+## Checked
+
+- Compared the accepted text at `e522e87` with the revision (blob `1e02d6ad`). H1 retains finite rank, positive least eigenvalue on the support, and H2 retains continuity. The Borel condition moved into the definition of a law. Statement 1 preserves the entire vertical interval and both support and convex-extension conclusions. Real linear weight reduction uses the trace-one coordinate, giving $r^2+1$ for arbitrary graph points. Separating a purported integral from this compact hull gives the strict contradiction $\|u\|^2\le0$. Spectral decompositions make the slices nonempty. The finite minimiser suffices for the largest-convex-extension assertion.
+- Statement 2 is a genuine generalisation to continuous convex energies, including non-affine ones. Surjectivity makes every fibre nonempty. A converging subsequence of configurations proves epigraph closedness. The nearest-point bound gives $s\varepsilon\ge\|u\|^2>0$. Normalising the normals and passing to a limit produces a plane at the required height. If $s=0$, unit length implies $B\ne0$, even before dividing by $\|B\|_{\rm op}$. Tracelessness and $\sigma\ge\lambda I$ make $\sigma-\lambda B/\|B\|_{\rm op}$ a state; substituting it gives a strictly negative horizontal pairing. This uses no commutation assumption. All contacts and the two forms of the supremum follow, with a maximum at full rank.
+- Statement 3 specialises this result to the graph hull. Some/every, flatness on the contact hull and all scalar translates agree with the accepted proof. For $D=MI-H$, $\lambda_{\min}\operatorname{Tr}D\le M-R_f(\rho)$. In the Fourier ensemble all $r$ rays have $Q$ population $\lambda_{\min}$ and their uniform mean is $\rho$. For $r\ge2$ the range of $f$ is $[0,1]$, giving exactly $1/\lambda_{\min}$. In Statement 4 both directional derivatives at each contact vanish; the directions $u,iu$ give the real and imaginary parts of $\langle u|H-H'|z\rangle$. Contacts of one optimal ensemble span $V$. Both counterexamples and the constant-cost case check directly.
+- Statement 5 preserves the accepted extreme-law classification and puts both sharp counts together. A dependence splits positive masses without changing the trace or the mean. More than $r^2$ support points give disjoint positive-mass events; the finite independent case fixes the weights. The $r+2\binom r2=r^2$ projectors have separate real and imaginary off-diagonal coordinates. In the qubit example the mean is $(1/4,1/4,0)$ and every weight is $1/4$. The equator splitting uses Fourier modes 0 and 1 against mode 2. In Statement 6, $-\sqrt{\operatorname{Tr}QP}$ is indeed minus trace distance to the chosen pole and is 1-Lipschitz. Uhlmann Prop. 3.5, (31)–(34), Prop. 3.6, (35), Carrijo et al. p. 3 and App. B Lemma 1, and Pinelis Cor. 11 were checked in their local copies.
+- `bin/light -- .venv/bin/python -B test/rf-duality/check_rf-duality.py` reproduced all five lines of the tracked output. There were 4,034 rays and eight LP/witness pairs (maximum gap `6.62e-13`), zero contact-height error, off-grid excess `0.000244140625`, four atoms of mass `0.250000`, pole rank 2, equator split residual `6.23e-17` and three nine-atom qutrit optima (maximum gap `1.17e-15`). The excess is exactly the midpoint chord error $(1/32)^2/4=1/4096$. The seeded qutrit check uses 32 sites and 256 extra rays; subtracting the spectral midpoint gives the advertised Lipschitz bound in trace distance.
+- Independent script `scratch/review-rf-duality-standards-check/check.py` under the same `bin/light` command checked the printed and corrected shifts with fractions, the Fourier ensembles in ranks 1–5, 100 full-rank perturbations, and 80 tests for a non-affine convex energy on the Bloch ball times an interval. The latter has energy $|v|^2+(t-a\cdot v)^2$, mean $v$, and an independently known supporting plane. All checks passed with the infeasibility above reproduced.
+
+### Citation migration
+
+The complete line-numbered search at review time is in `scratch/review-rf-duality-standards-check/citations.txt`. Every mathematical result used by these nodes still exists. Some citations now direct the reader to a different proof. The following entries use the line numbers in that snapshot because other authors are editing the callers.
+
+| Caller | Replacement |
+|---|---|
+| `rf-continuity.tex` 2–3, 76–77, 111–112 | Statement 1(a,c,d); for weight reduction use its steps ⟨1⟩1–2 and for equality on rays use ⟨1⟩6. The literal first proof is now the nearest-point lemma. |
+| `rf-ratio.tex` 158, `rf-flat.tex` 225, `bo-twobody.tex` 3, 152 | Statement 3(a,b) for contacts and 3(c) for an attaining $W_*$. |
+| `rf-width.tex` 2, 194; `al-grid.tex` 3–4, 83 | Width header: Statements 1 and 5(b), with 5(b) for the $r^2$ count at 194. Grid header: 1(b,c), with 3(d) for the sharp witness bound at 83. Other graph/support uses remain in 1. |
+| `an-equation.tex` 2–5, 144–145, 209 | Header: Statements 1, 3 and 5(b); 144 uses 5(b), 209 uses 3(c). Its other Statement 1 citations still apply. |
+| `al-entropic.tex` 2–3, 296, 334, 422 | Header: 3(a,c) and 5(b); 296 uses 3(c), 334 and 422 use 3(a). Finite attainment alone at 237 is still 1(c). |
+| `al-flow.tex` 4–5, 71, 228–229 | Statement 3(c,d) for dual value and bound, 3 proof ⟨1⟩5 for the trace estimate, and 3 proof ⟨1⟩2 with $H=W+e(W)I$ for the gap identity. Its uniqueness citations belong to 4. |
+| `nv-novelty.md`, former first proof ⟨1⟩6 | Statement 6, proof ⟨1⟩2 (lines 189 and 207 at the time checked). |
+
+The revised `an-curvature` header already identifies 1(c,d) for its finite-attainment and convexity uses. Dictionary entries “Witness” and “Extreme and flat laws” still point, respectively, to `bo-lift` and old Statement 2. Their destinations are now `rf-duality` Statements 4 and 5(a).
+
+## Orchestrator's action on the check (wave 2, 11:50Z)
+
+Astra's FIX NEEDED named each defect with its correction; the orchestrator applied exactly those
+corrections and verified them (`test/bo-lift/check_boundary.py` under `bin/light`, covering both nodes; both node checks
+rerun; the node compiles alone without warnings). The node stays **accepted** in its revised form.
+Applied: Statement 6 family `H_h = W_h + e(W_h)I` (feasible, value −1/(4|h|) ↑ 0; contact at h = −1,
+q = 1/4 shown); "every approaching sequence is unbounded" restored with its proof; "supporting plane
+of the epigraph"; the Carrijo comparison qualified (normalised witnesses; which constant is smaller);
+change log moved before the closing remark. Not applied (left for a later Book pass): removing the
+repeated gauge-change derivations, the redundant upward-ray step in 2⟨1⟩4, the mixture-rule sentence
+at first use, "two-sided directional differentiability" in Statement 4.

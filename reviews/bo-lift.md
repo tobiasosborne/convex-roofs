@@ -151,3 +151,64 @@ already short; Statement 2's proof is the shortest elementary one I know.
   eqs. (S3)–(S14). Lewin–Nam–Rougerie is not used by the node (the task allowed this).
   `nodes/rf-duality.tex` and `nodes/fd-fock.tex` statements read for consistency: no conflict;
   `bo-lift` uses nothing beyond them.
+
+# Check of the standards revision
+
+Reviewer: GPT-6.2 Astra
+
+Verdict: FIX NEEDED
+
+Statements 1–3 hold on $V=\operatorname{supp}\rho$. The new qutrit example is correct. The paragraph following Statement 3 omits a true boundary claim from the accepted text and assigns the nonsmooth example a conclusion it does not establish.
+
+## Blockers
+
+None.
+
+## Major issues
+
+1. **Restore the accepted ambient nonattainment claim for the polynomial level, with a proof (lines 177–193, 295–299).** The revision proves equality with a supremum. The possibility that *no* finite field attains it was a separate assertion in the accepted version. The qutrit example actually has an attaining level field $-Q$. Here is a polynomial qubit example at $k=N=2$. Take $\rho=|0\rangle\langle0|$ and $H_2=|00\rangle\langle11|+|11\rangle\langle00|$. Its symbol is the real polynomial $2\operatorname{Re}(P_{01}^2)$. A pure first marginal and particle symmetry force the unique feasible state $|00\rangle\langle00|$, of energy zero; the roof is zero too. For any Hermitian $W$, $\langle00|G_2(W)|00\rangle=-W_{00}$, but $\langle11|G_2(W)|00\rangle=1$: a one-body term cannot change both slots. If $W$ attained level value zero, $|00\rangle$ would attain the least eigenvalue $-W_{00}$ and would therefore be an eigenvector. The off-diagonal entry rules this out. Explicitly, $W=-t|1\rangle\langle1|$ gives the block $\left(\begin{smallmatrix}0&1\\1&t\end{smallmatrix}\right)$ and the remaining eigenvalue $t/2$. The dual value is $-2/(t+\sqrt{t^2+4})\uparrow0$. This restores exactly the missing claim under the node's polynomial hypothesis.
+2. **The nonsmooth example proves failure of general witness uniqueness, not failure of the finite-level “every” test (lines 177–179).** The proof of “every” uses uniqueness. Its converse does not follow. On the qubit, $|y_Z|$ has no finite-degree polynomial symbol, so there is no $H_N$ or matrix test for that example. Write that differentiability gives uniqueness on the support, and that the support restriction is essential even for “every” in the polynomial test. The qutrit supplies precisely the latter counterexample. Specify “on the larger space” in place of “There” at line 182 and “roof-optimal field” for $W=0$. Its *level* dual value is $-1$.
+
+## Minor issues and nits
+
+- The accepted proof explicitly identified **all** condensate mixtures, including integrals, with the compact finite hull of $P^{\otimes N}$. The revised proof of 2⟨1⟩2 gives compactness of the finite hull and equality of the minima. The set identity is used by `bo-twobody.tex` at the closed-slice citation (line 183 in the snapshot). Restore it in one sentence: separating any integral outside that compact hull by the nearest-point lemma and averaging the separator gives a contradiction. Then intersect with the closed marginal constraint. The finite bound $D_N^2$ is correct.
+- For the general ambient formula, say that the polynomial and its representative are given on $V'$ and $e(W)$ uses *all* its rays. Each particle has zero expected projection onto $V^\perp$ for a feasible state. Positivity therefore confines the state to $\operatorname{Sym}^N V$, giving the same primal value under compression. The two ambient suprema follow from `rf-duality` 2(b,d); the $W$ form uses (d).
+- The finite-dimensional hypothesis in old H1 is implicit in the dictionary and in the positive lower spectral bound for a trace-one state. It is worth writing it explicitly again. In Statement 1's QED use “the lifts $\Gamma_j[\mu]$ are admissible at every $j$” for the same law at different particle numbers.
+- The local Benavides-Riveros–Wolff–Marques–Schilling paper, Eq. (4), is directly prior for the bosonic fixed-marginal search (its general marginal has trace $N$). Eq. (A11) writes the ground energy in a one-body potential as the minimisation over marginals, in its pure-functional notation. The revision correctly limits its literature claim to the three papers listed, but this fourth paper already in `refs/` makes the scope of the exactness-test contribution clearer.
+
+## The two standards
+
+**Elementary.** The opening now gives the actual measurement outcomes and the marginal. The field, the least condensate energy, positivity and the sum of squares are explained in terms of expectations or matrices. “Lagrange multiplier” and “matrix chemical potential” are optional names. The operative meaning is the one-body matrix subtracted to price the marginal constraint. If retaining “PPT symmetric extension”, say that the additional copies have the stated marginal and the extension stays positive under the specified partial transposes.
+
+**From the Book.** The two minima of $G_N(W)$ side by side, followed by the gap inequality and its equality case, meet the main request. The node grew from 221 to 301 source lines although the separation and uniqueness proofs moved out. Keep the qutrit's distinction between the two optimal fields. The opening, worked balanced-qubit paragraph, and check paragraph each reintroduce the same example; only the worked paragraph needs its full calculation. Put the change log before the mathematical closing remark.
+
+## Checked
+
+- Compared the accepted text at `e522e87` with the revision (blob `2ee851f5`). H2 still specifies a real degree-at-most-$k$ cost with Hermitian representative, $1\le k\le N$. Constants have the representative $cI$ at level one. `fd-fock`, Lemma on finite symbols, proves existence and uniqueness at each fixed level. The constrained minima and ordering are preserved: each term in the symmetrised Hamiltonian tests the same marginal, and discarding a particle preserves both the energy and the first marginal. Taking an attaining ensemble gives equality for mixtures of condensates.
+- For each of the two compact configuration sets, a mixture from a spectral decomposition realises every first marginal. The energy and marginal maps are affine. Minimising the adjusted energy gives $e(W)$ on condensates and the smallest eigenvalue on all states. Full rank on $V$ gives both maxima by `rf-duality` 2(c,d). Statement 3's upper bound works for each optimal roof witness even before invoking uniqueness. A maximising *level* field gives the necessary test at exactness. Shifting $W$ by $cI$ lowers both adjusted energies by $c$ and preserves the test. The real polynomial hypothesis supplies the directional regularity in `rf-duality` 4. The Gram factorisation follows by taking the square root of the positive residual.
+- Qutrit, in the author's stated order: $G_2(0)$ has diagonal $(0,0,0,1,1,-1)$; subtracting the one-body field $-Q$ adds $(0,1/2,1/2,1,1,1)$. Both roof-adjusted condensate minima are zero at $|0\rangle$, and the primal energy is zero. Thus both fields optimise the roof, and only the latter of these two optimises the level and passes. For the balanced qubit the Dicke energies are $(1,-1,1)$, the middle state has marginal $I/2$, and the equator ensemble costs zero. For the engineered example the diagonal entry with $j$ spins down is $4j(N-j)/(N(N-1))$, by counting ordered opposite-spin pairs. The pole and latitude means have $y_W(\rho)=1/2$, with respective mean $y_Z^2$ equal to $1$ and $1/4$; their costs are $1$ and $7/4$.
+- `bin/light -- .venv/bin/python -B test/bo-lift/check_bo-lift.py` passed in exact arithmetic. Balanced qubit: level $-1$, roof $0$, bound $1$, and $17^3-1=4912$ nonzero traceless grid fields rejected. Qutrit: failing eigenvalue $-1$, passing diagonal $(0,1/2,1/2,2,2,0)$. For $N=2,3,4$ the residuals were $(0,2,0)$, $(0,4/3,4/3,0)$ and $(0,1,4/3,1,0)$, with roof and level $1$ and latitude cost $7/4$ throughout. The script also checks successive compressions.
+- Independent exact checker `scratch/review-bo-lift-standards-check/check.py` under the same `bin/light` command verified the four-real-parameter Hermitian field in issue 1, its penalised-field spectrum, the qutrit diagonals and the three residual formulas. At 21 axial qubit means of height $s$, the $N=2$ level for $y_Z^2$ was $2|s|-1$, attained by mixing the middle occupation with the appropriate pole. The gap $(1-|s|)^2$ is bounded by $1-s^2$ in the optimal roof field, with equality at the centre.
+- Checked Tóth–Moroder–Gühne (6)–(8), (10), and Supplement Observation 3, (S3), (S7)–(S9), including its range qualification. Eq. (10) gives the separable search. Dropping separability gives the node's different level. The local Lewin–Nam–Rougerie Thm. 2.1 concerns fixed-$k$ marginals in finite dimension as $N$ grows. Jeronimo–Wu–Xu (1.1),(1.3) compare the indicated sets without fixing a first marginal. The qubit specialisation also agrees with `bo-gap`.
+
+### Citation migration
+
+The actual `eq:bo-lift-field`, `eq:bo-lift-test` and `eq:bo-lift-gap` labels all survive with their original meanings. The new label `eq:bo-lift-roofdual` is distinct. The compact-hull identity used by `bo-twobody` is discussed above. The other constrained-search/ordering citations still use Statement 1, including `bo-lastparticle`, `bo-toeplitz`, `sh-series` and `sh-reference`. The prose in `bo-gap` still points to the correct test.
+
+- `rf-fisher.tex` 3 and 346 in the snapshot (339 in the earlier draft): Statement 3 for the exactness test, Statement 1 for ordering, and `rf-duality` 4 for uniqueness.
+- `al-flow.tex` 6, 27 and 265: the directional hypothesis and proof formerly in `bo-lift` Statement 2, step ⟨1⟩4, are in `rf-duality` Statement 4, steps ⟨1⟩1–2. The dictionary “Witness” entry needs the same move.
+- The `dag.md` row still describes a self-contained reproof. The revised node relies on `rf-duality` 1–4 and the finite-symbol lemma of `fd-fock`. A snapshot of the caller lines is in `scratch/review-bo-lift-standards-check/citations.txt`.
+
+## Orchestrator's action on the check (wave 2, 11:50Z)
+
+Astra's FIX NEEDED named each defect with its correction; the orchestrator applied exactly those
+corrections and verified them (`test/bo-lift/check_boundary.py` under `bin/light`, covering both nodes; both node checks
+rerun; the node compiles alone without warnings). The node stays **accepted** in its revised form.
+Applied: the ambient non-attainment claim restored with Astra's polynomial qubit example
+(ρ = |0⟩⟨0|, H₂ = |00⟩⟨11| + h.c.; no field attains; W = −t|1⟩⟨1| gives −2/(t+√(t²+4)) ↑ 0; checked
+over 20 000 random fields); the paragraph now separates non-uniqueness (|y_Z|, no polynomial test)
+from the support restriction ("roof-optimal" W = 0, level dual value −1); the compact-hull identity
+for all condensate mixtures restored (used by `bo-twobody`); Benavides-Riveros et al. (2020), Eqs. (4),
+(A11), added as prior work for the fixed-marginal search, and the novelty sentence narrowed to the
+comparison with the roof, the test and the gap bound; change log moved before the closing remark.
+Not applied: explicit finite-dimension clause in H1; trimming the thrice-introduced qubit example.
