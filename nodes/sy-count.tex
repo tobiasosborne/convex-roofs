@@ -1,4 +1,4 @@
-\nodehead{sy-count}{Counting qubit preparations by their Bloch arrows}{draft}
+\nodehead{sy-count}{Counting ensembles by their weights}{accepted}
   {\texttt{fd-ensembles} (accepted), Statement 2, finite-list equation \texttt{fd-finite}.
   Dictionary entries on labelled decompositions, the ray map, the Scrooge law and the convex roof.
   Numbered literature inputs appear below}
@@ -23,7 +23,7 @@ repeated rays keep their labels, and assignments at a zero weight are identified
 Under H1 a probability list $p$ occurs precisely when $p\prec s$. This means
 that after sorting $p$ in decreasing order, its first $k$ entries sum to at most
 $\sum_{a=1}^k s_a$ for each $1\le k<m$, with equal totals at $k=m$
-(majorisation). Under H2 this entire closed set is the support of the weight law.
+(majorisation, as in the dictionary). Under H2 this entire closed set is the support of the weight law.
 \end{statement}
 
 \begin{proof}
@@ -119,7 +119,8 @@ In sum and difference coordinates these bounds are precisely
 \eqref{eq:sycount-chain} and $\ell_k\le S_k$, the latter automatic by summation.
 
 \step{1}{3} In the unfixed block eigenvalues, the joint density is constant
-$1/v(s)$ by the independent interlacing argument below.
+$1/v(s)$ by the interlacing argument in the proof of ``The weight density for
+any spectrum'' below, which does not use the present statement.
 \pf In each row $2\le k<m$ changing its two unfixed eigenvalues to
 $(S_k,\ell_k)$ gives absolute Jacobian $1/2$. For $R=0$ the first entry
 of row $m-1$ is fixed at $a$ by interlacing, so the single free entry
@@ -299,7 +300,11 @@ weights and eigenvalues.
 $D-m+1$ coordinates with right sides linear in $(p,s)$. In dimension $q=D-m+1$,
 every candidate vertex is obtained by solving $q$ independent equalities,
 so is linear in $(p,s)$. Substituting these candidates into all the inequalities
-partitions parameter space by finitely many linear comparisons. Within a piece
+partitions parameter space by finitely many linear comparisons. Within a
+piece the vertex--facet incidences are fixed, hence so are the face lattice and
+the dimension of every face, so the subdivided simplices stay nondegenerate;
+since the right sides are homogeneous linear in $(p,s)$, the volume on each
+piece is homogeneous of degree $q$. Within a piece
 the feasible vertices and the faces they lie on are fixed as indexed sets.
 Subdivide each face by joining the average of its vertices to the subdivisions
 of its boundary, starting at points. The resulting simplices have vertices
@@ -328,8 +333,11 @@ preserve the class.
 \qedstep{1} \pf Taking the Gram class preserves every weight, so pushing
 the same measure forward gives the same window probabilities. Above a class the
 remaining freedom is the commuting group modulo those elements fixing every
-labelled ray. An independent Haar draw from this group gives the invariant
-orientation law of mass one, by invariance of the frame under the group.
+labelled ray. The law of the ensemble is invariant under the commuting group,
+because the random frame has the same law after multiplication by a unitary
+commuting with $\rho$; so, conditional on the Gram class, the ensemble is a fixed
+representative moved by a uniformly random element of that group. For almost
+every class the elements fixing every labelled ray are the common phases.
 Even for two unequal qubit eigenvalues, all commuting phases fix the eigenbasis
 ensemble, whereas only common phases fix a generic interior chord. Thus the
 orientations over different classes can have different dimensions.
@@ -448,6 +456,10 @@ density (a B-spline)
      (m-1)\sum_i\frac{(s_i-x)_+^{m-2}}{\prod_{j\ne i}(s_i-s_j)},\qquad m\ge2 ,
 \]
 where the zeroth power of the positive part means $\mathbf1_{\{x<s_i\}}$.
+The hypothesis of distinct $s_i$ excludes padding with zeros whenever
+$r\le m-2$, the usual case; the natural form there is the divided difference
+with repeated nodes, to which the Hermite--Genocchi proof extends (not written
+out here).
 \end{statement}
 \begin{proof}
 \step{1}{1} Integrating over two extreme coordinates reduces the simplex dimension.
@@ -507,10 +519,7 @@ The two corollaries gave the output
 \emph{Three-level corollary 2.40 SE; one-weight spline 0.88 SE}.
 
 \begin{remark}[Proposed dictionary entries]
-The \emph{diagonal moment map} records the diagonal as a matrix varies over
-its fixed-spectrum orbit. Its \emph{Duistermaat--Heckman measure} assigns
-a window the invariant geometric volume of the matrices above it, with
-each full phase turn of mass one. The local symbols $D,v(s),B_s(p)$ and
+None. The local symbols $D,v(s),B_s(p)$ and
 $\ell_k$ refer to the free-entry count, array volume, fixed-weight slice
 volume and partial Bloch length.
 \end{remark}
@@ -523,8 +532,9 @@ fibres, as the eigenbasis and interior chord show. Haar probability still
 gives the same weight windows before and after taking Gram classes. The
 one-weight spline and polygon interpretation appear above; dedicated sources
 on interlacing arrays, Curry--Schoenberg splines and polygon bending flows
-were unavailable in the local reference collection, so no priority claim for
-those descriptions is made.
+were unavailable in the local reference collection. These descriptions are
+classical and are claimed as known, not new; the proofs here are self-contained
+and no step rests on those sources.
 \end{remark}
 \begin{remark}[Is this the natural form?]
 The interlacing array keeps both the weights, as increments of its row sums,

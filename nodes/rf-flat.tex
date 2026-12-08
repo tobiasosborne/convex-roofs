@@ -1,12 +1,15 @@
-\nodehead{rf-flat}{Which two-qubit preparations minimise formation?}{draft}
+\nodehead{rf-flat}{Which two-qubit preparations minimise formation?}{accepted}
  {Dictionary entries on the convex roof and the entropy function $F$.
  Wootters (1998), Eqs.~(5), (7), (12)--(15), the paragraph after (18),
  and Eqs.~(19)--(24), are rederived below}
 
-On the Bloch sphere $c(P)=y_Z(P)^2$ is the squared height. Two opposite
-equatorial points prepare $I/2$ with minimum cost zero. Squaring the cost
-keeps this preparation optimal. For two qubits, replacing concurrence by
-entropy keeps precisely those optimal preparations with constant concurrence.
+Two qubits in the span of $\ket{00},\ket{11}$ form a logical qubit, on which
+the concurrence of a pure ray is $\sqrt{n_x^2+n_y^2}\ge n_x$. The state
+$(I+sX)/2$ is the equal mixture of the two rays $(s,0,\pm\sqrt{1-s^2})$, both of
+concurrence $s$, so the affine bound $n_x$ touches the concurrence on a
+preparation of the state. Replacing concurrence by entropy keeps precisely
+those optimal preparations with constant concurrence. The paragraph ``The
+logical qubit'' below shows that this is Statement~2 with $K_c=X$.
 
 \hyp{H1}{$\rho$ is a finite-dimensional state with support $V$ and rank
 $r\ge1$. The real cost $c$ is continuous on the rays of $V$.}
@@ -166,14 +169,21 @@ $(n_x,n_y,n_z)$ has $c=\sqrt{n_x^2+n_y^2}\ge n_x$.
 For $0<s<1$, the state $(I+sX)/2$ is midway between
 $(s,0,\pm\sqrt{1-s^2})$. Contact with $n_x$ requires $n_y=0$ and $n_x\ge0$.
 Its level $c=s$ consists of these two rays. Their equal mixture is thus the
-unique optimal ray law, with cost $F(s)$.
+unique optimal ray law, with cost $F(s)$. This is Statement~2: restricted to
+the logical span, $K_c$ is exactly the logical $X$, so $y_{K_c}=n_x$ and the
+formation witness is $W=F'(s)X+(F(s)-sF'(s))I$, the dictionary's field $bX$
+with $b=F'(s)$ up to a constant.
 
 \begin{remark}[Closest prior results]
 Uhlmann, \emph{Roofs and Convexity}, Def.~2.1b and Eq.~(5), gives the
 composition rule at flat points. Prop.~4.4, Eq.~(72), gives the entropy
 bound and equality at a flat point for a qubit-output channel.
-Props.~4.1--4.2 construct flat decompositions for the absolute overlap with
-a Hermitian antilinear map using real orthogonal matrices of equal-modulus entries.
+Prop.~4.1, Eq.~(52), proves for every Hermitian antilinear map both the
+roof value $\max\{0,\lambda_1-\sum_{j>1}\lambda_j\}$ and its flatness; for two
+qubits this is the concurrence roof and H2. Props.~4.1--4.2 construct the flat
+decompositions with real orthogonal matrices of equal-modulus entries.
+New here: the closed-form witness $K_c$, its full contact set, and the
+characterisation of every optimal law, for the concurrence and for formation.
 The remark after Eq.~(81) identifies two-qubit concurrence as a flat convex roof.
 Wootters' Eqs.~(9)--(10) give the formation and concurrence values.
 The spectral witness above makes the equality test explicit for arbitrary laws.
@@ -217,5 +227,9 @@ More generally, if a witness $\ell\le c$ touches on a flat optimal law
 (as in \texttt{rf-duality}, Statement 1) and $h$ has a finite supporting
 slope $a\ge0$ at $\roof_c(\rho)$, then
 $h(\roof_c(\rho))+a(\ell-\roof_c(\rho))$ touches $h(c)$ on the same law.
+Statement~2 holds verbatim for $c(P_z)=\abs{\bra zJ\ket{\bar z}}/\norm z^2$ with
+$J$ any complex symmetric matrix (Uhlmann's Hermitian antilinear map): only
+step $\langle1\rangle1$, which ties $c$ to $2|\det Z|$ and to the entropy, is
+specific to two qubits.
 Which other costs admit an explicit witness and contact ensemble remains open.
 \end{remark}

@@ -281,3 +281,189 @@ All scripts are in `scratch/review-sy-count/` and were run with
     density, $n!/(\lambda_1\cdots\lambda_n\,[\sum x_j/\lambda_j]^{n+1})$) match. The node's qubit
     form $2/(ab[x/a+(1-x)/b]^3)$ is Eq. (18) at $n=2$.
 - **Not read:** `session/` and `plan/drafts/`, as the rules require.
+
+# Review of sy-count — round 2
+Reviewer: Claude Opus 5.5 (Anthropic); author GPT-6.2 Astra (OpenAI).
+Verdict: ACCEPT
+
+Both round-1 majors are fixed. The general weight law now has a complete elementary proof by
+deleting one coordinate at a time: Gaussian simplex fractions, the cofactor identity and an exact
+Jacobian. It covers repeated and padded spectra. The node gives a plain verdict on
+Duistermaat–Heckman (forced; no proof step needs it). I checked every step of the new proof by hand
+and tested the main statement on 13 spectra (distinct, repeated, padded, `m = 3, 4, 5`), together
+with the signed-cone remark and the one-weight spline. I found nothing false. On the disputed point
+about the fibres, the author is right (see minor 2 of round 1 below). Only minor issues remain.
+
+## Round-1 issues
+- **Major 1 (general law not elementary): fixed.** The statement "The weight density for any
+  spectrum" is proved without symplectic notions, in five steps:
+  1. Conditionally on the spectra of all larger leading blocks, the eigenbasis of the current block
+     is Haar-random. This holds because conjugation by `V ⊕ I` preserves those spectra and the Haar
+     law. So the deleted coordinate is a uniform unit vector. Its squared projections onto the
+     eigenspaces then have the Dirichlet density with exponents `n_i − 1`.
+  2. The cofactor identity `Σ w_i/(z − λ_i) = Π(z − η_j)/Π(z − λ_i)` is right, and so are the
+     residues.
+  3. The Jacobian from roots to residues is `Δ(η)/Δ(λ)`. I re-derived it: roots to coefficients
+     gives `Δ(η)`, evaluation at `λ_1, …, λ_{h−1}` gives `Δ(λ_1, …, λ_{h−1})`, and the denominators
+     give `Δ(λ_1, …, λ_{h−1})Δ(λ)`.
+  4. The ratio identity with `A(n) = Π_{l<n} l!` holds:
+     `A(n)/A(n−1) = (n−1)!`, `A(n_i−1)/A(n_i) = 1/(n_i−1)!`, and the exponents satisfy
+     `(n_i−1)(n_l−1) − n_i n_l = −(n_i + n_l − 1)`.
+  5. The telescoping to `1/v(s)` is right. The count `D` of free entries is right, and so is the
+     claim that every row `k < m` has a free entry, so fixing the row sums removes exactly `m − 1`
+     coordinates.
+
+  The qubit chain is now the headline, with `v(s)` matching the general formula. That formula gives
+  `R(ab)^{m−2}/((m−1)!(m−2)!)`, and `(ab)^{m−2}/((m−1)!(m−2)!)` at `R = 0`. The `R = 0` bookkeeping
+  is right: the entry of row `m − 1` is forced to `a`, giving `ℓ_{m−1} = p_m` and `j = m − 3`.
+- **Major 2 (no plain DH verdict): fixed.** The paragraph "Where the Duistermaat–Heckman theorem
+  enters" says that the theorem only names `B_s(p)` as a reduced volume: "No proof step requires
+  the theorem; its use for this count is forced." That is the verdict the `sy-dh` row needs.
+- **Minor 1 (header): fixed.**
+- **Minor 2 (exact fibre volume): the author is right.** My round-1 sentence "the fibre of ensembles
+  over `p` is the fibre of Gram classes times a copy of the commutant group" is false pointwise.
+  - The new Gram-class statement shows that the ensembles over one Gram class form one orbit of
+    `C(ρ)`, the unitaries on `V` commuting with `ρ`. It is a quotient of `C(ρ)` by the stabiliser,
+    the elements fixing every labelled ray, and that stabiliser varies.
+  - For a qubit with `a > b`, the eigenbasis ensemble is fixed by every diagonal unitary, so its
+    orbit is a point. A generic chord is fixed only by common phases, so its orbit is a circle.
+  - The round-1 description holds only off a null set of classes. There the stabiliser is the
+    common phases: for `m > r` generic rays force a scalar, and for `m = r` a unitary with
+    non-orthogonal eigenvectors must be scalar.
+  - The node's choice is the right one: it states the exact correspondence (Gram class ↔ commuting
+    unitary) and does not claim a product.
+- **Minor 3 (check coverage): fixed.** The script now covers six orbit spectra (interlacing
+  mass, cells and a signed Laplace transform), chains with `m = 4, 5`, the qutrit Scrooge law with
+  `m = 3, 4, 6`, and both corollaries.
+- **Minor 4: fixed** (the three-level statement is now a corollary). **Minor 5:** the proof it
+  referred to was replaced.
+- **Minor 6 (notation): partly fixed.** `D`, `v(s)`, `B_s(p)` and `ℓ_k` are declared local. `t`
+  is still used for the exponential sum in ⟨1⟩1, the Laplace parameter and the `t_ij`; `h` is
+  the number of levels, against the dictionary's radius. Nit.
+- **Minor 7 (prior work): partly fixed.** D4 is now credited to Goldstein et al., Lemma 1 /
+  Eq. (37), for every `m ≥ r`, as "derived directly". For interlacing arrays, splines and polygons
+  the node says the sources are not local and makes no priority claim. See minor 3 below.
+- **Minors 8, 9, 11, 12: fixed.** One Nielsen folder is named. The check output is quoted with its
+  command and seed. The closing remark carries the interlacing restatement. The factor
+  `(1/2)^{-2}` is stated.
+- **Minor 10 (dictionary proposals): not fixed.** See minor 5 below.
+
+## Blockers
+None.
+
+## Major issues
+None.
+
+## Minor issues and nits
+1. **Gram-class proof, QED step.** "An independent Haar draw from this group gives the invariant
+   orientation law of mass one" is undefined and not needed for the statement. Either delete it, or
+   state and prove the precise claim. The precise claim: the law of the ensemble is invariant under
+   `C(ρ)`, because `WY = √ρ(JW^*)^*` and `JW^*` has the law of `J`. So, conditional on the Gram
+   class, the ensemble is a fixed representative moved by a Haar element of `C(ρ)`. Add one
+   sentence saying that the stabiliser is the common phases for almost every class.
+2. **Step ⟨1⟩5 (piecewise polynomial), one sentence missing.** The subdivided simplices must stay
+   nondegenerate throughout a piece. They do, because fixed vertex–facet incidences fix the face
+   lattice and hence every face's dimension. Say so. The argument is otherwise correct. The
+   right-hand sides are homogeneous linear in `(p, s)`, so each piece is in fact homogeneous of
+   degree `q`.
+3. **Say "known" plainly (rules 7–8).** The uniformity of the interlacing array under Haar
+   conjugation and the B-spline law of one diagonal entry are classical. From my memory, not
+   checked locally: Baryshnikov (2001) for the former, Curry–Schoenberg for the latter. Fetch them
+   into `refs/` and write "known; self-contained proof here" instead of "no priority claim". No
+   proof step rests on them, which is correct.
+4. **Ordering.** Step ⟨1⟩3 of the qubit chain uses "the independent interlacing argument below".
+   That is logically fine, since the general proof does not use the qubit statement, but the reader
+   must jump ahead. Either put the general statement first and present the qubit chain as its
+   first case, or cite it by name.
+5. **Dictionary.**
+   - Drop the proposed entries "diagonal moment map" and "Duistermaat–Heckman measure". They are
+     now used only in the naming paragraph, which defines them on the spot.
+   - Statement 1 restates majorisation, which `dictionary.tex` already defines (rule 3); refer to
+     it.
+6. **The one-weight spline needs distinct `s_i`.** This excludes padding whenever `r ≤ m − 2`,
+     the usual case. Say so in the text. The natural form is the divided difference with repeated
+     nodes, and the Hermite–Genocchi proof given extends to it. Optional.
+7. **The DH paragraph** should say which normalisation of the orbit volume makes its total `v(s)`
+   (Christandl et al., Eq. (2.3)), so that "its natural volume … is `B_s(p)`" is exact and not just
+   true up to a constant. Nit.
+8. **Title.** "Counting qubit preparations by their Bloch arrows" is narrower than the node, which
+   covers every spectrum. Nit.
+
+## The two standards
+**Elementary.** The proofs use these notions:
+- Haar probability (H2);
+- majorisation (dictionary);
+- uniform simplex fractions from Gaussians;
+- Cramer's rule (the cofactor identity);
+- Vandermonde determinants;
+- interlacing, defined on the spot;
+- Fubini;
+- volumes of polytopes;
+- `L²` least squares (D4).
+
+All are defined or standard linear algebra and probability. The Gelfand–Tsetlin pattern, the
+B-spline, the moment map and the reduced space are named only in passing. "Reduced space" and
+"natural volume" occur only in the naming paragraph, which is explicitly not a proof step. It
+passes.
+
+**From the Book.** Yes, with the reordering of minor 4. The natural statement is the one the node
+now leads with: the nested block spectra of the Gram matrix of a Haar ensemble are uniform on the
+interlacing polytope, the weights are increments of the row sums, and "how many ensembles have
+weights `p`" is the slice volume `B_s(p)/v(s)`. For a qubit this is a chain of Bloch arrows whose
+partial-sum lengths are uniform under the triangle inequalities, the Archimedes phenomenon made
+explicit. The DH verdict (forced) is right. The proof by one-coordinate deletion is the shortest
+clean one I know.
+
+## Checked
+- **Author's check.** `bin/light -- .venv/bin/python test/sy-count/check_sy-count.py` (17 s)
+  reproduces every quoted line:
+  - constructed 559 / rejected 246 / 15 / 3.19e-16;
+  - six orbit spectra 2.47 SE and 2.12 SE;
+  - chain `m = 5`, `a = .8`: 2.06 SE and 1.97 SE;
+  - qutrit `m = 4`: 0.19189 vs 0.19425 (1.69 SE);
+  - two/three labels ≤ 2.09 SE; Scrooge ≤ 2.71 SE; corollaries 2.40 SE and 0.88 SE.
+- **By hand.**
+  - The general proof, steps ⟨1⟩1–⟨1⟩5, as listed under major 1. I also checked one repeated case
+    by hand: `λ = (.4, .4, .2)` gives root density `(.4 − η)/.02` on `(.2, .4)`, which integrates
+    to 1.
+  - The qubit-chain interlacing to triangle inequalities, the Jacobian `1/2` per row, and `v(s)`
+    against the general formula.
+  - The eight-term `min` form of `[H − L]_+`, and the `R = 0` density 8.
+  - The three-level rescaling.
+  - The Gram-class correspondence in both directions.
+  - The signed-cone Laplace computation (Vandermonde with `x_j = e^{−ts_j}`; the `t → ∞` limit for
+    repeated spectra).
+  - D4 (`E c_i = r/m`, independence of row length and direction after right randomisation; the
+    residual measure `(1 − g/‖g‖_∞)μ`).
+  - The spline via Hermite–Genocchi.
+- **Interlacing array, reviewer script**
+  `bin/light -- .venv/bin/python scratch/review-rf-flat-sy-count-r2/count_r2.py` (seed 9090,
+  41 s). For each spectrum I compared Haar draws (60 000 per spectrum) with box-rejection samples
+  from the interlacing polytope in the node's free coordinates. Spectra: (.5,.3,.2), (.4,.4,.2),
+  (.4,.3,.3), (.7,.3,0), (.5,.5,0), (.6,.4,0,0), (.5,.3,.2,0), (.4,.4,.2,0), (.4,.3,.2,.1),
+  (.5,.5,0,0), (.35,.35,.15,.15), (.4,.4,.2,0,0) and (.3,.25,.2,.15,.1).
+  - The polytope volume equals `v(s)` within 1.93 SE in every case, for example 1.50408e-5 vs
+    1.5e-5 and 1.41626e-7 vs 1.42222e-7.
+  - Means, second moments and a cross moment of the free entries agree within 2.59 SE (max over
+    17 statistics, at `m = 5`).
+  - The weight windows `{p_j < c}` and `{p_1, p_2 < c}` agree within 2.18 SE.
+- **Signed-cone remark** (`cones_laplace_r2.py`, seed 9191; `cones_rerun.py`, seed 9292). For
+  random increasing `θ`, I compared `v(s)^{-1} Σ_u sign(u) e^{−θ·u}/Π_{unequal pairs}(θ_j − θ_i)`
+  with Haar `E e^{−θ·p}` (2·10⁵ draws) on 10 spectra including repeated and padded ones. All
+  agree within 1.6 SE except (.6,.4,0,0) at −2.6 SE. A re-run with 1.2·10⁶ fresh draws gave
+  +0.05, −0.32 and −0.30 SE (relative error ≤ 3e-4). Round 1 saw the same one-off on that
+  spectrum.
+- **One-weight spline** (`count_r2.py` part 3). Exact CDF against `2·10⁵` Haar draws at five
+  quantiles, for s = (.5,.3,.2), (.45,.3,.15,.1), (.6,.4,0) and (.4,.3,.2,.1,0): max |z| = 2.14.
+  The total mass is 1.000000.
+- **References (local).**
+  - DH (3.6) and Cor. 3.3 (l. 368, 439).
+  - Christandl et al. Thm. 4.1 / Eq. (4.1) (l. 1072, 1090), which needs finitely many fixed points
+    (true: the distinct permutations of `s`).
+  - Heckman Thm. 6.4 / Eq. (6.11) (l. 819–821).
+  - Goldstein et al. Lemma 1 / Eq. (37) (l. 490–492).
+  - Nielsen Thm. 3 / Eq. (2.3) (l. 91–98).
+
+  All are present as cited; round 1 checked their content. No proof step rests on a source that is
+  not local.
+- Not read: `session/`, `plan/drafts/`.

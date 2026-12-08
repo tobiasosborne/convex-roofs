@@ -158,3 +158,145 @@ good smallest example of this and should stay.
     concurrence ≤ 1.8e-15 on every ray and barycentre error 6e-16.
   - The Werner state at `p = 1/3`: `d = (1/2, 1/6, 1/6, 1/6)`, the threshold, which is case (i) with `k = 0`,
     as the node handles.
+
+# Review of rf-flat — round 2
+Reviewer: Claude Opus 5.5 (Anthropic); author GPT-6.2 Astra (OpenAI).
+Verdict: ACCEPT
+
+Every statement in the revised node is true as stated, and the proof given proves it. I checked
+every step by hand and tested the three new claims numerically on states of rank 1 to 4,
+including states with zero concurrence. The three claims are the closed form of `K_c`, the full
+contact set (including complex coefficients where `d_j = 0`), and "optimal laws = laws of mean ρ
+on contact rays with `c = κ`". The round-1 major issue is fixed completely. Only minor issues
+remain.
+
+## Round-1 issues
+- **Major 1 (black-box two-qubit step): fixed.**
+  - (a) The closed form `K_c = ρ^{-1/2}(2d_1P_{w_1} − R)ρ^{-1/2}` is now the definition. Simplicity
+    of `d_1` for `κ > 0` is proved.
+  - Step ⟨1⟩2 proves the existence of Wootters' basis (Takagi's factorisation) on the spot. On each
+    eigenspace of `R²`, the map `S = T/d` is an antilinear isometry with `S² = I`. Its fixed vectors
+    span the eigenspace and have real inner products, so real Gram–Schmidt gives the basis. I
+    checked every line: `τ` is symmetric because `J^T = J`; `T² = ττ^† = R²`;
+    `‖Tz‖² = z^†R²z`; `T` maps each eigenspace into itself; and the polarisation argument holds. The
+    reference to Horn–Johnson is no longer needed.
+  - (b) The contact set is described in full, including the `a_1 = 0` case and the free complex
+    coefficients on `d_j = 0` directions. Round 1 had listed those directions, but its fix did not
+    cover their equality case.
+  - (c) The equalisation by real pair rotations is elementary and correct. The readings are
+    `y_{K_c}` on the real span, their weighted mean stays `κ`, and the intermediate value theorem
+    fixes one column per rotation, so at most `r − 1` rotations are needed.
+  - (d) All optimal laws are characterised: the slack `F(c) − y_W` is nonnegative and its mean is
+    `E − F(κ)`. The case `κ = 0` is handled correctly, since `F'(0) = 0` makes the second inequality
+    an identity.
+  - Wootters' Eqs. (23)–(24) are re-derived in ⟨2⟩2 with planar arrows and the `H⊗H` mixing, so
+    Wootters is no longer a proof input at all.
+- **Minor 1 (H3): fixed.** `h` is continuous, and "strictly increasing" is dropped.
+- **Minor 2 (`rf-duality` nominal): fixed in the node.** The changes remark says so. `dag.md` still
+  lists `rf-duality` as a dependency; that is for the orchestrator.
+- **Minor 3 (`in-wootters` row): orchestrator's.** The node now re-derives everything it takes from
+  Wootters.
+- **Minor 4 (spin flip): fixed** (H4).
+- **Minor 5 (Uhlmann): fixed**, with one addition needed (minor 1 below).
+- **Minor 6 (symbol clashes): fixed.** The node uses `κ`, `K_c` and local `R`, `d_j`, declared local
+  in the proposed entries.
+- **Minor 7 (header): fixed.**
+- **Minor 8 (check script): fixed.** It now builds the flat rays, compares both witness formulas,
+  and tests contact rays with complex zero-`d_j` coefficients and an off-contact ray.
+
+## Blockers
+None.
+
+## Major issues
+None.
+
+## Minor issues and nits
+1. **Prior work: say what Uhlmann already proves.** Uhlmann, Prop. 4.1 (Eq. (52), local `paper.txt`
+   l. 825–835), proves two things for every Hermitian antilinear `ϑ`: the value
+   `g^∪(ω) = max{0, λ_1 − Σ_{j>1} λ_j}`, and that the roof is flat. For two qubits, that is the
+   concurrence roof and H2. The node's remark describes Props. 4.1–4.2 only as "constructing flat
+   decompositions". Say plainly what is already known: the value and flatness. Then say what is
+   new here: the closed-form witness `K_c`, its full contact set, and the characterisation of every
+   optimal law for `c` and for formation.
+2. **The opening example is weak.** "c(P) = y_Z(P)² is the squared height … squaring the cost keeps
+   this preparation optimal" is trivial (the cost is zero) and reads ambiguously. Open instead with
+   the logical qubit, which the node already has. I computed that `K_c` restricted to
+   `span{|00⟩, |11⟩}` is exactly the logical `X` there, so `y_{K_c} = n_x` and
+   `W = F'(s)X + (F(s) − sF'(s))I`. That is the dictionary's field `bX` with `b = F'(s)` for
+   `ρ_s`. State `K_c = X` in the logical-qubit paragraph so that it visibly instantiates Statement 2.
+3. **Natural generality (optional, for the closing remark).** Steps ⟨1⟩2–⟨1⟩4 use only that `J` is
+   symmetric. Statement 2 therefore holds verbatim for `c(P_z) = |⟨z|J|z̄⟩|/‖z‖²`, with `J` any
+   symmetric matrix (Uhlmann's Hermitian antilinear `ϑ`). Only step ⟨1⟩1, which ties `c` to
+   `2|det Z|` and to the entropy `F(c)`, is two-qubit specific. One sentence would say so.
+4. **Wording in ⟨1⟩1.** Change "strictly convex through its continuous endpoints" to "continuous on
+   [0,1], strictly increasing and strictly convex". Nit.
+
+## The two standards
+**Elementary.** Everything is defined on the spot:
+- the concurrence `2|det Z|`, `J = Y⊗Y` and the spin flip;
+- the overlaps `⟨x_i|J|x̄_j⟩`;
+- the basis of ⟨1⟩2, with a self-contained proof (an antilinear map is elementary linear algebra);
+- the preconcurrence, named once in passing;
+- the formation function `F` and its derivatives.
+
+The node uses no Takagi or Horn–Johnson black box, no undefined "phase changes", no SLD, no
+Sylvester or Lyapunov equations. It passes.
+
+**From the Book.** This is now the natural form. The node gives an explicit affine lower bound on
+`c`, computes its contact set, shows that the contact set carries ensembles of `ρ`, and shows that
+the optimal laws are exactly the laws on it. It is visibly the same mechanism as `rf-ratio`,
+Statement 1, and the closing remark says so as a statement rather than a slogan. The proofs are
+short. What I would still change: minors 1–3 (state what Uhlmann already has, lead with the logical
+qubit where `K_c = X`, and note the generality in `J`).
+
+## Checked
+- **Author's check.** `bin/light -- .venv/bin/python test/rf-flat/check_rf-flat.py` (3.5 s)
+  reproduces the node's quoted output exactly:
+  - "9 constructed ensembles, ranks 1-4: max witness difference 9.11e-15, flat concurrence error
+    3.67e-15, barycentre error 6.21e-16";
+  - formation 0.241244369, 0.092083355, 0 with deltas ≤ 4.86e-15.
+- **By hand.** Every step of Statement 1 and Statement 2:
+  - the two quadratic forms in the `y` coordinates
+    (`d_1|a_1|² − Σ d_j|a_j|²` and `d_1ā_1² − Σ d_jā_j²`);
+  - `Tr(K_cρ) = κ`, and `‖K_c‖ ≤ d_1/λ_min`;
+  - the equality analysis, including `a_1 = 0` and the `d_j = 0` directions;
+  - the weighted-mean bookkeeping in ⟨2⟩1;
+  - the arrow-closing and `H⊗H` mixing in ⟨2⟩2: `[d_1 − d_2, d_1 + d_2]` meets
+    `[d_3 − d_4, d_3 + d_4]` exactly when `d_1 ≤ d_2 + d_3 + d_4`, and each mixed column has overlap
+    `Σ_j d_j e^{−2iθ_j}/4 = 0`;
+  - `F'` and `F''`, with `F'(0+) = 0` and `F'(1−) = 1/ln 2`;
+  - the slack argument for every law, including `κ = 0`.
+- **Reviewer script** `bin/light -- .venv/bin/python scratch/review-rf-flat-sy-count-r2/flat_r2.py`
+  (seed 2402, about 2 min; independent of the author's code). It covers 16 states:
+  - ranks 2, 3 and 4 entangled (two each) and a weakly entangled rank-3 state (`κ = 0.028`);
+  - `0.6 Φ⁺ + 0.4 |01⟩⟨01|`, which has `d_2 = 0` inside the support;
+  - separable states of ranks 2, 3 and 4;
+  - the Werner-type threshold `d = (1/2, 1/4, 1/8, 1/8)`;
+  - a rank-2 Bell-diagonal state with `κ = 0`;
+  - the logical qubit at `s = 0.6`.
+
+  Results:
+  - The frame built by the node's own recipe (fixed vectors of `S`, real Gram–Schmidt) has overlaps
+    `diag(d)` to ≤ 4e-14.
+  - `K_c` (closed form) equals `ρ^{-1/2}U diag(d_1, −d_2, …)U^†ρ^{-1/2}` to ≤ 7e-14.
+  - `|Tr(K_cρ) − κ| ≤ 9e-16`, and `min(c − y_K) ≥ −1.3e-15` on 20 000 random support rays per
+    state.
+  - Claimed contact rays, with random real `t_j`, random complex `α_j` on `d_j = 0` and a random
+    common phase, kept where `y_K ≥ 0`: `|c − y_K| ≤ 6e-13`.
+  - **Converse.** I minimised `c − y_K` from 30 random starts per state. Every minimiser with
+    slack < 1e-9 had imaginary parts ≤ 1.3e-7 (relative) on the positive-`d` coordinates after the
+    phase fix, so the contact set is exactly as described. An off-contact ray `y_1 + 0.3i y_2` has
+    slack 0.016–0.079.
+  - **Optimal laws.** I minimised formation directly over 5-outcome ensembles (4 starts each). The
+    minimum equals `F(κ)` to ≤ 4e-15, or 2e-11 at `κ = 0`. Every outcome of the minimiser has
+    `|c − κ| ≤ 1.5e-6` and `|c − y_K| ≤ 5e-14`. At `κ = 0` every outcome is a product ray.
+  - On 200 random ensembles per state with 2–8 outcomes, the identity `E − F(κ) = ∫ slack` holds to
+    ≤ 2e-15. The smallest excess is ≥ 7e-5, so no non-contact law is optimal.
+  - Logical qubit: `K_c` on `span{|00⟩, |11⟩}` is exactly `[[0, 1], [1, 0]]` (minor 2).
+- **References (local).**
+  - Wootters 1998: Eqs. (12)–(15), (18), (23)–(24) are where the header says (round 1 checked the
+    content).
+  - Uhlmann: Def. 2.1b and Eq. (5) (l. 150–159), Props. 4.1–4.2 (l. 825–835, 920–923), the remark
+    after Eq. (81) (l. 1060) and Prop. 4.4 / Eq. (72) are as the node says, with the omission in
+    minor 1.
+- Not read: `session/`, `plan/drafts/`.

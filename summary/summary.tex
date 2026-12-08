@@ -80,6 +80,16 @@ unique, so the level is exact if and only if one explicit matrix is positive.
 \item \texttt{bo-gap} (author Astra; reviewer Opus). For a qubit with cost $(\operatorname{tr} ZP)^2$ at
 $\rho=I/2$ the roof is $0$, while $N$ bosons reach $-1/(N-1)$ (even $N$) or $-1/N$ (odd $N$):
 the relaxation is strict at every $N$, and an error of order $1/N$ is unavoidable.
+\item \texttt{rf-flat} (author Astra; reviewer Opus, round 2). If some optimal preparation for
+a cost keeps the cost constant on its states, then applying an increasing convex function to the
+cost applies it to the roof. For two qubits this gives Wootters' formula with a closed-form
+witness, its full set of contact states, and every optimal preparation for formation: the ones
+on that set with concurrence equal to that of the state (value and flatness are Uhlmann's).
+\item \texttt{sy-count} (author Astra; reviewer Opus, round 2). Weights of ensembles drawn
+from a uniformly random frame have an explicit piecewise polynomial density, proved by
+interlacing eigenvalues of nested blocks; for a qubit an ensemble is a chain of weighted Bloch
+arrows whose partial lengths are uniform on the set the triangle inequalities allow. The
+Duistermaat--Heckman theorem names this density but no proof step uses it.
 \end{itemize}
 Everything else below is still a plan.
 
