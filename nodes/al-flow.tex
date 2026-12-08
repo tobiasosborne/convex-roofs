@@ -1,0 +1,393 @@
+\nodehead{al-flow}{Cooling at a fixed average by reweighting}{draft}
+  {Dictionary entries on states, the invariant measure $\nu$, ensemble measures, witnesses, covariance $C_\mu$,
+  regularised roof, Gibbs density, search temperature.
+  \texttt{rf-duality}, first Statement (dual formula; gap identity of its proof, step $\langle1\rangle4$;
+  the bound $0\le MI_V-H\le(\osc f/\lambda_{\min})I_V$).
+  \texttt{bo-lift}, proof of the second Statement, step $\langle1\rangle4$ (uniqueness of the optimal witness),
+  used only in Statement~2(e). Prior work: Wainwright--Jordan Sec.~3.5, Prop.~2, Eqs.~(3.41a,b), Thm.~1;
+  Eberle--Niethammer--Schlichting Eqs.~(1.1)--(1.3), Thm.~3.4, Thm.~4.8}
+
+Take a qubit, the cost $f(P)=\Tr(ZP)^2$ (the squared height on the Bloch sphere) and a mixed state
+$\rho$ at height $z_0$. Start from the most spread-out law on the sphere with mean $\rho$. Now cool:
+reweight each ray by $e^{-\dd\beta\,(f-\text{prediction})}$, where the prediction is the best fit of
+$f$ by an affine function of the Bloch vector under the current law. Subtracting the prediction is
+exactly what keeps the mean at $\rho$. The law slides down to the latitude circle at height $z_0$,
+whose laws are the optimal preparations, and the mean cost falls to the roof $z_0^2$. The rate at
+which the mean cost falls is the variance of what the prediction misses. This node proves that
+picture for every continuous cost and every rank, gives the path as an ordinary differential
+equation for a matrix, and bounds the error made by stopping it.
+
+\hyp{H1}{$\rho$ is a density matrix with support $V$, rank $r\ge2$ and least eigenvalue
+$\lambda_{\min}$ on $V$. Rays, the invariant measure $\nu$, laws and fields all live on $V$; in
+particular $\rho$ has full rank on $V$. (For $r=1$ the only law with mean $\rho$ is $\delta_\rho$
+and every statement below is empty.)}
+\hyp{H2}{$f$ is a real continuous cost on the rays of $V$, with a modulus of continuity $m_f$
+(which may be taken $\le\osc f$).}
+\hyp{H3}{(Only for the last clause of Statement~2(e).) $f$ is differentiable along rays, in the
+sense of \texttt{bo-lift} (each $t\mapsto f$ of the ray of $(z+tu)/\norm{z+tu}$ is differentiable).}
+
+\paragraph{Notation local to this node.} $\mathfrak h_0$ is the real space of traceless Hermitian
+matrices on $V$, of dimension $r^2-1$, with inner product $\Tr(XY)$. For a Hermitian $W$ its
+\emph{spread} is $s(W)=\lambda_{\max}(W)-\lambda_{\rm low}(W)$; it does not change when a multiple
+of $I_V$ is added, and for traceless $W$, $\norm W_{\rm op}\le s(W)$. The \emph{observables} are the
+functions $y_A$, $A$ Hermitian on $V$; since $y_I=1$ they include the constants, and they form a
+real space of dimension $r^2$ (Lemma, (iii)). For a probability density $p$ (with respect to $\nu$),
+$\Pi_pf$ is the least-squares prediction of $f$ by observables under $p\,\nu$: the $y_A$ minimising
+$\int(f-y_A)^2p\,\dd\nu$. The relative entropy of laws is $D(\mu\Vert\kappa)=\int u\ln u\,\dd\kappa$
+if $\mu=u\,\kappa$ and $+\infty$ otherwise (natural logarithm, as in the dictionary's regularised
+roof). For $K\in\mathfrak h_0$ and real $\beta$,
+\[
+  Z(K,\beta)=\int e^{y_K-\beta f}\,\dd\nu,\qquad p_{K,\beta}=e^{y_K-\beta f}/Z(K,\beta).
+\]
+
+\begin{statement}[Lemma: three elementary facts]
+Under \usehyp{H1}:
+\begin{enumerate}
+\item[(i)] For a ray $Q$ and $0\le h\le1$, the cap $\{P:\operatorname{dist}(P,Q)\le h\}$ has
+$\nu$-measure exactly $h^{2(r-1)}$. In particular every nonempty open set of rays has positive
+$\nu$-measure. (Qubit: a cap of angular radius $\theta$ has area fraction $\sin^2(\theta/2)$.)
+\item[(ii)] For Hermitian $W$ and rays $P,Q$: $\abs{y_W(P)-y_W(Q)}\le s(W)\operatorname{dist}(P,Q)$.
+\item[(iii)] For Hermitian $W$: $\lambda_{\max}(W)-\Tr(W\rho)\ge\lambda_{\min}\,s(W)$. If $y_W$ is
+constant $\nu$-almost everywhere, then $W$ is a multiple of $I_V$.
+\end{enumerate}
+\end{statement}
+
+\begin{proof}
+\step{1}{1} (i).
+\pf Draw $z=g/\norm g$ with $g$ a standard complex Gaussian vector in an orthonormal basis whose first
+vector spans $Q$ (dictionary, invariant measure). Then $x_i=\abs{g_i}^2$ are independent
+exponential variables of mean one, and $\operatorname{dist}(P_z,Q)^2=1-\Tr(QP_z)=S/(x_1+S)$ with
+$S=x_2+\dots+x_r$. For $0\le u<1$ put $c=u/(1-u)$; the event $S/(x_1+S)\le u$ is $S\le cx_1$, whose
+probability given $S$ is $e^{-S/c}$. Hence the probability is
+$\E e^{-S/c}=(1+1/c)^{-(r-1)}=u^{r-1}$. Put $u=h^2$; the case $h=1$ is the whole space. An open set
+containing a ray contains a cap around it.
+\step{1}{2} (ii).
+\pf $P-Q$ is Hermitian, traceless and of rank at most two, so its eigenvalues are $\pm d$ with
+$2d=\norm{P-Q}_1=2\operatorname{dist}(P,Q)$ (dictionary, distance). Writing
+$P-Q=d(\ket u\bra u-\ket v\bra v)$ with unit $u\perp v$,
+$\Tr(W(P-Q))=d(\bra uW\ket u-\bra vW\ket v)\in[-d\,s(W),d\,s(W)]$.
+\step{1}{3} (iii).
+\pf $D=\lambda_{\max}(W)I_V-W\ge0$ gives $\Tr(\rho D)\ge\lambda_{\min}\Tr D\ge\lambda_{\min}\lambda_{\max}(D)
+=\lambda_{\min}s(W)$, the same trace argument as \texttt{rf-duality}, proof step $\langle1\rangle4$.
+For the second claim: if $y_W(P_0)\ne c$ at some ray $P_0$, then by continuity $y_W\ne c$ on an
+open set around $P_0$, which has positive measure by (i). So $\bra z(W-cI_V)\ket z=0$ for every unit
+$z\in V$, and $W=cI_V$ by polarisation.
+\qedstep{1} \pf Steps $\langle1\rangle1$--$\langle1\rangle3$.
+\end{proof}
+
+\begin{statement}[1: the fitted path and its equation]
+Assume \usehyp{H1}--\usehyp{H2}.
+\begin{enumerate}
+\item[(a)] For every real $\beta$ there is exactly one $K(\beta)\in\mathfrak h_0$ such that
+$p_\beta:=p_{K(\beta),\beta}$ has mean $\int P\,p_\beta\,\dd\nu=\rho$. For $\beta>0$, with $\tau=1/\beta$
+and $W_\beta=K(\beta)/\beta$, the law $p_\beta\nu$ is the unique minimiser in the dictionary's
+regularised roof, $p_\beta=p_\tau\propto e^{-g_{W_\beta}/\tau}$ is its Gibbs density, and
+\[
+ \roof_\tau(\rho)=\Tr(W_\beta\rho)-\tau\ln\int e^{-\beta g_{W_\beta}}\dd\nu .
+\]
+At $\beta=0$, $p_0\nu$ is the unique law of largest entropy (least $D(\cdot\Vert\nu)$) in
+$\mathcal M(\rho)$.
+\item[(b)] $\beta\mapsto K(\beta)$ is infinitely differentiable on $\R$, and
+\begin{equation}\label{eq:al-flow-ode}
+ C_\beta\,K'(\beta)=c_\beta,
+\end{equation}
+where $C_\beta$ is the covariance of $p_\beta\nu$ (dictionary, $C_\mu$), positive definite on
+$\mathfrak h_0$, and $c_\beta\in\mathfrak h_0$ is the cost covariance,
+$\Tr(Xc_\beta)=\int y_Xf\,p_\beta\,\dd\nu-\Tr(X\rho)\int fp_\beta\,\dd\nu$ for all $X\in\mathfrak h_0$.
+\item[(c)] For every ray $P$, $\beta\mapsto p_\beta(P)$ is differentiable and
+\begin{equation}\label{eq:al-flow-path}
+ \boxed{\ \partial_\beta p_\beta=-p_\beta\,(f-\Pi_{p_\beta}f),\qquad
+ \Pi_{p_\beta}f=y_{K'(\beta)}+\int fp_\beta\,\dd\nu-\Tr(K'(\beta)\rho).\ }
+\end{equation}
+\item[(d)] With the residual variance $V(\beta)=\int(f-\Pi_{p_\beta}f)^2p_\beta\,\dd\nu
+=\Var_{p_\beta\nu}(f)-\Tr(c_\beta C_\beta^{-1}c_\beta)$,
+\[
+ \frac{\dd}{\dd\beta}\int f\,p_\beta\,\dd\nu=-V(\beta)\le0 .
+\]
+\item[(e)] (Exact discrete steps.) For $\beta\ge0$ and every step $b>0$, $p_{\beta+b}\nu$ is the
+unique minimiser of $\int f\,\dd\mu+b^{-1}D(\mu\Vert p_\beta\nu)$ over $\mu\in\mathcal M(\rho)$.
+\end{enumerate}
+\end{statement}
+
+\begin{proof}
+\step{1}{1} For fixed $\beta$ the function $\Phi_\beta(K)=\ln Z(K,\beta)-\Tr(K\rho)$ on $\mathfrak h_0$
+is infinitely differentiable, with
+\[
+ \partial_X\Phi_\beta(K)=\Tr\big(X(m_{K,\beta}-\rho)\big),\qquad
+ \partial_X\partial_Y\Phi_\beta(K)=C_{p_{K,\beta}\nu}(X,Y),
+\]
+where $m_{K,\beta}=\int P\,p_{K,\beta}\,\dd\nu$; the covariance is positive definite on $\mathfrak h_0$.
+\pf The integrand $e^{\Tr(KP)-\beta f(P)}$ and all its partial derivatives in $(K,\beta)$ are
+polynomials in the entries of $P$ and in $f(P)$ times the exponential: continuous in $(K,\beta,P)$
+and bounded for $(K,\beta)$ in a bounded set, since rays form a compact set and $f$ is bounded. So
+derivatives may be taken under the integral (dominated convergence), in $K$ and in $\beta$ jointly.
+The formulas follow from $\partial_X e^{y_K}=y_Xe^{y_K}$ and the quotient rule. The second
+derivative in direction $X$ is the variance of $y_X$ under $p_{K,\beta}\nu$; it vanishes only if
+$y_X$ is constant $\nu$-almost everywhere ($p_{K,\beta}>0$), hence by Lemma (iii) only if $X$ is a
+multiple of $I_V$, i.e.\ $X=0$ in $\mathfrak h_0$.
+\step{1}{2} $\Phi_\beta$ grows at least linearly: for every $K\in\mathfrak h_0$,
+\[
+ \Phi_\beta(K)\ge 2(r-1)\ln(\lambda_{\min}/2)-\abs\beta\norm f_\infty+\lambda_{\min}s(K)/2 .
+\]
+\pf Let $u$ be a top eigenvector of $K$ and $h=\lambda_{\min}/2\le1$. On the cap of radius $h$ around
+$P_u$, Lemma (ii) gives $y_K\ge\lambda_{\max}(K)-s(K)h$, so by Lemma (iii)
+$y_K-\Tr(K\rho)\ge\lambda_{\min}s(K)-s(K)\lambda_{\min}/2$. Bound $Z(K,\beta)$ below by the integral
+over the cap, of measure $h^{2(r-1)}$ (Lemma (i)), and use $e^{-\beta f}\ge e^{-\abs\beta\norm f_\infty}$.
+\step{1}{3} (a), existence and uniqueness of $K(\beta)$.
+\pf $s$ is a norm on $\mathfrak h_0$ (it vanishes only on multiples of $I_V$), so by step
+$\langle1\rangle2$ the sets $\{\Phi_\beta\le c\}$ are closed and bounded, and the continuous $\Phi_\beta$
+attains its minimum. At a minimum the derivative vanishes: $\Tr(X(m-\rho))=0$ for all traceless $X$,
+so $m-\rho$ is a multiple of $I_V$, and equal traces force $m=\rho$. Conversely, each $K$ with
+$m_{K,\beta}=\rho$ is a critical point; $\Phi_\beta$ is strictly convex along every line by step
+$\langle1\rangle1$, so it has at most one critical point.
+\step{1}{4} (a), the variational characterisations.
+\pf Let $\mu\in\mathcal M(\rho)$ with $D(\mu\Vert\nu)<\infty$, $\mu=q\,\nu$. Since
+$\ln p_\beta=y_{K(\beta)}-\beta f-\ln Z(K(\beta),\beta)$ and $\int y_{K}q\,\dd\nu=\Tr(K\rho)$,
+\[
+ \beta\!\int fq\,\dd\nu+\int q\ln q\,\dd\nu
+ =\int q\ln\frac q{p_\beta}\,\dd\nu+\Tr(K(\beta)\rho)-\ln Z(K(\beta),\beta).
+\]
+The first term on the right is $D(\mu\Vert p_\beta\nu)\ge0$, with equality only at $q=p_\beta$
+(Jensen's inequality for the strictly convex $t\ln t$). So $p_\beta\nu$ is the unique minimiser of
+$\beta\int f\,\dd\mu+D(\mu\Vert\nu)$; for $\beta>0$ divide by $\beta$ to get the regularised roof and
+its value ($\Tr(K\rho)/\beta=\Tr(W_\beta\rho)$, and $y_K-\beta f=-\beta g_{W_\beta}$); at $\beta=0$ it
+is the least $D(\cdot\Vert\nu)$.
+\step{1}{5} (b).
+\pf Put $G(K,\beta)=m_{K,\beta}-\rho$, an infinitely differentiable map $\mathfrak h_0\times\R\to\mathfrak h_0$
+(step $\langle1\rangle1$; $m$ and $\rho$ have trace one). Its derivative in $K$ is the covariance
+form, invertible by step $\langle1\rangle1$. By the implicit function theorem, near each
+$(K(\beta_0),\beta_0)$ the zeros of $G$ form the graph of an infinitely differentiable function of
+$\beta$; by the uniqueness in step $\langle1\rangle3$ that function is $K$. Differentiating
+$G(K(\beta),\beta)=0$: the $K$-derivative contributes $C_\beta K'$, and the $\beta$-derivative of
+$\int y_X p_{K,\beta}\,\dd\nu$ is $-(\int y_Xfp\,\dd\nu-\int y_Xp\,\dd\nu\int fp\,\dd\nu)=-\Tr(Xc_\beta)$.
+\step{1}{6} (c).
+\pf $\ln p_\beta(P)=y_{K(\beta)}(P)-\beta f(P)-\ln Z(K(\beta),\beta)$ is differentiable in $\beta$
+(step $\langle1\rangle5$), with derivative $y_{K'}-f-\ell$, where by step $\langle1\rangle1$
+$\ell=\frac{\dd}{\dd\beta}\ln Z=\Tr(K'\rho)-\int fp_\beta\,\dd\nu$. So $\partial_\beta p_\beta=-p_\beta\,\epsilon_\beta$
+with $\epsilon_\beta=f-y_{K'}-\int fp_\beta\,\dd\nu+\Tr(K'\rho)$ (the residual).
+Differentiating $\int p_\beta\,\dd\nu=1$ and $\int Pp_\beta\,\dd\nu=\rho$ under the integral (allowed by
+step $\langle1\rangle1$) gives $\int\epsilon_\beta p_\beta\,\dd\nu=0$ and $\int y_X\epsilon_\beta p_\beta\,\dd\nu=0$ for
+all traceless $X$, hence for all Hermitian $X$. So $\epsilon_\beta$ is orthogonal in $L^2(p_\beta\nu)$ to every
+observable, while $f-\epsilon_\beta$ is an observable: $f-\epsilon_\beta$ is the least-squares prediction, unique since
+observables form a finite-dimensional space on which $\int y_A^2p_\beta\,\dd\nu$ vanishes only at $A=0$
+(Lemma (iii) with constant $0$).
+\step{1}{7} (d).
+\pf Differentiate under the integral (step $\langle1\rangle1$):
+$\frac{\dd}{\dd\beta}\int fp_\beta=-\int f\epsilon_\beta p_\beta=-\int\epsilon_\beta^2p_\beta-\int(f-\epsilon_\beta)\epsilon_\beta p_\beta$,
+and the last term is zero by orthogonality. For the second form of $V$: by step $\langle1\rangle5$ and
+the normal equations, $\Pi_{p_\beta}f-\int fp_\beta$ is the centred $y_{K'}$, of variance
+$C_\beta(K',K')=\Tr(c_\beta C_\beta^{-1}c_\beta)$, and Pythagoras gives
+$\Var(f)=\Var(\Pi f)+V$.
+\step{1}{8} (e).
+\pf For $\mu=q\,\nu$ with $D(\mu\Vert p_\beta\nu)<\infty$, write $\Delta=K(\beta+b)-K(\beta)$. Then
+$\ln(p_{\beta+b}/p_\beta)=y_\Delta-bf-\ln\big(Z(K(\beta+b),\beta+b)/Z(K(\beta),\beta)\big)$, so
+\[
+ b\!\int fq\,\dd\nu+\int q\ln\frac q{p_\beta}\,\dd\nu
+ =\int q\ln\frac q{p_{\beta+b}}\,\dd\nu+\Tr(\Delta\rho)-\ln\frac{Z(K(\beta+b),\beta+b)}{Z(K(\beta),\beta)} ,
+\]
+and the argument of step $\langle1\rangle4$ applies: the minimum is attained exactly at $q=p_{\beta+b}$.
+\qedstep{1} \pf Steps $\langle1\rangle3$--$\langle1\rangle8$.
+\end{proof}
+
+\begin{statement}[2: the excess cost and the error of stopping]
+Assume \usehyp{H1}--\usehyp{H2}; let $\beta>0$, $\tau=1/\beta$, and write
+\[
+ E(\beta)=\int fp_\beta\,\dd\nu-\roof_f(\rho),\qquad
+ \mathcal G(\beta)=\int\big(g_{W_\beta}-e(W_\beta)\big)p_\beta\,\dd\nu
+ =\int fp_\beta\,\dd\nu-\big[\Tr(W_\beta\rho)+e(W_\beta)\big].
+\]
+\begin{enumerate}
+\item[(a)] (Exact excess.) $E$ is nonincreasing, $E(\beta)\to0$ as $\beta\to\infty$, and
+\[
+ \boxed{\ \int f\,p_\beta\,\dd\nu-\roof_f(\rho)=\int_\beta^\infty\norm{f-\Pi_{p_s}f}^2_{L^2(p_s\nu)}\,\dd s .\ }
+\]
+\item[(b)] (Computable bound.) $0\le E(\beta)\le\mathcal G(\beta)$, and $\mathcal G(\beta)-E(\beta)=\roof_f(\rho)-[\Tr(W_\beta\rho)+e(W_\beta)]\ge0$
+is the dual gap of $W_\beta$.
+\item[(c)] For every $0<h\le1$: $\ \mathcal G(\beta)\le m_f(h)+s(W_\beta)\,h+2(r-1)\tau\ln(1/h)$.
+\item[(d)] The fields stay bounded: $s(W_\beta)\le B(\tau)$, where
+\[
+ B(\tau)=\frac2{\lambda_{\min}}\Big[\osc f+m_f(\lambda_{\min}/2)+2(r-1)\tau\ln\frac2{\lambda_{\min}}\Big]
+ \le\frac4{\lambda_{\min}}\Big[\osc f+(r-1)\tau\ln\frac2{\lambda_{\min}}\Big].
+\]
+Consequently $E(\beta)\le\inf_{0<h\le1}\{m_f(h)+B(\tau)h+2(r-1)\tau\ln(1/h)\}$; if $f$ is Lipschitz,
+with $L=\operatorname{Lip}(f)+B(\tau)$ and $\tau\le L/(2(r-1))$,
+\[
+ E(\beta)\le 2(r-1)\tau\Big[1+\ln\frac{L}{2(r-1)\tau}\Big].
+\]
+\item[(e)] (Limits.) Every limit point of $W_\beta$ ($\beta\to\infty$, traceless gauge) is an optimal
+witness, and every weak limit of a sequence $p_{\beta_n}\nu$ with $\beta_n\to\infty$ (convergence of the
+average of every continuous function) is an optimal law. Under \usehyp{H3}, $W_\beta$ converges to the
+unique traceless optimal witness.
+\end{enumerate}
+\end{statement}
+
+\begin{proof}
+\step{1}{1} (b).
+\pf Since $p_\beta\nu\in\mathcal M(\rho)$, $\int y_{W_\beta}p_\beta\,\dd\nu=\Tr(W_\beta\rho)$ gives the two
+expressions of $\mathcal G$. The roof is at most the cost of $p_\beta\nu$ and at least the dual value
+of any witness (\texttt{rf-duality}, first Statement; the gap identity of its proof, step
+$\langle1\rangle4$), so $0\le E\le\mathcal G$ and $\mathcal G-E$ is the dual gap.
+\step{1}{2} (c).
+\pf Put $a=g_{W_\beta}-e(W_\beta)\ge0$ and $\zeta(t)=\ln\int e^{-ta}\,\dd\nu$ for $t\ge0$. Then
+$p_\beta=e^{-\beta a}/e^{\zeta(\beta)}$ (step $\langle1\rangle4$ of Statement~1), so
+$\mathcal G(\beta)=\int ap_\beta=-\zeta'(\beta)$. $\zeta$ is convex ($\zeta''$ is a variance, as in step
+$\langle1\rangle1$ of Statement~1) and $\zeta(0)=0$, hence
+$0=\zeta(0)\ge\zeta(\beta)-\beta\zeta'(\beta)$, i.e.\ $\mathcal G(\beta)\le-\zeta(\beta)/\beta$. Let
+$P_*$ be a ray where $g_{W_\beta}$ is least (it is continuous on a compact set). (Here $W_\beta$ is held fixed and only $t$ varies.) On the cap of radius $h$
+around $P_*$, H2 and Lemma (ii) give $a\le m_f(h)+s(W_\beta)h$; the cap has measure $h^{2(r-1)}$
+(Lemma (i)). So $-\zeta(\beta)\le\beta(m_f(h)+s(W_\beta)h)+2(r-1)\ln(1/h)$.
+\step{1}{3} (d).
+\pf By Statement~1(a) and the bound of step $\langle1\rangle2$ applied to
+$-\tau\ln\int e^{-\beta g_W}\dd\nu=e(W)-\tau\zeta(\beta)$,
+\[
+ \roof_f(\rho)\le\roof_\tau(\rho)=\Tr(W_\beta\rho)+e(W_\beta)-\tau\zeta(\beta)
+ \le\Tr(W_\beta\rho)+e(W_\beta)+m_f(h)+s(W_\beta)h+2(r-1)\tau\ln(1/h)
+\]
+(the first inequality because $D\ge0$). Evaluating $g_{W_\beta}$ at a top eigenvector of $W_\beta$ and
+using Lemma (iii): $\Tr(W_\beta\rho)+e(W_\beta)\le\max f-\lambda_{\min}s(W_\beta)$. Take $h=\lambda_{\min}/2$
+(which is $\le1$, since $\lambda_{\min}\le1/r$) and use $\max f-\roof_f(\rho)\le\osc f$:
+$\lambda_{\min}s(W_\beta)/2\le\osc f+m_f(\lambda_{\min}/2)+2(r-1)\tau\ln(2/\lambda_{\min})$. The second
+form of $B$ uses $m_f\le\osc f$. The bound on $E$ combines (b), (c) and (d); for Lipschitz $f$,
+$m_f(h)\le\operatorname{Lip}(f)h$ and $h=2(r-1)\tau/L\le1$ gives the display.
+\step{1}{4} (a).
+\pf By Statement~1(d), $E$ is differentiable with $E'=-V\le0$. By (d), $B(\tau)\le B(1)$ for $\beta\ge1$,
+so (c) gives $\limsup_{\beta\to\infty}E(\beta)\le m_f(h)+B(1)h$ for every $h$, and $m_f(h)\to0$ as $h\to0$;
+with $E\ge0$, $E(\beta)\to0$. Then $E(\beta)=E(\beta)-\lim_{S\to\infty}E(S)=\lim_S\int_\beta^SV(s)\,\dd s$,
+and the integral of the nonnegative $V$ over $[\beta,\infty)$ is this limit.
+\step{1}{5} (e).
+\pf A traceless $W$ has $\norm W_{\rm op}\le s(W)$, so by (d) the $W_\beta$, $\beta\ge1$, lie in a
+bounded set. The dual value $\Tr(W\rho)+e(W)$ is continuous in $W$
+($\abs{e(W)-e(W')}\le\norm{W-W'}_{\rm op}$). By (b), (c), (d) and (a),
+$\Tr(W_\beta\rho)+e(W_\beta)\ge\roof_f(\rho)-\mathcal G(\beta)+E(\beta)\ge\roof_f(\rho)-\inf_h\{m_f(h)+B(1)h+2(r-1)\tau\ln(1/h)\}\to\roof_f(\rho)$,
+so a limit point has dual value at least, hence (by \texttt{rf-duality}) equal to, the roof. For laws: the mean
+$\int P\,\dd\mu$ and the cost $\int f\,\dd\mu$ are averages of continuous functions, so a weak limit has
+mean $\rho$ and cost $\lim\int fp_{\beta_n}=\roof_f(\rho)$ by (a). Under H3, the traceless optimal witness
+$W_*$ is unique: the proof of \texttt{bo-lift}, second Statement, step $\langle1\rangle4$, uses only
+differentiability of $f$ along rays (H3) and a finite optimal ensemble (\texttt{rf-duality}). A bounded
+family whose only limit point is $W_*$ converges to $W_*$.
+\qedstep{1} \pf Steps $\langle1\rangle1$--$\langle1\rangle5$.
+\end{proof}
+
+\begin{remark}[The path as an algorithm]
+Statement~1(b) is an ordinary differential equation for the traceless matrix $K$ (real dimension $r^2-1$):
+\[
+ K'(\beta)=C_\beta^{-1}c_\beta,\qquad K(0)=\text{the field of the largest-entropy law of }\rho .
+\]
+For the cost-unit field $W_\beta=K(\beta)/\beta$ of the dictionary's Gibbs density it reads
+$\beta\,W_\beta'=C_\beta^{-1}\operatorname{Cov}_{p_\beta\nu}(P,g_{W_\beta})$: the field moves by the regression
+of the current adjusted cost on the ray. $K(0)$ solves the $\beta=0$ fitting problem, which for
+$\rho=I/r$ is $K(0)=0$. Each step needs the mean and covariance of $p_{K,\beta}\nu$, integrals over rays
+(quadrature for small $r$, sampling otherwise), and numerical drift of the mean is removed by a few Newton
+steps on the strictly convex $\Phi_\beta$ of Statement~1 (its Hessian is $C_\beta$). Statement~1(e) says the
+same path is generated exactly by entropic proximal steps of any size $b$: from $p_\beta$, reweight by
+$e^{-bf}$ and refit the mean. What stopping at $\beta$ costs: the exact error is the tail integral of
+Statement~2(a), which needs the future of the path and so is not itself computable; Statement~2(b) gives
+the computable certificate $\mathcal G(\beta)$, which needs a lower bound on the global minimum $e(W_\beta)$
+of $g_{W_\beta}$ over rays (for a qubit a one-dimensional problem; in general as hard as the roof's
+certificate problem); and Statement~2(c),(d) give the a priori rate $E(\beta)=O\big((r-1)\tau\ln(1/\tau)\big)$
+for Lipschitz costs, with constants depending on $r$, $\lambda_{\min}$, $\osc f$ and $\operatorname{Lip}(f)$.
+The covariance $C_\beta$ need not stay well conditioned as $\beta\to\infty$: in the qubit check below its
+least eigenvalue falls like $1/\beta$ (the law concentrates on a circle), so the equation becomes stiff.
+\end{remark}
+
+\begin{remark}[What stays a guess: transport instead of reweighting]
+The path above changes the weights of rays; it never moves a ray. The session proposes instead a
+\emph{transport} (diffusion) flow at fixed $\tau$: move each ray with velocity $-v$, where, for a qubit,
+$v$ is the tangent vector field $\nabla(f+\tau\ln p)$ on the Bloch sphere minus its least-squares fit (in
+$L^2(p\nu)$, vector-valued) by the gradients $\nabla y_A$ of observables; in weak form
+$\frac{\dd}{\dd t}\int\phi\,p\,\dd\nu=-\int\langle\nabla\phi,v\rangle p\,\dd\nu$ for smooth $\phi$, with the
+analogous gradient on rays in higher rank. For a \emph{smooth positive solution, if one exists}, two
+formal identities hold: taking $\phi=y_A$ shows the mean stays $\rho$, and taking $\phi=f+\tau\ln p$ shows
+the free energy $\int fp+\tau\int p\ln p$ decreases at rate $\int\abs v^2p\,\dd\nu$, which vanishes only if
+$f+\tau\ln p$ is an observable, i.e.\ at the Gibbs density $p_\beta$ (Statement~1(a)). \textbf{None of the
+following is proved, here or elsewhere in this project, and each is a guess:} (1) that the flow has
+solutions, unique and positive, for a differentiable $f$ on rays with the $r^2-1$ constraints; (2) that
+solutions converge to $p_\beta$, and at what rate; (3) that some cooling schedule $\tau(t)\to0$ drives the
+mean cost to $\roof_f(\rho)$ at a stated rate. What would be needed: for (1), an existence theory for this
+nonlocal, nonlinear equation, e.g.\ by the implicit scheme of minimising
+$h\,\mathcal F(p)+(\text{squared transport distance to }p^{\rm old})$ at fixed mean, as
+Eberle--Niethammer--Schlichting do on the line with one scalar mean constraint (their Eqs.~(1.1)--(1.3),
+Thm.~3.4); for (2), an inequality $\int\abs v^2p\,\dd\nu\ge\kappa(\tau)\,[\mathcal F(p)-\mathcal F(p_\beta)]$
+(a constrained logarithmic Sobolev inequality), which gives decay $e^{-\kappa t}$ as in their Thm.~4.8,
+where the rate is the inverse of such a constant; when $f$ has separated low-cost regions $\kappa(\tau)$ is
+expected to be exponentially small in $1/\tau$, so no useful uniform rate should be expected without
+structure; for (3), (2) with explicit dependence of $\kappa$ on $\tau$. The reweighting path of this node
+sidesteps all three: it needs no derivative of $f$, no existence theory beyond the implicit function
+theorem, and its error is the exact formula of Statement~2(a).
+\end{remark}
+
+\begin{remark}[What is not established]
+The rate in Statement~2(d) is a bound, not the asymptotics: in the qubit check $E(\beta)\approx 1/(2\beta)$
+(numerical), smaller than the bound by a logarithm and a constant. No lower bound on $E$ is proved. Convergence of $W_\beta$ without H3
+(several optimal witnesses) and convergence of $p_\beta\nu$ itself (rather than of subsequences) are open.
+Nothing here concerns the transport flow beyond the formal identities of the previous remark.
+The node does not use \texttt{rf-continuity}: the limit $E(\beta)\to0$ comes from the certificate of
+Statement~2(b)--(d), which also gives a rate; smearing an optimal ensemble over caps and invoking continuity of
+the roof would give the limit without a rate.
+\end{remark}
+
+\begin{remark}[Closest prior results]
+For a family $e^{\langle\theta,\phi\rangle}$ with base measure, Wainwright--Jordan, Sec.~3.5, Prop.~2,
+Eqs.~(3.41a,b), state that the derivatives of the log-partition function are the mean and covariance of
+the statistic $\phi$, and Thm.~1 that in a minimal family every interior mean is attained. With base measure
+$e^{-\beta f}\nu$ and statistic $P$ this is Statement~1(a)'s existence (the interior of the set of means is
+the set of full-rank states on $V$); the node proves it directly with the quantitative growth bound of step
+$\langle1\rangle2$. Brody--Hughston, Eqs.~(11)--(13) and (16), give the $\beta=0$ law on rays with prescribed
+density matrix and its covariance. Without any constraint, Eq.~(3.41b) with $\phi=f$ gives
+$\frac{\dd}{\dd\beta}\int fp=-\Var(f)$ (energy fluctuations equal the heat capacity). The node's identity
+\eqref{eq:al-flow-path} is the constrained version: the variance is replaced by the variance of what the
+observables fail to predict, and the excess cost is its tail integral. The exact entropic proximal step,
+Statement~1(e), is a multiplicative-weights (in optimisation: mirror-descent) step for the linear cost, constrained to a fixed mean; we cite no source for it. What the node adds:
+the path at a fixed density matrix, the exact excess formula with its limit, a computable certificate along
+the path, explicit constants $B(\tau)$ in terms of $r$, $\lambda_{\min}$ and $\osc f$ (compare the optimal
+witnesses' spread $\le\osc f/\lambda_{\min}$ from \texttt{rf-duality}), and the convergence of the field.
+\end{remark}
+
+\paragraph{Check (numerical).}
+The script \texttt{test/al-flow/check\_al-flow.py} (run as
+\texttt{bin/light -- .venv/bin/python test/al-flow/check\_al-flow.py}, about 17\,s, deterministic) takes one
+qubit, $f=\Tr(ZP)^2$ and $\rho$ with Bloch vector $(0.3,0.2,0.4)$, so $\roof_f(\rho)=0.16$ exactly
+(\texttt{rf-duality}, opening example) and $\lambda_{\min}\approx0.2307$. Integrals over the sphere use composite
+Gauss--Legendre panels in the height (refined at height $0.4$) and the trapezoid rule in the angle (57\,344
+points; a finer grid changes $\int fp_\beta$ by at most $1.1\cdot10^{-16}$). It integrates the equation
+$K'=C_\beta^{-1}c_\beta$ from the largest-entropy field up to $\beta=10^5$ (DOP853, relative tolerance $10^{-11}$),
+carrying $J(\beta)=\int_0^\beta V$, and at twelve checkpoints $0.5\le\beta\le10^4$ compares with an independent
+Newton fit of the mean. All numbers are in \texttt{runs/al-flow/check.txt}. Results (numerical): the ODE field
+agrees with the Newton field to relative $2.3\cdot10^{-11}$ and its mean drifts from $\rho$ by at most
+$9.3\cdot10^{-12}$; the excess computed directly, $\int fp_\beta-0.16$, agrees with the formula
+$\int_\beta^\infty V$ to $1.2\cdot10^{-11}$ at every checkpoint (the tail beyond $10^5$ estimated as
+$10^5\,V(10^5)$), and the tail-free differences $E(\beta_i)-E(\beta_{i+1})=\int_{\beta_i}^{\beta_{i+1}}V$
+agree to $1.9\cdot10^{-12}$; $E(\beta)=\Var_{p_\beta\nu}(\Tr(ZP))$ holds to $6\cdot10^{-15}$. The excess falls
+from $0.1907$ at $\beta=0.5$ to $5.0\cdot10^{-5}$ at $\beta=10^4$, with $\beta E(\beta)\to0.49999$, i.e.\
+$E\approx1/(2\beta)$. The certificate $\mathcal G(\beta)$ is about $2E(\beta)$ at large $\beta$
+($1.02\cdot10^{-4}$ at $\beta=10^4$), the a priori bound of Statement~2(c) is $2.2\cdot10^{-3}$ there, the spread
+$s(W_\beta)$ (at most $8.5$, below $B(\tau)$ in every row) tends to $1.6=s(0.8\,Z)$, the spread of the unique
+optimal witness $2z_0Z$ (Statement~2(e)), and the least eigenvalue of $C_\beta$ is $5.0\cdot10^{-5}$ at
+$\beta=10^4$ (stiffness, as said in the remark on the algorithm). Tolerances: $10^{-6}$ relative for fields,
+$10^{-8}$ absolute for excesses; all rows pass.
+
+\begin{remark}[Proposed dictionary entries]
+\emph{Spread} $s(W)=\lambda_{\max}(W)-\lambda_{\rm low}(W)$ (the Lipschitz constant of $y_W$ for
+$\operatorname{dist}$). \emph{Reweighting path} $\beta\mapsto p_\beta$, $K(\beta)$, with
+$\Pi_pf$ (least-squares prediction by observables under $p\nu$) and residual variance $V(\beta)$; to
+avoid a clash with the harmonic projections $\Pi_\ell$, a later version might write $\Pi^{\rm obs}_p$.
+\emph{Excess} $E(\beta)$ and \emph{dual gap} $\mathcal G(\beta)$ of the path. The dictionary's entry
+``Gibbs density'' may name \texttt{al-flow}, Statement~1(a), beside \texttt{an-fieldfit} for existence and
+uniqueness. Qubit example: for $f=\Tr(ZP)^2$ the excess is $E(\beta)=\Var_{p_\beta\nu}(\Tr(ZP))$.
+\end{remark}
+
+\paragraph{References fetched.} None. The sources cited were read in their local copies under
+\texttt{refs/}:\\ \texttt{wainwright-2008-exponential-families},\\
+\texttt{brody-1999-information-content-quant-ph-9906085},\\
+\texttt{eberle-2017-constrained-fokker-planck-1612.01427}.
+
+\begin{remark}[Is this the natural form?]
+Yes, in the variable $\beta$. Put $\Psi(\beta)=\beta\,\roof_{1/\beta}(\rho)=\max_{K}\{\Tr(K\rho)-\ln Z(K,\beta)\}$.
+By Statement~1, $\Psi'(\beta)=\int fp_\beta$ and $\Psi''(\beta)=-V(\beta)$: $\Psi$ is concave, its slope
+is the mean cost, and its curvature is the residual variance. Statement~2(a) is then the fundamental
+theorem of calculus for $\Psi'$ together with the one fact that has content, $\Psi'(\infty)=\roof_f(\rho)$,
+which the certificate of Statement~2(b),(c) proves with a rate. In $\tau$ the same path is singular at
+$\tau=0$. A better formulation might replace the reweighting of a law on rays by the reweighting of a
+law on finitely many rays (an ensemble), which is what an algorithm in rank $r\ge3$ will do; that is not
+the same path and nothing here covers it.
+\end{remark}
