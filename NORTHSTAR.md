@@ -31,15 +31,31 @@ states is called `CP^{d-1}` (for a qubit it is the Bloch sphere). `P_ψ = |ψ⟩
    measure `μ` gives the `N`-boson state `∫ P_ψ^{⊗N} dμ`, a mixture of condensates.
    *To obtain:* the exact relation between square-integrable functions on `CP^{d-1}` and the
    bosonic Fock space over `C^d`, in the form that is most natural for roofs.
+   *After wave 1:* the expected form is that the functions are a Fock space with the modes
+   doubled, one kind of boson for the ket and one for the bra, with equal numbers of each and no
+   pair that can annihilate. Roofs are controlled by the largest value of a function, not its
+   mean square, so the statement that matters for them is that `N`-boson observables approximate
+   every continuous function uniformly.
 4. **A roof is a many-boson problem.** *To obtain:* the roof written with creation and
    annihilation operators, as a lowest-energy problem for a Bose field at a fixed one-particle
    density matrix. "Field" is meant in the second-quantised sense of Bratteli and Robinson. This
    is a many-body system with no space dimension, not a sigma model.
+   *After wave 1:* the statement has three parts. Among mixtures of condensates the lowest
+   energy is the roof exactly, for every `N` (known). Among all `N`-boson states it is strictly
+   lower at every finite `N`: bosons in a state that no common pure state can produce pay less.
+   The difference vanishes like `1/N`, with an explicit constant. The third part is the theorem
+   of step 4; the first is its lemma and the second shows that the limit is needed.
 5. **Entanglement of formation is condensate physics.** The entanglement cost and its relatives
    are statements about many particles prepared in the same state and what can be done to them,
    so a condensate was in the background all along. *To obtain:* the entanglement of formation,
    then the entanglement cost, as rigorous statements about that Bose system, and an account of
    why this had to work.
+   *After wave 1:* formation fits as hoped. Cost needs a second limit, over the number of copies
+   of `ρ`, and in the Bose system of step 4 the two limits do not commute: the bosons must be
+   exponentially many in the number of copies. We do not accept that as the last word. A second
+   Bose system is on the table: `n` copies of a purification of `ρ` are themselves a condensate
+   of `n` bosons, and by step 1 the ensembles of `ρ^{⊗n}` are the measurements on its reference
+   modes. Whether cost is natural there is a question of wave 2.
 
 ## The points of view
 
@@ -49,7 +65,7 @@ The same objects, seen four ways. Each must end in theorems, and the theorems mu
 |---|---|---|
 | Probability and convexity | a linear programme over measures with a fixed average | step 1; duality and the structure of optimal measures; which roofs have closed formulas, and why |
 | Many bosons, quantum fields | a lowest-energy problem at a fixed one-particle density matrix | steps 3–5; what the non-classical states of the Bose system mean for the roof |
-| Symplectic geometry | a problem on a phase space, `CP^{d-1}`, whose average map `μ ↦ ∫ P dμ` comes from the symmetry group | what the geometry of that map gives; the classical limit with `ħ = 1/N` |
+| Symplectic geometry | a problem on a phase space, `CP^{d-1}`, whose average map `μ ↦ ∫ P dμ` comes from the symmetry group | what the geometry of that map gives; the classical limit with `ħ = 1/N`; a use of the Duistermaat–Heckman theorem that is not forced (the user's wish; wave 1 found one, the partition function of free bosons, and it has computed no roof yet) |
 | Analysis and differential equations | the largest convex function below `f`; the limit of a smoothing flow | the equation the roof solves; diffusion-like and transport-like algorithms |
 
 Other points of view are welcome. The four above are the start, not a fence.
