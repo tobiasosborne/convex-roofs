@@ -9,3 +9,4 @@
 | 09:22 | go (88%/96.1%) | go (34%/39.2%) | hold | hold | review fd-fock r1 (Opus). **Slip:** 88 s after the previous run. Next run not before 09:27:37 |
 
 **Decision (09:23Z).** The two clauses of the pace rule (check before every dispatch; at most one check every five minutes) conflict when dispatches come less than five minutes apart. From now on a reading less than five minutes old counts as the check for a dispatch; a new reading is taken only when the last one is at least five minutes old.
+| 09:23 | (reading of 09:22) | | | | review rf-duality + rf-continuity r1 (Opus) |

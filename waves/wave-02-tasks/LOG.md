@@ -15,3 +15,4 @@
 | 09:20 | research sh-reference | Astra | …7ed0fbc5 | running |
 | 09:21 | fd-ensembles minor fixes | Astra | …6df664f0 | running |
 | 09:22 | review fd-fock r1 | Opus 5.5 (high) | …997292c9 | running |
+| 09:23 | review rf-duality + rf-continuity r1 | Opus 5.5 (high) | …e03e9589 | running |

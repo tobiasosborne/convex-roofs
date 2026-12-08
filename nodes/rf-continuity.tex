@@ -1,0 +1,112 @@
+\nodehead{rf-continuity}{A continuous roof through changes of rank}{draft}
+  {\texttt{rf-duality}, existence of an optimal ensemble on at most $r^2$ rays}
+
+\hyp{H1}{All states act on the same $\C^d$, $1\le d<\infty$.
+Convergence means convergence of their matrix entries.}
+\hyp{H2}{$f$ and, when used, $g$ are real continuous costs on all rays of $\C^d$.}
+
+\begin{statement}[Continuity in the state and in the cost]
+The function $\rho\mapsto\roof_f(\rho)$ is continuous on the whole state
+space, including limits at which the rank drops. For every state $\rho$,
+\[
+  \abs{\roof_f(\rho)-\roof_g(\rho)}\le\norm{f-g}_\infty,
+  \qquad \sup_{\rho}\abs{\roof_f(\rho)-\roof_g(\rho)}=\norm{f-g}_\infty .
+\]
+Here the norm on the right is the maximum over pure states. The constant $1$
+is independent of the dimension and of the least positive eigenvalue.
+\end{statement}
+
+\begin{proof}
+\step{1}{1} All states can use the same compact set of lists of vectors.
+\pf Take $L=d^2$ and let $\mathcal U$ consist of the lists $(v_1,\ldots,v_L)$
+in $\C^d$ with $\sum_i\ket{v_i}\bra{v_i}=I$. This condition is closed and
+implies $\norm{v_i}\le1$, so $\mathcal U$ is compact. It contains an
+orthonormal basis padded with zeros. For a column $x$, put
+\[
+  F_f(x)=
+  \begin{cases}
+    \norm{x}^2 f(P_{x/\norm{x}}),&x\ne0,\\
+    0,&x=0 .
+  \end{cases}
+\]
+A list $v\in\mathcal U$ gives columns $x_i=\sqrt\sigma\,v_i$ at every input
+state $\sigma$. Their outer products sum to $\sigma$, so their squared lengths
+and rays form a preparation of cost $\sum_i F_f(x_i)$, omitting zero columns.
+
+\step{1}{2} For each $\rho$ one of these lists attains its roof.
+\pf Take an optimum of length $k\le r^2$ from \texttt{rf-duality}, where
+$r=\dim V$ and $V=\supp\rho$. Its columns $x_i=\sqrt{p_i}z_i$ satisfy
+$\sum_i\ket{x_i}\bra{x_i}=\rho$. The vectors $v_i=\rho^{-1/2}x_i$ have
+outer products summing to the projector onto $V$. Append an orthonormal
+basis of $V^\perp$ to complete this sum to $I$, then zeros to reach $L$.
+There is room because $k+d-r\le r^2+d-r\le d^2$. Multiplication by
+$\sqrt\rho$ recovers the optimal columns and sends the appended vectors
+to zero. Together with step $\langle1\rangle1$ this gives
+\[
+     \roof_f(\sigma)=\min_{v\in\mathcal U} C_f(\sigma,v),
+     \qquad C_f(\sigma,v)=\sum_{i=1}^{L} F_f(\sqrt\sigma\,v_i).
+\]
+
+\step{1}{3} $C_f$ depends continuously on the state, uniformly over the lists.
+\pf At zero, $\abs{F_f(x)}\le\norm{f}_\infty\norm{x}^2$ by H2. Away from
+zero continuity follows from the ray map $x\mapsto\ket{x}\bra{x}/\norm{x}^2$.
+The positive square root is also continuous at singular states. Indeed if
+$\sigma_j\to\rho$, the matrices $\sqrt{\sigma_j}$ are bounded. Every
+convergent subsequence of them has a positive limit squaring to $\rho$, which
+must be the unique positive square root $\sqrt\rho$. Compactness in finite
+dimensions gives convergence of the whole sequence. Thus $C_f$ is jointly
+continuous on the compact product of the state space and $\mathcal U$, hence
+uniformly continuous. For any states $\rho,\sigma$, step $\langle1\rangle2$
+gives
+\[
+   \abs{\roof_f(\sigma)-\roof_f(\rho)}
+       \le\max_{v\in\mathcal U}\abs{C_f(\sigma,v)-C_f(\rho,v)} .
+\]
+The right-hand side tends to zero as $\sigma\to\rho$.
+
+\step{1}{4} Changing the cost changes the roof by at most the uniform error.
+\pf Every feasible law has $\int f\,\dd\mu\le\int g\,\dd\mu+\norm{f-g}_\infty$.
+Minimise and interchange $f,g$. At a pure state attaining the maximum of
+$\abs{f-g}$ the only feasible law is that point mass, giving equality in
+the supremum.
+\qedstep{1} \pf Steps $\langle1\rangle3$ and $\langle1\rangle4$ give both claims.
+\end{proof}
+
+For a qubit tending to $P_0=\ket0\bra0$, take the list beginning with
+$\ket0,\ket1$. Its columns at $\sigma$ prepare $\sigma$ exactly. The second
+has weight $\bra1\sigma\ket1\to0$. Any change of its ray has vanishing effect on the cost, by the bound on $F_f$ in step $\langle1\rangle3$.
+
+\begin{remark}[Closest prior result]
+Theorem~6.1 of Bucicovschi and Lebl gives continuity on all states for a
+continuous pure-state measure of entanglement. The common list construction
+here works for any continuous cost on the rays of a finite-dimensional
+system and gives the same formula on every support.
+\end{remark}
+
+\paragraph{Check.}
+In \texttt{test/rf-continuity/check\_rf-continuity.py}, let
+$Q=\ket1\bra1$, $f(P)=-\sqrt{\Tr(QP)}$ and $g=f+y_{X}/8$.
+At mean population $t>0$ the tangent $-(q+t)/(2\sqrt t)$ lies below
+$-\sqrt q$ for $0\le q\le1$, with equality at $q=t$. Mixing the rays of
+$\sqrt{1-t}\ket0\pm e^{\ii\phi}\sqrt t\ket1$ with weights $3/4,1/4$
+therefore gives roof $-\sqrt t$. Adding $y_X/8$ shifts both costs by the
+same affine function of the mean. For $t=4^{-k}$, $\phi=0.37k$,
+$1\le k\le10$, the absolute roof error from the pure endpoint decreased
+from $0.5$ to $0.0009765625$. The largest primal--dual gap for either cost
+was $5.55\times10^{-17}$. The largest entrywise mean error, also checking
+the computational-basis list moved by $\sqrt\sigma$, was $4.44\times10^{-16}$.
+The perturbation attained $0.125$ at the positive $X$ eigenstate, equal
+to its uniform norm. The checks are deterministic and numerical with
+absolute tolerance $10^{-12}$.
+
+\begin{remark}[Proposed dictionary entries]
+The list $v$ and its column cost $F_f$ are local to the proof. The
+dictionary's existing entries suffice.
+\end{remark}
+
+\begin{remark}[Is this the natural form?]
+An ensemble column stores the probability in its squared length and the
+pure state in its direction. Its cost extends continuously through length
+zero. Completing the list on the kernel lets the same minimisation describe
+a state and all its neighbours.
+\end{remark}
