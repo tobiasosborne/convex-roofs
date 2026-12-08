@@ -1,0 +1,9 @@
+<header class="site-head">
+<div class="runhead">
+$masthead$
+<div class="runhead-row">
+$if(nav)$<nav aria-label="Pages">$nav$</nav>$endif$
+<button class="theme-toggle" type="button" hidden>Dark</button>
+</div>
+</div>
+</header>

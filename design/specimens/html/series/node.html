@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en" data-direction="series" data-section="sans-left" data-ground="ink" data-runhead="sans-caps" data-title="series" data-caption="left-sans" data-theorem="sans" data-term="sans" data-steptag="sans" data-parskip="yes">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="generator" content="design/web/build.py">
+<title>The convex roof is convex (specimen) — Convex roofs</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="roofs-print.css">
+<link rel="stylesheet" href="roofs.css">
+<script>
+/* Light or dark: follow the system unless the reader chose. The choice is kept in localStorage,
+   inside try/catch, because some browsers refuse it. Without scripts the page follows the system. */
+(function () {
+  var root = document.documentElement, key = "roofs-theme";
+  try { var saved = localStorage.getItem(key); if (saved === "light" || saved === "dark") root.setAttribute("data-theme", saved); } catch (e) {}
+  function dark() {
+    var t = root.getAttribute("data-theme");
+    return t ? t === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+  }
+  function label(b) { var d = dark(); b.textContent = d ? "Light" : "Dark"; b.setAttribute("aria-label", d ? "Switch to the light theme" : "Switch to the dark theme"); }
+  document.addEventListener("DOMContentLoaded", function () {
+    var b = document.querySelector(".theme-toggle");
+    if (b) {
+      b.hidden = false; label(b);
+      b.addEventListener("click", function () {
+        var next = dark() ? "light" : "dark";
+        root.setAttribute("data-theme", next);
+        try { localStorage.setItem(key, next); } catch (e) {}
+        label(b);
+      });
+    }
+    var toc = document.querySelector("details.toc");
+    if (toc && window.matchMedia("(max-width: 57.99rem)").matches) toc.removeAttribute("open");
+  });
+})();
+</script></head>
+<body class="page-node">
+<a class="skip" href="#main">Skip to the text</a>
+<div class="page">
+<header class="site-head">
+<div class="runhead">
+<a class="masthead" href="index.html">Convex roofs</a>
+<div class="runhead-row">
+<nav aria-label="Pages"><ul><li><a href="index.html">Contents</a></li><li><a href="node.html" aria-current="page">Node</a></li><li><a href="dag.html">Graph</a></li><li><a href="article.html">North star</a></li><li><a href="figure.html">Figures</a></li></ul></nav>
+<button class="theme-toggle" type="button" hidden>Dark</button>
+</div>
+</div>
+</header><main id="main" class="body">
+<div id="spec-convex" class="nodehead" data-status="specimen, not a node">
+<p><span class="node-id">spec-convex</span></p>
+<h1 id="the-convex-roof-is-convex-specimen">The convex roof is convex (specimen)</h1>
+<p><span class="key">Status</span><span class="val"><span class="status">specimen, not a node</span></span></p>
+<p><span class="key">Depends on</span><span class="val">dictionary: Convex roof, Ensemble measure; no other node</span></p>
+</div>
+<div class="hyp" name="H1">
+<p class="hang"><span class="hyp-name">H1</span><span class="val"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math> is a finite-dimensional complex Hilbert space and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math> is a real continuous function on the pure states of <span class="nobr"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math>.</span></span></p>
+</div>
+<div class="hyp" name="H2">
+<p class="hang"><span class="hyp-name">H2</span><span class="val"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ρ</mi><mn>1</mn></msub><mo>,</mo><msub><mi>ρ</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">\rho_1,\rho_2</annotation></semantics></math> are density matrices on <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math> and <span class="nobr"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>∈</mo><mo stretchy="false" form="prefix">[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">p\in[0,1]</annotation></semantics></math>.</span> Every roof below is taken over ensemble measures on the pure states of <span class="nobr"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math>,</span> with the infimum in place of the minimum, so that no attainment result is used.</span></p>
+</div>
+<div class="statement">
+<p><span class="label">Statement.</span> Under <span class="hypref">H1</span> and <span class="hypref">H2</span>, with <span class="nobr"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mo>=</mo><mi>p</mi><msub><mi>ρ</mi><mn>1</mn></msub><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo stretchy="false" form="postfix">)</mo><msub><mi>ρ</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">\rho=p\rho_1+(1-p)\rho_2</annotation></semantics></math>,</span></p>
+<div class="equation" data-n="1">
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mi>f</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>ρ</mi><mo stretchy="false" form="postfix">)</mo><mo>≤</mo><mi>p</mi><mspace width="0.167em"></mspace><msub><mi>R</mi><mi>f</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>ρ</mi><mn>1</mn></msub><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><msub><mi>R</mi><mi>f</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>ρ</mi><mn>2</mn></msub><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">R_f(\rho)\le p\,R_f(\rho_1)+(1-p)\,R_f(\rho_2).</annotation></semantics></math></p>
+<span class="eqno">(1)</span>
+</div>
+</div>
+<div class="proof">
+<p><span class="label">Proof.</span></p>
+<div class="step" data-level="1">
+<p class="hang"><span class="tag">⟨1⟩1.</span><span class="val">Fix <span class="nobr"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ε</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\varepsilon&gt;0</annotation></semantics></math>.</span> There are ensemble measures <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>μ</mi><mn>1</mn></msub><mo>,</mo><msub><mi>μ</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">\mu_1,\mu_2</annotation></semantics></math> with barycentres <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ρ</mi><mn>1</mn></msub><mo>,</mo><msub><mi>ρ</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">\rho_1,\rho_2</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∫</mo><mi>f</mi><mspace width="0.167em"></mspace><mi mathvariant="normal">d</mi><msub><mi>μ</mi><mi>i</mi></msub><mo>≤</mo><msub><mi>R</mi><mi>f</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>ρ</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>ε</mi></mrow><annotation encoding="application/x-tex">\int f\,\mathrm d\mu_i\le R_f(\rho_i)+\varepsilon</annotation></semantics></math> for <span class="nobr"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo>=</mo><mn>1</mn><mo>,</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">i=1,2</annotation></semantics></math>.</span></span></p>
+<div class="pf">
+<p><span class="label">Proof:</span> Definition of the infimum (dictionary, Convex roof), which is finite because <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math> is bounded by <span class="hypref">H1</span> and the sets <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">ℳ</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>ρ</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathcal M(\rho_i)</annotation></semantics></math> are not empty: they contain the measure of a spectral decomposition.</p>
+</div>
+</div>
+<div class="step" data-level="1">
+<p class="hang"><span class="tag">⟨1⟩2.</span><span class="val"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi><mo>=</mo><mi>p</mi><msub><mi>μ</mi><mn>1</mn></msub><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo stretchy="false" form="postfix">)</mo><msub><mi>μ</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">\mu=p\mu_1+(1-p)\mu_2</annotation></semantics></math> lies in <span class="nobr"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">ℳ</mi><mo stretchy="false" form="prefix">(</mo><mi>ρ</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathcal M(\rho)</annotation></semantics></math>.</span></span></p>
+</div>
+<div class="step" data-level="2">
+<p class="hang"><span class="tag">⟨2⟩1.</span><span class="val"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>μ</mi><annotation encoding="application/x-tex">\mu</annotation></semantics></math> is a Borel probability measure.</span></p>
+<div class="pf">
+<p><span class="label">Proof:</span> A convex combination of probability measures, by <span class="hypref">H2</span>.</p>
+</div>
+</div>
+<div class="step" data-level="2">
+<p class="hang"><span class="tag">⟨2⟩2.</span><span class="val"><span class="nobr"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∫</mo><mi>P</mi><mspace width="0.167em"></mspace><mi mathvariant="normal">d</mi><mi>μ</mi><mo stretchy="false" form="prefix">(</mo><mi>P</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>p</mi><msub><mi>ρ</mi><mn>1</mn></msub><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo stretchy="false" form="postfix">)</mo><msub><mi>ρ</mi><mn>2</mn></msub><mo>=</mo><mi>ρ</mi></mrow><annotation encoding="application/x-tex">\int P\,\mathrm d\mu(P)=p\rho_1+(1-p)\rho_2=\rho</annotation></semantics></math>.</span></span></p>
+<div class="pf">
+<p><span class="label">Proof:</span> Linearity of the integral in the measure, and <span class="nobr"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⟨</mo><mn>1</mn><mo stretchy="false" form="postfix">⟩</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\langle1\rangle1</annotation></semantics></math>.</span></p>
+</div>
+</div>
+<div class="step" data-level="2">
+<p class="hang"><span class="tag">⟨2⟩<span class="sc">qed</span><span class="val">.</span></span></p>
+<div class="pf">
+<p><span class="label">Proof:</span> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⟨</mo><mn>2</mn><mo stretchy="false" form="postfix">⟩</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\langle2\rangle1</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⟨</mo><mn>2</mn><mo stretchy="false" form="postfix">⟩</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">\langle2\rangle2</annotation></semantics></math> are the definition of <span class="nobr"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">ℳ</mi><mo stretchy="false" form="prefix">(</mo><mi>ρ</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathcal M(\rho)</annotation></semantics></math>.</span></p>
+</div>
+</div>
+<div class="step" data-level="1">
+<p class="hang"><span class="tag">⟨1⟩3.</span><span class="val"><span class="nobr"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mi>f</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>ρ</mi><mo stretchy="false" form="postfix">)</mo><mo>≤</mo><mi>p</mi><mspace width="0.167em"></mspace><msub><mi>R</mi><mi>f</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>ρ</mi><mn>1</mn></msub><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><msub><mi>R</mi><mi>f</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>ρ</mi><mn>2</mn></msub><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>ε</mi></mrow><annotation encoding="application/x-tex">R_f(\rho)\le p\,R_f(\rho_1)+(1-p)\,R_f(\rho_2)+\varepsilon</annotation></semantics></math>.</span></span></p>
+<div class="pf">
+<p><span class="label">Proof:</span> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mi>f</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>ρ</mi><mo stretchy="false" form="postfix">)</mo><mo>≤</mo><mo>∫</mo><mi>f</mi><mspace width="0.167em"></mspace><mi mathvariant="normal">d</mi><mi>μ</mi></mrow><annotation encoding="application/x-tex">R_f(\rho)\le\int f\,\mathrm d\mu</annotation></semantics></math> by <span class="nobr"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⟨</mo><mn>1</mn><mo stretchy="false" form="postfix">⟩</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">\langle1\rangle2</annotation></semantics></math>;</span> the integral is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>∫</mo><mi>f</mi><mspace width="0.167em"></mspace><mi mathvariant="normal">d</mi><msub><mi>μ</mi><mn>1</mn></msub><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo stretchy="false" form="postfix">)</mo><mo>∫</mo><mi>f</mi><mspace width="0.167em"></mspace><mi mathvariant="normal">d</mi><msub><mi>μ</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">p\int f\,\mathrm d\mu_1+(1-p)\int f\,\mathrm d\mu_2</annotation></semantics></math> by linearity; then <span class="nobr"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⟨</mo><mn>1</mn><mo stretchy="false" form="postfix">⟩</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\langle1\rangle1</annotation></semantics></math>.</span></p>
+</div>
+</div>
+<div class="step" data-level="1">
+<p class="hang"><span class="tag">⟨1⟩<span class="sc">qed</span><span class="val">.</span></span></p>
+<div class="pf">
+<p><span class="label">Proof:</span> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ε</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\varepsilon&gt;0</annotation></semantics></math> was arbitrary in <span class="nobr"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⟨</mo><mn>1</mn><mo stretchy="false" form="postfix">⟩</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">\langle1\rangle3</annotation></semantics></math>,</span> which gives (1).</p>
+</div>
+</div>
+</div>
+<div class="remark">
+<p><span class="label">Remark.</span> Standard: a convex roof is the largest convex function below <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math> on pure states, and its convexity is part of that statement. Nothing here is new and nothing here enters <code>dag.md</code>.</p>
+</div>
+</main>
+<footer class="site-foot">
+<div>
+<p class="specimen-note">This page is a typographic specimen. spec-convex is not a node of dag.md and is not part of the research record.</p>
+<p>Direction: The Series. Set in TeX Gyre Schola and Schola Math, League Spartan, and Courier Prime. Built by design/web/build.py from design/tokens/tokens.toml; no file is fetched from another site.</p>
+<p class="others">The same page in: <a href="../journal/node.html">The Technical Journal</a> <a href="node.html" aria-current="true">The Series</a> <a href="../layers/node.html">The Layered Plane</a></p>
+</div>
+</footer></div>
+</body>
+</html>

@@ -1,0 +1,6 @@
+# Generated and large: rebuilt by the commands in design/README.md
+__pycache__/
+sound/out/bed.wav
+sound/out/family.wav
+specimens/video/*.wav
+specimens/html/*/fonts/

@@ -1,0 +1,2376 @@
+<!DOCTYPE html>
+<html lang="en" data-direction="series" data-section="sans-left" data-ground="ink" data-runhead="sans-caps" data-title="series" data-caption="left-sans" data-theorem="sans" data-term="sans" data-steptag="sans" data-parskip="yes">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="generator" content="design/web/build.py">
+<title>Figures — Convex roofs</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="roofs-print.css">
+<link rel="stylesheet" href="roofs.css">
+<script>
+/* Light or dark: follow the system unless the reader chose. The choice is kept in localStorage,
+   inside try/catch, because some browsers refuse it. Without scripts the page follows the system. */
+(function () {
+  var root = document.documentElement, key = "roofs-theme";
+  try { var saved = localStorage.getItem(key); if (saved === "light" || saved === "dark") root.setAttribute("data-theme", saved); } catch (e) {}
+  function dark() {
+    var t = root.getAttribute("data-theme");
+    return t ? t === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+  }
+  function label(b) { var d = dark(); b.textContent = d ? "Light" : "Dark"; b.setAttribute("aria-label", d ? "Switch to the light theme" : "Switch to the dark theme"); }
+  document.addEventListener("DOMContentLoaded", function () {
+    var b = document.querySelector(".theme-toggle");
+    if (b) {
+      b.hidden = false; label(b);
+      b.addEventListener("click", function () {
+        var next = dark() ? "light" : "dark";
+        root.setAttribute("data-theme", next);
+        try { localStorage.setItem(key, next); } catch (e) {}
+        label(b);
+      });
+    }
+    var toc = document.querySelector("details.toc");
+    if (toc && window.matchMedia("(max-width: 57.99rem)").matches) toc.removeAttribute("open");
+  });
+})();
+</script></head>
+<body class="page-figure">
+<a class="skip" href="#main">Skip to the text</a>
+<div class="page">
+<header class="site-head">
+<div class="runhead">
+<a class="masthead" href="index.html">Convex roofs</a>
+<div class="runhead-row">
+<nav aria-label="Pages"><ul><li><a href="index.html">Contents</a></li><li><a href="node.html">Node</a></li><li><a href="dag.html">Graph</a></li><li><a href="article.html">North star</a></li><li><a href="figure.html" aria-current="page">Figures</a></li></ul></nav>
+<button class="theme-toggle" type="button" hidden>Dark</button>
+</div>
+</div>
+</header><main id="main" class="body">
+<header class="titleblock">
+<div class="volline"><span class="kind">Figures</span><span class="date">December 8, 2026</span><span class="dir">The Series</span></div>
+<hr class="rule3">
+<h1 class="title">Three figures</h1>
+<p class="docstatus">Drawn in the faces and colours of this direction.</p>
+</header>
+
+<figure class="wide-item" id="fig-fluctuations">
+<div class="figure-art">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 369.36 147.6" role="img" aria-labelledby="fig-fluctuations-title" focusable="false">
+<title id="fig-fluctuations-title">Two panels. Left, three bell curves: the i.i.d. source is tall and narrow, the Schur ground doublet and the oscillator limit nearly coincide and are wider. Right, the doublet spacing rises towards a dashed horizontal line, the oscillator limit, as N grows from about 60 to 60 000.</title>
+ <g id="fig-fluctuations-figure_1">
+  <g id="fig-fluctuations-patch_1">
+   <path d="M 0 147.6 
+L 369.36 147.6 
+L 369.36 0 
+L 0 0 
+z
+" style="fill: var(--c-paper)"/>
+  </g>
+  <g id="fig-fluctuations-axes_1">
+   <g id="fig-fluctuations-patch_2">
+    <path d="M 30.519615 118.453197 
+L 179.730541 118.453197 
+L 179.730541 14.25024 
+L 30.519615 14.25024 
+z
+" style="fill: var(--c-paper)"/>
+   </g>
+   <g id="fig-fluctuations-matplotlib.axis_1">
+    <g id="fig-fluctuations-xtick_1">
+     <g id="fig-fluctuations-line2d_1">
+      <defs>
+       <path id="fig-fluctuations-m7e71931b7e" d="M 0 0 
+L 0 3 
+" style="stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </defs>
+      <g>
+       <use xlink:href="#fig-fluctuations-m7e71931b7e" x="63.526881" y="118.453197" style="fill: var(--c-ink-3); stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="fig-fluctuations-text_1">
+      <text style="font-size: 7px; font-family: var(--font-sans); text-anchor: middle; fill: var(--c-ink-2)" x="63.526881" y="129.768979" transform="rotate(-0 63.526881 129.768979)">−1</text>
+     </g>
+    </g>
+    <g id="fig-fluctuations-xtick_2">
+     <g id="fig-fluctuations-line2d_2">
+      <g>
+       <use xlink:href="#fig-fluctuations-m7e71931b7e" x="104.866704" y="118.453197" style="fill: var(--c-ink-3); stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="fig-fluctuations-text_2">
+      <text style="font-size: 7px; font-family: var(--font-sans); text-anchor: middle; fill: var(--c-ink-2)" x="104.866704" y="129.768979" transform="rotate(-0 104.866704 129.768979)">0</text>
+     </g>
+    </g>
+    <g id="fig-fluctuations-xtick_3">
+     <g id="fig-fluctuations-line2d_3">
+      <g>
+       <use xlink:href="#fig-fluctuations-m7e71931b7e" x="146.206528" y="118.453197" style="fill: var(--c-ink-3); stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="fig-fluctuations-text_3">
+      <text style="font-size: 7px; font-family: var(--font-sans); text-anchor: middle; fill: var(--c-ink-2)" x="146.206528" y="129.768979" transform="rotate(-0 146.206528 129.768979)">1</text>
+     </g>
+    </g>
+    <g id="fig-fluctuations-text_4">
+     <!-- $(n - N t_*)/\sqrt{N}$ -->
+     <g style="fill: var(--c-ink-2)" transform="translate(81.687578 143.039994)">
+      <text>
+       <tspan x="0" y="-0.503125" style="font-size: 7.5px; font-family: var(--font-serif); fill: var(--c-ink-2)">(</tspan>
+       <tspan x="8.413483" y="-0.503125" style="font-size: 7.5px; font-family: var(--font-serif); fill: var(--c-ink-2)">−</tspan>
+       <tspan x="27.726942" y="-0.503125" style="font-size: 7.5px; font-family: var(--font-serif); fill: var(--c-ink-2)">)</tspan>
+       <tspan x="30.22444" y="-0.503125" style="font-size: 7.5px; font-family: var(--font-serif); fill: var(--c-ink-2)">/</tspan>
+       <tspan x="2.497498" y="-0.503125" style="font-style: italic; font-size: 7.5px; font-family: var(--font-serif); fill: var(--c-ink-2)">n</tspan>
+       <tspan x="14.291962" y="-0.503125" style="font-style: italic; font-size: 7.5px; font-family: var(--font-serif); fill: var(--c-ink-2)">N</tspan>
+       <tspan x="20.404449" y="-0.503125" style="font-style: italic; font-size: 7.5px; font-family: var(--font-serif); fill: var(--c-ink-2)">t</tspan>
+       <tspan x="40.043806" y="-0.828125" style="font-style: italic; font-size: 7.5px; font-family: var(--font-serif); fill: var(--c-ink-2)">N</tspan>
+       <tspan x="23.977881" y="0.640625" style="font-size: 5.25px; font-family: var(--font-serif); fill: var(--c-ink-2)">*</tspan>
+       <tspan x="32.309431" y="-8.284375" style="font-size: 6.796875px; font-family: var(--font-math); fill: var(--c-ink-2)">√</tspan>
+      </text>
+      <rect x="39.106306" y="-9.0625" width="7.987488" height="0.46875"/>
+     </g>
+    </g>
+   </g>
+   <g id="fig-fluctuations-matplotlib.axis_2">
+    <g id="fig-fluctuations-ytick_1">
+     <g id="fig-fluctuations-line2d_4">
+      <defs>
+       <path id="fig-fluctuations-mf0dd4deae4" d="M 0 0 
+L -3 0 
+" style="stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </defs>
+      <g>
+       <use xlink:href="#fig-fluctuations-mf0dd4deae4" x="30.519615" y="118.453197" style="fill: var(--c-ink-3); stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="fig-fluctuations-text_5">
+      <text style="font-size: 7px; font-family: var(--font-sans); text-anchor: end; fill: var(--c-ink-2)" x="24.019615" y="120.861088" transform="rotate(-0 24.019615 120.861088)">0.0</text>
+     </g>
+    </g>
+    <g id="fig-fluctuations-ytick_2">
+     <g id="fig-fluctuations-line2d_5">
+      <g>
+       <use xlink:href="#fig-fluctuations-mf0dd4deae4" x="30.519615" y="103.526952" style="fill: var(--c-ink-3); stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="fig-fluctuations-text_6">
+      <text style="font-size: 7px; font-family: var(--font-sans); text-anchor: end; fill: var(--c-ink-2)" x="24.019615" y="105.934843" transform="rotate(-0 24.019615 105.934843)">0.2</text>
+     </g>
+    </g>
+    <g id="fig-fluctuations-ytick_3">
+     <g id="fig-fluctuations-line2d_6">
+      <g>
+       <use xlink:href="#fig-fluctuations-mf0dd4deae4" x="30.519615" y="88.600707" style="fill: var(--c-ink-3); stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="fig-fluctuations-text_7">
+      <text style="font-size: 7px; font-family: var(--font-sans); text-anchor: end; fill: var(--c-ink-2)" x="24.019615" y="91.008598" transform="rotate(-0 24.019615 91.008598)">0.4</text>
+     </g>
+    </g>
+    <g id="fig-fluctuations-ytick_4">
+     <g id="fig-fluctuations-line2d_7">
+      <g>
+       <use xlink:href="#fig-fluctuations-mf0dd4deae4" x="30.519615" y="73.674462" style="fill: var(--c-ink-3); stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="fig-fluctuations-text_8">
+      <text style="font-size: 7px; font-family: var(--font-sans); text-anchor: end; fill: var(--c-ink-2)" x="24.019615" y="76.082353" transform="rotate(-0 24.019615 76.082353)">0.6</text>
+     </g>
+    </g>
+    <g id="fig-fluctuations-ytick_5">
+     <g id="fig-fluctuations-line2d_8">
+      <g>
+       <use xlink:href="#fig-fluctuations-mf0dd4deae4" x="30.519615" y="58.748217" style="fill: var(--c-ink-3); stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="fig-fluctuations-text_9">
+      <text style="font-size: 7px; font-family: var(--font-sans); text-anchor: end; fill: var(--c-ink-2)" x="24.019615" y="61.156107" transform="rotate(-0 24.019615 61.156107)">0.8</text>
+     </g>
+    </g>
+    <g id="fig-fluctuations-ytick_6">
+     <g id="fig-fluctuations-line2d_9">
+      <g>
+       <use xlink:href="#fig-fluctuations-mf0dd4deae4" x="30.519615" y="43.821972" style="fill: var(--c-ink-3); stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="fig-fluctuations-text_10">
+      <text style="font-size: 7px; font-family: var(--font-sans); text-anchor: end; fill: var(--c-ink-2)" x="24.019615" y="46.229862" transform="rotate(-0 24.019615 46.229862)">1.0</text>
+     </g>
+    </g>
+    <g id="fig-fluctuations-ytick_7">
+     <g id="fig-fluctuations-line2d_10">
+      <g>
+       <use xlink:href="#fig-fluctuations-mf0dd4deae4" x="30.519615" y="28.895727" style="fill: var(--c-ink-3); stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="fig-fluctuations-text_11">
+      <text style="font-size: 7px; font-family: var(--font-sans); text-anchor: end; fill: var(--c-ink-2)" x="24.019615" y="31.303617" transform="rotate(-0 24.019615 31.303617)">1.2</text>
+     </g>
+    </g>
+    <g id="fig-fluctuations-text_12">
+     <text style="font-size: 7.5px; font-family: var(--font-sans); text-anchor: middle; fill: var(--c-ink-2)" x="8.160006" y="66.351719" transform="rotate(-90 8.160006 66.351719)">Conditional density</text>
+    </g>
+   </g>
+   <g id="fig-fluctuations-line2d_11">
+    <path d="M 37.30193 118.443157 
+L 47.636886 118.317054 
+L 52.804364 118.037109 
+L 56.034037 117.666085 
+L 58.617776 117.184932 
+L 61.201515 116.467701 
+L 63.13932 115.725722 
+L 65.077124 114.765188 
+L 67.014928 113.543706 
+L 68.952732 112.017921 
+L 70.890537 110.14598 
+L 72.828341 107.890573 
+L 74.766145 105.222431 
+L 76.703949 102.124079 
+L 78.641754 98.593542 
+L 80.579558 94.647698 
+L 83.163297 88.810083 
+L 86.392971 80.816505 
+L 93.498253 62.871639 
+L 95.436057 58.561199 
+L 97.373861 54.769775 
+L 98.665731 52.59433 
+L 99.9576 50.739887 
+L 101.24947 49.234749 
+L 102.541339 48.101655 
+L 103.833209 47.357208 
+L 105.125078 47.011477 
+L 106.416948 47.067787 
+L 107.708817 47.522693 
+L 109.000687 48.366145 
+L 110.292556 49.581837 
+L 111.584426 51.147712 
+L 112.876295 53.036613 
+L 114.814099 56.405784 
+L 116.751904 60.310108 
+L 119.335643 66.121853 
+L 123.857186 77.076786 
+L 127.732794 86.284555 
+L 130.316533 91.93669 
+L 132.900272 97.029698 
+L 134.838076 100.432742 
+L 136.775881 103.46187 
+L 138.713685 106.117763 
+L 140.651489 108.412837 
+L 142.589293 110.368485 
+L 144.527098 112.012399 
+L 146.464902 113.376124 
+L 148.402706 114.492933 
+L 150.34051 115.396097 
+L 152.924249 116.322857 
+L 155.507988 116.995402 
+L 158.737662 117.568511 
+L 162.61327 117.984782 
+L 167.780748 118.264423 
+L 172.948226 118.382145 
+L 172.948226 118.382145 
+" clip-path="url(#fig-fluctuations-p110ecf5b36)" style="fill: none; stroke: var(--cat-1); stroke-width: 2.1; stroke-linecap: round"/>
+   </g>
+   <g id="fig-fluctuations-line2d_12">
+    <path d="M 37.30193 118.421921 
+L 45.699082 118.263303 
+L 50.220625 117.99895 
+L 54.096233 117.545361 
+L 56.679972 117.052965 
+L 59.263711 116.341823 
+L 61.201515 115.622522 
+L 63.13932 114.706169 
+L 65.077124 113.555905 
+L 67.014928 112.133487 
+L 68.952732 110.401072 
+L 70.890537 108.32351 
+L 72.828341 105.871081 
+L 74.766145 103.022573 
+L 76.703949 99.768526 
+L 78.641754 96.114411 
+L 81.225493 90.662922 
+L 83.809232 84.654587 
+L 87.68484 75.004007 
+L 92.206383 63.839867 
+L 94.790122 58.12245 
+L 96.727926 54.403131 
+L 98.019796 52.266739 
+L 99.311665 50.444903 
+L 100.603535 48.967119 
+L 101.895404 47.857717 
+L 103.187274 47.135194 
+L 104.479143 46.811703 
+L 105.771013 46.892713 
+L 107.062882 47.376853 
+L 108.354752 48.25595 
+L 109.646621 49.515265 
+L 110.938491 51.133895 
+L 112.23036 53.085357 
+L 114.168165 56.566914 
+L 116.105969 60.60407 
+L 118.689708 66.616838 
+L 123.211251 77.941678 
+L 127.086859 87.417445 
+L 129.670598 93.193159 
+L 132.254337 98.354012 
+L 134.192142 101.76968 
+L 136.129946 104.780035 
+L 138.06775 107.388936 
+L 140.005554 109.613282 
+L 141.943359 111.479777 
+L 143.881163 113.021747 
+L 145.818967 114.27626 
+L 147.756771 115.281643 
+L 149.694576 116.075489 
+L 152.278315 116.865596 
+L 154.862054 117.416869 
+L 158.091727 117.864188 
+L 161.967336 118.167831 
+L 167.780748 118.365726 
+L 172.948226 118.425424 
+L 172.948226 118.425424 
+" clip-path="url(#fig-fluctuations-p110ecf5b36)" style="fill: none; stroke-dasharray: 4.2,2.8; stroke-dashoffset: 0; stroke: var(--c-ink-2); stroke-width: 1.4"/>
+   </g>
+   <g id="fig-fluctuations-line2d_13">
+    <path d="M 37.30193 118.453186 
+L 59.909646 118.347984 
+L 63.785254 118.11614 
+L 66.368993 117.765556 
+L 68.306798 117.31723 
+L 70.244602 116.628176 
+L 71.536471 115.98796 
+L 72.828341 115.163627 
+L 74.12021 114.116732 
+L 75.41208 112.805452 
+L 76.703949 111.185731 
+L 77.995819 109.212912 
+L 79.287688 106.843857 
+L 80.579558 104.039519 
+L 81.871427 100.767912 
+L 83.163297 97.007312 
+L 85.101101 90.436135 
+L 87.038905 82.795752 
+L 88.976709 74.234415 
+L 92.206383 58.676208 
+L 95.436057 43.16489 
+L 97.373861 34.847403 
+L 98.665731 30.036389 
+L 99.9576 25.977888 
+L 101.24947 22.793157 
+L 101.895404 21.55968 
+L 102.541339 20.578547 
+L 103.187274 19.857112 
+L 103.833209 19.400649 
+L 104.479143 19.212285 
+L 105.125078 19.292969 
+L 105.771013 19.641464 
+L 106.416948 20.254374 
+L 107.062882 21.126195 
+L 107.708817 22.2494 
+L 109.000687 25.210384 
+L 110.292556 29.041236 
+L 111.584426 33.622577 
+L 113.52223 41.599954 
+L 116.105969 53.518929 
+L 120.627512 74.719621 
+L 122.565316 82.936757 
+L 124.50312 90.266664 
+L 126.440925 96.590101 
+L 127.732794 100.228341 
+L 129.024664 103.41342 
+L 130.316533 106.165777 
+L 131.608403 108.51428 
+L 132.900272 110.493559 
+L 134.192142 112.141587 
+L 135.484011 113.497598 
+L 136.775881 114.600386 
+L 138.06775 115.486993 
+L 140.005554 116.485821 
+L 141.943359 117.176515 
+L 143.881163 117.642534 
+L 146.464902 118.025378 
+L 149.694576 118.270804 
+L 154.862054 118.411954 
+L 167.780748 118.452673 
+L 172.948226 118.453126 
+L 172.948226 118.453126 
+" clip-path="url(#fig-fluctuations-p110ecf5b36)" style="fill: none; stroke: var(--cat-2); stroke-width: 1.4; stroke-linecap: round"/>
+   </g>
+   <g id="fig-fluctuations-patch_3">
+    <path d="M 30.519615 118.453197 
+L 30.519615 14.25024 
+" style="fill: none; stroke: var(--c-ink-3); stroke-width: 0.6; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="fig-fluctuations-patch_4">
+    <path d="M 30.519615 118.453197 
+L 179.730541 118.453197 
+" style="fill: none; stroke: var(--c-ink-3); stroke-width: 0.6; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="fig-fluctuations-text_13">
+    <text style="font-size: 7.5px; font-family: var(--font-sans); fill: var(--cat-1)" transform="translate(128.565316 60.517702)">Schur ground</text>
+    <text style="font-size: 7.5px; font-family: var(--font-sans); fill: var(--cat-1)" transform="translate(128.565316 68.355905)">doublet</text>
+   </g>
+   <g id="fig-fluctuations-text_14">
+    <text style="font-size: 7.5px; font-family: var(--font-sans); fill: var(--c-ink-2)" transform="translate(148.527098 98.15872)">oscillator</text>
+    <text style="font-size: 7.5px; font-family: var(--font-sans); fill: var(--c-ink-2)" transform="translate(148.527098 105.910204)">limit</text>
+   </g>
+   <g id="fig-fluctuations-text_15">
+    <text style="font-size: 7.5px; font-family: var(--font-sans); text-anchor: start; fill: #be4a29" x="110.125078" y="23.092969" transform="rotate(-0 110.125078 23.092969)">i.i.d. source</text>
+   </g>
+   <g id="fig-fluctuations-text_16">
+    <text style="font-size: 7.5px; font-family: var(--font-sans); text-anchor: start; fill: var(--c-ink)" x="30.519615" y="8.25024" transform="rotate(-0 30.519615 8.25024)">Inside one formation well</text>
+   </g>
+  </g>
+  <g id="fig-fluctuations-axes_2">
+   <g id="fig-fluctuations-patch_5">
+    <path d="M 217.148834 118.453197 
+L 366.35976 118.453197 
+L 366.35976 14.25024 
+L 217.148834 14.25024 
+z
+" style="fill: var(--c-paper)"/>
+   </g>
+   <g id="fig-fluctuations-matplotlib.axis_3">
+    <g id="fig-fluctuations-xtick_4">
+     <g id="fig-fluctuations-line2d_14">
+      <g>
+       <use xlink:href="#fig-fluctuations-m7e71931b7e" x="232.664819" y="118.453197" style="fill: var(--c-ink-3); stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="fig-fluctuations-text_17">
+      <!-- $\mathsf{10^{2}}$ -->
+      <g style="fill: var(--c-ink-2)" transform="translate(228.114819 129.768979)">
+       <text>
+        <tspan x="0" y="-0.235938" style="font-size: 7px; font-family: var(--font-sans); fill: var(--c-ink-2)">1</tspan>
+        <tspan x="2.138504" y="-0.235938" style="font-size: 7px; font-family: var(--font-sans); fill: var(--c-ink-2)">0</tspan>
+        <tspan x="6.261575" y="-2.478125" style="font-size: 4.9px; font-family: var(--font-sans); fill: var(--c-ink-2)">2</tspan>
+       </text>
+      </g>
+     </g>
+    </g>
+    <g id="fig-fluctuations-xtick_5">
+     <g id="fig-fluctuations-line2d_15">
+      <g>
+       <use xlink:href="#fig-fluctuations-m7e71931b7e" x="277.725544" y="118.453197" style="fill: var(--c-ink-3); stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="fig-fluctuations-text_18">
+      <!-- $\mathsf{10^{3}}$ -->
+      <g style="fill: var(--c-ink-2)" transform="translate(273.245544 129.768979)">
+       <text>
+        <tspan x="0" y="-0.235938" style="font-size: 7px; font-family: var(--font-sans); fill: var(--c-ink-2)">1</tspan>
+        <tspan x="2.138504" y="-0.235938" style="font-size: 7px; font-family: var(--font-sans); fill: var(--c-ink-2)">0</tspan>
+        <tspan x="6.261575" y="-2.478125" style="font-size: 4.9px; font-family: var(--font-sans); fill: var(--c-ink-2)">3</tspan>
+       </text>
+      </g>
+     </g>
+    </g>
+    <g id="fig-fluctuations-xtick_6">
+     <g id="fig-fluctuations-line2d_16">
+      <g>
+       <use xlink:href="#fig-fluctuations-m7e71931b7e" x="322.786268" y="118.453197" style="fill: var(--c-ink-3); stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="fig-fluctuations-text_19">
+      <!-- $\mathsf{10^{4}}$ -->
+      <g style="fill: var(--c-ink-2)" transform="translate(318.376268 129.768979)">
+       <text>
+        <tspan x="0" y="-0.290625" style="font-size: 7px; font-family: var(--font-sans); fill: var(--c-ink-2)">1</tspan>
+        <tspan x="2.138504" y="-0.290625" style="font-size: 7px; font-family: var(--font-sans); fill: var(--c-ink-2)">0</tspan>
+        <tspan x="6.261575" y="-2.532813" style="font-size: 4.9px; font-family: var(--font-sans); fill: var(--c-ink-2)">4</tspan>
+       </text>
+      </g>
+     </g>
+    </g>
+    <g id="fig-fluctuations-xtick_7">
+     <g id="fig-fluctuations-line2d_17">
+      <defs>
+       <path id="fig-fluctuations-me2e5e1c4cd" d="M 0 0 
+L 0 2 
+" style="stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </defs>
+      <g>
+       <use xlink:href="#fig-fluctuations-me2e5e1c4cd" x="219.10019" y="118.453197" style="fill: var(--c-ink-3); stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="fig-fluctuations-xtick_8">
+     <g id="fig-fluctuations-line2d_18">
+      <g>
+       <use xlink:href="#fig-fluctuations-me2e5e1c4cd" x="222.668154" y="118.453197" style="fill: var(--c-ink-3); stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="fig-fluctuations-xtick_9">
+     <g id="fig-fluctuations-line2d_19">
+      <g>
+       <use xlink:href="#fig-fluctuations-me2e5e1c4cd" x="225.684825" y="118.453197" style="fill: var(--c-ink-3); stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="fig-fluctuations-xtick_10">
+     <g id="fig-fluctuations-line2d_20">
+      <g>
+       <use xlink:href="#fig-fluctuations-me2e5e1c4cd" x="228.297984" y="118.453197" style="fill: var(--c-ink-3); stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="fig-fluctuations-xtick_11">
+     <g id="fig-fluctuations-line2d_21">
+      <g>
+       <use xlink:href="#fig-fluctuations-me2e5e1c4cd" x="230.602954" y="118.453197" style="fill: var(--c-ink-3); stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="fig-fluctuations-xtick_12">
+     <g id="fig-fluctuations-line2d_22">
+      <g>
+       <use xlink:href="#fig-fluctuations-me2e5e1c4cd" x="246.229449" y="118.453197" style="fill: var(--c-ink-3); stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="fig-fluctuations-xtick_13">
+     <g id="fig-fluctuations-line2d_23">
+      <g>
+       <use xlink:href="#fig-fluctuations-me2e5e1c4cd" x="254.164249" y="118.453197" style="fill: var(--c-ink-3); stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="fig-fluctuations-xtick_14">
+     <g id="fig-fluctuations-line2d_24">
+      <g>
+       <use xlink:href="#fig-fluctuations-me2e5e1c4cd" x="259.794079" y="118.453197" style="fill: var(--c-ink-3); stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="fig-fluctuations-xtick_15">
+     <g id="fig-fluctuations-line2d_25">
+      <g>
+       <use xlink:href="#fig-fluctuations-me2e5e1c4cd" x="264.160914" y="118.453197" style="fill: var(--c-ink-3); stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="fig-fluctuations-xtick_16">
+     <g id="fig-fluctuations-line2d_26">
+      <g>
+       <use xlink:href="#fig-fluctuations-me2e5e1c4cd" x="267.728878" y="118.453197" style="fill: var(--c-ink-3); stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="fig-fluctuations-xtick_17">
+     <g id="fig-fluctuations-line2d_27">
+      <g>
+       <use xlink:href="#fig-fluctuations-me2e5e1c4cd" x="270.745549" y="118.453197" style="fill: var(--c-ink-3); stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="fig-fluctuations-xtick_18">
+     <g id="fig-fluctuations-line2d_28">
+      <g>
+       <use xlink:href="#fig-fluctuations-me2e5e1c4cd" x="273.358708" y="118.453197" style="fill: var(--c-ink-3); stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="fig-fluctuations-xtick_19">
+     <g id="fig-fluctuations-line2d_29">
+      <g>
+       <use xlink:href="#fig-fluctuations-me2e5e1c4cd" x="275.663678" y="118.453197" style="fill: var(--c-ink-3); stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="fig-fluctuations-xtick_20">
+     <g id="fig-fluctuations-line2d_30">
+      <g>
+       <use xlink:href="#fig-fluctuations-me2e5e1c4cd" x="291.290173" y="118.453197" style="fill: var(--c-ink-3); stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="fig-fluctuations-xtick_21">
+     <g id="fig-fluctuations-line2d_31">
+      <g>
+       <use xlink:href="#fig-fluctuations-me2e5e1c4cd" x="299.224973" y="118.453197" style="fill: var(--c-ink-3); stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="fig-fluctuations-xtick_22">
+     <g id="fig-fluctuations-line2d_32">
+      <g>
+       <use xlink:href="#fig-fluctuations-me2e5e1c4cd" x="304.854803" y="118.453197" style="fill: var(--c-ink-3); stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="fig-fluctuations-xtick_23">
+     <g id="fig-fluctuations-line2d_33">
+      <g>
+       <use xlink:href="#fig-fluctuations-me2e5e1c4cd" x="309.221638" y="118.453197" style="fill: var(--c-ink-3); stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="fig-fluctuations-xtick_24">
+     <g id="fig-fluctuations-line2d_34">
+      <g>
+       <use xlink:href="#fig-fluctuations-me2e5e1c4cd" x="312.789603" y="118.453197" style="fill: var(--c-ink-3); stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="fig-fluctuations-xtick_25">
+     <g id="fig-fluctuations-line2d_35">
+      <g>
+       <use xlink:href="#fig-fluctuations-me2e5e1c4cd" x="315.806274" y="118.453197" style="fill: var(--c-ink-3); stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="fig-fluctuations-xtick_26">
+     <g id="fig-fluctuations-line2d_36">
+      <g>
+       <use xlink:href="#fig-fluctuations-me2e5e1c4cd" x="318.419433" y="118.453197" style="fill: var(--c-ink-3); stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="fig-fluctuations-xtick_27">
+     <g id="fig-fluctuations-line2d_37">
+      <g>
+       <use xlink:href="#fig-fluctuations-me2e5e1c4cd" x="320.724402" y="118.453197" style="fill: var(--c-ink-3); stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="fig-fluctuations-xtick_28">
+     <g id="fig-fluctuations-line2d_38">
+      <g>
+       <use xlink:href="#fig-fluctuations-me2e5e1c4cd" x="336.350898" y="118.453197" style="fill: var(--c-ink-3); stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="fig-fluctuations-xtick_29">
+     <g id="fig-fluctuations-line2d_39">
+      <g>
+       <use xlink:href="#fig-fluctuations-me2e5e1c4cd" x="344.285697" y="118.453197" style="fill: var(--c-ink-3); stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="fig-fluctuations-xtick_30">
+     <g id="fig-fluctuations-line2d_40">
+      <g>
+       <use xlink:href="#fig-fluctuations-me2e5e1c4cd" x="349.915527" y="118.453197" style="fill: var(--c-ink-3); stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="fig-fluctuations-xtick_31">
+     <g id="fig-fluctuations-line2d_41">
+      <g>
+       <use xlink:href="#fig-fluctuations-me2e5e1c4cd" x="354.282363" y="118.453197" style="fill: var(--c-ink-3); stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="fig-fluctuations-xtick_32">
+     <g id="fig-fluctuations-line2d_42">
+      <g>
+       <use xlink:href="#fig-fluctuations-me2e5e1c4cd" x="357.850327" y="118.453197" style="fill: var(--c-ink-3); stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="fig-fluctuations-xtick_33">
+     <g id="fig-fluctuations-line2d_43">
+      <g>
+       <use xlink:href="#fig-fluctuations-me2e5e1c4cd" x="360.866998" y="118.453197" style="fill: var(--c-ink-3); stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="fig-fluctuations-xtick_34">
+     <g id="fig-fluctuations-line2d_44">
+      <g>
+       <use xlink:href="#fig-fluctuations-me2e5e1c4cd" x="363.480157" y="118.453197" style="fill: var(--c-ink-3); stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="fig-fluctuations-xtick_35">
+     <g id="fig-fluctuations-line2d_45">
+      <g>
+       <use xlink:href="#fig-fluctuations-me2e5e1c4cd" x="365.785127" y="118.453197" style="fill: var(--c-ink-3); stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="fig-fluctuations-text_20">
+     <!-- Boson number $N$ -->
+     <g style="fill: var(--c-ink-2)" transform="translate(265.879297 140.384526)">
+      <text>
+       <tspan x="0" y="-0.296875" style="font-size: 7.5px; font-family: var(--font-sans); fill: var(--c-ink-2)">B</tspan>
+       <tspan x="3.993744" y="-0.296875" style="font-size: 7.5px; font-family: var(--font-sans); fill: var(--c-ink-2)">o</tspan>
+       <tspan x="7.75499" y="-0.296875" style="font-size: 7.5px; font-family: var(--font-sans); fill: var(--c-ink-2)">s</tspan>
+       <tspan x="10.773727" y="-0.296875" style="font-size: 7.5px; font-family: var(--font-sans); fill: var(--c-ink-2)">o</tspan>
+       <tspan x="14.534973" y="-0.296875" style="font-size: 7.5px; font-family: var(--font-sans); fill: var(--c-ink-2)">n</tspan>
+       <tspan x="18.35997" y="-0.296875" style="font-size: 7.5px; font-family: var(--font-sans); fill: var(--c-ink-2)"> </tspan>
+       <tspan x="20.231216" y="-0.296875" style="font-size: 7.5px; font-family: var(--font-sans); fill: var(--c-ink-2)">n</tspan>
+       <tspan x="24.056213" y="-0.296875" style="font-size: 7.5px; font-family: var(--font-sans); fill: var(--c-ink-2)">u</tspan>
+       <tspan x="27.892456" y="-0.296875" style="font-size: 7.5px; font-family: var(--font-sans); fill: var(--c-ink-2)">m</tspan>
+       <tspan x="33.5737" y="-0.296875" style="font-size: 7.5px; font-family: var(--font-sans); fill: var(--c-ink-2)">b</tspan>
+       <tspan x="37.503693" y="-0.296875" style="font-size: 7.5px; font-family: var(--font-sans); fill: var(--c-ink-2)">e</tspan>
+       <tspan x="41.077438" y="-0.296875" style="font-size: 7.5px; font-family: var(--font-sans); fill: var(--c-ink-2)">r</tspan>
+       <tspan x="43.702423" y="-0.296875" style="font-size: 7.5px; font-family: var(--font-sans); fill: var(--c-ink-2)"> </tspan>
+       <tspan x="45.573669" y="-0.296875" style="font-style: italic; font-size: 7.5px; font-family: var(--font-serif); fill: var(--c-ink-2)">N</tspan>
+      </text>
+     </g>
+    </g>
+   </g>
+   <g id="fig-fluctuations-matplotlib.axis_4">
+    <g id="fig-fluctuations-ytick_8">
+     <g id="fig-fluctuations-line2d_46">
+      <g>
+       <use xlink:href="#fig-fluctuations-mf0dd4deae4" x="217.148834" y="108.980201" style="fill: var(--c-ink-3); stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="fig-fluctuations-text_21">
+      <text style="font-size: 7px; font-family: var(--font-sans); text-anchor: end; fill: var(--c-ink-2)" x="210.648834" y="111.388092" transform="rotate(-0 210.648834 111.388092)">1.00</text>
+     </g>
+    </g>
+    <g id="fig-fluctuations-ytick_9">
+     <g id="fig-fluctuations-line2d_47">
+      <g>
+       <use xlink:href="#fig-fluctuations-mf0dd4deae4" x="217.148834" y="90.762901" style="fill: var(--c-ink-3); stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="fig-fluctuations-text_22">
+      <text style="font-size: 7px; font-family: var(--font-sans); text-anchor: end; fill: var(--c-ink-2)" x="210.648834" y="93.170792" transform="rotate(-0 210.648834 93.170792)">1.25</text>
+     </g>
+    </g>
+    <g id="fig-fluctuations-ytick_10">
+     <g id="fig-fluctuations-line2d_48">
+      <g>
+       <use xlink:href="#fig-fluctuations-mf0dd4deae4" x="217.148834" y="72.545601" style="fill: var(--c-ink-3); stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="fig-fluctuations-text_23">
+      <text style="font-size: 7px; font-family: var(--font-sans); text-anchor: end; fill: var(--c-ink-2)" x="210.648834" y="74.953491" transform="rotate(-0 210.648834 74.953491)">1.50</text>
+     </g>
+    </g>
+    <g id="fig-fluctuations-ytick_11">
+     <g id="fig-fluctuations-line2d_49">
+      <g>
+       <use xlink:href="#fig-fluctuations-mf0dd4deae4" x="217.148834" y="54.328301" style="fill: var(--c-ink-3); stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="fig-fluctuations-text_24">
+      <text style="font-size: 7px; font-family: var(--font-sans); text-anchor: end; fill: var(--c-ink-2)" x="210.648834" y="56.736191" transform="rotate(-0 210.648834 56.736191)">1.75</text>
+     </g>
+    </g>
+    <g id="fig-fluctuations-ytick_12">
+     <g id="fig-fluctuations-line2d_50">
+      <g>
+       <use xlink:href="#fig-fluctuations-mf0dd4deae4" x="217.148834" y="36.111" style="fill: var(--c-ink-3); stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="fig-fluctuations-text_25">
+      <text style="font-size: 7px; font-family: var(--font-sans); text-anchor: end; fill: var(--c-ink-2)" x="210.648834" y="38.518891" transform="rotate(-0 210.648834 38.518891)">2.00</text>
+     </g>
+    </g>
+    <g id="fig-fluctuations-ytick_13">
+     <g id="fig-fluctuations-line2d_51">
+      <g>
+       <use xlink:href="#fig-fluctuations-mf0dd4deae4" x="217.148834" y="17.8937" style="fill: var(--c-ink-3); stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="fig-fluctuations-text_26">
+      <text style="font-size: 7px; font-family: var(--font-sans); text-anchor: end; fill: var(--c-ink-2)" x="210.648834" y="20.301591" transform="rotate(-0 210.648834 20.301591)">2.25</text>
+     </g>
+    </g>
+    <g id="fig-fluctuations-text_27">
+     <text style="font-size: 7.5px; font-family: var(--font-sans); text-anchor: middle; fill: var(--c-ink-2)" x="190.890787" y="66.351719" transform="rotate(-90 190.890787 66.351719)">Doublet spacing</text>
+    </g>
+   </g>
+   <g id="fig-fluctuations-line2d_52">
+    <path d="M 223.931149 112.69115 
+L 237.495778 57.03054 
+L 251.060408 43.052436 
+L 264.625038 36.997631 
+L 278.189667 34.11677 
+L 305.318927 32.008892 
+L 332.448186 31.48836 
+L 359.577445 31.358612 
+" clip-path="url(#fig-fluctuations-p39d76c946f)" style="fill: none; stroke: var(--cat-1); stroke-width: 1.4; stroke-linecap: round"/>
+    <defs>
+     <path id="fig-fluctuations-md6d80cfb8b" d="M 0 1.6 
+C 0.424325 1.6 0.831328 1.431414 1.131371 1.131371 
+C 1.431414 0.831328 1.6 0.424325 1.6 0 
+C 1.6 -0.424325 1.431414 -0.831328 1.131371 -1.131371 
+C 0.831328 -1.431414 0.424325 -1.6 0 -1.6 
+C -0.424325 -1.6 -0.831328 -1.431414 -1.131371 -1.131371 
+C -1.431414 -0.831328 -1.6 -0.424325 -1.6 0 
+C -1.6 0.424325 -1.431414 0.831328 -1.131371 1.131371 
+C -0.831328 1.431414 -0.424325 1.6 0 1.6 
+z
+" style="stroke: var(--cat-1)"/>
+    </defs>
+    <g clip-path="url(#fig-fluctuations-p39d76c946f)">
+     <use xlink:href="#fig-fluctuations-md6d80cfb8b" x="223.931149" y="112.69115" style="fill: var(--cat-1); stroke: var(--cat-1)"/>
+     <use xlink:href="#fig-fluctuations-md6d80cfb8b" x="237.495778" y="57.03054" style="fill: var(--cat-1); stroke: var(--cat-1)"/>
+     <use xlink:href="#fig-fluctuations-md6d80cfb8b" x="251.060408" y="43.052436" style="fill: var(--cat-1); stroke: var(--cat-1)"/>
+     <use xlink:href="#fig-fluctuations-md6d80cfb8b" x="264.625038" y="36.997631" style="fill: var(--cat-1); stroke: var(--cat-1)"/>
+     <use xlink:href="#fig-fluctuations-md6d80cfb8b" x="278.189667" y="34.11677" style="fill: var(--cat-1); stroke: var(--cat-1)"/>
+     <use xlink:href="#fig-fluctuations-md6d80cfb8b" x="305.318927" y="32.008892" style="fill: var(--cat-1); stroke: var(--cat-1)"/>
+     <use xlink:href="#fig-fluctuations-md6d80cfb8b" x="332.448186" y="31.48836" style="fill: var(--cat-1); stroke: var(--cat-1)"/>
+     <use xlink:href="#fig-fluctuations-md6d80cfb8b" x="359.577445" y="31.358612" style="fill: var(--cat-1); stroke: var(--cat-1)"/>
+    </g>
+   </g>
+   <g id="fig-fluctuations-line2d_53">
+    <path d="M 223.931149 45.142142 
+L 237.495778 37.762607 
+L 251.060408 34.439384 
+L 264.625038 32.857891 
+L 278.189667 32.082141 
+L 305.318927 31.506272 
+L 332.448186 31.363066 
+L 359.577445 31.32731 
+" clip-path="url(#fig-fluctuations-p39d76c946f)" style="fill: none; stroke: var(--cat-2); stroke-width: 1.4; stroke-linecap: round"/>
+    <defs>
+     <path id="fig-fluctuations-m96ffe1db84" d="M -1.44 1.44 
+L 1.44 1.44 
+L 1.44 -1.44 
+L -1.44 -1.44 
+z
+" style="stroke: var(--cat-2); stroke-linejoin: miter"/>
+    </defs>
+    <g clip-path="url(#fig-fluctuations-p39d76c946f)">
+     <use xlink:href="#fig-fluctuations-m96ffe1db84" x="223.931149" y="45.142142" style="fill: var(--cat-2); stroke: var(--cat-2); stroke-linejoin: miter"/>
+     <use xlink:href="#fig-fluctuations-m96ffe1db84" x="237.495778" y="37.762607" style="fill: var(--cat-2); stroke: var(--cat-2); stroke-linejoin: miter"/>
+     <use xlink:href="#fig-fluctuations-m96ffe1db84" x="251.060408" y="34.439384" style="fill: var(--cat-2); stroke: var(--cat-2); stroke-linejoin: miter"/>
+     <use xlink:href="#fig-fluctuations-m96ffe1db84" x="264.625038" y="32.857891" style="fill: var(--cat-2); stroke: var(--cat-2); stroke-linejoin: miter"/>
+     <use xlink:href="#fig-fluctuations-m96ffe1db84" x="278.189667" y="32.082141" style="fill: var(--cat-2); stroke: var(--cat-2); stroke-linejoin: miter"/>
+     <use xlink:href="#fig-fluctuations-m96ffe1db84" x="305.318927" y="31.506272" style="fill: var(--cat-2); stroke: var(--cat-2); stroke-linejoin: miter"/>
+     <use xlink:href="#fig-fluctuations-m96ffe1db84" x="332.448186" y="31.363066" style="fill: var(--cat-2); stroke: var(--cat-2); stroke-linejoin: miter"/>
+     <use xlink:href="#fig-fluctuations-m96ffe1db84" x="359.577445" y="31.32731" style="fill: var(--cat-2); stroke: var(--cat-2); stroke-linejoin: miter"/>
+    </g>
+   </g>
+   <g id="fig-fluctuations-line2d_54">
+    <path d="M 217.148834 31.315396 
+L 366.35976 31.315396 
+" clip-path="url(#fig-fluctuations-p39d76c946f)" style="fill: none; stroke-dasharray: 3.36,2.24; stroke-dashoffset: 0; stroke: var(--c-ink-2); stroke-width: 1.12"/>
+   </g>
+   <g id="fig-fluctuations-patch_6">
+    <path d="M 217.148834 118.453198 
+L 217.148834 14.25024 
+" style="fill: none; stroke: var(--c-ink-3); stroke-width: 0.6; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="fig-fluctuations-patch_7">
+    <path d="M 217.148834 118.453197 
+L 366.35976 118.453197 
+" style="fill: none; stroke: var(--c-ink-3); stroke-width: 0.6; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="fig-fluctuations-text_28">
+    <text style="font-size: 7.5px; font-family: var(--font-sans); text-anchor: start; fill: var(--cat-1)" x="243.495778" y="65.190305" transform="rotate(-0 243.495778 65.190305)">Schur yield</text>
+   </g>
+   <g id="fig-fluctuations-text_29">
+    <text style="font-size: 7.5px; font-family: var(--font-sans); text-anchor: start; fill: #be4a29" x="223.931149" y="24.755631" transform="rotate(-0 223.931149 24.755631)">empirical entropy</text>
+   </g>
+   <g id="fig-fluctuations-text_30">
+    <text style="font-size: 7.5px; font-family: var(--font-sans); text-anchor: end; fill: var(--c-ink-2)" x="359.577445" y="25.755631" transform="rotate(-0 359.577445 25.755631)">oscillator limit</text>
+   </g>
+   <g id="fig-fluctuations-text_31">
+    <text style="font-size: 7.5px; font-family: var(--font-sans); text-anchor: start; fill: var(--c-ink)" x="217.148834" y="8.25024" transform="rotate(-0 217.148834 8.25024)">Approach to the same frequency</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="fig-fluctuations-p110ecf5b36">
+   <rect x="30.519615" y="14.25024" width="149.210926" height="104.202957"/>
+  </clipPath>
+  <clipPath id="fig-fluctuations-p39d76c946f">
+   <rect x="217.148834" y="14.25024" width="149.210926" height="104.202957"/>
+  </clipPath>
+ </defs>
+</svg>
+</div>
+<figcaption><span class="fig-label">Fig. 1</span> Left: the density of the particle number around one formation well, for the ground doublet of the Schur problem, the i.i.d. source and the oscillator limit. Right: the doublet spacing against the boson number N, approaching the oscillator limit.<span class="fig-credit">Redrawn by design/figures/redraw.py from the session package; the data are unchanged.</span></figcaption>
+</figure>
+<figure class="wide-item" id="fig-annealing">
+<div class="figure-art">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 369.36 162" role="img" aria-labelledby="fig-annealing-title" focusable="false">
+<title id="fig-annealing-title">Two panels. Left, two straight lines on logarithmic axes: the distance from the peak falls faster for the quadratic minimum than for the quartic one. Right, three estimates of a weight against a dashed line at 0.28: the basin mass stays on it, the Gaussian estimate sits near 0.7, the peak height near zero.</title>
+ <g id="fig-annealing-figure_1">
+  <g id="fig-annealing-patch_1">
+   <path d="M 0 162 
+L 369.36 162 
+L 369.36 0 
+L 0 0 
+z
+" style="fill: var(--c-paper)"/>
+  </g>
+  <g id="fig-annealing-axes_1">
+   <g id="fig-annealing-patch_2">
+    <path d="M 31.930006 135.328197 
+L 148.307786 135.328197 
+L 148.307786 14.160006 
+L 31.930006 14.160006 
+z
+" style="fill: var(--c-paper)"/>
+   </g>
+   <g id="fig-annealing-FillBetweenPolyCollection_1">
+    <defs>
+     <path id="fig-annealing-m96b4fa34f2" d="M 34.964322 -129.814209 
+L 34.964322 -129.708122 
+L 48.563799 -116.389712 
+L 62.163275 -103.570009 
+L 75.158789 -92.213329 
+L 88.409545 -80.836386 
+L 102.009021 -69.197617 
+L 116.407406 -56.922706 
+L 130.512209 -44.896987 
+L 145.41592 -32.179448 
+L 145.41592 -32.219554 
+L 145.41592 -32.219554 
+L 130.512209 -44.914174 
+L 116.407406 -56.938682 
+L 102.009021 -69.239114 
+L 88.409545 -80.873814 
+L 75.158789 -92.252513 
+L 62.163275 -103.600629 
+L 48.563799 -116.4709 
+L 34.964322 -129.814209 
+z
+"/>
+    </defs>
+    <g clip-path="url(#fig-annealing-p202c988347)">
+     <use xlink:href="#fig-annealing-m96b4fa34f2" x="0" y="162" style="fill: var(--cat-1); fill-opacity: 0.16"/>
+    </g>
+   </g>
+   <g id="fig-annealing-FillBetweenPolyCollection_2">
+    <defs>
+     <path id="fig-annealing-m2c66881152" d="M 34.964322 -142.332349 
+L 34.964322 -142.315444 
+L 48.563799 -137.614887 
+L 62.163275 -130.596212 
+L 75.158789 -124.065419 
+L 88.409545 -118.12414 
+L 102.009021 -112.187715 
+L 116.407406 -105.866495 
+L 130.512209 -99.82162 
+L 145.41592 -93.410585 
+L 145.41592 -93.47179 
+L 145.41592 -93.47179 
+L 130.512209 -99.891618 
+L 116.407406 -105.96731 
+L 102.009021 -112.227239 
+L 88.409545 -118.158288 
+L 75.158789 -124.123829 
+L 62.163275 -130.613079 
+L 48.563799 -137.665902 
+L 34.964322 -142.332349 
+z
+"/>
+    </defs>
+    <g clip-path="url(#fig-annealing-p202c988347)">
+     <use xlink:href="#fig-annealing-m2c66881152" x="0" y="162" style="fill: var(--cat-2); fill-opacity: 0.16"/>
+    </g>
+   </g>
+   <g id="fig-annealing-matplotlib.axis_1">
+    <g id="fig-annealing-xtick_1">
+     <g id="fig-annealing-line2d_1">
+      <defs>
+       <path id="fig-annealing-m96bd5c5b77" d="M 0 0 
+L 0 3 
+" style="stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </defs>
+      <g>
+       <use xlink:href="#fig-annealing-m96bd5c5b77" x="42.240402" y="135.328197" style="fill: var(--c-ink-3); stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="fig-annealing-text_1">
+      <!-- $\mathsf{10^{-2}}$ -->
+      <g style="fill: var(--c-ink-2)" transform="translate(36.430402 146.643979)">
+       <text>
+        <tspan x="0" y="-0.235938" style="font-size: 7px; font-family: var(--font-sans); fill: var(--c-ink-2)">1</tspan>
+        <tspan x="2.138504" y="-0.235938" style="font-size: 7px; font-family: var(--font-sans); fill: var(--c-ink-2)">0</tspan>
+        <tspan x="6.261575" y="-2.478125" style="font-size: 4.9px; font-family: var(--font-sans); fill: var(--c-ink-2)">−</tspan>
+        <tspan x="8.763026" y="-2.478125" style="font-size: 4.9px; font-family: var(--font-sans); fill: var(--c-ink-2)">2</tspan>
+       </text>
+      </g>
+     </g>
+    </g>
+    <g id="fig-annealing-xtick_2">
+     <g id="fig-annealing-line2d_2">
+      <g>
+       <use xlink:href="#fig-annealing-m96bd5c5b77" x="70.74359" y="135.328197" style="fill: var(--c-ink-3); stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="fig-annealing-text_2">
+      <!-- $\mathsf{10^{-3}}$ -->
+      <g style="fill: var(--c-ink-2)" transform="translate(65.00359 146.643979)">
+       <text>
+        <tspan x="0" y="-0.235938" style="font-size: 7px; font-family: var(--font-sans); fill: var(--c-ink-2)">1</tspan>
+        <tspan x="2.138504" y="-0.235938" style="font-size: 7px; font-family: var(--font-sans); fill: var(--c-ink-2)">0</tspan>
+        <tspan x="6.261575" y="-2.478125" style="font-size: 4.9px; font-family: var(--font-sans); fill: var(--c-ink-2)">−</tspan>
+        <tspan x="8.763026" y="-2.478125" style="font-size: 4.9px; font-family: var(--font-sans); fill: var(--c-ink-2)">3</tspan>
+       </text>
+      </g>
+     </g>
+    </g>
+    <g id="fig-annealing-xtick_3">
+     <g id="fig-annealing-line2d_3">
+      <g>
+       <use xlink:href="#fig-annealing-m96bd5c5b77" x="99.246777" y="135.328197" style="fill: var(--c-ink-3); stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="fig-annealing-text_3">
+      <!-- $\mathsf{10^{-4}}$ -->
+      <g style="fill: var(--c-ink-2)" transform="translate(93.576777 146.643979)">
+       <text>
+        <tspan x="0" y="-0.290625" style="font-size: 7px; font-family: var(--font-sans); fill: var(--c-ink-2)">1</tspan>
+        <tspan x="2.138504" y="-0.290625" style="font-size: 7px; font-family: var(--font-sans); fill: var(--c-ink-2)">0</tspan>
+        <tspan x="6.261575" y="-2.532813" style="font-size: 4.9px; font-family: var(--font-sans); fill: var(--c-ink-2)">−</tspan>
+        <tspan x="8.763026" y="-2.532813" style="font-size: 4.9px; font-family: var(--font-sans); fill: var(--c-ink-2)">4</tspan>
+       </text>
+      </g>
+     </g>
+    </g>
+    <g id="fig-annealing-xtick_4">
+     <g id="fig-annealing-line2d_4">
+      <g>
+       <use xlink:href="#fig-annealing-m96bd5c5b77" x="127.749965" y="135.328197" style="fill: var(--c-ink-3); stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="fig-annealing-text_4">
+      <!-- $\mathsf{10^{-5}}$ -->
+      <g style="fill: var(--c-ink-2)" transform="translate(121.974965 146.643979)">
+       <text>
+        <tspan x="0" y="-0.290625" style="font-size: 7px; font-family: var(--font-sans); fill: var(--c-ink-2)">1</tspan>
+        <tspan x="2.138504" y="-0.290625" style="font-size: 7px; font-family: var(--font-sans); fill: var(--c-ink-2)">0</tspan>
+        <tspan x="6.261575" y="-2.532813" style="font-size: 4.9px; font-family: var(--font-sans); fill: var(--c-ink-2)">−</tspan>
+        <tspan x="8.763026" y="-2.532813" style="font-size: 4.9px; font-family: var(--font-sans); fill: var(--c-ink-2)">5</tspan>
+       </text>
+      </g>
+     </g>
+    </g>
+    <g id="fig-annealing-xtick_5">
+     <g id="fig-annealing-line2d_5">
+      <defs>
+       <path id="fig-annealing-m33d918f8de" d="M 0 0 
+L 0 2 
+" style="stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </defs>
+      <g>
+       <use xlink:href="#fig-annealing-m33d918f8de" x="147.672838" y="135.328197" style="fill: var(--c-ink-3); stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="fig-annealing-xtick_6">
+     <g id="fig-annealing-line2d_6">
+      <g>
+       <use xlink:href="#fig-annealing-m33d918f8de" x="142.653676" y="135.328197" style="fill: var(--c-ink-3); stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="fig-annealing-xtick_7">
+     <g id="fig-annealing-line2d_7">
+      <g>
+       <use xlink:href="#fig-annealing-m33d918f8de" x="139.092523" y="135.328197" style="fill: var(--c-ink-3); stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="fig-annealing-xtick_8">
+     <g id="fig-annealing-line2d_8">
+      <g>
+       <use xlink:href="#fig-annealing-m33d918f8de" x="136.330279" y="135.328197" style="fill: var(--c-ink-3); stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="fig-annealing-xtick_9">
+     <g id="fig-annealing-line2d_9">
+      <g>
+       <use xlink:href="#fig-annealing-m33d918f8de" x="134.073361" y="135.328197" style="fill: var(--c-ink-3); stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="fig-annealing-xtick_10">
+     <g id="fig-annealing-line2d_10">
+      <g>
+       <use xlink:href="#fig-annealing-m33d918f8de" x="132.165164" y="135.328197" style="fill: var(--c-ink-3); stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="fig-annealing-xtick_11">
+     <g id="fig-annealing-line2d_11">
+      <g>
+       <use xlink:href="#fig-annealing-m33d918f8de" x="130.512209" y="135.328197" style="fill: var(--c-ink-3); stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="fig-annealing-xtick_12">
+     <g id="fig-annealing-line2d_12">
+      <g>
+       <use xlink:href="#fig-annealing-m33d918f8de" x="129.054199" y="135.328197" style="fill: var(--c-ink-3); stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="fig-annealing-xtick_13">
+     <g id="fig-annealing-line2d_13">
+      <g>
+       <use xlink:href="#fig-annealing-m33d918f8de" x="119.16965" y="135.328197" style="fill: var(--c-ink-3); stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="fig-annealing-xtick_14">
+     <g id="fig-annealing-line2d_14">
+      <g>
+       <use xlink:href="#fig-annealing-m33d918f8de" x="114.150488" y="135.328197" style="fill: var(--c-ink-3); stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="fig-annealing-xtick_15">
+     <g id="fig-annealing-line2d_15">
+      <g>
+       <use xlink:href="#fig-annealing-m33d918f8de" x="110.589336" y="135.328197" style="fill: var(--c-ink-3); stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="fig-annealing-xtick_16">
+     <g id="fig-annealing-line2d_16">
+      <g>
+       <use xlink:href="#fig-annealing-m33d918f8de" x="107.827092" y="135.328197" style="fill: var(--c-ink-3); stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="fig-annealing-xtick_17">
+     <g id="fig-annealing-line2d_17">
+      <g>
+       <use xlink:href="#fig-annealing-m33d918f8de" x="105.570174" y="135.328197" style="fill: var(--c-ink-3); stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="fig-annealing-xtick_18">
+     <g id="fig-annealing-line2d_18">
+      <g>
+       <use xlink:href="#fig-annealing-m33d918f8de" x="103.661977" y="135.328197" style="fill: var(--c-ink-3); stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="fig-annealing-xtick_19">
+     <g id="fig-annealing-line2d_19">
+      <g>
+       <use xlink:href="#fig-annealing-m33d918f8de" x="102.009021" y="135.328197" style="fill: var(--c-ink-3); stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="fig-annealing-xtick_20">
+     <g id="fig-annealing-line2d_20">
+      <g>
+       <use xlink:href="#fig-annealing-m33d918f8de" x="100.551011" y="135.328197" style="fill: var(--c-ink-3); stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="fig-annealing-xtick_21">
+     <g id="fig-annealing-line2d_21">
+      <g>
+       <use xlink:href="#fig-annealing-m33d918f8de" x="90.666463" y="135.328197" style="fill: var(--c-ink-3); stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="fig-annealing-xtick_22">
+     <g id="fig-annealing-line2d_22">
+      <g>
+       <use xlink:href="#fig-annealing-m33d918f8de" x="85.647301" y="135.328197" style="fill: var(--c-ink-3); stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="fig-annealing-xtick_23">
+     <g id="fig-annealing-line2d_23">
+      <g>
+       <use xlink:href="#fig-annealing-m33d918f8de" x="82.086148" y="135.328197" style="fill: var(--c-ink-3); stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="fig-annealing-xtick_24">
+     <g id="fig-annealing-line2d_24">
+      <g>
+       <use xlink:href="#fig-annealing-m33d918f8de" x="79.323904" y="135.328197" style="fill: var(--c-ink-3); stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="fig-annealing-xtick_25">
+     <g id="fig-annealing-line2d_25">
+      <g>
+       <use xlink:href="#fig-annealing-m33d918f8de" x="77.066986" y="135.328197" style="fill: var(--c-ink-3); stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="fig-annealing-xtick_26">
+     <g id="fig-annealing-line2d_26">
+      <g>
+       <use xlink:href="#fig-annealing-m33d918f8de" x="75.158789" y="135.328197" style="fill: var(--c-ink-3); stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="fig-annealing-xtick_27">
+     <g id="fig-annealing-line2d_27">
+      <g>
+       <use xlink:href="#fig-annealing-m33d918f8de" x="73.505834" y="135.328197" style="fill: var(--c-ink-3); stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="fig-annealing-xtick_28">
+     <g id="fig-annealing-line2d_28">
+      <g>
+       <use xlink:href="#fig-annealing-m33d918f8de" x="72.047824" y="135.328197" style="fill: var(--c-ink-3); stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="fig-annealing-xtick_29">
+     <g id="fig-annealing-line2d_29">
+      <g>
+       <use xlink:href="#fig-annealing-m33d918f8de" x="62.163275" y="135.328197" style="fill: var(--c-ink-3); stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="fig-annealing-xtick_30">
+     <g id="fig-annealing-line2d_30">
+      <g>
+       <use xlink:href="#fig-annealing-m33d918f8de" x="57.144113" y="135.328197" style="fill: var(--c-ink-3); stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="fig-annealing-xtick_31">
+     <g id="fig-annealing-line2d_31">
+      <g>
+       <use xlink:href="#fig-annealing-m33d918f8de" x="53.582961" y="135.328197" style="fill: var(--c-ink-3); stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="fig-annealing-xtick_32">
+     <g id="fig-annealing-line2d_32">
+      <g>
+       <use xlink:href="#fig-annealing-m33d918f8de" x="50.820716" y="135.328197" style="fill: var(--c-ink-3); stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="fig-annealing-xtick_33">
+     <g id="fig-annealing-line2d_33">
+      <g>
+       <use xlink:href="#fig-annealing-m33d918f8de" x="48.563799" y="135.328197" style="fill: var(--c-ink-3); stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="fig-annealing-xtick_34">
+     <g id="fig-annealing-line2d_34">
+      <g>
+       <use xlink:href="#fig-annealing-m33d918f8de" x="46.655602" y="135.328197" style="fill: var(--c-ink-3); stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="fig-annealing-xtick_35">
+     <g id="fig-annealing-line2d_35">
+      <g>
+       <use xlink:href="#fig-annealing-m33d918f8de" x="45.002646" y="135.328197" style="fill: var(--c-ink-3); stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="fig-annealing-xtick_36">
+     <g id="fig-annealing-line2d_36">
+      <g>
+       <use xlink:href="#fig-annealing-m33d918f8de" x="43.544636" y="135.328197" style="fill: var(--c-ink-3); stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="fig-annealing-xtick_37">
+     <g id="fig-annealing-line2d_37">
+      <g>
+       <use xlink:href="#fig-annealing-m33d918f8de" x="33.660088" y="135.328197" style="fill: var(--c-ink-3); stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="fig-annealing-text_5">
+     <!-- Temperature $\tau$ (cooling to the right) -->
+     <g style="fill: var(--c-ink-2)" transform="translate(34.693896 157.34976)">
+      <text>
+       <tspan x="0" y="-0.4375" style="font-size: 7.5px; font-family: var(--font-sans); fill: var(--c-ink-2)">T</tspan>
+       <tspan x="3.70874" y="-0.4375" style="font-size: 7.5px; font-family: var(--font-sans); fill: var(--c-ink-2)">e</tspan>
+       <tspan x="7.282486" y="-0.4375" style="font-size: 7.5px; font-family: var(--font-sans); fill: var(--c-ink-2)">m</tspan>
+       <tspan x="12.96373" y="-0.4375" style="font-size: 7.5px; font-family: var(--font-sans); fill: var(--c-ink-2)">p</tspan>
+       <tspan x="16.983719" y="-0.4375" style="font-size: 7.5px; font-family: var(--font-sans); fill: var(--c-ink-2)">e</tspan>
+       <tspan x="20.557465" y="-0.4375" style="font-size: 7.5px; font-family: var(--font-sans); fill: var(--c-ink-2)">r</tspan>
+       <tspan x="23.182449" y="-0.4375" style="font-size: 7.5px; font-family: var(--font-sans); fill: var(--c-ink-2)">a</tspan>
+       <tspan x="27.168686" y="-0.4375" style="font-size: 7.5px; font-family: var(--font-sans); fill: var(--c-ink-2)">t</tspan>
+       <tspan x="29.651184" y="-0.4375" style="font-size: 7.5px; font-family: var(--font-sans); fill: var(--c-ink-2)">u</tspan>
+       <tspan x="33.487427" y="-0.4375" style="font-size: 7.5px; font-family: var(--font-sans); fill: var(--c-ink-2)">r</tspan>
+       <tspan x="36.112411" y="-0.4375" style="font-size: 7.5px; font-family: var(--font-sans); fill: var(--c-ink-2)">e</tspan>
+       <tspan x="39.686157" y="-0.4375" style="font-size: 7.5px; font-family: var(--font-sans); fill: var(--c-ink-2)"> </tspan>
+       <tspan x="46.064896" y="-0.4375" style="font-size: 7.5px; font-family: var(--font-sans); fill: var(--c-ink-2)"> </tspan>
+       <tspan x="47.936142" y="-0.4375" style="font-size: 7.5px; font-family: var(--font-sans); fill: var(--c-ink-2)">(</tspan>
+       <tspan x="50.223633" y="-0.4375" style="font-size: 7.5px; font-family: var(--font-sans); fill: var(--c-ink-2)">c</tspan>
+       <tspan x="53.336121" y="-0.4375" style="font-size: 7.5px; font-family: var(--font-sans); fill: var(--c-ink-2)">o</tspan>
+       <tspan x="57.097366" y="-0.4375" style="font-size: 7.5px; font-family: var(--font-sans); fill: var(--c-ink-2)">o</tspan>
+       <tspan x="60.858612" y="-0.4375" style="font-size: 7.5px; font-family: var(--font-sans); fill: var(--c-ink-2)">l</tspan>
+       <tspan x="62.474854" y="-0.4375" style="font-size: 7.5px; font-family: var(--font-sans); fill: var(--c-ink-2)">i</tspan>
+       <tspan x="64.196091" y="-0.4375" style="font-size: 7.5px; font-family: var(--font-sans); fill: var(--c-ink-2)">n</tspan>
+       <tspan x="68.021088" y="-0.4375" style="font-size: 7.5px; font-family: var(--font-sans); fill: var(--c-ink-2)">g</tspan>
+       <tspan x="72.033585" y="-0.4375" style="font-size: 7.5px; font-family: var(--font-sans); fill: var(--c-ink-2)"> </tspan>
+       <tspan x="73.904831" y="-0.4375" style="font-size: 7.5px; font-family: var(--font-sans); fill: var(--c-ink-2)">t</tspan>
+       <tspan x="76.387329" y="-0.4375" style="font-size: 7.5px; font-family: var(--font-sans); fill: var(--c-ink-2)">o</tspan>
+       <tspan x="80.148575" y="-0.4375" style="font-size: 7.5px; font-family: var(--font-sans); fill: var(--c-ink-2)"> </tspan>
+       <tspan x="82.019821" y="-0.4375" style="font-size: 7.5px; font-family: var(--font-sans); fill: var(--c-ink-2)">t</tspan>
+       <tspan x="84.502319" y="-0.4375" style="font-size: 7.5px; font-family: var(--font-sans); fill: var(--c-ink-2)">h</tspan>
+       <tspan x="88.376053" y="-0.4375" style="font-size: 7.5px; font-family: var(--font-sans); fill: var(--c-ink-2)">e</tspan>
+       <tspan x="91.949799" y="-0.4375" style="font-size: 7.5px; font-family: var(--font-sans); fill: var(--c-ink-2)"> </tspan>
+       <tspan x="93.821045" y="-0.4375" style="font-size: 7.5px; font-family: var(--font-sans); fill: var(--c-ink-2)">r</tspan>
+       <tspan x="96.44603" y="-0.4375" style="font-size: 7.5px; font-family: var(--font-sans); fill: var(--c-ink-2)">i</tspan>
+       <tspan x="98.167267" y="-0.4375" style="font-size: 7.5px; font-family: var(--font-sans); fill: var(--c-ink-2)">g</tspan>
+       <tspan x="102.179764" y="-0.4375" style="font-size: 7.5px; font-family: var(--font-sans); fill: var(--c-ink-2)">h</tspan>
+       <tspan x="106.053497" y="-0.4375" style="font-size: 7.5px; font-family: var(--font-sans); fill: var(--c-ink-2)">t</tspan>
+       <tspan x="108.535995" y="-0.4375" style="font-size: 7.5px; font-family: var(--font-sans); fill: var(--c-ink-2)">)</tspan>
+       <tspan x="41.557404" y="-0.4375" style="font-style: italic; font-size: 7.5px; font-family: var(--font-serif); fill: var(--c-ink-2)">τ</tspan>
+      </text>
+     </g>
+    </g>
+   </g>
+   <g id="fig-annealing-matplotlib.axis_2">
+    <g id="fig-annealing-ytick_1">
+     <g id="fig-annealing-line2d_38">
+      <defs>
+       <path id="fig-annealing-mbb092f3fc6" d="M 0 0 
+L -3 0 
+" style="stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </defs>
+      <g>
+       <use xlink:href="#fig-annealing-mbb092f3fc6" x="31.930006" y="97.760362" style="fill: var(--c-ink-3); stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="fig-annealing-text_6">
+      <!-- $\mathsf{10^{-2}}$ -->
+      <g style="fill: var(--c-ink-2)" transform="translate(13.810006 100.168252)">
+       <text>
+        <tspan x="0" y="-0.235938" style="font-size: 7px; font-family: var(--font-sans); fill: var(--c-ink-2)">1</tspan>
+        <tspan x="2.138504" y="-0.235938" style="font-size: 7px; font-family: var(--font-sans); fill: var(--c-ink-2)">0</tspan>
+        <tspan x="6.261575" y="-2.478125" style="font-size: 4.9px; font-family: var(--font-sans); fill: var(--c-ink-2)">−</tspan>
+        <tspan x="8.763026" y="-2.478125" style="font-size: 4.9px; font-family: var(--font-sans); fill: var(--c-ink-2)">2</tspan>
+       </text>
+      </g>
+     </g>
+    </g>
+    <g id="fig-annealing-ytick_2">
+     <g id="fig-annealing-line2d_39">
+      <g>
+       <use xlink:href="#fig-annealing-mbb092f3fc6" x="31.930006" y="49.158473" style="fill: var(--c-ink-3); stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="fig-annealing-text_7">
+      <!-- $\mathsf{10^{-1}}$ -->
+      <g style="fill: var(--c-ink-2)" transform="translate(15.000006 51.566364)">
+       <text>
+        <tspan x="0" y="-0.290625" style="font-size: 7px; font-family: var(--font-sans); fill: var(--c-ink-2)">1</tspan>
+        <tspan x="2.138504" y="-0.290625" style="font-size: 7px; font-family: var(--font-sans); fill: var(--c-ink-2)">0</tspan>
+        <tspan x="6.261575" y="-2.532813" style="font-size: 4.9px; font-family: var(--font-sans); fill: var(--c-ink-2)">−</tspan>
+        <tspan x="8.763026" y="-2.532813" style="font-size: 4.9px; font-family: var(--font-sans); fill: var(--c-ink-2)">1</tspan>
+       </text>
+      </g>
+     </g>
+    </g>
+    <g id="fig-annealing-ytick_3">
+     <g id="fig-annealing-line2d_40">
+      <defs>
+       <path id="fig-annealing-mbcf9e8500c" d="M 0 0 
+L -2 0 
+" style="stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </defs>
+      <g>
+       <use xlink:href="#fig-annealing-mbcf9e8500c" x="31.930006" y="131.731624" style="fill: var(--c-ink-3); stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="fig-annealing-ytick_4">
+     <g id="fig-annealing-line2d_41">
+      <g>
+       <use xlink:href="#fig-annealing-mbcf9e8500c" x="31.930006" y="123.173256" style="fill: var(--c-ink-3); stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="fig-annealing-ytick_5">
+     <g id="fig-annealing-line2d_42">
+      <g>
+       <use xlink:href="#fig-annealing-mbcf9e8500c" x="31.930006" y="117.100998" style="fill: var(--c-ink-3); stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="fig-annealing-ytick_6">
+     <g id="fig-annealing-line2d_43">
+      <g>
+       <use xlink:href="#fig-annealing-mbcf9e8500c" x="31.930006" y="112.390988" style="fill: var(--c-ink-3); stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="fig-annealing-ytick_7">
+     <g id="fig-annealing-line2d_44">
+      <g>
+       <use xlink:href="#fig-annealing-mbcf9e8500c" x="31.930006" y="108.54263" style="fill: var(--c-ink-3); stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="fig-annealing-ytick_8">
+     <g id="fig-annealing-line2d_45">
+      <g>
+       <use xlink:href="#fig-annealing-mbcf9e8500c" x="31.930006" y="105.28889" style="fill: var(--c-ink-3); stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="fig-annealing-ytick_9">
+     <g id="fig-annealing-line2d_46">
+      <g>
+       <use xlink:href="#fig-annealing-mbcf9e8500c" x="31.930006" y="102.470371" style="fill: var(--c-ink-3); stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="fig-annealing-ytick_10">
+     <g id="fig-annealing-line2d_47">
+      <g>
+       <use xlink:href="#fig-annealing-mbcf9e8500c" x="31.930006" y="99.984262" style="fill: var(--c-ink-3); stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="fig-annealing-ytick_11">
+     <g id="fig-annealing-line2d_48">
+      <g>
+       <use xlink:href="#fig-annealing-mbcf9e8500c" x="31.930006" y="83.129735" style="fill: var(--c-ink-3); stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="fig-annealing-ytick_12">
+     <g id="fig-annealing-line2d_49">
+      <g>
+       <use xlink:href="#fig-annealing-mbcf9e8500c" x="31.930006" y="74.571368" style="fill: var(--c-ink-3); stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="fig-annealing-ytick_13">
+     <g id="fig-annealing-line2d_50">
+      <g>
+       <use xlink:href="#fig-annealing-mbcf9e8500c" x="31.930006" y="68.499109" style="fill: var(--c-ink-3); stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="fig-annealing-ytick_14">
+     <g id="fig-annealing-line2d_51">
+      <g>
+       <use xlink:href="#fig-annealing-mbcf9e8500c" x="31.930006" y="63.789099" style="fill: var(--c-ink-3); stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="fig-annealing-ytick_15">
+     <g id="fig-annealing-line2d_52">
+      <g>
+       <use xlink:href="#fig-annealing-mbcf9e8500c" x="31.930006" y="59.940741" style="fill: var(--c-ink-3); stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="fig-annealing-ytick_16">
+     <g id="fig-annealing-line2d_53">
+      <g>
+       <use xlink:href="#fig-annealing-mbcf9e8500c" x="31.930006" y="56.687001" style="fill: var(--c-ink-3); stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="fig-annealing-ytick_17">
+     <g id="fig-annealing-line2d_54">
+      <g>
+       <use xlink:href="#fig-annealing-mbcf9e8500c" x="31.930006" y="53.868483" style="fill: var(--c-ink-3); stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="fig-annealing-ytick_18">
+     <g id="fig-annealing-line2d_55">
+      <g>
+       <use xlink:href="#fig-annealing-mbcf9e8500c" x="31.930006" y="51.382373" style="fill: var(--c-ink-3); stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="fig-annealing-ytick_19">
+     <g id="fig-annealing-line2d_56">
+      <g>
+       <use xlink:href="#fig-annealing-mbcf9e8500c" x="31.930006" y="34.527847" style="fill: var(--c-ink-3); stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="fig-annealing-ytick_20">
+     <g id="fig-annealing-line2d_57">
+      <g>
+       <use xlink:href="#fig-annealing-mbcf9e8500c" x="31.930006" y="25.969479" style="fill: var(--c-ink-3); stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="fig-annealing-ytick_21">
+     <g id="fig-annealing-line2d_58">
+      <g>
+       <use xlink:href="#fig-annealing-mbcf9e8500c" x="31.930006" y="19.89722" style="fill: var(--c-ink-3); stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="fig-annealing-ytick_22">
+     <g id="fig-annealing-line2d_59">
+      <g>
+       <use xlink:href="#fig-annealing-mbcf9e8500c" x="31.930006" y="15.187211" style="fill: var(--c-ink-3); stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="fig-annealing-text_8">
+     <text style="font-size: 7.5px; font-family: var(--font-sans); text-anchor: middle; fill: var(--c-ink-2)" x="8.25024" y="74.744102" transform="rotate(-90 8.25024 74.744102)">RMS trace distance from peak</text>
+    </g>
+   </g>
+   <g id="fig-annealing-line2d_60">
+    <path d="M 34.964322 32.263562 
+L 48.563799 45.576062 
+L 62.163275 58.41474 
+L 75.158789 69.757266 
+L 88.409545 81.140499 
+L 102.009021 92.793168 
+L 116.407406 105.070084 
+L 130.512209 117.093368 
+L 145.41592 129.802963 
+" clip-path="url(#fig-annealing-p202c988347)" style="fill: none; stroke: var(--cat-1); stroke-width: 1.4; stroke-linecap: round"/>
+    <defs>
+     <path id="fig-annealing-m432c7e9991" d="M 0 1.44 
+C 0.381892 1.44 0.748195 1.288273 1.018234 1.018234 
+C 1.288273 0.748195 1.44 0.381892 1.44 0 
+C 1.44 -0.381892 1.288273 -0.748195 1.018234 -1.018234 
+C 0.748195 -1.288273 0.381892 -1.44 0 -1.44 
+C -0.381892 -1.44 -0.748195 -1.288273 -1.018234 -1.018234 
+C -1.288273 -0.748195 -1.44 -0.381892 -1.44 0 
+C -1.44 0.381892 -1.288273 0.748195 -1.018234 1.018234 
+C -0.748195 1.288273 -0.381892 1.44 0 1.44 
+z
+" style="stroke: var(--cat-1)"/>
+    </defs>
+    <g clip-path="url(#fig-annealing-p202c988347)">
+     <use xlink:href="#fig-annealing-m432c7e9991" x="34.964322" y="32.263562" style="fill: var(--cat-1); stroke: var(--cat-1)"/>
+     <use xlink:href="#fig-annealing-m432c7e9991" x="48.563799" y="45.576062" style="fill: var(--cat-1); stroke: var(--cat-1)"/>
+     <use xlink:href="#fig-annealing-m432c7e9991" x="62.163275" y="58.41474" style="fill: var(--cat-1); stroke: var(--cat-1)"/>
+     <use xlink:href="#fig-annealing-m432c7e9991" x="75.158789" y="69.757266" style="fill: var(--cat-1); stroke: var(--cat-1)"/>
+     <use xlink:href="#fig-annealing-m432c7e9991" x="88.409545" y="81.140499" style="fill: var(--cat-1); stroke: var(--cat-1)"/>
+     <use xlink:href="#fig-annealing-m432c7e9991" x="102.009021" y="92.793168" style="fill: var(--cat-1); stroke: var(--cat-1)"/>
+     <use xlink:href="#fig-annealing-m432c7e9991" x="116.407406" y="105.070084" style="fill: var(--cat-1); stroke: var(--cat-1)"/>
+     <use xlink:href="#fig-annealing-m432c7e9991" x="130.512209" y="117.093368" style="fill: var(--cat-1); stroke: var(--cat-1)"/>
+     <use xlink:href="#fig-annealing-m432c7e9991" x="145.41592" y="129.802963" style="fill: var(--cat-1); stroke: var(--cat-1)"/>
+    </g>
+   </g>
+   <g id="fig-annealing-line2d_61">
+    <path d="M 34.964322 19.67421 
+L 48.563799 24.362976 
+L 62.163275 31.396945 
+L 75.158789 37.91441 
+L 88.409545 43.856861 
+L 102.009021 49.789445 
+L 116.407406 56.047106 
+L 130.512209 62.120952 
+L 145.41592 68.568149 
+" clip-path="url(#fig-annealing-p202c988347)" style="fill: none; stroke: var(--cat-2); stroke-width: 1.4; stroke-linecap: round"/>
+    <defs>
+     <path id="fig-annealing-m4315848389" d="M -1.44 1.44 
+L 1.44 1.44 
+L 1.44 -1.44 
+L -1.44 -1.44 
+z
+" style="stroke: var(--cat-2); stroke-linejoin: miter"/>
+    </defs>
+    <g clip-path="url(#fig-annealing-p202c988347)">
+     <use xlink:href="#fig-annealing-m4315848389" x="34.964322" y="19.67421" style="fill: var(--cat-2); stroke: var(--cat-2); stroke-linejoin: miter"/>
+     <use xlink:href="#fig-annealing-m4315848389" x="48.563799" y="24.362976" style="fill: var(--cat-2); stroke: var(--cat-2); stroke-linejoin: miter"/>
+     <use xlink:href="#fig-annealing-m4315848389" x="62.163275" y="31.396945" style="fill: var(--cat-2); stroke: var(--cat-2); stroke-linejoin: miter"/>
+     <use xlink:href="#fig-annealing-m4315848389" x="75.158789" y="37.91441" style="fill: var(--cat-2); stroke: var(--cat-2); stroke-linejoin: miter"/>
+     <use xlink:href="#fig-annealing-m4315848389" x="88.409545" y="43.856861" style="fill: var(--cat-2); stroke: var(--cat-2); stroke-linejoin: miter"/>
+     <use xlink:href="#fig-annealing-m4315848389" x="102.009021" y="49.789445" style="fill: var(--cat-2); stroke: var(--cat-2); stroke-linejoin: miter"/>
+     <use xlink:href="#fig-annealing-m4315848389" x="116.407406" y="56.047106" style="fill: var(--cat-2); stroke: var(--cat-2); stroke-linejoin: miter"/>
+     <use xlink:href="#fig-annealing-m4315848389" x="130.512209" y="62.120952" style="fill: var(--cat-2); stroke: var(--cat-2); stroke-linejoin: miter"/>
+     <use xlink:href="#fig-annealing-m4315848389" x="145.41592" y="68.568149" style="fill: var(--cat-2); stroke: var(--cat-2); stroke-linejoin: miter"/>
+    </g>
+   </g>
+   <g id="fig-annealing-patch_3">
+    <path d="M 31.930006 135.328197 
+L 31.930006 14.160006 
+" style="fill: none; stroke: var(--c-ink-3); stroke-width: 0.6; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="fig-annealing-patch_4">
+    <path d="M 31.930006 135.328197 
+L 148.307786 135.328197 
+" style="fill: none; stroke: var(--c-ink-3); stroke-width: 0.6; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="fig-annealing-text_9">
+    <text style="font-size: 7.5px; font-family: var(--font-sans); fill: var(--cat-1)" transform="translate(150.41592 127.727221)">quadratic</text>
+    <text style="font-size: 7.5px; font-family: var(--font-sans); fill: var(--cat-1)" transform="translate(150.41592 135.478705)">minimum</text>
+   </g>
+   <g id="fig-annealing-text_10">
+    <text style="font-size: 7.5px; font-family: var(--font-sans); fill: #be4a29" transform="translate(150.41592 66.492406)">quartic</text>
+    <text style="font-size: 7.5px; font-family: var(--font-sans); fill: #be4a29" transform="translate(150.41592 74.243891)">minimum</text>
+   </g>
+   <g id="fig-annealing-text_11">
+    <text style="font-size: 7.5px; font-family: var(--font-sans); text-anchor: start; fill: var(--c-ink)" x="31.930006" y="8.160006" transform="rotate(-0 31.930006 8.160006)">How quickly does the peak narrow?</text>
+   </g>
+  </g>
+  <g id="fig-annealing-axes_2">
+   <g id="fig-annealing-patch_5">
+    <path d="M 213.814185 135.328197 
+L 330.191966 135.328197 
+L 330.191966 14.160006 
+L 213.814185 14.160006 
+z
+" style="fill: var(--c-paper)"/>
+   </g>
+   <g id="fig-annealing-FillBetweenPolyCollection_3">
+    <defs>
+     <path id="fig-annealing-m88a5f66da6" d="M 216.848502 -62.929456 
+L 216.848502 -62.74997 
+L 230.447978 -64.87851 
+L 244.047455 -66.065167 
+L 257.042969 -64.777972 
+L 270.293724 -63.831787 
+L 283.893201 -63.107667 
+L 298.291586 -62.688402 
+L 312.396389 -62.468052 
+L 327.3001 -62.378919 
+L 327.3001 -62.616369 
+L 327.3001 -62.616369 
+L 312.396389 -62.813896 
+L 298.291586 -62.879446 
+L 283.893201 -63.445217 
+L 270.293724 -64.163832 
+L 257.042969 -65.224201 
+L 244.047455 -66.26889 
+L 230.447978 -65.372381 
+L 216.848502 -62.929456 
+z
+"/>
+    </defs>
+    <g clip-path="url(#fig-annealing-p55057be52d)">
+     <use xlink:href="#fig-annealing-m88a5f66da6" x="0" y="162" style="fill: var(--cat-3); fill-opacity: 0.16"/>
+    </g>
+   </g>
+   <g id="fig-annealing-FillBetweenPolyCollection_4">
+    <defs>
+     <path id="fig-annealing-m3e35b086a1" d="M 216.848502 -126.020126 
+L 216.848502 -125.859399 
+L 230.447978 -135.469133 
+L 244.047455 -128.015003 
+L 257.042969 -117.066517 
+L 270.293724 -109.476158 
+L 283.893201 -106.382429 
+L 298.291586 -106.772748 
+L 312.396389 -108.712372 
+L 327.3001 -111.937085 
+L 327.3001 -112.161797 
+L 327.3001 -112.161797 
+L 312.396389 -109.106868 
+L 298.291586 -107.076692 
+L 283.893201 -106.910894 
+L 270.293724 -109.878682 
+L 257.042969 -117.634381 
+L 244.047455 -128.393549 
+L 230.447978 -135.863963 
+L 216.848502 -126.020126 
+z
+"/>
+    </defs>
+    <g clip-path="url(#fig-annealing-p55057be52d)">
+     <use xlink:href="#fig-annealing-m3e35b086a1" x="0" y="162" style="fill: var(--cat-2); fill-opacity: 0.16"/>
+    </g>
+   </g>
+   <g id="fig-annealing-FillBetweenPolyCollection_5">
+    <defs>
+     <path id="fig-annealing-mdd77eb7ed8" d="M 216.848502 -33.196688 
+L 216.848502 -33.183813 
+L 230.447978 -31.238003 
+L 244.047455 -30.830998 
+L 257.042969 -30.704848 
+L 270.293724 -30.649867 
+L 283.893201 -30.628231 
+L 298.291586 -30.620453 
+L 312.396389 -30.617979 
+L 327.3001 -30.617159 
+L 327.3001 -30.617163 
+L 327.3001 -30.617163 
+L 312.396389 -30.617995 
+L 298.291586 -30.620492 
+L 283.893201 -30.628393 
+L 270.293724 -30.650128 
+L 257.042969 -30.706001 
+L 244.047455 -30.831629 
+L 230.447978 -31.244749 
+L 216.848502 -33.196688 
+z
+"/>
+    </defs>
+    <g clip-path="url(#fig-annealing-p55057be52d)">
+     <use xlink:href="#fig-annealing-mdd77eb7ed8" x="0" y="162" style="fill: var(--cat-4); fill-opacity: 0.16"/>
+    </g>
+   </g>
+   <g id="fig-annealing-matplotlib.axis_3">
+    <g id="fig-annealing-xtick_38">
+     <g id="fig-annealing-line2d_62">
+      <g>
+       <use xlink:href="#fig-annealing-m96bd5c5b77" x="224.124582" y="135.328197" style="fill: var(--c-ink-3); stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="fig-annealing-text_12">
+      <!-- $\mathsf{10^{-2}}$ -->
+      <g style="fill: var(--c-ink-2)" transform="translate(218.314582 146.643979)">
+       <text>
+        <tspan x="0" y="-0.235938" style="font-size: 7px; font-family: var(--font-sans); fill: var(--c-ink-2)">1</tspan>
+        <tspan x="2.138504" y="-0.235938" style="font-size: 7px; font-family: var(--font-sans); fill: var(--c-ink-2)">0</tspan>
+        <tspan x="6.261575" y="-2.478125" style="font-size: 4.9px; font-family: var(--font-sans); fill: var(--c-ink-2)">−</tspan>
+        <tspan x="8.763026" y="-2.478125" style="font-size: 4.9px; font-family: var(--font-sans); fill: var(--c-ink-2)">2</tspan>
+       </text>
+      </g>
+     </g>
+    </g>
+    <g id="fig-annealing-xtick_39">
+     <g id="fig-annealing-line2d_63">
+      <g>
+       <use xlink:href="#fig-annealing-m96bd5c5b77" x="252.627769" y="135.328197" style="fill: var(--c-ink-3); stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="fig-annealing-text_13">
+      <!-- $\mathsf{10^{-3}}$ -->
+      <g style="fill: var(--c-ink-2)" transform="translate(246.887769 146.643979)">
+       <text>
+        <tspan x="0" y="-0.235938" style="font-size: 7px; font-family: var(--font-sans); fill: var(--c-ink-2)">1</tspan>
+        <tspan x="2.138504" y="-0.235938" style="font-size: 7px; font-family: var(--font-sans); fill: var(--c-ink-2)">0</tspan>
+        <tspan x="6.261575" y="-2.478125" style="font-size: 4.9px; font-family: var(--font-sans); fill: var(--c-ink-2)">−</tspan>
+        <tspan x="8.763026" y="-2.478125" style="font-size: 4.9px; font-family: var(--font-sans); fill: var(--c-ink-2)">3</tspan>
+       </text>
+      </g>
+     </g>
+    </g>
+    <g id="fig-annealing-xtick_40">
+     <g id="fig-annealing-line2d_64">
+      <g>
+       <use xlink:href="#fig-annealing-m96bd5c5b77" x="281.130957" y="135.328197" style="fill: var(--c-ink-3); stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="fig-annealing-text_14">
+      <!-- $\mathsf{10^{-4}}$ -->
+      <g style="fill: var(--c-ink-2)" transform="translate(275.460957 146.643979)">
+       <text>
+        <tspan x="0" y="-0.290625" style="font-size: 7px; font-family: var(--font-sans); fill: var(--c-ink-2)">1</tspan>
+        <tspan x="2.138504" y="-0.290625" style="font-size: 7px; font-family: var(--font-sans); fill: var(--c-ink-2)">0</tspan>
+        <tspan x="6.261575" y="-2.532813" style="font-size: 4.9px; font-family: var(--font-sans); fill: var(--c-ink-2)">−</tspan>
+        <tspan x="8.763026" y="-2.532813" style="font-size: 4.9px; font-family: var(--font-sans); fill: var(--c-ink-2)">4</tspan>
+       </text>
+      </g>
+     </g>
+    </g>
+    <g id="fig-annealing-xtick_41">
+     <g id="fig-annealing-line2d_65">
+      <g>
+       <use xlink:href="#fig-annealing-m96bd5c5b77" x="309.634144" y="135.328197" style="fill: var(--c-ink-3); stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="fig-annealing-text_15">
+      <!-- $\mathsf{10^{-5}}$ -->
+      <g style="fill: var(--c-ink-2)" transform="translate(303.859144 146.643979)">
+       <text>
+        <tspan x="0" y="-0.290625" style="font-size: 7px; font-family: var(--font-sans); fill: var(--c-ink-2)">1</tspan>
+        <tspan x="2.138504" y="-0.290625" style="font-size: 7px; font-family: var(--font-sans); fill: var(--c-ink-2)">0</tspan>
+        <tspan x="6.261575" y="-2.532813" style="font-size: 4.9px; font-family: var(--font-sans); fill: var(--c-ink-2)">−</tspan>
+        <tspan x="8.763026" y="-2.532813" style="font-size: 4.9px; font-family: var(--font-sans); fill: var(--c-ink-2)">5</tspan>
+       </text>
+      </g>
+     </g>
+    </g>
+    <g id="fig-annealing-xtick_42">
+     <g id="fig-annealing-line2d_66">
+      <g>
+       <use xlink:href="#fig-annealing-m33d918f8de" x="329.557018" y="135.328197" style="fill: var(--c-ink-3); stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="fig-annealing-xtick_43">
+     <g id="fig-annealing-line2d_67">
+      <g>
+       <use xlink:href="#fig-annealing-m33d918f8de" x="324.537855" y="135.328197" style="fill: var(--c-ink-3); stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="fig-annealing-xtick_44">
+     <g id="fig-annealing-line2d_68">
+      <g>
+       <use xlink:href="#fig-annealing-m33d918f8de" x="320.976703" y="135.328197" style="fill: var(--c-ink-3); stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="fig-annealing-xtick_45">
+     <g id="fig-annealing-line2d_69">
+      <g>
+       <use xlink:href="#fig-annealing-m33d918f8de" x="318.214459" y="135.328197" style="fill: var(--c-ink-3); stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="fig-annealing-xtick_46">
+     <g id="fig-annealing-line2d_70">
+      <g>
+       <use xlink:href="#fig-annealing-m33d918f8de" x="315.957541" y="135.328197" style="fill: var(--c-ink-3); stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="fig-annealing-xtick_47">
+     <g id="fig-annealing-line2d_71">
+      <g>
+       <use xlink:href="#fig-annealing-m33d918f8de" x="314.049344" y="135.328197" style="fill: var(--c-ink-3); stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="fig-annealing-xtick_48">
+     <g id="fig-annealing-line2d_72">
+      <g>
+       <use xlink:href="#fig-annealing-m33d918f8de" x="312.396389" y="135.328197" style="fill: var(--c-ink-3); stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="fig-annealing-xtick_49">
+     <g id="fig-annealing-line2d_73">
+      <g>
+       <use xlink:href="#fig-annealing-m33d918f8de" x="310.938379" y="135.328197" style="fill: var(--c-ink-3); stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="fig-annealing-xtick_50">
+     <g id="fig-annealing-line2d_74">
+      <g>
+       <use xlink:href="#fig-annealing-m33d918f8de" x="301.05383" y="135.328197" style="fill: var(--c-ink-3); stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="fig-annealing-xtick_51">
+     <g id="fig-annealing-line2d_75">
+      <g>
+       <use xlink:href="#fig-annealing-m33d918f8de" x="296.034668" y="135.328197" style="fill: var(--c-ink-3); stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="fig-annealing-xtick_52">
+     <g id="fig-annealing-line2d_76">
+      <g>
+       <use xlink:href="#fig-annealing-m33d918f8de" x="292.473516" y="135.328197" style="fill: var(--c-ink-3); stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="fig-annealing-xtick_53">
+     <g id="fig-annealing-line2d_77">
+      <g>
+       <use xlink:href="#fig-annealing-m33d918f8de" x="289.711271" y="135.328197" style="fill: var(--c-ink-3); stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="fig-annealing-xtick_54">
+     <g id="fig-annealing-line2d_78">
+      <g>
+       <use xlink:href="#fig-annealing-m33d918f8de" x="287.454353" y="135.328197" style="fill: var(--c-ink-3); stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="fig-annealing-xtick_55">
+     <g id="fig-annealing-line2d_79">
+      <g>
+       <use xlink:href="#fig-annealing-m33d918f8de" x="285.546156" y="135.328197" style="fill: var(--c-ink-3); stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="fig-annealing-xtick_56">
+     <g id="fig-annealing-line2d_80">
+      <g>
+       <use xlink:href="#fig-annealing-m33d918f8de" x="283.893201" y="135.328197" style="fill: var(--c-ink-3); stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="fig-annealing-xtick_57">
+     <g id="fig-annealing-line2d_81">
+      <g>
+       <use xlink:href="#fig-annealing-m33d918f8de" x="282.435191" y="135.328197" style="fill: var(--c-ink-3); stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="fig-annealing-xtick_58">
+     <g id="fig-annealing-line2d_82">
+      <g>
+       <use xlink:href="#fig-annealing-m33d918f8de" x="272.550642" y="135.328197" style="fill: var(--c-ink-3); stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="fig-annealing-xtick_59">
+     <g id="fig-annealing-line2d_83">
+      <g>
+       <use xlink:href="#fig-annealing-m33d918f8de" x="267.53148" y="135.328197" style="fill: var(--c-ink-3); stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="fig-annealing-xtick_60">
+     <g id="fig-annealing-line2d_84">
+      <g>
+       <use xlink:href="#fig-annealing-m33d918f8de" x="263.970328" y="135.328197" style="fill: var(--c-ink-3); stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="fig-annealing-xtick_61">
+     <g id="fig-annealing-line2d_85">
+      <g>
+       <use xlink:href="#fig-annealing-m33d918f8de" x="261.208084" y="135.328197" style="fill: var(--c-ink-3); stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="fig-annealing-xtick_62">
+     <g id="fig-annealing-line2d_86">
+      <g>
+       <use xlink:href="#fig-annealing-m33d918f8de" x="258.951166" y="135.328197" style="fill: var(--c-ink-3); stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="fig-annealing-xtick_63">
+     <g id="fig-annealing-line2d_87">
+      <g>
+       <use xlink:href="#fig-annealing-m33d918f8de" x="257.042969" y="135.328197" style="fill: var(--c-ink-3); stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="fig-annealing-xtick_64">
+     <g id="fig-annealing-line2d_88">
+      <g>
+       <use xlink:href="#fig-annealing-m33d918f8de" x="255.390014" y="135.328197" style="fill: var(--c-ink-3); stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="fig-annealing-xtick_65">
+     <g id="fig-annealing-line2d_89">
+      <g>
+       <use xlink:href="#fig-annealing-m33d918f8de" x="253.932004" y="135.328197" style="fill: var(--c-ink-3); stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="fig-annealing-xtick_66">
+     <g id="fig-annealing-line2d_90">
+      <g>
+       <use xlink:href="#fig-annealing-m33d918f8de" x="244.047455" y="135.328197" style="fill: var(--c-ink-3); stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="fig-annealing-xtick_67">
+     <g id="fig-annealing-line2d_91">
+      <g>
+       <use xlink:href="#fig-annealing-m33d918f8de" x="239.028293" y="135.328197" style="fill: var(--c-ink-3); stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="fig-annealing-xtick_68">
+     <g id="fig-annealing-line2d_92">
+      <g>
+       <use xlink:href="#fig-annealing-m33d918f8de" x="235.46714" y="135.328197" style="fill: var(--c-ink-3); stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="fig-annealing-xtick_69">
+     <g id="fig-annealing-line2d_93">
+      <g>
+       <use xlink:href="#fig-annealing-m33d918f8de" x="232.704896" y="135.328197" style="fill: var(--c-ink-3); stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="fig-annealing-xtick_70">
+     <g id="fig-annealing-line2d_94">
+      <g>
+       <use xlink:href="#fig-annealing-m33d918f8de" x="230.447978" y="135.328197" style="fill: var(--c-ink-3); stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="fig-annealing-xtick_71">
+     <g id="fig-annealing-line2d_95">
+      <g>
+       <use xlink:href="#fig-annealing-m33d918f8de" x="228.539781" y="135.328197" style="fill: var(--c-ink-3); stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="fig-annealing-xtick_72">
+     <g id="fig-annealing-line2d_96">
+      <g>
+       <use xlink:href="#fig-annealing-m33d918f8de" x="226.886826" y="135.328197" style="fill: var(--c-ink-3); stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="fig-annealing-xtick_73">
+     <g id="fig-annealing-line2d_97">
+      <g>
+       <use xlink:href="#fig-annealing-m33d918f8de" x="225.428816" y="135.328197" style="fill: var(--c-ink-3); stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="fig-annealing-xtick_74">
+     <g id="fig-annealing-line2d_98">
+      <g>
+       <use xlink:href="#fig-annealing-m33d918f8de" x="215.544267" y="135.328197" style="fill: var(--c-ink-3); stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="fig-annealing-text_16">
+     <!-- Temperature $\tau$ (cooling to the right) -->
+     <g style="fill: var(--c-ink-2)" transform="translate(216.578076 157.34976)">
+      <text>
+       <tspan x="0" y="-0.4375" style="font-size: 7.5px; font-family: var(--font-sans); fill: var(--c-ink-2)">T</tspan>
+       <tspan x="3.70874" y="-0.4375" style="font-size: 7.5px; font-family: var(--font-sans); fill: var(--c-ink-2)">e</tspan>
+       <tspan x="7.282486" y="-0.4375" style="font-size: 7.5px; font-family: var(--font-sans); fill: var(--c-ink-2)">m</tspan>
+       <tspan x="12.96373" y="-0.4375" style="font-size: 7.5px; font-family: var(--font-sans); fill: var(--c-ink-2)">p</tspan>
+       <tspan x="16.983719" y="-0.4375" style="font-size: 7.5px; font-family: var(--font-sans); fill: var(--c-ink-2)">e</tspan>
+       <tspan x="20.557465" y="-0.4375" style="font-size: 7.5px; font-family: var(--font-sans); fill: var(--c-ink-2)">r</tspan>
+       <tspan x="23.182449" y="-0.4375" style="font-size: 7.5px; font-family: var(--font-sans); fill: var(--c-ink-2)">a</tspan>
+       <tspan x="27.168686" y="-0.4375" style="font-size: 7.5px; font-family: var(--font-sans); fill: var(--c-ink-2)">t</tspan>
+       <tspan x="29.651184" y="-0.4375" style="font-size: 7.5px; font-family: var(--font-sans); fill: var(--c-ink-2)">u</tspan>
+       <tspan x="33.487427" y="-0.4375" style="font-size: 7.5px; font-family: var(--font-sans); fill: var(--c-ink-2)">r</tspan>
+       <tspan x="36.112411" y="-0.4375" style="font-size: 7.5px; font-family: var(--font-sans); fill: var(--c-ink-2)">e</tspan>
+       <tspan x="39.686157" y="-0.4375" style="font-size: 7.5px; font-family: var(--font-sans); fill: var(--c-ink-2)"> </tspan>
+       <tspan x="46.064896" y="-0.4375" style="font-size: 7.5px; font-family: var(--font-sans); fill: var(--c-ink-2)"> </tspan>
+       <tspan x="47.936142" y="-0.4375" style="font-size: 7.5px; font-family: var(--font-sans); fill: var(--c-ink-2)">(</tspan>
+       <tspan x="50.223633" y="-0.4375" style="font-size: 7.5px; font-family: var(--font-sans); fill: var(--c-ink-2)">c</tspan>
+       <tspan x="53.336121" y="-0.4375" style="font-size: 7.5px; font-family: var(--font-sans); fill: var(--c-ink-2)">o</tspan>
+       <tspan x="57.097366" y="-0.4375" style="font-size: 7.5px; font-family: var(--font-sans); fill: var(--c-ink-2)">o</tspan>
+       <tspan x="60.858612" y="-0.4375" style="font-size: 7.5px; font-family: var(--font-sans); fill: var(--c-ink-2)">l</tspan>
+       <tspan x="62.474854" y="-0.4375" style="font-size: 7.5px; font-family: var(--font-sans); fill: var(--c-ink-2)">i</tspan>
+       <tspan x="64.196091" y="-0.4375" style="font-size: 7.5px; font-family: var(--font-sans); fill: var(--c-ink-2)">n</tspan>
+       <tspan x="68.021088" y="-0.4375" style="font-size: 7.5px; font-family: var(--font-sans); fill: var(--c-ink-2)">g</tspan>
+       <tspan x="72.033585" y="-0.4375" style="font-size: 7.5px; font-family: var(--font-sans); fill: var(--c-ink-2)"> </tspan>
+       <tspan x="73.904831" y="-0.4375" style="font-size: 7.5px; font-family: var(--font-sans); fill: var(--c-ink-2)">t</tspan>
+       <tspan x="76.387329" y="-0.4375" style="font-size: 7.5px; font-family: var(--font-sans); fill: var(--c-ink-2)">o</tspan>
+       <tspan x="80.148575" y="-0.4375" style="font-size: 7.5px; font-family: var(--font-sans); fill: var(--c-ink-2)"> </tspan>
+       <tspan x="82.019821" y="-0.4375" style="font-size: 7.5px; font-family: var(--font-sans); fill: var(--c-ink-2)">t</tspan>
+       <tspan x="84.502319" y="-0.4375" style="font-size: 7.5px; font-family: var(--font-sans); fill: var(--c-ink-2)">h</tspan>
+       <tspan x="88.376053" y="-0.4375" style="font-size: 7.5px; font-family: var(--font-sans); fill: var(--c-ink-2)">e</tspan>
+       <tspan x="91.949799" y="-0.4375" style="font-size: 7.5px; font-family: var(--font-sans); fill: var(--c-ink-2)"> </tspan>
+       <tspan x="93.821045" y="-0.4375" style="font-size: 7.5px; font-family: var(--font-sans); fill: var(--c-ink-2)">r</tspan>
+       <tspan x="96.44603" y="-0.4375" style="font-size: 7.5px; font-family: var(--font-sans); fill: var(--c-ink-2)">i</tspan>
+       <tspan x="98.167267" y="-0.4375" style="font-size: 7.5px; font-family: var(--font-sans); fill: var(--c-ink-2)">g</tspan>
+       <tspan x="102.179764" y="-0.4375" style="font-size: 7.5px; font-family: var(--font-sans); fill: var(--c-ink-2)">h</tspan>
+       <tspan x="106.053497" y="-0.4375" style="font-size: 7.5px; font-family: var(--font-sans); fill: var(--c-ink-2)">t</tspan>
+       <tspan x="108.535995" y="-0.4375" style="font-size: 7.5px; font-family: var(--font-sans); fill: var(--c-ink-2)">)</tspan>
+       <tspan x="41.557404" y="-0.4375" style="font-style: italic; font-size: 7.5px; font-family: var(--font-serif); fill: var(--c-ink-2)">τ</tspan>
+      </text>
+     </g>
+    </g>
+   </g>
+   <g id="fig-annealing-matplotlib.axis_4">
+    <g id="fig-annealing-ytick_23">
+     <g id="fig-annealing-line2d_99">
+      <g>
+       <use xlink:href="#fig-annealing-mbb092f3fc6" x="213.814185" y="131.383187" style="fill: var(--c-ink-3); stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="fig-annealing-text_17">
+      <text style="font-size: 7px; font-family: var(--font-sans); text-anchor: end; fill: var(--c-ink-2)" x="207.314185" y="133.791077" transform="rotate(-0 207.314185 133.791077)">0.0</text>
+     </g>
+    </g>
+    <g id="fig-annealing-ytick_24">
+     <g id="fig-annealing-line2d_100">
+      <g>
+       <use xlink:href="#fig-annealing-mbb092f3fc6" x="213.814185" y="108.840267" style="fill: var(--c-ink-3); stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="fig-annealing-text_18">
+      <text style="font-size: 7px; font-family: var(--font-sans); text-anchor: end; fill: var(--c-ink-2)" x="207.314185" y="111.248158" transform="rotate(-0 207.314185 111.248158)">0.2</text>
+     </g>
+    </g>
+    <g id="fig-annealing-ytick_25">
+     <g id="fig-annealing-line2d_101">
+      <g>
+       <use xlink:href="#fig-annealing-mbb092f3fc6" x="213.814185" y="86.297348" style="fill: var(--c-ink-3); stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="fig-annealing-text_19">
+      <text style="font-size: 7px; font-family: var(--font-sans); text-anchor: end; fill: var(--c-ink-2)" x="207.314185" y="88.705238" transform="rotate(-0 207.314185 88.705238)">0.4</text>
+     </g>
+    </g>
+    <g id="fig-annealing-ytick_26">
+     <g id="fig-annealing-line2d_102">
+      <g>
+       <use xlink:href="#fig-annealing-mbb092f3fc6" x="213.814185" y="63.754428" style="fill: var(--c-ink-3); stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="fig-annealing-text_20">
+      <text style="font-size: 7px; font-family: var(--font-sans); text-anchor: end; fill: var(--c-ink-2)" x="207.314185" y="66.162319" transform="rotate(-0 207.314185 66.162319)">0.6</text>
+     </g>
+    </g>
+    <g id="fig-annealing-ytick_27">
+     <g id="fig-annealing-line2d_103">
+      <g>
+       <use xlink:href="#fig-annealing-mbb092f3fc6" x="213.814185" y="41.211509" style="fill: var(--c-ink-3); stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="fig-annealing-text_21">
+      <text style="font-size: 7px; font-family: var(--font-sans); text-anchor: end; fill: var(--c-ink-2)" x="207.314185" y="43.6194" transform="rotate(-0 207.314185 43.6194)">0.8</text>
+     </g>
+    </g>
+    <g id="fig-annealing-ytick_28">
+     <g id="fig-annealing-line2d_104">
+      <g>
+       <use xlink:href="#fig-annealing-mbb092f3fc6" x="213.814185" y="18.66859" style="fill: var(--c-ink-3); stroke: var(--c-ink-3); stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="fig-annealing-text_22">
+      <text style="font-size: 7px; font-family: var(--font-sans); text-anchor: end; fill: var(--c-ink-2)" x="207.314185" y="21.07648" transform="rotate(-0 207.314185 21.07648)">1.0</text>
+     </g>
+    </g>
+    <g id="fig-annealing-text_23">
+     <text style="font-size: 7.5px; font-family: var(--font-sans); text-anchor: middle; fill: var(--c-ink-2)" x="191.367857" y="74.744102" transform="rotate(-90 191.367857 74.744102)">Weight given to the flat ray</text>
+    </g>
+   </g>
+   <g id="fig-annealing-line2d_105">
+    <path d="M 216.848502 99.173125 
+L 230.447978 96.963975 
+L 244.047455 95.805321 
+L 257.042969 96.921697 
+L 270.293724 98.015391 
+L 283.893201 98.827026 
+L 298.291586 99.250197 
+L 312.396389 99.345266 
+L 327.3001 99.563744 
+" clip-path="url(#fig-annealing-p55057be52d)" style="fill: none; stroke: var(--cat-3); stroke-width: 1.4; stroke-linecap: round"/>
+    <defs>
+     <path id="fig-annealing-m1a8fe54a5f" d="M 0 1.44 
+C 0.381892 1.44 0.748195 1.288273 1.018234 1.018234 
+C 1.288273 0.748195 1.44 0.381892 1.44 0 
+C 1.44 -0.381892 1.288273 -0.748195 1.018234 -1.018234 
+C 0.748195 -1.288273 0.381892 -1.44 0 -1.44 
+C -0.381892 -1.44 -0.748195 -1.288273 -1.018234 -1.018234 
+C -1.288273 -0.748195 -1.44 -0.381892 -1.44 0 
+C -1.44 0.381892 -1.288273 0.748195 -1.018234 1.018234 
+C -0.748195 1.288273 -0.381892 1.44 0 1.44 
+z
+" style="stroke: var(--cat-3)"/>
+    </defs>
+    <g clip-path="url(#fig-annealing-p55057be52d)">
+     <use xlink:href="#fig-annealing-m1a8fe54a5f" x="216.848502" y="99.173125" style="fill: var(--cat-3); stroke: var(--cat-3)"/>
+     <use xlink:href="#fig-annealing-m1a8fe54a5f" x="230.447978" y="96.963975" style="fill: var(--cat-3); stroke: var(--cat-3)"/>
+     <use xlink:href="#fig-annealing-m1a8fe54a5f" x="244.047455" y="95.805321" style="fill: var(--cat-3); stroke: var(--cat-3)"/>
+     <use xlink:href="#fig-annealing-m1a8fe54a5f" x="257.042969" y="96.921697" style="fill: var(--cat-3); stroke: var(--cat-3)"/>
+     <use xlink:href="#fig-annealing-m1a8fe54a5f" x="270.293724" y="98.015391" style="fill: var(--cat-3); stroke: var(--cat-3)"/>
+     <use xlink:href="#fig-annealing-m1a8fe54a5f" x="283.893201" y="98.827026" style="fill: var(--cat-3); stroke: var(--cat-3)"/>
+     <use xlink:href="#fig-annealing-m1a8fe54a5f" x="298.291586" y="99.250197" style="fill: var(--cat-3); stroke: var(--cat-3)"/>
+     <use xlink:href="#fig-annealing-m1a8fe54a5f" x="312.396389" y="99.345266" style="fill: var(--cat-3); stroke: var(--cat-3)"/>
+     <use xlink:href="#fig-annealing-m1a8fe54a5f" x="327.3001" y="99.563744" style="fill: var(--cat-3); stroke: var(--cat-3)"/>
+    </g>
+   </g>
+   <g id="fig-annealing-line2d_106">
+    <path d="M 216.848502 36.065054 
+L 230.447978 26.339944 
+L 244.047455 33.741102 
+L 257.042969 44.676635 
+L 270.293724 52.380447 
+L 283.893201 55.45322 
+L 298.291586 55.041826 
+L 312.396389 53.075241 
+L 327.3001 49.996145 
+" clip-path="url(#fig-annealing-p55057be52d)" style="fill: none; stroke: var(--cat-2); stroke-width: 1.4; stroke-linecap: round"/>
+    <g clip-path="url(#fig-annealing-p55057be52d)">
+     <use xlink:href="#fig-annealing-m4315848389" x="216.848502" y="36.065054" style="fill: var(--cat-2); stroke: var(--cat-2); stroke-linejoin: miter"/>
+     <use xlink:href="#fig-annealing-m4315848389" x="230.447978" y="26.339944" style="fill: var(--cat-2); stroke: var(--cat-2); stroke-linejoin: miter"/>
+     <use xlink:href="#fig-annealing-m4315848389" x="244.047455" y="33.741102" style="fill: var(--cat-2); stroke: var(--cat-2); stroke-linejoin: miter"/>
+     <use xlink:href="#fig-annealing-m4315848389" x="257.042969" y="44.676635" style="fill: var(--cat-2); stroke: var(--cat-2); stroke-linejoin: miter"/>
+     <use xlink:href="#fig-annealing-m4315848389" x="270.293724" y="52.380447" style="fill: var(--cat-2); stroke: var(--cat-2); stroke-linejoin: miter"/>
+     <use xlink:href="#fig-annealing-m4315848389" x="283.893201" y="55.45322" style="fill: var(--cat-2); stroke: var(--cat-2); stroke-linejoin: miter"/>
+     <use xlink:href="#fig-annealing-m4315848389" x="298.291586" y="55.041826" style="fill: var(--cat-2); stroke: var(--cat-2); stroke-linejoin: miter"/>
+     <use xlink:href="#fig-annealing-m4315848389" x="312.396389" y="53.075241" style="fill: var(--cat-2); stroke: var(--cat-2); stroke-linejoin: miter"/>
+     <use xlink:href="#fig-annealing-m4315848389" x="327.3001" y="49.996145" style="fill: var(--cat-2); stroke: var(--cat-2); stroke-linejoin: miter"/>
+    </g>
+   </g>
+   <g id="fig-annealing-line2d_107">
+    <path d="M 216.848502 128.807282 
+L 230.447978 130.759575 
+L 244.047455 131.16861 
+L 257.042969 131.294562 
+L 270.293724 131.350038 
+L 283.893201 131.371727 
+L 298.291586 131.379521 
+L 312.396389 131.382011 
+L 327.3001 131.382839 
+" clip-path="url(#fig-annealing-p55057be52d)" style="fill: none; stroke: var(--cat-4); stroke-width: 1.4; stroke-linecap: round"/>
+    <defs>
+     <path id="fig-annealing-me233d66b1d" d="M 0 -1.44 
+L -1.44 1.44 
+L 1.44 1.44 
+z
+" style="stroke: var(--cat-4); stroke-linejoin: miter"/>
+    </defs>
+    <g clip-path="url(#fig-annealing-p55057be52d)">
+     <use xlink:href="#fig-annealing-me233d66b1d" x="216.848502" y="128.807282" style="fill: var(--cat-4); stroke: var(--cat-4); stroke-linejoin: miter"/>
+     <use xlink:href="#fig-annealing-me233d66b1d" x="230.447978" y="130.759575" style="fill: var(--cat-4); stroke: var(--cat-4); stroke-linejoin: miter"/>
+     <use xlink:href="#fig-annealing-me233d66b1d" x="244.047455" y="131.16861" style="fill: var(--cat-4); stroke: var(--cat-4); stroke-linejoin: miter"/>
+     <use xlink:href="#fig-annealing-me233d66b1d" x="257.042969" y="131.294562" style="fill: var(--cat-4); stroke: var(--cat-4); stroke-linejoin: miter"/>
+     <use xlink:href="#fig-annealing-me233d66b1d" x="270.293724" y="131.350038" style="fill: var(--cat-4); stroke: var(--cat-4); stroke-linejoin: miter"/>
+     <use xlink:href="#fig-annealing-me233d66b1d" x="283.893201" y="131.371727" style="fill: var(--cat-4); stroke: var(--cat-4); stroke-linejoin: miter"/>
+     <use xlink:href="#fig-annealing-me233d66b1d" x="298.291586" y="131.379521" style="fill: var(--cat-4); stroke: var(--cat-4); stroke-linejoin: miter"/>
+     <use xlink:href="#fig-annealing-me233d66b1d" x="312.396389" y="131.382011" style="fill: var(--cat-4); stroke: var(--cat-4); stroke-linejoin: miter"/>
+     <use xlink:href="#fig-annealing-me233d66b1d" x="327.3001" y="131.382839" style="fill: var(--cat-4); stroke: var(--cat-4); stroke-linejoin: miter"/>
+    </g>
+   </g>
+   <g id="fig-annealing-line2d_108">
+    <path d="M 213.814185 99.823099 
+L 330.191966 99.823099 
+" clip-path="url(#fig-annealing-p55057be52d)" style="fill: none; stroke-dasharray: 3.36,2.24; stroke-dashoffset: 0; stroke: var(--c-ink-2); stroke-width: 1.12"/>
+   </g>
+   <g id="fig-annealing-patch_6">
+    <path d="M 213.814185 135.328197 
+L 213.814185 14.160006 
+" style="fill: none; stroke: var(--c-ink-3); stroke-width: 0.6; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="fig-annealing-patch_7">
+    <path d="M 213.814185 135.328197 
+L 330.191966 135.328197 
+" style="fill: none; stroke: var(--c-ink-3); stroke-width: 0.6; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="fig-annealing-text_24">
+    <text style="font-size: 7.5px; font-family: var(--font-sans); text-anchor: start; fill: var(--cat-3)" x="332.3001" y="96.363744" transform="rotate(-0 332.3001 96.363744)">basin mass</text>
+   </g>
+   <g id="fig-annealing-text_25">
+    <text style="font-size: 7.5px; font-family: var(--font-sans); fill: #be4a29" transform="translate(332.3001 47.920403)">Gaussian</text>
+    <text style="font-size: 7.5px; font-family: var(--font-sans); fill: #be4a29" transform="translate(332.3001 55.671887)">estimate</text>
+   </g>
+   <g id="fig-annealing-text_26">
+    <text style="font-size: 7.5px; font-family: var(--font-sans); fill: #906b03" transform="translate(332.3001 129.263738)">peak</text>
+    <text style="font-size: 7.5px; font-family: var(--font-sans); fill: #906b03" transform="translate(332.3001 137.015222)">height</text>
+   </g>
+   <g id="fig-annealing-text_27">
+    <text style="font-size: 7.5px; font-family: var(--font-sans); text-anchor: start; fill: var(--c-ink-2)" x="215.544267" y="108.982865" transform="rotate(-0 215.544267 108.982865)">exact weight 0.28</text>
+   </g>
+   <g id="fig-annealing-text_28">
+    <text style="font-size: 7.5px; font-family: var(--font-sans); text-anchor: start; fill: var(--c-ink)" x="213.814185" y="8.160006" transform="rotate(-0 213.814185 8.160006)">Which estimate recovers its weight?</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="fig-annealing-p202c988347">
+   <rect x="31.930006" y="14.160006" width="116.37778" height="121.168192"/>
+  </clipPath>
+  <clipPath id="fig-annealing-p55057be52d">
+   <rect x="213.814185" y="14.160006" width="116.37778" height="121.168192"/>
+  </clipPath>
+ </defs>
+</svg>
+</div>
+<figcaption><span class="fig-label">Fig. 2</span> Left: how fast the peak narrows as the temperature τ falls, for a quartic and a quadratic minimum (root-mean-square trace distance from the peak). Right: the weight each of three estimates gives to the flat ray; the dashed line is the exact ensemble weight, 0.28. Marks are medians over four annealing runs (seeds); the pale bands, often thinner than the line, are the range over those runs.<span class="fig-credit">Redrawn by design/figures/redraw.py from the session package; the data are unchanged.</span></figcaption>
+</figure>
+<figure class="wide-item" id="fig-diagram">
+<div class="figure-art">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 309.6 75.6" role="img" aria-labelledby="fig-diagram-title" focusable="false">
+<title id="fig-diagram-title">Four empty boxes joined by arrows, labelled ensemble, convex roof, measure on CP to the d, Fock state.</title>
+ <g id="fig-diagram-figure_1">
+  <g id="fig-diagram-patch_1">
+   <path d="M 0 75.6 
+L 309.6 75.6 
+L 309.6 0 
+L 0 0 
+z
+" style="fill: var(--c-paper)"/>
+  </g>
+  <g id="fig-diagram-axes_1">
+   <g id="fig-diagram-patch_2">
+    <path d="M 9.07223 53.618073 
+L 54.612158 53.618073 
+L 54.612158 28.309156 
+L 9.07223 28.309156 
+L 9.07223 53.618073 
+z
+" clip-path="url(#fig-diagram-p23f9f9a917)" style="fill: none; stroke: var(--c-ink); stroke-width: 0.96; stroke-linejoin: miter"/>
+   </g>
+   <g id="fig-diagram-patch_3">
+    <path d="M 91.044101 53.618073 
+L 136.584029 53.618073 
+L 136.584029 28.309156 
+L 91.044101 28.309156 
+L 91.044101 53.618073 
+z
+" clip-path="url(#fig-diagram-p23f9f9a917)" style="fill: none; stroke: var(--c-ink); stroke-width: 0.96; stroke-linejoin: miter"/>
+   </g>
+   <g id="fig-diagram-patch_4">
+    <path d="M 173.015971 53.618073 
+L 218.555899 53.618073 
+L 218.555899 28.309156 
+L 173.015971 28.309156 
+L 173.015971 53.618073 
+z
+" clip-path="url(#fig-diagram-p23f9f9a917)" style="fill: none; stroke: var(--c-ink); stroke-width: 0.96; stroke-linejoin: miter"/>
+   </g>
+   <g id="fig-diagram-patch_5">
+    <path d="M 254.987842 53.618073 
+L 300.52777 53.618073 
+L 300.52777 28.309156 
+L 254.987842 28.309156 
+L 254.987842 53.618073 
+z
+" clip-path="url(#fig-diagram-p23f9f9a917)" style="fill: none; stroke: var(--c-ink); stroke-width: 0.96; stroke-linejoin: miter"/>
+   </g>
+   <g id="fig-diagram-patch_6">
+    <path d="M 54.612158 40.963615 
+Q 72.82813 40.963615 89.751661 40.963615 
+" clip-path="url(#fig-diagram-p23f9f9a917)" style="fill: none; stroke: var(--c-ink); stroke-width: 0.96; stroke-linecap: round"/>
+    <path d="M 85.751661 39.363615 
+L 89.751661 40.963615 
+L 85.751661 42.563615 
+z
+" clip-path="url(#fig-diagram-p23f9f9a917)" style="fill: var(--c-ink); stroke: var(--c-ink); stroke-width: 0.96; stroke-linecap: round"/>
+   </g>
+   <g id="fig-diagram-patch_7">
+    <path d="M 136.584029 40.963615 
+Q 154.8 40.963615 171.723532 40.963615 
+" clip-path="url(#fig-diagram-p23f9f9a917)" style="fill: none; stroke: var(--c-ink); stroke-width: 0.96; stroke-linecap: round"/>
+    <path d="M 167.723532 39.363615 
+L 171.723532 40.963615 
+L 167.723532 42.563615 
+z
+" clip-path="url(#fig-diagram-p23f9f9a917)" style="fill: var(--c-ink); stroke: var(--c-ink); stroke-width: 0.96; stroke-linecap: round"/>
+   </g>
+   <g id="fig-diagram-patch_8">
+    <path d="M 218.555899 40.963615 
+Q 236.77187 40.963615 253.695402 40.963615 
+" clip-path="url(#fig-diagram-p23f9f9a917)" style="fill: none; stroke: var(--c-ink); stroke-width: 0.96; stroke-linecap: round"/>
+    <path d="M 249.695402 39.363615 
+L 253.695402 40.963615 
+L 249.695402 42.563615 
+z
+" clip-path="url(#fig-diagram-p23f9f9a917)" style="fill: var(--c-ink); stroke: var(--c-ink); stroke-width: 0.96; stroke-linecap: round"/>
+   </g>
+   <g id="fig-diagram-text_1">
+    <text style="font-size: 7px; font-family: var(--font-sans); text-anchor: start; fill: var(--c-ink)" x="9.07223" y="24.853375" transform="rotate(-0 9.07223 24.853375)">ensemble</text>
+   </g>
+   <g id="fig-diagram-text_2">
+    <text style="font-size: 7px; font-family: var(--font-sans); text-anchor: start; fill: var(--c-ink)" x="91.044101" y="24.853375" transform="rotate(-0 91.044101 24.853375)">convex roof</text>
+   </g>
+   <g id="fig-diagram-text_3">
+    <!-- measure on $\mathbb{C}P^d$ -->
+    <g style="fill: var(--c-ink)" transform="translate(173.015971 24.853375)">
+     <text>
+      <tspan x="0" y="-0.601562" style="font-size: 7px; font-family: var(--font-sans); fill: var(--c-ink)">m</tspan>
+      <tspan x="5.302521" y="-0.601562" style="font-size: 7px; font-family: var(--font-sans); fill: var(--c-ink)">e</tspan>
+      <tspan x="8.638031" y="-0.601562" style="font-size: 7px; font-family: var(--font-sans); fill: var(--c-ink)">a</tspan>
+      <tspan x="12.358536" y="-0.601562" style="font-size: 7px; font-family: var(--font-sans); fill: var(--c-ink)">s</tspan>
+      <tspan x="15.176041" y="-0.601562" style="font-size: 7px; font-family: var(--font-sans); fill: var(--c-ink)">u</tspan>
+      <tspan x="18.756546" y="-0.601562" style="font-size: 7px; font-family: var(--font-sans); fill: var(--c-ink)">r</tspan>
+      <tspan x="21.206543" y="-0.601562" style="font-size: 7px; font-family: var(--font-sans); fill: var(--c-ink)">e</tspan>
+      <tspan x="24.542053" y="-0.601562" style="font-size: 7px; font-family: var(--font-sans); fill: var(--c-ink)"> </tspan>
+      <tspan x="26.288559" y="-0.601562" style="font-size: 7px; font-family: var(--font-sans); fill: var(--c-ink)">o</tspan>
+      <tspan x="29.799072" y="-0.601562" style="font-size: 7px; font-family: var(--font-sans); fill: var(--c-ink)">n</tspan>
+      <tspan x="33.36908" y="-0.601562" style="font-size: 7px; font-family: var(--font-sans); fill: var(--c-ink)"> </tspan>
+      <tspan x="35.115585" y="-0.601562" style="font-style: italic; font-size: 7px; font-family: var(--font-math); fill: var(--c-ink)">ℂ</tspan>
+      <tspan x="40.029572" y="-0.601562" style="font-style: italic; font-size: 7px; font-family: var(--font-serif); fill: var(--c-ink)">P</tspan>
+      <tspan x="45.241792" y="-3.139062" style="font-style: italic; font-size: 4.9px; font-family: var(--font-serif); fill: var(--c-ink)">d</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="fig-diagram-text_4">
+    <text style="font-size: 7px; font-family: var(--font-sans); text-anchor: start; fill: var(--c-ink)" x="254.987842" y="24.853375" transform="rotate(-0 254.987842 24.853375)">Fock state</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="fig-diagram-p23f9f9a917">
+   <rect x="3.00024" y="3.00024" width="303.59952" height="69.59952"/>
+  </clipPath>
+ </defs>
+</svg>
+</div>
+<figcaption><span class="fig-label">Fig. 3</span> The chain of the thesis: an ensemble, its convex roof, a measure on CPᵈ, a Fock state. A block diagram; the boxes are empty in the specimen.<span class="fig-credit">Redrawn by design/figures/redraw.py from the session package; the data are unchanged.</span></figcaption>
+</figure>
+</main>
+<footer class="site-foot">
+<div>
+
+<p>Direction: The Series. Set in TeX Gyre Schola and Schola Math, League Spartan, and Courier Prime. Built by design/web/build.py from design/tokens/tokens.toml; no file is fetched from another site.</p>
+<p class="others">The same page in: <a href="../journal/figure.html">The Technical Journal</a> <a href="figure.html" aria-current="true">The Series</a> <a href="../layers/figure.html">The Layered Plane</a></p>
+</div>
+</footer></div>
+</body>
+</html>

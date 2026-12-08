@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en" data-direction="journal" data-section="centered-smallcaps" data-ground="oscilloscope" data-runhead="italic-caps" data-title="journal" data-caption="centered" data-theorem="italic" data-term="italic" data-steptag="roman" data-parskip="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="generator" content="design/web/build.py">
+<title>North star — Convex roofs</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="roofs-print.css">
+<link rel="stylesheet" href="roofs.css">
+<script>
+/* Light or dark: follow the system unless the reader chose. The choice is kept in localStorage,
+   inside try/catch, because some browsers refuse it. Without scripts the page follows the system. */
+(function () {
+  var root = document.documentElement, key = "roofs-theme";
+  try { var saved = localStorage.getItem(key); if (saved === "light" || saved === "dark") root.setAttribute("data-theme", saved); } catch (e) {}
+  function dark() {
+    var t = root.getAttribute("data-theme");
+    return t ? t === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+  }
+  function label(b) { var d = dark(); b.textContent = d ? "Light" : "Dark"; b.setAttribute("aria-label", d ? "Switch to the light theme" : "Switch to the dark theme"); }
+  document.addEventListener("DOMContentLoaded", function () {
+    var b = document.querySelector(".theme-toggle");
+    if (b) {
+      b.hidden = false; label(b);
+      b.addEventListener("click", function () {
+        var next = dark() ? "light" : "dark";
+        root.setAttribute("data-theme", next);
+        try { localStorage.setItem(key, next); } catch (e) {}
+        label(b);
+      });
+    }
+    var toc = document.querySelector("details.toc");
+    if (toc && window.matchMedia("(max-width: 57.99rem)").matches) toc.removeAttribute("open");
+  });
+})();
+</script></head>
+<body class="page-article numbered">
+<a class="skip" href="#main">Skip to the text</a>
+<div class="page has-margin">
+<header class="site-head">
+<div class="runhead">
+<a class="masthead" href="index.html">Convex roofs</a>
+<div class="runhead-row">
+<nav aria-label="Pages"><ul><li><a href="index.html">Contents</a></li><li><a href="node.html">Node</a></li><li><a href="dag.html">Graph</a></li><li><a href="article.html" aria-current="page">North star</a></li><li><a href="figure.html">Figures</a></li></ul></nav>
+<button class="theme-toggle" type="button" hidden>Dark</button>
+</div>
+</div>
+</header><details class="toc" open>
+<summary>On this page</summary>
+<ul>
+<li><a href="#the-picture-in-five-steps" id="toc-the-picture-in-five-steps">The picture, in five steps</a></li>
+<li><a href="#the-points-of-view" id="toc-the-points-of-view">The points of view</a></li>
+<li><a href="#what-we-look-for" id="toc-what-we-look-for">What we look for</a></li>
+<li><a href="#done-means" id="toc-done-means">Done means</a></li>
+<li><a href="#the-one-thing-that-matters" id="toc-the-one-thing-that-matters">The one thing that matters</a></li>
+<li><a href="#earlier-questions-kept-as-threads" id="toc-earlier-questions-kept-as-threads">Earlier questions, kept as threads</a></li>
+<li><a href="#what-we-inherit" id="toc-what-we-inherit">What we inherit</a></li>
+<li><a href="#the-users-brief-2026-12-08" id="toc-the-users-brief-2026-12-08">The user’s brief, 2026-12-08</a></li>
+</ul>
+</details>
+
+<main id="main" class="body">
+<header class="titleblock">
+<div class="volline"><span class="kind">Article</span><span class="date">December 8, 2026</span><span class="dir">The Technical Journal</span></div>
+<hr class="rule3">
+<h1 class="title">North star</h1>
+<p class="docstatus">Source: NORTHSTAR.md, set unchanged.</p>
+</header>
+<blockquote>
+<p>Set by the user on 2026-12-08 (the brief is quoted in the last section). Written down by the advisor (Claude Fable 5.2), who owns it from here. The statements marked <em>to obtain</em> are what we expect to be true. None is proved in this repo yet.</p>
+</blockquote>
+<p><strong>The convex roof looks intricate and special to each function. Our thesis is that it has a natural home: probability measures on the set of pure states. From there one is led to functions on that set, and from those to a system of many bosons. We want every one of these connections stated and proved, the most natural formulation of each, and from them a plain explanation of the physics of quantum Shannon theory, starting with the entanglement of formation, told from three or four points of view.</strong></p>
+<h2 id="the-picture-in-five-steps">The picture, in five steps</h2>
+<p><code>ρ</code> is a density matrix on <code>C^d</code>. A pure state is a unit vector up to phase; the set of pure states is called <code>CP^{d-1}</code> (for a qubit it is the Bloch sphere). <code>P_ψ = |ψ⟩⟨ψ|</code>.</p>
+<ol type="1">
+<li><strong>A way of mixing is a probability measure.</strong> Writing <code>ρ = Σ p_i P_{ψ_i}</code> is the same as giving a probability measure <code>μ</code> on pure states whose average is <code>ρ</code>: <code>∫ P_ψ dμ(ψ) = ρ</code>. <em>To obtain, as the warm-up:</em> the exact correspondence between such measures and decompositions of <code>ρ</code>, which is the “unitary freedom” in the ensembles of a density matrix (Schrödinger; Hughston–Jozsa–Wootters), stated for all measures and not only finite ones.</li>
+<li><strong>A roof is the cheapest average.</strong> For a function <code>f</code> on pure states, <code>R_f(ρ) = min { ∫ f dμ : ∫ P_ψ dμ = ρ }</code>. The unknown is a measure, the cost is linear in it, and the constraint fixes only its average. Everything about a roof is a statement about measures and functions on <code>CP^{d-1}</code>.</li>
+<li><strong>Functions on pure states are observables of many bosons.</strong> For an operator <code>A</code> on <code>N</code> bosons with one-particle space <code>C^d</code>, <code>ψ ↦ ⟨ψ^{⊗N}|A|ψ^{⊗N}⟩</code> is a function on pure states, and these functions, over all <code>N</code>, approximate every continuous one. In the other direction a measure <code>μ</code> gives the <code>N</code>-boson state <code>∫ P_ψ^{⊗N} dμ</code>, a mixture of condensates. <em>To obtain:</em> the exact relation between square-integrable functions on <code>CP^{d-1}</code> and the bosonic Fock space over <code>C^d</code>, in the form that is most natural for roofs.</li>
+<li><strong>A roof is a many-boson problem.</strong> <em>To obtain:</em> the roof written with creation and annihilation operators, as a lowest-energy problem for a Bose field at a fixed one-particle density matrix. “Field” is meant in the second-quantised sense of Bratteli and Robinson. This is a many-body system with no space dimension, not a sigma model.</li>
+<li><strong>Entanglement of formation is condensate physics.</strong> The entanglement cost and its relatives are statements about many particles prepared in the same state and what can be done to them, so a condensate was in the background all along. <em>To obtain:</em> the entanglement of formation, then the entanglement cost, as rigorous statements about that Bose system, and an account of why this had to work.</li>
+</ol>
+<h2 id="the-points-of-view">The points of view</h2>
+<p>The same objects, seen four ways. Each must end in theorems, and the theorems must connect.</p>
+<div class="table-wrap" role="region" aria-label="Table; scrolls sideways" tabindex="0">
+<table>
+<thead>
+<tr>
+<th>Point of view</th>
+<th>The roof is</th>
+<th>First things to obtain</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Point of view">Probability and convexity</td>
+<td data-label="The roof is">a linear programme over measures with a fixed average</td>
+<td data-label="First things to obtain">step 1; duality and the structure of optimal measures; which roofs have closed formulas, and why</td>
+</tr>
+<tr>
+<td data-label="Point of view">Many bosons, quantum fields</td>
+<td data-label="The roof is">a lowest-energy problem at a fixed one-particle density matrix</td>
+<td data-label="First things to obtain">steps 3–5; what the non-classical states of the Bose system mean for the roof</td>
+</tr>
+<tr>
+<td data-label="Point of view">Symplectic geometry</td>
+<td data-label="The roof is">a problem on a phase space, <code>CP^{d-1}</code>, whose average map <code>μ ↦ ∫ P dμ</code> comes from the symmetry group</td>
+<td data-label="First things to obtain">what the geometry of that map gives; the classical limit with <code>ħ = 1/N</code></td>
+</tr>
+<tr>
+<td data-label="Point of view">Analysis and differential equations</td>
+<td data-label="The roof is">the largest convex function below <code>f</code>; the limit of a smoothing flow</td>
+<td data-label="First things to obtain">the equation the roof solves; diffusion-like and transport-like algorithms</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Other points of view are welcome. The four above are the start, not a fence.</p>
+<h2 id="what-we-look-for">What we look for</h2>
+<ul>
+<li><strong>Theorems that are increasingly good</strong>, and the connections between them. The search is exploratory: follow what is beautiful and true.</li>
+<li><strong>The formulation from the Book.</strong> For each result, the statement and proof that feel inevitable. A correct but clumsy proof is a draft.</li>
+<li><strong>Algorithms that compute roofs</strong>, with error bounds. A bonus, and a test of understanding.</li>
+<li><strong>The whole of it in elementary terms.</strong> A reader with linear algebra, probability, basic quantum mechanics and the idea of Fock space can read every artifact without other sources.</li>
+</ul>
+<h2 id="done-means">Done means</h2>
+<p>One self-contained overview that explains the entanglement of formation from each point of view and shows how the views fit together, in which every mathematical statement points to an <code>accepted</code> node. Around it: the node graph, with each node proved in the house format; the dictionary; and code for every algorithm that is claimed to work.</p>
+<p>Where a hoped-for connection turns out false or only an analogy, done means saying so, with the counterexample or the precise gap, and giving the strongest statement that is true.</p>
+<h2 id="the-one-thing-that-matters">The one thing that matters</h2>
+<p>A confident, plausible, wrong claim. The session this repo starts from is fluent and unreviewed; the surveys in <code>explore/</code> are unreviewed where they derive rather than cite. Nothing counts until it is a node, proved, and accepted by a different model.</p>
+<h2 id="earlier-questions-kept-as-threads">Earlier questions, kept as threads</h2>
+<p>Three questions from the session (<code>session/package/Session/User_messages.md</code>) stay alive inside the thesis.</p>
+<ul>
+<li><strong>The class</strong> (message 6): which functions have a roof that can be computed exactly, as the quantum Fisher information can.</li>
+<li><strong>The algorithm</strong> (messages 8–12): a general convergent algorithm with accuracy certificates; the guess of a smooth density that sharpens to the optimal decomposition.</li>
+<li><strong>The dictionary</strong> (messages 14–17): a full second-quantised dictionary to and from quantum Shannon theory, including what local operations and classical communication become, and what the fluctuations around the minimum mean.</li>
+</ul>
+<p>What the session offers on each, and at what strength, is in <code>session/README.md</code> and <code>dag.md</code>.</p>
+<h2 id="what-we-inherit">What we inherit</h2>
+<ul>
+<li><strong>The session</strong> (<code>session/</code>), 7–8 December 2026. A prompt and a quarry. Not trusted.</li>
+<li><strong>Two surveys</strong> (<code>explore/measures-on-cpn/</code>, <code>explore/measures-on-cpn-2/</code>): tools from geometry and analysis for measures on <code>CP^{d-1}</code>. Their cited theorems were read locally; their own derivations are unreviewed.</li>
+<li><strong>The literature</strong> (<code>refs/</code>, index in <code>refs/README.md</code>). An input once read locally and cited by theorem number, and not before.</li>
+</ul>
+<h2 id="the-users-brief-2026-12-08">The user’s brief, 2026-12-08</h2>
+<blockquote>
+<p>The convex roof construction is intricate and often specific to the optimised function. What I want to explore, and my thesis for this repo, is that actually this construction has a surprisingly natural interpretation in terms of probability measures on complex projective space. Once formulated there, one is naturally drawn to the space of square integrable functions/function spaces on cp^d. L2 in turn is naturally related to a bosonic fock space. Now given an input density matrix (or, perhaps, quantum source with states and probs) one can associate with it a family of probability measures on cpd. As a little warmup we get a correspondence between measures and decompositions, aka, the unitary freedom of ensemble decomps for density operators (add this to our list of results to properly obtain). The calculation of a roof is now a statement about measures and functions on CPd. I can imagine several approaches here, which we explore in entirety. The one in the prompt is compelling, but we might also want to follow up on other symplectic approaches, etc. The probability measure interp is all nice, but the fock space interp is also fascinating: now we can phrase quantities in terms of quantum fields on CPd (i mean quantum fields in the 2nd quantised sense of bratelli and robinson, not some sigma model’ this is still just a 0+1 dim many body system). Here we wish to formulate convex roofs in terms [the sentence stops here]. It was (initiall) surprising to me that it is possible <em>at all</em> to relate entanglement of formation and a problem on quantum fields on cpd. But I think, in retrospect, this connection should have been natural: ent. cost, etc are formulated as statements about transformation of large numbers of particles in the same state, and transformations thereof. Thus a bosonic condensate picture was lurking in the background all the time. What I would love is a complete overview of all of these connections at the rigourous level. I aim for an exploratory phase where we look for increasingly awesome theorems about convex roofs, etc., and the connections between them. Even better if we get new algorithms to <em>calculate</em> roofs. my dream outcome: a completely natural way to explain the physics of quantum shannon theory (focus on entanglement of formation to start) from 3 or 4 perspectives, e.g., pde, quantum field, symplectic geom, etc.</p>
+</blockquote>
+<p>The unfinished sentence is read as step 4 above. If it meant something else, step 4 changes.</p>
+</main>
+<footer class="site-foot">
+<div>
+
+<p>Direction: The Technical Journal. Set in New Computer Modern Book and its maths, Libre Franklin, and New Computer Modern Typewriter. Built by design/web/build.py from design/tokens/tokens.toml; no file is fetched from another site.</p>
+<p class="others">The same page in: <a href="article.html" aria-current="true">The Technical Journal</a> <a href="../series/article.html">The Series</a> <a href="../layers/article.html">The Layered Plane</a></p>
+</div>
+</footer></div>
+</body>
+</html>

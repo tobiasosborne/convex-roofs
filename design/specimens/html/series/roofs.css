@@ -1,0 +1,613 @@
+/* roofs.css: the stylesheet of the convex-roofs web pages.
+
+   What it does: sets every page of the package (contents, node, table, article, figures) in the
+   look of the chosen direction, in light and dark.
+
+   Where the values come from: only from variables. tokens.css (made by design/tokens/build.py from
+   tokens.toml) gives colours (--c-*), faces (--font-*), the web measure, spacing, rules and motion.
+   roofs-print.css (made by design/web/build.py from the same tokens.json) gives the print habits
+   that tokens.css does not export yet (--print-*: step indent, tag width, paragraph indent,
+   letter-spacing). This file holds no colour, face or size of its own; the only literals are
+   ratios (1.5, .85em) that scale from the text size.
+
+   How directions differ: build.py writes the token choices onto <html> as attributes, and this
+   file reads them:
+     data-section   section heads: centered-smallcaps | sans-left | hanging
+     data-runhead   running head:  italic-caps | sans-caps
+     data-title     title block:   journal | series | layers
+     data-caption   figure caption: centered | left-sans
+     data-theorem   statement label: italic | sans | smallcaps
+     data-term      defined term:  italic | sans | smallcaps
+     data-steptag   proof-step tag: roman | sans | accent
+     data-ground    dark ground:   oscilloscope | ink | teal
+     data-parskip   yes when paragraphs are separated by space, not by an indent
+
+   Colour rules: the accent (thesis red) marks things (the current page, a focus ring, a section
+   number, a proof tag); it is never the colour of body links. A link is ink with an underline in
+   ink-3 (about 4:1 on paper, so it can be found without relying on colour); on hover or focus the
+   underline turns accent and thickens. ink-3 is used only for lines and marks, never for words:
+   it is below 4.5:1 in light mode, so text uses ink or ink-2 (both checked by the token build).
+*/
+
+/* ------------------------------------------------------------------ 0. base */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+:root {
+  --ground: var(--c-paper);               /* the page colour; the journal's dark ground overrides it */
+  --gutter: clamp(1rem, 5vw, 2.5rem);
+  --leading: calc(var(--web-line) * 1em); /* one line of the current text */
+  --r-h1: calc(var(--type-h1-pt) / var(--type-body-pt));
+  --r-h2: calc(var(--type-h2-pt) / var(--type-body-pt));
+  --r-title: calc(var(--type-title-pt) / var(--type-body-pt));
+  --r-small: calc(var(--type-small-pt) / var(--type-body-pt));
+  --r-foot: calc(var(--type-foot-pt) / var(--type-body-pt));
+  --r-micro: calc(var(--type-micro-pt) / var(--type-body-pt));
+  --track-sc: calc(var(--print-sc-tracking) / 1000 * 1em);
+  --track-caps: calc(var(--print-caps-tracking) / 1000 * 1em);
+  --col-gap: 0px;
+  --col-margin: 0px;
+}
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"]  { color-scheme: dark; }
+
+/* The journal's dark ground is the near-black field (the oscilloscope), not the dark paper. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"])[data-ground="oscilloscope"] { --ground: var(--c-field); }
+}
+:root[data-theme="dark"][data-ground="oscilloscope"] { --ground: var(--c-field); }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  font-synthesis: none;                   /* no fake bold, italic or small capitals */
+  scroll-padding-top: var(--space-xl);
+}
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--c-ink);
+  font: var(--web-body-px) / var(--web-line) var(--font-serif);
+  font-kerning: normal;
+  font-variant-ligatures: common-ligatures;
+  text-rendering: optimizeLegibility;
+  overflow-wrap: break-word;
+}
+[data-direction="layers"] body { font-variant-numeric: oldstyle-nums; }
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  a, button { transition: text-decoration-color var(--motion-quick) var(--motion-ease-out),
+                          color var(--motion-quick) var(--motion-ease-out); }
+}
+
+/* ------------------------------------------------------------------ 1. links, focus, skip link */
+
+a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--c-ink-3);
+  text-decoration-thickness: 1px;
+  text-underline-offset: .2em;
+}
+a:hover, a:focus-visible {
+  text-decoration-color: var(--c-accent);
+  text-decoration-thickness: 2px;
+}
+:focus-visible {
+  outline: 2px solid var(--c-accent);
+  outline-offset: 3px;
+  border-radius: 1px;
+}
+.skip {
+  position: absolute; left: var(--gutter); top: 0;
+  transform: translateY(-120%);
+  background: var(--c-ink); color: var(--c-paper);
+  padding: var(--space-s) var(--space-m);
+  font: 600 calc(var(--r-small) * 1em) / 1 var(--font-sans);
+  z-index: 20;
+}
+.skip:focus { transform: none; }
+
+/* ------------------------------------------------------------------ 2. the page grid */
+/* Columns: gutter | text measure | gap | margin column | gutter. Pages with a margin column
+   (contents list of a long page) have class has-margin; on narrow screens the margin folds away. */
+
+.page {
+  display: grid;
+  grid-template-columns:
+    [full-start] minmax(var(--gutter), 1fr)
+    [main-start] minmax(0, var(--web-measure))
+    [main-end] var(--col-gap)
+    [margin-start] var(--col-margin)
+    [margin-end] minmax(var(--gutter), 1fr)
+    [full-end];
+}
+@media (min-width: 58rem) {
+  .has-margin { --col-gap: var(--web-gap); --col-margin: var(--web-margin-col); }
+  .has-margin > .body { grid-row: 2; }      /* the list of sections sits beside the text, in the margin column */
+}
+.page > .body, .page > .site-head, .page > .site-foot {
+  grid-column: full-start / full-end;
+  display: grid;
+  grid-template-columns: subgrid;
+  align-content: start;
+}
+.body > * { grid-column: main; }
+.body > .wide-item {                       /* wider than the text, centred on the page */
+  grid-column: full-start / full-end;
+  justify-self: center;
+  width: min(100% - 2 * var(--gutter), calc(var(--web-measure) * 1.32));
+}
+.body > .full-item {                       /* a table: as wide as the screen allows */
+  grid-column: full-start / full-end;
+  justify-self: center;
+  width: min(100% - 2 * var(--gutter), 90rem);
+}
+.page > .toc {
+  grid-column: margin;
+  grid-row: 2;
+  align-self: start;
+  position: sticky;
+  top: var(--space-m);
+  max-height: calc(100vh - 2 * var(--space-m));
+  overflow-y: auto;
+  margin-top: var(--space-xl);
+}
+@media (max-width: 57.99rem) {
+  .page > .toc { grid-column: main-start / margin-end; grid-row: auto; position: static; max-height: none; margin-top: var(--space-l); }
+}
+
+/* Vertical rhythm: space goes above a block, never below (grid items do not collapse margins). */
+.body > * + *, .statement > * + *, .remark > * + *, .proof > * + * { margin-top: var(--leading); }
+.body > *, .body p, .body ul, .body ol, .body figure, .body blockquote { margin-bottom: 0; }
+
+/* ------------------------------------------------------------------ 3. head and foot of every page */
+
+.site-head {
+  padding-block: var(--space-m);
+  font-size: calc(var(--r-small) * 1em);
+}
+.site-head .runhead {
+  grid-column: main-start / margin-end;
+  display: flex; flex-wrap: wrap; align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-xs) var(--space-l);
+}
+.runhead-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-xs) var(--space-m); }
+.runhead a { text-decoration: none; }
+.runhead .masthead { font-weight: 400; }
+.runhead ul { display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-m); list-style: none; margin: 0; padding: 0; }
+.runhead a[aria-current="page"] {
+  text-decoration: underline; text-decoration-color: var(--c-accent);
+  text-decoration-thickness: 2px; text-underline-offset: .35em;
+}
+.runhead a:hover, .runhead a:focus-visible { text-decoration: underline; text-decoration-color: var(--c-accent); }
+.theme-toggle {
+  appearance: none; background: none; border: 0; padding: 0; margin: 0;
+  font: inherit; color: inherit; letter-spacing: inherit; text-transform: inherit; cursor: pointer;
+  text-decoration: underline; text-decoration-color: var(--c-ink-3); text-underline-offset: .2em;
+}
+.theme-toggle:hover { text-decoration-color: var(--c-accent); }
+.theme-toggle[hidden] { display: none; }
+
+/* running head: journal = italic spaced capitals, series and layers = the sans in spaced capitals */
+[data-runhead="italic-caps"] .runhead { font-style: italic; text-transform: uppercase; letter-spacing: var(--track-caps); }
+[data-runhead="sans-caps"] .runhead   { font-family: var(--font-sans); text-transform: uppercase; letter-spacing: var(--track-caps);
+                                         font-size: calc(var(--r-micro) * 1em); font-variant-numeric: lining-nums; }
+[data-runhead="sans-caps"] .runhead { font-size: calc(var(--r-micro) * 1.22em); }
+[data-runhead="italic-caps"] .runhead { font-size: .92em; }
+/* journal: the name on one line, the pages under it, both centred */
+[data-title="journal"] .runhead { flex-direction: column; align-items: center; gap: var(--space-xs); }
+[data-title="journal"] .runhead-row { justify-content: center; }
+
+/* series: a band of the field colour across the head of every page */
+[data-title="series"] .site-head { background: var(--c-field); color: var(--c-trace); padding-block: var(--space-l) var(--space-m); }
+[data-title="series"] .site-head a { color: var(--c-trace); }
+[data-title="series"] .runhead a[aria-current="page"] { text-decoration-color: var(--c-trace); }
+[data-title="series"] .runhead a:hover, [data-title="series"] .runhead a:focus-visible { text-decoration-color: var(--c-trace); }
+[data-title="series"] .runhead :focus-visible { outline-color: var(--c-trace); }
+
+/* the first page (contents) has a masthead: the journal's name in the display serif */
+[data-title="journal"] .is-index .masthead {
+  font-style: normal; text-transform: none; letter-spacing: 0;
+  font-size: calc(var(--r-title) / .92 * 1em); margin-bottom: var(--space-s);
+}
+
+.site-foot {
+  margin-top: var(--space-xxl);
+  padding-block: var(--space-l) var(--space-xl);
+  border-top: var(--rule-light) solid var(--c-rule);
+  font-size: calc(var(--r-small) * 1em);
+  color: var(--c-ink-2);
+}
+.site-foot > div { grid-column: main-start / margin-end; }
+.site-foot p { margin: 0; }
+.site-foot p + p { margin-top: var(--space-s); }
+.site-foot .others { font-family: var(--font-sans); font-size: calc(var(--r-micro) * 1.2em); letter-spacing: var(--track-sc); font-variant-numeric: lining-nums; }
+.site-foot .others a { margin-right: var(--space-m); }
+.site-foot .others a[aria-current="true"] { text-decoration-color: var(--c-accent); text-decoration-thickness: 2px; }
+.site-foot .specimen-note { font-style: italic; }
+
+
+/* ------------------------------------------------------------------ 4. title blocks */
+
+.titleblock { text-align: left; }
+.titleblock .title {
+  margin: 0; font-weight: 700; line-height: 1.15;
+  font-size: calc(var(--r-h1) * 1em);
+  text-wrap: balance;
+}
+.titleblock .subtitle { margin: var(--space-s) 0 0; font-style: italic; }
+.titleblock .byline, .titleblock .docstatus { margin: var(--space-m) 0 0; font-size: calc(var(--r-small) * 1em); }
+.titleblock .docstatus { color: var(--c-ink-2); }
+.titleblock .volline, .titleblock .kind, .titleblock .date { margin: 0; }
+
+/* journal: the Bell System Technical Journal page one. Volume line, short rule, bold title, byline */
+[data-title="journal"] .titleblock { text-align: center; }
+[data-title="journal"] .titleblock .volline {
+  display: flex; justify-content: space-between; gap: var(--space-m);
+  font-style: italic; font-size: calc(var(--r-small) * 1em);
+}
+[data-title="journal"] .titleblock .volline::after { content: none; }
+@media (max-width: 40rem) {
+  .titleblock .volline .dir { display: none; }
+  [data-title="journal"] .titleblock .volline { justify-content: space-between; }
+  .runhead { letter-spacing: .06em !important; }
+}
+[data-title="journal"] .titleblock .rule3 {
+  width: 3em; margin: var(--space-s) auto var(--space-l); border: 0; border-top: var(--rule-light) solid var(--c-ink);
+}
+[data-title="journal"] .titleblock .byline { font-variant-caps: small-caps; letter-spacing: var(--track-sc); }
+[data-title="series"] .titleblock .volline, [data-title="layers"] .titleblock .volline { display: contents; }
+[data-title="series"] .titleblock .dir, [data-title="layers"] .titleblock .dir, [data-title="series"] .titleblock .rule3, [data-title="layers"] .titleblock .rule3 { display: none; }
+[data-title="journal"] .titleblock .kind-box, [data-title="journal"] .titleblock .date-line { display: inline; }
+
+/* series: black box with the page kind, title in the geometric sans, heavy rule below */
+[data-title="series"] .titleblock { padding-top: var(--space-xl); }
+[data-title="series"] .titleblock .kind {
+  display: inline-block; background: var(--c-ink); color: var(--c-paper);
+  font: 600 calc(var(--r-micro) * 1.25em) / 1 var(--font-sans); letter-spacing: var(--track-caps);
+  text-transform: uppercase; padding: var(--space-xs) var(--space-s); margin-bottom: var(--space-m);
+}
+[data-title="series"] .titleblock .date { display: none; }
+[data-title="series"] .titleblock .title {
+  font-family: var(--font-sans); font-weight: 700; line-height: 1.05;
+  font-size: min(calc(var(--r-title) * 1em), 11.5vw);
+  padding-bottom: var(--space-m); border-bottom: var(--rule-heavy) solid var(--c-ink);
+}
+[data-title="series"] .titleblock .subtitle { font-family: var(--font-sans); font-style: normal; font-size: calc(var(--r-h2) * 1em); }
+[data-title="series"] .titleblock .byline, [data-title="series"] .titleblock .docstatus { font-family: var(--font-sans); }
+[data-title="series"] .titleblock .docstatus { color: var(--c-accent); }
+
+/* layers: two translucent planes (the field colours) behind the title, one right-angled accent line */
+[data-title="layers"] .titleblock { position: relative; isolation: isolate; padding: var(--space-xl) 0 var(--space-xxl); }
+[data-title="layers"] .titleblock::before {
+  content: ""; position: absolute; z-index: -1; inset: var(--space-m) calc(var(--gutter) * -1) var(--space-l) calc(var(--space-l) * -1);
+  background:
+    linear-gradient(color-mix(in srgb, var(--c-field) 13%, transparent), color-mix(in srgb, var(--c-field) 13%, transparent)) 0 0 / 72% 66% no-repeat,
+    linear-gradient(color-mix(in srgb, var(--c-field-2) 22%, transparent), color-mix(in srgb, var(--c-field-2) 22%, transparent)) 100% 100% / 62% 70% no-repeat;
+}
+[data-title="layers"] .titleblock::after {
+  content: ""; position: absolute; z-index: -1; left: calc(var(--space-l) * -1); bottom: var(--space-s);
+  width: 7rem; height: 5rem; border-left: 2px solid var(--c-accent); border-bottom: 2px solid var(--c-accent);
+}
+[data-title="layers"] .titleblock .title { font-weight: 400; font-size: min(calc(var(--r-title) * 1em), 9vw); line-height: 1.1; }
+[data-title="layers"] .titleblock .subtitle { font-size: calc(var(--r-h2) * 1em); }
+[data-title="layers"] .titleblock .kind, [data-title="layers"] .titleblock .date {
+  display: inline; font-family: var(--font-sans); text-transform: uppercase; letter-spacing: var(--track-caps);
+  font-size: calc(var(--r-micro) * 1.25em); font-variant-numeric: lining-nums;
+}
+[data-title="layers"] .titleblock .kind { margin-right: var(--space-m); }
+[data-title="layers"] .titleblock .meta-line { margin: var(--space-l) 0 0; }
+[data-title="layers"] .titleblock .byline, [data-title="layers"] .titleblock .docstatus { font-family: var(--font-sans); }
+
+/* ------------------------------------------------------------------ 5. running text */
+
+.body p { hyphens: auto; -webkit-hyphens: auto; }
+.body p + p, .statement p + p, .remark p + p { text-indent: var(--print-parindent); }
+[data-parskip="yes"] .body p + p { margin-top: calc(var(--leading) * .5); text-indent: 0; }
+[data-parskip="yes"] .body p + p { text-indent: 0; }
+.body :is(h1, h2, h3, h4, th, td, figcaption, pre) { hyphens: manual; text-indent: 0; }
+strong, b { font-weight: 700; }
+em, i, dfn { font-style: italic; }
+[data-term="smallcaps"] dfn { font-style: normal; font-variant-caps: small-caps; letter-spacing: var(--track-sc); }
+[data-term="sans"] dfn { font-style: normal; font-family: var(--font-sans); font-weight: 600; }
+small { font-size: calc(var(--r-small) * 1em); }
+sup, sub { font-size: .75em; line-height: 0; }
+
+h2, h3, h4 { font-weight: 400; margin-bottom: 0; text-wrap: balance; }
+.body h2 { margin-top: calc(var(--leading) * 1.8); font-size: 1em; }
+.body h2 + *, .body h3 + * { margin-top: calc(var(--leading) * .5); }
+.body h3 { margin-top: calc(var(--leading) * 1.3); font-size: 1em; font-style: italic; }
+.body h4 { margin-top: var(--leading); font-size: 1em; font-style: italic; }
+.body h2 + p, .body h3 + p, .statement > p:first-child { text-indent: 0; }
+
+/* section numbers: counted in CSS, so the page source stays plain. Only on pages marked numbered. */
+.numbered .body { counter-reset: sec; }
+.numbered .body h2 { counter-increment: sec; counter-reset: sub; }
+.numbered .body h3 { counter-increment: sub; }
+.numbered .body h2::before { content: counter(sec); }
+.numbered .body h3::before { content: counter(sec) "." counter(sub) "\2002"; }
+
+/* journal: "2. Barycentric fibres" centred in small capitals; subheads in italic, centred */
+[data-section="centered-smallcaps"] .body h2 {
+  text-align: center; font-variant-caps: small-caps; letter-spacing: var(--track-sc); font-size: 1.05em;
+}
+[data-section="centered-smallcaps"].numbered .body h2::before,
+[data-section="centered-smallcaps"] .numbered .body h2::before { content: counter(sec) ".\2002"; }
+[data-section="centered-smallcaps"] .body h3 { text-align: center; }
+
+/* series: the sans, flush left, number set apart in the accent */
+[data-section="sans-left"] .body h2, [data-section="sans-left"] .body h3 {
+  font-family: var(--font-sans); font-weight: 600; font-style: normal; text-align: left; font-variant-numeric: lining-nums;
+}
+[data-section="sans-left"] .body h2 { font-size: calc(var(--r-h2) * 1em); line-height: 1.2; }
+[data-section="sans-left"] .body h2::before, [data-section="sans-left"] .body h3::before { color: var(--c-accent); margin-right: .8em; }
+
+/* layers: the number hangs in the left margin in the accent; the title stays in the serif */
+[data-section="hanging"] .body h2 { font-size: calc(var(--r-h2) * 1em); line-height: 1.2; position: relative; }
+[data-section="hanging"] .body h3 { position: relative; }
+[data-section="hanging"] .body h2::before, [data-section="hanging"] .body h3::before {
+  color: var(--c-accent); font-family: var(--font-sans); font-style: normal; margin-right: .6em; font-variant-numeric: lining-nums;
+}
+@media (min-width: 44rem) {
+  [data-section="hanging"] .body h2::before, [data-section="hanging"] .body h3::before {
+    position: absolute; right: 100%; margin-right: 1em; white-space: nowrap;
+  }
+}
+
+ul, ol { padding-left: 1.5em; margin: 0; }
+ul { list-style-type: "\2013\00a0\00a0"; }
+ul li::marker { color: var(--c-ink-3); }
+ol li::marker { color: var(--c-ink-2); font-variant-numeric: lining-nums; }
+li + li { margin-top: calc(var(--leading) * .2); }
+li > ul, li > ol { margin-top: calc(var(--leading) * .2); }
+dl { margin: 0; }
+dt { font-style: italic; }
+dd { margin: 0 0 0 1.5em; }
+blockquote { margin: 0; padding-left: var(--space-l); border-left: var(--rule-heavy) solid var(--c-rule); color: var(--c-ink-2); }
+hr { border: 0; border-top: var(--rule-light) solid var(--c-rule); margin-block: var(--space-xl); }
+code, kbd, samp, pre { font-family: var(--font-mono); font-size: .9em; }
+code { overflow-wrap: break-word; }
+pre { margin: 0; padding: var(--space-s) var(--space-m); overflow-x: auto; background: var(--c-paper-2); line-height: 1.4; tab-size: 4; }
+pre code { font-size: 1em; }
+abbr[title] { text-decoration: none; }
+mark { background: var(--c-accent-tint); color: inherit; }
+
+/* maths: the face that sets it in print. Chrome draws MathML itself; the font only needs a MATH table. */
+math { font-family: var(--font-math); font-size: 1.05em; }
+math[display="block"] { margin-block: .15em; }
+[data-direction="layers"] math { font-size: 1em; }
+
+/* ------------------------------------------------------------------ 6. the node format */
+/* Pieces made by design/web/tex2md.py: .nodehead .hyp .statement .proof .step .pf .remark .equation */
+
+.nodehead { margin-top: var(--space-xl); }
+.nodehead .node-id { font: calc(var(--r-small) * 1em) / 1.2 var(--font-mono); color: var(--c-ink-2); display: block; }
+.nodehead h1 {
+  margin: var(--space-xs) 0 var(--space-m); font-size: calc(var(--r-h1) * 1em); line-height: 1.2; font-weight: 400; text-wrap: balance;
+}
+.body .nodehead p { margin: 0; text-indent: 0; }
+.nodehead p:has(.key) { display: grid; grid-template-columns: 7.2em 1fr; font-size: calc(var(--r-small) * 1em); }
+.nodehead .key { font-variant-caps: small-caps; letter-spacing: var(--track-sc); }
+.nodehead .status { font-family: var(--font-sans); text-transform: uppercase; letter-spacing: var(--track-sc); font-size: .92em; font-variant-numeric: lining-nums; }
+.nodehead .node-id + h1, .nodehead > p:first-child { margin-top: 0; }
+.nodehead > h1 + p {
+  border-top: var(--rule-light) solid var(--c-rule); padding-top: var(--space-s); margin-top: 0;
+}
+.nodehead > p:last-child { border-bottom: var(--rule-light) solid var(--c-rule); padding-bottom: var(--space-s); margin-top: var(--space-xs); }
+[data-title="series"] .nodehead h1 { font-family: var(--font-sans); font-weight: 700; }
+[data-title="series"] .nodehead .key { font-family: var(--font-serif); }
+.nodehead > p + p { margin-top: var(--space-xs); }
+
+/* hypotheses: the name hangs in a left column, bold */
+.hyp { margin-top: calc(var(--leading) * .5); }
+.hyp p { margin: 0; text-indent: 0; }
+.hang { display: grid; grid-template-columns: var(--print-step-tag) minmax(0, 1fr); }   /* a tag, then text that hangs under itself */
+.hyp-name { font-weight: 700; }
+.hypref { font-weight: 700; }
+[data-steptag="sans"] .hyp-name, [data-steptag="sans"] .hypref { font-family: var(--font-sans); font-weight: 600; }
+
+/* statement and remark: the label is set apart, the claim stays roman */
+.statement, .remark { margin-top: calc(var(--leading) * .8); }
+.statement .label, .remark .label { margin-right: .25em; }
+[data-theorem="italic"] .statement .label { font-style: italic; }
+[data-theorem="sans"] .statement .label { font-family: var(--font-sans); font-weight: 600; font-variant-numeric: lining-nums; }
+[data-theorem="smallcaps"] .statement .label { font-variant-caps: small-caps; letter-spacing: var(--track-sc); }
+.remark .label { font-style: italic; }
+.remark { }
+
+/* numbered display equations: the formula centred, its number flush right */
+.equation {
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+  margin: calc(var(--leading) * .5) 0 0;
+  overflow-x: auto; overflow-y: hidden;
+}
+.equation > p { grid-column: 2; margin: 0; text-indent: 0; text-align: center; white-space: nowrap; min-width: max-content; }  /* a display never breaks; on a narrow screen it scrolls in its own frame */
+.equation > .eqno { grid-column: 3; justify-self: end; padding-left: var(--space-m); font-variant-numeric: lining-nums; text-indent: 0; }
+.equation:focus-visible { outline-offset: 0; }
+.body > p > math[display="block"] { margin-block: calc(var(--leading) * .3); }
+
+/* proofs: Lamport's numbered steps. The tag hangs; each level steps in; "proof:" sits in small capitals */
+.proof { margin-top: calc(var(--leading) * .9); }
+.proof > p:first-child .label { font-variant-caps: small-caps; letter-spacing: var(--track-sc); }
+.step {
+  --lvl: 1;
+  margin-top: var(--print-step-skip);
+  margin-left: calc((var(--lvl) - 1) * var(--print-step-indent));
+}
+.step > .pf { margin-left: var(--print-step-tag); }
+.proof > .step { margin-top: calc(var(--print-step-skip) * 3); }
+.step[data-level="2"] { --lvl: 2; }
+.step[data-level="3"] { --lvl: 3; }
+.step[data-level="4"] { --lvl: 4; }
+.step[data-level="5"] { --lvl: 5; }
+.step > p:first-child { margin: 0; text-indent: 0; }
+.step .tag {
+  white-space: nowrap;
+  font-family: var(--font-math); font-variant-numeric: lining-nums;
+}
+.step .tag .sc { font-family: var(--font-serif); font-variant-caps: small-caps; letter-spacing: var(--track-sc); }
+[data-steptag="sans"] .step .tag { font-family: var(--font-sans), var(--font-math); font-size: calc(var(--r-small) * 1em); }
+[data-steptag="sans"] .step .tag .sc { font-family: var(--font-sans); font-variant-caps: normal; letter-spacing: 0; text-transform: lowercase; }
+[data-steptag="accent"] .step .tag { color: var(--c-accent); }
+[data-steptag="accent"] .step .tag { font-family: var(--font-serif); font-variant-numeric: oldstyle-nums; }
+.pf { margin-top: var(--space-xs); }
+.pf p { margin: 0; text-indent: 0; }
+.pf .label {
+  font-size: calc(var(--r-small) * 1em); font-variant-caps: all-small-caps; letter-spacing: var(--track-sc); color: var(--c-ink-2); margin-right: .35em;
+}
+.proof::after {                       /* the end-of-proof mark: a small square, flush right */
+  content: ""; display: block; width: .45em; height: .45em; background: var(--c-ink-3);
+  margin: var(--leading) 0 0 auto;
+}
+
+/* ------------------------------------------------------------------ 7. tables */
+/* Rules only above, below and under the head (booktabs); the figures are lining and tabular. */
+
+.table-wrap {
+  overflow: auto;
+  max-height: min(82vh, 64rem);
+  border-top: var(--rule-heavy) solid var(--c-ink);
+  border-bottom: var(--rule-heavy) solid var(--c-ink);
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--c-ink-3) transparent;
+  background: var(--ground);
+}
+.table-wrap:focus-visible { outline-offset: 2px; }
+table { border-collapse: separate; border-spacing: 0; width: 100%; font-size: calc(var(--r-small) * 1em); line-height: 1.38; font-variant-numeric: lining-nums tabular-nums; }
+caption { text-align: left; padding: var(--space-s) 0; font-style: italic; caption-side: top; }
+th, td { text-align: left; vertical-align: top; padding: var(--space-s) var(--space-m) var(--space-s) 0; text-indent: 0; hyphens: manual; }
+th { position: sticky; top: 0; z-index: 2; background: var(--ground); font-weight: 600; border-bottom: var(--rule-light) solid var(--c-ink); white-space: nowrap; }
+[data-title="journal"] th { font-weight: 400; font-style: italic; }
+[data-title="series"] th, [data-title="layers"] th {
+  font-family: var(--font-sans); font-weight: 600; text-transform: uppercase; letter-spacing: var(--track-sc); font-size: .85em;
+}
+td { border-bottom: var(--rule-hair) solid var(--c-rule); }
+tbody tr:last-child td { border-bottom: 0; }
+td code { font-size: .88em; }
+.table-wrap { padding-left: var(--space-s); }
+@media (min-width: 40rem) { .table-wrap { padding-left: 0; } }
+
+/* the node-graph table of dag.md: set column widths so a long cell wraps, not stretches */
+table.dag { min-width: 62rem; table-layout: fixed; }
+table.dag th:nth-child(1), table.dag td:nth-child(1) { width: 7.5rem; }
+table.dag th:nth-child(2), table.dag td:nth-child(2) { width: 24rem; }
+table.dag th:nth-child(3), table.dag td:nth-child(3) { width: 9rem; }
+table.dag th:nth-child(4), table.dag td:nth-child(4) { width: auto; }
+table.dag th:nth-child(5), table.dag td:nth-child(5),
+table.dag th:nth-child(6), table.dag td:nth-child(6) { width: 6rem; }
+table.dag td:first-child, table.dag th:first-child {
+  position: sticky; left: 0; z-index: 1; background: var(--ground); font-size: .95em;
+}
+table.dag th:first-child { z-index: 3; }
+table.dag td:first-child { padding-left: var(--space-s); border-right: var(--rule-hair) solid var(--c-rule); }
+table.dag th:first-child { padding-left: var(--space-s); }
+table.dag td:first-child code { font-size: .92em; overflow-wrap: anywhere; }
+table.dag td, table.dag th { overflow-wrap: break-word; }
+/* a row that only names a group ("Inputs from the literature") */
+table.dag tr.band td {
+  padding: var(--space-l) 0 var(--space-xs); border-bottom: var(--rule-light) solid var(--c-ink);
+  position: static; background: var(--ground); font-size: 1em; border-right: 0;
+}
+table.dag tr.band td > span { position: sticky; left: var(--space-s); display: inline-block; max-width: calc(100vw - 2 * var(--gutter) - var(--space-m)); }
+table.dag tr.band strong { font-weight: 600; }
+[data-title="series"] table.dag tr.band td, [data-title="layers"] table.dag tr.band td { font-family: var(--font-sans); }
+/* a phone: no sideways scrolling at all; each row becomes a short list, the cell's column name as its label */
+@media (max-width: 39.99rem) {
+  .table-wrap.full-item { max-height: none; overflow: visible; padding-left: 0; }
+  table.dag { min-width: 0; table-layout: auto; }
+  table.dag, table.dag tbody, table.dag tr, table.dag td { display: block; width: auto !important; }
+  table.dag thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  table.dag tr { padding: var(--space-m) 0; border-bottom: var(--rule-hair) solid var(--c-rule); }
+  table.dag td { border: 0; padding: var(--space-xs) 0; position: static; font-size: 1em; }
+  table.dag td:first-child { padding-left: 0; font-size: 1.05em; font-weight: 600; border: 0; }
+  table.dag td.none { display: none; }
+  table.dag td[data-label]:not(:first-child)::before {
+    content: attr(data-label); display: block; color: var(--c-ink-2); font-size: .85em;
+    font-variant-caps: small-caps; letter-spacing: var(--track-sc);
+  }
+  table.dag tr.band { padding: var(--space-l) 0 var(--space-xs); border-bottom: var(--rule-light) solid var(--c-ink); }
+  table.dag tr.band td > span { position: static; max-width: none; }
+}
+
+/* ------------------------------------------------------------------ 8. figures */
+
+figure { margin: 0; }
+figure + figure { margin-top: calc(var(--leading) * 2); }
+figure .figure-art { display: block; }
+figure svg { display: block; width: 100%; height: auto; overflow: visible; }
+figcaption { margin-top: var(--space-s); font-size: calc(var(--r-small) * 1em); line-height: 1.4; hyphens: manual; text-indent: 0; }
+figcaption .fig-label { font-variant-numeric: lining-nums; }
+[data-caption="centered"] figcaption { text-align: center; }
+[data-caption="centered"] figcaption .fig-label::after { content: "\2014"; }          /* "Fig. 1—" as in print */
+[data-caption="left-sans"] figcaption { text-align: left; font-family: var(--font-sans); }
+[data-caption="left-sans"] figcaption .fig-label { font-weight: 600; margin-right: var(--space-m); }
+[data-caption="left-sans"] figcaption .fig-label::after { content: none; }
+figcaption .fig-credit { display: block; margin-top: var(--space-xs); color: var(--c-ink-2); font-style: italic; }
+[data-caption="left-sans"] figcaption .fig-credit { font-style: normal; }
+
+/* ------------------------------------------------------------------ 9. contents list (index page) */
+
+.intro { text-indent: 0; }
+ol.contents { list-style: none; margin: 0; padding: 0; counter-reset: entry; }
+ol.contents > li { margin: 0; padding: var(--space-m) 0; counter-increment: entry; position: relative; }
+ol.contents > li + li { margin-top: 0; }
+ol.contents .entry { display: flex; align-items: baseline; gap: var(--space-s); }
+ol.contents .entry-title { font-size: calc(var(--r-h2) * 1em); text-decoration-color: var(--c-ink-3); }
+ol.contents .leader { flex: 1; min-width: var(--space-l); border-bottom: 2px dotted var(--c-ink-3); transform: translateY(-.3em); }
+ol.contents .entry-no { font-family: var(--font-sans); font-size: calc(var(--r-small) * 1em); font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; }
+ol.contents .entry-note { display: block; margin-top: var(--space-xs); font-style: italic; color: var(--c-ink-2); font-size: calc(var(--r-small) * 1em); text-indent: 0; }
+[data-title="journal"] ol.contents { text-align: left; }
+[data-title="journal"] ol.contents .entry-title { text-decoration: none; }
+[data-title="journal"] ol.contents a.entry-title:hover, [data-title="journal"] ol.contents a.entry-title:focus-visible { text-decoration: underline; text-decoration-color: var(--c-accent); }
+[data-title="series"] ol.contents > li { border-top: var(--rule-light) solid var(--c-rule); }
+[data-title="series"] ol.contents > li:last-child { border-bottom: var(--rule-light) solid var(--c-rule); }
+[data-title="series"] ol.contents .leader, [data-title="layers"] ol.contents .leader { border-bottom: 0; }
+[data-title="series"] ol.contents .entry-title { font-family: var(--font-sans); font-weight: 600; }
+[data-title="series"] ol.contents .entry-note { font-style: normal; }
+[data-title="series"] ol.contents .entry::before, [data-title="layers"] ol.contents .entry::before {
+  content: counter(entry); color: var(--c-accent); font-family: var(--font-sans); font-variant-numeric: lining-nums;
+  min-width: 1.6em;
+}
+[data-title="series"] ol.contents .entry::before { font-weight: 600; }
+[data-title="layers"] ol.contents .entry-title { text-decoration: none; }
+[data-title="layers"] ol.contents a.entry-title:hover, [data-title="layers"] ol.contents a.entry-title:focus-visible { text-decoration: underline; text-decoration-color: var(--c-accent); }
+@media (min-width: 44rem) {
+  [data-title="layers"] ol.contents .entry::before { position: absolute; right: 100%; margin-right: 1em; }
+}
+[data-title="layers"] ol.contents > li { padding: var(--space-s) 0; }
+.index-others { font-size: calc(var(--r-small) * 1em); }
+.index-others ul { list-style: none; padding: 0; margin: var(--space-s) 0 0; }
+.index-others li + li { margin-top: var(--space-xs); }
+.index-others .dir-name { font-variant-caps: small-caps; letter-spacing: var(--track-sc); }
+.index-others .dir-sum { color: var(--c-ink-2); font-style: italic; }
+
+/* ------------------------------------------------------------------ 10. "on this page" list (long pages) */
+
+.toc { font-size: calc(var(--r-small) * 1em); line-height: 1.35; padding-bottom: var(--space-l); }
+.toc summary {
+  cursor: pointer; padding: 0; margin-bottom: var(--space-s); list-style: none;
+  font-variant-caps: small-caps; letter-spacing: var(--track-sc); color: var(--c-ink-2);
+}
+.toc summary::-webkit-details-marker { display: none; }
+.toc summary::after { content: "\2002\2212"; color: var(--c-ink-3); }
+.toc:not([open]) summary::after { content: "\2002+"; }
+.toc ul { list-style: none; margin: 0; padding: 0; }
+.toc li { margin: 0; padding: .18em 0; }
+.toc li li { padding-left: var(--space-m); font-size: .95em; }
+.toc a { text-decoration: none; display: block; color: var(--c-ink-2); }
+.toc a:hover, .toc a:focus-visible { color: var(--c-ink); text-decoration: underline; text-decoration-color: var(--c-accent); text-decoration-thickness: 2px; }
+[data-section="sans-left"] .toc, [data-section="hanging"] .toc { font-family: var(--font-sans); }
+[data-section="sans-left"] .toc li, [data-section="hanging"] .toc li { font-variant-numeric: lining-nums; }
+
+/* ------------------------------------------------------------------ 11. print */
+
+@media print {
+  .site-head .runhead ul, .theme-toggle, .skip, .toc, .site-foot .others { display: none !important; }
+  .table-wrap { max-height: none; overflow: visible; }
+  body { background: none; }
+}
+.nobr { white-space: nowrap; }  /* inline maths with its punctuation (tex2md.py) */

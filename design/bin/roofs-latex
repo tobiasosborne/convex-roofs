@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# Typeset a document with the roofs class.  usage: design/bin/roofs-latex [latexmk options] file.tex
+# Runs LuaLaTeX through latexmk with the package's class, tokens and fonts on the search paths.
+# Run it from the directory of the .tex file (latexmk writes next to it).
+set -euo pipefail
+D="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+export TEXINPUTS="$D/tex:$D/tokens/out:${TEXINPUTS:-}:"
+export OSFONTDIR="$D/fonts//:${OSFONTDIR:-}"
+exec latexmk -lualatex -interaction=nonstopmode -halt-on-error -file-line-error "$@"

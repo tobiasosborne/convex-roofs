@@ -1,0 +1,221 @@
+<!doctype html>
+<!--
+  The film template. One page, drawn from the time t alone (window.roofsFrame(t)), so every frame is
+  reproducible. Values come from tokens.css (colours, faces) and tokens.js (motion, video), both
+  generated from design/tokens/tokens.toml. The cue list (cues.js) is shared with the sound mix, so
+  a box that appears and the tone that marks it are the same event.
+
+  Grammar (design/DESIGN.md §8):
+    title card   the device is traced on the dark field like an oscilloscope beam, then the name
+    section card a numbered head in the direction's section style, on paper
+    lower third  a hairline and two lines of small text inside the title-safe area
+    build        one element per cue, each over `motion.build` with `ease_out`; nothing moves after
+    transition   a paper wipe over `motion.transition` with `ease_in_out`; no other transitions
+    captions     open captions in the caption band (video.caption_bottom), sans, on a paper plate
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Convex roofs film</title>
+<link rel="stylesheet" href="tokens.css">
+<script src="tokens.js"></script>
+<script src="cues.js"></script>
+<style>
+  html, body { margin: 0; background: var(--c-paper); }
+  body { width: 1920px; height: 1080px; overflow: hidden; position: relative;
+         font-family: var(--font-serif); color: var(--c-ink); }
+  .scene { position: absolute; inset: 0; opacity: 0; }
+  .dark { background: var(--c-field); color: var(--c-trace); }
+  /* title-safe box (video.title_safe = 0.90): 96 px side margins, 54 px top and bottom */
+  .safe { position: absolute; left: 96px; right: 96px; top: 54px; bottom: 54px; }
+  svg { overflow: visible; }
+  .name { font-variant: small-caps; letter-spacing: 0.14em; font-size: 92px; }
+  [data-direction="series"] .name { font-family: var(--font-sans); font-variant: normal; letter-spacing: 0; text-transform: lowercase; font-weight: 600; }
+  [data-direction="layers"] .name { font-style: italic; font-variant: normal; letter-spacing: 0.01em; }
+  .kicker { font-family: var(--font-sans); font-size: 26px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--c-ink-2); }
+  .dark .kicker { color: var(--c-trace); opacity: 0.8; }
+  .head { font-size: 58px; font-variant: small-caps; letter-spacing: 0.06em; text-align: center; }
+  [data-direction="series"] .head { font-family: var(--font-sans); font-variant: normal; text-align: left; font-weight: 600; letter-spacing: 0; }
+  [data-direction="layers"] .head { text-align: left; font-variant: normal; }
+  .num { color: var(--c-accent); }
+  /* displayed maths in the text face's italic, operators from the maths face, as in print */
+  .maths { font-family: var(--font-serif), var(--font-math); font-size: 44px; }
+  .mi { font-family: var(--font-math); font-style: italic; text-transform: none; letter-spacing: 0; font-size: 1.35em; }
+  .label { font-family: var(--font-sans); font-size: 24px; letter-spacing: 0.06em; text-transform: uppercase; fill: var(--c-ink); }
+  /* lower third: sits on the caption band, inside title-safe; never shares the band with a caption */
+  .lower { position: absolute; left: 96px; bottom: 175px; width: 900px; font-family: var(--font-sans); font-size: 32px; line-height: 1.3; }
+  .lower .rule { height: 3px; width: 120px; background: var(--c-accent); transform-origin: left; margin-bottom: 14px; }
+  .lower .sub { color: var(--c-ink-2); font-size: 26px; }
+  /* open captions: band above caption_bottom (0.86 of the height = 929 px) */
+  #cap { position: absolute; left: 50%; transform: translateX(-50%); bottom: 151px; max-width: 1300px;
+         font-family: var(--font-sans); font-size: 34px; line-height: 1.3; text-align: center;
+         background: var(--c-paper); color: var(--c-ink); padding: 6px 18px; opacity: 0; }
+  #wipe { position: absolute; top: 0; bottom: 0; left: 0; width: 0; background: var(--c-paper); }
+</style>
+</head>
+<body>
+
+<section class="scene dark" id="s-title">
+  <div class="safe">
+    <svg id="dev" viewBox="0 0 64 64" width="360" height="360" style="position:absolute;left:684px;top:150px">
+      <polyline id="dev-f" fill="none" stroke="var(--c-trace)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+      <polyline id="dev-r" fill="none" stroke="var(--c-field-mark)" stroke-width="2.2" stroke-linecap="round"/>
+    </svg>
+    <div class="name" id="t-name" style="position:absolute;top:600px;width:100%;text-align:center">Convex roofs</div>
+    <div class="kicker" id="t-kick" style="position:absolute;top:740px;width:100%;text-align:center">A research programme · design specimen</div>
+  </div>
+</section>
+
+<section class="scene" id="s-roof">
+  <div class="safe">
+    <div class="head" id="r-head"><span class="num">1.</span> The roof of a double well</div>
+    <svg id="plot" viewBox="0 0 1000 420" width="1100" height="462" style="position:absolute;left:314px;top:140px">
+      <line x1="0" y1="420" x2="1000" y2="420" stroke="var(--c-ink-3)" stroke-width="1.5"/>
+      <polyline id="p-f" fill="none" stroke="var(--c-ink)" stroke-width="3" stroke-linejoin="round"/>
+      <polyline id="p-r" fill="none" stroke="var(--c-accent)" stroke-width="6" stroke-linecap="round"/>
+      <text id="p-lf" class="label" x="1012" y="40">on pure states <tspan class="mi">f</tspan></text>
+      <text id="p-lr" class="label" x="500" y="400" text-anchor="middle" style="fill:var(--c-accent)">convex roof <tspan class="mi">R<tspan font-size="0.7em" dy="0.3em">f</tspan></tspan></text>
+    </svg>
+    <div class="maths" id="r-eq" style="position:absolute;top:640px;width:100%;text-align:center">
+      <i>R</i><sub><i>f</i></sub>(<i>ρ</i>) = inf { ∑<sub><i>i</i></sub> <i>p</i><sub><i>i</i></sub> <i>f</i>(<i>ψ</i><sub><i>i</i></sub>) : ∑<sub><i>i</i></sub> <i>p</i><sub><i>i</i></sub> |<i>ψ</i><sub><i>i</i></sub>⟩⟨<i>ψ</i><sub><i>i</i></sub>| = <i>ρ</i> }
+    </div>
+  </div>
+  <div class="lower" id="r-lower"><div class="rule"></div>The convex roof: the largest convex function below <i>f</i><div class="sub">It follows <i>f</i> where <i>f</i> is convex, and bridges the hump in red (a one-dimensional picture)</div></div>
+</section>
+
+<section class="scene" id="s-chain">
+  <div class="safe">
+    <div class="head" id="c-head"><span class="num">2.</span> From ensembles to Fock space</div>
+    <svg id="chain" viewBox="0 0 1600 300" width="1600" height="300" style="position:absolute;left:64px;top:330px">
+    </svg>
+  </div>
+</section>
+
+<section class="scene" id="s-end">
+  <div class="safe">
+    <img id="e-lockup" src="lockup.svg" alt="" style="position:absolute;left:50%;top:340px;transform:translateX(-50%);height:96px">
+    <div class="kicker" id="e-line" style="position:absolute;top:520px;width:100%;text-align:center">Set in the package faces · sound synthesised from code · every frame drawn from tokens</div>
+  </div>
+</section>
+
+<div id="wipe"></div>
+<div id="cap"></div>
+
+<script>
+// ---------------------------------------------------------------- timing helpers from tokens
+const T = window.ROOFS_TOKENS, C = window.ROOFS_CUES;
+document.documentElement.dataset.direction = T.direction;
+const sec = s => parseFloat(s);                 // "0.8s" -> 0.8
+const BUILD = sec(T.motion.build), TRANS = sec(T.motion.transition), QUICK = sec(T.motion.quick);
+function bezier(spec) {                         // CSS cubic-bezier(x1,y1,x2,y2) as a function of x
+  const m = spec.match(/cubic-bezier\(([^)]*)\)/); if (!m) return x => x;
+  const [x1, y1, x2, y2] = m[1].split(",").map(Number);
+  const f = (a, b, t) => 3*a*t*(1-t)*(1-t) + 3*b*t*t*(1-t) + t*t*t;
+  return x => { let lo = 0, hi = 1, t = x; for (let i = 0; i < 40; i++) { t = (lo+hi)/2; if (f(x1, x2, t) < x) lo = t; else hi = t; } return f(y1, y2, t); };
+}
+const EOUT = bezier(T.motion.ease_out), EIO = bezier(T.motion.ease_in_out);
+const prog = (t, t0, d, e = EOUT) => d <= 0 ? (t >= t0 ? 1 : 0) : e(Math.min(1, Math.max(0, (t - t0) / d)));
+const cue = id => { const c = C.events.find(e => e.id === id); if (!c) throw new Error("no cue " + id); return c.t; };
+const $ = id => document.getElementById(id);
+
+// --------------------------------------------------------------------- the double well
+function well(n) {
+  const xs = [], fs = [];
+  for (let i = 0; i < n; i++) { const x = i/(n-1), u = (x-0.5)*0.84; xs.push(x); fs.push((u*u - 0.09)**2 + 0.0012*u); }
+  // lower convex hull
+  const h = [];
+  for (let i = 0; i < n; i++) {
+    while (h.length >= 2) { const a = h[h.length-2], b = h[h.length-1];
+      if ((xs[b]-xs[a])*(fs[i]-fs[a]) - (fs[b]-fs[a])*(xs[i]-xs[a]) <= 0) h.pop(); else break; }
+    h.push(i);
+  }
+  let bi = 0, bj = 0;                           // the bridge: the longest hull segment
+  for (let k = 1; k < h.length; k++) if (h[k]-h[k-1] > bj-bi) { bi = h[k-1]; bj = h[k]; }
+  return { xs, fs, bi, bj, lo: Math.min(...fs), hi: Math.max(...fs) };
+}
+const W = well(300);
+function pts(x0, y0, w, h, upto) {
+  const k = Math.max(1, Math.floor(upto * (W.xs.length - 1)) + 1), out = [];
+  for (let i = 0; i < k; i++) out.push(`${(x0 + W.xs[i]*w).toFixed(2)},${(y0 + (W.hi - W.fs[i])/(W.hi - W.lo)*h).toFixed(2)}`);
+  return out.join(" ");
+}
+function bridge(x0, y0, w, h, p) {
+  const xa = x0 + W.xs[W.bi]*w, xb = x0 + W.xs[W.bj]*w;
+  const ya = y0 + (W.hi - W.fs[W.bi])/(W.hi - W.lo)*h, yb = y0 + (W.hi - W.fs[W.bj])/(W.hi - W.lo)*h;
+  return `${xa},${ya} ${xa + (xb-xa)*p},${ya + (yb-ya)*p}`;
+}
+
+// --------------------------------------------------------------------- the chain diagram
+const BOXES = ["ensemble", "convex roof", "measure on <tspan class='mi'>ℂP<tspan font-size='0.7em' dy='-0.5em'>d</tspan></tspan>", "Fock state"];
+(function drawChain() {
+  const g = $("chain"); let s = "";
+  BOXES.forEach((b, i) => {
+    const x = i * 420;
+    s += `<g id="box${i}" opacity="0"><rect x="${x}" y="110" width="250" height="130" fill="none" stroke="var(--c-ink)" stroke-width="3"/>`
+       + `<text class="label" x="${x}" y="92">${b}</text></g>`;
+    if (i) s += `<g id="arr${i}" opacity="0"><line x1="${x-170}" y1="175" x2="${x-14}" y2="175" stroke="var(--c-ink)" stroke-width="3"/>`
+       + `<path d="M${x} 175 l-18 -7 v14 z" fill="var(--c-ink)"/></g>`;
+  });
+  g.innerHTML = s;
+})();
+
+// -------------------------------------------------------------------------- one frame
+function show(id, a) { $(id).style.opacity = a; }
+window.roofsFrame = function (t) {
+  const s1 = cue("title"), s2 = cue("section-1"), s3 = cue("section-2"), s4 = cue("end"), end = C.duration;
+  // scenes are cut under a paper wipe; the wipe covers [cue - TRANS, cue]
+  show("s-title", t < s2 ? 1 : 0); show("s-roof", t >= s2 && t < s3 ? 1 : 0);
+  show("s-chain", t >= s3 && t < s4 ? 1 : 0); show("s-end", t >= s4 ? 1 : 0);
+  let wipe = 0;
+  for (const c of [s2, s3, s4]) { if (t >= c - TRANS && t < c) wipe = prog(t, c - TRANS, TRANS, EIO); if (t >= c && t < c + TRANS) wipe = 1 - prog(t, c, TRANS, EIO); }
+  const wp = $("wipe");
+  if (t < s2) { wp.style.left = "0"; wp.style.width = (wipe*100) + "%"; }   // paper comes in over the dark card
+  else { wp.style.left = ((1 - wipe) * 100) + "%"; wp.style.width = (wipe*100) + "%"; wp.style.background = "var(--c-paper)"; }
+  wp.style.background = "var(--c-paper)";
+  // the red rule rides the moving edge: the right edge on the first wipe, the left edge after
+  const edge = wipe > 0 && wipe < 1 ? "3px solid var(--c-accent)" : "0";
+  wp.style.borderRight = t < s2 ? edge : "0"; wp.style.borderLeft = t < s2 ? "0" : edge;
+
+  // title: the curve is traced like a beam, then the roof, then the name
+  const tr = prog(t, s1 + 0.2, 1.6, x => x);
+  $("dev-f").setAttribute("points", pts(4, 18, 56, 30, tr));
+  $("dev-r").setAttribute("points", bridge(4, 18, 56, 30, prog(t, cue("roof-mark"), BUILD)));
+  $("dev-r").style.opacity = t >= cue("roof-mark") ? 1 : 0;
+  show("t-name", prog(t, cue("name"), BUILD)); show("t-kick", prog(t, cue("name") + 0.4, BUILD));
+
+  // section 1
+  show("r-head", prog(t, s2 + 0.1, BUILD));
+  $("p-f").setAttribute("points", pts(0, 30, 1000, 330, prog(t, cue("curve"), 1.4, EIO)));
+  const rp = prog(t, cue("roof"), BUILD);
+  $("p-r").setAttribute("points", bridge(0, 30, 1000, 330, rp)); $("p-r").style.opacity = t >= cue("roof") ? 1 : 0;
+  show("p-lf", prog(t, cue("curve") + 0.8, BUILD)); show("p-lr", prog(t, cue("roof") + 0.3, BUILD));
+  show("r-eq", prog(t, cue("formula"), BUILD));
+  const lw = prog(t, cue("lower-third"), BUILD);
+  show("r-lower", lw > 0 ? 1 : 0); document.querySelector("#r-lower .rule").style.transform = `scaleX(${lw})`;
+  $("r-lower").style.clipPath = `inset(0 ${(1-lw)*100}% 0 0)`;
+
+  // section 2: one box per cue
+  show("c-head", prog(t, s3 + 0.1, BUILD));
+  BOXES.forEach((_, i) => { show("box" + i, prog(t, cue("box-" + i), BUILD)); if (i) show("arr" + i, prog(t, cue("box-" + i) - 0.3, BUILD * 0.6)); });
+
+  // end card and fade to the field
+  show("e-lockup", prog(t, s4 + 0.2, BUILD)); show("e-line", prog(t, s4 + 0.8, BUILD));
+  document.body.style.filter = t > end - 1 ? `brightness(${1 - prog(t, end - 1, 1, EIO)})` : "none";
+
+  // captions
+  const cp = C.captions.find(c => t >= c.start && t < c.end);
+  $("cap").textContent = cp ? cp.text : ""; $("cap").style.opacity = cp ? 1 : 0;
+  // a caption never covers a lower third: while one is up, the caption moves to the right of it
+  const lowerUp = t >= cue("lower-third") && t < s3;
+  const cs = $("cap").style;
+  cs.bottom = lowerUp ? "175px" : "151px"; cs.left = lowerUp ? "auto" : "50%";
+  cs.right = lowerUp ? "96px" : "auto"; cs.transform = lowerUp ? "none" : "translateX(-50%)";
+};
+// load every face the film uses before the first frame (fonts.ready alone resolves too early)
+Promise.all(["400 40px 'Roofs Serif'", "italic 400 40px 'Roofs Serif'", "400 40px 'Roofs Sans'",
+             "600 40px 'Roofs Sans'", "400 40px 'Roofs Math'"].map(f => document.fonts.load(f, "Convex roofs ρψ∑")))
+  .then(() => document.fonts.ready)
+  .then(() => { window.roofsFrame(0); document.body.dataset.ready = "1"; });
+</script>
+</body>
+</html>

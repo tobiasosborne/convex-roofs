@@ -1,0 +1,14 @@
+# Python packages for the design package (install into the repo's .venv):
+#   .venv/bin/pip install -r design/requirements.txt && .venv/bin/playwright install chrome
+# Versions are the ones every output in design/specimens/ was built with (2026-12-08).
+numpy==2.3.5
+scipy==1.17.0
+matplotlib==3.10.8
+fonttools==4.69.1
+brotli==1.2.1
+pyloudnorm==0.2.0
+pillow==13.0.0
+playwright==1.65.3
+# System tools: TeX Live 2023 with LuaHBTeX 1.17 and latexmk; pandoc 3.13; ffmpeg 7 (libx264, aac);
+# poppler-utils (pdftoppm); ImageMagick (convert, for the identity preview only); Google Chrome
+# (Playwright drives it); Node 24 (optional, for the dataviz palette validator).

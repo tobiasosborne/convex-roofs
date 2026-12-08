@@ -1,0 +1,138 @@
+{
+  "about": "The one timeline of the sample film. make_film.py reads it for the pictures (cues.js), the sound mix and the captions. Each caption is tied to an event (start = event time + offset). `sounds` maps an event's sound to a WAV in design/sound/out/. The bed plays under everything at its own loudness (−24 LUFS) plus level_db. make_film.py refuses a timeline in which a finished frame is held for less than motion.hold before a cut.",
+  "duration": 26.0,
+  "events": [
+    {
+      "id": "title",
+      "t": 0.0,
+      "sound": "signature"
+    },
+    {
+      "id": "roof-mark",
+      "t": 2.0,
+      "sound": null
+    },
+    {
+      "id": "name",
+      "t": 2.6,
+      "sound": null
+    },
+    {
+      "id": "section-1",
+      "t": 6.4,
+      "sound": "transition"
+    },
+    {
+      "id": "curve",
+      "t": 7.2,
+      "sound": null
+    },
+    {
+      "id": "roof",
+      "t": 8.8,
+      "sound": "build"
+    },
+    {
+      "id": "formula",
+      "t": 10.0,
+      "sound": null
+    },
+    {
+      "id": "lower-third",
+      "t": 11.2,
+      "sound": "section"
+    },
+    {
+      "id": "section-2",
+      "t": 15.0,
+      "sound": "transition"
+    },
+    {
+      "id": "box-0",
+      "t": 16.0,
+      "sound": "build"
+    },
+    {
+      "id": "box-1",
+      "t": 17.0,
+      "sound": "build"
+    },
+    {
+      "id": "box-2",
+      "t": 18.0,
+      "sound": "build"
+    },
+    {
+      "id": "box-3",
+      "t": 19.0,
+      "sound": "build"
+    },
+    {
+      "id": "end",
+      "t": 22.8,
+      "sound": "end"
+    }
+  ],
+  "bed": {
+    "from": 0.0,
+    "to": 26.0,
+    "level_db": 0
+  },
+  "captions": [
+    {
+      "event": "title",
+      "offset": 0.2,
+      "dur": 4.4,
+      "text": "[three tones rise and settle into one chord]"
+    },
+    {
+      "event": "section-1",
+      "offset": 0.0,
+      "dur": 1.4,
+      "text": "[a chord moves up a step]"
+    },
+    {
+      "event": "roof",
+      "offset": 0.0,
+      "dur": 2.0,
+      "text": "[a short rising tone as the roof appears]"
+    },
+    {
+      "event": "lower-third",
+      "offset": 0.0,
+      "dur": 1.8,
+      "text": "[a rising chord marks the section]"
+    },
+    {
+      "event": "section-2",
+      "offset": 0.0,
+      "dur": 1.0,
+      "text": "[a chord moves up a step]"
+    },
+    {
+      "event": "box-0",
+      "offset": 0.0,
+      "dur": 3.8,
+      "text": "[a short rising tone for each box]"
+    },
+    {
+      "event": "end",
+      "offset": 0.0,
+      "dur": 2.4,
+      "text": "[a falling tone settles on the opening chord]"
+    }
+  ],
+  "sounds": {
+    "signature": "signature",
+    "transition": "transition",
+    "section": "section",
+    "build": "ui-confirm",
+    "end": "end",
+    "bed": "bed"
+  },
+  "holds": {
+    "section-1": "name",
+    "section-2": "lower-third",
+    "end": "box-3"
+  }
+}

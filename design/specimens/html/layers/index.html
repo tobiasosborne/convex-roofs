@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en" data-direction="layers" data-section="hanging" data-ground="teal" data-runhead="sans-caps" data-title="layers" data-caption="left-sans" data-theorem="smallcaps" data-term="smallcaps" data-steptag="accent" data-parskip="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="generator" content="design/web/build.py">
+<title>Convex roofs: web specimens</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="roofs-print.css">
+<link rel="stylesheet" href="roofs.css">
+<script>
+/* Light or dark: follow the system unless the reader chose. The choice is kept in localStorage,
+   inside try/catch, because some browsers refuse it. Without scripts the page follows the system. */
+(function () {
+  var root = document.documentElement, key = "roofs-theme";
+  try { var saved = localStorage.getItem(key); if (saved === "light" || saved === "dark") root.setAttribute("data-theme", saved); } catch (e) {}
+  function dark() {
+    var t = root.getAttribute("data-theme");
+    return t ? t === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+  }
+  function label(b) { var d = dark(); b.textContent = d ? "Light" : "Dark"; b.setAttribute("aria-label", d ? "Switch to the light theme" : "Switch to the dark theme"); }
+  document.addEventListener("DOMContentLoaded", function () {
+    var b = document.querySelector(".theme-toggle");
+    if (b) {
+      b.hidden = false; label(b);
+      b.addEventListener("click", function () {
+        var next = dark() ? "light" : "dark";
+        root.setAttribute("data-theme", next);
+        try { localStorage.setItem(key, next); } catch (e) {}
+        label(b);
+      });
+    }
+    var toc = document.querySelector("details.toc");
+    if (toc && window.matchMedia("(max-width: 57.99rem)").matches) toc.removeAttribute("open");
+  });
+})();
+</script></head>
+<body class="page-index is-index">
+<a class="skip" href="#main">Skip to the text</a>
+<div class="page">
+<header class="site-head">
+<div class="runhead">
+<a class="masthead" href="index.html">Convex roofs</a>
+<div class="runhead-row">
+<nav aria-label="Pages"><ul><li><a href="index.html" aria-current="page">Contents</a></li><li><a href="node.html">Node</a></li><li><a href="dag.html">Graph</a></li><li><a href="article.html">North star</a></li><li><a href="figure.html">Figures</a></li></ul></nav>
+<button class="theme-toggle" type="button" hidden>Dark</button>
+</div>
+</div>
+</header><main id="main" class="body">
+<header class="titleblock">
+<div class="volline"><span class="kind">Contents</span><span class="date">December 8, 2026</span><span class="dir">The Layered Plane</span></div>
+<hr class="rule3">
+<h1 class="title">Web specimens</h1>
+<p class="subtitle">Transparent planes and constant-weight lines on cream: a science periodical with a painter&#x27;s colour.</p>
+</header>
+<p>These pages show how the package’s documents look on the web: a theory node with its proof steps, the node graph, an ordinary article, and figures. Each is set in the direction named above. They are specimens of the design, not the research record.</p>
+<nav class="contents-nav" aria-label="Contents">
+<ol class="contents"><li><div class="entry"><a class="entry-title" href="node.html">The convex roof is convex</a><span class="leader" aria-hidden="true"></span><span class="entry-no">2 min</span></div><span class="entry-note">A specimen node: two hypotheses, a statement, and a proof in numbered steps. Not a node of dag.md.</span></li><li><div class="entry"><a class="entry-title" href="dag.html">Node graph</a><span class="leader" aria-hidden="true"></span><span class="entry-no">17 min</span></div><span class="entry-note">Every node with its status, worker and reviewer; the table has its own scroll frame.</span></li><li><div class="entry"><a class="entry-title" href="article.html">North star</a><span class="leader" aria-hidden="true"></span><span class="entry-no">7 min</span></div><span class="entry-note">The thesis as an ordinary article page, with numbered sections and a list of them in the margin.</span></li><li><div class="entry"><a class="entry-title" href="figure.html">Figures</a><span class="leader" aria-hidden="true"></span><span class="entry-no">3 figures</span></div><span class="entry-note">Three figures redrawn in this direction, captions as in print.</span></li></ol>
+</nav>
+<div class="index-others"><p>The same pages in the other directions:</p><ul><li><a href="../journal/index.html"><span class="dir-name">The Technical Journal</span></a> <span class="dir-sum">— Shannon&#x27;s own page, measured: Modern type, drafted sans capitals, black ink and one red pencil.</span></li><li><a href="../series/index.html"><span class="dir-name">The Series</span></a> <span class="dir-sum">— A designed series: fixed zones, three flat colours on warm paper, a geometric sans over Century.</span></li></ul></div>
+</main>
+<footer class="site-foot">
+<div>
+
+<p>Direction: The Layered Plane. Set in BaskervilleF with STIX Two Math, News Cycle, and IBM Plex Mono. Built by design/web/build.py from design/tokens/tokens.toml; no file is fetched from another site.</p>
+<p class="others">The same page in: <a href="../journal/index.html">The Technical Journal</a> <a href="../series/index.html">The Series</a> <a href="index.html" aria-current="true">The Layered Plane</a></p>
+</div>
+</footer></div>
+</body>
+</html>

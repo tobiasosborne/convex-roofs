@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en" data-direction="series" data-section="sans-left" data-ground="ink" data-runhead="sans-caps" data-title="series" data-caption="left-sans" data-theorem="sans" data-term="sans" data-steptag="sans" data-parskip="yes">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="generator" content="design/web/build.py">
+<title>Node graph — Convex roofs</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="roofs-print.css">
+<link rel="stylesheet" href="roofs.css">
+<script>
+/* Light or dark: follow the system unless the reader chose. The choice is kept in localStorage,
+   inside try/catch, because some browsers refuse it. Without scripts the page follows the system. */
+(function () {
+  var root = document.documentElement, key = "roofs-theme";
+  try { var saved = localStorage.getItem(key); if (saved === "light" || saved === "dark") root.setAttribute("data-theme", saved); } catch (e) {}
+  function dark() {
+    var t = root.getAttribute("data-theme");
+    return t ? t === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+  }
+  function label(b) { var d = dark(); b.textContent = d ? "Light" : "Dark"; b.setAttribute("aria-label", d ? "Switch to the light theme" : "Switch to the dark theme"); }
+  document.addEventListener("DOMContentLoaded", function () {
+    var b = document.querySelector(".theme-toggle");
+    if (b) {
+      b.hidden = false; label(b);
+      b.addEventListener("click", function () {
+        var next = dark() ? "light" : "dark";
+        root.setAttribute("data-theme", next);
+        try { localStorage.setItem(key, next); } catch (e) {}
+        label(b);
+      });
+    }
+    var toc = document.querySelector("details.toc");
+    if (toc && window.matchMedia("(max-width: 57.99rem)").matches) toc.removeAttribute("open");
+  });
+})();
+</script></head>
+<body class="page-dag">
+<a class="skip" href="#main">Skip to the text</a>
+<div class="page">
+<header class="site-head">
+<div class="runhead">
+<a class="masthead" href="index.html">Convex roofs</a>
+<div class="runhead-row">
+<nav aria-label="Pages"><ul><li><a href="index.html">Contents</a></li><li><a href="node.html">Node</a></li><li><a href="dag.html" aria-current="page">Graph</a></li><li><a href="article.html">North star</a></li><li><a href="figure.html">Figures</a></li></ul></nav>
+<button class="theme-toggle" type="button" hidden>Dark</button>
+</div>
+</div>
+</header>
+<main id="main" class="body">
+<header class="titleblock">
+<div class="volline"><span class="kind">Node graph</span><span class="date">December 8, 2026</span><span class="dir">The Series</span></div>
+<hr class="rule3">
+<h1 class="title">Node graph</h1>
+<p class="docstatus">Source: dag.md, set unchanged. The table scrolls inside its frame.</p>
+</header>
+<p>Status: <code>open</code> → <code>draft</code> → <code>accepted</code> / <code>rejected</code>; <code>input</code> = literature, read locally, with theorem number. Nothing is proved unless its row says <code>accepted</code>.</p>
+<p>State on 2026-12-08: the repo has just been set up. Every row below was extracted from the session in <code>session/package/</code> (abbreviated <code>S/</code>). No node file exists yet, so no row is past <code>open</code>. The status cell says how strong the statement was in the session: <strong>proof written</strong>, <strong>sketch</strong>, <strong>stated</strong> (asserted without proof), <strong>notes only</strong> (the session’s own text was lost and only reconstructed notes survive) or <strong>numerical</strong>. Those words describe the session, not the truth. “First read” remarks are from one unreviewed reading by a Sonnet agent on 2026-12-08; they are leads, not verdicts. “Survey” is <code>explore/measures-on-cpn/report.pdf</code> (GPT-6.2 Astra, 2026-12-08): its cited theorems were read locally, its own derivations are unreviewed. “Survey 2” is <code>explore/measures-on-cpn-2/report.pdf</code> (GPT-6.2 Astra, 2026-12-08, 20 pages, tools not yet used in the session), with the same caveat; its six check scripts were re-run by the advisor and pass.</p>
+<p>Rows marked ★ are the questions of <code>NORTHSTAR.md</code>; they have no precise statement yet and the advisor states them.</p>
+<p><code>NORTHSTAR.md</code> was reset on 2026-12-08 to the user’s thesis. The <code>fd-*</code> rows are new. The rows below them predate it and will be reorganised by the wave-1 plan (<code>waves/wave-01.md</code>).</p>
+<div class="table-wrap full-item" role="region" aria-label="Node graph table; scrolls sideways" tabindex="0">
+<table class="dag">
+<thead>
+<tr>
+<th>id</th>
+<th>statement (one line)</th>
+<th>depends on</th>
+<th>status</th>
+<th>worker</th>
+<th>reviewer</th>
+</tr>
+</thead>
+<tbody>
+<tr class="band"><td colspan="6"><span><strong>Foundations: the thesis of <code>NORTHSTAR.md</code> (user’s brief, 2026-12-08)</strong></span></td></tr>
+<tr>
+<td data-label="id">fd-ensembles</td>
+<td data-label="statement (one line)"><strong>The warm-up.</strong> The probability measures <code>μ</code> on pure states with <code>∫ P dμ = ρ</code> correspond exactly to the decompositions of <code>ρ</code>; the finite case is the unitary freedom of ensembles (Schrödinger 1936; Hughston–Jozsa–Wootters 1993). To state and prove for all measures, in its most natural form</td>
+<td class="none" data-label="depends on">—</td>
+<td data-label="status">draft (wave 1: <code>nodes/fd-ensembles.tex</code>, statement A1 of <code>plan/plan.pdf</code>: ensembles = rank-one measurements, isometry into L²(μ), change of weights; in review). Earlier note: survey 2 §1–2: the weights <code>p</code> that an ensemble of <code>ρ</code> can have are exactly those majorised by the spectrum of <code>ρ</code> (derived through the Gram matrix); Kempf–Ness theory says which measures can be moved to average <code>I/d</code> by an invertible filter; both unreviewed</td>
+<td data-label="worker">Astra (GPT-6.2)</td>
+<td class="none" data-label="reviewer">—</td>
+</tr>
+<tr>
+<td data-label="id">fd-fock</td>
+<td data-label="statement (one line)">The exact relation between square-integrable functions on <code>CP^{d-1}</code> and the bosonic Fock space over <code>C^d</code>, in the form most natural for roofs</td>
+<td data-label="depends on">in-definetti, in-berezin</td>
+<td data-label="status">open (no statement yet; wave 1 plan)</td>
+<td class="none" data-label="worker">—</td>
+<td class="none" data-label="reviewer">—</td>
+</tr>
+<tr>
+<td data-label="id">fd-field ★</td>
+<td data-label="statement (one line)">The roof written with creation and annihilation operators, as a lowest-energy problem for a Bose field at a fixed one-particle density matrix (second-quantised sense of Bratteli–Robinson; no space dimension)</td>
+<td data-label="depends on">fd-fock, bo-lift</td>
+<td data-label="status">open (no statement yet; the user’s sentence on this is unfinished; wave 1 plan)</td>
+<td class="none" data-label="worker">—</td>
+<td class="none" data-label="reviewer">—</td>
+</tr>
+<tr>
+<td data-label="id">fd-views ★</td>
+<td data-label="statement (one line)">The overview: the entanglement of formation explained from each point of view (probability, many bosons, symplectic geometry, differential equations), with the connections between them</td>
+<td data-label="depends on">all</td>
+<td data-label="status">open (the target of <code>NORTHSTAR.md</code>)</td>
+<td class="none" data-label="worker">—</td>
+<td class="none" data-label="reviewer">—</td>
+</tr>
+<tr>
+<td data-label="id">sy-dh ★</td>
+<td data-label="statement (one line)"><strong>The user’s wish (2026-12-08): a non-artificial consequence of the Duistermaat–Heckman theorem.</strong> Candidates, all guesses: (1) the volume of the set of ensembles of <code>ρ</code> with given weights is piecewise polynomial in the weights and in the spectrum of <code>ρ</code>; (2) cost from the local unitaries, constraint from all unitaries, with the law of Schmidt coefficients as the density of states of the formation operator; (3) the largest-entropy ensemble of <code>ρ</code>, its exact partition function, and the smoothed roof</td>
+<td data-label="depends on">fd-ensembles, al-entropic, bo-schur</td>
+<td data-label="status">open (no statement yet; question (i) of <code>plan/drafts/BRIEF.md</code>; survey 2 §“Duistermaat–Heckman integration” has a first use; the exact-sum formula for <code>Z(W)</code> was checked numerically by the advisor for <code>d = 2, 3, 4</code>, 2·10⁶ samples, within 1.5 standard errors)</td>
+<td class="none" data-label="worker">—</td>
+<td class="none" data-label="reviewer">—</td>
+</tr>
+<tr class="band"><td colspan="6"><span><strong>Inputs from the literature</strong></span></td></tr>
+<tr>
+<td data-label="id">in-yu</td>
+<td data-label="statement (one line)"><code>F_Q(ρ,A) = 4 × (convex roof of Var(A))</code> for every finite-rank <code>ρ</code> and Hermitian <code>A</code> (Yu 2013, eq. (4), with <code>F</code> as in eq. (1) and the optimal ensemble of eq. (8); no numbered theorem). Tóth–Petz 2013 prove it for rank 2 with zero-diagonal <code>A</code> (Theorem 2) and conjecture the rest (Conjecture 1)</td>
+<td class="none" data-label="depends on">—</td>
+<td data-label="status">input (one reader, 2026-12-08; Yu’s proof is 1.5 pages and was read for the construction, not for gaps)</td>
+<td class="none" data-label="worker">—</td>
+<td class="none" data-label="reviewer">—</td>
+</tr>
+<tr>
+<td data-label="id">in-wootters</td>
+<td data-label="statement (one line)">Closed formula for <code>E_F</code> of two qubits through the concurrence (Wootters 1998)</td>
+<td class="none" data-label="depends on">—</td>
+<td data-label="status">open (to become <code>input</code>; local copy present, equation numbers not yet extracted)</td>
+<td class="none" data-label="worker">—</td>
+<td class="none" data-label="reviewer">—</td>
+</tr>
+<tr>
+<td data-label="id">in-definetti</td>
+<td data-label="statement (one line)">(i) A consistent hierarchy of bosonic states equals <code>∫ P^{⊗k} dμ</code> for a unique <code>μ</code> (Størmer; Hudson–Moody; quoted as eq. (1.5) of Lewin–Nam–Rougerie 2014, not proved there). (ii) For <code>dim V = d</code>, the Husimi measure of an <code>N</code>-boson state reproduces its <code>k</code>-body marginal within <code>4kd/N</code> in trace norm (LNR Theorem 2.1, eq. (2.7)), with the explicit formula of Theorem 2.2, eq. (2.8), due to Chiribella</td>
+<td class="none" data-label="depends on">—</td>
+<td data-label="status">input (one reader, 2026-12-08; the classical sources for (i) are not on disk)</td>
+<td class="none" data-label="worker">—</td>
+<td class="none" data-label="reviewer">—</td>
+</tr>
+<tr>
+<td data-label="id">in-mh</td>
+<td data-label="statement (one line)">`</td>
+<td data-label="depends on">φ⟩^{⊗n}<code>decomposes over Young diagrams with a maximally entangled state of Schmidt rank</code>dim V_n<code>(the</code>S_n<code>irrep) in each sector, independent of</code>φ` (Matsumoto–Hayashi, “Universal distortion-free entanglement concentration”, Lemma 1; yield bound eq. (3))</td>
+<td class="none" data-label="status">—</td>
+<td data-label="worker">input (one reader, 2026-12-08)</td>
+<td class="none" data-label="reviewer">—</td>
+</tr>
+<tr>
+<td data-label="id">in-ecost</td>
+<td data-label="statement (one line)"><code>E_C(ρ) = lim_n E_F(ρ^{⊗n})/n</code> (Hayden–Horodecki–Terhal 2001, Theorem 1, eq. (7)). <code>E_F(ρ_V ⊗ σ) = E_F(ρ_V) + E_F(σ)</code> when the partial trace over <code>B</code> restricted to the subspace <code>V</code> is entanglement-breaking; span{00, 11} is their Example 1 (Vidal–Dür–Cirac 2002, unnumbered Theorem, eq. (12))</td>
+<td class="none" data-label="depends on">—</td>
+<td data-label="status">input (one reader, 2026-12-08; the session’s citation of Winter–Yang Lemma 17 for additivity is wrong: that lemma is a structure result, and their Theorem 9 cites Vidal–Dür–Cirac)</td>
+<td class="none" data-label="worker">—</td>
+<td class="none" data-label="reviewer">—</td>
+</tr>
+<tr>
+<td data-label="id">in-msw</td>
+<td data-label="statement (one line)"><code>C(T) = sup_ρ { S(Tr_{H1} ρ) − E_F(ρ) }</code> over states on the image of a Stinespring isometry (Matsumoto–Shimono–Winter 2004, Theorem 1, eq. (7)); the fixed-average-input form <code>χ = S(Φ(ρ)) − E_F</code> appears only inside the proof</td>
+<td class="none" data-label="depends on">—</td>
+<td data-label="status">input (one reader, 2026-12-08)</td>
+<td class="none" data-label="worker">—</td>
+<td class="none" data-label="reviewer">—</td>
+</tr>
+<tr>
+<td data-label="id">in-hsos</td>
+<td data-label="statement (one line)">A real bihomogeneous form of bidegree <code>(m,m)</code> has a positive minimum on the unit sphere iff for some <code>d</code> the coefficient matrix of <code>‖z‖^{2d} f</code> is positive definite, and then for all larger <code>d</code> (Catlin–D’Angelo 1996, Theorem 1)</td>
+<td class="none" data-label="depends on">—</td>
+<td data-label="status">input (one reader, 2026-12-08; strict positivity is required; Quillen 1968 is not on disk and is not cited until it is); survey adds the quantitative version, Drouot–Zworski 2013, Theorem 2</td>
+<td class="none" data-label="worker">—</td>
+<td class="none" data-label="reviewer">—</td>
+</tr>
+<tr>
+<td data-label="id">in-berezin</td>
+<td data-label="statement (one line)">The Berezin transform on <code>CP^{r-1}</code> acts on <code>H_ℓ</code> by <code>b_{N,ℓ} = N!(N+r−1)! / ((N−ℓ)!(N+r−1+ℓ)!)</code></td>
+<td class="none" data-label="depends on">—</td>
+<td data-label="status">input (one reader, 2026-12-08: Aschieri–Ruba–Solovej, arXiv:2508.19968, Props. 5 and 11 and Cor. 12, which is chapter 4 of Aschieri’s thesis; read by the survey. Zhang 1998 and Berezin 1975 are not on disk)</td>
+<td class="none" data-label="worker">—</td>
+<td class="none" data-label="reviewer">—</td>
+</tr>
+<tr>
+<td data-label="id">in-bogoliubov</td>
+<td data-label="statement (one line)">For bosons with a two-body interaction of strength <code>1/(N−1)</code> whose Hartree functional has exactly <code>J</code> non-degenerate minimisers, <code>μ_ℓ(H_N) − N·e_H</code> converges to the ordered union of the <code>J</code> Bogoliubov spectra (Nam–Seiringer 2015, Theorem 4)</td>
+<td class="none" data-label="depends on">—</td>
+<td data-label="status">input (one reader, 2026-12-08; several wells are covered; a <code>k</code>-body interaction with <code>k &gt; 2</code>, a body order growing with <code>N</code> as for <code>C_N</code>, and our finite-dimensional setting are not)</td>
+<td class="none" data-label="worker">—</td>
+<td class="none" data-label="reviewer">—</td>
+</tr>
+<tr>
+<td data-label="id">in-prior</td>
+<td data-label="statement (one line)">Prior methods for computing roofs. Tóth–Moroder–Gühne 2015, eq. (10): the roof of a degree-<code>N</code> polynomial is <em>exactly</em> a minimum over symmetric, fully separable <code>N</code>-copy states with first marginal <code>ρ</code>, relaxed to PPT symmetric extensions for lower bounds. Carrijo–Cardoso–Avelar 2021: the semi-infinite dual, no duality gap, a cutting-plane algorithm tested on three qubits. Uhlmann 2010: roofs and their flat leaves. Audenaert–Braunstein 2004: <code>E_F</code> as a convex closure and its conjugate function</td>
+<td class="none" data-label="depends on">—</td>
+<td data-label="status">open (research node: sets the novelty line for <code>rf-duality</code>, <code>al-*</code>, <code>bo-lift</code>; first facts located 2026-12-08, see <code>refs/README.md</code>); survey adds Zhu–Zhang–An–Zeng 2025, optimisation over Stiefel manifolds</td>
+<td class="none" data-label="worker">—</td>
+<td class="none" data-label="reviewer">—</td>
+</tr>
+<tr class="band"><td colspan="6"><span><strong>Roofs: foundations and exact families (messages 1–7)</strong></span></td></tr>
+<tr>
+<td data-label="id">rf-duality</td>
+<td data-label="statement (one line)"><code>R_f(ρ) = max_W { tr(Wρ) + e(W) }</code>; the minimum over <code>μ</code> is attained; <code>μ</code> is optimal iff it has barycentre <code>ρ</code> and lives on the contact set of an optimal <code>W</code>; at most <code>r²</code> atoms suffice</td>
+<td data-label="depends on">in-prior</td>
+<td data-label="status">open (S: proof written, short; <code>Projective_Roofs/THEORY.md</code> §1, <code>Bosonic_Shannon_Dictionary.tex</code> eq. (1)); survey §2 restates the equality criterion with read sources: Pinelis 2016, Cor. 11 for extreme measures, Carrijo et al. for the dual</td>
+<td class="none" data-label="worker">—</td>
+<td class="none" data-label="reviewer">—</td>
+</tr>
+<tr>
+<td data-label="id">rf-fisher</td>
+<td data-label="statement (one line)">For <code>K_A = (A⊗1 − 1⊗A)²/2</code>, the minimum of <code>tr(K_A ω)</code> over separable <code>ω</code> on <code>V⊗V</code> with both marginals <code>ρ</code> is <code>F_Q(ρ,A)/4</code>, with an explicit optimal ensemble from the eigenvectors of <code>ρ^{-1/2} M ρ^{1/2}</code>, <code>M = A − iL/2</code></td>
+<td data-label="depends on">in-yu (as a check)</td>
+<td data-label="status">open (S: notes only; <code>Session/Discussion_notes.md</code> §1–4); survey 2 §3 explains why the Fisher roof is rational in the data through a Sylvester equation (unreviewed derivation; exact qutrit value <code>24091/28125</code> reproduced by its check script)</td>
+<td class="none" data-label="worker">—</td>
+<td class="none" data-label="reviewer">—</td>
+</tr>
+<tr>
+<td data-label="id">rf-thermal</td>
+<td data-label="statement (one line)"><code>Φ_T = min_{Sep(ρ,ρ)} { tr(K_A ω) + T·I(1:2)_ω }</code> is increasing and concave in <code>T</code>, equals the Fisher roof at <code>T = 0</code> and tends to <code>Var_ρ(A)</code>; and <code>F_sep(H,T) − F(γ_T) = T·min_{σ∈Sep} D(σ‖γ_T)</code>, so a free energy below <code>F_sep</code> certifies entanglement</td>
+<td data-label="depends on">rf-fisher</td>
+<td data-label="status">open (S: notes only; <code>Discussion_notes.md</code> §1–4)</td>
+<td class="none" data-label="worker">—</td>
+<td class="none" data-label="reviewer">—</td>
+</tr>
+<tr>
+<td data-label="id">rf-moments</td>
+<td data-label="statement (one line)">The roof of a <code>k</code>-th central moment is a minimum over mixtures of <code>P^{⊗k}</code>; for the qubit family <code>(I + rX)/2</code>, <code>A = Z</code>, the fourth-moment roof is the lower convex envelope of <code>4t² − 3t⁴</code> on <code>[0,1]</code></td>
+<td data-label="depends on">rf-duality</td>
+<td data-label="status">open (S: notes only; the variable <code>t</code> is not defined in the notes; <code>Discussion_notes.md</code> §5–7)</td>
+<td class="none" data-label="worker">—</td>
+<td class="none" data-label="reviewer">—</td>
+</tr>
+<tr>
+<td data-label="id">rf-ratio</td>
+<td data-label="statement (one line)">For <code>f = ⟨B⟩ − ⟨A⟩²/⟨C⟩</code> with <code>C &gt; 0</code>: <code>R_f(ρ) = tr(ρB) − tr(DX²)</code> where <code>D = √ρ C √ρ</code>, <code>E = √ρ A √ρ</code>, <code>DX + XD = 2E</code> on the support</td>
+<td data-label="depends on">rf-duality</td>
+<td data-label="status">open (S: notes only; <code>Discussion_notes.md</code> §5–7); survey §2 derives it from Yu’s formula by an invertible filter and checks it numerically on 15 seeded inputs of rank 2–4; Uhlmann 2010, Props. 3.5–3.6 treat convex functions of two expectations</td>
+<td class="none" data-label="worker">—</td>
+<td class="none" data-label="reviewer">—</td>
+</tr>
+<tr>
+<td data-label="id">rf-rank3</td>
+<td data-label="statement (one line)">Rank 3, costs quadratic in <code>P</code>: 36 real dimensions, 9 affine and 27 nonlinear; the roofs that extend as a global quadratic form a 24-parameter family generically; the affine-plus-positive-Fisher formulas a 17-parameter family</td>
+<td data-label="depends on">rf-ratio, rf-fisher</td>
+<td data-label="status">open (S: notes only, counts stated; the notes say no proof manuscript exists)</td>
+<td class="none" data-label="worker">—</td>
+<td class="none" data-label="reviewer">—</td>
+</tr>
+<tr>
+<td data-label="id">rf-class ★</td>
+<td data-label="statement (one line)"><strong>Question A.</strong> Characterise the functions whose roof is exactly computable in the way the Fisher information is. Session’s diagnostic: a global affine minorant constructed together with a feasible decomposition on its contact rays</td>
+<td data-label="depends on">rf-duality, rf-ratio, rf-rank3</td>
+<td data-label="status">open (no statement yet); survey 2 §3: dual varieties give candidate branches of a roof; the usual finite-tangency hypothesis fails here, a normal-cone substitute is proposed; unreviewed</td>
+<td class="none" data-label="worker">—</td>
+<td class="none" data-label="reviewer">—</td>
+</tr>
+<tr class="band"><td colspan="6"><span><strong>Algorithms and certificates (messages 8–13)</strong></span></td></tr>
+<tr>
+<td data-label="id">al-husimi</td>
+<td data-label="statement (one line)">Two-sided finite-level intervals from positive densities: <code>L_N^T − ε_N ≤ R_f(ρ) ≤ L_N^T + η_N·osc f</code>, and with the shifted marginal <code>γ_N</code>: <code>U_N − δ_N − η̃_N·osc f ≤ R_f(ρ) ≤ U_N</code></td>
+<td data-label="depends on">rf-duality, in-berezin</td>
+<td data-label="status">open (S: proof written; <code>THEORY.md</code> §3, note eq. (2); first read: steps check; never run beyond one qubit example); survey 2 §5: the Lieb–Solovej majorisation bounds how much mass a finite-level Husimi law can put near a contact set; a two-pole qubit example has an exact resolution floor of order <code>1/N</code></td>
+<td class="none" data-label="worker">—</td>
+<td class="none" data-label="reviewer">—</td>
+</tr>
+<tr>
+<td data-label="id">al-grid</td>
+<td data-label="statement (one line)">The covering-grid algorithm for an interval oracle with known modulus terminates for every tolerance; the grid witness is globally valid after the shift <code>m_f(h) + h(λ_max(W) − λ_min(W))</code></td>
+<td data-label="depends on">rf-duality</td>
+<td data-label="status">open (S: shift proved, termination a sketch; <code>THEORY.md</code> §5; cost grows like <code>(1+2^j)^{2r−2}</code>)</td>
+<td class="none" data-label="worker">—</td>
+<td class="none" data-label="reviewer">—</td>
+</tr>
+<tr>
+<td data-label="id">al-gram</td>
+<td data-label="statement (one line)">Gram certificate for polynomial costs: <code>A_N − b·B_N ⪰ 0</code> proves <code>g_W ≥ b</code> on the sphere, the best <code>b</code> increases to <code>min g_W</code>, and an integer factor with a row-sum bound certifies it exactly</td>
+<td data-label="depends on">in-hsos</td>
+<td data-label="status">open (S: proof written for soundness, convergence cited; <code>THEORY.md</code> §6); survey §4: for the equatorial qubit cost the roof is 0 and the Gram bound is strictly negative at every finite level (exact arithmetic, <code>N = 2…64</code>); a quantitative stabilisation theorem is Drouot–Zworski 2013, Theorem 2</td>
+<td class="none" data-label="worker">—</td>
+<td class="none" data-label="reviewer">—</td>
+</tr>
+<tr>
+<td data-label="id">al-entropic</td>
+<td data-label="statement (one line)">Entropic regularisation: unique Gibbs optimiser <code>p_τ</code>; <code>Π_ℓ log p_τ = −Π_ℓ f/τ</code> for <code>ℓ ≥ 2</code>; <code>0 ≤ R_τ − R_f(ρ) ≤ m_f(h) + η·osc f + 2(r−1)τ·log(1/h)</code>; every weak limit of <code>p_τ</code> is an optimal measure</td>
+<td data-label="depends on">rf-duality</td>
+<td data-label="status">open (S: proof written; <code>THEORY.md</code> §4; first read: steps check); survey §6: the weak limit need not be atomic. Qubit, <code>f = (P_11 − P_22)²</code> at <code>I/2</code>: the Gibbs law tends to the uniform measure on the equator, which is optimal and is not a finite ensemble</td>
+<td class="none" data-label="worker">—</td>
+<td class="none" data-label="reviewer">—</td>
+</tr>
+<tr>
+<td data-label="id">al-wells</td>
+<td data-label="statement (one line)">Shape of <code>p_τ</code> at small <code>τ</code>: covariance <code>τG^{-1}</code> and width <code>τ^{1/2}</code> at a nondegenerate contact, width <code>τ^{1/4}</code> at a quartic contact; the weight of a contact is its basin mass, and the Gaussian estimate fails at a flat one</td>
+<td data-label="depends on">al-entropic</td>
+<td data-label="status">open (S: stated; numerical on 3 planted instances × 4 seeds: exponents 0.254 and 0.501; <code>Roof_Annealing_Tests/README.md</code>)</td>
+<td class="none" data-label="worker">—</td>
+<td class="none" data-label="reviewer">—</td>
+</tr>
+<tr>
+<td data-label="id">al-flow</td>
+<td data-label="statement (one line)">The constrained overdamped diffusion on <code>CP^{r-1}</code> preserves the barycentre and decreases the free energy; rate of convergence and a cooling schedule</td>
+<td data-label="depends on">al-entropic</td>
+<td data-label="status">open (S: identities stated; the session says no mixing or cooling result follows; <code>THEORY.md</code> §4); survey §6: Eberle–Niethammer–Schlichting 2017 treat a constrained Fokker–Planck equation as a gradient flow in one dimension; no cooling rate found for the projective flow; survey 2 §7: a qubit example where a Wasserstein geodesic leaves the set of measures with the prescribed average; each constrained implicit step has a unique minimiser; the continuum limit is open; §4: spectral gap <code>4r</code> and log-Sobolev bounds for sampling at a fixed field</td>
+<td class="none" data-label="worker">—</td>
+<td class="none" data-label="reviewer">—</td>
+</tr>
+<tr>
+<td data-label="id">al-recover</td>
+<td data-label="statement (one line)">Recovering an optimal ensemble from annealed samples: mode finding plus retained candidate wells recovers the planted rays; pruning at <code>16τ</code> before refitting loses the barycentre; covariance alone identifies the rays only on the variance instance</td>
+<td data-label="depends on">al-wells</td>
+<td data-label="status">open (S: numerical, 4 instances; <code>Roof_Annealing_Tests/</code>; first read: about 100 candidates, not 6, on the qutrit instances); survey §6: the equatorial qubit cost is a counterexample to atom recovery by cooling</td>
+<td class="none" data-label="worker">—</td>
+<td class="none" data-label="reviewer">—</td>
+</tr>
+<tr>
+<td data-label="id">al-average ★</td>
+<td data-label="statement (one line)"><strong>Question B, second half.</strong> Average-case behaviour of a certified algorithm: for which ensembles of <code>(f, ρ)</code>, with what scaling in <code>r</code>, degree and accuracy</td>
+<td data-label="depends on">al-husimi, al-gram, al-grid</td>
+<td data-label="status">open (no statement yet; S: pilot on 32 random qutrit quadratics, median width 0.0091 at <code>N = 12</code>); survey: no typical-case theorem found; Huang 2014, Theorem 1 is worst-case hardness of a promise version of <code>E_F</code></td>
+<td class="none" data-label="worker">—</td>
+<td class="none" data-label="reviewer">—</td>
+</tr>
+<tr>
+<td data-label="id">co-roof</td>
+<td data-label="statement (one line)">Code: polynomial solver with exact certificates, ported from <code>S/Projective_Roofs/</code>, plus a verifier that imports nothing from it; reproduce the 34 saved certificates</td>
+<td data-label="depends on">al-gram</td>
+<td data-label="status">open (S: code exists; first read: <code>verify.py</code> imports the solver’s own routines; the four-ray instance has known roof 0 and stored upper bound 0.0025)</td>
+<td class="none" data-label="worker">—</td>
+<td class="none" data-label="reviewer">—</td>
+</tr>
+<tr>
+<td data-label="id">co-level</td>
+<td data-label="statement (one line)">Code: the positive-density level problem as an SDP with exact rounding, on the qutrit instances of <code>co-roof</code></td>
+<td data-label="depends on">al-husimi, co-roof</td>
+<td data-label="status">open (S: only exact qubit data in <code>husimi.py</code>)</td>
+<td class="none" data-label="worker">—</td>
+<td class="none" data-label="reviewer">—</td>
+</tr>
+<tr>
+<td data-label="id">co-anneal</td>
+<td data-label="statement (one line)">Code: annealing experiments ported from <code>S/Roof_Annealing_Tests/</code>, with more instances and seeds and a flat-contact weight estimate</td>
+<td data-label="depends on">al-wells, al-recover</td>
+<td data-label="status">open (S: code exists)</td>
+<td class="none" data-label="worker">—</td>
+<td class="none" data-label="reviewer">—</td>
+</tr>
+<tr class="band"><td colspan="6"><span><strong>Bosonic dictionary (messages 14–17)</strong></span></td></tr>
+<tr>
+<td data-label="id">bo-lift</td>
+<td data-label="statement (one line)"><code>Γ_N[μ]</code> has one-body density <code>∫ P dμ</code>; a degree-<code>k</code> polynomial cost is the symbol of a <code>k</code>-body <code>H_N</code>; <code>L_N^pol ↑ R_f(ρ)</code></td>
+<td data-label="depends on">in-definetti, in-prior</td>
+<td data-label="status">open (S: sketch via de Finetti; note §01; Tóth–Moroder–Gühne already have the exact symmetric-separable form, so what is new here is the bosonic relaxation and its limit); survey §5 derives <code>0 ≤ R_f − L_N^pol ≤ d_{N,k}·inf_c‖K_k − c‖ + η_N·osc f</code>, hence <code>O(1/N)</code>, and identifies the finite Gram gap with the bosonic relaxation gap; unreviewed</td>
+<td class="none" data-label="worker">—</td>
+<td class="none" data-label="reviewer">—</td>
+</tr>
+<tr>
+<td data-label="id">bo-schur</td>
+<td data-label="statement (one line)">On a condensate with reduced state <code>σ</code>: <code>0 ≤ S(σ) − ⟨M_N⟩ ≤ δ_N^S = O(log N / N)</code>, from the block identity <code>N·S(σ) = ⟨C_N⟩ + H(p) + Σ p_λ S(τ_λ)</code></td>
+<td data-label="depends on">in-mh</td>
+<td data-label="status">open (S: proof written; <code>Formation_Fock.md</code> §2; first read: correct, terse)</td>
+<td class="none" data-label="worker">—</td>
+<td class="none" data-label="reviewer">—</td>
+</tr>
+<tr>
+<td data-label="id">bo-superadd</td>
+<td data-label="statement (one line)"><code>C_{k+l} ⪰ C_k ⊗ 1 + 1 ⊗ C_l</code> on disjoint blocks; hence <code>N·L_N^S</code> is superadditive and <code>L_{2N}^S ≥ L_N^S</code></td>
+<td class="none" data-label="depends on">—</td>
+<td data-label="status">open (S: proof written; <code>Formation_Fock.md</code> §3; first read: complete)</td>
+<td class="none" data-label="worker">—</td>
+<td class="none" data-label="reviewer">—</td>
+</tr>
+<tr>
+<td data-label="id">bo-formation</td>
+<td data-label="statement (one line)"><code>L_N^S(ρ) ≤ E_F(ρ)</code> for every <code>N</code>, and <code>L_N^S(ρ) → E_F(ρ)</code></td>
+<td data-label="depends on">bo-schur, bo-superadd, in-definetti</td>
+<td data-label="status">open (S: proof written; <code>Formation_Fock.md</code> §3, note §02)</td>
+<td class="none" data-label="worker">—</td>
+<td class="none" data-label="reviewer">—</td>
+</tr>
+<tr>
+<td data-label="id">bo-rate</td>
+<td data-label="statement (one line)">Rate of <code>E_F − L_N^S</code>. Session: <code>≤ δ_k^S + [1 − a_{N,k} + η_N + (N mod k)/N]·log₂ d_A</code>, giving <code>O(N^{-1/3} log N)</code> with constants that blow up as <code>λ_min(ρ) → 0</code></td>
+<td data-label="depends on">bo-formation</td>
+<td data-label="status">open (S: proof written, resting on LNR Theorem 2.2; vacuous at every tabulated <code>N</code>; the certified table suggests about <code>0.65·log₂N / N</code>); survey §5 derives <code>O(√(ln N / N))</code> at fixed <code>r</code>, <code>d_A</code>, <code>λ_min</code> by using LNR Theorem 2.1, whose error is linear in <code>k</code>, where the session used the explicit formula, quadratic in <code>k</code>; unreviewed; survey 2 §10 derives <code>E_F − L_N^S = Θ_ρ(log N / N)</code> for every fixed entangled state and <code>0</code> for separable states, leading coefficient undetermined; unreviewed derivation, checked numerically on 91 sectors</td>
+<td class="none" data-label="worker">—</td>
+<td class="none" data-label="reviewer">—</td>
+</tr>
+<tr>
+<td data-label="id">bo-twoqubit</td>
+<td data-label="statement (one line)">Two qubits: pair annihilator <code>D</code> with <code>D†D = j(N−j+1)</code> on the sector <code>(N−j, j)</code>, and <code>E_F</code> from the least pair energy at fixed one-body density; for <code>ρ</code> on span{00, 11} the level problem is tridiagonal with diagonal <code>c_{N,n} = Σ_{j≤min(n,N−n)} f_j log₂ f_j / C(N,n)</code></td>
+<td data-label="depends on">bo-schur, in-wootters</td>
+<td data-label="status">open (S: partly proved, partly stated; <code>Formation_Fock.md</code> §4–5, note §07; first read: <code>c_{N,n}</code> and <code>N = 2</code> checked by hand)</td>
+<td class="none" data-label="worker">—</td>
+<td class="none" data-label="reviewer">—</td>
+</tr>
+<tr>
+<td data-label="id">co-schur</td>
+<td data-label="statement (one line)">Code: exact-arithmetic lower bounds <code>L_N^S ≤ E_F</code> for <code>ρ = 0.8Φ⁺ + 0.2Φ⁻</code>, <code>N = 2 … 65,536</code>, ported from <code>S/Formation_Fock/</code>; a brute-force Schur–Weyl check of <code>c_{N,n}</code> for small <code>N</code></td>
+<td data-label="depends on">bo-twoqubit</td>
+<td data-label="status">open (S: code exists; the certificate is conditional on the <code>c_{N,n}</code> formula, which no code checks)</td>
+<td class="none" data-label="worker">—</td>
+<td class="none" data-label="reviewer">—</td>
+</tr>
+<tr>
+<td data-label="id">bo-holevo</td>
+<td data-label="statement (one line)">The best Holevo quantity at fixed average input is a formation problem, hence a constrained bosonic ground energy</td>
+<td data-label="depends on">bo-formation, in-msw</td>
+<td data-label="status">open (S: stated; note §02)</td>
+<td class="none" data-label="worker">—</td>
+<td class="none" data-label="reviewer">—</td>
+</tr>
+<tr>
+<td data-label="id">bo-locc</td>
+<td data-label="statement (one line)">Local instruments on the bosonic side: flagged isometry, multinomial flag counts, the one-carrier formula <code>(N+1)^{-1} Σ_j a(K_x†e_j) Γ_{N+1}[μ] a†(K_x†e_j) = ∫ q_x P^{⊗N} dμ</code>, the one-step information balance</td>
+<td data-label="depends on">bo-lift</td>
+<td data-label="status">open (S: identities stated with one-line proofs; note §03; first read: no theorem relates LOCC monotonicity or optimisation to the ground-state problem)</td>
+<td class="none" data-label="worker">—</td>
+<td class="none" data-label="reviewer">—</td>
+</tr>
+<tr>
+<td data-label="id">bo-limits</td>
+<td data-label="statement (one line)"><code>E_C(ρ) = lim_m (1/m) lim_N L_N^S(ρ^{⊗m})</code>; whether the two limits can be exchanged</td>
+<td data-label="depends on">bo-formation, in-ecost</td>
+<td data-label="status">open (S: first statement follows from the inputs; exchange declared open)</td>
+<td class="none" data-label="worker">—</td>
+<td class="none" data-label="reviewer">—</td>
+</tr>
+<tr>
+<td data-label="id">bo-dictionary ★</td>
+<td data-label="statement (one line)"><strong>Question C.</strong> The dictionary between quantum Shannon theory and the bosonic many-body problem, each row a theorem, an identity or a declared analogy</td>
+<td data-label="depends on">bo-lift, bo-formation, bo-locc, bo-fluct</td>
+<td data-label="status">open (no statement yet; S: the table in <code>Session/Final_research_reply.md</code>)</td>
+<td class="none" data-label="worker">—</td>
+<td class="none" data-label="reviewer">—</td>
+</tr>
+<tr>
+<td data-label="id">bo-coherent</td>
+<td data-label="statement (one line)">Near a ray <code>z_*</code>, the states `</td>
+<td data-label="depends on">z_*+v/√N; N⟩<code>converge to oscillator coherent states; the phase space is</code>CP^{r-1}<code>with the Fubini–Study form and</code>ħ_eff = 1/N`</td>
+<td data-label="status">bo-lift</td>
+<td data-label="worker">open (S: overlap formula stated; note §04)</td>
+<td class="none" data-label="reviewer">—</td>
+</tr>
+<tr>
+<td data-label="id">bo-fisher</td>
+<td data-label="statement (one line)"><code>Var_{Γ_N[μ]}(dΓ(A)/N) = Var_μ(y_A) + N^{-1} ∫ Var_z(A) dμ</code>, and <code>½ tr[(A_1 − A_2)² Γ_2[μ]] = ∫ Var_z(A) dμ</code>: the Fisher roof is the least within-condensate noise</td>
+<td data-label="depends on">in-yu</td>
+<td data-label="status">open (S: stated; note §05)</td>
+<td class="none" data-label="worker">—</td>
+<td class="none" data-label="reviewer">—</td>
+</tr>
+<tr>
+<td data-label="id">bo-hessian</td>
+<td data-label="statement (one line)">The Hessian of <code>g_W</code> for formation along a tangent <code>Y</code>: `2(⟨Y</td>
+<td data-label="depends on">D</td>
+<td data-label="status">Y⟩ − ‖Y‖²⟨Z</td>
+<td data-label="worker">D</td>
+<td data-label="reviewer">Z⟩) − tr[σ̇ T_σ(σ̇)]/ln 2`, the Kubo–Mori metric of the reduced state plus the modular Hamiltonian and the witness</td>
+</tr>
+<tr>
+<td data-label="id">bo-omega</td>
+<td data-label="statement (one line)">For <code>ρ_s</code>: the two optimal pure states are the two minima of <code>g(t,φ) = h_2(t) − F′(s)·x(t)·cos φ</code>, and the harmonic frequency there is <code>ω(s)² = 4(1−s²) F′(s) F″(s) / s</code>, with ground-state width <code>N·Var(t) → ½√(d/a)</code></td>
+<td data-label="depends on">bo-coherent, in-wootters</td>
+<td data-label="status">open (S: computation written; note §06; first read: re-derived independently, same formula, <code>ω(0.6) = 2.0658111</code>)</td>
+<td class="none" data-label="worker">—</td>
+<td class="none" data-label="reviewer">—</td>
+</tr>
+<tr>
+<td data-label="id">bo-doublet</td>
+<td data-label="statement (one line)">For fixed <code>s</code> and oscillator index <code>j</code>: <code>λ_{2j+l}(K̂_N) = N·e − ½log₂N + v_0 + (j+½)ω(s) + o(1)</code>, <code>l = 0,1</code>; hence the bias constant <code>1.103245660</code> at <code>s = 0.6</code></td>
+<td data-label="depends on">bo-omega, bo-twoqubit</td>
+<td data-label="status">open (S: sketch, complete in outline; note §07–08; first read: the lattice localisation identity and the compactness step are not written out)</td>
+<td class="none" data-label="worker">—</td>
+<td class="none" data-label="reviewer">—</td>
+</tr>
+<tr>
+<td data-label="id">co-fluct</td>
+<td data-label="statement (one line)">Code: diagonalisation of <code>K̂_N</code> to <code>N = 65,536</code> in floating point, ported from <code>S/Bosonic_Shannon_Dictionary/</code>; convergence to the harmonic predictions</td>
+<td data-label="depends on">bo-omega</td>
+<td data-label="status">open (S: code exists; numerical; errors fall like <code>1/N</code>; first read: it tests the matrix against its own classical symbol)</td>
+<td class="none" data-label="worker">—</td>
+<td class="none" data-label="reviewer">—</td>
+</tr>
+<tr>
+<td data-label="id">bo-tunnel</td>
+<td data-label="statement (one line)">The splitting inside a doublet of <code>K̂_N</code></td>
+<td data-label="depends on">bo-doublet</td>
+<td data-label="status">open (S: declared open)</td>
+<td class="none" data-label="worker">—</td>
+<td class="none" data-label="reviewer">—</td>
+</tr>
+<tr>
+<td data-label="id">bo-softmode</td>
+<td data-label="statement (one line)"><code>s → 1</code>: the two wells merge, <code>ω → 0</code>, the contact becomes quartic; the scaling there</td>
+<td data-label="depends on">bo-omega, al-wells</td>
+<td data-label="status">open (S: leading term stated; note §06)</td>
+<td class="none" data-label="worker">—</td>
+<td class="none" data-label="reviewer">—</td>
+</tr>
+<tr>
+<td data-label="id">bo-fluct ★</td>
+<td data-label="statement (one line)"><strong>Question C, second half.</strong> A general large-<code>N</code> fluctuation theorem for the roof Hamiltonian <code>N·H_N − dΓ(W)</code> with several wells and a one-body constraint, or a precise account of what blocks one</td>
+<td data-label="depends on">bo-coherent, bo-doublet, in-bogoliubov</td>
+<td data-label="status">open (no statement yet; S: only the one two-qubit model is treated); survey §3: Deleporte 2019, Theorem A gives the low spectrum of a Toeplitz operator at non-degenerate wells for a fixed symbol; operator ordering already shifts the ground energy at order <code>1/N</code></td>
+<td class="none" data-label="worker">—</td>
+<td class="none" data-label="reviewer">—</td>
+</tr>
+<tr class="band"><td colspan="6"><span><strong>Standing</strong></span></td></tr>
+<tr>
+<td data-label="id">nv-novelty</td>
+<td data-label="statement (one line)">For each headline of <code>NORTHSTAR.md</code>: the closest prior result, read locally, and what is new beyond it</td>
+<td data-label="depends on">in-prior</td>
+<td data-label="status">open (research node)</td>
+<td class="none" data-label="worker">—</td>
+<td class="none" data-label="reviewer">—</td>
+</tr>
+</tbody>
+</table>
+</div>
+</main>
+<footer class="site-foot">
+<div>
+
+<p>Direction: The Series. Set in TeX Gyre Schola and Schola Math, League Spartan, and Courier Prime. Built by design/web/build.py from design/tokens/tokens.toml; no file is fetched from another site.</p>
+<p class="others">The same page in: <a href="../journal/dag.html">The Technical Journal</a> <a href="dag.html" aria-current="true">The Series</a> <a href="../layers/dag.html">The Layered Plane</a></p>
+</div>
+</footer></div>
+</body>
+</html>

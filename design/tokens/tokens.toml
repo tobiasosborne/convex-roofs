@@ -1,0 +1,705 @@
+# The one source of every design value in the convex-roofs package.
+# Edit here, then run:  .venv/bin/python design/tokens/build.py
+# Check for drift:       .venv/bin/python design/tokens/build.py --check
+#
+# [base] holds what every direction shares (spacing, motion, audio, video, checks).
+# [direction.<name>] holds a direction's palette, faces, type scale and page shapes, and may
+# override anything in [base]. `active` names the direction the package uses.
+# Switching direction = changing `active`. Sources for each value: design/DESIGN.md §13.
+
+active = "journal"
+
+[base.meta]
+name = "base"
+
+[base.space]          # a 4 pt step, multiples used by HTML, video and figures
+unit_pt = 4
+xs = "4px"
+s = "8px"
+m = "16px"
+l = "24px"
+xl = "40px"
+xxl = "64px"
+
+[base.rule]           # rule weights (print, pt); HTML and figures use the same in px/pt
+hair = "0.4pt"
+light = "0.6pt"
+heavy = "0.8pt"
+
+[base.motion]         # seconds and CSS easings; video and HTML read these
+instant = "0s"
+quick = "0.18s"
+step = "0.32s"
+build = "0.8s"
+hold = "2.4s"
+transition = "0.6s"
+ease_out = "cubic-bezier(0.2, 0.7, 0.2, 1)"
+ease_in_out = "cubic-bezier(0.45, 0, 0.25, 1)"
+linear = "linear"
+
+[base.video]
+fps = 30
+width = 1920
+height = 1080
+action_safe = 0.93    # SMPTE RP 2046-2 / EBU R95: 93% action, 90% title safe
+title_safe = 0.90
+caption_bottom = 0.86 # caption baseline as a fraction of frame height
+
+[base.audio]
+sample_rate = 48000
+bit_depth = 24
+lufs_web = -16.0
+lufs_video = -16.0
+true_peak_db = -1.0
+pitch_a4_hz = 440.0
+
+[base.checks.contrast]   # WCAG floors for text roles against paper
+ink = 7.0
+ink_2 = 4.5
+accent = 4.5      # the accent is used for section numbers and labels, so it is text
+
+[base.figure]
+font_role = "sans-serif"
+label_pt = 7.5
+tick_pt = 7.0
+axis_lw = 0.5
+data_lw = 1.1
+marker_size = 3.0
+tick_len = 2.5
+dpi = 300
+fill_paper = false
+
+[base.web]
+measure = "34rem"
+margin_col = "15rem"
+gap = "2.5rem"
+body_px = "18px"
+line = 1.5
+
+# ============================================================================== A. journal
+# Shannon's own page: the Bell System Technical Journal, July 1948, measured (research/shannon.md
+# §2.2): 6 x 9 in, one column 4.30 in, 10 on 12 pt, 41 lines, italic spaced capitals in the head,
+# numbered small-capital sections, "Fig. 1—" captions. Modern type (Monotype Modern lineage, via
+# Knuth's Computer Modern), Franklin Gothic for drafted labels (Bell Gothic has no free revival),
+# black ink and the red of the path marks in Shannon's 1937 thesis. Motion: Bute's single trace.
+[direction.journal.meta]
+name = "The Technical Journal"
+summary = "Shannon's own page, measured: Modern type, drafted sans capitals, black ink and one red pencil."
+inspiration = "Bell System Technical Journal (1948); Shannon's thesis (1937); Mary Ellen Bute's oscillographic films"
+
+[direction.journal.color.light]
+paper = "#fcfbf8"
+paper_2 = "#f3f1eb"
+ink = "#1b1a18"
+ink_2 = "#4b4945"
+ink_3 = "#7f7c76"      # lines and marks only, never words (3.9:1 on paper)
+rule = "#cbc8c0"
+rule_2 = "#e6e3dc"
+accent = "#b0301f"
+accent_tint = "#f8e1da"
+field = "#0d0c0b"
+field_mark = "#ee7a64"   # the one mark on the field (film title card): >= 3:1, checked
+trace = "#f2efe6"
+
+[direction.journal.color.dark]
+paper = "#121110"
+paper_2 = "#1c1b19"
+ink = "#ece9e1"
+ink_2 = "#bcb8b0"
+ink_3 = "#8e8a83"
+rule = "#3d3b37"
+rule_2 = "#282724"
+accent = "#ee7a64"
+accent_tint = "#3b211b"
+field = "#060606"
+field_mark = "#ee7a64"   # the one mark on the field (film title card): >= 3:1, checked
+trace = "#f2efe6"
+
+[direction.journal.data.categorical]
+light = ["#2c64a0", "#b0301f", "#00806a", "#9a6c00"]
+dark = ["#538bca", "#dd5b47", "#34aa90", "#bf8f38"]
+
+[direction.journal.data]
+sequential = ["#ddf1ff", "#b8d4f5", "#90b5df", "#6896c9", "#3c74b1", "#295484", "#19395d"]
+diverging = ["#295484", "#6896c9", "#b8d4f5", "#e9e7e2", "#ffbeb1", "#d96f5d", "#8f2b1d"]
+
+[direction.journal.fonts.serif]
+css_family = "Roofs Serif"
+css_fallback = ["Latin Modern Roman", "serif"]
+mpl_family = "NewComputerModern10"
+files = ["newcomputermodern/NewCM10-Book.otf", "newcomputermodern/NewCM10-BookItalic.otf"]
+web = [{url = "fonts/NewCM10-Book.woff2", weight = 400, style = "normal"},
+       {url = "fonts/NewCM10-BookItalic.woff2", weight = 400, style = "italic"},
+       {url = "fonts/NewCM10-Bold.woff2", weight = 700, style = "normal"},
+       {url = "fonts/NewCM10-BoldItalic.woff2", weight = 700, style = "italic"}]
+[direction.journal.fonts.serif.tex]
+main = "NewCM10-Book.otf"
+italic = "NewCM10-BookItalic.otf"
+bold = "NewCM10-Bold.otf"
+bolditalic = "NewCM10-BoldItalic.otf"
+features = "Ligatures=TeX"
+
+[direction.journal.fonts.math]
+css_family = "Roofs Math"
+css_fallback = ["math"]
+mpl_family = "NewComputerModern10"
+files = ["newcomputermodern/NewCMMath-Book.otf"]
+web = [{url = "fonts/NewCMMath-Book.woff2", weight = 400, style = "normal"}]
+[direction.journal.fonts.math.tex]
+main = "NewCMMath-Book.otf"
+features = ""
+
+[direction.journal.fonts.sans]
+css_family = "Roofs Sans"
+css_fallback = ["sans-serif"]
+mpl_family = "Libre Franklin"
+files = ["librefranklin/LibreFranklin-Regular.otf", "librefranklin/LibreFranklin-Italic.otf", "librefranklin/LibreFranklin-Medium.otf", "librefranklin/LibreFranklin-SemiBold.otf"]
+web = [{url = "fonts/LibreFranklin-Regular.woff2", weight = 400, style = "normal"},
+       {url = "fonts/LibreFranklin-Italic.woff2", weight = 400, style = "italic"},
+       {url = "fonts/LibreFranklin-Medium.woff2", weight = 500, style = "normal"},
+       {url = "fonts/LibreFranklin-SemiBold.woff2", weight = 600, style = "normal"}]
+[direction.journal.fonts.sans.tex]
+main = "LibreFranklin-Regular.otf"
+italic = "LibreFranklin-Italic.otf"
+bold = "LibreFranklin-SemiBold.otf"
+bolditalic = "LibreFranklin-SemiBoldItalic.otf"
+features = "Scale=MatchLowercase"
+
+[direction.journal.fonts.mono]
+css_family = "Roofs Mono"
+css_fallback = ["monospace"]
+mpl_family = "NewComputerModernMono10"
+files = ["newcomputermodern/NewCMMono10-Book.otf"]
+web = [{url = "fonts/NewCMMono10-Book.woff2", weight = 400, style = "normal"},
+       {url = "fonts/NewCMMono10-BookItalic.woff2", weight = 400, style = "italic"},
+       {url = "fonts/NewCMMono10-Bold.woff2", weight = 700, style = "normal"}]
+[direction.journal.fonts.mono.tex]
+main = "NewCMMono10-Book.otf"
+italic = "NewCMMono10-BookItalic.otf"
+bold = "NewCMMono10-Bold.otf"
+features = ""
+
+# House tier (optional, never copied into the repo): the owner's Baskerville 10 Pro for text,
+# Whitney for labels. Maths stays New Computer Modern (no finished Baskerville maths exists).
+[direction.journal.house.serif]
+main = "Baskerville 10 Pro"
+italic = "Baskerville 10 Pro Italic"
+bold = "Baskerville 10 Pro Bold"
+bolditalic = "Baskerville 10 Pro Bold Italic"
+features = "Ligatures=TeX"
+[direction.journal.house.sans]
+main = "Whitney Book"
+italic = "Whitney Book Italic"
+bold = "Whitney Semibold"
+bolditalic = "Whitney Semibold Italic"
+features = "Scale=MatchLowercase"
+
+[direction.journal.type]
+body_pt = 10
+lead_pt = 12
+small_pt = 9
+small_lead_pt = 11
+foot_pt = 8
+foot_lead_pt = 9.5
+micro_pt = 7
+micro_lead_pt = 8.5
+h2_pt = 11
+h2_lead_pt = 13
+h1_pt = 14
+h1_lead_pt = 17
+title_pt = 18
+title_lead_pt = 22
+
+[direction.journal.print]
+parskip = "0pt"
+foot_rule = false
+paper_tone = false
+parindent = "1em"
+sc_tracking = 50
+caps_tracking = 140
+term_style = "italic"
+section_style = "centered-smallcaps"
+runhead_style = "italic-caps"
+title_style = "journal"
+caption_style = "centered"
+theorem_label = "italic"
+step_indent = "1.5em"
+step_tag = "2.6em"
+step_skip = "2pt"
+step_tag_font = "roman"
+colophon_faces = "New Computer Modern Book and its maths, Libre Franklin, and New Computer Modern Typewriter"
+
+[direction.journal.page.journal]   # BSTJ 1948, measured: 6 x 9 in, measure 4.30 in, 41 x 12 pt
+paper_w = "6in"
+paper_h = "9in"
+top = "0.98in"
+bottom = "1.20in"
+inner = "0.62in"
+outer = "1.08in"
+headsep = "12pt"
+footskip = "26pt"
+margin_note = "0.8in"
+margin_sep = "0.14in"
+column_sep = "12pt"     # one em of the 12-pt line: the measured journal gutter (3–4.5 mm, periodicals.md)
+
+[direction.journal.page.working]   # A4 working page: the BSTJ measure scaled to 11 pt, wide outer margin for notes
+paper_w = "210mm"
+paper_h = "297mm"
+top = "26mm"
+bottom = "32mm"
+inner = "26mm"
+outer = "64mm"
+headsep = "14pt"
+footskip = "30pt"
+margin_note = "44mm"
+margin_sep = "7mm"
+column_sep = "7mm"
+
+[direction.journal.page.letter]
+paper_w = "8.5in"
+paper_h = "11in"
+top = "1in"
+bottom = "1.25in"
+inner = "1in"
+outer = "2.5in"
+headsep = "14pt"
+footskip = "30pt"
+margin_note = "1.7in"
+margin_sep = "0.28in"
+column_sep = "0.3in"
+
+[direction.journal.figure]
+font_role = "sans-serif"
+label_pt = 7.0
+tick_pt = 6.5
+axis_lw = 0.45
+data_lw = 0.9
+marker_size = 2.6
+tick_len = 2.5
+dpi = 300
+fill_paper = false
+caps_labels = true
+
+[direction.journal.web]
+measure = "33rem"
+margin_col = "14rem"
+gap = "2.5rem"
+body_px = "18px"
+line = 1.45
+section_style = "centered-smallcaps"
+ground_dark = "oscilloscope"
+
+# ============================================================================== B. series
+# The avant-garde strand: Elaine Lustig Cohen's Meridian series system (fixed zones, one variable
+# image, three flat colours on warm paper), Sutnar's red-and-black information design and the
+# Futura-class sans the designers chose (League Spartan descends from ATF Spartan, 1939). Text in
+# Century Schoolbook (TeX Gyre Schola, the only free Century with real maths), the prevalent
+# American textbook face. Typewritten matter in Courier (IBM, 1955-56) via Courier Prime.
+[direction.series.meta]
+name = "The Series"
+summary = "A designed series: fixed zones, three flat colours on warm paper, a geometric sans over Century."
+inspiration = "Elaine Lustig Cohen's Meridian Books jackets (1955-61); Sutnar's information design; Futura/Spartan"
+
+[direction.series.color.light]
+paper = "#fbf5eb"
+paper_2 = "#f2e9da"
+ink = "#161514"
+ink_2 = "#45423d"
+ink_3 = "#7a756c"
+rule = "#cfc6b6"
+rule_2 = "#e8dfcf"
+accent = "#b7401c"
+accent_tint = "#f9dccf"
+field = "#194898"
+field_mark = "#eba63c"   # the one mark on the field (film title card): >= 3:1, checked
+field_2 = "#eba63c"
+trace = "#fbf5eb"
+
+[direction.series.color.dark]
+paper = "#14161c"
+paper_2 = "#1d2029"
+ink = "#f1ebe0"
+ink_2 = "#c3bcb0"
+ink_3 = "#938c81"
+rule = "#3b3d46"
+rule_2 = "#272a33"
+accent = "#f07a52"
+accent_tint = "#40231a"
+field = "#2c5cb0"
+field_mark = "#f5c56a"   # the one mark on the field (film title card): >= 3:1, checked
+field_2 = "#e7a43c"
+trace = "#f1ebe0"
+
+[direction.series.data.categorical]
+light = ["#2f62b3", "#d1502b", "#6c4aa6", "#a67a00"]
+dark = ["#558ade", "#ee6a46", "#9271d1", "#bd902c"]
+
+[direction.series.data]
+sequential = ["#dcf0ff", "#b7d3fe", "#8fb2eb", "#6793d8", "#3c70c2", "#295191", "#193766"]
+diverging = ["#295191", "#6793d8", "#b7d3fe", "#ece6dc", "#ffbeab", "#d96f52", "#8f2c0c"]
+
+[direction.series.fonts.serif]
+css_family = "Roofs Serif"
+css_fallback = ["Century Schoolbook", "serif"]
+mpl_family = "TeX Gyre Schola"
+files = ["texgyreschola/texgyreschola-regular.otf", "texgyreschola/texgyreschola-italic.otf"]
+web = [{url = "fonts/texgyreschola-regular.woff2", weight = 400, style = "normal"},
+       {url = "fonts/texgyreschola-italic.woff2", weight = 400, style = "italic"},
+       {url = "fonts/texgyreschola-bold.woff2", weight = 700, style = "normal"},
+       {url = "fonts/texgyreschola-bolditalic.woff2", weight = 700, style = "italic"}]
+[direction.series.fonts.serif.tex]
+main = "texgyreschola-regular.otf"
+italic = "texgyreschola-italic.otf"
+bold = "texgyreschola-bold.otf"
+bolditalic = "texgyreschola-bolditalic.otf"
+features = "Ligatures=TeX"
+
+[direction.series.fonts.math]
+css_family = "Roofs Math"
+css_fallback = ["math"]
+mpl_family = "TeX Gyre Schola"
+files = ["texgyreschola/texgyreschola-math.otf"]
+web = [{url = "fonts/texgyreschola-math.woff2", weight = 400, style = "normal"}]
+[direction.series.fonts.math.tex]
+main = "texgyreschola-math.otf"
+features = ""
+
+[direction.series.fonts.sans]
+css_family = "Roofs Sans"
+css_fallback = ["Futura", "sans-serif"]
+mpl_family = "League Spartan"
+files = ["leaguespartan/LeagueSpartan-Regular.otf", "leaguespartan/LeagueSpartan-Medium.otf", "leaguespartan/LeagueSpartan-SemiBold.otf", "leaguespartan/LeagueSpartan-Bold.otf"]
+web = [{url = "fonts/LeagueSpartan-Regular.woff2", weight = 400, style = "normal"},
+       {url = "fonts/LeagueSpartan-Medium.woff2", weight = 500, style = "normal"},
+       {url = "fonts/LeagueSpartan-SemiBold.woff2", weight = 600, style = "normal"},
+       {url = "fonts/LeagueSpartan-Bold.woff2", weight = 700, style = "normal"}]
+[direction.series.fonts.sans.tex]
+main = "LeagueSpartan-Regular.otf"
+italic = "LeagueSpartan-Regular.otf"
+bold = "LeagueSpartan-Bold.otf"
+bolditalic = "LeagueSpartan-Bold.otf"
+features = "Scale=MatchLowercase"
+
+[direction.series.fonts.mono]
+css_family = "Roofs Mono"
+css_fallback = ["Courier", "monospace"]
+mpl_family = "Courier Prime"
+files = ["courierprime/CourierPrime-Regular.ttf"]
+web = [{url = "fonts/CourierPrime-Regular.woff2", weight = 400, style = "normal"},
+       {url = "fonts/CourierPrime-Italic.woff2", weight = 400, style = "italic"},
+       {url = "fonts/CourierPrime-Bold.woff2", weight = 700, style = "normal"}]
+[direction.series.fonts.mono.tex]
+main = "CourierPrime-Regular.ttf"
+italic = "CourierPrime-Italic.ttf"
+bold = "CourierPrime-Bold.ttf"
+features = "Scale=MatchLowercase"
+
+[direction.series.house.sans]
+main = "Graphik"
+italic = "Graphik Regular Italic"
+bold = "Graphik Semibold"
+bolditalic = "Graphik Semibold Italic"
+features = "Scale=MatchLowercase"
+
+[direction.series.type]
+body_pt = 9.5
+lead_pt = 13
+small_pt = 8.5
+small_lead_pt = 11.5
+foot_pt = 7.5
+foot_lead_pt = 9.5
+micro_pt = 6.5
+micro_lead_pt = 8
+h2_pt = 11
+h2_lead_pt = 14
+h1_pt = 16
+h1_lead_pt = 19
+title_pt = 30
+title_lead_pt = 32
+
+[direction.series.print]
+parskip = "0.5\\baselineskip"
+foot_rule = true
+paper_tone = true
+parindent = "0pt"
+sc_tracking = 60
+caps_tracking = 160
+term_style = "sans"
+section_style = "sans-left"
+runhead_style = "sans-caps"
+title_style = "series"
+caption_style = "left-sans"
+theorem_label = "sans"
+step_indent = "1.4em"
+step_tag = "3.1em"
+step_skip = "3pt"
+step_tag_font = "sans"
+colophon_faces = "TeX Gyre Schola and Schola Math, League Spartan, and Courier Prime"
+
+[direction.series.page.journal]
+paper_w = "6in"
+paper_h = "9in"
+top = "0.9in"
+bottom = "1.05in"
+inner = "0.62in"
+outer = "1.08in"
+headsep = "14pt"
+footskip = "26pt"
+margin_note = "0.8in"
+margin_sep = "0.14in"
+column_sep = "1.5pc"
+
+[direction.series.page.working]
+paper_w = "210mm"
+paper_h = "297mm"
+top = "28mm"
+bottom = "30mm"
+inner = "62mm"
+outer = "22mm"
+headsep = "16pt"
+footskip = "30pt"
+margin_note = "40mm"
+margin_sep = "8mm"
+column_sep = "7mm"
+
+[direction.series.page.letter]
+paper_w = "8.5in"
+paper_h = "11in"
+top = "1.1in"
+bottom = "1.2in"
+inner = "2.45in"
+outer = "0.9in"
+headsep = "16pt"
+footskip = "30pt"
+margin_note = "1.6in"
+margin_sep = "0.3in"
+column_sep = "0.3in"
+
+[direction.series.figure]
+font_role = "sans-serif"
+label_pt = 7.5
+tick_pt = 7.0
+axis_lw = 0.6
+data_lw = 1.4
+marker_size = 3.2
+tick_len = 3.0
+dpi = 300
+fill_paper = true
+caps_labels = false
+
+[direction.series.web]
+measure = "32rem"
+margin_col = "14rem"
+gap = "3rem"
+body_px = "17px"
+line = 1.55
+section_style = "sans-left"
+ground_dark = "ink"
+
+# ============================================================================== C. layers
+# Science for the public and the painter of light: I. Rice Pereira's transparent planes over
+# banded fields (constant-weight right-angled lines, earth and blue-teal families, a vermilion
+# accent, 5:4 formats), with the two-column magazine page of the period's science periodicals.
+# Text in Baskerville (ATF 1941 via BaskervilleF; Thompson's Alphabet 26; on the Royal Society's
+# 1950 list for mathematics), labels in News Gothic (News Cycle), typed matter in IBM Plex Mono.
+[direction.layers.meta]
+name = "The Layered Plane"
+summary = "Transparent planes and constant-weight lines on cream: a science periodical with a painter's colour."
+inspiration = "I. Rice Pereira's paintings and glass constructions (1937-61); science periodicals c. 1948-58"
+
+[direction.layers.color.light]
+paper = "#f7f1e6"
+paper_2 = "#ede3d2"
+ink = "#211e1b"
+ink_2 = "#4e4840"
+ink_3 = "#80786c"
+rule = "#cdbfa9"
+rule_2 = "#e4d8c4"
+accent = "#a13424"
+accent_tint = "#f3d8cc"
+field = "#235b53"
+field_mark = "#e9ad4c"   # the one mark on the field (film title card): >= 3:1, checked
+field_2 = "#d59326"
+trace = "#f7f1e6"
+
+[direction.layers.color.dark]
+paper = "#10171a"
+paper_2 = "#172126"
+ink = "#efe7da"
+ink_2 = "#c2b9ab"
+ink_3 = "#928a7e"
+rule = "#34403f"
+rule_2 = "#202b2d"
+accent = "#ea7c66"
+accent_tint = "#3d2420"
+field = "#2f7a6f"
+field_mark = "#f2c36e"   # the one mark on the field (film title card): >= 3:1, checked
+field_2 = "#d99a35"
+trace = "#efe7da"
+
+[direction.layers.data.categorical]
+light = ["#1f6e9e", "#b3402c", "#00826e", "#a8740a"]
+dark = ["#4796ca", "#e06953", "#34ac94", "#c28d32"]
+
+[direction.layers.data]
+sequential = ["#daf2ff", "#b4d6f0", "#8ab7d9", "#5f99c2", "#2c78a9", "#1c587d", "#0e3c58"]
+diverging = ["#1c587d", "#5f99c2", "#b4d6f0", "#ebe4d8", "#fec0b3", "#d47360", "#8a3121"]
+
+[direction.layers.fonts.serif]
+css_family = "Roofs Serif"
+css_fallback = ["Baskerville", "serif"]
+mpl_family = "BaskervilleF"
+files = ["baskervillef/BaskervilleF-Regular.otf", "baskervillef/BaskervilleF-Italic.otf"]
+web = [{url = "fonts/BaskervilleF-Regular.woff2", weight = 400, style = "normal"},
+       {url = "fonts/BaskervilleF-Italic.woff2", weight = 400, style = "italic"},
+       {url = "fonts/BaskervilleF-Bold.woff2", weight = 700, style = "normal"},
+       {url = "fonts/BaskervilleF-BoldItalic.woff2", weight = 700, style = "italic"}]
+[direction.layers.fonts.serif.tex]
+main = "BaskervilleF-Regular.otf"
+italic = "BaskervilleF-Italic.otf"
+bold = "BaskervilleF-Bold.otf"
+bolditalic = "BaskervilleF-BoldItalic.otf"
+features = "Ligatures=TeX,Numbers=OldStyle"
+
+[direction.layers.fonts.math]
+css_family = "Roofs Math"
+css_fallback = ["math"]
+mpl_family = "BaskervilleF"
+files = ["stixtwo/STIXTwoMath-Regular.otf"]
+web = [{url = "fonts/STIXTwoMath-Regular.woff2", weight = 400, style = "normal"}]
+[direction.layers.fonts.math.tex]
+main = "STIXTwoMath-Regular.otf"
+features = "Scale=0.97"
+letters_italic = "BaskervilleF-Italic.otf"
+letters_upright = "BaskervilleF-Regular.otf"
+
+[direction.layers.fonts.sans]
+css_family = "Roofs Sans"
+css_fallback = ["News Gothic", "sans-serif"]
+mpl_family = "News Cycle"
+files = ["newscycle/NewsCycle-Regular.ttf", "newscycle/NewsCycle-Bold.ttf"]
+web = [{url = "fonts/NewsCycle-Regular.woff2", weight = 400, style = "normal"},
+       {url = "fonts/NewsCycle-Bold.woff2", weight = 700, style = "normal"}]
+[direction.layers.fonts.sans.tex]
+main = "NewsCycle-Regular.ttf"
+italic = "NewsCycle-Regular.ttf"
+bold = "NewsCycle-Bold.ttf"
+bolditalic = "NewsCycle-Bold.ttf"
+features = "Scale=MatchLowercase"
+
+[direction.layers.fonts.mono]
+css_family = "Roofs Mono"
+css_fallback = ["monospace"]
+mpl_family = "IBM Plex Mono"
+files = ["ibmplexmono/IBMPlexMono-Regular.otf"]
+web = [{url = "fonts/IBMPlexMono-Regular.woff2", weight = 400, style = "normal"},
+       {url = "fonts/IBMPlexMono-Italic.woff2", weight = 400, style = "italic"},
+       {url = "fonts/IBMPlexMono-SemiBold.woff2", weight = 600, style = "normal"}]
+[direction.layers.fonts.mono.tex]
+main = "IBMPlexMono-Regular.otf"
+italic = "IBMPlexMono-Italic.otf"
+bold = "IBMPlexMono-SemiBold.otf"
+features = "Scale=MatchLowercase"
+
+[direction.layers.house.serif]
+main = "Berthold Baskerville"
+italic = "Berthold Baskerville Italic"
+bold = "Berthold Baskerville Bold"
+bolditalic = "Berthold Baskerville Bold Italic"
+features = "Ligatures=TeX"
+
+[direction.layers.type]
+body_pt = 10
+lead_pt = 13
+small_pt = 8.8
+small_lead_pt = 11.5
+foot_pt = 7.8
+foot_lead_pt = 9.8
+micro_pt = 6.8
+micro_lead_pt = 8.4
+h2_pt = 12
+h2_lead_pt = 15
+h1_pt = 17
+h1_lead_pt = 20
+title_pt = 26
+title_lead_pt = 30
+
+[direction.layers.print]
+title_block_h = "44mm"
+parskip = "0pt"
+foot_rule = true
+paper_tone = true
+parindent = "1.1em"
+sc_tracking = 60
+caps_tracking = 120
+term_style = "smallcaps"
+section_style = "hanging"
+runhead_style = "sans-caps"
+title_style = "layers"
+caption_style = "left-sans"
+theorem_label = "smallcaps"
+step_indent = "1.5em"
+step_tag = "2.7em"
+step_skip = "3pt"
+step_tag_font = "accent"
+colophon_faces = "BaskervilleF with STIX Two Math, News Cycle, and IBM Plex Mono"
+
+[direction.layers.page.journal]
+paper_w = "6in"
+paper_h = "9in"
+top = "0.9in"
+bottom = "1.05in"
+inner = "0.62in"
+outer = "1.08in"
+headsep = "14pt"
+footskip = "26pt"
+margin_note = "0.8in"
+margin_sep = "0.14in"
+column_sep = "1.5pc"
+
+[direction.layers.page.working]
+paper_w = "210mm"
+paper_h = "297mm"
+top = "26mm"
+bottom = "30mm"
+inner = "24mm"
+outer = "62mm"
+headsep = "16pt"
+footskip = "30pt"
+margin_note = "42mm"
+margin_sep = "8mm"
+column_sep = "7mm"
+
+[direction.layers.page.letter]
+paper_w = "8.5in"
+paper_h = "11in"
+top = "1in"
+bottom = "1.2in"
+inner = "1in"
+outer = "2.45in"
+headsep = "16pt"
+footskip = "30pt"
+margin_note = "1.6in"
+margin_sep = "0.3in"
+column_sep = "0.3in"
+
+[direction.layers.figure]
+font_role = "sans-serif"
+label_pt = 7.5
+tick_pt = 7.0
+axis_lw = 0.5
+data_lw = 1.2
+marker_size = 3.0
+tick_len = 2.5
+dpi = 300
+fill_paper = true
+caps_labels = false
+
+[direction.layers.web]
+measure = "34rem"
+margin_col = "15rem"
+gap = "2.5rem"
+body_px = "18px"
+line = 1.55
+section_style = "hanging"
+ground_dark = "teal"

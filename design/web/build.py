@@ -1,0 +1,620 @@
+#!/usr/bin/env python3
+"""Build the web pages of the design package, in every design direction.
+
+Question: what do the package's pages (contents, a theory node, the node graph, an ordinary
+article, figures) look like on the web in each direction, with no request to any other site?
+
+Commands (from the repo root; run as `bin/light -- .venv/bin/python ...`):
+    design/web/build.py                       # all three directions -> design/specimens/html/<d>/
+    design/web/build.py --direction series    # one direction
+    design/web/build.py --md some.md --out x.html [--direction journal] [--toc] [--number] [--title T]
+                                              # any Markdown file as one page (assets go in roofs-<d>/ next to x.html)
+
+What it makes, for each direction d, in design/specimens/html/<d>/:
+    index.html    contents of the pages below
+    node.html     the specimen node design/specimens/src/spec-convex.tex (tex2md.py -> pandoc)
+    dag.html      dag.md, the node graph, as a table that scrolls inside its own frame
+    article.html  NORTHSTAR.md as an ordinary article
+    figure.html   the three redrawn figures of design/specimens/<d>/figures/, inlined
+    tokens.css, roofs-print.css, roofs.css, fonts/*.woff2     (everything the pages load)
+After building it checks every link: each src/href resolves to a file in the output, no font, style
+or script comes from the network, and each in-page #anchor exists.
+
+Where values come from: design/tokens/out/<d>/tokens.css and tokens.json (run
+design/tokens/build.py first; this script only reads them). roofs-print.css is made here from
+tokens.json because tokens.css does not export the `print.*` values (step indent, tag width,
+paragraph indent, letter-spacing) that the pages need to match the print class.
+"""
+from __future__ import annotations
+
+import argparse
+import datetime
+import html
+import json
+import re
+import shutil
+import subprocess
+import sys
+from html.parser import HTMLParser
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parents[2]
+WEB = REPO / "design" / "web"
+TOKENS = REPO / "design" / "tokens" / "out"
+FONTS = REPO / "design" / "fonts" / "web"
+SPECIMENS = REPO / "design" / "specimens"
+OUT = SPECIMENS / "html"
+DIRECTIONS = ["journal", "series", "layers"]
+
+NODE_SRC = SPECIMENS / "src" / "spec-convex.tex"
+MACROS = REPO / "nodes" / "macros.tex"
+DAG = REPO / "dag.md"
+NORTHSTAR = REPO / "NORTHSTAR.md"
+
+NAV = [("index.html", "Contents"), ("node.html", "Node"), ("dag.html", "Graph"),
+       ("article.html", "North star"), ("figure.html", "Figures")]
+
+# Figure captions. Plain statements of what the figure shows; the figure data are the session's.
+FIGURES = [
+    ("fluctuations",
+     "Left: the density of the particle number around one formation well, for the ground doublet "
+     "of the Schur problem, the i.i.d. source and the oscillator limit. Right: the doublet spacing "
+     "against the boson number N, approaching the oscillator limit.",
+     "Two panels. Left, three bell curves: the i.i.d. source is tall and narrow, the Schur ground "
+     "doublet and the oscillator limit nearly coincide and are wider. Right, the doublet spacing "
+     "rises towards a dashed horizontal line, the oscillator limit, as N grows from about 60 to 60 000."),
+    ("annealing",
+     "Left: how fast the peak narrows as the temperature τ falls, for a quartic and a quadratic "
+     "minimum (root-mean-square trace distance from the peak). Right: the weight each of three "
+     "estimates gives to the flat ray; the dashed line is the exact ensemble weight, 0.28. Marks are "
+     "medians over four annealing runs (seeds); the pale bands, often thinner than the line, are the "
+     "range over those runs.",
+     "Two panels. Left, two straight lines on logarithmic axes: the distance from the peak falls "
+     "faster for the quadratic minimum than for the quartic one. Right, three estimates of a weight "
+     "against a dashed line at 0.28: the basin mass stays on it, the Gaussian estimate sits near 0.7, "
+     "the peak height near zero."),
+    ("diagram",
+     "The chain of the thesis: an ensemble, its convex roof, a measure on CPᵈ, a Fock state. "
+     "A block diagram; the boxes are empty in the specimen.",
+     "Four empty boxes joined by arrows, labelled ensemble, convex roof, measure on CP to the d, "
+     "Fock state."),
+]
+FIG_CREDIT = "Redrawn by design/figures/redraw.py from the session package; the data are unchanged."
+
+
+# ---------------------------------------------------------------- tokens, assets
+
+def load_tokens(d: str) -> dict:
+    p = TOKENS / d / "tokens.json"
+    if not p.exists():
+        sys.exit(f"{p} is missing: run  .venv/bin/python design/tokens/build.py  first")
+    return json.loads(p.read_text())
+
+
+def print_css(t: dict) -> str:
+    """The print values that the web pages need and tokens.css does not carry."""
+    keys = ["step_indent", "step_tag", "step_skip", "parindent", "sc_tracking", "caps_tracking"]
+    lines = ["/* generated by design/web/build.py from design/tokens/out/%s/tokens.json; do not edit.\n"
+             "   These are the print.* tokens the web pages use. If tokens.css one day exports them,\n"
+             "   this file can go. */" % t["direction"], ":root {"]
+    for k in keys:
+        lines.append(f"  --print-{k.replace('_', '-')}: {t['print'][k]};")
+    lines.append("}")
+    return "\n".join(lines) + "\n"
+
+
+def html_attrs(t: dict) -> str:
+    p, w = t["print"], t["web"]
+    parskip = "no" if str(p.get("parskip", "0pt")).startswith("0pt") else "yes"
+    pairs = {
+        "data-direction": t["direction"],
+        "data-section": w["section_style"],
+        "data-ground": w["ground_dark"],
+        "data-runhead": p["runhead_style"],
+        "data-title": p["title_style"],
+        "data-caption": p["caption_style"],
+        "data-theorem": p["theorem_label"],
+        "data-term": p["term_style"],
+        "data-steptag": p["step_tag_font"],
+        "data-parskip": parskip,
+    }
+    known = {"data-section": {"centered-smallcaps", "sans-left", "hanging"},
+             "data-runhead": {"italic-caps", "sans-caps"},
+             "data-title": {"journal", "series", "layers"},
+             "data-caption": {"centered", "left-sans"},
+             "data-theorem": {"italic", "sans", "smallcaps"},
+             "data-term": {"italic", "sans", "smallcaps"},
+             "data-steptag": {"roman", "sans", "accent"},
+             "data-ground": {"oscilloscope", "ink", "teal"}}
+    for k, allowed in known.items():
+        if pairs[k] not in allowed:
+            sys.exit(f"tokens.toml gives {k[5:]} = {pairs[k]!r}, which roofs.css does not know; "
+                     f"extend roofs.css and design/web/build.py")
+    return " ".join(f'{k}="{html.escape(v)}"' for k, v in pairs.items())
+
+
+def copy_assets(t: dict, dest: Path) -> None:
+    """tokens.css, roofs-print.css, roofs.css and the WOFF2 files this direction names."""
+    dest.mkdir(parents=True, exist_ok=True)
+    (dest / "fonts").mkdir(exist_ok=True)
+    shutil.copyfile(TOKENS / t["direction"] / "tokens.css", dest / "tokens.css")
+    shutil.copyfile(WEB / "roofs.css", dest / "roofs.css")
+    (dest / "roofs-print.css").write_text(print_css(t))
+    wanted = set()
+    for fam in t["fonts"].values():
+        for face in fam.get("web", []):
+            wanted.add(Path(face["url"]).name)
+    for name in sorted(wanted):
+        src = FONTS / name
+        if not src.exists():
+            sys.exit(f"font file {src} is missing (named in tokens.toml for {t['direction']})")
+        shutil.copyfile(src, dest / "fonts" / name)
+    for stale in (dest / "fonts").glob("*.woff2"):
+        if stale.name not in wanted:
+            stale.unlink()
+
+
+# ---------------------------------------------------------------- pandoc and post-processing
+
+def pandoc(text: str, fmt: str, template: str, variables: dict, extra: list[str] = ()) -> str:
+    cmd = ["pandoc", "-f", fmt, "-t", "html5", "--standalone", "--template", str(WEB / "templates" / template),
+           "--math-method=mathml", "--syntax-highlighting=none", "--wrap=none", *extra]
+    for k, v in variables.items():
+        if v not in (None, ""):
+            cmd += ["-V", f"{k}={v}"]
+    r = subprocess.run(cmd, input=text, capture_output=True, text=True)
+    if r.returncode != 0:
+        sys.exit(f"pandoc failed ({template}):\n{r.stderr}")
+    if r.stderr.strip():
+        print("pandoc:", r.stderr.strip(), file=sys.stderr)
+    return r.stdout
+
+
+def post(h: str, *, dag: bool = False) -> str:
+    """Small repairs on pandoc's output: tables in a scroller, equation numbers, tags in small capitals."""
+    # the tag of a closing step: "<2>QED." with the word in small capitals, as in print
+    h = re.sub(r"(⟨\d⟩)QED\.", r'\1<span class="sc">qed</span>.', h)
+
+    # a tag and its text become two grid cells, so the text hangs under itself
+    h = re.sub(r'<p><span class="(hyp-name|tag)">(.*?)</span>\s*(.*?)</p>',
+               lambda m: f'<p class="hang"><span class="{m.group(1)}">{m.group(2)}</span><span class="val">{m.group(3)}</span></p>',
+               h, flags=re.S)
+    # the node head's "Status / Depends on" rows: a key and its value
+    h = re.sub(r'<p><span class="key">(.*?)</span>\s*(.*?)</p>',
+               lambda m: f'<p><span class="key">{m.group(1)}</span><span class="val">{m.group(2)}</span></p>', h, flags=re.S)
+
+    # numbered equations get a real number in the page, not only generated text
+    def eq(m):
+        return f'{m.group(1)}{m.group(3)}<span class="eqno">({m.group(2)})</span>\n</div>'
+    h = re.sub(r'(<div class="equation" data-n="(\d+)">)(.*?)</div>', eq, h, flags=re.S)
+
+    # tables: drop pandoc's column widths, add a scroll frame the keyboard can reach
+    def table(m):
+        t = re.sub(r"<colgroup>.*?</colgroup>\s*", "", m.group(0), flags=re.S)
+        t = re.sub(r' style="text-align: (left|right|center);?"', "", t)
+        ncols = len(re.findall(r"<th\b", t.split("</tr>")[0]))
+
+        def band(rm):
+            row = rm.group(0)
+            cells = re.findall(r"<td\b[^>]*>(.*?)</td>", row, flags=re.S)
+            if len(cells) == ncols and cells[0].strip() and all(not c.strip() for c in cells[1:]):
+                return f'<tr class="band"><td colspan="{ncols}"><span>{cells[0].strip()}</span></td></tr>'
+            return row
+        t = re.sub(r"<tr\b.*?</tr>", band, t, flags=re.S)
+        # each cell names its column, so a phone can show a row as a short list (see roofs.css)
+        heads = [re.sub(r"<[^>]+>", "", c).strip() for c in re.findall(r"<th\b[^>]*>(.*?)</th>", t.split("</tr>")[0], flags=re.S)]
+
+        def labelled(rm):
+            row = rm.group(0)
+            if 'class="band"' in row:
+                return row
+            n = iter(range(len(heads)))
+
+            def cell(cm):
+                i = next(n, None)
+                label = html.escape(heads[i], quote=True) if i is not None and i < len(heads) else ""
+                body = re.sub(r"<[^>]+>", "", cm.group(2)).strip()
+                cls = ' class="none"' if body in ("", "\u2014", "-") else ""
+                return f'<td{cls} data-label="{label}"{cm.group(1)}>{cm.group(2)}</td>'
+            return re.sub(r"<td\b([^>]*)>(.*?)</td>", cell, row, flags=re.S)
+        t = re.sub(r"<tr\b.*?</tr>", labelled, t, flags=re.S)
+        if dag:
+            t = t.replace("<table", '<table class="dag"', 1)
+        cls = "table-wrap full-item" if dag else "table-wrap"
+        label = "Node graph table; scrolls sideways" if dag else "Table; scrolls sideways"
+        return f'<div class="{cls}" role="region" aria-label="{label}" tabindex="0">\n{t}\n</div>'
+    h = re.sub(r"<table\b.*?</table>", table, h, flags=re.S)
+    return h
+
+
+def words(text: str) -> int:
+    return len(re.findall(r"\w+", text))
+
+
+def minutes(n: int) -> str:
+    return f"{max(1, round(n / 220))} min"
+
+
+def today() -> str:
+    d = datetime.date.today()
+    return f"{d.strftime('%B')} {d.day}, {d.year}"
+
+
+# ---------------------------------------------------------------- the pieces around a page
+
+def masthead(link: bool) -> str:
+    return '<a class="masthead" href="index.html">Convex roofs</a>' if link else '<span class="masthead">Convex roofs</span>'
+
+
+def nav_html(current: str) -> str:
+    items = []
+    for href, label in NAV:
+        cur = ' aria-current="page"' if href == current else ""
+        items.append(f'<li><a href="{href}"{cur}>{label}</a></li>')
+    return "<ul>" + "".join(items) + "</ul>"
+
+
+def titleblock(t: dict, *, kind: str, title: str, subtitle: str = "", status: str = "", byline: str = "") -> str:
+    """One markup for every direction; roofs.css lays it out as the journal, series or layers head."""
+    e = html.escape
+    parts = ['<div class="volline"><span class="kind">%s</span><span class="date">%s</span><span class="dir">%s</span></div>'
+             % (e(kind), e(today()), e(t["meta"]["name"]))]
+    parts.append('<hr class="rule3">')
+    parts.append(f'<h1 class="title">{e(title)}</h1>')
+    if subtitle:
+        parts.append(f'<p class="subtitle">{e(subtitle)}</p>')
+    if byline:
+        parts.append(f'<p class="byline">{e(byline)}</p>')
+    if status:
+        parts.append(f'<p class="docstatus">{e(status)}</p>')
+    return "\n".join(parts)
+
+
+def others_html(d: str, page: str, present: list[str]) -> str:
+    links = []
+    for o in DIRECTIONS:
+        if o not in present:
+            continue
+        name = load_tokens(o)["meta"]["name"]
+        if o == d:
+            links.append(f'<a href="{page}" aria-current="true">{html.escape(name)}</a>')
+        else:
+            links.append(f'<a href="../{o}/{page}">{html.escape(name)}</a>')
+    return "The same page in: " + " ".join(links) if len(links) > 1 else ""
+
+
+def colophon(t: dict) -> str:
+    return (f"Direction: {html.escape(t['meta']['name'])}. Set in {html.escape(t['print']['colophon_faces'])}. "
+            "Built by design/web/build.py from design/tokens/tokens.toml; no file is fetched from another site.")
+
+
+# ---------------------------------------------------------------- figures (inline SVG)
+
+def colour_map(t: dict) -> dict[str, str]:
+    m: dict[str, str] = {}
+    for i, h in enumerate(t["data"]["categorical"]["light"]):
+        m.setdefault(h.lower(), f"var(--cat-{i + 1})")
+    for k, h in t["color"]["light"].items():
+        m.setdefault(h.lower(), f"var(--c-{k.replace('_', '-')})")
+    return m
+
+
+GLYPH_FIX = {("cmex10", "p"): "√", ("cmmi10", "¿"): "τ"}   # matplotlib maths-font codes -> real characters
+
+
+def inline_svg(path: Path, t: dict, uid: str, alt: str) -> str:
+    """The figure as inline SVG whose colours and faces are the page's own variables, so it follows
+    light/dark and the SVG text uses the direction's faces rather than a fallback."""
+    s = path.read_text()
+    s = re.sub(r"<\?xml.*?\?>\s*", "", s, flags=re.S)
+    s = re.sub(r"<!DOCTYPE.*?>\s*", "", s, flags=re.S)
+    s = re.sub(r"<metadata>.*?</metadata>\s*", "", s, flags=re.S)
+    s = re.sub(r"<style[^>]*>.*?</style>\s*", "", s, flags=re.S)           # a bare "*{...}" rule would leak into the page
+    s = re.sub(r"<defs>\s*</defs>\s*", "", s)
+    # unique ids per figure
+    s = re.sub(r'\bid="([^"]+)"', lambda m: f'id="{uid}-{m.group(1)}"', s)
+    s = re.sub(r"url\(#([^)]+)\)", lambda m: f"url(#{uid}-{m.group(1)})", s)
+    s = re.sub(r'(xlink:href|href)="#([^"]+)"', lambda m: f'{m.group(1)}="#{uid}-{m.group(2)}"', s)
+    # colours
+    cmap = colour_map(t)
+    unknown: set[str] = set()
+
+    def col(m):
+        h = m.group(2).lower()
+        if h in cmap:
+            return f"{m.group(1)}{cmap[h]}"
+        unknown.add(h)
+        return m.group(0)
+    s = re.sub(r"((?:fill|stroke): )(#[0-9a-fA-F]{6})", col, s)
+    s = re.sub(r'((?:fill|stroke)=")(#[0-9a-fA-F]{6})', lambda m: col(m), s)
+    if unknown:
+        print(f"warning: {path.name} ({t['direction']}): colours not in the tokens, left as they are: {sorted(unknown)}",
+              file=sys.stderr)
+    # faces: match the family named in the SVG to the direction's roles
+    fam = {t["fonts"]["sans"]["mpl_family"]: "var(--font-sans)", t["fonts"]["serif"]["mpl_family"]: "var(--font-serif)",
+           t["fonts"]["mono"]["mpl_family"]: "var(--font-mono)"}
+
+    def face(m):
+        first = m.group(1).split(",")[0].strip().strip("'\"")
+        return "font-family: " + fam.get(first, "var(--font-math)")
+    # glyph repairs for matplotlib's maths fonts, done before the family is replaced
+    for (f, ch), real in GLYPH_FIX.items():
+        s = re.sub(r"(font-family: '%s'[^>]*>)%s(</tspan>)" % (f, re.escape(ch)), lambda m: m.group(1) + real + m.group(2), s)
+    s = re.sub(r"font-family: ([^;\"]+)", face, s)
+    # the root element: a viewBox, no fixed size, a name for screen readers
+    m = re.search(r"<svg\b[^>]*>", s)
+    vb = re.search(r'viewBox="([^"]+)"', m.group(0)).group(1)
+    root = (f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="{vb}" '
+            f'role="img" aria-labelledby="{uid}-title" focusable="false">\n<title id="{uid}-title">{html.escape(alt)}</title>')
+    s = s[:m.start()] + root + s[m.end():]
+    return s.strip()
+
+
+def figures_html(t: dict, d: str) -> str:
+    out = []
+    for i, (name, cap, alt) in enumerate(FIGURES, 1):
+        svg = SPECIMENS / d / "figures" / f"{name}.svg"
+        if not svg.exists():
+            sys.exit(f"{svg} is missing: run  bin/light -- .venv/bin/python design/figures/redraw.py --direction {d}")
+        art = inline_svg(svg, t, f"fig-{name}", alt)
+        out.append(f'<figure class="wide-item" id="fig-{name}">\n<div class="figure-art">\n{art}\n</div>\n'
+                   f'<figcaption><span class="fig-label">Fig. {i}</span> {html.escape(cap)}'
+                   f'<span class="fig-credit">{html.escape(FIG_CREDIT)}</span></figcaption>\n</figure>')
+    return "\n".join(out)
+
+
+# ---------------------------------------------------------------- pages
+
+def page_vars(t: dict, d: str, *, page: str, bodyclass: str, present: list[str], assets: str = "",
+              single: bool = False, nav: bool = True, specimennote: str = "") -> dict:
+    return {
+        "lang": "en",
+        "direction": d,
+        "htmlattrs": html_attrs(t),
+        "assets": assets,
+        "bodyclass": bodyclass,
+        "masthead": masthead(nav),
+        "nav": nav_html(page) if nav else "",
+        "colophon": colophon(t),
+        "others": others_html(d, page, present) if nav else "",
+        "specimennote": specimennote,
+    }
+
+
+def split_title(md: str) -> tuple[str, str]:
+    """The first '# Title' line of a Markdown file is the page title; return (title, the rest)."""
+    m = re.match(r"\s*#\s+(.+?)\s*\n", md)
+    if not m:
+        return "Untitled", md
+    return m.group(1).strip(), md[m.end():]
+
+
+def build_direction(d: str, present: list[str]) -> list[Path]:
+    t = load_tokens(d)
+    dest = OUT / d
+    copy_assets(t, dest)
+    written = []
+
+    def emit(name: str, content: str):
+        (dest / name).write_text(content)
+        written.append(dest / name)
+
+    # source texts
+    node_md = subprocess.run([sys.executable, str(WEB / "tex2md.py"), str(NODE_SRC), str(MACROS)],
+                             capture_output=True, text=True, cwd=REPO)
+    if node_md.returncode != 0:
+        sys.exit(f"tex2md.py failed:\n{node_md.stderr}")
+    dag_title, dag_body = split_title(DAG.read_text())
+    ns_title, ns_body = split_title(NORTHSTAR.read_text())
+    n_words = {"node": words(NODE_SRC.read_text()), "dag": words(dag_body), "article": words(ns_body)}
+
+    # 1. node
+    v = page_vars(t, d, page="node.html", bodyclass="page-node", present=present,
+                  specimennote="This page is a typographic specimen. spec-convex is not a node of dag.md and is "
+                               "not part of the research record.")
+    v["pagetitle"] = "The convex roof is convex (specimen) — Convex roofs"
+    emit("node.html", post(pandoc(node_md.stdout, "markdown", "node.html5", v)))
+
+    # 2. node graph
+    v = page_vars(t, d, page="dag.html", bodyclass="page-dag", present=present)
+    v["pagetitle"] = f"{dag_title} — Convex roofs"
+    v["titleblock"] = titleblock(t, kind="Node graph", title=dag_title,
+                                 status="Source: dag.md, set unchanged. The table scrolls inside its frame.")
+    emit("dag.html", post(pandoc(dag_body, "gfm+tex_math_dollars+smart", "article.html5", v), dag=True))
+
+    # 3. article
+    v = page_vars(t, d, page="article.html", bodyclass="page-article numbered", present=present)
+    v["pagetitle"] = f"{ns_title} — Convex roofs"
+    v["titleblock"] = titleblock(t, kind="Article", title=ns_title, status="Source: NORTHSTAR.md, set unchanged.")
+    emit("article.html", post(pandoc(ns_body, "gfm+tex_math_dollars+smart", "article.html5", v,
+                                     ["--toc", "--toc-depth=2"])))
+
+    # 4. figures
+    v = page_vars(t, d, page="figure.html", bodyclass="page-figure", present=present)
+    v["pagetitle"] = "Figures — Convex roofs"
+    v["titleblock"] = titleblock(t, kind="Figures", title="Three figures",
+                                 status="Drawn in the faces and colours of this direction.")
+    v["figures"] = figures_html(t, d)
+    emit("figure.html", pandoc("", "markdown", "figure.html5", v))
+
+    # 5. contents
+    entries = [
+        ("node.html", "The convex roof is convex", "A specimen node: two hypotheses, a statement, and a proof in numbered steps. Not a node of dag.md.", minutes(n_words["node"])),
+        ("dag.html", dag_title, "Every node with its status, worker and reviewer; the table has its own scroll frame.", minutes(n_words["dag"])),
+        ("article.html", ns_title, "The thesis as an ordinary article page, with numbered sections and a list of them in the margin.", minutes(n_words["article"])),
+        ("figure.html", "Figures", "Three figures redrawn in this direction, captions as in print.", "3 figures"),
+    ]
+    items = []
+    for href, title, note, num in entries:
+        items.append(f'<li><div class="entry"><a class="entry-title" href="{href}">{html.escape(title)}</a>'
+                     f'<span class="leader" aria-hidden="true"></span><span class="entry-no">{html.escape(num)}</span></div>'
+                     f'<span class="entry-note">{html.escape(note)}</span></li>')
+    v = page_vars(t, d, page="index.html", bodyclass="page-index", present=present)
+    v["pagetitle"] = "Convex roofs: web specimens"
+    v["titleblock"] = titleblock(t, kind="Contents", title="Web specimens", subtitle=t["meta"]["summary"])
+    v["entries"] = '<ol class="contents">' + "".join(items) + "</ol>"
+    v["othersblock"] = other_dirs_block(d, present)
+    intro = ("These pages show how the package's documents look on the web: a theory node with its proof "
+             "steps, the node graph, an ordinary article, and figures. Each is set in the direction named above. "
+             "They are specimens of the design, not the research record.")
+    emit("index.html", post(pandoc(intro, "markdown", "index.html5", v)).replace("<body class=\"page-index\">", "<body class=\"page-index is-index\">", 1))
+    return written
+
+
+def other_dirs_block(d: str, present: list[str]) -> str:
+    rows = []
+    for o in DIRECTIONS:
+        if o == d or o not in present:
+            continue
+        m = load_tokens(o)["meta"]
+        rows.append(f'<li><a href="../{o}/index.html"><span class="dir-name">{html.escape(m["name"])}</span></a> '
+                    f'<span class="dir-sum">— {html.escape(m["summary"])}</span></li>')
+    if not rows:
+        return ""
+    return "<p>The same pages in the other directions:</p><ul>" + "".join(rows) + "</ul>"
+
+
+# ---------------------------------------------------------------- one Markdown file
+
+def build_md(md_path: Path, out: Path, d: str, toc: bool, number: bool, title: str | None) -> None:
+    t = load_tokens(d)
+    assets_dir = out.parent / f"roofs-{d}"
+    copy_assets(t, assets_dir)
+    text = md_path.read_text()
+    ttl, body = split_title(text) if title is None else (title, text)
+    if title is None and ttl == "Untitled":
+        ttl, body = md_path.stem, text
+    v = page_vars(t, d, page=out.name, bodyclass="page-article" + (" numbered" if number else ""),
+                  present=[d], assets=f"roofs-{d}/", nav=False)
+    v["pagetitle"] = ttl
+    v["titleblock"] = titleblock(t, kind="Document", title=ttl, status=f"Source: {md_path.name}")
+    extra = ["--toc", "--toc-depth=2"] if toc else []
+    h = post(pandoc(body, "gfm+tex_math_dollars+smart", "article.html5", v, extra))
+    out.write_text(h)
+    problems = check_links([out], root=out.parent)
+    problems += check_css_urls(assets_dir)
+    report(problems)
+
+
+# ---------------------------------------------------------------- the link checker
+
+class Refs(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.refs: list[tuple[str, str, str]] = []   # (tag, attribute, value)
+        self.ids: set[str] = set()
+        self.in_body_text = 0
+
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        if "id" in a:
+            self.ids.add(a["id"])
+        for k in ("src", "href", "poster", "data", "action"):
+            if k in a and a[k] is not None:
+                self.refs.append((tag, k, a[k]))
+        if "srcset" in a and a["srcset"]:
+            for part in a["srcset"].split(","):
+                self.refs.append((tag, "srcset", part.strip().split()[0]))
+        if tag == "style":
+            self.refs.append((tag, "inline-style", ""))
+
+
+def check_links(pages: list[Path], root: Path) -> list[str]:
+    """Every src/href resolves to a file under root; no head resource comes from the network;
+    in-page anchors exist. Ordinary http links inside the text (<a href>) are allowed."""
+    problems = []
+    ids_of: dict[Path, set[str]] = {}
+    parsed: dict[Path, Refs] = {}
+    for p in pages:
+        r = Refs()
+        r.feed(p.read_text())
+        parsed[p] = r
+        ids_of[p.resolve()] = r.ids
+    for p, r in parsed.items():
+        for tag, attr, val in r.refs:
+            if attr == "inline-style":
+                problems.append(f"{p.name}: inline <style> block (would hide a request); put it in a file")
+                continue
+            if re.match(r"^(mailto:|tel:|data:)", val):
+                continue
+            if re.match(r"^(https?:)?//", val):
+                if tag == "a" and attr == "href":
+                    continue                                   # an ordinary link in the text
+                problems.append(f"{p.name}: <{tag} {attr}> loads from the network: {val}")
+                continue
+            if val.startswith("#"):
+                if val[1:] and val[1:] not in r.ids:
+                    problems.append(f"{p.name}: anchor {val} has no target")
+                continue
+            target, _, frag = val.partition("#")
+            target = target.partition("?")[0]
+            f = (p.parent / target).resolve()
+            if not f.exists():
+                problems.append(f"{p.name}: <{tag} {attr}> {val} does not exist")
+            elif frag and f.suffix == ".html":
+                ids = ids_of.get(f)
+                if ids is None:
+                    rr = Refs(); rr.feed(f.read_text()); ids = rr.ids; ids_of[f] = ids
+                if frag not in ids:
+                    problems.append(f"{p.name}: {val}: no element with id {frag!r} in {f.name}")
+    return problems
+
+
+def check_css_urls(assets: Path) -> list[str]:
+    problems = []
+    for css in assets.glob("*.css"):
+        text = css.read_text()
+        for m in re.finditer(r"url\(\s*['\"]?([^'\")]+)['\"]?\s*\)|@import\s+['\"]([^'\"]+)['\"]", text):
+            val = m.group(1) or m.group(2)
+            if re.match(r"^(https?:)?//", val):
+                problems.append(f"{css.name}: loads from the network: {val}")
+            elif not val.startswith("data:") and not (css.parent / val).exists():
+                problems.append(f"{css.name}: {val} does not exist")
+    return problems
+
+
+def report(problems: list[str]) -> None:
+    if problems:
+        print("LINK CHECK FAILED")
+        for p in problems:
+            print("  ", p)
+        sys.exit(1)
+    print("link check ok: every src/href resolves, nothing is fetched from the network")
+
+
+# ---------------------------------------------------------------- main
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--direction", choices=DIRECTIONS, help="build one direction (default: all)")
+    ap.add_argument("--md", type=Path, help="build this Markdown file as one page instead")
+    ap.add_argument("--out", type=Path, help="with --md: the HTML file to write")
+    ap.add_argument("--toc", action="store_true", help="with --md: a list of sections in the margin")
+    ap.add_argument("--number", action="store_true", help="with --md: number the sections")
+    ap.add_argument("--title", help="with --md: the page title (default: the file's first # heading)")
+    a = ap.parse_args()
+    if shutil.which("pandoc") is None:
+        sys.exit("pandoc is not installed")
+    if a.md:
+        if not a.out:
+            sys.exit("--md needs --out")
+        build_md(a.md.resolve(), a.out.resolve(), a.direction or "journal", a.toc, a.number, a.title)
+        print(f"wrote {a.out}")
+        return 0
+    dirs = [a.direction] if a.direction else DIRECTIONS
+    present = [d for d in DIRECTIONS if d in dirs or (OUT / d / "index.html").exists()]
+    written_all: list[Path] = []
+    for d in dirs:
+        written = build_direction(d, present)
+        written_all += written
+        print(f"{d}: wrote {len(written)} pages to {OUT / d}")
+    # checked after every direction exists, because the pages link to their siblings in the others
+    problems = check_links(written_all, root=OUT)
+    for d in dirs:
+        problems += check_css_urls(OUT / d)
+    report(problems)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

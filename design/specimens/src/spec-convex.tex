@@ -1,0 +1,41 @@
+% Typographic specimen for the design package. NOT a node of dag.md and not part of the research
+% record: a short, standard fact (convexity of a convex roof), written in the node format of
+% nodes/WORKER.md so that the design of statements, hypotheses and Lamport-style steps can be seen.
+\nodehead{spec-convex}{The convex roof is convex (specimen)}{specimen, not a node}{dictionary:
+Convex roof, Ensemble measure; no other node}
+\hyp{H1}{$H$ is a finite-dimensional complex Hilbert space and $f$ is a real continuous function
+on the pure states of $H$.}
+\hyp{H2}{$\rho_1,\rho_2$ are density matrices on $H$ and $p\in[0,1]$. Every roof below is taken
+over ensemble measures on the pure states of $H$, with the infimum in place of the minimum, so
+that no attainment result is used.}
+\begin{statement}
+Under \usehyp{H1} and \usehyp{H2}, with $\rho=p\rho_1+(1-p)\rho_2$,
+\begin{equation}\label{eq:spec-convex}
+\roof_f(\rho)\le p\,\roof_f(\rho_1)+(1-p)\,\roof_f(\rho_2).
+\end{equation}
+\end{statement}
+\begin{proof}
+\step{1}{1} Fix $\varepsilon>0$. There are ensemble measures $\mu_1,\mu_2$ with barycentres
+$\rho_1,\rho_2$ and $\int f\,\dd\mu_i\le\roof_f(\rho_i)+\varepsilon$ for $i=1,2$.
+\pf Definition of the infimum (dictionary, Convex roof), which is finite because $f$ is bounded
+by \usehyp{H1} and the sets $\mathcal M(\rho_i)$ are not empty: they contain the measure of a
+spectral decomposition.
+
+\step{1}{2} $\mu=p\mu_1+(1-p)\mu_2$ lies in $\mathcal M(\rho)$.
+\step{2}{1} $\mu$ is a Borel probability measure.
+\pf A convex combination of probability measures, by \usehyp{H2}.
+\step{2}{2} $\int P\,\dd\mu(P)=p\rho_1+(1-p)\rho_2=\rho$.
+\pf Linearity of the integral in the measure, and $\langle1\rangle1$.
+\qedstep{2} \pf $\langle2\rangle1$ and $\langle2\rangle2$ are the definition of $\mathcal M(\rho)$.
+
+\step{1}{3} $\roof_f(\rho)\le p\,\roof_f(\rho_1)+(1-p)\,\roof_f(\rho_2)+\varepsilon$.
+\pf $\roof_f(\rho)\le\int f\,\dd\mu$ by $\langle1\rangle2$; the integral is
+$p\int f\,\dd\mu_1+(1-p)\int f\,\dd\mu_2$ by linearity; then $\langle1\rangle1$.
+
+\qedstep{1} \pf $\varepsilon>0$ was arbitrary in $\langle1\rangle3$, which gives
+\eqref{eq:spec-convex}.
+\end{proof}
+\begin{remark}
+Standard: a convex roof is the largest convex function below $f$ on pure states, and its
+convexity is part of that statement. Nothing here is new and nothing here enters \texttt{dag.md}.
+\end{remark}

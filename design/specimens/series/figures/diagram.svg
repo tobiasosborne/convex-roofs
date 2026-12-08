@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="309.6pt" height="75.6pt" viewBox="0 0 309.6 75.6" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-08T09:23:12.203443</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.8, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 75.6 
+L 309.6 75.6 
+L 309.6 0 
+L 0 0 
+z
+" style="fill: #fbf5eb"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 9.07223 53.618073 
+L 54.612158 53.618073 
+L 54.612158 28.309156 
+L 9.07223 28.309156 
+L 9.07223 53.618073 
+z
+" clip-path="url(#p23f9f9a917)" style="fill: none; stroke: #161514; stroke-width: 0.96; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 91.044101 53.618073 
+L 136.584029 53.618073 
+L 136.584029 28.309156 
+L 91.044101 28.309156 
+L 91.044101 53.618073 
+z
+" clip-path="url(#p23f9f9a917)" style="fill: none; stroke: #161514; stroke-width: 0.96; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 173.015971 53.618073 
+L 218.555899 53.618073 
+L 218.555899 28.309156 
+L 173.015971 28.309156 
+L 173.015971 53.618073 
+z
+" clip-path="url(#p23f9f9a917)" style="fill: none; stroke: #161514; stroke-width: 0.96; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 254.987842 53.618073 
+L 300.52777 53.618073 
+L 300.52777 28.309156 
+L 254.987842 28.309156 
+L 254.987842 53.618073 
+z
+" clip-path="url(#p23f9f9a917)" style="fill: none; stroke: #161514; stroke-width: 0.96; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 54.612158 40.963615 
+Q 72.82813 40.963615 89.751661 40.963615 
+" clip-path="url(#p23f9f9a917)" style="fill: none; stroke: #161514; stroke-width: 0.96; stroke-linecap: round"/>
+    <path d="M 85.751661 39.363615 
+L 89.751661 40.963615 
+L 85.751661 42.563615 
+z
+" clip-path="url(#p23f9f9a917)" style="fill: #161514; stroke: #161514; stroke-width: 0.96; stroke-linecap: round"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 136.584029 40.963615 
+Q 154.8 40.963615 171.723532 40.963615 
+" clip-path="url(#p23f9f9a917)" style="fill: none; stroke: #161514; stroke-width: 0.96; stroke-linecap: round"/>
+    <path d="M 167.723532 39.363615 
+L 171.723532 40.963615 
+L 167.723532 42.563615 
+z
+" clip-path="url(#p23f9f9a917)" style="fill: #161514; stroke: #161514; stroke-width: 0.96; stroke-linecap: round"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 218.555899 40.963615 
+Q 236.77187 40.963615 253.695402 40.963615 
+" clip-path="url(#p23f9f9a917)" style="fill: none; stroke: #161514; stroke-width: 0.96; stroke-linecap: round"/>
+    <path d="M 249.695402 39.363615 
+L 253.695402 40.963615 
+L 249.695402 42.563615 
+z
+" clip-path="url(#p23f9f9a917)" style="fill: #161514; stroke: #161514; stroke-width: 0.96; stroke-linecap: round"/>
+   </g>
+   <g id="text_1">
+    <text style="font-size: 7px; font-family: 'League Spartan', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #161514" x="9.07223" y="24.853375" transform="rotate(-0 9.07223 24.853375)">ensemble</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 7px; font-family: 'League Spartan', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #161514" x="91.044101" y="24.853375" transform="rotate(-0 91.044101 24.853375)">convex roof</text>
+   </g>
+   <g id="text_3">
+    <!-- measure on $\mathbb{C}P^d$ -->
+    <g style="fill: #161514" transform="translate(173.015971 24.853375)">
+     <text>
+      <tspan x="0" y="-0.601562" style="font-size: 7px; font-family: 'League Spartan'; fill: #161514">m</tspan>
+      <tspan x="5.302521" y="-0.601562" style="font-size: 7px; font-family: 'League Spartan'; fill: #161514">e</tspan>
+      <tspan x="8.638031" y="-0.601562" style="font-size: 7px; font-family: 'League Spartan'; fill: #161514">a</tspan>
+      <tspan x="12.358536" y="-0.601562" style="font-size: 7px; font-family: 'League Spartan'; fill: #161514">s</tspan>
+      <tspan x="15.176041" y="-0.601562" style="font-size: 7px; font-family: 'League Spartan'; fill: #161514">u</tspan>
+      <tspan x="18.756546" y="-0.601562" style="font-size: 7px; font-family: 'League Spartan'; fill: #161514">r</tspan>
+      <tspan x="21.206543" y="-0.601562" style="font-size: 7px; font-family: 'League Spartan'; fill: #161514">e</tspan>
+      <tspan x="24.542053" y="-0.601562" style="font-size: 7px; font-family: 'League Spartan'; fill: #161514"> </tspan>
+      <tspan x="26.288559" y="-0.601562" style="font-size: 7px; font-family: 'League Spartan'; fill: #161514">o</tspan>
+      <tspan x="29.799072" y="-0.601562" style="font-size: 7px; font-family: 'League Spartan'; fill: #161514">n</tspan>
+      <tspan x="33.36908" y="-0.601562" style="font-size: 7px; font-family: 'League Spartan'; fill: #161514"> </tspan>
+      <tspan x="35.115585" y="-0.601562" style="font-style: italic; font-size: 7px; font-family: 'STIXGeneral'; fill: #161514">ℂ</tspan>
+      <tspan x="40.029572" y="-0.601562" style="font-style: italic; font-size: 7px; font-family: 'TeX Gyre Schola'; fill: #161514">P</tspan>
+      <tspan x="45.241792" y="-3.139062" style="font-style: italic; font-size: 4.9px; font-family: 'TeX Gyre Schola'; fill: #161514">d</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 7px; font-family: 'League Spartan', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #161514" x="254.987842" y="24.853375" transform="rotate(-0 254.987842 24.853375)">Fock state</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p23f9f9a917">
+   <rect x="3.00024" y="3.00024" width="303.59952" height="69.59952"/>
+  </clipPath>
+ </defs>
+</svg>

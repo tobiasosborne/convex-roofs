@@ -1,0 +1,7 @@
+<footer class="site-foot">
+<div>
+$if(specimennote)$<p class="specimen-note">$specimennote$</p>$endif$
+<p>$colophon$</p>
+$if(others)$<p class="others">$others$</p>$endif$
+</div>
+</footer>

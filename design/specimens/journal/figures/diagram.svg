@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="309.6pt" height="75.6pt" viewBox="0 0 309.6 75.6" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-08T09:23:08.785269</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.8, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 75.6 
+L 309.6 75.6 
+L 309.6 0 
+L 0 0 
+L 0 75.6 
+z
+" style="fill: none"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 9.07223 53.618073 
+L 54.612158 53.618073 
+L 54.612158 28.309156 
+L 9.07223 28.309156 
+L 9.07223 53.618073 
+z
+" clip-path="url(#p3ba0ac394a)" style="fill: none; stroke: #1b1a18; stroke-width: 0.72; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 91.044101 53.618073 
+L 136.584029 53.618073 
+L 136.584029 28.309156 
+L 91.044101 28.309156 
+L 91.044101 53.618073 
+z
+" clip-path="url(#p3ba0ac394a)" style="fill: none; stroke: #1b1a18; stroke-width: 0.72; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 173.015971 53.618073 
+L 218.555899 53.618073 
+L 218.555899 28.309156 
+L 173.015971 28.309156 
+L 173.015971 53.618073 
+z
+" clip-path="url(#p3ba0ac394a)" style="fill: none; stroke: #1b1a18; stroke-width: 0.72; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 254.987842 53.618073 
+L 300.52777 53.618073 
+L 300.52777 28.309156 
+L 254.987842 28.309156 
+L 254.987842 53.618073 
+z
+" clip-path="url(#p3ba0ac394a)" style="fill: none; stroke: #1b1a18; stroke-width: 0.72; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 54.612158 40.963615 
+Q 72.82813 40.963615 90.074771 40.963615 
+" clip-path="url(#p3ba0ac394a)" style="fill: none; stroke: #1b1a18; stroke-width: 0.72; stroke-linecap: round"/>
+    <path d="M 86.074771 39.363615 
+L 90.074771 40.963615 
+L 86.074771 42.563615 
+z
+" clip-path="url(#p3ba0ac394a)" style="fill: #1b1a18; stroke: #1b1a18; stroke-width: 0.72; stroke-linecap: round"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 136.584029 40.963615 
+Q 154.8 40.963615 172.046642 40.963615 
+" clip-path="url(#p3ba0ac394a)" style="fill: none; stroke: #1b1a18; stroke-width: 0.72; stroke-linecap: round"/>
+    <path d="M 168.046642 39.363615 
+L 172.046642 40.963615 
+L 168.046642 42.563615 
+z
+" clip-path="url(#p3ba0ac394a)" style="fill: #1b1a18; stroke: #1b1a18; stroke-width: 0.72; stroke-linecap: round"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 218.555899 40.963615 
+Q 236.77187 40.963615 254.018512 40.963615 
+" clip-path="url(#p3ba0ac394a)" style="fill: none; stroke: #1b1a18; stroke-width: 0.72; stroke-linecap: round"/>
+    <path d="M 250.018512 39.363615 
+L 254.018512 40.963615 
+L 250.018512 42.563615 
+z
+" clip-path="url(#p3ba0ac394a)" style="fill: #1b1a18; stroke: #1b1a18; stroke-width: 0.72; stroke-linecap: round"/>
+   </g>
+   <g id="text_1">
+    <text style="font-size: 6.5px; font-family: 'Libre Franklin', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1b1a18" x="9.07223" y="25.236656" transform="rotate(-0 9.07223 25.236656)">ENSEMBLE</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 6.5px; font-family: 'Libre Franklin', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1b1a18" x="91.044101" y="25.236656" transform="rotate(-0 91.044101 25.236656)">CONVEX ROOF</text>
+   </g>
+   <g id="text_3">
+    <!-- MEASURE ON $\mathbb{C}P^d$ -->
+    <g style="fill: #1b1a18" transform="translate(173.015971 25.236656)">
+     <text>
+      <tspan x="0" y="-0.323438" style="font-size: 6.5px; font-family: 'Libre Franklin'; fill: #1b1a18">M</tspan>
+      <tspan x="5.888992" y="-0.323438" style="font-size: 6.5px; font-family: 'Libre Franklin'; fill: #1b1a18">E</tspan>
+      <tspan x="9.970993" y="-0.323438" style="font-size: 6.5px; font-family: 'Libre Franklin'; fill: #1b1a18">A</tspan>
+      <tspan x="14.696487" y="-0.323438" style="font-size: 6.5px; font-family: 'Libre Franklin'; fill: #1b1a18">S</tspan>
+      <tspan x="18.862991" y="-0.323438" style="font-size: 6.5px; font-family: 'Libre Franklin'; fill: #1b1a18">U</tspan>
+      <tspan x="23.471481" y="-0.323438" style="font-size: 6.5px; font-family: 'Libre Franklin'; fill: #1b1a18">R</tspan>
+      <tspan x="27.995483" y="-0.323438" style="font-size: 6.5px; font-family: 'Libre Franklin'; fill: #1b1a18">E</tspan>
+      <tspan x="32.077484" y="-0.323438" style="font-size: 6.5px; font-family: 'Libre Franklin'; fill: #1b1a18"> </tspan>
+      <tspan x="33.474976" y="-0.323438" style="font-size: 6.5px; font-family: 'Libre Franklin'; fill: #1b1a18">O</tspan>
+      <tspan x="38.440979" y="-0.323438" style="font-size: 6.5px; font-family: 'Libre Franklin'; fill: #1b1a18">N</tspan>
+      <tspan x="43.361481" y="-0.323438" style="font-size: 6.5px; font-family: 'Libre Franklin'; fill: #1b1a18"> </tspan>
+      <tspan x="44.758972" y="-0.323438" style="font-style: italic; font-size: 6.5px; font-family: 'STIXGeneral'; fill: #1b1a18">ℂ</tspan>
+      <tspan x="49.321976" y="-0.323438" style="font-style: italic; font-size: 6.5px; font-family: 'NewComputerModern10'; fill: #1b1a18">P</tspan>
+      <tspan x="54.211864" y="-2.5875" style="font-style: italic; font-size: 4.55px; font-family: 'NewComputerModern10'; fill: #1b1a18">d</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 6.5px; font-family: 'Libre Franklin', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1b1a18" x="254.987842" y="25.236656" transform="rotate(-0 254.987842 25.236656)">FOCK STATE</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p3ba0ac394a">
+   <rect x="3.00024" y="3.00024" width="303.59952" height="69.59952"/>
+  </clipPath>
+ </defs>
+</svg>
