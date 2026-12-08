@@ -5,8 +5,8 @@
 \usepackage{microtype,enumitem,booktabs,array}
 \usepackage[hidelinks]{hyperref}
 \input{nodes/macros}
-\title{Dictionary, version 1}
-\author{}\date{2026-12-08 (v1, wave 1: brought to the two standards; amended after council round 1)}
+\title{Dictionary, version 2}
+\author{}\date{2026-12-08 (v2, wave 2: the plan's symbols added; v1 after council round 1)}
 \begin{document}\maketitle
 This file is the single database of notation and definitions. Every symbol and every term used by
 the nodes, the plan, the reviews, the code and the summary is defined here once; nothing else
@@ -87,6 +87,24 @@ $M(B)$ on $V$, countably additively, with $M(\Omega)=I_V$. Outcome $B$ has proba
 $\Tr(\sigma M(B))$ in state $\sigma$. It is rank-one if, writing $s(B)=\Tr M(B)$, the matrix density
 $\dd M/\dd s$ (entrywise ratio of masses on small events, the Radon--Nikodym derivative) is a
 rank-one projector at $s$-almost every outcome. A finite example: an orthonormal basis.
+\item[Majorisation.] For two probability vectors $p,q$, padded with zeros to the same length and sorted
+in decreasing order, $p$ is majorised by $q$ if $p_1+\dots+p_j\le q_1+\dots+q_j$ for every $j$. Example:
+$(\tfrac12,\tfrac12)$ is majorised by $(\tfrac34,\tfrac14)$, and every probability vector of length $m$ majorises
+the uniform one $(1/m,\dots,1/m)$.
+\item[Haar-random isometry, random frame.] A Haar-random unitary is a unitary matrix drawn from the
+distribution that no multiplication by a fixed unitary changes (for $1\times1$: a uniform phase). A
+Haar-random isometry from $\C^r$ into $\C^m$ ($m\ge r$) is the matrix of the first $r$ columns of an
+$m\times m$ Haar-random unitary. \emph{Born selection}: from an ensemble of $m$ labelled outcomes, keep
+outcome $i$ with probability equal to its weight (its Born probability). The precise use is stated in
+node \texttt{sy-count}.
+\item[Essential infimum and supremum.] For a function $s$ and a measure $\mu$: the essential infimum is
+the largest $c$ with $s\ge c$ with probability one under $\mu$, the essential supremum the least $c$ with
+$s\le c$ with probability one.
+\item[Covariance of a measure.] For $\mu\in\mathcal M(\rho)$, $C_\mu$ is the covariance of the random
+matrix $P$ on the real space of traceless Hermitian matrices with the inner product $\Tr(XY)$:
+$C_\mu(X,Y)=\int\Tr(XP)\Tr(YP)\,\dd\mu-\Tr(X\rho)\Tr(Y\rho)$. Uniform qubit law $\nu$: $C_\nu=I_3/6$ in the
+basis $X/\sqrt2,Y/\sqrt2,Z/\sqrt2$. A field fitted to a mean is unique only up to adding a multiple of $I$;
+witnesses $W$ range over all Hermitian matrices.
 \item[Ray map.] $F_\rho(Q)=\sqrt\rho\,Q\sqrt\rho/\Tr(\rho Q)$ for a pure state $Q$ of $V$. It sends the
 ensemble measures of $I/r$ to those of $\rho$, with weight $r\Tr(\rho Q)$ (node \texttt{fd-ensembles}).
 \item[Convex roof.] $\roof_f(\rho)=\min_{\mu\in\mathcal M(\rho)}\int f\,\dd\mu$. (Attainment:
@@ -145,6 +163,12 @@ convention.
 \begin{description}[leftmargin=1.2em]
 \item[Lift of a measure.] $\Gamma_N[\mu]=\int P_z^{\otimes N}\,\dd\mu(z)$, a state on $\Sym^NV$:
 draw one ray from $\mu$ and put all $N$ bosons in it (a mixture of condensates).
+\item[Mixture of condensates.] A state of the form $\Gamma_N[\mu]$ for some probability measure $\mu$ on
+pure states. Qubit: the \emph{Dicke states} are the occupation vectors $\ket{N-j,j}$ ($N-j$ bosons in
+$\ket0$, $j$ in $\ket1$).
+\item[Husimi rounding.] Measure all $N$ bosons of a state $\Gamma$ with the condensate measurement
+$D_NP^{\otimes N}\dd\nu(P)$ (entry ``Toeplitz operator'' below) and use the law $p_\Gamma\,\nu$ of the outcome
+as an ensemble measure.
 \item[Marginals.] For a state $\Gamma$ on $\Sym^NV$, $\Gamma^{(k)}$ is its $k$-particle marginal
 (partial trace over $N-k$ particles), normalised to trace one. $\Gamma^{(1)}$ is the one-body
 density; in modes, $(\Gamma^{(1)})_{ji}=\Tr(\Gamma a_i^\dagger a_j)/N$.
@@ -193,6 +217,7 @@ rounding of a bosonic state (plan, line B).
 \begin{description}[leftmargin=1.2em]
 \item[Search temperature.] $\tau>0$. It is a parameter of an algorithm and not a physical
 temperature; the physical temperature of \texttt{rf-thermal} is $T$.
+Its inverse is $\beta=1/\tau$.
 \item[Regularised roof.] $\roof_\tau(\rho)=\min_{\mu\in\mathcal M(\rho)}
 \big\{\int f\,\dd\mu+\tau D(\mu\Vert\nu)\big\}$, where $D(\mu\Vert\nu)=\int p\ln p\,\dd\nu$ if
 $\mu=p\,\nu$ has a density $p$, and $+\infty$ otherwise.
@@ -237,6 +262,14 @@ $N$); $[\lambda]$ carries an irreducible action of the permutations, of dimensio
 $U_\lambda$ an irreducible action of the unitaries of $A$. $\Pi_\lambda^A$ is the projector onto
 the block. For $N=2$: $\lambda=(2)$ is the symmetric and $\lambda=(1,1)$ the antisymmetric
 subspace, both with $f^\lambda=1$.
+\item[Sector dimension.] $d_\lambda=\dim U_\lambda^A\,\dim U_\lambda^B$, the dimension of the subspace $Q_\lambda$ of
+$\Sym^N(A\otimes B)$ on which Alice's $N$ halves have permutation type $\lambda$. Two qubits, $N=1$:
+$d_{(1)}=4=D_1$.
+\item[Local Kraus map.] A measurement by Alice with outcomes $x$ and matrices $K_x$ on $A$,
+$\sum_xK_x^\dagger K_x=I$; outcome $x$ turns a pure state $P$ into $K_xPK_x^\dagger/\Tr(K_xPK_x^\dagger)$ (with $K_x$ acting
+on Alice's factor).
+\item[Flagged mixture.] A mixture $\sum_jq_j\omega_j$ to which a classical label $j$, known to both
+parties, is attached saying which component was prepared.
 \item[Schur yield.] $C_N=\sum_{\lambda\vdash N}\log_2f^\lambda\;\Pi_\lambda^A\otimes I_{B^N}$ and
 $M_N=C_N/N$, compressed to $\Sym^NV$.
 \item[Schur level minimum.] $L_N^S(\rho)=\min_{\Gamma^{(1)}=\rho}\Tr(M_N\Gamma)$ over states on
@@ -302,6 +335,7 @@ v0: harmonics as ``traceless bihomogeneous polynomials'' & v1: the same spaces, 
 v1 new: labelled decomposition, measurement (POVM), symbol $s_N$, mode operators $a_i$, $\mathcal N$, $\theta_N$, Scrooge law, LOCC, $E_D$, $D_\to$ & ---\\
 v1 amended (council round 1): least eigenvalues, purification, face, ray map $F_\rho$, $(N)_k$ and $\alpha!$, doubled modes and $c_\ell$, $t(K_2)$, $Z_1$, touching test & ---\\
 $\lambda_{\rm least}(D^2u)$ (\texttt{astra-analysis}) & $\lambda_{\rm low}(D^2u)$\\
+v2 new (wave 2, from the plan's list of extra symbols): majorisation, Haar-random isometry and Born selection, essential infimum and supremum, covariance $C_\mu$, mixture of condensates, Dicke states, Husimi rounding, $\beta$, $d_\lambda$, local Kraus map, flagged mixture. $\kappa$ (E3), $b_N$ (B8) and $\Delta$ (C7) are local to their nodes & ---\\
 Drafts: $m$ for $n_{\rm uses}$ (\texttt{astra-formation}, \texttt{astra-bosons}), $m$ for the number of labelled outcomes (\texttt{astra-measures}) & $n_{\rm uses}$; the outcome count is local to a node\\
 \bottomrule
 \end{tabular}
