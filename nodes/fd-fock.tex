@@ -1,0 +1,270 @@
+\nodehead{fd-fock}{What can a condensate measure?}{draft}
+  {Dictionary entries on symbols, doubled modes, harmonics and roofs.
+  Vector form from Aschieri--Ruba--Solovej, Ch.~4 of Aschieri's thesis,
+  Props.~4--5, Eqs.~(2.12)--(2.16). Roof stability also appears in \texttt{rf-duality}}
+
+For a qubit, measuring $Z$ in the state $P$ reads the height $n_z$ on the Bloch sphere.
+Measuring $Z$ on each of two particles prepared in that same state and multiplying the
+outcomes reads $n_z^2$ on average. A fair mixture of the poles then gives one, and a
+uniform mixture of equatorial rays gives zero. Both preparations have average $I/2$.
+Which functions can $N$ particles read this way?
+
+\hyp{H1}{Work on the rays of the finite-dimensional support $V$, with $r=\dim V\ge1$
+and invariant probability $\nu$. Allow complex functions and operators.
+Take integer occupations $N\ge0$. At zero use $\Sym^0 V=\C$ and $D_0=1$.}
+\hyp{H2}{For roofs, $f,g$ are real continuous costs on the rays of $V$.
+The input $\sigma$ may be any density matrix supported in $V$, including a pure state.}
+
+\begin{statement}[Finite occupations and uniform approximation]
+Under \usehyp{H1}, the condensate expectation
+\[
+ K\longmapsto s_N(K)(P_z)=\bra{z;N}K\ket{z;N}=\Tr(KP_z^{\otimes N})
+\]
+is a linear bijection from operators on $\Sym^NV$ onto polynomial functions of
+degree at most $N$ in the entries of $P$. Polynomials are
+identified when they agree on all pure states. Hermitian operators correspond exactly
+to real-valued functions. The unique operator with the same symbol at level $N+1$ is
+the compression of $K\otimes I_V$ to $\Sym^{N+1}V$. With inner products
+$\Tr(K^\dagger L)$ and $\int\overline f g\,\dd\nu$, the adjoint of $s_N$ is $T_N/D_N$.
+
+The union of these nested symbol spaces is uniformly dense in the continuous functions and
+dense in $L^2(\nu)$ in mean square. In fact $B_N f=s_N(T_N(f))$ converges uniformly
+to every continuous $f$. Under \usehyp{H2} the roofs satisfy
+\begin{equation}\label{eq:fdf-roofs}
+ \sup_{\sigma}\abs{\roof_f(\sigma)-\roof_g(\sigma)}=\norm{f-g}_\infty .
+\end{equation}
+Thus $\roof_{B_N f}$ converges to $\roof_f$ uniformly over all input states.
+\end{statement}
+
+\begin{proof}
+\step{1}{1} The coefficients of the symbol determine every matrix entry.
+\pf In the normalised occupation basis the multinomial expansion gives
+\[
+ s_N(K)(z)=\sum_{|\alpha|=|\beta|=N}
+       \frac{N!}{\sqrt{\alpha!\beta!}}\,
+       K_{\alpha\beta}\,\overline z^\alpha z^\beta .
+\]
+Each monomial pairs its $N$ coordinates with $N$ conjugates to give a product of
+$N$ entries of $P$. Conversely, multiply any monomial of lower degree $k$ by
+$(\Tr P)^{N-k}=1$ to obtain this form. If the displayed polynomial is zero on unit
+vectors, scaling gives zero on all of $V$. Write $z_j=x_j+\ii y_j$.
+A polynomial zero for every real $x_j,y_j$ has all coefficients zero.
+The change from $(x_j,y_j)$ to $(z_j,\bar z_j)$ has a complex linear inverse,
+so every $K_{\alpha\beta}$ vanishes. Since $s_N(K^\dagger)=\overline{s_N(K)}$,
+injectivity gives the assertion about real functions. On a level-$N+1$ condensate
+the last identity factor in $K\otimes I_V$ has expectation one. The compression
+therefore has the required symbol and is unique by injectivity.
+
+\step{1}{2} The adjoint and the invariant moment follow from condensate expectations.
+\pf For $g\in L^2(\nu)$ the integral exists since $\nu$ is a probability, and
+\[
+ \int\overline{s_N(K)}\,g\,\dd\nu
+ =\Tr\!\left(K^\dagger\int g(P)P^{\otimes N}\,\dd\nu(P)\right)
+ =\Tr\big(K^\dagger T_N(g)/D_N\big).
+\]
+Write $\Pi^{(m)}$ for the symmetric projector on $m$ tensor factors. Then
+\begin{equation}\label{eq:fdf-moment}
+ \int P^{\otimes m}\,\dd\nu(P)=\Pi^{(m)}/D_m .
+\end{equation}
+Indeed, the left side acts on $\Sym^m V$ and its symbol at a ray $Q$ is
+$\int(\Tr PQ)^m\,\dd\nu(P)$. Invariance gives the same value at every $Q$,
+since a unitary moves any ray to any other ray. That constant times the identity
+has the same symbol, so step $\langle1\rangle1$ identifies the matrices. Trace one
+fixes the constant. Every nonempty open patch has positive $\nu$-mass, since finitely
+many unitary translates cover the compact set of rays. Thus continuous functions
+equal $\nu$-almost everywhere agree everywhere.
+
+\step{1}{3} $B_N f$ approximates $f$ in the uniform norm.
+\pf By \eqref{eq:fdf-moment}, the weight $D_N(\Tr PQ)^N\,\dd\nu(P)$ in $B_N f(Q)$
+has mass one. At distance greater than $h$ from $Q$ its mass is at most
+$D_N(1-h^2)^N$, by the dictionary's distance formula. For $0<h<1$ this gives
+\[
+ \norm{B_N f-f}_\infty\le m_f(h)+2\norm f_\infty D_N(1-h^2)^N ,
+ \qquad D_N=\binom{N+r-1}{r-1}.
+\]
+Here $m_f(h)$ can be the largest absolute difference of $f$ on rays within distance
+$h$. This tends to zero by continuity on the compact set of rays. For fixed $r,h$
+the second term tends to zero since $D_N$ grows at most polynomially in $N$.
+Taking $h$ small and then $N$ large gives uniform density, with Hermitian $T_N(f)$
+for real $f$.
+
+\step{1}{4} The same union is dense in $L^2(\nu)$.
+\pf Since $\nu$ has mass one, uniform approximation implies mean-square approximation.
+For completeness, the indicator of a nonempty closed set $F$ is the $L^2$ limit of
+the continuous functions $\max(0,1-j\operatorname{dist}(P,F))$ by bounded convergence.
+Events whose indicators have such continuous approximations with values in $[0,1]$
+are closed under complements and finite unions (use $1-u$ and $\max(u,v)$).
+They are closed under countable unions too, since finite-union indicators converge
+in $L^2$ to the union indicator. This covers the Borel events. Truncating and
+rounding real and imaginary parts approximates every $L^2$ function by finite
+linear combinations of these indicators. Apply step $\langle1\rangle3$.
+
+\step{1}{5} Under \usehyp{H2}, the error bound has sharp constant one.
+\pf Every ensemble integrates $f-g$ to a number of absolute value at most
+$\norm{f-g}_\infty$. Each roof is the infimum of the average cost over ensembles
+of mean $\sigma$. Taking the two infima over this same set gives
+$\abs{\roof_f(\sigma)-\roof_g(\sigma)}\le\norm{f-g}_\infty$, the stability statement
+of \texttt{rf-duality}. At a pure input $Q$ the only ensemble law is $\delta_Q$, since $\int(1-\Tr QP)\,\dd\mu(P)=0$ forces $P=Q$ almost surely.
+Thus the supremum over inputs reaches the largest pure-state error, giving
+\eqref{eq:fdf-roofs}, independently of $\lambda_{\min}$.
+\qedstep{1} \pf Steps $\langle1\rangle1$--$\langle1\rangle4$ give the symbol
+correspondence and its two closures. Applying step $\langle1\rangle5$ to
+$g=B_N f$ gives the roof convergence.
+\end{proof}
+
+Mean-square errors alone do not control roofs, even at a fixed mixed state.
+On the qubit sphere take $f_m(P)=-n_z^{2m}$. The uniform height has law
+$\dd n_z/2$ on $[-1,1]$, so $\norm{f_m}_2^2=1/(4m+1)$ tends to zero.
+The fair pole ensemble attains the pointwise lower bound $-1$ at $I/2$ for every $m$.
+
+For any ensemble law $\mu$, $\Tr(K\Gamma_N[\mu])=\int s_N(K)\,\dd\mu$.
+Taking the partial trace of $P^{\otimes(N+1)}$ gives $P^{\otimes N}$, so $\mu$
+specifies a compatible family of states, one per occupation. A single block-diagonal
+density matrix on Fock space also needs probabilities for the particle numbers.
+
+Changing $z$ to $e^{\ii\theta}z$ multiplies $z^{\otimes N}$, and indeed every
+vector in the $N$-particle sector over $V$, by $e^{\ii N\theta}$ under that rotation.
+A function on rays sees the same $P$ throughout this change, so for $p$ particles
+and $q$ conjugate particles the phase $e^{\ii(p-q)\theta}$ must cancel, requiring $p=q$.
+
+\begin{statement}[The vector representing a square-integrable function]
+Use \usehyp{H1}. In the Fock space over $V\oplus\bar V$, read $u\otimes\bar v$ as
+$\ket u\bra v$. At charge zero the two occupation numbers are equal, say $\ell$.
+Call a vector \emph{pair-free} when $\sum_i a_i b_i$ kills each of its components.
+At each $\ell$, $s_\ell$ maps the pair-free vectors bijectively onto $\mathcal H_\ell$,
+and on these vectors
+\begin{equation}\label{eq:fdf-constant}
+ \int\abs{s_\ell(K)}^2\,\dd\nu
+ =c_\ell\Tr(K^\dagger K),\qquad
+ c_\ell=\frac{1}{D_{2\ell}\binom{2\ell}{\ell}}
+       =\frac{(r-1)!(\ell!)^2}{(2\ell+r-1)!}.
+\end{equation}
+Consequently the unitary map from the charge-zero, pair-free space onto $L^2(\nu)$ is
+\begin{equation}\label{eq:fdf-unitary}
+ \begin{gathered}
+ \bigoplus_{\ell\ge0}
+ \left\{K_\ell\in\Sym^\ell V\otimes\Sym^\ell\bar V:
+              \left(\sum_i a_i b_i\right)K_\ell=0\right\}
+ \longrightarrow L^2(\nu),\\
+ (K_\ell)_{\ell\ge0}\longmapsto
+     \sum_{\ell=0}^\infty \frac{s_\ell(K_\ell)}{\sqrt{c_\ell}},
+ \qquad \sum_{\ell=0}^\infty \Tr(K_\ell^\dagger K_\ell)<\infty .
+ \end{gathered}
+\end{equation}
+The series converges in $L^2(\nu)$. For $r\ge2$ omitting the factors
+$1/\sqrt{c_\ell}$ gives a map with a proper dense range.
+\end{statement}
+
+\begin{proof}
+\step{1}{1} Removing a pair is $\ell$ times tracing out one particle.
+\pf In occupation bases for the two kinds of bosons the $(p,q)$ sector is
+$\Sym^pV\otimes\Sym^q\bar V$ with its ordinary tensor inner product. The matrix
+units at $p=q=\ell$ are therefore orthonormal for $\Tr(K^\dagger L)$.
+For $\ell\ge1$ put $C_i=(I^{\otimes(\ell-1)}\otimes\bra{e_i})|_{\Sym^\ell V}$.
+On an occupation vector with $n_i$ particles in mode $i$, the fraction of tensor
+words ending in $i$ is $n_i/\ell$. Hence $C_i$ lowers this occupation with coefficient
+$\sqrt{n_i/\ell}$ and $a_i=\sqrt\ell\,C_i$. The conjugate modes obey the conjugate
+formula. On matrices this gives
+\[
+ \left(\sum_i a_i b_i\right) K=\ell\sum_i C_i K C_i^\dagger
+       =\ell\,\Tr_1 K ,
+\]
+where $\Tr_1$ traces out one slot of the symmetric tensor. For the trace inner
+products, $\Tr_1$ is the adjoint of the lift $L\mapsto\Pi^{(\ell)}(L\otimes I_V)\Pi^{(\ell)}$,
+because both pairings equal $\Tr(K^\dagger (L\otimes I_V))$. Here operators on
+symmetric tensors are extended by zero on the orthogonal complement. Thus every
+level-$\ell$ matrix splits orthogonally into a lifted matrix and one with $\Tr_1 K=0$.
+At $\ell=0$ the whole vacuum sector is pair-free.
+
+\step{1}{2} A pair-free matrix of degree $\ell\ge1$ has a symbol orthogonal to lower
+degrees. Its squared norm is \eqref{eq:fdf-constant}.
+\step{2}{1} For $L$ on $\Sym^k V$, $0\le k\le\ell$, the function inner product is
+\[
+ \int \overline{s_\ell(K)}\,s_k(L)\,\dd\nu
+   = \frac{\Tr\!\left((K^\dagger\otimes L)\Pi^{(\ell+k)}\right)}{D_{\ell+k}} .
+\]
+\pf Multiply the two traces against $P^{\otimes\ell}$ and $P^{\otimes k}$ and apply
+\eqref{eq:fdf-moment} to their tensor product.
+
+\step{2}{2} Only permutations exchanging the two blocks can contribute.
+\pf The symmetric projector is the average of all $(\ell+k)!$ permutations of
+the tensor slots. In the trace with each permutation, each output index is
+identified with one input index and summed. If an output of $K^\dagger$ meets an
+input of $K^\dagger$, symmetry lets us move them to the last output and input slots
+of that matrix. Summing over the common index gives an entry of $\Tr_1 K^\dagger=0$. For $k<\ell$ there are
+too few inputs of $L$, so every term vanishes. For $k=\ell$, the survivors match
+all outputs of each block to the inputs of the other. There are $(\ell!)^2$ such
+permutations, and each gives $\Tr(K^\dagger L)$, since rearranging the slots within
+either block leaves its matrix entries unchanged. Dividing by $(2\ell)!D_{2\ell}$
+gives $c_\ell\Tr(K^\dagger L)$. At $\ell=0$ integration of constants gives $c_0=1$.
+
+\step{1}{3} The pair-free symbols exhaust each harmonic space.
+\pf In the splitting from step $\langle1\rangle1$, the symbols of the lifted matrices
+are exactly the polynomials of degree at most $\ell-1$ by the finite-occupation
+statement. The other summand is orthogonal to these polynomials by step
+$\langle1\rangle2$. Their sum comprises all degree-at-most-$\ell$ polynomials by
+the same bijection. The orthogonal complement is precisely the dictionary's
+$\mathcal H_\ell$, of dimension $D_\ell^2-D_{\ell-1}^2$ for $\ell\ge1$.
+For a qubit this is $2\ell+1$. At $\ell=1$ the three Pauli symbols span it.
+In particular every traceless Hermitian $W$ on a qubit satisfies
+$\int y_W^2\,\dd\nu=\Tr(W^2)/6$.
+
+\step{1}{4} Normalising level by level gives a unitary on the completed spaces.
+\pf The finite sums in \eqref{eq:fdf-unitary} preserve squared norms by orthogonality
+and \eqref{eq:fdf-constant}. Their domain is dense in the square-summable sequences
+of pair-free matrices by truncation. Their range consists of all polynomials and
+is dense in $L^2(\nu)$ by the first statement. Completing therefore gives the
+claimed unitary.
+
+\step{1}{5} Dropping the factors loses even some continuous functions when $r\ge2$.
+\pf Choose orthonormal modes $e_0,e_1$. For $\ell\ge1$ set
+$K_\ell=\ket{e_0^{\otimes\ell}}\bra{e_1^{\otimes\ell}}$. These matrices have
+squared Hilbert--Schmidt norm $\Tr(K_\ell^\dagger K_\ell)=1$, and their
+one-particle traces vanish because $\ip{e_1}{e_0}=0$. Writing $z_j=\ip{e_j}{z}$,
+their symbols are $(\bar z_0 z_1)^\ell$, uniformly bounded by $2^{-\ell}$ since
+$2\abs{z_0z_1}\le\abs{z_0}^2+\abs{z_1}^2\le1$.
+Their sum is continuous by uniform convergence. If it were the sum of unscaled
+symbols of a finite-norm sequence, projection onto $\mathcal H_\ell$ would fix
+each symbol to $s_\ell(K_\ell)$, and injectivity would fix each matrix to
+$K_\ell$. Their squared norms sum to infinity. The unscaled map is defined on the
+whole square-summable domain since $c_\ell\le1$, and its image contains the dense
+finite sums. For $r=1$ all positive-degree kernels vanish and the vacuum gives
+the single constant value.
+\qedstep{1} \pf Steps $\langle1\rangle1$--$\langle1\rangle5$ give the two norms,
+the unitary, and the obstruction for the unscaled sum.
+\end{proof}
+
+\paragraph{Exact check.}
+\texttt{test/fd-fock/check\_fd\_fock.py} integrates matrix-unit symbols using the
+uniform Bloch height and relative phase. At qubit levels $1,2,3$ the symbol Gram
+matrices have ranks $4,9,16$, matching the dimensions $(N+1)^2$ of the sphere
+polynomials. On the full pair-free kernels of dimensions $3,5,7$ they act by
+$1/6,1/30,1/140$. The integral of $y_Z^2$ is $1/3$. For $N=2$ both sides of the
+complex adjoint test are $2/5+2\ii/15$. At $r=3$, integration over the population
+triangle and phases gives rank $36$ and $c_2=1/90$ on a kernel of dimension $27$.
+
+\begin{remark}[Closest prior results]
+The vector form is a literature input. In Aschieri's 2025 thesis, Ch.~4
+(joint work with Ruba and Solovej), Eq.~(2.4) defines the contraction kernel,
+Prop.~4, Eqs.~(2.12)--(2.13), gives the isometric embedding with the factor
+$1/\sqrt{c_\ell}$ at equal occupations, and Prop.~5, Eq.~(2.16), gives the
+orthogonal sum on rays. The contribution here is the reading of the two kinds of
+bosons as particles and antiparticles. The same chapter gives the eigenvalues of
+$B_N$ in Prop.~11, Eq.~(4.4) (the input \texttt{in-berezin}), and its uniform
+convergence on continuous functions in Cor.~12.
+\end{remark}
+
+\begin{remark}[Proposed dictionary entries]
+In the entry on doubled modes, write the vector identification
+$u\otimes\bar v\leftrightarrow\ket u\bra v$ and the unitary map
+\eqref{eq:fdf-unitary}. They fix the order of the two kinds of bosons and the
+normalisation of a sum over degrees.
+\end{remark}
+
+\begin{remark}[Is this the natural form?]
+A condensate expectation gives the polynomial that an experiment reads.
+Lifting an operator by one particle repeats its symbol. The matrices killed by
+partial trace give exactly the new, orthogonal functions at that degree. Normalising
+each level gives the mean-square norm. For roofs, \eqref{eq:fdf-roofs} identifies
+the error exactly in the uniform norm.
+\end{remark}

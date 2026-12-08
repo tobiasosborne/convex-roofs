@@ -1,0 +1,121 @@
+"""Do the symbol ranks, pair-free norms and Toeplitz adjoint agree exactly?
+
+From the repository root:
+    bin/light -- .venv/bin/python test/fd-fock/check_fd_fock.py
+All ranks, null spaces and integrals use exact arithmetic.
+"""
+
+from functools import cache
+from itertools import combinations_with_replacement, product
+from math import comb, factorial, prod
+
+import sympy as sp
+
+
+def occupations(r, n):
+    return [tuple(modes.count(i) for i in range(r))
+            for modes in combinations_with_replacement(range(r), n)]
+
+
+@cache
+def interval_moment(a, b):
+    """Integral of t**a * (1-t)**b on [0,1], by polynomial integration."""
+    return sum((-1)**j * sp.Rational(comb(b, j), a + j + 1)
+               for j in range(b + 1))
+
+
+def population_moment(powers):
+    # For a qubit t=(1+n_z)/2 is uniform. For a qutrit the populations
+    # are uniform on the triangle, by normalising three independent exponentials.
+    if len(powers) == 2:
+        return interval_moment(*powers)
+    a, b, c = powers
+    # Use populations (x, (1-x)y, (1-x)(1-y)); the density is 2(1-x).
+    return 2 * interval_moment(a, b + c + 1) * interval_moment(b, c)
+
+
+def symbol_gram(r, level, units):
+    weights = {a: sp.sqrt(factorial(level) // prod(map(factorial, a)))
+               for a in occupations(r, level)}
+    gram = sp.zeros(len(units))
+    for row, (a, b) in enumerate(units):
+        for col, (c, d) in enumerate(units):
+            # In conjugate(s(|a><b|)) * s(|c><d|), phase integration
+            # requires equal counts of z_i and conjugate(z_i) for every i.
+            powers = tuple(x + y for x, y in zip(a, d))
+            if powers == tuple(x + y for x, y in zip(b, c)):
+                gram[row, col] = (weights[a] * weights[b] * weights[c] * weights[d]
+                                  * population_moment(powers))
+    return gram
+
+
+def pair_annihilator(r, level, units):
+    smaller = list(product(occupations(r, level - 1), repeat=2))
+    rows = {unit: row for row, unit in enumerate(smaller)}
+    pair = sp.zeros(len(smaller), len(units))
+    for col, (a, b) in enumerate(units):
+        for i in range(r):
+            if a[i] and b[i]:
+                left, right = list(a), list(b)
+                left[i] -= 1
+                right[i] -= 1
+                pair[rows[tuple(left), tuple(right)], col] += sp.sqrt(a[i] * b[i])
+    return pair
+
+
+def check_level(r, level):
+    basis = occupations(r, level)
+    units = list(product(basis, repeat=2))
+    gram = symbol_gram(r, level, units)
+    rank = gram.rank()
+    assert rank == len(units)
+    if r == 2:
+        # Modulo x*x+y*y+h*h=1, use h to power zero or one.
+        bloch_dimension = comb(level + 2, 2) + comb(level + 1, 2)
+        assert rank == bloch_dimension == (level + 1)**2
+
+    vectors = pair_annihilator(r, level, units).nullspace()
+    assert len(vectors) == len(units) - len(occupations(r, level - 1))**2
+    kernel = sp.Matrix.hstack(*vectors)
+    # Read the constant off an integrated unit matrix symbol with disjoint modes.
+    index = units.index((basis[0], basis[-1]))
+    measured = gram[index, index]
+    expected = sp.Rational(1, comb(2 * level + r - 1, r - 1) * comb(2 * level, level))
+    assert measured == expected
+    # This also tests orthogonality to the whole complement, for every kernel vector.
+    assert (gram * kernel - measured * kernel).applyfunc(sp.simplify).is_zero_matrix
+    print(f"r={r}, degree={level}: symbol rank={rank}, pair-free dimension={len(vectors)}, c={measured}")
+
+
+def check_adjoint():
+    # N=2, f=(1+i)(n_x+i n_y)^2, K=(2+i)|00><11|.
+    # Integrate the function pairing directly in Bloch height h.
+    height = sp.symbols("h", real=True)
+    lhs = sp.integrate((2 - sp.I) * (1 + sp.I) * (1 - height**2)**2 / 4,
+                       (height, -1, 1)) / 2
+
+    # Integrate the full operator against f in latitude t and phase q=exp(i phi).
+    # In the occupation basis the condensate amplitudes are radial[j] * q**j.
+    t = sp.symbols("t", real=True)
+    q = sp.symbols("q", nonzero=True)
+    radial = [1 - t, sp.sqrt(2 * t * (1 - t)), t]
+    f = (1 + sp.I) * 4 * t * (1 - t) * q**2
+    toeplitz = sp.zeros(3)
+    for i, j in product(range(3), repeat=2):
+        integrand = sp.expand(f * radial[i] * radial[j] * q**(i - j))
+        toeplitz[i, j] = 3 * sp.integrate(integrand.coeff(q, 0), (t, 0, 1))
+    operator = sp.zeros(3)
+    operator[0, 2] = 2 + sp.I
+    rhs = sp.expand(sp.trace(operator.H * toeplitz) / 3)
+    assert sp.simplify(lhs - rhs) == 0
+    print(f"N=2 adjoint: both pairings = {rhs}")
+
+
+if __name__ == "__main__":
+    for parameters in [(2, 1), (2, 2), (2, 3), (3, 2)]:
+        check_level(*parameters)
+    height = sp.symbols("h", real=True)
+    z_second_moment = sp.integrate(height**2, (height, -1, 1)) / 2
+    assert z_second_moment == sp.trace(sp.diag(1, -1)**2) / 6
+    print(f"qubit Z: integral of squared symbol = {z_second_moment}")
+    check_adjoint()
