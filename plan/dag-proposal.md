@@ -58,7 +58,7 @@ Main line (vital, in order): `rf-duality` → `fd-fock` → `bo-lift` → `bo-la
 | bo-lastparticle | B6: keep the last particle (with the pure-state draw), exact mean, $O(k^2/N)$ marginal error and the growing-$k$ bound, no $\lambda_{\min}$. **Vital** | fd-fock, in-chiribella | `bos` 6 |
 | bo-twobody | B7: $R_f-L_N^{\rm pol}\le t(K_2)/(N-1)$, attained | bo-lift, in-jwx | `bos` 7–8 |
 | bo-toeplitz | B8: two-sided bound for continuous costs | bo-lastparticle | `bos` 9 |
-| bo-freebose | B9: free-boson thermal states are condensate mixtures | fd-fock | `anal` 12, `symp` 11 |
+| bo-freebose | B9: free-boson thermal states are condensate mixtures; the closed form of $Z_1$ (with the continuous limit at repeated eigenvalues) | fd-fock | `anal` 12, `symp` 11 |
 | sh-series | C3: the power-trace series for the entropy, a finite-body observable with error $d_A/((L+1)\ln2)$ | fd-fock | `meas` 12, `anal` 14 |
 | sh-rates | C5: three operational rates of a source of independent $N$-boson blocks; $\mathrm{E_F}$ as a two-limit minimum at fixed density | bo-formation, in-matsumoto07, in-devetakwinter | `form` 9, 16 |
 | sh-nonadd | C7: non-additivity lives inside one boson; flagged example | bo-limits | `form` 11 |

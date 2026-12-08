@@ -134,7 +134,7 @@ Each line: statement; depends on; status; source. ``Line'' letters are used in
 occupation vector $\alpha=(\alpha_1,\dots,\alpha_r)$, $\abs\alpha=\sum\alpha_i$ and $\alpha!=\prod\alpha_i!$.
 $t(K_2)$: the largest, over unit vectors $z$, of the sum of singular values of the two-particle vector
 $K_2(z\otimes z)$ after projecting away everything with a particle left in $z$, read as an $r\times r$
-matrix (Jeronimo--Wu--Xu eq.~(3.16); a vector with two singular values $1/\sqrt2$ gives $\sqrt2$).
+matrix of labelled coefficients $\zeta_{ij}$ in $\sum_{ij}\zeta_{ij}e_i\otimes e_j$ (Jeronimo--Wu--Xu eqs.~(3.12), (3.16); a vector with two singular values $1/\sqrt2$ gives $\sqrt2$).
 $f^\lambda$: the dimension of the permutation irreducible labelled by the Young diagram $\lambda$;
 $d_\lambda=\dim U_\lambda^A\dim U_\lambda^B$: the dimension of the Schur sector $Q_\lambda$ (two qubits, $N=1$:
 $d_{(1)}=4=D_1$). A \emph{face} of the state space is the set of states supported in a fixed
@@ -142,7 +142,7 @@ subspace; its interior is the full-rank states there. A function $u$ is \emph{to
 $\rho$ by a smooth $\varphi$ if $\varphi\le u$ near $\rho$ with equality at $\rho$. Covariances $C_\mu$ are taken on traceless Hermitian matrices, and a fitted field is unique only
 up to adding a multiple of $I$; witnesses $W$ in A2, A4, A5 range over all Hermitian matrices (with
 $f=1$, only $W=I$ gives zero error) (uniform qubit: $C=I_3/6$ in the basis
-$X/\sqrt2,Y/\sqrt2,Z/\sqrt2$). $\beta=1/\tau$. In E3, $\alpha=h^2(1-r\lambda_{\min})/[r\lambda_{\min}(1-h^2)]$. The
+$X/\sqrt2,Y/\sqrt2,Z/\sqrt2$). $\beta=1/\tau$. In E3, $\kappa=h^2(1-r\lambda_{\min})/[r\lambda_{\min}(1-h^2)]$. The
 \emph{essential} infimum (supremum) of $s$ under $\mu$ is the largest $c$ with $s\ge c$ (the least $c$ with
 $s\le c$) with probability one. \emph{Husimi rounding}: measure all $N$ bosons with the condensate
 measurement and use the law of the outcome. \emph{Born selection}: keep outcome $i$ of a random frame
@@ -205,7 +205,9 @@ promises speed in $r$; the open question is typical-case behaviour.
 $\Sym^NV$ onto polynomials of degree $\le N$ in the entries of $P$ (Hermitian $\leftrightarrow$ real); their union is
 uniformly dense in the continuous functions, and its $L^2(\nu)$ closure is the square-integrable ones; $T_N/D_N$ is the adjoint of $s_N$.
 \emph{Vector form:} $L^2(\nu)\cong\bigoplus_\ell\{\psi\in\Sym^\ell V\otimes\Sym^\ell\bar V:(\textstyle\sum_ia_ib_i)\psi=0\}$, with
-inner products equal up to $c_\ell=1/(D_{2\ell}\binom{2\ell}\ell)$. ---
+the map sends a vector $K$ (an operator on $\Sym^\ell V$) to its symbol, and
+$\norm{s_\ell(K)}_{L^2(\nu)}^2=c_\ell\Tr(K^\dagger K)$ for $K$ in the kernel, $c_\ell=1/(D_{2\ell}\binom{2\ell}\ell)$ (qubit, $\ell=1$:
+$c_1=1/6$, $\int y_W^2\dd\nu=\Tr W^2/6$ for traceless $W$). ---
 none --- \stt{drafted} (operator form), \stt{cited} (vector form: Aschieri, thesis ch.~4, Props.~4--5,
 eqs.~(2.12)--(2.16), with the same constant; checked numerically in five cases by the Opus seat) ---
 \src{bos}~2, \src{muse}~S4, \src{symp}~14. New here is only the reading as particles and antiparticles.
@@ -329,11 +331,12 @@ states and satisfies $\lambda_{\rm low}(D^2u)=0$ in the touching-test sense in t
 every face of rank $\ge2$; lower tests have $r-1$ nonpositive eigenvalues. Imposing it on full-rank
 states only loses uniqueness (qutrit example). --- A2 --- \stt{drafted} --- \src{anal}~3--4; prior:
 Oberman--Silvestre 2011.
-\item \textbf{Curvature at positive temperature.} $D^2\roof_\tau=\tau C_{p_\tau\nu}^{-1}$ and, for every
+\item \textbf{Curvature at positive temperature.} The Gibbs density $p_\tau$ with mean exactly $\rho$
+exists (node \texttt{an-fieldfit}); $D^2\roof_\tau=\tau C_{p_\tau\nu}^{-1}$ and, for every
 $\mu\in\mathcal M(\rho)$, $\lambda^\downarrow_{r-1}(C_\mu)\ge\lambda_{\min}/(r^2-r+1)$; equality for the
 uniform qubit. --- A2 --- \stt{verified} (the covariance bound) --- \src{anal}~5--6; \src{neon-verify-2}~V4.
 \item \textbf{Cooling.} For a cap radius $0<h^2<r\lambda_{\min}$ (with $h<1$):
-$0\le\roof_\tau-\roof_f\le m_f(h)+\alpha\osc f+2(r-1)\tau\ln(1/h)$; weak limits
+$0\le\roof_\tau-\roof_f\le m_f(h)+\kappa\osc f+2(r-1)\tau\ln(1/h)$; weak limits
 optimal; the limit need not be atomic. --- E2 --- \stt{drafted} --- \src{anal}~7, \src{symp}.
 \item \textbf{Exact reweighting path.} $\partial_\beta p=-p(f-\Pi_pf)$ with $\Pi_p$ the least-squares
 prediction by observables; excess cost $=\int_\beta^\infty\norm{f-\Pi_pf}^2$, the mean square taken under $p\,\dd\nu$; predictors are

@@ -130,7 +130,8 @@ the orthogonal projection of $L^2(\nu)$ onto $\mathcal H_\ell$. Qubit: the spher
 degree $\ell$ on the Bloch sphere, of dimension $2\ell+1$.
 \item[Doubled modes.] $\bar V$ is the complex-conjugate space; $b_i^\dagger,b_i$ create and annihilate a
 boson of this second kind (an ``antiparticle'') in $\bar e_i$. A pure state $P=\ket z\bra z$ is sent to
-$\ket z\otimes\ket{\bar z}$. The pair annihilator is $\sum_ia_ib_i$; on $\Sym^\ell V\otimes\Sym^\ell\bar V$, read as
+$\ket z\otimes\ket{\bar z}$. The \emph{charge} is the number of bosons of the first kind minus that of the second. The pair
+annihilator is $\sum_ia_ib_i$; on $\Sym^\ell V\otimes\Sym^\ell\bar V$, read as
 operators on $\Sym^\ell V$, it is the partial trace over one particle. $c_\ell=1/(D_{2\ell}\binom{2\ell}\ell)$ is
 the constant relating the $L^2(\nu)$ and Fock inner products at level $\ell$ (Aschieri 2025, ch.~4, Props.~4--5; node \texttt{fd-fock}).
 Qubit, $\ell=1$: the vectors killed by the pair annihilator are the traceless $2\times2$ matrices.
@@ -155,7 +156,8 @@ $H_N=\binom Nk^{-1}\sum_{\abs I=k}(K_k)_I$ on $\Sym^NV$, the average of $K_k$ ov
 sets $I$ of particles. It is intensive: $s_N(H_N)=f$.
 \item[Two-body excitation norm.] For a two-body operator $K_2$, $t(K_2)$ is the largest, over unit
 $z\in V$, of the sum of singular values of the vector $K_2(z\otimes z)$ with every component having a
-particle in $z$ removed, read as an $r\times r$ matrix (Jeronimo--Wu--Xu eq.~(3.16)). A vector with two
+particle in $z$ removed, read as an $r\times r$ matrix of labelled coefficients $\zeta_{ij}$ in $\sum_{ij}\zeta_{ij}e_i\otimes e_j$
+(Jeronimo--Wu--Xu eqs.~(3.12), (3.16)). A vector with two
 singular values $1/\sqrt2$ contributes $\sqrt2$.
 \item[Toeplitz operator, Husimi density, Berezin transform.] For a function $f$ and a state $\Gamma$
 on $\Sym^NV$,

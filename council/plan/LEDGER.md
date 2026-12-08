@@ -6,7 +6,7 @@ Rounds: 2 of at most 3 (in progress)
 |---|---|---|---|
 | GPT-6.2 Astra (A) | 6/10 | 7/10 | |
 | Gemini Neon (G) | waiting (Gemini quota on hold) | | |
-| Muse Wonder Full (M) | 6/10 | | |
+| Muse Wonder Full (M) | 6/10 | 8/10 | |
 | Claude Opus 5.5 (C) | 7/10 | 8/10 | |
 
 ## Findings
@@ -57,3 +57,10 @@ Rounds: 2 of at most 3 (in progress)
 | A14 | Astra | 2 | major | Interacting bosons do realise nonlinear Gibbs laws (Gottlieb Prop. 4, quadratic costs; general continuous costs via the Toeplitz product estimate). | Accept. Br5 rewritten: quadratic case cited, general case a guess and node target. | fixed |
 | A15 (= C11) | Astra | 2 | major | Huang Thm. 1 is about E_F itself. | Accept; fixed with C11. | fixed |
 | A16 | Astra | 2 | blocker | The Z_1 sum needs distinct eigenvalues. | Accept; continuous limit stated, Z_1(0)=1. | fixed |
+| M1-M10 | Muse | 2 | — | Muse confirms all ten round-1 findings fixed and accepts the partial ruling on M10 (Z_1). | — | closed |
+| M11 (with A10, A16) | Muse | 2 | blocker | E3's h-range and Z_1's distinct-eigenvalue condition dropped. | Accept; fixed with A10, A16. | fixed |
+| M12 (with C10, A12) | Muse | 2 | major | Vector form mistagged; the map and the side of c_l not printed; conj(V), b_i, charge undefined. | Accept. Map and equation printed with the qubit check; tagged cited; charge defined in the dictionary. | fixed |
+| M13 (with C9) | Muse | 2 | major | d_lambda ambiguous; t(K_2) coefficient convention unstated; two alphas. | Accept. d_lambda fixed; labelled-coefficient convention of JWX eq. (3.12) stated; E3's constant renamed kappa. | fixed |
+| M14 (= C11) | Muse | 2 | minor | Huang theorem numbers. | Accept; fixed. | fixed |
+| M15 | Muse | 2 | minor | No node owns Z_1; an-fieldfit not in the chain. | Accept. Z_1 in bo-freebose; an-fieldfit named in E2. | fixed |
+| M16 (= A2) | Muse | 2 | minor | Odd-N minimum is a mixture. | Accept; fixed. | fixed |
