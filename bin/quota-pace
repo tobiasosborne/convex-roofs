@@ -1,0 +1,124 @@
+#!/usr/bin/env python3
+"""Is each provider at or under quota pace?  Run before every dispatch.
+
+Question: for every usage window of Claude, Codex, Gemini and Muse, is the share used no larger
+than the share of the window that has elapsed (minus a buffer)?
+
+Command:  bin/quota-pace            # table and a go/hold verdict per provider
+          bin/quota-pace --json     # the same, machine-readable
+          bin/quota-pace --buffer 5 # buffer in percentage points (default 3)
+
+Sources, read only, nothing cached, no account details printed:
+  claude, codex : the installed `quota --json` tool
+  gemini        : ~/.t3/caches/antigravity.json  (usageLimits, written by T3 Code)
+  muse          : ~/.t3/caches/muse.json         (no window is published there today)
+
+Verdict per provider: `go` when every window of a day or longer has used <= elapsed - buffer
+and every shorter window (a session cap, not a pace) has used < 85%; `hold` otherwise; `unknown`
+when no window can be read.
+"""
+import argparse
+import json
+import re
+import subprocess
+import sys
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+T3 = Path.home() / ".t3" / "caches"
+
+
+def when(s):
+    return datetime.fromisoformat(s.replace("Z", "+00:00"))
+
+
+def from_cli():
+    try:
+        out = subprocess.run(["quota", "--json"], capture_output=True, text=True, timeout=30)
+        vendors = json.loads(out.stdout)
+    except Exception:
+        return {}
+    rows = {}
+    for v in vendors:
+        now = when(v.get("server_time") or v.get("fetched_at"))
+        ws = []
+        for w in v.get("windows") or []:
+            m = re.match(r"PT(\d+)H", w.get("length") or "")
+            if not m or not w.get("resets_at"):
+                continue
+            length = timedelta(hours=int(m.group(1)))
+            elapsed = 1 - (when(w["resets_at"]) - now) / length
+            ws.append(dict(label=w.get("label"), used=float(w.get("used") or 0),
+                           elapsed=min(max(elapsed, 0.0), 1.0), resets=w["resets_at"],
+                           locked=w.get("locked_reason"), short=length < timedelta(days=1)))
+        rows[v.get("vendor")] = ws
+    return rows
+
+
+def from_t3(name):
+    try:
+        d = json.loads((T3 / f"{name}.json").read_text())
+    except Exception:
+        return None, None
+    lim = d.get("usageLimits")
+    if not lim:
+        return [], None
+    now = datetime.now(timezone.utc)
+    ws = []
+    for w in lim.get("windows") or []:
+        if not w.get("resetsAt") or not w.get("windowDurationMins"):
+            continue  # window not started: nothing used, nothing elapsed
+        length = timedelta(minutes=w["windowDurationMins"])
+        elapsed = 1 - (when(w["resetsAt"]) - now) / length
+        ws.append(dict(label=w.get("label"), used=float(w.get("usedPercent") or 0) / 100,
+                       elapsed=min(max(elapsed, 0.0), 1.0), resets=w["resetsAt"], locked=None,
+                       short=length < timedelta(days=1)))
+    return ws, lim.get("checkedAt")
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--json", action="store_true")
+    ap.add_argument("--buffer", type=float, default=3.0)
+    a = ap.parse_args()
+    buf = a.buffer / 100
+
+    cli = from_cli()
+    gem, gem_at = from_t3("antigravity")
+    gem = [w for w in (gem or []) if "Gemini" in (w["label"] or "")]
+    muse, muse_at = from_t3("muse")
+    table = {"claude": (cli.get("claude"), "quota tool, live"),
+             "codex": (cli.get("codex"), "quota tool, live"),
+             "gemini": (gem, f"T3 cache, read {gem_at}"),
+             "muse": (muse, f"T3 cache, read {muse_at}")}
+
+    result = {}
+    for prov, (ws, src) in table.items():
+        if not ws:
+            result[prov] = dict(verdict="unknown", source=src, windows=[])
+            continue
+        ok = all((w["used"] < 0.85 if w["short"] else w["used"] <= w["elapsed"] - buf)
+                 and not w["locked"] for w in ws)
+        result[prov] = dict(verdict="go" if ok else "hold", source=src, windows=ws)
+
+    if a.json:
+        json.dump(result, sys.stdout, indent=1)
+        print()
+        return
+    print(f"{'provider':8} {'window':28} {'used':>6} {'elapsed':>8} {'margin':>7}  resets (UTC)")
+    for prov, r in result.items():
+        for w in r["windows"]:
+            margin = "   cap" if w["short"] else f"{(w['elapsed'] - w['used']) * 100:+6.1f}"
+            print(f"{prov:8} {str(w['label'])[:28]:28} {w['used']*100:5.0f}% {w['elapsed']*100:7.1f}% "
+                  f"{margin}  {w['resets'][:16]}")
+        if not r["windows"]:
+            print(f"{prov:8} {'(no window published)':28}")
+    print()
+    for prov, r in result.items():
+        print(f"{prov:8} {r['verdict']:8} [{r['source']}]")
+    print(f"\nRule: dispatch to a provider only on `go` (used <= elapsed - {a.buffer:g} points). "
+          "Windows under a day are caps (hold at 85%). `unknown`: one job at a time.")
+
+
+if __name__ == "__main__":
+    main()

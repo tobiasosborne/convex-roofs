@@ -1,17 +1,19 @@
 # Convex roofs as a many-body problem
 
 The convex roof of a function `f` on pure states is its cheapest average over all ways of writing
-a mixed state `ρ` as a mixture of pure states. The entanglement of formation is one; a quarter of
-the quantum Fisher information is another, and that one has a closed formula. This repo asks
-which roofs can be computed exactly, how to compute any roof with a certificate, and what the
-problem looks like when a mixture of pure states is read as a mixture of Bose condensates.
+a mixed state `ρ` as a mixture of pure states. The entanglement of formation is one. The thesis
+of this repo is that the construction has a natural home, probability measures on the set of pure
+states, and that from there it becomes a problem about many bosons. We want those connections
+proved, in their most natural form, and from them a plain explanation of the entanglement of
+formation from several points of view.
 
 **Status, 2026-12-08: set up, nothing proved.** The repo starts from an AI research session kept
 verbatim in [`session/`](session/README.md). The session is the direction. It is not a result.
 
 | Read | For |
 |---|---|
-| [`NORTHSTAR.md`](NORTHSTAR.md) | The three questions and what done means (draft, to be ratified) |
+| [`NORTHSTAR.md`](NORTHSTAR.md) | The thesis, the points of view and what done means |
+| [`waves/`](waves/) | The brief and the report of each wave of work |
 | [`summary/summary.pdf`](summary/summary.pdf) | The current state in plain language |
 | [`session/README.md`](session/README.md) | The session: reading order, what was re-run, what a first reading found |
 | [`dag.md`](dag.md) | The statements to prove, check or refute, with their status |

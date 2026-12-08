@@ -84,3 +84,13 @@ test checks the refusal) · **Unresolved / failed** (plainly) · **Proposed dict
 Stop when the node file contains the complete result, or a precise account of exactly where and why
 it fails. Reply in 5–15 lines: what is delivered, the key numbers against exact results, what
 failed or is unresolved, and every file you wrote.
+
+## The two standards (CLAUDE.md)
+
+- **Elementary.** Your reader knows linear algebra, probability, basic quantum mechanics and what
+  a Fock space is. Define anything else where you use it, in those terms, with the smallest
+  example. Give the literature's name for it once, in passing. Introduce a definition only if the
+  argument needs it.
+- **From the Book.** Look for the statement and the proof that feel inevitable. End the node
+  with a remark headed "Is this the natural form?": what a better formulation might be, or why
+  this one is it.

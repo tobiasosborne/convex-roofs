@@ -15,8 +15,16 @@ cited theorems were read locally, its own derivations are unreviewed.
 Rows marked ★ are the questions of `NORTHSTAR.md`; they have no precise statement yet and the
 advisor states them.
 
+`NORTHSTAR.md` was reset on 2026-12-08 to the user's thesis. The `fd-*` rows are new. The rows below
+them predate it and will be reorganised by the wave-1 plan (`waves/wave-01.md`).
+
 | id | statement (one line) | depends on | status | worker | reviewer |
 |---|---|---|---|---|---|
+| **Foundations: the thesis of `NORTHSTAR.md` (user's brief, 2026-12-08)** | | | | | |
+| fd-ensembles | **The warm-up.** The probability measures `μ` on pure states with `∫ P dμ = ρ` correspond exactly to the decompositions of `ρ`; the finite case is the unitary freedom of ensembles (Schrödinger 1936; Hughston–Jozsa–Wootters 1993). To state and prove for all measures, in its most natural form | — | open (statement to be fixed in wave 1; first node, and the style exemplar for the two standards) | — | — |
+| fd-fock | The exact relation between square-integrable functions on `CP^{d-1}` and the bosonic Fock space over `C^d`, in the form most natural for roofs | in-definetti, in-berezin | open (no statement yet; wave 1 plan) | — | — |
+| fd-field ★ | The roof written with creation and annihilation operators, as a lowest-energy problem for a Bose field at a fixed one-particle density matrix (second-quantised sense of Bratteli–Robinson; no space dimension) | fd-fock, bo-lift | open (no statement yet; the user's sentence on this is unfinished; wave 1 plan) | — | — |
+| fd-views ★ | The overview: the entanglement of formation explained from each point of view (probability, many bosons, symplectic geometry, differential equations), with the connections between them | all | open (the target of `NORTHSTAR.md`) | — | — |
 | **Inputs from the literature** | | | | | |
 | in-yu | `F_Q(ρ,A) = 4 × (convex roof of Var(A))` for every finite-rank `ρ` and Hermitian `A` (Yu 2013, eq. (4), with `F` as in eq. (1) and the optimal ensemble of eq. (8); no numbered theorem). Tóth–Petz 2013 prove it for rank 2 with zero-diagonal `A` (Theorem 2) and conjecture the rest (Conjecture 1) | — | input (one reader, 2026-12-08; Yu's proof is 1.5 pages and was read for the construction, not for gaps) | — | — |
 | in-wootters | Closed formula for `E_F` of two qubits through the concurrence (Wootters 1998) | — | open (to become `input`; local copy present, equation numbers not yet extracted) | — | — |

@@ -11,6 +11,20 @@ when that is the truth.
 This repo starts from an AI research session (`session/`). It reads well and it is unreviewed.
 Mine it for ideas; re-derive and re-check everything you take from it; never copy its numbers.
 
+## The two standards
+
+**From the Book.** We want the statement and the proof that feel inevitable. A node can be
+correct and still not be finished: if a reviewer or the advisor sees a more natural statement or
+a shorter proof, the node is restated. Each node file ends with a short remark, "Is this the
+natural form?", that says what a better formulation might be, or why this one is it.
+
+**Elementary and self-contained.** The reader knows linear algebra, probability, basic quantum
+mechanics and what a Fock space is. Nothing else is assumed. A notion beyond that is defined on
+the spot in those terms, with the smallest example (usually one qubit, where the pure states are
+the Bloch sphere), and only if the argument needs it. The name the literature uses for it is
+given once, in passing, so that the reader can look it up. Build as few definitions as possible.
+The model is `~/Projects/PicoGPT.jl`.
+
 ## Layout
 
 | Path | What it is |
@@ -27,6 +41,11 @@ Mine it for ideas; re-derive and re-check everything you take from it; never cop
 | `runs/<node>/` | Outputs that nodes hand to each other: plain data files with their parameters and the commit that made them. |
 | `summary/summary.tex` | The current state for an MSc physics student who has never seen this repo. |
 | `explore/<topic>/` | Research notes and surveys that are not nodes. Each claim in them carries its own verification flag; a `dag.md` row may point to one. |
+| `plan/` | The argument plan: `plan/drafts/` (independent drafts and their common `BRIEF.md`), `plan/plan.tex` (the synthesis). |
+| `council/<topic>/` | Reviews of a plan or of a headline result by four models from four providers, with a `LEDGER.md` of scores and findings. |
+| `waves/` | `wave-NN.md`: the advisor's brief for a wave of work. `wave-NN-report.md`: the orchestrator's report. |
+| `design/` | The design package (in preparation). Until the user selects a direction, documents keep the plain style of `nodes/macros.tex`. |
+| `bin/quota-pace` | Says, per provider, whether usage is at or under pace. Run before every dispatch. |
 | `scratch/<node>/` | Untracked working space. |
 
 ## Rules
@@ -56,10 +75,12 @@ Mine it for ideas; re-derive and re-check everything you take from it; never cop
    called new, its file names the closest prior result, read locally, and states the difference.
 8. **References.** Read the local source in `refs/` before citing it; cite by theorem or
    equation number. Nothing is quoted from memory. If a source is missing, fetch it or say so.
-9. **Review: at most two rounds.** The reviewer is a different model from the author. Round 1:
-   accept if only minor issues remain (they are fixed without another review). Round 2 only if
-   round 1 found major issues, and it is final: accept or reject. Never a third round. A rejected
-   node goes to the advisor, who restates it as `<id>-2`, splits it or reroutes around it.
+9. **Review: at most three rounds.** The reviewer is a different model from the author, from a
+   different provider where possible. Round 1: accept if only minor issues and nits remain (they
+   are fixed without another review). Round 2 only if round 1 found a major issue. Round 3 only
+   for a result the plan marks as vital, and only if round 2 still found a blocker; it is final.
+   A rejected node goes to the advisor, who restates it as `<id>-2`, splits it or reroutes
+   around it.
 10. **Summary.** `summary/summary.tex` is updated whenever a node changes status. It says plainly
     what is proved, what is numerical, what is open and what failed.
 
@@ -81,14 +102,28 @@ outside it with an error, and tests the refusal. Run everything under `bin/light
 
 ## Who does what
 
-The roster is carried over from `~/Projects/FQHE`; change it here if it changes.
+Set by the user on 2026-12-08.
 
-- **Advisor** (Claude Fable 5.2): owns `NORTHSTAR.md`; rules on rejected nodes and changes of
-  direction; states the nodes that are still questions.
-- **Orchestrator** (Claude Opus 5.5): dispatches workers and reviewers; keeps `dag.md`,
-  `dictionary.tex`, `summary/` and this file current; is the only one who commits.
-- **Workers and reviewers**: write only in their own node's paths (`nodes/<id>.*`, `src/<id>/`,
+- **Advisor and project lead** (Claude Fable 5.2): owns the project and `NORTHSTAR.md`; writes
+  the brief for each wave; rules on plans, on rejected nodes and on changes of direction; decides
+  what is vital. Fable is never used as a subagent or worker.
+- **Orchestrator** (Claude Opus 5.5), one per wave: dispatches workers and reviewers; keeps
+  `dag.md`, `dictionary.tex`, `summary/` and this file current; is the only one who commits, and
+  stages only the paths of its own wave.
+- **Prover of choice**: GPT-6.2 Astra (`codex`, `gpt-6.2-astra`, reasoning effort `xhigh`).
+- **Ideas, proofs, code, all-round work**: Gemini 4 Neon (`antigravity`, `gemini-4-neon`).
+- **Design and code**: Claude Opus 5.5. Sonnet and Haiku for reading, fetching and checking.
+- **A different take**: Muse (`muse`, `muse-wonder-full-1.0`), asked for an independent view.
+- **Workers and reviewers** write only in their own node's paths (`nodes/<id>.*`, `src/<id>/`,
   `test/<id>/`, `runs/<id>/`, `scratch/<id>/`, or the paths their brief names). No commits.
+
+## Pace
+
+Work at quota pace on Claude, Codex, Gemini and Muse: over each weekly window, the share used
+follows the share of the week that has passed. Run `bin/quota-pace` before every dispatch.
+Dispatch to a provider only when it says `go`. On `hold`, give that provider's work to no one
+else; do other work or wait. Muse publishes no window here: one Muse job at a time. Reset
+credits and paid extra usage are the user's to spend, never ours.
 
 ## Housekeeping
 

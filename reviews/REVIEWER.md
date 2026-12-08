@@ -33,14 +33,21 @@ sizes behind each claim, and whether each claim is stated at its true strength.
 
 Write `reviews/<id>.md`:
 ```
-# Review of <id> — round <1|2>
+# Review of <id> — round <1|2|3>
 Reviewer: <model>
-Verdict: ACCEPT | FIX NEEDED | REJECT        (round 2: only ACCEPT or REJECT)
+Verdict: ACCEPT | FIX NEEDED | REJECT        (final round: only ACCEPT or REJECT)
+## Blockers (the statement is false, or the proof has a gap with no visible repair)
 ## Major issues (numbered; each: where, what is wrong or missing, what would fix it)
 ## Minor issues and nits
+## The two standards
+Elementary: every notion beyond linear algebra, probability, basic quantum mechanics and Fock
+space that is used without being defined on the spot (list them; an undefined one is a major issue).
+From the Book: is this the natural statement, and is there a shorter proof? Say what you would change.
 ## Checked (what you verified and how, including numbers and commands)
 ```
-Round 1: ACCEPT if only minor issues or nits remain; FIX NEEDED if there are major issues; REJECT
-only if the approach is unsound beyond repair. Round 2 is final: ACCEPT if only minor issues
-remain, otherwise REJECT. For round 2, append a new section to the existing file; do not delete
-round 1. Reply with the verdict line and the titles of the major issues.
+At most three rounds. Round 1: ACCEPT if only minor issues or nits remain; FIX NEEDED if there
+are major issues or blockers; REJECT only if the approach is unsound beyond repair. Round 2 is
+final for an ordinary node: ACCEPT if only minor issues remain, otherwise REJECT. A node whose
+brief says it is vital gets a round 3 if round 2 still finds a blocker, and round 3 is final. For
+a later round, append a new section to the existing file; do not delete earlier rounds. Reply
+with the verdict line and the titles of the blockers and major issues.
