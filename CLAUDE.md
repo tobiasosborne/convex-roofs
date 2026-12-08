@@ -44,7 +44,8 @@ The model is `~/Projects/PicoGPT.jl`.
 | `plan/` | The argument plan: `plan/drafts/` (independent drafts and their common `BRIEF.md`), `plan/plan.tex` (the synthesis). |
 | `council/<topic>/` | Reviews of a plan or of a headline result by four models from four providers, with a `LEDGER.md` of scores and findings. |
 | `waves/` | `wave-NN.md`: the advisor's brief for a wave of work. `wave-NN-report.md`: the orchestrator's report. |
-| `design/` | The design package (in preparation). Until the user selects a direction, documents keep the plain style of `nodes/macros.tex`. |
+| `design/` | The design package. The user chose the direction `series`, without its blue band (2026-12-08). |
+| `print/` | The renderer: every document is HTML first, and its PDF is that HTML paginated in a browser, as `~/Projects/PicoGPT.jl` does. LaTeX is not the renderer. Being built (`waves/typeset-01.md`); until the advisor makes the switch, the `.tex` files remain the sources and keep the plain style. |
 | `bin/quota-pace` | Says, per provider, whether usage is at or under pace. Run before every dispatch. |
 | `scratch/<node>/` | Untracked working space. |
 
