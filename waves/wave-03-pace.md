@@ -18,3 +18,7 @@ The Book changes for `rf-duality` and `bo-lift` are applied after that, by a sec
 spend its week. Hard stop: no dispatch after 15:15Z, files by 15:30Z, cancel at 15:35Z, report and last
 commit by 15:50Z. Codex, Gemini and Muse stay on the pace rule. The stop line was added to every common
 task file (11:13Z); the 23 jobs of 11:09Z get it when next heard from, if still running.
+
+**Advisor 11:20Z.** Design specimens (amendment item 5) withdrawn: never dispatched, nothing to cancel;
+`design/`, `print/` and `bin/roofs-pdf` belong to the typesetting lead. Two committers share the checkout:
+from now on every commit is by path (`git commit -m … -- <paths>`).
