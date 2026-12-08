@@ -1,0 +1,352 @@
+\nodehead{rf-width}{How much the unseen moments can matter}{draft}
+  {\texttt{rf-duality}, first statement (``Graph, witnesses and optimal laws''): the pairs
+  $(\int P\,\dd\mu,\int f\,\dd\mu)$ form the compact convex hull of the graph; above a state
+  $\sigma$ the heights fill $[\roof_f(\sigma),-\roof_{-f}(\sigma)]$; a law of mean $\sigma$ lives on
+  rays of $\supp\sigma$; $\roof_f$ is convex; an optimal ensemble needs at most $r^2$ rays.
+  Dictionary entries on states, pure states, ensemble measures, convex roof, witness and symbol
+  $y_W$, norms, oscillation, least eigenvalues}
+
+A qubit source that prepares the two poles of the Bloch sphere with probability $\tfrac12$ each,
+and one that prepares a uniformly random ray of the equator, both give $I/2$. Every observable
+$A$ has the same mean in the two, namely $\Tr(A\,I/2)$, because $\Tr(AP)$ is linear in $P$. The
+cost $f(P)=y_Z(P)^2$, the squared height of the Bloch vector, is not of this form: its mean is $1$
+for the poles and $0$ for the equator. The average of an ensemble fixes the mean of the random
+projector $P$ and leaves its higher moments free. This node measures how strongly a cost can
+feel those unseen moments, and finds the answer in the distance of the cost from the observables.
+
+\paragraph{Local notation} (proposed for the dictionary at the end).
+For a state $\sigma$ on $V$ the \emph{width} of $f$ at $\sigma$ is
+\[
+  w_f(\sigma)=-\roof_{-f}(\sigma)-\roof_f(\sigma).
+\]
+The \emph{distance of $f$ from the observables} is
+\[
+  a_f=\inf_{W}\norm{f-y_W}_\infty ,
+\]
+the infimum over \emph{all} Hermitian matrices $W$ on $V$, not only traceless ones (for $f=1$ only
+$W=I_V$ gives zero; with traceless $W$ the infimum would be $1$ while every width vanishes).
+A $W$ with $\norm{f-y_W}_\infty=a_f$ is a \emph{best observable} for $f$. For such $W$ put
+$g=f-y_W$ and
+\[
+  E_+(W)=\{P:\ g(P)=a_f\},\qquad E_-(W)=\{P:\ g(P)=-a_f\},
+\]
+the rays where $f$ lies highest above, and lowest below, its best observable. For a set $E$ of
+rays, $\operatorname{conv}E$ is the set of finite averages $\sum_ip_iP_i$ with $P_i\in E$. For two
+states $\rho,\sigma$ on $V$ let $t_*(\rho,\sigma)=\max\{t\in[0,1]:\ t\sigma\le\rho\}$, the largest
+share of $\sigma$ that $\rho$ contains. For a qubit $y_W(P)=c+\mathbf b\cdot\mathbf n$ is an affine
+function of the Bloch vector, so $a_f$ is the uniform distance of $f$ from the affine functions on
+the sphere: the classical problem of best uniform, or Chebyshev, approximation.
+
+\hyp{H1}{$\rho$ is a density matrix with support $V$, rank $r\ge1$ and least nonzero eigenvalue
+$\lambda_{\min}$. States $\sigma$ below are density matrices on $V$ (of any rank).}
+\hyp{H2}{$f$ is a real continuous cost on the rays of $V$.}
+
+\begin{statement}[The width of the unseen moments]
+Assume H1 and H2.
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+\item \emph{Meaning.} For every state $\sigma$ on $V$,
+\[
+  w_f(\sigma)=\max_{\mu\in\mathcal M(\sigma)}\int f\,\dd\mu-\min_{\mu\in\mathcal M(\sigma)}\int f\,\dd\mu ,
+\]
+both extrema attained: the width is the largest spread of mean costs among the ensembles of one
+average. It is concave in $\sigma$, nonnegative, and zero at pure states.
+\item \emph{The upper bound.} The infimum $a_f$ is attained. For every state $\sigma$ on $V$ and
+every Hermitian $W$, $w_f(\sigma)\le\osc(f-y_W)$, and $\min_W\osc(f-y_W)=2a_f$. Hence
+$w_f(\sigma)\le2a_f$.
+\item \emph{The largest width.}
+\[
+  \boxed{\ \max_{\sigma\ \text{on}\ V}w_f(\sigma)=2a_f\ }
+\]
+and the maximum is attained. For every best observable $W$ the states of largest width are exactly
+\[
+  \operatorname{conv}E_+(W)\cap\operatorname{conv}E_-(W),
+\]
+a nonempty set that therefore does not depend on the choice of $W$. At such a $\sigma$ every law of
+$\mathcal M(\sigma)$ of highest mean cost gives full mass to $E_+(W)$, every law of lowest mean cost
+gives full mass to $E_-(W)$, and
+\[
+  -\roof_{-f}(\sigma)=\Tr(W\sigma)+a_f,\qquad \roof_f(\sigma)=\Tr(W\sigma)-a_f .
+\]
+Both extremal laws can be chosen with at most $r^2$ rays each. If $a_f=0$, then $f=y_W$ is the
+mean of an observable and $w_f=0$ everywhere.
+\item \emph{One given average.} For every state $\sigma_*$ of largest width,
+\[
+  w_f(\rho)\ \ge\ 2a_f\,t_*(\rho,\sigma_*)\ \ge\ 2a_f\,\frac{\lambda_{\min}}{\lambda_{\max}(\sigma_*)}\ \ge\ 2a_f\lambda_{\min}.
+\]
+Together with (ii):
+\[
+  \boxed{\ 2\lambda_{\min}\,a_f\ \le\ -\roof_{-f}(\rho)-\roof_f(\rho)\ \le\ 2a_f\ }
+\]
+The constants depend on $\lambda_{\min}$ only, not on $r$.
+\item \emph{Sharpness.} The upper bound holds with equality exactly at the states of largest width;
+for $f=y_Z^2$ on a qubit, $a_f=\tfrac12$ and $w_f(I/2)=1$. If $a_f>0$ the lower bound is strict,
+$w_f(\rho)>2\lambda_{\min}a_f$, but the constant $\lambda_{\min}$ cannot be enlarged: let $r\ge2$,
+let $Q$ project onto an eigenvector of $\rho$ with eigenvalue $\lambda_{\min}$, let
+$0<\delta\le\tfrac12$ and
+\[
+  f_\delta(P)=\max\Bigl\{0,\ 1-\frac{1-\Tr(QP)}{\delta}\Bigr\},
+\]
+a bump of height $1$ at $Q$ that vanishes at distance $\operatorname{dist}(P,Q)\ge\sqrt\delta$. Then
+\[
+  a_{f_\delta}=\frac{1-\delta}2,\qquad w_{f_\delta}(\rho)=\lambda_{\min},\qquad
+  \frac{w_{f_\delta}(\rho)}{2\lambda_{\min}a_{f_\delta}}=\frac1{1-\delta}\ \longrightarrow\ 1
+  \quad(\delta\to0),
+\]
+and the first two bounds in (iv) hold with equality for $\sigma_*=(1-\delta)Q+\delta Q'$, where
+$Q'$ projects onto an eigenvector of $\rho$ orthogonal to the range of $Q$.
+\end{enumerate}
+\end{statement}
+
+\begin{proof}
+\step{1}{1} Statement (i).
+\step{2}{1} Both extrema exist and $w_f(\sigma)$ is their difference.
+\pf By \texttt{rf-duality}, first statement, the mean costs of the laws with mean $\sigma$ fill the
+closed interval $[\roof_f(\sigma),-\roof_{-f}(\sigma)]$; both ends are mean costs of laws in
+$\mathcal M(\sigma)$. The same statement says that such a law lives on rays of $\supp\sigma$, so it
+does not matter whether $\sigma$ is regarded as a state on $V$ or on its own support.
+\step{2}{2} $w_f$ is concave, nonnegative and zero at pure states.
+\pf By \texttt{rf-duality}, first statement, applied to $f$ and to $-f$, both $\roof_f$ and
+$\roof_{-f}$ are convex functions of the state; so $w_f=-\roof_{-f}-\roof_f$ is concave. It is
+nonnegative because the interval of $\langle2\rangle1$ is nonempty. At a pure state $P_0$ the only
+law of mean $P_0$ is the point mass at $P_0$ (it lives on rays of $\supp P_0$), so the interval is
+the single point $f(P_0)$.
+
+\step{1}{2} Statement (ii).
+\step{2}{1} $\norm{y_W}_\infty=\norm W_{\rm op}$.
+\pf $y_W(P_z)=\bra zW\ket z$ lies between the least and the largest eigenvalue of $W$ and equals
+each at an eigenvector.
+\step{2}{2} The infimum $a_f$ is attained.
+\pf Put $\varphi(W)=\norm{f-y_W}_\infty$. By $\langle2\rangle1$ and the triangle inequality,
+$\abs{\varphi(W)-\varphi(W')}\le\norm{W-W'}_{\rm op}$ and $\varphi(W)\ge\norm W_{\rm op}-\norm f_\infty$.
+So $\varphi(W)\le\varphi(0)=\norm f_\infty$ forces $\norm W_{\rm op}\le2\norm f_\infty$. On this
+closed bounded set of Hermitian matrices the continuous $\varphi$ attains its minimum, which is the
+infimum over all $W$.
+\step{2}{3} $\min_W\osc(f-y_W)=2a_f$.
+\pf Replacing $W$ by $W+cI_V$ replaces $f-y_W$ by $f-y_W-c$ (as $\Tr P=1$) and leaves the oscillation
+unchanged. Every real function $h$ on rays has $\norm h_\infty\ge\tfrac12\osc h$, with equality when
+$\max h=-\min h$; this is reached by subtracting the midpoint of $\max h$ and $\min h$. Hence
+$\min_W\osc(f-y_W)=\min_W\min_c2\norm{f-y_W-c}_\infty=2a_f$, the minimum attained by
+$\langle2\rangle2$.
+\step{2}{4} $w_f(\sigma)\le\osc(f-y_W)$ for every $\sigma$ and $W$.
+\pf For every $\mu\in\mathcal M(\sigma)$, integrating the linear function $y_W$ entrywise gives
+$\int y_W\,\dd\mu=\Tr(W\sigma)$. For $\mu_1,\mu_2\in\mathcal M(\sigma)$ and $g=f-y_W$ therefore
+\[
+  \int f\,\dd\mu_1-\int f\,\dd\mu_2=\int g\,\dd\mu_1-\int g\,\dd\mu_2\le\max g-\min g .
+\]
+Take $\mu_1$ highest and $\mu_2$ lowest, by $\langle1\rangle1$.
+\step{2}{5} \textsc{qed} for (ii).
+\pf $\langle2\rangle2$--$\langle2\rangle4$.
+
+\step{1}{3} For a closed set $E$ of rays on which a continuous function $d\ge0$ vanishes exactly,
+$\operatorname{conv}E$ is compact, and every law $\mu$ with $\mu(E)=1$ has its mean in
+$\operatorname{conv}E$.
+\pf Apply \texttt{rf-duality}, first statement, to the cost $d$: the pairs
+$(\int P\,\dd\mu,\int d\,\dd\mu)$ over all laws form the compact convex hull $K_d$ of the graph of
+$d$. A point $(X,0)$ of $K_d$ is a finite average $\sum_ip_i(P_i,d(P_i))$ with $\sum_ip_id(P_i)=0$,
+so $P_i\in E$ whenever $p_i>0$, and $X\in\operatorname{conv}E$. Conversely
+$(X,0)\in K_d$ for every $X\in\operatorname{conv}E$. So $\operatorname{conv}E$ is the set of $X$ with
+$(X,0)\in K_d$, a closed bounded set. If $\mu(E)=1$ then $\int d\,\dd\mu=0$ and
+$(\int P\,\dd\mu,0)\in K_d$. For $E_\pm(W)$ take $d=a_f\mp g$.
+
+\step{1}{4} If $\operatorname{conv}E_+(W)$ and $\operatorname{conv}E_-(W)$ do not meet, there is a
+Hermitian $A$ with $y_A>0$ on $E_+(W)$ and $y_A<0$ on $E_-(W)$.
+\pf If $E_-(W)$ is empty take $A=I_V$; if $E_+(W)$ is empty take $A=-I_V$. Otherwise the two hulls
+$C_\pm$ are nonempty and compact by $\langle1\rangle3$; choose $X_\pm\in C_\pm$ with
+$\norm{X_+-X_-}_2$ least, and put $D=X_+-X_-\ne0$. For $Y\in C_+$ and $0\le s\le1$ the point
+$X_++s(Y-X_+)$ lies in $C_+$, so $\norm{D+s(Y-X_+)}_2^2\ge\norm D_2^2$; the derivative at $s=0$ gives
+$\Tr(D(Y-X_+))\ge0$. In the same way $\Tr(D(Y-X_-))\le0$ for $Y\in C_-$. Let
+$c=\tfrac12\Tr(D(X_++X_-))$ and $A=D-cI_V$. Since $\Tr P=1$, for $P\in E_+(W)$
+\[
+  y_A(P)=\Tr(DP)-c\ge\Tr(DX_+)-c=\tfrac12\norm D_2^2>0,
+\]
+and for $P\in E_-(W)$, $y_A(P)\le\Tr(DX_-)-c=-\tfrac12\norm D_2^2<0$.
+
+\step{1}{5} If $a_f>0$ and $W$ is a best observable, $\operatorname{conv}E_+(W)$ and
+$\operatorname{conv}E_-(W)$ meet. (This is the multivariate form of Chebyshev's criterion for a best
+uniform approximation.)
+\pf Suppose not, and take $A$ from $\langle1\rangle4$; $A\ne0$, so $B=\norm A_{\rm op}>0$. The closed
+set $F_+=\{P:y_A(P)\le0\}$ misses $E_+(W)$, so $g<a_f$ on it; the closed set $F_-=\{P:y_A(P)\ge0\}$
+misses $E_-(W)$, so $g>-a_f$ on it. By compactness of the rays there is $\eta>0$ with
+$g\le a_f-\eta$ on $F_+$ and $g\ge-a_f+\eta$ on $F_-$. Fix $0<t<\eta/B$; then $\abs{ty_A}<\eta$
+everywhere. At a ray with $y_A>0$ (it lies in $F_-$): $-a_f<g-ty_A<g\le a_f$. At a ray with $y_A<0$
+(in $F_+$): $-a_f\le g<g-ty_A<a_f$. At a ray with $y_A=0$ (in both): $\abs{g-ty_A}\le a_f-\eta$.
+So $\abs{f-y_{W+tA}}=\abs{g-ty_A}<a_f$ at every ray, and its maximum over the compact set of rays is
+$<a_f$, contradicting the choice of $W$.
+
+\step{1}{6} Statement (iii).
+\step{2}{1} Every $\sigma\in\operatorname{conv}E_+(W)\cap\operatorname{conv}E_-(W)$ has $w_f(\sigma)=2a_f$,
+for every best observable $W$.
+\pf Write $\sigma=\sum_ip_iP_i=\sum_jq_jQ_j$ with $P_i\in E_+(W)$, $Q_j\in E_-(W)$. On these rays
+$f=y_W+a_f$ and $f=y_W-a_f$, so the two ensembles have mean costs $\Tr(W\sigma)+a_f$ and
+$\Tr(W\sigma)-a_f$. Their difference $2a_f$ is at most $w_f(\sigma)$, which is at most $2a_f$ by (ii).
+\step{2}{2} If $w_f(\sigma)=2a_f$ and $W$ is any best observable, every highest law $\mu_+$ of
+$\mathcal M(\sigma)$ has $\mu_+(E_+(W))=1$, every lowest law $\mu_-$ has $\mu_-(E_-(W))=1$, and
+$\sigma\in\operatorname{conv}E_+(W)\cap\operatorname{conv}E_-(W)$.
+\pf As in $\langle1\rangle2\langle2\rangle4$,
+$2a_f=\int g\,\dd\mu_+-\int g\,\dd\mu_-$, that is,
+$\int(a_f-g)\,\dd\mu_++\int(g+a_f)\,\dd\mu_-=0$. Both integrands are continuous and nonnegative, so
+each integral vanishes and each integrand vanishes almost surely: the set where $a_f-g>0$ is the
+union of the closed sets where $a_f-g\ge1/n$, each of $\mu_+$-mass at most $n\int(a_f-g)\,\dd\mu_+=0$.
+The mean $\sigma$ of $\mu_\pm$ lies in $\operatorname{conv}E_\pm(W)$ by $\langle1\rangle3$.
+\step{2}{3} The extreme values and the atom count.
+\pf By $\langle2\rangle2$, $-\roof_{-f}(\sigma)=\int f\,\dd\mu_+=\int(y_W+a_f)\,\dd\mu_+=\Tr(W\sigma)+a_f$,
+and likewise $\roof_f(\sigma)=\Tr(W\sigma)-a_f$. A highest law for $f$ is a lowest law for $-f$; by
+\texttt{rf-duality}, first statement, applied on $\supp\sigma$ (rank at most $r$) to $f$ and to $-f$,
+both can be chosen with at most $r^2$ rays.
+\step{2}{4} \textsc{qed} for (iii).
+\pf If $a_f=0$, then $f=y_W$ for a best $W$, $E_\pm(W)$ are all rays, every state is in both hulls,
+and $w_f\le2a_f=0$. If $a_f>0$, the intersection is nonempty by $\langle1\rangle5$, so the value
+$2a_f$ is attained by $\langle2\rangle1$ and is the maximum by (ii). By $\langle2\rangle1$ and
+$\langle2\rangle2$ the intersection equals $\{\sigma:\ w_f(\sigma)=2a_f\}$ for every best $W$, a set
+defined without $W$.
+
+\step{1}{7} Statement (iv).
+\step{2}{1} $w_f(\rho)\ge2a_f\,t$ whenever $0\le t\le1$ and $t\sigma_*\le\rho$.
+\pf If $t=1$, then $\rho-\sigma_*\ge0$ has trace $0$, so $\rho=\sigma_*$. If $t<1$,
+$\tau=(\rho-t\sigma_*)/(1-t)$ is a state on $V$ and $\rho=t\sigma_*+(1-t)\tau$. By concavity
+($\langle1\rangle1$) and $w_f(\tau)\ge0$, $w_f(\rho)\ge t\,w_f(\sigma_*)=2a_f\,t$. The set of admissible
+$t$ is closed and contains $0$, so its largest element $t_*(\rho,\sigma_*)$ is admissible.
+\step{2}{2} $t_*(\rho,\sigma_*)\ge\lambda_{\min}/\lambda_{\max}(\sigma_*)\ge\lambda_{\min}$.
+\pf On $V$, $\sigma_*\le\lambda_{\max}(\sigma_*)I_V\le(\lambda_{\max}(\sigma_*)/\lambda_{\min})\rho$, since
+$\rho\ge\lambda_{\min}I_V$ there. The value $t=\lambda_{\min}/\lambda_{\max}(\sigma_*)$ is at most $1$
+because $\lambda_{\max}(\sigma_*)\ge1/r\ge\lambda_{\min}$ (both are traces divided by $r$, bounded
+by the largest, resp.\ least, eigenvalue). Finally $\lambda_{\max}(\sigma_*)\le1$.
+
+\step{1}{8} Statement (v).
+\step{2}{1} Equality in the upper bound, and the qubit example.
+\pf $w_f(\rho)=2a_f$ means that $\rho$ has largest width, by (iii). For $f=y_Z^2$: the two poles cost
+$1$ and the uniform equator costs $0$, both with mean $I/2$, so $w_f(I/2)\ge1$; and with $W=I/2$,
+$\abs{f-y_W}=\abs{y_Z^2-\tfrac12}\le\tfrac12$, so $2a_f\le1$. With (ii), $w_f(I/2)=1=2a_f$.
+\step{2}{2} If $a_f>0$, then $w_f(\rho)>2\lambda_{\min}a_f$.
+\pf A state $\sigma_*$ of largest width has $w_f(\sigma_*)=2a_f>0$, so it is not pure by (i), and
+$\lambda_{\max}(\sigma_*)<1$. By $\langle1\rangle7$, $w_f(\rho)\ge2a_f\lambda_{\min}/\lambda_{\max}(\sigma_*)>2a_f\lambda_{\min}$.
+\step{2}{3} For the bump cost, $a_{f_\delta}=(1-\delta)/2$ and
+$\sigma_*=(1-\delta)Q+\delta Q'$ has largest width.
+\pf Write $q=\Tr(QP)\in[0,1]$, so that $f_\delta=\max\{0,(q-1+\delta)/\delta\}$. Let $e$ and $u$ be
+the unit eigenvectors of $Q$ and $Q'$ (orthogonal; $r\ge2$). \emph{Upper:} for
+$W=Q-\tfrac{1-\delta}2I_V$, $f_\delta-y_W=f_\delta-q+\tfrac{1-\delta}2$. For $q\le1-\delta$ it is
+$\tfrac{1-\delta}2-q\in[-\tfrac{1-\delta}2,\tfrac{1-\delta}2]$; for $q\ge1-\delta$ it is affine in $q$, with
+values $-\tfrac{1-\delta}2$ at $q=1-\delta$ and $\tfrac{1-\delta}2$ at $q=1$. So
+$a_{f_\delta}\le\tfrac{1-\delta}2$. \emph{Lower:} $\sigma_*$ is the mean of $Q,Q'$ with weights
+$1-\delta,\delta$, of mean cost $1-\delta$ ($f_\delta(Q)=1$, $f_\delta(Q')=0$ as $\Tr(QQ')=0$). It is
+also the mean, with weights $\tfrac12,\tfrac12$, of the rays of $\sqrt{1-\delta}\,e\pm\sqrt\delta\,u$
+(the cross terms cancel), each with $q=1-\delta$ and cost $0$. So $w_{f_\delta}(\sigma_*)\ge1-\delta$,
+and (ii) gives $a_{f_\delta}\ge\tfrac{1-\delta}2$, with equality throughout.
+\step{2}{4} $w_{f_\delta}(\rho)=\lambda_{\min}$.
+\pf \emph{Highest:} for $q\ge1-\delta$, $(q-1+\delta)/\delta\le q$ is $q(1-\delta)\le1-\delta$; so
+$f_\delta\le y_Q$ and every law of $\mathcal M(\rho)$ has mean cost at most $\Tr(Q\rho)=\lambda_{\min}$.
+An eigen-decomposition of $\rho$ attains it ($q=1$ on $Q$, $q=0$ on the other eigenrays).
+\emph{Lowest:} $f_\delta\ge0$, and cost $0$ is reached. Let $e_1,\dots,e_r$ be an eigenbasis of
+$\rho$ with eigenvalues $s_j$, $e_1=e$, and $u_k=r^{-1/2}\sum_je^{2\pi\ii jk/r}e_j$ ($k=1,\dots,r$),
+so that $\abs{\ip{e_j}{u_k}}^2=1/r$. The vectors $v_k=\sqrt{r\rho}\,u_k$ have
+$\norm{v_k}^2=r\sum_js_j/r=1$, the rays $P_k=\ket{v_k}\bra{v_k}$ with weights $1/r$ average to
+$\sqrt\rho\,(\sum_k\ket{u_k}\bra{u_k})\sqrt\rho=\rho$, and $\Tr(QP_k)=r\lambda_{\min}/r=\lambda_{\min}\le\tfrac12\le1-\delta$, so
+$f_\delta(P_k)=0$.
+\step{2}{5} In the example the first two bounds of (iv) are equalities.
+\pf $\rho$, $Q$ and $Q'$ commute, so $t\sigma_*\le\rho$ means $t(1-\delta)\le\lambda_{\min}$ and
+$t\delta\le\lambda'$, with $\lambda'\ge\lambda_{\min}$ the eigenvalue of $u$. As $\delta\le1-\delta$, the
+first condition is binding: $t_*=\lambda_{\min}/(1-\delta)=\lambda_{\min}/\lambda_{\max}(\sigma_*)$, and
+$2a_{f_\delta}t_*=\lambda_{\min}=w_{f_\delta}(\rho)$ by $\langle2\rangle3$--$\langle2\rangle4$.
+
+\qedstep{1} \pf Steps $\langle1\rangle1$, $\langle1\rangle2$, $\langle1\rangle6$, $\langle1\rangle7$ and
+$\langle1\rangle8$ prove (i)--(v).
+\end{proof}
+
+\noindent For a qubit with $\rho=\operatorname{diag}(1-\lambda,\lambda)$, $\lambda<\tfrac12$, the bump
+$f_\delta$ is a cap of height $1$ around the south pole, zero above height $z=-1+2\delta$. The best
+observable is $y_W=-(1-\delta)/2+(1-z)/2$; $E_+(W)$ is the two poles and $E_-(W)$ the circle at
+height $-1+2\delta$. Their hulls, a diameter and a horizontal disk, meet in the single Bloch vector
+$(0,0,-1+2\delta)$, so the state of largest width is unique.
+
+\begin{remark}[What is and is not established]
+The node proves statements (i)--(v) under H1--H2; it is a draft until reviewed. The plan stated
+the two-sided bound $2\lambda_{\min}a_f\le w_f(\rho)\le2a_f$ and the attained maximum, with $W$ over all
+Hermitian matrices (council finding A11); those are proved as stated. Two points go beyond the
+plan: the lower bound is never attained when $a_f>0$, and the sharper middle bound
+$2a_f\lambda_{\min}/\lambda_{\max}(\sigma_*)$ holds. Not settled here: whether
+$w_f(\rho)\ge2a_f\max_{\sigma_*}t_*(\rho,\sigma_*)$ (maximum over the states of largest width) can be
+strict, beyond the trivial cases. It can: for $f=y_Z^2$ the only state of largest width is $I/2$ (by (iii), with $E_+$ the poles
+and $E_-$ the equator). At Bloch vector $(0,0,z)$ the poles give mean cost $1=\max f$, and every law
+has mean cost at least $(\text{mean height})^2=z^2$, reached by the horizontal circle at height $z$;
+so $w_f(\rho)=1-z^2$, which exceeds $2a_ft_*(\rho,I/2)=1-\abs z$ for $0<\abs z<1$. So the single number
+$a_f$ does not determine $w_f(\rho)$; the whole concave function $w_f$ does, and it is not computed here.
+Uniqueness of the best observable is not claimed.
+\end{remark}
+
+\begin{remark}[Closest prior results]
+Sukhorukova, Ugon and Yost (arXiv:1708.09743), Theorem~2.2, characterise a best uniform approximation
+by a linear combination of basis functions with a constant: it is optimal if and only if the convex
+hulls of the basis vectors at the points of largest positive and of largest negative deviation
+intersect; Theorem~2.3 restates this for linear functions. Their domain is a box or a finite set of
+points, which excludes the set of rays, and their deviation signs are those of the approximation
+minus the function. Step $\langle1\rangle5$ proves the needed half of their criterion on the rays,
+with the matrix entries of $P$ as basis functions, by the same separation idea. The vertical
+interval above a state is Uhlmann's (2010), Prop.~3.5, as recorded in \texttt{rf-duality}. What this
+node adds: the reading of the intersection points of the two hulls as the averages that have two
+ensembles of the largest possible spread; the identity $\max_\sigma w_f(\sigma)=2a_f$ with all its
+equality cases; the transfer to a given average by concavity, with the constant
+$\lambda_{\min}/\lambda_{\max}(\sigma_*)$; and the examples showing which constants are best.
+\end{remark}
+
+\paragraph{Check (numerical).}
+The script \texttt{test/rf-width/check\_rf-width.py}, run as
+\verb|bin/light -- .venv/bin/python test/rf-width/check_rf-width.py|, works on one qubit with a
+regular grid of rays: heights $z=-1+0.01k$ ($k=0,\dots,200$) times $64$ equally spaced azimuths. For
+three costs (the squared height $y_Z^2$, the bump $f_{0.2}$ at the south pole, and the non-symmetric
+$f=n_xn_z+\tfrac12n_y^3$) it computes $a_f$ on the grid by a linear programme, $\max w_f$ by a second,
+independent linear programme over pairs of grid ensembles with a common mean (a rigorous lower bound
+for the true maximum), and an upper bound for the true $a_f$ by evaluating the grid's best residual on
+$10^6$ random rays (seed 20261208) refined by local maximisation. It compares with the exact values
+$a=\tfrac12$ and $a=0.4$, and checks that the pair programme's ensembles sit on $E_\pm$. At $10$
+random states per cost (seed 4, Bloch radius at most $0.9$) it brackets the true width: the grid
+roofs give $w_{\rm grid}\le w_f(\rho)$, and the two grid-optimal witnesses, with their extreme residuals
+recomputed on $2\cdot10^5$ random rays and refined, give $w_{\rm up}\ge w_f(\rho)$ (numerical). It
+tests the lower bound as $w_{\rm grid}\ge2\lambda_{\min}a_{\rm up}$ and the upper bound as
+$w_{\rm up}\le2a_{\rm grid}$, both in the direction that confirms (iv). The middle bound
+$2a_ft_*(\rho,\sigma_*)$ is tight for the bump, closer to $w_f(\rho)$ than the grid error, so for it the
+script only checks that $w_{\rm up}$ does not refute it, together with its exact grid analogue
+$w_{\rm grid}\ge2a_{\rm grid}t_{\rm grid}$, where $t_{\rm grid}\le t_*$ is the largest share that leaves a
+remainder inside the grid hull. For the bump it computes $w(\rho)$ at
+$\rho=\operatorname{diag}(1-\lambda,\lambda)$, where the grid contains the exact extremal ensembles, against
+the exact $\lambda$ and ratio $1/(1-\delta)=1.25$. Tolerances: linear programmes $10^{-10}$ (HiGHS
+feasibility), comparisons $10^{-7}$. Runtime about one minute. Script output, from
+\texttt{runs/rf-width/summary.txt} (the full numbers, parameters and commit are in
+\texttt{runs/rf-width/rf-width-check.json}):
+\begingroup
+\small\ttfamily\raggedright\obeylines
+\InputIfFileExists{runs/rf-width/summary.txt}{}{%
+  \InputIfFileExists{../runs/rf-width/summary.txt}{}{%
+    \input{../../runs/rf-width/summary.txt}}}
+\par\endgroup
+
+\begin{remark}[Proposed dictionary entries]
+\emph{Width} $w_f(\sigma)=-\roof_{-f}(\sigma)-\roof_f(\sigma)$, the largest spread of mean costs among the
+ensembles of $\sigma$; qubit: $w_{y_Z^2}(I/2)=1$ (poles against equator).
+\emph{Distance from the observables} $a_f=\min_W\norm{f-y_W}_\infty$ over all Hermitian $W$ on $V$,
+a \emph{best observable} $W$ attaining it, and the \emph{deviation sets} $E_\pm(W)=\{P:f-y_W=\pm a_f\}$;
+qubit: $a_{y_Z^2}=\tfrac12$ with $W=I/2$, $E_+$ the poles, $E_-$ the equator.
+Clashes: the dictionary's $a=g_{tt}$ (two-qubit model) and the tangent vector $w$ (Hessian at a
+contact) are different objects; the subscript $f$ distinguishes them. $t_*(\rho,\sigma)$ is local to
+this node.
+\end{remark}
+
+\begin{remark}[Is this the natural form?]
+Largely yes, read as a duality. The functions $y_W$ form a finite-dimensional space $\mathcal O$ of
+continuous functions containing the constants. A signed measure that integrates every $y_W$ to zero
+has total mass zero, so it is $c(\mu_+-\mu_-)$ for two probability laws, and it kills the matrix
+coordinates exactly when $\mu_+$ and $\mu_-$ have the same mean. So the statement
+$\max_\sigma w_f(\sigma)=2a_f$ is the classical formula ``the distance from $f$ to a subspace is the
+largest pairing of $f$ with a unit-mass measure that vanishes on the subspace'' (a Hahn--Banach
+duality), and its quantum content is that the measures blind to all observables are exactly the
+differences of two ensembles with one average. The extremal pair sits on the two deviation sets, and
+the extremal average is any common point of their hulls: Chebyshev's alternation, in Bloch-ball form.
+The same identity is the minimax of the single-state duality of \texttt{rf-duality}: at a state
+$\sigma$ of full rank, $w_f(\sigma)=\min_{W_1,W_2}\{\Tr((W_1-W_2)\sigma)+\max(f-y_{W_1})-\min(f-y_{W_2})\}$,
+If one exchanges the maximum over $\sigma$ with this minimum, the inner maximum is
+$\lambda_{\max}(W_1-W_2)$, and the outer minimum is reached at $W_1=W_2$, where it equals
+$\min_W\osc(f-y_W)=2a_f$; statement (iii) says that this exchange costs nothing. The bound at a given $\rho$ is less natural: the
+honest object is the concave function $w_f$ itself, and $\lambda_{\min}$ enters only as the worst
+share of a state of largest width that $\rho$ can contain; $t_*(\rho,\sigma_*)$ is the right constant
+for this argument, and the bump shows that no bound through $a_f$ and $\lambda_{\min}$ alone can do
+better.
+\end{remark}
