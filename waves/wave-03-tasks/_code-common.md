@@ -55,3 +55,5 @@ Never use Claude Fable for anything. Status of your node: `draft` until reviewed
 
 **When you stop:** reply in 5–15 lines: what is delivered, test results (counts, time), the numbers
 that matter, what is unresolved, every file you wrote.
+
+**Hard stop (advisor, 11:12Z).** Write your file by 15:30Z; if unfinished, save what you have with a first section "Unfinished" saying exactly what is missing. Nothing may run at or after 16:00Z.

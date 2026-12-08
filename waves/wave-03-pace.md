@@ -13,3 +13,8 @@ writers on one file, the Book-pass editor was steered off those four files (its 
 eleven accepted nodes), and Astra's `bo-lastparticle` sharpening writes its new statement to
 `nodes/bo-lastparticle-sharp.tex`, to be merged into the node after wave 2's revision is committed.
 The Book changes for `rf-duality` and `bo-lift` are applied after that, by a second short pass.
+
+**Amendment 11:12Z (advisor, user's instruction).** Claude is exempt from the pace rule until the stop:
+spend its week. Hard stop: no dispatch after 15:15Z, files by 15:30Z, cancel at 15:35Z, report and last
+commit by 15:50Z. Codex, Gemini and Muse stay on the pace rule. The stop line was added to every common
+task file (11:13Z); the 23 jobs of 11:09Z get it when next heard from, if still running.

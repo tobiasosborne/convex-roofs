@@ -67,3 +67,5 @@ anything under `design/` or `session/`.
 
 **When you stop:** reply in 5–15 lines: what is delivered, where the statement differs from the
 plan (and why), the check's numbers, what is unresolved, and every file you wrote.
+
+**Hard stop (advisor, 11:12Z).** Write your file by 15:30Z; if unfinished, save what you have with a first section "Unfinished" saying exactly what is missing. Nothing may run at or after 16:00Z.
