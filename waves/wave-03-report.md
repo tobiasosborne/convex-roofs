@@ -23,6 +23,7 @@ Status lives in `dag.md`; nothing below is "proved" unless its row says accepted
 - 11:26: `sh-rates` draft (e522e87): C5 as planned in the council's order of limits; the other order differs (distillation → least ray entanglement in the support, 0 for ρ_s; preparation ≥ E_F with equality iff a flat optimal law exists); C9 for every s ∈ (0,1) with exact gap; the upper bound on E_D(ρ_s) is cited (Rains eq. (47)), not re-derived. Attacker dispatched.
 - 11:28: `bo-toeplitz` draft (5414170): exact sandwich R_f(σ̃_N) ≤ L_N^T ≤ R_{B_N f}; two-sided bound with b_N free of λ_min; O(1/N) for polynomial costs. **Plan claim false:** the Toeplitz levels do not converge monotonically from one side (the gap takes both signs for a linear cost whenever ρ ≠ I/r). Attacker dispatched.
 - 11:32: attack on `an-equation`: 11 findings, none against Statements 1–3; Statement 4 false as written (segments of length zero), fixed by requiring positive length; wrong statement numbers in citations; prior work (Uhlmann Def. 2.1a/2.2, Prop. 3.1) understated. Author revising.
+- 11:34: `rf-fisher` draft (20e68da): Br3 holds with the 1/N factor; within-condensate noise ranges over [F_Q/4, Var_ρ(A)]. **Session form corrected:** Sep(ρ,ρ) is strictly larger than the set of lifts Γ₂[μ] for every mixed ρ (ρ⊗ρ has antisymmetric weight), though the minimum F_Q/4 is the same. Over all bosonic states the noise drops strictly below F_Q/4 iff [A,ρ] ≠ 0; bo-gap is the other (maximal) end. Attacker dispatched.
 
 ## Verdicts
 

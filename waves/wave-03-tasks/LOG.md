@@ -13,7 +13,7 @@ Targets: Opus = Claude Opus 5.5 (`claudeAgent`, effort high); Astra = GPT-6.2 As
 | 11:09 | author al-grid (A8) | Opus | …61cab91e | done 11:21; draft committed 927c3cc; plan's bound proved plus sharper form |
 | 11:09 | author bo-toeplitz (B8) | Opus | …68eb5198 | done 11:28; draft committed 5414170; plan's monotone convergence false, sandwich instead |
 | 11:09 | author bo-hbar (D2) | Opus | …5f44432a | done 11:22; draft committed 829eecf; all five parts proved, nothing new claimed beyond explicit sharp rates |
-| 11:09 | author rf-fisher (Br3) | Opus | …a6bf5450 | running |
+| 11:09 | author rf-fisher (Br3) | Opus | …a6bf5450 | done 11:34; draft committed 20e68da |
 | 11:09 | author bo-limits (C6, vital) | Opus | …eaf40a71 | done 11:24; draft committed d1894d8; all four parts; sufficient threshold with r_A (new), necessary 2E_C |
 | 11:09 | author sh-series (C3, C4) | Opus | …ecb9c69f | running |
 | 11:09 | author sh-rates (C5, C9) | Opus | …3df447a1 | done 11:26; draft committed e522e87 |
@@ -40,3 +40,4 @@ Targets: Opus = Claude Opus 5.5 (`claudeAgent`, effort high); Astra = GPT-6.2 As
 | 11:26 | attack sh-rates | Opus | …894dbc95 | running |
 | 11:28 | attack bo-toeplitz | Opus | …e604ef40 | running |
 | 11:32 | revise an-equation after attack (same author thread) | Opus | …99b57b6b | running |
+| 11:34 | attack rf-fisher | Opus | …3d5915f7 | running |
