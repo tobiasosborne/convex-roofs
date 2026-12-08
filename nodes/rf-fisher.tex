@@ -1,0 +1,463 @@
+\nodehead{rf-fisher}{The Fisher roof is the least noise inside the condensates}{draft}
+  {\texttt{rf-ratio}, Statements 1 and 2 (the optimal laws of the variance and the value
+   $\FQ/4$); \texttt{bo-lift}, Statements 1 and 2 (level ordering, equality test, uniqueness
+   of the witness); \texttt{bo-twobody}, Statement (two-body error); \texttt{bo-gap},
+   Statement (the balanced qubit). Dictionary entries on mixtures of condensates, marginals,
+   second quantisation, variance, Fisher information, two-copy observable, level minima.
+   Yu (2013), Eqs.~(4), (13)--(14) (input \texttt{in-yu});
+   T\'oth--Moroder--G\"uhne (2015), Observation~1, Eq.~(7)}
+
+Prepare $N$ qubits all in the same pure state $P$, drawn at random from a law $\mu$, and
+measure the collective observable $\dG(\sigma_x)/N$, the mean of the $N$ outcomes of
+$\sigma_x$. Its fluctuations have two sources: which state $P$ was drawn (a classical
+spread, independent of $N$) and the quantum randomness of each outcome given $P$, which
+averages down like $1/N$. If the one-particle density $\rho$ is prescribed, how small
+can the quantum part be? For $\rho=\tfrac12(I+s\sigma_z)$, $0<s<1$, the answer is
+$s^2/N$, reached by the two equally likely Bloch vectors $(\pm\sqrt{1-s^2},0,s)$ of
+\texttt{rf-ratio}; and $s^2=\FQ(\rho,\sigma_x)/4$.
+
+\hyp{H1}{$\rho$ is a density matrix on a finite-dimensional space $\mathcal H$, with support
+$V$, rank $r\ge1$; $\Pi_V$ is the orthogonal projector onto $V$. Inverse powers of $\rho$ act
+on $V$.}
+\hyp{H2}{$A$ is Hermitian on $\mathcal H$. Write $a=\Tr(\rho A)$, $A_V=\Pi_VA\Pi_V$
+restricted to $V$, and $a_+\ge a_-$ for the largest and least eigenvalues of $A_V$.
+$\Var_\Gamma(O)=\Tr(\Gamma O^2)-\Tr(\Gamma O)^2$ for a state $\Gamma$ and Hermitian $O$
+(for a pure $\Gamma=P$ this is the dictionary's $\Var_P$); for a law $\mu$ on rays,
+$\Var_\mu(y_A)=\int y_A^2\,\dd\mu-(\int y_A\,\dd\mu)^2$.}
+\hyp{H3}{$X$ is the Hermitian matrix on $V$ of \texttt{rf-ratio}, Statement~1, for the
+variance cost: the solution of $\rho X+X\rho=2\sqrt\rho A_V\sqrt\rho$ on $V$. For an
+eigenvalue $\lambda$ of $X$ with eigenspace $V_\lambda$ put $U_\lambda=\sqrt\rho\,V_\lambda$.}
+
+The rays of the spaces $U_\lambda$ are exactly the images under $F_\rho$ of the eigenrays of
+$X$, so by \texttt{rf-ratio}, Statements~1--2 (with $B=\Pi_VA^2\Pi_V$, $A\to A_V$,
+$C=I_V$), a law $\mu\in\mathcal M(\rho)$ attains $\roof_{\Var(A)}(\rho)=\FQ(\rho,A)/4$ exactly
+when it gives full mass to the union of the rays of the $U_\lambda$. Call these laws
+\emph{optimal}.
+
+\begin{statement}[1: between and within the condensates]
+Assume H1--H2, $N\ge1$ and $\mu\in\mathcal M(\rho)$.
+\begin{enumerate}
+\item[(a)] $\displaystyle \Var_{\Gamma_N[\mu]}\big(\dG(A)/N\big)
+ =\Var_\mu(y_A)+\frac1N\int\Var_P(A)\,\dd\mu(P).$
+\item[(b)] $\displaystyle\int\Var_P(A)\,\dd\mu(P)=\Tr\big(K_A\,\Gamma_2[\mu]\big)$, with the
+dictionary's $K_A=\tfrac12(A\otimes I-I\otimes A)^2$ (the constant $\tfrac12$ is the right one),
+and $\Var_\mu(y_A)+\int\Var_P(A)\,\dd\mu=\Var_\rho(A)$.
+\item[(c)] As $\mu$ ranges over $\mathcal M(\rho)$, the within term $\int\Var_P(A)\,\dd\mu$
+takes exactly the values of the interval
+\[
+ \big[\FQ(\rho,A)/4,\ \Var_\rho(A)\big].
+\]
+The least value is
+attained exactly at the optimal laws, the largest exactly at the laws on which $y_A=a$
+almost surely, and such laws exist.
+\end{enumerate}
+Hence over mixtures of condensates with one-body density $\rho$ the within-condensate noise
+$N^{-1}\Tr(K_A\Gamma_2[\mu])$ has least value $\FQ(\rho,A)/(4N)$, and the whole variance
+$\Var_{\Gamma_N[\mu]}(\dG(A)/N)=\Var_\rho(A)-(1-\tfrac1N)\Tr(K_A\Gamma_2[\mu])$ ranges over
+$[\Var_\rho(A)/N,\ \Var_\rho(A)-(1-\tfrac1N)\FQ(\rho,A)/4]$.
+\end{statement}
+
+\begin{proof}
+\step{1}{1} For a ray $P=\ket z\bra z$: $\Tr(P^{\otimes N}\dG(A))=Ny_A(P)$ and
+$\Tr(P^{\otimes N}\dG(A)^2)=N\Tr(PA^2)+N(N-1)y_A(P)^2$.
+\pf $\dG(A)^2=\sum_iA_i^2+\sum_{i\ne j}A_iA_j$, with $A_i$ acting on particle $i$. In the
+product state $P^{\otimes N}$ each $A_i^2$ has expectation $\Tr(PA^2)$, and for $i\ne j$
+the expectation of $A_iA_j$ factorises into $y_A(P)^2$.
+
+\step{1}{2} Statement (a).
+\pf Integrate step $\langle1\rangle1$ against $\mu$. The mean of $\dG(A)/N$ is
+$\int y_A\,\dd\mu=\Tr(A\rho)=a$ and its second moment is
+$N^{-1}\int\Tr(PA^2)\,\dd\mu+(1-N^{-1})\int y_A^2\,\dd\mu$. Insert
+$\Tr(PA^2)=\Var_P(A)+y_A(P)^2$ and subtract $a^2$.
+
+\step{1}{3} Statement (b).
+\pf $(A\otimes I-I\otimes A)^2=A^2\otimes I+I\otimes A^2-2A\otimes A$, so
+$\Tr(K_A\,P\otimes P)=\Tr(PA^2)-y_A(P)^2=\Var_P(A)$. Integrate, using
+$\Gamma_2[\mu]=\int P\otimes P\,\dd\mu$. For the second identity add
+$\int y_A^2\,\dd\mu-a^2$ to $\int(\Tr(PA^2)-y_A^2)\,\dd\mu$; the sum is
+$\Tr(\rho A^2)-a^2$. (It is statement (a) at $N=1$.)
+
+\step{1}{4} The least value is $\FQ/4$, attained exactly at the optimal laws.
+\pf This is \texttt{rf-ratio}, Statement~2 (the roof of $\Var(A)$ is $\FQ(\rho,A)/4$) and
+Statement~1 (the optimal laws), applied as described after H3.
+
+\step{1}{5} A law with $y_A=a$ almost surely exists; the largest value $\Var_\rho(A)$ is
+attained exactly at such laws.
+\step{2}{1} A traceless Hermitian $T$ on $V$ has an orthonormal basis in which its diagonal
+vanishes.
+\pf Induction on $\dim V$; dimension one forces $T=0$. If $T\ne0$ it has an eigenvector
+$e_+$ with positive and $e_-$ with negative eigenvalue (its trace is zero). Along
+$\cos\theta\,e_++\sin\theta\,e_-$, $0\le\theta\le\pi/2$, the expectation of $T$ moves
+continuously from positive to negative, so some unit $\phi$ has $\bra\phi T\ket\phi=0$.
+The compression of $T$ to $\phi^\perp$ is again traceless; apply the induction there.
+\step{2}{2} Apply step $\langle2\rangle1$ to $T=\sqrt\rho(A_V-a)\sqrt\rho$, with basis
+$u_1,\dots,u_r$. The rays $F_\rho(P_{u_i})$ with masses $p_i=\bra{u_i}\rho\ket{u_i}>0$ form an
+ensemble of $\rho$ with $y_A=a$ on every ray.
+\pf $\sum_ip_iF_\rho(P_{u_i})=\sum_i\sqrt\rho P_{u_i}\sqrt\rho=\rho$. On a ray of $V$, $y_A$
+equals $y_{A_V}$, and
+\[
+ y_A(F_\rho(P_u))=\frac{\bra u\sqrt\rho A_V\sqrt\rho\ket u}{\bra u\rho\ket u}
+ =a+\frac{\bra uT\ket u}{\bra u\rho\ket u}=a .
+\]
+($T$ is traceless because $\Tr(\rho A_V)=\Tr(\rho A)=a$.)
+\step{2}{3} By (b), $\int\Var_P(A)\,\dd\mu=\Var_\rho(A)-\Var_\mu(y_A)\le\Var_\rho(A)$, with
+equality exactly when $y_A$ is constant $\mu$-almost surely; its mean is $a$.
+
+\step{1}{6} Every value in between is attained.
+\pf $\mathcal M(\rho)$ is convex and $\mu\mapsto\int\Var_P(A)\,\dd\mu$ is affine; along
+$(1-t)\mu_0+t\mu_1$, $t\in[0,1]$, between laws attaining the two ends it runs through every
+intermediate value.
+
+\qedstep{1} \pf Steps $\langle1\rangle2$--$\langle1\rangle6$. The last display is (a)
+rewritten with (b), and the map $x\mapsto\Var_\rho(A)-(1-\tfrac1N)x$ sends the interval of (c)
+onto the stated one.
+\end{proof}
+
+Read physically: the variance of the collective observable splits into the spread between
+condensates (classical: which state was drawn) and the noise within a condensate (quantum,
+suppressed by $1/N$). The two pieces share the one-particle variance $\Var_\rho(A)$, which the
+density fixes. The Fisher information is four times the least possible quantum part; the
+same preparation makes the classical spread as large as possible. At the other end, Yu's second
+ensemble (his Eqs.~(13)--(14)), rebuilt in step $\langle1\rangle5$, removes the spread
+altogether.
+
+\begin{statement}[2: separable couplings]
+Assume H1--H3.
+\begin{enumerate}
+\item[(a)] The states $\Gamma_2[\mu]$, $\mu\in\mathcal M(\rho)$, are exactly the states of
+$\Sep(\rho,\rho)$ supported on $\Sym^2V$. If $r\ge2$ the inclusion
+$\{\Gamma_2[\mu]\}\subset\Sep(\rho,\rho)$ is strict: $\rho\otimes\rho$ is separable, has both
+marginals $\rho$, is unchanged by swapping the two factors, and gives weight
+$(1-\Tr\rho^2)/2>0$ to the antisymmetric subspace.
+\item[(b)] Nevertheless
+\[
+ \boxed{\min_{\omega\in\Sep(\rho,\rho)}\Tr(K_A\,\omega)=\frac{\FQ(\rho,A)}4},
+\]
+attained at $\Gamma_2[\mu]$ for every optimal $\mu$.
+\item[(c)] The minimisers are exactly the $\omega\in\Sep(\rho,\rho)$ supported on
+$\bigoplus_\lambda U_\lambda\otimes U_\lambda$. They are all of the form $\Gamma_2[\mu]$ if
+and only if $X$ has simple spectrum, and then the minimiser is unique. If some eigenvalue
+$\lambda_0$ of $X$ has multiplicity at least two, then, with
+$\sigma_\lambda=\sqrt\rho\,\Pi_{V_\lambda}\sqrt\rho$,
+\[
+ \omega_*=\sum_\lambda\frac{\sigma_\lambda\otimes\sigma_\lambda}{\Tr\sigma_\lambda}
+\]
+is a minimiser that is not supported on $\Sym^2V$.
+\item[(d)] Separability cannot be dropped. For $\rho=\tfrac12(I+s\sigma_z)$, $0<s<1$, and
+$A=\sigma_x$, the entangled vector $\Psi=\sqrt{p}\,\ket0\otimes\ket0+\sqrt{1-p}\,\ket1\otimes\ket1$,
+$p=(1+s)/2$, has both marginals $\rho$ and
+$\bra\Psi K_A\ket\Psi=1-\sqrt{1-s^2}<s^2=\FQ(\rho,\sigma_x)/4$.
+\end{enumerate}
+\end{statement}
+
+\begin{proof}
+\step{1}{1} Every $\omega\in\Sep(\rho,\rho)$ is a finite mixture $\sum_kp_kP_k\otimes Q_k$ of
+products of rays of $V$, and every $\Gamma_2[\mu]$ is a finite mixture $\sum_kq_kP_k\otimes P_k$
+with $\sum_kq_kP_k=\rho$.
+\pf A product of mixed states is a mixture of products of rays (decompose each factor). A
+marginal $\rho$ forces every ray into $V$: $\Tr((I-\Pi_V)P_k)\ge0$ has mean $0$.
+For $\Gamma_2[\mu]$: the products $P\otimes P$ form a compact set in a real space of finite
+dimension $d$, so their convex hull is compact (each point is a mixture of at most $d+1$ of
+them, by Carath\'eodory's theorem, and the weights and points range over a compact set).
+$\Gamma_2[\mu]$ is a limit of finite averages over $\mu$, hence lies in this hull; tracing out
+the second factor of the resulting finite mixture gives its first marginal, which is
+$\int P\,\dd\mu=\rho$.
+
+\step{1}{2} Statement (a).
+\pf Each $P\otimes P$ is the projector onto $z\otimes z\in\Sym^2V$, so $\Gamma_2[\mu]$ is
+separable, supported on $\Sym^2V$, with marginals $\rho$. Conversely let
+$\omega=\sum_kp_k\ket{z_k\otimes w_k}\bra{z_k\otimes w_k}$ be supported on $\Sym^2V$, $p_k>0$.
+A vector $v$ orthogonal to the range of $\omega$ has $0=\bra v\omega\ket v=\sum_kp_k\abs{\ip v{z_k\otimes w_k}}^2$,
+so each $z_k\otimes w_k$ lies in the range, hence is unchanged by the swap:
+$z_k\otimes w_k=w_k\otimes z_k$. Pairing the first factor with $z_k$ gives
+$\norm{z_k}^2w_k=\ip{z_k}{w_k}z_k$, so the two rays agree and
+$\omega=\Gamma_2[\sum_kp_k\delta_{P_k}]$ with $\sum_kp_kP_k=\rho$.
+For $\rho\otimes\rho$: with $F$ the swap, $\Tr((Y\otimes Y')F)=\Tr(YY')$, so the weight on
+the antisymmetric subspace is $\Tr(\rho\otimes\rho\,(I-F)/2)=(1-\Tr\rho^2)/2$, positive
+exactly when $\rho$ is not pure, that is $r\ge2$.
+
+\step{1}{3} For rays $P,Q$: $\Tr(K_A\,P\otimes Q)=\tfrac12\Var_P(A)+\tfrac12\Var_Q(A)
++\tfrac12\big(y_A(P)-y_A(Q)\big)^2$.
+\pf Expand as in step $\langle1\rangle3$ of Statement~1:
+$\tfrac12(\Tr(PA^2)+\Tr(QA^2))-y_A(P)y_A(Q)$, and complete the square.
+
+\step{1}{4} Statement (b).
+\pf For $\omega$ as in step $\langle1\rangle1$, both $\sum_kp_k\delta_{P_k}$ and
+$\sum_kp_k\delta_{Q_k}$ lie in $\mathcal M(\rho)$, so by step $\langle1\rangle3$ and
+Statement~1(c), $\Tr(K_A\omega)\ge\tfrac12\FQ/4+\tfrac12\FQ/4$. An optimal $\mu$ attains it
+by Statement~1(b).
+
+\step{1}{5} On a ray of $U_\lambda$, $y_A=\lambda$; the $U_\lambda$ are linearly independent
+and span $V$.
+\pf A unit ray of $U_\lambda$ is $\sqrt\rho u/\norm{\sqrt\rho u}$ with $Xu=\lambda u$. Then
+$y_A=\bra u\sqrt\rho A_V\sqrt\rho\ket u/\bra u\rho\ket u$, and taking the expectation in $u$
+of $\rho X+X\rho=2\sqrt\rho A_V\sqrt\rho$ gives
+$\bra u\sqrt\rho A_V\sqrt\rho\ket u=\lambda\bra u\rho\ket u$. The $V_\lambda$ are orthogonal
+and span $V$, and $\sqrt\rho$ is invertible on $V$.
+
+\step{1}{6} Statement (c), the characterisation.
+\pf By step $\langle1\rangle4$ equality holds exactly when both laws of step
+$\langle1\rangle4$ are optimal and $y_A(P_k)=y_A(Q_k)$ whenever $p_k>0$. By the remark
+after H3 and step $\langle1\rangle5$ this says: $z_k$ and $w_k$ lie in one and the same
+$U_\lambda$. Since $V\otimes V=\bigoplus_{\lambda,\lambda'}U_\lambda\otimes U_{\lambda'}$
+(a direct sum by step $\langle1\rangle5$), a product $z\otimes w=\sum z_\lambda\otimes w_{\lambda'}$
+lies in $\bigoplus_\lambda U_\lambda\otimes U_\lambda$ exactly when $z_\lambda\otimes w_{\lambda'}=0$
+for $\lambda\ne\lambda'$, that is, when $z$ and $w$ lie in the same $U_\lambda$. As in step
+$\langle1\rangle2$ every product in a decomposition lies in the range of $\omega$; this gives
+both directions.
+
+\step{1}{7} Statement (c), simple versus multiple spectrum.
+\pf Simple spectrum: each $U_\lambda$ is a single ray $R_\lambda$, so a minimiser is
+$\sum_\lambda c_\lambda R_\lambda\otimes R_\lambda$ with $\sum_\lambda c_\lambda R_\lambda=\rho$.
+Projectors onto linearly independent vectors are linearly independent, so the $c_\lambda$ are
+the masses of the unique optimal law, and the minimiser is $\Gamma_2$ of it. Multiple
+eigenvalue: $\sigma_\lambda$ is positive with range $U_\lambda$ and
+$\sum_\lambda\sigma_\lambda=\sqrt\rho\,I_V\sqrt\rho=\rho$, so $\omega_*$ is a separable state
+with both marginals $\rho$ supported on $\bigoplus_\lambda U_\lambda\otimes U_\lambda$, a
+minimiser by step $\langle1\rangle6$. At $\lambda_0$, $\sigma_{\lambda_0}$ has rank at least two,
+so $\sigma_{\lambda_0}\otimes\sigma_{\lambda_0}$ gives positive weight to the antisymmetric
+subspace (step $\langle1\rangle2$ applied to $\sigma_{\lambda_0}/\Tr\sigma_{\lambda_0}$), and by
+(a) $\omega_*$ is no $\Gamma_2[\mu]$.
+
+\step{1}{8} Statement (d).
+\pf Read $\Psi$ as the matrix $\Psi=\operatorname{diag}(\sqrt p,\sqrt{1-p})$; both marginals are
+$\Psi\Psi^\dagger=\rho$, and $(A\otimes I-I\otimes A)\Psi$ is the matrix
+$\sigma_x\Psi-\Psi\sigma_x$ (the matrix $\sigma_x$ is real symmetric), whose squared Frobenius
+norm is $2(\sqrt p-\sqrt{1-p})^2$. Hence $\bra\Psi K_A\ket\Psi=1-2\sqrt{p(1-p)}=1-\sqrt{1-s^2}$.
+$\FQ(\rho,\sigma_x)/4=s^2$ by \texttt{rf-ratio} (its opening example). With
+$u=\sqrt{1-s^2}\in(0,1)$ the claimed inequality $1-u<1-u^2$ is $u^2<u$.
+\qedstep{1} \pf Steps $\langle1\rangle2$, $\langle1\rangle4$, $\langle1\rangle6$--$\langle1\rangle8$.
+\end{proof}
+
+So the answer to ``is separable with both marginals $\rho$ the same as $\Gamma_2[\mu]$'' is
+no, already for every mixed $\rho$; and yet the least value of $K_A$ is the same over the
+larger set. The reason is step $\langle1\rangle3$: an unequal pair $P\otimes Q$ pays the
+average of two variances plus a penalty for unequal means, and the two marginal laws are each
+at least as costly as the optimum.
+
+\begin{statement}[3: all bosonic states]
+Assume H1--H2 and $N\ge2$. Let $\Gamma$ be any state on $\Sym^N\mathcal H$ with
+$\Gamma^{(1)}=\rho$, and put $n(\Gamma)=\Tr(K_A\Gamma^{(2)})$.
+\begin{enumerate}
+\item[(a)] $\Gamma$ is supported on $\Sym^NV$, and
+\[
+\Var_\Gamma\big(\dG(A)/N\big)=\big[\Var_\rho(A)-n(\Gamma)\big]+\frac{n(\Gamma)}N ,
+\]
+where the bracket is $\Tr\big((A-a)\otimes(A-a)\,\Gamma^{(2)}\big)$, the covariance of two
+different particles. For a mixture of condensates it is $\Var_\mu(y_A)\ge0$ and
+Statement~1(a) is recovered; in general it can be negative.
+\item[(b)] Write $f=\Var(A)$ for the cost $P\mapsto\Var_P(A)$ on rays of $V$, of degree two.
+The least and largest values of $n(\Gamma)$ are $L_N^{\rm pol}(f;\rho)$ and
+$-L_N^{\rm pol}(-f;\rho)$, and
+\begin{align*}
+ \frac{\FQ(\rho,A)}4-\frac{(a_+-a_-)^2}{4(N-1)}\;&\le\;L_N^{\rm pol}(f;\rho)\;\le\;
+ L_{N+1}^{\rm pol}(f;\rho)\;\le\;\frac{\FQ(\rho,A)}4,\\
+ \Var_\rho(A)\;&\le\;-L_N^{\rm pol}(-f;\rho)\;\le\;\frac N{N-1}\Var_\rho(A).
+\end{align*}
+No constant depends on $\lambda_{\min}$.
+\item[(c)] $L_N^{\rm pol}(f;\rho)=\FQ(\rho,A)/4$ if $A_V$ commutes with $\rho$ on $V$.
+Otherwise $L_N^{\rm pol}(f;\rho)<\FQ(\rho,A)/4$ at every $N\ge2$: among all bosonic states the
+within noise can always be pushed below the Fisher value, by at most
+$(a_+-a_-)^2/(4N(N-1))$ after the factor $1/N$.
+\item[(d)] The balanced qubit of \texttt{bo-gap} ($\mathcal H=\C^2$, $\rho=I/2$, $A=Z$) is the
+other end: $\FQ=0$, $L_N^{\rm pol}(f;I/2)=0$, and the largest noise is
+$-L_N^{\rm pol}(-f;I/2)=1+\frac1{N-1}$ for even $N$ (the upper bound in (b), attained) and
+$1+\frac1N$ for odd $N$, against $\Var_\rho(Z)=1$ over mixtures of condensates.
+\end{enumerate}
+\end{statement}
+
+\begin{proof}
+\step{1}{1} $\Gamma$ lives on $\Sym^NV$; its two marginals of $\Gamma^{(2)}$ are $\rho$.
+\pf $\dG(I-\Pi_V)\ge0$ has expectation $N\Tr((I-\Pi_V)\rho)=0$ in $\Gamma$, so $\Gamma$ is
+supported on its kernel, the vectors with every particle in $V$. Tracing one more particle out
+of $\Gamma^{(2)}$ gives $\Gamma^{(1)}$, whichever particle is kept, by symmetry.
+
+\step{1}{2} Statement (a).
+\pf As in step $\langle1\rangle1$ of Statement~1, by symmetry,
+$\Tr(\Gamma\dG(A)^2)=N\Tr(\rho A^2)+N(N-1)\Tr(A\otimes A\,\Gamma^{(2)})$ and
+$\Tr(\Gamma\dG(A))=Na$. Expanding $K_A$ with step $\langle1\rangle1$,
+$n(\Gamma)=\Tr(\rho A^2)-\Tr(A\otimes A\,\Gamma^{(2)})$. Substituting,
+$\Var_\Gamma(\dG(A)/N)=\Var_\rho(A)-(1-\tfrac1N)n(\Gamma)$, and
+$\Tr((A-a)\otimes(A-a)\Gamma^{(2)})=\Tr(A\otimes A\,\Gamma^{(2)})-a^2=\Var_\rho(A)-n(\Gamma)$.
+For $\Gamma_N[\mu]$, $\Gamma^{(2)}=\Gamma_2[\mu]$ (trace out $N-2$ factors of
+$P^{\otimes N}$), and Statement~1(b) identifies the bracket with $\Var_\mu(y_A)$.
+
+\step{1}{3} $n(\Gamma)=\Tr(H_N\Gamma)$, where $H_N$ is the dictionary's Hamiltonian of $f$ with
+$K_2=(\Pi_V\otimes\Pi_V)K_A(\Pi_V\otimes\Pi_V)$ restricted to $\Sym^2V$; so the extreme values of
+$n$ are $L_N^{\rm pol}(\pm f;\rho)$ up to the sign.
+\pf $K_2=\tfrac12(B\otimes I_V+I_V\otimes B)-A_V\otimes A_V$ with $B=\Pi_VA^2\Pi_V$; it
+commutes with the swap and $\bra{z\otimes z}K_2\ket{z\otimes z}=\Var_{P_z}(A)$ for $z\in V$ by
+step $\langle1\rangle3$ of Statement~1. By step $\langle1\rangle1$, $n(\Gamma)=\Tr(K_2\Gamma^{(2)})$,
+and every pair of particles has the marginal $\Gamma^{(2)}$, so this is $\Tr(H_N\Gamma)$.
+The set of $\Gamma$ in the definition of $L_N^{\rm pol}$ is exactly the set here by step $\langle1\rangle1$.
+
+\step{1}{4} The upper line of (b).
+\pf $L_N^{\rm pol}\le L_{N+1}^{\rm pol}\le\roof_f(\rho)$ is \texttt{bo-lift}, Statement~1,
+and $\roof_f(\rho)=\FQ(\rho,A)/4$ is \texttt{rf-ratio}, Statement~2. By \texttt{bo-twobody},
+$\roof_f(\rho)-L_N^{\rm pol}(f;\rho)\le t(K_2)/(N-1)$. To compute $t(K_2)$ fix a unit $z\in V$,
+put $Q_z=I_V-P_z$ and $w=Q_zA_Vz$. Then $(Q_z\otimes Q_z)(Bz\otimes z)=Q_zBz\otimes Q_zz=0$
+and likewise for $z\otimes Bz$, so $(Q_z\otimes Q_z)K_2(z\otimes z)=-w\otimes w$: a coefficient
+matrix of rank one with the single singular value $\norm w^2=\Var_{P_z}(A_V)$. With
+$c=(a_++a_-)/2$, $\Var_{P_z}(A_V)\le\norm{(A_V-c)z}^2\le(a_+-a_-)^2/4$, with equality at
+$z=(e_++e_-)/\sqrt2$ for unit eigenvectors $e_\pm$ of $a_\pm$. So $t(K_2)=(a_+-a_-)^2/4$.
+
+\step{1}{5} The lower line of (b).
+\pf $n(\Gamma)\le N\Var_\rho(A)/(N-1)$ because the left side of (a) is nonnegative. The
+condensate mixture of Statement~1(c) with $y_A=a$ almost surely has $n=\Var_\rho(A)$.
+
+\step{1}{6} (c), commuting case.
+\pf If $A_V$ commutes with $\rho|_V$, a common eigenbasis is an ensemble of $\rho$ whose rays
+are eigenvectors of $A_V$, of variance $\Var_{P}(A_V)=0$. Write
+$\Var_P(A)=\Var_P(A_V)+y_\Lambda(P)$ on rays of $V$, with
+$\Lambda=B-A_V^2=\Pi_VA(I-\Pi_V)A\Pi_V\ge0$ (the transitions out of $V$). Then
+$\roof_f(\rho)=0+\Tr(\rho\Lambda)$, while $K_2=K_{A_V}+\tfrac12(\Lambda\otimes I_V+I_V\otimes\Lambda)$
+with $K_{A_V}=\tfrac12(A_V\otimes I-I\otimes A_V)^2\ge0$ gives
+$n(\Gamma)\ge\Tr(\rho\Lambda)$ for every $\Gamma$. With step $\langle1\rangle4$ the level is exact.
+
+\step{1}{7} (c), noncommuting case.
+\step{2}{1} Reduction. Both sides shift by the same amount when $A$ is replaced by $A_V$ on the
+space $V$: $\roof_f(\rho)=\roof_{\Var(A_V)}(\rho)+\Tr(\rho\Lambda)$ and $n(\Gamma)=\Tr(K_{A_V}\Gamma^{(2)})+\Tr(\rho\Lambda)$.
+\pf As in step $\langle1\rangle6$; an affine term $y_\Lambda$ shifts every mean cost of a law
+in $\mathcal M(\rho)$ by $\Tr(\rho\Lambda)$. So assume $\mathcal H=V$ and $A=A_V$ from now on.
+\step{2}{2} $\FQ(\rho,A_V)>0$.
+\pf If it were $0$, the optimal law given by \texttt{rf-ratio}, Statement~1, would have
+$\Var_P(A_V)=0$ on every atom, so every atom $P$ would be the ray of an eigenvector of $A_V$ and
+would commute with $A_V$; so would $\rho=\sum_ip_iP_i$.
+\step{2}{3} The field. By \texttt{rf-ratio}, Statement~1 (with $B=A_V^2$, $C=I_V$), the witness
+$W=A_V^2-\rho^{-1/2}X\rho X\rho^{-1/2}$ is optimal with $e(W)=0$, and the eigenbasis
+ensemble is optimal. On it the function $f-y_W\ge e(W)=0$ has mean
+$\roof_f(\rho)-\Tr(W\rho)=0$, so every atom $z$ is a contact: $f(z)-y_W(z)=0$. Since the masses times variances of those atoms sum
+to $\FQ/4>0$ (step $\langle2\rangle2$), some atom $z$ has $\Var_{P_z}(A_V)>0$.
+\step{2}{4} For $G=H_N-\dG(W)/N$ and $\varphi=\ket{z;N}$: $\bra\varphi G\ket\varphi=0$ and
+$G\varphi\ne0$.
+\pf The first is the symbol: $\bra{z;N}H_N\ket{z;N}=f(z)$ and
+$\bra{z;N}\dG(W)\ket{z;N}/N=y_W(z)$. For the second put $w=Q_zA_Vz$, $\norm w^2=\Var_{P_z}(A_V)>0$, and
+test $G\varphi$ against $w\otimes w\otimes z^{\otimes(N-2)}$. A term of $\dG(W)$ changes one
+particle only, so it leaves particle 1 or 2 in $z$, orthogonal to $w$: overlap zero. A pair term
+of $H_N$ on particles $\{i,j\}\ne\{1,2\}$ leaves particle 1 or 2 in $z$: overlap zero. The pair
+$\{1,2\}$ contributes $\binom N2^{-1}\bra{w\otimes w}K_2\ket{z\otimes z}=
+-\binom N2^{-1}\ip w{A_Vz}^2=-\binom N2^{-1}\norm w^4\ne0$, using step $\langle1\rangle4$ and
+$\ip w{A_Vz}=\norm w^2$.
+\step{2}{5} $\lambda_{\rm low}(G)<0=e(W)$.
+\pf For $\psi_\epsilon=\varphi-\epsilon G\varphi$,
+$\bra{\psi_\epsilon}G\ket{\psi_\epsilon}=-2\epsilon\norm{G\varphi}^2+\epsilon^2\bra{G\varphi}G\ket{G\varphi}<0$
+for small $\epsilon>0$.
+\step{2}{6} The level is strict.
+\pf By \texttt{bo-lift}, Statement~2, the level equals the roof exactly when some optimal roof
+witness passes $H_N-\dG(W')/N\succeq e(W')I$, and (the cost being a polynomial) every
+optimal witness on $V$ is $W'=W+cI_V$. Adding $cI_V$ lowers both sides of the test by $c$, so
+by step $\langle2\rangle5$ no optimal witness passes it.
+
+\step{1}{8} The size of the gap in (c) is step $\langle1\rangle4$ divided by $N$.
+
+\step{1}{9} Statement (d).
+\pf $Z$ commutes with $I/2$ and $\FQ(I/2,Z)=0$ (the two poles have variance $0$), so step
+$\langle1\rangle6$ gives $L_N^{\rm pol}(f;I/2)=0$. For a qubit $Z^2=I$, so
+$n(\Gamma)=1-\Tr(Z\otimes Z\,\Gamma^{(2)})$, and the least value of $\Tr(Z\otimes Z\,\Gamma^{(2)})$
+over $\Gamma^{(1)}=I/2$ is $L_N^{\rm pol}(y_Z^2;I/2)$ (\texttt{bo-gap}: there $K_2=Z\otimes Z$),
+equal to $-1/(N-1)$ for even and $-1/N$ for odd $N$ by \texttt{bo-gap}, Statement. Even $N$:
+$1+\frac1{N-1}=\frac N{N-1}\Var_{I/2}(Z)$, the bound of (b).
+\qedstep{1} \pf Steps $\langle1\rangle2$--$\langle1\rangle9$.
+\end{proof}
+
+The opposite-spin correlations of \texttt{bo-gap} make the covariance bracket of (a) negative:
+there the noise term exceeds the one-particle variance, and the collective variance
+vanishes (even $N$). The other end, (c), is the same mechanism in reverse: a field that is
+optimal on condensates leaves a double excitation $w\otimes w$ unbalanced, and mixing it in
+lowers the noise.
+
+\paragraph{Example (numerical at $N=2$).}
+For $\rho=\tfrac12(I+s\sigma_z)$ and $A=\sigma_x$, the vector $\Psi$ of Statement~2(d) is
+symmetric, so it is a two-boson state with one-body density $\rho$: hence
+$L_2^{\rm pol}(\Var(\sigma_x);\rho)\le1-\sqrt{1-s^2}<s^2$ (proved). The check below finds this
+bound to be the minimum at $N=2$ (numerical); $1-\sqrt{1-s^2}=\Tr(\rho\sigma_x^2)-\Tr(\sqrt\rho\,\sigma_x\sqrt\rho\,\sigma_x)$
+is the Wigner--Yanase skew information. For qutrits the minimum at $N=2$ lies strictly above
+the skew information in all cases tried (numerical), so this is not a general formula.
+
+\begin{remark}[What is not established]
+(1) The exact value of $L_N^{\rm pol}(\Var(A);\rho)$ for general $N$: only the two-sided bound of
+Statement~3(b) and strictness are proved. Whether the gap is of exact order $1/N$, as the
+bound allows, is open; the qubit numbers in the Check are consistent with order $1/N$ for
+$s=0.8$ and show a much smaller gap for $s=0.2$. (2) The lower bound $L_2^{\rm pol}\ge$ skew information
+for qubits is only numerical here. (3) The $\sqrt{r-1}$ question of \texttt{bo-twobody} does not
+arise: for this cost the double excitation has rank one, so $t(K_2)$ is exact, but whether
+$(a_+-a_-)^2/(4(N-1))$ is attained is open.
+\end{remark}
+
+\begin{remark}[Closest prior results]
+Yu (2013), Eq.~(4), proves $\min\sum_kp_k\sigma_{\phi_k}(H)=F/4$ over ensembles (his $F$ is
+$\FQ$, his Eq.~(1)); Eqs.~(13)--(14) give an ensemble in which every member has
+$\bra{V_k}H\ket{V_k}=\Tr\rho H$, so the mean variance is the full variance. Statement~1(c)
+is these two facts, joined by convexity, through the accepted \texttt{rf-ratio}.
+T\'oth--Moroder--G\"uhne (2015), Observation~1, Eq.~(7), write the roof of a quadratic
+pure-state function (theirs: the linear entropy) as $\min\Tr(L\omega_{12})$ over
+\emph{symmetric} separable two-copy states with $\omega_1=\rho$; they note that such states are
+supported on the symmetric subspace and are mixtures of $\ket\Psi\bra\Psi^{\otimes2}$ (their
+footnote [23]). Statement~2(a) is that fact in this notation. New here, as far as
+\texttt{refs/} shows: the variance split with its exact $1/N$ (Statement~1), that the symmetry
+can be dropped for $K_A$ without changing the minimum, with the full set of minimisers
+(Statement~2(b)--(c)), and the strict two-sided picture over all bosonic states
+(Statement~3).
+\end{remark}
+
+\paragraph{Check (numerical).}
+\texttt{bin/light -- .venv/bin/python test/rf-fisher/check\_rf-fisher.py} (about 50\,s) writes
+\texttt{runs/rf-fisher/check\_rf-fisher.txt}; all 130 checks pass. Seeds 3101--3104 give two
+random qubits and two random qutrits; a rank-two qutrit and a commuting qutrit are added.
+$\FQ$ is computed independently, by solving the defining equation of $L$ by least squares.
+\emph{Statement~1}, at $N=1,\dots,6$ (qubits) and $N=1,\dots,4$ (qutrits), for the optimal law and a
+random five-atom law, computing $\Gamma_N[\mu]$ in the occupation basis: largest error of (a), (b) and
+of the first marginal $1.8\cdot10^{-15}$; least within term minus $\FQ/4$ at most
+$4.4\cdot10^{-16}$; the zero-diagonal law has $y_A=a$ on every ray to $4.4\cdot10^{-15}$; 2000 random
+laws per case stay in $[\FQ/4,\Var_\rho(A)]$. \emph{Statement~2}: the product formula, 500 random
+separable couplings $\sum_{ij}\pi_{ij}P_i\otimes Q_j$ per case (none below $\FQ/4$), the weight of
+$\rho\otimes\rho$ on the antisymmetric subspace, and $\omega_*$ for an $X$ with a double eigenvalue
+(value $0.124332376510$ against $\FQ/4=0.124332376510$, antisymmetric weight $0.134$). The
+relaxation to states that stay positive under partial transposition (a lower bound for the
+separable minimum) gives $\FQ/4$ to $3\cdot10^{-9}$ for both qubits; for the qutrits it lies
+$0.9\cdot10^{-7}$ and $2.8\cdot10^{-7}$ below, with solver status ``inaccurate'', so it is
+inconclusive there. Dropping separability gives $0.17278$ against $\FQ/4=0.29957$ (qubit 3101).
+\emph{Statement~3}, by semidefinite programming (Clarabel, tolerance $10^{-7}$): for every case
+and level the bounds of (b) hold, the minimum increases with $N$, it is strictly below $\FQ/4$
+when $A_V$ and $\rho$ do not commute and equal to it ($0$) for the commuting qutrit;
+$\lambda_{\rm low}(G)$ at the \texttt{rf-ratio} witness is negative ($-0.147,-0.090,-0.063$ at
+$N=2,3,4$ for qubit 3101); the rank-two reduction of step $\langle2\rangle1$ holds to the solver
+tolerance; and the balanced qubit gives $0$ and $2,\tfrac43,\tfrac43,\tfrac65,\tfrac65,\tfrac87$
+at $N=2,\dots,7$, as in (d). For $\rho=\tfrac12(I+s\sigma_z)$, $A=\sigma_x$, the minimum at
+$N=2$ equals $1-\sqrt{1-s^2}$ to $10^{-8}$ for $s=0.2,0.6,0.8$, and
+$(\FQ/4-L_N^{\rm pol})(N-1)$ for $N=2,\dots,10$ runs $0.240,0.305,\dots,0.355,\dots,0.344$ at
+$s=0.8$ and falls from $0.0198$ to $0.00047$ at $s=0.2$. In every case tried the minimum over all
+two-particle states with both marginals $\rho$ equals the two-boson minimum $L_2^{\rm pol}$
+(numerical observation, not used).
+
+\paragraph{Proposed dictionary entries.}
+(i) \emph{Variance in a state}: $\Var_\Gamma(O)=\Tr(\Gamma O^2)-\Tr(\Gamma O)^2$ for any state
+$\Gamma$ and Hermitian $O$, extending the dictionary's $\Var_P$; and
+$\Var_\mu(y_A)=\int y_A^2\,\dd\mu-(\int y_A\,\dd\mu)^2$ for a law $\mu$ (the classical variance of
+the symbol). (ii) \emph{Within-condensate noise} $n(\Gamma)=\Tr(K_A\Gamma^{(2)})$ for a bosonic
+state $\Gamma$; for $\Gamma_N[\mu]$ it is $\int\Var_P(A)\,\dd\mu$. (iii) Local to this node:
+$\Pi_V$, $A_V$, $a$, $a_\pm$, $U_\lambda$, $\sigma_\lambda$, $\Lambda$, $\omega_*$; $X$ is the
+solution matrix of \texttt{rf-ratio} (the Pauli matrices are written $\sigma_x,\sigma_z$ here).
+
+\begin{remark}[Is this the natural form?]
+Statement~1 is the law of total variance and nothing more; its content is that the two
+pieces have fixed sum $\Var_\rho(A)$, so ``least quantum noise'' and ``largest classical
+spread'' are the same optimisation, and the Fisher information is its value. A more
+symmetric form is the single line
+$\Var_\Gamma(\dG(A)/N)=\Var_\rho(A)-(1-\tfrac1N)\,n(\Gamma)$, valid for every bosonic state:
+the collective variance is a decreasing affine function of the within noise $n$, and the three
+classes of preparations give three intervals for $n$, namely
+$\{\FQ/4\}$ (optimal condensates) $\subset[\FQ/4,\Var_\rho]$ (all condensate mixtures)
+$\subset[L_N^{\rm pol}(f;\rho),-L_N^{\rm pol}(-f;\rho)]$ (all bosons), the last tending to the
+middle one at rate $1/N$. The ``separable couplings'' form looks more general but is
+the same number for the reason of Statement~2, step $\langle1\rangle3$; the natural object is
+the symmetric one, $\Gamma_2[\mu]$. Finally, the matrix $\sqrt\rho X\rho^{-1/2}$ equals
+$A_V-\tfrac\ii2L$ on $V$, with $L$ the symmetric logarithmic derivative (compare entries in an
+eigenbasis of $\rho$, with eigenvalues $s_a$: both are $2s_aA_{ab}/(s_a+s_b)$). So the optimal
+ensemble can equally be read off the eigenvectors of $\rho^{-1/2}(A_V-\tfrac\ii2L)\rho^{1/2}=X$:
+the estimator's derivative $L$ and the variance roof are one object.
+\end{remark}
+
+\paragraph{References fetched.}
+None new. Read locally: Yu (arXiv:1302.5311), Eqs.~(1), (4), (13)--(14);
+T\'oth--Moroder--G\"uhne (arXiv:1409.3806), Observation~1, Eqs.~(5)--(7) and footnote [23].

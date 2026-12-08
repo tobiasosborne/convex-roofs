@@ -1,0 +1,209 @@
+Is the Fisher roof the least within-condensate noise, and what happens off the condensates?
+command: bin/light -- .venv/bin/python test/rf-fisher/check_rf-fisher.py   git bb0b220
+seeds (3101, 3102, 3103, 3104); tolerances: exact 1e-10, SDP 1e-07 (Clarabel defaults), strict gap 1e-06
+
+== Fock-space formulas against explicit tensors (qubit N=4, qutrit N=3)
+  [ok] n(Gamma) = Tr(H_N Gamma), d=2, N=4 
+  [ok] St.3(a) variance identity, d=2, N=4 
+  [ok] St.3(a) bracket = two-particle covariance, d=2, N=4 
+  [ok] n(Gamma) = Tr(H_N Gamma), d=3, N=3 
+  [ok] St.3(a) variance identity, d=3, N=3 
+  [ok] St.3(a) bracket = two-particle covariance, d=3, N=3 
+
+== random qubit (seed 3101): ambient dim 2, rank 2
+  F_Q/4 (SLD) = 0.299569708542   Var_rho(A) = 0.651652852039
+  [ok] optimal ensemble has mean rho err 1.7e-16
+  [ok] St.1(c) least within term = F_Q/4 err 1.7e-16
+  [ok]   y_A = eigenvalue of X on optimal ray 
+  [ok]   y_A = eigenvalue of X on optimal ray 
+  [ok] St.1(a),(b) optimal law, N in (1, 2, 3, 4, 5, 6) max err 1.1e-15
+  [ok] St.1(a),(b) random 5-atom law, N in (1, 2, 3, 4, 5, 6) max err 6.0e-16
+  [ok] St.1(c) zero-diagonal law: y_A = a on every ray, within = Var_rho err 2.2e-16
+  [ok] St.1(c) 2000 random laws inside [F_Q/4, Var_rho] observed [0.303113, 0.651653]
+  [ok] remark: sqrt(rho) X rho^{-1/2} = A_V - iL/2 err 3.5e-16
+  [ok] St.2(a) rho x rho antisymmetric weight = (1 - tr rho^2)/2 > 0 0.134616
+  [ok] St.2 step <1>3 product formula 
+  [ok] St.2(b) 500 random separable couplings >= F_Q/4 least 0.421931
+  St.2(b) PPT relaxation (a lower bound for the separable minimum): 0.2995697115, minus F_Q/4 = 2.9e-09, solver status optimal
+  [ok] St.2(b) qubit PPT relaxation equals F_Q/4 
+  St.2(d) unrestricted couplings: min 0.1727821015 (F_Q/4 = 0.2995697085)
+  St.3 levels (N, min noise, (F_Q/4-min)(N-1), max noise, N Var/(N-1)):
+    N=2: 0.1727821014  0.126788  1.1253581840  1.3033057041
+  [ok] St.3(b),(c) bounds and strictness at N=2 
+    N=3: 0.2248305911  0.149478  0.8715436802  0.9774792781
+  [ok] St.3(b),(c) bounds and strictness at N=3 
+    N=4: 0.2487279111  0.152525  0.8270377284  0.8688704694
+  [ok] St.3(b),(c) bounds and strictness at N=4 
+    N=5: 0.2624628351  0.148427  0.7822975608  0.8145660650
+  [ok] St.3(b),(c) bounds and strictness at N=5 
+    N=6: 0.2712890050  0.141404  0.7623547160  0.7819834224
+  [ok] St.3(b),(c) bounds and strictness at N=6 
+  [ok] St.3 step <2>4-5 at N=2: symbol 0 on atoms, lambda_low(G) < 0 symbol 2.0e-16, lambda_low -0.147044
+  [ok] St.3 step <2>4-5 at N=3: symbol 0 on atoms, lambda_low(G) < 0 symbol 1.6e-16, lambda_low -0.089679
+  [ok] St.3 step <2>4-5 at N=4: symbol 0 on atoms, lambda_low(G) < 0 symbol 1.2e-16, lambda_low -0.062954
+
+== random qubit (seed 3102): ambient dim 2, rank 2
+  F_Q/4 (SLD) = 0.047852966259   Var_rho(A) = 0.091336459960
+  [ok] optimal ensemble has mean rho err 5.3e-16
+  [ok] St.1(c) least within term = F_Q/4 err 0.0e+00
+  [ok]   y_A = eigenvalue of X on optimal ray 
+  [ok]   y_A = eigenvalue of X on optimal ray 
+  [ok] St.1(a),(b) optimal law, N in (1, 2, 3, 4, 5, 6) max err 1.0e-15
+  [ok] St.1(a),(b) random 5-atom law, N in (1, 2, 3, 4, 5, 6) max err 3.7e-16
+  [ok] St.1(c) zero-diagonal law: y_A = a on every ray, within = Var_rho err 2.8e-17
+  [ok] St.1(c) 2000 random laws inside [F_Q/4, Var_rho] observed [0.047935, 0.091336]
+  [ok] remark: sqrt(rho) X rho^{-1/2} = A_V - iL/2 err 1.8e-16
+  [ok] St.2(a) rho x rho antisymmetric weight = (1 - tr rho^2)/2 > 0 0.118066
+  [ok] St.2 step <1>3 product formula 
+  [ok] St.2(b) 500 random separable couplings >= F_Q/4 least 0.065137
+  St.2(b) PPT relaxation (a lower bound for the separable minimum): 0.0478529663, minus F_Q/4 = -1.4e-12, solver status optimal
+  [ok] St.2(b) qubit PPT relaxation equals F_Q/4 
+  St.2(d) unrestricted couplings: min 0.0283621309 (F_Q/4 = 0.0478529663)
+  St.3 levels (N, min noise, (F_Q/4-min)(N-1), max noise, N Var/(N-1)):
+    N=2: 0.0283621314  0.019491  0.1529891747  0.1826729199
+  [ok] St.3(b),(c) bounds and strictness at N=2 
+    N=3: 0.0360324018  0.023641  0.1221547368  0.1370046899
+  [ok] St.3(b),(c) bounds and strictness at N=3 
+    N=4: 0.0395789443  0.024822  0.1147300122  0.1217819466
+  [ok] St.3(b),(c) bounds and strictness at N=4 
+    N=5: 0.0416465162  0.024826  0.1094318419  0.1141705750
+  [ok] St.3(b),(c) bounds and strictness at N=5 
+    N=6: 0.0429974494  0.024278  0.1062865146  0.1096037520
+  [ok] St.3(b),(c) bounds and strictness at N=6 
+  [ok] St.3 step <2>4-5 at N=2: symbol 0 on atoms, lambda_low(G) < 0 symbol 1.3e-17, lambda_low -0.021633
+  [ok] St.3 step <2>4-5 at N=3: symbol 0 on atoms, lambda_low(G) < 0 symbol 9.2e-18, lambda_low -0.013554
+  [ok] St.3 step <2>4-5 at N=4: symbol 0 on atoms, lambda_low(G) < 0 symbol 1.3e-17, lambda_low -0.009785
+
+== random qutrit (seed 3103): ambient dim 3, rank 3
+  F_Q/4 (SLD) = 0.885994603181   Var_rho(A) = 3.318772358549
+  [ok] optimal ensemble has mean rho err 8.2e-16
+  [ok] St.1(c) least within term = F_Q/4 err 3.3e-16
+  [ok]   y_A = eigenvalue of X on optimal ray 
+  [ok]   y_A = eigenvalue of X on optimal ray 
+  [ok]   y_A = eigenvalue of X on optimal ray 
+  [ok] St.1(a),(b) optimal law, N in (1, 2, 3, 4) max err 8.9e-16
+  [ok] St.1(a),(b) random 5-atom law, N in (1, 2, 3, 4) max err 8.9e-16
+  [ok] St.1(c) zero-diagonal law: y_A = a on every ray, within = Var_rho err 1.1e-15
+  [ok] St.1(c) 2000 random laws inside [F_Q/4, Var_rho] observed [1.149280, 3.317765]
+  [ok] remark: sqrt(rho) X rho^{-1/2} = A_V - iL/2 err 3.0e-15
+  [ok] St.2(a) rho x rho antisymmetric weight = (1 - tr rho^2)/2 > 0 0.234638
+  [ok] St.2 step <1>3 product formula 
+  [ok] St.2(b) 500 random separable couplings >= F_Q/4 least 2.287952
+  St.2(b) PPT relaxation (a lower bound for the separable minimum): 0.8859945159, minus F_Q/4 = -8.7e-08, solver status optimal_inaccurate
+  St.2(d) unrestricted couplings: min 0.5427013544 (F_Q/4 = 0.8859946032)
+  St.3 levels (N, min noise, (F_Q/4-min)(N-1), max noise, N Var/(N-1)):
+    N=2: 0.5427013412  0.343293  5.3383902874  6.6375447171
+  [ok] St.3(b),(c) bounds and strictness at N=2 
+    N=3: 0.6915128400  0.388964  4.6812130306  4.9781585378
+  [ok] St.3(b),(c) bounds and strictness at N=3 
+    N=4: 0.7579748403  0.384059  4.2646118259  4.4250298114
+  [ok] St.3(b),(c) bounds and strictness at N=4 
+  [ok] St.3 step <2>4-5 at N=2: symbol 0 on atoms, lambda_low(G) < 0 symbol 3.3e-15, lambda_low -0.633268
+  [ok] St.3 step <2>4-5 at N=3: symbol 0 on atoms, lambda_low(G) < 0 symbol 2.0e-15, lambda_low -0.385850
+  [ok] St.3 step <2>4-5 at N=4: symbol 0 on atoms, lambda_low(G) < 0 symbol 2.2e-15, lambda_low -0.276711
+
+== random qutrit (seed 3104): ambient dim 3, rank 3
+  F_Q/4 (SLD) = 0.749950621189   Var_rho(A) = 3.250778253676
+  [ok] optimal ensemble has mean rho err 4.0e-16
+  [ok] St.1(c) least within term = F_Q/4 err 2.2e-16
+  [ok]   y_A = eigenvalue of X on optimal ray 
+  [ok]   y_A = eigenvalue of X on optimal ray 
+  [ok]   y_A = eigenvalue of X on optimal ray 
+  [ok] St.1(a),(b) optimal law, N in (1, 2, 3, 4) max err 8.9e-16
+  [ok] St.1(a),(b) random 5-atom law, N in (1, 2, 3, 4) max err 1.8e-15
+  [ok] St.1(c) zero-diagonal law: y_A = a on every ray, within = Var_rho err 4.4e-15
+  [ok] St.1(c) 2000 random laws inside [F_Q/4, Var_rho] observed [0.961288, 3.249728]
+  [ok] remark: sqrt(rho) X rho^{-1/2} = A_V - iL/2 err 1.9e-15
+  [ok] St.2(a) rho x rho antisymmetric weight = (1 - tr rho^2)/2 > 0 0.200125
+  [ok] St.2 step <1>3 product formula 
+  [ok] St.2(b) 500 random separable couplings >= F_Q/4 least 2.227175
+  St.2(b) PPT relaxation (a lower bound for the separable minimum): 0.7499503372, minus F_Q/4 = -2.8e-07, solver status optimal_inaccurate
+  St.2(d) unrestricted couplings: min 0.5015488939 (F_Q/4 = 0.7499506212)
+  St.3 levels (N, min noise, (F_Q/4-min)(N-1), max noise, N Var/(N-1)):
+    N=2: 0.5015488793  0.248402  4.9262208552  6.5015565074
+  [ok] St.3(b),(c) bounds and strictness at N=2 
+    N=3: 0.6452922179  0.209317  4.6501397523  4.8761673805
+  [ok] St.3(b),(c) bounds and strictness at N=3 
+    N=4: 0.6973567767  0.157782  4.0550984142  4.3343710049
+  [ok] St.3(b),(c) bounds and strictness at N=4 
+  [ok] St.3 step <2>4-5 at N=2: symbol 0 on atoms, lambda_low(G) < 0 symbol 2.6e-15, lambda_low -0.428386
+  [ok] St.3 step <2>4-5 at N=3: symbol 0 on atoms, lambda_low(G) < 0 symbol 2.6e-15, lambda_low -0.170892
+  [ok] St.3 step <2>4-5 at N=4: symbol 0 on atoms, lambda_low(G) < 0 symbol 3.1e-15, lambda_low -0.081023
+
+== rank-two qutrit (seed 3104): ambient dim 3, rank 2
+  F_Q/4 (SLD) = 0.716826313342   Var_rho(A) = 0.762960285124
+  [ok] optimal ensemble has mean rho err 5.9e-16
+  [ok] St.1(c) least within term = F_Q/4 err 4.4e-16
+  [ok]   y_A = eigenvalue of X on optimal ray 
+  [ok]   y_A = eigenvalue of X on optimal ray 
+  [ok] St.1(a),(b) optimal law, N in (1, 2, 3) max err 5.9e-16
+  [ok] St.1(a),(b) random 5-atom law, N in (1, 2, 3) max err 9.2e-16
+  [ok] St.1(c) zero-diagonal law: y_A = a on every ray, within = Var_rho err 1.4e-15
+  [ok] St.1(c) 2000 random laws inside [F_Q/4, Var_rho] observed [0.716881, 0.762960]
+  [ok] remark: sqrt(rho) X rho^{-1/2} = A_V - iL/2 err 2.4e-15
+  [ok] St.2(a) rho x rho antisymmetric weight = (1 - tr rho^2)/2 > 0 0.060566
+  [ok] St.2 step <1>3 product formula 
+  [ok] St.2(b) 500 random separable couplings >= F_Q/4 least 0.740801
+  St.2(b) PPT relaxation (a lower bound for the separable minimum): 0.7168263135, minus F_Q/4 = 1.1e-10, solver status optimal
+  St.2(d) unrestricted couplings: min 0.6866716060 (F_Q/4 = 0.7168263133)
+  St.3 levels (N, min noise, (F_Q/4-min)(N-1), max noise, N Var/(N-1)):
+    N=2: 0.6866716054  0.030155  0.8055757148  1.5259205702
+  [ok] St.3(b),(c) bounds and strictness at N=2 
+  [ok] St.3 step <2>1 reduction at N=2 0.6866716054 vs 0.6866716054
+  [ok] St.3 step <1>1 ambient SDP (states on Sym^2 of C^3) agrees to 1e-4 (no interior: a harder SDP) 0.6866616996 vs 0.6866716054
+    N=3: 0.6987491207  0.036154  0.7996764646  1.1444404277
+  [ok] St.3(b),(c) bounds and strictness at N=3 
+  [ok] St.3 step <2>1 reduction at N=3 0.6987491207 vs 0.6987491207
+
+== commuting qutrit (A, rho share eigenvectors): ambient dim 3, rank 3
+  F_Q/4 (SLD) = 0.000000000000   Var_rho(A) = 0.492886978404
+  [ok] optimal ensemble has mean rho err 7.5e-16
+  [ok] St.1(c) least within term = F_Q/4 err 3.1e-16
+  [ok]   y_A = eigenvalue of X on optimal ray 
+  [ok]   y_A = eigenvalue of X on optimal ray 
+  [ok]   y_A = eigenvalue of X on optimal ray 
+  [ok] St.1(a),(b) optimal law, N in (1, 2, 3) max err 7.5e-16
+  [ok] St.1(a),(b) random 5-atom law, N in (1, 2, 3) max err 4.4e-16
+  [ok] St.1(c) zero-diagonal law: y_A = a on every ray, within = Var_rho err 1.6e-15
+  [ok] St.1(c) 2000 random laws inside [F_Q/4, Var_rho] observed [0.025241, 0.492849]
+  [ok] remark: sqrt(rho) X rho^{-1/2} = A_V - iL/2 err 5.5e-16
+  [ok] St.2(a) rho x rho antisymmetric weight = (1 - tr rho^2)/2 > 0 0.200125
+  [ok] St.2 step <1>3 product formula 
+  [ok] St.2(b) 500 random separable couplings >= F_Q/4 least 0.315635
+  St.2(b) PPT relaxation (a lower bound for the separable minimum): -0.0000000001, minus F_Q/4 = -1.0e-10, solver status optimal
+  St.2(d) unrestricted couplings: min -0.0000000000 (F_Q/4 = 0.0000000000)
+  St.3 levels (N, min noise, (F_Q/4-min)(N-1), max noise, N Var/(N-1)):
+    N=2: 0.0000000007  -0.000000  0.6735759266  0.9857739568
+  [ok] St.3(b),(c) bounds and equality at N=2 
+    N=3: -0.0000000001  0.000000  0.6735759269  0.7393304676
+  [ok] St.3(b),(c) bounds and equality at N=3 
+
+== St.2(c) degenerate X (qutrit, seed 3103)
+  [ok] omega_* has both marginals rho 
+  [ok] omega_* attains F_Q/4 0.124332376510 vs 0.124332376510
+  [ok] omega_* has antisymmetric weight > 0 (so it is no Gamma_2) 0.133954
+
+== St.2(d) / St.3 example: rho=(I+s sigma_z)/2, A=sigma_x
+  [ok] s=0.2: <Psi|K|Psi> = 1-sqrt(1-s^2) < s^2 = F_Q/4 
+    s=0.2: 1-sqrt(1-s^2) = 0.0202041029, SDP min at N=2 = 0.0202040941, F_Q/4 = 0.0400000000
+    (F_Q/4 - min)(N-1), N=2..10: 0.01980 0.01137 0.00488 0.00201 0.00098 0.00063 0.00052 0.00048 0.00047
+  [ok] s=0.6: <Psi|K|Psi> = 1-sqrt(1-s^2) < s^2 = F_Q/4 
+    s=0.6: 1-sqrt(1-s^2) = 0.2000000000, SDP min at N=2 = 0.1999999966, F_Q/4 = 0.3600000000
+    (F_Q/4 - min)(N-1), N=2..10: 0.16000 0.17830 0.17165 0.15781 0.14231 0.12729 0.11358 0.10149 0.09104
+  [ok] s=0.8: <Psi|K|Psi> = 1-sqrt(1-s^2) < s^2 = F_Q/4 
+    s=0.8: 1-sqrt(1-s^2) = 0.4000000000, SDP min at N=2 = 0.3999999986, F_Q/4 = 0.6400000000
+    (F_Q/4 - min)(N-1), N=2..10: 0.24000 0.30462 0.33431 0.34858 0.35454 0.35557 0.35354 0.34953 0.34426
+  qutrit N=2 min vs Wigner-Yanase skew information:
+    seed 3124: min 0.1853390734, skew 0.1848249282, F_Q/4 0.2932810346
+    seed 3125: min 0.7025752789, skew 0.5868500517, F_Q/4 1.0032179228
+    seed 3126: min 0.5721401894, skew 0.5597004606, F_Q/4 0.8596499557
+
+== St.3(d) balanced qubit, A=Z
+  [ok] N=2: min noise 0, max noise 2.000000 (min 4.38e-10, max 1.9999999962)
+  [ok] N=3: min noise 0, max noise 1.333333 (min 9.55e-10, max 1.3333333324)
+  [ok] N=4: min noise 0, max noise 1.333333 (min 9.00e-10, max 1.3333333307)
+  [ok] N=5: min noise 0, max noise 1.200000 (min 5.98e-10, max 1.1999999842)
+  [ok] N=6: min noise 0, max noise 1.200000 (min 3.42e-10, max 1.1999999986)
+  [ok] N=7: min noise 0, max noise 1.142857 (min 7.85e-10, max 1.1428571425)
+
+RESULT: all checks passed
