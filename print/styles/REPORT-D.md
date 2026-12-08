@@ -43,3 +43,38 @@ For F (site head on plain paper), the markup `screen.css` styles:
 
 The toggle script of `design/web/templates/head-common.html5` works unchanged (it sets
 `data-theme` on `<html>` and keeps it in localStorage).
+
+## Done (stopped 11:48Z on the lead's order)
+
+- `design/tokens/tokens.toml`: `active = "series"`; new tokens `[direction.series.head]` (masthead
+  rule 0.6 pt, title rule 2.4 pt, box padding, gaps) and `[direction.series.html]` (font fallback to
+  the package faces, statement/display/hypothesis spacing, code scale, inline-maths leading).
+  `design/tokens/build.py` and `--check`: ok (20 files, active = series).
+- `print/styles/gen.py` → `tokens.css`, `page-journal.css`, `page-working.css` (`--check` works).
+- `doc.css` (shared), `print.css` (Paged.js, screen media), `screen.css` (web, light/dark, toggle):
+  the whole PLAN.md contract. Checked by eye on `fixture.html` (real text of rf-duality and
+  spec-convex): head, contents, node head, hypotheses, statements, nested Lamport proof, qed steps,
+  numbered display, check paragraph, table.
+- `print/out/specimen-head.png`, `specimen-head-web-light.png`, `specimen-head-web-dark.png` made
+  from `fixture.html` by `node print/styles/specimen.mjs` (B's dictionary.html did not exist yet).
+- `design/web/roofs.css`: the series band removed (head on an ink rule; the date shown; heavier
+  title rule). `design/DESIGN.md` rewritten for series without band + HTML renderer (LaTeX class
+  marked RETIRED); `design/README.md` and `design/specimens/COMPARISON.md` updated.
+
+## Unfinished
+
+1. **Re-render the specimens** after the last two edits to `doc.css` (qed step: no gap before
+   "Proof:") and `screen.css` (no repeated project name on the web): run
+   `bin/light -- node print/styles/specimen.mjs --doc print/build/print/dictionary.html` (B's file
+   now exists in `print/build/print/`; check it links `page-journal.css` — the script injects it).
+2. **Read `print/REPORT-C.md`** (exists, not yet read) and supply the CSS C asks for; align the
+   running-head classes (`.pg-head`, `.pg-foot`, `.pg-rh`, `.pg-folio`, `.pg-foot--first`).
+3. **Wide displays: conflict to settle.** C's rule in `design/specimens/OVERFLOW.md` (extend into
+   the outer margin up to 0.25 in from the trim, then *shrink with a report*) differs from what I
+   wrote in `design/DESIGN.md` §6 and `print.css` §D (extend up to the margin-note width, never
+   scale). C's paginate.js is the implementation: change DESIGN.md §6 to quote OVERFLOW.md, and
+   drop `.pg-wide` from `print.css` §D if paginate.js sets widths itself.
+4. The page-size link: B must link `../styles/page-<shape>.css` after `print.css` (or C injects it);
+   check B's `render.mjs`/`doc.mjs` does.
+5. Not done: rebuilding the old specimen site (`design/web/build.py`) to show the band-free series
+   pages; a second eye (Muse) on the look — the lead may dispatch if `bin/quota-pace` says go.
