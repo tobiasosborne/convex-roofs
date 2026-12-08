@@ -5,7 +5,7 @@
 | 09:15 | review fd-ensembles r2 | Opus 5.5 (claudeAgent, effort high) | …e510ea10 | ACCEPT (09:21), ten minor fixes |
 | 09:15 | author rf-duality + rf-continuity | Astra (codex, xhigh) | …5be41530 | running |
 | 09:15 | author fd-fock | Astra | …bd013530 | done 09:22 |
-| 09:15 | author bo-lift + bo-gap | Astra | …d13282f1 | running |
+| 09:15 | author bo-lift + bo-gap | Astra | …d13282f1 | done 09:23 |
 | 09:15 | author bo-freebose | Astra | …9f32a926 | running |
 | 09:15 | author sy-count | Astra | …a5e2179e | running |
 | 09:20 | author bo-lastparticle | Astra | …19cd159d | running |
@@ -16,3 +16,4 @@
 | 09:21 | fd-ensembles minor fixes | Astra | …6df664f0 | running |
 | 09:22 | review fd-fock r1 | Opus 5.5 (high) | …997292c9 | running |
 | 09:23 | review rf-duality + rf-continuity r1 | Opus 5.5 (high) | …e03e9589 | running |
+| 09:24 | review bo-lift + bo-gap r1 | Opus 5.5 (high) | …b0d4a92c | running |

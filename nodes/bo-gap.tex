@@ -1,0 +1,103 @@
+\nodehead{bo-gap}{How much can opposite spins save?}{draft}
+  {\texttt{bo-lift} for the interpretation of the condensate minimum.
+  Dictionary entries on polynomial Hamiltonians and occupation vectors}
+
+Two qubits prepared in $(\ket{01}+\ket{10})/\sqrt2$ each have density $I/2$.
+Measuring both along $Z$ gives opposite results with certainty. How negative can
+the mean product of two outcomes be when the pair comes from $N$ bosons?
+
+\hyp{H1}{$V=\C^2$, $\rho=I/2$, $r=2$, $\lambda_{\min}=1/2$, and
+$Z\ket0=\ket0$, $Z\ket1=-\ket1$.}
+\hyp{H2}{$f(P)=y_Z(P)^2=(\Tr(ZP))^2$ and $N\ge2$. Write
+$\ket{N-j,j}$ for the normalised equal superposition of bit strings with $j$
+ones (a Dicke vector).}
+
+\begin{statement}[The gap at both parities]
+The roof is zero. The least energy among all $N$-boson states of marginal $I/2$ is
+\[
+ L_N^{\rm pol}(f;I/2)=
+ \begin{cases}
+ -1/(N-1),&N\text{ even},\\
+ -1/N,&N\text{ odd}.
+ \end{cases}
+\]
+For $N=2m$ the unique minimiser is the projector onto $\ket{m,m}$.
+For $N=2m+1$ it is the equal mixture of the projectors onto
+$\ket{m+1,m}$ and $\ket{m,m+1}$.
+\end{statement}
+
+\begin{proof}
+\step{1}{1} Two opposite equatorial rays attain the roof.
+\pf The rays of $(\ket0\pm\ket1)/\sqrt2$ have $y_Z=0$, and their equal mixture
+is $I/2$. Every preparation costs at least zero since $f$ is a square.
+
+\step{1}{2} The energy counts the squared difference of the two populations.
+\pf The two-body representative is $K_2=Z\otimes Z$ on $\Sym^2 V$, because
+its condensate expectation is $y_Z^2$. Expanding the square of the sum of the
+$Z_i$ counts every distinct pair twice, and $Z_i^2=I$. Thus on $\Sym^N V$,
+\[
+ H_N=\binom N2^{-1}\sum_{i<j}Z_iZ_j
+    =\frac{\dG(Z)^2-NI}{N(N-1)} .
+\]
+On $\ket{N-j,j}$ the eigenvalue of $\dG(Z)$ is $N-2j$. The smallest possible
+square is $0$ at $j=m$ for $N=2m$, and $1$ at $j=m,m+1$ for $N=2m+1$.
+These give the two lower bounds in the statement. A state attaining the lower
+bound has support on the listed vectors since its weight on every larger
+eigenvalue is zero, by the spectral decomposition and positivity.
+
+\step{1}{3} The marginal selects one state on each lowest-energy space.
+\step{2}{1} Each occupation projector has marginal $\operatorname{diag}(N-j,j)/N$.
+\pf A selected particle is equally likely to be in any slot. Changing its mode
+changes the total occupation, so the off-diagonal expectation is zero. This
+gives $I/2$ for the single middle vector in the even case.
+\step{2}{2} In the odd case the required marginal fixes both the weights and the coherence.
+\pf Order the two middle vectors as in the statement. If the first has weight
+$p$, the mean of $\dG(Z)$ is $p-(1-p)$, so $p=1/2$. Within this two-dimensional
+space the mode change $a_0^\dagger a_1$ takes the second vector to $(m+1)$
+times the first, and the first has zero image after projection back. Hence the
+corresponding off-diagonal entry of the one-body density is $(m+1)/N$ times
+an off-diagonal entry of the state. It must vanish. The equal diagonal mixture
+has marginal $I/2$ by step $\langle2\rangle1$.
+\qedstep{1} \pf The states from step $\langle1\rangle3$ attain the spectral
+bounds of step $\langle1\rangle2$, strictly below the roof in step $\langle1\rangle1$.
+\end{proof}
+
+Conditional on any common orbital, the two $Z$ outcomes are independent and
+their mean product is the square of their common mean. The correlated bosons
+keep the total numbers up and down as nearly equal as parity allows, making
+opposite outcomes more likely for a pair drawn from different slots.
+
+\begin{remark}[Closest prior result]
+T\'oth--Moroder--G\"uhne (2015), Eq.~(10), give the fixed-marginal search
+over symmetric mixtures of product states for polynomial costs. Here the
+unrestricted bosonic search for a particular quadratic cost can be evaluated
+at every $N$, including its marginal constraint when the lowest energy is
+twofold degenerate.
+\end{remark}
+
+\paragraph{Check.}
+The exact rational calculation in \texttt{test/bo-gap/check\_bo-gap.py} counts
+the first two bits of every length-$N$ string, grouped by occupation.
+Erasing the entries between different occupations preserves the energy and the
+diagonal of the marginal. The resulting marginal is diagonal, so a feasible
+state stays feasible. The remaining probabilities have fixed sum and fixed mean
+occupation. With three positive weights one may vary them keeping both sums
+fixed until a weight vanishes, choosing the sign that does not increase energy.
+Thus it suffices to enumerate single occupations and pairs. In order $N=2$ through
+$12$ the minima were
+\[
+ -1,\quad -1/3,\quad -1/3,\quad -1/5,\quad -1/5,\quad -1/7,\quad -1/7,\quad
+ -1/9,\quad -1/9,\quad -1/11,\quad -1/11 .
+\]
+All eleven minimising distributions gave the claimed weights and marginal.
+
+\paragraph{Proposed dictionary entries.}
+Add \emph{Dicke vector} as the qubit name for the occupation vector $\ket{N-j,j}$.
+
+\begin{remark}[Is this the natural form?]
+The identity $\dG(Z)^2=NI+N(N-1)H_N$ explains the sign and both denominators.
+Removing the $N$ self-pairs leaves a negative pair average whenever the
+mean squared total $Z$ outcome is below $N$. The smallest squared total is $0$ or $1$
+according to parity, so this single cost already requires an error of order
+$1/N$ in any general comparison with the roof.
+\end{remark}

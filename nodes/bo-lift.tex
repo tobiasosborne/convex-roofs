@@ -1,0 +1,186 @@
+\nodehead{bo-lift}{The energy of a common orbital}{draft}
+  {Dictionary entries on polynomial costs, condensates, marginals and one-body fields.
+  Prior formulation: T\'oth--Moroder--G\"uhne, Eq.~(10)}
+
+Draw one ray $P$ and prepare $N$ particles in it. For a qubit, measuring $Z$ on
+two of them gives a product of outcomes with conditional mean $\Tr(ZP)^2$.
+Thus a two-particle measurement can read the average of a quadratic cost even
+when the only prescribed data are the one-particle density $\rho$.
+
+\hyp{H1}{Work on the finite-dimensional support $V=\supp\rho$ of the trace-one
+state $\rho$. Its least eigenvalue on $V$ is $\lambda_{\min}>0$. All fields
+act on $V$ and all bosonic states have trace one.}
+\hyp{H2}{The real cost $f$ has degree at most $k$, with Hermitian representative
+$K_k$ on $\Sym^k V$. The particle numbers satisfy $1\le k\le N$. Constants
+are included by taking $k=1$.}
+
+\begin{statement}[The constrained search]
+For every probability law $\mu$ on rays of $V$,
+\[
+  (\Gamma_N[\mu])^{(1)}=\int P\,\dd\mu(P),\qquad
+  \Tr(H_N\Gamma_N[\mu])=\int f\,\dd\mu .
+\]
+Consequently the roof is the least energy of a mixture of condensates,
+\[
+ \roof_f(\rho)=
+ \min_{\substack{\Gamma=\Gamma_N[\mu]\\\Gamma^{(1)}=\rho}}\Tr(H_N\Gamma),
+ \qquad
+ L_N^{\rm pol}(f;\rho)\le L_{N+1}^{\rm pol}(f;\rho)\le\roof_f(\rho).
+\]
+\end{statement}
+
+\begin{proof}
+\step{1}{1} On a bosonic state $\Gamma$, $\Tr(H_N\Gamma)=\Tr(K_k\Gamma^{(k)})$.
+\pf By permutation symmetry each of the $\binom Nk$ terms in the dictionary's
+average has this expectation. Tracing out $N-j$ factors of $P^{\otimes N}$
+leaves $P^{\otimes j}$ since $\Tr P=1$. Taking $j=1,k$, using
+$\Tr(K_kP^{\otimes k})=f(P)$ and integrating gives both identities.
+
+\step{1}{2} The two searches over preparations have the same feasible costs and a minimum.
+\pf By step $\langle1\rangle1$, a law belongs to $\mathcal M(\rho)$ exactly when
+its lift has first marginal $\rho$, and the energy is independent of which law
+represents the lift. The lifts form the compact convex hull of the projectors
+$P^{\otimes N}$. Indeed, in a real affine space of dimension $s$, a finite
+mixture with more than $s+1$ points has an affine dependence. Varying the weights
+along it until one vanishes preserves the mixture. The hull is thus a continuous
+image of a compact set of points and weights. Integrals belong to it by approximation
+by finite sums. The closed slice at $\rho$ is nonempty by its spectral decomposition.
+
+\step{1}{3} Discarding one particle preserves both the prescribed density and the energy.
+\pf For a state $\Gamma$ on $\Sym^{N+1}V$, its marginal $\Gamma^{(N)}$ is
+supported on $\Sym^N V$ since the first $N$ factors already lie there. Its first
+and $k$th marginals agree with those of $\Gamma$. Step $\langle1\rangle1$ gives
+\[
+ \Tr(H_{N+1}\Gamma)=\Tr(K_k\Gamma^{(k)})=\Tr(H_N\Gamma^{(N)}).
+\]
+\qedstep{1} \pf Taking the minimum in step $\langle1\rangle3$ gives the level
+ordering. Each level admits every lifted preparation from step $\langle1\rangle2$.
+\end{proof}
+
+\begin{statement}[A one-body field and the equality test]
+Under \usehyp{H1}--\usehyp{H2} the maximum is attained in
+\begin{equation}\label{eq:bo-lift-field}
+ L_N^{\rm pol}(f;\rho)=\max_{W=W^\dagger}
+ \big\{\Tr(W\rho)+\lambda_{\rm low}(H_N-\dG(W)/N)\big\}.
+\end{equation}
+The field $W$ is a one-body external field, a matrix chemical potential holding
+the one-body density at $\rho$. The level equals $\roof_f(\rho)$ exactly when
+some optimal roof witness $W$ satisfies
+\begin{equation}\label{eq:bo-lift-test}
+ H_N-\dG(W)/N\succeq e(W)I_{\Sym^N V},
+ \qquad e(W)=\min_P\{f(P)-\Tr(WP)\}.
+\end{equation}
+Whenever the level is exact, every optimal roof witness on $V$ satisfies
+\eqref{eq:bo-lift-test}.
+\end{statement}
+
+\begin{proof}
+\step{1}{1} A plane supports the minimum energy at $\rho$, for either search.
+\step{2}{1} Let $C$ be all bosonic states, or the convex hull of the condensates.
+Write $m_C$ for its minimum at $\rho$. The pairs
+$(\Gamma^{(1)},t)$ with $\Gamma\in C$ and $t\ge\Tr(H_N\Gamma)$ form a closed
+convex set whose first coordinates include every state on $V$.
+\pf Both choices of $C$ are compact and convex by finite dimension and the first
+proof. The set of pairs is the compact image at $t=\Tr(H_N\Gamma)$ plus an
+upward ray. Lifting a spectral decomposition gives each desired first coordinate.
+\step{2}{2} Some Hermitian $W$ satisfies
+$t\ge m_C+\Tr(W(\sigma-\rho))$ for every such pair $(\sigma,t)$.
+\pf In the affine space $\Tr\sigma=1$, the set has a supporting plane at its
+boundary point $(\rho,m_C)$. To see this, project $(\rho,m_C-1/j)$ onto the
+closed convex set. The unit vector from the exterior point to the nearest point
+has nonnegative inner product with every displacement from the nearest point
+into the set (differentiate squared distance along the segment). The nearest
+points tend to $(\rho,m_C)$, and a subsequence of unit normals converges.
+The limiting normal has nonnegative vertical coefficient by the upward ray.
+If that coefficient were zero, its nonzero horizontal part would support the
+set of states at $\rho$. But $\rho\pm A$ are both states for every traceless
+Hermitian $A$ of operator norm less than $\lambda_{\min}$. Dividing by the
+positive vertical coefficient gives the claimed plane, using the trace inner
+product on Hermitian matrices.
+
+\step{1}{2} The plane gives an attaining field in each search.
+\pf By symmetry, $\Tr(\Gamma\,\dG(W)/N)=\Tr(W\Gamma^{(1)})$.
+Hence for every $W$,
+\[
+ \Tr(W\rho)+\min_{\Gamma\in C}\Tr\big((H_N-\dG(W)/N)\Gamma\big)\le m_C .
+\]
+Step $\langle2\rangle2$ gives the reverse inequality for its field.
+Over all states the inner minimum is the lowest eigenvalue, giving
+\eqref{eq:bo-lift-field}. Over mixtures of condensates a linear function attains
+its minimum on one condensate, giving $e(W)$ and the roof dual.
+
+\step{1}{3} Equality of the searches is equivalent to the test for some roof witness.
+\pf For every $W$, testing condensates gives
+$\lambda_{\rm low}(H_N-\dG(W)/N)\le e(W)$. Choose an attaining level field
+$W$ from step $\langle1\rangle2$. Then
+\[
+ L_N^{\rm pol}(f;\rho)=\Tr(W\rho)+\lambda_{\rm low}(H_N-\dG(W)/N)
+ \le\Tr(W\rho)+e(W)\le\roof_f(\rho).
+\]
+If the searches agree, both inequalities are equalities. This gives roof
+optimality of $W$ and \eqref{eq:bo-lift-test}.
+Conversely, taking the expectation of \eqref{eq:bo-lift-test} in any state of
+marginal $\rho$ bounds its energy below by $\Tr(W\rho)+e(W)=\roof_f(\rho)$
+for a roof-optimal $W$. The first statement gives the upper bound.
+
+\step{1}{4} All optimal roof fields differ only by a scalar on $V$.
+\pf Choose a finite optimal preparation from the first proof. For each optimal
+field $W$, the nonnegative function $f-y_W-e(W)$ has mean zero in it.
+Every ray $z$ of positive weight is therefore a minimum with value zero.
+For two optimal fields $W,W'$, put
+$D=W-W'+(e(W)-e(W'))I$. At each such $z$, $\bra zD\ket z=0$, and its first
+derivatives along rays vanish as the difference of two differentiable functions
+at their minima (\usehyp{H2}). Vary $z$ along $(z+t u)/\norm{z+t u}$ for
+$u\perp z$ and real $t$. The derivative is $2\operatorname{Re}\bra uD\ket z$.
+Using $\ii u$ as well gives $\bra uD\ket z=0$, hence $Dz=0$.
+These $z$ span $V$ because their weighted projectors sum to $\rho$.
+Thus $D=0$ on $V$.
+\qedstep{1} \pf Adding $cI$ to $W$ increases $\dG(W)/N$ by $cI$ and
+decreases $e(W)$ by $c$. Steps $\langle1\rangle3$--$\langle1\rangle4$ give
+the assertion for every optimal roof witness.
+\end{proof}
+
+\begin{remark}[Closest prior result]
+T\'oth--Moroder--G\"uhne (2015), Eqs.~(6)--(7) and (10), give the exact
+polynomial search with fixed first marginal over symmetric, fully separable
+states. Here \emph{fully separable} means a mixture of products over the particles.
+If the mixture is supported on $\Sym^N V$, each contributing pure product has
+zero weight outside that space. Swapping two factors leaves it fixed, so the two
+one-particle projectors agree. These products are precisely condensates.
+Their Eq.~(8) and the symmetric extensions discussed after Observation~2 impose
+positivity after transposing the matrix indices of a group of copies.
+Here the $k$-particle state need only be the marginal of an $N$-boson state.
+Increasing $N$ tightens that requirement. Equation~\eqref{eq:bo-lift-test}
+identifies when this requirement already suffices for the chosen cost and density.
+\end{remark}
+
+\begin{remark}[The Gram certificate]
+In the occupation basis the residual
+$H_N-\dG(W)/N-e(W)I$ is a $D_N\times D_N$ matrix,
+$D_N=\binom{N+r-1}{r-1}$. Positivity means it factors as $B^\dagger B$.
+Testing on $\ket{z;N}$ then writes $f(z)-y_W(z)-e(W)$ as
+$\norm{B\ket{z;N}}^2$, a sum of squares of absolute values. This matrix
+factorisation is the Gram certificate at level $N$.
+\end{remark}
+
+\paragraph{Check.}
+For a qubit take $\rho=\operatorname{diag}(3/4,1/4)$, $W=X+Z$ and
+$f=1-y_Z^2+y_W+1/2$. Here $e(W)=1/2$ since $|y_Z|\le1$ with equality at the poles.
+The exact-arithmetic script \texttt{test/bo-lift/check\_bo-lift.py} gives
+residual diagonals $(0,2,0)$, $(0,4/3,4/3,0)$ and $(0,1,4/3,1,0)$
+for $N=2,3,4$. At each level the pole mixture costs $1$, equal to the field
+bound. The equal mixture of the rays $(\sqrt3\,\ket0\pm\ket1)/2$ has the same
+marginal and costs $7/4$ at all three levels. The script also checks the
+one-particle trace identity between successive Hamiltonians.
+
+\paragraph{Proposed dictionary entries.}
+Add \emph{Gram certificate at level $N$} for the positive matrix in
+\eqref{eq:bo-lift-test} after moving its right side to the left.
+
+\begin{remark}[Is this the natural form?]
+The observable reads only the $k$-particle marginal. A preparation by a common
+orbital supplies such a marginal for every $N$ at once. Allowing all bosonic
+states asks how far the energy can fall when the particles may correlate in
+other ways. For a fixed field $W$, the two dual formulas minimise the same
+adjusted energy, first on condensates and then on all bosonic unit vectors.
+\end{remark}
