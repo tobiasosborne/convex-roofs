@@ -1,0 +1,13 @@
+rank 2: minimum covariance/bound 1.97390020
+rank 3: minimum covariance/bound 3.76506265
+rank 4: minimum covariance/bound 7.39219658
+tau 0.1: HS curvatures 0.22403246 3.72883055 3.72883055
+tau 0.03: HS curvatures 0.06188681 3.93595542 3.93595542
+tau 0.01: HS curvatures 0.02020307 3.97958529 3.97958529
+N 1: identity residual 9.5e-14, lift trace error 0.47048842
+N 2: identity residual 1.16e-13, lift trace error 0.39471062
+N 4: identity residual 1.31e-13, lift trace error 0.22237869
+N 8: identity residual 1.46e-13, lift trace error 0.13073742
+N 16: identity residual 1.57e-13, lift trace error 0.07108118
+N 32: identity residual 1.61e-13, lift trace error 0.03701734
+variance partition 0.403279743866, disagreement 3.64e-14
