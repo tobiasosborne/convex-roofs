@@ -4,100 +4,92 @@
 \usepackage[margin=1in]{geometry}
 \usepackage{microtype,enumitem}
 \usepackage[hidelinks]{hyperref}
-\title{Convex roofs as a many-body problem: summary of the current state}
-\author{}\date{Version 0, repository set up, 8 December 2026}
+\title{Convex roofs as measures, operators and bosons: summary of the current state}
+\author{}\date{Version 1, after wave 1, 8 December 2026}
 \begin{document}\maketitle
 
 \section*{The goal}
 A quantum system that we know only partially is described by a density matrix $\rho$. Such a state
-can be prepared in many ways: draw a pure state $|\psi_i\rangle$ with probability $p_i$, so that
-$\rho=\sum_i p_i|\psi_i\rangle\langle\psi_i|$. The same $\rho$ has infinitely many such
-decompositions, and they are physically indistinguishable.
+can be prepared in many ways: draw a pure state $|\psi\rangle$ at random and hand it over. The
+law of the draw is a probability distribution $\mu$ on pure states, and all that a single copy
+reveals about it is its average, $\int |\psi\rangle\langle\psi|\,d\mu=\rho$.
 
-Suppose a quantity $f$ is defined for pure states. Two examples: the entanglement of a pure state
-of two systems, measured by the entropy of one of them; and the variance of an observable $A$. One
-natural way to extend $f$ to a mixed state is to take the cheapest preparation,
+Suppose a quantity $f$ is defined for pure states, for instance the entanglement of a pure state
+of two systems, or the variance of an observable. The cheapest way of preparing $\rho$ defines
 \[
-  R_f(\rho)=\min\Big\{\sum_i p_i f(\psi_i)\ :\ \sum_i p_i|\psi_i\rangle\langle\psi_i|=\rho\Big\}.
+  R_f(\rho)=\min\Big\{\int f\,d\mu\ :\ \int |\psi\rangle\langle\psi|\,d\mu=\rho\Big\},
 \]
-This is the \emph{convex roof} of $f$. For the entropy of entanglement it is the
-\emph{entanglement of formation}, a standard measure of how entangled a mixed state is. For the
-variance it turns out to be one quarter of the \emph{quantum Fisher information}, the quantity
-that limits how precisely a parameter can be estimated; this is a theorem of Yu (2013).
+the \emph{convex roof} of $f$. For the entanglement entropy it is the \emph{entanglement of
+formation}; for the variance it is a quarter of the quantum Fisher information (Yu, 2013).
 
-A convex roof is hard to compute. The minimisation runs over all decompositions, and deciding
-whether a state is entangled at all is already a computationally hard problem. Closed formulas
-exist only in special cases: the Fisher information, and the entanglement of formation of two
-qubits (Wootters, 1998).
-
-This project asks three questions.
-\begin{enumerate}[label=\Alph*.]
-\item \textbf{Which roofs can be computed exactly?} The Fisher information is one. What is the
-class of functions $f$ for which the same thing happens, and why?
-\item \textbf{How do we compute a roof in general, with a guarantee?} We want an algorithm that
-returns an interval which provably contains $R_f(\rho)$ and which shrinks as the algorithm runs.
-In the worst case this must be slow. Is it fast on typical instances?
-\item \textbf{What is the physics of the problem?} A decomposition of $\rho$ is a probability
-distribution over pure states. If a source draws a pure state once and then emits $N$ identical
-copies of it, the result is a state of $N$ bosons, all in the same single-particle state: a
-condensate. In this language $\rho$ is the density of single particles, $f$ is an energy per
-particle, and the roof is the lowest energy of the gas at fixed single-particle density. We want
-this translation in full, including what local operations and classical communication become,
-and what the quantum fluctuations of the gas say about the original problem.
-\end{enumerate}
+The convex roof looks intricate and special to each $f$. The project's thesis (set on
+8 December 2026, \texttt{NORTHSTAR.md}) is that it has a natural home: probability measures on
+the set of pure states. From there one is led to functions on that set, and from those to a system
+of many bosons: if a source draws a pure state once and emits $N$ identical copies, the result is
+$N$ bosons in a common state, a condensate, and $\rho$ becomes the one-particle density. We want
+each of these steps stated and proved in its most natural form, and from them a plain account of
+the entanglement of formation and its relatives, told from four points of view: probability and
+convexity, many bosons, symplectic geometry, and analysis.
 
 \section*{Where things stand}
-\textbf{Nothing has been proved in this repository yet.} It was set up on 8 December 2026 from the
-record of a two-day research conversation between the user and an AI model, kept unchanged in the
-folder \texttt{session/}. That conversation produced notes, proofs and programs on all three
-questions. No second reader, human or machine, has checked them. Part of the conversation survives
-only as notes written afterwards. The project's rule is that a statement counts as proved only
-after it has been rewritten as a step-by-step proof and accepted by a reviewer that is a different
-model from the author. No statement has reached that stage.
+\textbf{Nothing has been proved in this repository yet.} A statement counts as proved only after
+it is written as a node and accepted by a reviewer that is a different model from the author.
 
-What follows is therefore a description of the starting material, not a list of results. Every number
-below is the conversation's own, taken from the files under \texttt{session/package/} that
-\texttt{session/README.md} lists as reproduced.
+\paragraph{Wave 1 (8 December 2026).} Seven independent drafts of a research plan were written:
+five by GPT-6.2 Astra (one per point of view, plus formation and cost), one by Muse (an
+alternative take), and one by Gemini Neon, which stalled and is only an outline. From them we
+wrote the plan \texttt{plan/plan.pdf} and a proposed new node graph \texttt{plan/dag-proposal.md}.
+Two Gemini Neon verifiers re-derived twelve of the claims the plan leans on and tested each
+numerically: ten hold, two (both from the alternative take) are false and are recorded with
+counterexamples. A council of three models from three providers (Astra, Muse, Claude Opus; the
+Gemini seat could not run for lack of quota) reviewed the plan in three rounds, with scores rising
+from 6--7 to 8--9 out of 10. Every finding was fixed; among them, the plan's own claim that the
+thesis' step~3 needed correcting was wrong (see item~3 below). The first node,
+\texttt{nodes/fd-ensembles.tex}, has been written, reviewed once (fixes needed, no errors in the
+mathematics), and revised; its second review is pending, so it is not yet accepted.
 
-\paragraph{Question A.} The conversation proposes a test for exactness: a roof is known exactly
-when one can exhibit, at the same time, a linear function of the state that lies below $f$ on all
-pure states, and a decomposition of $\rho$ into pure states at which the two touch. It gives one
-family of functions, a ratio of expectation values, with a closed formula, and it counts
-dimensions for systems of rank three. The derivations are lost. This is the least developed part.
-
-\paragraph{Question B.} The conversation contains three algorithms and programs for them. Each
-returns a certified interval: an explicit decomposition gives the upper end, and an explicit
-linear function below $f$ gives the lower end, with the inequality checked in exact integer
-arithmetic. We re-ran the checking programs here and they reproduce the saved results, with one
-small exception recorded in \texttt{session/README.md}. On 32 random test cases for a
-three-level system the intervals have a median width of 0.009. That is a pilot study and says
-nothing yet about typical behaviour. The conversation also tested the idea that a smooth
-probability density, cooled slowly, concentrates on the pure states of the best decomposition. It
-does so in four test cases; when the minimum is unusually flat the method locates it poorly.
-
-\paragraph{Question C.} This is the most developed part. The conversation argues that the
-entanglement of formation is the limit, as the number of bosons $N$ grows, of the lowest energy of
-a specific many-body observable built from the symmetry of $N$ copies of the system, and it
-computes guaranteed lower bounds from this observable for one two-qubit state up to
-$N=65{,}536$: the bound there is $0.46885668$, against an exact value of $0.46899559$. The
-argument proves that the bounds converge but gives a rate far weaker than the numbers show. For a
-one-parameter family of two-qubit states the conversation derives a formula for the frequency of
-small oscillations of the gas around its ground state in terms of the first and second derivative
-of the entanglement cost of the state. The formula was re-derived independently when the
-repository was set up. A numerical diagonalisation at $N=65{,}536$ gives $2.06522$ against the
-predicted $2.06581$. The proof that the formula describes the true spectrum is an outline for
-this one family. For local operations the conversation gives some exact identities and no theorem.
+\paragraph{The main line of the plan.}
+\begin{enumerate}[leftmargin=2em]
+\item \emph{A way of mixing is a measurement.} The laws $\mu$ with average $\rho$ are exactly the
+measurements with rank-one outcomes, after conjugating by $\rho^{-1/2}$; physically, measure the
+partner of a purification of $\rho$. For finitely many states this is the known unitary freedom
+of ensembles. (The first node.)
+\item \emph{A roof is a linear programme.} Its dual asks for the best observable whose
+expectation lies below $f$; both sides are attained and agree, and the optimal laws sit where the
+two touch.
+\item \emph{Functions on pure states are a Fock space, with the modes doubled.} The functions
+that $N$ bosons can read are the polynomials of degree at most $N$, one-to-one with the operators on
+$N$ bosons. Read as vectors, those operators live in a Fock space with two kinds of boson, particles
+and antiparticles; the square-integrable functions on pure states are exactly its part with equal
+numbers of each and no particle--antiparticle pairs. So step~3 of the thesis holds once the modes
+are doubled. For roofs the right closeness is the uniform one, in which the polynomials are dense.
+\item \emph{A roof is a many-boson ground-state problem.} Over mixtures of condensates it is
+exact for polynomial costs (known: T\'oth, Moroder and G\"uhne, 2015). Over all bosonic states the
+energy is strictly lower at every finite $N$ (one qubit example: $-1/(N-1)$ against $0$), and it
+comes back with an error of order $1/N$: measure all bosons but one and keep the last.
+\item \emph{Formation is a condensate problem; cost is a second limit.} The entanglement of
+formation is the least distillable entanglement per particle of bosonic sources with one-particle
+density $\rho$. The entanglement cost needs a second index, the number of copies of $\rho$ that
+one boson carries; the two limits do not commute, and the number of bosons must grow
+exponentially in that number.
+\end{enumerate}
+The Duistermaat--Heckman theorem (here: the uniform pure state has uniformly distributed
+populations, and its consequences) is used naturally in one place, the closed formula for the
+one-particle partition function. Elsewhere it gives the right picture but the proofs do not need
+it, and it has computed no roof so far.
 
 \section*{What is already known}
-Much of this ground has been walked. The formulation of a roof as a problem with a dual, and an
-algorithm based on it, are in Carrijo, Cardoso and Avelar (2021). T\'oth, Moroder and G\"uhne
-(2015) express the roof of a polynomial function exactly through symmetric states of several
-copies. The link between many identical bosons and probability distributions over pure states is
-the quantum de Finetti theorem. Deciding what in the conversation is new, and what repeats these
-works in other words, is a task in its own right.
+The roof as a linear programme with a dual is in Carrijo, Cardoso and Avelar (2021); the exact
+bosonic formulation over condensate mixtures is T\'oth, Moroder and G\"uhne (2015); remote
+preparation of arbitrary ensembles is Halvorson (2003); the operational rates of symmetric
+states are Matsumoto (2007). The plan marks each of its statements against these and the other
+sources in \texttt{refs/}.
 
 \section*{What is open}
-Everything. The work is organised as a list of about fifty statements in the file
-\texttt{dag.md}, each to be proved, checked numerically, or refuted. The three questions above
-appear in it without a precise formulation; finding the right formulation is the first step.
+Everything that is not marked as cited: no statement of the plan is accepted yet. Wave~2 is to
+write the main line as nodes, in order: duality, functions as a Fock space, the bosonic
+search, keeping the last particle, formation. The open questions for the advisor are whether to
+add ``with particles and antiparticles'' to step~3 of the thesis; which form of step~4 is
+``the'' statement; whether exponentially many bosons is the answer for entanglement cost; and
+whether symplectic geometry stays a separate point of view.
 \end{document}
