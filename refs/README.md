@@ -163,3 +163,15 @@ Each source was fetched by the drafter named in "Used by" and checked against it
 - **Datta et al.** Cited only in a retrieval note, with no theorem or equation, so there is nothing to verify.
 - **Heckman Lemma 2.6** exists in the local copy but its use for the "alternating sum of translates" claim in astra-measures st. 9 was not checked beyond finding the lemma.
 - **No journal references** are in any of the arXiv copies (Kurz has only an unfilled JSS template), so none is given. Jeronimo–Wu–Xu is a 2026 preprint (v1).
+
+## Added in wave 2 (2026-12-08)
+
+Fetched by the wave-2 authors. The equation and theorem numbers are those the nodes cite, as confirmed (or corrected) by the node's reviewer against the local copy; see the review files.
+
+| Folder | Citation | Used by | Located |
+|---|---|---|---|
+| `koashi-2004-monogamy-quant-ph-0310037` | M. Koashi, A. Winter, "Monogamy of entanglement and other correlations", arXiv:quant-ph/0310037 | sh-reference | Thm. 1, Eqs. (2)–(5): `E_F` plus the one-way classical correlation equals `S(ρ_A)`, one copy and regularised (checked by the reviewer of `sh-reference`). |
+| `devetak-2004-common-randomness-quant-ph-0304196` | I. Devetak, A. Winter, "Distilling common randomness from bipartite quantum states", arXiv:quant-ph/0304196 | sh-reference | Eqs. (2)–(4), (24); the block limit after (24) is unnumbered text. Their sender measures and sends; in `sh-reference` the sender is the reference `R`. |
+| `vollbrecht-2001-symmetry-quant-ph-0010095` | K. G. H. Vollbrecht, R. F. Werner, "Entanglement measures under symmetry", arXiv:quant-ph/0010095 | sh-reference | Eqs. (38)–(41): an invariant convex roof reduces to mixtures of group-averaged pure states. |
+| `carusotto-2001-thermal-bose-cond-mat-0108042` | I. Carusotto, Y. Castin, "An exact stochastic field method for the interacting Bose gas at thermal equilibrium", J. Phys. B 34, 4589 (2001), arXiv:cond-mat/0108042 | bo-freebose | Eqs. (24)–(26): the free-gas thermal state as a mixture of Hartree (condensate) states, the prior result for `bo-freebose` (as cited there; see `reviews/bo-freebose.md`). |
+| `shirokov-2010-state-space-0804.1515` | M. E. Shirokov, "On properties of the space of quantum states and their application to construction of entanglement monotones", Izv. Math. 74 (2010) 849–882, arXiv:0804.1515v4 | rf-continuity | Corollary 2: continuity of convex roofs of continuous functions, qualitative, on separable Hilbert spaces (to be confirmed by the round-2 reviewer of `rf-continuity`). |

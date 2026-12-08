@@ -29,6 +29,6 @@
 | 09:36 | revise rf-duality + rf-continuity after r1 | Astra | …1f69def8 | done 09:44 |
 | 09:37 | review bo-formation r1 | Opus 5.5 (high) | …4d5c31e7 | running |
 | 09:41 | review bo-freebose r2 (final) | Opus 5.5 (high) | …54f416b7 | running |
-| 09:41 | standards reader fd-fock | Muse (wonder-full, high) | …db9f131a | running |
+| 09:41 | standards reader fd-fock | Muse (wonder-full, high) | …db9f131a | Standards: FIXES NEEDED (09:48): 28 elementary items, 5 Book items |
 | 09:44 | review rf-duality + rf-continuity r2 | Opus 5.5 (high) | …0c6607a5 | running |
 | 09:45 | revise rf-flat + sy-count after r1 | Astra | …29c83710 | running |
