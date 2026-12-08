@@ -18,3 +18,4 @@
 | 09:31–09:32 | (reading of 09:28:46) | | | | revise bo-freebose (Astra); review sy-count r1 (Opus) |
 | 09:34:50 | go (88%/96.2%) | go (36%/39.3%, +3.3) | hold (weekly 35%/29.7%) | hold (weekly 21%/20.0%) | review sh-reference r1 (Opus) |
 | 09:36 | (reading of 09:34:50) | | | | revise rf-duality + rf-continuity (Astra) |
+| 09:37 | (reading of 09:34:50) | | | | review bo-formation r1 (Opus) |

@@ -22,8 +22,9 @@
 | 09:27 | review bo-twobody r1 | Opus 5.5 (high) | …f4b14f84 | running |
 | 09:29 | review rf-ratio + rf-flat r1 | Opus 5.5 (high) | …0ae57825 | running |
 | 09:29 | review bo-lastparticle r1 | Opus 5.5 (high) | …c40a6fa4 | running |
-| 09:29 | author bo-formation (batch 3) | Astra | …fa05feb1 | running |
+| 09:29 | author bo-formation (batch 3) | Astra | …fa05feb1 | done 09:36 |
 | 09:31 | revise bo-freebose after r1 | Astra | …fac596b4 | running |
 | 09:32 | review sy-count r1 | Opus 5.5 (high) | …84915b2f | running |
 | 09:35 | review sh-reference r1 | Opus 5.5 (high) | …4ee03772 | running |
 | 09:36 | revise rf-duality + rf-continuity after r1 | Astra | …1f69def8 | running |
+| 09:37 | review bo-formation r1 | Opus 5.5 (high) | …4d5c31e7 | running |
