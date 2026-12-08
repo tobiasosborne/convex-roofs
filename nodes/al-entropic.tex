@@ -1,0 +1,561 @@
+\nodehead{al-entropic}{Cooling the smoothed roof}{draft}
+  {\texttt{rf-duality}, Statement~1 (attained minimum with at most $r^2$ rays, optimal witness,
+  contact criterion); \texttt{rf-continuity}, opening paragraph (uniform continuity on compact
+  sets); \texttt{rf-ratio}, Statement~1 (the exact roof and witness of the example $1-x^2$, used in
+  the check). Dictionary entries on states, ensemble measures, roofs, witnesses, distance, modulus,
+  invariant measure, regularised roof and Gibbs density. Prior work: Carlier--Pegon--Tamanini,
+  Prop.~3.1, Example~3.3, Prop.~3.4, Remark~3.5, Thm.~1.1}
+
+A qubit at $\rho=I/2$ with the cost $f=y_Z^2$, the squared height $z^2$ of the Bloch vector. Every
+law on the equator with mean zero costs nothing, among them the law on two opposite equatorial rays.
+Now charge $\tau$ times the relative entropy of the law to the uniform law $\nu$. A law on finitely
+many rays then costs $+\infty$, and the cheapest law is the density proportional to
+$e^{-z^2/\tau}$: a band of width about $\sqrt\tau$ around the equator. As $\tau\to0$ the band
+shrinks to the uniform law on the equator, an optimal law without atoms, and the price exceeds
+the roof by $\tfrac12\tau\ln(1/\tau)+O(\tau)$. This node bounds the excess for every continuous
+cost, finds its order in $\tau$ (twice as large for a cost with a corner as for a smooth cost),
+and asks which optimal law the band shrinks to. The answer depends on more than the set of optimal
+laws: on how sharply the cost rises at each contact.
+
+\hyp{H1}{$\rho$ is a density matrix of rank $r$ with support $V$ and least eigenvalue
+$\lambda_{\min}$ on $V$. Laws are Borel probabilities on the rays of $V$, and $\nu$ is the invariant
+law on them.}
+\hyp{H2}{$f$ is a real continuous cost on the rays of $V$, and $m_f$ is a modulus of continuity
+of $f$ (dictionary). One exists: by \texttt{rf-continuity}, opening paragraph, $f$ is uniformly
+continuous on the compact set of rays, so $m_f(h)=\sup\{\abs{f(P)-f(Q)}:\operatorname{dist}(P,Q)\le h\}$
+tends to $0$ with $h$.}
+\hyp{H3}{$\tau>0$. As in the dictionary, $D(\mu\Vert\nu)=\int p\ln p\,\dd\nu$ when $\mu=p\,\nu$ has
+a density and $+\infty$ otherwise, and $\roof_\tau(\rho)$ is the least value of
+$\int f\,\dd\mu+\tau D(\mu\Vert\nu)$ over $\mu\in\mathcal M(\rho)$. Until Statement~2 shows the
+least value is attained, read ``least value'' as infimum.}
+
+\paragraph{Local notation.} For a ray $Q$ and $0<h\le1$, the \emph{cap} is
+$B_h(Q)=\{P:\operatorname{dist}(P,Q)\le h\}$ and the \emph{cap law} $\sigma_{Q,h}$ is $\nu$
+conditioned on the cap. A finite ensemble $\mu'=\sum_ip_i\delta_{Q_i}$ is \emph{smeared} into
+$S_h\mu'=\sum_ip_i\sigma_{Q_i,h}$: each ray is replaced by a uniformly random ray of its cap. For a
+Hermitian $W$ on $V$, with the dictionary's $g_W=f-y_W$,
+\[
+  Z_\tau(W)=\int e^{-g_W/\tau}\,\dd\nu,\qquad p_W=\frac{e^{-g_W/\tau}}{Z_\tau(W)},\qquad
+  \Phi_\tau(W)=\Tr(W\rho)-\tau\ln Z_\tau(W).
+\]
+For $f=0$, $Z_\tau(W)=Z_1(W/\tau)$ in the dictionary's notation. Finally
+$\kappa(h)=h^2(1-r\lambda_{\min})/[r\lambda_{\min}(1-h^2)]$ for $0<h<1$ (local to this node, as the
+dictionary's change table says). A sequence of laws $\mu_n$ \emph{converges weakly} to $\mu$ if
+$\int g\,\dd\mu_n\to\int g\,\dd\mu$ for every continuous $g$.
+
+\begin{statement}[1: caps]
+Under H1 with $r\ge2$, fix a ray $Q$ of $V$.
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+\item If $P$ is drawn from $\nu$, then $u=\operatorname{dist}(P,Q)^2$ satisfies
+  $\Pr(u\le s)=s^{r-1}$ for $0\le s\le1$. In particular $\nu(B_h(Q))=h^{2(r-1)}$.
+\item For $0<h\le1$, the cap law has mean $\int P\,\dd\sigma_{Q,h}(P)=(1-h^2)Q+h^2I_V/r$. At $h=1$
+  the cap law is $\nu$, so $\int P\,\dd\nu=I_V/r$.
+\item For a qubit, the height $z$ of the Bloch vector is uniform on $[-1,1]$ under $\nu$, and its
+  azimuth $\phi$ is uniform on $[0,2\pi)$ and independent of $z$.
+\end{enumerate}
+\end{statement}
+
+\begin{proof}
+\step{1}{1} Part (a).
+\step{2}{1} Sampling. Choose an orthonormal basis $e_1,\dots,e_r$ of $V$ with $Q=\ket{e_1}\bra{e_1}$.
+Draw independent standard complex Gaussian amplitudes $g_1,\dots,g_r$ (density $e^{-\abs{g}^2}/\pi$
+in the plane) and put $P=P_{g/\norm g}$ (dictionary, invariant measure). In polar coordinates
+$E_i=\abs{g_i}^2$ has density $e^{-t}$ on $t>0$, and the $E_i$ are independent. With
+$S=E_1+\dots+E_r$, $u=1-\abs{\ip{e_1}{g}}^2/\norm g^2=(E_2+\dots+E_r)/S$.
+\step{2}{2} The vector $y=(E_2,\dots,E_r)/S$ is uniform on the simplex
+$\Delta=\{y\in\R^{r-1}:y_i\ge0,\ \sum_iy_i\le1\}$.
+\pf The map $(S,y)\mapsto(E_1,\dots,E_r)$ with $E_{i+1}=Sy_i$, $E_1=S(1-\sum_iy_i)$ is a bijection
+from $(0,\infty)\times\operatorname{int}\Delta$ onto the open orthant. Adding the rows of $E_2,\dots,E_r$
+to the row of $E_1$ in its Jacobian matrix turns that row into $(1,0,\dots,0)$, so the Jacobian
+determinant is $S^{r-1}$. The joint density of $(S,y)$ is therefore $S^{r-1}e^{-S}$, a function of
+$S$ times a constant in $y$.
+\step{2}{3} The event $u\le s$ is $\{\sum_iy_i\le s\}=s\Delta$, whose volume is $s^{r-1}$ times that
+of $\Delta$. For $u\le h^2$ this is the cap, of mass $h^{2(r-1)}$.
+\step{1}{2} Part (b).
+\pf If a unitary $U$ of $V$ fixes $Q$ ($UQU^\dagger=Q$), it preserves $\nu$ and the cap, hence the
+cap law, so the mean $M$ satisfies $UMU^\dagger=M$. For $U=Q-(I_V-Q)$ this makes $M$ block diagonal,
+$M=aQ+M'$ with $M'$ acting on the orthogonal complement $Q^\perp$ of the ray. $M'$ commutes with
+every unitary of $Q^\perp$, in particular with $I-2\ket v\bra v$ for every unit $v\in Q^\perp$, so
+every unit vector of $Q^\perp$ is an eigenvector and $M'=b(I_V-Q)$. Now
+$a=\Tr(MQ)=1-\E[u\mid u\le h^2]$, and by (a) the conditional density of $u$ is
+$(r-1)s^{r-2}/h^{2(r-1)}$ on $[0,h^2]$, so $\E[u\mid u\le h^2]=(r-1)h^2/r$. The trace gives
+$a+(r-1)b=1$, so $b=h^2/r$ and $M=(1-h^2)Q+h^2I_V/r$.
+\step{1}{3} Part (c).
+\pf For $r=2$ and $Q=\ket0\bra0$, $u=(1-z)/2$ is uniform by (a), so $z$ is uniform. The azimuth is
+$\arg g_2-\arg g_1$; the phases of the two amplitudes are uniform and independent of their moduli
+(the density $e^{-\abs g^2}/\pi$ is unchanged by a phase), so their difference is uniform and
+independent of $(E_1,E_2)$, hence of $z$.
+\qedstep{1} \pf Steps $\langle1\rangle1$--$\langle1\rangle3$.
+\end{proof}
+
+So $\nu=\tfrac12\dd z\,\tfrac{\dd\phi}{2\pi}$ on the Bloch sphere (Archimedes), and every
+rotation or reflection of the sphere preserves $\nu$.
+
+\begin{statement}[2: the smoothed problem]
+Assume H1--H3, any $r\ge1$.
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+\item \emph{Gibbs inequality.} For every Hermitian $W$ on $V$ and every $\mu\in\mathcal M(\rho)$,
+\[
+  \int f\,\dd\mu+\tau D(\mu\Vert\nu)\ \ge\ \Phi_\tau(W),
+\]
+with equality exactly when $\mu=p_W\nu$. When $D(\mu\Vert\nu)<\infty$ the difference is
+$\tau D(\mu\Vert p_W\nu)=\tau\int q\ln(q/p_W)\,\dd\nu$, where $\mu=q\,\nu$.
+\item \emph{Existence and uniqueness.} There is a Hermitian $W_\tau$ with $p_{W_\tau}\nu\in\mathcal M(\rho)$;
+it is unique up to adding $cI_V$. With $p_\tau=p_{W_\tau}$ (the dictionary's Gibbs density),
+$p_\tau\nu$ is the only law attaining $\roof_\tau(\rho)$, and
+\[
+  \roof_\tau(\rho)=\Phi_\tau(W_\tau)=\max_{W}\Phi_\tau(W).
+\]
+\item \emph{Field bound.} For $r\ge2$ the traceless part $W_\tau^0=W_\tau-(\Tr W_\tau/r)I_V$ satisfies
+\[
+  \norm{W_\tau^0}_{\rm op}\ \le\ \frac{2(r-1)}{r\lambda_{\min}}
+     \Big[\osc f+(r-1)\tau\ln\frac2{\lambda_{\min}}\Big].
+\]
+\end{enumerate}
+\end{statement}
+
+\begin{proof}
+\step{1}{1} Part (a).
+\pf If $D(\mu\Vert\nu)=\infty$ there is nothing to prove, since $f$ is bounded. Otherwise $\mu=q\nu$
+and $q\ln q\ge-1/e$, so $\int q\ln q\,\dd\nu$ is finite. The function
+$\ln p_W=(y_W-f)/\tau-\ln Z_\tau(W)$ is continuous on a compact set, hence bounded, and
+$\int y_W q\,\dd\nu=\Tr(W\rho)$ because $\mu$ has mean $\rho$. Thus
+\[
+  \int fq\,\dd\nu+\tau\int q\ln q\,\dd\nu
+  =\int\big(y_W-\tau\ln Z_\tau(W)-\tau\ln p_W\big)q\,\dd\nu+\tau\int q\ln q\,\dd\nu
+  =\Phi_\tau(W)+\tau\int q\ln\frac q{p_W}\,\dd\nu .
+\]
+Since $\int q\,\dd\nu=\int p_W\,\dd\nu=1$, the last integral equals
+$\int p_W\,\varphi(q/p_W)\,\dd\nu$ with $\varphi(x)=x\ln x-x+1$. The function $\varphi$ is convex
+with $\varphi(1)=\varphi'(1)=0$, so $\varphi\ge0$ with equality only at $x=1$. Hence the
+difference is nonnegative and vanishes exactly when $q=p_W$ $\nu$-almost surely.
+\step{1}{2} Rank one. If $r=1$ the only ray is $\rho$, $\nu=\delta_\rho$ and
+$\mathcal M(\rho)=\{\delta_\rho\}$; every $p_W$ equals $1$ and (b) holds for every $W$. From now on
+$r\ge2$.
+\step{1}{3} $\Phi_\tau$ is continuous, unchanged by $W\mapsto W+cI_V$, and differentiable, with
+derivative $\Tr(A\rho)-\int y_Ap_W\,\dd\nu$ in the direction $A$.
+\pf $Z_\tau(W+cI_V)=e^{c/\tau}Z_\tau(W)$ and $\Tr((W+cI_V)\rho)=\Tr(W\rho)+c$. The integrand
+$e^{-g_{W+tA}/\tau}=e^{-g_W/\tau}e^{ty_A/\tau}$ and its $t$-derivative $(y_A/\tau)e^{-g_{W+tA}/\tau}$
+are continuous in $(t,P)\in[-1,1]\times\{\text{rays}\}$, a compact set; by the mean value theorem
+and uniform continuity the difference quotients converge uniformly in $P$, so one may
+differentiate under the integral. Continuity in $W$ follows from
+$\abs{y_W-y_{W'}}\le\norm{W-W'}_{\rm op}$.
+\step{1}{4} For traceless $W$ with largest eigenvalue $\lambda$,
+\[
+  \Phi_\tau(W)\le\max f+(r-1)\tau\ln\frac2{\lambda_{\min}}-\frac{r\lambda_{\min}}2\,\lambda,
+  \qquad \norm W_{\rm op}\le(r-1)\lambda .
+\]
+\pf Let $Q$ project onto an eigenvector of $W$ for $\lambda$ and $s=\lambda-\lambda_{\rm low}(W)$.
+The matrix $\lambda I_V-W$ is positive, vanishes on $Q$ and is at most $s$, so
+$\lambda I_V-W\le s(I_V-Q)$ and $y_W(P)\ge\lambda-s\operatorname{dist}(P,Q)^2$. On the cap
+$B_h(Q)$ with $h^2=\lambda_{\min}/2$ (at most $1/4$, since $\lambda_{\min}\le1/r$), Statement~1(a)
+gives
+\[
+  Z_\tau(W)\ge h^{2(r-1)}e^{(\lambda-sh^2-\max f)/\tau},\qquad
+  \Phi_\tau(W)\le\Tr(W\rho)-\lambda+sh^2+\max f+(r-1)\tau\ln\frac1{h^2}.
+\]
+Since $\lambda I_V-W\ge0$, $\Tr((\lambda I_V-W)\rho)\ge\lambda_{\min}\Tr(\lambda I_V-W)=r\lambda_{\min}\lambda$,
+that is $\Tr(W\rho)-\lambda\le-r\lambda_{\min}\lambda$. The largest eigenvalue $s$ of the positive
+matrix $\lambda I_V-W$ is at most its trace $r\lambda$, so $sh^2\le r\lambda\lambda_{\min}/2$.
+Together these give the first inequality. The eigenvalues of $W$ sum to zero, so its least
+eigenvalue is at least $-(r-1)\lambda$, and $\lambda\ge0$; this gives the second.
+\step{1}{5} $\Phi_\tau$ attains its maximum over all Hermitian $W$, and the traceless part of every
+maximiser obeys the bound in (c).
+\pf $\Phi_\tau(0)=-\tau\ln\int e^{-f/\tau}\dd\nu\ge\min f$. By step $\langle1\rangle4$, a traceless $W$
+with $\lambda>\Lambda:=2[\osc f+(r-1)\tau\ln(2/\lambda_{\min})]/(r\lambda_{\min})$ has
+$\Phi_\tau(W)<\min f\le\Phi_\tau(0)$. The traceless $W$ with $\norm W_{\rm op}\le(r-1)\Lambda$ form a
+closed bounded set containing $0$ and all traceless $W$ with $\lambda\le\Lambda$; the continuous
+$\Phi_\tau$ attains a maximum there, which is a maximum over all traceless $W$, and by step
+$\langle1\rangle3$ over all Hermitian $W$. Every maximiser has $\Phi_\tau\ge\Phi_\tau(0)$, so its
+traceless part has $\lambda\le\Lambda$ and norm at most $(r-1)\Lambda$.
+\step{1}{6} At a maximiser $W$, $p_W\nu$ has mean $\rho$.
+\pf By step $\langle1\rangle3$ the derivative vanishes in every direction:
+$\Tr(A(\rho-\rho_W))=0$ for all Hermitian $A$, where $\rho_W=\int Pp_W\,\dd\nu$. Take $A=\rho-\rho_W$.
+\step{1}{7} Uniqueness.
+\pf By (a), a law $p_W\nu\in\mathcal M(\rho)$ attains the bound $\Phi_\tau(W)$, which every feasible law
+obeys, so it is a minimiser, $W$ is a maximiser of $\Phi_\tau$, and every other feasible law costs
+strictly more; this gives $\roof_\tau(\rho)=\Phi_\tau(W_\tau)=\max\Phi_\tau$ and uniqueness of the law.
+If $p_W\nu$ and $p_{W'}\nu$ are both feasible, then $p_W=p_{W'}$ $\nu$-almost surely; both are
+continuous and every cap has positive mass (Statement~1(a)), so they agree everywhere and
+$y_{W-W'}$ is constant on rays. Evaluating at eigenvectors of $W-W'$ shows $W-W'=cI_V$.
+\qedstep{1} \pf Steps $\langle1\rangle1$--$\langle1\rangle7$; (c) is step $\langle1\rangle5$.
+\end{proof}
+
+\begin{statement}[3: cooling]
+Assume H1--H3 with $r\ge2$. Let $0<h<1$ with $h^2\le r\lambda_{\min}$ (the cap radius condition).
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+\item Then $0\le\kappa(h)\le1$ and
+\[
+  0\ \le\ \int fp_\tau\,\dd\nu-\roof_f(\rho)\ \le\ \roof_\tau(\rho)-\roof_f(\rho)
+  \ \le\ m_f(h)+\kappa(h)\osc f+2(r-1)\tau\ln\frac1h .
+\]
+The two parts of the excess, $\int fp_\tau\dd\nu-\roof_f(\rho)$ and $\tau D(p_\tau\nu\Vert\nu)$, are
+nonnegative and add up to $\roof_\tau(\rho)-\roof_f(\rho)$, so each obeys the same bound.
+\item \emph{The radius condition is exactly what the proof uses.} $\kappa(h)$ is the least $c\ge0$
+with $(\rho-h^2I_V/r)/(1-h^2)\ge(1-c)\rho$; $\kappa(h)\le1$ exactly when $h^2\le r\lambda_{\min}$,
+and $\kappa(h)=0$ exactly when $\rho=I_V/r$. For $h^2>r\lambda_{\min}$ no smeared law $S_h\mu'$ has
+mean $\rho$.
+\item \emph{Limits.} Every weak limit of $p_{\tau_n}\nu$ along a sequence $\tau_n\to0$ lies in
+$\mathcal M(\rho)$ and is optimal for $\roof_f(\rho)$. Such limits exist. If the optimal law is
+unique, $p_\tau\nu$ converges weakly to it as $\tau\to0$.
+\item \emph{Rate for a Lipschitz cost.} If $\abs{f(P)-f(Q)}\le L\operatorname{dist}(P,Q)$ with
+$L>0$, then for $0<\tau\le\tau_0:=L\sqrt{r\lambda_{\min}/2}/(2(r-1))$, taking $h=2(r-1)\tau/L$,
+\[
+  \roof_\tau(\rho)-\roof_f(\rho)\ \le\ 2(r-1)\tau\Big[1+\ln\frac{L}{2(r-1)\tau}\Big]
+     +\frac{8(r-1)^2(1-r\lambda_{\min})\osc f}{r\lambda_{\min}L^2}\,\tau^2 .
+\]
+So $\roof_\tau-\roof_f\le2(r-1)\tau\ln(1/\tau)+O(\tau)$, and $D(p_\tau\nu\Vert\nu)\le2(r-1)\ln(1/\tau)+O(1)$.
+\item \emph{Sharpness.} (i) At $\rho=I_V/r$, with an orthonormal basis $e_1,\dots,e_r$ of $V$ and the
+$1$-Lipschitz cost $f(P)=\min_i\operatorname{dist}(P,P_{e_i})$, $\roof_f(\rho)=0$ and
+\[
+  \roof_\tau(\rho)\ \ge\ 2(r-1)\tau\ln\frac1\tau-\tau\ln\big(r\,(2r-2)!\big),
+\]
+so the constant $2(r-1)$ in (d) cannot be lowered for Lipschitz costs. (ii) For every cost,
+$\roof_\tau(\rho)-\roof_f(\rho)\ge\tau D(p_\tau\nu\Vert\nu)\ge\tau\big[\ln\frac1{(r-1)\lambda_{\min}}-1\big]$:
+some growth as $\lambda_{\min}\to0$ is unavoidable.
+\end{enumerate}
+\end{statement}
+
+\begin{proof}
+\step{1}{1} The lower inequalities of (a).
+\pf $p_\tau\nu\in\mathcal M(\rho)$ (Statement~2(b)), so $\int fp_\tau\dd\nu\ge\roof_f(\rho)$ by the
+definition of the roof. Statement~2(a) for the cost $0$ and $W=0$ gives $D(\mu\Vert\nu)\ge0$ for every
+law of mean $\rho$. The identity $\roof_\tau=\int fp_\tau\dd\nu+\tau D(p_\tau\nu\Vert\nu)$ is
+Statement~2(b).
+\step{1}{2} Part (b), the algebra of $\kappa$.
+\pf $\rho^-=(\rho-h^2I_V/r)/(1-h^2)$ has trace one and, on an eigenvector of $\rho$ with eigenvalue
+$\lambda$, eigenvalue $(\lambda-h^2/r)/(1-h^2)$. So $\rho^-\ge(1-c)\rho$ exactly when
+$\lambda\,[1-(1-c)(1-h^2)]\ge h^2/r$ for every eigenvalue $\lambda$ of $\rho$ on $V$. For $c\ge0$
+the bracket is at least $h^2>0$, so the binding eigenvalue is $\lambda_{\min}$, and solving for $c$
+gives $c\ge\kappa(h)$. Since $\lambda_{\min}$ is at most the average eigenvalue $1/r$,
+$r\lambda_{\min}\le1$ and $\kappa\ge0$, with $\kappa=0$ exactly when all eigenvalues equal $1/r$.
+Finally $\kappa\le1$ means $h^2(1-r\lambda_{\min})\le r\lambda_{\min}(1-h^2)$, that is
+$h^2\le r\lambda_{\min}$. If $h^2>r\lambda_{\min}$, any smeared law $S_h\mu'$ has mean
+$(1-h^2)\sigma+h^2I_V/r$ with $\sigma\ge0$ the mean of $\mu'$ (Statement~1(b)), whose least
+eigenvalue is at least $h^2/r>\lambda_{\min}$; so the mean is not $\rho$.
+\step{1}{3} A feasible law with bounded density and controlled cost.
+\step{2}{1} The mean to be smeared. By \texttt{rf-duality}, Statement~1, there is an optimal finite
+ensemble $\mu^*$ of $\rho$. If $\kappa>0$, $\omega=(\rho^--(1-\kappa)\rho)/\kappa$ is a state of $V$
+(positive by step $\langle1\rangle2$, of trace one); let $\mu_\omega$ be its spectral ensemble and
+$\mu_0=(1-\kappa)\mu^*+\kappa\mu_\omega$ ($\mu_0=\mu^*$ if $\kappa=0$). Then $\mu_0$ is a finite
+ensemble of mean $\rho^-$ and cost at most $(1-\kappa)\roof_f(\rho)+\kappa\max f$.
+\step{2}{2} $S=S_h\mu_0$ has mean $\rho$.
+\pf By Statement~1(b), $(1-h^2)\rho^-+h^2I_V/r=\rho$.
+\step{2}{3} $\int f\,\dd S\le\roof_f(\rho)+\kappa\osc f+m_f(h)$.
+\pf On $B_h(Q)$, $f\le f(Q)+m_f(h)$, so $\int f\,\dd\sigma_{Q,h}\le f(Q)+m_f(h)$. Sum over the atoms of
+$\mu_0$ and use step $\langle2\rangle1$ and $\max f-\roof_f(\rho)\le\osc f$.
+\step{2}{4} $D(S\Vert\nu)\le2(r-1)\ln(1/h)$.
+\pf By Statement~1(a), $S$ has the density $s=h^{-2(r-1)}\sum_ip_i\mathbf1_{B_h(Q_i)}$, which is at
+most $h^{-2(r-1)}$, and $\int s\ln s\,\dd\nu\le\ln(\max s)\int s\,\dd\nu$.
+\step{1}{4} Part (a). \pf $\roof_\tau(\rho)\le\int f\,\dd S+\tau D(S\Vert\nu)$ and step $\langle1\rangle3$.
+\step{1}{5} Part (c).
+\pf Let $p_{\tau_n}\nu\to\mu$ weakly. The entries of $P$ are continuous, so $\mu$ has mean $\rho$.
+By (a), for each admissible $h$,
+$\int f\,\dd\mu=\lim_n\int fp_{\tau_n}\dd\nu\le\roof_f(\rho)+m_f(h)+\kappa(h)\osc f$. Letting
+$h\to0$ ($\kappa(h)\to0$, $m_f(h)\to0$) gives $\int f\,\dd\mu\le\roof_f(\rho)$, so $\mu$ is optimal.
+That every sequence of laws on the compact set of rays has a weakly convergent subsequence is the
+classical theorem of Prokhorov (for a compact set it also follows from the Riesz representation
+of positive linear functionals); it is the one fact used here without proof. If the optimal law
+$\mu^*$ is unique and $p_\tau\nu$ does not converge to it, some continuous $g$, some $\epsilon>0$ and
+some $\tau_n\to0$ have $\abs{\int gp_{\tau_n}\dd\nu-\int g\,\dd\mu^*}\ge\epsilon$; a weakly
+convergent subsequence has an optimal limit, which must be $\mu^*$, a contradiction.
+\step{1}{6} Part (d).
+\pf $m_f(h)=Lh$ is a modulus. For $\tau\le\tau_0$, $h=2(r-1)\tau/L$ has $h^2\le r\lambda_{\min}/2\le1/2$,
+so $1-h^2\ge1/2$ and $\kappa(h)\le2h^2(1-r\lambda_{\min})/(r\lambda_{\min})$. Insert into (a):
+$Lh=2(r-1)\tau$ and $2(r-1)\tau\ln(1/h)=2(r-1)\tau\ln(L/(2(r-1)\tau))$. The bound on $D$ follows from
+$\tau D\le\roof_\tau-\roof_f$. The choice of $h$ minimises $Lh+2(r-1)\tau\ln(1/h)$.
+\step{1}{7} Part (e).
+\step{2}{1} (i). \pf $\operatorname{dist}$ is half the trace-norm distance, so it obeys the triangle
+inequality; each $P\mapsto\operatorname{dist}(P,P_{e_i})$ is $1$-Lipschitz and so is their minimum.
+$f\ge0$ vanishes on the basis ensemble of $I_V/r$, so $\roof_f=0$. By Statement~2(b),
+$\roof_\tau\ge\Phi_\tau(0)=-\tau\ln\int e^{-f/\tau}\dd\nu$, and by Statement~1(a) with
+$u=\operatorname{dist}(P,P_{e_i})^2$,
+\[
+  \int e^{-f/\tau}\dd\nu\le\sum_{i=1}^r\int_0^1e^{-\sqrt u/\tau}\,\dd(u^{r-1})
+  =r\,2(r-1)\int_0^1t^{2r-3}e^{-t/\tau}\dd t\le r\,(2r-2)!\,\tau^{2(r-1)} .
+\]
+\step{2}{2} (ii). \pf Apply Statement~2(a) with cost $0$, temperature $1$ and $W=-tQ$, $Q$ the
+projector on an eigenvector of $\rho$ for $\lambda_{\min}$: for every $\mu\in\mathcal M(\rho)$,
+$D(\mu\Vert\nu)\ge-t\lambda_{\min}-\ln\int e^{-t\Tr(QP)}\dd\nu$. By Statement~1(a), $v=\Tr(QP)=1-u$ has
+density $(r-1)(1-v)^{r-2}\le r-1$ on $[0,1]$, so the integral is at most $(r-1)/t$. Take
+$t=1/\lambda_{\min}$, and use $\roof_\tau-\roof_f\ge\tau D(p_\tau\nu\Vert\nu)$ from step $\langle1\rangle1$.
+\qedstep{1} \pf Steps $\langle1\rangle1$--$\langle1\rangle7$.
+\end{proof}
+
+The plan's form, $0<h^2<r\lambda_{\min}$ with $h<1$, is the case $\kappa<1$ of (a); the closed
+condition $h^2\le r\lambda_{\min}$ is allowed as well. The rate in (d) needs $\tau\le\tau_0$, and
+$\tau_0$ shrinks like $\sqrt{\lambda_{\min}}$ while the $\tau^2$ term grows like $1/\lambda_{\min}$; part (e)(ii)
+shows that a cost of order $\tau\ln(1/\lambda_{\min})$ is genuinely there.
+
+\paragraph{The witness form.} The cap construction loses a factor two for smooth costs, because
+$m_f(h)$ is of first order in $h$ while a smooth cost rises only quadratically away from its
+optimal rays once the affine part $y_H$ is removed. The following form keeps that information.
+
+\begin{statement}[4: the excess through the gap of a witness]
+Assume H1--H3 with $r\ge2$. Let $H$ be an optimal witness normalised to $e(H)=0$ (it exists by
+\texttt{rf-duality}, Statement~1, replacing $W$ by $W+e(W)I_V$), so the gap $g_H=f-y_H\ge0$ vanishes
+exactly on the contact set $\mathcal C(H)$. Put $\omega_H(h)=\max\{g_H(P):\operatorname{dist}(P,\mathcal C(H))\le h\}$.
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+\item For every $\tau>0$,
+\[
+  \roof_\tau(\rho)-\roof_f(\rho)=-\tau\ln\int e^{-g_H/\tau}\dd\nu+\tau D(p_\tau\nu\Vert p_H\nu),
+\]
+where $p_H\nu$, the law with density proportional to $e^{-g_H/\tau}$, has no constraint on its mean.
+\item For $h$ as in Statement~3,
+\[
+  -\tau\ln\int e^{-g_H/\tau}\dd\nu\ \le\ \roof_\tau(\rho)-\roof_f(\rho)\ \le\
+  \omega_H(h)+(\kappa(h)+h^2)\osc f+2(r-1)\tau\ln\frac1h .
+\]
+\item (\emph{Quadratic rise.}) If $\omega_H(h)\le c_+h^2$ for $0<h^2\le r\lambda_{\min}/2$, then with
+$A=c_++\osc f\,[1+2(1-r\lambda_{\min})/(r\lambda_{\min})]$ and $0<\tau\le Ar\lambda_{\min}/(2(r-1))$,
+\[
+  \roof_\tau(\rho)-\roof_f(\rho)\le(r-1)\tau\Big[1+\ln\frac{A}{(r-1)\tau}\Big].
+\]
+This holds with $c_+=M_2$ when $g_H$ is twice differentiable, in the dictionary's coordinates $w$
+around each contact (entry ``Hessian at a contact''), with second derivatives of operator norm at
+most $M_2$ on $\norm w\le1$.
+\item (\emph{Isolated contacts.}) If $\mathcal C(H)$ has $k$ points and
+$g_H(P)\ge c_-\operatorname{dist}(P,\mathcal C(H))^2$, then
+\[
+  \roof_\tau(\rho)-\roof_f(\rho)\ \ge\ (r-1)\tau\ln\frac{c_-}\tau-\tau\ln\big(k\,(r-1)!\big).
+\]
+Under (c) and (d), $\roof_\tau-\roof_f=(r-1)\tau\ln(1/\tau)+O(\tau)$: half the Lipschitz rate.
+\end{enumerate}
+\end{statement}
+
+\begin{proof}
+\step{1}{1} Part (a) and the lower bound in (b).
+\pf $\Tr(H\rho)=\Tr(H\rho)+e(H)=\roof_f(\rho)$ since $H$ is optimal, and $Z_\tau(H)=\int e^{-g_H/\tau}\dd\nu$.
+Statement~2(a) with $W=H$ and $\mu=p_\tau\nu$ gives
+$\roof_\tau(\rho)=\Phi_\tau(H)+\tau D(p_\tau\nu\Vert p_H\nu)$, which is (a); the last term is
+nonnegative.
+\step{1}{2} The upper bound in (b).
+\pf Take $\mu^*,\mu_\omega,\mu_0$ as in the proof of Statement~3, step $\langle2\rangle1$. Each atom $Q$ of
+$\mu^*$ has positive mass and $\mu^*(\mathcal C(H))=1$ (\texttt{rf-duality}, Statement~1, contact
+criterion), so $Q\in\mathcal C(H)$ and $g_H\le\omega_H(h)$ on $B_h(Q)$. Write $f=y_H+g_H$. The
+smeared law $S_h\mu^*$ has mean $M^*=(1-h^2)\rho+h^2I_V/r$ (Statement~1(b)), so
+\[
+  \int f\,\dd S_h\mu^*\le\Tr(HM^*)+\omega_H(h)=(1-h^2)\roof_f(\rho)+h^2\tfrac{\Tr H}r+\omega_H(h).
+\]
+By Statement~1(b) at $h=1$, $\Tr H/r=\int y_H\dd\nu\le\int f\,\dd\nu\le\max f$. Also
+$\int f\,\dd S_h\mu_\omega\le\max f$. Mixing with weights $1-\kappa$ and $\kappa$,
+\[
+  \int f\,\dd S_h\mu_0\le\roof_f(\rho)+\big[(1-\kappa)h^2+\kappa\big](\max f-\roof_f(\rho))+\omega_H(h),
+\]
+and $\max f-\roof_f(\rho)\le\osc f$. The entropy is bounded as in Statement~3, step $\langle2\rangle4$.
+\step{1}{3} Part (c).
+\pf Put $s=h^2\le r\lambda_{\min}/2$. Then $1-s\ge1/2$, $\kappa\le2s(1-r\lambda_{\min})/(r\lambda_{\min})$, and
+the bound of (b) is at most $As+(r-1)\tau\ln(1/s)$. Take $s=(r-1)\tau/A$, which is admissible for the
+stated $\tau$. For the last claim: a ray $P$ with $\operatorname{dist}(P,Q)=d\le h\le1/\sqrt2$ from a
+contact $Q=P_{z_*}$ is $P=P_{z_*+w}$ with $w\perp z_*$ and $\norm w^2=d^2/(1-d^2)\le2d^2\le1$ (choose the
+phase of a representative $z$ with $\ip{z_*}z>0$ and put $w=z/\ip{z_*}z-z_*$). At $w=0$ the gap is $0$
+and minimal, so its gradient vanishes, and Taylor's formula gives $g_H\le\tfrac12M_2\norm w^2\le M_2h^2$.
+\step{1}{4} Part (d).
+\pf By (b) it suffices to bound $\int e^{-g_H/\tau}\dd\nu\le\sum_{j=1}^k\int e^{-c_-\operatorname{dist}(P,Q_j)^2/\tau}\dd\nu$.
+By Statement~1(a) each term is $\int_0^1e^{-c_-u/\tau}\dd(u^{r-1})\le(r-1)!\,(\tau/c_-)^{r-1}$.
+\qedstep{1} \pf Steps $\langle1\rangle1$--$\langle1\rangle4$.
+\end{proof}
+
+Identity (a) splits the excess into the free energy of the gap, which depends only on $f$ near
+its contacts and gives the rate, and $\tau$ times a relative entropy, which measures how far the
+constraint on the mean pushes the minimiser away from the unconstrained Gibbs law of the gap. For a
+cost with a corner at its contacts the first term carries $2(r-1)\tau\ln(1/\tau)$ (Statement~3(e)(i),
+where $H=0$ and $g_H=f$); for a smooth cost with isolated nondegenerate contacts it carries
+$(r-1)\tau\ln(1/\tau)$; for $f=y_Z^2$ at $I/2$, whose contacts form a circle, it carries
+$\tfrac12\tau\ln(1/\tau)$ (Statement~5(a)). In each case the coefficient is half the number of
+real directions in which the gap rises quadratically, or the full number in which it rises
+linearly.
+
+\begin{statement}[5: which optimal law is the limit]
+One qubit, $\rho=I/2$, Bloch vectors $\mathbf n=(x,y,z)$.
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+\item (\emph{A limit without atoms.}) For $f=y_Z^2=z^2$ and every $\tau>0$, $W_\tau=0$ (up to $cI$),
+$p_\tau=e^{-z^2/\tau}/Z$ with $Z=\tfrac12\sqrt{\pi\tau}\,\operatorname{erf}(1/\sqrt\tau)$, and
+\[
+  \roof_\tau(I/2)-\roof_f(I/2)=-\tau\ln Z=\tfrac12\tau\ln\tfrac1\tau+\tau\ln\tfrac2{\sqrt\pi}
+     -\tau\ln\operatorname{erf}(1/\sqrt\tau).
+\]
+Under $p_\tau\nu$, $\Pr(\abs z\ge\delta)\le2(1-\delta)e^{-3\delta^2/(4\tau)}/\delta$ for $0<\delta<1$, and
+$p_\tau\nu$ converges weakly to the uniform law on the equator. That law is optimal and has no
+atoms, although optimal laws with two atoms exist.
+\item (\emph{The curvature at the contacts decides.}) Let $Q_{\pm x},Q_{\pm y}$ be the rays with Bloch
+vectors $\pm\mathbf e_x,\pm\mathbf e_y$, let $k_x,k_y>0$, and
+\[
+  f_k(P)=\min\{k_x\operatorname{dist}(P,Q_{\pm x})^2,\ k_y\operatorname{dist}(P,Q_{\pm y})^2\}.
+\]
+For all $k$, $\roof_{f_k}(I/2)=0$, the optimal laws are the same, namely
+$\tfrac\alpha2(\delta_{Q_x}+\delta_{Q_{-x}})+\tfrac{1-\alpha}2(\delta_{Q_y}+\delta_{Q_{-y}})$ with
+$0\le\alpha\le1$, and $W_\tau=0$. As $\tau\to0$, $p_\tau\nu$ converges weakly to the optimal law with
+\[
+  \alpha=\frac{k_y}{k_x+k_y}.
+\]
+So the costs with $(k_x,k_y)=(1,1)$ and $(1,2)$ have the same roof, the same contacts and the same
+optimal laws, and their limits differ ($\alpha=1/2$ and $2/3$). No rule that sees only the set of
+optimal laws, or only the witness and its contacts, can name the limit.
+\end{enumerate}
+\end{statement}
+
+\begin{proof}
+\step{1}{1} Symmetry gives $W_\tau=0$ in both examples.
+\pf In (a), $f$ is unchanged by $z\mapsto-z$ and by rotations about the $z$-axis; in (b), $f_k$
+depends on $\mathbf n$ through $\operatorname{dist}(P,Q)^2=(1-\mathbf n\cdot\mathbf q)/2$ with
+$\mathbf q\in\{\pm\mathbf e_x,\pm\mathbf e_y\}$, so it is unchanged by $z\mapsto-z$ and by the half turn
+$(x,y)\mapsto(-x,-y)$, which exchanges $Q_x\leftrightarrow Q_{-x}$ and $Q_y\leftrightarrow Q_{-y}$. These
+maps preserve $\nu$ (Statement~1(c)). Hence the mean of $e^{-f/\tau}\nu/Z$ is a vector of the Bloch ball
+fixed by them, which is $0$ (in (a) the half turn about $z$ suffices for $x,y$). So $p_0\nu\in\mathcal M(I/2)$
+and $W_\tau=0$ by Statement~2(b).
+\step{1}{2} Part (a).
+\pf By Statement~1(c), $z$ has density proportional to $e^{-z^2/\tau}$ on $[-1,1]$ under $p_\tau\nu$ and
+$\phi$ is uniform and independent of $z$; this gives $Z$ and $\roof_\tau=\Phi_\tau(0)=-\tau\ln Z$, while
+$\roof_f(I/2)=0$ since $f\ge0$ vanishes on two opposite equatorial rays. For the tail, bound the
+numerator $\int_\delta^1e^{-z^2/\tau}\dd z$ by $(1-\delta)e^{-\delta^2/\tau}$ and the normaliser
+$\int_0^1e^{-z^2/\tau}\dd z$ from below by $(\delta/2)e^{-\delta^2/(4\tau)}$. For continuous $g$,
+\[
+  \Big|\int gp_\tau\dd\nu-\int_0^{2\pi}g(0,\phi)\tfrac{\dd\phi}{2\pi}\Big|
+  \le\sup_{\abs z\le\delta,\phi}\abs{g(z,\phi)-g(0,\phi)}+2\norm g_\infty\Pr(\abs z>\delta),
+\]
+which tends to $0$ as $\tau\to0$ and then $\delta\to0$ by uniform continuity. The equator law has
+mean $0$ and cost $0$.
+\step{1}{3} Part (b): the optimal laws.
+\pf $f_k\ge0$ vanishes exactly at the four rays, and they average to $I/2$ with equal weights, so
+$\roof_{f_k}(I/2)=0$ and the optimal laws are the laws on the four rays with Bloch mean $0$
+(\texttt{rf-duality}, Statement~1, contact criterion with $W=0$): $w_{x}=w_{-x}$, $w_y=w_{-y}$.
+\step{1}{4} Part (b): the masses near the four rays.
+\pf Fix $0<c\le1/8$, write $u_j=\operatorname{dist}(P,Q_j)^2$, $k_j\in\{k_x,k_y\}$, $k_{\min}=\min(k_x,k_y)$,
+and $B_j=\{u_j\le c\}$. Distinct rays among the four are at distance at least $1/\sqrt2$, so on $B_j$
+every other $u_i\ge(1/\sqrt2-\sqrt c)^2\ge1/8$; the caps are disjoint, and on $B_j$,
+$k_ju_j\ge f_k\ge\min(k_ju_j,k_{\min}/8)$. Outside all caps $f_k>k_{\min}c$. By Statement~1(a)
+($u_j$ uniform on $[0,1]$),
+\[
+  \tfrac\tau{k_j}\big(1-e^{-k_jc/\tau}\big)\le\int_{B_j}e^{-f_k/\tau}\dd\nu\le\tfrac\tau{k_j}+e^{-k_{\min}/(8\tau)},
+  \qquad\int_{\text{outside}}e^{-f_k/\tau}\dd\nu\le e^{-k_{\min}c/\tau}.
+\]
+Dividing by the total, $p_\tau\nu(B_j)\to(1/k_j)/\sum_i(1/k_i)$, which for the pair $\pm x$ sums to
+$k_y/(k_x+k_y)$. The same bounds with $c$ replaced by any smaller $c'$ show that the mass of
+$B_j\setminus\{u_j\le c'\}$ is $O(e^{-\min(k_jc',k_{\min}/8)/\tau})$, which is $o(\tau)$, so the law
+concentrates at the four rays; weak convergence follows as in step $\langle1\rangle2$.
+\qedstep{1} \pf Steps $\langle1\rangle1$--$\langle1\rangle4$.
+\end{proof}
+
+\begin{remark}[The limit law: what is proved and what is open]
+Proved: every limit point is optimal (Statement~3(c)); the family converges when the optimal law is
+unique, and then the limit is that law; the limit can be diffuse when atomic optimal laws exist
+(Statement~5(a)); and the limit is not determined by the set of optimal laws (Statement~5(b)).
+Open: whether $p_\tau\nu$ converges at all when the optimal law is not unique, and which law it
+selects. A precise guess, consistent with Statement~5 and with the check below:
+
+\emph{Conjecture (open).} Let $g_H$ be twice differentiable near $\mathcal C(H)=\{Q_1,\dots,Q_k\}$, with
+every contact nondegenerate (dictionary, Hessian at a contact, $G_i>0$), and put $a_i=(\det G_i)^{-1/2}$.
+Then $p_\tau\nu$ converges weakly to $\sum_iw_i\delta_{Q_i}$, where $w$ is the unique minimiser of
+$\sum_iw_i\ln(w_i/a_i)$ over the optimal laws ($w\ge0$, $\sum_iw_iQ_i=\rho$).
+
+Why one expects it. Write $W_\tau=H+\tau K_\tau$; then $p_\tau\propto e^{-g_H/\tau}e^{y_{K_\tau}}$. If
+$K_\tau\to K$, Laplace's method near each contact gives masses proportional to
+$a_ie^{y_K(Q_i)}\tau^{r-1}(1+o(1))$ (the invariant law has the same density at every contact in the
+coordinates $w$), and the mean condition in the limit says $\sum_iw_iQ_i=\rho$. Weights of the form
+$a_ie^{y_K(Q_i)}$ with that mean are exactly the minimiser above (Statement~2(a) on a finite set).
+Equivalently, by Statement~4(a) the order-$\tau$ part of the excess is
+$\tau D(p_\tau\nu\Vert p_H\nu)$, and $p_H\nu$ concentrates on the contacts with weights proportional
+to $a_i$; the minimiser makes this relative entropy as small as the mean allows. The missing step
+is a proof that $K_\tau$ stays bounded. For a contact set that is a smooth curve or surface, as in
+Statement~5(a), the analogue would replace the weights $a_i$ by the density
+$(\det G_\perp)^{-1/2}$ of the transverse Hessian on the contact set; also open.
+\end{remark}
+
+\begin{remark}[Closest prior results]
+The same problem with a different constraint is entropic optimal transport: minimise a cost over
+couplings of two fixed marginals plus $\varepsilon$ times the relative entropy. Carlier, Pegon and
+Tamanini (local copy \texttt{refs/carlier-2022-entropic-ot-rate-2206.03347}) prove for Lipschitz costs
+$v_\varepsilon\le v_0+(d_+\wedge d_-)\varepsilon\log(1/\varepsilon)+O(\varepsilon)$ for marginals on
+compact $d_\pm$-dimensional submanifolds (Prop.~3.1, Eq.~(3.4)), sharp for $c=\abs{x-y}$ on $[0,1]$
+(Example~3.3, whose lower bound uses the same dual competitor as Statement~4(b) here), the improvement
+to $\tfrac d2\varepsilon\log(1/\varepsilon)$ for $C^{1,1}$ costs (Prop.~3.4, Eq.~(3.6), Remark~3.5), and
+the two-sided expansion $v_\varepsilon=v_0+\tfrac d2\varepsilon\log(1/\varepsilon)+O(\varepsilon)$ for $C^2$
+twisted costs (Thm.~1.1). Statements~3 and~4 are the analogue for a fixed mean on the
+$2(r-1)$-dimensional set of rays: $2(r-1)$ for Lipschitz costs, $r-1$ for smooth costs with isolated
+nondegenerate contacts. The constraint here is a mean, not a marginal, and the competitor is built by
+smearing over caps and repairing the mean with the radius condition, with every constant explicit in
+$r$ and $\lambda_{\min}$. On selection, their Cor.~2.4, Eqs.~(2.12)--(2.13), shows that when some
+optimal plan has finite entropy the entropic plans converge to the optimal plan of least entropy and
+$v_\varepsilon=v_0+\varepsilon\min\operatorname{Ent}+o(\varepsilon)$. Here that case needs an optimal law with a
+density, so a contact set of positive $\nu$-mass; the same argument should give convergence to the
+optimal law of least $D(\cdot\Vert\nu)$, but it uses lower semicontinuity of $D$ under weak convergence,
+which is not proved here, so this is not claimed. The conjecture above is the analogue for contacts of
+$\nu$-mass zero, with $\nu$ replaced by the Laplace weights $a_i$. I found no selection result in the
+paper for optimal plans that all have infinite entropy. The existence and
+Gibbs form of the minimiser (Statement~2) are the moment-matching duality of exponential families;
+node \texttt{an-fieldfit}, written in parallel, treats them, and they are proved here only to keep the
+node self-contained. The session's draft of this statement gave (a) of Statement~3 with the strict
+radius condition, the qubit band example and the limit claims; the field bound, the sharpness
+examples, the witness form, the rate for smooth costs and Statement~5(b) are new here.
+\end{remark}
+
+\paragraph{Check (numerical).}
+The script \texttt{test/al-entropic/check\_al-entropic.py} (command in its header, about 40 seconds)
+writes \texttt{runs/al-entropic/al-entropic-data.json} and the summary below. Part A samples
+$200\,000$ uniform rays for each $r=2,3,4$ (seed 20261208) and compares cap masses and cap means with
+Statement~1. Part B checks on 60 random states that $\kappa$ is the least admissible constant and
+equals $1$ at the radius. Part C computes $\roof_\tau$ for one qubit by maximising $\Phi_\tau$
+(Statement~2(b)) with Newton's method, after integrating the azimuth exactly (the witness is
+$w\sigma_z$ by the symmetry argument of Statement~5, step $\langle1\rangle1$), on two graded
+Gauss--Legendre grids whose values agree to rounding. The costs are $1-x^2$ (the variance of
+$\sigma_x$) at $\rho=(I+0.4Z)/2$, with $\roof_f=0.16$ and gap $g_H=y^2+(z-0.4)^2$ from the witness
+$H=\operatorname{diag}(0.8-0.16,-0.8-0.16)$ of \texttt{rf-ratio}, Statement~1 (its contacts are the Bloch
+vectors $\mathbf q_\pm=(\pm\sqrt{0.84},0,0.4)$, and $g_H\le\norm{\mathbf n-\mathbf q_\pm}^2=4\operatorname{dist}(P,Q_\pm)^2$
+gives $c_+=4$ in Statement~4(c)); the cone $\min_\pm\operatorname{dist}(P,P_{\pm z})$ at the same state
+($\roof_f=0$, unique optimal law with weights $0.7,0.3$ on the poles); and, at $I/2$, the cone and the
+band $z^2$, whose $\roof_\tau$ is known in closed form (Statement~5(a); for the cone at $I/2$,
+$\roof_\tau=-\tau\ln[4\tau^2(1-e^{-a/\tau}(1+a/\tau))]$, $a=1/\sqrt2$, by the same symmetry). Every row
+satisfies the lower bound $LB3$ of Statement~4(b), the bounds $B2$ (Statement~3(a), minimised over $h$)
+and $B3$ (Statement~4(b)), the closed forms of Statements~3(d) and~4(c),(d) and the bound of
+Statement~3(e)(ii); the mean residual is below $10^{-11}$. The local slope $c$ of $D/\tau$ against
+$\ln(1/\tau)$ tends to $2$, $1$ and $\tfrac12$ for the cone, the smooth cost and the band, as
+Statements~3--5 predict. For the cone at the asymmetric state, $(D-LB3)/\tau=D(p_\tau\nu\Vert p_H\nu)$
+tends to $0.7\ln1.4+0.3\ln0.6$, the relative entropy of the limit weights to the equal weights of
+$p_H\nu$, as the conjecture's heuristic predicts. Part D solves the two-dimensional problem for the
+four-point cost of Statement~5(b): D1 confirms the symmetry reduction for $1-x^2$; D2 is Statement~5(b)
+with $k=(1,1,2,2)$; D3 takes curvatures $k=(1,4,0.5,2)$ on $(Q_x,Q_{-x},Q_y,Q_{-y})$ at the Bloch
+mean $(0.2,-0.1,0)$, where $W_\tau\ne0$. There the weights of $p_\tau\nu$ approach the conjectured
+limit, with an error that halves with $\tau$, and stay away from the optimal law of largest entropy.
+Everything is floating point; nothing is certified.
+\begingroup
+\footnotesize\ttfamily\raggedright\obeylines
+\InputIfFileExists{runs/al-entropic/al-entropic-summary.txt}{}{%
+  \InputIfFileExists{../runs/al-entropic/al-entropic-summary.txt}{}{%
+    \input{../../runs/al-entropic/al-entropic-summary.txt}}}
+\par\endgroup
+
+\begin{remark}[What is not established]
+The conjecture of the preceding remark, and convergence of $p_\tau\nu$ when the optimal law is not
+unique, are open. Statement~3(c) uses Prokhorov's theorem without proof. The rate constants in
+Statement~3(d) are sharp only in their leading term (Statement~3(e)(i)); the $O(\tau)$ terms are not
+optimised. Statement~4(c),(d) give the smooth rate only under the stated quadratic rise and isolated
+contacts; for the smooth cost of the check, the constant of (d) was found on a grid, not proved.
+\end{remark}
+
+\begin{remark}[Proposed dictionary entries]
+(1) \emph{Weak convergence} of laws: $\int g\,\dd\mu_n\to\int g\,\dd\mu$ for every continuous $g$.
+(2) \emph{Cap and cap law}: $B_h(Q)=\{P:\operatorname{dist}(P,Q)\le h\}$, of $\nu$-mass $h^{2(r-1)}$, and
+$\sigma_{Q,h}$, $\nu$ conditioned on it; \emph{smearing} $S_h$. (3) \emph{Dual function of the
+regularised roof}: $\Phi_\tau(W)=\Tr(W\rho)-\tau\ln Z_\tau(W)$, $Z_\tau(W)=\int e^{-g_W/\tau}\dd\nu$, and
+$p_W$; with $f=0$, $Z_\tau(W)=Z_1(W/\tau)$. (4) In the entry ``Gibbs density'', existence and uniqueness
+are also proved in \texttt{al-entropic}, Statement~2. (5) $\kappa$ and $\omega_H$ stay local to this node.
+\end{remark}
+
+\paragraph{References fetched.}
+G.~Carlier, P.~Pegon, L.~Tamanini, ``Convergence rate of general entropic optimal transport costs'',
+arXiv:2206.03347, in \texttt{refs/carlier-2022-entropic-ot-rate-2206.03347/}; read: Thm.~1.1,
+Prop.~3.1 with Eqs.~(3.2)--(3.4), Example~3.3, Prop.~3.4 with Eq.~(3.6), Remark~3.5.
+
+\begin{remark}[Is this the natural form?]
+Statement~4(a) is the natural form. The excess is the free energy $-\tau\ln\int e^{-g_H/\tau}\dd\nu$ of
+the gap of an optimal witness, plus $\tau$ times the relative entropy from the minimiser to the
+Gibbs law of that gap. The first term is the rate and depends only on how the gap rises near its
+zeros (linearly: $2(r-1)\tau\ln\frac1\tau$; quadratically: half that per real direction); the second
+term is the selection problem, and the conjecture says it is solved by minimising a relative entropy
+over the optimal laws. The cap bound of Statement~3 is the crude, cost-only version of the same
+inequality, and its radius condition is the price of building a feasible law by uniform smearing.
+A cleaner statement would replace $m_f(h)$ and $\kappa\osc f$ by a single quantity, for instance by
+smearing with the ray map of \texttt{fd-ensembles} instead of repairing the mean with $\kappa$; I did
+not find a version without the factor $1/\lambda_{\min}$ in the $\tau^2$ term.
+\end{remark}
