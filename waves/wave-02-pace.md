@@ -20,5 +20,7 @@
 | 09:36 | (reading of 09:34:50) | | | | revise rf-duality + rf-continuity (Astra) |
 | 09:37 | (reading of 09:34:50) | | | | review bo-formation r1 (Opus) |
 | 09:40:50 | go (89%/96.2%) | go (37%/39.4%, +2.4) | hold (weekly 35%/29.8%) | **go** (weekly 21%/20.0%) | review bo-freebose r2 (Opus); standards reader fd-fock (Muse, one job at a time) |
+| 09:44 | (reading of 09:40:50) | | | | review rf-duality + rf-continuity r2 (Opus) |
+| 09:45:21 | go (89%/96.3%, +7.3) | go (37%/39.4%, +2.4) | hold (weekly 35%/29.8%; 5-h 47%) | go (weekly 21%/20.1%) | revise rf-flat + sy-count (Astra). **Slip:** run 4 min 31 s after the previous one. |
 
 **Bug (09:38Z), repaired.** Several of my scripted edits of `dag.md` split rows on `|`, which also occurs inside formulas (`|R_f − R_g|`, `⟨z;N|M_N|z;N⟩`, `B^{⊗N}|_{Sym^N V}`); between 09:20Z and 09:38Z the rows fd-fock, rf-continuity, bo-freebose, bo-schur and bo-rate were garbled and six session rows truncated at the first such pipe since 2d42ef2. All were rebuilt from 64e0e50/2d42ef2; pipes inside code are now escaped (`\|`) and every edit goes through a line-anchored, pipe-safe script.

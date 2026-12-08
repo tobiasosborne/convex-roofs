@@ -11,17 +11,31 @@ supporting plane for any continuous cost.
 \hyp{H1}{$\rho$ is a density matrix of finite rank $r\ge1$ and $V=\supp\rho$.}
 \hyp{H2}{$f$ is a real continuous cost on the rays of $V$. Laws are Borel probabilities.}
 
+In finite-dimensional real coordinates, a set is \emph{compact} if it is
+closed and bounded. Every sequence in it has a subsequence converging in
+the set, and finitely many balls of any given positive radius cover it.
+Continuous images are compact, so a continuous real function on a nonempty
+compact set attains its extrema. For example, the ray projectors form such
+a set of matrices (the sphere for a qubit).
+
 \begin{statement}[Graph, witnesses and optimal laws]
 The pairs $(\int P\,\dd\mu,\int f\,\dd\mu)$ for all laws on rays of $V$ form the
 compact convex hull of the graph $(P,f(P))$. Above any state $\sigma$ of $V$
 the heights fill the closed interval
-$[\roof_f(\sigma),-\roof_{-f}(\sigma)]$. Its lower endpoint is attained.
+$[\roof_f(\sigma),-\roof_{-f}(\sigma)]$. A law of mean $\sigma$ gives full
+mass to rays of $\supp\sigma$, so these endpoints use the dictionary's roofs
+even at smaller rank. The lower endpoint is attained.
 As a function of $\sigma$ it equals $f$ on rays and is the largest convex function
 on states bounded above by $f$ on rays.
 
 At $\rho$ there is an optimal witness, and
 \[
   \roof_f(\rho)=\max_{W=W^\dagger\ {\rm on}\ V}\{\Tr(W\rho)+e(W)\}.
+\]
+For every optimal $W$, its normalisation $H=W+e(W)I_V$ satisfies $e(H)=0$ and,
+with $M=\max f$,
+\[
+  0\le MI_V-H\le \frac{\osc f}{\lambda_{\min}} I_V .
 \]
 A law $\mu\in\mathcal M(\rho)$ is optimal exactly when
 $\mu(\mathcal C(W))=1$ for some optimal $W$, equivalently for every optimal $W$.
@@ -49,11 +63,14 @@ Continue to affine independence, which allows at most $m+1$ points.
 Adding the cost gives $m=r^2$. By step $\langle2\rangle1$, $K$ is the
 continuous image of $r^2+1$ graph points and their nonnegative weights
 summing to one. The graph is compact by H2 and compactness of the rays,
-so this parameter set is compact. Partition the graph into finitely many
+so this parameter set is compact. The only approximation of a law needed
+here concerns the averages of the matrix entries of $P$ and of $f(P)$
+simultaneously. Partition the graph into finitely many
 Borel pieces of diameter at most $\epsilon$ (use a finite cover by balls
 of radius $\epsilon/2$, removing earlier balls from each). Replace each
-piece of positive mass by a point of the piece with that mass. The resulting
-finite average differs from the integral by at most $\epsilon$, so closedness
+piece of positive mass (the probability that $(P,f(P))$ lies there) by one
+representative with that mass. The norm of the change in the integral is
+bounded by the mean displacement, at most $\epsilon$, so closedness
 puts the integral in $K$. Conversely each finite mixture is an atomic law.
 
 \step{1}{2} The lower endpoint gives the stated convex extension.
@@ -73,7 +90,9 @@ it at a state of full rank in the chosen space.
 $\epsilon>0$. There is an affine function $\ell$ below $f$ on rays with
 $\ell(\sigma)>a-\epsilon$.
 \pf Add the upward vertical half-line to $K$ to get the region $E$ above
-the roof. It is convex and closed, since $K$ is compact. In trace-one
+the roof. It is convex. If $(X_n,h_n)\in E$ tends to $(X,h)$, choose
+$(X_n,k_n)\in K$ with $k_n\le h_n$. Compactness of $K$ gives a subsequence
+tending to $(X,k)\in K$ with $k\le h$, so $E$ is closed. In trace-one
 matrix coordinates with the Euclidean inner product $\Tr(AB)$ on differences,
 and the usual height coordinate, let $q$ be a nearest point of $E$ to
 $b=(\sigma,a-\epsilon)$. A nearest point exists by minimising distance
@@ -84,19 +103,24 @@ Also $u\cdot(b-q)=-\norm{u}^2<0$. Subtract these inequalities using
 $x=(\sigma,a)$ to see that $\epsilon$ times the height component of $u$
 is positive. The plane $u\cdot(x-q)=0$ therefore has height $\ell$ as
 a function of the matrix, with $E$ on or above it and $b$ strictly below it.
-\step{2}{2} At $\rho$ one may pass to a limiting affine lower bound.
-\pf Every affine function of trace-one matrices has the form $\Tr(H\,\cdot)$
-for a Hermitian $H$, by the trace inner product and absorption of the constant
-in $I_V$. Put $M=\max f$. If $\Tr(HP)\le f(P)$ on rays, then $D=MI_V-H\ge0$.
-For the bounds in step $\langle2\rangle1$ at $\rho$,
+\step{2}{2} At $\rho$ a supporting plane cannot be vertical.
+\pf Apply the preceding construction with $\sigma=\rho$ and $\epsilon\downarrow0$.
+Since $\norm{q-b}\le\epsilon$, the points $q$ tend to $(\rho,a)$.
+The unit normals $u/\norm u$ have a subsequence tending to a unit pair
+$(A,s)$, with $A$ traceless Hermitian (the matrix differences are traceless)
+and $s\ge0$. Passing to the limit gives a plane through the lowest point,
+with all $(X,h)\in E$ satisfying
 \[
-  \lambda_{\min}\Tr D\le\Tr(\rho D)
-    < M-\roof_f(\rho)+\epsilon\le\osc f+\epsilon .
+   \Tr[A(X-\rho)]+s(h-a)\ge0 .
 \]
-Here $\rho\ge\lambda_{\min}I_V$ by H1. Consequently the matrices are bounded
-as $\epsilon\downarrow0$, and a convergent subsequence gives $H$ with
-$y_H\le f$ and $\Tr(H\rho)=\roof_f(\rho)$. In particular one such
-$H$ satisfies $0\le MI_V-H\le(\osc f/\lambda_{\min})I_V$.
+If $s=0$, a ray at the least eigenvalue $m$ of $A$ gives $m\ge\Tr A\rho$.
+But $A-mI_V\ge0$ and
+$0\ge\Tr[\rho(A-mI_V)]\ge\lambda_{\min}\Tr(A-mI_V)$.
+Thus $A=mI_V$, and tracelessness gives $A=0$, contradicting unit length.
+This excludes every vertical supporting plane of $K$ at this mean.
+Since $s>0$, the limiting plane is the graph of an affine lower bound of
+height exactly $a$ at $\rho$. Write its height as $\Tr(HX)$, absorbing the
+constant in $I_V$ since $\Tr X=1$.
 
 \step{1}{4} The gap for a witness is the mean of a nonnegative function.
 \pf For each feasible law and each Hermitian $W$,
@@ -104,16 +128,18 @@ $H$ satisfies $0\le MI_V-H\le(\osc f/\lambda_{\min})I_V$.
   \int f\,\dd\mu-\bigl[\Tr(W\rho)+e(W)\bigr]
        =\int \bigl[g_W(P)-e(W)\bigr]\,\dd\mu(P)\ge0 .
 \]
-The limiting $H$ of step $\langle1\rangle3$ has $e(H)\ge0$.
+The supporting $H$ of step $\langle1\rangle3$ has $e(H)\ge0$.
 Applying this inequality to a lowest law forces $e(H)=0$, giving the maximum.
 For any optimal $W$ the gap vanishes exactly when $\mu(\mathcal C(W))=1$.
 Existence of such a $W$ gives both quantifiers in the statement.
 More generally, on the convex hull of $\mathcal C(W)$ the roof is
 $\Tr(W\,\cdot)+e(W)$, since mixing contact rays attains that lower bound.
-Adding a scalar multiple $cI_V$ to $W$ subtracts $c$ from $e(W)$, preserving
-its value and contacts. For $f=1$ at full rank, every scalar $W$ is optimal because
-the dual value is $1+\Tr(W\rho)-\max_P y_W(P)$, strictly below $1$ for
-a nonscalar $W$. Of these optimal witnesses only $I_V$ has $e(W)=0$.
+For every optimal $W$, $H=W+e(W)I_V$ has $y_H\le f$, $e(H)=0$ and
+$\Tr(H\rho)=\roof_f(\rho)$. Then $D=MI_V-H\ge0$, and
+\[
+  \lambda_{\min}\Tr D\le\Tr(\rho D)=M-\roof_f(\rho)\le\osc f .
+\]
+Each eigenvalue of $D$ is at most $\Tr D$, giving the stated bound.
 
 \step{1}{5} The sharp bound at a lowest point is $r^2$.
 \pf Take a finite lowest law from steps $\langle1\rangle1$--$\langle1\rangle2$.
@@ -139,8 +165,13 @@ attainment can fail already for a qubit.
 on the support. Apply the separating-plane construction of step $\langle1\rangle3$ to the ambient graph.
 The resulting Hermitian $H$ has ambient $e(H)\ge0$, so its dual value is
 within $\epsilon$ of the roof by step $\langle1\rangle4$'s gap identity.
-For the failure of attainment let $\rho=P_0=\ket0\bra0$, $Q=\ket1\bra1$ and
-$f(P)=-\sqrt{\Tr(QP)}$. The roof at $P_0$ is zero. An attaining ambient
+At a proper support, the projector $J$ onto the kernel gives a vertical
+supporting plane $\Tr(JX)=0$, since $\Tr(JX)\ge0$ at every state.
+A witness exists precisely when there is also a supporting plane from below
+whose height is a function of $X$. For a case with only vertical supports
+of $E$ at the lowest point, let $\rho=P_0=\ket0\bra0$, $Q=\ket1\bra1$ and
+$f(P)=-\sqrt{\Tr(QP)}=-\operatorname{dist}(P,P_0)$, a $1$-Lipschitz cost.
+The roof at $P_0$ is zero. An attaining ambient
 $W$ would give $H=W+e(W)I$ with $y_H\le f$ and $H_{00}=0$.
 Average this inequality on the two rays of
 $\sqrt{1-t}\ket0\pm\sqrt t\ket1$, $0<t<1$. It gives
@@ -148,6 +179,13 @@ $tH_{11}\le-\sqrt t$, impossible for a finite $H_{11}$ as $t\downarrow0$.
 \qedstep{1} \pf Steps $\langle1\rangle1$--$\langle1\rangle6$ give the
 graph description, dual formula, equality cases and sharp count.
 \end{proof}
+
+\begin{remark}[Scalar witnesses]
+Adding $cI_V$ to $W$ subtracts $c$ from $e(W)$, preserving its value and
+contacts. For $f=1$ the dual value is $1+\Tr(W\rho)-\max_P y_W(P)$.
+At full rank the average eigenvalue $\Tr(W\rho)$ equals the largest only
+for a scalar $W$. Among these optimal witnesses, $I_V$ has $e(W)=0$.
+\end{remark}
 
 \begin{statement}[Which feasible laws are extreme?]
 Under H1, a law $\mu\in\mathcal M(\rho)$ is extreme, meaning it cannot be
@@ -168,8 +206,10 @@ mass one by its trace. They differ on an event with $c_i\ne0$ and average to $\m
 \step{1}{2} Every law outside the stated class admits this splitting.
 \pf The support of a law consists of points all of whose open neighbourhoods
 have positive mass. Its complement has mass zero, being covered by the
-countably many zero-mass balls from a countable base (use rational balls
-in matrix coordinates). If the support contains $r^2+1$ points, take small
+zero-mass balls with rational centres and radii in real matrix coordinates
+(intersect each ball with the rays). Each point outside the support lies in
+one such ball inside a zero-mass neighbourhood, and there are only countably
+many rational choices, so their union has mass zero. If the support contains $r^2+1$ points, take small
 disjoint balls around them. Their matrix integrals in real dimension $r^2$
 are dependent. Otherwise the support is finite and each of its points has
 positive mass, by isolating it with a ball. A dependence among its projectors
@@ -190,31 +230,53 @@ relative to the uniform law. They have mass one and the same mean since
 $\cos(2\phi)$ is orthogonal on the circle to $1,\cos\phi,\sin\phi$.
 
 \begin{remark}[Closest prior results]
-Uhlmann, Props.~3.5--3.6 and Eqs.~(31)--(36), uses the graph hull, obtains
-the dimension-squared bound for a lowest point, and describes the sets on
-which the roof is affine. Carrijo, Cardoso and Avelar, Eqs.~(2)--(4), give
-the finite-ensemble optimisation and its Hermitian dual for entanglement
-cost functions, including the restriction to the range of the state.
+Uhlmann (2010), Prop.~3.5, Eqs.~(31)--(34), gives the graph hull, its
+vertical intervals and the dimension-squared count at their endpoints.
+In the proof of Prop.~3.6, Eq.~(35) asserts an affine minorant touching
+the roof at every state. The rank-one qubit example in the first proof,
+step $\langle1\rangle6$, refutes this ambient assertion. Equation~(35) holds
+at full rank and, for every state, on its own support face by step
+$\langle1\rangle3$ of that proof.
+
+Carrijo, Cardoso and Avelar, p.~3 after Eq.~(4), give equality of primal and
+dual values, existence and boundedness of the optimal dual solutions on the
+range, and the finite-ensemble contact criterion $\rho\in\operatorname{conv}
+\mathcal C(W)$. Their feasible variable $X$ corresponds to $-H$ here.
+They treat nonnegative costs (one can always add a constant).
+For $0\le f\le1$ and $r\ge2$, App.~B, Lemma~1 bounds $\norm X$ by
+$(r-1)\lambda_{\max}(\rho)/\lambda_{\min}$. Our elementary plane argument
+gives a bound on $MI_V-H$ with no explicit rank factor, treats arbitrary
+Borel laws and both contact quantifiers, gives examples requiring all
+$r^2$ rays, and explains the possible loss of ambient attainment.
 Pinelis, Cor.~11, gives the extreme laws with a fixed vector of moments.
 Here the moments are the means of $r^2$ real coordinates of $P$.
-Taking the trace as one coordinate fixes the total mass. The arguments above put arbitrary Borel laws in the
-same hull and specify which supporting planes survive a change of ambient space.
+Taking the trace as one coordinate fixes the total mass.
 \end{remark}
 
 \paragraph{Check.}
-In \texttt{test/rf-duality/check\_rf-duality.py}, a deterministic grid of
-$4\,034$ qubit rays includes the contact latitudes of four means. For each
-of $f(z)=z^2$ and $f(z)=\exp(z)$, where $z=y_Z(P)$, a linear programme
-minimises the weights' total cost. The tangent at the mean height gives the
-dual value on the whole sphere. Across the eight comparisons the maximum
-absolute gap was $6.62\times10^{-13}$ and the largest latitude error of an
-atom with mass above $10^{-8}$ was zero. At height $1/64$, halfway
-between grid latitudes, the grid minimum for $z^2$ exceeded the true roof
-by $1/4096$ to within $10^{-8}$. The sharpness example returned four masses
-of $0.25$. The two pole projectors spanned two independent directions, and a
-64-angle sum for the two equator densities gave maximum moment residual
-$6.23\times10^{-17}$. These are numerical checks with feasibility tolerance
-$10^{-10}$ and comparison tolerance $10^{-8}$.
+The numerical script \texttt{test/rf-duality/check\_rf-duality.py} compares
+a grid linear programme with the exact tangents of $z^2$ and $\exp(z)$ on
+the qubit sphere. At the off-grid height $1/64$ the predicted quadratic
+excess is $1/4096$. It also checks the sharp atom count and the two
+splitting examples. In dimension three it assigns independent heights $c_j$
+to 32 random rays $Q_j$ (seed 81), with ambient cost
+$f(P)=\min\{4,\min_j(c_j+20\operatorname{dist}(P,Q_j))\}$.
+At each of three random means it compares an ensemble on the sites with a
+witness fitted on the sites and 256 extra rays. The spectral spread of the
+witness bounds the Lipschitz constant of its symbol. This follows by
+subtracting the midpoint of its extreme eigenvalues and using
+$\norm{P-Q}_1=2\operatorname{dist}(P,Q)$.
+Once the spread is at most 20, checking the site heights and the cap bounds
+the symbol on every ray. The script corrects the intercept for the largest
+violation and checks the active projectors and the support witness bound.
+The feasibility tolerance is $10^{-10}$ and the comparison tolerance $10^{-8}$.
+The following values are the script's output.
+\begingroup
+\small\ttfamily\raggedright\obeylines
+\InputIfFileExists{test/rf-duality/rf-duality-output.txt}{}{%
+  \InputIfFileExists{../test/rf-duality/rf-duality-output.txt}{}{%
+    \input{../../test/rf-duality/rf-duality-output.txt}}}
+\par\endgroup
 
 \begin{remark}[Proposed dictionary entries]
 Add \emph{extreme ensemble law} as defined in the second statement. For
@@ -222,10 +284,18 @@ the qubit at $I/2$, the two-pole law and the uniform equator law exhibit
 the two cases.
 \end{remark}
 
+\begin{remark}[Changes after review round 1]
+The supporting-plane proof now identifies where full rank enters. The
+statement records the bound for normalised witnesses and the support of
+every feasible law. The prior-work comparison and asymmetric qutrit check
+address the scope of the duality and the ambient counterexample.
+\end{remark}
+
 \begin{remark}[Is this the natural form?]
-The mean and the cost are averages under the same law, so their pair belongs
-in a single convex hull. A plane under the graph gives a lower bound, and
-the mean gap from that plane identifies every optimal law. Once the law
-uses only contacts, the mean alone determines its cost. This accounts for
-the dimension saved in the atom bound.
+One can phrase both statements in terms of feasible laws. The optimal laws
+form a face because both components of an optimal positive mixture must have
+minimum cost. A supporting plane describes that face by a single condition,
+full mass on its contacts. On those contacts, eliminating a dependent
+projector preserves the cost along with the mean. This gives an extreme
+optimal law and explains the saving of one atom.
 \end{remark}

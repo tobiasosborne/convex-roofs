@@ -1,6 +1,7 @@
-"""Do the one-qubit LP, witness contacts, sharp atom count and extreme-law examples agree?
+"""Do the graph and witness optima, contacts and atom counts agree in ranks two and three?
 Run: bin/light -- .venv/bin/python test/rf-duality/check_rf-duality.py
-Deterministic grid. HiGHS dual simplex feasibility tolerance 1e-10; checks use 1e-8.
+Pipe stdout to test/rf-duality/rf-duality-output.txt to refresh the node's Check paragraph.
+Deterministic qubit grid, asymmetric qutrit costs with seed 81. HiGHS tolerance 1e-10.
 """
 
 import warnings
@@ -32,6 +33,58 @@ def solve(moments, cost, mean):
     np.testing.assert_allclose(moments @ result.x, rhs, rtol=0, atol=TOL)
     assert result.x.min() >= -TOL
     return result
+
+
+def qutrit_checks():
+    rng = np.random.default_rng(81)
+
+    def random_projectors(count):
+        vectors = rng.normal(size=(count, 3)) + 1j * rng.normal(size=(count, 3))
+        vectors /= np.linalg.norm(vectors, axis=1, keepdims=True)
+        return vectors[:, :, None] * vectors[:, None, :].conj()
+
+    # Assign different heights to unrelated rays. The cost away from them is
+    # the least of the corresponding distance cones, capped at height 4.
+    sites = random_projectors(32)
+    heights = rng.uniform(-0.5, 0.5, len(sites))
+    cap, slope = 4.0, 20.0
+    grid_rays = np.concatenate((sites, random_projectors(256)))
+    distances = np.linalg.norm(grid_rays[:, None] - sites, axis=(-2, -1)) / np.sqrt(2)
+    costs = np.minimum(cap, np.min(heights + slope * distances, axis=1))
+    np.testing.assert_allclose(costs[:len(sites)], heights, atol=TOL, rtol=0)
+    assert costs.max() == cap  # Hence max f = cap, min f = min heights on all rays.
+
+    row, col = np.triu_indices(3, 1)
+    off_diagonal = grid_rays[:, row, col].T
+    moments = np.vstack((np.ones(len(grid_rays)), grid_rays[:, 0, 0].real,
+                         grid_rays[:, 1, 1].real, 2 * off_diagonal.real, 2 * off_diagonal.imag))
+    gaps, atom_counts = [], []
+    for _ in range(3):
+        weights = rng.dirichlet(np.ones(len(sites)))
+        rho = np.einsum("i,ijk->jk", weights, sites)
+        target = moments[1:, :len(sites)] @ weights
+        upper = solve(moments[:, :len(sites)], heights, target)
+        grid_optimum = solve(moments, costs, target)
+        coeff = grid_optimum.eqlin.marginals
+        field = np.diag(coeff[0] + np.r_[coeff[1:3], 0]).astype(complex)
+        field[row, col] = coeff[3:6] + 1j * coeff[6:]
+        field[col, row] = field[row, col].conj()
+        site_prices = np.einsum("ij,kji->k", field, sites).real
+        spectrum = np.linalg.eigvalsh(field)
+        # A ray expectation is Lipschitz with constant the spectral spread.
+        # Subtracting the worst site/cap violation makes the LP plane feasible
+        # on every ray, independently of the 256 extra grid constraints.
+        assert np.ptp(spectrum) <= slope
+        offset = min(0.0, cap - spectrum[-1], np.min(heights - site_prices))
+        lower = np.trace(field @ rho).real + offset
+        gaps.append(abs(upper.fun - lower))
+        active = upper.x > TOL
+        atom_counts.append(np.count_nonzero(active))
+        np.testing.assert_allclose(site_prices[active] + offset, heights[active], atol=TOL, rtol=0)
+        assert np.linalg.matrix_rank(moments[:, :len(sites)][:, active], tol=TOL) == atom_counts[-1]
+        assert cap - spectrum[0] - offset <= (cap - min(heights)) / np.linalg.eigvalsh(rho)[0] + TOL
+    assert max(gaps) <= TOL and atom_counts == [9, 9, 9]
+    return max(gaps), atom_counts
 
 
 def main():
@@ -90,11 +143,13 @@ def main():
     split_residual = np.max(np.abs(split @ equator.T - [1, 0, 0, 0]))
     assert split_residual <= TOL
 
-    print(f"{len(rays)} rays, {len(gaps)} LP/witness comparisons: max gap {max(gaps):.3g}, "
-          f"max active latitude error {max(contact_errors):.3g}")
-    print(f"Off-grid quadratic excess {grid_excess:.12g}, expected {1 / 4096:.12g}.")
-    print(f"Sharp example: {np.count_nonzero(sharp.x > TOL)} atoms at mass {sharp.x[target_rows].mean():.6f}. "
-          f"Pole rank {pole_rank}; equator split moment residual {split_residual:.3g}.")
+    qutrit_gap, counts = qutrit_checks()
+    print(f"{len(rays)} qubit rays, {len(gaps)} LP/witness pairs, max gap {max(gaps):.3g}.")
+    print(f"Max contact latitude error {max(contact_errors):.3g}, off-grid excess {grid_excess:.12g}.")
+    print(f"Sharp qubit example gave {np.count_nonzero(sharp.x > TOL)} atoms of mass "
+          f"{sharp.x[target_rows].mean():.6f}.")
+    print(f"Pole rank {pole_rank}, equator split residual {split_residual:.3g}.")
+    print(f"Asymmetric qutrit LPs gave {', '.join(map(str, counts))} atoms, max gap {qutrit_gap:.3g}.")
 
 
 if __name__ == "__main__":

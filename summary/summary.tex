@@ -41,6 +41,23 @@ rank-one outcomes, after conjugating by $\rho^{-1/2}$: each outcome is the pure 
 For finitely many states this is the known unitary freedom of ensembles; for an arbitrary law the
 unitary becomes an isometry into the square-integrable functions of the outcome; and every ensemble
 of $\rho$ is the image of one of the maximally mixed state, with an explicit change of weights.
+\item \texttt{fd-fock} (author Astra; reviewer Opus). The functions $N$ bosons can read, the
+symbols $s_N(T)(P)=\operatorname{tr}(T P^{\otimes N})$, are exactly the polynomials of degree at most $N$ in
+the pure state, one-to-one with the operators on $N$ bosons; they are uniformly dense in the
+continuous functions, so roofs of nearby costs differ by at most the uniform distance between
+the costs. The square-integrable functions on pure states are the part of the Fock space over
+particles and antiparticles with equal numbers of each and no pairs, with explicit constants.
+\item \texttt{bo-schur} (author Astra; reviewer Opus). Measuring the permutation symmetry of
+Alice's particles yields, on a condensate of $N$ copies of a pure state, its entanglement entropy
+up to a loss $\delta_N^S\le\frac1N\log_2\binom{N+d_A^2-1}{N}$, which tends to zero. The best
+yield per particle at fixed one-particle density, the level $L_N^S(\rho)$, lies between $0$ and
+the entanglement of formation, and $N L_N^S$ is superadditive in $N$; these are the two
+inequalities the formation limit needs.
+\item \texttt{rf-ratio} (author Astra; reviewer Opus). For a cost of the form
+$y_B-y_A^2/y_C$ the roof is $\operatorname{tr}\rho B-\operatorname{tr}(DX^2)$, where $X$ solves one linear matrix equation;
+completing a square gives the witness, every optimal ensemble (unique exactly when $X$ has simple
+spectrum), and Yu's identity that the roof of the variance is a quarter of the quantum Fisher
+information, extended to any positive denominator.
 \end{itemize}
 Everything else below is still a plan.
 
@@ -55,7 +72,7 @@ Gemini seat could not run for lack of quota) reviewed the plan in three rounds, 
 from 6--7 to 8--9 out of 10. Every finding was fixed; among them, the plan's own claim that the
 thesis' step~3 needed correcting was wrong (see item~3 below). The first node,
 \texttt{nodes/fd-ensembles.tex}, has been written, reviewed once (fixes needed, no errors in the
-mathematics), and revised; its second review is pending, so it is not yet accepted.
+mathematics), and revised; it was accepted in round 2 of wave 2.
 
 \paragraph{The main line of the plan.}
 \begin{enumerate}[leftmargin=2em]
@@ -95,7 +112,7 @@ states are Matsumoto (2007). The plan marks each of its statements against these
 sources in \texttt{refs/}.
 
 \section*{What is open}
-Everything that is not marked as cited: no statement of the plan is accepted yet. Wave~2 is to
+Everything that is not marked as cited or accepted above. Wave~2 is to
 write the main line as nodes, in order: duality, functions as a Fock space, the bosonic
 search, keeping the last particle, formation. The open questions for the advisor are whether to
 add ``with particles and antiparticles'' to step~3 of the thesis; which form of step~4 is

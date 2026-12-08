@@ -1,0 +1,6 @@
+10 full-rank qubits, roof error 0.5 to 0.0009765625.
+Max primal/dual gap 5.55e-17, max mean residual 4.44e-16.
+Final fixed-list cost magnitude 0.000488694, endpoint 0.
+Max perturbation 0.125, uniform norm 0.125.
+38 frame pairs, max column ratio 0.315752, max square-root ratio 0.996378.
+Diagonal qubit boundary ratio 0.707106781187.

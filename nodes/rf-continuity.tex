@@ -1,9 +1,22 @@
 \nodehead{rf-continuity}{A continuous roof through changes of rank}{draft}
-  {\texttt{rf-duality}, existence of an optimal ensemble on at most $r^2$ rays}
+  {\texttt{rf-duality}, graph hull, finite attainment and value at pure states
+  (first proof, steps $\langle1\rangle1$--$\langle1\rangle2$)}
 
 \hyp{H1}{All states act on the same $\C^d$, $1\le d<\infty$.
 Convergence means convergence of their matrix entries.}
 \hyp{H2}{$f$ and, when used, $g$ are real continuous costs on all rays of $\C^d$.}
+\hyp{H3}{For the quantitative state estimate only, $f$ is Lipschitz for
+$\operatorname{dist}$ with constant $\operatorname{Lip}(f)$.}
+
+A closed bounded set in finite-dimensional real coordinates is \emph{compact}.
+Every sequence in it has a subsequence converging in the set. A continuous
+function on such a set attains its extrema (when the set is nonempty) and
+is \emph{uniformly continuous}. Given $\epsilon>0$, the same $\delta>0$
+works at every pair of points less than $\delta$ apart to make the change
+less than $\epsilon$. Otherwise there would be pairs approaching each other
+with values at least $\epsilon$ apart. A subsequence of both points would
+then tend to the same limit, contradicting continuity. The qubit state
+space, the closed Bloch ball, is one example.
 
 \begin{statement}[Continuity in the state and in the cost]
 The function $\rho\mapsto\roof_f(\rho)$ is continuous on the whole state
@@ -14,11 +27,20 @@ space, including limits at which the rank drops. For every state $\rho$,
 \]
 Here the norm on the right is the maximum over pure states. The constant $1$
 is independent of the dimension and of the least positive eigenvalue.
+Under H3, with $K_f=\osc f+\operatorname{Lip}(f)$,
+\[
+  \abs{\roof_f(\sigma)-\roof_f(\rho)}
+      \le K_f\norm{\sqrt\sigma-\sqrt\rho}_2
+      \le K_f\norm{\sigma-\rho}_1^{1/2}.
+\]
+Here $\norm A_2^2=\Tr(A^\dagger A)$ and $\norm A_1$ is the sum of the
+singular values. The estimate holds at every rank with no dimension factor.
+The exponent $1/2$ is optimal even for one $1$-Lipschitz qubit cost.
 \end{statement}
 
 \begin{proof}
 \step{1}{1} All states can use the same compact set of lists of vectors.
-\pf Take $L=d^2$ and let $\mathcal U$ consist of the lists $(v_1,\ldots,v_L)$
+\pf Take $L=d^2+d$ and let $\mathcal U$ consist of the lists $(v_1,\ldots,v_L)$
 in $\C^d$ with $\sum_i\ket{v_i}\bra{v_i}=I$. This condition is closed and
 implies $\norm{v_i}\le1$, so $\mathcal U$ is compact. It contains an
 orthonormal basis padded with zeros. For a column $x$, put
@@ -30,16 +52,20 @@ orthonormal basis padded with zeros. For a column $x$, put
   \end{cases}
 \]
 A list $v\in\mathcal U$ gives columns $x_i=\sqrt\sigma\,v_i$ at every input
-state $\sigma$. Their outer products sum to $\sigma$, so their squared lengths
-and rays form a preparation of cost $\sum_i F_f(x_i)$, omitting zero columns.
+state $\sigma$. Their outer products sum to $\sigma$, and every nonzero
+column lies in the range of $\sqrt\sigma$, namely $\supp\sigma$. Their squared
+lengths and rays thus form a feasible preparation of cost $\sum_i F_f(x_i)$,
+omitting zero columns.
 
 \step{1}{2} For each $\rho$ one of these lists attains its roof.
-\pf Take an optimum of length $k\le r^2$ from \texttt{rf-duality}, where
-$r=\dim V$ and $V=\supp\rho$. Its columns $x_i=\sqrt{p_i}z_i$ satisfy
+\pf Write $V=\supp\rho$ and $r=\dim V$. By the graph hull and its elementary
+weight reduction in \texttt{rf-duality}, first proof, steps
+$\langle1\rangle1$--$\langle1\rangle2$, a lowest point on $V$ is a mixture
+of $k\le r^2+1$ graph points. Its columns $x_i=\sqrt{p_i}z_i$ satisfy
 $\sum_i\ket{x_i}\bra{x_i}=\rho$. The vectors $v_i=\rho^{-1/2}x_i$ have
 outer products summing to the projector onto $V$. Append an orthonormal
 basis of $V^\perp$ to complete this sum to $I$, then zeros to reach $L$.
-There is room because $k+d-r\le r^2+d-r\le d^2$. Multiplication by
+There is room because $k+d-r\le r^2+1+d-r\le L$. Multiplication by
 $\sqrt\rho$ recovers the optimal columns and sends the appended vectors
 to zero. Together with step $\langle1\rangle1$ this gives
 \[
@@ -53,10 +79,11 @@ zero continuity follows from the ray map $x\mapsto\ket{x}\bra{x}/\norm{x}^2$.
 The positive square root is also continuous at singular states. Indeed if
 $\sigma_j\to\rho$, the matrices $\sqrt{\sigma_j}$ are bounded. Every
 convergent subsequence of them has a positive limit squaring to $\rho$, which
-must be the unique positive square root $\sqrt\rho$. Compactness in finite
-dimensions gives convergence of the whole sequence. Thus $C_f$ is jointly
-continuous on the compact product of the state space and $\mathcal U$, hence
-uniformly continuous. For any states $\rho,\sigma$, step $\langle1\rangle2$
+must be the unique positive square root $\sqrt\rho$. Any subsequence staying
+a fixed distance away would have a convergent subsequence, a contradiction.
+Thus $C_f(\sigma_j,v^{(j)})\to C_f(\rho,v)$ whenever both inputs converge
+to $(\rho,v)$ (joint continuity). The pairs form a closed bounded set, so the
+choice of $\delta$ is uniform over all lists. Step $\langle1\rangle2$
 gives
 \[
    \abs{\roof_f(\sigma)-\roof_f(\rho)}
@@ -67,46 +94,139 @@ The right-hand side tends to zero as $\sigma\to\rho$.
 \step{1}{4} Changing the cost changes the roof by at most the uniform error.
 \pf Every feasible law has $\int f\,\dd\mu\le\int g\,\dd\mu+\norm{f-g}_\infty$.
 Minimise and interchange $f,g$. At a pure state attaining the maximum of
-$\abs{f-g}$ the only feasible law is that point mass, giving equality in
-the supremum.
-\qedstep{1} \pf Steps $\langle1\rangle3$ and $\langle1\rangle4$ give both claims.
+$\abs{f-g}$ each roof equals its pure-state cost by \texttt{rf-duality},
+first proof, step $\langle1\rangle2$. This gives equality in the supremum.
+
+\step{1}{5} Under H3, a common list gives the quantitative estimate.
+\step{2}{1} The column costs differ by at most $K_f\norm{\sqrt\sigma-\sqrt\rho}_2$
+after summation.
+\pf Subtract $(\max f+\min f)/2$ from $f$. This shifts every list cost by
+the same constant and gives $\norm f_\infty=\osc f/2$. For one slot put
+$x=\sqrt\sigma\,v_i$, $y=\sqrt\rho\,v_i$, $a=\norm x$, $b=\norm y$.
+For nonzero columns write $P_x,P_y$ for their ray projectors. Projecting
+$y-x$ orthogonally to $x$ gives
+$b\operatorname{dist}(P_x,P_y)=\norm{(I-P_x)y}\le\norm{x-y}$.
+Separating the change of weight from the change of ray gives
+\[
+ \abs{F_f(x)-F_f(y)}
+ \le \tfrac12\osc f\, (a+b)\norm{x-y}
+       +\operatorname{Lip}(f)\,b\norm{x-y}.
+\]
+Indeed $\abs{a^2-b^2}\le(a+b)\norm{x-y}$, and the ray term has weight
+$b^2$. If either column vanishes, the weight term alone suffices.
+Across the slots $\sum_i a_i^2=\sum_i b_i^2=1$ and
+\[
+ \sum_i\norm{x_i-y_i}^2
+   =\Tr\!\left[(\sqrt\sigma-\sqrt\rho)^2\sum_i\ket{v_i}\bra{v_i}\right]
+   =\norm{\sqrt\sigma-\sqrt\rho}_2^2 .
+\]
+Apply Cauchy--Schwarz to the sums weighted by $a_i$ and by $b_i$, and
+then use the inequality for the two minima in step $\langle1\rangle3$.
+
+\step{2}{2} $\norm{\sqrt\sigma-\sqrt\rho}_2^2\le\norm{\sigma-\rho}_1$.
+\pf Write $A=\sqrt\sigma$, $B=\sqrt\rho$. In an orthonormal eigenbasis of
+$A-B$ with eigenvalues $s_i$, the identity $A^2-B^2=A(A-B)+(A-B)B$
+gives $(\sigma-\rho)_{ii}=s_i(A_{ii}+B_{ii})$. Positivity gives
+$A_{ii}+B_{ii}\ge\abs{A_{ii}-B_{ii}}=\abs{s_i}$. For a Hermitian $T$,
+$\abs{T_{ii}}\le(\abs T)_{ii}$ follows by taking absolute values in its
+spectral decomposition, where $\abs T$ replaces each eigenvalue by its
+absolute value. Thus
+$\sum_i s_i^2\le\sum_i\abs{(\sigma-\rho)_{ii}}\le\Tr\abs{\sigma-\rho}$.
+
+\step{1}{6} A qubit rank change forces the exponent $1/2$.
+\pf Take $P_0=\ket0\bra0$, $Q=\ket1\bra1$ and
+$f(P)=-\operatorname{dist}(P,P_0)=-\sqrt{\Tr(QP)}$. The triangle
+inequality gives Lipschitz constant $1$. Write $t=\bra1\sigma\ket1$.
+Convexity of $q\mapsto-\sqrt q$ gives the lower bound $-\sqrt t$ for every
+preparation of $\sigma$. For $0<t<1$, positivity gives
+$\abs{\sigma_{10}}\le\sqrt{t(1-t)}$. The rays of
+$\sqrt{1-t}\ket0+e^{\ii\phi}\sqrt t\ket1$ all have cost $-\sqrt t$,
+and their off-diagonal entries run over the circle of that radius. Mixtures
+fill the disk, so $\roof_f(\sigma)=-\sqrt t$ for every qubit state,
+including the pure endpoints. For $\sigma=(1-t)P_0+tQ$,
+$\norm{\sigma-P_0}_1=2t$ while the roof changes by $\sqrt t$. Their ratio
+$\sqrt t/(2t)^\alpha$ diverges for every $\alpha>1/2$.
+\qedstep{1} \pf Steps $\langle1\rangle3$--$\langle1\rangle6$ give the claims.
 \end{proof}
 
 For a qubit tending to $P_0=\ket0\bra0$, take the list beginning with
 $\ket0,\ket1$. Its columns at $\sigma$ prepare $\sigma$ exactly. The second
-has weight $\bra1\sigma\ket1\to0$. Any change of its ray has vanishing effect on the cost, by the bound on $F_f$ in step $\langle1\rangle3$.
+contributes at most $\norm f_\infty\bra1\sigma\ket1$ in absolute value,
+which tends to zero.
 
-\begin{remark}[Closest prior result]
-Theorem~6.1 of Bucicovschi and Lebl gives continuity on all states for a
-continuous pure-state measure of entanglement. The common list construction
-here works for any continuous cost on the rays of a finite-dimensional
-system and gives the same formula on every support.
+\begin{remark}[Closest prior results]
+Shirokov (2010), \S2.3, Eqs.~(9)--(10), Props.~3--4 and Cor.~2, already
+gives qualitative continuity in trace norm on the states of any separable
+Hilbert space for bounded continuous pure-state costs. The infimum over
+countable ensembles equals the minimum over Borel laws. His proof uses
+compactness of laws with means in a compact set and openness of the map
+sending a pure-state law to its mean. In finite dimension H2 guarantees
+boundedness. Our fixed finite list gives an elementary proof, the explicit
+dimension-independent estimate of step $\langle1\rangle5$, and its sharp
+exponent at the boundary.
+
+The closest prior construction is Uhlmann (2010), Example~3,
+Eqs.~(18)--(20). He uses columns $\sqrt{\sigma}\,\psi_j$ and minimises
+over orthonormal bases to obtain a roof extension. Allowing lists whose
+outer products sum to $I$ includes a convex-roof optimum even when it
+requires more than $d$ rays, as in \texttt{rf-duality}.
+
+Bucicovschi and Lebl, \S6 before Eq.~(34), identify the pure states with
+the whole boundary in the trace-one plane. This holds for $d=2$. In
+$d\ge3$ the boundary contains mixed states, for example
+$\operatorname{diag}(1/2,1/2,0,\ldots,0)$. Arbitrarily small trace-preserving
+perturbations can make a kernel eigenvalue negative. Their Thm.~1.1 and
+Cor.~1.3 require data on the whole boundary. The argument for Thm.~6.1
+therefore covers no bipartite system admitting entanglement, since both
+factors then have dimension at least two. Steps $\langle1\rangle1$--$\langle1\rangle3$
+supply the missing finite-dimensional proof for any continuous pure-state cost.
 \end{remark}
 
 \paragraph{Check.}
-In \texttt{test/rf-continuity/check\_rf-continuity.py}, let
-$Q=\ket1\bra1$, $f(P)=-\sqrt{\Tr(QP)}$ and $g=f+y_{X}/8$.
-At mean population $t>0$ the tangent $-(q+t)/(2\sqrt t)$ lies below
-$-\sqrt q$ for $0\le q\le1$, with equality at $q=t$. Mixing the rays of
-$\sqrt{1-t}\ket0\pm e^{\ii\phi}\sqrt t\ket1$ with weights $3/4,1/4$
-therefore gives roof $-\sqrt t$. Adding $y_X/8$ shifts both costs by the
-same affine function of the mean. For $t=4^{-k}$, $\phi=0.37k$,
-$1\le k\le10$, the absolute roof error from the pure endpoint decreased
-from $0.5$ to $0.0009765625$. The largest primal--dual gap for either cost
-was $5.55\times10^{-17}$. The largest entrywise mean error, also checking
-the computational-basis list moved by $\sqrt\sigma$, was $4.44\times10^{-16}$.
-The perturbation attained $0.125$ at the positive $X$ eigenstate, equal
-to its uniform norm. The checks are deterministic and numerical with
-absolute tolerance $10^{-12}$.
+The numerical script \texttt{test/rf-continuity/check\_rf-continuity.py}
+uses the cost of step $\langle1\rangle6$ and its perturbation $g=f+y_X/8$.
+It compares two rays of opposite azimuth and weights $3/4,1/4$ with the
+tangent of $-\sqrt q$ at $t=4^{-k}$, for $\phi=0.37k$, $1\le k\le10$.
+It checks the transported mean and equality in the cost bound at the
+positive $X$ eigenstate. For each rank pair in dimensions $2,3,5$ it
+samples two states and a common list (seed 42). For $D=\sqrt\sigma-\sqrt\rho$,
+the column ratio is the absolute list-cost change divided by $2\norm D_2$,
+and the square-root ratio is $\norm D_2^2/\norm{\sigma-\rho}_1$.
+Both are bounded by one. The diagonal boundary ratio is the roof change
+divided by $\sqrt{2t}$, predicted to be $1/\sqrt2$.
+The following values are the script's output, with absolute tolerance $10^{-12}$.
+\begingroup
+\small\ttfamily\raggedright\obeylines
+\InputIfFileExists{test/rf-continuity/rf-continuity-output.txt}{}{%
+  \InputIfFileExists{../test/rf-continuity/rf-continuity-output.txt}{}{%
+    \input{../../test/rf-continuity/rf-continuity-output.txt}}}
+\par\endgroup
+
+\begin{remark}[References fetched]
+M.~E.~Shirokov, \emph{On properties of the space of quantum states and their
+application to construction of entanglement monotones}, Izvestiya:
+Mathematics 74 (2010), 849--882, arXiv:0804.1515v4. The PDF, extracted text
+and abstract are in \texttt{refs/shirokov-2010-state-space-0804.1515/}.
+\end{remark}
 
 \begin{remark}[Proposed dictionary entries]
-The list $v$ and its column cost $F_f$ are local to the proof. The
-dictionary's existing entries suffice.
+The list $v$, its column cost $F_f$ and $K_f$ are local to this proof.
+\end{remark}
+
+\begin{remark}[Changes after review round 1]
+The common list now uses only graph-hull attainment and elementary weight
+reduction. The continuity argument gives an explicit estimate under H3 and
+a matching boundary exponent. The literature comparison identifies
+Shirokov's qualitative theorem, Uhlmann's basis construction and the
+boundary assumption in the entanglement argument of Bucicovschi and Lebl.
 \end{remark}
 
 \begin{remark}[Is this the natural form?]
-An ensemble column stores the probability in its squared length and the
-pure state in its direction. Its cost extends continuously through length
-zero. Completing the list on the kernel lets the same minimisation describe
-a state and all its neighbours.
+Openness of the ensemble average has a concrete meaning here.
+Each finite preparation can be moved to preparations of every nearby state,
+with its column vectors changing continuously. Indeed any given finite
+list can be completed on the kernel as in step $\langle1\rangle2$, using
+extra slots if needed. The square roots of the nearby states move the
+columns, and the vanishing weight of a disappearing column absorbs any
+change in its direction. The modulus measures the size of this move.
 \end{remark}

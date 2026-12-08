@@ -1,0 +1,5 @@
+4034 qubit rays, 8 LP/witness pairs, max gap 6.62e-13.
+Max contact latitude error 0, off-grid excess 0.000244140625.
+Sharp qubit example gave 4 atoms of mass 0.250000.
+Pole rank 2, equator split residual 6.23e-17.
+Asymmetric qutrit LPs gave 9, 9, 9 atoms, max gap 1.17e-15.

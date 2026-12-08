@@ -1,6 +1,7 @@
-\nodehead{rf-ratio}{An ensemble from one matrix equation}{draft}
-  {\texttt{fd-ensembles}, Statement 3 (changing the input state);
-   \texttt{rf-duality}, Statement 1 (graph, witnesses and optimal laws).
+\nodehead{rf-ratio}{An ensemble from one matrix equation}{accepted}
+  {\texttt{fd-ensembles}, Statement 3 (changing the input state; used only to
+   list every optimal law). The proof is self-contained otherwise;
+   \texttt{rf-duality} is cited in the closing remark only.
    Variance comparison with Yu (2013), Eqs.~(1), (4), (6), (8)}
 
 A qubit with mean Bloch vector $(0,0,s)$, $0<s<1$, can be prepared
@@ -23,13 +24,19 @@ There is a unique Hermitian $X$ on $V$ satisfying $DX+XD=2E$. Then
 \]
 This $W$ has $e(W)=0$. An ensemble measure of $\rho$ is optimal exactly
 when it gives full mass to the images under $F_\rho$ of eigenrays of $X$,
-including every ray in an eigenspace of dimension greater than one. Any orthonormal eigenbasis
+including every ray in an eigenspace of dimension greater than one.
+By \texttt{fd-ensembles}, Statement 3, the optimal laws are the images under
+$F_\rho$ of the laws $\sum_\lambda (m_\lambda/r)\,\xi_\lambda$, where
+$\xi_\lambda$ is any law of mean $I_{V_\lambda}/m_\lambda$ on the rays of the
+eigenspace $V_\lambda$ of $X$ (dimension $m_\lambda$). In particular the optimal
+law is unique exactly when $X$ has simple spectrum. Any orthonormal eigenbasis
 $u_1,\ldots,u_r$ gives an optimum with the $r$ rays $F_\rho(P_{u_i})$
 and respective masses $p_i=\bra{u_i}\rho\ket{u_i}\ge\lambda_{\min}$.
 \end{statement}
 
 \begin{proof}
-\step{1}{1} All denominators in the two scalar divisions are positive.
+\step{1}{1} $y_C>0$ on rays, $D\ge\lambda_{\rm low}(C)\lambda_{\min}I_V$, and
+$DX+XD=2E$ has the unique solution $X_{ij}=2E_{ij}/(d_i+d_j)$.
 \pf For a unit ray representative $z\in V$, $y_C(P_z)\ge\lambda_{\rm low}(C)>0$.
 Also $D\ge\lambda_{\rm low}(C)\rho\ge\lambda_{\rm low}(C)\lambda_{\min}I_V$.
 In a basis where $D$ has eigenvalues $d_i$, the equation fixes
@@ -53,15 +60,14 @@ Writing $u=v/\norm v$ gives $P_z=F_\rho(P_u)$.
 \step{1}{3} These contacts carry a preparation of $\rho$.
 \pf For the basis in the statement, $p_i F_\rho(P_{u_i})=\sqrt\rho P_{u_i}\sqrt\rho$.
 Summing gives $\rho$ and taking the trace gives $\sum_i p_i=1$.
-This is the uniform eigenbasis ensemble of $I_V/r$ under \texttt{fd-ensembles},
-Statement 3. Every ray in it has zero difference by step $\langle1\rangle2$,
+Every ray in it has zero difference by step $\langle1\rangle2$,
 so the minimum $e(W)$ is zero.
 
 \qedstep{1} \pf Every law with mean $\rho$ integrates $y_W$ to
 $\Tr(W\rho)=\Tr(\rho B)-\Tr(DX^2)$ by cyclicity. Step $\langle1\rangle3$
 attains this value. For any feasible law equality holds exactly when the
-nonnegative difference in step $\langle1\rangle2$ vanishes almost surely,
-the contact criterion of \texttt{rf-duality}, Statement 1.
+nonnegative difference in step $\langle1\rangle2$ vanishes almost surely:
+$\int f\,d\mu-\Tr(W\rho)=\int(f-y_W)\,d\mu\ge0$.
 \end{proof}
 
 \hyp{H3}{For the variance statement $A$ is a Hermitian observable on the
@@ -71,7 +77,8 @@ entire ambient space. Write $\Pi$ for the orthogonal projector onto $V$.}
 Under H1 and H3, $\roof_{\Var(A)}(\rho)=\FQ(\rho,A)/4$ in the dictionary's
 symmetric-logarithmic-derivative convention. The basis preparation above
 applies with $C=I_V$ and with $\Pi A\Pi$ and $\Pi A^2\Pi$ restricted to $V$
-as the two coefficients of the cost.
+as the two coefficients of the cost. Transitions into $\ker\rho$ count:
+the second coefficient is $\Pi A^2\Pi$, not $(\Pi A\Pi)^2$.
 \end{statement}
 
 \begin{proof}
@@ -91,7 +98,9 @@ also giving zero when only one eigenvalue is positive. Thus
 \step{1}{2} Solve $\tfrac12(\rho L+L\rho)=-\ii[A,\rho]$ in the same basis.
 \pf Take $L_{ab}=2\ii(s_a-s_b)A_{ab}/(s_a+s_b)$ on the displayed pairs
 and zero on the kernel block. The entries solve the equation and form a
-Hermitian matrix. Symmetrising $\Tr(\rho L^2)=\sum_{a,b}s_a|L_{ab}|^2$
+Hermitian matrix. When $s_a=s_b=0$ the equation leaves $L_{ab}$ free, but
+these entries carry weight $s_a=0$ in $\Tr(\rho L^2)$, so $\FQ$ does not
+depend on the choice. Symmetrising $\Tr(\rho L^2)=\sum_{a,b}s_a|L_{ab}|^2$
 as in step $\langle1\rangle1$ gives
 $\Tr(\rho L^2)=2\sum_{a,b:\,s_a+s_b>0}(s_a-s_b)^2|A_{ab}|^2/(s_a+s_b)$.
 \qedstep{1} \pf The dictionary gives $\FQ=\Tr(\rho L^2)$. In the opening
@@ -102,8 +111,11 @@ of $A$ is zero and that of $A^2$ is the identity on the ray. The roof is one.
 
 \begin{remark}[Closest prior result]
 Yu (2013), Eqs.~(1), (4), (6), (8), gives the Fisher identity, the support
-matrix $X$ for $C=I_V$ and its attaining ensemble. The square in Statement 1
-treats a positive denominator and identifies the entire contact set.
+matrix $X$ for $C=I_V$ and its attaining ensemble; the paragraph after his
+Eq.~(12) remarks informally that this ensemble is unique when $X$ is
+nondegenerate, among $r$-element ensembles of the form (8). New here, as far
+as \texttt{refs/} shows: a general positive denominator $C$, every law (not
+only $r$-atom ones), and the entire contact set.
 \end{remark}
 
 \paragraph{Check (numerical).}
@@ -121,15 +133,27 @@ against $\FQ/4$ in ten cases, including a pure qubit and three rank-two
 qutrits. The matrix and variance checks used tolerance $10^{-10}$.
 
 \paragraph{Proposed dictionary entries.}
-$D,E,X$ are local to the displayed matrix equation. The existing entries on
+$D,E,X$ are local to the displayed matrix equation. Declared local clash:
+$X$ is the solution matrix here, not the Pauli matrix, which is written
+$\sigma_x$ in this node. The existing entries on
 ray maps, witnesses, variance and Fisher information suffice.
 
 \begin{remark}[Is this the natural form?]
 The square determines both the witness and every ray where it touches.
+The structural reason the formula is closed: $f(P)=\min_t y_{B-2tA+t^2C}(P)$
+is the lower envelope of a family of affine functions quadratic in one real
+parameter, so the roof is a quadratic problem in one operator. There is a
+second proof of the same length in the measurement view of
+\texttt{fd-ensembles}: labelling each ray of a law of mean $\rho$ by its
+optimal $t$ gives a measurement $N$ on the line, with
+$T=\int t\,dN$ and $S=\int t^2\,dN\ge T^2$, and the mean cost is at least
+$\Tr\rho B-\Tr(DX^2)+\Tr(D(T-X)^2)$, with equality exactly when $N$ is the
+spectral measure of $X$. The optimal ensemble is the optimal estimator's
+measurement; this is where $\FQ$ comes from.
 Changing $B$ adds the same affine function to the cost and its witness,
 so their contact set can stay fixed while the costs on its rays change.
 In \texttt{rf-flat}, Statement 2, a lower bound for concurrence and a tangent to the entropy
 function give an affine lower bound that touches on a whole preparation.
-In each case the contact criterion of \texttt{rf-duality}, Statement 1,
+In each case the contact criterion of \texttt{rf-duality}, Statement 1 (a draft),
 turns those equalities on rays into the value at their mean.
 \end{remark}
