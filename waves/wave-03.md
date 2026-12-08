@@ -218,3 +218,40 @@ service; a generic client name.
 - A node accepted by the model that wrote it.
 - An overview that sounds finished where the nodes are not.
 - Jargon. A notion from geometry or analysis is defined in elementary terms where it is used.
+
+## Amendment, 11:12Z: spend Claude's week, and stop before the reset
+
+The user: "our objective is to use up claude quota before reset, and to stop work before reset".
+Claude's week resets at 16:00Z today. This overrides the pace rule for Claude until then, and
+sets a hard stop for the whole wave. The other providers stay on the pace rule.
+
+**The stop.** Nothing runs at or after 16:00Z, on any provider.
+- No new dispatch after 15:15Z.
+- Every task text carries: "write your file by 15:30Z; if unfinished, save what you have with a
+  first section 'Unfinished' saying exactly what is missing".
+- At 15:35Z cancel (`task_cancel`) whatever still runs.
+- Last commit and `waves/wave-03-report.md` by 15:50Z. Then end. Start nothing for later.
+- Commit after every result and keep the report as a running file from now on, so that running
+  out of Claude share early loses nothing. A node not reviewed by then stays `draft`; say so.
+
+**Spending Claude's share.** Until 15:15Z, whenever fewer than about twenty Opus delegates are
+running, start more from this list, in this order. All are useful with or without review today;
+their texts wait as `draft` for a reviewer of another provider.
+1. *Attack the drafts.* One fresh Opus attacker for each wave-3 draft as it lands (rerun the
+   check with its own code, smallest cases, hunt for a counterexample); the author fixes what
+   it finds; then the review by Astra, Neon or Muse.
+2. *Audit what wave 2 accepted.* Every accepted node was reviewed by one model only. One fresh
+   Opus auditor per node, who has not seen its review: re-derive the main statement
+   independently, test it numerically with its own code in the smallest cases and one size up,
+   and try to break it. Output `reviews/<id>-audit.md`. A blocker puts the node back to `draft`.
+3. *Draft the rest of the graph.* One Opus author per open row of `dag.md` that has a statement
+   and whose dependencies are accepted or drafted: `rf-additive`, `rf-thermal`, `rf-moments`,
+   `bo-twoqubit`, `bo-holevo`, `bo-sectors`, `sh-nonadd`, `al-wells`, `al-recover`,
+   `fd-fock-sphere`, `sh-reference-sectors`, the fluctuation rows (`bo-hessian`, `bo-omega`,
+   `bo-doublet`, one author), and the two question rows as research notes (`rf-class`,
+   `bo-dictionary`: each row of the dictionary marked theorem, identity or analogy).
+4. *Port the session's code* as code nodes: `co-schur`, `co-fluct`, `co-anneal`.
+5. *Design specimens for the user's choice.* When overview v0 exists, one Opus typesetter sets
+   its first four pages in each of the three directions of `design/` (`journal`, `series`,
+   `layers`), written to `design/specimens/overview-<direction>.pdf`. This is the one exception
+   to "never `design/`": commit those three PDFs. Nothing else adopts the design.
