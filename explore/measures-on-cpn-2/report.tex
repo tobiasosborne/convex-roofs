@@ -1,0 +1,793 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,bm,booktabs,tabularx,array,enumitem,microtype}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,urlcolor=MidnightBlue]{hyperref}
+\hypersetup{pdftitle={Probability measures on complex projective space, II},pdfauthor={Convex-roofs project},pdfsubject={Geometry of fixed means, optimal ensembles and bosonic limits}}
+\usepackage{tikz}
+\setlist{nosep}
+\setlength{\emergencystretch}{1em}
+\newcommand{\CP}{\mathbb{CP}}\newcommand{\tr}{\operatorname{tr}}\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\loc}{\textsf{\color{MidnightBlue}Read locally.}\enspace}
+\newcommand{\der}{\textsf{\color{OliveGreen}Derivation.}\enspace}
+\newcommand{\idea}{\textsf{\color{BrickRed}Proposal.}\enspace}
+\title{Probability measures on complex projective space, II\\[3pt]\large Geometry of fixed means, optimal ensembles and bosonic limits}
+\author{Research survey for the convex-roofs project}\date{8 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A probability measure on pure states can be rotated, filtered, or transported. Each operation places different restrictions on its mean. Five parts of geometry and analysis make those restrictions quantitative: moment-map convexity, projective balancing, the algebraic boundary of a convex hull, curvature inequalities for invariant volume, and minimum Wehrl entropy. We explain each in quantum-state coordinates. Applications include a test for prescribed ensemble weights, a one-dimensional partition integral for a squared expectation, and a comparison of the Schur yield with the entropy symbol on every bosonic sector. The last comparison gives an unreviewed $\Theta_\rho(\log N/N)$ gap for every fixed entangled state in finite dimensions.
+\end{abstract}
+\noindent\textbf{Setting and evidence.}
+Write $V=\operatorname{supp}\rho$, $r=\dim V$, $X=\CP^{r-1}$, $P=zz^*$ for a unit vector modulo phase, and $\nu$ for invariant probability. The roof $R_f(\rho)$ is the least mean of a continuous $f$ among laws with $b(\mu)=\int P\,d\mu=\rho$. Questions A, B and C ask for exact formulas, certified algorithms, and the many-body meaning of this minimum. On $X$ use $d_{\rm FS}=\arccos|\langle z,w\rangle|$ and chord distance $\sin d_{\rm FS}$. Entanglement uses bits, diffusion uses nats. The one-point case $r=1$ needs no optimisation but can have a nontrivial Schur yield.
+
+The adjusted pure-state energy is $g_W=f-y_W$, $y_W(P)=\tr(WP)$, and $e(W)=\min g_W$. The positive-temperature objective adds $\tau D(\mu\Vert\nu)$ to the mean cost. We write $D_N=\binom{N+r-1}{r-1}$ for $\dim\Sym^N V$ and $H$ and $h_2$ for Shannon and binary entropy in bits.
+
+\smallskip\noindent
+\loc marks a result read in the archived edition. \der marks a calculation made here, pending independent project review. \idea marks a verdict or research step. A flag covers its paragraph and displays. The companion \texttt{sources.md} identifies the editions, passages and check scripts. Sections~\ref{s:moment}--\ref{s:wehrl} introduce the five priority topics. Later sections consider transport, PDE, average-case pricing and quantum protocols.
+
+\section{Moment-map convexity and prescribed weights}\label{s:moment}
+\der A moment map packages the Hamiltonians of a symmetry group into one observable. For unitary rotations of pure states that observable is the projector itself. More explicitly, on horizontal vectors $u,v\perp z$ take $\Omega(u,v)=2\operatorname{Im}\langle u,v\rangle$, twice the K\"ahler form of the distance metric. For $A=A^*$, contraction with $-i(A-y_A)z$, the velocity of $e^{-itA}[z]$, gives $d y_A(v)$, where $y_A=\tr(AP)$. Thus $P$ lies on a single coadjoint orbit (the conjugacy class with spectrum $(1,0,\ldots,0)$). Subtract $I/r$ for $SU(r)$. The factor two permits both the dictionary's distance and its unscaled matrix expectation.
+
+\loc \textbf{Commuting observables.} For a Hamiltonian torus acting on a compact connected symplectic manifold, every nonempty moment fibre is connected and the image is the convex hull of the images of the fixed points. This is the Atiyah--Guillemin--Sternberg convexity theorem (Cannas da Silva, Thm.~27.1). On projective space a diagonal torus sends $[z]$ to the populations $(|z_i|^2)_i$. The fixed rays are the basis vectors, so the image is a simplex. For commuting generators with joint weights $\omega_i$, the image is $\operatorname{conv}\{\omega_i\}$; the pushforward of $\nu$ is the law of $\sum_i t_i\omega_i$ for uniform simplex $t$ (Christandl--Doran--Kousidis--Walter, Eqs.~(4.5)--(4.6), Prop.~4.10). On a qubit this is the uniform height of a sphere. Points at one latitude have the same population and different phases.
+
+\loc \textbf{Noncommuting observables.} For a compact connected Hamiltonian $K$-manifold and compact connected $K$, the image of the equivariant moment map intersected with a positive Weyl chamber is a convex polytope; its nonempty moment fibres are connected (Kirwan's theorem, Sjamaar, Thm.~6.7 and its proof). For $U(r)$ the chamber operation takes the ordered spectrum. The single projective orbit therefore gives a point in the chamber. Local-unitary actions on a multipartite pure state give a tuple of reduced matrices, and the chamber describes compatible ordered local spectra (Christandl et al., \S2, Eqs.~(2.1)--(2.6)). This is one use of convexity in the quantum marginal problem.
+
+\der \textbf{An ensemble with a given list of probabilities.}
+Fix $m$ positive weights $p_j$ summing to one. The diagonal unitary action on $X^m$ with form $\sum_jp_j\Omega_j$ has moment map $\sum_jp_jP_j$ by contraction term by term. Its chamber polytope admits a particularly simple test. Let $s$ be the sorted eigenvalues of $\rho$. A list with $m<r$ fails by rank. Otherwise pad $s$ with zeros to length $m$ and sort $p$ in decreasing order. Then such an ensemble exists exactly when
+\begin{equation}
+ \sum_{j=1}^\ell p_j\le\sum_{j=1}^\ell s_j\quad(1\le\ell<m).
+ \label{eq:weights}
+\end{equation}
+Indeed, put the vectors $\sqrt{p_j}z_j$ in the columns of $Y$. The Gram matrix $Y^*Y$ has diagonal $p$ and eigenvalues $s$, and every positive matrix with these eigenvalues factors in this way with $YY^*=\rho$ after a left unitary. By torus convexity on the Hermitian orbit of $\operatorname{diag}s$, its possible diagonals are the convex hull of the permutations of $s$: the torus-fixed matrices are diagonal. The halfspace description in \eqref{eq:weights} follows by sorting a separating functional and summing by parts. This is the Schur--Horn theorem in ensemble coordinates. For $r=m=2$, the larger prescribed weight cannot exceed the larger eigenvalue. In particular two atoms of unequal weights cannot represent $I/2$. Allowing all lists gives the entire state body by spectral decomposition. For arbitrary measures the fibres are convex under ordinary mixing.
+
+\idea \textbf{Verdict --- bears directly on B.}
+Check \eqref{eq:weights} before fitting $m$ rays with prescribed weights. It also distinguishes a failure forced by the weights from a failure caused by the proposed contact set. The test contains no cost information.
+
+\section{Kempf--Ness theory and the centre of mass}\label{s:balance}
+\loc \textbf{The classical Kempf--Ness theorem.} Let a compact connected group $K$ act unitarily on a finite-dimensional complex vector space and extend the action to its complexification $G$. An affine orbit $Gv$ is closed exactly when the squared norm on it has a stationary point, equivalently when it meets the zero level of the quadratic moment map. A stationary point is a minimum, and all minimisers on that orbit form one $K$-orbit (Sjamaar, Thm.~5.3). This relates the algebraic question of orbit closure to an optimisation with a real-valued objective. For example $SL(r)$ can shrink a nonzero vector towards zero without attaining zero. For configurations of several lines it is the distribution of their weights among subspaces that decides the outcome.
+
+\loc A projective transformation $T_B([z])=[Bz]$, $B\in SL(r,\mathbb C)$, moves points while preserving an atomic measure's weights. A measure is \emph{balanced} when its mean is $I/r$. Biliotti--Ghigi, Prop.~5.12 and Eq.~(5.15), construct a Kempf--Ness function on the space of Borel probabilities with the pushforward action. Its momentum mapping in our coordinates is $b(\mu)-I/r$. It is defined by averaging the momentum mapping on $X$. This construction makes sense on the weakly compact topological space of all laws; a fixed-weight product also has the ordinary symplectic structure described above.
+
+\der The convex function actually minimised can be written
+\[
+ {\cal K}_\mu(B)=\int\ln\|Bz\|\,d\mu([z])\qquad(\|z\|=1,\ \det B=1).
+\]
+It depends only on the positive metric $B^*B$. For traceless $H=H^*$ differentiate on $e^{tH}B$. With $\mu_t=(T_{e^{tH}B})_*\mu$, the first derivative is $\tr(Hb(\mu_t))$ and the second is $2\int(y_{H^2}-y_H^2)d\mu_t$. These formulas follow by differentiating $\tfrac12\ln\langle Bz,e^{2tH}Bz\rangle$. They explain why a zero of the centred mean minimises the functional and why concentration on eigenspaces of $H$ can destroy strictness. A balanced representative, when it exists, is unique up to a unitary in its complex orbit: if $Ue^H$ relates two balanced laws, both endpoint derivatives vanish, hence the variance vanishes all along. Almost every starting ray is fixed by $e^H$. Under the strict subspace condition below a nonscalar $H$ cannot do this (sum the strict inequalities over its eigenspaces). The balancing matrix is then unique up to left unitary and an irrelevant scalar if $GL$ is used. At equality the stabilizer can contain nonunitary rescalings.
+
+\loc \textbf{Exactly which laws balance?} Biliotti--Ghigi, Def.~3.1, Thms.~3.4, 7.6 and 7.8, give the following tests for the standard projective action. In geometric invariant theory, stability tests growth along escaping one-parameter subgroups. Here it reduces to measuring the mass on linear subspaces.
+\begin{itemize}[leftmargin=1.6em]
+\item \emph{Stable} is equivalent to $\mu(\mathbb P L)<\dim_\mathbb C L/r$ for every nonzero proper vector subspace $L$. A balanced representative exists.
+\item \emph{Semistable} is equivalent to the corresponding weak inequalities. The closure of the pushforward orbit contains a balanced law.
+\item \emph{Polystable} means that the orbit itself contains a balanced law. This holds exactly when $V=\bigoplus_j V_j$ and $\mu=\sum_j(\dim V_j/r)\mu_j$, where each $\mu_j$ lives on $\mathbb PV_j$ and is stable there. The splitting can be made orthogonal by changing metric. One block is allowed.
+\end{itemize}
+
+\der The necessity of the weak inequality is visible at a balanced law: the trace of $b(\mu)$ against $\Pi_L$ is $\dim L/r$, and each ray in $L$ contributes one. If the masses are equal, almost every other ray must be orthogonal to $L$. On $\CP^1$ a law with every atom lighter than $1/2$ is stable, including every diffuse law. A pair of distinct half-mass atoms can be made antipodal and is polystable. The law with weights $(1/2,1/4,1/4)$ on three distinct rays is only semistable. An invertible transformation keeps the latter two rays distinct; they cannot both become the unique ray orthogonal to the half-mass atom. Under a degenerating diagonal filter they can converge to that ray. A heavier atom precludes even semistability.
+
+\loc \textbf{Two uses elsewhere.} Hersch balanced the surface area measure on the sphere by a M\"obius map so the three coordinate functions have zero mean; their Rayleigh quotients give $\lambda_1\,\mathrm{area}\le8\pi$ (Hersch, Eq.~(1) and its proof, with $\lambda_1=\mu_2$). Bourguignon--Li--Yau use components of the projective moment map as trial functions on K\"ahler manifolds (Biliotti--Ghigi, Eq.~(7.18), discussion there and Thm.~7.19). For a full holomorphic immersion $\Phi:M^m\to\CP^n$ of a compact complex manifold with K\"ahler form $\omega$, their unnumbered Theorem in \S1 bounds $\lambda_1$ by
+$4m(n+1)\int_M\Phi^*\omega_{\rm FS}\wedge\omega^{m-1}/(n\int_M\omega^m)$.
+The identity immersion at $\omega_{\rm FS}$ gives $4r$ in our convention. The centre-of-mass construction admits a stronger form: for a law absolutely continuous with respect to a smooth positive volume on $X$, the means of its ordinary projective pushforwards range over every strictly positive trace-one matrix (Biliotti--Ghigi, Thm.~6.14).
+Donaldson's fixed-measure iteration replaces the Hermitian inner product on sections by its integral in the induced projective metric. For a finite weighted configuration satisfying the strict subspace condition, or when $\log(|\ell(z)|/\|z\|)$ is integrable for every nonzero linear form, the normalised iteration converges to the unique balanced metric up to scale (Props.~3--4). There is also a self-consistent \emph{balanced embedding}: projective volume itself supplies the integration measure. For a polarised compact manifold with discrete automorphisms and a constant-scalar-curvature K\"ahler metric in the specified class, balanced embeddings by sufficiently high powers approximate that metric after rescaling (Donaldson, Prop.~2). Projective space with its continuous automorphisms calls for the fixed-measure formulation above.
+
+\der \textbf{What the filter does to a roof.}
+There are two pushforwards worth distinguishing. For $q_B(P)=\tr(B^*BP)$, the unweighted pushforward has mean $\int BPB^*/q_B(P)\,d\mu$. The denominator depends on the ray. A physical filter conditioned on success instead reweights by $q_B/t$, $t=\tr(B^*B\rho)$, and its mean is $B\rho B^*/t$. Consequently, if $f_B(T_BP)=f(P)/q_B(P)$, then $R_{f_B}(B\rho B^*/t)=R_f(\rho)/t$ by the ensemble bijection for $B$ and $B^{-1}$ (Volume~1 \S2). Take $B=\operatorname{diag}(2,1)$ at $I/2$. An equal mixture of the coordinate poles stays balanced under ordinary pushforward. An equal mixture of the two Pauli-$X$ eigenrays acquires diagonal mean $(4/5,1/5)$. Both postselected ensembles have mean $(4/5,1/5)$. Ordinary balancing depends on which ensemble represents the target.
+
+\der For a finite spanning ensemble the fixed-point equation can be implemented with a positive matrix $G$. Set $G_{\rm new}=r\sum_j p_j z_jz_j^*/(z_j^*G^{-1}z_j)$, rescale it to determinant one, and iterate. Indeed $G_{\rm new}=G$ is exactly $b((T_{G^{-1/2}})_*\mu)=I/r$. A fixed point up to scale satisfies the same equation, since $\tr(G^{-1}G_{\rm new})=r$. The accompanying distorted-frame test reaches an error below $10^{-12}$ in ranks two through four.
+
+\idea \textbf{Verdict --- bears directly on B, with work on A.} The subspace test decides whether fixed candidate rays and their weights admit balancing by one change of metric. In a finite list it suffices to check spans of subsets: replace a subspace by the span of the atoms it contains. Donaldson's iteration then supplies a computable initial configuration on stable inputs. To transfer an exact roof one must also transform the cost and ensemble weights; an improvement based on balancing alone would need an extra invariance of $f$.
+
+\section{Convex algebraic geometry and exact roofs}\label{sec:algebra}
+
+\loc \textbf{From tangent hyperplanes to a boundary equation.}
+For a real algebraic set $X\subset\mathbb R^m$, write $\overline X$ for its complex projective closure and $\partial_a C$ for the complex projective Zariski closure of the Euclidean boundary of $C=\operatorname{conv}X$. A dual point represents a hyperplane. The dual $\overline X^*$ is the closure of the hyperplanes containing the tangent space at a smooth point of $\overline X$. Ranestad and Sturmfels write $X^{[s]}$ for the closure of the hyperplanes tangent at $s$ smooth points spanning an $(s-1)$-plane. Their Theorem~1.1 and Eq.~(1.1) apply when $X$ is smooth, compact, affinely spans $\mathbb R^m$, and only finitely many complex hyperplanes are tangent to $\overline X$ at infinitely many points. Let $s_0$ be the first secant order for which the union of spans of $s_0$ points has Zariski closure of dimension at least $m-1$. Then
+\[
+  \partial_a C\ \subseteq\ \bigcup_{s=s_0}^m (X^{[s]})^* .
+\]
+Each irreducible boundary component is a component of one of these duals. A candidate component can have no real points, or can miss the Euclidean boundary.
+
+\der The geometric step starts with a supporting hyperplane. Its intersection with $C$ is the convex hull of its contacts with $X$. If that face has dimension $s-1$, choose $s$ independent contacts. The hyperplane is tangent at them, since its linear functional is extremal on $X$. For a concrete planar example take $(x^2-1)^2+y^2=1/4$, a compact smooth curve with two ovals. The line $y=1/2$ touches at $(\pm1,1/2)$ and supports the segment joining them. The algebraic closure of the segment is the entire line, represented by the dual of the bitangent point. The curved exposed arcs and the straight face thus enter the boundary equation by different parts of the construction. At the sphere of pure qubit states, a plane $u\cdot x=t$ is tangent precisely along the projective dual quadric $t^2=u\cdot u$. Every nonzero real $u$ gives a supporting plane for each choice of sign of $t$. Here $s_0=1$, and biduality returns the sphere as the algebraic boundary of the Bloch ball.
+
+\begin{center}
+\begin{tikzpicture}[x=1.5cm,y=1.3cm]
+\draw[gray!60,->] (-1.55,0)--(1.62,0) node[right] {$x$};
+\draw[gray!60,->] (0,-.7)--(0,.82) node[above] {$y$};
+\foreach \s in {-1,1}{\draw[MidnightBlue,thick] plot[domain=0:360,samples=97,smooth] ({\s*sqrt(1+.5*cos(\x))},{.5*sin(\x)});}
+\draw[BrickRed,dashed] (-1.5,.5)--(1.5,.5);
+\draw[BrickRed,very thick] (-1,.5)--(1,.5);
+\fill (-1,.5) circle (1.3pt); \fill (1,.5) circle (1.3pt);
+\end{tikzpicture}\quad
+\begin{minipage}{.44\linewidth}\small
+\der The bitangent $y=1/2$ exposes the entire segment between the two marked contacts. Algebraic closure retains the supporting line, including points beyond both endpoints.
+\end{minipage}
+\end{center}
+\loc For a second example with a lift, Ranestad--Sturmfels \S2.4 give the convex hull of $(\cos\theta,\cos3\theta,\sin\theta,\sin3\theta)$ as a projection of a positive semidefinite Toeplitz section. Its boundary has the two components $(X^{[2]})^*$ and $(X^{[3]})^*$ associated with edges and triangles, respectively. The three-contact component is the cylinder $c_3^2+s_3^2=1$ in the last-harmonic coordinates $(c_3,s_3)$.
+
+\der \textbf{The projective moment body and its graph projections.}
+Put $C_k=\operatorname{conv}\{P_z^{\otimes k}:\|z\|=1\}$ in the trace-one Hermitian affine space on $\operatorname{Sym}^k V$. This is a unitary orbitope under conjugation by the symmetric-power representation. The complex projective closure of its generating orbit is the Segre--Veronese image of $\mathbb P^{r-1}\times\mathbb P^{r-1}$ of bidegree $(k,k)$. In projective coordinates use $z^\alpha w^\beta$ with $w$ independent of $z$. The Hermitian real form imposes $[w]=[\bar z]$. The trace-one chart corresponds to $(w^Tz)^k\ne0$, and its real orbit is Zariski dense by the invertible change $z=x+iy$, $w=x-iy$ in the affine charts.
+
+\der For $k\ge2$ and $r\ge2$, the hyperplane with pullback $(w^TAz)^2(w^Tz)^{k-2}=0$ is tangent along the positive-dimensional divisor $w^TAz=0$, since the pullback and its first derivatives vanish there. Varying $A$ gives infinitely many such hyperplanes. At $k=1$ and $r\ge3$ one can use rank-one $A=ab^T$ and the intersection $w^Ta=b^Tz=0$. Thus the finite-tangency hypothesis fails for these moment embeddings. The roof graph is the lower boundary of the image of $C_k$ under $M\mapsto(\operatorname{Tr}_{2,\ldots,k} M,\operatorname{Tr}(K_k M))$. At a real supporting field its contact equations are $g_W(P_i)=e(W)$ and $\nabla g_W(P_i)=0$. Solving the complex equations gives candidates. The tests $g_W\ge e(W)$ globally, $p_i\ge0$, and $\sum_i p_iP_i=\rho$ certify a candidate. The same supporting-face construction applies directly to the graph hull when no moment lift is used.
+
+\loc Sinn's Corollaries~3.4 and 3.9 give a route without the finite-tangency hypothesis. After translating a compact convex semialgebraic body so that zero is interior, take its polar. The duals of irreducible components of the closure of the polar extreme points are boundary components. Smaller subvarieties of this closure can contribute too. For an irreducible subvariety $Z$ with dense extreme points, the criterion is $\dim Z+\dim N_{C^\circ}(x)=m$ at a general extreme point $x\in Z$ in the polar. The normal cone consists of linear functionals attaining their maximum there. Corollary~3.9 also gives the converse, and Remark~3.6 illustrates why considering only the largest extreme components can omit supporting lines.
+
+\loc \textbf{Waring rank and identifiability.}
+For a single complex Veronese $\nu_d(\mathbb P^n)$, the $s$-point secant closure parametrises limits of sums of $s$ powers of linear forms. Its dimension is $\min\{s(n+1)-1,\binom{n+d}{d}-1\}$, apart from $d=2$, $2\le s\le n$, and $(n,d,s)=(2,4,5),(3,4,9),(4,3,7),(4,4,14)$ (Alexander--Hirschowitz, in Brambilla--Ottaviani, Thms.~1.1--1.2, over $\mathbb C$). This counts dimensions. For uniqueness of a specified three-way tensor decomposition with $s$ summands, Kruskal's sufficient test is $k_1+k_2+k_3\ge2s+2$, where $k_i$ is the largest integer for which every $k_i$ columns in factor $i$ are independent. Uniqueness among decompositions with $s$ terms is up to common permutation and compensating scalings (Rhodes, Thm.~3).
+\der With the full moment of order $k\ge3$, group the copies as $P\otimes P\otimes P^{\otimes(k-2)}$ and absorb each probability into one factor. The three arrays can be checked for Kruskal rank when a candidate decomposition is supplied. Specifying just $\rho$ and a cost leaves those arrays unknown.
+
+\loc \textbf{Positive decompositions and complex secants.}
+$D_k=\dim\Sym^k V$. Laface, Massarenti and Rischter, Theorem~4.1 and Corollary~4.6, give sufficient bounds for expected secant dimension and generic complex identifiability of Segre--Veronese varieties. Identifiability in their \S4.4 asks for a unique secant plane through a general point of the given secant variety. \der In the equal degrees and dimensions here, their bound for an order $s$ is $s\le B= kD_k^2/((r-1+k)(2r-1))$, with $(s-1)$-identifiability when also $4(r-1)<B$.
+
+\der The real $s$-atom moment parametrization uses $s$ rays and the positive simplex of weights. A generic complex statement can be tested on this real parametrization, which is Zariski dense in the parameter space by the real-form argument and openness of the positive simplex. A particular optimum can lie in the exceptional locus. Even the span of two orthogonal projectors contains $2P_1-P_2$, a trace-one point with a negative eigenvalue. Conversely the positive problem has an elementary uniqueness test for a \emph{given} full moment $M=\sum_{i=1}^s p_iP_i^{\otimes k}$ with distinct rays, $p_i>0$ and $s\le k$. Its kernel consists of degree-$k$ holomorphic forms vanishing at every atom. A ray outside the list has a separating kernel form, obtained by multiplying $s$ linear forms each vanishing at one atom and nonzero at that ray, and padding to degree $k$. Any representing probability must live on this common zero set because each kernel form has zero integral of its squared modulus. The same products omitting one atom give tests isolating each weight. Computing a moment with this property in the prescribed first-moment fibre is a separate step.
+
+\loc \textbf{Exact semidefinite descriptions.}
+Sanyal--Sottile--Sturmfels, Theorems~6.1--6.2 and Eqs.~(6.2)--(6.3), give a Hankel spectrahedron for the real ternary quartic Veronese orbitope, and show that the dual of its conical hull is not a spectrahedron. Scheiderer, Corollary~4.25 and its proof, give a stronger obstruction for the real degree-$2k$ Veronese cone and its dual outside the quadratic, binary and ternary-quartic cases. A spectrahedral shadow permits projection of a finite affine positive semidefinite constraint.
+
+\der The real Veronese orbitope occurs as an exposed face of $C_k$ for $k\ge2$. On unit rays the linear functional of $P_z^{\otimes k}$ given by $1-|z^Tz|^2$ is nonnegative, with equality exactly for real vectors up to phase. On these rays the entries are constant multiples of $z^{\alpha+\beta}$, spanning all real degree-$2k$ monomials. Thus the face is linearly isomorphic to the real unit-sphere Veronese hull. If it admitted a finite semidefinite lift, homogenizing that lift would give one for its cone. At zero homogenizing coordinate boundedness of the face forces zero image. Intersecting a spectrahedral shadow with the exposing hyperplane preserves a lift. Scheiderer's obstruction therefore rules out a finite semidefinite lift of $C_k$ for $r\ge4,\ k\ge2$ and for $r=3,\ k\ge3$. His Corollary~4.24 also applies for $r=2$, $k\ge6$: the first two Bloch coordinates range over the unit disk, and every monomial of degree at most $k$ in those coordinates is linear in $P^{\otimes k}$. The results apply to the entire moment body. A particular graph projection can have a simpler description. For example $C_1$ is the usual positive semidefinite trace-one section.
+
+\loc \textbf{Algebraic values and rational formulas.}
+Basu, Theorems~2.1 and 2.27, supplies quantifier elimination for polynomial sign conditions. Yu's Fisher roof identity and ensemble construction appear in Eqs.~(1), (4) and (6)--(9).
+
+\der For fixed polynomial coefficients the roof graph is semialgebraic: the epigraph has the finite-atom existential description of Volume~1 \S4, and selecting its lowest point on each vertical line is another real quantifier. For algebraic input, quantifying over the positive weights and at most $r^2$ rays makes the threshold for a polynomial roof an algebraic number, as in Volume~1. Fisher gives more. For $\rho$ positive definite and $A$ an observable on the same space, set $B=-i[A,\rho]$ and $\mathcal S_\rho(L)=(\rho L+L\rho)/2$. The variance roof is $\operatorname{Tr}\!\left[B\,\mathcal S_\rho^{-1}(B)\right]/4$ since $\operatorname{Tr}(BL)=\operatorname{Tr}(\rho L^2)$. In any fixed real Hermitian basis the coefficients of $\mathcal S_\rho$ are linear in the entries of $\rho$ and its eigenvalues are positive. Inverting the system gives a rational function in the real matrix entries. At rational input, other quadratic roofs can require irrational numbers. For $f=2xy+y^2$ in qubit Bloch coordinates at $I/2$, the minimum is $(1-\sqrt5)/2$, by the least eigenvalue of the quadratic form, and an antipodal pair of minimizers realizes the required mean.
+
+\loc Nie--Ranestad, Theorem~2.2 and Corollary~2.5, compute algebraic degree for generic polynomial stationary systems, with inequalities handled through the active constraints. Nie--Ranestad--Sturmfels, Proposition~5 and Theorems~10--11, relate generic SDP degrees to ranks and determinantal incidence varieties. These formulas require the respective genericity hypotheses.
+
+\der The moment equations of a roof and the linear matrix inequalities of its hierarchy have fixed structure, so the generic formulas alone give no degree for those families. On a vertical line transverse to an actual graph component $h(\rho,t)=0$, the degree in $t$ bounds the degree of that branch over the coefficient field with $\rho$ adjoined. At a specialisation where the polynomial vanishes identically this reasoning fails. The Sylvester calculation explains rationality of the Fisher value on the positive locus; we found no identification of a particular degenerating dual discriminant that yields it.
+
+\idea \textbf{Verdict.} For A, the rational linear solve is a stronger target than exact algebraic output. For B, dual varieties and sparse moment recovery give candidate families to test by positivity and barycentre. A first case is the rank-three quadratic graph hull. Its boundary components, generic positive identifiability of its optimal fibres, and the existence of a finite lift of $C_2$ at rank three remain unresolved here.
+
+\section{Curvature, functional inequalities and cooling}\label{s:curvature}
+
+\der A gap controls the variance of a small perturbation of equilibrium. A logarithmic Sobolev inequality also controls sharply peaked densities by their relative Fisher information. Both constants depend on the length scale of the metric. For $r\ge2$ use the Fubini--Study quotient metric $g$ of the unit sphere, so
+$d_{\rm FS}(P,Q)=\arccos\sqrt{\tr PQ}$ and the dictionary's trace distance is $\sin d_{\rm FS}$.
+The diameter is $\pi/2$, attained at orthogonal rays. The real Ricci tensor is $2r\,g$. Indeed, in an affine chart $w\in\mathbb C^{r-1}$ the
+Hermitian coefficients are $h_{i\bar j}=\partial_i\partial_{\bar j}\ln(1+|w|^2)$ and
+$\det h=(1+|w|^2)^{-r}$. The K\"ahler form of the quotient metric is
+$\omega_g=(i/2)\sum h_{i\bar j}\,\mathrm dw_i\wedge\mathrm d\bar w_j$, so its Ricci form
+$-i\partial\bar\partial\ln\det h$ is $2r\omega_g$. In this convention $\mathbb{CP}^1$ is a
+round sphere of radius $1/2$.
+
+\loc The eigenvalue of $-\Delta$ on $\mathcal H_\ell$ is $4\ell(\ell+r-1)$ by
+Aschieri--Ruba--Solovej (Aschieri thesis, Ch.~4, Prop.~5 and Eq.~(2.16)). The exact gap is $4r$,
+and the uniform Poincar\'e inequality has constant $1/(4r)$ in front of the Dirichlet integral.
+In particular $\Delta y_H=-4r(y_H-\tr H/r)$, which gives the exact decay of the centred barycentre
+under the heat equation $\partial_t p=\Delta p$.
+
+\der The centred expectations saturate Poincar\'e. Pairing the heat equation with each $y_H$
+gives barycentre $I/r+e^{-4rt}(\rho-I/r)$ when the initial law has barycentre $\rho$.
+
+\loc The weighted Riemannian Bakry--\'Emery criterion (Cordero-Erausquin--McCann--Schmuckenschl\"ager,
+Thm.~7) gives $D(q\Vert\pi)\le I(q\Vert\pi)/(2a)$ when
+$\pi\propto e^{-U/\tau}\nu$ and $\operatorname{Ric}+\nabla^2 U/\tau\succeq a g$ with $a>0$.
+Here $q$ is a probability law, $I(q\Vert\pi)=\int|\nabla\ln(\mathrm dq/\mathrm d\pi)|^2\,\mathrm dq$,
+and $D$ is in nats. Equivalently, $\operatorname{Ent}_\pi(u^2)\le(2/a)\int|\nabla u|^2\,\mathrm d\pi$.
+For $U=0$ this gives $a=2r$. The finite-dimensional uniform version (ibid., p.~16)
+improves it to $2r(2r-2)/(2r-3)$. For $r\ge3$, the K\"ahler Beckner inequality of
+Baudoin--Munteanu (Thm.~2, $p\downarrow1$ in the Beckner formulation) gives
+$a_0=2r^2/(r-1)$ by substituting complex dimension $r-1$ and Ricci bound $2r$.
+For $r=2$ the finite-dimensional uniform inequality gives the same formula, $a_0=8$.
+
+\der Linearising the logarithmic Sobolev inequality at $u=1$ yields the Poincar\'e inequality
+with constant $1/a$. Thus the optimal $a$ for Haar measure lies between $a_0$ and $4r$, and
+$a_0=8$ is optimal in rank two. For general smooth $U$ one may take the curvature bound
+$2r+\inf_X\lambda_{\min}(\nabla^2 U)/\tau$ when it is positive. Along a unit-speed
+projective geodesic represented by $z\cos t+v\sin t$ with $v\perp z$, the second derivative
+of $y_H$ at zero is $2(y_H(P_v)-y_H(P_z))$. Hence for $U=g_W$ the curvature bound is
+at least $2r-[\|\nabla^2f\|_\infty+2(\lambda_{\max}(W)-\lambda_{\min}(W))]/\tau$.
+Comparing densities gives
+$a=a_0\exp[-\operatorname{osc}(U)/\tau]$ and a spectral gap at least
+$4r\tau\exp[-\operatorname{osc}(U)/\tau]$ for the fixed-field generator
+$\tau\Delta-\nabla U\cdot\nabla$. Its Dirichlet form has the factor $\tau$. For Poincar\'e use variance as the minimum over
+constants of the squared error. For entropy use
+$\operatorname{Ent}_\pi(v)=\inf_{c>0}\int[v\ln(v/c)-v+c]\,\mathrm d\pi$.
+Both integrands are nonnegative, so comparing each to its Haar version costs at most
+$\max(\mathrm d\pi/\mathrm d\nu)/\min(\mathrm d\pi/\mathrm d\nu)$ across the inequality.
+This is the bounded-perturbation argument of Holley--Stroock (Schlichting, Thm.~A2,
+for the Euclidean formulation).
+Entropy dissipation for the fixed-field diffusion is $-\tau I(q\Vert\pi)$, giving
+$D(q_t\Vert\pi)\le e^{-2\tau a t}D(q_0\Vert\pi)$. Applying the logarithmic Sobolev inequality
+to $u=e^{t h/2}$ and integrating the bound on $t^{-1}\ln\int e^{th}\,\mathrm d\pi$ gives
+$\pi\{|h-\mathbb E_\pi h|\ge x\}\le2e^{-a x^2/(2L^2)}$ for an $L$-Lipschitz observable in
+$d_{\rm FS}$. Each moment observable has $L\le\lambda_{\max}(H)-\lambda_{\min}(H)$ by
+$|\nabla y_H|^2=4(\tr(H^2P)-y_H^2)$. Averaging $m$ independent samples multiplies the
+mean-centred exponent by $m$, by multiplying their moment generating functions. For a single
+Haar ray and a rank-one observable $H$, its exact upper tail is $\nu\{y_H\ge u\}=(1-u)^{r-1}$,
+$0\le u\le1$, from the simplex marginal. For a stationary diffusion with spectral gap $\ell$, the time average of $h$ over $[0,T]$ has variance at most $2\operatorname{Var}_\pi h/(T\ell)$: integrate the covariance bound $e^{-\ell |t-s|}\operatorname{Var}_\pi h$ over the time square. This estimates correlated sampling cost in diffusion time. A discretisation adds numerical error.
+
+\der The oscillation exponent can be attained even in rank two. On the Bloch sphere put
+$s=P_{11}-P_{22}$ and $U=b(1-s^2)$, $b>0$. Haar height is uniform, and
+$|\nabla s|^2=4(1-s^2)$. The partition function is at least $e^{-1}\tau/(2b)$ for $\tau\le b$ by
+using the polar intervals where $1-|s|\le\tau/(2b)$. An odd smooth test function equal to $\pm1$
+for $\pm s\ge\delta$ has variance tending to one and derivative supported where
+$U\ge b(1-\delta^2)$. Its Rayleigh quotient bounds the gap above by
+$C_{b,\delta}e^{-b(1-\delta^2)/\tau}$ for small $\tau$. Taking $\delta\downarrow0$ and using the
+oscillation lower bound yields $\lim_{\tau\downarrow0}\tau\ln\operatorname{gap}=-b$.
+This calculation measures the fixed-field transfer of mass between the poles.
+
+\loc Beyond an oscillation bound, a communication height is the minimum over paths of
+their highest energy. Menz--Schlichting (Assumption~1.7, Corollaries~2.15 and 2.17)
+give Eyring--Kramers bounds for Poincar\'e and logarithmic Sobolev constants for
+Euclidean Gibbs measures under their growth and nondegeneracy hypotheses. Their
+exponent is the communication height minus the energy of the metastable minimum.
+For compact manifolds, Arnaudon--Miclo (Eqs.~(3.3)--(3.11), Thm.~3.2) give a
+logarithmic schedule for integrated smooth costs and, by choosing the integrand
+independent of the sampled variable, for a fixed smooth potential $U$. In generator
+convention $\frac12\Delta-\beta_t\nabla U\cdot\nabla$, they take
+$\beta_t=\ln(1+t)/c$ with $c$ greater than twice the supremum over endpoint pairs
+of the communication height minus their energies plus $\min U$. The corresponding
+instantaneous Gibbs temperature is $1/(2\beta_t)$. Under this schedule the probability of every neighbourhood of the global minimiser set tends to one (Eq.~(3.38)).
+
+\der There is also a conditional fixed-temperature estimate for the actual constrained
+flow. Write $\mathcal F_\tau(p)=\int fp\,\mathrm d\nu+\tau D(p\nu\Vert\nu)$ and assume a smooth,
+strictly positive solution $p\nu\in\mathcal M(\rho)$, with smooth $f$. At each time its traceless
+field $W$ solves
+\[
+ \int p\langle\nabla y_H,\nabla y_W\rangle\,\mathrm d\nu
+   =\int p\langle\nabla y_H,\nabla f\rangle\,\mathrm d\nu+4r\tau\tr(H\rho)
+ \quad(\tr H=0).
+\]
+This is the orthogonal projection of $\nabla(f+\tau\ln p)$ onto the gradients of the
+moment observables, with integration by parts on the entropy term. With
+$\pi_W\propto e^{(y_W-f)/\tau}\nu$, the velocity is $-\tau\nabla\ln(\mathrm d(p\nu)/\mathrm d\pi_W)$
+and it preserves the moments by the projection equation. The same equation yields
+$\dot{\mathcal F}_\tau=-\tau^2 I(p\nu\Vert\pi_W)$. Since $p\nu$ and $p_\tau\nu$ have the same
+barycentre, integrating the affine log-density ratio gives
+\[
+ D(p\nu\Vert\pi_W)=D(p\nu\Vert p_\tau\nu)+D(p_\tau\nu\Vert\pi_W),\qquad
+ \mathcal F_\tau(p)-R_\tau(\rho)=\tau D(p\nu\Vert p_\tau\nu).
+\]
+This extends the entropy comparison used in the real-line calculation of
+Eberle--Niethammer--Schlichting (Lem.~4.6 and Thm.~4.8).
+
+\der To bound the feedback, take an initial energy bound $F_0\ge\mathcal F_\tau(p(0))$ and
+$K=(F_0-\min f)/\tau$, so $D(p\nu\Vert\nu)\le K$. For traceless $H$ of Hilbert--Schmidt norm one,
+its extreme eigenvalues differ by at least $2/\sqrt r$, since a scalar variable in an interval
+of length $d$ has variance at most $d^2/4$. For the corresponding populations $t_+,t_-$,
+$|\nabla y_H|^2=4(\tr(H^2P)-y_H^2)\ge16t_+t_-/r$ from the horizontal gradient on the sphere.
+Put $v=e^{-2(K+\ln2)}/[2(r-1)]$. The event that either population is below $v$ has Haar mass
+at most $2(r-1)v$ by the simplex marginal $\operatorname{Beta}(1,r-1)$. For any event of Haar
+mass $q$, its mass under $p\nu$ is at most $(K+\ln2)/\ln(1/q)$ by the two-point entropy
+inequality. Thus at least half the mass has both populations at least $v$. The Gram form on
+the left of the projection equation is bounded below by $8v^2/r$ in Hilbert--Schmidt norm.
+The right side has dual norm at most $2\|\nabla f\|_\infty+4r\tau$, since $|\nabla y_H|\le2$.
+With $B_\tau=r(2\|\nabla f\|_\infty+4r\tau)/(8v^2)$ one has $\|W\|_2\le B_\tau$.
+The preceding bounded-perturbation inequality and entropy comparison give exponential
+free-energy decay with exponent at least
+\[
+ k_\tau=2a_0\tau\exp[-(\operatorname{osc}f+2B_\tau)/\tau].
+\]
+
+\der A conditional staircase schedule follows. Choose $\tau_j\downarrow0$ and
+$\epsilon_j\downarrow0$, and assume a smooth positive flow exists on each stage. The initial
+$F_0$ is an energy bound for all stages, since lowering $\tau$ decreases $\mathcal F_\tau$ at
+fixed $p$. At stage $j$ hold for at least $k_{\tau_j}^{-1}\ln_+[(F_0-\min f)/\epsilon_j]$,
+where $\ln_+(x)=\max(0,\ln x)$ for $x>0$ and $\ln_+(0)=0$. Then its endpoint has ensemble cost at
+most $R_{\tau_j}(\rho)+\epsilon_j$. Since $R_{\tau_j}(\rho)\to R_f(\rho)$, the endpoint
+costs converge and every weak accumulation point is optimal by compactness.
+
+\idea \textbf{Verdict.} Curvature gives Haar concentration and quantitative fixed-field
+relaxation. A feedback bound supplies fixed-temperature and staged cooling estimates along
+smooth constrained solutions, with hold times that can grow doubly exponentially as $\tau$
+falls. Global projective well-posedness, a barrier-sharp schedule within the moment fibre,
+and a sample-based two-sided certificate remain open in this survey.
+
+\section{How tightly can a Husimi law concentrate?}\label{s:wehrl}
+
+\loc Wehrl asked how little classical uncertainty can remain after a coherent-state measurement of a quantum state. In the oscillator problem Glauber coherent states attain the minimum. The spin version uses all directions of a fully aligned spin, and the symmetric $SU(r)$ version uses the condensates $z^{\otimes N}$, the orbit of a highest-weight vector. Lieb--Solovej review this progression in \S1, Eq.~(1). The outcome distribution lives on the orbit even when the input state is entangled across its bosons.
+
+\loc For $r\ge2$, write
+$Q_\Gamma(P)=\langle z^{\otimes N},\Gamma z^{\otimes N}\rangle$
+for $P=P_z$ and $\Gamma$ a state on $\Sym^N V$. In the convention of the
+dictionary $p_\Gamma=D_NQ_\Gamma$ is a density with respect to the
+unitary-invariant probability $\nu$. Lieb and Solovej, Theorem~2.1 and
+Eq.~(3), use $Q_\Gamma\in[0,1]$ in the integrand. Their result, with the
+sign changed from concave to convex and the argument rescaled, is
+\begin{equation}
+   \int \Phi(p_\Gamma)\,\dd\nu
+   \le \int \Phi(p_{P_0^{\otimes N}})\,\dd\nu,
+   \qquad \Phi:[0,D_N]\longrightarrow\mathbb R\text{ convex} .
+   \label{eq:wehrl-majorization}
+\end{equation}
+Here $P_0$ is any fixed ray. For strictly convex $\Phi$, equality holds
+precisely for $\Gamma=P_0^{\otimes N}$ with some $P_0$, by Nicola, Riccardi
+and Tilli, Theorem~1.2. Their Theorem~4.1 also bounds the deficit in
+Eq.~\eqref{eq:wehrl-majorization} below by a positive constant times
+$\inf_P\|\Gamma-P^{\otimes N}\|_1^2$ at fixed $r,N,\Phi$.
+
+\loc For $r=2$, $\Sym^N\mathbb C^2$ is the spin-$J=N/2$ space.
+Lieb and Solovej's earlier spin-coherent result, Theorem~2.1, Eq.~(5),
+uses $(2J+1)\,\mathrm d\omega/(4\pi)$ on the sphere and the
+unscaled overlap $Q_\Gamma$. In Eq.~\eqref{eq:wehrl-majorization}
+the factor $2J+1$ is in the probability density and $\nu$ is normalised
+spherical area.
+
+\loc A quantum information application is the universal symmetric $N$-to-$(N+k)$ cloning channel. Its output is proportional to the compression of $\Gamma\otimes I^{\otimes k}$ to $\Sym^{N+k}V$, normalised to trace one (Lieb--Solovej, \S3, Eq.~(5)). For every density matrix $\Gamma$, every $N\ge1$ and $k\ge0$, the ordered output eigenvalues for a condensate majorise those for $\Gamma$. Thus condensates minimise the output von Neumann entropy and every concave trace functional (Thms.~4.1--4.2). The authors obtain the classical measurement inequality in the limit of such finite channels.
+
+\der The coherent benchmark follows from a single coordinate. For $r\ge2$,
+$u=\operatorname{tr}(PP_0)$ under $\nu$ has law $\operatorname{Beta}(1,r-1)$.
+Indeed, normalise a standard complex Gaussian vector in a basis starting
+at $P_0$. Its squared coordinate moduli before normalisation are independent
+exponentials. Multiplying the law of $u$ by $p_{P_0^{\otimes N}}=D_Nu^N$
+gives $\operatorname{Beta}(N+1,r-1)$. For the density entropy in nats,
+Eq.~\eqref{eq:wehrl-majorization} with $\Phi(x)=x\ln x$ gives
+\begin{equation}
+ \inf_\Gamma\left[-\int p_\Gamma\ln p_\Gamma\,\dd\nu\right]
+   = -\ln D_N+N\sum_{j=1}^{r-1}\frac{1}{N+j} .
+ \label{eq:wehrl-entropy}
+\end{equation}
+To see the last term, differentiate
+$\int_0^1 u^N(1-u)^{r-2}\,\mathrm du=(r-2)!/\prod_{j=1}^{r-1}(N+j)$
+in $N$. The sign and additive term in Eq.~\eqref{eq:wehrl-entropy} depend
+on normalising the density relative to the probability $\nu$. For a
+single coherent state, the mean squared projective chord distance from
+$P_0$ is $(r-1)/(N+r)$.
+
+\der There is also a sharp statement for the probability of a set. For
+any measurable $A$ of volume $v=\nu(A)$,
+\begin{equation}
+ \int_A p_\Gamma\,\dd\nu\le F_N(v),\qquad
+ F_N(v)=D_N(r-1)\int_{1-v^{1/(r-1)}}^1 u^N(1-u)^{r-2}\,\mathrm du.
+ \label{eq:wehrl-cap}
+\end{equation}
+For any threshold $b$, the left side is at most
+$bv+\int(p_\Gamma-b)_+\,\dd\nu$. Apply Eq.~\eqref{eq:wehrl-majorization}
+and choose $b$ so that the coherent superlevel set has volume $v$.
+This set is a cap with chord radius $v^{1/[2(r-1)]}$, and it attains the
+bound. Nicola, Riccardi and Tilli give the concentration inequality in
+a polynomial chart in Corollary~3.3, Eq.~(3.7). At fixed $r$ the profile
+on chord radii $h=c/\sqrt N$ tends to the gamma distribution function at
+$c^2$ with shape $r-1$ and rate one. Substituting $x=N(1-u)$ in the beta
+integral gives the limiting density $x^{r-2}e^{-x}/(r-2)!$ on bounded
+$x$ intervals. Thus a ball of radius $o(N^{-1/2})$ captures a vanishing
+mass, uniformly over all $\Gamma$. The same follows for the union of a
+fixed number of such balls by adding their masses.
+
+\der The set bound applies to each sublevel set of a nonnegative witness
+residual $q=g_W-e(W)$. Integrating its tail probabilities gives an explicit
+floor for every Husimi law,
+\[
+ \int q p_\Gamma\,\dd\nu
+ \ge \int_0^{\max q}\!
+      \left[1-F_N\big(\nu\{P:q(P)\le s\}\big)\right]\,\mathrm ds.
+\]
+For $m$ isolated contacts with $q(P)\ge c\operatorname{dist}(P,\mathcal C(W))^a$
+for some $a,c>0$, even the simpler bound $p_\Gamma\le D_N$ suffices for
+a definite floor. The union of $m$ caps of radius
+$h=(2mD_N)^{-1/[2(r-1)]}$ has mass at most $1/2$. Consequently
+$\int q p_\Gamma\,\dd\nu\ge c h^a/2$, of order $N^{-a/2}$ at fixed $r,m$.
+When $W$ is optimal and the Husimi barycentre is exactly $\rho$, the
+left side is the excess over $R_f(\rho)$. This floor is specific to
+using the positive densities at level $N$, with an exactly restored mean.
+
+\der For an exact example take a qubit, $Z=\operatorname{diag}(1,-1)$,
+$\rho=I/2$ and $f(P)=1-(\operatorname{tr}ZP)^2$. The equiprobable pole
+ensemble has roof cost zero. For $N$ bosons, phase averaging diagonalises
+$T_N(f)$ in the occupation basis. With $k$ bosons in the first pole mode,
+$t=|z_1|^2$ has Husimi law $\operatorname{Beta}(k+1,N-k+1)$, by the
+binomial formula for the coherent-state overlap. Then $f=4t(1-t)$ and
+its mean is $4(k+1)(N-k+1)/[(N+2)(N+3)]$. The smallest eigenvalue is
+$4(N+1)/[(N+2)(N+3)]$, attained at either pole occupation. An equal
+mixture of the two pole occupations has first marginal $I/2$, and its
+Husimi mean is $I/2$ by the projective symmetry interchanging the poles
+and phase rotation invariance. Hence the same value is the exact
+minimum with the Husimi barycentre constraint. Here quadratic contacts
+produce a strict $1/N$ floor even though the classical optimal measure
+has only two atoms.
+
+\der The stability theorem has a fixed-marginal consequence. If
+$\Gamma^{(1)}=\rho$, the test $\{P,I-P\}$ on the one-body marginal gives
+$\|\Gamma-P^{\otimes N}\|_1\ge2(1-\operatorname{tr}(P\rho))$. Thus the
+unconstrained coherent entropy benchmark has a positive deficit on a
+fixed mixed fibre, bounded below using Theorem~4.1 and
+$2(1-\lambda_{\max}(\rho))$. The benchmark controls concentration of the
+densities in the Toeplitz hierarchy and gives a resolution scale for
+comparing them with a Gibbs law near isolated wells.
+
+\idea \textbf{Verdict --- bears directly on B and C.} A sharper bound adapted to a prescribed barycentre could use the
+mass that the moment equations require near each contact. The global
+rearrangement bound only uses the volume of their union. We have no
+locally verified sharp concentration theorem with an arbitrary first
+marginal, or $N$-uniform stability constant for that constrained problem.
+
+\section{Duistermaat--Heckman integration for a quadratic cost}\label{s:hciz}
+\loc The Duistermaat--Heckman theorem concerns volume as well as support. For an effective Hamiltonian torus action on a compact connected symplectic manifold, Liouville volume pushes forward to a density polynomial on each chamber of regular values (Cannas da Silva, Thm.~30.3). For a moment-map component generating a generic torus motion with isolated fixed points, stationary phase for its Fourier transform is exact (McSwiggen, Thm.~8). On a Hermitian orbit the corresponding Laplace transform is the Harish-Chandra--Itzykson--Zuber integral. For Hermitian $A,B$ with distinct eigenvalues $a_i,b_j$ in increasing order and probability Haar measure,
+\[
+ \int_{U(r)}e^{\tr(AUBU^*)}\,dU
+ =\Big(\prod_{j=1}^{r-1} j!\Big)
+ \frac{\det[e^{a_i b_j}]}{\prod_{i<j}(a_j-a_i)(b_j-b_i)}
+\]
+(McSwiggen, Eqs.~(1)--(2), \S4.2). Continuity supplies confluent values. Choosing $B$ of rank one with trace one gives $Z_1(A)=\int e^{y_A}d\nu$, the divided difference of $\exp$ multiplied by $(r-1)!$ from Volume~1 \S3. For non-Hermitian arguments $Z_1$ means its entire extension by this integral.
+
+\der A square of an expectation admits an exact one-variable Gaussian integral, even when the linear and quadratic observables do not commute. Given $g=y_F+\sum_{j=1}^s c_j y_{A_j}^2$ with Hermitian $F,A_j$ and nonzero real $c_j$, put $H=(W-F)/\tau$ and take $h_j^2=-2c_j/\tau$. Then
+\begin{equation}
+ \int e^{(y_W-g)/\tau}\,d\nu
+ ={\mathbb E}_{\xi\sim{\cal N}(0,I_s)}
+      Z_1\!\left(H+\sum_j h_j\xi_j A_j\right).
+ \label{eq:hs}
+\end{equation}
+At fixed $P$ this is the ordinary Gaussian moment-generating identity, valid also at imaginary arguments. Gaussian tails and bounded $y_A$ justify interchanging the integrals and differentiating with respect to the entries of $W$. Every quadratic polynomial in projector coordinates has such a decomposition by real diagonalisation of its quadratic coefficient matrix. The number of independent auxiliary Gaussians in this construction is the rank of the chosen quadratic representation (relations among projectors can reduce it). For positive $c_j$ the auxiliary field is imaginary; the integral can suffer cancellation. Repeated eigenvalues require confluent divided differences, and nonnormal complex arguments may be evaluated by analytic continuation. For negative $c_j$ the integration remains real with positive integrand. In particular a variance cost is affine minus one square, even at positive search temperature.
+
+\idea \textbf{Verdict --- bears directly on B.} For a single square, differentiate \eqref{eq:hs} and solve $\nabla_H\ln Z=\rho$ for the traceless field, interpreting the derivative on traceless directions (it pairs with $\rho-I/r$). This gives a one-dimensional integral for evaluating the fitted equations; generally the equations for $W$ still require inversion. A full quadratic has no verified reduction here to one variable. The accompanying qubit check compares noncommuting fields, both signs, and an off-diagonal mean against direct integration.
+
+\section{Optimal transport on and between moment fibres}\label{s:transport}
+
+\loc For the ambient $W_2$ metric on laws on $\CP^{r-1}$, the transportation cost is
+$d_{\rm FS}^2$. Theorem~1 of von Renesse--Sturm makes a lower Ricci bound equivalent to
+displacement convexity of volume entropy with the same constant. Cordero-Erausquin--
+McCann--Schmuckenschl\"ager (Eq.~(32), Thm.~10) give geodesic semiconvexity of
+$D(\cdot\Vert\pi_W)$ with constant $a$ if
+$\operatorname{Ric}+\nabla^2g_W/\tau\succeq a g$, including $a<0$. Eberle--Niethammer--Schlichting
+(Eq.~(3.3), Prop.~3.3 and Thm.~3.4) treat an implicit transport scheme with a scalar mean constraint
+on the real line and pass to a weak solution under their hypotheses.
+
+\der The projective implicit step at fixed $\tau>0$ minimises
+$\mathcal F_\tau(p)+W_2^2(p\nu,\mu_j)/(2h)$ over the prescribed moment fibre, with infinite entropy
+for singular laws. The fibre is weakly compact because the moment map is continuous, and it
+has a finite-entropy competitor at full rank, for example $p_\tau\nu$. Lower semicontinuity
+gives existence. Mixing transport plans proves ordinary convexity of $W_2^2(\cdot,\mu_j)$,
+and strict convexity of entropy under mixtures gives uniqueness. The discrete energy drop
+bounds $W_2^2(\mu_{j+1},\mu_j)/(2h)$ when the initial energy is finite.
+
+\der The fibre can fail ambient geodesic convexity even for a qubit. Fix $0<m<1$ and put
+$a=\sqrt{1-m^2}$. Take the equally weighted Bloch pairs $(\pm a,0,m)$ and $(0,\pm a,m)$.
+Both means have height $m$. Every cross-pair has dot product $m^2$, so all couplings
+are optimal. Each pair has a unique spherical midpoint along its shorter arc, given by
+normalising the sum of its unit vectors. Every such midpoint has height
+$m\sqrt{2/(1+m^2)}>m$. Every ambient $W_2$ midpoint is a mixture of these midpoints: glue
+optimal couplings from the endpoints through the proposed midpoint and use equality in the
+triangle and $L^2$ inequalities. The same obstruction occurs for some smooth laws in this fibre.
+Use axially symmetric smooth cap kernels with mean $cP+(1-c)I/2$, $c\uparrow1$, starting with
+Bloch height $m/c$. If all such smoothed pairs admitted midpoints in the fibre, compactness
+would produce a midpoint in the original fibre. The ambient curvature estimate therefore gives
+no displacement-convexity argument for the fibre with its restricted $W_2$ metric.
+
+\loc On the real affine space of Hermitian trace-one matrices, Strassen's martingale theorem
+in Gozlan--Roberto--Samson--Tetali (Thm.~3.1) identifies the possible fixed pairs of marginals
+$X,Y$ via convex order: $\mathbb E[Y\mid X]=X$ is possible exactly when
+$\int\varphi\,\mathrm d\operatorname{Law}(X)\le\int\varphi\,\mathrm d\operatorname{Law}(Y)$ for all
+convex $\varphi$. Their weak transport cost integrates $\theta(X-\mathbb E[Y\mid X])$ over $X$;
+its dual infimal operator optimises over conditional laws (Eqs.~(2.9)--(2.10), Thm.~2.11).
+Backhoff-Veraguas--Beiglb\"ock--Pammer (Thms.~1.1 and 1.3) give existence and duality for
+jointly lower semicontinuous weak costs convex in the conditional law, under their moment
+and lower-bound hypotheses.
+
+\der The roof is the one-step martingale problem with $X=\rho$ deterministic, $Y$ pure,
+free terminal law, and objective $\mathbb E f(Y)$. For a terminal law fixed in advance,
+this objective is constant. A useful weak-cost form adds $b\|\rho-\mathbb E Y\|_2$ to this
+objective, with $\|\cdot\|_2$ the Hilbert--Schmidt norm. It is exact for
+$b\ge\operatorname{osc}f/\lambda_{\min}$ at full rank. Indeed, the supporting affine witness
+of the roof at $\rho$ has traceless slope $W$ of norm at most this number: test its affine
+minorant at the density matrix $\rho+\lambda_{\min}W/\|W\|_2$ when $W\ne0$ and use
+$\min f\le R_f\le\max f$. Then any terminal law has cost at least
+$R_f(\rho)+\tr[W(\mathbb E Y-\rho)]$, and the penalty absorbs the final term.
+
+\idea \textbf{Verdict.} Constrained transport gives unique implicit steps and a weak-cost
+formulation of the static roof. The continuum limit of these projective steps, the intrinsic
+geometry of the fibre and an algorithmic advantage from martingale duality remain open here.
+
+\section{Envelope PDEs and pluripotential ensembles}\label{s:pde}
+
+\loc Oberman--Silvestre (Def.~2.1, Thms.~2.2, 3.2 and 5.1) describe the convex envelope
+by the viscosity equation $-\lambda_{\min}(D^2u)=0$ and identify affine contact sets. On the
+unit ball, $C^{1,\alpha}$ Dirichlet data give $C^{1,\alpha}$ on the half ball for $0<\alpha\le1$.
+This applies directly in Bloch coordinates for a qubit. Uhlmann's convex leaves on which the roof is affine
+(Def.~3.2, Prop.~3.6.a, Eqs.~(35)--(36)) use the convex hulls of optimal pure-state contacts.
+For a bounded convex $C^{1,\beta}$ domain and a globally Lipschitz, $(1+\alpha)$-semiconcave obstacle, $0<\alpha,\beta\le1$, De Philippis--Figalli (Thm.~1.2) obtain $C^{1,\min(\alpha,\beta)}_{\rm loc}$ for its convex envelope. With a uniformly convex $C^{3,1}$ domain and $C^{3,1}$ obstacle, Thm.~1.3 gives $C^{1,1}$ up to the boundary. Mixed boundary faces in higher rank prevent a direct application of the latter theorem.
+
+\der In higher rank the real Hessian acts on trace-zero Hermitian directions. At a positive
+state choose a supporting affine witness. Every atom of an optimal decomposition is a contact,
+since the gaps to the witness are nonnegative and average to zero. Conversely, every state in
+the convex hull of these pure contacts has roof equal to the witness there. An optimal finite
+ensemble places the state in the relative interior of the convex hull of its contact rays and
+supplies a two-sided affine segment. For a smooth test touching from above, convexity forces
+its Hessian to be nonnegative. For a test touching from below, curvature along the segment is
+nonpositive. This gives the interior viscosity equation in every rank $r\ge2$. Wherever the roof is twice differentiable, its Hessian is positive semidefinite and has a null direction, so the real homogeneous Monge--Amp\`ere equation $\det D^2u=0$ holds there. A zero determinant without convexity would lose the sign information. The affine contact faces can change dimension, and these segments alone do not provide a smooth foliation. The state body has an ambient real affine structure; the complex manifold of pure rays parametrises only its extreme points.
+
+\der The boundary values are the roofs on the proper supports, since a decomposition of $\rho$
+can only charge rays in $\operatorname{supp}\rho$. They fit together continuously for continuous
+$f$ on the ambient pure-state space. For the upper continuity bound, take an optimal finite
+ensemble at $\rho$ with unnormalised columns $x_i$, apply the inverse of $\sqrt\rho$ on its support,
+and augment the columns by an orthonormal basis of the kernel. The resulting $v_i$ satisfy
+$\sum_i v_iv_i^*=I$. At a nearby state $\sigma$, the columns $\sqrt\sigma v_i$ give an exact
+ensemble with continuously varying cost, counting a zero column's contribution as zero.
+Compactness of the laws gives lower semicontinuity. For continuous pure-state entanglement data this also recovers Bucicovschi--Lebl, Thm.~6.1.
+
+\der For $C^1$ pure-state data, the full-rank roof is $C^1$. Absorb the intercepts of two optimal
+witnesses into scalar matrices. Their difference has value and projective gradient zero at each
+atom of a common optimal ensemble. Thus it annihilates each atom's representing vector. These
+vectors span the space, so the two supporting affine functions coincide. Uniqueness of the
+subgradient gives differentiability and continuity of the gradient by convexity (Bucicovschi--Lebl,
+Thm.~4.1). For $C^{1,\alpha}$ data the same moving-column construction gives a uniform
+upper Taylor remainder $C\|\sigma-\rho\|_2^{1+\alpha}$ on $\lambda_{\min}\ge\kappa>0$.
+Indeed $v_i=\sqrt{p_i}\rho^{-1/2}z_i$, so the cost is a weighted sum of smooth changes of rays
+and weights using $\sqrt\sigma\rho^{-1/2}$, with bounded $C^{1,\alpha}$ norms on
+$\lambda_{\min}\ge\kappa/2$ and $\sum_i p_i=1$. The bound depends on $r,\kappa,\alpha$ and
+$\|f\|_{C^{1,\alpha}}$. At $\rho$ this upper function has the roof's
+gradient. The convex lower tangent and the upper Taylor bound imply $\alpha$-H\"older
+continuity of the gradient: with $d=\|\rho-\sigma\|_2\le\kappa/2$, compare both tangents
+at $\sigma+dH$, where $H$ is the unit direction of the gradient difference.
+
+\der The roof can fail to be $C^2$ even for analytic pure-state data. In the Bloch ball let
+$f=(1+x)x^2$ on the sphere and restrict the roof to the $x$ axis, adapting
+Bucicovschi--Lebl (Ex.~5.6). On the positive axis the value is $f(x)$, since the convex
+function equal to $f(x)$ for $x\ge0$ and zero otherwise is a minorant, and pairs of rays at
+fixed $x$ attain it. On the negative axis the roof is zero, by mixing the pole at $x=-1$
+with two opposite equatorial rays. The one-sided second derivatives at the origin differ.
+
+\loc For a compact complex manifold with an ample line bundle $L$, Berman's determinantal
+model samples $D_k=\dim H^0(X,L^k)$ positions with density proportional to the squared norm
+of a Slater determinant (Eqs.~(1.4)--(1.6)). For a Bernstein--Markov base law of non-pluripolar
+support $K$, the empirical measures have a large-deviation principle at speed asymptotic to
+$kD_k$. The unique equilibrium is the normalised complex Monge--Amp\`ere measure of the
+$\omega$-plurisubharmonic envelope with obstacle zero on $K$ (Thm.~1.1 and Eq.~(3.7)).
+Fekete configurations maximise the norm of the evaluation determinant on $K^{D_k}$. For a compact non-pluripolar weighted set with continuous weight on a big line bundle, their empirical laws converge weakly to the same pluripotential equilibrium (Berman--Boucksom--Witt Nystr\"om, Thm.~A). The complex Monge--Amp\`ere measure here is the normalised top power of $\omega+dd^c u$, evaluated at the equilibrium potential, in the pluripotential sense. Berman's separate permanental model uses weighted exponentials indexed by $M_k$ lattice points
+in $k$ times a convex body. The speed is $M_k\beta_{M_k}$ and its rate is a Monge--Kantorovich cost
+for $c(x,p)=-x\cdot p+\phi_0(x)$ to uniform volume on the target convex body, plus $D(\mu\Vert\mu_0)/\beta$ up to an additive constant. One may take a compactly supported smooth base density, a continuous confining weight and positive finite
+$\beta=\lim\beta_{M_k}$ (\S1.1, Eqs.~(1.3)--(1.6), Thm.~1.1 of the permanents paper).
+
+\der On $X=\CP^{r-1}$, the determinant fills $\bigwedge^{D_k}H^0(X,\mathcal O(k))$, with
+$H^0(X,\mathcal O(k))\cong(\Sym^k V)^*$, and its joint density vanishes on collisions.
+The roof lift $\Gamma_N[\mu]$ puts $N$ bosons in $\Sym^N V$ and admits a condensate
+concentrated on any ray. The permanental gas also uses a prescribed orbital family and
+optimises an equilibrium functional without a fixed matrix moment. For the unweighted
+Fubini--Study metric with $K=X$, the complex envelope is zero and its equilibrium has
+barycentre $I/r$. A roof can prescribe any $\rho$ even when $f=0$.
+
+\idea \textbf{Verdict.} The real envelope PDE encodes affine leaves and supports interior
+regularity. Complex pluripotential equilibria are a separate family of many-particle models.
+A certified solver exploiting the higher-rank boundary geometry or a projective complex
+equilibrium construction enforcing the roof's matrix moment remains to be justified.
+
+\section{Random projective landscapes and fitted fields}\label{sec:random}
+
+\der \textbf{A Gaussian cost with an explicit covariance.}
+Let $K_k$ have independent real $N(0,1)$ coordinates in an orthonormal Hilbert--Schmidt basis of Hermitian operators on $\operatorname{Sym}^k V$, and set $f(P)=\operatorname{Tr}(K_kP^{\otimes k})$. The Hilbert--Schmidt pairing gives
+\[
+ \mathbb E[f(P)f(Q)]=(\operatorname{Tr}PQ)^k=|z^*w|^{2k}\quad(P=P_z,\ Q=P_w).
+\]
+For a deterministic $W$, $g_W=f-y_W$ is a Gaussian field with this covariance and mean $-y_W$. Normalizing $K_k$ by its Hilbert--Schmidt norm as in the Volume~1 benchmark proposal makes the law uniform on a real sphere of dimension $D_k^2-1$. Positive rescaling preserves the unfitted critical locations at $W=0$. The normalized law has non-Gaussian jets.
+
+\loc \textbf{Related Gaussian calculations.}
+Edelman--Kostlan's Theorem~3.1 and \S3.1.2 count real zeros of a degree-$k$ binomially weighted Gaussian polynomial with affine covariance $(1+xy)^k$. Douglas--Shiffman--Zelditch, Eq.~(1) and Theorem~1, count zeros of the Chern derivative $\nabla s$ of a Gaussian holomorphic section of a Hermitian line bundle using its two-jet covariance. Auffinger--Ben Arous--\v{C}ern\'y, Eqs.~(2.2)--(2.3), Lemmas~3.1--3.2 and Theorems~2.1--2.2, work on a real sphere with covariance $N R^p$ for real normalized overlap $R$. At fixed height their conditional Hessian is a shifted GOE matrix, yielding a random-matrix formula for counts by index. Dartois--McKenna, Theorem~1.1 and Eqs.~(3)--(6), give bounds for Gaussian tensor injective norms over products of real or complex spheres. Their complex model treats the phase symmetry before applying Kac--Rice.
+
+\loc On a positive line bundle over a compact K\"ahler manifold, the zero correlations of independent standard Gaussian holomorphic sections have a universal limit at the $k^{-1/2}$ length scale for the $k$th tensor power, away from coincident locations (Bleher--Shiffman--Zelditch, Thm.~3.4). In the real spherical pure $p$-spin model, $p\ge3$, Subag's Thm.~1 and Eq.~(1.5) give a second-moment ratio tending to one for the count below $Nu$ when $-E_0(p)<u<-E_\infty(p)$, the energy window between the ground energy and the threshold. This turns the expectation into a typical count in that model.
+
+\der These results suggest how to compute from jets. The modulus of the value of a Gaussian holomorphic section has a nonnegative square with a non-Gaussian law. The Hermitian field above is a real signed Gaussian even at a point. Its restriction to the unit real sphere does have the covariance of a real pure $2k$-spin field up to scale. The projective domain includes complex directions and quotients out the phase. The real-spherical conditional GOE law does not describe the resulting full projective Hessian.
+
+\loc \textbf{Counting at a deterministic field.}
+Aza\"is--Wschebor, Theorems~6.2 and 6.4 and Chapter~6, \S1.3, give the Kac--Rice first moment in a chart and its Riemannian version. The integrand at a point is the zero-gradient density times the conditional expectation of the absolute Hessian determinant, with a weight selecting heights and indices. The input is a smooth Gaussian field with a nondegenerate gradient and almost-sure regular critical points. For critical points in a height interval the joint height-gradient density can also be used as in Eq.~(6.18).
+
+\der In the chart $z=(1,u)/\sqrt{1+\|u\|^2}$ about a fixed ray, the real coordinates of $u\in\mathbb C^n$, $n=r-1$, are orthonormal at the origin for the Fubini--Study metric of Volume~1, and its first metric derivatives vanish there. In the tensor basis grouped by the number of transverse factors, the first three components before division by $(1+\|u\|^2)^{k/2}$ are $1,\sqrt{k}\,u,\sqrt{\binom{k}{2}}\,u^{\otimes2}$. The first two derivatives therefore follow from the expansion
+\[
+ f(u)= a+2\sqrt{k}\,\Re(b^*u)+ k u^*(C-aI)u
+     +2\sqrt{\binom{k}{2}}\,\Re(d^*u^{\otimes2})+O(\|u\|^3).
+\]
+Here $a$ is a real standard normal, $C$ is an independent Hermitian Gaussian block, and $b,d$ are independent standard complex Gaussian vectors from the degree-one and degree-two blocks connecting to the reference ray. The last term is absent if $k=1$. The gradient has covariance $2kI_{2n}$ and is independent of the height and Hessian. If $W_{\perp,0}$ is the off-diagonal column of a deterministic field at that ray, the zero-gradient density for $g_W$ is $(4\pi k)^{-n}\exp(-\|W_{\perp,0}\|^2/k)$. In each chart the map from the matrix coefficients and the ray to the gradient is a submersion by the free block $b$. Sard's theorem applied to the projection of its zero set onto matrix coefficients gives regular critical points almost surely. The quadratic term displays both a Hermitian block and the real part of a complex symmetric form. For a count $N_\chi$ selecting a height interval and Hessian index by the indicator $\chi$, the fixed-field formula becomes
+\[
+ \mathbb E N_\chi=\int p_{\nabla g_W}(0)\,\mathbb E\!\left[|\det\nabla^2g_W|\,\chi(g_W,\nabla^2g_W)\right]\,\mathrm d\mathrm{Vol}_{\mathrm{FS}} .
+\]
+The law in the determinant expectation at each point is unconditional by independence of its gradient.
+
+\der \textbf{An explicit qubit count.} At $r=2$, $W=0$, the gradient density times projective area is $\pi/(4\pi k)=1/(4k)$. The two Hessian eigenvalues above are $2k(C-a)\pm4\sqrt{\binom{k}{2}}\,|d|$. Hence the expected number of critical rays is
+\[
+ {\mathbb E}N_{\rm crit}
+ ={\mathbb E}|2k Z^2-2(k-1)E|
+ =2+4(k-1)\sqrt{(k-1)/(3k-1)}
+\]
+for $Z$ standard real normal and $E$ independent exponential of mean one. For $k>1$ condition on $Z$ and use $\mathbb E|x-bE|=x-b+2b e^{-x/b}$ for $x\ge0$, $b>0$. At $k=1$ the count is exactly two. For $k=2$ this gives $2+4/\sqrt5$ critical rays on average. Symmetry under $f\mapsto-f$ and the Morse identity $\#\min-\#\mathrm{saddles}+\#\max=2$ on the sphere give an expected $1+(k-1)\sqrt{(k-1)/(3k-1)}$ local minima. This counts basins in the original, unfitted model.
+
+\der \textbf{The barycentre changes the critical-point law.}
+At a fitted optimal $W_*(K_k,\rho)$, positive weights must give $\rho$ from global contacts of $g_{W_*}$. For full rank these rays must span $V$, so at least $r$ rays share the same global minimum. Even $k=1$ gives a decisive comparison. With fixed $W$, the critical rays are the $r$ eigenrays of $K_1-W$, which has simple spectrum almost surely, and only the bottom ray is a minimum. With a fitted optimum at a full-rank target, $K_1-W_*$ must be scalar, so every ray is a minimum. Positive-temperature fitting also selects a field using the same sample. Removing its one-body term changes the low harmonics, and conditioning on the fitted matrix gives no justification for using a deterministic-field Gaussian law.
+
+\loc \textbf{Accuracy in worst-case separability problems.}
+Gharibian, Definition~4 and the revised Theorem~1, gives NP-hardness for weak membership in the bipartite separable set with inverse-polynomial Euclidean distance promises (in traceless Bloch coordinates). Brand\~ao--Harrow, Corollary~8, Eqs.~(25)--(26), give quasipolynomial tests at fixed error and fixed number of parties for a one-way LOCC norm or a multipartite Frobenius-type norm. Barak--Kothari--Steurer, Theorem~1.3, use a sum-of-squares algorithm in time $2^{\widetilde O(\sqrt d)}$ for a measurement on $\mathbb C^d\otimes\mathbb C^d$, with the special promise that its maximum separable acceptance is either $1$ or at most a fixed $s<1$. Huang, Theorem~1, gives a direct inverse-polynomial-gap worst-case result for entanglement of formation itself.
+
+\der There is also a simple worst-case connection to the present polynomial landscapes. For a graph with adjacency matrix $A$, take $x_i=|z_i|^2$ and $f=-x^TAx$, of bidegree $(2,2)$. Every simplex point occurs as a population vector. The Motzkin--Straus formula as stated in Gharibian, Theorem~3 and Eq.~(5), gives $\min f=-(1-1/\omega)$ for clique number $\omega$. Adjacent possible values are inverse-polynomially separated as $r$ grows. This reduction concerns the global minimum of an unfitted cost. The fixed-$\rho$ requirement changes feasibility, and the graph-encoded coefficients need not resemble a Gaussian sample.
+
+\idea \textbf{Verdict.} For B, start with the deterministic-field integral and the $k=1$ check, then measure the number, gaps and smallest Hessian eigenvalues of contacts for an explicitly fitted $W_*$ or $W_\tau$. Specify $r$, $k$, the coefficient normalization, the spectrum of $\rho$ and the tolerance, and record the time and size of independently checked roof certificates. A complexity exponent for the Hermitian projective field, a law of the fitted contacts and a typical-case guarantee for those certificates remain unverified here.
+
+\section{Schur fluctuations and local moment polytopes}\label{s:schur-ldp}
+
+\loc Keyl and Werner's theorem, Eqs.~(8)--(13), measures the Young diagram
+$\lambda$ on $\sigma^{\otimes N}$ and gives a large-deviation rate
+$D(\lambda/N\Vert p)$ in nats, where $p$ is the ordered spectrum of
+$\sigma$. For a bipartite condensate take $\sigma=\operatorname{tr}_B P_z$.
+Matsumoto and Hayashi, Lemma~1 and Eqs.~(3)--(5), interpret the same
+measurement as a basis-independent concentration protocol. Its sector
+yield is $\log_2 f^\lambda$, and the probability of falling below a
+fixed rate smaller than $S(\sigma)$ decays exponentially.
+
+\loc Christandl and Mitchison, Theorem~1, Eq.~(9), give the finite
+product-input bound with prefactor $(N+1)^{d(d-1)/2}$. Their
+Theorem~2, Eqs.~(25)--(28), uses Schur concentration jointly on $AB$,
+$A$ and $B$. The compatible spectra of a bipartite state and its
+marginals are limits of three normalised diagrams whose Kronecker
+coefficient is nonzero.
+
+\der The finite-probability bound also follows
+from Keyl and Werner's character formula and highest-weight estimate,
+Eqs.~(17), (20)--(21). For $d=\dim A$,
+$\mathbb P_\sigma(\lambda)\le(\dim U_\lambda)2^{-N D_2(\lambda/N\Vert p)}$,
+where $D_2$ uses base two. A standard Young tableau is determined by the
+row occupied by each number, so $f^\lambda\le\binom{N}{\lambda}\le
+2^{N H(\lambda/N)}$. Multiplying this by the character bound
+$(\dim U_\lambda)\prod_i p_i^{\lambda_i}$ gives the claim, with zero
+probability when a weight puts mass outside the support of $p$. This
+controls atypical outcomes on a product input. The symmetric cat
+$(|00\rangle^{\otimes N}+|11\rangle^{\otimes N})/\sqrt2$ gives a
+counterexample to estimating an arbitrary bosonic state's one-site
+spectrum this way. For $N\ge2$ its one-site Alice state is $I/2$. Its
+$A^N$ state has support in $\operatorname{Sym}^N A$, so the only output
+is $\lambda=(N)$.
+
+\loc The moment map for the local unitary action is the tuple of
+one-party reduced densities, up to convention for traces. Its spectral
+image restricted to the closure of a pure state orbit under invertible
+local filters is an entanglement polytope. Walter, Doran, Gross and
+Christandl, Supplement Theorems~1--2, describe it by normalised
+highest weights of polynomial covariants that are nonzero on the orbit.
+B\"urgisser, Franks, Garg, Oliveira, Walter and Wigderson, Theorem~1.7
+and Corollary~1.8, give a randomised algorithm for approximate scaling
+to rational target local spectra and a weak membership test. The time
+bound is polynomial in the input bit size and $1/\epsilon$ for tolerance
+$\epsilon$. Their Theorem~6.7 also treats irreducible invariant
+varieties with suitable parametrisations.
+
+\der Fixing an ensemble barycentre involves all coordinates on $V$.
+For example, on $V=\operatorname{span}\{|00\rangle,|11\rangle\}$ the
+states $\rho_s=(I+sX)/2$ for $0\le s<1$ all have both local marginals
+$I/2$. Formation is zero at $s=0$ and positive for $s>0$. Any zero-cost
+ensemble must be made of product rays, and the only such rays in this
+support are the two basis poles. They cannot produce the off-diagonal
+matrix element $s/2$. Compact attainment of the roof then gives strict
+positivity. Local spectra, even both full reduced density matrices in
+this example, leave information needed for the roof undetermined.
+
+\idea Scaling can test whether individual rays with desired local
+spectra are accessible under filtering. For an exact roof it would
+need to be combined with a global minorant and the barycentre equations
+for its contacts. We found no locally verified theorem reducing those
+steps to moment-polytope membership, nor a marginal-only extension of
+the product-input large-deviation law to all bosonic states.
+
+\subsection{Comparing the entropy symbol with the Schur observable}
+\der \textbf{A fixed-state rate (unreviewed).} Put $a=d_A$, $b=d_B$, $D=ab$ and $S_A(P)=S(\operatorname{tr}_B P)$. The level $L_N^S$ minimises $M_N=C_N/N$ over all states on $\Sym^N V$ of first marginal $\rho$, including states with correlations between bosons. At fixed finite dimensions, our comparison gives
+\begin{equation}
+ E_F(\rho)-L_N^S(\rho)=
+ \begin{cases}
+ 0 &\rho\ \text{separable},\\
+ \Theta_\rho(\log N/N)&\rho\ \text{entangled}.
+ \end{cases}\label{eq:schur-rate}
+\end{equation}
+The constants may depend on the state, including its smallest positive eigenvalue. The idea is to bound the quantisation of $S_A$ as an operator, before minimising. In the full one-particle space the two operators have the same symmetry. We then compare the full and support-restricted phase spaces.
+
+\loc \textbf{Representation inputs.} In the local Schur decomposition, the simultaneous permutation-invariant vectors select matching diagrams and the unique invariant line in $[\lambda]\otimes[\lambda]$ (Matsumoto--Hayashi, Eq.~(1), Lemma~1 and its proof). The torus highest weight of $U_\lambda^A$ is $\lambda$ (Keyl--Werner, Eqs.~(16)--(21)). The ambient Husimi mean of an $N$-boson state of first marginal $\gamma$ is $(N\gamma+I)/(N+D)$ (Lewin--Nam--Rougerie, Thm.~2.2, Eq.~(2.8) at $k=1$). The hook dimension determinant is Matsumoto--Hayashi, App.~C, Eq.~(C1). Data processing under partial trace for the relative entropy is Ruskai, Thm.~6 for positive definite states. A common full-rank regularisation and continuity of the finite-dimensional Holevo quantity give the ensemble comparison for singular inputs. The classical--quantum entropy identity is Devetak--Winter, \S II after Eq.~(1).
+
+\der \textbf{1. A scalar on each full-space block.}
+Write $T_N^{AB}$ for Toeplitz quantisation on $\CP^{D-1}$.
+In the local Schur decomposition the invariant line above is the space of intertwiners of the two symmetric-group irreps, one-dimensional for equal labels by Schur's lemma and zero otherwise. Thus
+$\Sym^N(A\otimes B)\simeq\bigoplus_\lambda U_\lambda^A\otimes U_\lambda^B$, without multiplicities. Invariance of both $S_A$ and the volume under $U(a)\times U(b)$ makes $T_N^{AB}(S_A)$ scalar on each summand. To bound that scalar, use any unit vector with Alice in the highest-weight line of that block. Its one-site Alice state is $\operatorname{diag}(\lambda)/N$. Diagonal torus phases leave its projector invariant and the infinitesimal population generators have eigenvalues $\lambda_i$. Its mean Husimi Alice state is consequently $(\operatorname{diag}\lambda+b I_A)/(N+D)$. By concavity of entropy and the entropy-of-mixing inequality the scalar is at most
+\[
+ H(\lambda/N)+h_2(\alpha)+\alpha\log_2 a,\qquad
+ \alpha=D/(N+D).
+\]
+Here the mean is the mixture of $\operatorname{diag}(\lambda/N)$ and $I_A/a$ of weights $1-\alpha,\alpha$. Adjoining a binary label of entropy $h_2(\alpha)$ bounds the Holevo quantity of the mixture by the label entropy.
+
+\der \textbf{2. Replace the row entropy by the yield.}
+With zero-padded rows, $m=a(a-1)/2$, the dimension determinant gives
+$f^\lambda=N!\prod_{i<j}(\lambda_i-\lambda_j+j-i)/\prod_i(\lambda_i+a-i)!$.
+Indeed multiplying determinant row $i$ by $(\lambda_i+a-i)!$ leaves falling-factorial polynomials of successive degrees, a Vandermonde determinant. Bounding its positive integer factors below by one gives $f^\lambda\ge \binom{N}{\lambda}(N+a)^{-m}$.
+In the multinomial law of parameter $\lambda/N$, the type $\lambda$ is a mode: any transfer from a count above $\lambda_i$ to one below $\lambda_j$ increases or preserves the probability on its support. There are at most $(N+1)^a$ types. Thus $\binom{N}{\lambda}\ge 2^{NH(\lambda/N)}/(N+1)^a$. Consequently, on the whole bosonic space,
+\begin{equation}
+ T_N^{AB}(S_A)\ \preceq\ M_N+
+ \left[h_2(\alpha)+\alpha\log_2 a+
+ \frac{m\log_2(N+a)+a\log_2(N+1)}N\right] I .
+ \label{eq:sector-upper}
+\end{equation}
+Local-unitary invariance is essential in this step. A general subspace $V$ breaks that invariance.
+
+\der \textbf{3. Return to the support.} Embed any feasible $\Gamma$ into the ambient bosonic space. For $r<D$ its ambient Husimi law has the following sphere representation,
+\[
+ z=\sqrt t\,v+\sqrt{1-t}\,u,\quad
+ t\sim{\rm Beta}(N+r,D-r),\quad v\sim p_\Gamma^V\nu_V,\quad
+ u\sim\nu_{V^\perp},
+\]
+independently, with uniform phases for the unit representatives. Splitting a standard complex Gaussian into orthogonal components gives the original beta law with shapes $r,D-r$. The coherent overlap with $\Gamma$ multiplies it by $t^N Q_\Gamma(v)$, proving the factorisation. To compare entropies, average the two signs of $u$. The average full state is $tP_v+(1-t)P_u$, of entropy $h_2(t)$ since $u\perp v$. The Holevo information after tracing out Bob is at most $h_2(t)$ by data processing. Entropy concavity at the averaged Alice state gives the lower bound $tS_A(P_v)-h_2(t)$ for the mean entropy of the two reduced outputs. Hence the restricted Husimi mean of $S_A$ is at most the ambient mean plus $h_2(\beta)+\beta\log_2 a$, where $\beta=(D-r)/(N+D)$, by concavity of $h_2$. The full-support case has $\beta=0$ identically. Finally its restricted mean projector is $(N\rho+I_V)/(N+r)$. The barycentre repair of Volume~1 \S5 costs at most $\eta_N\log_2 a$, $\eta_N=(1-r\lambda_{\min})/(1+N\lambda_{\min})$. Applying \eqref{eq:sector-upper} to a minimiser bounds $E_F-L_N^S$ above by the bracket in \eqref{eq:sector-upper} plus $h_2(\beta)+(\beta+\eta_N)\log_2 a$.
+
+\der \textbf{4. A lower bound from a single occupation count.}
+For a pure entangled ray with Alice state $\sigma$, choose a Schmidt eigenvalue $0<p<1$. In $\sigma^{\otimes N}$ the number of copies in its eigenvector has law $\mathrm{Bin}(N,p)$. The number operator is a diagonal torus generator; it acts on each $U_\lambda^A$ tensored with $I_{[\lambda]}$. Remove the maximally mixed $[\lambda]$ factors of $\sigma^{\otimes N}$ while retaining the classical label. The remaining state has entropy $NS(\sigma)-\langle C_N\rangle$ by block entropy (Volume~1 \S5). It still commutes with the number operator and gives the same count law. Its entropy is therefore at least the Shannon entropy of the count. The binomial mode is $\lfloor(N+1)p\rfloor$ (up to a tie), and Stirling's bound gives its mass at most $C_p/\sqrt N$ for fixed $p$. Hence the lost entropy is at least $\tfrac12\log_2N-\log_2 C_p$. All rays have nonnegative loss. A finite optimal ensemble of any entangled $\rho$ contains an entangled ray of some fixed weight $w>0$. Its condensate mixture is feasible at every $N$, whence $E_F-L_N^S\ge w(\tfrac12\log_2N-\log_2 C_p)/N$. A separable state's product ensemble has zero yield, and $M_N\succeq0$. This gives \eqref{eq:schur-rate}, including singular supports. For the dephased Bell family with $0<s<1$, the order follows without fitting any exponent. The argument does not determine the leading coefficient, the finite-size crossover, or a rate uniform in growing local dimension.
+
+\idea \textbf{Verdict --- bears directly on C.} An independent review of \eqref{eq:sector-upper} and the phase-averaging step is the first task. The large-deviation theorem describes product inputs, while the sector comparison handles the correlated minimisation. A numerical test on a proper two-qubit subspace compares the restricted Toeplitz and Schur diagonal entries with the operator and support bounds above.
+
+\section{Distillation and instruments on symmetric states}\label{s:instruments}
+
+\loc Volume~1 \S8 gives the hashing and PPT bounds and the assisted concave roof. For ordinary one-way distillation the regularised variable is an Alice instrument acting on $n_{\rm uses}$ independent copies (Devetak--Winter, Thm.~13).
+
+\der The Schur sector protocol works on every state supported on
+$\Sym^N(A\otimes B)$. In the local Schur decomposition, simultaneous
+permutation invariance selects matching sectors with a fixed maximally
+entangled state on the symmetric-group factors. Measuring the matching labels
+and discarding the unitary-group factors gives mean yield
+$\operatorname{tr}(C_N\Gamma)$. The one-body marginal alone does not set
+this yield. For example,
+$\rho=(|00\rangle\langle00|+|11\rangle\langle11|)/2$ has one bosonic
+lift using the product poles, with zero yield, and another using the
+equiprobable Bell rays $(|00\rangle\pm|11\rangle)/\sqrt2$, with yield per
+boson tending to one. The actual input $\rho^{\otimes n_{\rm uses}}$ is
+separable and has zero distillable entanglement. Already for two copies
+its swap expectation is $1/2$, whereas it is one for either bosonic lift.
+
+\loc A different use of symmetry extends a single Bob system while
+holding Alice fixed. Kaur, Das, Wilde and Winter, Sec.~``Resource
+Theory of Unextendibility'' and Theorem~1, define a $k$-extendible
+channel by a marginal consistency condition on all inputs and
+permutation covariance on the $k$ Bob ports. It preserves
+$k$-extendibility. All Alice-to-Bob one-way channels are included.
+Their Sec.~``Information-processing tasks'' uses this extension class
+to bound finite-block performance, including entanglement distillation.
+
+\der For a forward instrument written with Alice's CP branches
+$\mathcal A_x$ and Bob's conditional channels $\mathcal B_x$, the
+extension of branch $x$ is $\mathcal A_x\otimes\mathcal B_x^{\otimes k}$.
+Bob's trace-preserving maps make the marginal branch consistent, and
+the product makes it permutation covariant. The branch continues to
+extend after conditioning on $x$ when its probability is positive.
+Bob-to-Alice feedback can violate extension preservation. In the
+50\% erasure example of Kaur et al., the input is an equal mixture of
+$\Phi_2$ and $I_A/2\otimes|e\rangle\langle e|_B$, where $e$ is an
+orthogonal flag. It admits a two-extension that puts the Bell pair at
+one Bob port with the erasure flag at the other and averages the two
+assignments. Bob can read his flag and announce success. The successful
+branch is a Bell pair, which cannot extend because any extension of a
+pure $AB$ marginal factors across $AB$ and the remaining system.
+Keeping the flag at Alice rules out an extension of the full flagged
+output as well. If it had a Bob extension, conditioning on Alice's
+local success flag would give an extension of the Bell pair.
+
+\der At a fixed block length the closest operational analogue of a representing law is a tree of subnormalised branch states. At a transcript $x$ the party whose turn it is chooses a local instrument depending on $x$. Its child maps are completely positive and their sum is trace preserving. Child probabilities and states are obtained by applying those maps tensored with the identity to the parent; the root is $\rho^{\otimes n_{\rm uses}}$. Optimisation must retain these conditional maps, classical records and terminal fidelity. Arbitrarily assigning leaf states with the correct average would allow operations with no local implementation.
+
+\der A local moment polytope also forgets the probability of a successful branch. For $0<p\le1/2$, the two-qubit rays $\sqrt{1-p}\,|00\rangle+\sqrt p\,|11\rangle$ are all in one invertible local orbit, so their orbit closures give the same polytope and include a Bell ray. Alice's successful filter $\operatorname{diag}(\sqrt{p/(1-p)},1)$ reaches that ray with probability $2p$. Meanwhile the Schur concentration rate on independent copies is $h_2(p)$ bits per pair by the product-input result above. A scaling algorithm finding the Bell target in the orbit, a one-copy filter probability, and an asymptotic yield answer three different operational questions.
+
+\idea \textbf{Verdict --- bears directly for one-way bounds.} The flagged erasure branch tests where feedback changes the extension constraint. We found no corresponding reduction of two-way distillation on independent copies to a fixed bosonic one-body density.
+
+\clearpage
+\section{Verdicts and a ranking across both volumes}
+\noindent\idea A verdict rates a tool for the stated question. A uses exact roof formulas, B certified computation and sampling, and C the bosonic or operational dictionary. The first step in each row is small enough to test its premise.
+\begin{center}\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.17\linewidth}>{\raggedright\arraybackslash}p{.19\linewidth}>{\raggedright\arraybackslash}p{.19\linewidth}l>{\raggedright\arraybackslash}X@{}}
+\toprule Field & Tool & Verdict & Q. & First step\\\midrule
+Symplectic geometry & Convexity, balancing, HCIZ & Bears directly & B & Test proposed weights and subspace masses; integrate a variance with a fitted transverse field.\\
+Algebraic geometry & Multi-tangent duals, polar strata & Bears with work & A & Find the polar normal cones for a qutrit quadratic graph and select the real supporting pieces.\\
+Curvature & Weighted log-Sobolev inequality & Bears directly & B & Compare the fixed-field rate to the barrier exponent on the two-pole qubit.\\
+Transport & Constrained implicit step & Bears with work & B & Control the multiplier as the step size vanishes. The one-source martingale dual reproduces the roof constraint.\\
+Envelope PDE & Affine segments, upper tests & Bears directly & A & Bound variations of the witness on a full-rank compact subset.\\
+Pluripotential theory & Determinantal equilibrium & Does not bear & C & Compare the filled space and the one-body constraint before identifying a Gibbs model.\\
+Random landscapes & Projective Gaussian jets & Bears with work & B & Evaluate the fixed-field index integral, then measure the change under field fitting.\\
+Coherent states & Lieb--Solovej concentration & Bears directly & B,C & Insert measured or analytic contact-sublevel volumes into \eqref{eq:wehrl-cap}.\\
+Representation theory & Schur-sector scalar comparison & Bears directly & C & Review \eqref{eq:sector-upper} on all ambient sectors and its transfer to a proper support.\\
+Beyond roofs & One-way extendible channels & Bears directly & C & Compare the same flagged protocol before and after permitting feedback.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+\noindent\idea \textbf{Merged ranking.} Ordered by the first experiment or lemma I would pursue, using the earlier volume only where it supplies the other half of the calculation.
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+\item \textbf{Dual strata and affine witnesses (A, I~\S2 and II~\S\ref{sec:algebra}).} Trace one family of qutrit supporting hyperplanes through a change in contact rank. Use the real positivity and weight tests to select the algebraic branch.
+\item \textbf{Wehrl concentration and Toeplitz levels (B, C).} Compute the cap bound for two isolated qubit contacts. Compare its resolution floor with the actual fixed-mean level gap.
+\item \textbf{Schur sectors and ambient Husimi comparison (C).} Check the operator inequality sector by sector, then the two-sign entropy bound on the support. These steps decide the status of \eqref{eq:schur-rate}.
+\item \textbf{Kempf--Ness, moment polytopes and projective filters (A, B).} Apply the strict subspace test to a proposed finite ensemble before normalising it. Test the cost transformation separately using I~\S2.
+\item \textbf{Gram certificates and the covering LP (B, I~\S\S4,7).} Use these as independent references for claims about faster pricing and the branches found by elimination.
+\item \textbf{Gaussian linearisation, curvature and constrained transport (B).} For one squared expectation use \eqref{eq:hs} as a reference while testing the constrained diffusion or its implicit step.
+\item \textbf{Envelope PDE and positive moment recovery (A, B).} Compare an upper Taylor estimate for the roof with a recovered positive decomposition on the same support.
+\item \textbf{Kac--Rice and Toeplitz wells (B, C).} Sample Hessians in the unfitted ensemble and again after dual optimisation before using a local fluctuation model (I~\S3).
+\item \textbf{Operational extensions and PPT tests (beyond C).} Bound a fixed-block forward protocol on independent copies. Allow a feedback flag as a separate experiment.
+\end{enumerate}
+\section{Boundaries of the evidence}
+\noindent\der The constructions of a Hessian for the projective Gaussian field, an interior regularity estimate for smooth pure data, a conditional constrained-flow estimate, and the two-sided order in \eqref{eq:schur-rate} are survey arguments. The sector argument gives state-dependent order and explicit finite upper bounds. It gives no leading coefficient for the dephased Bell example. These results have no accepted node or priority claim.
+
+\noindent\idea No source checked here gives the algebraic degree of a general qutrit quadratic roof, a complexity law for its fitted pricing problem, a sharp constrained projective cooling schedule, or an exact two-way distillation reduction. The local curvature bounds leave the sharp invariant log-Sobolev constant above rank two undetermined in this survey. The projective approximation results assume fixed finite dimensions, and the ordinary centre-of-mass theorem acts on the entire input law.
+
+\noindent\textbf{Source limits.} The torus theorem and the Alexander--Hirschowitz and Kruskal statements were checked in the named local expositions. Hersch was read in English translation. The Bourguignon--Li--Yau manuscript was checked directly. For three historical primary sources the flag is \emph{not available locally --- statement from memory, unverified}: Holley--Kusuoka--Stroock on the annealing threshold, Alicki--Rudnicki--Sadowski on product-state symmetry, and Saloff-Coste on asymptotic sharpness of the projective log-Sobolev estimate. Locally read substitutes and the precise gaps appear in \texttt{sources.md}.
+
+\noindent\textbf{Reproduction.} Each calculation in \texttt{checks/} has its repository-root command in its header. They cover algebraic contacts and Fisher rationality; balancing, Gaussian linearisation and fitted moments; the transport midpoint and a barrier Rayleigh quotient; projective Gaussian jets; the coherent entropy and finite levels; and the Schur comparison. Finite examples check normalisations and limiting assumptions. The stated inequalities rest on the arguments and hypotheses above.
+\end{document}

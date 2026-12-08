@@ -20,6 +20,7 @@ verbatim in [`session/`](session/README.md). The session is the direction. It is
 | [`dictionary.pdf`](dictionary.pdf) | Notation, and how the session's clashing symbols map to it |
 | [`CLAUDE.md`](CLAUDE.md) | How work is done here |
 | [`explore/measures-on-cpn/report.pdf`](explore/measures-on-cpn/report.pdf) | Survey: probability measures on `CP^n` and what they offer for roofs (15 pages; sources read locally, own derivations unreviewed) |
+| [`explore/measures-on-cpn-2/report.pdf`](explore/measures-on-cpn-2/report.pdf) | Survey, volume 2: tools from symplectic and algebraic geometry, curvature, transport and representation theory that the session did not use (20 pages; same caveat) |
 
 ## Set up and check
 
