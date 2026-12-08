@@ -160,3 +160,143 @@ not know.
     numerically on a genuinely asymmetric, non-smooth qutrit cost. Seed 11, 15 min. `L` is numerical
     and not certified, since `e(W)` comes from local searches.
   - Did not find any statement of the node that fails.
+
+# Review of rf-duality — round 2
+Reviewer: Claude Opus 5.5
+Verdict: ACCEPT
+
+Every statement in the revised node is true as stated, and the proofs given prove it. Both round-1
+majors are fixed. The new vertical-plane step is correct and is the right explanation of where full
+rank enters. The Uhlmann refutation is correct and stated fairly, and I checked it against the paper.
+Only minor issues remain. They are listed below, to be fixed without another review.
+
+## Round-1 issues, one by one
+- **Major 1 (compactness unexplained): fixed.** The paragraph after H2 defines compact as closed and
+  bounded in finite-dimensional coordinates. It lists the facts used: convergent subsequences, finite
+  covers by balls, continuous images and attained extrema. ⟨2⟩1 of ⟨1⟩3 now proves that `E` is
+  closed (lines 93–95). Every later use of compactness rests on that paragraph.
+- **Major 2a (Carrijo et al. understated): fixed.** The remark now credits no duality gap,
+  existence and boundedness of optimal dual solutions, and the contact (KKT) criterion. It notes the
+  sign convention `X = −H`, which is right (their feasibility condition `E + Tr(ψX) ≥ 0` is
+  `y_{−X} ≤ f`). It quotes App. B Lemma 1 correctly. The restriction "`r ≥ 2`" is a careful
+  touch: at `r = 1` their `δ = 0`, but the optimal `X = −E(φ)` need not vanish, so their lemma is
+  false there as stated. See minor 1 for one remaining imprecision.
+- **Major 2b (Uhlmann eq. (35)): fixed.** See "Uhlmann" below.
+- Minor, `Tr(Hρ) = R_f(ρ)` from a limit giving only `≥`: **fixed.** The new limiting plane passes
+  through `(ρ, a)` itself (line 114), so the height at `ρ` is exactly `a`. `e(H) = 0` then follows
+  by weak duality in ⟨1⟩4 (line 132).
+- Minor, smaller supports in the statement: **fixed** (lines 25–27).
+- Minor, the `f = 1` comment inside the proof: **fixed** (Remark "Scalar witnesses").
+- Minor, state the witness bound: **fixed** (lines 35–39). It is now stated for *every* optimal
+  `W`, and the proof covers every optimal `W` (lines 137–142).
+- Minor, "countable base": **fixed** (rational balls, lines 207–212).
+- Minor, Check only tests height-only costs; numbers typed by hand: **fixed.** The script now has an
+  asymmetric qutrit test with a certified-in-principle lower bound (Lipschitz control of the symbol
+  by its spectral spread; I checked the argument). The output is read in with `\InputIfFileExists`.
+- Minor, "Is this the natural form?" proposes nothing: **partly fixed.** It now gives the face
+  picture of the optimal laws. It does not say whether the atom count could be stated as a corollary
+  of the extreme-law theorem. That is a nit.
+
+## Blockers
+None.
+
+## Major issues
+None.
+
+## Minor issues and nits
+1. **Carrijo comparison, the witness bound.** Lines 246–250 say "our elementary plane argument gives
+   a bound on `MI_V − H` with no explicit rank factor". The bound does not come from the plane
+   argument. It comes from the trace estimate in ⟨1⟩4, which is Carrijo's own App. B argument:
+   their `x_k ≥ −1` and `Tr(ρX) ≤ 0` are `D ⪰ 0` and `Tr(ρD) ≤ osc f` after shifting. The two bounds
+   also bound different things (`MI − H` against `‖H‖`), and neither is uniformly smaller: at
+   `r = 2`, `(r−1)λ_max/λ_min = (1−λ_min)/λ_min < 1/λ_min`. Say: "The same trace argument as their
+   App. B gives `0 ≤ MI_V − H ≤ (osc f/λ_min)I_V` for every optimal witness, at every rank and for
+   every continuous cost."
+2. **The bound is attained; state it.** In round 1 I asked the node not to claim that the `λ_min`
+   dependence is sharp. It is, in fact, sharp in every rank. Take `Q` the projector on the least
+   eigenvector of a diagonal `ρ` with least eigenvalue `t₀`, and `f(P) = max(0, 1 − Tr(QP)/t₀)`.
+   Then `osc f = 1`, `M = 1` and `R_f(ρ) = 0`. The ray mean can be kept at `Tr(QP) = t₀` exactly,
+   using a basis in which a traceless matrix has zero diagonal; the same device appears in my check
+   of `rf-continuity`. The witness `H = I − Q/t₀` has `y_H = 1 − Tr(QP)/t₀ ≤ f`, `e(H) = 0` and
+   `Tr(Hρ) = 0`, so it is optimal, and `‖MI − H‖ = 1/t₀ = osc f/λ_min`. Verified numerically for
+   `d = 2, 3, 4` and `t₀ = 0.3, 0.1, 0.01` (see Checked). This is a one-line addition to the
+   statement: "the constant cannot be improved".
+3. **Uhlmann, fairness.** The refutation is correct (see Checked). Add one clause so that no reader
+   takes it as a refutation of Prop. 3.6 itself: "Prop. 3.6 is unaffected: applying (35) inside the
+   face of `ω`, as in step ⟨1⟩3, gives a complete leaf, because optimal decompositions of a state of
+   a face stay in that face." Also, "the dimension-squared count" is in the paragraph after the proof
+   of Prop. 3.5, not in Prop. 3.5 or eqs. (31)–(34). Say "and, in the proof that follows, the
+   dimension-squared count".
+4. **The ambient example can show the supremum, not only non-attainment.** For
+   `H_h = diag(0, h)` with `h ≤ −1/2`, `e(H_h) = min_q(−√q + |h|q) = −1/(4|h|)`. So the dual values
+   `−1/(4|h|)` tend to the roof `0` only as `‖H_h‖ → ∞`. This one line makes the "supremum, not
+   maximum" claim of the statement concrete. Checked numerically for `h = −1, …, −1000`.
+5. ⟨2⟩2 of ⟨1⟩1: "diameter at most ε" should name the norm, the Euclidean norm of
+   `(P, f(P))` with `Tr(AB)` on matrices, so that "the mean displacement, at most ε" bounds the norm
+   of the change in the integral (nit).
+6. Line 120: "This excludes every vertical supporting plane of `K` at this mean". The argument
+   was run for `E`, but it applies verbatim to `K`, because only rays are used. Fine. Say "of `E`
+   (equivalently of `K`)" (nit).
+7. The node now depends on nothing in draft status, and `rf-continuity` cites only ⟨1⟩1–⟨1⟩2. Good.
+
+## The two standards
+**Elementary.** Every notion is defined on the spot, in the dictionary, or is basic: compact (on the
+spot), Borel law (dictionary), support of a law (on the spot, ⟨1⟩2 of the second proof), extreme
+(on the spot), supporting plane, Carathéodory reduction (proved), nearest point (constructed).
+"Lipschitz" in ⟨1⟩6 is in the dictionary. No undefined notion is used, and no jargon (the remark avoids "KKT"). "Face" in the closing remark is in the dictionary for states; for
+laws it is used loosely, which is acceptable in a remark.
+
+**From the Book.** The statement is the natural one. The vertical-plane step (⟨2⟩2 of ⟨1⟩3) now says
+exactly why full rank matters, and the ambient example is its converse. I would make two small
+changes. First, state the witness bound with "attained" (minor 2): together with the ambient example,
+it gives a complete picture, a witness of size about `1/λ_min` that blows up as the rank drops. Second,
+in the ambient example give the family `H_h` (minor 4). Then the reader sees the supremum being
+approached by witnesses whose size tends to infinity, which is the same phenomenon at `λ_min = 0`.
+
+## Checked
+- Read the task file, `_reviewer-common.md`, `REVIEWER.md`, `CLAUDE.md`, `dictionary.tex`, the
+  `dag.md` rows, round 1, and the revised node, line by line. I did not read `session/` or
+  `plan/drafts/`.
+- Every step re-derived: Carathéodory (⟨2⟩1); compactness of `K` and the ε-partition (⟨2⟩2); the
+  kernel argument and the interval (⟨1⟩2); the nearest-point plane, with `ε·u_h > 0` from
+  `u·(x−q) ≥ 0` and `u·(b−q) = −‖u‖²` (⟨2⟩1 of ⟨1⟩3); the limit plane through `(ρ,a)`, and
+  `s = 0 ⇒ m ≥ Tr Aρ ⇒ 0 ≥ Tr ρ(A−mI) ≥ λ_min Tr(A−mI) ⇒ A = mI = 0` (⟨2⟩2); the gap identity,
+  `e(H) = 0`, both quantifiers, and `D = MI−H ⪰ 0` because `y_H ≤ f ≤ M` on every ray, so
+  `λ_min Tr D ≤ Tr ρD = M − R_f(ρ) ≤ osc f` (⟨1⟩4); the `r²` reduction and sharpness (⟨1⟩5); the
+  ambient supremum and the counterexample `tH₁₁ ≤ −√t` (⟨1⟩6); the extreme-law proof (densities
+  `1 ± h`; `r²+1` disjoint balls; independence fixes the weights); the equator split. All correct.
+- **Uhlmann** (`refs/uhlmann-2011-…/paper.txt`, lines 535–640). Prop. 3.5 assumes `Ω`, `Ω_pure`
+  compact and `g` continuous. The proof of Prop. 3.6, under the same assumptions, asserts for "any
+  `ω ∈ Ω`" an affine `l` with `l ≤ g^∪` and `l(ω) = g^∪(ω)` (eq. (35)), with no argument. With
+  `Ω = Ω(C²)`, `ω = P_0`, `g = −dist(·,P_0)` (continuous, 1-Lipschitz): `g^∪(σ) = −√σ₁₁` (proved in
+  `rf-continuity` ⟨1⟩6). An affine `l` on states is `Tr(Hσ)`, and `l ≤ g^∪` on the diagonal states
+  forces `h₁₁q ≤ −√q` for all `q ∈ (0,1]`, which is impossible. So eq. (35) is false at this `ω`, as
+  the node says. The node's wording ("refutes this ambient assertion"; "holds at full rank and … on
+  its own support face") is accurate and does not overclaim. Minor 3 adds that Prop. 3.6 survives.
+  The `d²` count is in the paragraph after the proof of Prop. 3.5 ("length `n+1`… achievable length
+  `d²`").
+- **Carrijo** (`refs/carrijo-2020-…/paper.txt`): eqs. (2)–(4); p. 3 (Slater ⇒ no gap; Goberna–López
+  Thm 8.1 ⇒ an optimal `X*_ρ` exists and the optimal set is bounded; the KKT condition
+  `ρ ∈ conv(E_ρ(X))`); App. B Lemma 1 (`δ = (r−1)λ_r/λ_1`, for `0 ≤ E ≤ 1`) and its proof. The node's
+  account is correct.
+- **Pinelis** Cor. 11: as in round 1, not re-read.
+- Author's script: `bin/light -- .venv/bin/python test/rf-duality/check_rf-duality.py` (1.9 s)
+  reproduces `test/rf-duality/rf-duality-output.txt` exactly: "4034 qubit rays, 8 LP/witness pairs,
+  max gap 6.62e-13 … Asymmetric qutrit LPs gave 9, 9, 9 atoms, max gap 1.17e-15." I checked the
+  validity argument of its qutrit lower bound. With spectral spread `≤ 20`, `|y_W(P) − y_W(Q)| ≤ 20
+  dist(P,Q)`. Then site and cap feasibility imply feasibility on every ray for
+  `f = min{4, min_j(c_j + 20 dist(P,Q_j))}`.
+- My script `scratch/review-rf-duality-r2/stress_r2.py` (seed 2026, output in
+  `stress_r2-output.txt`), parts A and B:
+  - A (is the witness bound attained?). `f = max(0, 1 − Tr(QP)/t₀)`, `H = I − Q/t₀`, `ρ` diagonal with
+    least eigenvalue `t₀` on `Q`. For `d = 2, 3, 4` and `t₀ = 0.3, 0.1, 0.01`: `max(y_H − f)` is at most
+    8.9e-16 on 20000 random rays, `|Tr Hρ|` is at most 2.2e-16, and `‖MI − H‖ = 1/t₀`. It equals
+    `osc f/λ_min` whenever `t₀ = λ_min` (3.33333, 10, 100). In the two rows where my random `ρ` had
+    `λ_min < t₀` (d = 3, 4 at `t₀ = 0.3`), the bound is strict, as it should be.
+  - B (ambient supremum). `e(diag(0,h))` on a grid of 2·10⁶ heights: −0.25, −0.025, −0.0025 for
+    `h = −1, −10, −100`, equal to `−1/(4|h|)` to 8 digits. At `h = −1000` the grid is too coarse:
+    the minimiser `q = 2.5·10⁻⁷` lies below the grid step, so the grid gives −0.000207 against
+    −0.00025.
+  - Strong duality on asymmetric qutrit costs was tested in round 1 (cutting planes, gaps ≤ 8.3e-7)
+    and is now in the author's script. I did not repeat it.
+- I found no statement of the node that fails.

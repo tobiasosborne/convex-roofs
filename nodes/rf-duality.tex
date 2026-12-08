@@ -1,4 +1,4 @@
-\nodehead{rf-duality}{The least cost at a fixed average}{draft}
+\nodehead{rf-duality}{The least cost at a fixed average}{accepted}
   {Dictionary entries on states, ensemble measures, costs and witnesses}
 
 For a qubit let $f(P)=y_Z(P)^2$. If the mean has height $s$ in the Bloch ball,
@@ -37,6 +37,10 @@ with $M=\max f$,
 \[
   0\le MI_V-H\le \frac{\osc f}{\lambda_{\min}} I_V .
 \]
+The constant cannot be improved, in any rank: if $Q$ projects on an eigenvector
+of $\rho$ with eigenvalue $\lambda_{\min}$ and
+$f(P)=\max(0,1-\Tr(QP)/\lambda_{\min})$, then $H=I_V-Q/\lambda_{\min}$ is an
+optimal witness with $\norm{MI_V-H}=\osc f/\lambda_{\min}$.
 A law $\mu\in\mathcal M(\rho)$ is optimal exactly when
 $\mu(\mathcal C(W))=1$ for some optimal $W$, equivalently for every optimal $W$.
 An optimal ensemble can be chosen with at most $r^2$ rays with linearly
@@ -47,6 +51,13 @@ If the cost is given on the rays of a larger finite-dimensional space, the
 same roof value at $\rho$ is the supremum over ambient Hermitian matrices,
 with $e(W)$ then computed on all ambient rays. This supremum can fail to be attained.
 \end{statement}
+For the claimed optimality of $H=I_V-Q/\lambda_{\min}$: $y_H=1-\Tr(QP)/\lambda_{\min}\le f$
+with equality where $\Tr(QP)\le\lambda_{\min}$, so $e(H)=0$ and $\Tr(H\rho)=0$; the
+roof is $0$ because $\rho$ has a preparation by rays with $\Tr(QP)=\lambda_{\min}$
+exactly: if $u_1,\ldots,u_r$ is a basis with $|\ip{e_j}{u_i}|^2=1/r$ for an
+eigenbasis $e_j$ of $\rho$ (the discrete Fourier basis), the unit vectors
+$\sqrt{r\rho}\,u_i$ with weights $1/r$ average to $\rho$, and each has
+$\Tr(QP)=r\lambda_{\min}/r=\lambda_{\min}$.
 
 \begin{proof}
 \step{1}{1} All averages give points of the graph hull $K$, and each point of
@@ -66,7 +77,8 @@ summing to one. The graph is compact by H2 and compactness of the rays,
 so this parameter set is compact. The only approximation of a law needed
 here concerns the averages of the matrix entries of $P$ and of $f(P)$
 simultaneously. Partition the graph into finitely many
-Borel pieces of diameter at most $\epsilon$ (use a finite cover by balls
+Borel pieces of diameter at most $\epsilon$ in the Euclidean norm of
+$(P,f(P))$, with $\Tr(AB)$ on matrices (use a finite cover by balls
 of radius $\epsilon/2$, removing earlier balls from each). Replace each
 piece of positive mass (the probability that $(P,f(P))$ lies there) by one
 representative with that mass. The norm of the change in the integral is
@@ -117,7 +129,8 @@ If $s=0$, a ray at the least eigenvalue $m$ of $A$ gives $m\ge\Tr A\rho$.
 But $A-mI_V\ge0$ and
 $0\ge\Tr[\rho(A-mI_V)]\ge\lambda_{\min}\Tr(A-mI_V)$.
 Thus $A=mI_V$, and tracelessness gives $A=0$, contradicting unit length.
-This excludes every vertical supporting plane of $K$ at this mean.
+This excludes every vertical supporting plane of $E$ (equivalently of $K$, since
+only rays are used) at this mean.
 Since $s>0$, the limiting plane is the graph of an affine lower bound of
 height exactly $a$ at $\rho$. Write its height as $\Tr(HX)$, absorbing the
 constant in $I_V$ since $\Tr X=1$.
@@ -176,6 +189,10 @@ $W$ would give $H=W+e(W)I$ with $y_H\le f$ and $H_{00}=0$.
 Average this inequality on the two rays of
 $\sqrt{1-t}\ket0\pm\sqrt t\ket1$, $0<t<1$. It gives
 $tH_{11}\le-\sqrt t$, impossible for a finite $H_{11}$ as $t\downarrow0$.
+The supremum is approached only by witnesses that blow up: for
+$H_h=\operatorname{diag}(0,h)$ with $h\le-1/2$,
+$e(H_h)=\min_{0\le q\le1}(-\sqrt q+|h|q)=-1/(4|h|)$, which tends to the roof $0$
+as $|h|\to\infty$.
 \qedstep{1} \pf Steps $\langle1\rangle1$--$\langle1\rangle6$ give the
 graph description, dual formula, equality cases and sharp count.
 \end{proof}
@@ -230,13 +247,16 @@ relative to the uniform law. They have mass one and the same mean since
 $\cos(2\phi)$ is orthogonal on the circle to $1,\cos\phi,\sin\phi$.
 
 \begin{remark}[Closest prior results]
-Uhlmann (2010), Prop.~3.5, Eqs.~(31)--(34), gives the graph hull, its
-vertical intervals and the dimension-squared count at their endpoints.
+Uhlmann (2010), Prop.~3.5, Eqs.~(31)--(34), gives the graph hull and its
+vertical intervals, and, in the paragraph after its proof, the dimension-squared
+count at their endpoints.
 In the proof of Prop.~3.6, Eq.~(35) asserts an affine minorant touching
 the roof at every state. The rank-one qubit example in the first proof,
 step $\langle1\rangle6$, refutes this ambient assertion. Equation~(35) holds
 at full rank and, for every state, on its own support face by step
-$\langle1\rangle3$ of that proof.
+$\langle1\rangle3$ of that proof. Prop.~3.6 itself is unaffected: applying (35)
+inside the face of the state gives a complete leaf, because optimal
+decompositions of a state of a face stay in that face.
 
 Carrijo, Cardoso and Avelar, p.~3 after Eq.~(4), give equality of primal and
 dual values, existence and boundedness of the optimal dual solutions on the
@@ -244,8 +264,11 @@ range, and the finite-ensemble contact criterion $\rho\in\operatorname{conv}
 \mathcal C(W)$. Their feasible variable $X$ corresponds to $-H$ here.
 They treat nonnegative costs (one can always add a constant).
 For $0\le f\le1$ and $r\ge2$, App.~B, Lemma~1 bounds $\norm X$ by
-$(r-1)\lambda_{\max}(\rho)/\lambda_{\min}$. Our elementary plane argument
-gives a bound on $MI_V-H$ with no explicit rank factor, treats arbitrary
+$(r-1)\lambda_{\max}(\rho)/\lambda_{\min}$. The same trace argument as their
+App.~B gives $0\le MI_V-H\le(\osc f/\lambda_{\min})I_V$ for every optimal witness,
+at every rank and for every continuous cost; the two bounds bound different
+quantities and neither is smaller in every case (theirs is smaller at $r=2$).
+The plane argument treats arbitrary
 Borel laws and both contact quantifiers, gives examples requiring all
 $r^2$ rays, and explains the possible loss of ambient attainment.
 Pinelis, Cor.~11, gives the extreme laws with a fixed vector of moments.
