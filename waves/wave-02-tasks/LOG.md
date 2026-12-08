@@ -33,4 +33,5 @@
 | 09:44 | review rf-duality + rf-continuity r2 | Opus 5.5 (high) | …0c6607a5 | running |
 | 09:45 | revise rf-flat + sy-count after r1 | Astra | …29c83710 | running |
 | 09:50 | revise fd-fock for the two standards | Astra | …d2008747 | running |
-| 09:50 | revise sh-reference note after r1 | Astra | …cd06c416 | running |
+| 09:50 | revise sh-reference note after r1 | Astra | …cd06c416 | done 09:57 |
+| 09:56 | review sh-reference note r2 (final) | Opus 5.5 (high) | …48cdf0a5 | running |
