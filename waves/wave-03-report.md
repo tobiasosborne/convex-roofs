@@ -13,9 +13,9 @@ Status lives in `dag.md`; nothing below is "proved" unless its row says accepted
 - 11:12Z: Book pass and Astra's `bo-lastparticle` sharpening steered off the four nodes that wave 2 is revising for the two standards.
 
 - 11:19Z: `an-equation` draft landed (commit 4b3f50a). Plan correction: full-rank states alone fail to determine the roof only for d ≥ 3; for a qubit they suffice. Attacker dispatched 11:20Z.
-- 11:24Z: `rf-width` draft landed (8b0ec5e): plan's A4 holds as written; lower bound 2λ_min·a never attained for a > 0 but λ_min cannot be enlarged (bump example). Attacker dispatched.
-- 11:27Z: `al-grid` draft landed (927c3cc): A8 as planned, plus a sharper form (osc f → M_G − U), O(h²) for smooth costs, a certified computable lower end for co-grid; the width is dominated by the lower end (U − R ≈ 6e-8, R − L ≈ 1e-3 at 8192 qubit rays). Attacker dispatched.
-- 11:31Z: `bo-hbar` draft landed (829eecf): commutator exact, variance, overlap, coherent-state limit with a sharp 1/N rate; the node says nothing in it is a new theorem (Lieb–Solovej, Nam–Seiringer read locally). Attacker dispatched.
+- 11:20Z: `rf-width` draft landed (8b0ec5e): plan's A4 holds as written; lower bound 2λ_min·a never attained for a > 0 but λ_min cannot be enlarged (bump example). Attacker dispatched.
+- 11:21Z: `al-grid` draft landed (927c3cc): A8 as planned, plus a sharper form (osc f → M_G − U), O(h²) for smooth costs, a certified computable lower end for co-grid; the width is dominated by the lower end (U − R ≈ 6e-8, R − L ≈ 1e-3 at 8192 qubit rays). Attacker dispatched.
+- 11:22Z: `bo-hbar` draft landed (829eecf): commutator exact, variance, overlap, coherent-state limit with a sharp 1/N rate; the node says nothing in it is a new theorem (Lieb–Solovej, Nam–Seiringer read locally). Attacker dispatched.
 
 ## Verdicts
 
