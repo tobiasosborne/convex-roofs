@@ -5,8 +5,8 @@
 \usepackage{microtype,enumitem,booktabs,array}
 \usepackage[hidelinks]{hyperref}
 \input{nodes/macros}
-\title{Dictionary, version 2}
-\author{}\date{2026-12-08 (v2, wave 2: the plan's symbols added; v1 after council round 1)}
+\title{Dictionary, version 3}
+\author{}\date{2026-12-08 (v3, end of wave 2: entries proposed by the accepted nodes; v2, wave 2: the plan's symbols; v1 after council round 1)}
 \begin{document}\maketitle
 This file is the single database of notation and definitions. Every symbol and every term used by
 the nodes, the plan, the reviews, the code and the summary is defined here once; nothing else
@@ -42,6 +42,17 @@ Gaussian amplitudes and normalise the vector. For a qubit, $\nu$ is the uniform 
 Bloch sphere.
 \item[Distance.] $\operatorname{dist}(P,Q)=\tfrac12\norm{P-Q}_1=\sqrt{1-\Tr PQ}$. For a qubit it is
 $\sin(\theta/2)$, with $\theta$ the angle between the two Bloch vectors.
+\item[Norms.] For a matrix $X$: $\norm X_1=\Tr\sqrt{X^\dagger X}$, the sum of the singular values
+(for Hermitian $X$, of the absolute eigenvalues), always the full trace norm, never halved;
+$\norm X_2=(\Tr X^\dagger X)^{1/2}$; $\norm X_{\rm op}$ the largest singular value. For functions on pure
+states: $\norm f_\infty=\max_P|f(P)|$ and $\norm f_2=(\int|f|^2\dd\nu)^{1/2}$; $L^2(\nu)$ is the space of
+functions with $\norm f_2<\infty$, two being identified when equal $\nu$-almost surely. (v3)
+\item[Bures distance.] $d_B(\sigma,\rho)=\min_U\norm{\sqrt\sigma U-\sqrt\rho}_2$ over unitaries $U$, the least
+distance between purifications; $d_B\le\norm{\sqrt\sigma-\sqrt\rho}_2\le\norm{\sigma-\rho}_1^{1/2}$
+(\texttt{rf-continuity}). (v3)
+\item[Diamond norm.] For two operations $U,T$, $\norm{U-T}_\diamond$ is the supremum of the full trace
+norm of the difference of the joint outputs over all unit inputs with an arbitrary untouched auxiliary
+system (\texttt{bo-lastparticle}). (v3)
 \item[Oscillation, modulus.] $\osc f=\max f-\min f$. A modulus of continuity of $f$ is a
 nondecreasing $m_f:[0,1]\to[0,\infty)$ with $m_f(h)\to0$ as $h\to0$ and
 $\abs{f(P)-f(Q)}\le m_f(\operatorname{dist}(P,Q))$. $\operatorname{Lip}(f)$ is a Lipschitz constant
@@ -118,7 +129,13 @@ the Bloch vector), $\roof_f(I/2)=0$, attained by any equator law with mean zero.
 $y_W(P)=\Tr(WP)$ (for a qubit, an affine function of the Bloch vector). The witness-adjusted cost
 is $g_W=f-y_W$, with minimum $e(W)=\min_Pg_W(P)$ and contact set $\mathcal C(W)=\{P:g_W(P)=e(W)\}$.
 The dual value of $W$ is $\Tr(W\rho)+e(W)$. An optimal witness is one whose dual value equals
-$\roof_f(\rho)$ (existence: \texttt{rf-duality}).
+$\roof_f(\rho)$ (existence: \texttt{rf-duality}). For a differentiable cost the optimal witness on $V$ is
+unique up to adding $cI_V$ (\texttt{bo-lift}). (v3)
+\item[Extreme and flat laws.] A law $\mu\in\mathcal M(\rho)$ is \emph{extreme} if it is not a proper
+mixture of two other laws in $\mathcal M(\rho)$ (\texttt{rf-duality}, Statement 2). An optimal law is
+\emph{flat} if the cost is constant $\mu$-almost surely (\texttt{rf-flat}). At $I/2$ the law on two opposite equatorial rays
+is extreme, optimal and flat for $y_Z^2$ (cost $0$); the uniform equator law is optimal and flat but
+not extreme. (v3)
 \item[Certified interval.] A pair $L\le U$ with a proof that $L\le\roof_f(\rho)\le U$, where $U$
 is the cost of an explicit ensemble whose barycentre equals $\rho$ exactly, and $L$ is the dual
 value of an explicit $W$ with a proved lower bound in place of $e(W)$. ``Certified'' is used in
@@ -154,6 +171,14 @@ annihilator is $\sum_ia_ib_i$; on $\Sym^\ell V\otimes\Sym^\ell\bar V$, read as
 operators on $\Sym^\ell V$, it is $\ell$ times the partial trace over one particle (the same kernel). $c_\ell=1/(D_{2\ell}\binom{2\ell}\ell)$ is
 the constant relating the $L^2(\nu)$ and Fock inner products at level $\ell$ (Aschieri 2025, ch.~4, Props.~4--5; node \texttt{fd-fock}).
 Qubit, $\ell=1$: the vectors killed by the pair annihilator are the traceless $2\times2$ matrices.
+The identification is $u\otimes\bar v\leftrightarrow\ket u\bra v$, an isometry for $\Tr(K^\dagger L)$. (v3)
+\item[Lift, one-slot trace, harmonic matrices.] $\Pi^{(m)}$ is the projector onto $\Sym^mV$ inside
+$V^{\otimes m}$ ($\Pi_{\rm sym}$ with the number of slots shown). The lift of $K$ on $\Sym^\ell V$ is
+$\Lambda K=\Pi^{(\ell+1)}(K\otimes I_V)\Pi^{(\ell+1)}$, with the same symbol; its adjoint for the trace inner
+product is the one-slot partial trace $\Tr_1$. $A_\ell=\{K:\Tr_1K=0\}$ for $\ell\ge1$, $A_0=\C$; then
+$\mathrm{End}(\Sym^NV)=\bigoplus_{\ell\le N}\Lambda^{N-\ell}A_\ell$, orthogonally, and
+$\Tr_1\Lambda K=(r+2\ell)K/(\ell+1)^2$ for $K\in A_\ell$. $\mathcal P_N$ is the space of polynomials of
+degree at most $N$ in the entries of $P$ (\texttt{fd-fock}). (v3)
 \item[Three indices.] Harmonic degree $\ell$, occupation (number of bosons) $N$, and number of
 uses of a source or channel, or coding block length, $n_{\rm uses}$ are different things and are
 never identified. A statement that identifies two of them is a theorem to be proved, never a
@@ -170,6 +195,11 @@ $\ket0$, $j$ in $\ket1$).
 \item[Husimi rounding.] Measure all $N$ bosons of a state $\Gamma$ with the condensate measurement
 $D_NP^{\otimes N}\dd\nu(P)$ (entry ``Toeplitz operator'' below) and use the law $p_\Gamma\,\nu$ of the outcome
 as an ensemble measure.
+\item[Last-particle rounding.] Measure $N-1$ bosons of $\Gamma$ with $D_{N-1}P_z^{\otimes(N-1)}\dd\nu(z)$,
+then draw a ray $w$ from a pure decomposition of the remaining particle's conditional state. The law
+of $w$ has mean exactly $\Gamma^{(1)}$ (\texttt{bo-lastparticle}). (v3)
+\item[Gram certificate.] At level $N$, a factorisation $H_N-\dG(W)/N-e(W)I=B^\dagger B$ on $\Sym^NV$;
+it writes $g_W-e(W)$ as $\norm{B\ket{z;N}}^2$ (\texttt{bo-lift}). (v3)
 \item[Marginals.] For a state $\Gamma$ on $\Sym^NV$, $\Gamma^{(k)}$ is its $k$-particle marginal
 (partial trace over $N-k$ particles), normalised to trace one. $\Gamma^{(1)}$ is the one-body
 density; in modes, $(\Gamma^{(1)})_{ji}=\Tr(\Gamma a_i^\dagger a_j)/N$.
@@ -227,6 +257,9 @@ is the witness for which $p_\tau\nu\in\mathcal M(\rho)$ (existence and uniquenes
 \texttt{an-fieldfit}). For $f=0$ it is the largest-entropy ensemble measure of $\rho$, with density
 proportional to $\exp\Tr(WP)$.
 \item[One-body partition function.] $Z_1(K)=\int e^{\Tr(KP)}\,\dd\nu(P)$ for Hermitian $K$.
+\item[Gibbs law, free thermal state.] $\pi_K=e^{y_K}\nu/Z_1(K)$. For $B>0$ on $V$,
+$\omega_N(B)=B^{\otimes N}|_{\Sym^NV}/h_N(B)$ with $h_N(B)=\Tr B^{\otimes N}|_{\Sym^NV}$; it is a mixture of
+condensates with law $\mu_{N,B}$ (\texttt{bo-freebose}). (v3)
 \item[Touching test.] A smooth function $\varphi$ touches $u$ from below at $\rho$ if $\varphi\le u$ near $\rho$
 (within the face of $\rho$) with equality at $\rho$; from above, with $\ge$. The literature calls
 equations imposed through such tests ``viscosity'' equations.
@@ -256,6 +289,13 @@ the largest rate at which LOCC turns copies of $\rho$ into ebits with error tend
 $D_\to$ the same with messages from Alice to Bob only. Applied to a state on $\Sym^NV$, each rate
 refers to the bipartition $A^{\otimes N}:B^{\otimes N}$ and to independent repetitions of the
 whole $N$-particle state.
+\item[Concurrence.] For a two-qubit ray $z$ reshaped as a $2\times2$ matrix $Z$, $c(P_z)=2|\det Z|$,
+extended to states by its convex roof (\texttt{rf-flat}). (v3)
+\item[Reference measurement.] For a purification $\Psi$ on $A\otimes B\otimes R$, $J(A|R)$ is the largest
+decrease of the mean entropy of $A$ on learning the outcome of a measurement on $R$, and
+$C_{\rm cr}^{R\to A}$ the optimal one-way rate of shared random bits in excess of the bits sent from
+$R$ to $A$; $E_C=S(\rho_A)-C_{\rm cr}^{R\to A}$ (Koashi--Winter; \texttt{sh-reference}). A measurement on $n$
+copies is \emph{permutation-covariant} if permuting the copies permutes its effects. (v3)
 \item[Schur sectors.] Permuting the $N$ factors of $A^{\otimes N}$ and applying the same unitary to
 each factor split $A^{\otimes N}$ into blocks $U_\lambda\otimes[\lambda]$. The label
 $\lambda\vdash N$ is a Young diagram (a decreasing list of at most $d_A$ row lengths summing to
@@ -337,6 +377,7 @@ v1 new: labelled decomposition, measurement (POVM), symbol $s_N$, mode operators
 v1 amended (council round 1): least eigenvalues, purification, face, ray map $F_\rho$, $(N)_k$ and $\alpha!$, doubled modes and $c_\ell$, $t(K_2)$, $Z_1$, touching test & ---\\
 $\lambda_{\rm least}(D^2u)$ (\texttt{astra-analysis}) & $\lambda_{\rm low}(D^2u)$\\
 v2 new (wave 2, from the plan's list of extra symbols; labelled decompositions equal up to null sets, from \texttt{fd-ensembles}): majorisation, Haar-random isometry and Born selection, essential infimum and supremum, covariance $C_\mu$, mixture of condensates, Dicke states, Husimi rounding, $\beta$, $d_\lambda$, local Kraus map, flagged mixture. $\kappa$ (E3), $b_N$ (B8) and $\Delta$ (C7) are local to their nodes & ---\\
+v3 new (end of wave 2, proposed by accepted nodes): norms and $L^2(\nu)$, Bures distance, diamond norm, uniqueness of the witness for a differentiable cost, extreme and flat laws, $u\otimes\bar v\leftrightarrow\ket u\bra v$, $\Pi^{(m)}$, lift $\Lambda$, $\Tr_1$, $A_\ell$, $\mathcal P_N$, last-particle rounding, Gram certificate, $\pi_K$, $\omega_N(B)$, $h_N(B)$, $\mu_{N,B}$, concurrence, $J(A|R)$, $C_{\rm cr}^{R\to A}$, permutation-covariant measurement. Declared local clash: $X$ is the solution matrix in \texttt{rf-ratio} (Pauli written $\sigma_x$ there) & ---\\
 Drafts: $m$ for $n_{\rm uses}$ (\texttt{astra-formation}, \texttt{astra-bosons}), $m$ for the number of labelled outcomes (\texttt{astra-measures}) & $n_{\rm uses}$; the outcome count is local to a node\\
 \bottomrule
 \end{tabular}
