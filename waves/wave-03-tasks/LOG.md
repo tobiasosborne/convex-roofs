@@ -14,7 +14,7 @@ Targets: Opus = Claude Opus 5.5 (`claudeAgent`, effort high); Astra = GPT-6.2 As
 | 11:09 | author bo-toeplitz (B8) | Opus | …68eb5198 | running |
 | 11:09 | author bo-hbar (D2) | Opus | …5f44432a | done 11:22; draft committed 829eecf; all five parts proved, nothing new claimed beyond explicit sharp rates |
 | 11:09 | author rf-fisher (Br3) | Opus | …a6bf5450 | running |
-| 11:09 | author bo-limits (C6, vital) | Opus | …eaf40a71 | running |
+| 11:09 | author bo-limits (C6, vital) | Opus | …eaf40a71 | done 11:24; draft committed d1894d8; all four parts; sufficient threshold with r_A (new), necessary 2E_C |
 | 11:09 | author sh-series (C3, C4) | Opus | …ecb9c69f | running |
 | 11:09 | author sh-rates (C5, C9) | Opus | …3df447a1 | running |
 | 11:09 | author bo-locc (C8) | Opus | …e392eae3 | running |
@@ -23,7 +23,7 @@ Targets: Opus = Claude Opus 5.5 (`claudeAgent`, effort high); Astra = GPT-6.2 As
 | 11:09 | code co-level | Opus | …f88a7b60 | running |
 | 11:09 | code co-grid | Opus | …4a273501 | running |
 | 11:09 | code co-interval | Opus | …9961bfcf | running |
-| 11:09 | Book-pass editor | Opus | …1f72f927 | running |
+| 11:09 | Book-pass editor | Opus | …1f72f927 | done 11:24; committed 0653185 (eleven nodes; scope cut at 11:12Z); CHANGES in book-pass-CHANGES.md |
 | 11:09 | symplectic explorer opus-a | Opus | …d73dae1b | running |
 | 11:09 | symplectic explorer opus-b (leads in reverse order) | Opus | …cf68c9b1 | running |
 | 11:09 | overview v0 writer | Opus | …9eb26f5e | running |
@@ -33,3 +33,5 @@ Targets: Opus = Claude Opus 5.5 (`claudeAgent`, effort high); Astra = GPT-6.2 As
 | 11:21 | attack al-grid | Opus | …f04aa521 | running |
 | 11:22 | attack bo-hbar | Opus | …c7a49450 | running |
 | 11:23 | symplectic explorer muse | Muse (wonder-full, high) | …4b663f2c | running |
+| 11:24 | Astra check of Book pass (content unchanged?) | Astra | …73e56811 | running |
+| 11:24 | attack bo-limits | Opus | …059022a1 | running |

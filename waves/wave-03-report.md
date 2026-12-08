@@ -16,6 +16,8 @@ Status lives in `dag.md`; nothing below is "proved" unless its row says accepted
 - 11:20Z: `rf-width` draft landed (8b0ec5e): plan's A4 holds as written; lower bound 2λ_min·a never attained for a > 0 but λ_min cannot be enlarged (bump example). Attacker dispatched.
 - 11:21Z: `al-grid` draft landed (927c3cc): A8 as planned, plus a sharper form (osc f → M_G − U), O(h²) for smooth costs, a certified computable lower end for co-grid; the width is dominated by the lower end (U − R ≈ 6e-8, R − L ≈ 1e-3 at 8192 qubit rays). Attacker dispatched.
 - 11:22Z: `bo-hbar` draft landed (829eecf): commutator exact, variance, overlap, coherent-state limit with a sharp 1/N rate; the node says nothing in it is a new theorem (Lieb–Solovej, Nam–Seiringer read locally). Attacker dispatched.
+- 11:24Z: `bo-limits` (vital) draft landed (d1894d8): E_C = lim_n lim_N L_N^S(ρ^⊗n)/n; fixed-N bound log₂(N!)/(2Nn) holds; pure crossover min(S, a/2) with explicit finite bounds; sufficient diagonal log₂r + 2log₂r_A (only Alice's support matters), necessary liminf log₂N/n ≥ 2E_C; pure states exact at 2S. Attacker dispatched.
+- 11:24Z: Book pass done on eleven nodes (0653185); rf-flat not restated for every symmetric J (not the same proof), and its remark that it 'holds verbatim' was too strong and was replaced. Astra checks that no statement changed content.
 
 ## Verdicts
 
