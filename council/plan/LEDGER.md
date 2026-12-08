@@ -1,11 +1,11 @@
 # Council ledger — the wave-1 plan
 
-Rounds: 3 of at most 3 (in progress)
+Rounds: 3 of at most 3 (closed at the limit). Every finding of every round is ruled; none is open. No seat declared itself satisfied in round 3: the last findings (C14 = M17 = A14, M18 = A15, A12, A17) were fixed after the round-3 freeze and were not re-reviewed. The Gemini Neon seat produced no result in any round (Gemini quota on hold from 07:57Z).
 
 | Seat | Round 1 | Round 2 | Round 3 |
 |---|---|---|---|
-| GPT-6.2 Astra (A) | 6/10 | 7/10 | |
-| Gemini Neon (G) | waiting (Gemini quota on hold) | | |
+| GPT-6.2 Astra (A) | 6/10 | 7/10 | 8/10 |
+| Gemini Neon (G) | no result (quota hold) | no result (quota hold) | no result (quota hold) |
 | Muse Wonder Full (M) | 6/10 | 8/10 | 9/10 |
 | Claude Opus 5.5 (C) | 7/10 | 8/10 | 9/10 |
 
@@ -69,3 +69,8 @@ Rounds: 3 of at most 3 (in progress)
 | M11-M16 | Muse | 3 | — | Muse confirms all six round-2 findings fixed. | — | closed |
 | M17 (= C14) | Muse | 3 | major | Br5 drops the N -> infinity limit in Gottlieb Prop. 4. | Accept; fixed with C14 (found independently by both seats). | fixed |
 | M18 (= C11 leftover) | Muse | 3 | major | Scope paragraph calls E_C NP-complete; Huang Thm. 1 gives NP-hard. | Accept; fixed (found independently by Opus). | fixed |
+| A2, A8, A10, A11, A13, A16 | Astra | 3 | — | Astra confirms these fixed. | — | closed |
+| A12 (r3) | Astra | 3 | blocker | The raw symbol map is not onto L^2: the unitary needs the factor 1/sqrt(c_l) at each degree (unit vectors |0..0><1..1| give a uniformly convergent sum with no finite-norm preimage). | Accept. The unitary K -> sum_l s_l(K_l)/sqrt(c_l) printed with the example. | fixed |
+| A14 (r3, = C14, M17) | Astra | 3 | blocker | Gottlieb's identity holds only as N -> infinity (three bosons: pair correlation -1/5 < 0). | Accept; already fixed after the round-3 freeze (C14). | fixed |
+| A15 (r3, = M18) | Astra | 3 | major | E_C only NP-hard. | Accept; already fixed (M18). | fixed |
+| A17 | Astra | 3 | major | With the dictionary's mode operators, sum a_i b_i is l times the partial trace; the kernel is the same. | Accept; dictionary corrected. | fixed |

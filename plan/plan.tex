@@ -205,10 +205,12 @@ promises speed in $r$; the open question is typical-case behaviour.
 \item \textbf{Symbols.} $s_N:K\mapsto\bra{z;N}K\ket{z;N}$ is a linear bijection from operators on
 $\Sym^NV$ onto polynomials of degree $\le N$ in the entries of $P$ (Hermitian $\leftrightarrow$ real); their union is
 uniformly dense in the continuous functions, and its $L^2(\nu)$ closure is the square-integrable ones; $T_N/D_N$ is the adjoint of $s_N$.
-\emph{Vector form:} $L^2(\nu)\cong\bigoplus_\ell\{\psi\in\Sym^\ell V\otimes\Sym^\ell\bar V:(\textstyle\sum_ia_ib_i)\psi=0\}$, with
-the map sends a vector $K$ (an operator on $\Sym^\ell V$) to its symbol, and
+\emph{Vector form:} $L^2(\nu)\cong\bigoplus_\ell\{\psi\in\Sym^\ell V\otimes\Sym^\ell\bar V:(\textstyle\sum_ia_ib_i)\psi=0\}$. Each level
+map sends a vector $K$ (an operator on $\Sym^\ell V$) to its symbol, and
 $\norm{s_\ell(K)}_{L^2(\nu)}^2=c_\ell\Tr(K^\dagger K)$ for $K$ in the kernel, $c_\ell=1/(D_{2\ell}\binom{2\ell}\ell)$ (qubit, $\ell=1$:
-$c_1=1/6$, $\int y_W^2\dd\nu=\Tr W^2/6$ for traceless $W$). ---
+$c_1=1/6$, $\int y_W^2\dd\nu=\Tr W^2/6$ for traceless $W$). The unitary on the completed sum is
+$K=(K_\ell)_\ell\mapsto\sum_\ell s_\ell(K_\ell)/\sqrt{c_\ell}$; without the factors the symbols of unit vectors
+$\ket{0^{\otimes\ell}}\bra{1^{\otimes\ell}}$ sum to a function with no preimage of finite norm. ---
 none --- \stt{drafted} (operator form), \stt{cited} (vector form: Aschieri, thesis ch.~4, Props.~4--5,
 eqs.~(2.12)--(2.16), with the same constant; checked numerically in five cases by the Opus seat) ---
 \src{bos}~2, \src{muse}~S4, \src{symp}~14. New here is only the reading as particles and antiparticles.
