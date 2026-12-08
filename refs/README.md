@@ -31,6 +31,21 @@ Part 1 lists the sources the session cited, plus three it should have. They were
 
 Not fetched: J. Watrous, *The Theory of Quantum Information* (2018), chapter 8; M. Wilde, *From Classical to Quantum Shannon Theory*, arXiv:1106.1445. The session cites both without a theorem number, for the definitions of capacities.
 
-## 2. Sources of the survey `explore/measures-on-cpn/`
+## 2. Sources added by the survey `explore/measures-on-cpn/`
 
-Indexed in `explore/measures-on-cpn/sources.md` by the survey's author, with its own verification flags. The orchestrator merges that table here when the survey is finished.
+Fetched and read by the survey's author (GPT-6.2 Astra, 2026-12-08). The passages used, with theorem and equation numbers, are in `explore/measures-on-cpn/sources.md`, which is the authoritative ledger for these rows. The survey also re-read ten folders of Part 1; for Lewin–Nam–Rougerie it gives the journal reference Appl. Math. Res. Express 2015 (1), 48–63.
+
+| Folder | Citation | Used for |
+|---|---|---|
+| `pinelis-2016-extreme-moments-1204.0249` | I. Pinelis, "On the extreme points of moments sets", Math. Methods Oper. Res. 83 (2016), 325–349. | Extreme measures with prescribed moments; atom counts (Cor. 11) |
+| `oberman-2011-dirichlet-envelope-1007.0773` | A. M. Oberman, L. Silvestre, "The Dirichlet problem for the convex envelope", Trans. Amer. Math. Soc. 363 (2011), 5871–5886. | The convex envelope as the solution of a degenerate elliptic problem |
+| `zhu-2025-stiefel-roofs-2406.19683` | X. Zhu, C. Zhang, Z. An, B. Zeng, "Unified Framework for Calculating Convex Roof Resource Measures", npj Quantum Inf. 11 (2025), 56. | Prior numerical method: optimisation over Stiefel manifolds |
+| `drouot-2012-quantitative-stabilization-1205.3248` | A. Drouot, M. Zworski, "A quantitative version of Catlin-D'Angelo–Quillen theorem", Anal. Math. Phys. 3 (2013), 1–19. | Degree bound for Hermitian sums of squares (Theorem 2) |
+| `basu-2014-real-algebraic-geometry-1409.1534` | S. Basu, "Algorithms in Real Algebraic Geometry: A Survey", Panoramas et Synthèses 51 (2017), 107–153. | Algebraic computability of a roof with algebraic input |
+| `christandl-2014-marginal-distributions-1204.0741` | M. Christandl, B. Doran, S. Kousidis, M. Walter, "Eigenvalue Distributions of Reduced Density Matrices", Commun. Math. Phys. 332 (2014), 1–52. | Moment-map pushforwards (Duistermaat–Heckman measures) |
+| `deleporte-2019-toeplitz-wells-1609.05680` | A. Deleporte, "Low-energy spectrum of Toeplitz operators: the case of wells", J. Spectr. Theory 9 (2019), 79–125. | Spectrum near non-degenerate wells (Theorem A) |
+| `wainwright-2008-exponential-families` | M. J. Wainwright, M. I. Jordan, "Graphical Models, Exponential Families, and Variational Inference", Found. Trends Mach. Learn. 1 (2008), 1–305. Author edition; numbering differs from the published one. | Exponential-family duality for the moment-matched Gibbs law |
+| `eberle-2017-constrained-fokker-planck-1612.01427` | S. Eberle, B. Niethammer, A. Schlichting, "Gradient flow formulation and longtime behaviour of a constrained Fokker–Planck equation", Nonlinear Anal. 158 (2017), 142–167. | Constrained diffusion as a gradient flow |
+| `huang-2014-discord-complexity-1305.5941` | Y. Huang, "Computing quantum discord is NP-complete", New J. Phys. 16 (2014), 033027. | Worst-case hardness of a promise version of `E_F` (Theorem 1) |
+| `devetak-2003-distillation-quant-ph-0306078` | I. Devetak, A. Winter, "Distillation of secret key and entanglement from quantum states", Proc. R. Soc. A 461 (2005), 207–235. | Hashing bound and one-way distillation (Theorems 10, 13) |
+| `regula-2019-one-shot-distillation-1906.01648` | B. Regula, K. Fang, X. Wang, M. Gu, "One-shot entanglement distillation beyond local operations and classical communication", New J. Phys. 21 (2019), 103017. | PPT fidelity bound (Theorem 9); assisted distillation as a concave roof |

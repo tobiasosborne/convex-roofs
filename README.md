@@ -17,7 +17,7 @@ verbatim in [`session/`](session/README.md). The session is the direction. It is
 | [`dag.md`](dag.md) | The statements to prove, check or refute, with their status |
 | [`dictionary.pdf`](dictionary.pdf) | Notation, and how the session's clashing symbols map to it |
 | [`CLAUDE.md`](CLAUDE.md) | How work is done here |
-| [`explore/`](explore/) | Research notes that are not nodes; the survey of measures on `CP^n` is being written there |
+| [`explore/measures-on-cpn/report.pdf`](explore/measures-on-cpn/report.pdf) | Survey: probability measures on `CP^n` and what they offer for roofs (15 pages; sources read locally, own derivations unreviewed) |
 
 ## Set up and check
 
