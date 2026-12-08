@@ -32,6 +32,36 @@ Status lives in `dag.md`; nothing below is "proved" unless its row says accepted
 | Node | Author | Reviewer | Rounds | Verdict |
 |---|---|---|---|---|
 
+## Drafts and research so far (all `draft`: none reviewed by another provider yet)
+
+| Node | Author | Commit | Attack | Next |
+|---|---|---|---|---|
+| an-equation (vital) | Opus | 4b3f50a | 11 findings; Statement 4 false as written (zero-length segments), fixable | author revising |
+| rf-width | Opus | 8b0ec5e | nothing false; prior work Jiao et al. Lemma 10 | author revising |
+| al-grid | Opus | 927c3cc | running | Muse review r1 running |
+| bo-hbar | Opus | 829eecf | statements sound; 2 remark claims false | author revising |
+| bo-limits (vital) | Opus | d1894d8 | running | Astra review r1 running |
+| al-flow | Opus | d34ef73 | running | — |
+| sh-rates | Opus | e522e87 | running | — |
+| bo-toeplitz | Opus | 5414170 | running | — |
+| rf-fisher | Opus | 20e68da | running | — |
+| al-entropic | Opus | efc6f9c | running | — |
+| bo-lastparticle (new statement, fragment `nodes/bo-lastparticle-sharp.tex`) | Astra | 96ae765 | — | Opus review r1 running |
+| nv-novelty (research note) | Opus | d78a86c | — | — |
+| Book pass (eleven accepted nodes) | Opus | 0653185 | — | Astra check running |
+
+Symplectic exploration: Muse's file `explore/symplectic-2/muse.md` (9e4e1fa); the two Opus explorers are running.
+
+## Claims that turned out false or were corrected (so far)
+
+1. Plan E1: "full-rank states alone lose uniqueness" holds only for d ≥ 3; for a qubit the full-rank states and the sphere determine the roof (`an-equation`).
+2. Plan B8: "the Toeplitz levels converge from one side" is false; even for a linear cost the gap takes both signs when ρ ≠ I/r (`bo-toeplitz`). The exact sandwich replaces it.
+3. Session (dag row `rf-fisher`): "separable with both marginals ρ" is not the set of two-body marginals of condensate mixtures (strictly larger for every mixed ρ), though the minimum F_Q/4 is the same (`rf-fisher`).
+4. `an-equation` draft, Statement 4 as first written: false with zero-length segments (attack).
+5. `bo-hbar` draft, two closing remarks: the qubit count does not fix the area-form scale; the sharp 1/N rate is only an upper bound (attack).
+6. `rf-flat` (accepted), closing remark: "holds verbatim for every symmetric J" was too strong; replaced by the Book pass (Astra checks).
+7. Prior-work remarks of accepted nodes (nv-novelty): `rf-continuity` "none in refs/" false (Nielsen 2000, Synak-Radtke–Horodecki Prop. 4); `rf-duality`'s ambient counterexample and its refutation of Uhlmann Eq. (35) are in Holevo–Shirokov Prop. 3; `bo-gap`'s identity is Wang–Mølmer Eq. (10); `rf-flat` should cite Uhlmann 2000; `sy-count` should cite Olshanski and Cantarella–Shonkwiler. Not yet applied to the nodes.
+
 ## Decisions
 
 - `cvxpy` 1.9.4 and `clarabel` 0.11.1 added to `requirements.txt` and `.venv` (11:06Z).
