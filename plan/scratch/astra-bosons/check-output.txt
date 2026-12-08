@@ -1,0 +1,12 @@
+N= 4 mean_error=5.218e-15 squared_distance=0.2000000000 two_site_error=0.17261037 grid_change=8.026e-15
+N=12 mean_error=3.271e-15 squared_distance=0.0769230769 two_site_error=0.02840848 grid_change=9.505e-14
+N=32 mean_error=7.550e-15 squared_distance=0.0303030303 two_site_error=0.00610252 grid_change=8.747e-08
+N= 2 uses=1 Bell_yield_per_boson=0.00000000 cap=0.25000000
+N= 2 uses=4 Bell_yield_per_boson=0.00000000 cap=0.25000000
+N= 2 uses=8 Bell_yield_per_boson=0.00000000 cap=0.25000000
+N= 8 uses=1 Bell_yield_per_boson=0.50140331 cap=0.95620050
+N= 8 uses=4 Bell_yield_per_boson=0.73092996 cap=0.95620050
+N= 8 uses=8 Bell_yield_per_boson=0.73455489 cap=0.95620050
+N=24 uses=1 Bell_yield_per_boson=0.76836974 cap=1.00000000
+N=24 uses=4 Bell_yield_per_boson=1.46056007 cap=1.64661786
+N=24 uses=8 Bell_yield_per_boson=1.47457266 cap=1.64661786
