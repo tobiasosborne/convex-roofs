@@ -1,0 +1,102 @@
+\nodehead{an-ldp}{Rare sample means are priced by the roof}{draft}
+  {\texttt{rf-duality}, Statement~1(c) (finite optimal ensemble), Statement~3 (optimal $H$ with
+  $\Tr(HP)\le f(P)$, $\Tr(H\rho)=\roof_f(\rho)$); \texttt{rf-continuity} (continuity of $\roof_f$).
+  Dictionary: $\nu$, $\operatorname{dist}$, $m_f$, $\osc$, $\roof_\tau$, $D(\cdot\Vert\cdot)$}
+
+\section*{Unfinished}
+Stopped by the orchestrator at about 11:55Z (wave paused). What exists below is the statement and
+the proof plan, worked out but not yet written as a Lamport proof. Missing, exactly:
+(1) the structured proof of Statements~1--3 (all steps are listed in the plan below, each with its
+argument; none is written out); (2) the check script \texttt{test/an-ldp/check\_an-ldp.py} and its
+output in \texttt{runs/an-ldp/} (not started); (3) the compile test in \texttt{scratch/an-ldp/}
+(not run); (4) the prior-work remark (Cram\'er/Sanov, Csisz\'ar's conditional limit theorem,
+L\'eonard's Schr\"odinger problem) with local copies in \texttt{refs/} (nothing fetched);
+(5) the remark on rays drawn from a space larger than $\supp\rho$ (sketch only).
+Nothing here is checked; the node is \textbf{draft, unfinished}.
+
+\hyp{H1}{$\rho$ has rank $r\ge2$ on $V=\supp\rho$, least eigenvalue $\lambda_{\min}$; all rays are rays of $V$.}
+\hyp{H2}{$f$ is a real continuous cost on the rays of $V$ with modulus $m_f$.}
+
+\paragraph{Local notation.} $\tau>0$; $q_\tau=e^{-f/\tau}\nu/Z_0$, $Z_0=\int e^{-f/\tau}\dd\nu$;
+$F_\tau=-\tau\ln Z_0$. For Hermitian $W$: $Z_W=\int e^{(y_W-f)/\tau}\dd\nu$,
+$p_W=e^{(y_W-f)/\tau}/Z_W$, $\Phi_\tau(W)=\Tr(W\rho)-\tau\ln Z_W$; $W^0$ is the traceless part.
+$P_1,\dots,P_m$ independent with law $q_\tau$, $\bar P=\frac1m\sum_jP_j$,
+$E=\{\norm{\bar P-\rho}_2<\epsilon\}$. Cap $B_h(Q)=\{\operatorname{dist}(P,Q)\le h\}$,
+$\kappa(h)=h^2(1-r\lambda_{\min})/[r\lambda_{\min}(1-h^2)]$ for $h^2\le r\lambda_{\min}$, $h<1$.
+Here $m$ counts independent classical draws of a ray: not bosons, not copies of $\rho$, and the
+statement is not about the entanglement cost.
+
+\begin{statement}[1. Finite-$m$ bounds (planned)]
+For all $m\ge1$, $\tau>0$, $\epsilon>0$ and admissible $h$:
+(a) $-\frac\tau m\ln q_\tau^{\otimes m}(E)\ge\roof_f(\rho)-\min f-\epsilon\,\osc f/\lambda_{\min}
+-m_f(h)-2(r-1)\tau\ln(1/h)$.
+(b) If $m\epsilon^2>1-\Tr\rho^2$:
+$-\frac\tau m\ln q_\tau^{\otimes m}(E)\le\roof_f(\rho)-\min f+m_f(h)+\kappa(h)\osc f+2(r-1)\tau\ln(1/h)
++\epsilon c_\tau+\frac\tau m\ln\frac1{1-(1-\Tr\rho^2)/(m\epsilon^2)}$,
+with $c_\tau=\frac{2(r-1)}{\sqrt r\lambda_{\min}}\big[\osc f+2(r-1)\tau\ln\frac{4(r-1)}{r\lambda_{\min}}\big]$.
+(c) At fixed $\tau$ the limit along $\epsilon_m\to0$, $\liminf m\epsilon_m^2>1-\Tr\rho^2$ is
+$\roof_\tau(\rho)-F_\tau$ (smoothed roof minus smoothed unconstrained minimum). For $f=0$ this is
+$\tau\min_{\mu\in\mathcal M(\rho)}D(\mu\Vert\nu)>0$ whenever $\rho\ne I/r$, while
+$\roof_0(\rho)-\min0=0$: the fixed-$\tau$ counterexample.
+\end{statement}
+
+\begin{statement}[2. The schedule (planned)]
+$\tau_m\to0$, $\epsilon_m\to0$ and $\liminf m\epsilon_m^2>1-\Tr\rho^2$ (in particular
+$m\epsilon_m^2\to\infty$) suffice for $-\frac{\tau_m}m\ln\Pr(E_m)\to\roof_f(\rho)-\min f$; no
+relation between $\tau_m$ and $\epsilon_m$ is needed. Some relation between $\epsilon_m$, $\tau_m$, $m$
+is necessary: for every $m,\tau,\epsilon$,
+$q_\tau^{\otimes m}(E)\le e^{\osc f/\tau}(2m^2\epsilon^2)^{r-1}$, so convergence forces
+$\limsup 2(r-1)\frac{\tau_m}m\ln\frac1{\epsilon_m}\le\roof_f(\rho)-\min f$ (for $f=0$, $\rho=I/r$:
+$\frac{\tau_m}m\ln\frac1{\epsilon_m}\to0$). Between the two conditions: open.
+\end{statement}
+
+\begin{statement}[3. Conditional cost (planned)]
+On $E$ the empirical cost $\frac1m\sum_jf(P_j)$ is at least $\roof_f(\bar P)$, and conditionally on $E$
+it exceeds $\roof_f(\rho)+\delta$ with probability at most
+$\exp[-\frac m\tau(\delta-\kappa_\tau(h)-\epsilon c_\tau)]/(1-(1-\Tr\rho^2)/(m\epsilon^2))$,
+$\kappa_\tau(h)=m_f(h)+\kappa(h)\osc f+2(r-1)\tau\ln(1/h)$.
+\end{statement}
+
+\paragraph{Proof plan (each item an intended step; not yet written out).}
+(i) Exact identity for every $W$: $\prod_j\frac{\dd q_\tau}{\dd p_W}(P_j)
+=\exp\{-\frac m\tau[\Phi_\tau(W)-F_\tau+\Tr(W^0(\bar P-\rho))]\}$; on $E$,
+$\abs{\Tr(W^0(\bar P-\rho))}\le\epsilon\norm{W^0}_2$.
+(ii) Upper bound on the probability: integrate (i) against $p_W^{\otimes m}$ with $W=H$ optimal
+(rf-duality St.~3): $Z_H\le1$ so $\Phi_\tau(H)\ge\roof_f(\rho)$; $\norm{H^0}_2\le\osc f/\lambda_{\min}$
+from $0\le D=\max f\,I-H$, $\lambda_{\min}\Tr D\le\Tr(\rho D)\le\osc f$, $\norm D_2\le\Tr D$.
+(iii) $F_\tau\le\min f+m_f(h)+2(r-1)\tau\ln(1/h)$ by the cap around a minimiser, cap mass $h^{2(r-1)}$
+(exponentials normalised are uniform on the simplex).
+(iv) Fitted field: $\Phi_\tau$ is continuous, invariant under $W\mapsto W+cI$, and for traceless $W$
+$\Phi_\tau(W)\le-\norm W_{\rm op}\frac{r\lambda_{\min}}{2(r-1)}+\max f+2(r-1)\tau\ln\frac{4(r-1)}{r\lambda_{\min}}$
+(cap of radius $h=r\lambda_{\min}/(4(r-1))$ about a top eigenray; $\Tr((w_{\max}-W)\rho)\ge\lambda_{\min}rw_{\max}
+\ge\lambda_{\min}\frac r{r-1}\norm W_{\rm op}$); with $\Phi_\tau(0)\ge\min f$ a maximiser $W_\tau$ exists
+in a ball; zero derivative gives mean of $p_{W_\tau}\nu$ equal to $\rho$; $\norm{W^0_\tau}_2\le c_\tau$.
+(v) Gibbs inequality: for $\mu=g\nu\in\mathcal M(\rho)$,
+$\int f\dd\mu+\tau D(\mu\Vert\nu)-\Phi_\tau(W)=\tau D(\mu\Vert p_W\nu)\ge0$; hence
+$\Phi_\tau(W_\tau)=\roof_\tau(\rho)$.
+(vi) Smeared law: $\rho^-=(\rho-h^2I/r)/(1-h^2)\ge(1-\kappa)\rho$; mix an optimal ensemble of $\rho$
+(weight $1-\kappa$) with a spectral ensemble of the remainder, replace each atom by its cap law (mean
+$(1-h^2)Q+h^2I/r$): mean exactly $\rho$, cost $\le\roof_f+m_f(h)+\kappa\osc f$, density
+$\le h^{-2(r-1)}$. So $\roof_\tau(\rho)\le\roof_f(\rho)+\kappa_\tau(h)$.
+(vii) Lower bound on the probability: integrate (i) with $W=W_\tau$ over $E$; Chebyshev:
+$p_{W_\tau}^{\otimes m}(E)\ge1-(1-\Tr\rho^2)/(m\epsilon^2)$.
+(viii) Necessity: condition on $P_1..P_{m-1}$; $P_m$ must lie within $m\epsilon$ (Hilbert--Schmidt)
+of a fixed matrix, a set inside a cap of radius $\sqrt2m\epsilon$ since $\norm{P-P'}_2=\sqrt2\operatorname{dist}$;
+density of $q_\tau$ is at most $e^{\osc f/\tau}$.
+(ix) Statement~3: $q_\tau^{\otimes m}(\sum f(P_j)\ge m a)\le e^{-ma/\tau}Z_0^{-m}$, divide by (vii).
+
+\paragraph{Check (planned, not run).} Qubit, $f=y_Z^2$, $\rho$ of Bloch height $s=\tfrac12$ (roof $s^2$,
+rf-duality opening), importance sampling under $p_{W_\tau}$ (height from a truncated Gaussian,
+azimuth uniform), schedule $\epsilon_m=m^{-1/4}$, $\tau_m\downarrow0$, validated against naive Monte Carlo
+at small $m$; $f=0$ at fixed $\tau$: limit $\tau(ks-\ln(\sinh k/k))$ with $\coth k-1/k=s$.
+
+\begin{remark}[Is this the natural form?]
+Planned answer: the fixed-$\tau$ rate is the smoothed roof minus the smoothed unconstrained
+minimum, $\roof_\tau(\rho)-F_\tau=\tau\min_{\mu\in\mathcal M(\rho)}D(\mu\Vert q_\tau)$; cooling sends
+both terms to their unsmoothed values. That is the natural statement; the schedule only has to keep
+the window $\epsilon_m$ from being exponentially small in $m/\tau_m$.
+\end{remark}
+
+\begin{remark}[Proposed dictionary entries]
+$q_\tau$ (the unconstrained Gibbs law $\propto e^{-f/\tau}\nu$) and $F_\tau=-\tau\ln\int e^{-f/\tau}\dd\nu$.
+\end{remark}
