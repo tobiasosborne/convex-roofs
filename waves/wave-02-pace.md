@@ -32,6 +32,7 @@
 | 11:04:00 | (line cut off in my display) | go | hold | hold | none. **Slip:** run 4 min 58 s after 10:59:02, when the 10:59:02 reading still counted as the check; and I cut the claude line off the display, so I dispatch nothing on it. Next run not before 11:09:00 |
 | 11:09:09 | go (92%/97.1%, +5.1) | go (38%/40.3%, +2.3) | hold (weekly 34%/30.6%) | hold (weekly 22%/20.9%, −1.1) | revise rf-duality + bo-lift; revise bo-lastparticle + bo-formation (two fresh Opus delegates, by the 10:58Z roster); all four standards readings returned FIXES NEEDED |
 | 11:24 | (reading of 11:23:01 taken by the wave-3 orchestrator, `waves/wave-03-pace.md`: codex go 38%/40.4%, +2.4) | | | | check of the rf-duality + bo-lift standards revision (Astra, by the 10:58Z roster: a review of an Opus-written text goes to Astra) |
+| 11:33 | go (98%/97.4%, −0.6; exempt by the advisor's 11:12Z amendment, see wave-03 pace log) | go (39%/40.5%, +1.5) | hold (weekly 34%/30.9%) | go (T3 cache of 09:48Z) | check of the bo-lastparticle + bo-formation standards revision (Astra) |
 
 **Bug (09:38Z), repaired.** Several of my scripted edits of `dag.md` split rows on `|`, which also occurs inside formulas (`|R_f − R_g|`, `⟨z;N|M_N|z;N⟩`, `B^{⊗N}|_{Sym^N V}`); between 09:20Z and 09:38Z the rows fd-fock, rf-continuity, bo-freebose, bo-schur and bo-rate were garbled and six session rows truncated at the first such pipe since 2d42ef2. All were rebuilt from 64e0e50/2d42ef2; pipes inside code are now escaped (`\|`) and every edit goes through a line-anchored, pipe-safe script.
 
