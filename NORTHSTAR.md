@@ -64,6 +64,29 @@ states is called `CP^{d-1}` (for a qubit it is the Bloch sphere). `P_ψ = |ψ⟩
    Winter). The analysis view and the symplectic view have no accepted roof theorem yet; wave 3
    is for them, for code, and for the first overview.
 
+## The example that runs throughout
+
+Set by the user on 2026-12-08: "this circle example can run throughout (the full qubit example
+is also visualisable with more work). I am attracted by working everything out explicitly in
+this case, the boson picture etc."
+
+A **rebit** is a qubit with real amplitudes. Its states are the disc `z² + x² ≤ 1`, and its pure
+states are the circle `P(θ) = (I + cos θ Z + sin θ X)/2`. A way of mixing `ρ` is a probability
+measure on the circle whose first Fourier coefficient is the Bloch vector `z + ix` of `ρ`. A
+cost that is a polynomial in `P` is a trigonometric polynomial in `θ`, and the roof is a problem
+in the Fourier coefficients of the measure. Every step of the picture above, and every point of
+view below, is worked out in full on this example, with pictures: the linear programme, the
+spaces of measures, the dual, the `N`-boson matrices, the smoothed problem and the equation the
+roof solves. The entropy of a `Z` measurement, `h_2((1 + cos θ)/2)`, is the entropy-like cost:
+it is the entanglement of `cos(θ/2)|00⟩ + sin(θ/2)|11⟩`, so its roof on the disc is the
+entanglement of formation of real two-qubit states on span{00, 11}.
+
+The qubit, with the sphere for a circle and the ball for a disc, is the second example. A
+statement that cannot be drawn on the circle should say what it becomes there, even if that is
+"nothing".
+
+Home: `explore/rebit/` and `explore/qubit/` until they are reviewed.
+
 ## The points of view
 
 The same objects, seen four ways. Each must end in theorems, and the theorems must connect.

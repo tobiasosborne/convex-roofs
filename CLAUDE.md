@@ -25,6 +25,12 @@ the Bloch sphere), and only if the argument needs it. The name the literature us
 given once, in passing, so that the reader can look it up. Build as few definitions as possible.
 The model is `~/Projects/PicoGPT.jl`.
 
+**The house example.** The rebit runs throughout (`NORTHSTAR.md`, "The example that runs
+throughout"): pure states on a circle, states in a disc, measures given by their Fourier
+coefficients. Every node says what its main statement becomes on the circle, written out
+explicitly, and the overview carries this one example through every section. The qubit is the
+second example.
+
 ## Layout
 
 | Path | What it is |
