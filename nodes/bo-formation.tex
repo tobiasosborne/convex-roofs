@@ -1,10 +1,12 @@
-\nodehead{bo-formation}{Formation from the least yield at a fixed one-particle density}{draft}
-  {\texttt{bo-schur}, Statements 1--2, and Statement 1 of each of
-   \texttt{bo-lastparticle}, \texttt{bo-lift} and \texttt{rf-duality}}
+\nodehead{bo-formation}{Formation from the least yield at a fixed one-particle density}{accepted (review round 1); it rests on \texttt{bo-lastparticle}, Statement~1, which is still in review}
+  {\texttt{bo-schur}, Statements 1--2; \texttt{bo-lastparticle}, Statement 1}
 
-For two qubits, a Bell pair has one bit of pure-state entanglement. With
-just one pair there is only one permutation type, of dimension one, so
-measuring the type yields $\log_2 1=0$ bits. How much does this measurement
+For two qubits, a Bell pair has one bit of pure-state entanglement. Three
+Bell pairs in a condensate leave Alice's three halves maximally mixed. Her
+permutation type is then $(3)$ or $(2,1)$ with probability $\tfrac12$ each, of
+dimensions $1$ and $2$, so measuring the type yields
+$\tfrac13\cdot\tfrac12\log_2 2=\tfrac16$ bit per pair, against one bit of
+entanglement. How much does this measurement
 yield per pair when many pairs share a prescribed one-pair state $\rho$?
 Preparing all the pairs in a common random orbital is one possibility.
 The minimum below allows every bosonic preparation with that same marginal.
@@ -21,14 +23,23 @@ in which the permutations mix $f^\lambda$ coordinates. The reading on that
 outcome is $\log_2 f^\lambda$ bits. The dictionary's $M_N$ averages this
 reading per particle, and $L_N^S(\rho)$ is its least expectation under
 \usehyp{H2}. The formation roof $\EF(\rho)$ is the least average entropy
-of Alice's half of a pure orbital drawn with mean $\rho$.
+of Alice's half of a pure orbital drawn with mean $\rho$. The expectation
+$\Tr(M_N\Gamma)$ is called the \emph{yield}; it plays the role of the energy in
+step~4 of \texttt{NORTHSTAR.md}. For a qubit Alice, $M_N$ is a function of the
+total spin of her $N$ halves, since the type $(N-j,j)$ is total spin $N/2-j$.
+The trace norm $\norm X_1$ of a Hermitian matrix is the sum of the absolute
+values of its eigenvalues.
 
 \begin{statement}[Formation from a one-particle constraint]
 Under \usehyp{H1}--\usehyp{H2},
 \begin{equation}\label{eq:bof-limit}
   0\le L_N^S(\rho)\le\EF(\rho)\quad(N\ge1),\qquad
-  \lim_{N\to\infty} L_N^S(\rho)=\EF(\rho).
+  \lim_{N\to\infty} L_N^S(\rho)=\sup_N L_N^S(\rho)=\EF(\rho).
 \end{equation}
+Each $L_N^S(\rho)$ is the minimum of a linear function over the density
+matrices on $\Sym^N V$ (dimension $\binom{N+r-1}{r-1}$) with one linear
+constraint on the first marginal, so it is a computable lower bound on
+$\EF(\rho)$, and these bounds converge.
 For every $1\le k<N$, using $\theta_N=(r-1)/(N+r-1)$,
 \begin{equation}\label{eq:bof-block}
  0\le\EF(\rho)-L_N^S(\rho)
@@ -47,22 +58,18 @@ eigenvalues of $\rho$.
 \end{statement}
 
 \begin{proof}
-\step{1}{1} An optimal ensemble gives a feasible state with energy at most
-$\EF(\rho)$ at every $N$.
-\pf The orbital entropy is continuous since $-x\log_2 x$ extends
-continuously to zero. Take a minimising law from \texttt{rf-duality},
-Statement~1. The lift $\Gamma_N[\mu]$ has first marginal $\rho$, since
-tracing out $N-1$ factors in $P^{\otimes N}$ leaves $P$
-(\texttt{bo-lift}, Statement~1). By \texttt{bo-schur}, Statement~1, its
-energy averages condensate yields bounded above by the orbital entropies.
-The feasible matrices form a nonempty closed and bounded set in finite
-dimension, so their continuous energy attains its minimum. Each sector dimension satisfies
-$1\le f^\lambda\le d_A^N$ since its permutation space fits in $A^{\otimes N}$.
-Thus $0\le M_N\le(\log_2 d_A)I$ also after restricting its matrix elements
-to $\Sym^N V$.
+\step{1}{1} $0\le L_N^S(\rho)\le\EF(\rho)$, the minimum is attained, and at
+every level $n$, $0\le M_n\le(\log_2 d_A)I$.
+\pf The two inequalities are \eqref{eq:bo-schur-formation} of
+\texttt{bo-schur}, Statement~2. The feasible matrices form a nonempty closed
+and bounded set in finite dimension, so the continuous yield attains its
+minimum. At every level $n$ each sector dimension satisfies
+$1\le f^\lambda\le d_A^n$ since its permutation space fits in $A^{\otimes n}$.
+Thus $0\le M_n\le(\log_2 d_A)I$ also after restricting its matrix elements
+to $\Sym^n V$.
 
 \step{1}{2} A minimiser $\Gamma$ pays for $\lfloor N/k\rfloor$ complete blocks.
-\pf Apply the labelled-particle inequality in \texttt{bo-schur}, Statement~2,
+\pf Apply \eqref{eq:bo-schur-operator} of \texttt{bo-schur}, Statement~2,
 repeatedly to disjoint groups of $k$ slots and, if $m>0$, one group of $m$.
 Take expectations in $\Gamma$ before using symmetry. Each complete group has
 the same $k$-particle marginal, and the remaining group has nonnegative yield
@@ -71,7 +78,7 @@ by step $\langle1\rangle1$. Dividing the total yield by $N$ gives
   L_N^S(\rho)\ge (1-m/N)\Tr(M_k\Gamma^{(k)}).
 \]
 
-\step{1}{3} The block energy can be read on a mixture with mean exactly $\rho$.
+\step{1}{3} The block yield can be read on a mixture with mean exactly $\rho$.
 \step{2}{1} Measure $N-1$ particles and draw a pure ray from a decomposition
 of the conditional state of the last one. Call its law $\mu$.
 \pf Forgetting the measurement gives the last particle back its original
@@ -93,7 +100,8 @@ eigenbasis of $X$ gives $\abs{\Tr(M_kX)}\le(\log_2 d_A)\norm X_1/2$.
 \step{2}{3} The mixture costs at least $\EF(\rho)-\delta_k^S$.
 \pf On each orbital the yield per particle falls short of its entropy by at
 most $\delta_k^S$ (\texttt{bo-schur}, Statement~1). Integrate against $\mu$
-and use its exact mean to bound the average entropy below by $\EF(\rho)$.
+and use its exact mean, $\mu\in\mathcal M(\rho)$, to bound the average
+entropy below by $\EF(\rho)$, the infimum over $\mathcal M(\rho)$.
 
 \step{1}{4} Account for the discarded fraction of the particles.
 \pf Steps $\langle1\rangle2$--$\langle1\rangle3$ give the more precise bound
@@ -114,12 +122,16 @@ the first $D$ entries, each in $\{0,\ldots,k\}$, determine the last.
 The competition is between $\log(k+1)/k$ and $\sqrt{k/(N-1)}$.
 Take $t=((N-1)(\log_2 N)^2)^{1/3}$ and $k=\lceil t\rceil$.
 As $1\le\log_2 N\le N-1$, we have $1\le k\le N-1$. Now
-$\log_2(k+1)/k\le(\log_2 N)/t=u$ and
+$\log_2(k+1)/k\le\log_2(t+1)/t\le(\log_2 N)/t=u$, because
+$x\mapsto\log(1+x)/x$ decreases on $x>0$ and $t+1\le N$; and
 $(k-1)/(N-1)\le t/(N-1)=u^2$. Also $m\le k-1$ and
 $\theta_N\le(r-1)/(N-1)$. Substituting these three bounds into
 \eqref{eq:bof-block} gives \eqref{eq:bof-rate}.
 \qedstep{1} \pf Step $\langle1\rangle1$ gives the finite upper bound, and
-$u\to0$ in step $\langle1\rangle5$ gives the limit.
+$u\to0$ in step $\langle1\rangle5$ gives the limit. The limit equals the
+supremum by Fekete's lemma: $a_N=NL_N^S(\rho)$ is superadditive by
+\eqref{eq:bo-schur-levels} and $a_N\le N\log_2 d_A$; writing $N=qk+m'$ with
+$0\le m'<k$ gives $a_N\ge qa_k$, so $\liminf_N a_N/N\ge a_k/k$ for every $k$.
 \end{proof}
 
 \begin{remark}[Measuring every particle instead]
@@ -163,26 +175,19 @@ measurement with the one-pair formation roof at finite $N$.
 
 \paragraph{Two-qubit check.}
 Take $\rho_s$ in the logical basis $\ket{00},\ket{11}$ at $s=4/5$.
-The spin flip leaves this real state unchanged, so the two nonzero
-square roots used by Wootters are $(1+s)/2,(1-s)/2$. His Eqs.~(5),
-(8)--(10) give $\EF(\rho_s)=F(s)=h_2(1/5)\simeq0.72192809$.
+Its concurrence is $s$, so the dictionary's two-qubit formula
+(\texttt{in-wootters}, Wootters' Eqs.~(5), (8)--(10)) gives
+$\EF(\rho_s)=F(s)=h_2(1/5)\simeq0.72192809$.
 The logical occupation vector with $n$ pairs in $\ket{11}$ is the equal
 superposition of $\ket{x}_A\ket{x}_B$ over strings $x$ with $n$ ones.
 Tracing out Bob kills cross terms between strings and leaves Alice uniform
 on these $\binom Nn$ strings. Thus $M_N$ is diagonal in
-occupation. The two-row sector $(N-j,j)$ contributes $f_j$ such
-coordinates for $j\le n\le N-j$. One way to count them is to take a
-condensate with Schmidt weights $p,1-p$. In Matsumoto--Hayashi,
-Appendix~C, the sector probability just after Eq.~(C2) becomes
-\[
- f_j\,\frac{p^{N-j+1}(1-p)^j-p^j(1-p)^{N-j+1}}{p-(1-p)}
-   = f_j\sum_{n=j}^{N-j}p^{N-n}(1-p)^n .
-\]
-The coefficient of each monomial counts that sector's coordinates at the
-given weight, by taking the trace against Alice's diagonal product state.
-The coefficients are unique since division by $p^N$ gives a polynomial in
-$(1-p)/p$ for $0<p<1$, with the value at $p=1/2$ obtained by continuity.
-With the dictionary's $f_j$ and $c_{N,n}$ this gives
+occupation. Count by total spin: the type $(N-j,j)$ is total spin
+$N/2-j$ with multiplicity $f_j$; the strings of weight $n$ span the eigenspace
+$S_z=N/2-n$, and each spin multiplet with $j\le\min(n,N-n)$ contains exactly
+one vector of it (Matsumoto--Hayashi say the same below their Eq.~(2)). So
+Alice's uniform state on these strings lies in type $j$ with probability
+$f_j/\binom Nn$. With the dictionary's $f_j$ and $c_{N,n}$ this gives
 \[
  (M_N)_{nn}=\frac{c_{N,n}}{N}=
  \frac{1}{N\binom Nn}\sum_{j=0}^{\min(n,N-n)} f_j\log_2 f_j ,
@@ -195,7 +200,7 @@ $-v\sqrt{(n+1)(N-n)}/N$ between neighbouring occupations, since $X$
 changes one logical mode into the other. Its least eigenvalue plus $vs$
 bounds the level below. The script chooses $v$ so a real lowest
 eigenvector has $X$-mean $s$, then averages its projector with its
-occupation reversal $n\mapsto N-n$. This preserves the energy and
+occupation reversal $n\mapsto N-n$. This preserves the yield and
 $X$-mean, cancels the $Z$-mean, and the $Y$-mean vanishes by reality.
 Thus the state tests the matching upper bound. At $N=1,2$ all yields
 are zero. The deterministic calculation gives, in bits per pair,
@@ -207,12 +212,13 @@ are zero. The deterministic calculation gives, in bits per pair,
 \]
 For $\delta_k^S$ the sector dimensions are
 $\dim U_{(k-j,j)}^A=k-2j+1$ (Matsumoto, Eq.~(22)).
-Minimising the right side of \eqref{eq:bof-block} over $k$ gives one bit
-for $N=2,\ldots,8$, while the gap at $N=8$ is $0.40563939$.
+Minimising the right side of \eqref{eq:bof-block} over $k$ gives the
+trivial $k=1$ value, one bit, for $N=2,\ldots,8$, while the gap at $N=8$ is
+$0.40563939$.
 At $N=32,128,512$ the gaps are $0.14790188,\ 0.04433675,\ 0.01297722$,
 against bounds $1,\ 0.92366366,\ 0.62166796$, respectively.
 The largest one-pair constraint error was below $3.5\times10^{-14}$ and
-the state and field energies agreed within $2.0\times10^{-14}$ (absolute
+the state and field yields agreed within $2.0\times10^{-14}$ (absolute
 comparison tolerance $10^{-10}$, field root tolerance $10^{-13}$).
 The script also compares the numerical minimum at $N=3$ with the
 closed form $(1+s-\sqrt{(1-s)(1+3s)})/12$.
@@ -227,6 +233,16 @@ A single number $k$ answers two questions. How many particles does Alice
 need to read an orbital's entropy, and how many can the last particle's
 ensemble describe accurately? Equation~\eqref{eq:bof-block} keeps those
 errors visible. At rank one the only feasible preparation is the condensate,
-so the entire gap is already bounded by $\delta_N^S$. How much of the
-additional loss at higher rank is intrinsic remains open here.
+so the entire gap is already bounded by $\delta_N^S$. The natural headline
+is $\EF=\sup_NL_N^S=\lim_NL_N^S$, which needs only superadditivity and the
+last particle; the rate is a by-product of the route. It is not the truth:
+for two qubits the block bound drops below $\EF(\rho_s)$ only from about
+$N=300$ and the rate \eqref{eq:bof-rate} only from about $N=2700$, while the
+computed gaps satisfy $\text{gap}\cdot N/\log_2N\approx0.81$ at $N=128$ and
+$0.74$ at $N=512$ (the reviewer found $0.15$--$1.16$ on fourteen states up to
+$N=2048$). The gap behaves like $\log N/N$; the cube root is an artefact of
+passing through the trace norm. Proving the true order is \texttt{bo-rate}.
+The bound is also asymmetric in Alice and Bob; since their permutation types
+coincide on $\Sym^N(A\otimes B)$, $\log_2d_A$ may be replaced by
+$\log_2\min(d_A,d_B)$ throughout.
 \end{remark}
