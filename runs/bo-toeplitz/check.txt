@@ -1,0 +1,66 @@
+bo-toeplitz check; command: bin/light -- .venv/bin/python test/bo-toeplitz/check_bo_toeplitz.py
+git HEAD 96ae765; cvxpy 1.9.4, Clarabel; SDP tol 1e-09; slack 2e-06
+
+Q1 self-tests
+  max |marginal(|z;N>) - |z><z|| = 5.55e-16; T_N(1)=I and T_N(y_Z)=(dG(Z)+trZ)/(N+2) hold exactly for N=2,5,9
+  real reduction vs complex Hermitian SDP at Bloch (0.5,0.2,0.5), N=4,8: max difference 4.5e-09
+
+Q2 two-sided bounds (min over states of the slack; negative = violation)
+  absZ: done
+  negabsZ: done
+  Z2: done
+  (a) smallest slack -7.182e-11
+  (b) smallest slack +1.728e-01
+  (c) smallest slack +3.296e-01
+  (d) smallest slack +3.030e-02
+  (e) smallest slack +6.094e-10
+  (f) smallest slack +2.356e-01
+  largest (L-R)/eps_N when L>R: 0.5571; largest (R-L)/min(b_N, eta_N osc) when R>=L: 0.5939
+
+  |y_Z| table: N, L(I/2), eps_N, L((0.3,0,0.4)) - R, b_N, eta_N
+    2  0.375000  0.785268  +0.050000  1.333333  0.333333
+    3  0.375000  0.733172  +0.000000  1.250000  0.285714
+    4  0.312500  0.688093  -0.004167  1.094427  0.250000
+    5  0.312500  0.648854  -0.009375  0.983163  0.222222
+    6  0.273438  0.614496  -0.022656  0.898786  0.200000
+    8  0.246094  0.557440  -0.025937  0.777778  0.166667
+   10  0.225586  0.512214  -0.033857  0.693932  0.142857
+   12  0.209473  0.475614  -0.031428  0.631623  0.125000
+   16  0.185471  0.420097  -0.031457  0.543895  0.100000
+   20  0.168188  0.379888  -0.029387  0.484055  0.083333
+   24  0.154981  0.349241  -0.026420  0.440000  0.071429
+   30  0.139950  0.314549  -0.023087  0.391469  0.058824
+
+Q3 rho = I/2, f = |y_Z|: exact Dicke-diagonal LP vs SDP
+  N= 2: LP exact 0.3750000000  SDP 0.3750000003  C(N+1,N/2)/2^(N+1) = 0.3750000000 equal: True
+  N= 3: LP exact 0.3750000000  SDP 0.3750000001  c_(N-1)/2 = 0.3750000000 equal: True
+  N= 4: LP exact 0.3125000000  SDP 0.3125000000  C(N+1,N/2)/2^(N+1) = 0.3125000000 equal: True
+  N= 5: LP exact 0.3125000000  SDP 0.3125000002  c_(N-1)/2 = 0.3125000000 equal: True
+  N= 6: LP exact 0.2734375000  SDP 0.2734375000  C(N+1,N/2)/2^(N+1) = 0.2734375000 equal: True
+  N= 8: LP exact 0.2460937500  SDP 0.2460937500  C(N+1,N/2)/2^(N+1) = 0.2460937500 equal: True
+  N=10: LP exact 0.2255859375  SDP 0.2255859375  C(N+1,N/2)/2^(N+1) = 0.2255859375 equal: True
+  N=12: LP exact 0.2094726562  SDP 0.2094726563  C(N+1,N/2)/2^(N+1) = 0.2094726562 equal: True
+  N=16: LP exact 0.1854705811  SDP 0.1854705812  C(N+1,N/2)/2^(N+1) = 0.1854705811 equal: True
+  N=20: LP exact 0.1681880951  SDP 0.1681880954  C(N+1,N/2)/2^(N+1) = 0.1681880951 equal: True
+  N=24: LP exact 0.1549810171  SDP 0.1549810175  C(N+1,N/2)/2^(N+1) = 0.1549810171 equal: True
+  N=30: LP exact 0.1399499341  SDP 0.1399499345  C(N+1,N/2)/2^(N+1) = 0.1399499341 equal: True
+  N= 7: LP exact 0.2734375000  SDP 0.2734375002  c_(N-1)/2 = 0.2734375000 equal: True
+  N= 9: LP exact 0.2460937500  SDP 0.2460937503  c_(N-1)/2 = 0.2460937500 equal: True
+  N=11: LP exact 0.2255859375  SDP 0.2255859375  c_(N-1)/2 = 0.2255859375 equal: True
+  largest |LP - SDP| = 4.16e-10
+
+Q4 sharpness, f = +-dist(., |0>), rho_delta = diag(1-delta, delta)
+  N=4: E sqrt(1-U) = 0.36940837, eps_N(+dist) = 0.36940837, b_N(-dist) = 0.64721360, ratio 0.5708
+     delta=1e-02: R-L(+dist) = -0.364805  R-L(-dist) = +0.276797
+     delta=1e-04: R-L(+dist) = -0.369362  R-L(-dist) = +0.359482
+     delta=1e-06: R-L(+dist) = -0.369408  R-L(-dist) = +0.368409
+  N=10: E sqrt(1-U) = 0.25850974, eps_N(+dist) = 0.25850974, b_N(-dist) = 0.39242044, ratio 0.6588
+     delta=1e-02: R-L(+dist) = -0.255490  R-L(-dist) = +0.171435
+     delta=1e-04: R-L(+dist) = -0.258480  R-L(-dist) = +0.248639
+     delta=1e-06: R-L(+dist) = -0.258509  R-L(-dist) = +0.257511
+  N=30: E sqrt(1-U) = 0.15727741, eps_N(+dist) = 0.15727741, b_N(-dist) = 0.21186337, ratio 0.7424
+     delta=1e-02: R-L(+dist) = -0.155546  R-L(-dist) = +0.080869
+     delta=1e-04: R-L(+dist) = -0.157260  R-L(-dist) = +0.147513
+     delta=1e-06: R-L(+dist) = -0.157277  R-L(-dist) = +0.156280
+
+SDPs solved: 427; flagged inaccurate by the solver: 3; largest marginal residual 7.2e-10; most negative eigenvalue -3.0e-08
