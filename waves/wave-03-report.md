@@ -18,6 +18,8 @@ Status lives in `dag.md`; nothing below is "proved" unless its row says accepted
 - 11:22Z: `bo-hbar` draft landed (829eecf): commutator exact, variance, overlap, coherent-state limit with a sharp 1/N rate; the node says nothing in it is a new theorem (Lieb–Solovej, Nam–Seiringer read locally). Attacker dispatched.
 - 11:24Z: `bo-limits` (vital) draft landed (d1894d8): E_C = lim_n lim_N L_N^S(ρ^⊗n)/n; fixed-N bound log₂(N!)/(2Nn) holds; pure crossover min(S, a/2) with explicit finite bounds; sufficient diagonal log₂r + 2log₂r_A (only Alice's support matters), necessary liminf log₂N/n ≥ 2E_C; pure states exact at 2S. Attacker dispatched.
 - 11:24Z: Book pass done on eleven nodes (0653185); rf-flat not restated for every symmetric J (not the same proof), and its remark that it 'holds verbatim' was too strong and was replaced. Astra checks that no statement changed content.
+- 11:25: `al-flow` draft (d34ef73): exact path, excess = tail integral of the residual variance, a computable dual-gap certificate, field bound giving O((r−1)τ ln(1/τ)) for Lipschitz costs; the transport/diffusion flow of the session is stated as a guess with what is missing. Attacker dispatched.
+- 11:25: Astra's sharpening of `bo-lastparticle` (96ae765, separate fragment): e_k ≤ min{2, (2+√2)(r−1)k/N} for all k ≤ N, no λ_min; optimal coefficient between 2 and 2+√2; 1,572 checks to N = 30. Review by a fresh Opus.
 
 ## Verdicts
 
