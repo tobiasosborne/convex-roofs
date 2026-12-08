@@ -6,8 +6,8 @@ Rounds: 1 of at most 3 (in progress)
 |---|---|---|---|
 | GPT-6.2 Astra (A) | 6/10 | | |
 | Gemini Neon (G) | waiting (Gemini quota on hold) | | |
-| Muse Wonder Full (M) | pending | | |
-| Claude Opus 5.5 (C) | pending | | |
+| Muse Wonder Full (M) | 6/10 | | |
+| Claude Opus 5.5 (C) | 7/10 | | |
 
 ## Findings
 
@@ -23,3 +23,21 @@ Rounds: 1 of at most 3 (in progress)
 | A8 | Astra | 1 | blocker | Distillable entanglement from copies of rho is not a roof; C9's heading is wrong; C5 must name its repeated-block source. | Accept. Reword C5, C9 and Q3. | fixed |
 | A9 | Astra | 1 | major | Dephasing refutes M6 as stated: extreme-law criterion changes and the Bose sector is not preserved. | Accept. Record the counterexample in §7; restate M6 over input means. | fixed |
 | A10 | Astra | 1 | major | Many symbols in §2 lack definitions and examples for the intended reader. | Accept. Notation paragraph at the head of §2 with the smallest examples; traceless convention. b_N, alpha, Delta deferred to their nodes (said so in the plan). | fixed |
+| M1 (= A2) | Muse | 1 | blocker | Br3 loses the factor 1/N. | Accept; fixed with A2. | fixed |
+| M2 (with A5) | Muse | 1 | blocker | A8, B9, C1 drop hypotheses (h^2<lambda_min; B>0 invertible; superadditivity is an operator inequality on labelled particles, expectations on bosons). | Accept; all three printed. | fixed |
+| M3 (with C3) | Muse | 1 | major | C2 prints the Husimi-route bound with eta_N while the main line claims B6; C6's lambda_min-free diagonal holds only through B6. | Accept. C2 now lists both proofs; main line uses B6, explicit bound is a guess for the node; C6 sufficiency tagged drafted (bos 15). | fixed |
+| M4 | Muse | 1 | major | The proposed graph has a cycle (al-entropic <-> an-curvature) and wrong edges (A2<-A1, sy-smoothed-ef<-sy-sectors, missing Devetak-Winter input). | Accept. New node an-fieldfit; edges fixed; in-devetakwinter and in-schmidt added. | fixed |
+| M5 | Muse | 1 | major | D3 verified tag covers an unverified operator-norm claim; a fifth loose citation; the neon draft is empty. | Accept. D3 retagged; citations listed; neon described as an outline. | fixed |
+| M6 | Muse | 1 | major | Continuity of the roof across ranks is missing; E1 and E5 need it. | Accept. Added to A2 and as node rf-continuity. | fixed |
+| M7 | Muse | 1 | major | No complexity scope; B4-B8 not placed against the symmetric-extension hierarchy. | Accept. Scope paragraph (dimensions, Gharibian, Huang) and placement in Book candidate 4. | fixed |
+| M8 | Muse | 1 | major | C5 hides two limits and a minimum over all bosonic states; C8 does not connect to C5. | Accept. Q4 answered no as stated; C5 names the repeated-block source; C8 link recorded as open. | fixed |
+| M9 (with A10, C5) | Muse | 1 | major | Undefined notions (touching test, face, moment map, t(K2), ess inf, alpha, Kempf-Ness, irreducible). | Accept. Notation paragraph extended; D1 and D5 marked as pointers a node must teach. | fixed |
+| M10 (with C4) | Muse | 1 | major | Even the natural DH uses are proved without the theorem. | Accept in part. Free bosons and smoothed formation moved to forced. Z_1 stays natural: its proof in anal 11 is the hat-box law, which is the theorem for the diagonal unitaries. | fixed |
+| C1 (= A1) | Opus | 1 | blocker | E5 false as stated at fixed tau. | Accept; fixed with A1. | fixed |
+| C2 | Opus | 1 | major | Operators versus vectors is a false opposition: L^2 on pure states is the charge-zero, pair-free part of the Fock space over V + conj(V), inner products equal up to c_l. Step 3 of the thesis holds after doubling. | Accept. Story step 3, B1, Book candidate 3, Q1 and fd-fock rewritten; vector form tagged numerics (five cases) until a node proves it. | fixed |
+| C3 (with M3) | Opus | 1 | major | The main-line edge bo-lastparticle -> bo-formation is not real; C2's proof does not use B6. | Accept; see M3. | fixed |
+| C4 (with M10) | Opus | 1 | major | The smoothed formation roof needs only the codimension k of the product states; the gloss on k was false. | Accept. Moved to forced; k explained as complex codimension; summary says the theorem has computed no roof. | fixed |
+| C5 (with A10, M9) | Opus | 1 | major | About twenty notions undefined. | Accept. Notation paragraph; b_N and Delta deferred to their nodes, said so. | fixed |
+| C6 | Opus | 1 | minor | fd-ensembles both vital and not vital; A2 does not use A1. | Accept. Main line starts at rf-duality. | fixed |
+| C7 (= A2) | Opus | 1 | minor | Br3 factor 1/N. | Accept. | fixed |
+| C8 | Opus | 1 | minor | Four citations point to the wrong place (LNR Thm 2.1, M-H Lemma 1, VDC eq. (12), Christandl eq. (2.5)). | Accept; corrected. | fixed |
