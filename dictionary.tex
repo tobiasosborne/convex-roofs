@@ -1,0 +1,199 @@
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,bm}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{microtype,enumitem,booktabs,array}
+\usepackage[hidelinks]{hyperref}
+\input{nodes/macros}
+\title{Dictionary, version 0}
+\author{}\date{2026-12-08 (v0, seed)}
+\begin{document}\maketitle
+Every symbol, definition and convention used by the nodes, the code and the summary is stated here
+once. Nodes use these entries and do not redefine them; a node that needs a new or changed entry
+proposes it at the end of its file and the orchestrator merges it. Changing an entry means checking
+everything that uses it.
+
+This version was seeded from the session in \texttt{session/package/}. \textbf{Entries are
+definitions only. No entry asserts a theorem}; where a definition presupposes a fact (that a
+minimum is attained, that an optimal witness exists) the node that proves the fact is named. The
+session's files use clashing notation. Section~\ref{sec:clashes} lists the clashes and which
+symbol wins.
+
+\section{Ambient objects}
+\begin{description}[leftmargin=1.2em]
+\item[State and support.] $\rho$ is a density matrix on a finite-dimensional complex Hilbert space.
+$V=\supp\rho$, $r=\dim V$ is the rank, and $\lambda_{\min}=\lambda_{\min}(\rho|_V)>0$ is the least
+eigenvalue of $\rho$ on $V$. The letter $\lambda$ without subscript is reserved for Young diagrams.
+\item[Pure states.] A pure state is a unit vector $z\in V$ modulo phase, or equivalently the
+projector $P_z=\ket z\bra z$. The set of pure states of $V$ is the projective space
+$\CP^{r-1}$. A function of pure states is written $f(z)$ or $f(P)$.
+\item[Invariant measure.] $\nu$ is the probability measure on $\CP^{r-1}$ invariant under the
+unitary group of $V$.
+\item[Distance.] $\operatorname{dist}(P,Q)=\tfrac12\norm{P-Q}_1=\sqrt{1-\Tr PQ}$.
+\item[Oscillation, modulus.] $\osc f=\max f-\min f$. A modulus of continuity of $f$ is a
+nondecreasing $m_f:[0,1]\to[0,\infty)$ with $m_f(h)\to0$ as $h\to0$ and
+$\abs{f(P)-f(Q)}\le m_f(\operatorname{dist}(P,Q))$. $\operatorname{Lip}(f)$ is a Lipschitz constant
+for the same distance.
+\item[Logarithms and entropies.] $\log_2$ and bits for all entropies; $\ln$ is the natural
+logarithm. $S$ is the von Neumann entropy, $H$ the Shannon entropy, $h_2$ the binary entropy,
+$D(\cdot\Vert\cdot)$ the relative entropy. Thermal quantities (free energy, temperature $T$) use
+the natural logarithm and $k_B=1$; a node that mixes the two says so.
+\end{description}
+
+\section{Roofs}
+\begin{description}[leftmargin=1.2em]
+\item[Cost.] $f$ is a real continuous function on $\CP^{r-1}$.
+\item[Ensemble measure, barycentre.] An ensemble measure is a Borel probability measure $\mu$ on
+$\CP^{r-1}$. Its barycentre is $\int P\,\dd\mu(P)$. $\mathcal M(\rho)$ is the set of ensemble
+measures with barycentre $\rho$. A finitely supported $\mu=\sum_i p_i\delta_{P_i}$ is an ensemble
+or decomposition $\rho=\sum_i p_iP_i$; its points are atoms or rays.
+\item[Convex roof.] $\roof_f(\rho)=\min_{\mu\in\mathcal M(\rho)}\int f\,\dd\mu$. (Attainment:
+node \texttt{rf-duality}.) The user's ``convex hull'' of a function on pure states and the notation
+$f^\cup$ mean the same object. A $\mu$ attaining the minimum is an optimal measure, or an optimal
+ensemble if finitely supported.
+\item[Witness.] A witness, or field, is a Hermitian operator $W$ on $V$. Its symbol is
+$y_W(P)=\Tr(WP)$. The witness-adjusted cost is $g_W=f-y_W$, with minimum $e(W)=\min_P g_W(P)$
+and contact set $\mathcal C(W)=\{P: g_W(P)=e(W)\}$. The dual value of $W$ is $\Tr(W\rho)+e(W)$.
+An optimal witness is one whose dual value equals $\roof_f(\rho)$ (existence:
+\texttt{rf-duality}).
+\item[Certified interval.] A pair $L\le U$ with a proof that $L\le\roof_f(\rho)\le U$, where $U$
+is the cost of an explicit ensemble whose barycentre equals $\rho$ exactly, and $L$ is the dual
+value of an explicit $W$ with a proved lower bound in place of $e(W)$. ``Certified'' is used in
+the sense of rule~6 of \texttt{CLAUDE.md}: exact arithmetic, checked by independent code.
+\item[Polynomial cost.] $f$ has degree $k$ if $f(z)=\bra{z^{\otimes k}}K_k\ket{z^{\otimes k}}$ for
+a Hermitian $K_k$ on $\Sym^kV$; equivalently $f$ is a bihomogeneous polynomial of bidegree
+$(k,k)$ in $(z,\bar z)$ restricted to the unit sphere.
+\end{description}
+
+\section{Symmetric powers and harmonics}
+\begin{description}[leftmargin=1.2em]
+\item[Symmetric power.] $\Sym^NV$ with projector $\Pi_{\rm sym}$ and dimension
+$D_N=\binom{N+r-1}{r-1}$.
+\item[Harmonics.] $\mathcal H_\ell$ is the space of functions on $\CP^{r-1}$ given by traceless
+bihomogeneous polynomials of bidegree $(\ell,\ell)$. $\Pi_\ell$ is the orthogonal projection of
+$L^2(\nu)$ onto $\mathcal H_\ell$.
+\item[Three indices.] Harmonic degree $\ell$, occupation $N$, and number of channel uses or coding
+block length $n_{\rm uses}$ are different things and are never identified.
+\end{description}
+
+\section{The bosonic side}
+\begin{description}[leftmargin=1.2em]
+\item[Condensate.] $\ket{z;N}=\ket z^{\otimes N}\in\Sym^NV$.
+\item[Lift of a measure.] $\Gamma_N[\mu]=\int P_z^{\otimes N}\,\dd\mu(z)$, a state on $\Sym^NV$.
+\item[Marginals.] For a state $\Gamma$ on $\Sym^NV$, $\Gamma^{(k)}$ is its $k$-particle marginal,
+normalised to trace one. $\Gamma^{(1)}$ is the one-body density.
+\item[Second quantisation.] For an operator $W$ on $V$,
+$\dG(W)=\sum_{i=1}^N W_i$ restricted to $\Sym^NV$.
+\item[Hamiltonian of a polynomial cost.] For $f$ of degree $k$ and $N\ge k$,
+$H_N=\binom Nk^{-1}\sum_{\abs I=k}(K_k)_I$ on $\Sym^NV$. It is intensive: its expectation in
+$\ket{z;N}$ is $f(z)$.
+\item[Toeplitz operator, Husimi density, Berezin transform.] For a state $\Gamma$ on $\Sym^NV$,
+\[
+T_N(f)=D_N\int f(P)\,P^{\otimes N}\,\dd\nu(P),\qquad
+p_\Gamma(P)=D_N\Tr(\Gamma P^{\otimes N}),\qquad
+B_Nf(Q)=\Tr\big(Q^{\otimes N}T_N(f)\big).
+\]
+\item[Level minima.] All minima are over states $\Gamma$ on $\Sym^NV$.
+\begin{align*}
+L_N^{\rm pol}(f;\rho)&=\min_{\Gamma^{(1)}=\rho}\Tr(H_N\Gamma), &
+L_N^{T}(f;\rho)&=\min_{\Gamma^{(1)}=\rho}\Tr(T_N(f)\Gamma),\\
+U_N(f;\rho)&=\min_{\Gamma^{(1)}=\gamma_N}\Tr(T_N(f)\Gamma), &
+\gamma_N&=\frac{(N+r)\rho-I}{N}\quad\text{(shifted marginal)}.
+\end{align*}
+$L_N^S$ is defined in Section~\ref{sec:formation}.
+\item[Error terms.] $\varepsilon_N=\E\,m_f(\sqrt{1-U})$ with $U\sim\mathrm{Beta}(N+1,r-1)$.
+$\delta_N$ is any proved bound on $\norm{B_Nf-f}_\infty$.
+\[
+\eta_N=\frac{1-r\lambda_{\min}}{1+N\lambda_{\min}},\qquad
+\tilde\eta_N=\frac{\lambda_{\min}^{-1}-r}{N}.
+\]
+$\eta_N$ belongs with $L_N^T$ and $\tilde\eta_N$ with $U_N$.
+\item[Effective Planck constant.] $\hbar_{\rm eff}=1/N$.
+\end{description}
+
+\section{Entropic regularisation}
+\begin{description}[leftmargin=1.2em]
+\item[Search temperature.] $\tau>0$. It is a parameter of an algorithm and not a physical
+temperature; the physical temperature of \texttt{rf-thermal} is $T$.
+\item[Regularised roof.] $\roof_\tau(\rho)=\min_{\mu\in\mathcal M(\rho)}
+\big\{\int f\,\dd\mu+\tau D(\mu\Vert\nu)\big\}$, relative entropy in nats.
+\item[Gibbs density.] $p_\tau\propto\exp(-g_{W_\tau}/\tau)$ with respect to $\nu$, where $W_\tau$
+is the witness for which $p_\tau\nu\in\mathcal M(\rho)$ (existence and uniqueness:
+\texttt{al-entropic}).
+\item[Hessian at a contact.] $G$ is the Hessian of $g_W$ at a point of $\mathcal C(W)$ in real
+Darboux coordinates for the Fubini--Study symplectic form. A contact is nondegenerate if $G>0$.
+\end{description}
+
+\section{Entanglement of formation}\label{sec:formation}
+\begin{description}[leftmargin=1.2em]
+\item[Bipartite orbitals.] $V\subseteq A\otimes B$ with $d_A=\dim A$, $d_B=\dim B$. A unit vector
+of $A\otimes B$ is written as a coefficient matrix $Z$ with $\Tr ZZ^\dagger=1$; its reduced state
+on $A$ is $\sigma=ZZ^\dagger$ and its entropy of entanglement is $S(\sigma)$, in bits.
+\item[Formation and cost.] $\EF(\rho)=\roof_f(\rho)$ for $f(Z)=S(ZZ^\dagger)$. $\EC$ is the
+entanglement cost, the asymptotic rate of ebits needed to prepare $\rho$ by LOCC.
+\item[Schur sectors.] $\lambda\vdash N$ is a Young diagram with at most $d_A$ rows. $[\lambda]$ is
+the irreducible representation of the symmetric group $S_N$ and $f^\lambda=\dim[\lambda]$.
+$U_\lambda$ is the irreducible representation of the unitary group of $A$. $\Pi_\lambda^A$ is the
+projector onto the $\lambda$-isotypic subspace of $A^{\otimes N}$.
+\item[Schur yield.] $C_N=\sum_{\lambda\vdash N}\log_2f^\lambda\;\Pi_\lambda^A\otimes I_{B^N}$ and
+$M_N=C_N/N$, compressed to $\Sym^NV$.
+\item[Schur level minimum.] $L_N^S(\rho)=\min_{\Gamma^{(1)}=\rho}\Tr(M_N\Gamma)$ over states on
+$\Sym^NV$.
+\item[Schur error term.] $\delta_N^S=\frac1N\log_2\sum_{\lambda\vdash N}\dim U_\lambda$.
+\end{description}
+
+\section{The two-qubit model}
+\begin{description}[leftmargin=1.2em]
+\item[Family.] In the logical basis $\ket{00},\ket{11}$ with logical Pauli operator $X$:
+$\rho_s=(I+sX)/2$, $0<s<1$.
+\item[Rate function.] $F(s)=h_2(t_*)$ with $t_*=\tfrac12(1-\sqrt{1-s^2})$. (That
+$F(s)=\EF(\rho_s)$ is \texttt{in-wootters}; that it equals $\EC(\rho_s)$ is \texttt{in-ecost}.)
+\item[Orbital coordinates.] $\sqrt{1-t}\,\ket{00}+e^{\ii\phi}\sqrt t\,\ket{11}$ with population
+$t\in[0,1]$ and phase $\phi$; $u(t)=\sqrt{t(1-t)}$, $x(t)=2u(t)$.
+\item[Field and energy.] $b=F'(s)$, $W=bX$, $g(t,\phi)=h_2(t)-b\,x(t)\cos\phi$. At a minimum of
+$g$: $a=g_{tt}$, $d=g_{\phi\phi}$. $\omega(s)$ is the harmonic frequency there
+(\texttt{bo-omega}).
+\item[Occupation matrix.] $n$ is the number of bosons in $\ket{11}$. $\hat K_N=C_N-b\,\dG(X)$
+compressed to the two logical modes, with diagonal entries $c_{N,n}$ and
+$f_j=f^{(N-j,j)}=\binom Nj-\binom N{j-1}$.
+\end{description}
+
+\section{Fisher information}
+\begin{description}[leftmargin=1.2em]
+\item[Variance.] $\Var_P(A)=\Tr(PA^2)-\Tr(PA)^2$ for Hermitian $A$.
+\item[Quantum Fisher information.] Symmetric-logarithmic-derivative convention: $L$ solves
+$\tfrac12(\rho L+L\rho)=-\ii[A,\rho]$ and $\FQ(\rho,A)=\Tr(\rho L^2)$, so that
+$\FQ(P,A)=4\Var_P(A)$ on pure states.
+\item[Two-copy observable.] $K_A=\tfrac12(A\otimes I-I\otimes A)^2$ on $V\otimes V$.
+$\Sep(\rho,\rho)$ is the set of separable states on $V\otimes V$ with both marginals equal to
+$\rho$.
+\end{description}
+
+\section{Session notation and what replaces it}\label{sec:clashes}
+\noindent The session's four projects were written separately and disagree. The right-hand column
+is binding.
+
+\medskip\noindent
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.47\textwidth}>{\raggedright\arraybackslash}p{0.47\textwidth}@{}}
+\toprule
+In the session & Here\\
+\midrule
+Level index $m$ (\texttt{THEORY.md}) & $N$\\
+$m=\lambda_{\min}$ (note, eq.~(2)); $\lambda=\lambda_{\min}$ (\texttt{THEORY.md}) & $\lambda_{\min}$; $\lambda$ is a Young diagram\\
+$\eta_m=(\lambda^{-1}-r)/m$ (\texttt{THEORY.md}) & $\tilde\eta_N$\\
+$\eta_N=(1-rm)/(1+Nm)$ (note) & $\eta_N$\\
+Modulus $\omega$, $\omega_f$ (\texttt{THEORY.md}) & $m_f$; $\omega$ is a frequency\\
+Metric $d(P,Q)$ (\texttt{THEORY.md}) & $\operatorname{dist}(P,Q)$; $d$ is $g_{\phi\phi}$\\
+Cap or grid radius $h$ & $h$ (radius); $h_2$ is the binary entropy\\
+$L_N$ for the polynomial level minimum (note \S01) & $L_N^{\rm pol}$\\
+$L_N$ for the Schur level minimum (\texttt{Formation\_Fock.md}) & $L_N^S$\\
+$U_m$, $\gamma_m$, $\delta_m$, $b_{m,\ell}$ (\texttt{THEORY.md}) & $U_N$, $\gamma_N$, $\delta_N$, $b_{N,\ell}$\\
+$\delta_N$ for the Schur bound (\texttt{Formation\_Fock.md}) & $\delta_N^S$\\
+Invariant measure $\dd z$ (note) & $\nu$\\
+$\nu$ for the Husimi probability of a level optimiser (note \S01) & $p_\Gamma\,\nu$\\
+$\mathcal R_f$ (note), $f^\cup$, ``convex hull'' & $\roof_f$\\
+$D$ for a diagonal matrix, for $K\otimes I-W$, and for the pair annihilator & local to a node; $D_N$ is a dimension\\
+$G$ for the Gram matrix $V^\dagger V$ (\texttt{THEORY.md}) & local to a node; $G$ is the Hessian at a contact\\
+\bottomrule
+\end{tabular}
+\end{document}

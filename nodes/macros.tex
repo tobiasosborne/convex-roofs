@@ -1,0 +1,38 @@
+% Shared macros for the dictionary and all theory node files (nodes/<id>.tex). Node files use only
+% these, plus amsmath/amssymb/bm. Do not add macros here; propose them to the orchestrator.
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\CP}{\mathbb{CP}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ip}[2]{\langle #1\vert #2\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\Sep}{\operatorname{Sep}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dG}{\mathrm d\Gamma}
+\newcommand{\roof}{R}          % R_f(rho): the convex roof of f at rho
+\newcommand{\EF}{E_F}          % entanglement of formation
+\newcommand{\EC}{E_C}          % entanglement cost
+\newcommand{\FQ}{F_Q}          % quantum Fisher information (SLD convention)
+% Lamport-style steps: \step{level}{number} Claim. \pf justification
+\newcommand{\step}[2]{\par\smallskip\noindent\hspace*{\dimexpr 1.6em*(#1-1)\relax}$\langle#1\rangle#2.$\ }
+\newcommand{\pf}{\par\noindent\hspace*{2em}\textsc{Proof:}\ }
+\newcommand{\qedstep}[1]{\step{#1}{\textsc{qed}}}
+% Named hypotheses: \hyp{H3}{text} defines; \usehyp{H3} cites.
+\newcommand{\hyp}[2]{\par\smallskip\noindent\textbf{Hypothesis #1.}\ #2\par}
+\newcommand{\usehyp}[1]{\textbf{#1}}
+% Node header: \nodehead{id}{title}{status}{depends-on}
+\newcommand{\nodehead}[4]{\clearpage\section*{\texttt{#1}: #2}\addcontentsline{toc}{section}{\texttt{#1}: #2}
+  \noindent\textbf{Status:} #3.\quad\textbf{Depends on:} #4.\par\medskip}
+\newtheorem*{statement}{Statement}
+\newtheorem*{remark}{Remark}
+\newtheorem*{definition}{Definition}

@@ -1,0 +1,103 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=1in]{geometry}
+\usepackage{microtype,enumitem}
+\usepackage[hidelinks]{hyperref}
+\title{Convex roofs as a many-body problem: summary of the current state}
+\author{}\date{Version 0, repository set up, 8 December 2026}
+\begin{document}\maketitle
+
+\section*{The goal}
+A quantum system that we know only partially is described by a density matrix $\rho$. Such a state
+can be prepared in many ways: draw a pure state $|\psi_i\rangle$ with probability $p_i$, so that
+$\rho=\sum_i p_i|\psi_i\rangle\langle\psi_i|$. The same $\rho$ has infinitely many such
+decompositions, and they are physically indistinguishable.
+
+Suppose a quantity $f$ is defined for pure states. Two examples: the entanglement of a pure state
+of two systems, measured by the entropy of one of them; and the variance of an observable $A$. One
+natural way to extend $f$ to a mixed state is to take the cheapest preparation,
+\[
+  R_f(\rho)=\min\Big\{\sum_i p_i f(\psi_i)\ :\ \sum_i p_i|\psi_i\rangle\langle\psi_i|=\rho\Big\}.
+\]
+This is the \emph{convex roof} of $f$. For the entropy of entanglement it is the
+\emph{entanglement of formation}, a standard measure of how entangled a mixed state is. For the
+variance it turns out to be one quarter of the \emph{quantum Fisher information}, the quantity
+that limits how precisely a parameter can be estimated; this is a theorem of Yu (2013).
+
+A convex roof is hard to compute. The minimisation runs over all decompositions, and deciding
+whether a state is entangled at all is already a computationally hard problem. Closed formulas
+exist only in special cases: the Fisher information, and the entanglement of formation of two
+qubits (Wootters, 1998).
+
+This project asks three questions.
+\begin{enumerate}[label=\Alph*.]
+\item \textbf{Which roofs can be computed exactly?} The Fisher information is one. What is the
+class of functions $f$ for which the same thing happens, and why?
+\item \textbf{How do we compute a roof in general, with a guarantee?} We want an algorithm that
+returns an interval which provably contains $R_f(\rho)$ and which shrinks as the algorithm runs.
+In the worst case this must be slow. Is it fast on typical instances?
+\item \textbf{What is the physics of the problem?} A decomposition of $\rho$ is a probability
+distribution over pure states. If a source draws a pure state once and then emits $N$ identical
+copies of it, the result is a state of $N$ bosons, all in the same single-particle state: a
+condensate. In this language $\rho$ is the density of single particles, $f$ is an energy per
+particle, and the roof is the lowest energy of the gas at fixed single-particle density. We want
+this translation in full, including what local operations and classical communication become,
+and what the quantum fluctuations of the gas say about the original problem.
+\end{enumerate}
+
+\section*{Where things stand}
+\textbf{Nothing has been proved in this repository yet.} It was set up on 8 December 2026 from the
+record of a two-day research conversation between the user and an AI model, kept unchanged in the
+folder \texttt{session/}. That conversation produced notes, proofs and programs on all three
+questions. No second reader, human or machine, has checked them. Part of the conversation survives
+only as notes written afterwards. The project's rule is that a statement counts as proved only
+after it has been rewritten as a step-by-step proof and accepted by a reviewer that is a different
+model from the author. No statement has reached that stage.
+
+What follows is therefore a description of the starting material, not a list of results. Every number
+below is the conversation's own, taken from the files under \texttt{session/package/} that
+\texttt{session/README.md} lists as reproduced.
+
+\paragraph{Question A.} The conversation proposes a test for exactness: a roof is known exactly
+when one can exhibit, at the same time, a linear function of the state that lies below $f$ on all
+pure states, and a decomposition of $\rho$ into pure states at which the two touch. It gives one
+family of functions, a ratio of expectation values, with a closed formula, and it counts
+dimensions for systems of rank three. The derivations are lost. This is the least developed part.
+
+\paragraph{Question B.} The conversation contains three algorithms and programs for them. Each
+returns a certified interval: an explicit decomposition gives the upper end, and an explicit
+linear function below $f$ gives the lower end, with the inequality checked in exact integer
+arithmetic. We re-ran the checking programs here and they reproduce the saved results, with one
+small exception recorded in \texttt{session/README.md}. On 32 random test cases for a
+three-level system the intervals have a median width of 0.009. That is a pilot study and says
+nothing yet about typical behaviour. The conversation also tested the idea that a smooth
+probability density, cooled slowly, concentrates on the pure states of the best decomposition. It
+does so in four test cases; when the minimum is unusually flat the method locates it poorly.
+
+\paragraph{Question C.} This is the most developed part. The conversation argues that the
+entanglement of formation is the limit, as the number of bosons $N$ grows, of the lowest energy of
+a specific many-body observable built from the symmetry of $N$ copies of the system, and it
+computes guaranteed lower bounds from this observable for one two-qubit state up to
+$N=65{,}536$: the bound there is $0.46885668$, against an exact value of $0.46899559$. The
+argument proves that the bounds converge but gives a rate far weaker than the numbers show. For a
+one-parameter family of two-qubit states the conversation derives a formula for the frequency of
+small oscillations of the gas around its ground state in terms of the first and second derivative
+of the entanglement cost of the state. The formula was re-derived independently when the
+repository was set up. A numerical diagonalisation at $N=65{,}536$ gives $2.06522$ against the
+predicted $2.06581$. The proof that the formula describes the true spectrum is an outline for
+this one family. For local operations the conversation gives some exact identities and no theorem.
+
+\section*{What is already known}
+Much of this ground has been walked. The formulation of a roof as a problem with a dual, and an
+algorithm based on it, are in Carrijo, Cardoso and Avelar (2021). T\'oth, Moroder and G\"uhne
+(2015) express the roof of a polynomial function exactly through symmetric states of several
+copies. The link between many identical bosons and probability distributions over pure states is
+the quantum de Finetti theorem. Deciding what in the conversation is new, and what repeats these
+works in other words, is a task in its own right.
+
+\section*{What is open}
+Everything. The work is organised as a list of about fifty statements in the file
+\texttt{dag.md}, each to be proved, checked numerically, or refuted. The three questions above
+appear in it without a precise formulation; finding the right formulation is the first step.
+\end{document}

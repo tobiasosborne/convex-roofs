@@ -1,0 +1,30 @@
+# literature payloads (copyright, size); refs/README.md is the tracked index
+refs/*
+!refs/README.md
+
+# environments, scratch
+.venv/
+/scratch/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# LaTeX build products (PDFs of dictionary, nodes/main and summary are tracked)
+*.aux
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.bbl
+*.blg
+
+# The session package's Original_downloads/ holds the four ZIPs it was assembled from, plus
+# three PDFs and one PNG. All are duplicates of files tracked next to them (session/README.md
+# says how that was checked). They stay on disk so that SHA256SUMS verifies in full.
+/session/package/Original_downloads/
+
+# run logs stay local; runs/ data files are tracked unless large
+runs/logs/
+runs/**/large/
