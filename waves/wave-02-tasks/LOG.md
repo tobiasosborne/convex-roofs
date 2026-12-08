@@ -15,7 +15,7 @@
 | 09:20 | research sh-reference | Astra | …7ed0fbc5 | done 09:34 |
 | 09:21 | fd-ensembles minor fixes | Astra | …6df664f0 | done 09:24, all ten applied |
 | 09:22 | review fd-fock r1 | Opus 5.5 (high) | …997292c9 | ACCEPT (09:28), seven minor fixes |
-| 09:23 | review rf-duality + rf-continuity r1 | Opus 5.5 (high) | …e03e9589 | running |
+| 09:23 | review rf-duality + rf-continuity r1 | Opus 5.5 (high) | …e03e9589 | FIX NEEDED ×2 (09:36): compactness undefined; prior-work remarks wrong |
 | 09:24 | review bo-lift + bo-gap r1 | Opus 5.5 (high) | …b0d4a92c | running |
 | 09:24 | review bo-freebose r1 | Opus 5.5 (high) | …c9fab7d9 | FIX NEEDED (09:31): three majors, all on the DH step |
 | 09:27 | review bo-schur r1 | Opus 5.5 (high) | …40c7a1b4 | running |
@@ -26,3 +26,4 @@
 | 09:31 | revise bo-freebose after r1 | Astra | …fac596b4 | running |
 | 09:32 | review sy-count r1 | Opus 5.5 (high) | …84915b2f | running |
 | 09:35 | review sh-reference r1 | Opus 5.5 (high) | …4ee03772 | running |
+| 09:36 | revise rf-duality + rf-continuity after r1 | Astra | …1f69def8 | running |

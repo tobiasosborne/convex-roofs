@@ -17,3 +17,4 @@
 | 09:28:46 | go (89%/96.1%) | go (35%/39.3%, margin +4.3, falling ~2 points per 15 min with ten Astra jobs) | hold | hold | reviews rf-ratio+rf-flat, bo-lastparticle (Opus); author bo-formation (Astra). Decision: from now on minor editorial fixes after an ACCEPT are made by the orchestrator, to keep Codex for bo-formation and real revisions |
 | 09:31–09:32 | (reading of 09:28:46) | | | | revise bo-freebose (Astra); review sy-count r1 (Opus) |
 | 09:34:50 | go (88%/96.2%) | go (36%/39.3%, +3.3) | hold (weekly 35%/29.7%) | hold (weekly 21%/20.0%) | review sh-reference r1 (Opus) |
+| 09:36 | (reading of 09:34:50) | | | | revise rf-duality + rf-continuity (Astra) |
