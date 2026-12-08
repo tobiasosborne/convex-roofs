@@ -2,7 +2,7 @@
 
 | Time (UTC) | Job | Target | Task id (suffix) | Outcome |
 |---|---|---|---|---|
-| 09:15 | review fd-ensembles r2 | Opus 5.5 (claudeAgent, effort high) | …e510ea10 | running |
+| 09:15 | review fd-ensembles r2 | Opus 5.5 (claudeAgent, effort high) | …e510ea10 | ACCEPT (09:21), ten minor fixes |
 | 09:15 | author rf-duality + rf-continuity | Astra (codex, xhigh) | …5be41530 | running |
 | 09:15 | author fd-fock | Astra | …bd013530 | running |
 | 09:15 | author bo-lift + bo-gap | Astra | …d13282f1 | running |
@@ -13,3 +13,4 @@
 | 09:20 | author bo-schur | Astra | …8a26d2a2 | running |
 | 09:20 | author rf-ratio + rf-flat | Astra | …cb18aab5 | running |
 | 09:20 | research sh-reference | Astra | …7ed0fbc5 | running |
+| 09:21 | fd-ensembles minor fixes | Astra | …6df664f0 | running |

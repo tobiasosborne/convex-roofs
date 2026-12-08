@@ -87,3 +87,175 @@ This node is already very close to "from the Book" `[GUESS]`:
      - Test 4 (mixed discrete+continuous qubit ensemble filtered to non-diagonal $\rho$, canonical eigenbasis remote preparation): max error $3.331\times 10^{-16}$ (tol $10^{-13}$); wrong computational-basis transpose produces discrepancy $2.241\times 10^{-1}$, confirming Major issue 1.
      - Test 5 (qubit and qutrit Scrooge laws vs. Wootters Eqs. (2) and (18), plus inverse map back to uniform density $1$ and $2$): max error $4.441\times 10^{-16}$ (tol $10^{-13}$).
      - Test 6 (swapped-pole POVM preserves probabilities $0.5$ while violating the density condition with overlap $0$ and preparing the swapped state; noisy non-rank-one POVM prepares rank-2 state): max error $2.220\times 10^{-16}$.
+
+# Review of fd-ensembles — round 2
+Reviewer: Claude Opus 5.5
+Verdict: ACCEPT
+
+Every statement in the revised node (`nodes/fd-ensembles.tex`, 248 lines, commit 0e5aff9) is true as
+stated and is proved by the proof given. What remains are fixes to presentation, listed below. They
+are needed before this node can serve as the model for the others, and none needs another review.
+
+## Round-1 issues, one by one
+- **Major 1** (purification and the basis of the transpose; "almost surely"): **fixed**. Lines 30–34
+  fix the standard purification on `V⊗V` and the transpose in the same eigenbasis, and state the
+  conditional state on events with `q(B)>0` and `q`-almost surely.
+- **Major 2** (`J` only for ray laws; padding; the finite formula hidden in the proof): **fixed**.
+  Eq. (fd-J) is now stated for labelled decompositions, with ray laws as a special case. Padding is
+  defined in the statement (lines 118–120) and the finite relation (fd-finite) is displayed.
+- **Major 3** (undefined notions): **fixed**, with one leftover. (a) Dimension is defined (lines 94–97).
+  (b) Purification is defined before Statement 1. It is now also in `dictionary.tex`, so the node
+  redefines it (see minor 5). (c) The `muse-alt` pointer is gone, but its sentence survives without
+  context: "Reversing the exponent of the norm gives `t²/2` there" (line 247). See minor 1.
+- **Minor 1** (null set in step ⟨2⟩1): **fixed** (lines 50, 57).
+- **Minor 2** (outcomes in the rays of `V`): **fixed** (lines 37, 42).
+- **Minor 3** (dictionary sync): **partly fixed**. The node uses "rank-one measurement". Its proposal
+  paragraph still asks to add *purification*, which is already merged. The `q`-null-set clause is
+  still missing from the dictionary entry *Labelled decomposition*.
+- **Minor 4** (hypotheses throughout): **fixed** (line 16).
+- **Minor 5** (adjoint; explicit transport formula and bounds in Statement 3): **fixed**
+  (lines 94, 187–193).
+- **Minor 6** (citation precision): **fixed** (lines 217–231). I checked these against the sources
+  (see Checked).
+
+## Blockers (the statement is false, or the proof has a gap with no visible repair)
+None.
+
+## Major issues (numbered; each: where, what is wrong or missing, what would fix it)
+None.
+
+## Minor issues and nits
+All of these are required, and the orchestrator or the author can make them without another review.
+
+1. **The remark "Is this the natural form?" does not answer its question** (lines 242–248).
+   It repeats facts and ends with a comparison that has lost its context (the `t²/2` sentence). As
+   the model node, it should say in two or three sentences *why* this is the form. The whole content
+   is the boxed identity: its trace is the probability of the event, and normalising it gives the
+   conditional state. An ensemble is a state together with a rank-one measurement. The unitary
+   freedom is the choice of the isometry. The change of weights keeps the measurement and changes the
+   state. It should also say what might be better (see "From the Book"). Either drop the `t²/2`
+   sentence, or say in one clause what it rules out: the plausible inverse weight `Tr(ρP)/r` fails.
+2. **State the characterisation in Statement 1 as the plan does** (lines 42–44). The natural
+   description of the image of `𝓜(ρ)` is "the rank-one measurements on the rays of `V` whose outcome
+   `P` prepares the ray `P`". The density condition `Q(P) ∝ ρ^{-1/2}Pρ^{-1/2}` is the test for it.
+   At present the operational meaning appears only inside a proof step ("which the density condition
+   detects", line 73).
+3. **Put the converse of Statement 2 in the statement** (lines 106–107). "Any isometry … gives a
+   labelled decomposition" does not say which one. State the formula: with `h(x)` defined by
+   `(Jv)(x)=⟨h(x)|v⟩` and `w=√ρ h`, the decomposition is `dq=‖w‖²dα`, `P=|w⟩⟨w|/‖w‖²`, and its
+   measurement is `J^*𝟏_BJ`. Add the uniqueness: for fixed `α`, two isometries give the same `(q,P)`
+   exactly when they differ by a measurable phase. Both facts are proved in step ⟨1⟩2 but are not
+   claimed. For two laws whose complements have different dimensions, also state what step ⟨1⟩3
+   proves: a unitary always exists after each outcome space is enlarged by the other's complement.
+   That is the unitary freedom with no condition at all.
+4. **Remove the `[PROVED]` and `[CITED]` tags** (ten occurrences). No other node uses them. A
+   `[PROVED]` tag inside a node whose status is `draft` conflicts with rule 1 of `CLAUDE.md`. Several
+   tags sit on one-line examples (for instance "The Bell pair … purifies `I/2`"). Status lives in
+   `dag.md` and in the header.
+5. **Do not redefine dictionary entries** (lines 19–21, 234–236). *Purification*, with the standard
+   one `Σ√s_a e_a⊗e_a`, is now in `dictionary.tex`. Cite it, and keep only the null-set clause as the
+   proposed entry.
+6. **"Ambient rays"** (line 36) is undefined, and the dictionary's "pure states" are rays of `V`.
+   Add one clause: the rays of the whole space on which `ρ` acts.
+7. **"Conditional state given `x`"** (line 34). For a continuous label this needs one clause: it
+   means that `P` is the density of the event states `∫_B P dq` with respect to `q`, which is exactly
+   what the sentence before it proves.
+8. **Keep the examples out of the proofs.** Step ⟨2⟩3 (lines 72–75) and step ⟨1⟩3 (lines 163–165)
+   contain qubit examples that prove nothing claimed. Move them to the example paragraphs after the
+   statements. Replace "the opening vectors `z_φ`" with "the vectors `z_φ` of the opening example".
+9. **Split step ⟨1⟩3 of Statement 2.** It proves two unrelated things: the unitary extension, and
+   the dimension of `L²(μ)`. Make them two steps, and say that the second is used only for "In
+   particular … infinitely supported".
+10. **Opening question** (line 9). "If we keep the record" is cryptic. Write "If the source also
+    reports which label it drew, …", and connect the question to the title.
+11. Nit: in the citation of Nielsen, say that his `u_ij` is `conj(U_ij)` here and that he pads the
+    list of eigenvectors, not the ensemble.
+
+## The two standards
+**Elementary.** The node defines on the spot every notion its argument needs: events and Borel events
+(H2), the density of a measurement (dictionary), `L²(q)`, isometry, adjoint, dimension as the size of
+a complete orthonormal family, and partial isometry. Two terms are glossed only implicitly, "ambient
+rays" and "conditional state given `x`" (minors 6 and 7); the argument does not depend on either.
+"Measurable map" is assumed, which is fair for a reader who knows probability. No undefined notion is
+load-bearing, so there is no major issue. Where a reader will stumble:
+- step ⟨2⟩2, lines 64–66 (uniqueness by testing the signs of the entries): correct, but very terse;
+- the density argument in step ⟨1⟩3, lines 155–163: correct and self-contained, but it is the
+  densest paragraph in the node, and the only claim that needs it is the one about infinitely
+  supported laws;
+- the final remark (minor 1).
+The prose is spare. It is sometimes clipped to the point where the reader has to rebuild the
+sentence (for instance lines 9, 67, 164).
+
+**From the Book.** Statement 1 is the right centre. The boxed identity has no phases, treats atoms
+and continuous parts alike, gives remote preparation in one trace, and turns Statement 3 into a
+one-line corollary. Statement 3 is as short as it can be. What I would change:
+- **Make the factorisation the headline of Statement 2.** Write `K=J√ρ`, that is
+  `(Kv)(x)=⟨z(x)|v⟩√(dq/dα)`. The decompositions of `ρ` indexed by `(Ω,α)` are exactly the maps
+  `K:V→L²(α)` with `K^*K=ρ`, up to a pointwise phase, and `K^*𝟏_BK=∫_B P dq`. This needs no
+  `ρ^{-1/2}`, and it is literally the finite theorem `ρ=WW^*` with `W=[√p_i z_i]`, now for measures.
+  The isometry `J` is the polar part of `K`, and the unitary freedom is the uniqueness of the polar
+  decomposition up to the partial isometry `J'J^*`. That is the inevitable form of
+  Schrödinger–HJW. Keep `J` as the bridge to the measurement `M=J^*𝟏J`.
+- **Drop the dimension count, or move it to a remark.** The unitary freedom needs only the partial
+  isometry `J'J^*` and enlargement by the complements (minor 3). This saves about ten lines of
+  measure theory.
+- After minors 1–10 the node is a good model: one question, one identity, three statements that each
+  follow from it, examples on the qubit, and prior work stated precisely.
+
+## Checked (what you verified and how, including numbers and commands)
+1. **Line by line**, Statements 1–3 and every step. Three checks carry the weight:
+   - the bijection of Statement 1 in both directions, `M→(q,P)→M` and `(q,P)→M→(q,P)`, using
+     `t·Tr A=1`;
+   - the transpose computation `Σ√(s_as_b)D_{ab}M_{ba}=Tr(D√ρM√ρ)`;
+   - the converse of Statement 2: `∫|h⟩⟨h|dα=I_V` from the orthonormality of the `Je_a`, phase
+     uniqueness from the event matrices, the extension with equal complements, and enlargement when
+     they differ.
+
+   Also checked:
+   - Statement 3 both ways (`F_ρ∘G_ρ=id`, and the weights multiply to `1` because
+     `Tr(ρG_ρ(P))=1/Tr(ρ^{-1}P)`), and the bounds `[rλ_min, r‖ρ‖]` and
+     `[1/(r‖ρ‖), 1/(rλ_min)]`;
+   - the qubit examples: poles to masses `t, 1−t`; equator weight `2Tr(ρP_{z_φ})=1`; latitude
+     `√t|0⟩+e^{iφ}√(1−t)|1⟩`; north pole `t·1/(2t)=1/2`; equator amplitudes `v_0+e^{−iφ}v_1`;
+   - the separability argument (dyadic boxes, approximation of Borel sets, simple functions dense,
+     Gram–Schmidt).
+
+   No step is false. The statement matches the `dag.md` row and plan item A1 with no weakening; it
+   covers all Borel ray laws and arbitrary labelled decompositions.
+2. **Citations, read locally.**
+   - Halvorson (`refs/halvorson-2003-…/paper.txt`): Lemma 1 and its proof (H is unique on `[Bx]`),
+     Thm. 1 Eq. (6), Thm. 2 Eq. (20) with `B'` finite-dimensional. These match lines 217–221.
+   - Nielsen (`refs/nielsen-1999-ensemble-probabilities-…`): Thm. 2 Eq. (2.2), with eigenvectors
+     normalised to `√λ_j` and zero vectors appended. It matches (fd-finite) with `u_ij=conj(U_ij)`
+     (minor 11).
+   - Wootters (`refs/wootters-2018-…`): Eqs. (7)–(10) (forward map; uniform input gives Scrooge),
+     (15) (inverse in population coordinates), (17) (reciprocal weight), (18) (density). These match
+     lines 227–230.
+3. **Author's check:** `bin/light -- .venv/bin/python scratch/fd-ensembles/check.py`, all checks
+   passed, maximum absolute discrepancy `3.109e-15`.
+4. **My stress test:** `bin/light -- .venv/bin/python scratch/review-fd-ensembles-r2/stress.py`
+   (seed 31337), all 27 checks passed, maximum error `3.8e-14` (tolerance `1e-10`).
+   - **States:** `(d,r)=(3,1),(4,2),(5,3),(6,4)`, non-diagonal, on a proper subspace, with a
+     degenerate spectrum and `λ_min≈2·10⁻⁴`.
+   - **Finite decompositions:** built from (fd-finite) with a repeated ray (two labels on one ray,
+     with different phases).
+   - **Statement 1:** `M`, the recovery of `(q,P)`, and remote preparation through the square root
+     of `M^T` on the standard purification.
+   - **Statement 2:** the isometry, `M=J^*𝟏J`, completion to `U` and the `conj(U)` form, the padded
+     comparison `J'=TJ` and the mixing of lists, the converse from a random isometry into
+     `L²(uniform on 12 points)` that vanishes on 3 points, and phase invariance.
+   - **Statement 3:** forward and inverse maps, both weight bounds, product of weights equal to 1.
+   - **Qubit:** the equator, latitude, poles and a mixed law (atoms plus a circle) at
+     `ρ=diag(0.83,0.17)`.
+   - **Break attempt:** a rank-one measurement on the rays of `V` that fails the density condition
+     (poles swapped). It prepares the other pole at outcome "north", as the statement predicts; it is
+     not of the form `M_μ`.
+5. **Monte Carlo of the Scrooge law:**
+   `bin/light -- .venv/bin/python scratch/review-fd-ensembles-r2/scrooge_mc.py`.
+   - Setup: `r=3`, spectrum `(0.6,0.3,0.1)`, `4·10⁵` invariant samples, seed 7.
+   - Mean weight `1.00019`.
+   - `max|barycentre−ρ|=3.9e-4`, which is Monte Carlo error.
+   - Weights lie in `[0.302,1.798]`, inside the bounds `[0.3,1.8]`.
+   - `max|w·w_inv−1|=1.4e-15`.
+6. **LaTeX:** compiled `nodes/main.tex` with this node alone, in `scratch/review-fd-ensembles-r2/t.tex`
+   (`bin/light -- pdflatex`, two passes). Five pages, no errors, no warnings.
