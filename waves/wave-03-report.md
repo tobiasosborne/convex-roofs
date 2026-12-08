@@ -106,3 +106,22 @@ Symplectic exploration: Muse's file `explore/symplectic-2/muse.md` (9e4e1fa); th
 - Clash with wave 2's standards revisions resolved by scope (pace log, 11:12Z).
 
 ## Open
+
+## Quota at the pause
+
+Last `bin/quota-pace` reading, 11:46Z: Claude weekly 99% (91% at 11:03Z start: about 8 points this
+wave), Codex weekly 39% (38% at start: about 1 point), Gemini weekly 34% (not used: on hold all wave),
+Muse weekly 22% (cache of 09:48Z; one exploration run, one review that failed to start).
+No reset credits or paid extra usage were used by this orchestrator.
+
+## Open questions from the advisor not yet acted on
+
+- 11:37Z: the running example of the overview is to be the rebit (`NORTHSTAR.md`, "The example that
+  runs throughout"; `CLAUDE.md`, "The house example"); the overview writer had already finished v0
+  with the two-qubit family ρ_s, s = 0.6 (e54b7c4) and was not told before the pause.
+- 11:37Z: the nv-novelty question "Has the boson picture been explored?" (leads: symmetric extensions,
+  de Finetti, Lewin–Nam–Rougerie, bosonic RDMFT, classical spin states) was not dispatched. nv-novelty
+  itself already found that `L_N^pol` is the bosonic RDMFT functional of Benavides-Riveros et al. 2020
+  (Eq. (4), (B9)–(B11)) and Liebert–Schilling (Eq. (5)); see `nodes/nv-novelty.md`.
+- New tasks were to carry an "On the circle" paragraph; none was dispatched after 11:37Z except the
+  attack/review tasks already listed.
