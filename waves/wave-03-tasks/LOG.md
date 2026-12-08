@@ -16,7 +16,7 @@ Targets: Opus = Claude Opus 5.5 (`claudeAgent`, effort high); Astra = GPT-6.2 As
 | 11:09 | author rf-fisher (Br3) | Opus | …a6bf5450 | running |
 | 11:09 | author bo-limits (C6, vital) | Opus | …eaf40a71 | done 11:24; draft committed d1894d8; all four parts; sufficient threshold with r_A (new), necessary 2E_C |
 | 11:09 | author sh-series (C3, C4) | Opus | …ecb9c69f | running |
-| 11:09 | author sh-rates (C5, C9) | Opus | …3df447a1 | running |
+| 11:09 | author sh-rates (C5, C9) | Opus | …3df447a1 | done 11:26; draft committed e522e87 |
 | 11:09 | author bo-locc (C8) | Opus | …e392eae3 | running |
 | 11:09 | author bo-rate | Astra | …a2a07f42 | running |
 | 11:09 | author bo-lastparticle sharpening (k/N) | Astra | …19399db4 | done 11:25; fragment committed 96ae765: e_k ≤ min{2,(2+√2)(r−1)k/N} |
@@ -37,3 +37,4 @@ Targets: Opus = Claude Opus 5.5 (`claudeAgent`, effort high); Astra = GPT-6.2 As
 | 11:24 | attack bo-limits | Opus | …059022a1 | running |
 | 11:25 | attack al-flow | Opus | …dd9a71cc | running |
 | 11:25 | review bo-lastparticle-sharp r1 | Opus | …6841c2e3 | running |
+| 11:26 | attack sh-rates | Opus | …894dbc95 | running |

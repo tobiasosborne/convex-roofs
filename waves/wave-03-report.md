@@ -20,6 +20,7 @@ Status lives in `dag.md`; nothing below is "proved" unless its row says accepted
 - 11:24Z: Book pass done on eleven nodes (0653185); rf-flat not restated for every symmetric J (not the same proof), and its remark that it 'holds verbatim' was too strong and was replaced. Astra checks that no statement changed content.
 - 11:25: `al-flow` draft (d34ef73): exact path, excess = tail integral of the residual variance, a computable dual-gap certificate, field bound giving O((r−1)τ ln(1/τ)) for Lipschitz costs; the transport/diffusion flow of the session is stated as a guess with what is missing. Attacker dispatched.
 - 11:25: Astra's sharpening of `bo-lastparticle` (96ae765, separate fragment): e_k ≤ min{2, (2+√2)(r−1)k/N} for all k ≤ N, no λ_min; optimal coefficient between 2 and 2+√2; 1,572 checks to N = 30. Review by a fresh Opus.
+- 11:26: `sh-rates` draft (e522e87): C5 as planned in the council's order of limits; the other order differs (distillation → least ray entanglement in the support, 0 for ρ_s; preparation ≥ E_F with equality iff a flat optimal law exists); C9 for every s ∈ (0,1) with exact gap; the upper bound on E_D(ρ_s) is cited (Rains eq. (47)), not re-derived. Attacker dispatched.
 
 ## Verdicts
 
