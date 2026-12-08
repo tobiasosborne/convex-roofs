@@ -14,3 +14,4 @@
 | 09:24 | (reading of 09:23:35) | | | | review bo-freebose r1 (Opus) |
 | 09:27 | (reading of 09:23:35) | | | | review bo-schur r1 (Opus) |
 | 09:27 | (reading of 09:23:35) | | | | review bo-twobody r1 (Opus) |
+| 09:28:46 | go (89%/96.1%) | go (35%/39.3%, margin +4.3, falling ~2 points per 15 min with ten Astra jobs) | hold | hold | reviews rf-ratio+rf-flat, bo-lastparticle (Opus); author bo-formation (Astra). Decision: from now on minor editorial fixes after an ACCEPT are made by the orchestrator, to keep Codex for bo-formation and real revisions |

@@ -1,0 +1,239 @@
+\nodehead{bo-lastparticle}{Keep the last particle}{draft}
+  {\texttt{fd-fock}, the condensate symbol of a polynomial cost (draft),
+   \texttt{bo-lift}, the constrained search (draft),
+   Chiribella (2010), Thm.~3, Eq.~(13)}
+
+Take two qubits in $(\ket{01}+\ket{10})/\sqrt{2}$. Measuring the first along a
+ray $z=(a,b)$ of the Bloch sphere leaves the second along
+$w=(\overline b,\overline a)$. With the measurement $2P_z\,\dd\nu(z)$ the
+outcome $z$ is uniform, since the first qubit has state $I/2$. Forget the
+outcome and the remaining qubit still has its original state $I/2$.
+The same observation lets us read an ensemble with a prescribed average from
+an arbitrary bosonic state.
+
+\hyp{H1}{Let $V$ have finite dimension $r\ge1$ and let $\Gamma$ be a
+trace-one state on $\Sym^N V$, $N\ge2$. Put $M=N-1$.}
+\hyp{H2}{For the energy statement take $V=\supp\rho$ and a real polynomial
+cost $f=s_k(K_k)$ with $K_k$ Hermitian on $\Sym^k V$, $1\le k\le N$.}
+
+\begin{statement}[One ensemble for all marginals]
+Under \usehyp{H1}, measure $M$ particles with $D_M P_z^{\otimes M}\,\dd\nu(z)$.
+Given $z$, draw a ray $w$ from a pure-state decomposition of the conditional
+state of the remaining particle. A measurable choice is given in the proof.
+For its law $\mu$,
+\begin{equation}\label{eq:bolp-mean}
+  \int P_w\,\dd\mu(w)=\Gamma^{(1)},\qquad
+  \E\,\operatorname{dist}(P_w,P_z)^2=\theta_N=\frac{r-1}{N+r-1}.
+\end{equation}
+The same law satisfies both bounds below. With
+$e_k=\norm{\Gamma^{(k)}-\Gamma_k[\mu]}_1$ and $\norm X_1=\Tr\sqrt{X^\dagger X}$,
+\begin{align}
+ e_k &\le \min\!\left\{2,\;2k(k-1)\theta_N+\frac{4rk(k-1)}{M}\right\}
+                                     &&(1\le k<N), \label{eq:bolp-fixed}\\
+ e_k &\le \frac{2r(k-1)}{M}+2\sqrt{(k-1)\theta_N}
+                                     &&(1\le k\le N). \label{eq:bolp-growing}
+\end{align}
+In particular $e_1=0$. Equation~\eqref{eq:bolp-growing} implies the bound
+$2rk/(N-1)+2\sqrt{k\theta_N}$ and tends to zero whenever $rk/N\to0$.
+\end{statement}
+
+\begin{proof}
+\step{1}{1} The condensate measurement has total effect equal to the identity.
+\pf For $m\ge0$, the coefficient of $\ket{z;m}$ in normalised occupation
+$\alpha$ is $\sqrt{m!/\alpha!}\,z^\alpha$, by the multinomial expansion.
+Independent phase changes of the coordinates kill all off-diagonal entries of
+$\int P_z^{\otimes m}\,\dd\nu(z)$. To find a diagonal entry, take independent
+standard complex Gaussians $g_i$ and put $z=g/\norm g$. The radius is
+independent of the uniform direction since the density is radial. Each
+$|g_i|^2$ has density $e^{-t}$ on $t\ge0$, with $a$th moment $a!$.
+Consequently $\E|g^\alpha|^2=\alpha!$, and expansion of
+$(\sum_i|g_i|^2)^m$ gives $\E\norm g^{2m}=m!D_m$ (each occupation
+contributes $m!$). Thus every diagonal entry is $1/D_m$, giving
+\begin{equation}\label{eq:bolp-resolution}
+ D_m\int P_z^{\otimes m}\,\dd\nu(z)=I_{\Sym^m V}.
+\end{equation}
+The effects are positive, and integration over events is countably additive.
+
+\step{1}{2} Keeping the conditional state gives both identities in
+\eqref{eq:bolp-mean}.
+\step{2}{1} Construct a joint law for $(z,w)$, including mixed inputs.
+\pf Write $\Gamma=\sum_a t_a\ket{\Psi_a}\bra{\Psi_a}$ using any finite
+pure-state decomposition, for instance its spectral one. View the last particle
+as the first displayed factor in $V\otimes\Sym^M V$. Set
+\[
+ v_a(z)=(I_V\otimes\bra{z;M})\Psi_a,\qquad
+ S(z)=D_M\sum_a t_a\ket{v_a(z)}\bra{v_a(z)},\qquad p(z)=\Tr S(z).
+\]
+The joint measurement rule gives $\Tr(BS(z))\,\dd\nu(z)$ as the expectation
+density of any observable $B$ of the remaining particle at outcome $z$.
+Thus $p\,\nu$ is the outcome law and $S(z)/p(z)$ its conditional state
+when $p(z)>0$. Draw the ray of $v_a(z)$ with conditional probability
+$D_M t_a\norm{v_a(z)}^2/p(z)$, skipping zero weights. Each outer product is
+a continuous function of the ray $z$, so the weights and positive-weight
+projectors are measurable. This gives
+$\E(P_w\mid z)=S(z)/p(z)$. Any measurable pure decomposition with this
+conditional mean works in what follows, though it can change $\mu$.
+
+\step{2}{2} Compute the two averages without dividing by a density.
+\pf Testing with $B$ and using \eqref{eq:bolp-resolution} at $m=M$ gives
+$\E P_w=\int S(z)\,\dd\nu(z)=\Gamma^{(1)}$. In particular $p$ integrates to
+one. Write $P=P_w$, $Q=P_z$. Testing the conditional mean with $Q$ gives
+\[
+ \E\Tr(PQ)=\int\Tr(QS(z))\,\dd\nu(z)
+     =D_M\int\bra{z;N}\Gamma\ket{z;N}\,\dd\nu(z)
+     =\frac{D_M}{D_N}=\frac{N}{N+r-1}.
+\]
+Here the final integral uses \eqref{eq:bolp-resolution} at $m=N$ and the
+support in \usehyp{H1}. Subtracting from one gives the squared distance.
+
+\step{1}{3} Keeping one actual particle gives \eqref{eq:bolp-growing}.
+\step{2}{1} Compare two operations on the measured block. Let $U_{M,j}$
+measure $D_M Q^{\otimes M}\,\dd\nu$ and prepare $j$ copies of its outcome.
+Let $T_{M,j}$ simply keep $j$ of the $M$ particles. For inputs on $\Sym^M V$,
+$1\le j\le M$, Chiribella (2010), Eqs.~(4), (9) and Thm.~3, Eq.~(13), give
+\begin{equation}\label{eq:bolp-channel}
+ \norm{U_{M,j}-T_{M,j}}_\diamond
+ \le 4\left(1-\sqrt{D_{M-j}/D_M}\right)\le\frac{2rj}{M}.
+\end{equation}
+\pf The diamond norm here is the supremum of the full trace norm of the
+difference of the two joint outputs over all unit input vectors with an
+arbitrary untouched auxiliary system. Decomposing a mixed input into pure
+states gives the same bound. At $j=0$ both operations discard the block and
+have difference zero. In particular, keep the last particle as the auxiliary
+system and take $j=k-1$. The measuring operation has joint output
+\[
+ J_1=\E[P\otimes Q^{\otimes(k-1)}]
+\]
+by conditioning on $z$, since the auxiliary system still carries its
+conditional state. The partial trace has output $\Gamma^{(k)}$. Thus
+$\norm{J_1-\Gamma^{(k)}}_1\le2r(k-1)/M$.
+
+\step{2}{2} Replace the $k-1$ estimated copies in $J_1$ by copies of $w$.
+\pf For $s=\Tr(PQ)$ and $j\ge1$, the dictionary's distance between
+two pure states, applied to their tensor powers, gives
+\[
+ \norm{P^{\otimes j}-Q^{\otimes j}}_1
+   =2\sqrt{1-s^j}\le 2\sqrt{j(1-s)} .
+\]
+Indeed $1+s+\cdots+s^{j-1}\le j$. The spectator factor $P$ has trace norm
+one, so tensoring with it preserves the norm. Taking expectations and using
+Cauchy--Schwarz and \eqref{eq:bolp-mean} gives
+$\norm{\Gamma_k[\mu]-J_1}_1\le 2\sqrt{(k-1)\theta_N}$. For $k=1$ the
+two states are equal. Addition gives \eqref{eq:bolp-growing}.
+
+\step{1}{4} For fixed $k$ the first-order change of the tensor power can also
+be estimated, leaving a remainder proportional to the \emph{squared} distance.
+\step{2}{1} Put $A=\E Q^{\otimes k}$ and let $J_i$ be $J_1$ with $P$ in
+slot $i$. For $k\le M$,
+\[
+  \norm{A-\Gamma^{(k)}}_1\le\frac{2rk}{M},\qquad
+  \norm{J_i-\Gamma^{(k)}}_1\le\frac{2r(k-1)}{M}.
+\]
+\pf Apply \eqref{eq:bolp-channel} with $j=k$ to the marginal $\Gamma^{(M)}$
+to get the first bound. The second follows from step $\langle1\rangle3$ and
+permutation symmetry. All matrices here act on the labelled space $V^{\otimes k}$,
+which also contains the symmetric states.
+
+\step{2}{2} The linear approximation to $\Gamma_k[\mu]$ is
+$\sum_i J_i-(k-1)A$. Its trace-norm error is at most $2k(k-1)\theta_N$.
+\pf Put $F(t)=(Q+t(P-Q))^{\otimes k}$. The product rule gives
+$\E[F(0)+F'(0)]=\sum_i J_i-(k-1)A$. In $F''(t)$ each ordered pair of
+distinct slots carries $P-Q$. Each remaining slot is a state when $0\le t\le1$.
+The trace norm of a tensor product is the product of the trace norms, since
+its singular values are pairwise products. Consequently
+\[
+ \norm{F''(t)}_1\le k(k-1)\norm{P-Q}_1^2=4k(k-1)(1-\Tr(PQ)).
+\]
+Integrating $F''(t)$ with weight $1-t$ gives the Taylor remainder at $1$.
+The weight integrates to $1/2$, and step $\langle1\rangle2$ gives the bound.
+
+\qedstep{1} \pf Subtract $\Gamma^{(k)}$ from the linear approximation.
+The coefficients of $J_i$ and $A$ sum to one, so step $\langle1\rangle4$
+bounds the resulting norm by $k\,2r(k-1)/M+(k-1)\,2rk/M$.
+Adding the remainder gives \eqref{eq:bolp-fixed}. Both states also have
+trace norm one, so either estimate can be capped at two. For a smaller fixed-order bound one can
+keep the first estimate in \eqref{eq:bolp-channel}. With
+$a_j=4(1-\sqrt{D_{M-j}/D_M})$, the same sum is $k a_{k-1}+(k-1)a_k$
+in place of $4rk(k-1)/M$.
+\end{proof}
+
+\begin{statement}[Polynomial energy at the prescribed density]
+Under \usehyp{H1}--\usehyp{H2}, let $b$ be either right side in
+\eqref{eq:bolp-fixed} or \eqref{eq:bolp-growing}, in its stated range.
+Then
+\begin{equation}\label{eq:bolp-energy}
+ 0\le\roof_f(\rho)-L_N^{\rm pol}(f;\rho)
+   \le b\min_{c\in\R}\norm{K_k-cI}_{\rm op}.
+\end{equation}
+In particular the gap tends to zero as $O(1/N)$ at fixed $r,k,K_k$,
+uniformly in the eigenvalues of $\rho$ on its support.
+\end{statement}
+
+\begin{proof}
+\step{1}{1} Take a minimiser $\Gamma$ at $\rho$ and draw the ensemble above.
+\pf The feasible slice of the finite-dimensional state space is compact and
+contains the lift of a spectral decomposition of $\rho$.
+The constrained-search statement of \texttt{bo-lift} gives
+$L_N^{\rm pol}\le\roof_f(\rho)$ and $L_N^{\rm pol}=\Tr(K_k\Gamma^{(k)})$
+at the minimiser. By \eqref{eq:bolp-mean}, $\mu\in\mathcal M(\rho)$, so
+$\roof_f(\rho)\le\int f\,\dd\mu=\Tr(K_k\Gamma_k[\mu])$.
+
+\step{1}{2} Centre the observable in its spectral interval.
+\pf The difference $X=\Gamma_k[\mu]-\Gamma^{(k)}$ has trace zero, whence
+$\Tr(K_kX)=\Tr((K_k-cI)X)\le\norm{K_k-cI}_{\rm op}\norm X_1$.
+This inequality follows by evaluating the trace in an eigenbasis of $X$.
+The optimal $c$ is the midpoint of the two extreme eigenvalues of $K_k$,
+so the operator-norm factor is already half their difference.
+\qedstep{1} \pf Either marginal estimate now gives \eqref{eq:bolp-energy}. At fixed $k$,
+\eqref{eq:bolp-fixed} supplies the stated rate.
+\end{proof}
+
+\begin{remark}[Closest prior results]
+Chiribella's Eq.~(13) controls the operation that prepares copies of the
+measurement outcome. Lewin--Nam--Rougerie, Thm.~2.1, Eqs.~(2.5)--(2.6),
+use the law of the outcome after measuring all $N$ particles to approximate
+every marginal. Their Thm.~2.2, Eq.~(2.8) at $k=1$, gives its mean as
+$(N\Gamma^{(1)}+I)/(N+r)$. To obtain $\rho$ by that construction one would
+have to start with first marginal $((N+r)\rho-I)/N$, which is positive
+semidefinite only if $(N+r)\lambda_{\min}\ge1$. Here the reported ray comes
+from the particle left over. Its exact mean at the original input yields
+\eqref{eq:bolp-energy} with no dependence on $\lambda_{\min}$.
+\end{remark}
+
+\paragraph{Numerical check.}
+The script \texttt{test/bo-lastparticle/check\_bo\_lastparticle.py}
+uses seed 20261208. For qubits at $N=2,\ldots,8$ it tests random pure and mixed
+inputs, a single excitation, a middle Dicke vector and, for odd $N$, the equal
+mixture of the two middle occupations. It also tests $\ket{2,1,1}$ in three
+modes and middle qubit Dicke states at $N=16,36,64$.
+It sums the weighted conditional pure projectors by quadrature in the
+populations (64 then 128 Gauss points per coordinate). It uses twice as many
+equally spaced phases for random qubits and integrates phases exactly for
+occupation inputs. The comparison marginals come from tracing labelled
+tensors or from the exact probabilities for sampling occupations without replacement.
+
+Across 35 inputs, the largest first-moment trace error was $3.270\times10^{-14}$
+and the largest error in the mean squared distance was $1.477\times10^{-14}$
+(tolerance $3\times10^{-13}$). Refining the quadrature changed a lift by
+at most $1.635\times10^{-10}$ in trace norm (tolerance $3\times10^{-9}$).
+In 60 comparisons with $2\le k<N$, including $k=2,3$ whenever allowed,
+the largest ratios of distance to the fixed bound \eqref{eq:bolp-fixed} and
+to $2rk/M+2\sqrt{k\theta_N}$ were $0.60050596$ and $0.16211232$.
+The opening two-qubit example gives a uniform $w$, so its two-copy lift is
+$I_{\Sym^2 V}/3$ by \eqref{eq:bolp-resolution}. Including this endpoint,
+where the trace distance is $4/3$, the largest ratio to \eqref{eq:bolp-growing}
+was $0.25866359$. At $N=64$, $k=8$ the distance was $0.12342780$ against
+$1.10077457$ in \eqref{eq:bolp-growing}.
+
+\paragraph{Proposed dictionary entries.}
+Add \emph{last-particle rounding} as the two successive draws in the first
+statement. Specify the full trace norm and the diamond norm for a difference
+of channels as in \eqref{eq:bolp-channel}.
+
+\begin{remark}[Is this the natural form?]
+The joint law records two rays with different uses. The measured ray predicts
+the other particles, and the retained ray has the prescribed mean. Keeping
+that particle in the comparison accounts for the $k-1$ in
+\eqref{eq:bolp-growing}. At fixed $k$, expanding around the prediction
+turns the same mean squared distance into an error of order $1/N$.
+\end{remark}
