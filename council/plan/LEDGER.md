@@ -6,7 +6,7 @@ Rounds: 3 of at most 3 (in progress)
 |---|---|---|---|
 | GPT-6.2 Astra (A) | 6/10 | 7/10 | |
 | Gemini Neon (G) | waiting (Gemini quota on hold) | | |
-| Muse Wonder Full (M) | 6/10 | 8/10 | |
+| Muse Wonder Full (M) | 6/10 | 8/10 | 9/10 |
 | Claude Opus 5.5 (C) | 7/10 | 8/10 | 9/10 |
 
 ## Findings
@@ -66,3 +66,6 @@ Rounds: 3 of at most 3 (in progress)
 | M16 (= A2) | Muse | 2 | minor | Odd-N minimum is a mixture. | Accept; fixed. | fixed |
 | C9-C13 | Opus | 3 | — | Opus confirms all five round-2 findings fixed (re-checked d_lambda at N=2, c_2 at r=3, Z_1 at r=3). Leftover: Huang Thm. 1 gives NP-hardness, not completeness, for E_C. | Accept the leftover; corrected. | closed |
 | C14 | Opus | 3 | major | Br5 cites Gottlieb Prop. 4 as exact at every N; it holds only as N -> infinity (N=2, beta=10: weight 0.9999 on a vector no condensate mixture can exceed 1/2 on). | Accept; "in the limit N -> infinity" added, with the finite-N caveat. | fixed |
+| M11-M16 | Muse | 3 | — | Muse confirms all six round-2 findings fixed. | — | closed |
+| M17 (= C14) | Muse | 3 | major | Br5 drops the N -> infinity limit in Gottlieb Prop. 4. | Accept; fixed with C14 (found independently by both seats). | fixed |
+| M18 (= C11 leftover) | Muse | 3 | major | Scope paragraph calls E_C NP-complete; Huang Thm. 1 gives NP-hard. | Accept; fixed (found independently by Opus). | fixed |
