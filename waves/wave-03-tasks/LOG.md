@@ -31,7 +31,7 @@ Targets: Opus = Claude Opus 5.5 (`claudeAgent`, effort high); Astra = GPT-6.2 As
 | 11:20 | attack an-equation | Opus | …93edca1a | done 11:32; 11 findings (2 false: Statement 4 zero-length segments; a derivative), no counterexample to Statements 1–3; committed 1941bca |
 | 11:20 | attack rf-width | Opus | …eb5d6d33 | running |
 | 11:21 | attack al-grid | Opus | …f04aa521 | running |
-| 11:22 | attack bo-hbar | Opus | …c7a49450 | running |
+| 11:22 | attack bo-hbar | Opus | …c7a49450 | done 11:38; 12 findings (2 false, both in remarks), statements sound; committed 4be612f |
 | 11:23 | symplectic explorer muse | Muse (wonder-full, high) | …4b663f2c | running |
 | 11:24 | Astra check of Book pass (content unchanged?) | Astra | …73e56811 | running |
 | 11:24 | attack bo-limits | Opus | …059022a1 | running |
@@ -43,3 +43,4 @@ Targets: Opus = Claude Opus 5.5 (`claudeAgent`, effort high); Astra = GPT-6.2 As
 | 11:34 | attack rf-fisher | Opus | …3d5915f7 | running |
 | 11:38 | attack al-entropic | Opus | …89e38ec2 | running |
 | 11:38 | author an-ldp (E5, batch 2) | Opus | …657511b3 | running |
+| 11:38 | revise bo-hbar after attack (same author thread) | Opus | …eb210bd1 | running |

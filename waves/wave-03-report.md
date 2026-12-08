@@ -25,6 +25,7 @@ Status lives in `dag.md`; nothing below is "proved" unless its row says accepted
 - 11:32: attack on `an-equation`: 11 findings, none against Statements 1–3; Statement 4 false as written (segments of length zero), fixed by requiring positive length; wrong statement numbers in citations; prior work (Uhlmann Def. 2.1a/2.2, Prop. 3.1) understated. Author revising.
 - 11:34: `rf-fisher` draft (20e68da): Br3 holds with the 1/N factor; within-condensate noise ranges over [F_Q/4, Var_ρ(A)]. **Session form corrected:** Sep(ρ,ρ) is strictly larger than the set of lifts Γ₂[μ] for every mixed ρ (ρ⊗ρ has antisymmetric weight), though the minimum F_Q/4 is the same. Over all bosonic states the noise drops strictly below F_Q/4 iff [A,ρ] ≠ 0; bo-gap is the other (maximal) end. Attacker dispatched.
 - 11:38: `al-entropic` draft (efc6f9c): E3 holds as planned (h² ≤ rλ_min is exactly κ ≤ 1); Lipschitz rate 2(r−1)τ ln(1/τ) with sharp leading constant; exact excess split, (r−1)τ ln(1/τ) for smooth costs; limit not fixed by the optimal set (qubit example); a selection conjecture, tagged as such. Attacker dispatched; batch-2 `an-ldp` dispatched.
+- 11:38: attack on `bo-hbar`: statements and proofs sound; two remark claims false (the qubit count does not fix the area-form scale; the 'sharp 1/N rate for all polynomials' is only an upper bound and fails at v = 0); dictionary clashes. Author revising.
 
 ## Verdicts
 
