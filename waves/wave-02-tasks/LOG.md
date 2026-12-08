@@ -21,7 +21,7 @@
 | 09:27 | review bo-schur r1 | Opus 5.5 (high) | …40c7a1b4 | ACCEPT (09:38) |
 | 09:27 | review bo-twobody r1 | Opus 5.5 (high) | …f4b14f84 | ACCEPT (10:27), ten minor fixes |
 | 09:29 | review rf-ratio + rf-flat r1 | Opus 5.5 (high) | …0ae57825 | rf-ratio ACCEPT, rf-flat FIX NEEDED (09:42) |
-| 09:29 | review bo-lastparticle r1 | Opus 5.5 (high) | …c40a6fa4 | running |
+| 09:29 | review bo-lastparticle r1 | Opus 5.5 (high) | …c40a6fa4 | ACCEPT (10:30), ten minor fixes |
 | 09:29 | author bo-formation (batch 3) | Astra | …fa05feb1 | done 09:36 |
 | 09:31 | revise bo-freebose after r1 | Astra | …fac596b4 | done 09:39 |
 | 09:32 | review sy-count r1 | Opus 5.5 (high) | …84915b2f | FIX NEEDED (09:43): two majors, general law not elementary; no DH verdict |

@@ -1,6 +1,6 @@
-\nodehead{bo-lastparticle}{Keep the last particle}{draft}
-  {\texttt{fd-fock}, the condensate symbol of a polynomial cost (draft),
-   \texttt{bo-lift}, the constrained search (draft),
+\nodehead{bo-lastparticle}{Keep the last particle}{accepted}
+  {Dictionary entries on the symbol $s_k$ and the polynomial Hamiltonian;
+   \texttt{bo-lift}, Statement~1 (the level is at most the roof);
    Chiribella (2010), Thm.~3, Eq.~(13)}
 
 Take two qubits in $(\ket{01}+\ket{10})/\sqrt{2}$. Measuring the first along a
@@ -18,8 +18,9 @@ cost $f=s_k(K_k)$ with $K_k$ Hermitian on $\Sym^k V$, $1\le k\le N$.}
 
 \begin{statement}[One ensemble for all marginals]
 Under \usehyp{H1}, measure $M$ particles with $D_M P_z^{\otimes M}\,\dd\nu(z)$.
-Given $z$, draw a ray $w$ from a pure-state decomposition of the conditional
-state of the remaining particle. A measurable choice is given in the proof.
+Given $z$, draw a ray $w$ from any measurable pure-state decomposition of the
+conditional state of the remaining particle (the bounds hold for each choice;
+$\mu$ depends on it). A measurable choice is given in the proof.
 For its law $\mu$,
 \begin{equation}\label{eq:bolp-mean}
   \int P_w\,\dd\mu(w)=\Gamma^{(1)},\qquad
@@ -43,7 +44,7 @@ $2rk/(N-1)+2\sqrt{k\theta_N}$ and tends to zero whenever $rk/N\to0$.
 $\alpha$ is $\sqrt{m!/\alpha!}\,z^\alpha$, by the multinomial expansion.
 Independent phase changes of the coordinates kill all off-diagonal entries of
 $\int P_z^{\otimes m}\,\dd\nu(z)$. To find a diagonal entry, take independent
-standard complex Gaussians $g_i$ and put $z=g/\norm g$. The radius is
+standard complex Gaussians $g_i$ (normalised by $\E|g_i|^2=1$) and put $z=g/\norm g$. The radius is
 independent of the uniform direction since the density is radial. Each
 $|g_i|^2$ has density $e^{-t}$ on $t\ge0$, with $a$th moment $a!$.
 Consequently $\E|g^\alpha|^2=\alpha!$, and expansion of
@@ -64,8 +65,10 @@ as the first displayed factor in $V\otimes\Sym^M V$. Set
  v_a(z)=(I_V\otimes\bra{z;M})\Psi_a,\qquad
  S(z)=D_M\sum_a t_a\ket{v_a(z)}\bra{v_a(z)},\qquad p(z)=\Tr S(z).
 \]
-The joint measurement rule gives $\Tr(BS(z))\,\dd\nu(z)$ as the expectation
-density of any observable $B$ of the remaining particle at outcome $z$.
+Measuring the block and observing $B$ on the remaining particle gives
+$\Tr(BS(z))\,\dd\nu(z)$ as the expectation density at outcome $z$ (the rule
+for a measurement on one factor of a joint state; it is displayed in operator
+form in step $\langle1\rangle3$).
 Thus $p\,\nu$ is the outcome law and $S(z)/p(z)$ its conditional state
 when $p(z)>0$. Draw the ray of $v_a(z)$ with conditional probability
 $D_M t_a\norm{v_a(z)}^2/p(z)$, skipping zero weights. Each outer product is
@@ -89,23 +92,33 @@ support in \usehyp{H1}. Subtracting from one gives the squared distance.
 \step{1}{3} Keeping one actual particle gives \eqref{eq:bolp-growing}.
 \step{2}{1} Compare two operations on the measured block. Let $U_{M,j}$
 measure $D_M Q^{\otimes M}\,\dd\nu$ and prepare $j$ copies of its outcome.
-Let $T_{M,j}$ simply keep $j$ of the $M$ particles. For inputs on $\Sym^M V$,
-$1\le j\le M$, Chiribella (2010), Eqs.~(4), (9) and Thm.~3, Eq.~(13), give
+Let $T_{M,j}$ simply keep $j$ of the $M$ particles. The \emph{diamond norm}
+$\norm{U-T}_\diamond$ of a difference of two operations is the supremum of the
+full trace norm of the difference of the two joint outputs over all unit input
+vectors with an arbitrary untouched auxiliary system. For inputs on $\Sym^M V$,
+$1\le j\le M$ and $r\ge2$, Chiribella (2010), Eqs.~(4), (9) and Thm.~3, Eq.~(13), give
 \begin{equation}\label{eq:bolp-channel}
  \norm{U_{M,j}-T_{M,j}}_\diamond
- \le 4\left(1-\sqrt{D_{M-j}/D_M}\right)\le\frac{2rj}{M}.
+ \le 4\left(1-\sqrt{D_{M-j}/D_M}\right)\le\frac{2rj}{M}
 \end{equation}
-\pf The diamond norm here is the supremum of the full trace norm of the
-difference of the two joint outputs over all unit input vectors with an
-arbitrary untouched auxiliary system. Decomposing a mixed input into pure
+(at $r=1$ both sides vanish).
+\pf In Chiribella's notation $d$, $d_+^{(M)}$, $\dd\phi$, $P_\phi^{(M)}$,
+$\mathrm{UMeasPrep}_{M,k}$ and $\Tr_{M-k}$ are $r$, $D_M$, $\nu$,
+$D_MP_\phi^{\otimes M}$, $U_{M,j}$ and $T_{M,j}$; his trace norm is the full
+$\Tr|A|$, not halved, and his operations act on operators on $\Sym^MV$. (In the
+arXiv text the proof of his Thm.~3 is headed ``Proof of Theorem~2''.) Decomposing a mixed input into pure
 states gives the same bound. At $j=0$ both operations discard the block and
 have difference zero. In particular, keep the last particle as the auxiliary
-system and take $j=k-1$. The measuring operation has joint output
+system and take $j=k-1$. Since
+$\Tr_M[\ket{\Psi_a}\bra{\Psi_a}(I_V\otimes\ket{z;M}\bra{z;M})]=\ket{v_a(z)}\bra{v_a(z)}$,
+the measuring operation has joint output
 \[
- J_1=\E[P\otimes Q^{\otimes(k-1)}]
+ (\mathrm{id}_V\otimes U_{M,j})(\Gamma)
+ =\int S(z)\otimes P_z^{\otimes j}\,\dd\nu(z)
+ =\E[P\otimes Q^{\otimes j}]=:J_1 ,
 \]
-by conditioning on $z$, since the auxiliary system still carries its
-conditional state. The partial trace has output $\Gamma^{(k)}$. Thus
+using $\E(P_w\mid z)=S(z)/p(z)$ and the outcome law $p\,\nu$. By permutation
+symmetry $(\mathrm{id}_V\otimes T_{M,j})(\Gamma)=\Gamma^{(j+1)}=\Gamma^{(k)}$. Thus
 $\norm{J_1-\Gamma^{(k)}}_1\le2r(k-1)/M$.
 
 \step{2}{2} Replace the $k-1$ estimated copies in $J_1$ by copies of $w$.
@@ -132,7 +145,7 @@ slot $i$. For $k\le M$,
 \pf Apply \eqref{eq:bolp-channel} with $j=k$ to the marginal $\Gamma^{(M)}$
 to get the first bound. The second follows from step $\langle1\rangle3$ and
 permutation symmetry. All matrices here act on the labelled space $V^{\otimes k}$,
-which also contains the symmetric states.
+which also contains the symmetric states. (Here $k\le M$ is the statement's $k<N$.)
 
 \step{2}{2} The linear approximation to $\Gamma_k[\mu]$ is
 $\sum_i J_i-(k-1)A$. Its trace-norm error is at most $2k(k-1)\theta_N$.
@@ -159,7 +172,8 @@ in place of $4rk(k-1)/M$.
 
 \begin{statement}[Polynomial energy at the prescribed density]
 Under \usehyp{H1}--\usehyp{H2}, let $b$ be either right side in
-\eqref{eq:bolp-fixed} or \eqref{eq:bolp-growing}, in its stated range.
+\eqref{eq:bolp-fixed} or \eqref{eq:bolp-growing}, in its stated range (at $k=N$
+only \eqref{eq:bolp-growing} is available).
 Then
 \begin{equation}\label{eq:bolp-energy}
  0\le\roof_f(\rho)-L_N^{\rm pol}(f;\rho)
@@ -174,8 +188,10 @@ uniformly in the eigenvalues of $\rho$ on its support.
 \pf The feasible slice of the finite-dimensional state space is compact and
 contains the lift of a spectral decomposition of $\rho$.
 The constrained-search statement of \texttt{bo-lift} gives
-$L_N^{\rm pol}\le\roof_f(\rho)$ and $L_N^{\rm pol}=\Tr(K_k\Gamma^{(k)})$
-at the minimiser. By \eqref{eq:bolp-mean}, $\mu\in\mathcal M(\rho)$, so
+$L_N^{\rm pol}\le\roof_f(\rho)$; at the minimiser
+$L_N^{\rm pol}=\Tr(H_N\Gamma)=\Tr(K_k\Gamma^{(k)})$ because each of the
+$\binom Nk$ terms of the dictionary's $H_N$ has the same expectation in a
+bosonic state. By \eqref{eq:bolp-mean}, $\mu\in\mathcal M(\rho)$, so
 $\roof_f(\rho)\le\int f\,\dd\mu=\Tr(K_k\Gamma_k[\mu])$.
 
 \step{1}{2} Centre the observable in its spectral interval.
@@ -197,12 +213,19 @@ $(N\Gamma^{(1)}+I)/(N+r)$. To obtain $\rho$ by that construction one would
 have to start with first marginal $((N+r)\rho-I)/N$, which is positive
 semidefinite only if $(N+r)\lambda_{\min}\ge1$. Here the reported ray comes
 from the particle left over. Its exact mean at the original input yields
-\eqref{eq:bolp-energy} with no dependence on $\lambda_{\min}$.
+\eqref{eq:bolp-energy} with no dependence on $\lambda_{\min}$. The price: the
+bounds of Lewin--Nam--Rougerie and Chiribella are linear in $k$
+($2kd/(N-kd)$ and $2kr/M$), those here are of order $k^2/N$ or $\sqrt{k/N}$; the
+exact mean is what is bought. Lewin--Nam--Rougerie note that their (2.8) was
+first derived by Chiribella. We know of no source for last-particle rounding
+itself, but searched only \texttt{refs/}; it is not claimed as new.
 \end{remark}
 
 \paragraph{Numerical check.}
-The script \texttt{test/bo-lastparticle/check\_bo\_lastparticle.py}
-uses seed 20261208. For qubits at $N=2,\ldots,8$ it tests random pure and mixed
+The numbers below are the printed output of
+\verb|bin/light -- .venv/bin/python test/bo-lastparticle/check_bo_lastparticle.py|
+(seed 20261208). The script tests $k=N$ only at $N=2$; the reviewer's sweep over
+all $2\le k\le N$, $N\le8$, is in \texttt{reviews/bo-lastparticle.md}. For qubits at $N=2,\ldots,8$ it tests random pure and mixed
 inputs, a single excitation, a middle Dicke vector and, for odd $N$, the equal
 mixture of the two middle occupations. It also tests $\ket{2,1,1}$ in three
 modes and middle qubit Dicke states at $N=16,36,64$.
@@ -236,4 +259,12 @@ the other particles, and the retained ray has the prescribed mean. Keeping
 that particle in the comparison accounts for the $k-1$ in
 \eqref{eq:bolp-growing}. At fixed $k$, expanding around the prediction
 turns the same mean squared distance into an error of order $1/N$.
+The two bounds are one: $e_k\le\min\{2,\ a_{k-1}+2\sqrt{(k-1)\theta_N},\
+ka_{k-1}+(k-1)a_k+2k(k-1)\theta_N\}$ with $a_j=4(1-\sqrt{D_{M-j}/D_M})\le2rj/M$,
+and \eqref{eq:bolp-fixed}--\eqref{eq:bolp-growing} are its simplified forms.
+Neither has the right shape in $k$: on every state the reviewer tried, $e_k$ is
+of order $k/N$ (middle Dicke states give $Ne_k/k\approx1$ up to $k=N/2$;
+adversarial pure qubit states give $Ne_2\approx2$). Whether last-particle
+rounding obeys $e_k\le C\,rk/N$ is the natural open question; it would make one
+statement out of two.
 \end{remark}
