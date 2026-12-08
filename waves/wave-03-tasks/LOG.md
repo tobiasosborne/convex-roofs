@@ -9,7 +9,7 @@ Targets: Opus = Claude Opus 5.5 (`claudeAgent`, effort high); Astra = GPT-6.2 As
 | 11:09 | author an-fieldfit + an-curvature (E2) | Opus | …be661d1c | running |
 | 11:09 | author al-entropic (E3) | Opus | …a6903220 | running |
 | 11:09 | author al-flow (E4) | Opus | …9adfbddd | running |
-| 11:09 | author rf-width (A4) | Opus | …a954d763 | running |
+| 11:09 | author rf-width (A4) | Opus | …a954d763 | done 11:24; draft committed 8b0ec5e; plan statements hold, both bounds sharp |
 | 11:09 | author al-grid (A8) | Opus | …61cab91e | running |
 | 11:09 | author bo-toeplitz (B8) | Opus | …68eb5198 | running |
 | 11:09 | author bo-hbar (D2) | Opus | …5f44432a | running |
@@ -29,3 +29,4 @@ Targets: Opus = Claude Opus 5.5 (`claudeAgent`, effort high); Astra = GPT-6.2 As
 | 11:09 | overview v0 writer | Opus | …9eb26f5e | running |
 | 11:09 | prior work nv-novelty | Opus | …cae04539 | running |
 | 11:20 | attack an-equation | Opus | …93edca1a | running |
+| 11:25 | attack rf-width | Opus | …eb5d6d33 | running |

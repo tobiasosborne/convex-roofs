@@ -13,6 +13,7 @@ Status lives in `dag.md`; nothing below is "proved" unless its row says accepted
 - 11:12Z: Book pass and Astra's `bo-lastparticle` sharpening steered off the four nodes that wave 2 is revising for the two standards.
 
 - 11:19Z: `an-equation` draft landed (commit 4b3f50a). Plan correction: full-rank states alone fail to determine the roof only for d ≥ 3; for a qubit they suffice. Attacker dispatched 11:20Z.
+- 11:24Z: `rf-width` draft landed (8b0ec5e): plan's A4 holds as written; lower bound 2λ_min·a never attained for a > 0 but λ_min cannot be enlarged (bump example). Attacker dispatched.
 
 ## Verdicts
 
