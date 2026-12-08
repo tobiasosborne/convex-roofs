@@ -18,13 +18,15 @@
 | 09:23 | review rf-duality + rf-continuity r1 | Opus 5.5 (high) | …e03e9589 | FIX NEEDED ×2 (09:36): compactness undefined; prior-work remarks wrong |
 | 09:24 | review bo-lift + bo-gap r1 | Opus 5.5 (high) | …b0d4a92c | running |
 | 09:24 | review bo-freebose r1 | Opus 5.5 (high) | …c9fab7d9 | FIX NEEDED (09:31): three majors, all on the DH step |
-| 09:27 | review bo-schur r1 | Opus 5.5 (high) | …40c7a1b4 | running |
+| 09:27 | review bo-schur r1 | Opus 5.5 (high) | …40c7a1b4 | ACCEPT (09:38) |
 | 09:27 | review bo-twobody r1 | Opus 5.5 (high) | …f4b14f84 | running |
 | 09:29 | review rf-ratio + rf-flat r1 | Opus 5.5 (high) | …0ae57825 | running |
 | 09:29 | review bo-lastparticle r1 | Opus 5.5 (high) | …c40a6fa4 | running |
 | 09:29 | author bo-formation (batch 3) | Astra | …fa05feb1 | done 09:36 |
-| 09:31 | revise bo-freebose after r1 | Astra | …fac596b4 | running |
+| 09:31 | revise bo-freebose after r1 | Astra | …fac596b4 | done 09:39 |
 | 09:32 | review sy-count r1 | Opus 5.5 (high) | …84915b2f | running |
 | 09:35 | review sh-reference r1 | Opus 5.5 (high) | …4ee03772 | running |
 | 09:36 | revise rf-duality + rf-continuity after r1 | Astra | …1f69def8 | running |
 | 09:37 | review bo-formation r1 | Opus 5.5 (high) | …4d5c31e7 | running |
+| 09:41 | review bo-freebose r2 (final) | Opus 5.5 (high) | …54f416b7 | running |
+| 09:41 | standards reader fd-fock | Muse (wonder-full, high) | …db9f131a | running |

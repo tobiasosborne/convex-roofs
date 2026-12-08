@@ -1,11 +1,12 @@
-\nodehead{bo-schur}{How much entanglement does a permutation measurement yield?}{draft}
+\nodehead{bo-schur}{How much entanglement does a permutation measurement yield?}{accepted}
   {Dictionary entries on bipartite orbitals, Schur sectors, yield and level minima.
-  Matsumoto--Hayashi, Eqs.~(1)--(2) and Lemma~1 (\texttt{in-mh}).
-  Node \texttt{rf-duality}, attainment in \emph{Graph, witnesses and optimal laws}}
+  Matsumoto--Hayashi, Eqs.~(1)--(2) and Lemma~1 (\texttt{in-mh})}
 
 \hyp{H1}{$A,B$ are finite-dimensional complex Hilbert spaces of positive dimensions
 $d_A,d_B$. The condensate has $N\ge1$ particles in one unit orbital $z\in A\otimes B$,
-with reduced state $\sigma=ZZ^\dagger$ on $A$. All entropies are in bits.}
+with reduced state $\sigma=ZZ^\dagger$ on $A$. For any subspace $V\subseteq A\otimes B$ containing $z$,
+the condensate value $\bra{z;N}M_N\ket{z;N}$ is
+$N^{-1}\sum_\lambda\log_2 f^\lambda\,\Tr(\Pi_\lambda^A\sigma^{\otimes N})$, independent of $V$. All entropies are in bits.}
 \hyp{H2}{For a split, $k,l\ge1$ are integers. For a level minimum, $\rho$ is any
 density matrix on $A\otimes B$ and $V=\supp\rho$. The prescribed first marginal
 is the state of one whole pair $AB$.}
@@ -39,7 +40,7 @@ the state of their two $U$ factors (Matsumoto--Hayashi, Lemma~1).
 Discarding those $U$ factors leaves a maximally entangled pair of Schmidt
 rank $f^\lambda$, with $\log_2 f^\lambda$ bits of entanglement.
 For unequal local dimensions the smaller space embeds in the larger one by
-adding unused basis states. This embedding intertwines all slot permutations,
+adding unused basis states. This embedding commutes with all slot permutations,
 so measuring their type on the embedded state gives the original type.
 Weighting each outcome by its bits gives the labelled observable
 $C_N=\sum_\lambda(\log_2 f^\lambda)\Pi_\lambda^A\otimes I_{B^{\otimes N}}$.
@@ -174,12 +175,11 @@ is feasible at every level.
 \pf When $\Gamma^{(1)}=\rho$, symmetry gives the same one-pair state $\rho$
 in either group. Bound each term on the right of \eqref{eq:bo-schur-marginals}
 by its minimum, minimise the left, and set $k=l=N$ for the doubling inequality.
-For the upper bound, the orbital cost $S(ZZ^\dagger)$ is continuous, including
-at zero eigenvalues. By the attainment statement of \texttt{rf-duality}, choose
-an optimal ensemble $\rho=\sum_i p_i P_{z_i}$ of this cost. Its lift
-$\sum_i p_i P_{z_i}^{\otimes N}$ has first marginal $\rho$, and its expectation
-of $M_N$ is at most $\sum_i p_i S(Z_i Z_i^\dagger)=\EF(\rho)$ by
-\eqref{eq:bo-schur-symbol}. This lift also makes the feasible set nonempty.
+For the upper bound, take any law $\mu$ on pure states with mean $\rho$. Its lift
+$\Gamma_N[\mu]=\int P_z^{\otimes N}\dd\mu$ has first marginal $\rho$, and its expectation
+of $M_N$ is at most $\int S(ZZ^\dagger)\,\dd\mu$ by \eqref{eq:bo-schur-symbol}.
+Taking the infimum over $\mu$ gives $L_N^S(\rho)\le\EF(\rho)$; no optimal ensemble is
+needed. An eigendecomposition of $\rho$ makes the feasible set nonempty.
 The set is closed in the compact set of density matrices, so each level minimum
 exists. Every sector value is nonnegative since $f^\lambda\ge1$.
 \qedstep{1} \pf Steps $\langle1\rangle1$--$\langle1\rangle4$ give
@@ -229,3 +229,14 @@ still in Alice's $U$ factor once she knows the diagram. Counting the available
 coordinates gives a bound valid for every orbital, including those with zero
 Schmidt weights.
 \end{remark}
+
+\begin{remark}[Minor fixes after review round 1 (orchestrator)]
+Applied: $V$ named in \usehyp{H1}; the upper bound no longer uses attainment from
+\texttt{rf-duality}; ``intertwines'' replaced. Not applied, recorded for a later revision:
+a four-line proof of the split of $A^{\otimes N}$ into permutation types in place of the
+citation (review m3); the two-qubit example at $N=3$ with nonzero yield, $(\C^2)^{\otimes3}=4\cdot[(3)]\oplus2\cdot[(2,1)]$,
+half an ebit on a Bell condensate, and the rule $f^{(N-j,j)}=\binom Nj-\binom N{j-1}$ (m4); the
+support of the marginals (m5); the sharper constant with the Schmidt rank of $z$ in place of
+$d_A$ (m6, checked numerically by the reviewer only); the growth $\sum_\lambda\dim U_\lambda\asymp N^{d(d+1)/2-1}$ (m7).
+\end{remark}
+
