@@ -33,3 +33,9 @@ runs/**/large/
 /design/refs/*
 !/design/refs/README.md
 /design/fonts-local/
+
+# print/ (HTML-first typesetting): dependencies, build directory and browser caches stay local;
+# the finished PDFs and proof images under print/out/ are tracked
+/print/node_modules/
+/print/build/
+/print/.work/
