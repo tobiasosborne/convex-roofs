@@ -80,8 +80,8 @@ T\'oth--Moroder--G\"uhne). The mixtures of condensates are exactly the bosonic s
 separable between particles. If one allows \emph{all} bosonic states with that one-body density,
 the minimum $L_N^{\rm pol}$ can only drop, and it does drop at every finite $N$: for the qubit cost
 $y_Z^2$ at $I/2$ the roof is $0$ and the bosonic minimum is $-1/(N-1)$ for even $N$ ($-1/N$ for
-odd $N$), reached by the Dicke state
-with half the bosons up. Particles in a correlated state that no common pure state can produce
+odd $N$), reached for even $N$ by the Dicke state with half the bosons up and for odd $N$ by the
+equal mixture of the two Dicke states nearest to half. Particles in a correlated state that no common pure state can produce
 lower the energy. The gap closes like $1/N$, and there are two ways back with explicit
 constants. Measure all bosons but one and keep the last particle: its conditional states form an
 ensemble with \emph{exactly} the right average, close to the bosonic state in every few-body
@@ -108,7 +108,8 @@ per copy is $\min(S,a/2)$ when $\log_2N/n_{\rm uses}\to a$, so the number of bos
 exponentially in the block length. Failure of additivity lives inside one boson: an ensemble that
 beats the single-copy formation per copy must use pure states entangled across copies. So the
 user's intuition is right for formation, and for cost it is right only after the bosons are
-allowed to be exponentially many.
+allowed to be exponentially many, whenever the cost is positive and is to be read off with the Schur
+observable.
 
 \paragraph{6. Three further views.} \emph{Geometry.} The average map $P\mapsto P$ is the conserved
 quantity of the unitary group (the moment map), and $\hbar_{\rm eff}=1/N$ is the commutator scale
@@ -138,8 +139,9 @@ $f^\lambda$: the dimension of the permutation irreducible labelled by the Young 
 $d_\lambda=\dim U_\lambda^A\dim U_\lambda^B$: the dimension of the Schur sector $Q_\lambda$ (two qubits, $N=1$:
 $d_{(1)}=4=D_1$). A \emph{face} of the state space is the set of states supported in a fixed
 subspace; its interior is the full-rank states there. A function $u$ is \emph{touched from below} at
-$\rho$ by a smooth $\varphi$ if $\varphi\le u$ near $\rho$ with equality at $\rho$. Covariances $C_\mu$ and
-witnesses $W$ are taken on traceless Hermitian matrices (uniform qubit: $C=I_3/6$ in the basis
+$\rho$ by a smooth $\varphi$ if $\varphi\le u$ near $\rho$ with equality at $\rho$. Covariances $C_\mu$ are taken on traceless Hermitian matrices, and a fitted field is unique only
+up to adding a multiple of $I$; witnesses $W$ in A2, A4, A5 range over all Hermitian matrices (with
+$f=1$, only $W=I$ gives zero error) (uniform qubit: $C=I_3/6$ in the basis
 $X/\sqrt2,Y/\sqrt2,Z/\sqrt2$). $\beta=1/\tau$. In E3, $\alpha=h^2(1-r\lambda_{\min})/[r\lambda_{\min}(1-h^2)]$. The
 \emph{essential} infimum (supremum) of $s$ under $\mu$ is the largest $c$ with $s\ge c$ (the least $c$ with
 $s\le c$) with probability one. \emph{Husimi rounding}: measure all $N$ bosons with the condensate
@@ -239,7 +241,8 @@ with an explicit $b_N\to0$. --- B6 --- \stt{drafted} --- \src{bos}~9, \src{form}
 \item \textbf{Free bosons are condensate mixtures.} For $B>0$ invertible on $V$: $B^{\otimes N}|_{\Sym^NV}/\Tr=\Gamma_N[\mu_{N,B}]$
 with $\dd\mu_{N,B}\propto y_{B^{-1}}^{-(N+r)}\dd\nu$; Scrooge law at $N=1$, $B=\rho$; tends to the
 largest-entropy law under $B=e^{K/N}$ with a trace-norm bound on the whole state. Its one-body
-normalisation is $Z_1(K)=(r-1)!\sum_ie^{k_i}/\prod_{j\ne i}(k_i-k_j)$, proved from the hat-box law
+normalisation is $Z_1(K)=(r-1)!\sum_ie^{k_i}/\prod_{j\ne i}(k_i-k_j)$ for distinct eigenvalues $k_i$ of $K$
+(the continuous limit otherwise; $Z_1(0)=1$), proved from the hat-box law
 (\S\ref{sec:dh}). --- B1 ---
 \stt{verified} --- \src{anal}~11--12, \src{symp}~11; \src{neon-verify-2}~V1; prior: Gottlieb 2005 Prop.~3(i).
 \end{enumerate}
@@ -286,7 +289,7 @@ cost at least $\sum\EF$; a strict saving needs orbitals entangled across uses; a
 turns a pairwise failure into $\EC(\omega)\le\EF(\omega)-\Delta/4$. --- C6 --- \stt{drafted} +
 \stt{cited} --- \src{form}~11; Shor 2003, Hastings 2008.
 \item \textbf{Local operations on preparations.} A local Kraus map $K_x$ sends $\mu$ to the image of
-$q_x\dd\mu/p_x$; $\sum_xp_x\EF(\rho_x)\le\EF(\rho)$; on $\Gamma_N[\mu]$ outcome counts are
+$q_x\dd\mu/p_x$ under $P\mapsto K_xPK_x^\dagger/q_x(P)$, where $q_x(P)=\Tr(K_xPK_x^\dagger)$ and $p_x=\int q_x\dd\mu$; $\sum_xp_x\EF(\rho_x)\le\EF(\rho)$; on $\Gamma_N[\mu]$ outcome counts are
 multinomial given the common ray. --- A2 --- \stt{drafted} --- \src{form}~8. No theorem relating
 LOCC to the ground-state problem is claimed.
 \item \textbf{Distillation from copies of $\rho$ is not a roof.} On $\rho_s$, $E_D=1-h_2((1-s)/2)<\EF=\EC=F(s)$
@@ -329,10 +332,12 @@ Oberman--Silvestre 2011.
 \item \textbf{Curvature at positive temperature.} $D^2\roof_\tau=\tau C_{p_\tau\nu}^{-1}$ and, for every
 $\mu\in\mathcal M(\rho)$, $\lambda^\downarrow_{r-1}(C_\mu)\ge\lambda_{\min}/(r^2-r+1)$; equality for the
 uniform qubit. --- A2 --- \stt{verified} (the covariance bound) --- \src{anal}~5--6; \src{neon-verify-2}~V4.
-\item \textbf{Cooling.} $0\le\roof_\tau-\roof_f\le m_f(h)+\alpha\osc f+2(r-1)\tau\ln(1/h)$; weak limits
+\item \textbf{Cooling.} For a cap radius $0<h^2<r\lambda_{\min}$ (with $h<1$):
+$0\le\roof_\tau-\roof_f\le m_f(h)+\alpha\osc f+2(r-1)\tau\ln(1/h)$; weak limits
 optimal; the limit need not be atomic. --- E2 --- \stt{drafted} --- \src{anal}~7, \src{symp}.
 \item \textbf{Exact reweighting path.} $\partial_\beta p=-p(f-\Pi_pf)$ with $\Pi_p$ the least-squares
-prediction by observables; excess cost $=\int_\beta^\infty\norm{f-\Pi_pf}^2$. --- E2 --- \stt{drafted}
+prediction by observables; excess cost $=\int_\beta^\infty\norm{f-\Pi_pf}^2$, the mean square taken under $p\,\dd\nu$; predictors are
+$c+y_{W_0}$ with a constant $c$. --- E2 --- \stt{drafted}
 --- \src{anal}~8.
 \item \textbf{Large deviations.} For $m$ independent rays from the normalised law $\propto e^{-f/\tau_m}\nu$,
 with $\tau_m\downarrow0$, $\epsilon_m\downarrow0$, $m\epsilon_m^2\to\infty$:
@@ -356,7 +361,11 @@ Schmidt law sampled on a lattice (Section~\ref{sec:dh}). \stt{drafted}.
 \item \emph{Analysis $\to$ bosons.} The largest-entropy laws (log density affine in $P$, i.e.\ the
 smoothed roofs of affine costs) are the classical limits of free-boson thermal states (B9).
 \stt{verified}. For a nonlinear cost the smoothed law has log density $-f/\tau$ plus an affine
-term, which no free field produces; a Bose realisation of it is open.
+term, which no free field produces; interacting bosons do. For a quadratic cost, Gottlieb 2005
+Prop.~4 gives every fixed-order marginal of the interacting Gibbs state at inverse temperature
+$\beta/N$ as the condensate mixture with that density \stt{cited}. For a continuous cost at fixed
+$\tau$, $\norm{e^{-T_N(g)/\tau}-T_N(e^{-g/\tau})}_{\rm op}\to0$ ($g=f-y_W$), from the Toeplitz product estimate of
+Aschieri's thesis ch.~4 Thm.~2 \stt{guess} (Astra seat, round 2); a node target.
 \item \emph{Analysis $\to$ Shannon.} E5 prices rare sample means by the roof; it counts independent
 classical draws and is not the entanglement cost. \stt{drafted}.
 \end{enumerate}
@@ -408,7 +417,8 @@ verifiers:
 \paragraph{Natural.}
 \begin{itemize}
 \item \emph{The one-body partition function} $Z_1(K)=\int e^{y_K}\dd\nu=(r-1)!\sum_ie^{k_i}/\prod_{j\ne
-i}(k_i-k_j)$ ($k_i$ the eigenvalues of $K$). Its proof in \src{anal}~11 is the hat-box law followed by a
+i}(k_i-k_j)$ ($k_i$ the eigenvalues of $K$, assumed distinct; for repeated eigenvalues take the
+continuous limit, e.g.\ $Z_1(0)=\lim_{t\to0}\sinh t/t=1$ for a qubit). Its proof in \src{anal}~11 is the hat-box law followed by a
 Laplace transform on the simplex; the hat-box law \emph{is} the theorem for the diagonal unitaries, and
 the formula is its sum over the fixed rays. \stt{verified} (\src{neon-verify-2}~V1). This is the one use
 that is both natural and a proof step.
@@ -429,8 +439,8 @@ state the entropy is $\approx x\log_2(1/x)$ with $x=1-s_1$. The Schmidt law (Chr
 Cor.~5.16) enters only the $O(\tau)$ term. Forced.
 \item \emph{The density of states of the formation operator} (D3). The sector weights of $M_N$ on
 $\Sym^N(A\otimes B)$ are exactly the Schmidt density $\prod_i s_i^{b-a}\prod_{i<j}(s_i-s_j)^2$
-evaluated on a shifted lattice $x_i=\lambda_i+a-i$ ($a=b$; rising factorials
-$x(x+1)\cdots(x+b-a-1)$ otherwise); two qubits: mass $(N-2j+1)^2/\binom{N+3}3$ at sector $j$.
+evaluated on a shifted lattice $x_i=\lambda_i+a-i$ ($a=b$; for $a<b$ the factor $s_i^{b-a}$ becomes
+$\prod_{u=1}^{b-a}(x_i+u)$); two qubits: mass $(N-2j+1)^2/\binom{N+3}3$ at sector $j$.
 \stt{verified} (\src{neon-verify-1}~V5, $N\le10$; \src{form}~15). The proof is Weyl's dimension formula
 (the dimension of an irreducible representation as a product over pairs of rows); the theorem only
 names the limit law. It also counts energies without solving the constrained problem (all $\rho_s$
@@ -537,10 +547,10 @@ form); the operator form is the same statement. Our proposal: keep step~3, add `
 antiparticles'', and add that roofs need the uniform norm. Agreed?
 \item Step~4: exact over condensate mixtures (known), false at finite $N$ over all bosonic states, true
 in the limit with explicit rates (B4--B8). Which of these is ``the'' statement of step~4?
-\item Step~5: to recover $\EC$ with the Schur observable, the bosons must be exponentially many in $n_{\rm uses}$ (C6). Is that the
+\item Step~5: to recover a positive $\EC$ with the Schur observable, the bosons must be exponentially many in $n_{\rm uses}$ (C6). Is that the
 answer to ``why this had to work'', or should we look for a different bosonic system for cost?
-\item Is the operational form C5 the headline of line C? Our answer: not as first written. It has two
-limits (particles per block, then independent repetitions of the block), its minimum runs over all
+\item Is the operational form C5 the headline of line C? Our answer: not as first written. It has, in this order, the repetition limit (independent repetitions of a fixed $N$-boson block, which
+defines the rate of that block), then the minimum over blocks with one-body density $\rho$, then $N\to\infty$; its minimum runs over all
 $N$-boson states with one-body density $\rho$ (cheaper than any source law, B5), and no statement yet
 links joint local operations on blocks to the ground-state problem (C8 is about single particles). The
 headline is the two-limit statement with both limits named.

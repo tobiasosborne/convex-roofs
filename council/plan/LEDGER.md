@@ -4,7 +4,7 @@ Rounds: 2 of at most 3 (in progress)
 
 | Seat | Round 1 | Round 2 | Round 3 |
 |---|---|---|---|
-| GPT-6.2 Astra (A) | 6/10 | | |
+| GPT-6.2 Astra (A) | 6/10 | 7/10 | |
 | Gemini Neon (G) | waiting (Gemini quota on hold) | | |
 | Muse Wonder Full (M) | 6/10 | | |
 | Claude Opus 5.5 (C) | 7/10 | 8/10 | |
@@ -47,3 +47,13 @@ Rounds: 2 of at most 3 (in progress)
 | C11 | Opus | 2 | minor | Huang 2014 Thm. 1 is NP-completeness of E_F (and E_C), not discord; NOP not on disk. | Accept; corrected. | fixed |
 | C12 | Opus | 2 | minor | Essential inf/sup reversed; rays are not a sphere for r>2; conj(V), b_i, charge, Husimi rounding, Born selection, flagged mixture undefined. | Accept; all defined or corrected. | fixed |
 | C13 | Opus | 2 | minor | Z_1 has no line in the chains. | Accept; stated in B9. | fixed |
+| A1, A3-A7, A9 | Astra | 2 | — | Astra confirms these round-1 findings fixed. | — | closed |
+| A2 (r2) | Astra | 2 | blocker | Still open: the graph row and the story give the even-N optimiser only; odd N needs the mixture of the two middle Dicke states. | Accept. | fixed |
+| A8 (r2) | Astra | 2 | major | Q4 must state the order: repetition limit, then minimum, then N; Q3 and story step 5 need the positive-cost hypothesis. | Accept. | fixed |
+| A10 (r2) | Astra | 2 | blocker | Essential endpoints reversed (fixed after Opus C12); E3 lacks the radius condition h^2 < r lambda_min; C8 and E4 symbols undefined. | Accept. | fixed |
+| A11 | Astra | 2 | blocker | The traceless-witness convention makes A4 false (f=1 gives spread 2). | Accept. Traceless only for covariances and fitted fields up to a scalar; witnesses general. | fixed |
+| A12 (= C10) | Astra | 2 | major | The vector form and its normalisation are in Aschieri ch. 4. | Accept; fixed with C10. | fixed |
+| A13 (with C9) | Astra | 2 | blocker | d_lambda must be the sector dimension; the rising factorial for a<b starts at x_i+1. | Accept. | fixed |
+| A14 | Astra | 2 | major | Interacting bosons do realise nonlinear Gibbs laws (Gottlieb Prop. 4, quadratic costs; general continuous costs via the Toeplitz product estimate). | Accept. Br5 rewritten: quadratic case cited, general case a guess and node target. | fixed |
+| A15 (= C11) | Astra | 2 | major | Huang Thm. 1 is about E_F itself. | Accept; fixed with C11. | fixed |
+| A16 | Astra | 2 | blocker | The Z_1 sum needs distinct eigenvalues. | Accept; continuous limit stated, Z_1(0)=1. | fixed |

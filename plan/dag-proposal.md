@@ -54,7 +54,7 @@ Main line (vital, in order): `rf-duality` → `fd-fock` → `bo-lift` → `bo-la
 | rf-width | A4: the maximal spread of mean costs at one average is $2\min_W\lVert f-y_W\rVert_\infty$ | rf-duality | `meas` 7 |
 | rf-additive | A6: ratio roofs add iff the $X_j$ commute; commutator penalty | rf-ratio | `meas` 14, `symp` 15 |
 | rf-flat | A7: flat optimal ensembles and $R_{h\circ c}=h(R_c)$; two-qubit $\mathrm{E_F}$ | rf-duality, in-wootters | `meas` 15 |
-| bo-gap | B5: the qubit $y_Z^2$ example, $L_N^{\rm pol}=-1/(N-1)$ | bo-lift | four drafts; verified |
+| bo-gap | B5: the qubit $y_Z^2$ example, $L_N^{\rm pol}=-1/(N-1)$ for even $N$ (Dicke state), $-1/N$ for odd $N$ (mixture of the two middle Dicke states) | bo-lift | four drafts; verified |
 | bo-lastparticle | B6: keep the last particle (with the pure-state draw), exact mean, $O(k^2/N)$ marginal error and the growing-$k$ bound, no $\lambda_{\min}$. **Vital** | fd-fock, in-chiribella | `bos` 6 |
 | bo-twobody | B7: $R_f-L_N^{\rm pol}\le t(K_2)/(N-1)$, attained | bo-lift, in-jwx | `bos` 7–8 |
 | bo-toeplitz | B8: two-sided bound for continuous costs | bo-lastparticle | `bos` 9 |
