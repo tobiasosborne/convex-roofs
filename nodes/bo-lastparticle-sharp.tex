@@ -1,0 +1,166 @@
+\paragraph{New statement for \texttt{bo-lastparticle}, wave 3, draft.}
+The particle left after the measurement tells us the amplitudes for zero or
+one particle to leave the measured ray in a block of $k$. Keeping both
+amplitudes gives a linear error bound for the very same ensemble as in
+\eqref{eq:bolp-mean}.
+
+\begin{statement}[4. Linear error for last-particle rounding, draft]
+Under \usehyp{H1}, let $\Gamma$ be a trace-one state on $\Sym^N V$ and
+$\mu$ its last-particle rounding law. Every measurable pure decomposition
+of the conditional one-particle state gives, simultaneously for $1\le k\le N$,
+\begin{equation}\label{eq:bolp-sharp}
+  e_1=0,\qquad
+  e_k=\norm{\Gamma^{(k)}-\Gamma_k[\mu]}_1
+  \le \min\!\left\{2,\,(2+\sqrt2)\frac{(r-1)k}{N}\right\}.
+\end{equation}
+The same right side may be used for $b$ in \eqref{eq:bolp-energy} under
+\usehyp{H2}. The constants are independent of $\lambda_{\min}$.
+\end{statement}
+
+\begin{proof}
+The cases $k=1$ and $r=1$ follow from \eqref{eq:bolp-mean} and the fact
+that a one-dimensional space has only one ray. Take $k,r\ge2$.
+Write $Q=P_z$ and $C_j(z)=I^{\otimes j}\otimes\bra{z;N-j}$ for contraction
+of the last $N-j$ slots. At $j=N$ this is the identity.
+
+\step{1}{1} Keep the components of a symmetric vector with at most one
+particle perpendicular to $z$. On $k$ slots their orthogonal projector is
+\[
+ H_z=Q^{\otimes k}+\sum_{i=1}^k (I-Q)_i Q_{\ne i}
+    =\sum_{i=1}^k I_i Q_{\ne i}-(k-1)Q^{\otimes k},
+ \qquad Q_{\ne i}=\bigotimes_{j\ne i} Q_j .
+\]
+Here products place the operators in their indicated slots. For two qubits
+at $z=\ket0$, this keeps $\ket{00}$ and
+$(\ket{01}+\ket{10})/\sqrt2$ in the symmetric space.
+For a one-particle vector $v=az+b$, $b\perp z$, put
+\[
+ L_zv=az^{\otimes k}+\sum_{i=1}^k
+              z^{\otimes(i-1)}\otimes b\otimes z^{\otimes(k-i)}.
+\]
+Then $H_z C_k(z)=L_z C_1(z)$ on $\Sym^N V$.
+\pf For a symmetric input, contraction against $z$ in all but one slot
+gives the same vector $v$ in each choice of free slot. The term $I_iQ_{\ne i}$
+therefore leaves $v$ in slot $i$ and $z$ everywhere else. Subtracting the
+$k-1$ extra copies of $az^{\otimes k}$ gives the identity.
+
+\step{1}{2} A single positive matrix dominates most of the true marginal.
+Write $R_z=C_k(z)\Gamma C_k(z)^\dagger$ and set
+\[
+ Z=D_{N-k}\int H_z R_z H_z\,\dd\nu(z),\quad
+ c=\frac{D_{N-k}}{D_{N-1}},\quad u=\frac{k(r-1)}{N},\quad
+ m=kc-(k-1)\frac{D_{N-k}}{D_N}
+   =\frac{D_{N-k}}{D_N}(1+u).
+\]
+Then $\Tr Z=m>0$ and $Z\ge m^2\Gamma^{(k)}$ (matrix order means that the
+difference is positive semidefinite).
+\pf By the resolution \eqref{eq:bolp-resolution},
+$D_{N-k}\int R_z\,\dd\nu=\Gamma^{(k)}$. Inserting $H_z$ on the left gives
+$D_{N-k}\int H_zR_z\,\dd\nu=m\Gamma^{(k)}$. Indeed each term $I_iQ_{\ne i}$
+in step $\langle1\rangle1$, together with the $N-k$ measured slots, inserts
+$Q$ on $N-1$ slots on the left of $\Gamma$ before the partial trace. Its
+integral is the symmetric projector on those slots divided by $D_{N-1}$.
+That projector fixes $\Gamma$. The term $Q^{\otimes k}$ similarly inserts
+the symmetric projector on all $N$ slots divided by $D_N$. The adjoint gives
+the same integral with $H_z$ on the right. Taking the trace and using $H_z^2=H_z$
+gives $\Tr Z=m$. Integrating the positive matrix
+$(H_z-mI)R_z(H_z-mI)$ now gives $Z-m^2\Gamma^{(k)}$ after multiplication
+by $D_{N-k}$.
+
+\step{1}{3} The same matrix dominates an average built from the reported ray.
+Let $B=\E P_{L_z w/\norm{L_z w}}$, using unit representatives for $z,w$, and
+put $d=(k-1)\theta_N$. Then
+\[
+ \Omega:=Z/m\ \ge\ m\Gamma^{(k)},\qquad \Omega\ \ge\ B/(1+d),\qquad
+ \Tr\Omega=1 .
+\]
+\pf Under the joint law of \eqref{eq:bolp-mean}, the outcome density times
+the conditional mean of $P_w$ is exactly $D_{N-1} C_1(z)\Gamma C_1(z)^\dagger$.
+Thus step $\langle1\rangle1$ gives $Z=c\,\E[L_zP_w L_z^\dagger]$ for every
+allowed decomposition. For $s=\Tr(P_wQ)$ this conditional mean also gives
+$\E s=D_{N-1}\int\bra{z;N}\Gamma\ket{z;N}\,\dd\nu=D_{N-1}/D_N$ by
+\eqref{eq:bolp-resolution}, so $\E(1-s)=\theta_N$ as in \eqref{eq:bolp-mean}.
+The orthogonal summands of $L_z w$ give
+$\norm{L_z w}^2=s+k(1-s)=1+(k-1)(1-s)\ge1$. Consequently $Z\ge cB$
+and $m=\Tr Z=c(1+d)$. Step $\langle1\rangle2$ gives the other inequality.
+
+\step{1}{4} Returning from $L_z w$ to $w^{\otimes k}$ costs at most
+$\sqrt{2k(k-1)}\,\theta_N$ in full trace norm.
+\pf In $w=az+b$ the terms with zero or one $b$ in the product give
+$H_z w^{\otimes k}=a^{k-1}L_z w$. Hence the squared overlap of
+$w^{\otimes k}$ with the direction of $L_z w$ is
+$s^{k-1}(s+k(1-s))$, also when $a=0$. This is the probability of at most
+one failure in $k$ independent trials of failure probability $1-s$.
+Two or more failures contain a failed pair, of probability at most
+$\binom{k}{2}(1-s)^2$ after summing over pairs. The pure-projector distance
+formula and \eqref{eq:bolp-mean} give
+$\norm{B-\Gamma_k[\mu]}_1\le 2\sqrt{\binom{k}{2}}\,\E(1-s)$.
+
+\qedstep{1} \pf It suffices to treat $u\le 2/(2+\sqrt2)<3/5$, since
+the distance of two states is at most two. The dimension formula gives
+\[
+ \frac{D_{N-k}}{D_N}
+   =\prod_{j=1}^{r-1}\left(1-\frac{k}{N+j}\right)
+   \ge 1-\sum_{j=1}^{r-1}\frac{k}{N+j}\ge 1-u .
+\]
+Thus $m\ge1-u^2\ge1/(1+u)$, where the second inequality uses
+$u+u^2\le1$. Also $d\le u$. By step $\langle1\rangle3$ the matrix
+$(1+u)\Omega$ exceeds both $\Gamma^{(k)}$ and $B$ in matrix order.
+Each difference has trace norm equal to its trace $u$, so
+$\norm{\Gamma^{(k)}-B}_1\le2u$. Step $\langle1\rangle4$ adds at most
+$\sqrt2\,u$. Testing the resulting difference against $K_k-c'I$ as in
+\eqref{eq:bolp-energy} gives the energy assertion.
+\end{proof}
+
+\begin{remark}[Comparison with the accepted bounds]
+Chiribella (2010), Thm.~3, Eq.~(13), bounds the error when the measured
+ray $z$ is copied. Here the copies are of the retained ray $w$, whose mean
+is exact. Equation~\eqref{eq:bolp-sharp} gives the linear dependence on $k$
+sought after \eqref{eq:bolp-fixed} and \eqref{eq:bolp-growing}.
+At $k=2$, the fixed-density statement \eqref{eq:bo-twobody-marginal} of
+\texttt{bo-twobody} bounds the distance to the
+closest ensemble with that mean by $\sqrt{r-1}/(N-1)$. The prescribed
+rounding can have larger error. For the opening two-qubit pair, $w$ is
+uniform, hence $e_2=4/3$, whereas the closest-ensemble radius is $1$.
+\end{remark}
+
+\paragraph{Check.}
+The rows in \texttt{runs/bo-lastparticle/sharp\_k.csv} give $e_k$, its
+bound and the method for every $k$ up to the input's $N$. The balanced
+qubit occupation and the symmetric identity with an outcome-dependent
+decomposition admit rational comparisons. For example, at $N=2a$ the
+balanced qubit gives a reported population $x$ of density proportional
+to $[x(1-x)]^{a-1}$. Contracting the occupation leaves the two entries
+proportional to $(\bar z_1,\bar z_0)$ with common factor
+$(\bar z_0\bar z_1)^{a-1}$. Integrating the binomial probabilities against
+this density and comparing with sampling without replacement gives
+$e_2=2N/(N^2-1)$.
+
+For another exact integral, take an even $N$ and the symmetric vector whose
+overlap with $z^{\otimes N}$ is proportional to
+$(\bar z^{\mathsf T} U\bar z)^{N/2}$, where $U$ is a random symmetric unitary.
+Contraction leaves a scalar times $U\bar z$. The reported density is
+therefore a polynomial in $w,\bar w$, and \eqref{eq:bolp-resolution}
+integrates each matrix entry by a finite occupation sum. The script tests
+these states and their random mixtures in both dimensions, with numerical
+diagonalisation. For generic Haar vectors and three-mode occupations it
+instead records the change in trace norm on refining quadrature. Across the 1572 comparisons, the largest
+$Ne_k/((r-1)k)$ was 1.843 for the qubit Haar vector at $N=k=30$
+and 0.991 for the qutrit occupation $(10,10,10)$ at $k=29$.
+
+\paragraph{Proposed dictionary entries.}
+The projectors $H_z$ and maps $L_z$ refer only to this proof.
+
+\begin{remark}[Is this the natural form?]
+The conditional particle supplies exactly the amplitudes retained by $H_z$.
+In a product state the discarded probability is at most the sum of the
+probabilities for pairs of perpendicular particles. This gives a trace-norm
+error linear in $k(1-s)$ before averaging. The optimal coefficient in front
+of $(r-1)k/N$ is at least two. Indeed, for the balanced qubit occupation
+at even $k=N$, the probability that a condensate has exactly $N/2$
+particles in each mode is at most $\binom{N}{N/2}2^{-N}$. This tends to
+zero, since for $N=2a$ it equals $\prod_{j=1}^a(1-1/(2j))$.
+Testing the marginal and any condensate mixture with the observable that
+is $+1$ on this occupation and $-1$ on its orthogonal complement gives
+$e_N\ge2(1-\binom{N}{N/2}2^{-N})$. Whether two suffices for all $k$ is open.
+\end{remark}
