@@ -103,3 +103,11 @@ says. Rounds as in `CLAUDE.md` rule 9.
 - A proof that leans on a draft's `[GUESS]`, or on a citation nobody read locally.
 - Jargon. `fd-ensembles` is the model: if it is not yet a model, make it one.
 - Stopping when one provider is on hold. Do what can be done and report the rest.
+
+## Amendment, 10:58Z: Opus workers first
+
+The user, during this wave: "prioritise claude usage: use opus workers predominantly". The
+roster in `CLAUDE.md` ("Who does what", "Pace") is changed accordingly. For what is left of this
+wave: every remaining worker job goes to a fresh Opus delegate; a review of an Opus-written text
+goes to Astra. The "two standards" reader of a vital node may be a fresh Opus delegate that has
+not seen the node, when no unseen provider is at pace. Nodes already accepted stand.

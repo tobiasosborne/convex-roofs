@@ -110,10 +110,17 @@ Set by the user on 2026-12-08.
 - **Orchestrator** (Claude Opus 5.5), one per wave: dispatches workers and reviewers; keeps
   `dag.md`, `dictionary.tex`, `summary/` and this file current; is the only one who commits, and
   stages only the paths of its own wave.
-- **Prover of choice**: GPT-6.2 Astra (`codex`, `gpt-6.2-astra`, reasoning effort `xhigh`).
-- **Ideas, proofs, code, all-round work**: Gemini 4 Neon (`antigravity`, `gemini-4-neon`).
-- **Design and code**: Claude Opus 5.5. Sonnet and Haiku for reading, fetching and checking.
+- **Workers, by default**: Claude Opus 5.5 (`claudeAgent`, `claude-opus-5-5`, effort `high`), as
+  fresh delegates: node proofs, code, numerics, typesetting, design. The user on 2026-12-08:
+  "prioritise claude usage: use opus workers predominantly". Sonnet and Haiku for reading,
+  fetching and checking.
+- **Prover for the hardest steps, and first reviewer of Opus's proofs**: GPT-6.2 Astra (`codex`,
+  `gpt-6.2-astra`, reasoning effort `xhigh`). A node goes to Astra as author when the advisor
+  marks it so, or when an Opus proof has failed a review with a blocker.
+- **Ideas, second reviewer, all-round work**: Gemini 4 Neon (`antigravity`, `gemini-4-neon`).
 - **A different take**: Muse (`muse`, `muse-wonder-full-1.0`), asked for an independent view.
+- **Reviews** are by a different provider than the author: for an Opus node, the first of Astra,
+  Neon, Muse that is at pace.
 - **Workers and reviewers** write only in their own node's paths (`nodes/<id>.*`, `src/<id>/`,
   `test/<id>/`, `runs/<id>/`, `scratch/<id>/`, or the paths their brief names). No commits.
 
@@ -121,9 +128,10 @@ Set by the user on 2026-12-08.
 
 Work at quota pace on Claude, Codex, Gemini and Muse: over each weekly window, the share used
 follows the share of the week that has passed. Run `bin/quota-pace` before every dispatch.
-Dispatch to a provider only when it says `go`. On `hold`, give that provider's work to no one
-else; do other work or wait. Muse publishes no window here: one Muse job at a time. Reset
-credits and paid extra usage are the user's to spend, never ours.
+Dispatch to a provider only when it says `go`. Claude comes first: spend its share before the
+others'. When Claude is on `hold`, a worker's job goes to Astra, then Neon, and returns to Opus
+when Claude is `go` again; a review never goes to the author's provider. Reset credits and paid
+extra usage are the user's to spend, never ours.
 
 ## Housekeeping
 
