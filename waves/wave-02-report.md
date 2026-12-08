@@ -128,7 +128,14 @@ kept current; `dictionary.tex` v2 (start of wave) and v3 (entries proposed by th
    N (odd N gives 1/N); open for r ≥ 3.
 10. **`bo-formation`:** nothing false, but the proved rate (log N/N)^{1/3} is not the truth (computed
     gaps ~ log N/N), and the bounds say nothing for two qubits until N ≈ 300.
-11. **Review tooling:** the `rf-continuity` r2 reviewer's first Bures ratio of 3.4·10⁷ was rounding in
+11. **Standards revision of `rf-duality` (Opus):** the family offered to approach the ambient supremum
+    in Statement 6, `H_h = W_h + e(H_h)I`, is not feasible (it exceeds the cost by 1/8 at h = −1,
+    q = 1/4); the right shift is `e(W_h)`. Caught by Astra.
+12. **Standards revision of `bo-lift` (Opus):** silently dropped the accepted claim that the ambient
+    level supremum can fail to be attained, and attributed to the non-smooth example `|y_Z|` a
+    conclusion about the polynomial test it cannot support (it has no polynomial symbol). Caught by
+    Astra, who supplied a two-boson polynomial example; restored.
+13. **Review tooling:** the `rf-continuity` r2 reviewer's first Bures ratio of 3.4·10⁷ was rounding in
     the fidelity (50-digit arithmetic: 0.489); one `bo-lift` review line was left as a placeholder and
     filled by the orchestrator from the reviewer's own output file.
 
@@ -152,10 +159,10 @@ Each vital node, once accepted, was read for "The two standards" only by a reade
 | Node | Reader | Verdict | Main items | Revision | Check |
 |---|---|---|---|---|---|
 | fd-fock | Muse (09:40Z) | FIXES NEEDED | one orthogonal decomposition `End(Sym^N V) = ⊕ Λ^{N−ℓ}A_ℓ` carrying both statements; all-charge sphere cited, not claimed | Astra | Opus: ACCEPT, nine minor fixes |
-| rf-duality | fresh Opus (10:59Z) | FIXES NEEDED | dual as "best linear lower bound", attained; shorter full-rank step; one nearest-point lemma; closing remark that answers its question | fresh Opus, together with bo-lift: one fixed-average duality lemma proved once | Astra: CHECK_RF |
-| bo-lift | fresh Opus (10:59Z) | FIXES NEEDED | the closing remark's form as the statement (gap bound first, for every optimal witness); no repeated separation argument; smallest example (qubit, I/2, N = 2) | same Opus author | Astra: CHECK_BL |
-| bo-lastparticle | fresh Opus (10:59Z) | FIXES NEEDED | pure input first, mixed by mixing; worked qubit example and Chiribella's small case; one parameter x = r(k−1)/(N−1) | fresh Opus, together with bo-formation | Astra: CHECK_LP |
-| bo-formation | fresh Opus (10:59Z) | FIXES NEEDED | limit without the rate or Fekete (fix k, N → ∞, k → ∞); honest closing remark (Husimi route has the better exponent at fixed ρ); smallest case named | same Opus author | Astra: CHECK_BF |
+| rf-duality | fresh Opus (10:59Z) | FIXES NEEDED | dual as "best linear lower bound", attained; shorter full-rank step; one nearest-point lemma; closing remark that answers its question | fresh Opus, together with bo-lift: one fixed-average duality lemma proved once | Astra: FIX NEEDED (one infeasible family); corrected as specified, verified; stays accepted |
+| bo-lift | fresh Opus (10:59Z) | FIXES NEEDED | the closing remark's form as the statement (gap bound first, for every optimal witness); no repeated separation argument; smallest example (qubit, I/2, N = 2) | same Opus author | Astra: FIX NEEDED (dropped ambient non-attainment); restored with Astra's polynomial example, verified; stays accepted |
+| bo-lastparticle | fresh Opus (10:59Z) | FIXES NEEDED | pure input first, mixed by mixing; worked qubit example and Chiribella's small case; one parameter x = r(k−1)/(N−1) | fresh Opus, together with bo-formation | Astra: ACCEPT (wording nits applied) |
+| bo-formation | fresh Opus (10:59Z) | FIXES NEEDED | limit without the rate or Fekete (fix k, N → ∞, k → ∞); honest closing remark (Husimi route has the better exponent at fixed ρ); smallest case named | same Opus author | Astra: FIX NEEDED (opening ebit count, N = 3 optimality, threshold); repaired as specified, verified; stays accepted |
 
 Gemini was on hold for the whole wave and Muse only briefly, so the four later readers were fresh Opus
 delegates (advisor's amendment of 10:58Z). No reader questioned the mathematics; all four asked for a
@@ -209,3 +216,12 @@ more natural statement, and in each case the reader's statement was adopted.
 ## Quota
 
 (start and end readings; see the end of this file.)
+
+## Paused (12:05Z, advisor's wind-up: Claude quota)
+
+- No delegate of wave 2 is running; nothing was dispatched after the wind-up. No final pace reading was taken.
+- `rf-duality`, `bo-lift`: standards revision complete on disk; checked by Astra (FIX NEEDED, specific); the orchestrator applied Astra's corrections and verified them (commit 3d9c6f4, after the advisor's snapshot 9eede86).
+- `bo-lastparticle`: revision complete; Astra ACCEPT; wording nits applied (c64b14a).
+- `bo-formation`: revision complete; Astra FIX NEEDED (three local items), repaired as specified and verified (c64b14a).
+- So `dag.md`'s "accepted" now refers to the revised texts, each checked by Astra with its corrections applied by the orchestrator but not re-read by Astra after those corrections.
+- Open: citation pointers in other nodes (`waves/wave-02-tasks/citation-updates.md`); Astra's minor Book-pass items in the four reviews; `nodes/main.pdf`, `dictionary.pdf`, `summary/summary.pdf` not rebuilt after these revisions; the report's Quota section has only the start reading (09:10Z) and the in-wave readings in `waves/wave-02-pace.md`.
