@@ -7,7 +7,7 @@ Targets: Opus = Claude Opus 5.5 (`claudeAgent`, effort high); Astra = GPT-6.2 As
 |---|---|---|---|---|
 | 11:09 | author an-equation (E1, vital) | Opus | …39564325 | done 11:19; draft committed 4b3f50a; plan's qutrit claim true only for d ≥ 3 |
 | 11:09 | author an-fieldfit + an-curvature (E2) | Opus | …be661d1c | running |
-| 11:09 | author al-entropic (E3) | Opus | …a6903220 | running |
+| 11:09 | author al-entropic (E3) | Opus | …a6903220 | done 11:38; draft committed efc6f9c |
 | 11:09 | author al-flow (E4) | Opus | …9adfbddd | done 11:25; draft committed d34ef73 |
 | 11:09 | author rf-width (A4) | Opus | …a954d763 | done 11:20; draft committed 8b0ec5e; plan statements hold, both bounds sharp |
 | 11:09 | author al-grid (A8) | Opus | …61cab91e | done 11:21; draft committed 927c3cc; plan's bound proved plus sharper form |
@@ -41,3 +41,5 @@ Targets: Opus = Claude Opus 5.5 (`claudeAgent`, effort high); Astra = GPT-6.2 As
 | 11:28 | attack bo-toeplitz | Opus | …e604ef40 | running |
 | 11:32 | revise an-equation after attack (same author thread) | Opus | …99b57b6b | running |
 | 11:34 | attack rf-fisher | Opus | …3d5915f7 | running |
+| 11:38 | attack al-entropic | Opus | …89e38ec2 | running |
+| 11:38 | author an-ldp (E5, batch 2) | Opus | …657511b3 | running |
