@@ -6,6 +6,35 @@
   Dictionary entries on states, pure states, ensemble measures, convex roof, witness and symbol
   $y_W$, norms, oscillation, least eigenvalues}
 
+\paragraph{Unfinished (revision after the attack \texttt{reviews/rf-width-attack.md}, stopped
+2026-12-08 by the orchestrator before any fix was made).} The mathematics below is unchanged and the
+attack found nothing false. None of the requested fixes is applied yet. Missing:
+(1) prior work: cite Jiao--Venkat--Han--Weissman (arXiv:1406.6956), Lemma~10 (read locally: for
+$x^\alpha$ and polynomials of degree $\le L$ on $[0,1]$, two laws with equal moments differ in mean by
+twice the uniform distance; construction credited there to Wu--Yang) as the one-variable form of
+$\max_\sigma w_f=2a_f$, and restate what is new (setting on rays with a matrix mean, reading through
+roofs, the equality cases, the transfer to $\rho$ with $\lambda_{\min}$, the sharpness); correct the
+remark on Sukhorukova et al.: their eqs.~(5)--(6) work on any compact set (\S2.1 starts from a compact
+$Q$); (2) the count $r^2$ must cite \texttt{rf-duality} Statement~5(b), applied on $\supp\sigma$ to $f$
+and $-f$ (Statement~1 gives $r^2+1$), in the header and in step $\langle1\rangle6\langle2\rangle3$; all
+references ``first statement'' become ``Statement~1(a)--(d)'' (and the minimax remark cites Statement~2);
+(3) rename the clashing local symbols $t_*$ (to $\operatorname{sh}(\rho,\sigma)$), $e$ (eigenvector of
+$Q$), $d$ (in $\langle1\rangle3$), $F_\pm$ (in $\langle1\rangle5$); replace $\lambda_{\max}(\sigma_*)$ by
+$\norm{\sigma_*}_{\rm op}$; define or remove ``signed measure'', ``Hahn--Banach'', ``alternation'',
+``Bloch-ball form'' in the last remark; (4) qubit bump paragraph: add the uniqueness argument (checked:
+any best $W'$ must put the circle $E_-(W)$ and both poles into $E_\pm(W')$ by (iii) at the unique
+largest-width state, so $y_{W'}-y_W$ is affine and vanishes on a circle and a pole, hence $W'=W$);
+(5) say that $E_\pm(W)$ depend on $W$ (attacker's cone example, checked by hand: $W=0$ and $W=Y/2$
+are both best, $E_+(0)=\{\pm e_z,e_y\}$, $E_+(Y/2)=\{\pm e_z\}$), only the hull intersection does not;
+(6) remark: replace ``Not settled here \dots\ It can'' by ``The bound \dots\ can be strict''; (7) Check
+paragraph: the pair programme is the LP dual of the Chebyshev programme, so their agreement is
+automatic; the evidence is $a_{\rm grid}\approx a_{\rm up}$ and the exact values; fix the docstring
+tolerance ($10^{-10}$ feasibility); make the JSON's run-dependent fields (commit) a marked header;
+(8) comma before ``If one exchanges''. Planned shortenings: $\langle1\rangle4$ by the nearest-point lemma
+of \texttt{rf-duality} applied to $C_+-C_-$ with $b=0$; state Chebyshev's criterion as an
+``if and only if'' (if the hulls meet for some $W$ then $W$ is best, by $\langle1\rangle6\langle2\rangle1$
+and (ii)); say that $\lambda_{\min}$ is sharp for every $\rho$ of rank $\ge2$.
+
 A qubit source that prepares the two poles of the Bloch sphere with probability $\tfrac12$ each,
 and one that prepares a uniformly random ray of the equator, both give $I/2$. Every observable
 $A$ has the same mean in the two, namely $\Tr(A\,I/2)$, because $\Tr(AP)$ is linear in $P$. The

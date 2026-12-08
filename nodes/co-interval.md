@@ -1,5 +1,24 @@
 # co-interval — certified two-sided intervals for a roof
 
+## Unfinished (stopped by the orchestrator, 2026-12-08, wave paused)
+
+* **Tables not produced.** `src/co-interval/tables.py` is written (20 HS random states per size,
+  seeds 1000·d+i; levels via co-level `method="eig"`; rays 100/1000/10000), but both runs were
+  killed at launch; `runs/co-interval/` holds no table. Expected ~45 min per size at load ~140:
+  over the 10-minute guideline, needs approval.
+* **Done and tested:** `interval.py` (roof_interval, formation_interval, refusals),
+  `interval_certify.py` (independent checker), `test/co-interval/`: 45 tests pass in 30 s.
+  Exact cases (scratch, numerical record only): bo-gap levels reproduced to the certified margin
+  1e-12; c² on ρ_{3/4}: [0.4641, 0.5625036] ∋ 0.5625; E_F(ρ_{3/4}): [0.3003, 0.656062] ∋ 0.656058.
+* **Probe (scratch, one NPT 2×3 state, seed 1, load ~140):** L_N^pol(linear entropy) ≈ 0 for
+  N = 2,3,4 and 1.0e-4 at N = 5; L_N^S ≈ 0 for N = 2,3,4. co-level 3/43/89/302 s for N = 2..5;
+  eig 21 s vs SDP 88 s at N = 3. Ray-mode upper, n = 1000: E_F ≤ 0.7746 (0.7685 with refine,
+  220 s); linear entropy ≤ 0.3561 (0.3516 with refine).
+* co-grid refuses all random 2×3/3×3 states (net h² ≥ 2.5 vs λ_min ≤ 0.03); the upper side uses
+  co-grid's private LP/repair helpers on random rays (see "Adaptation").
+* Sections "How it was checked", "Results", "Domain", "Unresolved" are still skeletons.
+
+
 Status: **draft** (not reviewed). Author: Opus code author, wave 3.
 
 ## Statement
