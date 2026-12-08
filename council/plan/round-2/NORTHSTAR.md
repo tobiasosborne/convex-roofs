@@ -1,0 +1,136 @@
+# North star
+
+> Set by the user on 2026-12-08 (the brief is quoted in the last section). Written down by the
+> advisor (Claude Fable 5.2), who owns it from here. The statements marked *to obtain* are what we
+> expect to be true. None is proved in this repo yet.
+
+**The convex roof looks intricate and special to each function. Our thesis is that it has a
+natural home: probability measures on the set of pure states. From there one is led to functions
+on that set, and from those to a system of many bosons. We want every one of these connections
+stated and proved, the most natural formulation of each, and from them a plain explanation of the
+physics of quantum Shannon theory, starting with the entanglement of formation, told from three
+or four points of view.**
+
+## The picture, in five steps
+
+`ρ` is a density matrix on `C^d`. A pure state is a unit vector up to phase; the set of pure
+states is called `CP^{d-1}` (for a qubit it is the Bloch sphere). `P_ψ = |ψ⟩⟨ψ|`.
+
+1. **A way of mixing is a probability measure.** Writing `ρ = Σ p_i P_{ψ_i}` is the same as
+   giving a probability measure `μ` on pure states whose average is `ρ`: `∫ P_ψ dμ(ψ) = ρ`.
+   *To obtain, as the warm-up:* the exact correspondence between such measures and decompositions
+   of `ρ`, which is the "unitary freedom" in the ensembles of a density matrix (Schrödinger;
+   Hughston–Jozsa–Wootters), stated for all measures and not only finite ones.
+2. **A roof is the cheapest average.** For a function `f` on pure states,
+   `R_f(ρ) = min { ∫ f dμ : ∫ P_ψ dμ = ρ }`. The unknown is a measure, the cost is linear in it,
+   and the constraint fixes only its average. Everything about a roof is a statement about
+   measures and functions on `CP^{d-1}`.
+3. **Functions on pure states are observables of many bosons.** For an operator `A` on `N`
+   bosons with one-particle space `C^d`, `ψ ↦ ⟨ψ^{⊗N}|A|ψ^{⊗N}⟩` is a function on pure states,
+   and these functions, over all `N`, approximate every continuous one. In the other direction a
+   measure `μ` gives the `N`-boson state `∫ P_ψ^{⊗N} dμ`, a mixture of condensates.
+   *To obtain:* the exact relation between square-integrable functions on `CP^{d-1}` and the
+   bosonic Fock space over `C^d`, in the form that is most natural for roofs.
+4. **A roof is a many-boson problem.** *To obtain:* the roof written with creation and
+   annihilation operators, as a lowest-energy problem for a Bose field at a fixed one-particle
+   density matrix. "Field" is meant in the second-quantised sense of Bratteli and Robinson. This
+   is a many-body system with no space dimension, not a sigma model.
+5. **Entanglement of formation is condensate physics.** The entanglement cost and its relatives
+   are statements about many particles prepared in the same state and what can be done to them,
+   so a condensate was in the background all along. *To obtain:* the entanglement of formation,
+   then the entanglement cost, as rigorous statements about that Bose system, and an account of
+   why this had to work.
+
+## The points of view
+
+The same objects, seen four ways. Each must end in theorems, and the theorems must connect.
+
+| Point of view | The roof is | First things to obtain |
+|---|---|---|
+| Probability and convexity | a linear programme over measures with a fixed average | step 1; duality and the structure of optimal measures; which roofs have closed formulas, and why |
+| Many bosons, quantum fields | a lowest-energy problem at a fixed one-particle density matrix | steps 3–5; what the non-classical states of the Bose system mean for the roof |
+| Symplectic geometry | a problem on a phase space, `CP^{d-1}`, whose average map `μ ↦ ∫ P dμ` comes from the symmetry group | what the geometry of that map gives; the classical limit with `ħ = 1/N` |
+| Analysis and differential equations | the largest convex function below `f`; the limit of a smoothing flow | the equation the roof solves; diffusion-like and transport-like algorithms |
+
+Other points of view are welcome. The four above are the start, not a fence.
+
+## What we look for
+
+- **Theorems that are increasingly good**, and the connections between them. The search is
+  exploratory: follow what is beautiful and true.
+- **The formulation from the Book.** For each result, the statement and proof that feel
+  inevitable. A correct but clumsy proof is a draft.
+- **Algorithms that compute roofs**, with error bounds. A bonus, and a test of understanding.
+- **The whole of it in elementary terms.** A reader with linear algebra, probability, basic
+  quantum mechanics and the idea of Fock space can read every artifact without other sources.
+
+## Done means
+
+One self-contained overview that explains the entanglement of formation from each point of view
+and shows how the views fit together, in which every mathematical statement points to an
+`accepted` node. Around it: the node graph, with each node proved in the house format; the
+dictionary; and code for every algorithm that is claimed to work.
+
+Where a hoped-for connection turns out false or only an analogy, done means saying so, with the
+counterexample or the precise gap, and giving the strongest statement that is true.
+
+## The one thing that matters
+
+A confident, plausible, wrong claim. The session this repo starts from is fluent and unreviewed;
+the surveys in `explore/` are unreviewed where they derive rather than cite. Nothing counts until
+it is a node, proved, and accepted by a different model.
+
+## Earlier questions, kept as threads
+
+Three questions from the session (`session/package/Session/User_messages.md`) stay alive inside
+the thesis.
+
+- **The class** (message 6): which functions have a roof that can be computed exactly, as the
+  quantum Fisher information can.
+- **The algorithm** (messages 8–12): a general convergent algorithm with accuracy certificates;
+  the guess of a smooth density that sharpens to the optimal decomposition.
+- **The dictionary** (messages 14–17): a full second-quantised dictionary to and from quantum
+  Shannon theory, including what local operations and classical communication become, and what
+  the fluctuations around the minimum mean.
+
+What the session offers on each, and at what strength, is in `session/README.md` and `dag.md`.
+
+## What we inherit
+
+- **The session** (`session/`), 7–8 December 2026. A prompt and a quarry. Not trusted.
+- **Two surveys** (`explore/measures-on-cpn/`, `explore/measures-on-cpn-2/`): tools from
+  geometry and analysis for measures on `CP^{d-1}`. Their cited theorems were read locally; their
+  own derivations are unreviewed.
+- **The literature** (`refs/`, index in `refs/README.md`). An input once read locally and cited
+  by theorem number, and not before.
+
+## The user's brief, 2026-12-08
+
+> The convex roof construction is intricate and often specific to the optimised function. What I
+> want to explore, and my thesis for this repo, is that actually this construction has a
+> surprisingly natural interpretation in terms of probability measures on complex projective
+> space. Once formulated there, one is naturally drawn to the space of square integrable
+> functions/function spaces on cp^d. L2 in turn is naturally related to a bosonic fock space. Now
+> given an input density matrix (or, perhaps, quantum source with states and probs) one can
+> associate with it a family of probability measures on cpd. As a little warmup we get a
+> correspondence between measures and decompositions, aka, the unitary freedom of ensemble decomps
+> for density operators (add this to our list of results to properly obtain). The calculation of a
+> roof is now a statement about measures and functions on CPd. I can imagine several approaches
+> here, which we explore in entirety. The one in the prompt is compelling, but we might also want
+> to follow up on other symplectic approaches, etc. The probability measure interp is all nice,
+> but the fock space interp is also fascinating: now we can phrase quantities in terms of quantum
+> fields on CPd (i mean quantum fields in the 2nd quantised sense of bratelli and robinson, not
+> some sigma model' this is still just a 0+1 dim many body system). Here we wish to formulate
+> convex roofs in terms [the sentence stops here]. It was (initiall) surprising to me that it is
+> possible *at all* to relate entanglement of formation and a problem on quantum fields on cpd.
+> But I think, in retrospect, this connection should have been natural: ent. cost, etc are
+> formulated as statements about transformation of large numbers of particles in the same state,
+> and transformations thereof. Thus a bosonic condensate picture was lurking in the background
+> all the time. What I would love is a complete overview of all of these connections at the
+> rigourous level. I aim for an exploratory phase where we look for increasingly awesome theorems
+> about convex roofs, etc., and the connections between them. Even better if we get new
+> algorithms to *calculate* roofs. my dream outcome: a completely natural way to explain the
+> physics of quantum shannon theory (focus on entanglement of formation to start) from 3 or 4
+> perspectives, e.g., pde, quantum field, symplectic geom, etc.
+
+The unfinished sentence is read as step 4 above. If it meant something else, step 4 changes.

@@ -1,6 +1,6 @@
 # Council ledger — the wave-1 plan
 
-Rounds: 1 of at most 3 (in progress)
+Rounds: 2 of at most 3 (in progress)
 
 | Seat | Round 1 | Round 2 | Round 3 |
 |---|---|---|---|

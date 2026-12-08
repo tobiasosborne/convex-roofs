@@ -1,0 +1,278 @@
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,bm}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{microtype,enumitem,booktabs,array}
+\usepackage[hidelinks]{hyperref}
+\input{nodes/macros}
+\title{Dictionary, version 1}
+\author{}\date{2026-12-08 (v1, wave 1: brought to the two standards)}
+\begin{document}\maketitle
+This file is the single database of notation and definitions. Every symbol and every term used by
+the nodes, the plan, the reviews, the code and the summary is defined here once; nothing else
+redefines it. A node that needs a new or changed entry proposes it at the end of its file and the
+orchestrator merges it. Changing an entry means checking everything that uses it.
+
+\textbf{The reader} knows linear algebra, probability, basic quantum mechanics and what a Fock space
+is. Each entry is defined from those, with the one-qubit example where it helps; the name the
+literature uses is given once, in passing. \textbf{Entries are definitions only. No entry asserts
+a theorem}; where a definition presupposes a fact (that a minimum is attained, that a measure
+exists) the node that proves the fact is named. Section~\ref{sec:clashes} lists the clashes with
+the session's notation and every change of an existing symbol; the right-hand column is binding.
+
+\paragraph{The qubit.} The running example. A pure state of $\C^2$ is a point $\mathbf n$ of the
+unit sphere (the Bloch sphere), through $P=\tfrac12(I+\mathbf n\cdot\bm\sigma)$ with the Pauli
+matrices $\bm\sigma=(X,Y,Z)$. A density matrix is a point of the unit ball,
+$\rho=\tfrac12(I+\mathbf r\cdot\bm\sigma)$, $\abs{\mathbf r}\le1$.
+
+\section{Ambient objects}
+\begin{description}[leftmargin=1.2em]
+\item[State and support.] $\rho$ is a density matrix (positive, trace one) on a finite-dimensional
+complex Hilbert space. $V=\supp\rho$ is the span of its eigenvectors with nonzero eigenvalue,
+$r=\dim V$ is its rank, and $\lambda_{\min}=\lambda_{\min}(\rho|_V)>0$ is its least nonzero
+eigenvalue. Inverses and square roots of $\rho$, such as $\rho^{-1/2}$, are taken on $V$. The
+letter $\lambda$ without subscript is reserved for Young diagrams (Section~\ref{sec:formation}).
+\item[Pure states.] A pure state, or ray, is a unit vector $z\in V$ up to a phase, or equivalently
+the projector $P_z=\ket z\bra z$. The set of pure states of $V$ is written $\CP^{r-1}$ (the
+literature's complex projective space); it is a closed bounded set of matrices. For a qubit it is
+the Bloch sphere. A function of pure states is written $f(z)$ or $f(P)$.
+\item[Invariant measure.] $\nu$ is the probability distribution on pure states that no unitary of
+$V$ changes (``uniformly random pure state''). To sample it, draw $r$ independent standard complex
+Gaussian amplitudes and normalise the vector. For a qubit, $\nu$ is the uniform distribution on the
+Bloch sphere.
+\item[Distance.] $\operatorname{dist}(P,Q)=\tfrac12\norm{P-Q}_1=\sqrt{1-\Tr PQ}$. For a qubit it is
+$\sin(\theta/2)$, with $\theta$ the angle between the two Bloch vectors.
+\item[Oscillation, modulus.] $\osc f=\max f-\min f$. A modulus of continuity of $f$ is a
+nondecreasing $m_f:[0,1]\to[0,\infty)$ with $m_f(h)\to0$ as $h\to0$ and
+$\abs{f(P)-f(Q)}\le m_f(\operatorname{dist}(P,Q))$. $\operatorname{Lip}(f)$ is a Lipschitz constant
+for the same distance.
+\item[Logarithms and entropies.] $\log_2$ and bits for all entropies; $\ln$ is the natural
+logarithm. $S(\sigma)=-\Tr\sigma\log_2\sigma$ is the von Neumann entropy, $H(p)$ the Shannon
+entropy of a probability vector, $h_2(t)=H(t,1-t)$ the binary entropy, $D(\cdot\Vert\cdot)$ the
+relative entropy. Thermal quantities (free energy, temperature $T$) use $\ln$ and $k_B=1$; a node
+that mixes the two says so.
+\end{description}
+
+\section{Measures, ensembles and roofs}
+\begin{description}[leftmargin=1.2em]
+\item[Probability measure on pure states.] A rule $\mu$ that assigns a probability $\mu(B)$ to
+every reasonable set $B$ of pure states (the Borel sets: those built from open sets by countable
+unions, intersections and complements), countably additively, with total mass one. It is the law of
+a random pure state. Its average of a continuous function is $\int f\,\dd\mu$. Two measures are
+equal when they give the same average to every continuous function. Example for a qubit: the
+uniform distribution on the equator of the Bloch sphere.
+\item[Ensemble measure, barycentre.] An ensemble measure is a probability measure $\mu$ on pure
+states. Its barycentre, or average, is the matrix $\int P\,\dd\mu(P)$ (entry by entry). $\mathcal
+M(\rho)$ is the set of ensemble measures with barycentre $\rho$. A measure carried by finitely
+many rays, $\mu=\sum_ip_i\delta_{P_i}$, is an ensemble or decomposition $\rho=\sum_ip_iP_i$; its
+rays are its atoms. Two different preparations of the same ray are merged in $\mu$. Qubit example:
+the two-pole law $\tfrac12\delta_{\ket0}+\tfrac12\delta_{\ket1}$ and the uniform equator law both lie
+in $\mathcal M(I/2)$.
+\item[Labelled decomposition.] A probability space $(\Omega,q)$ of labels together with a
+measurable map $x\mapsto P(x)$ to pure states, with $\int P(x)\,\dd q(x)=\rho$. Forgetting the
+labels (the law of the ray $P(x)$ when $x$ is drawn from $q$) gives an ensemble measure. Splitting
+one atom into two labels with the same ray changes the labelled decomposition and not the
+ensemble measure.
+\item[Measurement.] A measurement on $V$ with outcomes in a set $\Omega$ (the literature's
+positive-operator-valued measure, POVM) assigns to each event $B\subseteq\Omega$ a positive matrix
+$M(B)$ on $V$, countably additively, with $M(\Omega)=I_V$. Outcome $B$ has probability
+$\Tr(\sigma M(B))$ in state $\sigma$. It is rank-one if, writing $s(B)=\Tr M(B)$, the matrix density
+$\dd M/\dd s$ (entrywise ratio of masses on small events, the Radon--Nikodym derivative) is a
+rank-one projector at $s$-almost every outcome. A finite example: an orthonormal basis.
+\item[Convex roof.] $\roof_f(\rho)=\min_{\mu\in\mathcal M(\rho)}\int f\,\dd\mu$. (Attainment:
+node \texttt{rf-duality}.) The user's ``convex hull'' of a function on pure states and the notation
+$f^\cup$ mean the same object. A $\mu$ attaining the minimum is an optimal measure, or an optimal
+ensemble if finitely supported. Qubit example: for $f(P)=\Tr(ZP)^2$ (the squared $z$-coordinate of
+the Bloch vector), $\roof_f(I/2)=0$, attained by any equator law with mean zero.
+\item[Cost.] $f$ is a real continuous function on pure states.
+\item[Witness.] A witness, or field, is a Hermitian matrix $W$ on $V$. Its symbol is the function
+$y_W(P)=\Tr(WP)$ (for a qubit, an affine function of the Bloch vector). The witness-adjusted cost
+is $g_W=f-y_W$, with minimum $e(W)=\min_Pg_W(P)$ and contact set $\mathcal C(W)=\{P:g_W(P)=e(W)\}$.
+The dual value of $W$ is $\Tr(W\rho)+e(W)$. An optimal witness is one whose dual value equals
+$\roof_f(\rho)$ (existence: \texttt{rf-duality}).
+\item[Certified interval.] A pair $L\le U$ with a proof that $L\le\roof_f(\rho)\le U$, where $U$
+is the cost of an explicit ensemble whose barycentre equals $\rho$ exactly, and $L$ is the dual
+value of an explicit $W$ with a proved lower bound in place of $e(W)$. ``Certified'' is used in
+the sense of rule~6 of \texttt{CLAUDE.md}: exact arithmetic, checked by independent code.
+\item[Polynomial cost.] $f$ has degree $k$ if $f(z)=\bra{z^{\otimes k}}K_k\ket{z^{\otimes k}}$ for
+a Hermitian $K_k$ on $\Sym^kV$; equivalently $f$ is a polynomial in the entries of $P$ of degree at
+most $k$. Qubit: the polynomials of degree $\le k$ in the Bloch vector.
+\end{description}
+
+\section{Symmetric powers, bosons and harmonics}
+\begin{description}[leftmargin=1.2em]
+\item[Symmetric power.] $\Sym^NV$ is the space of $N$ bosons with one-particle space $V$: the
+vectors of $V^{\otimes N}$ unchanged by every permutation of the factors. $\Pi_{\rm sym}$ is the
+projector onto it and $D_N=\binom{N+r-1}{r-1}$ its dimension. Qubit: $D_N=N+1$, spanned by the
+occupation vectors $\ket{N-j,j}$, $j=0,\dots,N$.
+\item[Mode operators.] In an orthonormal basis $e_1,\dots,e_r$ of $V$, $a_i^\dagger$ and $a_i$
+create and annihilate a boson in $e_i$ (on the Fock space $\bigoplus_N\Sym^NV$), and
+$\mathcal N=\sum_ia_i^\dagger a_i$ counts bosons.
+\item[Condensate.] $\ket{z;N}=\ket z^{\otimes N}\in\Sym^NV$: all $N$ bosons in the one-particle
+state $z$.
+\item[Symbol.] For an operator $K$ on $\Sym^NV$, its symbol is the function of pure states
+$s_N(K)(z)=\bra{z;N}K\ket{z;N}$, its expectation in the condensate.
+\item[Harmonics.] $\mathcal H_\ell$ is the space of polynomials in the entries of $P$ of degree
+exactly $\ell$ that are orthogonal, in $L^2(\nu)$, to all polynomials of lower degree. $\Pi_\ell$ is
+the orthogonal projection of $L^2(\nu)$ onto $\mathcal H_\ell$. Qubit: the spherical harmonics of
+degree $\ell$ on the Bloch sphere, of dimension $2\ell+1$.
+\item[Three indices.] Harmonic degree $\ell$, occupation (number of bosons) $N$, and number of
+uses of a source or channel, or coding block length, $n_{\rm uses}$ are different things and are
+never identified. A statement that identifies two of them is a theorem to be proved, never a
+convention.
+\end{description}
+
+\section{The bosonic side}
+\begin{description}[leftmargin=1.2em]
+\item[Lift of a measure.] $\Gamma_N[\mu]=\int P_z^{\otimes N}\,\dd\mu(z)$, a state on $\Sym^NV$:
+draw one ray from $\mu$ and put all $N$ bosons in it (a mixture of condensates).
+\item[Marginals.] For a state $\Gamma$ on $\Sym^NV$, $\Gamma^{(k)}$ is its $k$-particle marginal
+(partial trace over $N-k$ particles), normalised to trace one. $\Gamma^{(1)}$ is the one-body
+density; in modes, $(\Gamma^{(1)})_{ji}=\Tr(\Gamma a_i^\dagger a_j)/N$.
+\item[Second quantisation.] For an operator $W$ on $V$,
+$\dG(W)=\sum_{i=1}^N W_i$ restricted to $\Sym^NV$ ($W$ acting on particle $i$); in modes
+$\dG(W)=\sum_{ij}W_{ij}a_i^\dagger a_j$.
+\item[Hamiltonian of a polynomial cost.] For $f$ of degree $k$ and $N\ge k$,
+$H_N=\binom Nk^{-1}\sum_{\abs I=k}(K_k)_I$ on $\Sym^NV$, the average of $K_k$ over the $k$-element
+sets $I$ of particles. It is intensive: $s_N(H_N)=f$.
+\item[Toeplitz operator, Husimi density, Berezin transform.] For a function $f$ and a state $\Gamma$
+on $\Sym^NV$,
+\[
+T_N(f)=D_N\int f(P)\,P^{\otimes N}\,\dd\nu(P),\qquad
+p_\Gamma(P)=D_N\Tr(\Gamma P^{\otimes N}),\qquad
+B_Nf=s_N(T_N(f)).
+\]
+$T_N(f)$ is the operator that weighs each condensate by $f$; $p_\Gamma\,\nu$ is the probability law
+of the outcome when $\Gamma$ is measured with the condensate measurement $D_NP^{\otimes N}\dd\nu(P)$;
+$B_Nf$ is $f$ blurred over a cap of radius of order $N^{-1/2}$.
+\item[Level minima.] All minima are over states $\Gamma$ on $\Sym^NV$.
+\begin{align*}
+L_N^{\rm pol}(f;\rho)&=\min_{\Gamma^{(1)}=\rho}\Tr(H_N\Gamma), &
+L_N^{T}(f;\rho)&=\min_{\Gamma^{(1)}=\rho}\Tr(T_N(f)\Gamma),\\
+U_N(f;\rho)&=\min_{\Gamma^{(1)}=\gamma_N}\Tr(T_N(f)\Gamma), &
+\gamma_N&=\frac{(N+r)\rho-I}{N}\quad\text{(shifted marginal)}.
+\end{align*}
+$L_N^S$ is defined in Section~\ref{sec:formation}.
+\item[Error terms.] $\varepsilon_N=\E\,m_f(\sqrt{1-U})$ with $U\sim\mathrm{Beta}(N+1,r-1)$.
+$\delta_N$ is any proved bound on $\norm{B_Nf-f}_\infty$.
+\[
+\eta_N=\frac{1-r\lambda_{\min}}{1+N\lambda_{\min}},\qquad
+\tilde\eta_N=\frac{\lambda_{\min}^{-1}-r}{N},\qquad
+\theta_N=\frac{r-1}{N+r-1}.
+\]
+$\eta_N$ belongs with $L_N^T$, $\tilde\eta_N$ with $U_N$, and $\theta_N$ with the last-particle
+rounding of a bosonic state (plan, line B).
+\item[Effective Planck constant.] $\hbar_{\rm eff}=1/N$.
+\end{description}
+
+\section{Entropic regularisation}
+\begin{description}[leftmargin=1.2em]
+\item[Search temperature.] $\tau>0$. It is a parameter of an algorithm and not a physical
+temperature; the physical temperature of \texttt{rf-thermal} is $T$.
+\item[Regularised roof.] $\roof_\tau(\rho)=\min_{\mu\in\mathcal M(\rho)}
+\big\{\int f\,\dd\mu+\tau D(\mu\Vert\nu)\big\}$, where $D(\mu\Vert\nu)=\int p\ln p\,\dd\nu$ if
+$\mu=p\,\nu$ has a density $p$, and $+\infty$ otherwise.
+\item[Gibbs density.] $p_\tau\propto\exp(-g_{W_\tau}/\tau)$ with respect to $\nu$, where $W_\tau$
+is the witness for which $p_\tau\nu\in\mathcal M(\rho)$ (existence and uniqueness:
+\texttt{al-entropic}). For $f=0$ it is the largest-entropy ensemble measure of $\rho$, with density
+proportional to $\exp\Tr(WP)$.
+\item[Scrooge law.] The ensemble measure of $\rho$ obtained from $\nu$ by moving each ray $Q$ to
+$\sqrt\rho\,Q\sqrt\rho/\Tr(\rho Q)$ with weight $r\Tr(\rho Q)$ (the name is from Jozsa, Robb and
+Wootters).
+\item[Hessian at a contact.] $G$ is the matrix of second derivatives of $g_W$ at a point of
+$\mathcal C(W)$, in the real and imaginary parts $(x,y)$ of $w$, where $z=(z_*+w)/\norm{z_*+w}$ with $w$
+orthogonal to the contact $z_*$. A contact is nondegenerate if $G>0$. A node that uses another
+normalisation (for instance to quote a frequency) states the conversion.
+\end{description}
+
+\section{Entanglement}\label{sec:formation}
+\begin{description}[leftmargin=1.2em]
+\item[Bipartite orbitals.] $V\subseteq A\otimes B$ with $d_A=\dim A$, $d_B=\dim B$. A unit vector
+of $A\otimes B$ is written as a coefficient matrix $Z$ with $\Tr ZZ^\dagger=1$; its reduced state
+on $A$ is $\sigma=ZZ^\dagger$, the eigenvalues of $\sigma$ are its Schmidt weights, and $S(\sigma)$ is
+its entropy of entanglement, in bits.
+\item[Local operations.] LOCC (local operations and classical communication) are the transformations
+of a bipartite state that Alice and Bob can do with measurements and operations on their own
+systems and exchange of classical outcomes. A Bell pair, or ebit, is
+$(\ket{00}+\ket{11})/\sqrt2$.
+\item[Formation, cost, distillation.] $\EF(\rho)=\roof_f(\rho)$ for $f(Z)=S(ZZ^\dagger)$. The
+entanglement cost $\EC(\rho)$ is the least rate (ebits per copy) at which LOCC turns ebits into
+$n_{\rm uses}$ copies of $\rho$ with error tending to zero. The distillable entanglement $E_D$ is
+the largest rate at which LOCC turns copies of $\rho$ into ebits with error tending to zero, and
+$D_\to$ the same with messages from Alice to Bob only. Applied to a state on $\Sym^NV$, each rate
+refers to the bipartition $A^{\otimes N}:B^{\otimes N}$ and to independent repetitions of the
+whole $N$-particle state.
+\item[Schur sectors.] Permuting the $N$ factors of $A^{\otimes N}$ and applying the same unitary to
+each factor split $A^{\otimes N}$ into blocks $U_\lambda\otimes[\lambda]$. The label
+$\lambda\vdash N$ is a Young diagram (a decreasing list of at most $d_A$ row lengths summing to
+$N$); $[\lambda]$ carries an irreducible action of the permutations, of dimension $f^\lambda$;
+$U_\lambda$ an irreducible action of the unitaries of $A$. $\Pi_\lambda^A$ is the projector onto
+the block. For $N=2$: $\lambda=(2)$ is the symmetric and $\lambda=(1,1)$ the antisymmetric
+subspace, both with $f^\lambda=1$.
+\item[Schur yield.] $C_N=\sum_{\lambda\vdash N}\log_2f^\lambda\;\Pi_\lambda^A\otimes I_{B^N}$ and
+$M_N=C_N/N$, compressed to $\Sym^NV$.
+\item[Schur level minimum.] $L_N^S(\rho)=\min_{\Gamma^{(1)}=\rho}\Tr(M_N\Gamma)$ over states on
+$\Sym^NV$.
+\item[Schur error term.] $\delta_N^S=\frac1N\log_2\sum_{\lambda\vdash N}\dim U_\lambda$.
+\end{description}
+
+\section{The two-qubit model}
+\begin{description}[leftmargin=1.2em]
+\item[Family.] In the logical basis $\ket{00},\ket{11}$ with logical Pauli operator $X$:
+$\rho_s=(I+sX)/2$, $0<s<1$.
+\item[Rate function.] $F(s)=h_2(t_*)$ with $t_*=\tfrac12(1-\sqrt{1-s^2})$. (That
+$F(s)=\EF(\rho_s)$ is \texttt{in-wootters}; that it equals $\EC(\rho_s)$ is \texttt{in-ecost}.)
+\item[Orbital coordinates.] $\sqrt{1-t}\,\ket{00}+e^{\ii\phi}\sqrt t\,\ket{11}$ with population
+$t\in[0,1]$ and phase $\phi$; $u(t)=\sqrt{t(1-t)}$, $x(t)=2u(t)$.
+\item[Field and energy.] $b=F'(s)$, $W=bX$, $g(t,\phi)=h_2(t)-b\,x(t)\cos\phi$. At a minimum of
+$g$: $a=g_{tt}$, $d=g_{\phi\phi}$. $\omega(s)$ is the harmonic frequency there
+(\texttt{bo-omega}).
+\item[Occupation matrix.] $n$ is the number of bosons in $\ket{11}$. $\hat K_N=C_N-b\,\dG(X)$
+compressed to the two logical modes, with diagonal entries $c_{N,n}$ and
+$f_j=f^{(N-j,j)}=\binom Nj-\binom N{j-1}$.
+\end{description}
+
+\section{Fisher information}
+\begin{description}[leftmargin=1.2em]
+\item[Variance.] $\Var_P(A)=\Tr(PA^2)-\Tr(PA)^2$ for Hermitian $A$.
+\item[Quantum Fisher information.] Symmetric-logarithmic-derivative convention: $L$ solves
+$\tfrac12(\rho L+L\rho)=-\ii[A,\rho]$ and $\FQ(\rho,A)=\Tr(\rho L^2)$, so that
+$\FQ(P,A)=4\Var_P(A)$ on pure states.
+\item[Two-copy observable.] $K_A=\tfrac12(A\otimes I-I\otimes A)^2$ on $V\otimes V$.
+$\Sep(\rho,\rho)$ is the set of separable states (mixtures of product states) on $V\otimes V$ with
+both marginals equal to $\rho$.
+\end{description}
+
+\section{Session notation, changes, and what replaces them}\label{sec:clashes}
+\noindent The session's four projects were written separately and disagree. The right-hand column
+is binding. Changes made in version~1 are marked v1.
+
+\medskip\noindent
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.47\textwidth}>{\raggedright\arraybackslash}p{0.47\textwidth}@{}}
+\toprule
+In the session, or in version 0 & Here\\
+\midrule
+Level index $m$ (\texttt{THEORY.md}) & $N$\\
+$m=\lambda_{\min}$ (note, eq.~(2)); $\lambda=\lambda_{\min}$ (\texttt{THEORY.md}) & $\lambda_{\min}$; $\lambda$ is a Young diagram\\
+$\eta_m=(\lambda^{-1}-r)/m$ (\texttt{THEORY.md}) & $\tilde\eta_N$\\
+$\eta_N=(1-rm)/(1+Nm)$ (note) & $\eta_N$\\
+Modulus $\omega$, $\omega_f$ (\texttt{THEORY.md}) & $m_f$; $\omega$ is a frequency\\
+Metric $d(P,Q)$ (\texttt{THEORY.md}) & $\operatorname{dist}(P,Q)$; $d$ is $g_{\phi\phi}$\\
+Cap or grid radius $h$ & $h$ (radius); $h_2$ is the binary entropy\\
+$L_N$ for the polynomial level minimum (note \S01) & $L_N^{\rm pol}$\\
+$L_N$ for the Schur level minimum (\texttt{Formation\_Fock.md}) & $L_N^S$\\
+$U_m$, $\gamma_m$, $\delta_m$, $b_{m,\ell}$ (\texttt{THEORY.md}) & $U_N$, $\gamma_N$, $\delta_N$, $b_{N,\ell}$\\
+$\delta_N$ for the Schur bound (\texttt{Formation\_Fock.md}) & $\delta_N^S$\\
+Invariant measure $\dd z$ (note) & $\nu$\\
+$\nu$ for the Husimi probability of a level optimiser (note \S01) & $p_\Gamma\,\nu$\\
+$\mathcal R_f$ (note), $f^\cup$, ``convex hull'' & $\roof_f$\\
+$D$ for a diagonal matrix, for $K\otimes I-W$, and for the pair annihilator & local to a node; $D_N$ is a dimension\\
+$G$ for the Gram matrix $V^\dagger V$ (\texttt{THEORY.md}) & local to a node; $G$ is the Hessian at a contact\\
+v0: $B_Nf(Q)=\Tr(Q^{\otimes N}T_N(f))$ & v1: $B_Nf=s_N(T_N(f))$, the same function written with the symbol\\
+v0: Hessian ``in real Darboux coordinates for the Fubini--Study form'' & v1: in the explicit coordinates $w=x+\ii y$ of the entry; the normalisation may differ from v0 by a constant factor, so a node quoting a frequency states its conversion\\
+v0: harmonics as ``traceless bihomogeneous polynomials'' & v1: the same spaces, defined by orthogonality to lower degree\\
+v1 new: labelled decomposition, measurement (POVM), symbol $s_N$, mode operators $a_i$, $\mathcal N$, $\theta_N$, Scrooge law, LOCC, $E_D$, $D_\to$ & ---\\
+Drafts: $m$ for $n_{\rm uses}$ (\texttt{astra-formation}, \texttt{astra-bosons}), $m$ for the number of labelled outcomes (\texttt{astra-measures}) & $n_{\rm uses}$; the outcome count is local to a node\\
+\bottomrule
+\end{tabular}
+\end{document}
