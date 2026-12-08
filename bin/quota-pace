@@ -2,18 +2,20 @@
 """Is each provider at or under quota pace?  Run before every dispatch.
 
 Question: for every usage window of Claude, Codex, Gemini and Muse, is the share used no larger
-than the share of the window that has elapsed (minus a buffer)?
+than the share of the window that has elapsed?
 
 Command:  bin/quota-pace            # table and a go/hold verdict per provider
           bin/quota-pace --json     # the same, machine-readable
-          bin/quota-pace --buffer 5 # buffer in percentage points (default 3)
+          bin/quota-pace --slack 0  # allowed excess in percentage points (default 1: usage
+                                    # is reported in whole points)
 
 Sources, read only, nothing cached, no account details printed:
-  claude, codex : the installed `quota --json` tool
+  claude, codex : the installed `quota --json` tool; if it gives nothing (it refuses frequent
+                  polls), ~/.t3/caches/{claudeAgent,codex}.json as written by T3 Code
   gemini        : ~/.t3/caches/antigravity.json  (usageLimits, written by T3 Code)
   muse          : ~/.t3/caches/muse.json         (no window is published there today)
 
-Verdict per provider: `go` when every window of a day or longer has used <= elapsed - buffer
+Verdict per provider: `go` when every window of a day or longer has used <= elapsed + slack
 and every shorter window (a session cap, not a pace) has used < 85%; `hold` otherwise; `unknown`
 when no window can be read.
 """
@@ -79,16 +81,22 @@ def from_t3(name):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--json", action="store_true")
-    ap.add_argument("--buffer", type=float, default=3.0)
+    ap.add_argument("--slack", type=float, default=1.0)
     a = ap.parse_args()
-    buf = a.buffer / 100
+    slack = a.slack / 100
 
     cli = from_cli()
     gem, gem_at = from_t3("antigravity")
     gem = [w for w in (gem or []) if "Gemini" in (w["label"] or "")]
     muse, muse_at = from_t3("muse")
-    table = {"claude": (cli.get("claude"), "quota tool, live"),
-             "codex": (cli.get("codex"), "quota tool, live"),
+    def live_or_cache(vendor, cache_name):
+        if cli.get(vendor):
+            return cli[vendor], "quota tool, live"
+        ws, at = from_t3(cache_name)  # the quota tool refuses frequent polls; T3 keeps a copy
+        return ws, f"T3 cache, read {at}"
+
+    table = {"claude": live_or_cache("claude", "claudeAgent"),
+             "codex": live_or_cache("codex", "codex"),
              "gemini": (gem, f"T3 cache, read {gem_at}"),
              "muse": (muse, f"T3 cache, read {muse_at}")}
 
@@ -97,7 +105,7 @@ def main():
         if not ws:
             result[prov] = dict(verdict="unknown", source=src, windows=[])
             continue
-        ok = all((w["used"] < 0.85 if w["short"] else w["used"] <= w["elapsed"] - buf)
+        ok = all((w["used"] < 0.85 if w["short"] else w["used"] <= w["elapsed"] + slack)
                  and not w["locked"] for w in ws)
         result[prov] = dict(verdict="go" if ok else "hold", source=src, windows=ws)
 
@@ -116,8 +124,9 @@ def main():
     print()
     for prov, r in result.items():
         print(f"{prov:8} {r['verdict']:8} [{r['source']}]")
-    print(f"\nRule: dispatch to a provider only on `go` (used <= elapsed - {a.buffer:g} points). "
-          "Windows under a day are caps (hold at 85%). `unknown`: one job at a time.")
+    print(f"\nRule: dispatch to a provider only on `go` (used <= elapsed + {a.slack:g} point). "
+          "Windows under a day are caps (hold at 85%). `unknown`: one job at a time.\n"
+          "The quota tool refuses frequent polls: run this at most every five minutes.")
 
 
 if __name__ == "__main__":
