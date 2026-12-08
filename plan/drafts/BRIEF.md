@@ -16,7 +16,9 @@ down. We are in an exploratory phase. A beautiful true statement that nobody ask
 ## Read first
 
 1. `NORTHSTAR.md` (the target) and `CLAUDE.md` (the rules; note "The two standards").
-2. `dictionary.pdf` or `dictionary.tex` (notation; use it).
+2. `dictionary.pdf` or `dictionary.tex`: the single database of notation and definitions. Use
+   its symbols. If you need a new symbol or definition, or think an existing one is unnatural,
+   list it in a section "Dictionary proposals" at the end of your draft; do not edit the file.
 3. `dag.md` (the statements collected so far, with their strength) and `session/README.md` (what
    the starting session is and what a first reading found). The session itself is in
    `session/package/`. It is a quarry. Nothing in it is trusted.

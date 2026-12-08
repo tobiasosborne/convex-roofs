@@ -82,7 +82,13 @@ You write `plan/plan.tex` (compiled, PDF committed), version 0. It contains:
    restated or retired, each with a reason, and the new rows. Mark which nodes are vital. Do not
    rewrite `dag.md` itself beyond status changes for `fd-ensembles`; the advisor rules on the
    proposal.
-7. Proposed additions to `dictionary.tex` (add them; keep the dictionary to definitions).
+7. The dictionary. `dictionary.tex` is the single database of notation and definitions: each
+   symbol and each term is defined there once, and every draft, node, review and the plan use it
+   and do not redefine it. Version 0 was built from the session's notation. Bring it to the two
+   standards: each entry defined from linear algebra, probability and basic quantum mechanics,
+   with the one-qubit example where it helps; add what the plan needs; remove what nothing uses.
+   Definitions only, no theorems. Record every change of an existing symbol in its table of
+   clashes.
 8. Open questions for the advisor.
 
 Typeset with the existing `nodes/macros.tex` style. The design package in `design/` is not yet
