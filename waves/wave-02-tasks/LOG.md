@@ -9,7 +9,7 @@
 | 09:15 | author bo-freebose | Astra | …9f32a926 | done 09:24 |
 | 09:15 | author sy-count | Astra | …a5e2179e | running |
 | 09:20 | author bo-lastparticle | Astra | …19cd159d | running |
-| 09:20 | author bo-twobody | Astra | …847203db | running |
+| 09:20 | author bo-twobody | Astra | …847203db | done 09:27 |
 | 09:20 | author bo-schur | Astra | …8a26d2a2 | done 09:26 |
 | 09:20 | author rf-ratio + rf-flat | Astra | …cb18aab5 | running |
 | 09:20 | research sh-reference | Astra | …7ed0fbc5 | running |
@@ -19,3 +19,4 @@
 | 09:24 | review bo-lift + bo-gap r1 | Opus 5.5 (high) | …b0d4a92c | running |
 | 09:24 | review bo-freebose r1 | Opus 5.5 (high) | …c9fab7d9 | running |
 | 09:27 | review bo-schur r1 | Opus 5.5 (high) | …40c7a1b4 | running |
+| 09:27 | review bo-twobody r1 | Opus 5.5 (high) | …f4b14f84 | running |

@@ -1,0 +1,242 @@
+\nodehead{bo-twobody}{A sharp two-body error at fixed one-body density}{draft}
+  {\texttt{bo-lift} (constrained search and one-body field),
+   \texttt{rf-duality} (optimal witness on the support),
+   \texttt{bo-gap} (qubit energies at both parities).
+   Jeronimo--Wu--Xu, Prop.~3.5, Lemma~3.3 and Fact~3.4}
+
+A one-body field can move either particle out of a common orbital $z$.
+Only the interaction can move both out at once. The size of this second
+component bounds how much energy a correlated state can save at fixed density.
+
+\hyp{H1}{$\rho$ is a density matrix of finite rank $r\ge1$.
+All operators act on its support $V$ or a symmetric power of $V$.}
+\hyp{H2}{$N\ge2$ is an integer and $K_2$ is Hermitian on $\Sym^2 V$.
+The cost is $f(z)=\bra{z;2}K_2\ket{z;2}$ and $H_N$ is its average over pairs.}
+
+\begin{statement}[Two-body error]
+Under \usehyp{H1}--\usehyp{H2},
+\begin{equation}\label{eq:bo-twobody-gap}
+ 0\le \roof_f(\rho)-L_N^{\rm pol}(f;\rho)
+   \le \frac{t(K_2)}{N-1}
+   \le \frac{\sqrt{r-1}}{N-1}
+       \inf_{W=W^\dagger}\left\|K_2-\tfrac12\dG(W)|_{\Sym^2 V}\right\|_{\rm op}.
+\end{equation}
+The dictionary's $t(K_2)$ uses labelled tensor coefficients. With $Q_z=I-P_z$
+and an orthonormal basis of $z^\perp$, write
+\[
+  (Q_z\otimes Q_z)K_2\ket{z;2}=\sum_{i,j=1}^{r-1} B_{ij} e_i\otimes e_j.
+\]
+Sum the singular values of $B$ and maximise over $z$ to get $t(K_2)$.
+In particular $(e_1\otimes e_2+e_2\otimes e_1)/\sqrt2$ contributes $\sqrt2$.
+The sum is unchanged by subtracting any one-body field from the pair operator.
+No constant involves $\lambda_{\min}$. At $r=1$ the gap and $t$ vanish.
+For $r=2$, $K_2=Z\otimes Z$ on $\Sym^2 V$ and $\rho=I/2$, the cost is
+$f(P)=(\Tr(ZP))^2$ and the two upper bounds are attained at every even $N$.
+\end{statement}
+
+\paragraph{The unconstrained estimate.}
+For a Hermitian $M$ on $\Sym^2 V$ let $M^{[N]}$ denote its average over pairs
+and write $a_M(u)=\bra{u;2}M\ket{u;2}$. Jeronimo--Wu--Xu (arXiv:2608.02590),
+Prop.~3.5, Eqs.~(3.16)--(3.18), gives for $N,r\ge2$
+\begin{equation}\label{eq:bo-twobody-jwx}
+ \lambda_{\max}(M^{[N]})-\max_{\|u\|=1}a_M(u)
+ \le \frac{t(M)}{N-1}\le\frac{\sqrt{r-1}}{N-1}\|M\|_{\rm op}.
+\end{equation}
+Both optimisations here are free of a marginal constraint. The following
+derivation uses their overlap argument (Lemma~3.3 and Eqs.~(3.19)--(3.21)).
+
+\begin{proof}
+\step{1}{1} Find the condensate with greatest overlap with a top eigenvector.
+\pf Take a unit top eigenvector $\psi$ of $M^{[N]}$, with eigenvalue $b$.
+Choose $u$ maximising $|\ip{u;N}{\psi}|$ on the unit sphere and choose its
+phase so $c=\ip{u;N}{\psi}>0$. Indeed, if every overlap vanished then
+the polynomial $\ip{u;N}{\psi}$ in the conjugate coordinates of $u$ would
+vanish identically. Its coefficients give all occupation amplitudes of $\psi$
+times nonzero factors.
+
+\step{1}{2} Against this condensate, a single perpendicular excitation has
+zero amplitude and a double excitation in the same direction has amplitude at most $c/(N-1)$.
+\pf Fix a unit $v\perp u$. Put
+$\gamma_k=\ip{v^{\otimes k}\otimes u^{\otimes(N-k)}}{\psi}$.
+For real $h$, symmetry and normalisation give
+\[
+ \left\langle \left(\frac{u+hv}{\sqrt{1+h^2}}\right)^{\!\otimes N}
+              \middle|\psi\right\rangle
+  = (1+h^2)^{-N/2}
+    \left(c+Nh\gamma_1+\tbinom N2 h^2\gamma_2+O(|h|^3)\right).
+\]
+The squared modulus has a maximum at zero. Its linear coefficient is
+$2Nc\operatorname{Re}\gamma_1$. Replacing $v$ by $\ii v$ gives the
+imaginary part as well, so $\gamma_1=0$. Now choose the phase of $v$
+to make $\gamma_2$ nonnegative real. The quadratic coefficient
+$2\binom N2c|\gamma_2|-Nc^2$ is nonpositive, giving the bound.
+
+\step{1}{3} Only the double excitation contributes to $b-a_M(u)$.
+\step{2}{1} Contract $\psi$ against $u$ in its last $N-2$ slots to get a
+symmetric two-particle vector $\eta$.
+\pf Step $\langle1\rangle2$ gives $\eta=c\,u^{\otimes2}+\zeta$ with
+$\zeta\in\Sym^2(u^\perp)$, since the component along $v\otimes u$ is zero for
+every $v\perp u$. Also $|\ip{v^{\otimes2}}{\zeta}|\le c/(N-1)$ for each unit
+$v\perp u$. By symmetry every term of the pair average contributes equally to
+$\bra{u;N}M^{[N]}\ket\psi$. Thus, with $B_u=(Q_u\otimes Q_u)M u^{\otimes2}$,
+\[
+  bc=\ip{M u^{\otimes2}}{\eta}
+    =a_M(u)c+\ip{B_u}{\zeta}.
+\]
+
+\step{2}{2} Bound this last inner product by $c\,t(M)/(N-1)$.
+\pf For unit $x,y\in u^\perp$, symmetry gives
+\[
+ 4\ip{x\otimes y}{\zeta}
+ =\ip{(x+y)^{\otimes2}}{\zeta}-\ip{(x-y)^{\otimes2}}{\zeta}.
+\]
+The bound on squares and $\|x+y\|^2+\|x-y\|^2=4$ give
+$|\ip{x\otimes y}{\zeta}|\le c/(N-1)$.
+The ordinary singular-value decomposition of the labelled coefficient
+matrix writes $B_u=\sum_j s_j x_j\otimes y_j$ with unit vectors in $u^\perp$.
+Here $s_j$ are the singular values (conjugate the right singular vectors
+in the chosen basis to get $y_j$). Their sum is at most $t(M)$.
+
+\qedstep{1} \pf Divide the identity of step $\langle2\rangle1$ by $c>0$ and use
+$a_M(u)\le\max a_M$. For the last bound of \eqref{eq:bo-twobody-jwx},
+Cauchy--Schwarz gives $\sum_j s_j\le\sqrt{r-1}(\sum_j s_j^2)^{1/2}
+=\sqrt{r-1}\|B_u\|\le\sqrt{r-1}\|M\|_{\rm op}$ at every $u$.
+\end{proof}
+
+\begin{proof}[Proof at fixed density]
+\step{1}{1} Subtracting a one-body field leaves the double excitation unchanged.
+\pf For Hermitian $W$ on $V$ abbreviate $D_W=\tfrac12\dG(W)|_{\Sym^2 V}$.
+Acting on $z^{\otimes2}$ gives $(Wz\otimes z+z\otimes Wz)/2$. Applying
+$Q_z\otimes Q_z$ kills both terms, so $t(K_2-D_W)=t(K_2)$ for every $W$,
+including a best one-body approximation in operator norm. Such an
+approximation exists since the $D_W$ form a finite-dimensional linear subspace.
+Also $t(-M)=t(M)$. If $r=1$, the projected vector is zero and the only
+bosonic state is the condensate on the single ray. Assume $r\ge2$ below.
+
+\step{1}{2} For every $W$, the adjusted lowest energy satisfies
+\[
+ \lambda_{\rm low}(H_N-\dG(W)/N)\ge e(W)-t(K_2)/(N-1).
+\]
+\pf Apply \eqref{eq:bo-twobody-jwx} to $M=D_W-K_2$. Each $W_i$ appears
+in $N-1$ pairs with coefficient $1/2$, so $D_W^{[N]}=\dG(W)/N$.
+Also $a_M(z)=\Tr(WP_z)-f(z)$. Thus $\max a_M=-e(W)$, the top eigenvalue
+of $M^{[N]}$ is the negative of the stated lowest energy, and
+step $\langle1\rangle1$ gives $t(M)=t(K_2)$.
+
+\step{1}{3} Use the roof witness in the level dual.
+\pf By \texttt{rf-duality}, \emph{Graph, witnesses and optimal laws}, take $W_*$
+on $V=\supp\rho$ with $\Tr(W_*\rho)+e(W_*)=\roof_f(\rho)$.
+By \texttt{bo-lift}, \emph{A one-body field and the equality test},
+\[
+ L_N^{\rm pol}(f;\rho)
+ =\max_{W=W^\dagger}\{\Tr(W\rho)+\lambda_{\rm low}(H_N-\dG(W)/N)\}
+ \ge \roof_f(\rho)-t(K_2)/(N-1),
+\]
+where the inequality evaluates the maximum at $W_*$ and uses step
+$\langle1\rangle2$. The ordering $L_N^{\rm pol}\le\roof_f$
+follows from the constrained search of \texttt{bo-lift}. Every preparation of
+$\rho$ lifts to an admissible bosonic state of the same cost.
+Finally apply the singular-value bound in \eqref{eq:bo-twobody-jwx} to
+$K_2-D_W$ and minimise over $W$, using step $\langle1\rangle1$.
+
+\step{1}{4} An equatorial qubit gives $t(Z\otimes Z)=1$.
+\pf Take $Z=\operatorname{diag}(1,-1)$ and $z=(\ket0+\ket1)/\sqrt2$.
+The unit vector $Zz$ is perpendicular to $z$. The projected pair is
+$(Zz)^{\otimes2}$ with one singular value $1$.
+The upper bound is also $1$ by step $\langle1\rangle3$ with $W=0$.
+In \texttt{bo-gap}, \emph{The gap at both parities}, two opposite equatorial rays
+give roof zero at $I/2$. For even $N$ the occupation vector with $N/2$ bosons
+in each mode has that marginal and attains energy $-1/(N-1)$.
+\qedstep{1} \pf Steps $\langle1\rangle1$--$\langle1\rangle3$ give
+\eqref{eq:bo-twobody-gap}, and step $\langle1\rangle4$ attains both upper bounds.
+\end{proof}
+
+\begin{statement}[Two particles with the prescribed one-body density]
+Under \usehyp{H1}--\usehyp{H2}, every state $\Gamma$ on $\Sym^N V$ with
+$\Gamma^{(1)}=\rho$ admits a single $\mu\in\mathcal M(\rho)$ such that
+\begin{equation}\label{eq:bo-twobody-marginal}
+  \left\|\Gamma^{(2)}-\Gamma_2[\mu]\right\|_1
+    \le \frac{\sqrt{r-1}}{N-1}.
+\end{equation}
+This is the full trace norm (sum of singular values).
+It is equivalent to the coarser operator-norm bound in \eqref{eq:bo-twobody-gap}
+for all Hermitian pair costs. The balanced qubit occupation at even $N$
+attains this distance from the closest mixture of the same mean.
+\end{statement}
+
+\begin{proof}
+\step{1}{1} Let $C$ be the set of $\Gamma_2[\mu]$ with $\mu\in\mathcal M(\rho)$.
+It is compact and convex.
+\pf By the constrained search of \texttt{bo-lift} at level two, it is the closed
+slice with first marginal $\rho$ of the compact convex hull of $P^{\otimes2}$.
+Its minimum against $K$ equals the roof of $f_K(z)=\bra{z;2}K\ket{z;2}$.
+
+\step{1}{2} Add to $C$ the closed ball of Hermitian matrices of trace norm at
+most $a=\sqrt{r-1}/(N-1)$. The resulting compact convex set $S$ contains $x=\Gamma^{(2)}$.
+\pf Otherwise, let $q$ be its nearest point to $x$ for the Euclidean matrix
+inner product $\Tr(AB)$. Differentiating the squared distance along segments
+starting at $q$ shows that $K=(q-x)/\|q-x\|_{\rm op}$ satisfies
+$\Tr(Kx)<\min_{y\in S}\Tr(Ky)$.
+The minimum against $K$ over the ball is $-a$. Indeed,
+$|\Tr(KD)|\le\|K\|_{\rm op}\|D\|_1$ by diagonalising $D$.
+Equality with negative sign is attained by putting the signed mass
+$-a\,\operatorname{sign}(k)$ on a unit eigenvector with $|k|=1$.
+The strict inequality would give $\Tr(Kx)<\roof_{f_K}(\rho)-a$.
+But $\Tr(Kx)$ is a feasible $N$-boson energy, at least
+$L_N^{\rm pol}(f_K;\rho)\ge\roof_{f_K}(\rho)-a$ by
+\eqref{eq:bo-twobody-gap} with $W=0$. Membership gives \eqref{eq:bo-twobody-marginal}.
+
+\step{1}{3} Conversely take a minimising $\Gamma$ for $K_2$ and the law in
+\eqref{eq:bo-twobody-marginal}. Write $D=\Gamma_2[\mu]-\Gamma^{(2)}$.
+\pf Both pair states have first marginal $\rho$, so $\Tr(D_W D)=0$ for every
+one-body field. The energy of this law is at least the roof. Consequently
+\[
+ \roof_f(\rho)-L_N^{\rm pol}(f;\rho)
+ \le\Tr(K_2D)=\Tr((K_2-D_W)D)\le a\|K_2-D_W\|_{\rm op}.
+\]
+\qedstep{1} \pf Minimise in $W$ for the converse. In the even qubit example,
+the gap is $1/(N-1)$ and $\|Z\otimes Z\|_{\rm op}=1$.
+Testing any candidate difference $D$ against $Z\otimes Z$ therefore
+forces $\|D\|_1\ge1/(N-1)$, attaining the radius in step $\langle1\rangle2$.
+\end{proof}
+
+\begin{remark}[Closest prior result]
+Jeronimo--Wu--Xu, Prop.~3.5, Eqs.~(3.16)--(3.21), gives the free spectral
+estimate. Their Fact~3.4, with Eqs.~(3.12)--(3.15), identifies the singular-value
+sum using labelled coefficients. Their Thm.~3.1 gives half the right side of
+\eqref{eq:bo-twobody-marginal} in trace distance when the approximating
+mixture can have any first marginal. Here the one-body field fixes the mean
+at exactly $\rho$ while preserving the sharp energy constant.
+\end{remark}
+
+\paragraph{Check (numerical).}
+The script \texttt{test/bo-twobody/check\_bo-twobody.py} reproduces both
+qubit parities for $2\le N\le8$ to $1.67\times10^{-16}$ and returns
+$1.414213562$ for the labelled qutrit pair in the statement.
+With seed $26081207$ it draws two Hermitian costs of operator norm one
+and two full-rank means in each dimension $r=2,3$, using $N=2,4,8$.
+A linear programme minimises ensemble cost on $6000$ nearly uniform Bloch
+directions or $8000$ random qutrit rays, augmented with rays spanning the
+prescribed mean. Its value bounds the roof from above. For qubits it exceeded
+the analytic roof by at most $1.14\times10^{-4}$.
+Each trial field gives a lower bound on $L_N^{\rm pol}$ by diagonalisation.
+Testing the field on just the states already examined bounds the dual
+maximum from above. The stopping width was $2\times10^{-6}$ and the
+linear-programme feasibility tolerance was $10^{-9}$.
+For the ratio, the numerator uses the grid roof minus the lower level bound.
+The denominator uses the largest sampled double-excitation sum divided by
+$N-1$. This overestimates the gap-to-bound ratio up to numerical tolerances. The largest ratios were
+$0.656401$ for qubits and $0.213861$ for qutrits.
+
+\begin{remark}[Proposed dictionary entries]
+The existing entries for the two-body excitation norm, polynomial Hamiltonian
+and optimal witness suffice.
+\end{remark}
+
+\begin{remark}[Is this the natural form?]
+Adding $D_W$ shifts every admissible energy, including the roof, by exactly
+$\Tr(W\rho)$. The vector $(Q_z\otimes Q_z)K_2\ket{z;2}$ is unchanged for
+each $z$. Its singular-value sum keeps this symmetry and gives the exact
+error constant for the balanced qubit. The trace-norm formulation
+gives one approximating ensemble that can be used for every pair observable.
+\end{remark}
