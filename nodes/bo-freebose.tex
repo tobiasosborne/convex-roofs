@@ -1,0 +1,269 @@
+\nodehead{bo-freebose}{Which condensates make a free-boson thermal state?}{draft}
+  {Dictionary entries on the invariant measure, one-body partition function, Scrooge law
+  and lift of a measure. Duistermaat--Heckman (1982), Cor.~3.3 and Thm.~4.1, Eq.~(4.6)}
+
+For a qubit in a field $K=tZ$, a ray at height $h$ on the Bloch sphere has weight
+$e^{th}$. Equal bands of height have equal area, so its average weight is
+$\tfrac12\int_{-1}^1 e^{th}\,\dd h=\sinh(t)/t$, with value $1$ at $t=0$.
+The two exponentials in $\sinh(t)$ come from the poles. What replaces the poles
+and the uniform height law when there are more than two one-particle states?
+
+\hyp{H1}{Work on the dictionary's complex support $V$ of dimension $r\ge1$.
+Use its uniform ray law $\nu$. Determinants, inverses and eigenvalues below are on $V$.}
+\hyp{H2}{The one-body field $K$ is Hermitian, with eigenvalues $k_1,\ldots,k_r$
+in an orthonormal eigenbasis $e_1,\ldots,e_r$. For the fixed-ray sum alone,
+assume these eigenvalues are distinct.}
+\hyp{H3}{The particle number $N$ is a positive integer and the one-body matrix $B$
+is positive definite on $V$. Temperature is in units with inverse temperature one.}
+
+\begin{statement}[The partition function as a sum over fixed rays]
+Under \usehyp{H1}--\usehyp{H2}, put $x_j=|\ip{e_j}{z}|^2$. The population vector $x$
+is uniform on $\Delta=\{x_j\ge0,\ \sum_jx_j=1\}$. With
+$\dd x=\dd x_1\cdots\dd x_{r-1}$ and $x_r=1-\sum_{j<r}x_j$,
+\begin{equation}\label{eq:bfb-partition}
+ Z_1(K)=(r-1)!\int_\Delta e^{\sum_j k_jx_j}\,\dd x
+       =(r-1)!\sum_{i=1}^r\frac{e^{k_i}}{\prod_{j\ne i}(k_i-k_j)} .
+\end{equation}
+The sum assumes distinct eigenvalues. The integral gives its continuous extension
+at every repeated eigenvalue, in particular $Z_1(cI)=e^c$ and $Z_1(0)=1$.
+At $r=1$ the simplex is one point of mass one and the empty product is one.
+\end{statement}
+
+\begin{proof}
+\step{1}{1} The squared Gaussian amplitudes give the uniform population law.
+\pf Sample the ray by normalising a vector $g$ of independent complex Gaussians.
+Each coordinate has plane density $\pi^{-1}e^{-|g_j|^2}$. In polar coordinates its
+squared radius $u_j$ has density $e^{-u_j}$ on the positive half-line, independent
+of its uniform angle. Put $s=\sum_j u_j$ and $x_j=u_j/s$. The change
+$u_j=sx_j$ has Jacobian $s^{r-1}$ in $(s,x_1,\ldots,x_{r-1})$
+(factor $s$ from each population column and add all rows to the last row).
+The joint density $e^{-s}s^{r-1}$ is constant in $x$.
+Integration in $s$ gives $(r-1)!$ by repeated integration by parts.
+Thus $s$ is independent of the ray and has density $s^{r-1}e^{-s}/(r-1)!$.
+The first equality of \eqref{eq:bfb-partition} follows since $y_K=\sum_j k_jx_j$.
+
+\step{1}{2} The phase rotations explain both the constant density and the fixed-ray sum.
+For $r>1$ put $n=r-1$. There are $n$ independent phase rotations on rays,
+since a common phase does nothing.
+\step{2}{1} Their conserved readings are the populations (the \emph{moment map}).
+\pf Where all $x_j>0$, write $\phi_j=\arg z_j-\arg z_r$, $j<r$.
+The population and relative angle are conjugate variables. Indeed, the field
+$\sum k_jx_j=k_r+\sum_{j<r}(k_j-k_r)x_j$ keeps the populations fixed and
+turns $\phi_j$ at speed $k_j-k_r$, just as $z_j\mapsto e^{\ii t k_j}z_j$ does.
+The area convention on rays assigns two variations $u,v$ of a unit vector the
+oriented area $2\operatorname{Im}\ip{u}{v}$. A common phase variation $u=\ii z$
+contributes zero since $\operatorname{Re}\ip{z}{v}=0$. Substituting
+$z_j=\sqrt{x_j}e^{\ii\arg z_j}$ and using $\sum_j\dd x_j=0$ gives the sum of
+the ordinary oriented areas in the $(x_j,\phi_j)$ planes for $j<r$.
+The corresponding volume element is the product $\dd x\,\dd\phi_1\cdots\dd\phi_n$. Its normalised
+law is $\nu$ by step $\langle1\rangle1$ and the uniform independent relative angles.
+The compact ray space has real dimension $2n$. At every interior population its $n$
+free coordinates can vary independently. Duistermaat--Heckman, Cor.~3.3, gives
+a polynomial density there of degree at most $n-n=0$. The simplex interior is
+connected. This is the hat-box law in step $\langle1\rangle1$.
+
+\step{2}{2} Each basis ray contributes one term.
+\pf A ray with two nonzero coordinates moves when just one of their phases rotates.
+Thus the rays fixed by all the rotations are the $r$ basis rays and their readings
+are the simplex vertices. At $e_i$ the relative amplitudes $z_j/z_i$ rotate at
+speeds $k_j-k_i$ for $j\ne i$ (the tangent weights). In population coordinates
+the field there is exactly $k_i+\sum_{j\ne i}(k_j-k_i)x_j$.
+For distinct $k_i$ every speed is nonzero. Duistermaat--Heckman, Thm.~4.1,
+Eq.~(4.6), sums the exponential integral over these isolated fixed points.
+For the oscillatory weight $e^{\ii t y_K}$ each rotating plane contributes the
+factor $2\pi/[\ii t(k_i-k_j)]$ in its volume convention. Continuing $\ii t$ to $1$
+gives the real exponential (the integral has an everywhere convergent power
+series since $y_K$ is bounded). Divide by the total volume $(2\pi)^n/n!$ from
+step $\langle2\rangle1$. The contribution at $e_i$ is exactly
+$n!\,e^{k_i}/\prod_{j\ne i}(k_i-k_j)$. The paper's note added in proof restricts
+Eq.~(4.6) to isolated fixed points, as here.
+
+\step{1}{3} Integrating along an edge gives the same sum by ordinary calculus.
+\pf Let $I(k_1,\ldots,k_r)$ be the simplex integral in \eqref{eq:bfb-partition}
+without the factorial, with $I(k)=e^k$. For fixed $x_2,\ldots,x_{r-1}$, the sum
+$x_1+x_r$ is fixed. Integration in $x_1$ from zero to that sum gives
+\[
+ I(k_1,\ldots,k_r)=
+ \frac{I(k_1,\ldots,k_{r-1})-I(k_2,\ldots,k_r)}{k_1-k_r}.
+\]
+Iterate for distinct $k_i$. Each shared vertex $i$ acquires both missing factors
+because $\big((k_i-k_1)^{-1}-(k_i-k_r)^{-1}\big)/(k_1-k_r)
+=1/[(k_i-k_1)(k_i-k_r)]$. Each end vertex acquires its one missing factor
+directly. This gives the sum of step $\langle2\rangle2$.
+\qedstep{1} \pf Step $\langle1\rangle1$ applies also at coincident eigenvalues.
+The integrand varies uniformly on the compact simplex when the eigenvalues
+converge, giving the continuous limit. A constant field integrates to $e^c$.
+\end{proof}
+
+\begin{statement}[Exact condensate preparation]
+Under \usehyp{H1} and \usehyp{H3}, write $h_N(B)=\Tr_{\Sym^N V}(B^{\otimes N})$.
+For eigenvalues $b_1,\dots,b_r$ of $B$ this is
+$\sum_{|\alpha|=N}\prod_i b_i^{\alpha_i}$, by taking the trace in the occupation basis.
+The thermal state for the one-particle Hamiltonian $-\ln B$ is
+\begin{equation}\label{eq:bfb-mixture}
+ \omega_N(B)=\frac{B^{\otimes N}|_{\Sym^N V}}{h_N(B)}
+  =\Gamma_N[\mu_{N,B}],\qquad
+ \frac{\dd\mu_{N,B}}{\dd\nu}(P)=
+ \frac{D_N}{(\det B)h_N(B)}\,y_{B^{-1}}(P)^{-(N+r)} .
+\end{equation}
+At $N=1$ and $B=\rho|_V$ this preparation is the Scrooge law of $\rho$.
+\end{statement}
+
+\begin{proof}
+\step{1}{1} Uniform condensates give the identity on $\Sym^N V$ divided by $D_N$.
+\pf In the normalised occupation basis with $|\alpha|=N$, the amplitude of
+$z^{\otimes N}$ at $\alpha$ is $\sqrt{N!/\alpha!}\prod_j z_j^{\alpha_j}$.
+Independent uniform phases kill the entries between different occupations.
+For the diagonal, use the independent $s$ and $x$ from the partition-function
+proof. On the one hand $\E\prod_j u_j^{\alpha_j}=\alpha!$ by the exponential
+integrals. On the other hand this is $\E s^N\,\E\prod_j x_j^{\alpha_j}$,
+and $\E s^N=(N+r-1)!/(r-1)!=N!D_N$. Each diagonal entry is therefore $1/D_N$.
+
+\step{1}{2} Applying $\sqrt B$ to every particle moves a ray and changes its weight.
+\pf For a uniform input ray $Q$, let $P=\sqrt B Q\sqrt B/y_B(Q)$ be the output.
+Conjugate the identity in step $\langle1\rangle1$ by $(\sqrt B)^{\otimes N}$,
+which preserves the symmetric space. This gives
+\[
+ B^{\otimes N}|_{\Sym^N V}=D_N\int y_B(Q)^N P^{\otimes N}\,\dd\nu(Q).
+\]
+The two readings satisfy $y_B(Q)y_{B^{-1}}(P)=1$ by taking a trace.
+
+\step{1}{3} Before weighting, the output ray has density
+$(\det B)^{-1}y_{B^{-1}}^{-r}$ relative to $\nu$.
+\pf The vector $v=\sqrt B g$ has density $\pi^{-r}(\det B)^{-1}e^{-v^*B^{-1}v}$
+because in an eigenbasis of $B$ each complex coordinate's area is scaled by $b_j$.
+Relative to the standard Gaussian at $v$ this density is
+$(\det B)^{-1}e^{s(1-y_{B^{-1}}(P))}$ with $s=\|v\|^2$ and $P=vv^*/s$.
+For the standard Gaussian integrate out its independent squared radius, using
+step $\langle1\rangle1$ of the partition-function proof. The remaining factor is
+\[
+ \frac{1}{(r-1)!\det B}\int_0^\infty s^{r-1}e^{-s y_{B^{-1}}(P)}\,\dd s
+ =\frac{y_{B^{-1}}(P)^{-r}}{\det B}.
+\]
+Positive definiteness in \usehyp{H3} makes this integral finite on every ray.
+
+\qedstep{1} \pf In step $\langle1\rangle2$ the weight at the output is
+$y_{B^{-1}}(P)^{-N}$. Multiplying by the density in step $\langle1\rangle3$
+and dividing by the trace $h_N(B)$ gives \eqref{eq:bfb-mixture}, including
+unit total mass since $\Tr P^{\otimes N}=1$. The free Hamiltonian is
+$\dG(-\ln B)$, whose negative exponential is $B^{\otimes N}|_{\Sym^N V}$
+because operators on different particles commute. For $N=1$, $B=\rho|_V$,
+step $\langle1\rangle2$ assigns weight $r y_\rho(Q)$ to the moved ray $F_\rho(Q)$,
+exactly the dictionary's Scrooge preparation. Its density relative to $\nu$ is
+$r\,y_{\rho^{-1}}^{-(r+1)}/\det(\rho|_V)$. Multiplying by the uniform
+population density $(r-1)!$ gives Wootters (2018), Eq.~(18), in its simplex coordinates.
+\end{proof}
+
+\begin{statement}[Classical limit of the whole state]
+Under \usehyp{H1}--\usehyp{H3} take $B=e^{K/N}$ with $K$ fixed. Write
+$\pi_K=e^{y_K}\nu/Z_1(K)$ and $\Delta_K=\max_i k_i-\min_i k_i$.
+The law $\pi_K$ uniquely maximises $-D(\mu\Vert\nu)$ at its barycentre.
+With total variation defined by $\|\mu-\pi\|_{\rm TV}=\sup_A|\mu(A)-\pi(A)|$,
+\begin{equation}\label{eq:bfb-bound}
+ \big\|\omega_N(e^{K/N})-\Gamma_N[\pi_K]\big\|_1
+ \ \le\ 2\|\mu_{N,e^{K/N}}-\pi_K\|_{\rm TV}
+ \ \le\ \frac{r\Delta_K+\Delta_K^2/8}{2N}.
+\end{equation}
+The densities converge uniformly. The bound depends only on the support dimension,
+the spectral width of the field and the particle number, and vanishes for a scalar field.
+\end{statement}
+
+\begin{proof}
+\step{1}{1} The exponential law has largest entropy relative to $\nu$ at its own mean.
+\pf For any law $\mu$ with the barycentre of $\pi_K$, the two expectations of
+$\ln(\dd\pi_K/\dd\nu)=y_K-\ln Z_1(K)$ agree. Subtracting them gives
+\[
+ D(\mu\Vert\nu)-D(\pi_K\Vert\nu)=D(\mu\Vert\pi_K)\ge0 .
+\]
+Here the logarithms are natural. For a density $p=\dd\mu/\dd\pi_K$ the last
+inequality follows from $p\ln p-p+1\ge0$, with equality only at $p=1$.
+An ensemble with a singular part has infinite relative entropy, since $\pi_K$
+and $\nu$ have bounded, strictly positive density relative to each other.
+
+\step{1}{2} The logarithms of the two unnormalised weights differ by a function
+whose range has length at most $(r\Delta_K+\Delta_K^2/8)/N$.
+\pf Fix a ray $P$ and draw an eigenvalue $X=k_j$ with probability $x_j$.
+Write $a=\min_j k_j$, $b=\max_j k_j$ and
+$g(t)=\ln\E e^{-tX}$. Then $g(0)=0$ and $g'(0)=-y_K(P)$.
+Differentiating the finite sum twice gives $g''(t)=\Var_t(X)$ under the
+probabilities proportional to $x_j e^{-t k_j}$. This variance is at most
+$(b-a)^2/4$, since the mean squared deviation from the midpoint of $[a,b]$
+is at most that value. Integrating twice between $0$ and $1/N$ gives
+\[
+ -\frac{\Delta_K^2}{8N}\le -N g(1/N)-y_K(P)\le0 .
+\]
+Also $-r g(1/N)\in[ra/N,rb/N]$ since $a\le X\le b$.
+By \eqref{eq:bfb-mixture} the logarithm of the unnormalised weight ratio is
+$L(P)=-(N+r)g(1/N)-y_K(P)$. Adding the two intervals gives the claimed range.
+
+\step{1}{3} Normalising and forming condensates preserves control of the error.
+\pf Write $\mu=\mu_{N,e^{K/N}}$. Its density relative to $\pi_K$ is
+$e^L/\int e^L\dd\pi_K$, so $|\ln(\dd\mu/\dd\pi_K)|\le\osc L$ everywhere.
+Together with step $\langle1\rangle2$ and boundedness of $e^{y_K}/Z_1(K)$
+this gives uniform convergence of the densities relative to $\nu$.
+For the linear bound, let $\mu_s$ have density proportional to $e^{sL}$
+relative to $\pi_K$, $0\le s\le1$. For any event $A$, differentiation gives
+\[
+ \left|\frac{\dd}{\dd s}\mu_s(A)\right|
+ =|\operatorname{Cov}_{\mu_s}(\mathbf1_A,L)|
+ \le\sqrt{\Var_{\mu_s}(\mathbf1_A)\Var_{\mu_s}(L)}
+ \le\frac{\osc L}{4}.
+\]
+The two variance bounds use the same midpoint argument as step $\langle1\rangle2$.
+Integrate from $\pi_K$ to $\mu$ and take the supremum over $A$. Finally,
+each $P^{\otimes N}$ has trace norm one. The triangle inequality bounds the
+trace norm of the difference of the lifts by $\int|\dd\mu/\dd\pi_K-1|\,\dd\pi_K$,
+which is $2\|\mu-\pi_K\|_{\rm TV}$ by taking the event where the density exceeds one.
+\qedstep{1} \pf Apply step $\langle1\rangle3$ to \eqref{eq:bfb-mixture}, with the
+range from step $\langle1\rangle2$. Both states in \eqref{eq:bfb-bound} act on the
+same $\Sym^N V$ at each $N$.
+\end{proof}
+
+\begin{remark}[Closest prior results]
+Kurz et al.\ (2017), \S3.4, Eq.~(3), give the sum in \eqref{eq:bfb-partition}
+for the complex Bingham distribution using sphere area. Dividing by the area of
+the unit sphere in $\C^r$, $2\pi^r/(r-1)!$, gives the probability convention here.
+Wootters's Eq.~(18) gives the one-particle preparation in \eqref{eq:bfb-mixture}.
+Gottlieb (2005), Eq.~(14), writes the finite free thermal state in the occupation
+basis. His Prop.~3(i), at one-particle energies $-k_i$ and inverse temperature
+$1/N$, gives $\Gamma_m[\pi_K]$ as the limit of every fixed $m$-particle marginal.
+The population law is tilted by $e^{\sum k_i x_i}$ and the phases are uniform.
+Equation~\eqref{eq:bfb-mixture} supplies a ray density for each finite $N$, and
+\eqref{eq:bfb-bound} controls the trace norm even when all $N$ particles are
+retained. For the interacting Hamiltonian of his Eq.~(15), his Prop.~4 concerns
+the limit of fixed marginals as $N\to\infty$.
+\end{remark}
+
+\paragraph{Check.}
+Run \verb|bin/light -- .venv/bin/python test/bo-freebose/check_bo-freebose.py|.
+
+For $K=1.25Z$, Bloch-sphere quadrature gives $Z_1=1.2815352642$ (tolerance $10^{-12}$).
+For eigenvalues $(-1,0,1)$, direct simplex integration gives $e+e^{-1}-2\approx1.086161270$.
+A sample of 240000 normalised complex Gaussian vectors (seed 18473) gives 1.087697748,
+1.67 standard errors from the sum (acceptance threshold five). At $(0,0,1)$
+the integral and the coalescing sum both give $2e-4$ symbolically.
+For $B=\operatorname{diag}(2/3,1/3)$ and $N=1,2,3$, symbolic integration gives
+all off-diagonals zero and diagonal weight ratios $(2,1)$, $(4,2,1)$ and $(8,4,2,1)$.
+At $N=1$ the second population moment agrees exactly with the Scrooge pushforward.
+For $K=1.25Z$, \eqref{eq:bfb-bound} holds numerically at $N=2,4,8,16,32,64$
+with comparison tolerance $10^{-11}$. At $N=64$ the trace norm, twice the total
+variation and the bound are 0.01824537, 0.01865700 and 0.04516602, respectively.
+
+\begin{remark}[Proposed dictionary entries]
+Add $\omega_N(B)$ and $\mu_{N,B}$ for the free thermal state and its condensate
+law in \eqref{eq:bfb-mixture}, and $h_N(B)$ for the trace of $B^{\otimes N}$
+on $\Sym^N V$. Write
+$\pi_K$ for the Gibbs law $e^{y_K}\nu/Z_1(K)$ and $\Delta_K$ for the spectral width
+in \eqref{eq:bfb-bound}. For a qubit with $K=tZ$,
+$\pi_K$ gives a band of height $\dd h$ mass $e^{th}\,\dd h/(2Z_1(tZ))$.
+\end{remark}
+
+\begin{remark}[Is this the natural form?]
+The partition function asks for the exponential of exactly the readings that
+generate the phase rotations. Duistermaat--Heckman explains why its integral
+is a sum over fixed rays and why each denominator is a product of relative
+rotation speeds. Gaussian populations and repeated integration along an edge give
+a self-contained proof of this instance. For the finite thermal state, applying
+$\sqrt B$ to a Gaussian direction contributes $r$ powers of
+the inverse reading, and applying it to the condensate contributes $N$ more.
+\end{remark}

@@ -1,12 +1,13 @@
-\nodehead{fd-ensembles}{Which measurement prepares this ensemble?}{draft}
+\nodehead{fd-ensembles}{Which measurement prepares this ensemble?}{accepted}
   {Dictionary entries on support, labelled decompositions, measurements and the Scrooge law.
   Literature inputs are identified below}
 
-\textup{[PROVED]} A qubit source can toss a fair coin and prepare the north or south pole of the
+A qubit source can toss a fair coin and prepare the north or south pole of the
 Bloch sphere, $\ket0$ or $\ket1$. It can also draw $\phi$ uniformly from $[0,2\pi)$ and
 prepare the equatorial ray of $z_\phi=(\ket0+e^{\ii\phi}\ket1)/\sqrt2$.
 The off-diagonal entries of $P_{z_\phi}$ average to zero, so both sources give $I/2$.
-If we keep the record, how often does an event occur, and which state does it deliver?
+If the source also reports which label it drew, which measurement on a partner gives
+the same probability and the same conditional state for every event?
 
 \hyp{H1}{Use the dictionary's density matrix $\rho$, support $V$, rank $r$ and least
 support eigenvalue $\lambda_{\min}$. All inverse powers of $\rho$ act on $V$.}
@@ -16,32 +17,31 @@ the smallest such collection containing the open sets (open patches for a qubit)
 Both hypotheses apply throughout. For a labelled decomposition $(q,P)$ we identify ray
 assignments that agree outside a set of $q$-probability zero. For a rank-one measurement $M$
 write $s(B)=\Tr M(B)$ and $Q(x)$ for its density, so $M(B)=\int_B Q(x)\,\dd s(x)$.
-A \emph{purification} of $\rho$ is a joint unit vector whose first system has state $\rho$
-when the partner is ignored. \textup{[PROVED]} The Bell pair $(\ket{00}+\ket{11})/\sqrt2$
-purifies $I/2$, since tracing out its second qubit leaves the two poles with equal mass.
 
 \begin{statement}[Ensembles as measurements]
-\textup{[PROVED]} Labelled decompositions of $\rho$ and rank-one measurements on $V$ with
+Labelled decompositions of $\rho$ and rank-one measurements on $V$ with
 the same labels determine each other uniquely by
 \begin{equation}\label{eq:fd-event}
   \boxed{\displaystyle \sqrt\rho\,M(B)\sqrt\rho=\int_B P(x)\,\dd q(x)}
   \qquad\text{for every event } B .
 \end{equation}
 Fix an orthonormal eigenbasis $e_a$ of $\rho$ on $V$, with eigenvalues $s_a$.
-For the purification $\Psi=\sum_{a=1}^r\sqrt{s_a}\,e_a\otimes e_a$ on $V\otimes V$,
+For the dictionary's standard purification $\Psi$ on $V\otimes V$ in this eigenbasis,
 measure $M(B)^{\mathsf T}$ on the partner, transposing in this same basis.
 The label has law $q$. On an event with $q(B)>0$ the first system has state
-$\int_B P(x)\,\dd q(x)/q(B)$, so its conditional state given $x$ is $P(x)$ $q$-almost surely.
+$\int_B P(x)\,\dd q(x)/q(B)$. Its conditional state given $x$ is $P(x)$ $q$-almost surely,
+meaning that $P$ is the density of the unnormalised event states with respect to $q$ even for continuous labels.
 
-A Borel probability $\mu$ on the ambient rays has barycentre $\rho$ exactly when it gives
+A Borel probability $\mu$ on the ambient rays (the rays of the whole space on which $\rho$ acts)
+has barycentre $\rho$ exactly when it gives
 full mass to rays of $V$ and $M_\mu$ below is a measurement on $V$ with outcomes in those rays.
 \begin{equation}\label{eq:fd-ray}
  M_\mu(B)=\rho^{-1/2}\Big(\int_B P\,\dd\mu(P)\Big)\rho^{-1/2},
  \qquad \mu(B)=\Tr(\rho M_\mu(B)).
 \end{equation}
-Among measurements on $V$ with these ray outcomes, the image of $\mathcal M(\rho)$ consists
-exactly of those whose density at $P$ is proportional to $\rho^{-1/2}P\rho^{-1/2}$ for
-$s$-almost every $P$.
+The image of $\mathcal M(\rho)$ consists exactly of the rank-one measurements on the rays of $V$
+whose outcome $P$ prepares the ray $P$ almost surely. The test is that $Q(P)$ be proportional
+to $\rho^{-1/2}P\rho^{-1/2}$ for $s$-almost every $P$.
 \end{statement}
 
 \begin{proof}
@@ -69,10 +69,7 @@ between assignments is positive or negative. There are only finitely many entrie
 $Q(P)=\rho^{-1/2}P\rho^{-1/2}/\Tr(\rho^{-1}P)$. Conversely $\Tr Q=1$ fixes the
 proportionality constant, so step $\langle2\rangle2$ returns $P$ at that label. For a law
 carried by $V$, the total $M_\mu(\Omega)=I_V$ gives barycentre $\rho$ by multiplication
-on both sides by $\sqrt\rho$. Exchanging the labels of the two fair poles keeps their
-probabilities and exchanges their conditional states, which the density condition detects.
-For the uniform equator, $M(B)=2\int_B P_{z_\phi}\,\dd\phi/(2\pi)$ gives effect zero
-to every single angle and $I$ to the whole circle.
+on both sides by $\sqrt\rho$.
 
 \step{1}{3} The first system's unnormalised state on $B$ is the event matrix.
 \pf For every first-system observable $D$, the joint measurement rule gives
@@ -86,28 +83,43 @@ expectation of every $D$ and hence the stated conditional state.
 \qedstep{1} \pf Steps $\langle1\rangle1$--$\langle1\rangle3$ give the bijections and the preparation rule.
 \end{proof}
 
+The Bell pair $(\ket{00}+\ket{11})/\sqrt2$ purifies $I/2$, since tracing out its second
+qubit leaves the two poles with equal mass. Exchanging the labels of the two fair poles keeps
+their probabilities and exchanges their conditional states, which the density test detects.
+For the uniform equator, $M(B)=2\int_B P_{z_\phi}\,\dd\phi/(2\pi)$ gives effect zero
+to every single angle and $I$ to the whole circle.
+
 \paragraph{Where the unitary goes.}
 In $L^2(q)$ the vectors are complex functions of the label with $\int|g|^2\,\dd q<\infty$,
 identifying functions equal almost surely. The inner product is $\int\overline g h\,\dd q$.
 For two fair poles the squared length is $(|g(0)|^2+|g(1)|^2)/2$.
 An isometry preserves inner products, and its adjoint satisfies
 $\ip{u}{J^*g}=\ip{Ju}{g}$. Dimension means the size of a complete orthonormal family,
-one whose finite linear combinations are dense. \textup{[PROVED]} For a law $\mu$ on rays,
+one whose finite linear combinations are dense. For a law $\mu$ on rays,
 $\dim L^2(\mu)$ is the number of rays of positive mass if finitely many carry the whole
-law, and is countably infinite otherwise (step $\langle1\rangle3$ below).
+law, and is countably infinite otherwise (step $\langle1\rangle4$ below).
 
 \begin{statement}[Amplitudes of the outcome law]
-\textup{[PROVED]} For a labelled decomposition $(q,P)$, choose measurable unit vectors
+For a labelled decomposition $(q,P)$, choose measurable unit vectors
 $z(x)$ on its rays. The isometry $J:V\to L^2(q)$ and the measurement $M$ are given by
 \begin{equation}\label{eq:fd-J}
  (Jv)(x)=\ip{\rho^{-1/2}z(x)}{v},\qquad M(B)=J^*\mathbf1_B J ,
 \end{equation}
 where $\mathbf1_B$ multiplies by the indicator of $B$. For a ray law $\mu$, take the
-ray itself as label and $q=\mu$ to obtain $J_\mu$ and $M_\mu$. Conversely, any isometry
-$V\to L^2(\alpha)$ for a reference probability $\alpha$ gives a labelled decomposition.
-For two such isometries $J,J'$, the map $Jv\mapsto J'v$ extends to a unitary between
+ray itself as label and $q=\mu$ to obtain $J_\mu$ and $M_\mu$.
+
+Conversely, for an isometry $J:V\to L^2(\alpha)$ with reference probability $\alpha$,
+write $(Jv)(x)=\ip{h(x)}{v}$ and put $w(x)=\sqrt\rho\,h(x)$. Its labelled decomposition and measurement are
+\[
+ \dd q=\norm w^2\,\dd\alpha,\qquad P(x)=\ket w\bra w/\norm w^2\quad(w\ne0),\qquad M(B)=J^*\mathbf1_BJ .
+\]
+For fixed $\alpha$, two isometries give the same $(q,P)$ exactly when they differ by
+multiplication by a measurable phase at each label, $\alpha$-almost surely.
+For isometries $J,J'$ into possibly different outcome spaces, the map $Jv\mapsto J'v$ extends to a unitary between
 the whole outcome spaces exactly when the orthogonal complements of their ranges have
 equal dimension. In particular this holds for any two infinitely supported ray laws.
+For arbitrary complements, the map always extends to a unitary after each outcome space
+is enlarged by the other's complement.
 
 For finite lists the Schr\"odinger--Hughston--Jozsa--Wootters relation reads as follows.
 A list of $m\ge r$ labelled rays with probabilities $p_i$ decomposes $\rho$ exactly when
@@ -133,17 +145,13 @@ For $B=\Omega$ this gives square integrability and the isometry. For every $B$ i
 
 \step{1}{2} Recover a preparation from an arbitrary isometry $J:V\to L^2(\alpha)$.
 \pf Choose measurable representatives $g_a$ of $Je_a$. Put $h=\sum_a\overline{g_a}e_a$
-and $w=\sqrt\rho\,h$. Then $(Jv)(x)=\ip{h(x)}{v}$ up to a common $\alpha$-null set.
-Orthonormality gives $\int\ket h\bra h\,\dd\alpha=I_V$, hence
-\[
- \int\ket w\bra w\,\dd\alpha=\rho,\qquad \dd q=\norm w^2\,\dd\alpha,\qquad
- P(x)=\ket w\bra w/\norm w^2\quad(w\ne0).
-\]
+so $(Jv)(x)=\ip{h(x)}{v}$ up to a common $\alpha$-null set.
+Orthonormality gives $\int\ket h\bra h\,\dd\alpha=I_V$, hence $\int\ket w\bra w\,\dd\alpha=\rho$.
 The trace gives $q(\Omega)=1$. Choose any ray where $w=0$, a $q$-null set. Restricting
-the integral to $B$ gives \eqref{eq:fd-event} with $M(B)=J^*\mathbf1_BJ$. For fixed
-$\alpha$, two isometries give the same $(q,P)$ precisely when they differ by a measurable
-phase $\alpha$-almost surely. Indeed, the event matrices fix $\ket w\bra w$ entrywise,
-and comparing the first nonzero coordinates gives a measurable phase (use $1$ where $w=0$).
+the integral to $B$ gives \eqref{eq:fd-event} with $M(B)=J^*\mathbf1_BJ$. A phase
+at each label preserves $\ket w\bra w$. Conversely, the event matrices fix $\ket w\bra w$
+entrywise almost surely, and comparing the first nonzero coordinates gives a measurable phase
+(use $1$ where $w=0$).
 
 \step{1}{3} Compare the ranges and their complements.
 \pf Since $J^*J=J'^*J'=I_V$, $J'J^*$ sends $Jv$ to $J'v$ and vanishes on the
@@ -151,7 +159,8 @@ orthogonal complement of $JV$ (a partial isometry). Any unitary extending its ac
 $JV$ maps one complement onto the other. Matching orthonormal bases of the complements
 suffices. For unequal complements one can first enlarge each space by the other's complement.
 
-For a law on $m$ rays of positive mass, the normalised indicators of its atoms form a basis.
+\step{1}{4} Count the dimensions for the assertion about infinitely supported ray laws.
+\pf For a law supported on $m$ rays of positive mass, the normalised indicators of its atoms form a basis.
 For any ray law, grids of mesh $2^{-n}$ in the real and imaginary matrix entries give
 countably many half-open boxes generating the Borel events. Consider the events that agree
 with a finite union of boxes except on a set of arbitrarily small probability. They are
@@ -160,11 +169,9 @@ to a finite union first), so include every Borel event. By truncating and roundi
 values, the box indicators therefore span a dense subspace of $L^2(\mu)$.
 Gram--Schmidt gives a finite or countable basis. An infinite support contains arbitrarily
 many disjoint neighbourhoods of positive mass, whose indicators are orthogonal. Removing
-the $r$ range directions therefore leaves countably infinite dimension. For the fair poles
-$J$ fills the two-dimensional outcome space. For the uniform equator using the opening
-vectors $z_\phi$, its range consists of $v_0+e^{-\ii\phi}v_1$ and its complement is infinite-dimensional.
+the $r$ range directions therefore leaves countably infinite dimension.
 
-\step{1}{4} Pass from finite labels to ordinary Euclidean coordinates.
+\step{1}{5} Pass from finite labels to ordinary Euclidean coordinates.
 \pf At a label of positive mass the coordinate is $\sqrt{p_i}\,g(i)$. The resulting
 matrix $J$ has rows $\sqrt{p_i}\bra{z_i}\rho^{-1/2}$ and orthonormal columns.
 Each zero-probability label adds a zero row and a coordinate direction in $\C^m$.
@@ -173,13 +180,17 @@ of $J$ to a unitary $U$. Column $i$ of $\sqrt\rho J^*$ is \eqref{eq:fd-finite}.
 Conversely the first $r$ columns of any $U$ give $J^*J=I_V$, so the outer products of
 these vectors sum to $\rho$. For two padded lists, step $\langle1\rangle3$ gives a unitary
 $T$ with $J'=TJ$, hence $\sqrt\rho J'^*=(\sqrt\rho J^*)T^*$.
-\qedstep{1} \pf Steps $\langle1\rangle1$--$\langle1\rangle4$ give the claimed correspondences.
+\qedstep{1} \pf Steps $\langle1\rangle1$--$\langle1\rangle5$ give the claimed correspondences.
 \end{proof}
+
+For the fair poles $J$ fills the two-dimensional outcome space. For the uniform equator,
+the vectors $z_\phi$ of the opening example give $(Jv)(\phi)=v_0+e^{-\ii\phi}v_1$.
+The orthogonal complement of this range is infinite-dimensional.
 
 \paragraph{Change of weights.}
 Keep the same measurement and eigenbasis for two purifications, one for $I_V/r$ and one for $\rho$.
 \begin{statement}[Changing the input state]
-\textup{[PROVED]} On rays of $V$ let
+On rays of $V$ let
 \[
  F_\rho(Q)=\frac{\sqrt\rho\,Q\sqrt\rho}{\Tr(\rho Q)},\qquad
  G_\rho(P)=\frac{\rho^{-1/2}P\rho^{-1/2}}{\Tr(\rho^{-1}P)} .
@@ -209,40 +220,43 @@ from the extreme eigenvalues on $V$. Both ray maps are continuous there.
 \qedstep{1} \pf The event integrals and step $\langle1\rangle2$ apply to every law.
 \end{proof}
 
-\textup{[PROVED]} For $\rho=tP_{\ket0}+(1-t)P_{\ket1}$, $0<t<1$, the two fair poles keep
+For $\rho=tP_{\ket0}+(1-t)P_{\ket1}$, $0<t<1$, the two fair poles keep
 their rays and acquire masses $t,1-t$. The uniform equator keeps its angle law since
 $2\Tr(\rho P_{z_\phi})=1$, and moves to the latitude $\sqrt t\,\ket0+e^{\ii\phi}\sqrt{1-t}\,\ket1$.
 
 \begin{remark}[Closest prior results]
-\textup{[CITED]} Halvorson's Thm.~1, Eq.~(6), gives the event identity tested against
+Halvorson's Thm.~1, Eq.~(6), gives the event identity tested against
 every observable, including for laws on mixed states. His proof of Lemma~1 already fixes
 the effect on the span generated by first-system operators acting on the joint vector.
 Thm.~2, Eq.~(20), gives a local measurement operation when the algebra of operators
-commuting with the observed system is finite dimensional. \textup{[PROVED]} Here the span
+commuting with the observed system is finite dimensional. Here the span
 in Lemma~1 is $V\otimes V$, since applying $\ket{e_b}\bra{e_a}$ to the first system of $\Psi$
 gives $\sqrt{s_a}\,e_b\otimes e_a$. Equations \eqref{eq:fd-event} and \eqref{eq:fd-J}
 give the unique effect explicitly, its inverse for labelled preparations, and the isometry.
 
-\textup{[CITED]} Nielsen's Thm.~2, Eq.~(2.2), gives \eqref{eq:fd-finite} with zero padding.
+Nielsen's Thm.~2, Eq.~(2.2), gives \eqref{eq:fd-finite} with $u_{ij}=\overline{U_{ij}}$.
+He appends zero vectors to the list of eigenvectors until it has the length of the ensemble.
 Wootters's Eqs.~(7)--(10) give the forward change of rays and masses, with the Scrooge law
 arising from uniform input. His Eqs.~(15), (17) give the inverse ray in eigenbasis
 population coordinates and the reciprocal weight identity used to compute its density in
-Eq.~(18). \textup{[PROVED]} The event formulas above give the inverse for arbitrary laws,
+Eq.~(18). The event formulas above give the inverse for arbitrary laws,
 including those with atoms, on the support of $\rho$.
 \end{remark}
 
 \paragraph{Proposed dictionary entries.}
-Add \emph{purification} as defined before the first statement. In \emph{labelled decomposition},
-identify ray assignments on the same label space when they agree $q$-almost surely for the same $q$.
+Two labelled decompositions on the same label space with the same law $q$ are equal
+when their ray assignments agree $q$-almost surely.
 
 \paragraph{References fetched.}
 The numbered results above were read in the local copies of Halvorson (quant-ph/0310001),
 Nielsen (quant-ph/9909020) and Wootters (arXiv:1808.05179).
 
 \begin{remark}[Is this the natural form?]
-\textup{[PROVED]} The event matrix gives the probability by its trace and the conditional
-state by division by that trace when positive. Choosing vectors on the rays gives amplitudes
-$(J\sqrt\rho\,v)(x)=\ip{z(x)}{v}$ for the same matrix. Keeping the effects fixed gives
-the change of weights. On the north pole the inverse weight $\|\rho^{-1/2}\ket0\|^2/2=1/(2t)$
-restores mass $1/2$. Reversing the exponent of the norm gives $t^2/2$ there.
+The boxed identity \eqref{eq:fd-event} gives the whole preparation rule, since the trace
+of the event matrix is its probability and division by a positive trace gives its conditional state.
+Writing the effects as $J^*\mathbf1_BJ$ gives the unitary freedom in the choice of $J$,
+and keeping the effects fixed while changing the state gives the change of weights.
+One could lead the amplitude statement with the factorisation $K=J\sqrt\rho$, since
+decompositions whose label laws have densities with respect to $\alpha$ correspond exactly
+to maps $K:V\to L^2(\alpha)$ with $K^*K=\rho$, up to a measurable phase at each label.
 \end{remark}

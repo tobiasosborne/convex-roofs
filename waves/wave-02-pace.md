@@ -11,3 +11,4 @@
 **Decision (09:23Z).** The two clauses of the pace rule (check before every dispatch; at most one check every five minutes) conflict when dispatches come less than five minutes apart. From now on a reading less than five minutes old counts as the check for a dispatch; a new reading is taken only when the last one is at least five minutes old.
 | 09:23 | (reading of 09:22) | | | | review rf-duality + rf-continuity r1 (Opus) |
 | 09:23:35 | go | go | hold | hold | review bo-lift + bo-gap r1 (Opus). **Slip:** run 58 s after the previous one, against the decision above. Next run not before 09:28:35 |
+| 09:24 | (reading of 09:23:35) | | | | review bo-freebose r1 (Opus) |
