@@ -25,7 +25,7 @@
 | 09:29 | author bo-formation (batch 3) | Astra | …fa05feb1 | done 09:36 |
 | 09:31 | revise bo-freebose after r1 | Astra | …fac596b4 | done 09:39 |
 | 09:32 | review sy-count r1 | Opus 5.5 (high) | …84915b2f | FIX NEEDED (09:43): two majors, general law not elementary; no DH verdict |
-| 09:35 | review sh-reference r1 | Opus 5.5 (high) | …4ee03772 | running |
+| 09:35 | review sh-reference r1 | Opus 5.5 (high) | …4ee03772 | theory ACCEPT, note FIX NEEDED (09:46) |
 | 09:36 | revise rf-duality + rf-continuity after r1 | Astra | …1f69def8 | done 09:44 |
 | 09:37 | review bo-formation r1 | Opus 5.5 (high) | …4d5c31e7 | running |
 | 09:41 | review bo-freebose r2 (final) | Opus 5.5 (high) | …54f416b7 | running |

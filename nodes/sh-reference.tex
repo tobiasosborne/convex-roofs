@@ -1,6 +1,6 @@
-\nodehead{sh-reference}{What an exchange of copies does to a reference measurement}{draft}
+\nodehead{sh-reference}{What an exchange of copies does to a reference measurement}{accepted (theory part; the companion note \texttt{nodes/sh-reference.md} is reviewed separately)}
   {\texttt{fd-ensembles}, Statement 1 (Ensembles as measurements) and Statement 2
-   (Amplitudes of the outcome law); \texttt{rf-duality}, Statement 1 (finite attainment);
+   (Amplitudes of the outcome law); Carath\'eodory's theorem on convex hulls;
    Hayden--Horodecki--Terhal, Thm.~1, Eq.~(7)}
 \hyp{H1}{A unit vector $\Psi$ on $A\otimes B\otimes R$ purifies a finite-dimensional
 state $\rho$ of $AB$. Put $V=\supp\rho$, $r=\dim V$, and use $n=n_{\rm uses}\ge1$
@@ -20,7 +20,9 @@ families indexed by a starting vector and its permutations. At most
 \[
                         \binom{n+r^2-1}{r^2-1}
 \]
-starting vectors suffice. The conditional state is pure across the whole block;
+starting vectors suffice. These are kinds of starting vector, not outcomes: the
+measurement itself may still have up to $n!$ times as many outcomes, against at
+most $r^{2n}$ for an optimum without the symmetry. The conditional state is pure across the whole block;
 its cost is its entropy on $A^{\otimes n}$. The optimum mean is $\EF(\rho^{\otimes n})$.
 Every complete finite rank-one measurement on the reference support has at least $r^n$
 nonzero outcomes. These counts have no dependence on $\lambda_{\min}$.
@@ -33,8 +35,11 @@ matrix $\sqrt{\rho_n}F^{\mathsf T}\sqrt{\rho_n}$ on $V^{\otimes n}$, by
 \textup{[cited, read locally]} \texttt{fd-ensembles}, Statement 1, first equation.
 Its trace is its probability. Inverting on the support gives a unique measurement
 for any labelled ensemble. A rank-one effect gives a ray. Minimising its average
-cost is the definition of $\EF$. A finite optimum exists by \textup{[cited, read
-locally]} \texttt{rf-duality}, Statement 1. The sum of $m$ rank-one effects has
+cost is the definition of $\EF$. A finite optimum exists: the pure states with their costs form a
+compact set (the entropy of a marginal is continuous), the mean of any law on it
+lies in the closed convex hull of this set, and by Carath\'eodory's theorem the
+convex hull of a compact set in a finite-dimensional real space is already
+closed and is reached by finitely many points. The sum of $m$ rank-one effects has
 rank at most $m$, while the identity on the reference support has rank $r^n$.
 
 \step{1}{2} Permute the record along with the measurement.
@@ -151,6 +156,14 @@ Local copies are listed in the companion note for Koashi--Winter
 (quant-ph/0010095).
 
 \begin{remark}[Is this the natural form?]
+A better arrangement of this node would lead with the finite-block identity
+$\EF(\rho^{\otimes n})+J(A^n|R^n)=nS(\rho_A)$ of the companion note (its proof
+from \texttt{fd-ensembles} takes three lines; $J(A^n|R^n)$ is the largest reduction of the entropy of $A^{\otimes n}$ when
+the outcome of a measurement on the references is learned), then give the sector
+formula of Statement~2 as the price of reading a permutation sector first, with
+the $k$-pair value $k(1-\sum_i t_i^2)$ as its headline example. Statement~1 is
+Vollbrecht--Werner, Eq.~(41), for the copy permutations, plus Carath\'eodory in
+the invariant subspace.
 \textup{[Proved here, draft argument]} The elementary symmetry operation is to
 permute a measurement and keep the permutation in its record. Its conditional
 states are related by local unitaries. Projecting the reference splits the

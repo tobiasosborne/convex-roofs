@@ -94,6 +94,7 @@ def independent_check(bras, root):
         if p > 0:
             cost += p * entr(np.maximum(0, np.linalg.eigvalsh(marginal) / p)).sum() / LN2
     np.testing.assert_allclose(cost, entropy_and_gradient(bras, root)[0], rtol=0, atol=1e-12)
+    # cost + info = n S(rho_A); this equals log2(dim) only because S(rho_A) = 1 bit for this family.
     np.testing.assert_allclose(cost + info, np.log2(dim), rtol=0, atol=1e-12)
     return cost, info
 
