@@ -1,11 +1,11 @@
-"""Does a direct minimisation of mean Schmidt entropy reproduce two-qubit formation?
+"""Do the spectral witness, its contact rays and direct minimisation give two-qubit formation?
 
 From the repository root: bin/light -- .venv/bin/python test/rf-flat/check_rf-flat.py
 """
 
 import numpy as np
-from scipy.linalg import expm
-from scipy.optimize import minimize
+from scipy.linalg import expm, hadamard
+from scipy.optimize import brentq, minimize
 from scipy.special import entr
 
 
@@ -42,35 +42,134 @@ def ensemble_entropies(columns):
     return p, entropy(reduced)
 
 
-def check_witness(factor, concurrence, formation, rng):
-    """Check the tangent witness on support rays of the three seeded states."""
-    left, values, _ = np.linalg.svd(factor.conj().T @ FLIP @ factor.conj())
-    if concurrence > 0:
-        # The positive-concurrence fixtures have distinct singular values.
-        # Phases of the overlap diagonal do not affect its triangle bound.
-        vectors = factor @ left
-        coordinates = np.linalg.pinv(vectors)
+def equalise(frame, witness, target):
+    """Fix one column at the target per real rotation."""
+    pending = list(frame.T.copy())
+    fixed = []
+
+    def reading(vector):
+        return np.vdot(vector, witness @ vector).real / np.vdot(vector, vector).real
+
+    while len(pending) > 1:
+        readings = np.array([reading(column) for column in pending])
+        if np.max(np.abs(readings - target)) < 2e-14:
+            break
+        low, high = readings.argmin(), readings.argmax()
+        u, v = pending[low], pending[high]
+        angle = brentq(lambda t: reading(np.cos(t)*u + np.sin(t)*v) - target,
+                       0., np.pi/2, xtol=1e-15)
+        cosine, sine = np.cos(angle), np.sin(angle)
+        fixed.append(cosine*u + sine*v)
+        pending = [column for i, column in enumerate(pending) if i not in (low, high)]
+        pending.append(-sine*u + cosine*v)
+    return np.column_stack(fixed + pending)
+
+
+def product_columns(frame, values):
+    """Close two pairs of planar arrows, then take four equal-modulus mixtures."""
+    lengths = np.zeros(4)
+    lengths[:len(values)] = values
+    upper = min(lengths[0] + lengths[1], lengths[2] + lengths[3])
+    lower = max(lengths[0] - lengths[1], lengths[2] - lengths[3])
+    diagonal = (lower + upper) / 2
+
+    def phases(first, second):
+        if diagonal < 1e-14:
+            return np.array([1., -1.])
+        if first < 1e-14 or second < 1e-14:
+            return np.ones(2)
+        cosine = np.clip((diagonal**2 + first**2 - second**2)/(2*diagonal*first), -1, 1)
+        direction = cosine + 1j*np.sqrt(max(0., 1 - cosine**2))
+        return np.array([direction, (diagonal - first*direction)/second])
+
+    directions = np.r_[phases(*lengths[:2]), -phases(*lengths[2:])]
+    changed = frame * np.exp(-0.5j*np.angle(directions[:len(values)]))
+    return changed @ (hadamard(4)[:len(values)] / 2)
+
+
+def check_constructed(factor, rng):
+    """Compare two witnesses and test equality on the constructed rays."""
+    spin = factor.conj().T @ FLIP @ factor.conj()
+    # This real symmetric matrix acts on the real and imaginary parts of z as spin @ conj(z).
+    real_form = np.block([[spin.real, spin.imag], [spin.imag, -spin.real]])
+    spectrum, vectors = np.linalg.eigh(real_form)
+    positive = np.flatnonzero(spectrum > 1e-13)[::-1]
+    rank = factor.shape[1]
+    fixed = vectors[:rank, positive] + 1j*vectors[rank:, positive]
+    left = np.linalg.svd(spin)[0]
+    frame = factor @ np.column_stack((fixed, left[:, len(positive):]))
+    values = np.r_[spectrum[positive], np.zeros(rank - len(positive))]
+    np.testing.assert_allclose(frame.conj().T @ FLIP @ frame.conj(), np.diag(values),
+                               atol=MEAN_TOL, rtol=0)
+    rho = factor @ factor.conj().T
+    target, formation = formation_formula(factor)
+    # Exact threshold fixtures can land on either side by one rounding unit.
+    if target < 1e-13:
+        target = 0.
+    if target > 0:
         signs = values.copy()
         signs[1:] *= -1
-        witness = (coordinates.conj().T * signs) @ coordinates
+        coordinates = np.linalg.pinv(frame)
+        from_frame = (coordinates.conj().T * signs) @ coordinates
+        masses, basis = np.linalg.eigh(rho)
+        masses, basis = masses[-rank:], basis[:, -rank:]
+        inverse = (basis / np.sqrt(masses)) @ basis.conj().T
+        reduced = basis.conj().T @ (FLIP @ rho.conj() @ FLIP) @ basis
+        squared = np.sqrt(masses)[:, None] * reduced * np.sqrt(masses)
+        roots_sq, root_basis = np.linalg.eigh(squared)
+        roots = np.sqrt(np.where(roots_sq > 1e-15, roots_sq, 0.))
+        root_basis = basis @ root_basis
+        root = (root_basis * roots) @ root_basis.conj().T
+        top = root_basis[:, -1]
+        witness = inverse @ (2*roots[-1]*np.outer(top, top.conj()) - root) @ inverse
+        difference = np.linalg.norm(witness - from_frame)
+        real_frame = frame.copy()
+        real_frame[:, 1:] *= 1j
+        flat = equalise(real_frame, witness, target)
+        coefficients = rng.normal(size=(rank, 1024)).astype(complex)
+        coefficients[values == 0] += 1j*rng.normal(size=(np.sum(values == 0), 1024))
+        contact = real_frame @ coefficients
+        contact /= np.linalg.norm(contact, axis=0)
+        signed = np.sum(contact.conj() * (witness @ contact), axis=0).real
+        conc = 2*np.abs(np.linalg.det(contact.T.reshape(-1, 2, 2)))
+        assert np.any(signed >= 0)
+        np.testing.assert_allclose(conc, np.abs(signed), atol=MEAN_TOL, rtol=0)
+        if len(positive) > 1:
+            off_contact = real_frame[:, 0] + 0.5j * real_frame[:, 1]
+            slack = abs(np.vdot(off_contact, FLIP @ off_contact.conj())) - np.vdot(
+                off_contact, witness @ off_contact).real
+            assert slack > values[1] / 4
     else:
-        witness = np.zeros((4, 4), dtype=complex)
-    rho = factor @ factor.conj().T
-    assert abs(np.trace(witness @ rho) - concurrence) < MEAN_TOL
-    rays = factor @ gaussian(rng, (factor.shape[1], 4096))
+        witness = np.zeros_like(rho)
+        difference = 0.
+        flat = product_columns(frame, values)
+
+    masses = np.sum(abs(flat)**2, axis=0)
+    normed = flat[:, masses > 1e-14] / np.sqrt(masses[masses > 1e-14])
+    costs = 2 * np.abs(np.linalg.det(normed.T.reshape(-1, 2, 2)))
+    flat_error = np.max(abs(costs - target))
+    bary_error = np.linalg.norm(flat @ flat.conj().T - rho)
+    assert max(difference, flat_error, bary_error, abs(np.trace(witness @ rho) - target)) < MEAN_TOL
+    rays = factor @ gaussian(rng, (rank, 4096))
     rays /= np.linalg.norm(rays, axis=0)
     readings = np.sum(rays.conj() * (witness @ rays), axis=0).real
-    q = np.sqrt(1 - concurrence**2)
-    if concurrence == 0:
+    assert np.min(2*np.abs(np.linalg.det(rays.T.reshape(-1, 2, 2))) - readings) >= -MEAN_TOL
+    q = np.sqrt(1 - target**2)
+    if target == 0:
         slope = 0.
-    elif q == 0:
+    elif q < 1e-7:
         slope = 1 / np.log(2)
     else:
-        slope = concurrence * np.log((1 + q) / concurrence) / (q * np.log(2))
+        slope = target * np.log((1 + q) / target) / (q * np.log(2))
     _, pure_entropies = ensemble_entropies(rays)
-    slack = pure_entropies - (formation + slope * (readings - concurrence))
+    slack = pure_entropies - (formation + slope*(readings - target))
     assert np.min(slack) >= -MEAN_TOL
-    return np.min(slack)
+    flat_readings = np.sum(normed.conj() * (witness @ normed), axis=0).real
+    _, flat_entropies = ensemble_entropies(normed)
+    np.testing.assert_allclose(flat_readings, target, atol=MEAN_TOL, rtol=0)
+    np.testing.assert_allclose(flat_entropies, formation + slope*(flat_readings - target),
+                               atol=MEAN_TOL, rtol=0)
+    return difference, flat_error, bary_error
 
 
 def generator_basis():
@@ -120,6 +219,14 @@ def main():
         if factor.shape[1] == 1:
             assert abs(ensemble_entropies(factor)[1].item() - exact) < 1e-12
 
+    fixtures = [bell[:, None], eye[:, :1], eye / 2,
+                np.column_stack((np.sqrt(0.7)*bell, np.sqrt(0.3)*eye[:, 1]))]
+    # The boundary state is Bell-diagonal with largest eigenvalue 1/2.
+    bell_basis = np.column_stack((bell, (eye[:, 0]-eye[:, 3])/np.sqrt(2),
+                                  (eye[:, 1]+eye[:, 2])/np.sqrt(2),
+                                  (eye[:, 1]-eye[:, 2])/np.sqrt(2)))
+    fixtures.append(bell_basis * np.sqrt([0.5, 0.25, 0.125, 0.125]))
+    fixtures.append(bell_basis[:, :3] * np.sqrt([0.7, 0.15, 0.15]))
     for seed, kind in ((701, "rank two"), (702, "full rank"), (703, "product mixture")):
         rng = np.random.default_rng(seed)
         if kind == "product mixture":
@@ -132,12 +239,18 @@ def main():
         factor /= np.linalg.norm(factor)
         concurrence, formula = formation_formula(factor)
         observed, mean_error, spread = minimise_formation(factor, rng)
-        min_slack = check_witness(factor, concurrence, formula, rng)
+        fixtures.append(factor)
         print(f"{kind:15} seed={seed}  C={concurrence:.7f}  formula={formula:.9f}"
               f"  minimum={observed:.9f}  delta={observed-formula:+.2e}"
-              f"  mean error={mean_error:.2e}  entropy SD={spread:.2e}  min slack={min_slack:.2e}")
+              f"  mean error={mean_error:.2e}  entropy SD={spread:.2e}")
         assert abs(observed - formula) < TOL_BITS
         assert mean_error < MEAN_TOL
+
+    rng = np.random.default_rng(704)
+    errors = np.array([check_constructed(factor, rng) for factor in fixtures])
+    difference, flat, bary = errors.max(axis=0)
+    print(f"{len(fixtures)} constructed ensembles, ranks 1-4: max witness difference {difference:.2e}, "
+          f"flat concurrence error {flat:.2e}, barycentre error {bary:.2e}")
 
 
 if __name__ == "__main__":

@@ -1,16 +1,20 @@
-\nodehead{sy-count}{Which weights can a preparation have, and how often?}{draft}
-  {\texttt{fd-ensembles} (draft), Statement 2, finite unitary freedom.
+\nodehead{sy-count}{Counting qubit preparations by their Bloch arrows}{draft}
+  {\texttt{fd-ensembles} (accepted), Statement 2, finite-list equation \texttt{fd-finite}.
   Dictionary entries on labelled decompositions, the ray map, the Scrooge law and the convex roof.
   Numbered literature inputs appear below}
 
-At the centre of the Bloch ball, two pure states can average to the centre only if
-they are opposite and have equal weights. Every diameter works. How does the list of
-weights change when the state moves off centre, or when the source has three labels?
+A qubit preparation is a chain of weighted Bloch arrows ending at the Bloch
+vector of $\rho$. Fix their lengths (the label weights). For a uniformly random
+frame, the lengths of the partial sums are uniform on the region allowed by the
+triangle inequalities, conditionally on almost every such list. Its volume gives
+the density of the weights. At the centre, two arrows must be opposite and equally
+long. Three arrows close a triangle. Four can close a quadrilateral, whose
+diagonal length is uniform between its two geometric limits.
 
 \hyp{H1}{Use the support $V$ of $\rho$. Choose an orthonormal eigenbasis $e_1,\ldots,e_r$
 on $V$, with $s_1\ge\cdots\ge s_r=\lambda_{\min}>0$. Fix an integer $m\ge r$.
 Write $s=(s_1,\ldots,s_r,0,\ldots,0)$ of length $m$. Labels are ordered,
-repeated rays keep their labels, and the ray at a zero weight may be chosen arbitrarily.}
+repeated rays keep their labels, and assignments at a zero weight are identified.}
 \hyp{H2}{For probabilities on preparations draw $U$ uniformly in $U(m)$
 (Haar probability, invariant under multiplication by any fixed unitary on either side).}
 \hyp{H3}{For the roof bound, $f$ is real and continuous on the rays of $V$.}
@@ -66,318 +70,317 @@ an image point has a nonempty open preimage. Finitely many translates of that pr
 cover the compact group, so Haar probability assigns it positive mass.
 \end{proof}
 
-\paragraph{The qubit in the Bloch ball.}
-\hyp{H4}{In the qubit calculation $r=2$, $a=s_1$, $b=s_2$, $R=a-b$,
-and $\mathbf r$ is the Bloch vector of $\rho$, of length $R$.}
-For any $m\ge2$ the criterion reduces to $\max_i p_i\le a$ on the probability
-simplex, since the first two eigenvalues already sum to one.
+\hyp{H4}{For a qubit let $r=2$, $a=s_1$, $b=s_2$, $R=a-b$ and
+$\mathbf r$ be the Bloch vector of $\rho$, of length $R$. These symbols are local.
+For general $m$ use coordinate volume $\dd p=\dd p_1\cdots\dd p_{m-1}$, with
+$p_m=1-\sum_{i<m}p_i$.}
 
-\begin{statement}[Two and three labels]
-Assume H1, H2 and H4. For two labels $p_1$ is uniform on $[b,a]$ if $R>0$,
-with density $1/R$ relative to $\dd p_1$. For $R=0$ it equals $1/2$ surely.
-
-For three labels put $p_3=1-p_1-p_2$. The support is the triangle of probability
-lists cut by $p_i\le a$. For $R>0$ set
-\[
-  L=\max\{|p_1-p_2|,|R-p_3|\},\qquad H=\min\{p_1+p_2,R+p_3\}.
-\]
-The probability density relative to $\dd p_1\,\dd p_2$ on the simplex is
-\begin{equation}\label{eq:sycount-three}
-   \frac{[H-L]_+}{abR},\qquad [u]_+=\max(u,0).
+\begin{statement}[The qubit chain]
+Under H1, H2 and H4, the weights range over the probability simplex cut by
+$\max_i p_i\le a$. For a given list start with $\ell_1=p_1$ and end with
+$\ell_m=R$. The possible lengths $\ell_k=|\sum_{i\le k}p_i\mathbf n_i|$,
+where $\mathbf n_i$ is the unit Bloch vector at label $i$, fill the set $C(p)$
+cut out by the triangle inequalities
+\begin{equation}\label{eq:sycount-chain}
+   |\ell_{k-1}-p_k|\le\ell_k\le\ell_{k-1}+p_k,\qquad 2\le k\le m .
 \end{equation}
-It is zero off the simplex. At $R=0$ the density is $8$ on the triangle
-$p_i\le 1/2$ of the simplex and zero elsewhere. Density values on edges do not
-affect probabilities.
-\end{statement}
-
-\begin{proof}
-\step{1}{1} For two labels $p_1=b+R|U_{11}|^2$.
-\pf By \eqref{eq:sycount-diag} it suffices to draw one uniform unit vector in
-$\C^2$. Normalise two independent standard complex Gaussians. Their squared lengths
-are independent exponentials of mean one. Changing variables to their sum $t$ and
-first fraction $x$ gives density $te^{-t}$ for $t>0$, $0<x<1$.
-Thus $x$ is uniform. In three dimensions the same change of variables gives
-$t^2e^{-t}$ on the triangle of fractions, hence constant density $2$ there.
-
-\step{1}{2} For three labels compress the Gram matrix to its first two labels.
-Its two eigenvalues $u,v$ have density $2(u-v)/(abR)$ on
-$b<u<a$, $0<v<b$, when $R>0$.
-\step{2}{1} Write $w_c$ for the squared lengths of the entries of the last row
-of $U$, indexed by $c=a,b,0$. For a variable $z$,
+For $R>0$ the free length coordinates are $\ell_2,\ldots,\ell_{m-1}$.
+For $R=0$, $m\ge3$, the last triangle fixes $\ell_{m-1}=p_m$, leaving
+$\ell_2,\ldots,\ell_{m-2}$. Write $j$ for their number. Conditional on almost
+every weight list of positive density the free lengths are uniform on $C(p)$.
+The weight density itself is
 \[
-  \frac{(z-u)(z-v)}{(z-a)(z-b)z}=\sum_{c\in\{a,b,0\}}\frac{w_c}{z-c}.
+  \boxed{\displaystyle
+  \frac{\operatorname{vol}_{j} C(p)}{2^j v(s)}},\qquad
+  v(s)=\frac{(ab)^{m-2}}{(m-1)!\,(m-2)!}
+          \begin{cases}R,&R>0,\\1,&R=0.\end{cases}
 \]
-\pf Both sides are the last diagonal entry of $(zI-G)^{-1}$, by the cofactor
-formula and the eigenbasis formula. The right side strictly decreases from
-$+\infty$ to $-\infty$ in each gap almost surely. Conversely the residues
-$w_c=(c-u)(c-v)/\prod_{d\ne c}(c-d)$ are positive for any $u,v$ in those gaps
-and sum to one by the coefficient at infinity.
-\step{2}{2} The absolute Jacobian from $(u,v)$ to $(w_a,w_0)$ is $(u-v)/(abR)$.
-\pf Differentiate $w_a=(a-u)(a-v)/(aR)$ and $w_0=uv/(ab)$.
-Multiply by the triangle density $2$ of step $\langle1\rangle1$.
+Zero-dimensional volume is one at a feasible point and zero otherwise.
+For $R=0,m=2$ the law is the point mass at $(1/2,1/2)$.
+\end{statement}
+\begin{proof}
+\step{1}{1} All chains in \eqref{eq:sycount-chain} are realisable.
+\pf The Bloch matrix formula turns $\sum_i p_iP_i=\rho$ into
+$\sum_i p_i\mathbf n_i=\mathbf r$. Starting with the first arrow, attach
+each next one at an angle that gives the prescribed resultant length. Such an
+angle exists by the triangle inequalities, including zero and collinear
+resultants. Rotate the finished chain to $\mathbf r$ if $R>0$. The weight
+criterion is the preceding statement since $s_1+s_2=1$.
 
-\step{1}{3} Given $u,v$, the first diagonal entry is uniform on $[v,u]$
-and the sum of the first two entries is $u+v$.
-\pf Conjugating by any unitary on the first two labels preserves the Gram law.
-One may independently randomise that basis and use step $\langle1\rangle1$ for
-eigenvalues $u,v$. The factor $1/(u-v)$ cancels the factor $u-v$ in step
-$\langle1\rangle2$. Use $t=u+v=p_1+p_2$, $d=u-v$. The Jacobian
-$\dd u\,\dd v=\tfrac12\dd t\,\dd d$ leaves constant density $1/(abR)$ in
-$(p_1,p_2,d)$ on its allowed set. The bounds $b\le u\le a$, $0\le v\le b$,
-$v\le p_1\le u$ give $L\le d\le H$. Integrating over $d$ gives
-\eqref{eq:sycount-three}. In particular $d$ is uniform on that interval
-conditionally for almost every $p$ of positive density. The formula is symmetric because
-$[H-L]_+=2[\min\{b,R,p_1,p_2,p_3,a-p_1,a-p_2,a-p_3\}]_+$. This follows by
-taking all differences between the two upper and four lower linear bounds.
+\step{1}{2} The eigenvalues of the leading $k$-label Gram matrix encode the
+partial-sum length.
+\pf Its nonzero eigenvalues are those of
+$\sum_{i\le k}p_iP_i=(S_k I+\sum_{i\le k}p_i\mathbf n_i\cdot\bm\sigma)/2$,
+where $S_k=\sum_{i\le k}p_i$. For $k\ge2$ they are $(S_k\pm\ell_k)/2$,
+with zeros included if necessary. At $k=1$ the sole entry is $p_1$.
+Between successive rows the two positive entries interlace, meaning that
+each shorter-row entry lies between its two longer-row neighbours.
+In sum and difference coordinates these bounds are precisely
+\eqref{eq:sycount-chain} and $\ell_k\le S_k$, the latter automatic by summation.
 
-\qedstep{1} \pf When $a=b=1/2$, the Gram matrix is
-$(I-ww^*)/2$ for a uniform unit vector $w$ in $\C^3$.
-Thus $p_i=(1-|w_i|^2)/2$. The triangle density $2$ acquires Jacobian $4$,
-giving $8$ on a triangle of coordinate area $1/8$.
+\step{1}{3} In the unfixed block eigenvalues, the joint density is constant
+$1/v(s)$ by the independent interlacing argument below.
+\pf In each row $2\le k<m$ changing its two unfixed eigenvalues to
+$(S_k,\ell_k)$ gives absolute Jacobian $1/2$. For $R=0$ the first entry
+of row $m-1$ is fixed at $a$ by interlacing, so the single free entry
+$S_{m-1}-a$ has Jacobian one and $\ell_{m-1}=p_m$. The other forced entries
+are zeros. The change from partial sums to label weights has determinant one.
+The product formula \eqref{eq:sycount-orbitvol} below gives the stated $v(s)$.
+\qedstep{1} \pf The joint density in the weights and free lengths is
+$1/(2^j v(s))$ throughout the allowed region. Integration gives the marginal
+and division by it gives the conditional law. For $R=0,m=2$, $G=I/2$.
 \end{proof}
 
+\paragraph{Two and three arrows.}
+For two labels and $R>0$ the density of $p_1$ is $1/R$ on $[b,a]$.
+For three labels the free length $\ell_2$ belongs to $[L,H]$, with
+\[
+ L=\max\{|p_1-p_2|,|R-p_3|\},\qquad H=\min\{p_1+p_2,R+p_3\}.
+\]
+Thus for $R>0$ the density on the simplex is
+\begin{equation}\label{eq:sycount-three}
+ \frac{[H-L]_+}{abR}
+ =\frac{2[\min\{b,R,p_1,p_2,p_3,a-p_1,a-p_2,a-p_3\}]_+}{abR},
+ \qquad [x]_+=\max(x,0).
+\end{equation}
+For the second expression take all differences of the two upper and four lower
+linear bounds. At $R=0$ the density is $8$ where all $p_i\le1/2$ and zero
+elsewhere. Indeed $G=(I-ww^*)/2$ for a uniform unit vector in $\C^3$.
+The squared coordinates $|w_i|^2$ have triangle density $2$ by the Gaussian
+calculation below. The map $p_i=(1-|w_i|^2)/2$ gives the factor $(1/2)^{-2}$.
+
 \begin{remark}[Which rays lie over a weight list?]
-Write $\mathbf n_i$ for the unit Bloch vector of ray $i$. For a pair of positive
-weights the equation $p_1\mathbf n_1+p_2\mathbf n_2=\mathbf r$ describes a chord
-through $\mathbf r$. For $R>0$ choose $\mathbf n_1$ on the latitude
+Adding the arrow $-\mathbf r$ closes any chain into a spatial polygon whose
+diagonals from the origin are the lengths in \eqref{eq:sycount-chain}.
+For a pair of positive weights and $R>0$, choose $\mathbf n_1$ on the latitude
 \[
    \mathbf n_1\cdot\mathbf r/R=(R^2+p_1^2-p_2^2)/(2Rp_1),\qquad
    \mathbf n_2=(\mathbf r-p_1\mathbf n_1)/p_2 .
 \]
-These formulas follow by squaring $|\mathbf r-p_1\mathbf n_1|=p_2$.
+This follows by squaring $|\mathbf r-p_1\mathbf n_1|=p_2$.
 The latitude is a circle for $b<p_1<a$ and one pole at either endpoint.
 At $R=0$ every ordered antipodal pair occurs with the two equal weights.
-
-For a triple of positive weights, draw the vector $\mathbf D=p_1\mathbf n_1+
-p_2\mathbf n_2$ from the origin. Its endpoint lies at distance $p_3$ from
-$\mathbf r$. To get \emph{all} triples, pick $d\in[L,H]$ and pick $\mathbf D$
-on the intersection of the spheres $|\mathbf D|=d$, $|\mathbf r-\mathbf D|=p_3$.
-Set $\mathbf n_3=(\mathbf r-\mathbf D)/p_3$. Split $\mathbf D$ into the first
-two vectors by the pair construction above with target $\mathbf D$ and lengths
-$p_1,p_2$. For $d>0$ the cosine relative to $\mathbf D$ is
-$(d^2+p_1^2-p_2^2)/(2dp_1)$. The triangle inequalities for these two choices
-are exactly $L\le d\le H$. Usually each choice of direction is a circle.
-Tangency reduces a circle to a point. If $d=0$ the first two weights agree
-and their directions may be any antipodal pair. The eigenvalues $u,v$ in the
-proof have difference $d$ because the two weighted projectors have sum
-$((p_1+p_2)I+\mathbf D\cdot\bm\sigma)/2$ and the same positive spectrum as
-their Gram matrix.
-
-At $R=0$ the three arrows close a triangle with side lengths $p_i$. Every
-orientation of that triangle occurs, and it flattens into a line when the
-largest weight is $1/2$. For either value of $R$, a zero-weight label can be
-dropped and assigned any ray afterwards.
+For a triple choose $\ell_2\in[L,H]$ and a vector $\mathbf D$ with
+$|\mathbf D|=\ell_2$ and $|\mathbf r-\mathbf D|=p_3$.
+The last arrow is $\mathbf r-\mathbf D$. Split $\mathbf D$ into the
+first two arrows by the pair construction. This gives every triple,
+with arbitrary antipodal directions if $\ell_2=0$. At the centre all three
+arrows close a triangle, which flattens when $\max_i p_i=1/2$. Zero-weight
+labels may be omitted.
 \end{remark}
 
-\paragraph{What volume the diagonal measures.}
-For a general number of labels the same count has a geometric meaning. The
-\emph{orbit} is the set of Hermitian matrices $G$ with spectrum $s$.
-Diagonal phase matrices act by conjugation on this set. Their common phase acts
-trivially, leaving $m-1$ independent angles (a torus). In the formulas below
-$\dd p=\dd p_1\cdots\dd p_{m-1}$, with $p_m=1-\sum_{i<m}p_i$.
-No factorial for reordering labels enters this measure.
+\begin{statement}[Corollary for three levels]
+For H1--H2 with $m=3$ put $\gamma=1-3s_3$. If $\gamma>0$, evaluate the
+three-label density at $p'_i=(p_i-s_3)/\gamma$ for spectrum
+$(a',b',0)=((s_1-s_3)/\gamma,(s_2-s_3)/\gamma,0)$ and divide by $\gamma^2$,
+using zero off its support. When $b'=0$ the density in $p'$ is $2$ on the
+simplex. At $\gamma=0$ the law is a point mass.
+\end{statement}
+\begin{proof}
+\step{1}{1} Conjugate the rescaled spectrum. \pf Unitary conjugation commutes
+with subtracting $s_3I$ and dividing by $\gamma$. Its diagonal is therefore
+$p'$. For $b'>0$ use the two positive eigenvalues above, including $a'=b'$.
+For $b'=0$ the diagonal consists of the squared coordinates of one uniform vector.
+\qedstep{1} \pf Both independent coordinates transform with scale $\gamma$.
+At $\gamma=0$ the original matrix is $I/3$.
+\end{proof}
 
-\begin{statement}[The weight law on an orbit]
-Assume H1 and H2. For nonconstant $s$ put
+\paragraph{Counting by successive block spectra.}
+Let row $x^{(k)}$ list in decreasing order the eigenvalues of the leading
+$k\times k$ block of $G$. Set $x^{(m)}=s$. An interlacing array
+(a Gelfand--Tsetlin pattern) obeys
 \[
-  D=\#\{i<j:s_i>s_j\},\qquad
-  v(s)=\prod_{i<j:\,s_i>s_j}\frac{s_i-s_j}{j-i}.
+  x_i^{(k+1)}\ge x_i^{(k)}\ge x_{i+1}^{(k+1)},\qquad 1\le i\le k<m .
 \]
-The Haar probability density is $B_s(p)/v(s)$. Here $B_s\,\dd p$ is the
-symplectic volume of the orbit pushed forward by the diagonal map
-(the Duistermaat--Heckman measure, with the angle normalisation below).
-At a regular diagonal $p$, meaning that the diagonal can move to first order in
-all $m-1$ directions at every matrix above $p$, $B_s(p)$ is the volume left
-after fixing $p$ and identifying matrices differing by diagonal phases.
+These linear inequalities describe a bounded polytope. Delete coordinates
+forced by equal upper entries: $x_i^{(k)}=s_i$ if $s_i=s_{i+m-k}$.
+Use ordinary product length on the remaining coordinates.
 
-On each fixed pattern of equal eigenvalues, $B_s(p)$ is jointly piecewise
-polynomial in $(p,s)$ of degree at most $D-m+1$. For distinct eigenvalues
-this is $(m-1)(m-2)/2$. The Haar density is piecewise polynomial in $p$ for
-each fixed $s$. The two-label qubit density $1/R$ shows how normalising the volume
-can introduce an inverse eigenvalue gap. A constant padded spectrum gives a point mass
-at $(1/m,\ldots,1/m)$.
+\begin{statement}[The weight density for any spectrum]
+Under H1--H2 the array is uniform on this polytope, including for repeated or
+padded spectra. Its dimension and volume in these coordinates are the local quantities
+\begin{equation}\label{eq:sycount-orbitvol}
+   D=\#\{i<j:s_i>s_j\},\qquad
+   v(s)=\prod_{i<j:\,s_i>s_j}\frac{s_i-s_j}{j-i}.
+\end{equation}
+The weight $p_k$ is the difference of the row sums at sizes $k$ and $k-1$
+(starting with sum zero). For nonconstant $s$, prescribe each row sum, eliminate
+one free coordinate per row below the top, and call the remaining coordinate
+volume $B_s(p)$. Then $B_s(p)/v(s)$ is the weight density relative to $\dd p$.
+On each fixed multiplicity pattern $B_s(p)$ is jointly piecewise polynomial
+in $(p,s)$ of degree at most $D-m+1$. For distinct entries this bound is
+$(m-1)(m-2)/2$. A scalar spectrum gives a single array and a single weight list.
 \end{statement}
 
 \begin{proof}
-\step{1}{1} The diagonal records the generators of the phase rotations.
-\pf For Hermitian $A$ the velocity of $e^{-\ii tA}Ge^{\ii tA}$ is
-$X_A=-\ii[A,G]$, where $[A,B]=AB-BA$. The orbit area form, a signed area
-on each tangent two-plane, is
-$\omega_G(X_A,X_B)=-\ii\Tr(G[A,B])$. This is precisely the derivative of
-$G\mapsto\Tr(AG)$ along $X_B$. For diagonal $A$ these linear readings are
-the entries of $p$ (the \emph{moment map}). In an eigenbasis there is one
-complex tangent entry for each unequal pair, hence the real dimension is $2D$.
-The volume element is $\omega^D/((2\pi)^D D!)$, using angles of period $2\pi$
-and the sign that makes volume positive. This volume is invariant under unitary
-conjugation. Normalised to mass one it is the Gram law of H2, by the uniqueness
-of the invariant probability on a transitive orbit (average any test function
-over $U$ first).
-
-For nonconstant $s$ any pair of coordinate positions can be occupied by two
-unequal eigenvalues and then mixed. Thus a diagonal unitary acting trivially
-on the entire orbit must have all its phases equal. The quotient torus acts
-effectively on a compact connected orbit. Duistermaat--Heckman, Prop.~3.2,
-Eq.~(3.6), and Cor.~3.3 therefore give the asserted reduced volume and the
-degree bound in $p$. Each independent angle has total mass one in their convention.
-In our diagonal coordinates the reduced volume element is
-$\omega_{p}^{D-m+1}/((2\pi)^{D-m+1}(D-m+1)!)$, where $\omega_p$ is the area
-form inherited by the quotient. For distinct spectra the orbital projection
-also appears in Heckman, Thm.~6.4, Eq.~(6.11).
-
-\step{1}{2} A finite formula gives the density, including padded or repeated
-eigenvalues. Let $q$ range over the \emph{distinct} permutations of $s$.
-For each such list take $E_q=\{(i,j):i<j,\ q_i\ne q_j\}$ and
-$\epsilon_q=(-1)^{\#\{i<j:q_i<q_j\}}$. Write $b_i$ for the coordinate vectors
-of $\R^m$. Define $T_q(x)$ as the density in the first $m-1$ coordinates
-of $x=\sum_{(i,j)\in E_q} t_{ij}(b_j-b_i)$, when each $t_{ij}\ge0$ carries
-ordinary length $\dd t_{ij}$ and the product measure is used. Then
-\begin{equation}\label{eq:sycount-cones}
-       B_s(p)=\sum_q \epsilon_q\,T_q(p-q) \quad\text{almost everywhere}.
-\end{equation}
-\step{2}{1} The signs and directions in \eqref{eq:sycount-cones} are fixed by
-two-label rotations.
-\pf Only diagonal matrices are fixed by every phase. At $\operatorname{diag}(q)$,
-mixing positions $i,j$ transfers $(q_i-q_j)\sin^2\theta$ from $i$ to $j$,
-where $\theta$ is the mixing angle. The complex mixing coordinate rotates by
-the difference of the two phases, once per turn. Its direction is $b_j-b_i$
-if $q_i>q_j$ and the opposite if $q_i<q_j$. Equal pairs have no tangent
-coordinate. The fixed-point formula of Christandl--Doran--Kousidis--Walter,
-Thm.~4.1 and Eq.~(4.1), adds the translated products of ray measures, reversing
-all directions on which $(1,2,\ldots,m)$ is negative and changing the sign
-once for each reversal. This gives exactly \eqref{eq:sycount-cones}.
-
-\step{2}{2} Each $T_q$ can be computed as an ordinary bounded polytope volume.
-\pf Join labels $i,j$ by an edge for every unequal pair. Even two labels of the
-same value can reach each other through one of a different value, so the graph
-is connected. Keep any $m-1$ edges forming a tree connecting all the labels.
-For fixed $x$, choose the nonnegative $t_{ij}$ on the other edges freely, solve
-the displayed linear equations for the tree entries, and keep just the choices
-giving nonnegative solutions. Their $(D-m+1)$-dimensional coordinate volume
-is $T_q(x)$, with the zero-dimensional integral equal to one for a feasible
-choice. Solving at the leaves in succession gives absolute Jacobian one
-(omit the redundant last coordinate equation). Boundedness follows since
-$(1,2,\ldots,m)\cdot x=\sum (j-i)t_{ij}$. Heckman's Lemma~2.6 and Eq.~(2.10)
-give a homogeneous polynomial of degree $D-m+1$ on each cone cut out by
-the spans of $m-2$ independent edge directions. On a given multiplicity
-pattern the directions stay fixed and the translations $q$ are linear in $s$.
-This gives joint polynomial pieces in \eqref{eq:sycount-cones}.
-
-\step{1}{3} The total mass of \eqref{eq:sycount-cones} is $v(s)$.
-\pf Put $h=(1,2,\ldots,m)$ and weight the measure by $e^{-t h\cdot p}$ for $t>0$.
-Each ray integral is $1/(t(j-i))$, so the integral before normalisation is
+\step{1}{1} Determine the law of the next smaller row. Suppose a block of
+size $n$ has distinct levels $\lambda_1>\cdots>\lambda_h$ with multiplicities
+$n_1,\ldots,n_h$. Conditional on its spectrum and all larger block spectra,
+a fixed deleted coordinate has squared projections $w_i$ on these eigenspaces
+with density
 \[
-   t^{-D}\sum_q\frac{\epsilon_q e^{-t h\cdot q}}{\prod_{(i,j)\in E_q}(j-i)}.
+   \frac{(n-1)!}{\prod_i(n_i-1)!}\prod_i w_i^{\,n_i-1}
 \]
-\step{2}{1} For distinct $s_i$ the denominators are identical. The signed
-numerator is the determinant of $[(e^{-t s_j})^i]_{i,j=1}^m$. Factoring one
-$e^{-t s_j}$ from each column and using the Vandermonde determinant gives
-$e^{-t h\cdot s}\prod_{i<j}(1-e^{-t(s_i-s_j)})$. Normalising by the limit
-at $t=0$ therefore gives
-\[
-   \E\,e^{-t h\cdot p}=e^{-t h\cdot s}
-       \prod_{i<j:\,s_i>s_j}\frac{1-e^{-t(s_i-s_j)}}{t(s_i-s_j)}.
-\]
-\pf To extend this identity to repeated entries, use the same $U$ in
-\eqref{eq:sycount-diag} as the spectrum varies. The expectation is continuous
-by bounded convergence and each factor tends to one at a zero gap.
-\step{2}{2} For any multiplicities the sorted list $s$ uniquely minimises
-$h\cdot q$ among distinct permutations, by swapping inverted pairs.
-\pf Multiply both the unnormalised integral and the expectation by
-$t^D e^{t h\cdot s}$ and let $t\to\infty$. Their limits are respectively
-$1/\prod_{E_s}(j-i)$ and $1/\prod_{E_s}(s_i-s_j)$. Their ratio is $v(s)$,
-as claimed. For a simple spectrum this recovers Christandl et al., Eq.~(2.3).
+in the first $h-1$ coordinates of the unit simplex.
+\pf An independent unitary on the first $n$ coordinates preserves the known
+spectra and the Haar law. In an eigenbasis the deleted direction can thus be
+drawn as a uniform unit vector. Normalise $n$ independent complex Gaussians.
+Their squared moduli are independent mean-one exponentials. Changing to
+their sum $t$ and fractions has Jacobian $t^{n-1}$, giving simplex density
+$\int_0^\infty e^{-t}t^{n-1}\dd t=(n-1)!$. Grouping the fractions by eigenspace
+gives the display: a group of $n_i$ fractions summing to $w_i$ contributes
+$w_i^{n_i-1}/(n_i-1)!$ in the first $n_i-1$ coordinates. For $h=1$ everything is fixed.
 
-\qedstep{1} \pf Steps $\langle1\rangle1$--$\langle1\rangle3$ identify the
-density and its normalisation. In the scalar case the orbit consists of one matrix.
+\step{1}{2} Deleting the coordinate retains $n_i-1$ copies of $\lambda_i$
+and adds one free root $\eta_j$ in each open gap $(\lambda_{j+1},\lambda_j)$
+almost surely. Its joint density is $v(x^{(n-1)})/v(x^{(n)})$.
+\step{2}{1} The free roots and fractions determine each other.
+\pf The deleted diagonal entry of $(zI-G_n)^{-1}$, for the current block $G_n$,
+is the ratio of the characteristic polynomials of its compression and itself
+by the cofactor identity. Evaluating it in the eigenbasis and cancelling yields
+\[
+   \sum_i\frac{w_i}{z-\lambda_i}
+    =\frac{\prod_j(z-\eta_j)}{\prod_i(z-\lambda_i)},\qquad
+   w_i=\frac{\prod_j(\lambda_i-\eta_j)}
+              {\prod_{l\ne i}(\lambda_i-\lambda_l)} .
+\]
+The left side decreases from $+\infty$ to $-\infty$ in each gap.
+Conversely the residues for interlacing roots are positive and sum to one
+by the coefficient of $1/z$ at infinity.
+
+\step{2}{2} The absolute Jacobian from the roots to $w_1,\ldots,w_{h-1}$ is
+$\Delta(\eta)/\Delta(\lambda)$, writing $\Delta(u)=\prod_{i<j}(u_i-u_j)$
+for a decreasing list.
+\pf Passing from roots to the lower coefficients of the monic numerator
+has absolute Jacobian $\Delta(\eta)$. Indeed its derivative polynomials
+$-\prod_{l\ne j}(z-\eta_l)$, evaluated at the roots, form a diagonal matrix
+of absolute determinant $\Delta(\eta)^2$. Evaluation of the coefficient basis
+$1,z,\ldots,z^{h-2}$ has absolute determinant $\Delta(\eta)$ by Vandermonde.
+To obtain the residues, evaluate the numerator at $\lambda_1,\ldots,\lambda_{h-1}$
+and divide by the denominators above. The absolute determinant of this second
+map is $\Delta(\lambda_1,\ldots,\lambda_{h-1})/
+\prod_{i<h,l\ne i}|\lambda_i-\lambda_l|=1/\Delta(\lambda)$.
+
+\step{2}{3} The density, with all multiplicities, is the asserted volume ratio.
+\pf Substituting the residues and Jacobian into step $\langle1\rangle1$ gives
+\[
+ \frac{(n-1)!}{\prod_i(n_i-1)!}\,
+ \frac{\Delta(\eta)\prod_{i,j}|\lambda_i-\eta_j|^{n_i-1}}
+      {\prod_{i<l}(\lambda_i-\lambda_l)^{n_i+n_l-1}} .
+\]
+To see the ratio in this expression, write $A(n)=\prod_{l=1}^{n-1} l!$,
+with $A(0)=A(1)=1$. In \eqref{eq:sycount-orbitvol} the denominator product
+over unequal pairs is $A(n)/\prod_i A(n_i)$, since each equal block omits
+its internal pairs. The numerator is $\prod_{i<l}(\lambda_i-\lambda_l)^{n_i n_l}$.
+In the next row the old multiplicities decrease by one and the new roots
+are simple. Dividing the two expressions gives the display.
+
+\step{1}{3} The row densities telescope to $1/v(s)$.
+\pf The last row of size one has volume one. Interior roots are distinct
+at every deletion and range freely over their gaps, so repetitions only
+propagate from an original block of $b_0$ equal entries, forcing
+$b_0(b_0-1)/2$ entries below it. Removing all these triangles from the
+$m(m-1)/2$ potential coordinates leaves $D$ free entries. Boundary equalities
+have zero measure in the free coordinates. Integrating the probability
+density one obtains volume $v(s)$.
+
+\step{1}{4} Fixing the diagonal removes exactly $m-1$ coordinates for
+nonconstant $s$.
+\pf The row sums are the successive block traces. In every row $k<m$ some
+interval $[s_{i+m-k},s_i]$ has positive length: otherwise all overlapping
+index intervals $[i,i+m-k]$ would be constant and $s_1=s_m$. Replace one
+free entry per row by that row's sum. The absolute Jacobian is one; the
+change from sums to weights is triangular with diagonal one. Fubini's
+theorem now gives the claimed fibre density.
+
+\step{1}{5} Its unnormalised volume is piecewise polynomial jointly in the
+weights and eigenvalues.
+\pf After the eliminations, a fixed list of linear inequalities bounds
+$D-m+1$ coordinates with right sides linear in $(p,s)$. In dimension $q=D-m+1$,
+every candidate vertex is obtained by solving $q$ independent equalities,
+so is linear in $(p,s)$. Substituting these candidates into all the inequalities
+partitions parameter space by finitely many linear comparisons. Within a piece
+the feasible vertices and the faces they lie on are fixed as indexed sets.
+Subdivide each face by joining the average of its vertices to the subdivisions
+of its boundary, starting at points. The resulting simplices have vertices
+linear in the parameters. Each full-dimensional simplex volume is an absolute
+determinant divided by $q!$, polynomial of degree at most $q$ since its sign
+cannot change while it stays nondegenerate. Lower-dimensional fibres have
+zero $q$-volume for $q>0$; for $q=0$ use the feasibility indicator.
+\qedstep{1} \pf Integration gives the probability of every weight window.
+Normalisation can introduce inverse gaps, as $1/R$ already shows for two labels.
 \end{proof}
 
-\begin{remark}[Counting a fibre]
-For a window $A$ of weights the fraction of preparations in it is
-$\int_A B_s(p)\,\dd p/v(s)$ under H2 for nonconstant $s$. At a regular
-$p$ the density is the limit of such fractions divided by the window volume
-as a box shrinks to $p$. The singleton itself has probability zero. Even the
-two-label qubit has constant density while its circles of latitude shrink
-towards the poles. The reduced volume in the statement belongs to the Gram
-matrices. The physical rays still carry an orientation. If $Y^*Y=Y'^*Y'$,
-the map $Yx\mapsto Y'x$ is an isometry onto $V$ and
-sends $YY^*=\rho$ to $Y'Y'^*=\rho$. Conversely all unitaries preserving
-$\rho$ give this freedom. Changing phases of the individual columns
-conjugates the Gram matrix by a diagonal unitary.
-\end{remark}
-
-\paragraph{Adding more qubit labels.}
-The Bloch construction also gives a positive integral for every qubit weight
-density. For a probability list $p$, start at $d_1=p_1$ and end at $d_m=R$.
-The intervening lengths are constrained by
-\begin{equation}\label{eq:sycount-chain}
-       |d_{k-1}-p_k|\le d_k\le d_{k-1}+p_k,\qquad k=2,\ldots,m .
-\end{equation}
-To realise these lengths as $|\sum_{i\le k}p_i\mathbf n_i|$, attach each new
-arrow at an angle allowed by its triangle and rotate the
-finished chain to the prescribed endpoint. Fixing an endpoint at the centre
-just closes the chain.
-
-\begin{statement}[Qubit density for any number of labels]
-Under H1, H2 and H4 with $R>0$, let $C$ be the set of
-$(d_2,\ldots,d_{m-1})$ in \eqref{eq:sycount-chain}. The probability density is
-\[
-       \frac{\operatorname{vol}_{m-2}(C)}{2^{m-2}v(s)},\qquad
-       v(s)=\frac{(ab)^{m-2}R}{(m-1)!\,(m-2)!}.
-\]
-At $R=0$, $m\ge3$, fix $d_{m-1}=p_m$ and use the volume of the remaining
-$m-3$ lengths divided by $2^{m-3}v(s)$, where now
-$v(s)=(ab)^{m-2}/((m-1)!\,(m-2)!)$. All volumes use ordinary length in the
-indicated coordinates, and zero-dimensional volume is the feasibility indicator.
-For three labels the free set is the interval $[L,H]$, or a single feasible
-point at the centre.
+\begin{statement}[Which ensembles does a Gram class count?]
+Under H1 identify Gram matrices conjugate by a diagonal unitary. Two ordered
+ray ensembles of $\rho$ give the same Gram class exactly when a single unitary
+on $V$ commuting with $\rho$ takes every positive-weight ray of one to its
+counterpart with the same weight. Under H2 both descriptions assign probability
+$\int_A B_s(p)\,\dd p/v(s)$ to a weight window $A$ for nonconstant $s$.
 \end{statement}
-
 \begin{proof}
-\step{1}{1} On deleting a label from a $k$-label Gram matrix of positive
-eigenvalues $u>v$, $k\ge3$, the two surviving positive eigenvalues $u',v'$
-have density $v_{k-1}(u',v')/v_k(u,v)$ on $v<u'<u$, $0<v'<v$. Here
-$v_k(u,v)=(uv)^{k-2}(u-v)/((k-1)!(k-2)!)$ for $k\ge2$.
-\pf Independently rotating the retained coordinates preserves all the spectra
-already recorded, so the conditional basis is uniform at each compression.
-In the deleted direction the fractions on the two eigenlines
-and the kernel are $w_u,w_v,w_0$. Their density in $(w_u,w_0)$ is
-$(k-1)(k-2)w_0^{k-3}$. Indeed the $k$ squared Gaussian fractions are uniform
-on their simplex, since changing to their sum $t$ and fractions has Jacobian
-$t^{k-1}$ before integrating the sum. The simplex of $k-2$ kernel coordinates
-with sum $w_0$ contributes coordinate volume $w_0^{k-3}/(k-3)!$. Cancel the common zero
-factors in the cofactor identity of the three-label proof. It gives
-$w_0=u'v'/(uv)$ and the same absolute Jacobian $(u'-v')/(uv(u-v))$.
-Multiplication gives exactly the displayed ratio. At $k=2$ the last remaining
-entry is uniform on $[v,u]$ with density $1/v_2(u,v)$.
-
-\step{1}{2} The successive ratios cancel. The joint density in $p_1$ and
-the two eigenvalues at each intermediate size is constant $1/v_m(a,b)$.
-\pf For the leading $k$ labels, the two eigenvalues are
-$(\sum_{i\le k}p_i\pm d_k)/2$, by the Bloch representation. Changing those
-two eigenvalues to sum and difference costs a Jacobian $1/2$ at each size
-$2\le k<m$. Changing the successive sums to $p_i$ costs one. The interlacing
-bounds of step $\langle1\rangle1$ are \eqref{eq:sycount-chain}, together with
-$d_k\le\sum_{i\le k}p_i$, which already follows by adding the triangle bounds.
-Integration over the intermediate lengths gives the first density.
-
-\step{1}{3} For $a=b$ the first deletion leaves eigenvalues $a,y$ with
-$y=a-p_m=a w_0$. One eigenvector of the $a$-eigenspace survives the compression,
-and its trace fixes the other eigenvalue.
-\pf The kernel has dimension $m-2$ and the $a$-eigenspace has dimension two.
-Integrating the uniform simplex fractions as in step $\langle1\rangle1$
-gives $w_0$ density $(m-1)(m-2)w_0^{m-3}(1-w_0)$. Thus $y$ has
-density $v_{m-1}(a,y)/v(s)$ on $(0,a)$. Now the ratios cancel just as before,
-with $d_{m-1}=a-y=p_m$ already fixed and one fewer factor $1/2$.
-\qedstep{1} \pf Steps $\langle1\rangle1$--$\langle1\rangle3$ give both formulas.
+\step{1}{1} Adjust the column phases to make $Y^*Y=Y'^*Y'$.
+\pf If the Gram classes agree such phases exist by definition. Then
+$Yx\mapsto Y'x$ is well defined and isometric by equality of the squared
+norms, and both images are $V$. This unitary conjugates $YY^*=\rho$ to
+$Y'Y'^*=\rho$; conversely a commuting unitary and independent column phases
+preserve the class.
+\qedstep{1} \pf Taking the Gram class preserves every weight, so pushing
+the same measure forward gives the same window probabilities. Above a class the
+remaining freedom is the commuting group modulo those elements fixing every
+labelled ray. An independent Haar draw from this group gives the invariant
+orientation law of mass one, by invariance of the frame under the group.
+Even for two unequal qubit eigenvalues, all commuting phases fix the eigenbasis
+ensemble, whereas only common phases fix a generic interior chord. Thus the
+orientations over different classes can have different dimensions.
 \end{proof}
 
-The three-label formulas also cover any three-level spectrum $s_1\ge s_2\ge
-s_3$. For $t=1-3s_3>0$, conjugate $(\operatorname{diag}(s)-s_3 I)/t$
-instead. Its weights are $(p_i-s_3)/t$. Use the qubit density there with
-$a=(s_1-s_3)/t$, $b=(s_2-s_3)/t$, and divide by $t^2$. If $b=0$, the
-rescaled diagonal is just the uniform triangle of squared Gaussian fractions
-of density $2$. If $t=0$, the diagonal is fixed.
+\paragraph{Where the Duistermaat--Heckman theorem enters.}
+The theorem gives a geometric name to $B_s(p)$. The diagonal records the
+generators of the label phase rotations (the diagonal moment map).
+At a regular $p$, where the diagonal can move to first order in all $m-1$
+directions at every matrix above it, fixing the diagonal and identifying
+matrices related by such phases leaves the reduced space. Its natural volume,
+with each independent full phase turn assigned mass one, is $B_s(p)$
+(Duistermaat--Heckman, Prop.~3.2, Eq.~(3.6), Cor.~3.3).
+For two labels this space is a point at every interior height. The density
+stays constant even as the latitude circles shrink to the poles.
+Interlacing gives that constant and its higher-dimensional analogues directly.
+No proof step requires the theorem; its use for this count is forced.
 
+\begin{remark}[A signed formula for the same volume]
+Heckman, Thm.~6.4, Eq.~(6.11), treats projection of orbital volume.
+Christandl--Doran--Kousidis--Walter, Thm.~4.1 and Eq.~(4.1), give an alternative
+sum. For each distinct permutation $u$ of $s$, send ordinary volume in the
+nonnegative variables $t_{ij}$, one for each $i<j$ with $u_i\ne u_j$, to
+$u+\sum t_{ij}(e_j^{\rm lab}-e_i^{\rm lab})$, where $e_i^{\rm lab}$ are
+label coordinate vectors. Add the resulting measures with signs
+$(-1)^{\#\{i<j:u_i<u_j\}}$ to get $B_s(p)\,\dd p$. In the cited formula the
+fixed matrices are diagonal, each unequal pair supplies a mixing direction,
+and orienting it from the smaller index to the larger reverses it once when
+$u_i<u_j$. With two labels the two translated half-lines subtract to give
+the interval.
+
+The normalisation in this reading can be checked even on a repeated spectrum.
+Set $a_0=(1,\ldots,m)$ and integrate $e^{-t a_0\cdot p}$, $t>0$.
+Each directed pair contributes $1/[t(j-i)]$. For distinct $s$ the denominators
+are common, and the signed numerator is $\det[(e^{-t s_j})^i]_{ij}$.
+The Vandermonde product gives, after division by the mass at $t=0$,
+\[
+ \E e^{-t a_0\cdot p}
+  =e^{-t a_0\cdot s}\prod_{i<j:\,s_i>s_j}
+       \frac{1-e^{-t(s_i-s_j)}}{t(s_i-s_j)}.
+\]
+Indeed normalised orbit volume is Haar conjugation, since both are invariant
+and averaging any continuous test function over unitaries fixes its integral.
+The probability formula extends to repeated entries by using the same Haar
+unitary as $s$ varies; factors at zero gaps tend to one. For a repeated spectrum
+multiply the unnormalised signed sum and the last display by
+$t^D e^{t a_0\cdot s}$ and let $t\to\infty$. Only $u=s$ survives in the sum,
+since it uniquely minimises $a_0\cdot u$ among the distinct permutations.
+The ratio of the two limits is $\prod_{i<j:\,s_i>s_j}(s_i-s_j)/(j-i)=v(s)$.
+Thus the geometric measure has exactly the mass of the interlacing polytope.
+\end{remark}
 \begin{statement}[Picking a ray from a random frame]
 Under H1--H3 draw the frame $J$ (the first $r$ columns of $U$), then choose label
 $i$ with its actual probability $p_i$ in that frame (Born selection).
@@ -392,8 +395,8 @@ and every ray $P$ of $V$ (affine on the support, with constants included).
 
 \begin{proof}
 \step{1}{1} The direction of a row of the frame is uniform conditional on its
-length. In detail let $J^*b_i=\sqrt{c_i}\,u_i$ with $u_i$ a unit vector in $V$,
-where here $b_i$ is the $i$th standard label vector in $\C^m$.
+length. In detail let $J^*e_i^{\rm lab}=\sqrt{c_i}\,u_i$ with $u_i$ a unit vector in $V$,
+where $e_i^{\rm lab}$ is the $i$th standard label vector in $\C^m$.
 \pf The law of $J$ is invariant under right multiplication by every unitary on
 $V$. Randomising by an additional independent such unitary makes $P_{u_i}$
 uniform for every nonzero row, without changing its length or joint law with
@@ -402,7 +405,7 @@ $\Tr J^*J=r$, so exchangeability gives $\E c_i=r/m$.
 
 \step{1}{2} For this label $p_i=c_i\Tr(\rho P_{u_i})$ and its output is
 $F_\rho(P_{u_i})$ whenever $p_i>0$.
-\pf These are the squared length and the ray of $\sqrt\rho J^*b_i$. Sum the
+\pf These are the squared length and the ray of $\sqrt\rho J^*e_i^{\rm lab}$. Sum the
 Born-weighted cost over $i$ and use step $\langle1\rangle1$. This gives the
 integral in \eqref{eq:sycount-cost} for every continuous test function, hence
 the stated law. Each frame has mean $\rho$, so its cost bounds the roof above.
@@ -438,59 +441,97 @@ Nonnegativity then gives the roof $0$. The separate experiment of picking a
 ray gives the uniform sphere at this state and average cost $1/3$, the second
 moment of uniform height on $[-1,1]$.
 
+\begin{statement}[Corollary for one recorded weight]
+Under H1--H2 with distinct $s_i$, one label alone has the one-variable piecewise polynomial
+density (a B-spline)
+\[
+     (m-1)\sum_i\frac{(s_i-x)_+^{m-2}}{\prod_{j\ne i}(s_i-s_j)},\qquad m\ge2 ,
+\]
+where the zeroth power of the positive part means $\mathbf1_{\{x<s_i\}}$.
+\end{statement}
+\begin{proof}
+\step{1}{1} Integrating over two extreme coordinates reduces the simplex dimension.
+\pf By the Gaussian calculation $p_1=\sum_i s_iw_i$ for uniform simplex fractions.
+For a function $g$ denote its ordinary simplex integral at $\sum_i s_iw_i$
+by $I_s(g)$, without the density $(m-1)!$. Holding the middle fractions fixed
+and integrating the split between the first and last gives
+\[
+ I_s(g')=\frac{I_{(s_1,\ldots,s_{m-1})}(g)-I_{(s_2,\ldots,s_m)}(g)}{s_1-s_m}.
+\]
+\step{1}{2} Evaluate the tail probability.
+\pf Start with the one-entry integral $I_{(s_i)}(g)=g(s_i)$. Iterating the identity
+gives $I_s(g^{(m-1)})=\sum_i g(s_i)/\prod_{j\ne i}(s_i-s_j)$ by collecting
+the coefficient of each $g(s_i)$. Taking $g(t)=(t-x)_+^{m-1}/(m-1)!$
+gives the tail probability after multiplying by $(m-1)!$, since
+$g^{(m-1)}(t)=\mathbf1_{\{t>x\}}$ away from $x$.
+\qedstep{1} \pf Differentiating the tail with a minus sign gives the claimed density.
+\end{proof}
+
+
 \paragraph{Closest prior results.}
 Nielsen's Thms.~1--3, Eqs.~(2.2)--(2.5), give the unitary and majorisation
-criteria. Duistermaat--Heckman, Prop.~3.2 and Cor.~3.3, identify the reduced
-volume. Heckman's Lemma~2.6 and Thm.~6.4 and Christandl et al.'s Thm.~4.1
-give the orbital density inputs used above. Goldstein et al., Lemma~1,
-Eq.~(37), already give the Born-selected law as a law on unit vectors,
-averaging over bases of the purifying system. Wootters, Eqs.~(10)--(11)
-and (18), gives the ray transformation and its population density.
-Here the same frame experiment connects the two laws, with the three-label
-density read directly from the possible Bloch triangles and strictness of
-the cost bound decided on the support. All these sources were read locally.
+criteria (local copy \texttt{nielsen-1999-ensemble-probabilities-quant-ph-9909020}).
+Heckman's Thm.~6.4 and Christandl et al.'s Thm.~4.1 give the orbital projection
+and signed formula described above. Goldstein et al., Lemma~1, Eq.~(37),
+already give the Born-selected law for \emph{every} $m\ge r$: their environment
+has dimension $m$, and its random basis gives exactly the frame used here.
+The argument above derives their result directly for rays. Wootters (2018),
+Eqs.~(10)--(11), (18), gives the ray transformation and its population density.
+Here the same experiment connects the distribution of label weights to the
+distribution of one reported ray and to the strictness of the roof bound.
 
 \paragraph{Check (numerical).}
 Run \verb|bin/light -- .venv/bin/python test/sy-count/check_sy-count.py|.
-With seed $20261208$, plane rotations constructed $559$ target lists and
-rejected $246$, including $15$ passing the largest-weight test. The maximum
-entrywise error in the prescribed diagonal or barycentre was $3.19\times10^{-16}$
-(tolerance $10^{-12}$). For each $(m,a)=(2,.8),(2,.5),(3,.6),(3,.8),(3,.5),(5,.8)$
-the script drew $80{,}000$ independent Haar unitaries. For weights it integrated
-the two-label uniform density over intervals and the three-label density over
-rectangles of side $1/5$. For the Born-selected ray it checked the joint law of
-the first population $x$ and relative phase against Wootters, Eq.~(18), which gives
-\[
-   \frac{2\,\dd x}{ab\,[x/a+(1-x)/b]^3}\,\frac{\dd\phi}{2\pi}.
-\]
-Each cell of expected probability $q$ has standard error
-$\sqrt{q(1-q)/80{,}000}$. The largest discrepancies were $1.88$ standard
-errors for two-label weights, $2.09$ for three-label weights and $2.71$ for
-Scrooge cells across all sizes (tolerance $5.5$).
-At $m=2$, $a=1/2$ every sampled weight was $1/2$ within $10^{-12}$.
-For $m=4$, independent uniform integration over the probability simplex and
-the free lengths in $[0,1]$ gave feasible fractions $0.03091\pm0.00061$ and
-$0.06154\pm0.00086$ for $a=.8,.5$, respectively, versus the chain formula's
-$0.03072$ and $0.06250$ ($80{,}000$ draws each, one standard error shown).
+\par With seed $20261208$ and $80{,}000$ frames per case, the script reports
+\begin{quote}\small\raggedright\ttfamily
+Majorisation: constructed 559, rejected 246 (15 first fail beyond k=1);\\
+max weight/barycentre error 3.19e-16\\
+Six orbit spectra: interlacing mass/cells 2.47 SE; signed Laplace transform 2.12 SE\\
+Chain m=5, a=0.80: mass/cells 2.06 SE; conditional length 1.97 SE\\
+Qutrit Scrooge m=4: cell 0.19189 vs 0.19425 (1.69 SE)
+\end{quote}
+The algebra tolerance is $10^{-12}$ and the cell tolerance is $5.5$ standard
+errors (SE). For the six orbit spectra, including repeated and zero eigenvalues,
+the script integrates the interlacing coordinates by sampling one point in
+each open gap at every deletion and weighting by the product of the gap widths.
+It compares total mass and weight windows to Haar draws and separately tests
+two exponential integrals of the signed formula. For $m=4,5$ and $a=.8,.5$,
+$800{,}000$ independent simplex and length proposals test the triangle volumes.
+For those frames it also checks the conditional first quartile of $\ell_2$
+given the neighbouring lengths, on the window $p_1<.25$. Independent
+Monte Carlo variances add in comparisons of two sampled integrals.
+For two and three labels the largest weight-cell discrepancy was $2.09$ SE.
+The largest Scrooge population-and-phase discrepancies were $2.71$ SE for a
+qubit and $1.69$ SE across the qutrit cases $m=3,4,6$, using Wootters' Eq.~(18).
+The two corollaries gave the output
+\emph{Three-level corollary 2.40 SE; one-weight spline 0.88 SE}.
 
 \begin{remark}[Proposed dictionary entries]
-Add \emph{majorisation} with the sorted partial-sum convention of the first
-statement. A \emph{Haar frame with $m$ labels} is the first $r$ columns of a
-Haar unitary on $\C^m$. \emph{Born selection} draws one label with the
-probabilities of that particular preparation. For the \emph{diagonal moment
-map}, record the diagonal of a Hermitian matrix as it varies over matrices
-with the same spectrum. Its \emph{Duistermaat--Heckman measure} assigns each
-weight window the symplectic volume of the matrices above it, in the angle
-units of the orbit statement. The Gram matrix $G$, the
-label count $m$, the diagonal density $B_s$, its mass $v(s)$ and the
-intermediate lengths are local notation.
+The \emph{diagonal moment map} records the diagonal as a matrix varies over
+its fixed-spectrum orbit. Its \emph{Duistermaat--Heckman measure} assigns
+a window the invariant geometric volume of the matrices above it, with
+each full phase turn of mass one. The local symbols $D,v(s),B_s(p)$ and
+$\ell_k$ refer to the free-entry count, array volume, fixed-weight slice
+volume and partial Bloch length.
 \end{remark}
-
+\begin{remark}[Changes after review round 1]
+The qubit chain now leads the count and the block-compression proof gives the
+general law directly on each multiplicity pattern. The comment suggesting a
+product with a copy of the commuting group needs a qualification: the
+stabiliser (the subgroup fixing every ray) can change even across two-label
+fibres, as the eigenbasis and interior chord show. Haar probability still
+gives the same weight windows before and after taking Gram classes. The
+one-weight spline and polygon interpretation appear above; dedicated sources
+on interlacing arrays, Curry--Schoenberg splines and polygon bending flows
+were unavailable in the local reference collection, so no priority claim for
+those descriptions is made.
+\end{remark}
 \begin{remark}[Is this the natural form?]
-For counting, the Gram diagonal keeps exactly the list one wants to measure.
-For three qubit labels away from the centre, the reduced volume is half the
-length of the interval of possible distances $|p_1\mathbf n_1+p_2\mathbf n_2|$.
-To obtain an average cost one must also record a ray. Drawing
-one label with its own weight does that and explains why its law is independent
-of the number of labels.
+The interlacing array keeps both the weights, as increments of its row sums,
+and the volume left once those sums are fixed. For a qubit those remaining
+coordinates are the allowed lengths of the partial Bloch arrows, with a
+constant joint density even as their circles of directions shrink.
+Duistermaat--Heckman identifies the geometric volume measured by this count;
+the count itself follows from compression. A cost additionally requires the
+ray at each label, which is why the separate Born selection enters the roof bound.
 \end{remark}

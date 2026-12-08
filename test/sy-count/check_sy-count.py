@@ -2,7 +2,8 @@
 Run from the repository root: bin/light -- .venv/bin/python test/sy-count/check_sy-count.py
 """
 
-from itertools import product
+from itertools import permutations, product
+from math import factorial, prod
 
 import numpy as np
 from scipy.integrate import quad
@@ -141,16 +142,20 @@ def standardised_error(counts, expected):
     return z, se.max()
 
 
+def haar_unitaries(rng, n, m):
+    gaussian = rng.normal(size=(n, m, m)) + 1j * rng.normal(size=(n, m, m))
+    q, upper = np.linalg.qr(gaussian)
+    diagonal = np.diagonal(upper, axis1=1, axis2=2)
+    return q * (diagonal / np.abs(diagonal))[:, None, :]
+
+
 def check_frame(rng, m, a):
     b = 1 - a
     weight_counts = np.zeros(5 if m == 2 else (5, 5), dtype=int)
     ray_counts = np.zeros((5, 4), dtype=int)
     for start in range(0, DRAWS, BATCH):
         n = min(BATCH, DRAWS - start)
-        gaussian = rng.normal(size=(n, m, m)) + 1j * rng.normal(size=(n, m, m))
-        q, upper = np.linalg.qr(gaussian)
-        diag = np.diagonal(upper, axis1=1, axis2=2)
-        haar = q * (diag / np.abs(diag))[:, None, :]
+        haar = haar_unitaries(rng, n, m)
         amplitudes = haar[:, :, :2].conj() * np.sqrt([a, b])
         weights = np.sum(np.abs(amplitudes) ** 2, axis=2)
         np.testing.assert_allclose(weights.sum(axis=1), 1, atol=ALGEBRA_TOL, rtol=0)
@@ -183,23 +188,172 @@ def check_frame(rng, m, a):
     print(f"m={m}, a={a:.2f}: {weight_text}Scrooge {z_ray:.2f} SE (max SE {se_ray:.5f})")
 
 
-def check_four_label_volume(rng, a):
-    """Test the volume under the chain density for m=4 by independent uniform integration."""
-    b, radius = 1 - a, 2 * a - 1
-    weights = rng.dirichlet(np.ones(4), size=DRAWS)
-    p1, p2, p3, p4 = weights.T
-    d2 = rng.random(DRAWS)
-    d3 = p4 if radius == 0 else rng.random(DRAWS)
-    allowed = ((np.abs(p1 - p2) <= d2) & (d2 <= p1 + p2)
-               & (np.abs(d2 - p3) <= d3) & (d3 <= d2 + p3)
-               & (np.abs(d3 - p4) <= radius) & (radius <= d3 + p4))
-    # Uniform p has density 6; each free d has uniform density 1 on [0,1].
-    expected = 6 * (a * b) ** 2 / 12 * (2 if radius == 0 else 4 * radius)
-    se = np.sqrt(expected * (1 - expected) / DRAWS)
-    observed = np.mean(allowed)
-    z = abs(observed - expected) / se
-    assert z < Z_TOL
-    print(f"Four-label chain a={a:.2f}: {observed:.5f} vs {expected:.5f}, SE {se:.5f} ({z:.2f} SE)")
+def independent_z(first, second):
+    numerator = first.mean(axis=0) - second.mean(axis=0)
+    se = np.sqrt(first.var(axis=0)/len(first) + second.var(axis=0)/len(second))
+    result = np.max(np.abs(numerator) / se)
+    assert result < Z_TOL, result
+    return result
+
+
+def weight_cells(weights):
+    return np.column_stack((np.ones(len(weights)),
+                            (weights[:, 0] < .24) & (weights[:, 1] < .34),
+                            weights.max(axis=1) < .42))
+
+
+def orbit_volume(s):
+    return prod((upper - s[j]) / (j-i) for i, upper in enumerate(s)
+                for j in range(i+1, len(s)) if upper > s[j])
+
+
+def pattern_integral(rng, s):
+    """Integrate coordinate volume by independent uniform proposals in each free gap."""
+    m = len(s)
+    row = np.broadcast_to(s, (DRAWS, m))
+    volume = np.ones(DRAWS)
+    weights = np.empty((DRAWS, m))
+    for k in range(m, 1, -1):
+        gap = row[:, :-1] - row[:, 1:]
+        free = gap > 0
+        volume *= np.prod(np.where(free, gap, 1), axis=1)
+        child = row[:, 1:] + gap * rng.random(gap.shape)
+        weights[:, k-1] = row.sum(axis=1) - child.sum(axis=1)
+        row = child
+    weights[:, 0] = row[:, 0]
+    return volume[:, None] * weight_cells(weights) / orbit_volume(s)
+
+
+def cone_laplace(s, theta):
+    """Integrate each translated positive orthant against exp(-theta.p)."""
+    total = 0.
+    for u in sorted(set(permutations(s))):
+        edges = [(i, j) for i in range(len(s)) for j in range(i+1, len(s)) if u[i] != u[j]]
+        sign = (-1)**sum(u[i] < u[j] for i, j in edges)
+        total += sign * np.exp(-theta @ u) / prod(theta[j] - theta[i] for i, j in edges)
+    return total / orbit_volume(s)
+
+
+def check_orbits(rng):
+    worst_volume = worst_laplace = 0.
+    for s in ((.5, .3, .2), (.4, .4, .2), (.5, .3, .2, 0), (.4, .4, .2, 0, 0),
+              (.4, .3, .2, .1), (.5, .5, 0, 0)):
+        s = np.array(s)
+        weights = np.concatenate([np.abs(haar_unitaries(rng, BATCH, len(s)))**2 @ s
+                                  for _ in range(DRAWS // BATCH)])
+        estimate = pattern_integral(rng, s)
+        reference = weight_cells(weights)
+        # Some cells are certain or impossible for an entire support.
+        use = estimate.var(axis=0) + reference.var(axis=0) > 1e-19
+        np.testing.assert_allclose(estimate[:, ~use].mean(axis=0),
+                                   reference[:, ~use].mean(axis=0), atol=ALGEBRA_TOL)
+        worst_volume = max(worst_volume, independent_z(estimate[:, use], reference[:, use]))
+        for theta in (2*np.arange(len(s)), np.arange(len(s))**1.5):
+            samples = np.exp(-weights @ theta)
+            z = abs(samples.mean() - cone_laplace(s, theta)) / (samples.std()/np.sqrt(DRAWS))
+            worst_laplace = max(worst_laplace, z)
+    assert worst_laplace < Z_TOL
+    print(f"Six orbit spectra: interlacing mass/cells {worst_volume:.2f} SE; "
+          f"signed Laplace transform {worst_laplace:.2f} SE")
+
+
+def check_three_levels_and_marginal(rng):
+    # For p' = (p - smallest)/gamma, integrate the three-label tent directly
+    # or use the uniform simplex cells for a rank-one rescaled spectrum.
+    worst_three = worst_marginal = 0.
+    for s in (np.array([.52, .28, .20]), np.array([.4, .4, .2]), np.array([.6, .2, .2])):
+        weights = np.concatenate([abs(haar_unitaries(rng, BATCH, 3))**2 @ s
+                                  for _ in range(DRAWS // BATCH)])
+        rescaled = (weights - s[-1])/(1 - 3*s[-1])
+        counts = np.histogram2d(rescaled[:, 0], rescaled[:, 1], bins=(GRID, GRID))[0]
+        if s[1] == s[2]:
+            bins = list(zip(GRID[:-1], GRID[1:]))
+            expected = np.array([[2*area_below(1, *horizontal, *vertical)
+                                  for vertical in bins] for horizontal in bins])
+            expected[expected < 1e-14] = 0
+        else:
+            expected = three_label_masses(round((s[0] - s[-1])/(1-3*s[-1]), 2))
+        worst_three = max(worst_three, standardised_error(counts, expected)[0])
+
+    for s in (np.array([.52, .28, .20]), np.array([.45, .3, .2, .05])):
+        weights = np.concatenate([abs(haar_unitaries(rng, BATCH, len(s))[:, 0])**2 @ s
+                                  for _ in range(DRAWS // BATCH)])
+        grid = np.linspace(s[-1], s[0], 7)
+        denominator = [prod(value - np.delete(s, i)) for i, value in enumerate(s)]
+        tail = np.sum(np.maximum(s - grid[:, None], 0.)**(len(s)-1)/denominator, axis=1)
+        counts = np.histogram(weights, bins=grid)[0]
+        worst_marginal = max(worst_marginal, standardised_error(counts, -np.diff(tail))[0])
+    print(f"Three-level corollary {worst_three:.2f} SE; one-weight spline {worst_marginal:.2f} SE")
+
+
+def check_chain(rng, m, a):
+    """Integrate the triangle inequalities and compare cells and conditional lengths to Haar."""
+    radius = 2*a - 1
+    free = m-2 if radius > 0 else m-3
+    scale = 1/(factorial(m-1) * 2**free * orbit_volume([a, 1-a] + [0.]*(m-2)))
+    integrated = []
+    for _ in range(10):
+        weights = rng.dirichlet(np.ones(m), size=DRAWS)
+        lengths = [weights[:, 0], *rng.random((free, DRAWS))]
+        if radius == 0:
+            lengths.append(weights[:, -1])
+        lengths.append(np.full(DRAWS, radius))
+        valid = np.ones(DRAWS, dtype=bool)
+        for k in range(1, m):
+            lower = np.abs(lengths[k-1] - weights[:, k])
+            upper = lengths[k-1] + weights[:, k]
+            valid &= (lower <= lengths[k]) & (lengths[k] <= upper)
+        integrated.append((scale*valid)[:, None] * weight_cells(weights))
+    cells, quartiles = [], []
+    for _ in range(DRAWS // BATCH):
+        frames = haar_unitaries(rng, BATCH, m)[:, :, :2]
+        columns = frames.conj() * np.sqrt([a, 1-a])
+        weights = np.sum(abs(columns)**2, axis=2)
+        cells.append(weight_cells(weights))
+        partial = []
+        for k in (2, 3):
+            block = columns[:, :k].transpose(0, 2, 1)
+            eigen = np.linalg.eigvalsh(block @ block.conj().transpose(0, 2, 1))
+            partial.append(eigen[:, 1] - eigen[:, 0])
+        length2, length3 = partial
+        lower = np.maximum(abs(weights[:, 0] - weights[:, 1]), abs(length3 - weights[:, 2]))
+        upper = np.minimum(weights[:, 0] + weights[:, 1], length3 + weights[:, 2])
+        assert np.all(upper > lower)
+        coordinate = (length2 - lower) / (upper - lower)
+        assert np.all((coordinate >= -ALGEBRA_TOL) & (coordinate <= 1 + ALGEBRA_TOL))
+        quartiles.append(coordinate[weights[:, 0] < .25] < .25)
+    z = independent_z(np.concatenate(cells), np.concatenate(integrated))
+    quartiles = np.concatenate(quartiles)
+    z_conditional = abs(quartiles.mean() - .25) / np.sqrt(.25*.75/len(quartiles))
+    assert z_conditional < Z_TOL
+    print(f"Chain m={m}, a={a:.2f}: mass/cells {z:.2f} SE; conditional length {z_conditional:.2f} SE")
+
+
+def check_qutrit_ray(rng):
+    """Integrate Wootters Eq. (18) over a population cell and half of a relative phase."""
+    spectrum = np.array([.55, .30, .15])
+
+    def density(y, x):
+        populations = np.array([x, y, 1 - x - y])
+        return 6 / (np.prod(spectrum) * np.sum(populations/spectrum)**4)
+
+    def strip(x):
+        return quad(density, .12, 1-x, args=(x,), epsabs=1e-12)[0]
+
+    expected = .5 * quad(strip, .3, .7, epsabs=1e-12)[0]
+    for m in (3, 4, 6):
+        count = 0
+        for _ in range(DRAWS // BATCH):
+            rows = haar_unitaries(rng, BATCH, m)[:, :, :3].conj() * np.sqrt(spectrum)
+            weights = np.sum(abs(rows)**2, axis=2)
+            selected = np.sum(np.cumsum(weights, axis=1) < rng.random((BATCH, 1)), axis=1)
+            rays = rows[np.arange(BATCH), selected] / np.sqrt(weights[np.arange(BATCH), selected, None])
+            x, y = abs(rays[:, 0])**2, abs(rays[:, 1])**2
+            half_phase = (rays[:, 0].conj()*rays[:, 1]).real > 0
+            count += np.count_nonzero((x >= .3) & (x <= .7) & (y >= .12) & half_phase)
+        z = abs(count/DRAWS - expected) / np.sqrt(expected*(1-expected)/DRAWS)
+        assert z < Z_TOL
+        print(f"Qutrit Scrooge m={m}: cell {count/DRAWS:.5f} vs {expected:.5f} ({z:.2f} SE)")
 
 
 if __name__ == "__main__":
@@ -208,5 +362,8 @@ if __name__ == "__main__":
     check_majorisation(rng)
     for m, a in [(2, 0.8), (2, 0.5), (3, 0.6), (3, 0.8), (3, 0.5), (5, 0.8)]:
         check_frame(rng, m, a)
-    for a in [0.8, 0.5]:
-        check_four_label_volume(rng, a)
+    check_orbits(rng)
+    for m, a in product((4, 5), (.8, .5)):
+        check_chain(rng, m, a)
+    check_qutrit_ray(rng)
+    check_three_levels_and_marginal(rng)
