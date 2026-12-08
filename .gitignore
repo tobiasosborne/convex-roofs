@@ -28,3 +28,8 @@ __pycache__/
 # run logs stay local; runs/ data files are tracked unless large
 runs/logs/
 runs/**/large/
+
+# design references: downloaded images, scans and proprietary fonts (copyright); the index is tracked
+/design/refs/*
+!/design/refs/README.md
+/design/fonts-local/
