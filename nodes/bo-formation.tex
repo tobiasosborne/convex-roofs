@@ -6,10 +6,12 @@ pairs in a condensate, all in the same two-qubit state. Alice's three halves
 are then maximally mixed. They have total spin $3/2$ (one quartet, which every
 permutation of the qubits leaves alone) or total spin $1/2$ (two doublets,
 which the permutations mix with each other), each with probability $\tfrac12$.
-If Alice measures the total spin and announces it, she and Bob are left with
-one ebit on spin $1/2$ and none on spin $3/2$ (the reason is given below). So
-three pairs yield $\tfrac12$ ebit, or $\tfrac16$ per pair, against one bit of
-formation each. This is the smallest case of the theorem. A Bell pair has rank
+If Alice measures the total spin and announces it, each branch still holds two
+ebits (her spin projectors have rank $4$ in dimension $8$). The two parties now
+discard the spin factors and keep the factors that the permutations act on:
+these hold one ebit on spin $1/2$ (Schmidt rank $2$) and none on spin $3/2$
+(rank $1$); the reason is given below. So three pairs yield $\tfrac12$ ebit, or
+$\tfrac16$ per pair, against one bit of formation each. This is the smallest case of the theorem. A Bell pair has rank
 one, so $\Sym^NV$ is one-dimensional and the condensate is the only allowed
 state: $L_3^S$ of a Bell pair is $\tfrac16$. Nothing is optimised here, and the
 yield per pair is $0.501$, $0.938$ and $0.994$ at $N=8$, $128$ and $2048$. The
@@ -26,8 +28,21 @@ $b=\tfrac3{16}\bigl(1+s-\sqrt{(1-s)(1+3s)}\bigr)$, so
 \[
  L_3^S(\rho_s)=\tfrac1{12}\bigl(1+s-\sqrt{(1-s)(1+3s)}\bigr),
 \]
-from $0$ at $s=0$ to the Bell value $\tfrac16$ at $s=1$. (That this vector is
-optimal is certified numerically by the dual field in the check below.)
+from $0$ at $s=0$ to the Bell value $\tfrac16$ at $s=1$. \emph{This vector is
+optimal.} Let $\Gamma$ be any feasible state, with entries $\Gamma_{ij}$ in the
+occupation basis, and $q=\Gamma_{11}+\Gamma_{22}$; its yield is $2q/9$. The
+logical $X$-mean is $s=\tfrac23\operatorname{Re}(\sqrt3\,\Gamma_{01}+2\Gamma_{12}
++\sqrt3\,\Gamma_{23})$. Positivity gives $\abs{\Gamma_{ij}}\le\sqrt{\Gamma_{ii}\Gamma_{jj}}$;
+Cauchy--Schwarz on the two outer terms and $\sqrt{\Gamma_{11}\Gamma_{22}}\le q/2$
+on the middle one give
+\[
+ 3s\le g(q):=2\sqrt{3q(1-q)}+2q .
+\]
+The function $g$ increases from $g(0)=0$ to $g(\tfrac34)=3$ (its derivative
+$\sqrt3(1-2q)/\sqrt{q(1-q)}+2$ is decreasing and vanishes at $\tfrac34$), so
+$q$ is at least the smaller root of $g(q)=3s$. The vector above, with
+nonnegative amplitudes $\sqrt a,\sqrt b,\sqrt b,\sqrt a$, has $q=2b$ and
+$g(2b)=4\sqrt3\sqrt{ab}+4b=3s$: it attains the bound.
 
 \hyp{H1}{$A,B$ are finite-dimensional complex Hilbert spaces of positive
 dimensions $d_A\le d_B$. The density matrix $\rho$ on $A\otimes B$ has
@@ -45,7 +60,10 @@ type $(N-j,j)$ is total spin $N/2-j$. On a condensate, after Alice announces
 $\lambda$, she and Bob share, apart from parts they can discard, a maximally
 entangled state with $f^\lambda$ equal Schmidt weights, which is
 $\log_2f^\lambda$ ebits (\texttt{bo-schur}, after Matsumoto--Hayashi, Lemma~1;
-Matsumoto, 2007, Eqs.~(5), (7)). The dictionary's $M_N$ reads this value per
+Matsumoto, 2007, Eqs.~(5), (7)). The same protocol (announce $\lambda$, discard the
+factor $U_\lambda$) applies to every state on $\Sym^NV$, mixed or not
+(Matsumoto, 2007, Eqs.~(5), (7)); the condensate is the case where its value
+is read off directly. The dictionary's $M_N$ reads this value per
 particle on any bosonic state, and its expectation $\Tr(M_N\Gamma)$ is the
 \emph{yield}; it plays the role of the energy in step~4 of
 \texttt{NORTHSTAR.md}. So $L_N^S(\rho)$ is the least expected $\log_2f^\lambda$
@@ -308,8 +326,9 @@ last particle. It needs neither the rate nor the superadditivity of the
 levels in \texttt{bo-schur}, Statement~2.
 
 The rate is a by-product of the route, and the computed gaps suggest it is
-not the truth. For two qubits the block bound drops below $\EF(\rho_{4/5})$
-only from $N=300$, and \eqref{eq:bof-rate} only from $N=2736$. Yet
+not the truth. For two qubits the block bound first falls below $\EF(\rho_{4/5})$
+at $N=300$ (at $N=301$ it is above again, because of the remainder $N\bmod k$;
+it stays below from $N=315$), and \eqref{eq:bof-rate} from $N=2736$. Yet
 $\text{gap}\cdot N/\log_2N$ is $0.81$ at $N=128$ and $0.74$ at $N=512$ for
 $\rho_{4/5}$, $1.14$ at $N=128$ and $1.09$ at $N=2048$ for the Bell condensate,
 and between $0.15$ and $1.16$ for the accepted review's dual bounds on fourteen

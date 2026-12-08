@@ -188,3 +188,50 @@ choice of `k`. I see no shorter proof.
   - The bound itself is trivially true at these `N` (the `k = 1` remark above).
 - **Thresholds.** The block bound is below 1 bit from `N = 96`, below `E_F(ρ_s)` from `N = 300`.
   The rate is below 1 bit from `N = 1001`, below `E_F(ρ_s)` from `N = 2736`.
+
+# Check of the standards revision
+
+Reviewer: GPT-6.2 Astra
+
+Verdict: **FIX NEEDED**
+
+Compared the accepted node at `e44d103` with `9eede86`. The limit, block estimate and uniform rate are sound. The required fixes are local to the examples and their interpretation.
+
+## Blockers
+
+None in the theorem or either proof.
+
+## Major issues
+
+1. **Measuring spin alone leaves two ebits in either branch** (lines 4–12). Three Bell pairs are maximally entangled in local dimension 8. Each of Alice's two spin projectors has rank 4. Conditional on either result, Alice's reduced state is the projector divided by 4, with entropy 2. Thus “left with one ebit ... and none” omits a physical operation. After the parties discard their spin factors, their permutation factors have Schmidt ranks 2 and 1, respectively. Their expected retained yield is indeed $1/6$ ebit per pair. State the discard in the opening. The later explanation at lines 44–49 has it. Also restore the accepted operational scope there. Matsumoto (2007), Eqs. (5), (7), applies the extraction to **any** input supported on the pair-symmetric subspace, including mixed states. The revision explicitly explains it only for condensates.
+2. **The displayed mixed-state minimum needs a lower bound for all feasible states** (lines 18–30). The proposed vector attains the displayed value. Its feasibility and the floating-point field calculation at $s=4/5$ do not prove optimality for every $0<s<1$. The symbolic script checks the candidate's algebra. An elementary repair works for the full interval. Put $q=Γ_{11}+Γ_{22}$ in the occupation basis indexed from 0. The cost is $2q/9$. Positivity gives $|Γ_{ij}|≤\sqrt{Γ_{ii}Γ_{jj}}$. Apply Cauchy–Schwarz to the two outer links and the arithmetic–geometric mean inequality to the middle link of the tridiagonal $X$ observable. Every feasible state satisfies $3s≤2\sqrt{3q(1-q)}+2q$. The right side increases from 0 to 3 on $0≤q≤3/4$. The positive reversal-symmetric vector attains equality there with $q=2b$. Hence its smaller root gives the minimum, also at the endpoints by direct substitution. This supplies the missing argument without a numerical certification claim. Specify nonnegative *amplitudes* when using the square roots of the weights.
+3. **The block threshold is a first crossing** (lines 310–313). For $s=4/5$, the minimum block bound is 0.72063936 at $N=300$, but 0.72329211 at $N=301$, above $E_F=0.72192809$. The remainder $N\bmod k$ prevents monotonicity of the optimised bound. Say “first falls below at 300.” If an eventual threshold is wanted, it is 315. Direct enumeration gives the last exception at 314. For $N≥500$, taking $k=19$ and replacing the remainder by 18 gives a decreasing upper bound already below 0.655 at 500. The uniform-rate threshold 2736 is correct.
+
+## Minor issues and nits
+
+- In the block display at line 115 omit the remainder term when $m=0$, since $M_0$ is undefined. The preceding sentence already stipulates this convention. In the Husimi sketch define the least weight by positivity of the numerator, so the maximally mixed case $η_N=0$ never divides by zero.
+- All three equation labels survive. The block and limit remain in Statement 1. The rate now has its own corollary (second statement). Update the rate pointers in `nodes/sh-rates.tex:3` and line 303, and `nodes/bo-rate.tex:350`, to include `bof-rate`. The limit and block pointers in `bo-limits`, the equation references in `bo-locc` and `co-interval`, and the convergence use in `sh-reference` still refer to the claims used.
+
+## The two standards
+
+The block proof now identifies its three losses and proves the limit independently of a rate. The operational definition is easier to follow once the first Bell example states the discard. The logical basis, sector dimensions, semidefinite programme and field lower bound are explained. The dictionary supplies the remaining concepts used in the theorem. The revision grew from 248 to 333 lines. Keep the two examples and the two-line limit argument. The duplicate finite upper bound in Statement 1 and the empty dictionary proposal can go. The requested revision note can precede “Is this the natural form?”. The alternative estimate is explicitly a sketch, and the proposed true rate is explicitly numerical.
+
+## Checked
+
+- **Hypotheses and scope.** Positive local dimensions, support rank, whole-pair symmetry, prescribed marginal, and the ranges $N≥1$ and $1≤k<N$ are preserved. For each condensate the commuting local type measurements have zero weight on mismatched outcomes (Matsumoto–Hayashi, Lemma 1, and `bo-schur` for unequal dimensions). Their projectors therefore agree as vectors on each condensate. Vanishing of the homogeneous occupation polynomial proves spanning. The projectors agree on the entire bosonic space, hence so do the compressed yield observables. The two reductions of a pure orbital have the same nonzero spectrum. Relabelling lets **both** $δ_k^S$ and $d_A^2-1$ use the smaller dimension, as well as the logarithmic factors. This sharpens the explicit convention while covering the original inputs.
+- **Proof.** The nonempty compact feasible set has a minimiser. On the symmetric subspace $0≤M_k≤(\log_2d_A)I$. Iteration of `bo-schur-operator` on labelled slots, then taking the expectation and dropping the nonnegative remainder, retains the fraction $1-m/N$. Centring costs at most half the trace norm times $\log_2d_A$. Integrating the one-condensate deficit against the exact-mean law costs at most $δ_k^S$. At fixed $k$, both the rounding cost and $m/N$ vanish. Sending $k$ to infinity now gives the lower limit, and the finite upper bound gives both the upper limit and the supremum. This uses the operator inequality and neither Fekete's lemma nor superadditivity of the levels.
+- **Rate and sketch.** With $t=((N-1)\log_2^2 N)^{1/3}$ and $k=\lceil t\rceil$, we have $1≤k≤N-1$, $\log_2(k+1)/k≤u$, and $(k-1)/(N-1)≤u^2$. The coefficients are exactly $d_A^2-1+\sqrt{r-1}\log_2 d_A$ and $(r+1)\log_2 d_A$, also when $N=2$ or a dimension is one. Lewin–Nam–Rougerie (2.5), (2.7), (2.8) give the full-norm error and shifted mean in the sketch. Positivity on the least-eigenvalue mode gives $η_N=(1-rλ_{\min})/(1+Nλ_{\min})$. Mixing increases the half-norm error by at most $η_N$. At fixed state $k$ of order $\sqrt{N\log N}$ gives the stated exponent.
+- **Numerics and sources.** Ran both Python scripts in `test/bo-formation/` under `bin/light`. The reported levels at $N=1$ through 8 were 0, 0, 0.08128157, 0.14017740, 0.19938818, 0.24373693, 0.28411188, 0.31628870. At $N=32,128,512$ the gaps were 0.14790188, 0.04433675, 0.01297722. The largest marginal and duality discrepancies were $3.464\times10^{-14}$ and $1.982\times10^{-14}$. The occupation multiplicity follows by counting one fixed weight in each admissible spin multiplet. The local Matsumoto (2007) Eq. (22) gives its spin-space dimension, and Thms. 5 and 9 concern a specified sequence. Wootters (5), (8)–(10) give $E_F=h_2(1/5)$ here.
+- My independent `scratch/review-bo-formation-standards-check/independent.py` projects the three-Bell-pair state onto both spin sectors and builds higher-$N$ multiplicities by adding spins one at a time. It gives Bell yields 0.50140331, 0.93776987, 0.99415840 at $N=8,128,2048$. The two minimised bounds at 512 are 0.52027359 (Husimi, $k=30$) and 0.62166796 (last particle, $k=23$). At 2048 they are 0.28652459 and 0.39436867, and at 32768 they are 0.08533453 and 0.15680538. Independent field checks at 77 interior $s$ values agreed with the proposed $N=3$ expression to $10^{-12}$. Rerunning the previous review's fourteen-state sweep gave the quoted scaled dual-gap range 0.152–1.160 across 70 cases. Those are numerical upper bounds on the gaps.
+
+## Orchestrator's action on the check (wave 2, 12:00Z)
+
+Astra's three major items were local and came with their repairs; the orchestrator applied them and
+verified: (1) the opening now says that each spin branch still holds two ebits and that the yield is
+what remains after the spin factors are discarded; the operational scope (Matsumoto 2007, Eqs. (5), (7):
+any state on Sym^N V, mixed or not) is restored; (2) the N = 3 formula now has Astra's optimality proof
+(positivity, Cauchy–Schwarz, g(q) = 2√(3q(1−q)) + 2q increasing on [0, 3/4]), checked by
+`test/bo-formation/check_n3_bound.py` under `bin/light`; (3) "first falls below at N = 300; above again
+at 301; below from 315". The node compiles with its dependencies without warnings. It stays
+**accepted** in its revised form. Not applied: the m = 0 convention in the block display, the Husimi
+least-weight definition, removing the duplicate finite upper bound (left for a later Book pass).

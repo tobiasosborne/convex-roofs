@@ -12,3 +12,15 @@ left to whoever holds them; line numbers are those of 11:22Z.
 - `dictionary.tex`: witness uniqueness is `rf-duality` Statement 4 (was `bo-lift`); extreme laws are
   Statement 5 (was 2). (Wave 2 makes this change itself.)
 - `dag.md`: `bo-lift` depends on `rf-duality` and `fd-fock`. (Wave 2 makes this change itself.)
+
+## After the standards revision of `bo-lastparticle` and `bo-formation` (Astra's check, 12:00Z)
+
+- `nodes/bo-toeplitz.tex:7`, `:195`: the old construction of first proof step ⟨2⟩1 is now the remark
+  "Other decompositions"; `:7`, `:269`, `:274`: the polynomial-energy statement (was Statement 2) is
+  now the third statement (midpoint argument still step ⟨1⟩2; estimate `eq:bolp-energy`); the
+  trace-norm bound `eq:bolp-fixed` is in Statement 1. Cite titles or equations.
+- `nodes/sh-rates.tex:3`, `:303`, `nodes/bo-rate.tex:350`: the rate of `bo-formation` is now its own
+  corollary (label `bof-rate`); point there.
+- rf-duality: Astra's full migration table (including `rf-width`, `al-grid`, `an-equation`,
+  `al-entropic`, `al-flow`, `nv-novelty`) is in `reviews/rf-duality.md`, "Citation migration";
+  bo-lift's (`rf-fisher`, `al-flow`) in `reviews/bo-lift.md`.

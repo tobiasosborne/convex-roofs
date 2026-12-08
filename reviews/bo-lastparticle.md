@@ -149,3 +149,43 @@ marginal error; (c) the closing remark should name the conjectured `O(rk/N)` for
   eigenvalues `1, 1, −1`, factor 1; gap `1/(N−1)` against `4/(N+1) + 16/(N−1)`). No SDP was run; the
   statement follows from the marginal bound by Hölder, which I checked.
 - Commands (repo root): `bin/light -- .venv/bin/python scratch/review-bo-lastparticle/{lp,sweep,adversary,adversary_large,scaling}.py`.
+
+# Check of the standards revision
+
+Reviewer: GPT-6.2 Astra
+
+Verdict: **ACCEPT**
+
+Compared the accepted text at `e44d103` with the revision at `9eede86`. The latter was snapshotted during this review. All six equation labels survive. The new corollary follows from the accepted estimates and the proof covers the original class of conditional decompositions.
+
+## Blockers
+
+None.
+
+## Major issues
+
+None.
+
+## Minor issues and nits
+
+- **Repair the downstream pointers.** In `nodes/bo-toeplitz.tex:7` and line 195 the old construction in first proof step ⟨2⟩1 is now in “Other decompositions.” At lines 7, 269 and 274 the polynomial-energy statement, formerly Statement 2, is now the third statement. Its midpoint argument is still step ⟨1⟩2 and its estimate is `bolp-energy`. The trace-norm bound `bolp-fixed` belongs to Statement 1. Cite the title or equation. The resolution used at line 130 still has the same step. The references in `bo-formation`, `bo-limits`, `bo-rate` and `sh-reference` still give the results used. The energy title and one-parameter bounds used by `sh-series` both exist.
+- At lines 16–17 and 318 call $4/3$ the **full trace norm** of the difference. The usual trace distance is $2/3$. “Right here by symmetry” at line 20 means that the one-particle mean is correct. Similarly, the measured ray *can* have the wrong mean at line 325. Its imported comparison applies through $j=M$.
+- Define the ray at $v=0$ arbitrarily and use the conditional probabilities only at $p>0$. Outcomes with zero density have zero sampling weight. At line 86 take bounded measurable $G$, which covers all uses. In the inherited comparison with Lewin–Nam–Rougerie at line 280, their Eq. (2.6) uses $2kd/(N-kd)$ for $N>2kd$ and 2 otherwise. Their Eq. (2.7), $4kd/N$, gives a linear-in-$k$ comparison throughout.
+
+## The two standards
+
+The pure-state presentation, explicit two-qubit contraction and worked channel example address the standards reader's main requests. The dictionary supplies the notions required in the proof. A plain-language gloss for SWAP (“exchange the two factors”) would help in the example. Keeping the Gaussian resolution proof is reasonable. The file grew from 270 to 367 lines. The extra examples earn their space, but the numerical inventory and the recap of both bounds could be shortened. Placing the revision note before “Is this the natural form?” would leave the mathematical discussion last.
+
+## Checked
+
+- **Construction and hypotheses.** The state assumption moved from H1 into Statement 1. Finite dimension, unit trace, symmetric support, $N\ge2$, the two ranges of $k$, and every energy hypothesis survive. For a fixed decomposition the joint measure of $(a,z)$ in either construction is $t_aD_M\|v_a(z)\|^2d\nu(z)$, and $w=[v_a(z)]$ there. Thus they give the same joint law, including their correlation. A different conditional decomposition can change the law. Its full accepted guarantee now lives in “Other decompositions.” The conditional mean fixes each $J_i$ and the overlap average, which is all the two remainder estimates require.
+- **Proof and constants.** Independent coordinate phases kill off-diagonals of the condensate integral. Gaussian radial independence gives diagonal moment $\alpha!/(m!D_m)$. Applying the resolution at $M,N$ gives the correct marginal and overlap $D_M/D_N=N/(N+r-1)$. Compared the auxiliary-system use with Chiribella's local Eqs. (9), (13), including the full norm, and checked the separate $r=1,j=0$ cases. The channel error is $a_{k-1}$ for the retained particle and $a_k$ for the fully prepared marginal when $k<N$. The pure-tensor norm and Jensen give $2\sqrt{(k-1)\theta_N}$. The second derivative has $k(k-1)$ terms and integrated weight $1/2$, giving $2k(k-1)\theta_N$. Adding the linear terms gives $ka_{k-1}+(k-1)a_k$. For a mixture, the defect matrix is the weighted sum of pure defects and every pure defect obeys the same bound. The mean is linear and $e_1=0$.
+- The new $x$-corollary follows from $r/(N-1)-\theta_N=(r^2+N-1)/((N-1)(N+r-1))>0$. This gives $2x+2\sqrt{x}$ through $k=N$, and $2kx+4kx=6kx$ through $k=N-1$. The previously displayed weaker growing estimate remains an immediate consequence. In the energy bound, half the spectral spread equals the old minimum over scalar shifts. Compactness, the condensate upper trial, the equal expectations of the Hamiltonian's terms, and centring on the symmetric subspace give the same uniform fixed-degree result as before.
+- **Examples.** For the symmetric Bell input the reflected Bloch vector has uniform height on $[-1,1]$, hence mean squared height $1/3$. The two-copy lift is the symmetric identity divided by 3. For $|00\rangle$, measuring both instead gives diagonal $(3/4,1/4)$. In the one-qubit channel test the prepared output minus the unchanged Bell projector is $I/6-2\Phi/3$, with full norm $1<4(1-1/\sqrt2)=1.171573\ldots$. The local Lewin–Nam–Rougerie Eqs. (2.5)–(2.8) give the stated shifted mean.
+- **Runs.** Ran `check_bo_lastparticle.py` and `check_examples.py` in `test/bo-lastparticle/` with `bin/light -- .venv/bin/python`. The 35 inputs and 60 interior comparisons reproduced the quoted errors $3.270\times10^{-14},1.477\times10^{-14},1.635\times10^{-10}$, the three ratios $0.60050596,0.16211232,0.25866359$, and $0.12342780$ against $1.10077457$. The symbolic example and rational grid passed. My separate `scratch/review-bo-lastparticle-standards-check/independent.py` contracted labelled tensors of random mixed qubit inputs for every $k\le N=2,3,4,5$ (seed 413). For the five balanced Dicke sizes it compared exact hypergeometric and beta-binomial probabilities. It reproduced every reported scaled error, including the maximum at $k=N-1$ for each size, from 1.353313 to 1.814505. The previous adversarial outputs give $Ne_2$ near 2. The separate `check_sharp_k.py` in the same test directory also ran under `bin/light`, with its CSV redirected to the permitted scratch directory (1,572 comparisons). The wave-3 theorem is outside this verdict.
+
+## Orchestrator's action on the check (wave 2, 12:00Z)
+
+ACCEPT. Applied the wording nits: 4/3 is the full trace norm of the difference (trace distance 2/3);
+Husimi rounding "gives the right one-particle mean here, by symmetry". The downstream pointers are
+listed in `waves/wave-02-tasks/citation-updates.md`.
