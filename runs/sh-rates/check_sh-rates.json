@@ -1,0 +1,270 @@
+{
+ "node": "sh-rates",
+ "command": "bin/light -- .venv/bin/python test/sh-rates/check_sh-rates.py",
+ "git_head": "a080071",
+ "seed": 20261208,
+ "tolerance": 1e-12,
+ "A_repeated_blocks": [
+  {
+   "N": 1,
+   "sbar": 0.5,
+   "lower_dim": -0.5,
+   "lower_schur": -0.5,
+   "hashing_over_N": 0.21040208776627667,
+   "schur_over_N": 0.0,
+   "upper": 0.5,
+   "ok": true
+  },
+  {
+   "N": 2,
+   "sbar": 0.5,
+   "lower_dim": -0.29248125036057804,
+   "lower_schur": -0.5,
+   "hashing_over_N": 0.3687584081181328,
+   "schur_over_N": 0.0,
+   "upper": 0.5,
+   "ok": true
+  },
+  {
+   "N": 3,
+   "sbar": 0.5,
+   "lower_dim": -0.16666666666666663,
+   "lower_schur": -0.361654166907052,
+   "hashing_over_N": 0.43635496202892354,
+   "schur_over_N": 0.08333333333333333,
+   "upper": 0.5,
+   "ok": true
+  },
+  {
+   "N": 4,
+   "sbar": 0.5,
+   "lower_dim": -0.08048202372184055,
+   "lower_schur": -0.29248125036057804,
+   "hashing_over_N": 0.468525340665198,
+   "schur_over_N": 0.12706767583195627,
+   "upper": 0.5,
+   "ok": true
+  },
+  {
+   "N": 5,
+   "sbar": 0.5,
+   "lower_dim": -0.01699250014423126,
+   "lower_schur": -0.21699250014423122,
+   "hashing_over_N": 0.4843290583370118,
+   "schur_over_N": 0.17256025296523006,
+   "upper": 0.5,
+   "ok": true
+  },
+  {
+   "N": 6,
+   "sbar": 0.5,
+   "lower_dim": 0.03210751299039932,
+   "lower_schur": -0.16666666666666663,
+   "hashing_over_N": 0.4921778227763318,
+   "schur_over_N": 0.20214299203849387,
+   "upper": 0.5,
+   "ok": true
+  },
+  {
+   "N": 8,
+   "sbar": 0.5,
+   "lower_dim": 0.10375937481971098,
+   "lower_schur": -0.08048202372184055,
+   "hashing_over_N": 0.498046417632644,
+   "schur_over_N": 0.25070165601347755,
+   "upper": 0.5,
+   "ok": true
+  },
+  {
+   "N": 12,
+   "sbar": 0.5,
+   "lower_dim": 0.19163002348824232,
+   "lower_schur": 0.03210751299039932,
+   "hashing_over_N": 0.4998779284933801,
+   "schur_over_N": 0.30965069111868276,
+   "upper": 0.5,
+   "ok": true
+  },
+  {
+   "N": 16,
+   "sbar": 0.5,
+   "lower_dim": 0.2445335724218538,
+   "lower_schur": 0.10375937481971098,
+   "hashing_over_N": 0.49999237060196977,
+   "schur_over_N": 0.3444025938864025,
+   "upper": 0.5,
+   "ok": true
+  },
+  {
+   "N": 32,
+   "sbar": 0.5,
+   "lower_dim": 0.3423626837700483,
+   "lower_schur": 0.2445335724218538,
+   "hashing_over_N": 0.4999999998835847,
+   "schur_over_N": 0.40669474145025103,
+   "upper": 0.5,
+   "ok": true
+  },
+  {
+   "N": 64,
+   "sbar": 0.5,
+   "lower_dim": 0.40590050292143043,
+   "lower_schur": 0.3423626837700483,
+   "hashing_over_N": 0.5,
+   "schur_over_N": 0.4455664756060463,
+   "upper": 0.5,
+   "ok": true
+  }
+ ],
+ "B_one_block_law": [
+  {
+   "N": 10,
+   "P_X_le_0p1": 0.50537109375,
+   "P_X_in_between": 0.34228515625,
+   "P_X_ge_0p9": 0.15234375
+  },
+  {
+   "N": 100,
+   "P_X_le_0p1": 0.5,
+   "P_X_in_between": 0.0,
+   "P_X_ge_0p9": 0.5
+  },
+  {
+   "N": 1000,
+   "P_X_le_0p1": 0.5,
+   "P_X_in_between": 0.0,
+   "P_X_ge_0p9": 0.5
+  },
+  {
+   "N": 4000,
+   "P_X_le_0p1": 0.5,
+   "P_X_in_between": 0.0,
+   "P_X_ge_0p9": 0.5
+  }
+ ],
+ "B_tail_bounds": [
+  {
+   "N": 100,
+   "S": 0.7219280948873623,
+   "variance": 0.6399999999999999,
+   "eps": 0.1,
+   "P_up": 0.015309732429871646,
+   "bound_up": 0.6399999999999998,
+   "P_down": 0.21361494118386853,
+   "bound_down": 1.0,
+   "mean_Y": 0.6708695107892066,
+   "S_minus_deltaS": 0.6084795880479325,
+   "ok": true
+  },
+  {
+   "N": 1000,
+   "S": 0.7219280948873623,
+   "variance": 0.6399999999999999,
+   "eps": 0.1,
+   "P_up": 1.5529788424521075e-06,
+   "bound_up": 0.06399999999999997,
+   "P_down": 0.00022252343721458569,
+   "bound_down": 0.7774612628619777,
+   "mean_Y": 0.7151406071801666,
+   "S_minus_deltaS": 0.7039907613009719,
+   "ok": true
+  },
+  {
+   "N": 4000,
+   "S": 0.7219280948873623,
+   "variance": 0.6399999999999999,
+   "eps": 0.1,
+   "P_up": 3.3719583360426204e-19,
+   "bound_up": 0.015999999999999993,
+   "P_down": 2.625418422647653e-13,
+   "bound_down": 0.6061242463120081,
+   "mean_Y": 0.7199807961068706,
+   "S_minus_deltaS": 0.7164448421614095,
+   "ok": true
+  }
+ ],
+ "C_not_a_roof": {
+  "s": 0.5,
+  "q": 0.0669872981077807,
+  "p": 0.25,
+  "E_D": 0.18872187554086717,
+  "hashing_value": 0.18872187554086717,
+  "E_F_equals_E_C": 0.35457890266527003,
+  "gap": 0.16585702712440287,
+  "g_q": 0.10457890266526992,
+  "g_p": 0.06127812445913283,
+  "grid_min_g_on_0_half": 1.1146639167236572e-12,
+  "grid_min_gap_on_0_1": 6.783182541692856e-08,
+  "atom_weight_00": 0.375,
+  "three_by_three_entropy_formula_max_err": 2.6645352591003757e-15,
+  "three_by_three_min_s_on_0_half": 1.0
+ },
+ "D_two_limits": [
+  {
+   "N": 1,
+   "L_N_S_dual_lower_bound": 0.0,
+   "condensate_sources_lower_bound": -0.64542109733473,
+   "E_F": 0.35457890266527003
+  },
+  {
+   "N": 2,
+   "L_N_S_dual_lower_bound": -2.3582393674002403e-13,
+   "condensate_sources_lower_bound": -0.437902347695308,
+   "E_F": 0.35457890266527003
+  },
+  {
+   "N": 3,
+   "L_N_S_dual_lower_bound": 0.03183050093750879,
+   "condensate_sources_lower_bound": -0.3120877640013966,
+   "E_F": 0.35457890266527003
+  },
+  {
+   "N": 4,
+   "L_N_S_dual_lower_bound": 0.05938660716548737,
+   "condensate_sources_lower_bound": -0.2259031210565705,
+   "E_F": 0.35457890266527003
+  },
+  {
+   "N": 5,
+   "L_N_S_dual_lower_bound": 0.08577771138509609,
+   "condensate_sources_lower_bound": -0.16241359747896122,
+   "E_F": 0.35457890266527003
+  },
+  {
+   "N": 6,
+   "L_N_S_dual_lower_bound": 0.10663128277658267,
+   "condensate_sources_lower_bound": -0.11331358434433064,
+   "E_F": 0.35457890266527003
+  },
+  {
+   "N": 7,
+   "L_N_S_dual_lower_bound": 0.12476583572294093,
+   "condensate_sources_lower_bound": -0.07399252590615851,
+   "E_F": 0.35457890266527003
+  },
+  {
+   "N": 8,
+   "L_N_S_dual_lower_bound": 0.13976885998709143,
+   "condensate_sources_lower_bound": -0.041661722515018984,
+   "E_F": 0.35457890266527003
+  },
+  {
+   "N": 16,
+   "L_N_S_dual_lower_bound": 0.20959182249544003,
+   "condensate_sources_lower_bound": 0.09911247508712384,
+   "E_F": 0.35457890266527003
+  },
+  {
+   "N": 32,
+   "L_N_S_dual_lower_bound": 0.2622511526561935,
+   "condensate_sources_lower_bound": 0.19694158643531837,
+   "E_F": 0.35457890266527003
+  },
+  {
+   "N": 64,
+   "L_N_S_dual_lower_bound": 0.2990488016297804,
+   "condensate_sources_lower_bound": 0.26047940558670046,
+   "E_F": 0.35457890266527003
+  }
+ ]
+}

@@ -1,0 +1,308 @@
+"""Check node sh-rates in the smallest case: two qubits.
+
+Questions.
+  A. Repeated blocks (Statement 1). For the source of two condensates
+     mu = 1/2 delta_{|00>} + 1/2 delta_{Phi},  Phi = (|00>+|11>)/sqrt2,
+     whose mean entropy is 1/2, are the two computable lower bounds on
+     D_->(Gamma_N[mu])/N (the hashing value and the Schur yield) at least
+     1/2 - log2(D_N)/N and 1/2 - delta_N^S respectively, and at most 1/2?
+  B. One growing block (Statement 2). Does Matsumoto's random variable
+     X_N = -(1/N) log2(p_lambda / f^lambda) split into two lumps, near
+     ess inf s = 0 and near ess sup s = 1, with mass 1/2 each?  And do the
+     explicit tail bounds of Statement 2, step <1>2, hold for one non-flat
+     qubit spectrum (0.8, 0.2)?
+  C. Distillation from copies is not a roof (Statement 5), at s = 1/2:
+     E_D(rho_s) = 1 - h2((1-s)/2), E_F(rho_s) = E_C(rho_s) = F(s), and the
+     gap identity F(s) - E_D = g(q) + g(p), g(x) = h2(x) - 4x(1-x).
+     Also the flat two-ray law of rho_s, the weight of the atom |00>, and
+     the three-by-three example of Statement 4.
+  D. Two limits (Statement 3) at s = 1/2: dual lower bounds on L_N^S(rho_s)
+     next to the lower bound F(s) - log2(N+1)/N for condensate sources.
+
+Command, from the repository root:
+    bin/light -- .venv/bin/python test/sh-rates/check_sh-rates.py
+
+Output: runs/sh-rates/check_sh-rates.json (parameters, numbers, git commit).
+Deterministic (no random draws except in C, seed 20261208). Exact integer
+and rational arithmetic where stated; logarithms in double precision.
+Comparison tolerance TOL = 1e-12 unless stated.
+"""
+
+import json
+import os
+import subprocess
+from fractions import Fraction
+from math import comb, log2, sqrt, isclose
+
+import numpy as np
+import sympy as sp
+from scipy.linalg import eigh_tridiagonal
+from scipy.optimize import minimize_scalar
+
+TOL = 1e-12
+SEED = 20261208
+OUT = "runs/sh-rates/check_sh-rates.json"
+
+
+def h2(x):
+    if x <= 0 or x >= 1:
+        return 0.0
+    return -x * log2(x) - (1 - x) * log2(1 - x)
+
+
+def F(s):
+    return h2(0.5 * (1 - sqrt(1 - s * s)))
+
+
+def flog2(q):
+    """log2 of a positive Fraction or int with huge numerator/denominator."""
+    q = Fraction(q)
+    return log2(q.numerator) - log2(q.denominator)
+
+
+def f_dim(N, j):
+    """Dimension f^(N-j,j) of the permutation action, two-row diagram."""
+    return comb(N, j) - (comb(N, j - 1) if j else 0)
+
+
+def schur_probs_qubit(N, a, b):
+    """p_j = tr(Pi_(N-j,j) sigma^{(x)N}) for a qubit sigma with eigenvalues a, b.
+
+    Exact in rational arithmetic when a, b are Fractions:
+    p_j = f_j * (a^{N-j+1} b^j - b^{N-j+1} a^j)/(a-b), and for a = b the
+    limit f_j (N-2j+1) a^N (dim U_(N-j,j) = N-2j+1).
+    """
+    out = []
+    for j in range(N // 2 + 1):
+        f = f_dim(N, j)
+        if a == b:
+            s_lam = (N - 2 * j + 1) * a ** N
+        else:
+            s_lam = (a ** (N - j + 1) * b ** j - b ** (N - j + 1) * a ** j) / (a - b)
+        out.append(f * s_lam)
+    return out
+
+
+# ---------------------------------------------------------------- Part A
+def part_a(Ns):
+    rows = []
+    half = Fraction(1, 2)
+    for N in Ns:
+        DN = N + 1  # dim Sym^N V, V = span{|00>,|11>}, r = 2
+        # Schur error term for a qubit Alice: sum of dim U_(N-j,j) = N-2j+1.
+        sumU = sum(N - 2 * j + 1 for j in range(N // 2 + 1))
+        deltaS = log2(sumU) / N
+        # Hashing value S(B^N) - S(Gamma), exact spectra.
+        ov = 2.0 ** (-N / 2)  # <00..0|Phi^{(x)N}>
+        evG = [0.5 * (1 + ov), 0.5 * (1 - ov)]
+        SG = -sum(x * log2(x) for x in evG if x > 0)
+        top = 0.5 + 2.0 ** (-N - 1)
+        rest = 2.0 ** (-N - 1)
+        SB = -top * log2(top) - (2 ** N - 1) * rest * log2(rest)
+        hashing = (SB - SG) / N
+        # Schur yield tr(C_N Gamma)/N: product condensate yields 0; Bell
+        # condensate has Alice's state I/2, p_j = f_j (N-2j+1)/2^N.
+        pb = schur_probs_qubit(N, half, half)
+        assert sum(pb) == 1  # exact
+        bell_yield = sum(float(p) * log2(f_dim(N, j)) for j, p in enumerate(pb)) / N
+        schur = 0.5 * bell_yield
+        lb_dim = 0.5 - log2(DN) / N
+        lb_schur = 0.5 - deltaS
+        ok = (hashing >= lb_dim - TOL and schur >= lb_schur - TOL
+              and hashing <= 0.5 + TOL and schur <= 0.5 + TOL)
+        rows.append(dict(N=N, sbar=0.5, lower_dim=lb_dim, lower_schur=lb_schur,
+                         hashing_over_N=hashing, schur_over_N=schur,
+                         upper=0.5, ok=ok))
+        assert ok, rows[-1]
+    return rows
+
+
+# ---------------------------------------------------------------- Part B
+def part_b(Ns, cut_lo=0.1, cut_hi=0.9):
+    """Law of X_N for the source of Part A, exact probabilities."""
+    rows = []
+    half = Fraction(1, 2)
+    for N in Ns:
+        pb = schur_probs_qubit(N, half, half)
+        p = [half * x for x in pb]
+        p[0] += half  # |00>^{(x)N} lies in the type (N) with certainty
+        assert sum(p) == 1
+        lo = mid = hi = Fraction(0)
+        for j, pj in enumerate(p):
+            if pj == 0:
+                continue
+            X = (log2(f_dim(N, j)) - flog2(pj)) / N
+            if X <= cut_lo:
+                lo += pj
+            elif X >= cut_hi:
+                hi += pj
+            else:
+                mid += pj
+        rows.append(dict(N=N, P_X_le_0p1=float(lo), P_X_in_between=float(mid),
+                         P_X_ge_0p9=float(hi)))
+    return rows
+
+
+def part_b_tails(Ns, a=Fraction(4, 5), eps=0.1):
+    """Explicit tail bounds of Statement 2 for one qubit spectrum (a, 1-a)."""
+    b = 1 - a
+    S = h2(float(a))
+    V = float(a) * (log2(float(a)) + S) ** 2 + float(b) * (log2(float(b)) + S) ** 2
+    rows = []
+    for N in Ns:
+        p = schur_probs_qubit(N, a, b)
+        assert sum(p) == 1
+        Y = [log2(f_dim(N, j)) / N for j in range(len(p))]
+        up = float(sum(pj for pj, y in zip(p, Y) if y > S + eps))
+        down = float(sum(pj for pj, y in zip(p, Y) if y < S - eps))
+        mean = float(sum(pj * Fraction(y) for pj, y in zip(p, Y)))
+        sumU = sum(N - 2 * j + 1 for j in range(N // 2 + 1))
+        deltaS = log2(sumU) / N
+        bound_up = V / (N * eps ** 2)
+        # lower tail bound: inf over eps' of (eps' + deltaS + logd * V/(N eps'^2))/(eps+eps'), logd = 1
+        grid = np.linspace(1e-3, 1.0, 4000)
+        bound_down = float(np.min((grid + deltaS + V / (N * grid ** 2)) / (eps + grid)))
+        ok = up <= bound_up + TOL and down <= bound_down + TOL and mean >= S - deltaS - TOL
+        rows.append(dict(N=N, S=S, variance=V, eps=eps, P_up=up, bound_up=bound_up,
+                         P_down=down, bound_down=min(1.0, bound_down),
+                         mean_Y=mean, S_minus_deltaS=S - deltaS, ok=ok))
+        assert ok, rows[-1]
+    return rows
+
+
+# ---------------------------------------------------------------- Part C
+def part_c(s=0.5):
+    q = 0.5 * (1 - sqrt(1 - s * s))
+    p = 0.5 * (1 - s)
+    ED = 1 - h2(p)
+    EF = F(s)
+    hashing = 1 - h2(0.5 * (1 + s))  # S(rho_B) - S(rho_s)
+    g = lambda x: h2(x) - 4 * x * (1 - x)
+    gap = EF - ED
+    assert isclose(gap, g(q) + g(p), abs_tol=TOL)
+    assert isclose(hashing, ED, abs_tol=TOL)
+    # Grid checks: g > 0 on (0, 1/2) and F(s) > 1 - h2((1-s)/2) on (0, 1).
+    xs = np.linspace(1e-6, 0.5 - 1e-6, 200001)
+    gmin = min(g(float(x)) for x in xs[::50])
+    ss = np.linspace(1e-4, 1 - 1e-4, 20001)
+    gaps = [F(float(t)) - (1 - h2(0.5 * (1 - float(t)))) for t in ss]
+    assert gmin > 0 and min(gaps) > 0
+    # Exact identities with sympy.
+    S_ = sp.Rational(1, 2)
+    qs = (1 - sp.sqrt(1 - S_ ** 2)) / 2
+    ps = (1 - S_) / 2
+    assert sp.simplify(4 * qs * (1 - qs) - S_ ** 2) == 0
+    assert sp.simplify(4 * ps * (1 - ps) - (1 - S_ ** 2)) == 0
+    # Flat two-ray law of rho_s in the logical basis |00>,|11>.
+    rho = sp.Matrix([[S_ * 0 + sp.Rational(1, 2), S_ / 2], [S_ / 2, sp.Rational(1, 2)]])
+    v1 = sp.Matrix([sp.sqrt(1 - qs), sp.sqrt(qs)])
+    v2 = sp.Matrix([sp.sqrt(qs), sp.sqrt(1 - qs)])
+    mean = (v1 * v1.T + v2 * v2.T) / 2
+    assert sp.simplify(mean - rho) == sp.zeros(2, 2)
+    # Weight of the atom |00> in some decomposition: w = 1/<00|rho^{-1}|00>.
+    w = 1 / (rho.inv()[0, 0])
+    assert sp.simplify(w - (1 - S_ ** 2) / 2) == 0
+    rem = rho - w * sp.Matrix([[1, 0], [0, 0]])
+    assert sp.simplify(rem.det()) == 0 and rem[1, 1] > 0
+    # Three-by-three example: a|00> + b(|11>+|22>)/sqrt2 has entropy h2(x) + 1 - x, x = |a|^2.
+    rng = np.random.default_rng(SEED)
+    worst = 0.0
+    for _ in range(200):
+        a, bb = rng.normal(size=2) + 1j * rng.normal(size=2)
+        nrm = sqrt(abs(a) ** 2 + abs(bb) ** 2)
+        a, bb = a / nrm, bb / nrm
+        Z = np.zeros((3, 3), complex)
+        Z[0, 0] = a
+        Z[1, 1] = Z[2, 2] = bb / sqrt(2)
+        ev = np.linalg.eigvalsh(Z @ Z.conj().T)
+        ent = -sum(e * log2(e) for e in ev if e > 1e-15)
+        x = abs(a) ** 2
+        worst = max(worst, abs(ent - (h2(x) + 1 - x)))
+    assert worst < 1e-12
+    xs2 = np.linspace(0, 0.5, 100001)
+    smin = min(h2(float(x)) + 1 - float(x) for x in xs2)
+    assert abs(smin - 1.0) < 1e-12
+    return dict(s=s, q=q, p=p, E_D=ED, hashing_value=hashing, E_F_equals_E_C=EF,
+                gap=gap, g_q=g(q), g_p=g(p), grid_min_g_on_0_half=gmin,
+                grid_min_gap_on_0_1=min(gaps), atom_weight_00=float(w),
+                three_by_three_entropy_formula_max_err=worst,
+                three_by_three_min_s_on_0_half=smin)
+
+
+# ---------------------------------------------------------------- Part D
+def occupation_yields(N):
+    """Diagonal of M_N on Sym^N span{|00>,|11>} (bo-formation, Two-qubit check)."""
+    fs = [f_dim(N, j) for j in range(N // 2 + 1)]
+    cum = np.cumsum([f * log2(f) for f in fs])
+    return np.array([cum[min(n, N - n)] / comb(N, n) / N for n in range(N + 1)])
+
+
+def dual_lower_bound(N, s):
+    diag = occupation_yields(N)
+    if N == 1:
+        return 0.0
+    n = np.arange(N)
+    hop = np.sqrt((N - n) * (n + 1)) / N  # off-diagonal of dGamma(X)/N
+
+    def neg_dual(v):
+        lo = eigh_tridiagonal(diag, -v * hop, eigvals_only=True,
+                              select="i", select_range=(0, 0))[0]
+        return -(lo + v * s)
+
+    res = minimize_scalar(neg_dual, bounds=(0.0, 50.0), method="bounded",
+                          options=dict(xatol=1e-12))
+    return -res.fun
+
+
+def part_d(Ns, s=0.5):
+    rows = []
+    for N in Ns:
+        lb = dual_lower_bound(N, s)
+        restricted_lb = F(s) - log2(N + 1) / N
+        rows.append(dict(N=N, L_N_S_dual_lower_bound=lb,
+                         condensate_sources_lower_bound=restricted_lb, E_F=F(s)))
+        assert lb <= F(s) + 1e-9
+    return rows
+
+
+def main():
+    try:
+        rev = subprocess.run(["git", "rev-parse", "--short", "HEAD"],
+                             capture_output=True, text=True).stdout.strip()
+    except Exception:
+        rev = "unknown"
+    result = dict(
+        node="sh-rates",
+        command="bin/light -- .venv/bin/python test/sh-rates/check_sh-rates.py",
+        git_head=rev, seed=SEED, tolerance=TOL,
+        A_repeated_blocks=part_a([1, 2, 3, 4, 5, 6, 8, 12, 16, 32, 64]),
+        B_one_block_law=part_b([10, 100, 1000, 4000]),
+        B_tail_bounds=part_b_tails([100, 1000, 4000]),
+        C_not_a_roof=part_c(0.5),
+        D_two_limits=part_d([1, 2, 3, 4, 5, 6, 7, 8, 16, 32, 64]),
+    )
+    os.makedirs(os.path.dirname(OUT), exist_ok=True)
+    with open(OUT, "w") as fh:
+        json.dump(result, fh, indent=1)
+    # Short console summary.
+    for r in result["A_repeated_blocks"]:
+        print("A N=%3d  lower(dim)=% .6f lower(Schur)=% .6f hashing/N=% .6f Schur/N=% .6f upper=0.5"
+              % (r["N"], r["lower_dim"], r["lower_schur"], r["hashing_over_N"], r["schur_over_N"]))
+    for r in result["B_one_block_law"]:
+        print("B N=%4d  P(X<=0.1)=%.6f  P(0.1<X<0.9)=%.6f  P(X>=0.9)=%.6f"
+              % (r["N"], r["P_X_le_0p1"], r["P_X_in_between"], r["P_X_ge_0p9"]))
+    for r in result["B_tail_bounds"]:
+        print("B tails N=%4d S=%.6f  P_up=%.3e<=%.3e  P_down=%.3e<=%.3e  meanY=%.6f>=%.6f"
+              % (r["N"], r["S"], r["P_up"], r["bound_up"], r["P_down"], r["bound_down"],
+                 r["mean_Y"], r["S_minus_deltaS"]))
+    c = result["C_not_a_roof"]
+    print("C s=1/2: E_D=%.10f  E_F=E_C=%.10f  gap=%.10f = g(q)+g(p)=%.10f+%.10f"
+          % (c["E_D"], c["E_F_equals_E_C"], c["gap"], c["g_q"], c["g_p"]))
+    for r in result["D_two_limits"]:
+        print("D N=%3d  L_N^S >= %.6f   condensate sources >= %.6f   E_F=%.6f"
+              % (r["N"], r["L_N_S_dual_lower_bound"], r["condensate_sources_lower_bound"], r["E_F"]))
+    print("all checks passed; wrote", OUT)
+
+
+if __name__ == "__main__":
+    main()

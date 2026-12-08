@@ -1,0 +1,515 @@
+\nodehead{sh-rates}{Three rates of a condensate source; distillation from copies is not a roof}{draft}
+  {\texttt{bo-schur}, Statement 1 (yield on one condensate) and its opening paragraphs (the
+  type measurement); \texttt{bo-formation}, Statement (the limit $\EF=\lim_NL_N^S$ and its rate bound in $u=(\log_2N/(N-1))^{1/3}$);
+  \texttt{fd-ensembles}, Statement 1 (a law with barycentre $\rho$ is carried by the rays of $V$);
+  \texttt{sh-reference}, Statement 1, step $\langle1\rangle1$ (finite optimal ensembles);
+  \texttt{rf-flat}, Statement 2 (two-qubit formation). Literature, read locally:
+  Matsumoto 2007, Eqs.~(5), (7), Thms.~5 and 9 (\texttt{in-matsumoto07});
+  Devetak--Winter, Thm.~10 and the definition of $D_\to$ before it (\texttt{in-devetakwinter});
+  Hayden--Horodecki--Terhal, Eq.~(6), Thm.~1, Eq.~(7), Lemmas 1--2;
+  Vidal--D\"ur--Cirac, Eqs.~(2)--(4), (12), Example~1 (\texttt{in-ecost});
+  Rains 1997, Eq.~(47) and the paragraph after Eq.~(6)}
+
+A source draws a pure state $P$ of a pair of systems $AB$ and then emits $N$ pairs all in
+that one state: the $N$-boson state $\Gamma_N[\mu]=\int P^{\otimes N}\dd\mu(P)$, a mixture of
+condensates. Let the source flip a fair coin between the product ray $\ket{00}$ and the Bell
+ray $\Phi=(\ket{00}+\ket{11})/\sqrt2$. Its pairs carry on average half a bit of pure-state
+entanglement. If Alice and Bob receive many independent batches of $N$ pairs, they can
+distil almost half an ebit per pair. If they receive only one batch, they either got the
+product ray or the Bell ray, and they do not know which: a guaranteed distillation rate is
+$0$, and a preparation that must be right in both cases costs $1$ ebit per pair. The three
+numbers $0,\tfrac12,1$ are the least, the mean and the largest entanglement that the source
+draws. This node proves this for every source and every one of the usual operational rates,
+uses the mean to give the formation roof an operational form with both limits named, says
+which order of the limits is needed, and shows that distillation from copies of $\rho$
+itself is not a roof.
+
+\hyp{H1}{$A,B$ are finite-dimensional complex Hilbert spaces of positive dimensions
+$d_A,d_B$, and $V\subseteq A\otimes B$ is a subspace of dimension $r\ge1$. A particle is a
+whole pair $AB$. For $N\ge1$ particles every rate refers to the split $A^{\otimes N}:B^{\otimes
+N}$: Alice holds all the $A$ halves. Entropies are in bits. For a pure state $P$ of $AB$,
+$s(P)=S(\Tr_BP)$, the entropy of entanglement; it is the dictionary's formation cost
+$f(Z)=S(ZZ^\dagger)$, and $s(P)=S(\Tr_AP)$ as well. It is continuous.}
+\hyp{H2}{$\mu$ is a Borel probability measure on the pure states of $V$, with mean entropy
+$\bar s=\int s\,\dd\mu$. $D_N=\binom{N+r-1}{r-1}=\dim\Sym^NV$.}
+\hyp{H3}{$\rho$ is a state on $A\otimes B$ with support $V$ and rank $r$; $\mathcal M(\rho)$,
+$\EF$ and $L_N^S$ are the dictionary's.}
+\hyp{H4}{(Positive cost, used only where named.) $\EF(\rho)>0$.}
+
+\paragraph{The rates, precisely.}
+$\Phi_K=K^{-1/2}\sum_{i=1}^K\ket{i}\ket{i}$ is a maximally entangled pair of Schmidt rank $K$;
+$\Phi_2$ is an ebit. LOCC is as in the dictionary. The error of a protocol is the
+dictionary's Bures distance $d_B$ between its output and its target. For a state $\omega$ of a
+bipartite system:
+\begin{itemize}[leftmargin=1.5em]
+\item $D_\to(\omega)$ is the supremum of the rates $R$ for which, for every $n$, an LOCC map
+$\Lambda_n$ with messages from Alice to Bob only and an integer $K_n$ exist with
+$d_B(\Lambda_n(\omega^{\otimes n}),\Phi_{K_n})\to0$ and $\log_2K_n/n\to R$
+(Devetak--Winter's definition, stated before their Thm.~10, with fidelity in place of $d_B$).
+$E_D(\omega)$ is the same with messages both ways.
+\item $\EC(\omega)$ is Hayden--Horodecki--Terhal's Eq.~(6) (their singlet is $\Phi_2$ up to a local unitary): the infimum of the $E$ such that for
+all $\epsilon,\delta>0$ there are $m,n$ and an LOCC map $L$ with $|E-m/n|\le\delta$ and
+$d_B(L(\Phi_2^{\otimes m}),\omega^{\otimes n})\le\epsilon$. Their distance $D$ is the dictionary's
+$d_B$ (step $\langle1\rangle1$ below).
+\item \emph{Repeated blocks.} For a state $\Gamma$ of $N$ particles, $D_\to(\Gamma)$,
+$E_D(\Gamma)$, $\EC(\Gamma)$, $\EF(\Gamma)$ are these rates for independent copies of the whole
+block $\Gamma$, in ebits per block; divided by $N$, per particle.
+\item \emph{One growing block.} For a sequence $\omega_\bullet=(\omega_N)_{N\ge1}$, $\omega_N$ a
+state of $N$ particles, of which one copy of each is given,
+$E_D^{\rm one}[\omega_\bullet]$ is the supremum of the $R$ with LOCC maps $\Lambda_N$ such that
+$d_B(\Lambda_N(\omega_N),\Phi_{\lfloor2^{NR}\rfloor})\to0$, and $\EC^{\rm one}[\omega_\bullet]$
+the infimum of the $R$ with LOCC maps $\Lambda_N$ such that
+$d_B(\Lambda_N(\Phi_{\lceil2^{NR}\rceil}),\omega_N)\to0$. These are Matsumoto's $E_d$ and
+$E_c$ of a sequence (his Sec.~2 and the proof of his Lemma~4; he writes $n$ for our $N$ and
+asks for fidelity tending to one).
+\end{itemize}
+Fidelity tending to one and $d_B$ tending to zero are the same requirement, since
+$d_B(\sigma,\omega)^2=2(1-\Tr\sqrt{\sqrt\omega\,\sigma\sqrt\omega})$ (step $\langle1\rangle1$).
+
+\begin{statement}[1. Repeated blocks: every rate is the mean entropy]
+For every state $\Gamma$ of $N$ particles,
+\begin{equation}\label{eq:shr-chain}
+  D_\to(\Gamma)\le E_D(\Gamma)\le\EC(\Gamma)\le\EF(\Gamma),
+\end{equation}
+and if $\Gamma$ is supported on $\Sym^N(A\otimes B)$, Alice's type measurement gives
+\begin{equation}\label{eq:shr-schur}
+  D_\to(\Gamma)\ge\Tr(C_N\Gamma).
+\end{equation}
+Under \usehyp{H1}--\usehyp{H2}, for the source $\Gamma=\Gamma_N[\mu]$ all four rates per particle
+lie in one window of width $\varepsilon_N$:
+\begin{equation}\label{eq:shr-window}
+ \bar s-\varepsilon_N\le\frac{D_\to(\Gamma)}N\le\frac{E_D(\Gamma)}N\le\frac{\EC(\Gamma)}N
+   \le\frac{\EF(\Gamma)}N\le\bar s,\qquad
+ \varepsilon_N=\min\Big\{\frac{\log_2D_N}N,\ \delta_N^S\Big\},
+\end{equation}
+with $\log_2D_N/N\le(r-1)\log_2(N+1)/N$ and
+$\delta_N^S\le N^{-1}\log_2\binom{N+d_A^2-1}N$. The window does not depend on $\mu$ or on
+$\lambda_{\min}$; it closes like $\log N/N$ at fixed $r$.
+\end{statement}
+
+\begin{proof}
+\step{1}{1} Three facts about the error. For states $\sigma,\omega$:
+(a) $d_B(\sigma,\omega)^2=2-2\norm{\sqrt\sigma\sqrt\omega}_1$, and for a pure target,
+$d_B(\omega,\Phi)^2=2(1-\sqrt{\bra\Phi\omega\ket\Phi})$;
+(b) $\tfrac12\norm{\sigma-\omega}_1\le d_B(\sigma,\omega)$;
+(c) $\norm{\Lambda(Z)}_1\le\norm Z_1$ for Hermitian $Z$ and every positive, trace-preserving
+linear map $\Lambda$.
+\pf (a) $\norm{\sqrt\sigma U-\sqrt\omega}_2^2=2-2\operatorname{Re}\Tr(U^\dagger\sqrt\sigma\sqrt\omega)$,
+and the largest real part of $\Tr(U^\dagger X)$ over unitaries is the sum of the singular values
+of $X$ (write $X$ in its singular value decomposition). The singular values of
+$\sqrt\sigma\sqrt\omega$ are the eigenvalues of $\sqrt{\sqrt\omega\sigma\sqrt\omega}$, so
+$\norm{\sqrt\sigma\sqrt\omega}_1$ is the root fidelity of Hayden--Horodecki--Terhal, after their
+Eq.~(3), and $d_B$ is their $D$. For $\omega=\ket\Phi\bra\Phi$, $\sqrt\omega=\omega$ and
+$\sqrt\sigma\ket\Phi\bra\Phi$ has rank one and trace norm $\sqrt{\bra\Phi\sigma\ket\Phi}$.
+(b) Read $X=\sqrt\sigma U$ and $Y=\sqrt\omega$ as unit vectors $\ket X,\ket Y$ of a doubled
+space, so that tracing out the second factor gives $XX^\dagger=\sigma$ and $YY^\dagger=\omega$.
+A partial trace does not increase the trace norm (its value is the largest $|\Tr(MZ)|$ over
+$\norm M_{\rm op}\le1$, and $M\otimes I$ is such an $M$). For unit vectors,
+$\tfrac12\norm{\ket X\bra X-\ket Y\bra Y}_1=\sqrt{1-|\ip XY|^2}\le\norm{X-Y}_2$, since
+$|\ip XY|\ge\operatorname{Re}\ip XY=1-\norm{X-Y}_2^2/2$. Minimise over $U$.
+(c) Split $Z=Z_+-Z_-$ into positive parts with $\norm Z_1=\Tr Z_++\Tr Z_-$; then
+$\norm{\Lambda(Z)}_1\le\Tr\Lambda(Z_+)+\Tr\Lambda(Z_-)$.
+
+\step{1}{2} $D_\to\le E_D\le\EC$.
+\pf The first inequality holds because a one-way protocol is an LOCC protocol. For the second,
+every LOCC map is separable: it acts as $\omega\mapsto\sum_x(A_x\otimes B_x)\omega(A_x\otimes
+B_x)^\dagger$ (Rains, the paragraph after his Eq.~(6): separable maps contain the one-way and
+two-way LOCC maps). Such a branch maps a vector of Schmidt rank $J$ to one of Schmidt rank at most
+$J$: its coefficient matrix $Z$ becomes $A_xZB_x^{\mathsf T}$. If a unit vector $v$ has a
+coefficient matrix $Y$ of rank at most $J$, then
+$|\ip{\Phi_K}v|=|\Tr(\Pi Y)|/\sqrt K\le\sqrt{J/K}$, where $\Pi$ keeps the first $K$ coordinates:
+$|\Tr(\Pi Y)|$ is at most the sum of at most $J$ singular values of $Y$, whose squares sum to one.
+So an LOCC map applied to $\Phi_2^{\otimes m}$ gives a state $\tau$ with
+$\bra{\Phi_K}\tau\ket{\Phi_K}\le2^m/K$.
+Now let $R$ be an achievable distillation rate and $E>\EC(\omega)$ an admissible cost. Hayden--Horodecki--Terhal,
+Lemma~1 (first paragraph of its proof), allow $n$ arbitrarily large in Eq.~(6). Take such an $n$, $m\le n(E+\delta)$ and
+$\sigma=L(\Phi_2^{\otimes m})$ with $d_B(\sigma,\omega^{\otimes n})\le\epsilon$, and the distillation
+map $\Lambda_n$ with $d_B(\Lambda_n(\omega^{\otimes n}),\Phi_{K_n})\le\epsilon_n$. By
+$\langle1\rangle1$(b), (c), and taking the effect $\ket{\Phi_{K_n}}\bra{\Phi_{K_n}}$,
+\[
+  2^m/K_n\ \ge\ \bra{\Phi_{K_n}}\Lambda_n(\sigma)\ket{\Phi_{K_n}}
+  \ \ge\ 1-\epsilon-\epsilon_n .
+\]
+As $n$ grows with $\epsilon$ fixed and small, $\log_2K_n/n\to R$ forces $R\le E+\delta$. Let $\delta\to0$ and
+$E\downarrow\EC(\omega)$.
+
+\step{1}{3} $\EC\le\EF$.
+\pf Hayden--Horodecki--Terhal, Lemma~2, gives $\EC(\omega)\le E_f(\omega)$, their Eq.~(8), a
+minimum over finite ensembles. It equals the dictionary's $\EF(\omega)$, a minimum over all
+measures: the pairs $(P,s(P))$ form a compact set, the pair (barycentre, mean cost) of any
+measure lies in its closed convex hull, and by Carath\'eodory's theorem that hull is already
+closed and reached by finitely many points (the argument of \texttt{sh-reference}, Statement~1,
+step $\langle1\rangle1$, which applies to any finite-dimensional state). This proves
+\eqref{eq:shr-chain}.
+
+\step{1}{4} On $\Sym^N(A\otimes B)$, Alice's type $\lambda$ leaves exactly $\Phi_{f^\lambda}$.
+\pf Every vector of $\Sym^N W$ is a combination of condensate vectors $z^{\otimes N}$: averaging
+$\epsilon_1\cdots\epsilon_N(\sum_i\epsilon_iw_i)^{\otimes N}$ over signs $\epsilon\in\{\pm1\}^N$
+keeps exactly the terms in which each $w_i$ occurs once, which gives $N!$ times the
+symmetrisation of $w_1\otimes\cdots\otimes w_N$. Each condensate vector has the form
+$\sum_\lambda u_\lambda(z)\otimes\Phi_\lambda$ with $u_\lambda(z)\in U_\lambda^A\otimes
+U_\lambda^B$ and the maximally entangled vector $\Phi_\lambda$ of $[\lambda]_A\otimes[\lambda]_B$ the same
+for every $z$ (\texttt{bo-schur}, the paragraph before Statement~1; Matsumoto, Eq.~(5)). So
+every vector of $\Sym^N(A\otimes B)$ has this form, and so does every state, as a mixture.
+Projecting with $\Pi_\lambda^A$ keeps the $\lambda$ term, with probability $\Tr(\Pi_\lambda^A\Gamma)$;
+Bob's type agrees; discarding both $U$ factors leaves $\Phi_\lambda$, of Schmidt rank $f^\lambda$
+(Matsumoto, Eq.~(7), the state $\sigma^n$). The mean of $\log_2f^\lambda$ is $\Tr(C_N\Gamma)$.
+
+\step{1}{5} \eqref{eq:shr-schur}: $D_\to(\Gamma)\ge c:=\Tr(C_N\Gamma)$.
+\pf Let $c>0$ and $0<R<R'<c$. On $J$ independent copies, apply $\langle1\rangle4$ to each. The
+types $\lambda_1,\dots,\lambda_J$ are independent with mean $\log_2f^{\lambda}$ equal to $c$, so
+the parties share $\Phi_K$ with $K=\prod_jf^{\lambda_j}$. Each $\log_2f^{\lambda_j}$ lies in
+$[0,N\log_2d_A]$, so its variance is at most $(N\log_2d_A)^2/4$ and Chebyshev's inequality gives
+$\Pr[\log_2K<JR']\le(N\log_2d_A)^2/(4J(c-R')^2)$. Put $L=\lfloor2^{JR}\rfloor$. Alice splits the
+Schmidt basis of $\Phi_K$ into $\lfloor K/L\rfloor$ groups of $L$ vectors and a remainder of fewer
+than $L$, measures which, and tells Bob. A full group, of probability $L\lfloor K/L\rfloor/K\ge
+1-L/K$, leaves exactly $\Phi_L$ after relabelling. The failure probability $p_J$ is at most the
+Chebyshev term plus $2^{-J(R'-R)}$, and tends to zero; by $\langle1\rangle1$(a) the output
+$\tau_J$ has $d_B(\tau_J,\Phi_L)^2\le2(1-\sqrt{1-p_J})\le2p_J$. So $R$ is achievable with one-way
+messages.
+
+\step{1}{6} Lower end of \eqref{eq:shr-window}: $D_\to(\Gamma_N[\mu])\ge N(\bar s-\varepsilon_N)$.
+\pf First, by $\langle1\rangle5$ and \texttt{bo-schur}, Statement~1, applied ray by ray,
+$\Tr(C_N\Gamma_N[\mu])=\int\bra{z;N}C_N\ket{z;N}\dd\mu\ge N(\bar s-\delta_N^S)$. Second, Devetak--Winter,
+Thm.~10, give $D_\to(\Gamma)\ge S(\Gamma_{B^N})-S(\Gamma)$. $\Gamma$ lives on
+$\Sym^NV$, so $S(\Gamma)\le\log_2D_N$. Bob's state is $\Gamma_{B^N}=\int\omega_P\dd\mu$ with
+$\omega_P=(\Tr_AP)^{\otimes N}$ of entropy $Ns(P)$. For $\mu$-almost every $P$ the support of
+$\omega_P$ lies in that of $\Gamma_{B^N}$ (a vector $v$ with $\bra v\Gamma_{B^N}\ket v=0$ has
+$\bra v\omega_P\ket v=0$ almost surely), so nonnegativity of relative entropy gives
+$S(\omega_P)\le-\Tr(\omega_P\log_2\Gamma_{B^N})$; integrating, $N\bar s\le S(\Gamma_{B^N})$.
+Hence $D_\to(\Gamma)\ge N\bar s-\log_2D_N$. Finally $D_N\le(N+1)^{r-1}$, since the first $r-1$
+occupations, each in $\{0,\dots,N\}$, determine the last.
+
+\step{1}{7} Upper end: $\EF(\Gamma_N[\mu])\le N\bar s$.
+\pf The image of $\mu$ under $P\mapsto P^{\otimes N}$ is an ensemble measure of $\Gamma_N[\mu]$,
+and $\Tr_{B^N}P^{\otimes N}=(\Tr_BP)^{\otimes N}$ has entropy $Ns(P)$.
+\qedstep{1} \pf Steps $\langle1\rangle2$--$\langle1\rangle3$ give \eqref{eq:shr-chain},
+$\langle1\rangle5$ gives \eqref{eq:shr-schur}, and $\langle1\rangle6$--$\langle1\rangle7$ the two ends
+of \eqref{eq:shr-window}. The bound on $\delta_N^S$ is \texttt{bo-schur}, Statement~1.
+\end{proof}
+
+\begin{statement}[2. One growing block: the extremes of the entropy]
+Under \usehyp{H1}--\usehyp{H2}, for the sequence $\Gamma_\bullet[\mu]=(\Gamma_N[\mu])_{N\ge1}$,
+\begin{equation}\label{eq:shr-one}
+  E_D^{\rm one}[\Gamma_\bullet[\mu]]=\operatorname{ess\,inf}_\mu s,\qquad
+  \EC^{\rm one}[\Gamma_\bullet[\mu]]=\operatorname{ess\,sup}_\mu s .
+\end{equation}
+Here the \emph{essential infimum} is the largest $c$ with $s(P)\ge c$ for $\mu$-almost every $P$,
+and the essential supremum the least $c$ with $s(P)\le c$ almost surely (dictionary). Since $s$
+is continuous, they are the least and largest values of $s$ on the support of $\mu$, the
+smallest closed set of full mass. The distillation rate is reached without any message.
+Behind \eqref{eq:shr-one} is a concentration estimate: for one condensate of reduced state $\sigma$,
+$S=S(\sigma)$, $Y=N^{-1}\log_2f^\lambda$ with $\lambda$ drawn with probability
+$\Tr(\Pi_\lambda^A\sigma^{\otimes N})$, and every $\epsilon>0$,
+\begin{equation}\label{eq:shr-tails}
+ \Pr[Y>S+\epsilon]\le\frac{v}{N\epsilon^2},\qquad
+ \Pr[Y<S-\epsilon]\le\inf_{\epsilon'>0}\frac{\epsilon'+\delta_N^S+v\log_2d_A/(N\epsilon'^2)}{\epsilon+\epsilon'},
+\end{equation}
+where $v=\sum_i\sigma_i(\log_2\sigma_i+S)^2\le4d_A/(e\ln2)^2$ is the variance of $-\log_2$ of an
+eigenvalue $\sigma_i$ drawn with probability $\sigma_i$. Both bounds are uniform in $\sigma$ and
+tend to zero as $N\to\infty$.
+\end{statement}
+
+\begin{proof}
+\step{1}{1} The setting of Matsumoto, Thms.~5 and~9.
+\pf They concern states on the symmetric subspace of $(H_A\otimes H_B)^{\otimes n}$ with
+$H_A\simeq H_B$. Embed $A$ and $B$ isometrically in $\C^d$, $d=\max(d_A,d_B)$; the embedding commutes with
+permutations of the particles, so $\Gamma_N[\mu]$ goes to a symmetric state with the same types (\texttt{bo-schur},
+paragraph before Statement~1), and both rates are unchanged, because the embedding and the local
+channel that undoes it are local operations. In his notation $d_\lambda=f^\lambda$ and
+$b_{\lambda l}=p_\lambda/f^\lambda$ for $1\le l\le f^\lambda$, with
+$p_\lambda=\Tr(\Pi_\lambda^A\Gamma_N[\mu])$. His Thm.~5 gives $\EC^{\rm one}$ as the
+\emph{probabilistic upper limit} of $X_N=-N^{-1}\log_2b_{\lambda l}$ (the infimum of the $x$ with
+$\Pr[X_N\le x]\to1$), and his Thm.~9 gives $E_D^{\rm one}$ as the probabilistic lower limit (the
+supremum of the $x$ with $\Pr[X_N\ge x]\to1$), both under the law $b$. $X_N$ depends on $\lambda$
+only, so its law is that of $-N^{-1}\log_2(p_\lambda/f^\lambda)$ with $\lambda$ drawn with
+probability $p_\lambda$. Draw $P$ from $\mu$, then $\lambda$ with probability
+$p_\lambda(P)=\Tr(\Pi_\lambda^A(\Tr_BP)^{\otimes N})$; the marginal law of $\lambda$ is $p_\lambda$.
+Write $X_N=Y_N+Z_N$ with $Y_N=N^{-1}\log_2f^\lambda$ and $Z_N=-N^{-1}\log_2p_\lambda\ge0$.
+Matsumoto's protocol for Thm.~9 (his Lemma~7) is the type measurement of each party, with no message.
+
+\step{1}{2} The upper tail in \eqref{eq:shr-tails}.
+\pf $\sigma^{\otimes N}$ commutes with $\Pi_\lambda^A$ and on its block equals
+$p_\lambda\tau_\lambda\otimes I_{[\lambda]}/f^\lambda$ (\texttt{bo-schur}, Statement~1, steps
+$\langle1\rangle1$--$\langle1\rangle2$), so every eigenvalue of $\sigma^{\otimes N}$ on that block is
+at most $1/f^\lambda$. If $f^\lambda>2^{N(S+\epsilon)}$, the whole block lies in the span of the
+eigenvectors of $\sigma^{\otimes N}$ with eigenvalue below $2^{-N(S+\epsilon)}$. The eigenvalues of
+$\sigma^{\otimes N}$ are the products $\sigma_{i_1}\cdots\sigma_{i_N}$, so the total weight of
+these eigenvectors is the probability that $N^{-1}\sum_k(-\log_2\sigma_{i_k})>S+\epsilon$ when
+the $i_k$ are drawn independently with probabilities $\sigma_i$. The mean of $-\log_2\sigma_i$ is
+$S$, so Chebyshev's inequality bounds it by $v/(N\epsilon^2)$. For the bound on $v$: $v\le\sum_i\sigma_i(\log_2\sigma_i)^2$, and
+$x(\ln x)^2\le4e^{-2}$ on $[0,1]$.
+
+\step{1}{3} The lower tail in \eqref{eq:shr-tails}.
+\pf Let $q=\Pr[Y<S-\epsilon]$ and $t=\Pr[Y>S+\epsilon']$. Since $0\le Y\le\log_2d_A$,
+$\E Y\le q(S-\epsilon)+(1-q)(S+\epsilon')+t\log_2d_A$. The mean $\E Y$ is the condensate yield
+$\bra{z;N}M_N\ket{z;N}\ge S-\delta_N^S$ (\texttt{bo-schur}, Statement~1). Rearranging,
+$q(\epsilon+\epsilon')\le\epsilon'+\delta_N^S+t\log_2d_A$; insert $\langle1\rangle2$ for $t$.
+Taking $\epsilon'=N^{-1/3}$ shows the bound tends to zero.
+
+\step{1}{4} $X_N-s(P)\to0$ in probability under the joint law.
+\pf Conditionally on $P$, \eqref{eq:shr-tails} with $\sigma=\Tr_BP$ bounds
+$\Pr[|Y_N-s(P)|>\epsilon\mid P]$ uniformly in $P$; integrate over $\mu$. For $Z_N$: there are at
+most $(N+1)^{d_A}$ types (each of at most $d_A$ row lengths lies in $\{0,\dots,N\}$), so the
+types with $p_\lambda<2^{-N\epsilon}$ carry probability at most $(N+1)^{d_A}2^{-N\epsilon}$.
+
+\step{1}{5} The probabilistic upper and lower limits of $X_N$ are $\operatorname{ess\,sup}_\mu s$ and
+$\operatorname{ess\,inf}_\mu s$.
+\pf Let $M=\operatorname{ess\,sup}_\mu s$. For $x>M$, $\Pr[X_N>x]\le\Pr[X_N-s(P)>x-M]\to0$. For
+$x<M$, the event $s(P)>(x+M)/2$ has some probability $c>0$, and
+$\Pr[X_N>x]\ge c-\Pr[|X_N-s(P)|\ge(M-x)/2]\to c$, so $\Pr[X_N\le x]\not\to1$. Thus the
+probabilistic upper limit is $M$. The lower limit is the same argument with the inequalities
+reversed.
+\qedstep{1} \pf Steps $\langle1\rangle1$ and $\langle1\rangle5$ give \eqref{eq:shr-one};
+$\langle1\rangle2$--$\langle1\rangle3$ give \eqref{eq:shr-tails}. The support description of the essential
+extremes holds because $\{s>c\}$ is open: if it meets the support it has positive mass.
+\end{proof}
+
+\begin{statement}[3. Formation as a minimum over sources, with both limits named]
+Under \usehyp{H1} and \usehyp{H3}, let $Q$ be any of $D_\to,E_D,\EC,\EF$ (repeated blocks) and put
+\[
+ q_N(\rho)=\frac1N\inf\{Q(\Gamma):\Gamma\text{ a state on }\Sym^NV,\ \Gamma^{(1)}=\rho\},\qquad
+ \bar q_N(\rho)=\frac1N\inf_{\mu\in\mathcal M(\rho)}Q(\Gamma_N[\mu]).
+\]
+Then for every $N\ge1$,
+\begin{equation}\label{eq:shr-sandwich}
+ L_N^S(\rho)\le q_N(\rho)\le\bar q_N(\rho)\le\EF(\rho),\qquad
+ \EF(\rho)-\varepsilon_N\le\bar q_N(\rho),
+\end{equation}
+and therefore, for $N\ge2$ with $u=(\log_2N/(N-1))^{1/3}$,
+\begin{equation}\label{eq:shr-limit}
+ 0\le\EF(\rho)-q_N(\rho)\le\big(d_A^2-1+\sqrt{r-1}\log_2d_A\big)u+(r+1)(\log_2d_A)u^2,\qquad
+ \EF(\rho)=\lim_{N\to\infty}q_N(\rho)=\lim_{N\to\infty}\bar q_N(\rho).
+\end{equation}
+The order of the limits is: first the repetition limit, inside $Q(\Gamma)$ (independent copies of
+one fixed block $\Gamma$; for $Q=\EF$ there is none); then the minimum over blocks with one-pair
+state $\rho$; then $N\to\infty$. The minimum $q_N$ runs over all bosonic blocks, and $\bar q_N$ over
+mixtures of condensates only; they have the same limit, and $\bar q_N$ is within $\varepsilon_N$ of it.
+\end{statement}
+
+\begin{proof}
+\step{1}{1} The upper bounds.
+\pf For $\mu\in\mathcal M(\rho)$, $\Gamma_N[\mu]$ is a state on $\Sym^NV$ (the rays of $\mu$ lie in
+$V$ almost surely, \texttt{fd-ensembles}, Statement~1) with $\Gamma_N[\mu]^{(1)}=\int P\dd\mu=\rho$.
+So $q_N\le\bar q_N$, and by \eqref{eq:shr-window}, $Q(\Gamma_N[\mu])/N\le\int s\,\dd\mu$; the infimum
+over $\mathcal M(\rho)$ of the right side is $\EF(\rho)$.
+\step{1}{2} The lower bounds.
+\pf For any feasible $\Gamma$, \eqref{eq:shr-chain} and \eqref{eq:shr-schur} give
+$Q(\Gamma)\ge D_\to(\Gamma)\ge\Tr(C_N\Gamma)=N\Tr(M_N\Gamma)\ge NL_N^S(\rho)$, since $\Gamma$ lives on
+$\Sym^NV$, where $C_N$ has the matrix elements of $NM_N$. For condensate sources, \eqref{eq:shr-window}
+gives $Q(\Gamma_N[\mu])/N\ge\int s\,\dd\mu-\varepsilon_N\ge\EF(\rho)-\varepsilon_N$.
+\qedstep{1} \pf \eqref{eq:shr-sandwich} is $\langle1\rangle1$--$\langle1\rangle2$;
+\eqref{eq:shr-limit} follows from the first inequality of \eqref{eq:shr-sandwich} and \texttt{bo-formation},
+Statement (its limit $\EF=\lim_NL_N^S$ and its rate bound in $u$), and $\varepsilon_N\to0$.
+\end{proof}
+
+\begin{statement}[4. The other order: minimum after the one-block limit]
+Under \usehyp{H1} and \usehyp{H3}, take the one-growing-block rates of Statement~2 first and minimise
+over condensate sources afterwards. Then
+\begin{equation}\label{eq:shr-wrong}
+ \inf_{\mu\in\mathcal M(\rho)}E_D^{\rm one}[\Gamma_\bullet[\mu]]=s_{\min}(V):=\min\{s(P):P\text{ a pure state of }V\},
+\end{equation}
+\begin{equation}\label{eq:shr-sharp}
+ \inf_{\mu\in\mathcal M(\rho)}\EC^{\rm one}[\Gamma_\bullet[\mu]]=s^\sharp(\rho):=
+ \min_{\mu\in\mathcal M(\rho)}\operatorname{ess\,sup}_\mu s\ \ge\ \EF(\rho),
+\end{equation}
+the last minimum being attained by a law with at most $r^2$ atoms. Equality $s^\sharp(\rho)=\EF(\rho)$
+holds exactly when $\rho$ has a \emph{flat} optimal law (one on which $s$ is almost surely constant).
+So the order of Statement~3 is needed: under \usehyp{H4}, whenever $V$ contains a product vector the
+distillation answer \eqref{eq:shr-wrong} is $0<\EF(\rho)$. Examples:
+(i) for the dictionary's $\rho_s$, $0<s<1$: $s_{\min}=0$ and $s^\sharp=\EF=F(s)$;
+(ii) for $A=B=\C^3$ and $\rho=\tfrac12\ket{00}\bra{00}+\tfrac12\ket\Psi\bra\Psi$,
+$\Psi=(\ket{11}+\ket{22})/\sqrt2$: $s_{\min}=0$, $\EF(\rho)=\tfrac12$, $s^\sharp(\rho)=1$.
+\end{statement}
+
+\begin{proof}
+\step{1}{1} Every pure state $P_z$ of $V$ is an atom of some $\mu\in\mathcal M(\rho)$, with weight
+$w=1/\bra z\rho^{-1}\ket z>0$.
+\pf $\rho-w\ket z\bra z=\sqrt\rho\,(I-w\ket{y}\bra y)\sqrt\rho$ with $y=\rho^{-1/2}z$, and
+$w\norm y^2=1$, so the middle factor is a projector. Decompose the positive remainder in its eigenbasis.
+
+\step{1}{2} \eqref{eq:shr-wrong}.
+\pf By Statement~2 the left side is $\inf_\mu\operatorname{ess\,inf}_\mu s$. Every $\mu\in\mathcal M(\rho)$ is carried by
+rays of $V$, so $\operatorname{ess\,inf}_\mu s\ge s_{\min}(V)$; the minimum exists because $s$ is continuous on a compact set. A law with an atom at a minimiser
+(step $\langle1\rangle1$) has $\operatorname{ess\,inf}_\mu s\le s_{\min}(V)$.
+
+\step{1}{3} The infimum in \eqref{eq:shr-sharp} is attained by a finite law.
+\pf By Statement~2 the left side is $m_*=\inf_\mu\operatorname{ess\,sup}_\mu s$. For $m\ge0$ let
+$K_m=\{P\text{ in }V:s(P)\le m\}$, a compact set. A law with $\operatorname{ess\,sup}s\le m$ is carried by $K_m$, so
+$\rho$ lies in the closed convex hull of $K_m$, which by Carath\'eodory's theorem in the real space
+of trace-one Hermitian matrices on $V$ (dimension $r^2-1$) is the set of mixtures of at most $r^2$
+points of $K_m$. Take $m_k\downarrow m_*$ and such mixtures; along a subsequence the weights and the points
+converge, and the limit points lie in every $K_{m_k}$, hence in $K_{m_*}$. The limit is a law
+with mean $\rho$ and $\operatorname{ess\,sup}s\le m_*$.
+
+\step{1}{4} $s^\sharp(\rho)\ge\EF(\rho)$, with equality exactly for a flat optimal law.
+\pf For every $\mu$, $\operatorname{ess\,sup}_\mu s\ge\int s\,\dd\mu\ge\EF(\rho)$. A flat optimal law has
+$\operatorname{ess\,sup}s=\EF$. Conversely, if $s^\sharp=\EF$, the law of $\langle1\rangle3$ has
+$\int s\,\dd\mu\le\operatorname{ess\,sup}s=\EF\le\int s\,\dd\mu$, so it is optimal and $s=\EF$ almost surely.
+
+\step{1}{5} The examples.
+\pf (i) The ray of $\ket{00}\in V$ has $s(P)=0$. Statement~5, step $\langle1\rangle1$, gives a flat optimal law of $\rho_s$.
+(ii) A ray $P$ of $a\ket{00}+b\Psi$ in $V$ has Alice state $\mathrm{diag}(x,(1-x)/2,(1-x)/2)$, $x=|a|^2$, so
+$s(P)=h_2(x)+1-x\ge1-x$, with equality only at $x\in\{0,1\}$. Any $\mu\in\mathcal M(\rho)$ has mean
+$x$ equal to $\bra{00}\rho\ket{00}=\tfrac12$, so $\int s\,\dd\mu\ge\tfrac12$, attained by the law
+$\tfrac12\delta_{\ket{00}}+\tfrac12\delta_\Psi$, and only by laws with $x\in\{0,1\}$ almost surely,
+that is, only by this one: so $\EF(\rho)=\tfrac12$ and no optimal law is flat. On $[0,\tfrac12]$
+the function $h_2(x)+1-x$ is concave with values $1$ and $\tfrac32$ at the ends, so it is at least $1$
+there; every law of mean $x=\tfrac12$ puts positive mass on $x\le\tfrac12$, so
+$\operatorname{ess\,sup}s\ge1$, and the optimal law attains $1$. Hence $s^\sharp(\rho)=1$.
+\qedstep{1} \pf Steps $\langle1\rangle2$--$\langle1\rangle5$.
+\end{proof}
+
+\begin{statement}[5. Distillation from copies of $\rho$ is not a roof]
+For the dictionary's two-qubit family $\rho_s=(I+sX)/2$ on $\mathrm{span}\{\ket{00},\ket{11}\}$,
+$0<s<1$, put $q=\tfrac12(1-\sqrt{1-s^2})$ (the dictionary's $t_*$), $p=(1-s)/2$ and
+$g(x)=h_2(x)-4x(1-x)$. Then
+\begin{equation}\label{eq:shr-c9}
+ D_\to(\rho_s)=E_D(\rho_s)=1-h_2(p)\ <\ F(s)=\EF(\rho_s)=\EC(\rho_s),\qquad
+ F(s)-E_D(\rho_s)=g(q)+g(p)>0 .
+\end{equation}
+On every pure state $P$ of $A\otimes B$, $D_\to(P)=E_D(P)=\EC(P)=\EF(P)=s(P)$, and a convex roof
+equals its cost on pure states. Hence there is no function $f$ on pure states with
+$\roof_f=E_D$, nor with $\roof_f=D_\to$, on all states: $E_D$ and $D_\to$ are not roofs. $\EC$ is a
+roof exactly when $\EC=\EF$ on all states.
+\end{statement}
+
+\begin{proof}
+\step{1}{1} $\EF(\rho_s)=F(s)$, attained by the flat law
+$\tfrac12\delta_{\psi_1}+\tfrac12\delta_{\psi_2}$, $\psi_1=\sqrt{1-q}\ket{00}+\sqrt q\ket{11}$,
+$\psi_2=\sqrt q\ket{00}+\sqrt{1-q}\ket{11}$.
+\pf This is \texttt{rf-flat}, Statement~2, at concurrence $\kappa=s$. Directly: the ray $P$ of
+$a\ket{00}+b\ket{11}$ has entropy $s(P)=F(c)$ with $c=2|ab|$, since $|a|^2$ solves $x(1-x)=c^2/4$. For any
+$\mu\in\mathcal M(\rho_s)$, $s/2=\bra{00}\rho_s\ket{11}=\int a\bar b\,\dd\mu$, so $\int c\,\dd\mu\ge s$.
+$F$ is increasing and convex on $[0,1]$: with $\sqrt{1-c^2}=\tanh y$, $F'(c)=y/(\sinh y\ln2)$,
+which increases as $c$ increases ($y$ decreases). By Jensen, $\int s(P)\,\dd\mu\ge F(\int c\,\dd\mu)\ge F(s)$. The two
+rays have $c=2\sqrt{q(1-q)}=s$, diagonal mean $\tfrac12$ and off-diagonal mean $\sqrt{q(1-q)}=s/2$.
+
+\step{1}{2} $\EC(\rho_s)=F(s)$.
+\pf The support is Vidal--D\"ur--Cirac's subspace of Example~1, their Eq.~(7), on which tracing out
+$B$ is entanglement-breaking; their Theorem, Eq.~(12), with $\sigma_{ab}=\rho_s^{\otimes(n-1)}$ and
+induction gives $\EF(\rho_s^{\otimes n})=n\EF(\rho_s)$, and Hayden--Horodecki--Terhal, Thm.~1,
+Eq.~(7), give $\EC=\lim_n\EF(\rho_s^{\otimes n})/n$. In their Eq.~(2) notation $\rho_s=\rho_p$ with
+$p=(1-s)/2$, because $\rho_s=\tfrac{1+s}2\ket{\Phi^+}\bra{\Phi^+}+\tfrac{1-s}2\ket{\Phi^-}\bra{\Phi^-}$,
+and their Eq.~(3) is $h_2(\tfrac12+\sqrt{p(1-p)})=h_2(q)$.
+
+\step{1}{3} $D_\to(\rho_s)\ge1-h_2(p)\ge E_D(\rho_s)$.
+\pf Lower: Devetak--Winter, Thm.~10, with $S(\rho_B)=1$ ($\rho_B=I/2$) and $S(\rho_s)=h_2(p)$ (eigenvalues
+$(1\pm s)/2$). Upper: $\rho_s$ is Bell-diagonal with largest eigenvalue $\beta_0=(1+s)/2\ge\tfrac12$, and
+Rains, Eq.~(47) and the sentence after it, bounds the rate of separable distillation by
+$1-h_2(\beta_0)$; separable maps contain LOCC (step $\langle1\rangle2$ of Statement~1), and his rate allows
+any subsequence of block lengths, so it bounds $E_D$. Vidal--D\"ur--Cirac quote the value as their
+Eq.~(4), $E_d(\rho_p)=1-H_2(p)$, citing the hashing protocol and Rains for optimality (their note
+[13]). Rains' argument for Eq.~(47) is written with asymptotic estimates ($\simeq$); this node uses the
+bound as cited and has not re-derived it. With $D_\to\le E_D$ the two equal $1-h_2(p)$.
+
+\step{1}{4} The gap identity and its sign.
+\pf $4q(1-q)=s^2$ and $4p(1-p)=1-s^2$, so $F(s)-(1-h_2(p))=h_2(q)+h_2(p)-1=g(q)+g(p)$. On $[0,\tfrac12]$,
+$g(0)=g(\tfrac12)=0$, $g'(\tfrac12)=0$ and $g''(x)=8-1/(x(1-x)\ln2)$, which is negative below the
+point $x_0$ with $x_0(1-x_0)=1/(8\ln2)$ and positive above it. On $[x_0,\tfrac12)$, $g$ is strictly convex
+with $g'(\tfrac12)=0$, so it decreases strictly to $0$; on $(0,x_0]$ it is concave with $g(0)=0<g(x_0)$.
+So $g>0$ on $(0,\tfrac12)$, and $q,p\in(0,\tfrac12)$ for $0<s<1$.
+
+\step{1}{5} On pure states all four rates equal $s(P)$, and a roof equals its cost there.
+\pf A law with barycentre $P$ is carried by the rays of $\supp P$, a single ray (\texttt{fd-ensembles},
+Statement~1), so $\mathcal M(P)=\{\delta_P\}$ and $\roof_f(P)=f(P)$; in particular $\EF(P)=s(P)$.
+Devetak--Winter, Thm.~10, gives $D_\to(P)\ge S(\Tr_AP)-0=s(P)$, and \eqref{eq:shr-chain} closes the chain.
+\qedstep{1} \pf Steps $\langle1\rangle1$--$\langle1\rangle4$ give \eqref{eq:shr-c9}. If $\roof_f=E_D$ on all
+states, then $f(P)=E_D(P)=s(P)$ on pure states by $\langle1\rangle5$, so $E_D=\roof_{s(\cdot)}=\EF$ everywhere, which fails at
+$\rho_s$. The same holds for $D_\to$. For $\EC$ the same argument gives $f=s$, so $\EC$ is a roof only if it
+is $\roof_{s(\cdot)}=\EF$, and conversely.
+\end{proof}
+
+\paragraph{Check (two qubits).}
+\texttt{test/sh-rates/check\_sh-rates.py} writes \texttt{runs/sh-rates/check\_sh-rates.json}
+(command, commit, seed $20261208$, tolerance $10^{-12}$; all assertions pass, well under two minutes).
+(A) For the coin source of the opening paragraph, $V=\mathrm{span}\{\ket{00},\ket{11}\}$, $r=2$,
+$\bar s=\tfrac12$, the two computable lower bounds on $D_\to(\Gamma_N[\mu])/N$ from steps
+$\langle1\rangle5$--$\langle1\rangle6$ of Statement~1 are evaluated from exact spectra and exact
+type probabilities for $N\in\{1,\dots,6,8,12,16,32,64\}$. The hashing value lies between
+$\bar s-\log_2(N+1)/N$ and $\bar s$ (at $N=4$: $0.468525$ against $-0.080482$ and $0.5$; at
+$N=64$: $0.500000$, i.e.\ within $10^{-6}$ of $\bar s$), and the Schur yield between
+$\bar s-\delta_N^S$ and $\bar s$ (at $N=64$: $0.445566$ against $0.342363$). So at this source the
+hashing route closes the window far faster than the bound $\varepsilon_N$ says. (B) Under the
+exact law of Matsumoto's variable $X_N$ for the same source, the probabilities of
+$X_N\le0.1$, $0.1<X_N<0.9$, $X_N\ge0.9$ are $(0.505371,0.342285,0.152344)$ at $N=10$ and
+$(0.5,0,0.5)$ to six digits at $N=100,1000,4000$: two lumps at $\operatorname{ess\,inf}s=0$ and
+$\operatorname{ess\,sup}s=1$. For one condensate with Alice spectrum $(0.8,0.2)$ and $\epsilon=0.1$, the exact tails
+$\Pr[Y>S+\epsilon]$, $\Pr[Y<S-\epsilon]$ are $1.6\times10^{-6}$ and $2.2\times10^{-4}$ at $N=1000$, against the
+bounds \eqref{eq:shr-tails} $0.064$ and $0.78$: valid, and loose. (C) At $s=\tfrac12$:
+$E_D(\rho_s)=0.1887218755$, $\EF(\rho_s)=\EC(\rho_s)=0.3545789027$, gap $0.1658570271=g(q)+g(p)$ with
+$g(q)=0.1045789027$, $g(p)=0.0612781245$; the hashing value equals $E_D$ to $10^{-12}$. Exact (sympy):
+$4q(1-q)=s^2$, $4p(1-p)=1-s^2$, the flat two-ray law has mean $\rho_s$, and the atom $\ket{00}$ has
+largest weight $(1-s^2)/2$. On grids, $g>0$ on $(0,\tfrac12)$ and $F(s)>1-h_2((1-s)/2)$ on
+$(0,1)$. For example (ii) of Statement~4 the formula $s(P)=h_2(x)+1-x$ holds to $10^{-12}$ on 200
+random rays, and its least value on $x\in[0,\tfrac12]$ is $1$. (D) At $s=\tfrac12$, numerical dual
+lower bounds give $L_N^S(\rho_s)\ge0.031831,\ 0.139769,\ 0.299049$ at $N=3,8,64$ (the first agrees
+with \texttt{bo-formation}'s closed form at $N=3$), all below $\EF=0.354579$, next to the bound
+$\EF-\log_2(N+1)/N$ for condensate sources, $-0.312088,\ -0.041662,\ 0.260479$. All numbers are
+floating-point (numerical) except those marked exact.
+
+\begin{remark}[Closest prior results, and what is new]
+Matsumoto (2007), Thms.~5 and~9, give the cost and the distillable entanglement of any sequence of
+symmetric states as the probabilistic upper and lower limits of $-N^{-1}\log_2(p_\lambda/f^\lambda)$;
+Matsumoto--Hayashi and \texttt{bo-schur} give the yield on one condensate; Devetak--Winter, Thm.~10,
+is the hashing bound; Hayden--Horodecki--Terhal give $\EC$ as regularised formation. New here:
+the evaluation of Matsumoto's limits for every mixture of condensates as the essential extremes of
+$s$, with explicit uniform tails \eqref{eq:shr-tails}; the window \eqref{eq:shr-window} that puts all four
+repeated-block rates within $\min\{\log_2D_N/N,\delta_N^S\}$ of the mean; formation as a
+minimum over sources with the order of limits named and an explicit rate \eqref{eq:shr-limit}; the
+other order \eqref{eq:shr-wrong}--\eqref{eq:shr-sharp} and its link with flat laws; and the elementary
+gap identity \eqref{eq:shr-c9}. That $E_D(\rho_p)<\EC(\rho_p)$ is stated by Vidal--D\"ur--Cirac after
+their Eq.~(4).
+\end{remark}
+
+\begin{remark}[Not established here]
+(a) The upper bound $E_D(\rho_s)\le1-h_2(p)$ is cited from Rains, Eq.~(47), whose argument this node
+has not re-derived; the lower bound and everything else in \eqref{eq:shr-c9} is proved here or in
+accepted nodes. (b) Whether $q_N(\rho)<\bar q_N(\rho)$ at finite $N$ (whether non-condensate blocks
+are operationally cheaper) is open; the check gives only lower bounds. (c) Whether $\EC$ is a
+roof, i.e.\ whether $\EC=\EF$ for all states, is not settled in this repository (plan item C7,
+drafted only). (d) Statement~4 minimises the one-block rates over condensate sources only, not over
+all sequences of bosonic blocks with one-pair state $\rho$. (e) The rate in \eqref{eq:shr-limit} is
+that of \texttt{bo-formation}; for condensate sources alone the much faster $\varepsilon_N$ holds.
+\end{remark}
+
+\begin{remark}[Proposed dictionary entries]
+\emph{Maximally entangled pair} $\Phi_K=K^{-1/2}\sum_{i\le K}\ket{ii}$ (so an ebit is $\Phi_2$).
+\emph{Error of a protocol}: the Bures distance $d_B$ between output and target; equivalent to fidelity
+tending to one. \emph{Entropy of a ray} $s(P)=S(\Tr_BP)$, the cost of $\EF$ written as a function of
+$P$. \emph{Repeated-block and one-block rates}: $Q(\Gamma)$ for independent copies of the block $\Gamma$
+(already in the dictionary entry on formation, cost, distillation); $E_D^{\rm one}[\omega_\bullet]$,
+$\EC^{\rm one}[\omega_\bullet]$ for a sequence of single blocks of growing size (Matsumoto's $E_d,E_c$).
+\emph{Separable map}: $\omega\mapsto\sum_x(A_x\otimes B_x)\omega(A_x\otimes B_x)^\dagger$; contains LOCC.
+$\varepsilon_N$, $q_N$, $\bar q_N$, $s_{\min}(V)$, $s^\sharp(\rho)$ and $g$ are local to this node.
+\end{remark}
+
+\paragraph{References fetched.}
+E.~M.~Rains, ``Entanglement purification via separable superoperators'', arXiv:quant-ph/9707002v3
+(the upper bound on $E_D$ of Bell-diagonal states, Eq.~(47); cited by Vidal--D\"ur--Cirac, note [13]), in
+\begin{itemize}[leftmargin=1.5em]
+\item \texttt{refs/rains-1997-separable-superoperators-quant-ph-9707002/}.
+\end{itemize}
+The other sources were already on disk, in the folders
+\begin{itemize}[leftmargin=1.5em]
+\item \texttt{matsumoto-2007-symmetric-entanglement-0708.3129} (Matsumoto 2007),
+\item \texttt{devetak-2003-distillation-quant-ph-0306078} (Devetak--Winter),
+\item \texttt{hayden-2000-entanglement-cost-quant-ph-0008134} (Hayden--Horodecki--Terhal),
+\item \texttt{vidal-2001-entanglement-cost-mixed-quant-ph-0112131} (Vidal--D\"ur--Cirac).
+\end{itemize}
+
+\begin{remark}[Is this the natural form?]
+The heart of the node is one sentence: a mixture of condensates is a classical random pure state
+shared by all its particles, so many repetitions see its mean entropy and a single block sees its
+extremes. Statement~1 says it for repetitions, with every operational rate squeezed into a window of
+width $\log_2D_N/N$; this makes the block nearly \emph{reversible}, $\EC-D_\to\le N\varepsilon_N$, in
+contrast with copies of $\rho_s$, where $\EC-E_D=g(q)+g(p)>0$ (Statement~5). The difference is the
+shared draw: $\rho^{\otimes N}$ has the same one-pair state as $\Gamma_N[\mu]$ but is not bosonic,
+and nobody can learn which pure state was prepared. Seen this way, Statement~3 is almost a
+definition: the roof is the least mean of a source, and Statement~1 says every rate measures the mean.
+The non-trivial half is the minimum over all bosonic blocks, which needs \texttt{bo-formation}. A more
+natural headline may therefore be $\EF(\rho)=\min_{\mu\in\mathcal M(\rho)}\lim_N Q(\Gamma_N[\mu])/N$ for every
+$Q$, with the bosonic relaxation $q_N$ as a corollary. Statement~4 says where flat laws enter
+operationally: they are exactly the states whose formation is also a one-shot, single-draw preparation
+cost.
+\end{remark}
