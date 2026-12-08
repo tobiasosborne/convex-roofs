@@ -1,0 +1,231 @@
+\nodehead{bo-schur}{How much entanglement does a permutation measurement yield?}{draft}
+  {Dictionary entries on bipartite orbitals, Schur sectors, yield and level minima.
+  Matsumoto--Hayashi, Eqs.~(1)--(2) and Lemma~1 (\texttt{in-mh}).
+  Node \texttt{rf-duality}, attainment in \emph{Graph, witnesses and optimal laws}}
+
+\hyp{H1}{$A,B$ are finite-dimensional complex Hilbert spaces of positive dimensions
+$d_A,d_B$. The condensate has $N\ge1$ particles in one unit orbital $z\in A\otimes B$,
+with reduced state $\sigma=ZZ^\dagger$ on $A$. All entropies are in bits.}
+\hyp{H2}{For a split, $k,l\ge1$ are integers. For a level minimum, $\rho$ is any
+density matrix on $A\otimes B$ and $V=\supp\rho$. The prescribed first marginal
+is the state of one whole pair $AB$.}
+
+For two of Alice's qubits, swapping them has just two eigenspaces. The symmetric
+space is spanned by $\ket{00},(\ket{01}+\ket{10})/\sqrt2,\ket{11}$ and the
+antisymmetric space by $(\ket{01}-\ket{10})/\sqrt2$. On each space the swap
+acts by a single sign. There are three copies of the plus action and one of the
+minus action. Each action uses just one coordinate.
+
+For more particles the permutations can also mix coordinates. The decomposition
+we use (Schur--Weyl duality, Matsumoto--Hayashi, Eqs.~(1)--(2)) is
+\[
+ A^{\otimes N}=\bigoplus_\lambda U_\lambda^A\otimes[\lambda].
+\]
+A Young diagram $\lambda$ is a list of positive nonincreasing row lengths
+summing to $N$, drawn as left-aligned rows of boxes. Here it has at most $d_A$
+rows. The permutations act on $[\lambda]$ by unitary matrices with no proper
+nonzero common invariant subspace (an irreducible action). Different diagrams
+give actions inequivalent under any change of basis. The dimension $f^\lambda$
+counts the coordinates of this action. The dimension of $U_\lambda^A$ counts
+its copies. Applying the same unitary to every slot acts on $U_\lambda^A$ and
+leaves $[\lambda]$ alone. The projector $\Pi_\lambda^A$ selects the whole
+block. For two qubits the plus and minus blocks have diagrams $(2)$ and $(1,1)$,
+respectively, so both yields are $\log_2 1=0$.
+
+When Alice measures the diagram on a condensate and announces $\lambda$, Bob's
+diagram agrees and their two permutation factors share the state
+$(f^\lambda)^{-1/2}\sum_{i=1}^{f^\lambda}\ket i_A\ket i_B$, separate from
+the state of their two $U$ factors (Matsumoto--Hayashi, Lemma~1).
+Discarding those $U$ factors leaves a maximally entangled pair of Schmidt
+rank $f^\lambda$, with $\log_2 f^\lambda$ bits of entanglement.
+For unequal local dimensions the smaller space embeds in the larger one by
+adding unused basis states. This embedding intertwines all slot permutations,
+so measuring their type on the embedded state gives the original type.
+Weighting each outcome by its bits gives the labelled observable
+$C_N=\sum_\lambda(\log_2 f^\lambda)\Pi_\lambda^A\otimes I_{B^{\otimes N}}$.
+The dictionary's $M_N$ divides this yield by $N$ and compresses it to the
+bosonic space by taking matrix elements between vectors in that space.
+
+\begin{statement}[Yield on one condensate]
+Under \usehyp{H1}, with $\delta_N^S$ taken on Alice's space as in the dictionary,
+\begin{equation}\label{eq:bo-schur-symbol}
+ 0\le S(\sigma)-\bra{z;N}M_N\ket{z;N}
+ \le \delta_N^S = \frac{1}{N}\log_2\sum_\lambda\dim U_\lambda^A
+ \le \frac{1}{N}\log_2\binom{N+d_A^2-1}{N}.
+\end{equation}
+The bound is uniform in $z$ and $d_B$, with no dependence on $r$ or
+$\lambda_{\min}$. At fixed $d_A$ it tends to zero.
+\end{statement}
+
+\begin{proof}
+\step{1}{1} A matrix commuting with every slot permutation has the form
+$\bigoplus_\lambda X_\lambda\otimes I_{[\lambda]}$.
+\pf Take matrix entries between copy coordinates in $U_\lambda^A$ and $U_\mu^A$.
+Each entry is a map $T:[\mu]\to[\lambda]$ respecting every permutation.
+Its kernel and image are invariant. By irreducibility a nonzero such map
+would be an isomorphism, which excludes $\lambda\ne\mu$. Within a single type
+a commuting map has an eigenvalue $c$ over $\C$ and the kernel of $T-cI$
+is a nonzero invariant subspace, so $T=cI$. The scalars form $X_\lambda$.
+
+\step{1}{2} The exact entropy deficit for the block of $N$ particles is
+\begin{equation}\label{eq:bo-schur-deficit}
+ NS(\sigma)-\bra{z;N}C_N\ket{z;N}
+ = H(p)+\sum_{\lambda:p_\lambda>0}p_\lambda S(\tau_\lambda)
+ = S\!\left(\bigoplus_{\lambda:p_\lambda>0}p_\lambda\tau_\lambda\right).
+\end{equation}
+\pf Tracing out Bob leaves $\sigma^{\otimes N}$, which commutes with every
+permutation. By step $\langle1\rangle1$ its block of weight
+$p_\lambda=\Tr(\Pi_\lambda^A\sigma^{\otimes N})>0$ has the form
+$p_\lambda\tau_\lambda\otimes I_{[\lambda]}/f^\lambda$, where $\tau_\lambda$
+is a density matrix on $U_\lambda^A$. If $t_{\lambda j}$ is an eigenvalue of
+$\tau_\lambda$, that block contributes $p_\lambda t_{\lambda j}/f^\lambda$
+repeated $f^\lambda$ times. Summing $-x\log_2 x$ over these entries, with
+$0\log_2 0=0$, gives \eqref{eq:bo-schur-deficit} because the entropy of the tensor
+power is $NS(\sigma)$ by its product eigenvalues, and the mean yield is
+$\sum_\lambda p_\lambda\log_2 f^\lambda$.
+The matrix on the right has trace one on a space of dimension at most
+$\sum_\lambda\dim U_\lambda^A$. The entropy of a probability vector lies
+between zero and the log of its length (the uniform law maximises entropy).
+Dividing by $N$ gives the first two inequalities in \eqref{eq:bo-schur-symbol}.
+
+\step{1}{3} Count the dimension of the space of commuting matrices in two bases.
+\pf In step $\langle1\rangle1$ each $X_\lambda$ is arbitrary, so that dimension is
+$\sum_\lambda(\dim U_\lambda^A)^2$. In a basis of $A$, matrices on $A^{\otimes N}$
+have as a basis all words of length $N$ in the $d_A^2$ matrix units $\ket i\bra j$.
+Conjugation by a slot permutation reorders each word. An invariant matrix has
+one free coefficient for each list of letter counts. Such a list splits $N$
+identical marks into $d_A^2$ groups, using $d_A^2-1$ separators. Thus
+\[
+  \sum_\lambda(\dim U_\lambda^A)^2=\binom{N+d_A^2-1}{N}.
+\]
+Each positive integer $u$ satisfies $u\le u^2$.
+\qedstep{1} \pf Steps $\langle1\rangle2$--$\langle1\rangle3$ give
+\eqref{eq:bo-schur-symbol}. For fixed $d_A$ the binomial is a polynomial
+in $N$ of degree $d_A^2-1$, so its logarithm divided by $N$ tends to zero.
+\end{proof}
+
+\begin{statement}[Joining two groups of particles]
+On Alice's labelled slots, using $C_m$ for the dictionary's yield before
+compression and suppressing Bob's identity,
+\begin{equation}\label{eq:bo-schur-operator}
+  C_{k+l}\succeq C_k\otimes I_{A^{\otimes l}}+I_{A^{\otimes k}}\otimes C_l .
+\end{equation}
+Here $X\succeq Y$ means $\bra v(X-Y)\ket v\ge0$ for every vector $v$.
+For any state $\Gamma$ supported on $\Sym^{k+l}V$, this gives
+\begin{equation}\label{eq:bo-schur-marginals}
+ (k+l)\Tr(M_{k+l}\Gamma)\ge
+ k\Tr(M_k\Gamma^{(k)})+l\Tr(M_l\Gamma^{(l)}).
+\end{equation}
+Minimising $\Tr(M_m\Gamma)$ over states on $\Sym^m V$ with
+$\Gamma^{(1)}=\rho$ gives the level $L_m^S(\rho)$. Under \usehyp{H2} these levels obey
+\begin{align}
+ (k+l)L_{k+l}^S(\rho)&\ge kL_k^S(\rho)+lL_l^S(\rho),
+ & L_{2N}^S(\rho)&\ge L_N^S(\rho),\label{eq:bo-schur-levels}\\
+ 0&\le L_N^S(\rho)\le\EF(\rho) &&(N\ge1).\label{eq:bo-schur-formation}
+\end{align}
+\end{statement}
+
+\begin{proof}
+\step{1}{1} The two small diagrams $\alpha,\beta$ and the full diagram $\lambda$
+can be measured together.
+\pf Split the labelled slots into their first $k$ and last $l$. A matrix commuting
+with permutations within each group has, on each $(\alpha,\beta)$ block, the form
+\[
+ X_{\alpha\beta}\otimes I_{[\alpha]}\otimes I_{[\beta]},
+ \qquad X_{\alpha\beta}\ \text{on }U_\alpha^A\otimes U_\beta^A,
+\]
+with zero entries between different blocks. Indeed, apply the commuting-matrix
+argument of the first proof to the first group with the last group's coordinates
+as spectators, then to the last group. The full projector $\Pi_\lambda^A$
+commutes with permutations in both groups, so has this form. It commutes with
+both small block projectors, which also commute with one another.
+
+\step{1}{2} Every nonzero joint block satisfies $f^\lambda\ge f^\alpha f^\beta$.
+\step{2}{1} The action of the two groups on $[\alpha]\otimes[\beta]$ is irreducible.
+\pf The orthogonal projector onto an invariant subspace commutes with these
+unitary actions, since the orthogonal complement is also invariant.
+The same two applications of the commuting-matrix argument now have one copy
+coordinate each, so this projector is scalar, either zero or the identity.
+\step{2}{2} There is an injective map from $[\alpha]\otimes[\beta]$ into $[\lambda]$.
+\pf On a nonzero joint block choose a nonzero copy vector $u$ in the range of
+$X_{\alpha\beta}$ for $\Pi_\lambda^A$ in step $\langle1\rangle1$.
+Then $v\mapsto u\otimes v$ maps into $U_\lambda^A\otimes[\lambda]$ and
+respects the within-group permutations. Taking one coordinate in $U_\lambda^A$
+gives a nonzero map for at least one choice of coordinate. It still respects
+both groups, so its kernel is invariant and must be zero by step $\langle2\rangle1$.
+Comparing dimensions gives the claim.
+
+\step{1}{3} Take the logarithm on each joint block and then the expectation in $\Gamma$.
+\pf Step $\langle1\rangle2$ gives $\log_2 f^\lambda\ge
+\log_2 f^\alpha+\log_2 f^\beta$, the two eigenvalues compared in
+\eqref{eq:bo-schur-operator}. Step $\langle1\rangle1$ exhausts the labelled
+space by these blocks. Tensoring with Bob's identity preserves positivity.
+The full yield commutes with simultaneous permutations of all pairs. A yield on
+a fixed group need not preserve $\Sym^{k+l}(A\otimes B)$, and even the full yield
+need not preserve a prescribed $\Sym^{k+l}V$. For a state supported there,
+inserting the support projector on both sides of any observable leaves its
+expectation unchanged. Taking partial traces in the two fixed-group terms
+therefore gives \eqref{eq:bo-schur-marginals}. Each group marginal is supported
+on its own symmetric power of $V$, since symmetrising just those slots already
+fixes every vector in $\Sym^{k+l}V$.
+
+\step{1}{4} Each group is feasible for its own level, and an optimal preparation
+is feasible at every level.
+\pf When $\Gamma^{(1)}=\rho$, symmetry gives the same one-pair state $\rho$
+in either group. Bound each term on the right of \eqref{eq:bo-schur-marginals}
+by its minimum, minimise the left, and set $k=l=N$ for the doubling inequality.
+For the upper bound, the orbital cost $S(ZZ^\dagger)$ is continuous, including
+at zero eigenvalues. By the attainment statement of \texttt{rf-duality}, choose
+an optimal ensemble $\rho=\sum_i p_i P_{z_i}$ of this cost. Its lift
+$\sum_i p_i P_{z_i}^{\otimes N}$ has first marginal $\rho$, and its expectation
+of $M_N$ is at most $\sum_i p_i S(Z_i Z_i^\dagger)=\EF(\rho)$ by
+\eqref{eq:bo-schur-symbol}. This lift also makes the feasible set nonempty.
+The set is closed in the compact set of density matrices, so each level minimum
+exists. Every sector value is nonnegative since $f^\lambda\ge1$.
+\qedstep{1} \pf Steps $\langle1\rangle1$--$\langle1\rangle4$ give
+\eqref{eq:bo-schur-operator}--\eqref{eq:bo-schur-formation}.
+\end{proof}
+
+\begin{remark}[Closest prior result]
+Matsumoto--Hayashi, Eqs.~(1)--(2) and Lemma~1, identify the two permutation
+factors and the entangled state they share. For equal local dimensions their
+Eq.~(3) compares the yield per pair for a specified diagram with the entropy of
+its normalised row lengths, with coefficient $(d_A^2+2d_A)/(2N)$ on
+$\log_2(N+d_A)$. Equation~\eqref{eq:bo-schur-deficit} here accounts for the
+loss in the \emph{mean} yield directly from the spectrum of Alice's state.
+The block comparison then applies to any state of the labelled particles.
+\end{remark}
+
+\paragraph{Check.}
+For two qubits, \texttt{test/bo-schur/check\_bo-schur.py} builds the Young
+projectors on Alice's bit strings for $1\le N\le6$. It sums the permutation
+matrices with integer weights, keeping $N!$ as a common denominator.
+A product orbital has zero gap at all six levels. For a Bell orbital at $N=3$,
+the two diagrams occur with equal probability, giving zero or one bit for the
+whole block. At $N=6$ its probabilities, in order of increasing second-row
+length, are $(7,25,27,5)/64$. Its yield per pair is
+$(30\log_2 5+27\log_2 9)/384\simeq0.404285984077$ bits and $\delta_6^S=2/3$.
+The script checks both endpoint bounds by integer arithmetic. For all nine
+splits $1\le k,l\le3$, integer joint projector ranks give least eigenvalue
+exactly zero in \eqref{eq:bo-schur-operator}. Dense numerical diagonalisation
+gives absolute error below $6.1\times10^{-16}$.
+For 32 normalised complex Gaussian orbitals (seed 20261208), all 192 condensate
+bounds held at absolute tolerance $10^{-10}$. The largest yield difference
+between a dense trace and a calculation in a Schmidt basis was below
+$6.2\times10^{-16}$ bits per pair.
+
+\begin{remark}[Proposed dictionary entries]
+In the Schur error term, write $U_\lambda^A$ explicitly. In the Schur yield
+entry, distinguish the labelled observable in \eqref{eq:bo-schur-operator}
+from its compression for a level minimum. The Bell orbital at $N=3$ illustrates
+the distinction for $V$ spanned by that orbital. Its condensate has positive
+weight at both yields, so applying $C_3$ takes it outside the condensate line.
+\end{remark}
+
+\begin{remark}[Is this the natural form?]
+Equation~\eqref{eq:bo-schur-deficit} says exactly where the missing bits
+went. They are the uncertainty of the measured diagram and the mean entropy
+still in Alice's $U$ factor once she knows the diagram. Counting the available
+coordinates gives a bound valid for every orbital, including those with zero
+Schmidt weights.
+\end{remark}

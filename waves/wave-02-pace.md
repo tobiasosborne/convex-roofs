@@ -12,3 +12,4 @@
 | 09:23 | (reading of 09:22) | | | | review rf-duality + rf-continuity r1 (Opus) |
 | 09:23:35 | go | go | hold | hold | review bo-lift + bo-gap r1 (Opus). **Slip:** run 58 s after the previous one, against the decision above. Next run not before 09:28:35 |
 | 09:24 | (reading of 09:23:35) | | | | review bo-freebose r1 (Opus) |
+| 09:27 | (reading of 09:23:35) | | | | review bo-schur r1 (Opus) |
