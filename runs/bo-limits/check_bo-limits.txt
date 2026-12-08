@@ -1,0 +1,20 @@
+# bin/light -- .venv/bin/python test/bo-limits/check_bo-limits.py
+# git 56435e2, deterministic, tolerance 1e-12
+St.1(a) (f^lambda)^2 <= N! for all diagrams, N=1..30 (exact integers): ok
+  max log2 f / (1/2 log2 N!) at N=10,20,30: 0.879715, 0.913399, 0.941949
+St.1(b) sum dimU^2 = binom(N+q^2-1,N), sum dimU f = q^N (exact) and (bol-delta), q=2,3,4,8, N=1..12: ok
+Sector weights: 571 exact agreements (Jacobi-Trudi = Frobenius/Murnaghan-Nakayama; Jacobi-Trudi = hook-content for Bell), weights sum to 1 exactly: ok
+St.3 Bell block, n=1..4, N up to 40: min(n,1/2 log2 N)-c0 <= L_N^S <= min(n, log2(N!)/(2N)): ok
+  n=1: L/n at N=1:0.000000, 2:0.000000, 3:0.166667, 4:0.254135, 6:0.404286, 8:0.501403, 12:0.619301, 16:0.688805, 24:0.768370, 32:0.813389, 40:0.842704; lower bound/n at N=40: -0.721348
+  n=2: L/n at N=1:0.000000, 2:0.000000, 3:0.104167, 4:0.158835, 6:0.261258, 8:0.338071, 12:0.448529, 16:0.525771, 24:0.627234, 32:0.690780, 40:0.734375; lower bound/n at N=40: 0.139326
+  n=3: L/n at N=1:0.000000, 2:0.000000, 3:0.072917, 4:0.111184, 6:0.184382, 8:0.240000, 12:0.323748, 16:0.385132, 24:0.472863, 32:0.534666, 40:0.581658; lower bound/n at N=40: 0.313206
+  n=4: L/n at N=1:0.000000, 2:0.000000, 3:0.055339, 4:0.084381, 6:0.140217, 8:0.182732, 12:0.247498, 16:0.295447, 24:0.365140, 32:0.415420, 40:0.454618; lower bound/n at N=40: 0.234904
+St.3 pure t=1/5 (S_P=0.72192809, v_P=0.64000000), n=1..3, N=1..16: 0 <= nN S_P - N L <= N delta_N^S, upper bound, lower bound (bol-pure): ok
+  n=1: L/n at N=2:0.000000, 4:0.172564, 8:0.350538, 16:0.493792; best lower bound at N=16: -4.8507
+  n=2: L/n at N=2:0.000000, 4:0.128483, 8:0.267655, 16:0.402676; best lower bound at N=16: -2.6367
+  n=3: L/n at N=2:0.000000, 4:0.099463, 8:0.210970, 16:0.327945; best lower bound at N=16: -1.9329
+St.2 fixed N, Bell block: L_N^S <= log2(N!)/(2N) for n=1..8 at N=8,16: ok
+  N=8: cap 0.956201; L at n=1..8: 0.501403, 0.676142, 0.720000, 0.730930, 0.733660, 0.734342, 0.734512, 0.734555; n->inf limit (Plancherel mean of log2 f / N) 0.734569
+  N=16: cap 1.382817; L at n=1..8: 0.688805, 1.051542, 1.155395, 1.181787, 1.188418, 1.190078, 1.190493, 1.190597; n->inf limit (Plancherel mean of log2 f / N) 1.190631
+St.4 rho_s: sufficient threshold log2 r + 2 log2 r_A = 3.0; necessary 2 E_C(rho_s) at s=4/5 = 1.44385619; error bound (bol-diag) at N=1+n^2 8^n, n=1,5,10: 5.013829, 0.682766, 0.359561
+ALL CHECKS PASSED
