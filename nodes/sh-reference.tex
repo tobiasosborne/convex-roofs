@@ -1,0 +1,160 @@
+\nodehead{sh-reference}{What an exchange of copies does to a reference measurement}{draft}
+  {\texttt{fd-ensembles}, Statement 1 (Ensembles as measurements) and Statement 2
+   (Amplitudes of the outcome law); \texttt{rf-duality}, Statement 1 (finite attainment);
+   Hayden--Horodecki--Terhal, Thm.~1, Eq.~(7)}
+\hyp{H1}{A unit vector $\Psi$ on $A\otimes B\otimes R$ purifies a finite-dimensional
+state $\rho$ of $AB$. Put $V=\supp\rho$, $r=\dim V$, and use $n=n_{\rm uses}\ge1$
+copies. Work on the support of the reference marginal. Choose paired Schmidt bases,
+so $\Psi=\sum_a\sqrt{s_a}\,e_a\otimes u_a$. Transposes from the reference to the
+source use their product bases. All entropies are in bits.}
+\hyp{H2}{In the example, both parties have the same finite alphabet, with orthonormal
+basis $\ket i$, probabilities $t_i>0$ summing to one, and
+$\Psi=\sum_i\sqrt{t_i}\ket i_A\ket i_B\ket i_R$.}
+
+\begin{statement}[1. An optimal measurement with permuted outcomes]
+\textup{[Proved here, draft argument]} Under \usehyp{H1} there is an optimal finite
+rank-one measurement on the references with the following property. Every permutation
+of the copies takes each effect into another effect, and acts on its label by the
+same permutation (a \emph{covariant} measurement). The labels can be chosen in
+families indexed by a starting vector and its permutations. At most
+\[
+                        \binom{n+r^2-1}{r^2-1}
+\]
+starting vectors suffice. The conditional state is pure across the whole block;
+its cost is its entropy on $A^{\otimes n}$. The optimum mean is $\EF(\rho^{\otimes n})$.
+Every complete finite rank-one measurement on the reference support has at least $r^n$
+nonzero outcomes. These counts have no dependence on $\lambda_{\min}$.
+\end{statement}
+
+\begin{proof}
+\step{1}{1} Read an ensemble from a reference effect.
+\pf Write $\rho_n=\rho^{\otimes n}$. An effect $F$ has unnormalised conditional
+matrix $\sqrt{\rho_n}F^{\mathsf T}\sqrt{\rho_n}$ on $V^{\otimes n}$, by
+\textup{[cited, read locally]} \texttt{fd-ensembles}, Statement 1, first equation.
+Its trace is its probability. Inverting on the support gives a unique measurement
+for any labelled ensemble. A rank-one effect gives a ray. Minimising its average
+cost is the definition of $\EF$. A finite optimum exists by \textup{[cited, read
+locally]} \texttt{rf-duality}, Statement 1. The sum of $m$ rank-one effects has
+rank at most $m$, while the identity on the reference support has rank $r^n$.
+
+\step{1}{2} Permute the record along with the measurement.
+\pf Write $U_\pi$ for the permutation on the copies of whichever space it acts on.
+For effects $F_x$, use $U_\pi F_x U_\pi^\dagger/n!$ with label $(x,\pi)$.
+They sum to the identity. Conjugation by $U_\tau$ takes $(x,\pi)$ to $(x,\tau\pi)$.
+Their probabilities are $p_x/n!$ and the conditional rays are the same permutations
+of the original rays, since permutation matrices are real and $\sqrt{\rho_n}$
+commutes with them. On the source this acts separately on $A^{\otimes n}$ and
+$B^{\otimes n}$, preserving entropy. Equivalently, if $T(P)$ is the average of
+$U_\pi P U_\pi^\dagger$ over $\pi$, a list of starting rays $P_j$ with masses $w_j$
+generates an ensemble of the required state exactly when
+$\sum_j w_j T(P_j)=\rho_n$. Its cost is $\sum_j w_j S(\Tr_{B^{\otimes n}}P_j)$.
+
+\step{1}{3} Count independent constraints on the starting rays.
+\pf Choose a real basis of $r^2$ Hermitian matrices on $V$. Their $n$-fold tensor
+words are a real basis of the Hermitian matrices on $V^{\otimes n}$ (one may choose
+an orthonormal basis for the trace inner product). An invariant matrix has one
+coefficient for each list of $r^2$ multiplicities summing to $n$. Thus the real
+dimension of this space is the displayed binomial, say $b$. With more than $b$
+positive weights in a finite optimum from step $\langle1\rangle2$, there are real
+$c_j$, not all zero, with $\sum_j c_j T(P_j)=0$; taking traces gives $\sum_j c_j=0$.
+Small perturbations $w_j\pm\epsilon c_j$ are feasible, so optimality forces
+$\sum_j c_j S(\Tr_{B^{\otimes n}}P_j)=0$. Move until one mass vanishes and repeat.
+\qedstep{1} \pf Apply the inverse in step $\langle1\rangle1$ to the retained
+permutation families. Its conjugations preserve the permutation rule of step
+$\langle1\rangle2$. The group index may give repeated rays with different labels.
+\end{proof}
+
+\begin{statement}[2. Reading a sector first]
+\textup{[Proved here, draft argument]} Under \usehyp{H1}, first project the
+reference onto known orthogonal subspaces summing to its support, with projectors
+$Q_j$, record $j$, and then make any rank-one measurement within the observed
+subspace. The least mean entanglement is exactly
+\[
+  \sum_{j:p_j>0}p_j\EF(\tau_j/p_j),\qquad
+  \tau_j=\sqrt{\rho_n}Q_j^{\mathsf T}\sqrt{\rho_n},\quad p_j=\Tr\tau_j.
+\]
+Under \usehyp{H2}, $n=2$, reading the symmetric or antisymmetric subspace of
+the two references first gives the minimum $1-\sum_i t_i^2$ bits. The unrestricted
+minimum is zero. More generally, first read the swap signs of $k$ disjoint pairs
+among $n$ references, $2k\le n$. The exact minimum is $k(1-\sum_i t_i^2)$ bits,
+even allowing an arbitrary joint refinement.
+\end{statement}
+
+\begin{proof}
+\step{1}{1} Optimise independently after each recorded projection.
+\pf The projected joint vector is a purification of $\tau_j/p_j$ after
+normalisation, by Statement 1, step $\langle1\rangle1$. All its pure ensembles
+can be prepared by measuring within that reference subspace. Weight each minimum
+by the probability of reaching it. This also covers any measurement with rank-one
+effects supported individually in the sectors: summing the effects in sector $j$
+gives $Q_j$ by completeness.
+
+\step{1}{2} Count the irreducible entropy of a swap record in the example.
+\pf For a string $a=(a_1,\ldots,a_n)$ write $t_a=\prod_l t_{a_l}$.
+In \usehyp{H2}, any pure conditional vector has the form
+$\sum_a c_a\ket a_A\ket a_B$, whose entropy is $H((|c_a|^2)_a)$.
+A refined measurement vector after the projections is an eigenvector of each
+chosen swap. The map to its source vector conjugates its coefficients and
+multiplies them by $\sqrt{t_a}$; the weights agree for swapped strings. Thus
+$|c_a|^2$ is constant on every set of strings obtained by independently swapping
+the chosen pairs. Such a set has $2^{d(a)}$ elements when $d(a)$ pairs have
+unequal entries. The entropy is the entropy of the set label plus the mean of
+$d(a)$ within this distribution. Averaging over outcomes restores string
+probabilities $t_a$, so the latter mean is $k(1-\sum_i t_i^2)$.
+
+\step{1}{3} Attain both costs.
+\pf On each chosen pair, use the reference basis $\ket{ii}$ and
+$(\ket{ij}\pm\ket{ji})/\sqrt2$ for $i<j$. Use the letter basis on unpaired
+references. Each outcome is supported on just one of the sets of step
+$\langle1\rangle2$, making its set-label entropy zero. Without the preliminary
+projections, reading all letters gives a product vector across the two parties
+at every outcome.
+\qedstep{1} \pf Entropy is nonnegative, so the two constructions attain the
+respective lower bounds. For two copies, commuting with the swap puts each
+rank-one effect entirely in one swap eigenspace.
+\end{proof}
+
+\begin{remark}[How large a measurement is needed for the rate?]
+\textup{[Proved here, draft argument]} Pick any integers $k=k(n)\to\infty$ with
+$k/n\to0$. Measure independent blocks of $k$ references optimally and measure
+the remainder in a Schmidt basis. Write $a_m=\EF(\rho^{\otimes m})$. The resulting
+mean per copy lies between $a_n/n$ and
+$a_k/k+(k/n)\log_2 d_A$, by additivity of entropy on products. Both limits are
+$\EC(\rho)$ by \textup{[cited, read locally]} Hayden--Horodecki--Terhal,
+Thm.~1, Eq.~(7). Step $\langle1\rangle2$ of Statement 1 also permits a uniform
+random permutation of the partition with its label retained. For example
+$k=\max(1,\lfloor\log_2 n\rfloor)$ gives block reference dimension $r^k\le n^{\log_2 r}$
+for $n\ge2$. The argument gives no rate of convergence of $a_k/k$.
+\end{remark}
+
+\begin{remark}[Closest prior results and check]
+\textup{[Cited, read locally]} Vollbrecht--Werner, Eqs.~(38)--(41), reduce an
+invariant convex roof to mixtures of group-averaged pure rays. Koashi--Winter,
+Thm.~1, Eqs.~(2)--(3), give the one-copy and regularised correlation identities.
+\textup{[Proved here, draft argument]} Statement 1 counts the necessary kinds
+of starting vectors for the copy permutations and places the construction on
+the purifying reference. Statement 2 quantifies the effect of reading a
+permutation sector in advance.
+\textup{[Numerical]} The two-qubit check in \texttt{test/sh-reference/} at
+$t_0=t_1=1/2$ gives $0.0000000000$ without the projection and $0.5000000000$
+with it, with comparison tolerance $10^{-8}$ bits.
+\end{remark}
+
+\paragraph{Proposed dictionary entries.}
+A permutation-covariant measurement has labels on which the permutations act,
+with $F_{\pi x}=U_\pi F_x U_\pi^\dagger$. A swap on two copies exchanges their
+two slots. Its two sectors are its $+1$ and $-1$ eigenspaces.
+
+\paragraph{References fetched.}
+Local copies are listed in the companion note for Koashi--Winter
+(quant-ph/0310037), Devetak--Winter (quant-ph/0304196) and Vollbrecht--Werner
+(quant-ph/0010095).
+
+\begin{remark}[Is this the natural form?]
+\textup{[Proved here, draft argument]} The elementary symmetry operation is to
+permute a measurement and keep the permutation in its record. Its conditional
+states are related by local unitaries. Projecting the reference splits the
+source into the branches $\tau_j$ of Statement 2. Their formation costs can be
+larger on average. For the fair two-letter source, every unequal pair of
+letters then contributes one bit of conditional entanglement.
+\end{remark}

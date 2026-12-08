@@ -12,7 +12,7 @@
 | 09:20 | author bo-twobody | Astra | …847203db | done 09:27 |
 | 09:20 | author bo-schur | Astra | …8a26d2a2 | done 09:26 |
 | 09:20 | author rf-ratio + rf-flat | Astra | …cb18aab5 | done 09:28 |
-| 09:20 | research sh-reference | Astra | …7ed0fbc5 | running |
+| 09:20 | research sh-reference | Astra | …7ed0fbc5 | done 09:34 |
 | 09:21 | fd-ensembles minor fixes | Astra | …6df664f0 | done 09:24, all ten applied |
 | 09:22 | review fd-fock r1 | Opus 5.5 (high) | …997292c9 | ACCEPT (09:28), seven minor fixes |
 | 09:23 | review rf-duality + rf-continuity r1 | Opus 5.5 (high) | …e03e9589 | running |
@@ -25,3 +25,4 @@
 | 09:29 | author bo-formation (batch 3) | Astra | …fa05feb1 | running |
 | 09:31 | revise bo-freebose after r1 | Astra | …fac596b4 | running |
 | 09:32 | review sy-count r1 | Opus 5.5 (high) | …84915b2f | running |
+| 09:35 | review sh-reference r1 | Opus 5.5 (high) | …4ee03772 | running |
