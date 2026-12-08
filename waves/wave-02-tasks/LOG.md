@@ -37,3 +37,7 @@
 | 09:56 | review sh-reference note r2 (final) | Opus 5.5 (high) | …48cdf0a5 | ACCEPT (10:16); three-copy value proved exact |
 | 09:57 | review rf-flat + sy-count r2 (final) | Opus 5.5 (high) | …ab87b3af | ACCEPT ×2 (10:11) |
 | 09:58 | check fd-fock standards revision | Opus 5.5 (high) | …b968ddca | ACCEPT, nine minor fixes applied by the orchestrator |
+| 10:59 | standards reader rf-duality (amendment 10:58Z: fresh Opus, has not seen the node) | Opus 5.5 (high) | …b381b5ca561 | running |
+| 10:59 | standards reader bo-lift | Opus 5.5 (high) | …3f-31bc10a942f3 | running |
+| 10:59 | standards reader bo-lastparticle | Opus 5.5 (high) | …d278b667e89a | running |
+| 10:59 | standards reader bo-formation | Opus 5.5 (high) | …a351919d7796…5389 | running |

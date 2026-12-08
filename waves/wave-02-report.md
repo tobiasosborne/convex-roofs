@@ -18,7 +18,9 @@ Author of every node: GPT-6.2 Astra (`codex`, xhigh). Reviewer of every node: Cl
 (`claudeAgent`, high), a fresh session each time. Gemini was on `hold` for the whole wave, so Neon
 reviewed nothing; Muse was `go` once (09:40Z) and read `fd-fock` for the two standards. Minor fixes
 after an ACCEPT were applied by the orchestrator (decision recorded in the pace log), except for
-`fd-ensembles` (Astra) and the `fd-fock` standards rewrite (Astra, then checked by Opus).
+`fd-ensembles` (Astra) and the `fd-fock` standards rewrite (Astra, then checked by Opus). At 10:58Z
+the advisor changed the roster at the user's request (Opus workers first); by that amendment the
+four remaining two-standards readers were fresh Opus delegates that had not seen their node.
 
 | Node | Plan | Vital | Rounds | Verdict | Path |
 |---|---|---|---|---|---|
@@ -180,11 +182,17 @@ kept current; `dictionary.tex` v2 (start of wave) and v3 (entries proposed by th
    computes cost.
 4. **Sharpen what was just proved:** `bo-rate` (log N/N) and the k/N form of last-particle rounding are
    the two places where numerics say the accepted bounds are loose; both are good single nodes.
-5. **Cost of wave 3 (estimate):** wave 2 used about 5 points of the Codex weekly window (33% → 38%)
-   for 15 nodes and their revisions, and about 2 points of Claude's (the window resets at 16:00Z
-   today). A wave of 8–10 nodes (three code nodes, three analysis, two cost) fits in the Codex window
-   at the current pace if run after Claude's reset; Gemini should return before then and can take the
-   reviews, which wave 2 could not give it.
+5. **Who does what (roster of 10:58Z, "prioritise claude usage: use opus workers predominantly"):**
+   every node of wave 3 is written by a fresh Opus delegate and reviewed first by Astra; Astra
+   authors only a step on which an Opus proof has failed (in wave 3 the likely candidates are the
+   k/N form of last-particle rounding and the lower bound in `bo-rate`). Gemini or Muse, when at
+   pace, give the second reading and the two-standards reading of vital nodes.
+6. **Cost of wave 3 (estimate):** wave 2 used 5 points of the Codex weekly window (33% → 38%) for
+   15 nodes and their revisions, as author of everything, and 3 points of Claude's (88% → 91%) as
+   reviewer of everything. Claude's week resets at 16:00Z today, so a wave of 8–10 nodes (three
+   code, three analysis, two cost) with Opus authors fits comfortably in the new Claude week; Astra as
+   reviewer costs roughly a third of what Astra as author cost in wave 2, which leaves the Codex
+   margin (+2.2 now) intact.
 
 ## Quota
 
