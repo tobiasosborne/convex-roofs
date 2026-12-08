@@ -1,0 +1,416 @@
+\nodehead{al-grid}{A grid of rays brackets the roof}{draft}
+  {Dictionary entries on support, pure states, distance, oscillation and modulus, ensemble measures,
+  convex roof, witness, certified interval; \texttt{rf-duality}, Statement ``Graph, witnesses and
+  optimal laws'' (the roof is a minimum; a law of mean $\sigma$ lives on the rays of $\supp\sigma$);
+  \texttt{rf-continuity}, Statement ``Continuity in the state and in the cost'' (only in the remark
+  on nearly singular states)}
+
+For a qubit, put finitely many points on the Bloch sphere and allow only those rays in a
+decomposition of $\rho$. The least cost over such decompositions is a finite linear programme. Its
+value $U$ can only be above the roof, since it minimises over fewer ensembles. How far above? If the
+points are dense, every ray is close to one of them, and a witness that works on the points should
+nearly work everywhere. The witness may be steep, though, and then ``nearly'' is not good enough. The
+node shows that the steepness is controlled as soon as the points are dense compared with the least
+eigenvalue of $\rho$, and that without this the naive bound fails.
+
+\hyp{H1}{$\rho$ is a density matrix with support $V$ of dimension $r\ge2$ and least eigenvalue
+$\lambda_{\min}$ on $V$. All rays, grids and witnesses below are rays of $V$ and Hermitian matrices on
+$V$. (For $r=1$ there is one ray and everything is trivial.)}
+\hyp{H2}{$f$ is a real continuous cost on the rays of $V$, with a modulus of continuity $m_f$.}
+\hyp{H3}{A \emph{grid} is a finite set $G=\{P_1,\dots,P_n\}$ of rays of $V$; write $f_i=f(P_i)$
+and $M_G=\max_if_i$. A number $h\ge0$ is a \emph{covering radius} of $G$ if every ray $P$ of $V$
+has $\operatorname{dist}(P,P_i)\le h$ for some $i$. (The least such $h$ exists; any larger number is
+also a covering radius.)}
+
+\paragraph{The grid programme and its dual.} The grid programme at $\rho$ is
+\[
+  U=\min\Big\{\sum_iw_if_i\;:\;w_i\ge0,\ \sum_iw_iP_i=\rho\Big\}
+\]
+(taking the trace shows $\sum_iw_i=1$). Its dual is a witness tested only on the grid:
+\begin{align*}
+  &\max\big\{\Tr(H\rho)\;:\;H \text{ Hermitian on }V,\ y_H(P_i)\le f_i\text{ for all }i\big\}\\
+  &\qquad=\;\max_W\big\{\Tr(W\rho)+e_G(W)\big\},\qquad e_G(W)=\min_ig_W(P_i).
+\end{align*}
+The two forms agree with $H=W+e_G(W)I_V$, since $y_{W+cI}=y_W+c$. We call $H$
+\emph{grid-feasible} if $y_H(P_i)\le f_i$ for all $i$. The steepness of a witness is the oscillation
+of its symbol, $\osc y_H$, which is the largest minus the least eigenvalue of $H$ (the extreme values
+of $\Tr(HP)$ over rays are the extreme eigenvalues).
+
+\begin{statement}[1. The grid hull]
+Under H1 and H3, every state $\sigma$ of $V$ with $\lambda_{\rm low}(\sigma)>h^2$ is a mixture of
+grid rays, and so is every state close enough to it. In particular the grid programme at $\rho$ is
+feasible when $h^2<\lambda_{\min}$.
+
+For a qubit this is exact. Let $x_i$ be the Bloch vectors of the grid and
+$d=\min_{\abs u=1}\max_iu\cdot x_i$. Then the least covering radius is $h=\sqrt{(1-d)/2}$, when
+$d>0$ the mixtures of grid rays contain the Bloch ball of radius $d=1-2h^2$ and no larger centred ball, and
+$\lambda_{\rm low}(\sigma)>h^2$ says exactly that the Bloch vector of $\sigma$ is shorter than $d$.
+So for every qubit grid and every $\lambda<h^2$ some state with least eigenvalue $\lambda$ is not a
+mixture of grid rays.
+\end{statement}
+
+\begin{statement}[2. Two-sided bound]
+Assume H1--H3 and $h^2<\lambda_{\min}$. Then:
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+\item The grid programme is feasible, its minimum $U$ is attained, and $\roof_f(\rho)\le U$.
+\item The dual maximum is attained and equals $U$. Every optimal $H$ satisfies
+\[
+  \osc y_H\;\le\; b_*:=\frac{M_G-U}{\lambda_{\min}-h^2}\;\le\;\frac{\osc f}{\lambda_{\min}-h^2},
+\]
+and $y_H(P_i)=f_i$ on every grid ray of positive weight in every optimal $w$.
+\item With these constants,
+\[
+  \boxed{\;U-m_f(h)-h\,b_*\;\le\;\roof_f(\rho)\;\le\;U\;}
+  \qquad\text{hence}\qquad
+  U-m_f(h)-\frac{h\osc f}{\lambda_{\min}-h^2}\le\roof_f(\rho)\le U .
+\]
+\item If moreover $f$ is twice differentiable along great circles of rays with second derivative at
+most $\kappa_f$ (hypothesis H4 below), then
+\[
+  U-\tfrac12\big(\kappa_f+2b_*\big)\arcsin(h)^2\;\le\;\roof_f(\rho)\;\le\;U .
+\]
+\end{enumerate}
+\end{statement}
+
+\hyp{H4}{For every ray $z$ and unit $w\perp z$ of $V$, the function
+$s\mapsto f\big(\text{ray of }\cos s\,z+\sin s\,w\big)$ is twice differentiable on $\R$ with second
+derivative at most $\kappa_f$. (Such a curve is a \emph{great circle of rays}; its distance from $z$ is
+$\abs{\sin s}$. For a qubit it runs once around a great circle of the Bloch sphere, at angle $2s$.)}
+
+So the width of the bracket is $O(m_f(h))$ for every continuous cost, $O(h)$ for a Lipschitz cost
+and $O(h^2)$ for a cost that is twice differentiable along great circles. As $h\to0$ the constant
+$b_*$ has limit superior at most $(\max f-\roof_f(\rho))/\lambda_{\min}\le\osc f/\lambda_{\min}$; the
+last is the bound that \texttt{rf-duality} (first statement) proves for the normalised witnesses of the
+roof itself and shows to be sharp.
+
+\begin{statement}[3. What a computer must check]
+Under H1 and H2, with no condition on $h$ and no optimality of anything:
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+\item \emph{Lower end.} Let $H$ be any Hermitian matrix on $V$, let $b\ge\osc y_H$, and let
+$Q_1,\dots,Q_m$ be rays of $V$ with radii $h_j$ such that every ray of $V$ is within distance $h_j$
+of some $Q_j$. Then
+\[
+  \roof_f(\rho)\;\ge\;L:=\Tr(H\rho)+\min_j\big[f(Q_j)-y_H(Q_j)-m_f(h_j)-h_jb\big].
+\]
+Under H4 one may use $\Tr(H\rho)+\min_j\big[f(Q_j)-y_H(Q_j)-\tfrac12(\kappa_f+2b)\arcsin(h_j)^2\big]$
+instead. A valid $b$ is $\sqrt2\,\norm{H-(\Tr H/r)I_V}_2$.
+\item \emph{Upper end.} Let $w_i\ge0$ be weights on grid rays with $S=\sum_iw_iP_i$ of trace one,
+let $\Delta=\rho-S$ and $0<t<1$. If $\sigma_t=\rho+\frac{1-t}{t}\Delta$ is positive semidefinite
+(which holds when $(1-t)\norm\Delta_{\rm op}\le t\lambda_{\min}$), then
+$\rho=(1-t)S+t\sigma_t$ and
+\[
+  \roof_f(\rho)\le(1-t)\sum_iw_if_i+t\max f .
+\]
+For $\Delta=0$ take $t\to0$: the bound is $\sum_iw_if_i$.
+\end{enumerate}
+\end{statement}
+
+\paragraph{Computable form (for the code node \texttt{co-grid}).} The certified interval of the
+dictionary is obtained as follows. Solve the grid programme in floating point; take its primal
+weights $w$ and its dual matrix $H$ (the multipliers of the $r^2$ real equality constraints, in an
+orthonormal basis of Hermitian matrices). Then round $w$ and $H$ to rationals and check, in exact
+arithmetic:
+\begin{itemize}[leftmargin=1.5em]
+\item \emph{for $U$:} $w\ge0$; $\Tr S=1$; positivity of $\sigma_t$ for the chosen $t$ (for instance
+by an exact $LDL^\dagger$ factorisation, which also writes $\sigma_t$ as an exact rational ensemble);
+upper enclosures $f_i^+\ge f_i$ and $M^+\ge\max f$. Output
+$U^{\rm cert}=(1-t)\sum_iw_if_i^++tM^+$.
+\item \emph{for $L$:} the exact value $\Tr(H\rho)$; the exact values $y_H(Q_j)$; lower enclosures
+$f^-_j\le f(Q_j)$; an exact upper bound $b$ on $\osc y_H$ (the Hilbert--Schmidt bound above, or an
+eigenvalue enclosure); a certificate that the $Q_j$ with radii $h_j$ cover all rays (Statement~4
+gives one); the value $m_f(h_j)$ of a proved modulus (or $\kappa_f$). Output $L^{\rm cert}$ from
+Statement~3(a).
+\end{itemize}
+Nothing else needs certification: $L$ is a valid lower bound for every $H$, optimal or not, and the
+cover $\{Q_j\}$ may differ from the grid of the programme. Statement~2 is only the guarantee that,
+when $h^2<\lambda_{\min}$ and $H$ is the optimal dual, $L$ is within $m_f(h)+hb_*$ of $U$.
+
+\begin{statement}[4. A grid with a proved covering radius, for every $r$]
+Fix an orthonormal basis of $V$ and $\delta>0$, and let $A=\lceil1/\delta\rceil$. For each
+$k=1,\dots,r$ let $G_k$ be the rays of the vectors $u$ with $u_k=1$ and, for $j\ne k$,
+$u_j=\delta(a_j+\ii b_j)$ with integers $\abs{a_j},\abs{b_j}\le A$. Then $G=G_1\cup\dots\cup G_r$ has
+at most $r(2A+1)^{2r-2}$ rays and covering radius $h=\delta\sqrt{(r-1)/2}$. More generally, if a
+box of side $\delta'$ in the real and imaginary parts of the coordinates $u_j$ ($j\ne k$) of chart
+$k$ has centre $u^c$, every ray $u$ in the box with $\abs{u_j}\le1$ is within
+$\delta'\sqrt{(r-1)/2}$ of the ray of $u^c$; boxes covering the square $[-1,1]^{2r-2}$ of each chart
+cover all rays. The grid rays have Gaussian-rational vectors, so their projectors are rational.
+\end{statement}
+
+\begin{statement}[5. The hypothesis $h^2<\lambda_{\min}$ cannot be dropped]
+Take the qubit grid of the two poles, $G=\{\ket0\bra0,\ket1\bra1\}$. Its least covering radius is
+$h=1/\sqrt2$ (the equator), so $h^2=\tfrac12\ge\lambda_{\min}$ for every qubit state. Its programme
+is feasible only at diagonal $\rho$. At $\rho=\operatorname{diag}(p,1-p)$ with $0<p<\tfrac12$ the
+expressions of Statement~2(c) are finite and exceed $U$: for $f=y_Z$ (roof $\Tr(Z\rho)=2p-1=U$, modulus
+$m_f(h)=\min(2h,2)$) the left side of the box is
+$U-\sqrt2+\sqrt2(1-p)/(\tfrac12-p)>U+\sqrt2$, and for every nonconstant $f$ with $m_f\le\osc f$ the
+plan's form is at least $U+(\sqrt2-1)\osc f$. At $p=\tfrac12$ the denominator vanishes, and for
+$f=y_Z^2$ the gap $U-\roof_f(I/2)=1-0$ equals $\osc f$.
+\end{statement}
+
+\begin{proof}
+\step{1}{1} Three facts about a Hermitian $H$ on $V$; write $a=\max y_H$ (its largest eigenvalue)
+and $b=\osc y_H$.
+\step{2}{1} \emph{A grid sees the top.} $\max_iy_H(P_i)\ge a-h^2b$.
+\pf Let $e$ be a unit eigenvector for $a$. The matrix $H-(a-b)I_V$ is positive and at least
+$b\ket e\bra e$ (spectral decomposition: its eigenvalue on $e$ is $b$, the others are $\ge0$). Take
+$P_i$ with $\operatorname{dist}(P_e,P_i)\le h$, that is $\Tr(P_eP_i)\ge1-h^2$. Then
+$y_H(P_i)-(a-b)\ge b\Tr(P_eP_i)\ge b(1-h^2)$.
+\step{2}{2} \emph{A full-rank state sits below the top.} For a state $\sigma$ of $V$,
+$\Tr(H\sigma)\le a-\lambda_{\rm low}(\sigma)\,b$.
+\pf $D=aI_V-H\ge0$ has eigenvalue $b$ on a bottom eigenvector of $H$, so $\Tr D\ge b$, and
+$\Tr(D\sigma)\ge\lambda_{\rm low}(\sigma)\Tr D$ (write $D=\sum_kd_k\ket{v_k}\bra{v_k}$ with
+$d_k\ge0$ and use $\bra{v_k}\sigma\ket{v_k}\ge\lambda_{\rm low}(\sigma)$).
+\step{2}{3} \emph{The symbol is $b$-Lipschitz.} $\abs{y_H(P)-y_H(Q)}\le b\operatorname{dist}(P,Q)$.
+\pf Let $c$ be the midpoint of the extreme eigenvalues, so $\norm{H-cI_V}_{\rm op}=b/2$. Then
+$y_H(P)-y_H(Q)=\Tr\big((H-cI_V)(P-Q)\big)$. Diagonalise $P-Q=\sum_k\beta_k\ket{v_k}\bra{v_k}$; the
+trace is at most $\sum_k\abs{\beta_k}\,\abs{\bra{v_k}H-cI_V\ket{v_k}}\le\tfrac b2\norm{P-Q}_1=
+b\operatorname{dist}(P,Q)$ by the dictionary's distance.
+
+\step{1}{2} Statement 1, general part.
+\pf Let $C$ be the set of mixtures of grid rays: a closed bounded convex set of trace-one matrices
+(the image of the simplex of weights). Let $\sigma$ have $\lambda_{\rm low}(\sigma)>h^2$ and let $q$
+be the point of $C$ nearest to $\sigma$ in the norm $\norm\cdot_2$. Suppose $q\ne\sigma$ and put
+$A=\sigma-q$, Hermitian, traceless and nonzero, hence not a multiple of $I_V$ and with
+$\osc y_A>0$. For $X\in C$ the points $q+s(X-q)$, $0\le s\le1$, lie in $C$; the derivative at $s=0$
+of $\norm{\sigma-q-s(X-q)}_2^2$ is $-2\Tr(A(X-q))$ and must be $\ge0$. So every grid ray has
+$y_A(P_i)\le\Tr(Aq)=\Tr(A\sigma)-\norm A_2^2<\Tr(A\sigma)$. But steps
+$\langle2\rangle1$--$\langle2\rangle2$ give
+$\max_iy_A(P_i)\ge\max y_A-h^2\osc y_A>\max y_A-\lambda_{\rm low}(\sigma)\osc y_A\ge\Tr(A\sigma)$.
+This contradiction gives $\sigma\in C$. Since
+$\lambda_{\rm low}(\sigma')\ge\lambda_{\rm low}(\sigma)-\norm{\sigma'-\sigma}_{\rm op}$, all states
+close enough to $\sigma$ also have least eigenvalue above $h^2$ and lie in $C$.
+
+\step{1}{3} Statement 1, qubit part.
+\pf For a unit vector $u$ (a ray of Bloch vector $u$), $\max_iu\cdot x_i$ is the cosine of the angle
+$\theta_u$ to the nearest grid point, and $\operatorname{dist}^2=\sin^2(\theta/2)=(1-\cos\theta)/2$.
+So the least covering radius satisfies $h^2=\max_u(1-\cos\theta_u)/2=(1-d)/2$. A centred ball of
+radius $s$ lies in $C$ exactly when $s\le\max_iu\cdot x_i$ for every unit $u$: if a point $y$ of the
+ball were outside $C$, the nearest-point argument of step $\langle1\rangle2$ applied to $y$ would give
+a direction $u$ with $\max_iu\cdot x_i<u\cdot y\le s$; conversely the point $su$ of the ball lies in
+$C$ only if $s=u\cdot(su)\le\max_iu\cdot x_i$. So the largest centred ball has radius $d$. A qubit
+state of Bloch vector $\mathbf r$ has $\lambda_{\rm low}=(1-\abs{\mathbf r})/2$, which exceeds $h^2$
+exactly when $\abs{\mathbf r}<d$. If $\lambda<h^2$, the state with Bloch vector $(1-2\lambda)u_*$,
+for $u_*$ attaining the minimum $d$, has $u_*\cdot\mathbf r=1-2\lambda>d$ and is not in $C$.
+
+\step{1}{4} Statement 2(a).
+\pf Feasibility is step $\langle1\rangle2$ with $\sigma=\rho$. The feasible weights form a nonempty
+closed bounded set ($w\ge0$, $\sum_iw_i=1$), so the linear objective attains its minimum. A feasible
+$w$ is an ensemble $\sum_iw_iP_i$ of $\rho$, so $\roof_f(\rho)\le U$ (the roof is the minimum over
+$\mathcal M(\rho)$, attained by \texttt{rf-duality}, first statement).
+
+\step{1}{5} Statement 2(b).
+\step{2}{1} \emph{Weak duality.} Every grid-feasible $H$ has $\Tr(H\rho)\le U$, and for an optimal
+$w$, $U-\Tr(H\rho)=\sum_iw_i\big(f_i-y_H(P_i)\big)$, a sum of nonnegative terms.
+\pf $\Tr(H\rho)=\sum_iw_i\Tr(HP_i)$.
+\step{2}{2} \emph{No gap.} For each $\epsilon>0$ some grid-feasible $H$ has $\Tr(H\rho)>U-\epsilon$.
+\pf In the real space of pairs $(X,t)$, $X$ Hermitian on $V$ and $t$ real, with inner product
+$\Tr(AX)+st$, let $K$ be the convex hull of the points $(P_i,f_i)$ and $E=K+\{0\}\times[0,\infty)$.
+$K$ is closed and bounded (the image of a simplex) and $E$ is convex and closed (if
+$(X_n,t_n)\in E$ converge, pick $(X_n,k_n)\in K$ with $k_n\le t_n$ and a convergent subsequence).
+The point $\beta=(\rho,U-\epsilon)$ is not in $E$: a point $(\rho,k)$ of $K$ with $k\le U-\epsilon$
+would be a feasible $w$ of cost $k<U$. Let $q$ be the point of $E$ nearest to $\beta$ and
+$(A,s)=q-\beta\ne0$. As in step $\langle1\rangle2$, $\Tr(A(X-q_X))+s(t-q_t)\ge0$ for all
+$(X,t)\in E$. Moving up from $q$ gives $s\ge0$. With $c=\Tr(Aq_X)+sq_t$ we have
+$c-\Tr(A\rho)-s(U-\epsilon)=\norm{(A,s)}^2>0$; and $(\rho,U)\in E$ gives $\Tr(A\rho)+sU\ge c$.
+Subtracting, $s\epsilon>0$, so $s>0$. Put $H=(cI_V-A)/s$. Since $\Tr P_i=\Tr\rho=1$, the inequality
+at $(P_i,f_i)$ reads $y_H(P_i)\le f_i$, and the strict one at $\beta$ reads $\Tr(H\rho)>U-\epsilon$.
+\step{2}{3} \emph{Steepness.} A grid-feasible $H$ with $\Tr(H\rho)\ge U-\epsilon$ has
+$\osc y_H\le(M_G-U+\epsilon)/(\lambda_{\min}-h^2)$.
+\pf With $a,b$ as in step $\langle1\rangle1$: step $\langle2\rangle1$ there and grid-feasibility give
+$a-h^2b\le\max_iy_H(P_i)\le M_G$; step $\langle2\rangle2$ there with $\sigma=\rho$ gives
+$U-\epsilon\le\Tr(H\rho)\le a-\lambda_{\min}b$. Subtract and divide by $\lambda_{\min}-h^2>0$.
+\step{2}{4} \emph{Attainment and the bound on $b_*$.}
+\pf The grid-feasible $H$ with $\Tr(H\rho)\ge U-1$ form a closed set (finitely many non-strict linear
+inequalities), nonempty by step $\langle2\rangle2$, and bounded: by step $\langle2\rangle3$ the spread
+$b$ is bounded, $a\le M_G+h^2b$ and $a\ge\Tr(H\rho)\ge U-1$, and all eigenvalues lie in $[a-b,a]$.
+So $\Tr(H\rho)$ attains its maximum on it, which is $U$ by steps $\langle2\rangle1$--$\langle2\rangle2$.
+Step $\langle2\rangle3$ with $\epsilon=0$ gives $\osc y_H\le b_*$ for every optimal $H$. Finally
+$M_G\le\max f$ and $U=\sum_iw_if_i\ge\min f$, so $b_*\le\osc f/(\lambda_{\min}-h^2)$.
+\qedstep{2} \pf The equality case of step $\langle2\rangle1$ at an optimal $H$ forces $y_H(P_i)=f_i$
+wherever $w_i>0$.
+
+\step{1}{6} Statement 3(a), first form.
+\pf Let $P$ be any ray of $V$ and $Q_j$ within $h_j$ of it. By H2 and step $\langle1\rangle1$
+($\langle2\rangle3$), $g_H(P)=f(P)-y_H(P)\ge f(Q_j)-m_f(h_j)-y_H(Q_j)-h_jb$, using that $m_f$ is
+nondecreasing. So $e(H)\ge L-\Tr(H\rho)$, and for every $\mu\in\mathcal M(\rho)$,
+\[
+  \int f\,\dd\mu=\int y_H\,\dd\mu+\int g_H\,\dd\mu\ge\Tr(H\rho)+e(H)\ge L .
+\]
+The bound on $b$: $(a-a')^2\le2\big((a-m)^2+(a'-m)^2\big)\le2\norm{H-mI_V}_2^2$ for the extreme
+eigenvalues $a,a'$ and the mean eigenvalue $m=\Tr H/r$.
+
+\step{1}{7} Statement 3(a), second form (under H4).
+\step{2}{1} Along a great circle $\gamma(s)=\cos s\,z+\sin s\,w$, the second derivative of
+$y_H(\gamma(s))$ is at most $2\osc y_H$ in absolute value.
+\pf With $\alpha=\bra zH\ket z$, $\beta=\bra wH\ket w$, $c=\bra zH\ket w$:
+$y_H(\gamma(s))=\alpha\cos^2s+\beta\sin^2s+\operatorname{Re}c\,\sin2s$, whose second derivative is
+$2(\beta-\alpha)\cos2s-4\operatorname{Re}c\,\sin2s$, of size at most
+$2\sqrt{(\alpha-\beta)^2+4\abs c^2}$. That is twice the gap between the eigenvalues of the
+$2\times2$ matrix $\begin{pmatrix}\alpha&c\\\bar c&\beta\end{pmatrix}$, which lie between $\min y_H$
+and $\max y_H$ (each is a value of $y_H$ at a unit vector of the span of $z,w$).
+\step{2}{2} Some $Q_j$ has $g_H(Q_j)\le e(H)+\tfrac12(\kappa_f+2b)\arcsin(h_j)^2$.
+\pf Let $P_*=\ket{z}\bra{z}$ attain $e(H)$ (a continuous function on the closed bounded set of rays)
+and let $Q_j$ be within $h_j$ of it, with $\operatorname{dist}(P_*,Q_j)=\sin s_0$,
+$0\le s_0\le\arcsin h_j$. Write a unit vector of $Q_j$, after a phase, as $\cos s_0\,z+\sin s_0\,w$
+with $w\perp z$ a unit vector (possible since $\abs{\ip z{q}}^2=1-\sin^2s_0$). On this great circle
+$\varphi(s)=g_H(\gamma(s))$ has its minimum at $s=0$, an interior point, so $\varphi'(0)=0$; and
+$\varphi''\le\kappa_f+2b$ by H4 and step $\langle2\rangle1$. Taylor's formula with the mean-value
+remainder gives $\varphi(s_0)\le\varphi(0)+\tfrac12(\kappa_f+2b)s_0^2$.
+\qedstep{2} \pf As in step $\langle1\rangle6$, $\roof_f(\rho)\ge\Tr(H\rho)+e(H)$, and
+$e(H)\ge\min_j[g_H(Q_j)-\tfrac12(\kappa_f+2b)\arcsin(h_j)^2]$.
+
+\step{1}{8} Statement 2(c) and (d).
+\pf Take $H$ optimal (step $\langle1\rangle5$) and $Q_j=P_j$, $h_j=h$, $b=\osc y_H\le b_*$. By
+grid-feasibility every $f_i-y_H(P_i)\ge0$, and by complementary slackness it is $0$ on a grid ray of
+positive weight, so the minimum over the grid of $f_i-y_H(P_i)$ is $0$. Steps $\langle1\rangle6$ and
+$\langle1\rangle7$ then give $\roof_f(\rho)\ge U-m_f(h)-hb_*$ and
+$\roof_f(\rho)\ge U-\tfrac12(\kappa_f+2b_*)\arcsin(h)^2$. The weaker form uses
+$b_*\le\osc f/(\lambda_{\min}-h^2)$ from step $\langle1\rangle5$.
+
+\step{1}{9} Statement 3(b).
+\pf $(1-t)S+t\sigma_t=(1-t)(\rho-\Delta)+t\rho+(1-t)\Delta=\rho$, and $\Tr\sigma_t=1$ since
+$\Tr\Delta=0$. Every grid ray lies in $V$, so $S$ and $\sigma_t$ are operators on $V$; if
+$(1-t)\norm\Delta_{\rm op}\le t\lambda_{\min}$ then $\sigma_t\ge\lambda_{\min}I_V-\frac{1-t}t
+\norm\Delta_{\rm op}I_V\ge0$. A spectral decomposition of the state $\sigma_t$ is an ensemble of cost
+at most $\max f$; together with $(1-t)w$ it is an ensemble of $\rho$.
+
+\step{1}{10} Statement 4.
+\pf Let $z$ be a unit vector of $V$ and $k$ an index with $\abs{z_k}$ largest. Then $u=z/z_k$ has
+$u_k=1$ and $\abs{u_j}\le1$, so the real and imaginary parts of each $u_j$ lie in $[-1,1]$. Rounding
+each of them to the nearest multiple of $\delta$ moves it by at most $\delta/2$ and keeps the
+multiplier within $A$ in absolute value; the result is a grid vector $u'$ with
+$\norm{u-u'}^2\le(r-1)\delta^2/2$. The projector $P_{u'}$ removes $u'$, so
+$\norm u\operatorname{dist}(P_u,P_{u'})=\norm{(I-P_{u'})u}=\norm{(I-P_{u'})(u-u')}\le\norm{u-u'}$, and
+$\norm u\ge\abs{u_k}=1$. The same computation with a box centre in place of $u'$ gives the box form.
+The count is $r$ charts times $(2A+1)^{2(r-1)}$ coordinate choices.
+
+\step{1}{11} Statement 5.
+\pf A ray with Bloch vector $u$ has $\operatorname{dist}^2=(1\mp u_z)/2$ to the poles, which is at
+most $\tfrac12$ and equals $\tfrac12$ on the equator; so $h=1/\sqrt2$. Mixtures of the poles are the
+diagonal states. At $\operatorname{diag}(p,1-p)$ the weights are forced, $U=pf(\ket0)+(1-p)f(\ket1)$,
+and $\lambda_{\min}=p<h^2$. For $f=y_Z$: $\roof_f(\rho)=\Tr(Z\rho)$ since $f$ is affine in $P$, and
+$\abs{u_z-u'_z}\le\abs{u-u'}=2\operatorname{dist}$, so $m_f(t)=\min(2t,2)$ is a modulus; $M_G-U=1-(2p-1)
+=2(1-p)$, $\osc f=2$. Then $-hb_*=\tfrac1{\sqrt2}\cdot2(1-p)/(\tfrac12-p)$ and
+$\tfrac1{\sqrt2}\cdot2/(\tfrac12-p)$ are both at least $2\sqrt2$, while $m_f(h)=\sqrt2$. For a general
+nonconstant $f$, $h\osc f/(h^2-\lambda_{\min})\ge\frac1{\sqrt2}\osc f/\tfrac12=\sqrt2\osc f$ while
+$m_f(h)\le\osc f$. For $f=y_Z^2$ at $p=\tfrac12$: $U=\tfrac12+\tfrac12=1$, and the equator
+ensembles give $\roof_f(I/2)=0$.
+\qedstep{1} \pf Steps $\langle1\rangle2$--$\langle1\rangle11$.
+\end{proof}
+
+\begin{remark}[The two known qubit roofs used in the check]
+(i) $f=y_Z^2$: $\roof_f(\rho)=r_z^2$ for Bloch vector $(r_x,r_y,r_z)$. Below: $\int y_Z^2\dd\mu\ge
+(\int y_Z\dd\mu)^2=r_z^2$. Above: the horizontal disk of height $r_z$ in the Bloch ball is the convex
+hull of its rim circle, whose rays all cost $r_z^2$. A modulus is $m_f(t)=\min(4t,1)$ (since
+$\abs{u_z^2-u_z'^2}\le2\abs{u_z-u'_z}\le4\operatorname{dist}$) and $\kappa_f=8$: on a great circle
+$u_z=C\cos(2s-\phi_0)$ with $\abs C\le1$, so $y_Z^2=\tfrac{C^2}2(1+\cos(4s-2\phi_0))$ has second
+derivative at most $8$.
+(ii) $f(P)=-\sqrt{\bra1P\ket1}=-\operatorname{dist}(P,\ket0\bra0)$: $\roof_f(\rho)=-\sqrt{\bra1\rho\ket1}$
+(\texttt{rf-continuity}, first proof, step $\langle1\rangle6$), $m_f(t)=t$ (triangle inequality for
+$\operatorname{dist}$), $\osc f=1$; H4 fails at the pole, so only Statement~2(c) applies.
+\end{remark}
+
+\begin{remark}[States not of full rank, and nearly singular states]
+Everything is on $V=\supp\rho$: the grid consists of rays of $V$, the covering radius is measured
+among rays of $V$, and $\lambda_{\min}$ is the least eigenvalue on $V$. Nothing is lost, since every
+ensemble of $\rho$ uses only rays of $V$ (\texttt{rf-duality}, first statement). A grid of the ambient
+space does not do: generically none of its rays lies in $V$ (the programme is then infeasible), and in
+the ambient space the least eigenvalue is $0$, so H3's condition fails. In practice one needs an exact
+basis of $V$ (exact kernel of a rational $\rho$). If $\rho$ is full rank but nearly singular, the
+constant $1/(\lambda_{\min}-h^2)$ is large. One option is to run the programme at a nearby state
+$\rho'$ of smaller support or larger least eigenvalue and pay
+$K_f\norm{\sqrt{\rho'}-\sqrt\rho}_2$ on each end, with $K_f=\osc f+\operatorname{Lip}(f)$, by
+\texttt{rf-continuity} (Statement, Lipschitz case).
+\end{remark}
+
+\begin{remark}[Cheap improvements, and what is not established]
+Compared with the plan's form, the node gains four things at no cost: $\osc f$ becomes $M_G-U$; for
+an actual dual matrix one uses its actual steepness $\osc y_H$ (Statement~3) rather than the a priori
+$b_*$; for costs that are twice differentiable along great circles the error is $O(h^2)$, not $O(h)$
+(Statement~2(d)); and the certifying cover can be finer only where it matters. Indeed, Statement~3
+lets the cover $\{Q_j\}$ be chosen after $H$ is known, so a branch-and-bound over the boxes of
+Statement~4 refines only the boxes where $f(Q_j)-y_H(Q_j)$ is within the error of its least value.
+Likewise new grid rays need only be added near the contact set of the current $H$ (an exchange
+method); each round gives a valid interval by Statement~3. All of this is \emph{a posteriori}; the
+\emph{a priori} guarantee of Statement~2 needs the uniform covering radius, because the top
+eigenvector of the dual matrix, used in step $\langle2\rangle1$ of $\langle1\rangle1$, can be anywhere.
+
+Not established: (i) whether $1/(\lambda_{\min}-h^2)$ can be replaced by $1/\lambda_{\min}$ for
+$r\ge3$ (for a qubit the threshold $h^2<\lambda_{\min}$ is exact for feasibility by Statement~1, but
+the bound on $b_*$ is not shown sharp); (ii) whether some bound on $U-\roof_f(\rho)$ that tends to
+$0$ with $h$, uniformly in $\lambda_{\min}$, holds for every feasible grid programme (Statement~5
+only shows that the formula of Statement~2 fails, at $h=1/\sqrt2$); (iii) for $r\ge3$, whether the
+sufficient condition $\lambda_{\rm low}(\sigma)>h^2$ of Statement~1 is close to necessary.
+The number of rays needed for covering radius $h$ grows like $h^{-(2r-2)}$, the real dimension of the
+set of rays; Statement~4 gives $r(2\lceil h^{-1}\sqrt{(r-1)/2}\,\rceil+1)^{2r-2}$. No claim is made
+about speed in $r$.
+\end{remark}
+
+\begin{remark}[Closest prior results]
+Carrijo, Cardoso and Avelar (2021), p.~3, Eqs.~(4)--(6), write the roof as a linear semi-infinite
+programme, list discretisation among the solution methods, and use a central cutting-plane algorithm
+that returns lower bounds at dual-feasible points; feasibility of a dual point there requires the
+global minimum of the adjusted cost over all rays, which they compute by a numerical global search.
+Their App.~B, Lemma~1, bounds the optimal dual matrices by $(r-1)\lambda_{\max}/\lambda_{\min}$ for
+costs in $[0,1]$. What the present node adds: feasibility of the discretised programme from the
+covering radius, with the exact qubit threshold; a bound on the steepness of the \emph{grid} dual,
+which is what makes the discretisation error explicit; and a lower bound valid for any matrix $H$
+from a covering, which turns a dual point into a certified lower bound without a global search.
+Discretisation of semi-infinite programmes is classical; the general texts (Goberna--L\'opez, cited by
+Carrijo et al.) are not in \texttt{refs/}, so the two-sided bound is not claimed as new.
+\end{remark}
+
+\paragraph{Check.} The numerical script \texttt{test/al-grid/check\_al-grid.py} (run as
+\texttt{bin/light -- .venv/bin/python test/al-grid/check\_al-grid.py}, about 25\,s) writes the full
+table to \texttt{runs/al-grid/al-grid-output.txt} and the summary below to
+\texttt{runs/al-grid/al-grid-summary.txt}. Qubit grids: Fibonacci points on the Bloch sphere with
+$n=8,32,\dots,8192$, the chart grids of Statement~4 with $\delta=\tfrac12,\tfrac14,\tfrac18$, and
+the octahedron. The covering radius is computed from Statement~1, $h^2=(1-d)/2$, with $d$ the least
+offset of the facet planes of the convex hull of the Bloch vectors (a facet plane $n\cdot x=c$ gives
+$\max_iu\cdot x_i=c$ at $u=n$, and every unit $u$ meets the hull's boundary on some facet, so
+$\max_iu\cdot x_i\ge c_{\min}$); $2\cdot10^5$ random directions never exceed it. States: Bloch
+vectors $(0.3,0.2,0.4)$, $(0.1,-0.2,-0.6)$ and one of length $\tfrac12$ drawn with seed 20261208.
+Costs: the two of the remark above, with their exact roofs. The grid programme is solved by
+HiGHS (\texttt{scipy.optimize.linprog}); its dual matrix is built from the equality multipliers.
+Checked, with tolerance $10^{-9}$: $L\le\roof_f(\rho)\le U$ for the plan's form, Statement~2(c), (d) and
+both forms of Statement~3(a) with the solver's $H$; $\osc y_H\le b_*$; $\Tr(H\rho)=U$; the exact
+feasibility threshold of Statement~1 (the state $(d\mp10^{-3})u_*$ is inside, resp.\ outside, and
+20 random states with $\abs{\mathbf r}<d$ are inside, for each grid); the repair of Statement~3(b)
+after a relative perturbation $10^{-6}$ of the weights (seed 81); Statement~5; and a qutrit sanity check
+with the chart grid of Statement~4 ($f=y_A^2$, $A=\operatorname{diag}(1,0,-1)$, diagonal
+$\rho=\operatorname{diag}(0.38,0.33,0.29)$, exact roof $\Tr(A\rho)^2$: Jensen's inequality from below, and from above the rays of
+$\sqrt{3\rho}\,u_k$ with weights $\tfrac13$, $u_k$ the discrete Fourier basis, each of which has
+$y_A=3\bra{u_k}\sqrt\rho A\sqrt\rho\ket{u_k}=\Tr(A\rho)$ since $\sqrt\rho A\sqrt\rho$ is diagonal; $m_f(t)=\min(4t,1)$,
+$\kappa_f=16$ from $(y^2)''=2y'^2+2yy''$ with $\abs{y'}\le\osc y_A$, $\abs{y''}\le2\osc y_A$).
+\begingroup
+\small\ttfamily\raggedright\obeylines
+\catcode`\_=12 \catcode`\^=12 \catcode`\~=12
+\InputIfFileExists{runs/al-grid/al-grid-summary.txt}{}{%
+  \InputIfFileExists{../runs/al-grid/al-grid-summary.txt}{}{%
+    \input{../../runs/al-grid/al-grid-summary.txt}}}
+\par\endgroup
+\noindent The fitted orders confirm the proved rates: the widths $\roof_f-L$ of Statements~2(c) and 3(a)
+decrease like $h$, and those of 2(d) and the smooth form of 3(a) like $h^2$. The grid value $U$
+converges much faster than any proved lower end (fitted orders between about $3$ and $4$; the
+optimal ensembles here lie on a circle of the Bloch sphere, which a grid approaches at distance of
+order $h^2$, a heuristic not proved). So the width of the bracket is the error of the lower end, and
+the solver's dual is less steep than the a priori $b_*$. This is numerical, not certified.
+
+
+\begin{remark}[Proposed dictionary entries]
+\emph{Grid, covering radius, grid programme, grid-feasible witness}: as in H3 and the paragraph after
+it. \emph{Steepness} of a witness: $\osc y_H$, the largest minus the least eigenvalue of $H$ (no new
+symbol needed). \emph{Great circle of rays}: as in H4. The constants $b_*$, $\kappa_f$, $M_G$ and the
+chart grid are local to this node.
+\end{remark}
+
+\begin{remark}[Is this the natural form?]
+The bound is a statement about one witness and two discrete facts: a dense grid sees the top
+eigenvector of the witness up to $h^2$, and a full-rank state sits below the top by
+$\lambda_{\min}$ times the spread. Their difference $\lambda_{\min}-h^2$ is the margin by which the
+grid hull contains $\rho$, and for a qubit it is exactly the Bloch-ball margin. In that sense the
+statement is inevitable. A more natural primary statement is perhaps Statement~3(a): any witness and
+any cover give a lower bound, and Statement~2 is only the guarantee that the grid dual is good enough.
+The $O(h)$ form is the Lipschitz shadow of the $O(h^2)$ form: at a contact the adjusted cost is flat,
+so the grid only pays curvature.
+\end{remark}

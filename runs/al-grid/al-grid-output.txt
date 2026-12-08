@@ -1,0 +1,104 @@
+# al-grid check output
+# command: bin/light -- .venv/bin/python test/al-grid/check_al-grid.py   (git a080071)
+# seeds: 20261208 (states, directions), 81 (weight perturbation); tolerance 1e-09
+
+[1] qubit grids: n, d (largest centred ball), h = sqrt((1-d)/2), Monte Carlo h (<= h)
+  fib8       n=    8  d=0.573490  h=0.461795  h_mc=0.460552
+  fib32      n=   32  d=0.885569  h=0.239197  h_mc=0.238302
+  fib128     n=  128  d=0.971037  h=0.120339  h_mc=0.120099
+  fib512     n=  512  d=0.992739  h=0.060255  h_mc=0.059401
+  fib2048    n= 2048  d=0.998183  h=0.030138  h_mc=0.029239
+  fib8192    n= 8192  d=0.999546  h=0.015070  h_mc=0.014392
+  chart0.5   n=   50  d=0.816497  h=0.302905  h_mc=0.302425  Statement-4 bound delta/sqrt2=0.353553
+  chart0.25  n=  162  d=0.942809  h=0.169102  h_mc=0.168603  Statement-4 bound delta/sqrt2=0.176777
+  chart0.125 n=  578  d=0.984732  h=0.087373  h_mc=0.086702  Statement-4 bound delta/sqrt2=0.088388
+  octa6      n=    6  d=0.577350  h=0.459701  h_mc=0.459466
+
+[2] Statement 1, qubit: state (d -/+ 1e-3) u* feasible / infeasible; 20 random states with |r|<d feasible
+  fib8       inside=True outside=False random_feasible=20/20
+  fib32      inside=True outside=False random_feasible=20/20
+  fib128     inside=True outside=False random_feasible=20/20
+  fib512     inside=True outside=False random_feasible=20/20
+  fib2048    inside=True outside=False random_feasible=20/20
+  fib8192    inside=True outside=False random_feasible=20/20
+  chart0.5   inside=True outside=False random_feasible=20/20
+  chart0.25  inside=True outside=False random_feasible=20/20
+  chart0.125 inside=True outside=False random_feasible=20/20
+  octa6      inside=True outside=False random_feasible=20/20
+
+[3] qubit two-sided bound.  Columns: grid, h^2, lam_min, U, R (exact), U-R,
+    L_plan (U-m-h osc/(lam-h^2)), L_2c (U-m-h b*), L_2d (smooth), L_3a (Statement 3a with the LP's H),
+    L_3a' (smooth form), osc y_H, b*.  'nan' = h^2 >= lam_min, a priori bound not available.
+  state rho1: Bloch [0.3, 0.2, 0.4], lam_min=0.230742
+   cost yZ^2: R=0.16000000
+    fib8       h^2=0.21325 U=0.19028301 U-R=3.03e-02 L_plan=-27.21783 L_2c=-16.00341 L_2d=-8.31243 L_3a=-1.303187 L_3a'=-0.977609 oscyH=1.0686 b*=32.9014 ok=True
+    fib32      h^2=0.05722 U=0.16419870 U-R=4.20e-03 L_plan=-2.17104 L_2c=-1.85989 L_2d=-0.32948 L_3a=-1.212379 L_3a'=-0.171554 oscyH=1.7550 b*=4.4620 ok=True
+    fib128     h^2=0.01448 U=0.16028108 U-R=2.81e-04 L_plan=-0.87753 L_2c=-0.77968 L_2d=0.04662 L_3a=-0.516657 L_3a'=0.078423 oscyH=1.6253 b*=3.8109 ok=True
+    fib512     h^2=0.00363 U=0.16001641 U-R=1.64e-05 L_plan=-0.34632 L_2c=-0.30283 L_2d=0.13209 L_3a=-0.177980 L_3a'=0.139626 oscyH=1.6094 b*=3.6814 ok=True
+    fib2048    h^2=0.00091 U=0.16000107 U-R=1.07e-06 L_plan=-0.09168 L_2c=-0.07057 L_2d=0.15305 L_3a=-0.008821 L_3a'=0.154912 oscyH=1.6016 b*=3.6506 ok=True
+    fib8192    h^2=0.00023 U=0.16000006 U-R=5.99e-08 L_plan=0.03434 L_2c=0.04482 L_2d=0.15826 L_3a=0.075597 L_3a'=0.158728 oscyH=1.6006 b*=3.6430 ok=True
+    chart0.125 h^2=0.00763 U=0.16052569 U-R=5.26e-04 L_plan=-0.58058 L_2c=-0.51772 L_2d=0.10111 L_3a=-0.328512 L_3a'=0.117688 oscyH=1.5971 b*=3.7626 ok=True
+   cost -dist(.,|0>): R=-0.54772256
+    fib8       h^2=0.21325 U=-0.54209346 U-R=5.63e-03 L_plan=-27.41200 L_2c=-8.71753 L_2d=nan L_3a=-1.396207 L_3a'=nan oscyH=0.8495 b*=16.7036 ok=True
+    fib32      h^2=0.05722 U=-0.54687473 U-R=8.48e-04 L_plan=-2.16452 L_2c=-1.36760 L_2d=nan L_3a=-1.012537 L_3a'=nan oscyH=0.9468 b*=2.4312 ok=True
+    fib128     h^2=0.01448 U=-0.54766854 U-R=5.40e-05 L_plan=-1.22446 L_2c=-0.93798 L_2d=nan L_3a=-0.778463 L_3a'=nan oscyH=0.9179 b*=2.2434 ok=True
+    fib512     h^2=0.00363 U=-0.54771943 U-R=3.13e-06 L_plan=-0.87329 L_2c=-0.74500 L_2d=nan L_3a=-0.663089 L_3a'=nan oscyH=0.9147 b*=2.2741 ok=True
+    fib2048    h^2=0.00091 U=-0.54772235 U-R=2.03e-07 L_plan=-0.70899 L_2c=-0.64764 L_2d=nan L_3a=-0.605382 L_3a'=nan oscyH=0.9132 b*=2.3151 ok=True
+    fib8192    h^2=0.00023 U=-0.54772255 U-R=1.14e-08 L_plan=-0.62817 L_2c=-0.59809 L_2d=nan L_3a=-0.576552 L_3a'=nan oscyH=0.9130 b*=2.3422 ok=True
+    chart0.125 h^2=0.00763 U=-0.54762266 U-R=9.99e-05 L_plan=-1.02661 L_2c=-0.84945 L_2d=nan L_3a=-0.714723 L_3a'=nan oscyH=0.9125 b*=2.4545 ok=True
+  state rho2: Bloch [0.1, -0.2, -0.6], lam_min=0.179844
+   cost yZ^2: R=0.36000000
+    fib8       h^2=0.21325  infeasible
+    fib32      h^2=0.05722 U=0.36319040 U-R=3.19e-03 L_plan=-2.54418 L_2c=-1.71574 L_2d=-0.14387 L_3a=-1.133611 L_3a'=-0.001885 oscyH=2.2576 b*=4.6913 ok=True
+    fib128     h^2=0.01448 U=0.36014020 U-R=1.40e-04 L_plan=-0.84894 L_2c=-0.57553 L_2d=0.24699 L_3a=-0.407081 L_3a'=0.267365 oscyH=2.3755 b*=3.7753 ok=True
+    fib512     h^2=0.00363 U=0.36001627 U-R=1.63e-05 L_plan=-0.22295 L_2c=-0.09851 L_2d=0.33235 L_3a=-0.025997 L_3a'=0.336729 oscyH=2.4063 b*=3.6097 ok=True
+    fib2048    h^2=0.00091 U=0.36000106 U-R=1.06e-06 L_plan=0.07102 L_2c=0.13182 L_2d=0.35312 L_3a=0.167163 L_3a'=0.354187 oscyH=2.3984 b*=3.5712 ok=True
+    fib8192    h^2=0.00023 U=0.36000004 U-R=3.62e-08 L_plan=0.21581 L_2c=0.24604 L_2d=0.35828 L_3a=0.263543 L_3a'=0.358546 oscyH=2.4004 b*=3.5618 ok=True
+    chart0.125 h^2=0.00763 U=0.36000000 U-R=3.05e-15 L_plan=-0.49686 L_2c=-0.31420 L_2d=0.30094 L_3a=-0.195735 L_3a'=0.311320 oscyH=2.3605 b*=3.7164 ok=True
+   cost -dist(.,|0>): R=-0.89442719
+    fib8       h^2=0.21325  infeasible
+    fib32      h^2=0.05722 U=-0.89428670 U-R=1.40e-04 L_plan=-3.08407 L_2c=-2.63404 L_2d=nan L_3a=-1.268766 L_3a'=nan oscyH=0.5656 b*=6.2733 ok=True
+    fib128     h^2=0.01448 U=-0.89442106 U-R=6.13e-06 L_plan=-1.74249 L_2c=-1.62017 L_2d=nan L_3a=-1.082162 L_3a'=nan oscyH=0.5601 b*=5.0309 ok=True
+    fib512     h^2=0.00363 U=-0.89442648 U-R=7.10e-07 L_plan=-1.29663 L_2c=-1.24984 L_2d=nan L_3a=-0.988349 L_3a'=nan oscyH=0.5587 b*=4.8985 ok=True
+    fib2048    h^2=0.00091 U=-0.89442714 U-R=4.61e-08 L_plan=-1.09300 L_2c=-1.07258 L_2d=nan L_3a=-0.941415 L_3a'=nan oscyH=0.5591 b*=4.9113 ok=True
+    fib8192    h^2=0.00023 U=-0.89442718 U-R=1.47e-08 L_plan=-0.99340 L_2c=-0.98389 L_2d=nan L_3a=-0.917922 L_3a'=nan oscyH=0.5590 b*=4.9361 ok=True
+    chart0.125 h^2=0.00763 U=-0.89442719 U-R=-7.66e-15 L_plan=-1.48916 L_2c=-1.43560 L_2d=nan L_3a=-1.030795 L_3a'=nan oscyH=0.5608 b*=5.1938 ok=True
+  state rho3: Bloch [-0.4879, 0.0784, -0.0763], lam_min=0.250000
+   cost yZ^2: R=0.00581641
+    fib8       h^2=0.21325 U=0.14501227 U-R=1.39e-01 L_plan=-13.42252 L_2c=-8.65456 L_2d=-4.66833 L_3a=-1.743101 L_3a'=-1.219791 oscyH=1.9232 b*=16.8897 ok=True
+    fib32      h^2=0.05722 U=0.01154927 U-R=5.73e-03 L_plan=-2.18599 L_2c=-2.09532 L_2d=-0.50232 L_3a=-1.009109 L_3a'=-0.237393 oscyH=0.2670 b*=4.8081 ok=True
+    fib128     h^2=0.01448 U=0.00601079 U-R=1.94e-04 L_plan=-0.98630 L_2c=-0.97527 L_2d=-0.11265 L_3a=-0.505433 L_3a'=-0.055835 oscyH=0.2500 b*=4.1543 ok=True
+    fib512     h^2=0.00363 U=0.00583678 U-R=2.04e-05 L_plan=-0.47976 L_2c=-0.47738 L_2d=-0.02331 L_3a=-0.253073 L_3a'=-0.009783 oscyH=0.2969 b*=4.0194 ok=True
+    fib2048    h^2=0.00091 U=0.00581780 U-R=1.39e-06 L_plan=-0.23573 L_2c=-0.23491 L_2d=-0.00144 L_3a=-0.123918 L_3a'=0.001907 oscyH=0.3047 b*=3.9873 ok=True
+    fib8192    h^2=0.00023 U=0.00581648 U-R=6.98e-08 L_plan=-0.11480 L_2c=-0.11444 L_2d=0.00400 L_3a=-0.059072 L_3a'=0.004839 oscyH=0.3057 b*=3.9794 ok=True
+    chart0.125 h^2=0.00763 U=0.00588390 U-R=6.75e-05 L_plan=-0.70411 L_2c=-0.70199 L_2d=-0.05612 L_3a=-0.372700 L_3a'=-0.027279 oscyH=0.3330 b*=4.1017 ok=True
+   cost -dist(.,|0>): R=-0.73357529
+    fib8       h^2=0.21325 U=-0.72095556 U-R=1.26e-02 L_plan=-13.75028 L_2c=-7.10150 L_2d=nan L_3a=-1.539827 L_3a'=nan oscyH=0.7732 b*=12.8168 ok=True
+    fib32      h^2=0.05722 U=-0.73311902 U-R=4.56e-04 L_plan=-2.21306 L_2c=-1.72684 L_2d=nan L_3a=-1.136744 L_3a'=nan oscyH=0.6874 b*=3.1544 ok=True
+    fib128     h^2=0.01448 U=-0.73355978 U-R=1.55e-05 L_plan=-1.36485 L_2c=-1.19678 L_2d=nan L_3a=-0.936454 L_3a'=nan oscyH=0.6860 b*=2.8493 ok=True
+    fib512     h^2=0.00363 U=-0.73357368 U-R=1.61e-06 L_plan=-1.03840 L_2c=-0.96560 L_2d=nan L_3a=-0.834938 L_3a'=nan oscyH=0.6822 b*=2.8507 ok=True
+    fib2048    h^2=0.00091 U=-0.73357518 U-R=1.10e-07 L_plan=-0.88471 L_2c=-0.85058 L_2d=nan L_3a=-0.784256 L_3a'=nan oscyH=0.6816 b*=2.8823 ok=True
+    fib8192    h^2=0.00023 U=-0.73357528 U-R=1.04e-08 L_plan=-0.80898 L_2c=-0.79244 L_2d=nan L_3a=-0.758916 L_3a'=nan oscyH=0.6814 b*=2.9057 ok=True
+    chart0.125 h^2=0.00763 U=-0.73356998 U-R=5.31e-06 L_plan=-1.18144 L_2c=-1.08540 L_2d=nan L_3a=-0.880304 L_3a'=nan oscyH=0.6794 b*=3.0267 ok=True
+
+[4] Statement 3(b): LP weights perturbed (relative 1e-6, seed 81), renormalised; t = |D|/(lam+|D|)
+  yZ^2: |Delta|_op=1.34e-07 t=5.83e-07 lam_low(sigma_t)=5.59e-02 U_repaired-U=4.85e-07 ok=True
+  -dist(.,|0>): |Delta|_op=1.08e-07 t=4.67e-07 lam_low(sigma_t)=2.77e-01 U_repaired-U=2.43e-07 ok=True
+
+[5] Statement 5: two-pole grid, h^2 = 1/2 >= lam_min
+  p=0.10 yZ    R=-0.8000 U=-0.8000 L_plan=+1.3213 L_2c=+0.9678  lower end exceeds U: True
+  p=0.10 yZ^2  R=+0.6400 U=+1.0000 L_plan=+1.7678 L_2c=+0.0000  lower end exceeds U: True
+  p=0.30 yZ    R=-0.4000 U=-0.4000 L_plan=+5.2569 L_2c=+3.1355  lower end exceeds U: True
+  p=0.30 yZ^2  R=+0.1600 U=+1.0000 L_plan=+3.5355 L_2c=+0.0000  lower end exceeds U: True
+  p=0.45 yZ    R=-0.1000 U=-0.1000 L_plan=+26.7701 L_2c=+14.0421  lower end exceeds U: True
+  p=0.45 yZ^2  R=+0.0100 U=+1.0000 L_plan=+14.1421 L_2c=+0.0000  lower end exceeds U: True
+  rho = (I + 0.1 X)/2: programme feasible = False
+  rho = I/2, f = yZ^2: U = 1.0000, roof = 0, gap = osc f
+
+[6] qutrit, chart grid (Statement 4, h = delta), f = y_A^2, A = diag(1,0,-1), rho = diag(.38,.33,.29)
+    exact roof Tr(A rho)^2 (rho commutes with A); m(t) = min(4t,1), kappa = 16
+  delta=0.5000 n=  1875 h^2=0.2500 R=0.008100 U=0.008671 U-R=5.71e-04 L_2c=-13.3829 L_2d=-8.9790 L_3a=-1.1951 L_3a'=-2.2963 oscyH=0.408 b*=24.783 ok=True
+  delta=0.3333 n=  7203 h^2=0.1111 R=0.008100 U=0.008151 U-R=5.12e-05 L_2c=-2.8400 L_2d=-1.5561 L_3a=-1.1033 L_3a'=-0.9544 oscyH=0.334 b*=5.544 ok=True
+  delta=0.2500 n= 19683 h^2=0.0625 R=0.008100 U=0.008101 U-R=1.01e-06 L_2c=-2.0819 L_2d=-0.7811 L_3a=-1.0818 L_3a'=-0.5256 oscyH=0.360 b*=4.360 ok=True
+
+ALL CHECKS PASSED: True

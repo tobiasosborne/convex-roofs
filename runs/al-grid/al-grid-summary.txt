@@ -1,0 +1,18 @@
+al-grid summary (full table: runs/al-grid/al-grid-output.txt)
+qubit covering radii h (from the hull; Monte Carlo never exceeds it):
+  fib32:0.2392  fib128:0.1203  fib512:0.0603  fib2048:0.0301  fib8192:0.0151
+  chart grids h vs bound delta/sqrt2: 0.5:0.3029/0.3536  0.25:0.1691/0.1768  0.125:0.0874/0.0884
+Statement 1 threshold exact on all 10 qubit grids: True
+fitted order p in gap ~ h^p over fib128..fib8192 (least squares in logs):
+  state cost        U-R    R-L_2c  R-L_2d  R-L_3a  R-L_3a'   [fib8192: U-R, R-L_3a']
+  rho1 yZ^2          4.06    1.01    2.01    1.00    2.00   [6.0e-08, 1.3e-03]
+  rho1 -dist(.,|0>)  4.06    0.99     nan    1.00     nan   [1.1e-08, 2.9e-02]
+  rho2 yZ^2          3.97    1.01    2.01    1.00    2.00   [3.6e-08, 1.5e-03]
+  rho2 -dist(.,|0>)  3.01    1.01     nan    1.00     nan   [1.5e-08, 2.3e-02]
+  rho3 yZ^2          3.82    1.01    2.01    0.99    1.99   [7.0e-08, 9.8e-04]
+  rho3 -dist(.,|0>)  3.55    0.99     nan    1.00     nan   [1.0e-08, 2.5e-02]
+steepness of the LP dual vs b* (fib8192): rho1/yZ^:1.60/3.64  rho1/-di:0.91/2.34  rho2/yZ^:2.40/3.56  rho2/-di:0.56/4.94  rho3/yZ^:0.31/3.98  rho3/-di:0.68/2.91
+Statement 3(b) repair: yZ^2 t=5.8e-07 ok=True; -dist(.,|0>) t=4.7e-07 ok=True
+Statement 5, two-pole grid: lower end > U at p = 0.1, 0.3, 0.45 for yZ (both forms) and yZ^2 (plan form): True; off-diagonal state feasible: False
+qutrit chart grid: h^2=0.250: U-R=5.7e-04, R-L_3a'=2.30, ok=True; h^2=0.111: U-R=5.1e-05, R-L_3a'=0.96, ok=True; h^2=0.062: U-R=1.0e-06, R-L_3a'=0.53, ok=True
+ALL CHECKS PASSED: True
