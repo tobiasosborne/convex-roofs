@@ -1,0 +1,460 @@
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,bm}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{microtype,enumitem,booktabs,array,longtable}
+\usepackage[hidelinks]{hyperref}
+\input{../../../nodes/macros}
+\setlist{itemsep=1pt,topsep=2pt,parsep=0pt}
+\newcommand{\stt}[1]{\textsc{[#1]}}
+\newcommand{\src}[1]{\texttt{#1}}
+\title{Argument plan: convex roofs as measures, operators and bosons}
+\author{}\date{2026-12-08 \quad (version 0, wave 1)}
+\begin{document}\maketitle\vspace{-2.5em}
+
+\paragraph{How to read this.} Notation is that of \texttt{dictionary.tex}, version 1. Every
+statement carries a status word, and only the first one means proved.
+\stt{accepted}: its node passed review (\texttt{dag.md}).
+\stt{drafted}: a complete argument is written in a wave-1 draft and nobody else has checked it.
+\stt{verified}: drafted, and an independent verifier re-derived it and tested it numerically.
+\stt{numerics}: floating-point evidence only. \stt{cited}: a theorem read locally in
+\texttt{refs/}. \stt{guess}: an expectation. \stt{failed}: shown false, with the counterexample.
+Sources are the drafts in \texttt{plan/drafts/}: \src{meas}, \src{bos}, \src{form}, \src{symp},
+\src{anal} (Astra), \src{neon} (Neon), \src{muse} (Muse); a number after the name is the draft's
+statement number. \src{neon-verify-1}, \src{neon-verify-2} are the two independent verifications
+(Neon), with claim numbers V1--V6.
+
+%======================================================================
+\section{The story}
+%======================================================================
+
+\paragraph{1. A way of mixing is a measurement.} A density matrix $\rho$ can be prepared in many
+ways: draw a pure state $P$ at random and hand it over. The law of the draw is a probability
+measure $\mu$ on pure states, and the only thing a single copy reveals about it is its average
+$\int P\,\dd\mu=\rho$. The first theorem says what these laws are: conjugating the matrix
+contributed by each event by $\rho^{-1/2}$ turns the law into a \emph{measurement} with rank-one
+outcomes, and every such measurement arises. Physically: measure the partner of a purification of
+$\rho$; each outcome prepares a pure state on the other side. For a finite ensemble this is the
+unitary freedom of Schr\"odinger and Hughston--Jozsa--Wootters; for an arbitrary law the unitary
+becomes an isometry from the support of $\rho$ into the square-integrable functions of the outcome.
+For a qubit at $I/2$ the two poles and the uniform equator are two such measurements: a basis, and a
+continuum.
+
+\paragraph{2. A roof is the cheapest such law.} Give each pure state a cost $f$. The roof
+$\roof_f(\rho)$ is the least mean cost over the laws with average $\rho$. The unknown is a
+probability measure, the cost is linear in it, and the constraint fixes only its first moment:
+the averages of the $r^2$ functions $y_W(P)=\Tr(WP)$. It is a linear programme, and its dual
+asks for the best observable $W$ whose expectation lies below the cost on every pure state. Both
+are attained, they agree, and the optimal laws are exactly those that sit where $f-y_W$ touches its
+minimum. How much the unseen moments of $\mu$ can matter has an exact answer: the largest spread
+of mean costs at one average is twice the best uniform error in approximating $f$ by a single
+observable.
+
+\paragraph{3. Functions on pure states are operators on bosons, not wave functions.} What does a
+second copy see? If the source draws once and emits two particles in the same pure state, their
+joint state is $\int P\otimes P\,\dd\mu$: the second moment of $\mu$. With $N$ particles one gets
+$\Gamma_N[\mu]=\int P^{\otimes N}\dd\mu$, a state of $N$ bosons that is a mixture of condensates.
+Two bosons already tell the pole source from the equator source at $I/2$, by measuring $Z$ on
+both. The functions that $N$ bosons can read are exactly the polynomials of degree at most $N$ in
+the entries of $P$, and they correspond one-to-one to the operators on $\Sym^NV$, through the
+condensate expectation $K\mapsto\bra{z;N}K\ket{z;N}$. So the space of functions on pure states is
+the union of the \emph{operator} spaces of the $N$-boson sectors. It is not the Fock space of
+bosonic wave functions: those have dimension $D_N$ at level $N$, the functions of degree $\le N$
+have dimension $D_N^2$, and a wave function changes by a phase $e^{\ii N\theta}$ that no function on
+pure states sees. The holomorphic (Bargmann) picture of Fock space keeps only half of a real cost.
+This corrects step~3 of \texttt{NORTHSTAR.md}: \emph{roofs want Fock-space observables, and the
+measure is a Fock-space state.}
+
+\paragraph{4. A roof is a many-boson ground-state problem, exactly and approximately.} For a cost of
+degree $k$ the roof is exactly the least energy of the $k$-body Hamiltonian $H_N$ among
+\emph{mixtures of condensates} with one-body density $\rho$, for every $N\ge k$ (this is known:
+T\'oth--Moroder--G\"uhne). The mixtures of condensates are exactly the bosonic states that are
+separable between particles. If one allows \emph{all} bosonic states with that one-body density,
+the minimum $L_N^{\rm pol}$ can only drop, and it does drop at every finite $N$: for the qubit cost
+$y_Z^2$ at $I/2$ the roof is $0$ and the bosonic minimum is $-1/(N-1)$, reached by the Dicke state
+with half the bosons up. Particles in a correlated state that no common pure state can produce
+lower the energy. The gap closes like $1/N$, and there are two ways back with explicit
+constants. Measure all bosons but one and keep the last particle: its conditional states form an
+ensemble with \emph{exactly} the right average, close to the bosonic state in every few-body
+marginal, with no dependence on the smallest eigenvalue of $\rho$. For two-body costs the error is
+the coupling that moves both particles out of their common orbital, divided by $N-1$, and the qubit
+example attains it. Finite-$N$ equality holds exactly when an optimal witness $W$ makes
+$H_N-\dG(W)/N$ bounded below by its classical minimum. For a general continuous cost one replaces
+$H_N$ by the operator $T_N(f)$ that weighs each condensate by $f$, and the minimum converges to the
+roof. The field $W$ of the dual problem is a one-body external field: a chemical potential that
+holds the one-body density at $\rho$.
+
+\paragraph{5. Entanglement of formation is a condensate problem; entanglement cost is a second
+limit.} Now let each particle be a pair, Alice's half and Bob's half. If Alice measures the
+permutation symmetry type of her $N$ halves, the two parties are left with a maximally entangled
+pair of a random size $f^\lambda$; the expected $\log_2f^\lambda$ per particle tends to the
+entanglement entropy of a condensate. Minimise this yield over all $N$-boson states with one-body
+density $\rho$: the limit is $\EF(\rho)$. This is an operational statement: the formation roof is
+the least distillable entanglement per particle among bosonic sources with prescribed one-body
+density. The entanglement \emph{cost} needs a second index, the number $n_{\rm uses}$ of copies of
+$\rho$: one boson must carry a whole block $\rho^{\otimes n_{\rm uses}}$, and the two limits do not
+commute. Taken in the wrong order the answer is zero for every state; for a pure block the yield
+per copy is $\min(S,a/2)$ when $\log_2N/n_{\rm uses}\to a$, so the number of bosons must grow
+exponentially in the block length. Failure of additivity lives inside one boson: an ensemble that
+beats the single-copy formation per copy must use pure states entangled across copies. So the
+user's intuition is right for formation, and for cost it is right only after the bosons are
+allowed to be exponentially many.
+
+\paragraph{6. Three further views.} \emph{Geometry.} The average map $P\mapsto P$ is the conserved
+quantity of the unitary group (the moment map), and $\hbar_{\rm eff}=1/N$ is the commutator scale
+of $\dG(A)/N$. This is mostly a renaming; the geometry pays where it counts states: the
+density of states of the formation operator is a discretised law of the Schmidt coefficients of a
+uniformly random pure state, and thermal states of free bosons are exact mixtures of condensates
+whose laws interpolate between the Scrooge ensemble and the largest-entropy ensemble
+(Section~\ref{sec:dh}). \emph{Analysis.} The roof is the largest convex function below $f$; it is
+the unique continuous solution of ``smallest curvature zero'' provided the equation is imposed on
+every face of the state space, not only in the interior. Smoothing the problem with entropy keeps
+the average exact, gives an exact reweighting flow, and at positive temperature already shows $r-1$
+nearly flat directions. \emph{Closed formulas.} The Fisher information and two-qubit formation close
+for one reason: a global inequality that the freedom of item~1 can saturate ray by ray.
+
+%======================================================================
+\section{The chains of statements}\label{sec:chains}
+%======================================================================
+Each line: statement; depends on; status; source. ``Line'' letters are used in
+\texttt{plan/dag-proposal.md}.
+
+\subsection*{Line A. Probability and convexity}
+\begin{enumerate}[label=A\arabic*,leftmargin=2.2em]
+\item \textbf{Ensembles are measurements} (node \texttt{fd-ensembles}). $\mu\mapsto M_\mu(B)=
+\rho^{-1/2}(\int_BP\,\dd\mu)\rho^{-1/2}$ is a bijection from $\mathcal M(\rho)$ onto the rank-one
+measurements on the rays of $V$ whose outcome is the ray they prepare; for labelled
+decompositions, $\sqrt\rho M(B)\sqrt\rho=\int_BP(x)\dd q(x)$. The finite unitary freedom becomes an
+isometry $J_\mu:V\to L^2(\mu)$ with $M_\mu(B)=J_\mu^*\mathbf 1_BJ_\mu$; every ensemble of $\rho$ is
+the image of one of $I/r$ under $Q\mapsto\sqrt\rho Q\sqrt\rho/\Tr\rho Q$ with weight $r\Tr\rho Q$. ---
+none --- \stt{drafted} (node \texttt{fd-ensembles}, in review); the weight $r\Tr\rho Q$ and its inverse $\Tr(\rho^{-1}P)/r$ \stt{verified} --- \src{meas}~1--3, \src{muse}~S1 (its exponent fails, \S\ref{sec:verify}); \src{neon-verify-1}~V6; prior: Nielsen 1999
+Thm.~2, Halvorson 2003 Thms.~1--2.
+\item \textbf{Graph hull and duality.} The pairs $(\int P\dd\mu,\int f\dd\mu)$ are the convex hull
+of the graph of $f$, compact; $\roof_f$ is its lower boundary, the largest convex function below $f$
+on pure states; $\roof_f(\rho)=\max_W\{\Tr W\rho+e(W)\}$; $\mu$ is optimal iff it lives on $\mathcal
+C(W)$; $r^2$ atoms suffice. --- A1 --- \stt{drafted} in five drafts --- \src{meas}~4--5,
+\src{bos}~1, \src{anal}~1, \src{symp}~3, \src{muse}~S2; prior: Uhlmann 2011 Props.~3.5--3.6,
+Carrijo et al.\ 2020 eqs.~(2)--(3).
+\item \textbf{Extreme laws.} A feasible law is extreme iff it has finitely many atoms with linearly
+independent projectors. --- A2 --- \stt{drafted} --- \src{meas}~6; prior: Pinelis 2016 Cor.~11.
+\item \textbf{Width of the unseen moments.} With $a=\min_W\norm{f-y_W}_\infty$: $\max_\sigma
+[-\roof_{-f}(\sigma)-\roof_f(\sigma)]=2a$ and $2\lambda_{\min}a\le-\roof_{-f}(\rho)-\roof_f(\rho)\le
+2a$ (the maximum over all averages $\sigma$ on $V$ is attained). --- A2 --- \stt{verified} --- \src{meas}~7; \src{neon-verify-2}~V6.
+\item \textbf{Closed formulas by saturation.} For $f=y_B-y_A^2/y_C$ ($C>0$), with $D=\sqrt\rho
+C\sqrt\rho$, $E=\sqrt\rho A\sqrt\rho$, $DX+XD=2E$: $\roof_f(\rho)=\Tr\rho B-\Tr DX^2$, because
+$f-y_W=\min_t\norm{D^{1/2}(X-t)\rho^{-1/2}z}^2$ vanishes on the transformed eigenrays of $X$. Fisher:
+$\roof_{\Var(A)}=\FQ/4$. --- A1, A2 --- \stt{drafted} --- \src{meas}~13, \src{symp}~15; prior: Yu 2013
+eqs.~(4),~(8).
+\item \textbf{When exact roofs add.} For such costs $f_j$, $\roof_{\sum f_j}=\sum\roof_{f_j}$ iff the
+$X_j$ commute; a commutator lower bound on the excess. --- A5 --- \stt{drafted} --- \src{meas}~14,
+\src{symp}~15; prior: Yang et al.\ 2018 Thms.~1, 3.
+\item \textbf{Flat ensembles.} If an optimal ensemble of $c$ is flat ($c$ constant on it), then
+$\roof_{h\circ c}=h(\roof_c)$ for increasing convex $h$; with Wootters' concurrence this gives two-qubit
+$\EF$. --- A2 --- \stt{drafted} + \stt{cited} --- \src{meas}~15; Wootters 1998 eqs.~(5)--(13).
+\item \textbf{A covering-grid bound.} $U-m_f(h)-h\osc f/(\lambda_{\min}-h^2)\le\roof_f\le U$ for the
+grid linear programme. --- A2 --- \stt{drafted} --- \src{meas}~17.
+\end{enumerate}
+
+\subsection*{Line B. Many bosons}
+\begin{enumerate}[label=B\arabic*,leftmargin=2.2em]
+\item \textbf{Symbols.} $s_N:K\mapsto\bra{z;N}K\ket{z;N}$ is a linear bijection from operators on
+$\Sym^NV$ onto polynomials of degree $\le N$ in $P$ (Hermitian $\leftrightarrow$ real); $L^2(\nu)$ is
+the closure of their union; $T_N/D_N$ is the adjoint of $s_N$. Fock wave functions are not
+functions on pure states. --- none --- \stt{drafted} --- \src{bos}~2, \src{muse}~S4,
+\src{symp}~14; prior: Aschieri--Ruba--Solovej ch.~4 Prop.~5.
+\item \textbf{Normal order.} $H_N=\frac1{(N)_k}\sum_{\abs\alpha=\abs\beta=k}\frac{k!(K_k)_{\alpha\beta}}
+{\sqrt{\alpha!\beta!}}(a^\dagger)^\alpha a^\beta$; the constraint is $\Tr(\Gamma
+a_i^\dagger a_j)/N=\rho_{ji}$. --- B1 --- \stt{drafted} --- \src{bos}~3.
+\item \textbf{Which states are mixtures of condensates.} $\{\Gamma_N[\mu]\}$ = bosonic states
+separable between particles = states with symmetric extensions of every order. --- B1 ---
+\stt{drafted} + \stt{cited} --- \src{bos}~4, \src{form}~2, \src{muse}~S5; Lewin--Nam--Rougerie
+Thm.~2.1.
+\item \textbf{Exact search and strict relaxation.} For degree $k$ and $N\ge k$: $\roof_f$ = least
+$\Tr H_N\Gamma$ over condensate mixtures with $\Gamma^{(1)}=\rho$; $L_N^{\rm pol}\le
+L_{N+1}^{\rm pol}\le\roof_f$; finite equality iff some optimal $W$ has $H_N-\dG(W)/N\succeq e(W)$.
+--- B3, A2 --- \stt{drafted} --- \src{bos}~5, \src{form}~3, \src{meas}~10; prior: T\'oth--Moroder--G\"uhne
+2015 eq.~(10).
+\item \textbf{The gap example.} Qubit, $f=y_Z^2$, $\rho=I/2$: $\roof_f=0$, $L_N^{\rm
+pol}=-1/(N-1)$ ($N$ even), $-1/N$ ($N$ odd). --- B4 --- \stt{verified} ($N\le12$), drafted in four drafts
+--- \src{muse}~S6, \src{bos}~8, \src{meas}~10, \src{form}~3; \src{neon-verify-1}~V1.
+\item \textbf{Keep the last particle.} For any state $\Gamma$ on $\Sym^NV$, measuring $N-1$ particles
+with the condensate measurement and keeping the conditional state of the last gives $\mu$ with
+$\int P\dd\mu=\Gamma^{(1)}$ \emph{exactly} and $\norm{\Gamma^{(k)}-\Gamma_k[\mu]}_1\le
+\min\{2,\,2k(k-1)\theta_N+4rk(k-1)/(N-1)\}$. Hence $0\le\roof_f-L_N^{\rm pol}\le$ that bound times
+$\min_c\norm{K_k-c}$, with no $\lambda_{\min}$. --- B3, B4 --- \stt{verified} --- \src{bos}~6; \src{neon-verify-1}~V3;
+input: Chiribella 2010 Thm.~3 eq.~(13).
+\item \textbf{Sharp two-body error.} $0\le\roof_f-L_N^{\rm pol}\le t(K_2)/(N-1)$, $t$ the norm of
+the double-excitation part of $K_2$; attained by B5 at every even $N$. --- B4, B5 --- \stt{verified}
+--- \src{bos}~7--8; \src{neon-verify-1}~V2; input: Jeronimo--Wu--Xu 2026 Prop.~3.5.
+\item \textbf{Every continuous cost.} $L_N^T(f;\rho)-\varepsilon_N\le\roof_f(\rho)\le L_N^T(f;\rho)+b_N$
+with an explicit $b_N\to0$. --- B6 --- \stt{drafted} --- \src{bos}~9, \src{form}~17.
+\item \textbf{Free bosons are condensate mixtures.} $B^{\otimes N}|_{\Sym^NV}/\Tr=\Gamma_N[\mu_{N,B}]$
+with $\dd\mu_{N,B}\propto y_{B^{-1}}^{-(N+r)}\dd\nu$; Scrooge law at $N=1$, $B=\rho$; tends to the
+largest-entropy law under $B=e^{K/N}$ with a trace-norm bound on the whole state. --- B1 ---
+\stt{verified} --- \src{anal}~12, \src{symp}~11; \src{neon-verify-2}~V1; prior: Gottlieb 2005 Prop.~3(i).
+\end{enumerate}
+
+\subsection*{Line C. Quantum Shannon theory}
+\begin{enumerate}[label=C\arabic*,leftmargin=2.2em]
+\item \textbf{Schur yield.} On a condensate, $0\le S(\sigma)-\bra{z;N}M_N\ket{z;N}\le\delta_N^S\le
+N^{-1}\log_2\binom{N+d_A^2-1}N$; $C_{k+l}\succeq C_k\otimes I+I\otimes C_l$. --- B3 --- \stt{drafted}
+in three drafts + \stt{cited} --- \src{form}~4--6, \src{bos}~11--12, \src{symp}~8; Matsumoto--Hayashi
+Lemma~1.
+\item \textbf{Formation as a Bose minimum.} $0\le\EF(\rho)-L_N^S(\rho)\le\delta_k^S+(\min\{1,2kr/N\}
++\eta_N+(N\bmod k)/N)\log_2d_A$, hence $L_N^S\to\EF$. --- C1, B3 --- \stt{drafted} --- \src{form}~7,
+\src{bos}~12, \src{symp}~9.
+\item \textbf{A finite-body alternative.} $s_L(\sigma)=\frac1{\ln2}\sum_{j\le L}\Tr[\sigma(I-\sigma)^j]/j$
+satisfies $0\le S(\sigma)-s_L\le d_A/((L+1)\ln2)$ and is the condensate symbol of an
+$(L+1)$-body operator; so $\EF$ is within that error of the roof of a polynomial cost. --- B1, B4
+--- \stt{drafted} in two drafts --- \src{meas}~12, \src{anal}~14.
+\item \textbf{No finite symbol is the entropy.} On $\sqrt{1-t}\ket{00}+e^{\ii\phi}\sqrt t\ket{11}$ a
+fixed-order symbol averages to a polynomial in $t$, while $h_2$ has infinite slope at $t=0$. ---
+B1 --- \stt{drafted} in five drafts.
+\item \textbf{Three operational rates.} For a condensate source with law $\mu$ and $s(P)=S(\Tr_BP)$:
+independent repetitions of the $N$-particle block give a per-particle rate between $\int
+s\,\dd\mu-\log_2D_N/N$ and $\int s\,\dd\mu$ for $D_\to,E_D,\EC,\EF$; one growing block gives
+$\operatorname{ess\,inf}s$ for distillation and $\operatorname{ess\,sup}s$ for preparation. Hence
+$\EF(\rho)=\lim_N\frac1N\inf\{Q(\Gamma):\Gamma^{(1)}=\rho\}$ for each of these $Q$. --- C1, C2 ---
+\stt{drafted} + \stt{cited} --- \src{form}~9, 16; Matsumoto 2007 Thms.~5, 9; Devetak--Winter Thm.~10.
+\item \textbf{Cost, and the order of limits.} $\EC(\rho)=\lim_{n}\frac1n\lim_NL_N^S(\rho^{\otimes n})$
+($n=n_{\rm uses}$); for fixed $N$, $L_N^S(\rho^{\otimes n})/n\le\log_2(N!)/(2Nn)\to0$; for a pure
+block of entropy $S$ and $\log_2N/n\to a$, $L_N^S(P^{\otimes n})/n\to\min(S,a/2)$; $\log_2N(n)/n\ge
+\log_2r+2\log_2d_A$ suffices for every $\rho$. --- C2 --- \stt{verified} (the bound at fixed $N$ and the two crossovers), drafted in two drafts that agree ---
+\src{form}~10, 12, \src{bos}~13--15; \src{neon-verify-1}~V4; Hayden--Horodecki--Terhal Thm.~1.
+\item \textbf{Non-additivity lives inside one boson.} Ensembles of product pure states across uses
+cost at least $\sum\EF$; a strict saving needs orbitals entangled across uses; a flagged mixture
+turns a pairwise failure into $\EC(\omega)\le\EF(\omega)-\Delta/4$. --- C6 --- \stt{drafted} +
+\stt{cited} --- \src{form}~11; Shor 2003, Hastings 2008.
+\item \textbf{Local operations on preparations.} A local Kraus map $K_x$ sends $\mu$ to the image of
+$q_x\dd\mu/p_x$; $\sum_xp_x\EF(\rho_x)\le\EF(\rho)$; on $\Gamma_N[\mu]$ outcome counts are
+multinomial given the common ray. --- A2 --- \stt{drafted} --- \src{form}~8. No theorem relating
+LOCC to the ground-state problem is claimed.
+\item \textbf{Distillation is a different roof.} On $\rho_s$, $E_D=1-h_2((1-s)/2)<\EF=\EC=F(s)$. ---
+--- \stt{cited} --- Vidal--D\"ur--Cirac eq.~(12), Example~1; \src{form}~13.
+\end{enumerate}
+
+\subsection*{Line D. Symplectic geometry}
+\begin{enumerate}[label=D\arabic*,leftmargin=2.2em]
+\item \textbf{The average map is the moment map.} With $\Omega(u,v)=2\operatorname{Im}\ip uv$ the
+function $y_A$ generates $e^{-\ii tA}$; the map recording all generators is $P$. A renaming of
+line~A, not a theorem about roofs. --- --- \stt{drafted} --- \src{symp}~1--2, \src{muse}~S8.
+\item \textbf{$\hbar_{\rm eff}=1/N$.} $[\dG(A)/N,\dG(B)/N]=\dG([A,B])/N^2$; condensate variance
+$\Var_P(A)/N$; overlap $(1-\operatorname{dist}^2)^N$. --- B1 --- \stt{drafted} --- \src{symp}~14,
+\src{bos} bridges.
+\item \textbf{Sector identity.} On the full space $A\otimes B$, each Schur sector $Q_\lambda$ of
+$\Sym^N(A\otimes B)$ has $\Pr(\lambda)=d_\lambda/D_N$ under $\nu$, and $T_N(S(\sigma))|_{Q_\lambda}=
+\E[S(\sigma_z)\mid\lambda]\,I$, $M_N|_{Q_\lambda}=N^{-1}\log_2f^\lambda I$; hence
+$\norm{T_N(S)-M_N}_{\rm op}\to0$. --- C1 --- \stt{verified} (the two identities; exact matrices, two qubits, $N\le4$) --- \src{symp}~8--9; \src{neon-verify-2}~V3.
+\item \textbf{Random frames give the Scrooge law.} Haar isometry plus Born selection gives the Scrooge
+law for every number $m\ge r$ of outcomes, hence $\roof_f\le r\int\Tr(\rho Q)f(F_\rho(Q))\dd\nu$;
+strict for non-affine $f$. --- A1 --- \stt{drafted} + \stt{cited} --- \src{meas}~9, \src{symp}~6;
+prior: Goldstein et al.\ 2011 Lemma~1 eq.~(37).
+\item \textbf{Balancing.} Kempf--Ness: when one invertible $B$ moves a fixed-weight ensemble to mean
+$I/r$. --- A1 --- \stt{cited} --- \src{symp}~4; Biliotti--Ghigi Thms.~3.4, 7.6, 7.8.
+\end{enumerate}
+
+\subsection*{Line E. Analysis and differential equations}
+\begin{enumerate}[label=E\arabic*,leftmargin=2.2em]
+\item \textbf{The roof equation.} $\roof_f$ is the unique continuous function that equals $f$ on pure
+states and satisfies $\lambda_{\rm least}(D^2u)=0$ in the touching-test sense in the interior of
+every face of rank $\ge2$; lower tests have $r-1$ nonpositive eigenvalues. Imposing it on full-rank
+states only loses uniqueness (qutrit example). --- A2 --- \stt{drafted} --- \src{anal}~3--4; prior:
+Oberman--Silvestre 2011.
+\item \textbf{Curvature at positive temperature.} $D^2\roof_\tau=\tau C_{p_\tau\nu}^{-1}$ and, for every
+$\mu\in\mathcal M(\rho)$, $\lambda^\downarrow_{r-1}(C_\mu)\ge\lambda_{\min}/(r^2-r+1)$; equality for the
+uniform qubit. --- A2 --- \stt{verified} (the covariance bound) --- \src{anal}~5--6; \src{neon-verify-2}~V4.
+\item \textbf{Cooling.} $0\le\roof_\tau-\roof_f\le m_f(h)+\alpha\osc f+2(r-1)\tau\ln(1/h)$; weak limits
+optimal; the limit need not be atomic. --- E2 --- \stt{drafted} --- \src{anal}~7, \src{symp}.
+\item \textbf{Exact reweighting path.} $\partial_\beta p=-p(f-\Pi_pf)$ with $\Pi_p$ the least-squares
+prediction by observables; excess cost $=\int_\beta^\infty\norm{f-\Pi_pf}^2$. --- E2 --- \stt{drafted}
+--- \src{anal}~8.
+\item \textbf{Large deviations.} For $m$ independent rays from $e^{-f/\tau}\nu$, $-\frac\tau
+m\ln\Pr\{\bar P\approx\rho\}\to\roof_f(\rho)-\min f$. ($m$ counts classical draws, not bosons, not
+$n_{\rm uses}$.) --- E3 --- \stt{drafted} --- \src{anal}~9.
+\end{enumerate}
+
+%======================================================================
+\section{Bridges}\label{sec:bridges}
+%======================================================================
+\begin{enumerate}[label=Br\arabic*,leftmargin=2.4em]
+\item \emph{Measures $\to$ bosons.} $\mu\mapsto\Gamma_N[\mu]$ has $\Gamma_N[\mu]^{(k)}=\Gamma_k[\mu]$
+and $\Tr(H_N\Gamma_N[\mu])=\int f\dd\mu$ (B3--B4); back: B6 returns an exact-mean law. \stt{drafted}.
+\item \emph{Duality $\to$ fields.} The witness $W$ of A2 is the one-body field $\dG(W)/N$; the
+constrained minimum equals $\max_W\{\Tr W\rho+\lambda_{\rm low}(H-\dG(W)/N)\}$ (B4). \stt{drafted}.
+\item \emph{Fisher information as within-condensate noise.}
+$\Var_{\Gamma_N[\mu]}(\dG(A)/N)=\Var_\mu(y_A)+N^{-1}\int\Var_P(A)\dd\mu$, and the second term is
+$\Tr(K_A\Gamma_2[\mu])$. \stt{drafted} (\src{bos}).
+\item \emph{Geometry $\to$ formation.} D3: the formation operator's density of states is the
+Schmidt law sampled on a lattice (Section~\ref{sec:dh}). \stt{drafted}.
+\item \emph{Analysis $\to$ bosons.} Smoothed (Gibbs) laws are the classical limits of free-boson
+thermal states (B9). \stt{drafted}.
+\item \emph{Analysis $\to$ Shannon.} E5 prices rare sample means by the roof; it counts independent
+classical draws and is not the entanglement cost. \stt{drafted}.
+\end{enumerate}
+
+%======================================================================
+\section{Candidates for the Book}\label{sec:book}
+%======================================================================
+Chosen for being inevitable once stated; each with its closest prior result.
+\begin{enumerate}[label=\arabic*.,leftmargin=2em]
+\item \textbf{Ensembles are measurements} (A1). Prior: Halvorson 2003 (arbitrary measures, remote
+preparation), Nielsen 1999 (finite). New: the exact bijection with the $L^2(\mu)$ isometry, stated
+for the roof.
+\item \textbf{The width theorem} (A4). Prior: Sukhorukova--Ugon--Yost on best affine approximation.
+New: the reading as the maximal effect of unseen moments.
+\item \textbf{Functions are operators} (B1). Prior: Berezin--Toeplitz quantisation. New: only the
+emphasis, which corrects the thesis' step~3.
+\item \textbf{The finite-$N$ gap and its exact criterion} (B4--B5, B7). Prior:
+T\'oth--Moroder--G\"uhne (exact separable search), Jeronimo--Wu--Xu (unconstrained two-body
+estimate). New: the fixed-density transfer and the sharp example.
+\item \textbf{Keep the last particle} (B6). Prior: Chiribella 2010, Lewin--Nam--Rougerie (Husimi
+rounding with shifted mean). New: exact mean, no $\lambda_{\min}$.
+\item \textbf{Formation as a Bose minimum, operationally} (C2, C5). Prior: Matsumoto 2007 (rates of
+symmetric states), Matsumoto--Hayashi. New: the fixed-density minimum and its identification with
+$\EF$.
+\item \textbf{The order of limits for cost} (C6). Prior: Mkrtchyan 2011 (a related diagram law).
+New: the crossover $\min(S,a/2)$.
+\item \textbf{Free bosons are condensate mixtures} (B9) and \textbf{the sector identity} (D3). Prior:
+Gottlieb 2005, Christandl et al.\ 2014. New: finite-$N$ exact forms.
+\item \textbf{The roof equation on every face} (E1). Prior: Oberman--Silvestre. New: the face
+recursion and the qutrit counterexample.
+\end{enumerate}
+
+%======================================================================
+\section{The Duistermaat--Heckman theorem}\label{sec:dh}
+%======================================================================
+In elementary terms: when commuting unitaries act on pure states and one records the expectations of
+their generators, the uniform law on pure states is carried to a law of the readings whose density is
+a polynomial on each of finitely many regions; and averages of $e^{y_W}$ are finite sums over the
+eigenvectors of $W$. The simplest case is Archimedes' hat-box theorem: for a uniformly random unit
+vector $z\in\C^r$ the populations $(\abs{z_1}^2,\dots,\abs{z_r}^2)$ are uniform on the simplex. The
+standard is non-artificial: a use counts as natural only if the theorem is what one would reach for,
+and a use is reported as forced if the proof never needs it. Verdicts, from four drafts and the two
+verifiers:
+
+\paragraph{Natural.}
+\begin{itemize}
+\item \emph{Free bosons and the canonical ensemble} (B9). The hat-box law gives at once the exact
+sum $Z_1(K)=\int e^{y_K}\dd\nu=(r-1)!\sum_ie^{k_i}/\prod_{j\ne i}(k_i-k_j)$, the one-body partition
+function; the $N$-boson thermal state $B^{\otimes N}|_{\Sym^NV}/\Tr$ is an exact mixture of
+condensates with density $\propto y_{B^{-1}}^{-(N+r)}$, the Scrooge law at $N=1$. \stt{verified}
+(\src{neon-verify-2}~V1; \src{anal}~11--12, \src{symp}~10--11). The verifier's proof of the density
+uses a Gaussian integral instead; the theorem is the natural route to $Z_1$, not the only one.
+\item \emph{A smoothed formation roof computed by the Schmidt law.} At $\rho=I/(ab)$,
+$\roof_\tau=k\tau\ln(1/\tau)+k\tau\ln\ln(1/\tau)+O(\tau)$, $k=(a-1)(b-1)$; the formation roof itself
+is $0$. \stt{verified} (\src{neon-verify-2}~V2, for $(a,b)=(2,2),(2,3),(3,3)$; \src{symp}~13). The
+input is the law of the Schmidt coefficients of a uniformly random pure state, which is the
+non-commutative form of the theorem (Christandl et al.\ 2014 eq.~(2.5)); $k$ is the number of
+directions in which that law vanishes at the maximally entangled point.
+\end{itemize}
+\paragraph{Forced or limited.}
+\begin{itemize}
+\item \emph{The density of states of the formation operator} (D3). The sector weights of $M_N$ on
+$\Sym^N(A\otimes B)$ are exactly the Schmidt density $\prod_i s_i^{b-a}\prod_{i<j}(s_i-s_j)^2$
+evaluated on a shifted lattice $x_i=\lambda_i+a-i$ ($a=b$; rising factorials otherwise); two qubits:
+mass $(N-2j+1)^2/\binom{N+3}3$ at sector $j$. \stt{verified} (\src{neon-verify-1}~V5, $N\le10$;
+\src{form}~15). But the proof is Weyl's dimension formula, and the theorem is never used: it only
+names the limit law. Reported as \emph{forced} as a tool, and correct as a remark. It also counts
+energies without solving the constrained problem (all $\rho_s$ share one histogram).
+\item \emph{Counting ensembles with given weights} (candidate~1). The unnormalised volume is jointly
+piecewise polynomial in the weights and the spectrum \stt{cited}; the normalised density is not
+(qubit: $1/(s_1-s_2)$ on an interval) \stt{drafted}; and the weights cannot see the cost (pole and
+equator bases at $I/2$ have the same Gram matrix, costs $1$ and $0$ for $y_Z^2$). As a roof tool:
+\emph{fails}. Its useful by-product, D4, does not need the theorem.
+\item \emph{The smoothed variance as a one-dimensional integral.} Exact evaluation of the partition
+function at a trial field; the field fit remains (survey~2 eq.~(5); \src{anal}~13). Natural for
+evaluation, does not compute the roof.
+\item \emph{``Cost from a subgroup, constraint from the whole group''} (candidate~2) as a
+classification: too broad, and the variance needs the extra observable $A^2$ \stt{drafted}
+(\src{form}~14, \src{symp}~7). \emph{Fails} as a criterion.
+\end{itemize}
+\noindent\emph{Summary.} The theorem is natural where the problem is a partition function on pure
+states (free bosons, entropic smoothing) and nowhere else so far; the only roof computed with it
+is the smoothed one at the maximally mixed state.
+
+%======================================================================
+\section{What the verifiers found}\label{sec:verify}
+%======================================================================
+Two Neon verifiers re-derived twelve claims from five drafts independently and tested each
+numerically (\texttt{plan/drafts/neon-verify-1.md}, \texttt{-2.md}; scripts in \texttt{plan/scratch/}).
+\begin{center}\small
+\begin{tabular}{@{}llll@{}}\toprule
+Claim & Plan & Verdict & Remark\\\midrule
+finite-$N$ gap $-1/(N-1)$ & B5 & holds & exact, $N\le12$; four drafts agree\\
+two-body error $t(K_2)/(N-1)$, attained & B7 & holds & citation checked\\
+keep the last particle & B6 & holds & bound needs $\min\{2,\cdot\}$\\
+limits do not commute, crossovers & C6 & holds & two drafts agree\\
+sector weights on a lattice & D3, \S\ref{sec:dh} & holds & the DH reading is forced\\
+weight $\Tr(\rho^{-1}P)/r$ & A1 & holds & \src{muse}~S1(d) \textbf{fails}\\
+free bosons, $Z_1$ & B9 & holds & DH-natural\\
+smoothed $\EF$ at $I/(ab)$ & \S\ref{sec:dh} & holds & draft's own numerics were weak\\
+sector identity $T_N(S)|_{Q_\lambda}$ & D3 & holds & exact, two qubits, $N\le4$\\
+covariance bound & E2 & holds & 18\,000 random trials\\
+regularity of the entanglement entropy & --- & \src{muse}~W3 \textbf{fails} & see below\\
+width $2\min_W\norm{f-y_W}_\infty$ & A4 & holds & max over all averages\\
+\bottomrule\end{tabular}\end{center}
+
+\paragraph{Failed claims.}
+\begin{itemize}
+\item \stt{failed} \src{muse}~S1(d): the weight that moves an ensemble of $\rho$ to one of $I/r$ is
+$\norm{\rho^{-1/2}z}^{+2}/r$, not $\norm{\rho^{-1/2}z}^{-2}/r$. Counterexample: $\rho=\mathrm{diag}(3/4,1/4)$,
+$\mu=\frac34\delta_{\ket0}+\frac14\delta_{\ket1}$; the reversed weights have total mass $5/16$. The
+converse in \src{muse}~\S3.1 also omits the ray map $F_\rho$.
+\item \stt{failed} \src{muse}~W3: the entanglement entropy $S(ZZ^\dagger)$ on pure states is
+continuously differentiable, with zero derivative at product states, and Lipschitz (constant at most
+$3.0$ for two qubits). It is not twice differentiable there: transversally it grows like
+$\epsilon^2\log(1/\epsilon)$. The consequence W3 draws for harmonic pictures survives in this weaker
+form (the second derivative diverges logarithmically).
+\end{itemize}
+
+\paragraph{Citations.} One reader checked every source the drafters fetched against its local copy
+(\texttt{refs/README.md}, Part~4). All cited theorem numbers exist; four citations are loose and
+are corrected before any node uses them: Matsumoto 2007 eqs.~(5), (7) are the standard form of a
+symmetric state, the rates are Thms.~5 and~9 and hold for symmetric states only (\src{form}~9);
+Shor 2003 Thm.~1 is an equivalence of conjectures, the counterexample is Hastings 2008 Thm.~1,
+eq.~(8) (\src{form}~11); Mkrtchyan 2011 Thm.~2.1 is Biane's theorem restated (\src{form}~12);
+the Scrooge density is Wootters 2018 eq.~(18), not~(13) (\src{symp}~10).
+
+%======================================================================
+\section{Points of view the drafts missed}\label{sec:missed}
+%======================================================================
+The alternative take (\src{muse}, \S9) names six. All are \stt{guess}; each is one sentence here,
+with where it touches the chains.
+\begin{enumerate}[label=M\arabic*.,leftmargin=2em]
+\item \emph{What does it cost to check?} Which roofs have short certificates: small $N$ in B4, few
+contacts in A2. This may be the honest form of the classification question (\texttt{rf-class}).
+\item \emph{Counting contacts by degree.} For a polynomial cost and witness, the contact set is
+the solution set of polynomial equations; the number of isolated solutions is bounded by the
+product of the degrees. That would bound the size of optimal ensembles by the degree of $f$,
+next to the bound $r^2$ of A3.
+\item \emph{One large-deviation law.} The errors of B6, B8 and C2 are all laws of large numbers;
+their rates may be one rate function built from $f-y_W$. E5 is the first instance.
+\item \emph{Transport.} Moving the condensate's measured law to an exactly feasible one at least
+cost is a transport problem; it would give stability of $R_f$ in $\rho$. The caution of
+\src{symp}~2 applies: moving atoms along great circles does not keep the average.
+\item \emph{Fermions.} Replacing $\mathrm{Sym}^N$ by the antisymmetric part replaces rays by
+$k$-planes. Expected outcome: a clean no-go, or roofs of subspace-valued costs.
+\item \emph{Extra linear constraints.} Fix $\int\Phi(P)\,d\mu$ for a channel $\Phi$ instead of
+$\int P\,d\mu$; A1--A3 go through unchanged with $y_W$ replaced by the constrained observables,
+and $\Phi^{\otimes N}$ acts on bosons. Holevo-type quantities are of this kind.
+\end{enumerate}
+Our ruling: M2 and M6 are cheap and concrete (one node each, wave~3 or later); M3 is a research
+direction, folded into \texttt{an-ldp}; M1, M4, M5 are recorded, not scheduled.
+
+%======================================================================
+\section{Open questions for the advisor}\label{sec:open}
+%======================================================================
+\begin{enumerate}[label=Q\arabic*.,leftmargin=2em]
+\item Step~3 of \texttt{NORTHSTAR.md} says square-integrable functions on pure states correspond to
+the bosonic Fock space. The drafts agree that the correct statement is with Fock-space
+\emph{operators} (B1). Restate step~3?
+\item Step~4: exact over condensate mixtures (known), false at finite $N$ over all bosonic states, true
+in the limit with explicit rates (B4--B8). Which of these is ``the'' statement of step~4?
+\item Step~5: for $\EC$ the bosons must be exponentially many in $n_{\rm uses}$ (C6). Is that the
+answer to ``why this had to work'', or should we look for a different bosonic system for cost?
+\item Is the operational form C5 (formation = least distillable entanglement per particle of
+bosonic sources at fixed density) the headline of line C?
+\item Symplectic geometry contributes counting (Section~\ref{sec:dh}) and $\hbar_{\rm eff}=1/N$, little
+else so far. Keep it as a full point of view, or merge it into lines B and E?
+\end{enumerate}
+\end{document}
