@@ -62,15 +62,15 @@ Status lives in `dag.md`; nothing below is "proved" unless its row says accepted
 
 | Node | Author | Commit | Attack | Next |
 |---|---|---|---|---|
-| an-equation (vital) | Opus | 4b3f50a | 11 findings; Statement 4 false as written (zero-length segments), fixable | author revising |
-| rf-width | Opus | 8b0ec5e | nothing false; prior work Jiao et al. Lemma 10 | author revising |
+| an-equation (vital) | Opus | 4b3f50a; revised 575406f | 11 findings; Statement 4 false as written (zero-length segments) | all 11 fixed by the author (sharp count d²−4 now proved); 'Unfinished': a final read-through; ready for review |
+| rf-width | Opus | 8b0ec5e | nothing false; prior work Jiao et al. Lemma 10 | stopped before fixing: 'Unfinished' section lists the planned fixes |
 | al-grid | Opus | 927c3cc | running | Muse review r1 running |
-| bo-hbar | Opus | 829eecf | statements sound; 2 remark claims false | author revising |
-| bo-limits (vital) | Opus | d1894d8 | running | Astra review r1 running |
+| bo-hbar | Opus | 829eecf; revised 4f1102e | statements sound; 2 remark claims false | all findings applied; 'Unfinished': one overfull line, no reread; ready for review |
+| bo-limits (vital) | Opus | d1894d8 | 14 findings, none against a main statement (one false sentence in a proof step, conclusion unaffected) | Astra review r1 stopped 'Unfinished' (no verdict) |
 | al-flow | Opus | d34ef73 | running | — |
 | sh-rates | Opus | e522e87 | running | — |
-| bo-toeplitz | Opus | 5414170 | running | — |
-| rf-fisher | Opus | 20e68da | running | — |
+| bo-toeplitz | Opus | 5414170 | saved (`reviews/bo-toeplitz-attack.md`) | — |
+| rf-fisher | Opus | 20e68da | stopped 'Unfinished': nothing false; wrong bo-lift statement number; space of K_A unstated | — |
 | al-entropic | Opus | efc6f9c | running | — |
 | bo-lastparticle (new statement, fragment `nodes/bo-lastparticle-sharp.tex`) | Astra | 96ae765 | — | Opus review r1 running |
 | nv-novelty (research note) | Opus | d78a86c | — | — |
