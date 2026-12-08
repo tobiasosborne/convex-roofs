@@ -60,12 +60,13 @@ both. The functions that $N$ bosons can read are exactly the polynomials of degr
 the entries of $P$, one-to-one with the operators on $\Sym^NV$ through the condensate expectation
 $K\mapsto\bra{z;N}K\ket{z;N}$. An operator on $\Sym^\ell V$ is a vector of $\Sym^\ell V\otimes\Sym^\ell\bar V$:
 $\ell$ bosons of one kind and $\ell$ of a conjugate kind (``antiparticles''), the doubling
-$P=\ket z\bra z\mapsto\ket z\otimes\ket{\bar z}$. The functions of exact degree $\ell$ are the vectors of
-that sector killed by the pair-annihilation operator $\sum_ia_ib_i$, and the square-integrable
+$P=\ket z\bra z\mapsto\ket z\otimes\ket{\bar z}$ ($\bar V$ is the complex-conjugate space, $b_i$ the
+annihilators of the second kind). The harmonics $\mathcal H_\ell$ are the vectors of that sector killed
+by the pair-annihilation operator $\sum_ia_ib_i$ (``charge zero'' means equal numbers of each kind), and the square-integrable
 inner product is the Fock one times one constant per level. So step~3 of \texttt{NORTHSTAR.md} holds
 as a statement about vectors once the one-particle space is doubled to $V\oplus\bar V$: the space of
 square-integrable functions on pure states \emph{is} the charge-zero, pair-free part of a bosonic Fock
-space (B1). A Fock vector over $V$ alone changes by the phase $e^{\ii N\theta}$, which no function on pure
+space (B1; this vector form is known, Aschieri 2025 ch.~4). A Fock vector over $V$ alone changes by the phase $e^{\ii N\theta}$, which no function on pure
 states sees; charge-zero vectors do not. Two cautions. Roofs are controlled by the uniform norm,
 $\abs{\roof_f-\roof_g}\le\norm{f-g}_\infty$, in which the polynomials are dense among continuous functions;
 square integrability is a weaker completion. And a law $\mu$ gives a compatible family of $N$-boson
@@ -133,14 +134,18 @@ occupation vector $\alpha=(\alpha_1,\dots,\alpha_r)$, $\abs\alpha=\sum\alpha_i$ 
 $t(K_2)$: the largest, over unit vectors $z$, of the sum of singular values of the two-particle vector
 $K_2(z\otimes z)$ after projecting away everything with a particle left in $z$, read as an $r\times r$
 matrix (Jeronimo--Wu--Xu eq.~(3.16); a vector with two singular values $1/\sqrt2$ gives $\sqrt2$).
-$d_\lambda$, $f^\lambda$: the dimensions of the unitary and of the permutation irreducible labelled by
-the Young diagram $\lambda$. A \emph{face} of the state space is the set of states supported in a fixed
+$f^\lambda$: the dimension of the permutation irreducible labelled by the Young diagram $\lambda$;
+$d_\lambda=\dim U_\lambda^A\dim U_\lambda^B$: the dimension of the Schur sector $Q_\lambda$ (two qubits, $N=1$:
+$d_{(1)}=4=D_1$). A \emph{face} of the state space is the set of states supported in a fixed
 subspace; its interior is the full-rank states there. A function $u$ is \emph{touched from below} at
 $\rho$ by a smooth $\varphi$ if $\varphi\le u$ near $\rho$ with equality at $\rho$. Covariances $C_\mu$ and
 witnesses $W$ are taken on traceless Hermitian matrices (uniform qubit: $C=I_3/6$ in the basis
 $X/\sqrt2,Y/\sqrt2,Z/\sqrt2$). $\beta=1/\tau$. In E3, $\alpha=h^2(1-r\lambda_{\min})/[r\lambda_{\min}(1-h^2)]$. The
-\emph{essential} infimum (supremum) of $s$ under $\mu$ is the least (largest) value $s$ exceeds (stays
-below) with probability one. A \emph{local Kraus map} is a measurement by Alice with outcome $x$ and
+\emph{essential} infimum (supremum) of $s$ under $\mu$ is the largest $c$ with $s\ge c$ (the least $c$ with
+$s\le c$) with probability one. \emph{Husimi rounding}: measure all $N$ bosons with the condensate
+measurement and use the law of the outcome. \emph{Born selection}: keep outcome $i$ of a random frame
+with probability equal to its Born weight. A \emph{flagged mixture} adds a classical label, known to
+both parties, saying which component was prepared. A \emph{local Kraus map} is a measurement by Alice with outcome $x$ and
 matrices $K_x$, $\sum_xK_x^\dagger K_x=I$. $F_\rho(Q)=\sqrt\rho Q\sqrt\rho/\Tr\rho Q$ is the ray map of A1.
 $\lambda_{\rm low}$ is the least eigenvalue of an operator; $\lambda_{\min}$ is reserved for $\rho$ on its support. A \emph{Haar-random isometry} is the first $r$ columns of a
 uniformly random unitary. Constants $b_N$ (B8) and $\Delta$ (C7) are defined in the source drafts and
@@ -187,8 +192,9 @@ lower end can exceed the upper (two-pole qubit grid). --- A2 --- \stt{drafted} -
 
 \noindent\emph{Scope of the algorithms.} The bosonic searches of line~B work in dimension
 $D_N=\binom{N+r-1}{r-1}$ (squared, for a state), the grid of A8 needs a net on the $(2r-2)$-dimensional
-sphere of rays, and deciding separability is strongly NP-hard (Gharibian 2008, revised Thm.~1);
-computing quantum discord, a roof-like quantity, is NP-complete (Huang 2014, Thm.~1). No statement here
+manifold of rays (the Bloch sphere for $r=2$), and deciding separability is strongly NP-hard (Gharibian 2008, revised Thm.~1);
+deciding $\EF(\rho)\le a$ against $\EF(\rho)\ge a+\epsilon$ with $\epsilon=1/\mathrm{poly}$ is NP-complete, and
+likewise for $\EC$ (Huang 2014, Thm.~1). No statement here
 promises speed in $r$; the open question is typical-case behaviour.
 
 \subsection*{Line B. Many bosons}
@@ -197,10 +203,10 @@ promises speed in $r$; the open question is typical-case behaviour.
 $\Sym^NV$ onto polynomials of degree $\le N$ in the entries of $P$ (Hermitian $\leftrightarrow$ real); their union is
 uniformly dense in the continuous functions, and its $L^2(\nu)$ closure is the square-integrable ones; $T_N/D_N$ is the adjoint of $s_N$.
 \emph{Vector form:} $L^2(\nu)\cong\bigoplus_\ell\{\psi\in\Sym^\ell V\otimes\Sym^\ell\bar V:(\textstyle\sum_ia_ib_i)\psi=0\}$, with
-inner products equal up to $c_\ell=1/(D_{2\ell}\binom{2\ell}\ell)$ (proof: Schur's lemma and multiplicity one). ---
-none --- \stt{drafted} (operator form), \stt{numerics} (vector form: five cases $(r,\ell)$, Opus seat
-of the council) --- \src{bos}~2, \src{muse}~S4, \src{symp}~14, \texttt{council/plan/round-1/opus.md}~C2;
-prior: Aschieri--Ruba--Solovej ch.~4 Prop.~5.
+inner products equal up to $c_\ell=1/(D_{2\ell}\binom{2\ell}\ell)$. ---
+none --- \stt{drafted} (operator form), \stt{cited} (vector form: Aschieri, thesis ch.~4, Props.~4--5,
+eqs.~(2.12)--(2.16), with the same constant; checked numerically in five cases by the Opus seat) ---
+\src{bos}~2, \src{muse}~S4, \src{symp}~14. New here is only the reading as particles and antiparticles.
 \item \textbf{Normal order.} $H_N=\frac1{(N)_k}\sum_{\abs\alpha=\abs\beta=k}\frac{k!(K_k)_{\alpha\beta}}
 {\sqrt{\alpha!\beta!}}(a^\dagger)^\alpha a^\beta$; the constraint is $\Tr(\Gamma
 a_i^\dagger a_j)/N=\rho_{ji}$. --- B1 --- \stt{drafted} --- \src{bos}~3.
@@ -232,8 +238,10 @@ the double-excitation part of $K_2$; attained by B5 at every even $N$. --- B4, B
 with an explicit $b_N\to0$. --- B6 --- \stt{drafted} --- \src{bos}~9, \src{form}~17.
 \item \textbf{Free bosons are condensate mixtures.} For $B>0$ invertible on $V$: $B^{\otimes N}|_{\Sym^NV}/\Tr=\Gamma_N[\mu_{N,B}]$
 with $\dd\mu_{N,B}\propto y_{B^{-1}}^{-(N+r)}\dd\nu$; Scrooge law at $N=1$, $B=\rho$; tends to the
-largest-entropy law under $B=e^{K/N}$ with a trace-norm bound on the whole state. --- B1 ---
-\stt{verified} --- \src{anal}~12, \src{symp}~11; \src{neon-verify-2}~V1; prior: Gottlieb 2005 Prop.~3(i).
+largest-entropy law under $B=e^{K/N}$ with a trace-norm bound on the whole state. Its one-body
+normalisation is $Z_1(K)=(r-1)!\sum_ie^{k_i}/\prod_{j\ne i}(k_i-k_j)$, proved from the hat-box law
+(\S\ref{sec:dh}). --- B1 ---
+\stt{verified} --- \src{anal}~11--12, \src{symp}~11; \src{neon-verify-2}~V1; prior: Gottlieb 2005 Prop.~3(i).
 \end{enumerate}
 
 \subsection*{Line C. Quantum Shannon theory}
@@ -363,12 +371,13 @@ preparation), Nielsen 1999 (finite). New: the exact bijection with the $L^2(\mu)
 for the roof.
 \item \textbf{The width theorem} (A4). Prior: Sukhorukova--Ugon--Yost on best affine approximation.
 New: the reading as the maximal effect of unseen moments.
-\item \textbf{Functions on pure states are a Fock space with doubled modes} (B1). Prior:
-Berezin--Toeplitz quantisation. New: the exact vector form with the pair-annihilation condition and
-the constants $c_\ell$, which confirms the thesis' step~3.
+\item \textbf{Functions on pure states are a Fock space with doubled modes} (B1). Prior: the vector
+form with the constants $c_\ell$ is Aschieri's thesis ch.~4, Props.~4--5. New: only the reading as
+particles and antiparticles, which confirms the thesis' step~3.
 \item \textbf{The finite-$N$ gap and its exact criterion} (B4--B5, B7). Prior:
 T\'oth--Moroder--G\"uhne (exact separable search; relaxing separability to symmetric extensions with
-positive partial transpose gives computable lower bounds, convergent by Navascu\'es--Owari--Plenio),
+positive partial transpose gives computable lower bounds, convergent by Navascu\'es--Owari--Plenio, cited
+there and not on disk),
 Jeronimo--Wu--Xu (unconstrained two-body estimate). B4--B8 live on the same objects as that hierarchy;
 new are only the fixed-density formulation, the constants and the sharp example.
 \item \textbf{Keep the last particle} (B6). Prior: Chiribella 2010, Lewin--Nam--Rougerie (Husimi

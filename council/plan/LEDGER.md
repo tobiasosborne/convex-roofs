@@ -7,7 +7,7 @@ Rounds: 2 of at most 3 (in progress)
 | GPT-6.2 Astra (A) | 6/10 | | |
 | Gemini Neon (G) | waiting (Gemini quota on hold) | | |
 | Muse Wonder Full (M) | 6/10 | | |
-| Claude Opus 5.5 (C) | 7/10 | | |
+| Claude Opus 5.5 (C) | 7/10 | 8/10 | |
 
 ## Findings
 
@@ -41,3 +41,9 @@ Rounds: 2 of at most 3 (in progress)
 | C6 | Opus | 1 | minor | fd-ensembles both vital and not vital; A2 does not use A1. | Accept. Main line starts at rf-duality. | fixed |
 | C7 (= A2) | Opus | 1 | minor | Br3 factor 1/N. | Accept. | fixed |
 | C8 | Opus | 1 | minor | Four citations point to the wrong place (LNR Thm 2.1, M-H Lemma 1, VDC eq. (12), Christandl eq. (2.5)). | Accept; corrected. | fixed |
+| C1-C8 | Opus | 2 | — | Opus confirms all eight round-1 findings fixed. | — | closed |
+| C9 | Opus | 2 | blocker | The new notation defines d_lambda as one unitary irreducible; D3 needs the sector dimension dim U_A dim U_B (two qubits, N=1: probability 1, not 1/2). | Accept. Redefined, with the N=1 check. | fixed |
+| C10 | Opus | 2 | major | The vector form of B1 with the same c_l is in Aschieri's thesis ch. 4, Props. 4-5; tag cited, not new. | Accept, checked in the local copy (eqs. (2.12)-(2.16)). B1, story step 3 and Book candidate 3 corrected; only the particle-antiparticle reading is new. | fixed |
+| C11 | Opus | 2 | minor | Huang 2014 Thm. 1 is NP-completeness of E_F (and E_C), not discord; NOP not on disk. | Accept; corrected. | fixed |
+| C12 | Opus | 2 | minor | Essential inf/sup reversed; rays are not a sphere for r>2; conj(V), b_i, charge, Husimi rounding, Born selection, flagged mixture undefined. | Accept; all defined or corrected. | fixed |
+| C13 | Opus | 2 | minor | Z_1 has no line in the chains. | Accept; stated in B9. | fixed |
