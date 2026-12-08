@@ -1,0 +1,2 @@
+cost,size,seed,side,param,value,certified_here,certified_sibling,source,seconds,extra
+linear_entropy,3x3,9000,lower,N=2,-2.1530162213643366e-09,True,True,level,13.94,"{""co_level"": -3.9540428391780695e-09, ""t_level"": 13.27, ""method"": ""eig"", ""D"": 45, ""margin"": 2.0000000685108685e-10, ""lambda_min"": 2.1336223678594368e-05}"

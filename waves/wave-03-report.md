@@ -1,10 +1,36 @@
-# Wave 3 report (running file)
+# Wave 3 report — PAUSED, NOT FINISHED
+
+**Paused at 11:47Z on the user's instruction ("we are about to hit quota for claude. please send out a
+general windup/pause for all agents"), relayed by the advisor.** Claude's weekly window read 99% at
+11:46Z. Nothing was accepted in this wave: every wave-3 node below is `draft` (or unfinished), and
+`dag.md`, `dictionary.tex`, `summary/` and `nodes/main.tex` were not edited (wave 2 had not made its
+final report commit, so the brief did not yet allow it). All work on disk was committed at 8c8628a
+and after; files saved by stopped delegates carry a first section "Unfinished".
+
+## How to resume
+
+1. Read the dispatch log `waves/wave-03-tasks/LOG.md` (task id suffixes) and the table below.
+2. For each node marked "attack done": the author applies the attack file `reviews/<id>-attack.md`
+   (the revision of `an-equation`, `bo-hbar`, `rf-width` was in progress when stopped: diff against
+   its draft commit), then a reviewer of another provider (Astra, Neon or Muse) reviews round 1.
+3. For each node marked "attack stopped": rerun the attacker or go straight to review.
+4. Reviews in flight when stopped: Astra `bo-limits` r1 (vital), Astra check of the Book pass,
+   Opus review of Astra's `bo-lastparticle` sharpening; the Muse review of `al-grid` failed to start
+   (provider session error) and must be redispatched.
+5. Not yet started: `an-smoothed-ef` (batch 2), the Astra referee of the symplectic explorers, the
+   overview's revision (to the rebit as running example, advisor 11:37Z) and its review, the audits,
+   drafts of the remaining dag rows and session-code ports of the 11:12Z amendment, the nv-novelty
+   question "Has the boson picture been explored?" (advisor 11:37Z, not yet sent), the "On the circle"
+   paragraph for new tasks (advisor 11:37Z), the application of nv-novelty's nine corrections to the
+   accepted nodes' prior-work remarks, and the Book changes to `rf-duality` and `bo-lift` (after wave 2's
+   standards revision is committed; listed at the end of `waves/wave-03-tasks/book-pass-CHANGES.md`).
+
 
 Orchestrator: Claude Opus 5.5. Date: 2026-12-08, from 11:03Z. Brief: `waves/wave-03.md` with the
 amendment of 11:12Z (spend Claude's week; hard stop before 16:00Z). Dispatch log:
 `waves/wave-03-tasks/LOG.md`. Pace log: `waves/wave-03-pace.md`.
 
-This file is kept current after every result, so that nothing is lost if work stops early.
+(Below: the running file as kept during the wave.) This file was kept current after every result, so that nothing is lost if work stops early.
 Status lives in `dag.md`; nothing below is "proved" unless its row says accepted.
 
 ## State (updated as results arrive)

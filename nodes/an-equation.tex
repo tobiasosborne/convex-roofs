@@ -1,13 +1,21 @@
 \nodehead{an-equation}{The equation the roof solves, face by face}{draft}
-  {\texttt{rf-duality}, Statement ``Graph, witnesses and optimal laws'' (the lower endpoint is
-  attained, by an ensemble of at most $r^2$ rays; laws of mean $\sigma$ are carried by the rays of
-  $\supp\sigma$; the roof is the largest convex function on states bounded above by $f$ on rays;
-  an optimal witness exists at every state, on its support);
-  \texttt{rf-continuity}, Statement ``Continuity in the state and in the cost'' (the roof is
-  continuous on all states). Dictionary entries: face, touching test, least eigenvalues
-  $\lambda_{\rm low}$, convex roof, cost, witness. Literature: Oberman--Silvestre 2011,
-  Def.~2.1, Thms.~2.2, 3.2, Cor.~3.4; Uhlmann 2010, Def.~3.2, Prop.~3.6; Bucicovschi--Lebl,
-  Thm.~1.4, Ex.~5.6}
+  {\texttt{rf-duality}, Statement~1(b) (a law of mean $\sigma$ is carried by the rays of
+  $\supp\sigma$), 1(c) (the roof is attained by a finite ensemble), 1(d) ($\roof_f=f$ on rays, and
+  $\roof_f$ is the largest convex function on states that is at most $f$ on rays), and Statement~3
+  (at a state of full rank on $V$ some plane $\sigma\mapsto\Tr(H\sigma)$ lies below the roof on
+  the states of $V$ and touches it there); \texttt{rf-continuity}, Statement ``The roof is
+  Lipschitz in the Bures distance'', second paragraph (without H3 the roof is continuous on all
+  states). Dictionary entries: face, touching test, least eigenvalues $\lambda_{\rm low}$, convex
+  roof, cost. Literature: Oberman--Silvestre 2011, Def.~2.1, Thms.~2.2, 3.2, Cor.~3.4; Uhlmann
+  2010, Defs.~2.1a, 2.2, the first Def.~3.2 (``$g^\cap$ and $g^\cup$''), Props.~3.1, 3.3, the
+  second Def.~3.2 (``convex leaves''), Prop.~3.6; Bucicovschi--Lebl, Thm.~1.4, Ex.~5.6}
+
+\begin{remark}[Unfinished]
+Revision after the attack (\texttt{reviews/an-equation-attack.md}) stopped by the orchestrator.
+All eleven findings were applied and the node compiles; the check script was extended and rerun
+(\texttt{runs/an-equation/check.txt}). Missing: a final full read-through of the revised text for
+consistency, and a reply to the orchestrator. Nothing was declined.
+\end{remark}
 
 For a qubit take $f(P)=y_Z(P)^2$, the squared height of the Bloch vector. Its roof is the squared
 height $z^2$ in the whole ball (\texttt{rf-duality}, opening paragraph). The graph of the roof is
@@ -23,8 +31,9 @@ each subspace, starting from the pure states.
 
 \paragraph{Definitions used here.} For a subspace $U\subseteq\C^d$ of dimension $k$, $A_U$ is the
 set of trace-one Hermitian matrices on $U$ and $T_U$ the real vector space of traceless Hermitian
-matrices on $U$ (real dimension $k^2-1$), with inner product $\Tr(XY)$ and norm $\norm X_2$. The
-face $F_U$ and its interior $F_U^\circ$ (the states of full rank on $U$) are as in the dictionary.
+matrices on $U$ (real dimension $k^2-1$), with inner product $\Tr(XY)$ and norm $\norm X_2$.
+$\Pi_U$ is the orthogonal projector onto $U$. We write $F_U$ for the face of the states supported
+in $U$ and $F_U^\circ$ for its interior, the states of full rank on $U$ (dictionary, ``Face'').
 $F_U$ is compact, and $F_U^\circ$ is open in $A_U$: if $\sigma\in F_U^\circ$ and $X\in T_U$ with
 $\norm X_2<\lambda_{\rm low}(\sigma|_U)$, then $\sigma+X$ is positive of full rank on $U$, since
 $\norm X_{\rm op}\le\norm X_2$. Two states always satisfy $\norm{\sigma-\tau}_2^2=\Tr\sigma^2+\Tr\tau^2-2\Tr\sigma\tau\le2$.
@@ -33,7 +42,10 @@ A \emph{test function} at $\sigma\in F_U^\circ$ is a real function $\varphi$ on 
 $\sigma$ in $A_U$ with continuous second derivatives. Its \emph{Hessian} $D^2\varphi(\sigma)$ is
 the quadratic form $X\mapsto\frac{\dd^2}{\dd s^2}\varphi(\sigma+sX)|_{s=0}$ on $T_U$; its
 eigenvalues $\lambda_1\le\lambda_2\le\dots\le\lambda_{k^2-1}$ are taken for the inner product
-$\Tr(XY)$, and $\lambda_{\rm low}(D^2\varphi(\sigma))=\lambda_1$. The number of negative, zero and
+$\Tr(XY)$, and $\lambda_{\rm low}(D^2\varphi(\sigma))=\lambda_1$. We use the min--max rule:
+$\lambda_j$ is the least, over $j$-dimensional subspaces, of the largest value of the form on the
+unit vectors of the subspace; so if the form is $\le0$ on some $j$-dimensional subspace, then
+$\lambda_1\le\dots\le\lambda_j\le0$. The number of negative, zero and
 positive eigenvalues does not depend on the inner product (Sylvester's law of inertia); for a
 qubit, in Bloch coordinates $\sigma=\frac12(I+\mathbf r\cdot\bm\sigma)$ every eigenvalue is half
 the one for $\Tr(XY)$, because $\norm{\delta\sigma}_2^2=\abs{\delta\mathbf r}^2/2$.
@@ -77,11 +89,13 @@ all twice continuously differentiable functions.
 
 \paragraph{Why every face.} A state $\sigma$ of a face $F_U$ can be prepared only from rays of
 $U$: a law of mean $\sigma$ gives full mass to the rays of $\supp\sigma\subseteq U$
-(\texttt{rf-duality}, Statement~1). So on $F_U$ the roof of $f$ is the roof of the smaller problem
+(\texttt{rf-duality}, Statement~1(b)). So on $F_U$ the roof of $f$ is the roof of the smaller problem
 in which $\C^d$ is replaced by $U$ and $f$ by its values on the rays of $U$; the roof of a face is
 the roof of the restricted problem, and the face is that problem's whole state space. The
 equation on the full-rank states of $U$ sees the lower-rank states of $U$ as its boundary, and,
-like every equation of this kind (Oberman--Silvestre's Dirichlet problem), it needs values there.
+like every equation of this kind, it needs values there: Oberman and Silvestre treat it as a
+boundary-value problem (the literature's Dirichlet problem), an equation inside a region with the
+values prescribed on its boundary.
 It only says that the graph is nowhere bent down and flat in some direction; it carries inward
 whatever values sit on the boundary. For a qubit the boundary of the open Bloch ball is the
 sphere, where the values are $f$. For $d\ge3$ the boundary also contains the states of rank
@@ -106,16 +120,19 @@ jumps from $0$ to $2$ at the centre $I/2$, so $\roof_f$ is not twice differentia
 \end{statement}
 
 \begin{statement}[3: The full-rank states alone suffice only for a qubit]
-For $d=2$ the only face of rank $\ge2$ is the Bloch ball, so the equation on the open ball and
-the values on the sphere determine the roof (Statement~1). For every $d\ge3$ they do not.
+For $d=2$ the faces are the points of the Bloch sphere and the whole ball, so a function that is
+continuous on the closed ball, equals $f$ on the sphere and satisfies the equation in the open ball
+is the roof (Statement~1(c)). For every $d\ge3$ the full-rank states do not suffice.
 Let $f=0$, so $\roof_f=0$, let $E=\operatorname{span}\{e_1,e_2\}$ and let $\sigma_E$ be the
 $2\times2$ upper-left block of $\sigma$. Then
 \[
   u(\sigma)=-\lambda_{\rm low}(\sigma_E)
 \]
 is continuous and convex, vanishes on pure states, and satisfies both tests at every full-rank
-state; its lower tests there even have at least $4(d-2)\ge d-1$ nonpositive eigenvalues. Yet
-$u(I/d)=-1/d$, and $u(\Pi_E/2)=-\tfrac12$ at the centre of the face $F_E$, where
+state. Its lower tests there even have at least $d^2-4$ of their $d^2-1$ eigenvalues $\le0$, and at
+least $d^2-3$ where $\sigma_E$ is not a multiple of $I_E$; both counts are attained by some lower
+test, and $d^2-4\ge d-1$. Yet $u(I/d)=-1/d$, and $u(\Pi_E/2)=-\tfrac12$ at the centre of the face
+$F_E$, where
 $\varphi(\Pi_E/2+X)=-\tfrac12+\norm X_2^2$ ($X\in T_E$, $\norm X_2\le1/\sqrt2$) is a lower test with
 $D^2\varphi=2\,\mathrm{Id}>0$. For $d=3$ the face equation fails exactly at one point of each face
 $F_U$ with $\dim U=2$ and $e_3\notin U$, namely at
@@ -126,8 +143,12 @@ restricted to $U$; it holds everywhere else.
 \begin{statement}[4: Without derivatives]
 Under H1--H2, $\roof_f$ is the only continuous function $u$ on states such that
 (i) $u=f$ on pure states; (ii) $u$ is convex; (iii) every state $\sigma$ of rank $\ge2$ is the
-midpoint of a segment, inside the face of $\sigma$, on which $u$ is affine.
+midpoint of a segment of states, of positive length, on which $u$ is affine.
 \end{statement}
+Such a segment lies in the face of $\sigma$ automatically: if $\sigma=\frac12(\tau_1+\tau_2)$ with
+states $\tau_i$, then $\tau_i\le2\sigma$, so $\ker\sigma\subseteq\ker\tau_i$ and
+$\supp\tau_i\subseteq\supp\sigma$. The faces enter Statement~4 only through the requirement of
+(iii) at \emph{every} mixed state, not only at the full-rank ones.
 
 \begin{proof}[Proof of Statements 1 and 4]
 \step{1}{1} If $u$ is convex on a convex set containing the segments $\sigma\pm sX$
@@ -141,16 +162,16 @@ $u(\sigma+sX)+u(\sigma-sX)-2u(\sigma)$, which is $\ge0$ by convexity. For a lowe
 the same expression, which is $0$ on an affine segment. Divide by $s^2$ and let $s\to0$.
 
 \step{1}{2} Let $\sigma$ have rank $r\ge2$, $U=\supp\sigma$, and let $\sigma=\sum_{i=1}^np_iP_i$ be
-an optimal ensemble with all $p_i>0$ (one exists, with $n\le r^2$, by \texttt{rf-duality},
-Statement~1; its rays lie in $U$). Write $\Delta_n$ for the probability vectors $q$ of length $n$,
-$\mathcal A(q)=\sum_iq_iP_i$ and $h(q)=\sum_iq_if(P_i)$. Then $\roof_f(\mathcal A(q))=h(q)$ for every
+an optimal ensemble with all $p_i>0$ (one exists by \texttt{rf-duality}, Statement~1(c); its rays
+lie in $U$ by Statement~1(b)). Write $\Delta_n$ for the probability vectors $q$ of length $n$,
+$\Phi(q)=\sum_iq_iP_i$ and $\gamma(q)=\sum_iq_if(P_i)$. Then $\roof_f(\Phi(q))=\gamma(q)$ for every
 $q\in\Delta_n$.
-\pf $\roof_f(\mathcal A(q))\le h(q)$ because $q$ is a preparation of $\mathcal A(q)$. The function
-$c=h-\roof_f\circ\mathcal A$ is concave on $\Delta_n$ (linear minus convex, as $\roof_f$ is convex by
-\texttt{rf-duality}, Statement~1), nonnegative, and $c(p)=0$ by optimality. Given $q\in\Delta_n$, the
+\pf $\roof_f(\Phi(q))\le\gamma(q)$ because $q$ is a preparation of $\Phi(q)$. The function
+$\chi=\gamma-\roof_f\circ\Phi$ is concave on $\Delta_n$ (linear minus convex, as $\roof_f$ is convex by
+\texttt{rf-duality}, Statement~1(d)), nonnegative, and $\chi(p)=0$ by optimality. Given $q\in\Delta_n$, the
 point $q'=p+t(p-q)$ lies in $\Delta_n$ for small $t>0$ because every $p_i>0$, and
 $p=\frac{1}{1+t}q'+\frac{t}{1+t}q$. Concavity gives
-$0=c(p)\ge\frac1{1+t}c(q')+\frac t{1+t}c(q)\ge0$, so $c(q)=0$.
+$0=\chi(p)\ge\frac1{1+t}\chi(q')+\frac t{1+t}\chi(q)\ge0$, so $\chi(q)=0$.
 
 \step{1}{3} $S_\sigma=\operatorname{span}\{P_i-\sigma\}\subseteq T_U$ has dimension at least $r-1$,
 and for every $X\in S_\sigma$ the roof is affine on $\sigma\pm sX$ for small $\abs s$.
@@ -161,37 +182,38 @@ $0=\bra{w_a}\sum_bc_bP_{z_b}\ket{w_a}=c_a$. So these $r$ projectors are linearly
 affinely independent, and their differences with one of them span $r-1$ dimensions inside
 $S_\sigma$. Each $X\in S_\sigma$ can be written $X=\sum_ib_iP_i$ with $\sum_ib_i=0$ (expand
 $\sum_ic_i(P_i-\sigma)$ using $\sigma=\sum_ip_iP_i$). For $\abs s<\min_ip_i/\max_i\abs{b_i}$,
-$\sigma+sX=\mathcal A(p+sb)$ with $p+sb\in\Delta_n$, and by step $\langle1\rangle2$,
-$\roof_f(\sigma+sX)=h(p)+s\,h(b)$, affine in $s$.
+$\sigma+sX=\Phi(p+sb)$ with $p+sb\in\Delta_n$, and by step $\langle1\rangle2$,
+$\roof_f(\sigma+sX)=\gamma(p)+s\,\gamma(b)$, affine in $s$.
 
 \step{1}{4} Statement 1(a) and property (iii) of Statement 4 hold for $\roof_f$.
-\pf $\roof_f$ is continuous (\texttt{rf-continuity}), equals $f$ on pure states and is convex
-(\texttt{rf-duality}, Statement~1). At $\sigma$ of rank $r\ge2$ the segments $\sigma\pm sX$,
+\pf $\roof_f$ is continuous (\texttt{rf-continuity}, Statement ``The roof is Lipschitz in the Bures
+distance'', second paragraph), equals $f$ on pure states and is convex (\texttt{rf-duality},
+Statement~1(d)). At $\sigma$ of rank $r\ge2$ the segments $\sigma\pm sX$,
 $X\in T_U$, lie in $F_U$ for small $s$ (openness of $F_U^\circ$). Step $\langle1\rangle1$ with
 convexity gives the upper tests; steps $\langle1\rangle1$ and $\langle1\rangle3$ give
-$D^2\varphi(\sigma)\le0$ on $S_\sigma$ for lower tests. By the min--max characterisation of
-eigenvalues, $\lambda_{r-1}$ is at most the largest value of the form on the unit sphere of any
-$(r-1)$-dimensional subspace; taking one inside $S_\sigma$ gives $\lambda_1\le\dots\le\lambda_{r-1}\le0$.
-In particular $\lambda_{\rm low}\le0$. Any nonzero $X\in S_\sigma$ gives the segment of (iii).
+$D^2\varphi(\sigma)\le0$ on $S_\sigma$ for lower tests. The min--max rule, applied to an
+$(r-1)$-dimensional subspace of $S_\sigma$, gives $\lambda_1\le\dots\le\lambda_{r-1}\le0$.
+In particular $\lambda_{\rm low}\le0$. Any nonzero $X\in S_\sigma$ gives the segment of (iii),
+of positive length.
 
 \step{1}{5} A continuous subsolution $u$ is convex on all states, hence $u\le\roof_f$.
 \step{2}{1} $u$ is convex on the full-rank states $F^\circ=F_{\C^d}^\circ$.
-\pf Suppose not. Then there are $a,b\in F^\circ$ and the affine function $L$ on $A=A_{\C^d}$,
+\pf Suppose not. Then there are $a,b\in F^\circ$ and the affine function $L$ on $A_{\C^d}$,
 $L(x)=u(a)+(u(b)-u(a))\,t(x)$ with $t(x)=\Tr[(x-a)(b-a)]/\norm{b-a}_2^2$, such that
 $M=\max_{0\le\theta\le1}[u(a+\theta(b-a))-L(a+\theta(b-a))]>0$. Write
 $y(x)=x-a-t(x)(b-a)$, the part of $x-a$ orthogonal to $b-a$. The segment is compact in the open
 set $F^\circ$, so there is $\rho_0>0$ such that the cylinder
-$Z=\{x\in A:0\le t(x)\le1,\ \norm{y(x)}_2\le\rho_0\}$ lies in $F^\circ$ and, by continuity of
+$Z=\{x\in A_{\C^d}:0\le t(x)\le1,\ \norm{y(x)}_2\le\rho_0\}$ lies in $F^\circ$ and, by continuity of
 $u-L$, which vanishes at $a$ and $b$, $u-L<M/2$ on the two end discs $t(x)\in\{0,1\}$ of $Z$. Let
-$K_0=\max_Z\abs{u-L}$, $K=(K_0+M)/\rho_0^2$ and
+$c_0=\max_Z\abs{u-L}$, $c_1=(c_0+M)/\rho_0^2$ and
 \[
-  \Psi(x)=u(x)-L(x)+M\big(t(x)-\tfrac12\big)^2-K\norm{y(x)}_2^2 .
+  \Psi(x)=u(x)-L(x)+M\big(t(x)-\tfrac12\big)^2-c_1\norm{y(x)}_2^2 .
 \]
-On the end discs $\Psi<M/2+M/4$; on the side $\norm y_2=\rho_0$, $\Psi\le K_0+M/4-K_0-M<0$; at the
+On the end discs $\Psi<M/2+M/4$; on the side $\norm y_2=\rho_0$, $\Psi\le c_0+M/4-c_0-M<0$; at the
 point of the segment where $M$ is attained, $\Psi\ge M$. So the maximum of $\Psi$ over the compact
 $Z$ is attained at a point $x^*$ inside $Z$, and the polynomial of degree two
 \[
-  \varphi(x)=L(x)-M\big(t(x)-\tfrac12\big)^2+K\norm{y(x)}_2^2+\Psi(x^*)
+  \varphi(x)=L(x)-M\big(t(x)-\tfrac12\big)^2+c_1\norm{y(x)}_2^2+\Psi(x^*)
 \]
 satisfies $\varphi\ge u$ on $Z$ with equality at $x^*$: an upper test at $x^*\in F^\circ$. Along
 $b-a$ its second derivative is $-2M/\norm{b-a}_2^2<0$, so $\lambda_{\rm low}(D^2\varphi(x^*))<0$,
@@ -199,17 +221,16 @@ contrary to the definition of a subsolution.
 \step{2}{2} $u$ is convex on all states and $u\le\roof_f$.
 \pf Every state $\tau$ is the limit of the full-rank states $(1-\frac1n)\tau+\frac1{nd}I$, and the
 convexity inequality passes to limits by continuity of $u$. A convex function bounded above by $f$
-on rays is at most $\roof_f$ (\texttt{rf-duality}, Statement~1).
+on rays is at most $\roof_f$ (\texttt{rf-duality}, Statement~1(d)).
 
 \step{1}{6} A continuous supersolution $v$ satisfies $v\ge\roof_f$.
 \pf By induction on $k=\dim U$ we show $v\ge\roof_f$ on $F_U$. For $k=1$, $F_U$ is one pure state
 and $v\ge f=\roof_f$ there. Let $k\ge2$ and assume the claim for all smaller subspaces. The states
 of $F_U$ not in $F_U^\circ$ lie in faces of smaller subspaces (their supports), so $v\ge\roof_f$
 there. Suppose $v(\sigma_0)<\roof_f(\sigma_0)$ at some $\sigma_0\in F_U^\circ$. By
-\texttt{rf-duality}, Statement~1, applied with $V=U$, there is a Hermitian $W$ on $U$ with
-$\roof_f(\sigma_0)=a(\sigma_0)$, where $a(\tau)=\Tr(W\tau)+e(W)$, $e(W)$ being the least value
-of $f-y_W$ on the rays of $U$; and $a\le\roof_f$ on $F_U$, because every law of a state of $F_U$ is
-carried by rays of $U$, where $f\ge y_W+e(W)$. Put $\delta=a(\sigma_0)-v(\sigma_0)>0$,
+\texttt{rf-duality}, Statement~3, applied with $\rho=\sigma_0$ and $V=U=\supp\sigma_0$, there is a
+Hermitian $H$ on $U$ such that the affine function $a(\tau)=\Tr(H\tau)$ satisfies $a\le\roof_f$ on
+the states of $U$, that is on $F_U$, and $a(\sigma_0)=\roof_f(\sigma_0)$. Put $\delta=a(\sigma_0)-v(\sigma_0)>0$,
 $\epsilon=\delta/4$ and $m(\tau)=v(\tau)-a(\tau)-\epsilon\norm{\tau-\sigma_0}_2^2$ on the compact
 $F_U$. Off $F_U^\circ$, $m\ge\roof_f-a-2\epsilon\ge-\delta/2$, while $m(\sigma_0)=-\delta$. So the
 minimum of $m$ is attained at some $\sigma^*\in F_U^\circ$, and
@@ -225,14 +246,16 @@ $\roof_f$ is a solution by step $\langle1\rangle4$.
 
 \step{1}{8} Statement 4.
 \pf $\roof_f$ has (i)--(iii) by step $\langle1\rangle4$. Let $u$ have (i)--(iii). By (ii) and
-\texttt{rf-duality}, Statement~1, $u\le\roof_f$. For $u\ge\roof_f$ repeat the induction of step
+\texttt{rf-duality}, Statement~1(d), $u\le\roof_f$. For $u\ge\roof_f$ repeat the induction of step
 $\langle1\rangle6$ with $v=u$ up to the function $w=u-a$, which is now convex and continuous on
-$F_U$, $\ge0$ off $F_U^\circ$, and negative at $\sigma_0$. Its set of minimisers $K$ is nonempty,
-compact, convex and contained in $F_U^\circ$. A point $\sigma'$ of $K$ farthest from $0$ in
-$\norm\cdot_2$ is extreme in $K$: if $\sigma'=\frac12(\tau_1+\tau_2)$ with $\tau_1\ne\tau_2$ in
-$K$, then $\norm{\sigma'}_2^2<\frac12(\norm{\tau_1}_2^2+\norm{\tau_2}_2^2)$. By (iii), $\sigma'$ is the
-midpoint of a segment in $F_U$ on which $u$, hence $w$, is affine; an affine function on a segment
-that is minimal at the midpoint is constant, so the whole segment lies in $K$, contradicting
+$F_U$, $\ge0$ off $F_U^\circ$, and negative at $\sigma_0$. Its set of minimisers $\mathcal Q$ is
+nonempty, compact, convex and contained in $F_U^\circ$. Call a point of $\mathcal Q$ \emph{extreme}
+if it is not the midpoint of two distinct points of $\mathcal Q$. A point $\sigma'$ of $\mathcal Q$
+farthest from $0$ in $\norm\cdot_2$ is extreme: if $\sigma'=\frac12(\tau_1+\tau_2)$ with
+$\tau_1\ne\tau_2$ in $\mathcal Q$, then $\norm{\sigma'}_2^2<\frac12(\norm{\tau_1}_2^2+\norm{\tau_2}_2^2)$.
+By (iii), $\sigma'$ is the midpoint of a segment of states of positive length, which lies in $F_U$
+(remark after Statement~4), on which $u$, hence $w$, is affine; an affine function on a segment
+that is minimal at the midpoint is constant, so the whole segment lies in $\mathcal Q$, contradicting
 extremality.
 
 \qedstep{1} \pf Steps $\langle1\rangle4$, $\langle1\rangle7$ and $\langle1\rangle8$.
@@ -241,7 +264,7 @@ extremality.
 \begin{proof}[Proof of Statement 2]
 \step{1}{1} Part (a).
 \pf The function $\varphi$ is convex on states (the square of a norm of a linear map) and equals
-$f$ on rays, so $\varphi\le\roof_f$ (\texttt{rf-duality}, Statement~1). A diagonal $\sigma$ is
+$f$ on rays, so $\varphi\le\roof_f$ (\texttt{rf-duality}, Statement~1(d)). A diagonal $\sigma$ is
 prepared by the basis rays of its support, of cost $0$, so $\roof_f(\sigma)=0=\varphi(\sigma)$:
 $\varphi$ touches $\roof_f$ from below on every face. For $X\in T_U$,
 $D^2\varphi(\sigma)[X,X]=2\norm{X-\operatorname{diag}X}_2^2$, which vanishes exactly on the
@@ -256,37 +279,47 @@ sphere, hence $\le\roof_f$. Upper bounds: for $0\le s\le1$, $s\mathbf m$ is the 
 horizontal disk $\mathbf m\cdot\mathbf r=s$, the convex hull of its rim, on which $f=k(s)=\hat k(s)$;
 for $-1\le s\le0$, $s\mathbf m=\abs s(-\mathbf m)+(1-\abs s)\cdot\mathbf0$, where $-\mathbf m$ and
 the circle $\mathbf m\cdot\mathbf n=0$ (whose mean is $\mathbf0$) have cost $0$. So
-$\roof_f(s\mathbf m)=\hat k(s)$. Its first derivative $\max(2s+3s^2,0)$ has one-sided derivatives
-$0$ and $2$ at $s=0$. If $\roof_f$ were twice differentiable at $I/2$, then $s\mapsto\roof_f(s\mathbf m)$
+$\roof_f(s\mathbf m)=\hat k(s)$. Its first derivative, $0$ for $s\le0$ and $2s+3s^2$ for $s\ge0$,
+has one-sided derivatives $0$ and $2$ at $s=0$. If $\roof_f$ were twice differentiable at $I/2$, then $s\mapsto\roof_f(s\mathbf m)$
 would be twice differentiable at $0$.
 \qedstep{1} \pf Steps $\langle1\rangle1$--$\langle1\rangle2$.
 \end{proof}
 
 \begin{proof}[Proof of Statement 3]
 \step{1}{1} $u$ is continuous, convex, $\le0$, zero on pure states, and $u(I/d)=-1/d$,
-$u(\Pi_E/2)=-\frac12$.
+$u(\Pi_E/2)=-\frac12$. With $G_0=G-\frac12\Tr G\,I_E$ the traceless part of a $2\times2$ Hermitian $G$,
+\[
+  u(\sigma)=\tfrac1{\sqrt2}\norm{(\sigma_E)_0}_2-\tfrac12\Tr\sigma_E .
+\]
 \pf $\lambda_{\rm low}(\sigma_E)=\min_{v\in E,\norm v=1}\bra v\sigma\ket v$ is a minimum of linear
 functions of $\sigma$, hence concave and continuous; it is $\ge0$. For a pure state, $\sigma_E$ is a
-$2\times2$ positive matrix of rank $\le1$, so $\lambda_{\rm low}(\sigma_E)=0$.
+$2\times2$ positive matrix of rank $\le1$, so $\lambda_{\rm low}(\sigma_E)=0$. A traceless Hermitian
+$2\times2$ matrix $Y$ has eigenvalues $\pm\norm Y_2/\sqrt2$, which gives the formula.
 
-\step{1}{2} At full rank, both tests hold, and lower tests have at least $4(d-2)$ nonpositive
-eigenvalues.
-\pf Upper tests: step $\langle1\rangle1$ of the first proof, by convexity. Let $C\subseteq T_{\C^d}$
-be the matrices whose only nonzero entries are in rows $1,2$ and columns $3,\dots,d$ or the reverse;
-$\dim_\R C=4(d-2)$. For $X\in C$, $(\sigma+sX)_E=\sigma_E$, so $u$ is constant on $\sigma\pm sX$,
-and step $\langle1\rangle1$ of the first proof gives $D^2\varphi(\sigma)\le0$ on $C$ for every lower
-test. Min--max gives the count, and $4(d-2)\ge d-1$ for $d\ge3$.
+\step{1}{2} At full rank, both tests hold; lower tests have at least $d^2-4$ eigenvalues $\le0$, and
+at least $d^2-3$ if $Y=(\sigma_E)_0\ne0$; some lower test has exactly that many.
+\pf Upper tests: step $\langle1\rangle1$ of the first proof, by convexity. Let $P_0X=(X_E)_0$; on
+$T_{\C^d}$ with $\Tr(XY)$ it is the orthogonal projection onto $T_E$ (keep the block, then remove its
+multiple of $I_E$), of rank $3$, and by step $\langle1\rangle1$,
+$u(\sigma+X)=\frac1{\sqrt2}\norm{Y+P_0X}_2-\frac12\Tr\sigma_E-\frac12\Tr X_E$. On the kernel $N$ of
+$P_0$, of dimension $d^2-4$, $u$ is affine along every line $\sigma+sX$; if $Y\ne0$ it is also affine
+along $\sigma+sY$ for $\abs s<1$, since $\norm{(1+s)Y}_2=(1+s)\norm Y_2$. So step $\langle1\rangle1$ of
+the first proof and the min--max rule give the counts, and $d^2-4\ge d-1$ for $d\ge3$. Attainment:
+if $Y\ne0$, $u$ is twice continuously differentiable near $\sigma$ and is its own lower test; its
+Hessian is $X\mapsto(\norm{P_0X}_2^2-\Tr(\hat YP_0X)^2)/(\sqrt2\norm Y_2)$ with $\hat Y=Y/\norm Y_2$,
+positive exactly on the two-dimensional part of $T_E$ orthogonal to $Y$. If $Y=0$,
+$\varphi(\sigma+X)=u(\sigma)-\frac12\Tr X_E+\norm{P_0X}_2^2$ is a lower test (it is $\le u$ when
+$\norm{P_0X}_2\le1/\sqrt2$), with Hessian $2\norm{P_0X}_2^2$: three positive eigenvalues.
 
 \step{1}{3} The lower test at $\Pi_E/2$.
-\pf A traceless Hermitian $2\times2$ matrix $X$ has eigenvalues $\pm\norm X_2/\sqrt2$, so for
-$X\in T_E$, $u(\Pi_E/2+X)=-\frac12+\norm X_2/\sqrt2\ge-\frac12+\norm X_2^2$ when $\norm X_2\le1/\sqrt2$.
+\pf By the formula of step $\langle1\rangle1$, for $X\in T_E$,
+$u(\Pi_E/2+X)=-\frac12+\norm X_2/\sqrt2\ge-\frac12+\norm X_2^2$ when $\norm X_2\le1/\sqrt2$.
 
 \step{1}{4} For $d=3$, the exact failure set.
 \pf Faces of rank $3$: step $\langle1\rangle2$. Rank $1$: $u=0=f$. Let $\dim U=2$. If $e_3\in U$,
 then $U=\operatorname{span}\{e_3,w\}$ with $w\in E$, and $\sigma_E=\bra w\sigma\ket w\,\ket w\bra w$
 has rank $\le1$, so $u=0$ on $F_U$ and both tests hold. If $e_3\notin U$, then $B$ is injective,
-hence a bijection $U\to E$, and $\sigma_E=B\sigma B^\dagger$. Writing
-$G_0=G-\frac12\Tr G\,I_E$ for the traceless part, step $\langle1\rangle3$'s eigenvalue formula gives
+hence a bijection $U\to E$, and $\sigma_E=B\sigma B^\dagger$. The formula of step $\langle1\rangle1$ gives
 \[
   u(\sigma)=\tfrac1{\sqrt2}\norm{(B\sigma B^\dagger)_0}_2-\tfrac12\Tr(B^\dagger B\sigma).
 \]
@@ -301,16 +334,17 @@ $u(\sigma_U+X)\ge u(\sigma_U)-\frac12\Tr(B^\dagger BX)+\frac{c_U}{\sqrt2}\norm X
 $u(\sigma_U)-\frac12\Tr(B^\dagger BX)+\epsilon\norm X_2^2$ is a lower test for
 $\norm X_2\le c_U/(\sqrt2\epsilon)$, with Hessian $2\epsilon\,\mathrm{Id}>0$. For $U=E$, $B=I_E$ and
 $\sigma_U=\Pi_E/2$.
-\qedstep{1} \pf Steps $\langle1\rangle1$--$\langle1\rangle4$; for $d=2$, Statement~1 applies directly.
+\qedstep{1} \pf Steps $\langle1\rangle1$--$\langle1\rangle4$; for $d=2$, Statement~1(c) applies to $u$
+continuous on the closed ball, the faces being the points of the sphere and the ball.
 \end{proof}
 
 \paragraph{Example: two qubit roofs with closed forms.} (1) A quadratic cost
-$f(\mathbf n)=\mathbf n^{\mathsf T}A\mathbf n+\mathbf b\cdot\mathbf n$ ($A$ real symmetric, least
-eigenvalue $a_0$, unit eigenvector $\mathbf e$) has
-$\roof_f(\mathbf r)=\mathbf r^{\mathsf T}(A-a_0I)\mathbf r+a_0+\mathbf b\cdot\mathbf r$. Indeed this
+$f(\mathbf n)=\mathbf n^{\mathsf T}\mathbf A\mathbf n+\mathbf b\cdot\mathbf n$ ($\mathbf A$ a real
+symmetric $3\times3$ matrix, least eigenvalue $a_0$, unit eigenvector $\mathbf e$) has
+$\roof_f(\mathbf r)=\mathbf r^{\mathsf T}(\mathbf A-a_0I)\mathbf r+a_0+\mathbf b\cdot\mathbf r$. Indeed this
 function is convex and equals $f$ on the sphere (where $\abs{\mathbf n}=1$), so it is $\le\roof_f$;
 and it is affine along the chord through $\mathbf r$ in direction $\mathbf e$, whose two endpoints
-lie on the sphere, so $\roof_f(\mathbf r)$ is at most its value. Its Hessian is $2(A-a_0I)$, with
+lie on the sphere, so $\roof_f(\mathbf r)$ is at most its value. Its Hessian is $2(\mathbf A-a_0I)$, with
 $\lambda_{\rm low}=0$ everywhere and flat direction $\mathbf e$. (2) For a convex $k$ on $[-1,1]$
 the cost $f=k(\mathbf m\cdot\mathbf n)$ has $\roof_f(\mathbf r)=k(\mathbf m\cdot\mathbf r)$: the
 lower bound as in (1), the upper bound from the horizontal disk through $\mathbf r$, the hull of its
@@ -324,7 +358,8 @@ heights cannot be mixed at full horizontal radius. (The check below caught this 
 \paragraph{Check.} The script \texttt{test/an-equation/check\_an-equation.py} (command in its
 header, run under \texttt{bin/light}, about four seconds) writes \texttt{runs/an-equation/check.txt},
 from which the following are quoted. Qubit, seed 20261208, a linear programme over laws on 3000
-Fibonacci rays (an upper bound on the roof), 40 random interior points per cost: for a random
+nearly evenly spread rays (the ``Fibonacci'' points with heights $1-(2j+1)/3000$ and azimuths
+$j\pi(1+\sqrt5)$, $j=0,\dots,2999$; an upper bound on the roof), 40 random interior points per cost: for a random
 quadratic cost the programme exceeds the closed form of the Example by $3.2\times10^{-4}$ to
 $2.4\times10^{-3}$; for the slab cost by $0$ to $8.1\times10^{-6}$; never by a negative amount.
 Finite-difference Hessians of the closed forms at points off the kinks have
@@ -336,13 +371,19 @@ flat direction. For the polynomial cost of Statement~2(b), the programme on the 
 $(1+s)\max(s,0)^2$ to within $5.0\times10^{-4}$, and the second difference quotients of the
 programme's own values at step $0.2$ are $0.0000$ left of the centre and $3.2000$ right of it, the
 exact values. Statement~2(a) at $\operatorname{diag}(0.5,0.3,0.2)$: $2$ zero and $6$ positive
-eigenvalues. Statement~3, $d=3$ and $d=4$: $\max\abs u$ on 2000 random pure states
+eigenvalues; at diagonal states of lower rank, $(d,r)=(3,2),(4,2),(4,3),(4,4)$: $r-1$ zero and $r^2-r$
+positive, all equal to $2$. Statement~3, $d=3$ and $d=4$: $\max\abs u$ on 2000 random pure states
 $2.8\times10^{-16}$; $u(I/3)=-0.333333$, $u(I/4)=-0.250000$; convexity slack on 2000 random pairs
 $\ge8.3\times10^{-6}$; no change along the coupling directions at 300 full-rank states; at a random
 full-rank qutrit state the Hessian of $u$ has 6 zero eigenvalues and 2 positive ones; the lower test
 at $\Pi_E/2$ stays below $u$ on 5000 random face moves; on a random face $U\not\ni e_3$ the block of
 $\sigma_U$ is a multiple of $I_E$ to $4.2\times10^{-17}$ and $u$ has a cone there (second difference
-over step at least $0.77$ in 2000 directions); on a face containing $e_3$, $u=0$. All numerical
+over step at least $0.768$ in 2000 directions); on a face containing $e_3$, $u=0$. Sharp counts:
+at a random full-rank state the Hessian of $u$ has $6$ zero and $2$ positive eigenvalues for $d=3$,
+$13$ and $2$ for $d=4$ ($d^2-3$); at the states $\operatorname{diag}(0.3,0.3,0.4)$ and
+$\operatorname{diag}(0.2,0.2,0.35,0.25)$, whose block is a multiple of $I_E$, the lower test of
+step $\langle1\rangle2$ has $5$ and $12$ zero eigenvalues ($d^2-4$) and $3$ positive, and stays
+below $u$ on 3000 random moves. All numerical
 (floating point); tolerances are in the file's header.
 
 \begin{remark}[What is not established, and the hypotheses]
@@ -373,18 +414,36 @@ imposed face by face (Statement~3 shows it); the comparison principle by inducti
 and its sharpness (Statement~2(a)); continuity up to the boundary, which comes free from
 \texttt{rf-continuity}.
 
-Uhlmann (2010), Def.~3.2 and Prop.~3.6 with Prop.~3.6.a, gives complete convex leaves: through every
+Uhlmann (2010) already characterises the roof without derivatives, globally. His Def.~2.1a calls
+$\omega$ a \emph{roof point} of a function $G$ if some decomposition $\omega=\sum_jp_j\pi_j$ into
+pure states has $G(\omega)=\sum_jp_jG(\pi_j)$; Def.~2.2 calls $G$ a \emph{roof} if every point is a
+roof point; Prop.~3.1 shows that a convex extension of $g$ is at most $G$ at every roof point of an
+extension $G$; with the first Def.~3.2 ($g^\cup$, the largest convex extension), Prop.~3.3 concludes
+that a convex roof extension, if it exists, is unique and equals $g^\cup$. In our terms: the convex
+roof is the only convex extension of $f$ that is affine on some pure decomposition through every
+state. Statement~4 is a local version: ``affine on a pure decomposition'' is replaced by ``affine on
+a short segment'', which is what needs the induction on the rank or the extreme-point argument of
+step $\langle1\rangle8$; the condition at full-rank states alone does not suffice (Statement~3).
+
+Uhlmann, the second Def.~3.2 (``convex leaves'') and Prop.~3.6 with Prop.~3.6.a, gives complete convex leaves: through every
 state $\omega$ a compact convex set, the convex hull of its pure states, on which the roof is affine;
 the paragraph after the proof identifies the smallest one, generated by the pure states of the
 optimal decompositions of $\omega$, with $\omega$ a ``convexly inner'' point. The span $S_\sigma$ of
 step $\langle1\rangle3$ is the direction space of such a leaf; the lower bound $r-1$ on its
 dimension, and its translation into the equation, are what is added.
 
-Bucicovschi and Lebl, Thm.~1.4, show that $C^1$ data on a $C^1$ boundary give a $C^1$ envelope in
-the interior, and Ex.~5.6 gives real-analytic data on the circle with an envelope that is not
-$C^2$; Statement~2(b) is the same phenomenon on the Bloch ball, proved directly. Their \S6 (before
-Eq.~(34)) identifies the pure states with the relative boundary of the states; this holds only for
-$d=2$ (already noted in \texttt{rf-continuity}), and it is the reason the face equation is needed.
+Bucicovschi and Lebl work on a compact convex set $K$ with data on its relative boundary (the
+points of $K$ not interior to $K$ within its own affine span). Their Thm.~1.4 shows that data which
+are convex in their sense (their Eq.~(1): no value exceeds an average of values with the same
+mean point; automatic on a strictly convex set such as the ball, as they remark before their
+Cor.~1.3) and continuously differentiable on a continuously differentiable boundary give an envelope
+that is continuously differentiable inside. Their Ex.~5.6 takes the polynomial $(x+1)x^2$ on the
+unit circle: the envelope vanishes on the triangle with corners $(0,\pm1)$, $(-1,0)$ and equals
+$(x+1)x^2$ for $x\ge0$, so it is not twice differentiable at the origin. Statement~2(b) is their
+example lifted to the Bloch ball, with the same mechanism (the zero set of the cost spans a flat
+region). Their \S6 (before Eq.~(34)) identifies the pure states with the relative boundary of the
+states; this holds only for $d=2$ (already noted in \texttt{rf-continuity}), and it is the reason
+the face equation is needed.
 \end{remark}
 
 \begin{remark}[References fetched]
@@ -399,19 +458,21 @@ None. All sources were already in \texttt{refs/}:\\
 Hessian of a test function taken on $T_U$ for the inner product $\Tr(XY)$. \emph{Upper test, lower
 test}: shorthand for a test function touching from above, from below (entry ``Touching test'');
 the entry should say that ``smooth'' means twice continuously differentiable, and that the results
-are unchanged if only polynomials of degree two are used. $A_U$, $T_U$, $S_\sigma$ and
-$\sigma_U$ are local to this node.
+are unchanged if only polynomials of degree two are used. \emph{Face symbols}: $F_U$ for the face of the states supported in $U$, $F_U^\circ$
+for its interior, $\Pi_U$ for the orthogonal projector onto $U$. $A_U$, $T_U$, $S_\sigma$, $\Phi$,
+$\gamma$ and $\sigma_U$ are local to this node.
 \end{remark}
 
 \begin{remark}[Is this the natural form?]
 Statement~4 is, I think, the Book form: \emph{the roof is the only continuous convex extension of $f$
-that is nowhere strictly convex within any face}, i.e.\ every mixed state is the midpoint of a segment
-in its own face on which it is affine. It needs no derivatives, its proof is the same induction, and
-the equation of Statement~1 is its infinitesimal version: (ii) is the upper half of the tests, (iii)
-gives the lower half. The face clause cannot be dropped in either form, and the qutrit function of
-Statement~3 shows why in one line: a cone over the centre of a face. The count $r-1$ is the natural
+whose graph has no extreme point over a mixed state}, i.e.\ every mixed state is the midpoint of a
+segment of positive length on which it is affine. It is the local form of Uhlmann's characterisation
+(Props.~3.1, 3.3), needs no derivatives, its proof is the same induction, and the equation of
+Statement~1 is its infinitesimal version: (ii) is the upper half of the tests, (iii) gives the lower
+half. In neither form can the condition be weakened to the full-rank states, and the qutrit function
+of Statement~3 shows why in one line: a cone over the centre of a face. The count $r-1$ is the natural
 strengthening of $\lambda_{\rm low}=0$ for a face of rank $r$; imposing it does not rescue the
-full-rank equation (Statement~3 satisfies it with $4(d-2)\ge d-1$). A still more economical form may
+full-rank equation (Statement~3 satisfies it with $d^2-4\ge d-1$). A still more economical form may
 exist: by Statement~3 for $d=3$ the second solution fails only at one point per bad face, so one may
 ask for the smallest set of states at which the equation must be imposed; this is open.
 \end{remark}

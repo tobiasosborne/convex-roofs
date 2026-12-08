@@ -7,14 +7,19 @@ Question: do the statements of nodes/bo-hbar.tex hold on exact matrices?
        Sym^N C^3, N = 1..12 (EXACT); same in the orthonormal occupation basis (floating point)
   (S3) Var of dG(A)/N in |z;N> equals Var_P(A)/N, N = 1..40 (EXACT, rational arithmetic)
   (S4) |<z;N|w;N>|^2 = (1 - dist^2)^N, N = 1..40 (EXACT, rational arithmetic)
-  (S5) U_N|zhat_N(v);N> -> |alpha_v>: norm distance, N * distance, the bound e^{s^2/4N} A_0(s)/N and
-       the limit (s/2) sqrt(s+1/2); matrix elements of B^{dag m} B^n against conj(v)^m v'^n <a_v|a_v'>
-       and the bound of Statement 5(4); qubit for v = 0.7 and v = 1.5+0.5i, N up to 2560;
-       three modes (r = 3) for N <= 40  (floating point)
+  (S5) E_N|zhat_N(v);N> -> |alpha_v>: norm distance, N * distance, the bound e^{s^2/4N} Xi_0(s)/N and
+       the limit (s/2) sqrt(s+1/2) (s = |v|^2, the node's varsigma); matrix elements of
+       atilde^{dag m} atilde^n (the node's rescaled transverse operators, B in this code) against
+       conj(v)^m v'^n <a_v|a_v'> and the bound of Statement 5(4) (Xi_M is A_M in this code);
+       qubit for v = 0.7 and v = 1.5+0.5i, N up to 2560; three modes (r = 3), N <= 80, states and
+       all 49 pairs of two-mode multi-indices m, n with |m|, |n| <= 2 or (2,1)  (floating point)
 
 Exact command (from the repository root):
-    bin/light -- .venv/bin/python test/bo-hbar/check_bo-hbar.py
-Output: runs/bo-hbar/check_bo-hbar.json (all numbers) and runs/bo-hbar/check_bo-hbar.txt (summary).
+    bin/light -- .venv/bin/python test/bo-hbar/check_bo-hbar.py               (writes scratch only)
+    bin/light -- .venv/bin/python test/bo-hbar/check_bo-hbar.py --write-runs  (writes runs/)
+Output: check_bo-hbar.json (all numbers) and check_bo-hbar.txt (summary), in
+scratch/bo-hbar/check-output/ by default (untracked, so a rerun by a reviewer does not touch the
+shared checkout), and in runs/bo-hbar/ only with --write-runs.
 Seeds: numpy default_rng(20261208) for the random test matrices and points.
 """
 import json
@@ -29,7 +34,8 @@ import numpy as np
 from scipy.special import gammaln
 
 ROOT = Path(__file__).resolve().parents[2]
-OUT = ROOT / "runs" / "bo-hbar"
+WRITE_RUNS = "--write-runs" in sys.argv[1:]
+OUT = ROOT / "runs" / "bo-hbar" if WRITE_RUNS else ROOT / "scratch" / "bo-hbar" / "check-output"
 SEED = 20261208
 rng = np.random.default_rng(SEED)
 T0 = time.time()
@@ -495,9 +501,14 @@ def glauber2(vv, occ):
     return np.array(out, dtype=complex)
 
 
+_IDX = {}
+
+
 def B_three(x, occ, N, k):
     """B_k = a_1^dag a_k / sqrt(N), k in {2,3}, on the occupation list"""
-    idx = {o: i for i, o in enumerate(occ)}
+    if N not in _IDX:
+        _IDX[N] = {o: i for i, o in enumerate(occ)}
+    idx = _IDX[N]
     out = np.zeros_like(x)
     for i, (n1, n2, n3) in enumerate(occ):
         nk = (n2, n3)[k - 2]
@@ -534,6 +545,41 @@ for N in [5, 10, 20, 40]:
     check("S5 three-mode", d <= bnd and err <= bnd_me, (N, d, bnd, err, bnd_me))
 results["S5_three_modes"] = three
 
+# three modes: all normally ordered two-mode monomials atilde^{dag m} atilde^n, m, n in MI
+MI = [(0, 0), (1, 0), (0, 1), (1, 1), (2, 0), (0, 2), (2, 1)]
+PAIRS3 = [((0.6 + 0j, 0.4j), (-0.3 + 0j, 0.5 + 0j)), ((1.2 + 0j, -0.7j), (0.2 + 0j, 1.1 + 0.4j))]
+
+
+def apply_mi(x, occ, N, mi):
+    for _ in range(mi[0]):
+        x = B_three(x, occ, N, 2)
+    for _ in range(mi[1]):
+        x = B_three(x, occ, N, 3)
+    return x
+
+
+three_me = []
+for (va, vb) in PAIRS3:
+    sa = abs(va[0]) ** 2 + abs(va[1]) ** 2
+    sb = abs(vb[0]) ** 2 + abs(vb[1]) ** 2
+    gab = math.exp(-sa / 2 - sb / 2) * np.exp(np.conj(va[0]) * vb[0] + np.conj(va[1]) * vb[1])
+    for N in [5, 10, 20, 40, 80]:
+        occ, pa = three_mode(va, N)
+        _, pb = three_mode(vb, N)
+        Xa = {mi: apply_mi(pa, occ, N, mi) for mi in MI}
+        Xb = {mi: apply_mi(pb, occ, N, mi) for mi in MI}
+        for m in MI:
+            for n in MI:
+                val = np.vdot(Xa[m], Xb[n])
+                target = (np.conj(va[0]) ** m[0] * np.conj(va[1]) ** m[1] * vb[0] ** n[0] * vb[1] ** n[1] * gab)
+                err = abs(val - target)
+                M, L = sum(m), sum(n)
+                bnd = math.exp((sa * sa + sb * sb) / (4 * N)) * (A_M(sa, M) * sb ** (L / 2) + sa ** (M / 2) * A_M(sb, L)) / N
+                three_me.append(dict(v=str(va), vprime=str(vb), m=m, n=n, N=N, error=float(err),
+                                     N_times_error=float(N * err), bound=float(bnd), holds=bool(err <= bnd)))
+                check("S5 three-mode matrix element", err <= bnd, (va, vb, m, n, N, err, bnd))
+results["S5_three_mode_matrix_elements"] = three_me
+
 # ---------------------------------------------------------------------------------------------
 # write
 # ---------------------------------------------------------------------------------------------
@@ -542,7 +588,7 @@ try:
                          text=True).stdout.strip()
 except Exception:
     rev = "unknown"
-meta = dict(node="bo-hbar", command="bin/light -- .venv/bin/python test/bo-hbar/check_bo-hbar.py",
+meta = dict(node="bo-hbar", command="bin/light -- .venv/bin/python test/bo-hbar/check_bo-hbar.py" + (" --write-runs" if WRITE_RUNS else ""),
             seed=SEED, git_head=rev, python=sys.version.split()[0], numpy=np.__version__,
             seconds=round(time.time() - T0, 2), failures=failures, all_passed=not failures)
 OUT.mkdir(parents=True, exist_ok=True)
@@ -562,8 +608,16 @@ lines.append(f"S1 area: max |Omega - sin/2| {results['S1_area']['max_err_Omega_v
              f"total {results['S1_area']['total_area']:.12f} (2pi = {2*np.pi:.12f}); "
              f"Omega(X_A,u)-dy_A(u) err {results['S1_generator_bracket']['max_err_Omega_XA_vs_dyA']:.1e}; "
              f"bracket err {results['S1_generator_bracket']['max_err_bracket']:.1e} (r=2,3,4, 10 cases each)")
-lines.append(f"S5 cases: {len(states)} qubit states, {len(mels)} qubit matrix elements, {len(three)} three-mode; "
-             f"all within the bounds of Statement 5: {all(x['holds'] for x in states + mels + three)}")
+lines.append(f"S5 cases: {len(states)} qubit states, {len(mels)} qubit matrix elements, {len(three)} three-mode states, "
+             f"{len(three_me)} three-mode matrix elements; all within the bounds of Statement 5: "
+             f"{all(x['holds'] for x in states + mels + three + three_me)}")
+r3 = [x["bound"] / x["error"] for x in three_me if x["N"] == 80 and x["error"] > 1e-12]
+lines.append(f"S5 three-mode matrix elements at N=80: min bound/error {min(r3):.2f} over {len(r3)} nonzero cases")
+lines.append("S5 three-mode matrix elements, N*error at N=5,10,20,40,80 for m=(1,0), n=(0,1) and m=(1,1), n=(2,0):")
+for (va, vb) in PAIRS3:
+    for (m, n) in [((1, 0), (0, 1)), ((1, 1), (2, 0))]:
+        row = [x["N_times_error"] for x in three_me if x["v"] == str(va) and x["m"] == m and x["n"] == n]
+        lines.append(f"  v={va} v'={vb} m={m} n={n}: " + " ".join(f"{y:.5f}" for y in row))
 big = [x for x in states + mels if x["N"] == Ns[-1] and (x.get("error", x.get("distance")) > 0)]
 ratios = [x["bound"] / x.get("error", x.get("distance")) for x in big]
 results["S5_bound_over_error_at_Nmax"] = dict(N=Ns[-1], min=min(ratios), max=max(ratios), cases=len(ratios))
@@ -573,13 +627,13 @@ for x in states:
     if x["N"] in (5, 10, 20, 40, 320, 2560):
         lines.append(f"  {x['v']:>10} {x['N']:5d} {x['distance']:.6e} {x['N_times_distance']:.6f} "
                      f"{x['bound']:.6e} {x['limit_of_N_times_distance']:.6f}")
-lines.append("S5 qubit matrix elements <zhat(v)|B^dag^m B^n|zhat(v')>: v, v', (m,n), N, error, N*error, bound")
+lines.append("S5 qubit matrix elements <zhat(v)|atilde^dag^m atilde^n|zhat(v')>: v, v', (m,n), N, error, N*error, bound")
 for x in mels:
     if x["N"] in (40, 2560) and (x["m"], x["n"]) in [(1, 1), (2, 1), (3, 1)]:
         lines.append(f"  {x['v']:>10} {x['vprime']:>10} ({x['m']},{x['n']}) {x['N']:5d} {x['error']:.3e} "
                      f"{x['N_times_error']:.4f} {x['bound']:.3e}")
 lines.append(f"S5 three modes v=(0.6,0.4i), s={three[0]['s']:.2f}, limit of N*distance {three[0]['limit_of_N_times_distance']:.6f}: "
-             "N, distance, bound, N*distance, |err| of <B2^dag B3>, bound")
+             "N, distance, bound, N*distance, |err| of <atilde2^dag atilde3>, bound")
 for x in three:
     lines.append(f"  {x['N']:3d} {x['distance']:.4e} {x['bound']:.4e} {x['N_times_distance']:.4f} "
                  f"{x['me_B2dag_B3_error']:.3e} {x['me_bound']:.3e}")

@@ -6,6 +6,20 @@ seeds and script; **[CITED]** read locally, by theorem number; **[GUESS]** expec
 `scratch/symplectic-2-opus-a/`, run as
 `bin/light -- /home/tobias/Projects/convex-roofs/.venv/bin/python scratch/symplectic-2-opus-a/<script>.py`.
 
+## Unfinished (stopped by the orchestrator, 2026-12-08)
+
+- **Qutrit (two-mode) test of (G2), §3.1: not run to completion.** The first run had a sign error in
+  reading the witness off the LP dual (imaginary off-diagonal parts), fixed in
+  `scratch/symplectic-2-opus-a/gap_qutrit.py` line 187 but not rerun. No qutrit number exists. (G2)
+  rests on the five one-mode qubit cases only.
+- **Fermion roof bounds, §6.2: partly run.** `slater_lieb.py` had the same sign error (line 90, fixed,
+  not rerun). Its **upper** bounds on the roof are valid (LP over explicit projectors), but its lower
+  bounds are not. The identity F1.2 was verified in three cases `d=4, k=2` (see §6.2). The cases
+  `d=6, k=3` and the attractive counterexample were not reached numerically (the counterexample is
+  proved analytically).
+- Not done: a node-ready write-up of the "≤" half of (G2); reading Lieb 1981 / Bach 1992 (arXiv
+  unreachable from here); a check of (G2) against `t(K_2)` of `bo-twobody`.
+
 ## 0. The answer in five lines
 
 1. **The one place where the phase-space structure does work for roofs is the first quantum
@@ -269,7 +283,7 @@ order `1/N` `[GUESS]`.
 
 ### 3.1 Two modes (qutrit)
 
-QUTRIT_PLACEHOLDER
+Not completed (see "Unfinished"). The script `gap_qutrit.py` (two modes: `ω_j` from the `4×4` Bogoliubov matrix, `H_N` in the occupation basis, `N = 6, 12, 24`) is written and its witness-sign bug is fixed, but it has not been run.
 
 ## 4. Lead 2: polynomial costs at positive temperature
 
@@ -403,7 +417,7 @@ principle (the roof's minimum over `γ` is `min f`). For 4: with `V' = −I`,
 `Tr(Vγ⊗γ) = −Tr(Π_as γ⊗γ) = −((Tr γ)² − Tr γ²)/2`; a convex function below `f` on projectors lies
 below the roof, which here is affine; equality only on projectors since `Tr γ² < k` otherwise. ∎
 
-`[NUMERICS]` `slater_lieb.py`: FERMION_PLACEHOLDER
+`[NUMERICS]` `slater_lieb.py`, seed 20261208, `d = 4, k = 2`, random `h`, `V' = XX†/d² ≥ 0`, three random `γ`: mean error `≤ 3·10⁻¹⁵`. `E_HF − E_occ` equals `Σc_{ij}|K_{ij}|²` to 9 digits (0.439712737, 0.605894631, 0.597368245). The Slater–Condon check agrees to 12 digits. Explicit-projector LP upper bounds on the roof are 4.5017 (vs `E_HF = 4.9466`) and 1.2186 (vs 1.9227). The lower bounds of that run are invalid (sign bug, see "Unfinished").
 
 *Is it known?* Lieb's variational principle (Lieb 1981) and Bach's concavity proof (1992) are the
 closest prior results; I could not fetch them (the network to arXiv timed out), so this is
@@ -512,7 +526,7 @@ moves that keep it linear, and they are already the warm-up. **Verdict:** *no us
 1. **(G2) The `1/N` gap is a weighted Williamson defect.**
    `L_N^pol(f;ρ) = Roof_f(ρ) − D*(ρ)/N + o(1/N)` for nondegenerate finite contacts and a stable
    optimal ensemble, `D* = max_p Σ_c p_c · ½(Tr A_c − Σ_j ω_j(c))`. `[GUESS]` with proof sketch;
-   `[NUMERICS]` five qubit costs (Richardson agreement `≤ 1.5·10⁻⁴`, weights tested) QUTRIT_RANK.
+   `[NUMERICS]` five qubit costs (Richardson agreement `≤ 1.5·10⁻⁴`, weights tested); qutrit not run.
    *To become a node:* write the "≤" half (squeezed condensates, parity, stability) in full; for "≥",
    either extend Nam–Seiringer Thm. 4 to general two-body `K_2` in finite dimension with `W'` varying
    at scale `1/N`, or prove the lower bound directly by a localisation in the number of excitations.
@@ -522,7 +536,7 @@ moves that keep it linear, and they are already the warm-up. **Verdict:** *no us
 2. **(F1) Lieb's variational principle in roof form, with an exact gap identity.** For pair-repulsive
    interactions `Roof_f(γ) ≤ E_HF(γ)`, through the occupation measurement of one Slater determinant,
    with `E_HF(γ) − E_occ = Σ_{i<j} c_{ij}|K_{ij}|²`; false for attractive interactions. `[PROVED]`;
-   `[NUMERICS]` FERMION_RANK. *To become a node:* read Lieb 1981 and Bach 1992 locally and state the
+   `[NUMERICS]` identity to 9 digits in three `d=4,k=2` cases. *To become a node:* read Lieb 1981 and Bach 1992 locally and state the
    difference; add the Ky Fan step that carries `rf-duality` over to the Grassmannian.
    *Duistermaat–Heckman:* **no use found** — `Z_k` of the Grassmannian is a genuine fixed-point sum
    (B3), but nothing in the roof statement integrates against `ν_k`.

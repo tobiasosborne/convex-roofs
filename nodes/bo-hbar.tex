@@ -5,6 +5,11 @@
   for the symbols only. Literature, read locally: Lieb--Solovej 2015, \S2 and eq.~(10); Lieb--Solovej
   2012, eq.~(2) and Appendix~A; Nam--Seiringer 2015, eqs.~(7)--(8) and the three identities after (8)}
 
+\paragraph{Unfinished (stopped by the orchestrator, wave paused).} All attack findings F1--F9 and F12
+are applied and the check reruns green (\texttt{runs/bo-hbar/} regenerated with \texttt{-{}-write-runs}).
+Missing only: one overfull line in the Check paragraph (a long path; cosmetic), and no rereading of
+the rewritten text by anyone but the author. Delete this paragraph when that is done.
+
 Put $N$ spin-$\tfrac12$ particles in the same state, with Bloch vector $\mathbf n$. The
 average of $X$ over the particles reads $n_x$, the average of $Y$ reads $n_y$. For one
 particle $X$ and $Y$ do not commute; for the two averages the commutator is
@@ -414,8 +419,8 @@ constant in every generic case computed; and the flatness of $\varpi/\hbar_{\rm 
 \paragraph{Check.} Script \texttt{test/bo-hbar/check\_bo-hbar.py}. Run from the repository root as
 \begin{center}\texttt{bin/light -{}- .venv/bin/python test/bo-hbar/check\_bo-hbar.py}\end{center}
 it writes only to \texttt{scratch/bo-hbar/check-output/}; with the flag \texttt{-{}-write-runs} it writes
-\texttt{runs/bo-hbar/check\_bo-hbar.txt} and \texttt{.json}, whose numbers are quoted here (about one
-second, seed 20261208; all checks passed). \emph{Exact} (integer and rational arithmetic, one qubit, every
+\texttt{runs/bo-hbar/check\_bo-hbar.txt} and \texttt{.json}, whose numbers are quoted here (a few
+seconds, seed 20261208; all checks passed). \emph{Exact} (integer and rational arithmetic, one qubit, every
 $N=1,\dots,40$): the commutator identity \eqref{eq:bh-comm} for two random Gaussian-integer matrices has
 residual exactly $0$, computed in the polynomial representation $a_i^\dagger=x_i$, $a_i=\partial_i$ (also for
 $r=3$, $N\le12$); the mean and the variance of $\dG(A)/N$ in a condensate equal $y_A$ and $\Var_P(A)/N$
@@ -432,7 +437,11 @@ $2.165064$. All 20 qubit state distances, all 160 qubit matrix elements of $\til
 (eight monomials up to $(m,n)=(3,1)$, pairs $(v,v')=(0.7,1.5+0.5\ii)$ and $(1.5+0.5\ii,1.5+0.5\ii)$, ten
 values of $N$ from $5$ to $2560$), four three-mode state distances ($r=3$, $v=(0.6,0.4\ii)$,
 $\varsigma=0.52$, $N\le40$; $N\cdot$distance $0.2626$ at $N=20$ and $40$, against the limit $0.262587$), and
-CHECK-R3-ME lie within the bounds of Statement~5. In the cases shown, $N$ times the error settles to a
+490 three-mode matrix elements (all $49$ pairs of two-mode multi-indices $m,n$ from
+$\{(0,0),(1,0),(0,1),(1,1),(2,0),(0,2),(2,1)\}$, $(v,v')=((0.6,0.4\ii),(-0.3,0.5))$ and
+$((1.2,-0.7\ii),(0.2,1.1+0.4\ii))$, $N=5,10,20,40,80$) lie within the bounds of Statement~5. For the second
+pair with $m=(1,0)$, $n=(0,1)$, $N$ times the error is $0.58019,\ 0.59331,\ 0.59656,\ 0.59732,\ 0.59748$ at
+$N=5,\dots,80$. In the cases shown, $N$ times the error settles to a
 nonzero constant (numerical evidence that the order $1/N$ of item~4 is attained in generic cases; not a
 proof); at $N=2560$ the bound exceeds the error by a factor of at least $2.13$.
 

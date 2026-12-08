@@ -41,10 +41,14 @@ sys.path.insert(0, str(HERE))
 import interval as I  # noqa: E402
 
 RUNS = HERE.parent.parent / "runs" / "co-interval"
+# {parameter: number of states (the first ones) on which it is run}
 CONFIG = {
-    "2x3": dict(dA=2, dB=3, levels_pol=(2, 3, 4, 5), levels_S=(2, 3, 4, 5), rays=(100, 1000, 10000)),
-    "3x3": dict(dA=3, dB=3, levels_pol=(2, 3, 4), levels_S=(2, 3, 4), rays=(100, 1000, 10000)),
+    "2x3": dict(dA=2, dB=3, levels_pol={2: 20, 3: 20, 4: 5}, levels_S={2: 20, 3: 20, 4: 3},
+                rays={100: 20, 1000: 20, 10000: 20}, refine={1000: 3}),
+    "3x3": dict(dA=3, dB=3, levels_pol={2: 20, 3: 5}, levels_S={2: 20, 3: 3},
+                rays={100: 20, 1000: 20, 10000: 5}, refine={}),
 }
+LEVEL_METHOD = "eig"     # co-level's spectral method: same bounds, ~4x faster than its SDP here
 N_STATES = 20
 FIELDS = ["cost", "size", "seed", "side", "param", "value", "certified_here", "certified_sibling",
           "source", "seconds", "extra"]
@@ -67,14 +71,14 @@ def run_size(size, n_states, refine_n):
                 if cost_name == "linear_entropy":
                     cost = I.linear_entropy_cost(dA, dB)
                     call = lambda bud: I.roof_interval(cost, rho, budget=bud)          # noqa: E731
-                    levels = cfg["levels_pol"]
+                    levels = [N for N, m in cfg["levels_pol"].items() if i < m]
                 else:
                     call = lambda bud: I.formation_interval(rho, dA, dB, budget=bud)    # noqa: E731
-                    levels = cfg["levels_S"]
+                    levels = [N for N, m in cfg["levels_S"].items() if i < m]
                 # lower side: one level at a time (times per level)
                 for N in levels:
                     t0 = time.time()
-                    r = call(dict(levels=(N,), grid="none"))
+                    r = call(dict(levels=(N,), grid="none", level_method=LEVEL_METHOD))
                     dt = time.time() - t0
                     ent = r["levels"][0]
                     chk = ent.get("check", {})
@@ -88,9 +92,10 @@ def run_size(size, n_states, refine_n):
                                                           margin=chk.get("margin"), lambda_min=lmin))))
                     fh.flush()
                 # upper side
-                for n in cfg["rays"] + ((cfg["rays"][-1], "refine"),) if refine_n else cfg["rays"]:
-                    refine = isinstance(n, tuple)
-                    nn = n[0] if refine else n
+                plan = [(n, False) for n, m in cfg["rays"].items() if i < m]
+                if cost_name == "linear_entropy" and refine_n:
+                    plan += [(n, True) for n, m in cfg["refine"].items() if i < m]
+                for nn, refine in plan:
                     t0 = time.time()
                     r = call(dict(levels=(), n_rays=nn, grid="auto", refine=refine,
                                   bipartite=(dA, dB)))
@@ -104,7 +109,7 @@ def run_size(size, n_states, refine_n):
                                     certified_sibling=g.get("certified"), source=g["mode"],
                                     seconds=f"{dt:.2f}",
                                     extra=json.dumps(dict(co_grid=g.get("upper"), repair_t=g.get("repair_t"),
-                                                          check_t=chk.get("t"), times=g.get("times"),
+                                                          repair_t_here=chk.get("t"), exact_mean=chk.get("exact_mean"), times=g.get("times"),
                                                           refine_new=g.get("refine_new"),
                                                           net_refusal=(g.get("net_refusal") or "")[:80]))))
                     fh.flush()
@@ -189,3 +194,4 @@ if __name__ == "__main__":
         RUNS.mkdir(parents=True, exist_ok=True)
         sidecar(a)
         run_size(a.size, a.states, not a.no_refine)
+        summary()

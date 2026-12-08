@@ -1,0 +1,53 @@
+{
+ "command": "src/co-interval/tables.py --size 3x3",
+ "git": "8c8628a",
+ "numpy": "2.3.5",
+ "scipy": "1.17.0",
+ "cvxpy": "1.9.4",
+ "config": {
+  "2x3": {
+   "dA": 2,
+   "dB": 3,
+   "levels_pol": {
+    "2": 20,
+    "3": 20,
+    "4": 5
+   },
+   "levels_S": {
+    "2": 20,
+    "3": 20,
+    "4": 3
+   },
+   "rays": {
+    "100": 20,
+    "1000": 20,
+    "10000": 20
+   },
+   "refine": {
+    "1000": 3
+   }
+  },
+  "3x3": {
+   "dA": 3,
+   "dB": 3,
+   "levels_pol": {
+    "2": 20,
+    "3": 5
+   },
+   "levels_S": {
+    "2": 20,
+    "3": 3
+   },
+   "rays": {
+    "100": 20,
+    "1000": 20,
+    "10000": 5
+   },
+   "refine": {}
+  }
+ },
+ "n_states": 20,
+ "state_law": "Hilbert-Schmidt, full rank: G G^dag / Tr, G complex Ginibre d\u00d7d, numpy default_rng(1000 d + i)",
+ "rays": "interval.random_rays(d, n, seed=0, bipartite=(dA, dB)) + eigenvectors of rho",
+ "date": "2026-12-08 12:48"
+}
