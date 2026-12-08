@@ -41,5 +41,6 @@
 | 10:59 | standards reader bo-lift | Opus 5.5 (high) | …3f-31bc10a942f3 | FIXES NEEDED (11:03) |
 | 10:59 | standards reader bo-lastparticle | Opus 5.5 (high) | …d278b667e89a | FIXES NEEDED (11:04) |
 | 10:59 | standards reader bo-formation | Opus 5.5 (high) | …a351919d7796…5389 | FIXES NEEDED (11:05) |
-| 11:09 | revise rf-duality + bo-lift for the standards (one shared lemma) | Opus 5.5 (high) | …bd92cf1d4392 | running |
+| 11:09 | revise rf-duality + bo-lift for the standards (one shared lemma) | Opus 5.5 (high) | …bd92cf1d4392 | done 11:22; rf-duality restructured (6 statements, shared fixed-average lemma), bo-lift in three statements |
 | 11:09 | revise bo-lastparticle then bo-formation for the standards | Opus 5.5 (high) | …4bb82baefaa2 | running |
+| 11:24 | check rf-duality + bo-lift standards revision | Astra (xhigh) | …c03ab2e4 | running |
