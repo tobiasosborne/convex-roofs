@@ -63,6 +63,14 @@ state, an optimal measurement on the purifying reference can be taken symmetric 
 permuting the copies, with a number of kinds of starting vector polynomial in $n$ (though not
 few outcomes); reading the permutation sector first costs extra, half a bit already for two
 copies of the simplest classically correlated source.
+\item \texttt{bo-freebose} (author Astra; reviewer Opus, round 2). The thermal state of $N$
+free bosons is exactly a mixture of condensates, with an explicit density on the condensate
+rays; as $N\to\infty$ at field $K/N$ it approaches the condensates drawn from the Gibbs law
+$e^{y_K}\nu/Z_1(K)$, within $(r\Delta_K+\Delta_K^2/8)/(2N)$ in trace norm on the whole state.
+The one-body partition function is $Z_1(K)=(r-1)!\sum_i e^{k_i}/\prod_{j\ne i}(k_i-k_j)$, one
+term per eigenray, obtained as the limit of the exact finite trace term by term. The
+Duistermaat--Heckman theorem names this formula but is not its reason: the partial fractions
+already give one term per eigenray at finite $N$.
 \end{itemize}
 Everything else below is still a plan.
 
@@ -105,9 +113,11 @@ one boson carries; the two limits do not commute, and the number of bosons must 
 exponentially in that number.
 \end{enumerate}
 The Duistermaat--Heckman theorem (here: the uniform pure state has uniformly distributed
-populations, and its consequences) is used naturally in one place, the closed formula for the
-one-particle partition function. Elsewhere it gives the right picture but the proofs do not need
-it, and it has computed no roof so far.
+populations, and its consequences) was expected to be used naturally in one place, the closed
+formula for the one-particle partition function. Wave~2 found that even there it names the
+formula rather than proving it (\texttt{bo-freebose}), and the review of \texttt{sy-count} found
+the same for the counting of ensembles: it gives the right picture, the proofs do not need it,
+and it has computed no roof so far.
 
 \section*{What is already known}
 The roof as a linear programme with a dual is in Carrijo, Cardoso and Avelar (2021); the exact

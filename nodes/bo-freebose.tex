@@ -1,4 +1,4 @@
-\nodehead{bo-freebose}{From the free-boson trace to the one-body partition function}{draft}
+\nodehead{bo-freebose}{From the free-boson trace to the one-body partition function}{accepted}
   {Dictionary entries on the invariant measure, one-body partition function, Scrooge law
   and lift of a measure. Node \texttt{fd-fock}, the uniform condensate moment}
 
@@ -103,9 +103,11 @@ $N(e^{k_i/N}-e^{k_j/N})\to k_i-k_j$. These limits and the dimension factor
 give the $i$th term of \eqref{eq:bfb-partition} with its sign and factorial.
 
 \qedstep{1} \pf Step $\langle1\rangle1$ gives the finite identity.
-Steps $\langle1\rangle2$ and $\langle1\rangle3$ identify $Z_1$ with
-$(r-1)!\,F(1)$ and evaluate it. Step $\langle1\rangle4$ identifies the
-normalised trace limit for every spectrum. The exponential varies uniformly
+Step $\langle1\rangle4$ alone identifies the normalised trace limit with
+$Z_1$ and, termwise at distinct eigenvalues, proves the vertex sum
+\eqref{eq:bfb-partition}. Steps $\langle1\rangle2$ and $\langle1\rangle3$ are a
+second proof of the same sum, the continuous counterpart of step
+$\langle1\rangle1$: they identify $Z_1$ with $(r-1)!\,F(1)$ and evaluate it. The exponential varies uniformly
 on the compact simplex when the eigenvalues converge, giving the continuous
 extension. A constant field integrates to $e^c$.
 \end{proof}
@@ -258,6 +260,8 @@ With $B=e^{-\beta h_0}$ their Eq.~(26) weights a unit input $z$ by
 $\|\sqrt B z\|^{2N}$ and Eq.~(25) evolves it to the ray of $\sqrt B z$.
 Equation~\eqref{eq:bfb-mixture} writes that law as a normalised density
 on the \emph{output} rays. Wootters (2018), Eq.~(18), gives its one-particle case.
+New here, as far as \texttt{refs/} shows: the density on output rays and the
+bound \eqref{eq:bfb-bound} on the whole $N$-particle state.
 
 Gottlieb (2005), Eq.~(14), writes the finite free thermal state in the
 occupation basis. His Eqs.~(17)--(19) use atomic measures on normalised
@@ -276,8 +280,8 @@ The script prints the exact occupation and Scrooge checks, the finite trace per
 occupation beside its limit, and the qubit and qutrit comparisons in \eqref{eq:bfb-bound}.
 It checks coalescing eigenvalues, compares the vertex sum with Bloch-sphere quadrature
 and seeded Gaussian sampling, and integrates the full two-boson matrix for a complex
-off-diagonal one-body matrix. The output gives values, sizes and tolerances in
-\path{scratch/bo-freebose/check.out}.
+off-diagonal one-body matrix. The script prints the values, sizes and
+tolerances when run.
 
 \begin{remark}[Proposed dictionary entries]
 Add $\omega_N(B)$ and $\mu_{N,B}$ for the free thermal state and its condensate
@@ -293,8 +297,15 @@ text of Carusotto and Castin (2001), including Eqs.~(24)--(26).
 \end{remark}
 
 \begin{remark}[Is this the natural form?]
-For $Z_1$ the Duistermaat--Heckman theorem names and predicts the shape of the
-answer. The proof here needs only the independent squared Gaussian amplitudes,
+For $Z_1$ the Duistermaat--Heckman theorem is a name and a prediction of the
+shape of the answer, not the reason for it. The reason is that partial
+fractions give one term per fixed ray, and this is already exact at finite $N$
+in \eqref{eq:bfb-trace}. Localisation does real work in the
+Harish-Chandra--Itzykson--Zuber case, the average over the unitary orbit of a
+density matrix of rank greater than one, where no finite-$N$ sum of this kind
+is at hand. The other two statements are in their natural form: an exact
+condensate preparation of the free thermal state at every $N$, and an explicit
+$1/N$ bound on the whole state in its classical limit. The proof here needs only the independent squared Gaussian amplitudes,
 which give the uniform simplex, and the partial fractions of its Laplace
 transform, with one simple pole for each distinct eigenvalue. The finite trace already has the
 same property for its generating function. Sending $1/N$ to zero turns each
@@ -322,7 +333,11 @@ equal height.
 At the $i$th eigenray the relative amplitude $z_j/z_i$ turns at speed $k_j-k_i$.
 For distinct eigenvalues all these speeds are nonzero. Thm.~4.1, Eq.~(4.6),
 gives one term per isolated fixed ray, with the signed speed differences in
-the denominator, as in \eqref{eq:bfb-partition} after normalising volume.
+the denominator, as in \eqref{eq:bfb-partition} after normalising volume; the
+sign $(-1)^{r-1}$ between the rotation speeds and the denominator is absorbed by
+the factor $\ii$ in Duistermaat--Heckman's formula. The torus of these
+$d$ relative phase rotations acts effectively on the rays, as Cor.~3.3
+requires: only the trivial rotation fixes every ray.
 The Remark after Thm.~4.1 extends the identity from the oscillatory weight
 $e^{\ii t y_K}$ to complex $t$, giving the real exponential at $t=-\ii$.
 The paper's note added in proof specifies the isolated-fixed-point hypothesis.
