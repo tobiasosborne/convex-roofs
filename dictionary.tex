@@ -6,7 +6,7 @@
 \usepackage[hidelinks]{hyperref}
 \input{nodes/macros}
 \title{Dictionary, version 1}
-\author{}\date{2026-12-08 (v1, wave 1: brought to the two standards)}
+\author{}\date{2026-12-08 (v1, wave 1: brought to the two standards; amended after council round 1)}
 \begin{document}\maketitle
 This file is the single database of notation and definitions. Every symbol and every term used by
 the nodes, the plan, the reviews, the code and the summary is defined here once; nothing else
@@ -46,6 +46,14 @@ $\sin(\theta/2)$, with $\theta$ the angle between the two Bloch vectors.
 nondecreasing $m_f:[0,1]\to[0,\infty)$ with $m_f(h)\to0$ as $h\to0$ and
 $\abs{f(P)-f(Q)}\le m_f(\operatorname{dist}(P,Q))$. $\operatorname{Lip}(f)$ is a Lipschitz constant
 for the same distance.
+\item[Least eigenvalues.] $\lambda_{\min}$ is reserved for $\rho$ on its support. The least eigenvalue
+of any other Hermitian operator $H$ is written $\lambda_{\rm low}(H)$.
+\item[Purification.] A unit vector $\Psi$ on $V\otimes\mathcal K$ whose partial trace over $\mathcal K$ is
+$\rho$. The standard one is $\Psi=\sum_a\sqrt{s_a}\,e_a\otimes e_a$ for an eigenbasis $e_a$ of $\rho$ with
+eigenvalues $s_a$. Qubit at $I/2$: a Bell vector.
+\item[Face.] The states supported in a fixed subspace $U\subseteq V$ form a face of the set of states;
+its interior is the states of full rank on $U$. Qubit: the faces are the pure states (points of the
+sphere) and the whole ball.
 \item[Logarithms and entropies.] $\log_2$ and bits for all entropies; $\ln$ is the natural
 logarithm. $S(\sigma)=-\Tr\sigma\log_2\sigma$ is the von Neumann entropy, $H(p)$ the Shannon
 entropy of a probability vector, $h_2(t)=H(t,1-t)$ the binary entropy, $D(\cdot\Vert\cdot)$ the
@@ -79,6 +87,8 @@ $M(B)$ on $V$, countably additively, with $M(\Omega)=I_V$. Outcome $B$ has proba
 $\Tr(\sigma M(B))$ in state $\sigma$. It is rank-one if, writing $s(B)=\Tr M(B)$, the matrix density
 $\dd M/\dd s$ (entrywise ratio of masses on small events, the Radon--Nikodym derivative) is a
 rank-one projector at $s$-almost every outcome. A finite example: an orthonormal basis.
+\item[Ray map.] $F_\rho(Q)=\sqrt\rho\,Q\sqrt\rho/\Tr(\rho Q)$ for a pure state $Q$ of $V$. It sends the
+ensemble measures of $I/r$ to those of $\rho$, with weight $r\Tr(\rho Q)$ (node \texttt{fd-ensembles}).
 \item[Convex roof.] $\roof_f(\rho)=\min_{\mu\in\mathcal M(\rho)}\int f\,\dd\mu$. (Attainment:
 node \texttt{rf-duality}.) The user's ``convex hull'' of a function on pure states and the notation
 $f^\cup$ mean the same object. A $\mu$ attaining the minimum is an optimal measure, or an optimal
@@ -105,6 +115,8 @@ most $k$. Qubit: the polynomials of degree $\le k$ in the Bloch vector.
 vectors of $V^{\otimes N}$ unchanged by every permutation of the factors. $\Pi_{\rm sym}$ is the
 projector onto it and $D_N=\binom{N+r-1}{r-1}$ its dimension. Qubit: $D_N=N+1$, spanned by the
 occupation vectors $\ket{N-j,j}$, $j=0,\dots,N$.
+\item[Counting notation.] $(N)_k=N(N-1)\cdots(N-k+1)$. For an occupation vector $\alpha=(\alpha_1,\dots,\alpha_r)$
+of nonnegative integers, $\abs\alpha=\sum_i\alpha_i$ and $\alpha!=\prod_i\alpha_i!$.
 \item[Mode operators.] In an orthonormal basis $e_1,\dots,e_r$ of $V$, $a_i^\dagger$ and $a_i$
 create and annihilate a boson in $e_i$ (on the Fock space $\bigoplus_N\Sym^NV$), and
 $\mathcal N=\sum_ia_i^\dagger a_i$ counts bosons.
@@ -116,6 +128,12 @@ $s_N(K)(z)=\bra{z;N}K\ket{z;N}$, its expectation in the condensate.
 exactly $\ell$ that are orthogonal, in $L^2(\nu)$, to all polynomials of lower degree. $\Pi_\ell$ is
 the orthogonal projection of $L^2(\nu)$ onto $\mathcal H_\ell$. Qubit: the spherical harmonics of
 degree $\ell$ on the Bloch sphere, of dimension $2\ell+1$.
+\item[Doubled modes.] $\bar V$ is the complex-conjugate space; $b_i^\dagger,b_i$ create and annihilate a
+boson of this second kind (an ``antiparticle'') in $\bar e_i$. A pure state $P=\ket z\bra z$ is sent to
+$\ket z\otimes\ket{\bar z}$. The pair annihilator is $\sum_ia_ib_i$; on $\Sym^\ell V\otimes\Sym^\ell\bar V$, read as
+operators on $\Sym^\ell V$, it is the partial trace over one particle. $c_\ell=1/(D_{2\ell}\binom{2\ell}\ell)$ is
+the constant relating the $L^2(\nu)$ and Fock inner products at level $\ell$ (node \texttt{fd-fock}).
+Qubit, $\ell=1$: the vectors killed by the pair annihilator are the traceless $2\times2$ matrices.
 \item[Three indices.] Harmonic degree $\ell$, occupation (number of bosons) $N$, and number of
 uses of a source or channel, or coding block length, $n_{\rm uses}$ are different things and are
 never identified. A statement that identifies two of them is a theorem to be proved, never a
@@ -135,6 +153,10 @@ $\dG(W)=\sum_{ij}W_{ij}a_i^\dagger a_j$.
 \item[Hamiltonian of a polynomial cost.] For $f$ of degree $k$ and $N\ge k$,
 $H_N=\binom Nk^{-1}\sum_{\abs I=k}(K_k)_I$ on $\Sym^NV$, the average of $K_k$ over the $k$-element
 sets $I$ of particles. It is intensive: $s_N(H_N)=f$.
+\item[Two-body excitation norm.] For a two-body operator $K_2$, $t(K_2)$ is the largest, over unit
+$z\in V$, of the sum of singular values of the vector $K_2(z\otimes z)$ with every component having a
+particle in $z$ removed, read as an $r\times r$ matrix (Jeronimo--Wu--Xu eq.~(3.16)). A vector with two
+singular values $1/\sqrt2$ contributes $\sqrt2$.
 \item[Toeplitz operator, Husimi density, Berezin transform.] For a function $f$ and a state $\Gamma$
 on $\Sym^NV$,
 \[
@@ -174,8 +196,12 @@ temperature; the physical temperature of \texttt{rf-thermal} is $T$.
 $\mu=p\,\nu$ has a density $p$, and $+\infty$ otherwise.
 \item[Gibbs density.] $p_\tau\propto\exp(-g_{W_\tau}/\tau)$ with respect to $\nu$, where $W_\tau$
 is the witness for which $p_\tau\nu\in\mathcal M(\rho)$ (existence and uniqueness:
-\texttt{al-entropic}). For $f=0$ it is the largest-entropy ensemble measure of $\rho$, with density
+\texttt{an-fieldfit}). For $f=0$ it is the largest-entropy ensemble measure of $\rho$, with density
 proportional to $\exp\Tr(WP)$.
+\item[One-body partition function.] $Z_1(K)=\int e^{\Tr(KP)}\,\dd\nu(P)$ for Hermitian $K$.
+\item[Touching test.] A smooth function $\varphi$ touches $u$ from below at $\rho$ if $\varphi\le u$ near $\rho$
+(within the face of $\rho$) with equality at $\rho$; from above, with $\ge$. The literature calls
+equations imposed through such tests ``viscosity'' equations.
 \item[Scrooge law.] The ensemble measure of $\rho$ obtained from $\nu$ by moving each ray $Q$ to
 $\sqrt\rho\,Q\sqrt\rho/\Tr(\rho Q)$ with weight $r\Tr(\rho Q)$ (the name is from Jozsa, Robb and
 Wootters).
@@ -272,6 +298,8 @@ v0: $B_Nf(Q)=\Tr(Q^{\otimes N}T_N(f))$ & v1: $B_Nf=s_N(T_N(f))$, the same functi
 v0: Hessian ``in real Darboux coordinates for the Fubini--Study form'' & v1: in the explicit coordinates $w=x+\ii y$ of the entry; the normalisation may differ from v0 by a constant factor, so a node quoting a frequency states its conversion\\
 v0: harmonics as ``traceless bihomogeneous polynomials'' & v1: the same spaces, defined by orthogonality to lower degree\\
 v1 new: labelled decomposition, measurement (POVM), symbol $s_N$, mode operators $a_i$, $\mathcal N$, $\theta_N$, Scrooge law, LOCC, $E_D$, $D_\to$ & ---\\
+v1 amended (council round 1): least eigenvalues, purification, face, ray map $F_\rho$, $(N)_k$ and $\alpha!$, doubled modes and $c_\ell$, $t(K_2)$, $Z_1$, touching test & ---\\
+$\lambda_{\rm least}(D^2u)$ (\texttt{astra-analysis}) & $\lambda_{\rm low}(D^2u)$\\
 Drafts: $m$ for $n_{\rm uses}$ (\texttt{astra-formation}, \texttt{astra-bosons}), $m$ for the number of labelled outcomes (\texttt{astra-measures}) & $n_{\rm uses}$; the outcome count is local to a node\\
 \bottomrule
 \end{tabular}
