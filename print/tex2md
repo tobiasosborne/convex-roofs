@@ -1,0 +1,4 @@
+#!/bin/sh
+# The strict converter .tex -> house Markdown (print/FORMAT.md). See print/convert/tex2md.py.
+here=$(cd "$(dirname "$0")" && pwd)
+exec "$here/../.venv/bin/python" "$here/convert/tex2md.py" "$@"

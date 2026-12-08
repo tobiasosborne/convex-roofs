@@ -1,0 +1,359 @@
+#!/usr/bin/env node
+// print/build.mjs — the PDFs of convex-roofs, from the HTML of print/build/print/<doc>.html.
+// Adapted from ~/Projects/PicoGPT.jl/print/build.mjs (one renderer: HTML → Paged.js → Chromium → PDF).
+//
+//   node print/build.mjs <doc> …          dictionary | nodes | summary | plan | overview
+//   node print/build.mjs --all            every document whose HTML exists (overview only if it does)
+//
+// Flags: --proof (page PNGs + contact sheet)  --strict (warnings fail)  --keep-open
+//        --root=DIR (default print/build: serves DIR, opens DIR/print/<doc>.html)
+//        --out=DIR (default print/out)  --work=DIR (default print/.work)
+//
+// Steps per document:
+//   1. Serve the build directory on a throwaway localhost port.
+//   2. Chromium (Playwright's, from ~/.cache/ms-playwright) opens /print/<doc>.html, waits for its
+//      fonts, injects Paged.js 0.4.3 and paginate.js, and runs the Previewer on the page's own HTML
+//      and CSS. Passes repeat (fresh page load) until cross-reference page numbers and the
+//      reductions of too-wide displays stop changing.
+//   3. Checks. Errors always fail (exit status 1); warnings go to .work/<doc>/report.json and
+//      fail under --strict.
+//   4. page.pdf (CSS page size); pdf-lib adds the outline, metadata, PageMode /UseOutlines.
+//   5. pdffonts: every face embedded, and every face one of the house faces (no fallback).
+//   6. --proof: pdftoppm (110 dpi) pages, ImageMagick contact sheet (spreads, 8 pages a row).
+
+import { spawnSync, execFileSync } from 'node:child_process';
+import fs from 'node:fs';
+import http from 'node:http';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { chromium } from 'playwright';
+import { PDFDocument, PDFName, PDFNumber, PDFNull, PDFHexString } from 'pdf-lib';
+
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.resolve(HERE, '..');
+const args = process.argv.slice(2);
+const flag = (f) => args.includes(`--${f}`);
+const opt = (k, d) => args.find((a) => a.startsWith(`--${k}=`))?.split('=').slice(1).join('=') ?? d;
+const BUILD = path.resolve(opt('root', path.join(HERE, 'build')));
+const OUTDIR = path.resolve(opt('out', path.join(HERE, 'out')));
+const WORKDIR = path.resolve(opt('work', path.join(HERE, '.work')));
+const STRICT = flag('strict');
+const TOLERANT = flag('tolerant'); // proofs while sources are in flux: unresolved references and Temml errors become warnings
+const DOCS = ['dictionary', 'nodes', 'summary', 'plan', 'overview'];
+const OPTIONAL = new Set(['overview']);
+const PROJECT = 'Convex roofs';
+
+const t0 = Date.now();
+const log = (...m) => console.log(`\x1b[2m[pdf ${((Date.now() - t0) / 1000).toFixed(1).padStart(6)}s]\x1b[0m`, ...m);
+class BuildError extends Error {}
+const rel = (p) => path.relative(process.cwd(), p) || p;
+
+// ── which documents ───────────────────────────────────────────────────────────────
+let docs = args.filter((a) => !a.startsWith('--'));
+if (flag('all')) {
+	docs = DOCS.filter((d) => !OPTIONAL.has(d) || fs.existsSync(path.join(BUILD, 'print', `${d}.html`)));
+}
+if (!docs.length) {
+	console.error('usage: node print/build.mjs <doc>… | --all [--proof] [--strict] [--keep-open] [--root=DIR] [--out=DIR]');
+	process.exit(2);
+}
+
+// ── serve ─────────────────────────────────────────────────────────────────────────
+const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.woff2': 'font/woff2', '.woff': 'font/woff', '.ttf': 'font/ttf', '.otf': 'font/otf' };
+function serve(dir) {
+	const server = http.createServer((req, res) => {
+		const u = decodeURIComponent(new URL(req.url, 'http://x').pathname);
+		let f = path.join(dir, path.normalize(u).replace(/^(\.\.[/\\])+/, ''));
+		if (!f.startsWith(dir)) { res.writeHead(403).end(); return; }
+		if (fs.existsSync(f) && fs.statSync(f).isDirectory()) f = path.join(f, 'index.html');
+		if (!fs.existsSync(f)) { res.writeHead(404).end('not found'); return; }
+		res.writeHead(200, { 'content-type': MIME[path.extname(f)] ?? 'application/octet-stream', 'cache-control': 'no-store' });
+		fs.createReadStream(f).pipe(res);
+	});
+	return new Promise((resolve) => server.listen(0, '127.0.0.1', () => resolve(server)));
+}
+
+// ── paginate one document ─────────────────────────────────────────────────────────
+async function paginate(browser, base, doc, ctx) {
+	const context = await browser.newContext({ viewport: { width: 1400, height: 1000 }, deviceScaleFactor: 1, colorScheme: 'light', reducedMotion: 'reduce', locale: 'en-GB' });
+	const page = await context.newPage();
+	const errors = [];
+	const consoleLines = [];
+	page.on('pageerror', (e) => errors.push(`page error: ${e.message}`));
+	page.on('console', (m) => {
+		const t = m.text();
+		if (m.type() === 'error') errors.push(/Layout repeated/.test(t) ? `Paged.js layout loop: ${t}` : `console error: ${t}`);
+		else if (m.type() === 'warning') consoleLines.push(t);
+	});
+	page.on('requestfailed', (r) => errors.push(`request failed: ${r.url()} (${r.failure()?.errorText})`));
+	page.on('response', (r) => { if (r.status() >= 400) errors.push(`HTTP ${r.status()}: ${r.url()}`); });
+
+	const pass = async (opts, k) => {
+		errors.length = 0;
+		consoleLines.length = 0;
+		await page.goto(`${base}/print/${doc}.html`, { waitUntil: 'load', timeout: 120000 });
+		await page.evaluate(() => document.fonts.ready.then(() => null));
+		if (errors.length) throw new BuildError(`the page reported errors before pagination:\n  ${errors.join('\n  ')}`);
+		await page.addScriptTag({ path: path.join(HERE, 'node_modules', 'pagedjs', 'dist', 'paged.js') });
+		await page.addScriptTag({ path: path.join(HERE, 'paginate.js') });
+		const r = await page.evaluate((o) => window.__roofsPaginate(o), { ...opts, tolerant: TOLERANT });
+		if (r.error) throw new BuildError(r.error);
+		if (!r.pages) throw new BuildError('Paged.js produced no pages.');
+		if (errors.length) throw new BuildError(`errors during pagination:\n  ${errors.join('\n  ')}`);
+		log(`${doc}: pass ${k}: ${r.pages} pages in ${(r.ms / 1000).toFixed(1)} s`);
+		return r;
+	};
+	// a reference earns a page number when its target is on another spread (page 1 is a recto)
+	const spread = (p) => Math.floor(p / 2);
+	const decide = (x) => Object.fromEntries(Object.entries(x).filter(([, v]) => v.target && spread(v.page) !== spread(v.target)).map(([k, v]) => [k, String(v.target)]));
+	const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+	let opts = { xpages: {}, scales: {} };
+	let result = await pass(opts, 1);
+	for (let k = 2; ; k++) {
+		const next = { xpages: decide(result.xrefs), scales: result.scales };
+		if (same(next, opts)) break;
+		if (k > 6) { ctx.warn('cross-reference page numbers or display reductions did not settle after 6 passes'); break; }
+		opts = next;
+		result = await pass(opts, k);
+	}
+	// Paged.js notes ("Unable to layout item") — whether anything was lost is the audit's job
+	for (const l of consoleLines) ctx.note(`paged.js: ${l.slice(0, 200)}`);
+	const d = result.diagnostics;
+	for (const w of d.warnings) ctx.warn(w);
+	for (const e of d.errors) ctx.error(e);
+	if (ctx.errors.length) throw new BuildError(`layout errors:\n  ${ctx.errors.join('\n  ')}`);
+	const raw = await page.pdf({ preferCSSPageSize: true, printBackground: true, tagged: true, outline: false, displayHeaderFooter: false });
+	if (flag('keep-open')) { log('--keep-open: browser left running; Ctrl-C to quit'); await new Promise(() => {}); }
+	await context.close();
+	return { raw, result, opts };
+}
+
+// ── pdf-lib: outline and metadata ───────────────────────────────────────────────────
+async function finish(raw, result, outFile) {
+	const pdf = await PDFDocument.load(raw, { updateMetadata: false });
+	const pages = pdf.getPages();
+	if (pages.length !== result.pages) throw new BuildError(`Chromium printed ${pages.length} pages but Paged.js laid out ${result.pages} (a page box overflows the sheet).`);
+	const { height: H } = pages[0].getSize();
+	const ctx = pdf.context;
+	const outlinesRef = ctx.nextRef();
+	const make = (items, parentRef) => {
+		const refs = items.map(() => ctx.nextRef());
+		items.forEach((it, k) => {
+			const top = H - it.y * 0.75; // CSS px from the page top → PDF points from the bottom
+			const dict = ctx.obj({
+				Title: PDFHexString.fromText(it.title),
+				Parent: parentRef,
+				Dest: [pages[Math.min(it.page, pages.length - 1)].ref, PDFName.of('XYZ'), PDFNull, PDFNumber.of(Math.max(0, Math.min(H, top + 6))), PDFNull]
+			});
+			if (k > 0) dict.set(PDFName.of('Prev'), refs[k - 1]);
+			if (k < items.length - 1) dict.set(PDFName.of('Next'), refs[k + 1]);
+			if (it.children?.length) {
+				const kids = make(it.children, refs[k]);
+				dict.set(PDFName.of('First'), kids[0]);
+				dict.set(PDFName.of('Last'), kids[kids.length - 1]);
+				dict.set(PDFName.of('Count'), PDFNumber.of(-it.children.length)); // closed
+			}
+			ctx.assign(refs[k], dict);
+		});
+		return refs;
+	};
+	const tree = result.outline;
+	if (tree.length) {
+		const top = make(tree, outlinesRef);
+		ctx.assign(outlinesRef, ctx.obj({ Type: 'Outlines', First: top[0], Last: top[top.length - 1], Count: PDFNumber.of(top.length) }));
+		pdf.catalog.set(PDFName.of('Outlines'), outlinesRef);
+	}
+	pdf.catalog.set(PDFName.of('PageMode'), PDFName.of('UseOutlines'));
+	pdf.catalog.set(PDFName.of('PageLayout'), PDFName.of('TwoPageRight'));
+	pdf.catalog.set(PDFName.of('ViewerPreferences'), ctx.obj({ DisplayDocTitle: true }));
+	const when = process.env.SOURCE_DATE_EPOCH ? new Date(+process.env.SOURCE_DATE_EPOCH * 1000) : new Date();
+	const m = result.meta;
+	pdf.setTitle(m.title || PROJECT, { showInWindowTitleBar: true });
+	pdf.setSubject(`${PROJECT}: ${m.shorttitle || m.doc || ''}`.replace(/: $/, ''));
+	pdf.setKeywords(['convex roof', 'entanglement', 'quantum states', 'convex analysis']);
+	pdf.setCreator('print/build.mjs: HTML (pandoc, Temml), Paged.js 0.4.3, headless Chromium, pdf-lib');
+	pdf.setProducer('convex-roofs print');
+	pdf.setLanguage('en-GB');
+	pdf.setCreationDate(when);
+	pdf.setModificationDate(when);
+	fs.mkdirSync(path.dirname(outFile), { recursive: true });
+	fs.writeFileSync(outFile, await pdf.save({ useObjectStreams: false }));
+}
+
+// ── fonts in the written PDF ─────────────────────────────────────────────────────────
+// Every face must be embedded and be a house face: a family whose file is in the build's fonts
+// directory (design/fonts/web). Anything else (DejaVu, Liberation, …) is Chromium's fallback for
+// a glyph or a family the stylesheet did not provide.
+function houseFaces() {
+	const dirs = [path.join(BUILD, 'fonts'), path.join(ROOT, 'design', 'fonts', 'web')].filter((d) => fs.existsSync(d));
+	const norm = (s) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
+	const names = new Set();
+	for (const d of dirs) for (const f of fs.readdirSync(d, { recursive: true })) if (/\.(woff2?|otf|ttf)$/i.test(f)) names.add(norm(path.basename(f).replace(/[-_].*$/, '').replace(/\.\w+$/, '')));
+	return [...names].filter((n) => n.length >= 4);
+}
+// which characters a stray face set, and where (mutool trace), so the message names the glyph
+function strayChars(file, face) {
+	let out;
+	try { out = execFileSync('mutool', ['trace', file], { encoding: 'utf8', maxBuffer: 512 << 20, stdio: ['ignore', 'pipe', 'ignore'] }); } catch { return ''; }
+	const chars = new Map();
+	let page = 0, inFace = false;
+	for (const line of out.split('\n')) {
+		const pm = line.match(/<page number="(\d+)"/);
+		if (pm) page = +pm[1];
+		const sm = line.match(/<span font="([^"]+)"/);
+		if (sm) inFace = sm[1].replace(/^[A-Z]{6}\+/, '') === face;
+		else if (/<\/span>/.test(line)) inFace = false;
+		const g = inFace && line.match(/<g unicode="([^"]*)"/);
+		if (g) { const c = g[1].replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').replace(/&quot;/g, '"'); if (!chars.has(c)) chars.set(c, new Set()); chars.get(c).add(page); }
+	}
+	if (!chars.size) return '';
+	return ` for ${[...chars].slice(0, 12).map(([c, ps]) => `“${c}” U+${(c.codePointAt(0) ?? 0).toString(16).toUpperCase().padStart(4, '0')} (p. ${[...ps].slice(0, 5).join(', ')}${ps.size > 5 ? ', …' : ''})`).join(', ')}`;
+}
+function checkFonts(file, ctx) {
+	let out;
+	try { out = execFileSync('pdffonts', [file], { encoding: 'utf8' }); } catch (e) { throw new BuildError(`pdffonts failed (poppler-utils needed): ${e.message}`); }
+	const rows = out.split('\n').slice(2).filter(Boolean);
+	const house = houseFaces();
+	const fonts = rows.map((r) => {
+		const name = r.slice(0, 37).trim();
+		const yn = r.slice(37).trim().split(/\s+/).filter((c) => c === 'yes' || c === 'no');
+		return { name, emb: yn[0] === 'yes' };
+	});
+	const bad = fonts.filter((f) => !f.emb).map((f) => f.name);
+	if (bad.length) ctx.error(`fonts not embedded: ${[...new Set(bad)].join(', ')}`);
+	const families = [...new Set(fonts.map((f) => f.name.replace(/^[A-Z]{6}\+/, '')))].sort();
+	const norm = (s) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
+	const strays = families.filter((f) => !house.some((h) => norm(f).startsWith(h)));
+	if (strays.length) ctx.error(`fallback faces in the PDF (a family or glyph the house faces do not supply): ${strays.map((f) => `${f}${strayChars(file, f)}`).join('; ')}`);
+	if (!families.length) ctx.error('no fonts in the PDF');
+	return families;
+}
+
+// ── proof images ───────────────────────────────────────────────────────────────────
+function proof(file, doc, work) {
+	const have = (b) => spawnSync('sh', ['-c', `command -v ${b}`]).status === 0;
+	if (!have('pdftoppm') || !have('montage')) throw new BuildError('--proof needs pdftoppm (poppler) and montage (ImageMagick)');
+	const dir = path.join(work, 'pages');
+	fs.rmSync(dir, { recursive: true, force: true });
+	fs.mkdirSync(dir, { recursive: true });
+	execFileSync('pdftoppm', ['-r', '110', '-png', file, path.join(dir, 'p')]);
+	// pdftoppm pads to the page count's digits; make the names p-NNN.png whatever the count
+	for (const f of fs.readdirSync(dir)) { const m = f.match(/^p-(\d+)\.png$/); if (m) fs.renameSync(path.join(dir, f), path.join(dir, `p-${m[1].padStart(3, '0')}.png`)); }
+	const tdir = path.join(work, 'thumbs');
+	fs.rmSync(tdir, { recursive: true, force: true });
+	fs.mkdirSync(tdir, { recursive: true });
+	execFileSync('pdftoppm', ['-r', '40', '-png', file, path.join(tdir, 't')]);
+	const thumbs = fs.readdirSync(tdir).filter((f) => f.endsWith('.png')).sort().map((f) => path.join(tdir, f));
+	// spreads: page 1 is a recto, so one blank before it; 8 pages (4 spreads) a row
+	const blank = path.join(work, 'blank.png');
+	execFileSync('convert', [thumbs[0], '-fill', '#6b6e75', '-colorize', '100', blank]);
+	const sheet = path.join(work, 'contact.png');
+	execFileSync('montage', [blank, ...thumbs, '-tile', '8x', '-geometry', '+1+10', '-background', '#6b6e75', sheet]);
+	fs.rmSync(tdir, { recursive: true, force: true });
+	fs.rmSync(blank);
+	fs.copyFileSync(sheet, path.join(OUTDIR, `${doc}-contact.png`));
+	const first = fs.readdirSync(dir).filter((f) => f.endsWith('.png')).sort()[0];
+	fs.copyFileSync(path.join(dir, first), path.join(OUTDIR, `${doc}-p001.png`));
+	log(`${doc}: proof → ${rel(dir)}/ (${thumbs.length} pages), ${rel(path.join(OUTDIR, `${doc}-contact.png`))}, ${rel(path.join(OUTDIR, `${doc}-p001.png`))}`);
+}
+
+// ── one document ────────────────────────────────────────────────────────────────────
+async function build(browser, base, doc) {
+	const work = path.join(WORKDIR, doc);
+	fs.mkdirSync(work, { recursive: true });
+	const outFile = path.join(OUTDIR, `${doc}.pdf`);
+	const ctx = {
+		errors: [], warnings: [], notes: [],
+		error(m) { this.errors.push(m); },
+		warn(m) { this.warnings.push(m); },
+		note(m) { this.notes.push(m); }
+	};
+	const report = { doc, built: new Date().toISOString(), ok: false, pages: 0, errors: ctx.errors, warnings: ctx.warnings, notes: ctx.notes, displays: [], fonts: [] };
+	const writeReport = () => fs.writeFileSync(path.join(work, 'report.json'), JSON.stringify(report, null, 1));
+	try {
+		const html = path.join(BUILD, 'print', `${doc}.html`);
+		if (!fs.existsSync(html)) throw new BuildError(`${rel(html)} does not exist (run the renderer: node print/render/render.mjs --all)`);
+		// the renderer's own report, if it lists unresolved references
+		for (const rp of [path.join(BUILD, 'print', `${doc}.report.json`), path.join(BUILD, 'report.json')]) {
+			if (!fs.existsSync(rp)) continue;
+			let r;
+			try { r = JSON.parse(fs.readFileSync(rp, 'utf8')); } catch { continue; }
+			// render.mjs: { unresolved: ["<doc>: <node>: <label>", …], mathErrors: […], docs: {…} }
+			const mine = (list) => (Array.isArray(list) ? list : []).filter((u) => typeof u !== 'string' || u.startsWith(`${doc}:`));
+			const unresolved = [...new Set(mine(r.unresolved).map((u) => (typeof u === 'string' ? u : JSON.stringify(u))))];
+			const mathErrors = mine(r.mathErrors);
+			if (unresolved.length) (TOLERANT ? ctx.warn : ctx.error).call(ctx, `${unresolved.length} unresolved reference(s) in the renderer's report ${rel(rp)}: ${unresolved.slice(0, 8).join('; ')}${unresolved.length > 8 ? '; …' : ''}`);
+			if (mathErrors.length) (TOLERANT ? ctx.warn : ctx.error).call(ctx, `${mathErrors.length} Temml error(s) in the renderer's report: ${mathErrors.slice(0, 5).map((u) => (typeof u === 'string' ? u : JSON.stringify(u))).join('; ')}`);
+		}
+		if (ctx.errors.length) throw new BuildError(ctx.errors.join('\n  '));
+		const { raw, result, opts } = await paginate(browser, base, doc, ctx);
+		report.pages = result.pages;
+		report.outline = result.outline;
+		report.displays = result.displays;
+		report.scales = opts.scales;
+		report.xpages = opts.xpages;
+		report.webfonts = result.fonts;
+		for (const dsp of result.displays) if (dsp.scale || /too wide/.test(dsp.how)) ctx.warn(`p. ${dsp.page}: display ${dsp.id} ${dsp.how}: ${dsp.tex.slice(0, 80)}`);
+		await finish(raw, result, outFile);
+		report.fonts = checkFonts(outFile, ctx);
+		let text = '';
+		try { text = execFileSync('pdftotext', [outFile, '-'], { encoding: 'utf8', maxBuffer: 64 << 20 }); } catch (e) { ctx.error(`pdftotext failed: ${e.message}`); }
+		if (text.trim().length < 200) ctx.error('the PDF text layer is empty or nearly so');
+		const odd = text.match(/[\uE000-\uF8FF]/g);
+		if (odd) ctx.warn(`the PDF text layer has ${odd.length} private-use characters (U+${odd[0].codePointAt(0).toString(16).toUpperCase()})`);
+		if (ctx.errors.length) { fs.renameSync(outFile, path.join(work, `${doc}.failed.pdf`)); throw new BuildError(ctx.errors.join('\n  ')); }
+		report.kb = Math.round(fs.statSync(outFile).size / 1024);
+		if (flag('proof')) proof(outFile, doc, work);
+		report.ok = !(STRICT && ctx.warnings.length);
+		writeReport();
+		log(`${doc}: wrote ${rel(outFile)}: ${result.pages} pages, ${report.kb} kB; ${ctx.warnings.length} warning(s); fonts: ${report.fonts.join(', ')}`);
+		for (const w of ctx.warnings) console.warn(`\x1b[33m  ! ${doc}: ${w}\x1b[0m`);
+		if (STRICT && ctx.warnings.length) throw new BuildError(`--strict: ${ctx.warnings.length} warning(s) (list: ${rel(path.join(work, 'report.json'))})`);
+		return report;
+	} catch (e) {
+		if (!(e instanceof BuildError)) ctx.error(`${e.message}\n${(e.stack || '').split('\n').slice(1, 5).join('\n')}`);
+		else if (!ctx.errors.includes(e.message)) ctx.error(e.message);
+		report.ok = false;
+		writeReport();
+		console.error(`\n\x1b[31m✗ ${doc}: PDF build failed:\x1b[0m ${e.message}\n  (report: ${rel(path.join(work, 'report.json'))})\n`);
+		return report;
+	}
+}
+
+// ── the overflow list (design/specimens/OVERFLOW.md's rule, every case) ──────────────
+function overflowList(reports) {
+	const lines = ['# Displays wider than the measure, HTML build', '', `Written by print/build.mjs (${new Date().toISOString().slice(0, 16)}Z) after \`bin/roofs-pdf --all\`. The rule is in`,
+		'`design/specimens/OVERFLOW.md`: a display wider than its measure extends into the outer margin; one wider still is',
+		'set smaller to fit and reported here (a warning; `--strict` fails on it). Widths in pt past the measure.', ''];
+	lines.push('| document | page | display | how | past the measure (pt) | formula |', '|---|---|---|---|---|---|');
+	let any = false;
+	for (const r of reports) for (const d of r.displays ?? []) {
+		any = true;
+		lines.push(`| ${r.doc} | ${d.page} | \`${d.id}\` | ${d.how} | ${d.over} | \`${d.tex.replace(/\|/g, '\\|').replace(/`/g, "'").slice(0, 90)}${d.tex.length > 90 ? '…' : ''}\` |`);
+	}
+	if (!any) lines.push('| — | — | — | none | — | — |');
+	lines.push('', '| document | pages | displays extended | displays reduced |', '|---|---|---|---|');
+	for (const r of reports) lines.push(`| ${r.doc} | ${r.ok ? r.pages : 'failed'} | ${(r.displays ?? []).filter((d) => !d.scale).length} | ${(r.displays ?? []).filter((d) => d.scale).length} |`);
+	fs.writeFileSync(path.join(OUTDIR, 'OVERFLOW-html.md'), lines.join('\n') + '\n');
+}
+
+// ── main ──────────────────────────────────────────────────────────────────────────────
+fs.mkdirSync(OUTDIR, { recursive: true });
+if (!fs.existsSync(BUILD)) { console.error(`✗ ${rel(BUILD)} does not exist`); process.exit(1); }
+const server = await serve(BUILD);
+const base = `http://127.0.0.1:${server.address().port}`;
+const browser = await chromium.launch({ args: ['--font-render-hinting=none', '--disable-lcd-text'] });
+const reports = [];
+try {
+	for (const doc of docs) {
+		log(`${doc}: paginating ${rel(path.join(BUILD, 'print', `${doc}.html`))}…`);
+		reports.push(await build(browser, base, doc));
+	}
+} finally {
+	await browser.close();
+	server.close();
+}
+if (flag('all')) overflowList(reports);
+console.log('');
+for (const r of reports) console.log(`${r.ok ? '\x1b[32m✓' : '\x1b[31m✗'} ${r.doc.padEnd(11)}\x1b[0m ${r.ok ? `${r.pages} pages  ${rel(path.join(OUTDIR, `${r.doc}.pdf`))}` : `failed (${r.errors.length} error(s), ${r.warnings.length} warning(s))`}`);
+process.exit(reports.every((r) => r.ok) ? 0 : 1);

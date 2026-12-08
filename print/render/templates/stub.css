@@ -1,0 +1,100 @@
+/* print/render/templates/stub.css — F's stand-in for print/styles/screen.css (delegate D).
+   Used only while print/styles/screen.css does not exist; site.mjs copies it to styles/screen.css.
+   Values are the series tokens (design/tokens/out/series/tokens.css); no coloured band anywhere. */
+@font-face { font-family: "Roofs Serif"; src: url("../fonts/texgyreschola-regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Roofs Serif"; src: url("../fonts/texgyreschola-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Roofs Serif"; src: url("../fonts/texgyreschola-bold.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Roofs Serif"; src: url("../fonts/texgyreschola-bolditalic.woff2") format("woff2"); font-weight: 700; font-style: italic; font-display: swap; }
+@font-face { font-family: "Roofs Math"; src: url("../fonts/texgyreschola-math.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Roofs Sans"; src: url("../fonts/LeagueSpartan-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Roofs Sans"; src: url("../fonts/LeagueSpartan-SemiBold.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Roofs Sans"; src: url("../fonts/LeagueSpartan-Bold.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Roofs Mono"; src: url("../fonts/CourierPrime-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Roofs Mono"; src: url("../fonts/CourierPrime-Italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+
+:root {
+  --font-serif: "Roofs Serif", "Century Schoolbook", serif;
+  --font-math: "Roofs Math", math;
+  --font-sans: "Roofs Sans", Futura, sans-serif;
+  --font-mono: "Roofs Mono", Courier, monospace;
+  --c-paper: #fbf5eb; --c-paper-2: #f2e9da;
+  --c-ink: #161514; --c-ink-2: #45423d; --c-ink-3: #7a756c;
+  --c-rule: #cfc6b6; --c-rule-2: #e8dfcf;
+  --c-accent: #b7401c; --c-accent-tint: #f9dccf;
+  --measure: 34rem;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --c-paper: #14161c; --c-paper-2: #1d2029;
+    --c-ink: #f1ebe0; --c-ink-2: #c3bcb0; --c-ink-3: #938c81;
+    --c-rule: #3b3d46; --c-rule-2: #272a33;
+    --c-accent: #f07a52; --c-accent-tint: #40231a;
+  }
+}
+:root[data-theme="dark"] {
+  --c-paper: #14161c; --c-paper-2: #1d2029;
+  --c-ink: #f1ebe0; --c-ink-2: #c3bcb0; --c-ink-3: #938c81;
+  --c-rule: #3b3d46; --c-rule-2: #272a33;
+  --c-accent: #f07a52; --c-accent-tint: #40231a;
+  color-scheme: dark;
+}
+:root[data-theme="light"] { color-scheme: light; }
+
+html { font-synthesis: none; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--c-paper); color: var(--c-ink); font: 17px/1.55 var(--font-serif); }
+math { font-family: var(--font-math); }
+a { color: inherit; text-decoration-color: var(--c-accent); text-underline-offset: .15em; }
+code { font-family: var(--font-mono); font-size: .92em; }
+h1, h2, h3, h4 { font-family: var(--font-sans); font-weight: 600; line-height: 1.2; }
+h2 { font-size: 1.3em; margin: 2em 0 .6em; }
+h3 { font-size: 1.1em; margin: 1.6em 0 .5em; }
+table { border-collapse: collapse; }
+th { font-family: var(--font-sans); font-weight: 600; text-align: left; border-bottom: 1.5px solid var(--c-ink); }
+td, th { padding: .3em .6em; vertical-align: top; }
+td { border-bottom: 0.5px solid var(--c-rule); }
+
+/* the series head on plain paper: identifier box, date line, title flush left, heavy rule */
+.titleblock { margin: 0 0 2rem; }
+.titleblock .idbox { display: inline-block; margin: 0 0 .6rem; padding: .15em .5em .05em; background: var(--c-ink); color: var(--c-paper);
+  font: 600 .78rem/1.4 var(--font-sans); letter-spacing: .12em; text-transform: uppercase; }
+.titleblock .dateline { margin: 0 0 .4rem; font: .8rem/1.4 var(--font-sans); letter-spacing: .1em; text-transform: uppercase; color: var(--c-ink-2); }
+.titleblock .title { margin: 0; font: 700 clamp(1.8rem, 5vw, 2.6rem)/1.08 var(--font-sans); letter-spacing: -.01em; }
+.titleblock .subtitle { margin: .5rem 0 0; font-style: italic; color: var(--c-ink-2); }
+.titleblock .title-rule { border: 0; border-top: 3px solid var(--c-ink); margin: 1rem 0 0; }
+
+.nodehead .node-id { font: 600 .8rem var(--font-mono); }
+.nodehead .node-title { margin-top: .2em; }
+.node-meta { display: grid; grid-template-columns: max-content 1fr; gap: .1em 1em; font-size: .9em; }
+.node-meta dt { font-family: var(--font-sans); font-weight: 600; }
+.node-meta dd { margin: 0; }
+.hyp { display: grid; grid-template-columns: 2.6em 1fr; }
+.hyp-tag, .env-label, .pf-label, .step-tag, .proof-label { font-family: var(--font-sans); font-weight: 600; }
+.statement, .remark, .check { margin: 1em 0; }
+.step { display: grid; grid-template-columns: 3.1em 1fr; margin: .4em 0; }
+.step .step { margin-left: 0; }
+.step-body > p:first-child { margin-top: 0; }
+.equation { display: flex; align-items: center; gap: 1em; overflow-x: auto; }
+.equation math { flex: 1; }
+.eqno { font-family: var(--font-serif); }
+.math-error { color: var(--c-accent); font-family: var(--font-mono); }
+.ref.unresolved { color: var(--c-accent); }
+.sc { font-variant: small-caps; letter-spacing: .06em; }
+
+/* the site head on plain paper (D's markup: .site-head > .site-name, .site-nav > a, .theme-toggle) */
+.site-head, .site-main, .site-foot { box-sizing: border-box; max-width: 46rem; margin-inline: auto; padding-inline: 1rem; }
+.site-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem 1.4rem; padding-block: 1.1rem .6rem;
+  border-bottom: 0.5px solid var(--c-rule); margin-bottom: 2.2rem;
+  font: .78rem/1.4 var(--font-sans); letter-spacing: .12em; text-transform: uppercase; }
+.site-head .site-name { font-weight: 700; text-decoration: none; color: var(--c-ink, #161514); }
+.site-nav { display: flex; flex-wrap: wrap; gap: .3rem 1.1rem; }
+.site-nav a { text-decoration: none; color: var(--c-ink-2, #45423d); }
+.site-nav a:hover, .site-nav a:focus-visible, .site-nav a[aria-current="page"] { color: var(--c-ink, #161514);
+  text-decoration: underline; text-decoration-color: var(--c-accent, #b7401c); text-decoration-thickness: 2px; }
+.theme-toggle { margin-left: auto; font: inherit; letter-spacing: inherit; text-transform: inherit; color: var(--c-ink-2, #45423d);
+  background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-decoration-color: var(--c-rule, #cfc6b6); }
+.theme-toggle:hover { text-decoration-color: var(--c-accent, #b7401c); }
+.theme-toggle[hidden] { display: none; }
+.site-foot { margin-top: 4rem; padding-block: 1rem 2rem; border-top: 0.5px solid var(--c-rule, #cfc6b6);
+  font: .78rem/1.5 var(--font-sans, sans-serif); color: var(--c-ink-3, #7a756c); }
+

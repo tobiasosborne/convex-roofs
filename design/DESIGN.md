@@ -6,32 +6,51 @@ rules and the reasons; the token file gives the numbers. When the two disagree, 
 right and this file has a bug. `design/README.md` gives the commands for each medium, and
 `design/research/SYNTHESIS.md` says which research each choice comes from.
 
-**The direction in use is `journal`** (`active = "journal"`). The other two directions, `series` and
-`layers`, are kept as built alternatives: every tool takes `direction=` or `--direction`. The choice
-is argued in `design/specimens/COMPARISON.md`.
+**In use since 2026-12-08: the direction `series`, without the coloured band** (`active =
+"series"`). The owner chose `series` and disliked only the band of the field colour across the
+head of the first page and of every web page, so the band is gone; everything else of `series`
+stays: the cream paper, Schola text and Schola Math, League Spartan heads, the black identifier
+box, the date line, the title flush left in League Spartan and the heavy rule under it. The field
+colour stays in the tokens for the film's title card and for data, never as a bar on a page.
+
+**One renderer.** Every document is HTML first, and its PDF is that same HTML paginated by
+Paged.js in headless Chromium (`print/`, after the owner's PicoGPT.jl pipeline): pandoc Markdown
+with TeX maths, Temml to MathML in Schola Math, the stylesheets of `print/styles/` generated from
+the tokens. The LaTeX class `design/tex/roofs.cls` and its wrapper `design/bin/roofs-latex` are
+**retired**: they are kept, unchanged and still with the old band in `series`, only until the switch
+of `print/SWITCH.md`, and nothing new is built with them.
+
+The other two directions, `journal` (Shannon's 1948 BSTJ page, the first recommendation) and
+`layers` (Pereira's planes), are kept in the tokens as built alternatives. The comparison is in
+`design/specimens/COMPARISON.md`.
 
 Contents: 1 Principles · 2 Anti-goals · 3 Palette · 4 Type · 5 Page shapes · 6 Mathematics and
-proofs · 7 Figures · 8 Identity · 9 HTML · 10 Motion and video · 11 Sound · 12 Adding a document
-type · 13 What was taken from where
+proofs · 7 Figures · 8 Identity and the head · 9 HTML and print · 10 Motion and video · 11 Sound ·
+12 Adding a document type · 13 What was taken from where
 
 ## 1 Principles
 
-1. **Shannon's own page, not a picture of it.** The journal page is the July 1948 BSTJ page measured
-   from scans, with the same shape, measure, leading, running head and section style. It is set in
-   faces that are free and alive today, not in imitations of old type.
-2. **One meaning per mark.** Red marks what the reader must notice: a section number, the roof in a
-   figure, the device's bridge, a hypothesis tag in `layers`. It is never decoration and never a
-   body link. Each categorical hue means one series, in the same order everywhere.
-3. **Restraint.** Black ink, white space and one red. The elegant periodicals of 1940–60 never put
-   two saturated colours next to each other on an editorial page (periodicals.md, seen).
+1. **A designed series, not a picture of one.** The page is built like Elaine Lustig Cohen's
+   Meridian series of 1955–61: fixed zones in the same place on every document (the masthead line
+   with the identifier box, the title, the heavy rule, the text), few flat colours on warm paper, a
+   geometric sans over a Century text face. It is set in free faces that are alive today, not in
+   imitations of old type.
+2. **One meaning per mark.** The vermilion accent marks what the reader must notice: a section
+   number, the roof in a figure, the device's bridge, the current page on the web, an unresolved
+   reference. It is never decoration and never a body link. Each categorical hue means one series,
+   in the same order everywhere.
+3. **Restraint.** Ink, cream paper and one accent on a page. The field blue does not appear on a
+   page of text: no band, no tinted table head, no coloured status strip, no coloured callout. The
+   head carries its weight by the black box, the bold title and the heavy rule.
 4. **The same thing looks the same in every medium.** A theorem label, a step tag, a figure label,
    a caption and a colour are drawn from the same token in print, on the web, in figures and in
-   film.
-5. **Readable first.** Measures of 60–75 characters, WCAG AA contrast or better (body text 7:1),
+   film. The PDF and the web page are the same HTML under two stylesheets that share one file
+   (`print/styles/doc.css`).
+5. **Readable first.** Measures of 60–80 characters, WCAG AA contrast or better (body text 7:1),
    figures labelled directly, captions on all video, nothing that moves after it has arrived, and
    no motion for viewers who ask for none.
-6. **Everything is built by a script.** No hand-made output: if a file is in `design/specimens/`,
-   a command in `design/README.md` made it.
+6. **Everything is built by a script.** No hand-made output: every PDF, PNG and page comes from a
+   command in `design/README.md` or `print/`.
 
 ## 2 Anti-goals
 
@@ -45,7 +64,8 @@ type · 13 What was taken from where
   traced artwork of Bute, Pereira or Lustig Cohen. Their work informs proportion, colour and method
   only.
 - **No branding noise.** No huge names, no tick marks as ornament, no drop shadows, no rounded
-  cards, no gradients, no emoji.
+  cards, no gradients, no emoji, and no coloured band or bar across a page (removed from `series`
+  on 2026-12-08).
 - **No scratchy sounds.** Nothing harsh above 4 kHz and no noise bursts for builds (the owner's
   taste file). The only noise in the palette is the signature's opening second: band-limited
   noise below about 3.4 kHz that contracts into the chord. It is not a build cue, and it is
@@ -54,23 +74,26 @@ type · 13 What was taken from where
 ## 3 Palette
 
 All values are in `[direction.<d>.color.light|dark]` and `[direction.<d>.data]`. Below are the
-`journal` values.
+`series` values, sampled from the Meridian scans (artist-lustig-cohen.md §7) and checked by
+`build.py` for contrast.
 
 | role | light | dark | use |
 |---|---|---|---|
-| paper | #fcfbf8 | #121110 | page ground; nearly white in print (the BSTJ scans are white) |
-| paper_2 | #f3f1eb | #1c1b19 | table stripes, code ground |
-| ink | #1b1a18 | #ece9e1 | text (contrast with paper ≥ 7:1, checked) |
-| ink_2 | #4b4945 | #bcb8b0 | secondary text, axis labels (≥ 4.5:1, checked) |
-| ink_3 | #7f7c76 | #8e8a83 | rules on figures, the QED square; never text below 18 px |
-| rule | #cbc8c0 | #3d3b37 | hairlines |
-| accent | #b0301f | #ee7a64 | the red pencil of the 1937 thesis; text use ≥ 4.5:1, checked |
-| field | #0d0c0b | #060606 | the dark ground of the film title card (Bute's screen) |
-| trace | #f2efe6 | #f2efe6 | the luminous line on the field |
+| paper | #fbf5eb | #14161c | page ground: the cream of the scans, a flat colour, printed (`paper_tone = true`) |
+| paper_2 | #f2e9da | #1d2029 | a second paper, kept for a code ground; no page of text uses it today |
+| ink | #161514 | #f1ebe0 | text, the identifier box, the heavy rule (16.8:1 and 15.2:1) |
+| ink_2 | #45423d | #c3bcb0 | secondary text: date line, node id, small-caps labels (9.2:1, 9.6:1) |
+| ink_3 | #7a756c | #938c81 | lines and marks only: the QED square, list dashes, link underlines; never words |
+| rule | #cfc6b6 | #3b3d46 | hairlines: node-head table, contents rows |
+| accent | #b7401c | #f07a52 | vermilion: section numbers, the current page, the roof in figures (5.1:1, 6.6:1) |
+| field | #194898 | #2c5cb0 | the Meridian ultramarine: the film's title card and the data ramps only |
+| field_mark | #eba63c | #f5c56a | the one mark on the field (film) |
 
-**Data colours.** There are four categorical hues, in a fixed order: blue #2c64a0, red #b0301f,
-green #00806a and ochre #9a6c00. Dark mode has its own four. There is a sequential blue ramp of
-7 steps and a diverging blue–red ramp of 7 steps.
+In dark mode the identifier box inverts with everything else: a cream box with dark figures.
+
+**Data colours.** Four categorical hues in a fixed order: blue #2f62b3, vermilion #d1502b, violet
+#6c4aa6 and ochre #a67a00 (dark mode has its own four). A sequential blue ramp of 7 steps and a
+diverging blue–vermilion ramp of 7 steps.
 
 **Rules.**
 
@@ -78,163 +101,173 @@ green #00806a and ochre #9a6c00. Dark mode has its own four. There is a sequenti
   multiples; `roofsfig.cat()` raises an error at a fifth.
 - Every series is labelled directly, so colour is never the only cue.
 - **Colour-vision check.** `design/check/palettes.py` applies the dataviz validator's rule. Under
-  normal vision every pair is at least 0.08 apart in OKLab. Under protanopia and deuteranopia,
-  adjacent slots are at least 0.06 apart. The check also prints the pairs that come close under
-  each kind of colour blindness:
-  - in `journal`, red (slot 2) and ochre (slot 4) are close under deuteranopia;
-  - in `journal`, blue (slot 1) and green (slot 3) are close under tritanopia;
-  - in `series`, more pairs are close.
-
-  So when slots 2 and 4 (or 1 and 3) appear together, each must be labelled directly or drawn with
-  a different marker.
+  normal vision every pair is at least 0.08 apart in OKLab; under protanopia and deuteranopia,
+  adjacent slots are at least 0.06 apart. In `series` several pairs come close under colour
+  blindness (the check prints them), so series that appear together are labelled directly or
+  drawn with different markers.
 
 ## 4 Type
 
 | role | free face (shipped, OFL/GUST) | stands for | house face (owner's, never copied) |
 |---|---|---|---|
-| text | New Computer Modern Book 10 | a Modern-class roman, chosen for its lineage (Computer Modern descends from Monotype Modern 8A). The BSTJ's own face is not named in any source we found | Baskerville 10 Pro |
-| maths | NewCM Math Book | the text face's own maths italic (BSTJ 1948, seen) | stays NewCM Math |
-| labels, figures, film | Libre Franklin | Bell Gothic and Franklin Gothic, the grotesques the printers and the Bell directory used | Whitney |
-| code | NewCM Mono 10 | the typewriter of the memos | — |
+| text | TeX Gyre Schola | Century Schoolbook, the American textbook face of the period, and the only free Century with real maths | — |
+| maths | TeX Gyre Schola Math | the text face's own maths | — |
+| heads, labels, figures, film | League Spartan | Futura and ATF Spartan (1939), the geometric sans of the Meridian jackets | Graphik |
+| code | Courier Prime | the IBM Courier of the typed memos (1955–56) | — |
 
-The other directions use different faces:
-
-- `series`: TeX Gyre Schola with Schola Math (standing for Century Schoolbook), League Spartan
-  (standing for Futura) and Courier Prime. House: Graphik.
-- `layers`: BaskervilleF, using its own letters for the maths over STIX Two Math, News Cycle and
-  IBM Plex Mono. House: Berthold Baskerville.
-
-**Scale (journal, pt).**
+**Scale (`series`, pt).**
 
 | role | size / leading |
 |---|---|
-| body | 10/12 |
-| small, captions and tables | 9/11 |
-| footnotes | 8/9.5 |
-| micro | 7/8.5 |
-| h2 | 11/13 |
-| h1 | 14/17 |
-| title | 18/22 |
+| body | 9.5/13 |
+| small: tables, node-head table, step tags, check paragraphs | 8.5/11.5 |
+| footnotes, masthead line | 7.5/9.5 |
+| micro: running heads | 6.5/8 |
+| h2 (section heads) | 11/14 |
+| h1 (node titles) | 16/19 |
+| title | 30/32 |
 
-There is one size step per level and no other sizes.
+On the web the same ratios scale from a body of 17 px with a leading of 1.55.
 
 **Habits.**
 
-- Small capitals are tracked 50/1000; running-head capitals are tracked 140/1000.
-- Paragraphs are indented 1 em, with no space between them.
-- Figures in tables are lining and tabular, set in the label face.
-- The italic does all secondary work: theorem labels, defined terms (`term_style = italic`), the
-  standfirst and the byline.
+- Paragraphs are separated by half a line and not indented (`parskip`, `parindent = 0`).
+- Small capitals are Schola's real ones (`smcp`), tracked 60/1000; spaced capitals of the sans
+  (running heads, the project name, the status) are tracked 160/1000. League Spartan has no small
+  capitals, and none are faked (`font-synthesis: none`).
+- Statement labels are in the sans, bold ("**Statement.**"); defined terms in the sans; remarks
+  keep an italic label.
+- Every font stack falls back to the package's own faces first (Schola, then Schola Math) before a
+  generic family, so a glyph the sans lacks (⟨ ⟩ in the step tags) comes from Schola Math, never
+  from a system font.
+- Figures in tables are lining and tabular.
 
-The house tier is opt-in (`\documentclass[house]{roofs}`). The class looks for each face on the
-system with `\IfFontExistsTF` and falls back to the free face if it is missing. No proprietary file
-is ever copied into the repo; `design/fonts-local/` is git-ignored for local copies. The `math-fonts`
-project of the owner was read for orientation only and is not used.
+The `journal` and `layers` faces (New Computer Modern with Libre Franklin; BaskervilleF with News
+Cycle) stay in the tokens for those directions.
 
 ## 5 Page shapes
 
-| shape | size | margins (top, bottom, inner, outer) | measure | source |
+| shape | size | margins (top, bottom, inner, outer) | measure, lines | used for |
 |---|---|---|---|---|
-| `journal` | 6 × 9 in | 0.98, 1.20, 0.62, 1.08 in | 4.30 in at 10/12, 41 lines | BSTJ 1948: measure, pitch and line count measured (July); trim and margins read from April scans, ±0.1 in (shannon.md §2.2) |
-| `working` | A4 | 26, 32, 26, 64 mm; notes 44 mm | 120 mm | the journal measure scaled for 11-pt reading, with the outer column for notes |
-| `letter` | 8.5 × 11 in | 1, 1.25, 1, 2.5 in | 5 in | as `working`, for US paper |
-| `twocolumn` option (unfinished) | journal | as above | gutter 12 pt (one em); the working and letter pages keep their own gutters (7 mm, 0.3 in) | Proc. IRE, Phys. Rev. (periodicals.md, measured: 3–4.5 mm gutters). Titles and wide tables do not yet span both columns, so the dictionary overruns in it: not for use until fixed |
+| `journal` | 6 × 9 in, two-sided | 0.9, 1.05, 0.62, 1.08 in | 4.30 in at 9.5/13, 39 lines | the dictionary and the node collection |
+| `working` | A4, one-sided | 28, 30, 62, 22 mm | 126 mm at 9.5/13, 52 lines | the summary, the plan, the overview, reports |
+| `letter` | 8.5 × 11 in | 1.1, 1.2, 2.45, 0.9 in | 5.15 in | US paper, by request |
 
-- **Running heads** are in italic letterspaced capitals. The verso carries the folio and the project
-  name; the recto carries the short title and the folio, both at the outer corner. The first page has
-  no head and a centred folio at the foot.
-- **The title block** follows the BSTJ: a small masthead line (CR number, version, date), the title,
-  and then the text. There is no large logo; the device appears only in the colophon.
+- The journal measure is the BSTJ's 4.30 in (shannon.md §2.2), kept from the first direction.
+- The working page keeps the wide left margin of the series: a fixed empty zone, as on the
+  Meridian jackets, and the room into which a wide display may run (§6).
+- **Running heads** (drawn by `print/paginate.js`): the sans in spaced capitals at the micro size,
+  ink_2; the project on the verso, the short title or the node id on the recto, the folio at the
+  outer corner. No rule under the head. The first page has no head and a centred folio at the foot.
 
 ## 6 Mathematics and proofs
 
-- **Engine.** LuaLaTeX with `fontspec` and `unicode-math`, via the class `design/tex/roofs.cls`.
-  Existing preambles work unchanged except for the `\documentclass` line and three lines the class
-  replaces (`build_print.py:adopt` says exactly which). `nodes/macros.tex` is used as it is: the
-  class redefines `\step`, `\pf`, `\hyp`, `\usehyp`, `\nodehead` and `\qedstep` after the preamble,
-  with the same arguments.
-- **Equations** are centred and numbered flush right in parentheses. The BSTJ did not number them,
-  but the nodes cite equations by number, so we follow the IRE habit (shannon.md §For the design 4).
-- **Statements.** "Theorem 2." has an italic label and roman text, as in the BSTJ (which used a
-  colon, "Theorem 2:"; the full stop is the amsthm default and was kept). Remarks have an
-  italic label. The QED mark is a small square in ink_3.
+- **Engine.** TeX maths in the Markdown source, Temml to MathML (`annotate: true`, so the TeX
+  travels with each formula), rendered by Chromium in Schola Math
+  (`math { font-family: var(--font-math) }`). The macros live in one table, `print/macros.js`.
+- **Inline formulae** borrow a little leading (`html.inline_math_borrow`), as TeX's
+  `\lineskiplimit` lets scripts touch, so a line with a subscript does not open its line space. An
+  inline formula and the punctuation after it never part at a line end (`.math-punct`).
+- **Equations** are centred on the measure and numbered flush right in parentheses in the text
+  face: "(3)". The nodes cite equations by number (the IRE habit, shannon.md §For the design 4).
+- **Wide displays.** A display wider than the measure may run into the outer margin up to the
+  margin-note width of its shape (0.8 in on the journal page, 40 mm into the left margin of the
+  working page); `paginate.js` marks it `.pg-wide`. Anything wider fails the build and is named:
+  the source must break the display. Nothing is ever scaled down (`specimens/OVERFLOW.md`).
+- **Statements.** "**Statement** (title). …" with the label in the sans, bold, and roman text.
+  Remarks have an italic label. The QED mark is a small square in ink_3, flush right under the
+  proof.
 - **Lamport proofs.**
-  - Each step begins on its own line with a hanging tag ⟨1⟩2 in the text roman. In `series` the
-    tag is in the sans; in `layers` it is in the accent.
-  - Each level is indented by `step_indent` (1.5 em); tags hang in `step_tag` (2.6 em).
-  - "Proof:" is set in small capitals under its step.
-  - Hypotheses H1, H2 have hanging tags. Where a hypothesis is used, `\usehyp` sets its tag in bold.
-- **Node head.** The node id is in mono, followed by the title. Below them is a two-row table for
-  status and dependencies, in small capitals and the small size.
+  - Each step begins on its own line with a hanging tag ⟨1⟩2. in the sans at the small size.
+  - Each level is indented by `step_indent` (1.4 em); tags hang in `step_tag` (3.1 em).
+  - "Proof:" is set in small capitals in ink_2 under its step.
+  - A Q.E.D. step sets its tag ⟨1⟩qed. on its own line, "Proof:" below it.
+  - Hypotheses H1, H2 have hanging bold tags. Where a hypothesis is used, its tag is bold.
+- **Node head.** The node id in mono (ink_2), the title in League Spartan Bold at the h1 size, then
+  a two-row table between hairlines: STATUS and DEPENDS ON in small capitals, the status itself in
+  spaced capitals of the sans. Ink on paper: no coloured strip, whatever the status.
 
 ## 7 Figures
 
 The helper is `design/figures/roofsfig.py`. `rf.use(direction)` registers the package fonts, applies
 the generated `roofs.mplstyle` and returns the tokens.
 
-- **Widths come from the page, never guessed.**
-  - `column`: the journal measure, 4.30 in.
-  - `wide`: the measure plus the outer margin.
-  - `half`: half a column.
-  - `working` and `working-wide`: the A4 measure, and the measure plus the notes column.
-
-  Figures are drawn at print size, so the 7 pt labels are 7 pt on paper.
-- **Marks.**
-  - Axis and tick lines are 0.45 pt in ink_3; data lines are 0.9 pt. There are no grids and no top
-    or right spines.
-  - Labels are in the sans. Powers of ten use the sans too (`rf.logticks`), not the maths face.
-  - Maths in labels is in the text face's italic.
-- **Labels, not legends.** Every series is named at its end or at a clear spot (`rf.label`), in
-  its own hue. A legend box is allowed only when there are more than four series in small multiples.
-- **Captions** are set in TeX (or HTML), not in the figure: "Fig. 3—…", with an em dash and a closing
-  full stop, at the small size. A caption says what the marks are: for example, that the dots are
-  medians, that the band is the range over runs, and how many runs there were. The caption is centred in `journal`; in `series` it is left-aligned in
-  the sans.
-- **Block diagrams** use the grammar of Shannon's Fig. 1 (`rf.block`, `rf.arrow`):
-  - empty boxes with one uniform rule (1.6 × the axis rule);
-  - small solid arrowheads and orthogonal arrows;
-  - labels in small sans capitals outside the boxes;
-  - no fill and no colour.
-
-  The red is added only to mark the one thing the figure is about.
+- **Widths come from the page, never guessed.** `column`: the journal measure, 4.30 in; `wide`:
+  the measure plus the outer margin; `half`; `working` and `working-wide`: the A4 measure, and the
+  measure plus the left margin. Figures are drawn at print size, so the 7.5 pt labels are 7.5 pt on
+  paper.
+- **Marks (`series`).** Axis and tick lines are 0.6 pt in ink_3; data lines are 1.4 pt. No grids and
+  no top or right spines. The plot area is filled with the paper colour (`fill_paper`), so a figure
+  sits on the cream page without a white box. Labels are in League Spartan; powers of ten use the
+  sans too (`rf.logticks`); maths in labels is in the text face's italic.
+- **Labels, not legends.** Every series is named at its end or at a clear spot (`rf.label`), in its
+  own hue. A legend box is allowed only when there are more than four series in small multiples.
+- **Captions** are set in the HTML, not in the figure: "Fig. 3  …", left-aligned in the sans at the
+  small size, saying what the marks are (that the dots are medians, that the band is the range over
+  runs, how many runs).
+- **Block diagrams** use the grammar of Shannon's Fig. 1 (`rf.block`, `rf.arrow`): empty boxes with
+  one uniform rule, small solid arrowheads, orthogonal arrows, labels in small sans capitals outside
+  the boxes, no fill and no colour; the accent marks only the one thing the figure is about.
 - **Examples.** `design/figures/redraw.py` redraws two figures of the session package from their
-  data, in each direction: annealing recovery and formation fluctuations.
+  data, in each direction.
 
-## 8 Identity
+## 8 Identity and the head
 
 `design/identity/make.py` writes every identity file as plain SVG paths, so no font is needed to
 show them.
 
-- **The device** is a double-well curve in ink with its convex roof in red. Where the roof leaves
-  the curve it is a straight bridge across the hump, so the device is a small picture of the
-  project's subject. It is computed, not drawn.
-- **The wordmark** is "Convex roofs":
-  - in `journal`: New Computer Modern small capitals, tracked 140;
-  - in `series`: League Spartan SemiBold, lowercase;
-  - in `layers`: BaskervilleF italic.
-- **The lockup** is the device to the left of the wordmark. The device is 1.6 cap-heights tall,
-  with a gap of 0.6 cap-heights.
-- **The favicon** is the device with heavier strokes, and it follows dark mode.
-- **Use.** The lockup goes on the web header, the colophon and the film's end card. The device
-  alone goes on the film's title card and the browser tab. It is never used larger than 3 cm in
-  print, and never as a watermark.
+- **The device** is a double-well curve in ink with its convex roof in the accent: where the roof
+  leaves the curve it is a straight bridge across the hump. It is computed, not drawn.
+- **The wordmark** in `series` is "convex roofs" in League Spartan SemiBold, lowercase (`journal`:
+  New Computer Modern small capitals; `layers`: BaskervilleF italic).
+- **The lockup** is the device to the left of the wordmark (1.6 cap-heights tall, gap 0.6).
+  The favicon is the device with heavier strokes, and follows dark mode.
+- **The head of a document** (first page in print, top of the page on the web), on plain paper,
+  in zones that never move (tokens `[direction.series.head]`):
+  1. the masthead line, standing on an ink rule of 0.6 pt across the measure: the **black
+     identifier box** (CR 3) at the left edge, League Spartan Bold in paper colour on ink; then
+     the project in spaced capitals; then the **date line** in ink_2;
+  2. 2.6 lines of space;
+  3. the **title flush left in League Spartan Bold**, 30/32 pt, set a little tight; the subtitle in
+     League Spartan Medium, ink_2;
+  4. the **heavy rule**, 2.4 pt of ink across the measure, then 1.6 lines to the text.
 
-## 9 HTML
+  The heavier rule (it was 0.8 pt under the band) and the box carry the weight that the band
+  carried. In dark mode the box and the rules are cream on the dark paper.
+- **The web head** (`print/styles/screen.css`, `.site-head`): the project name in League Spartan
+  Bold, the pages in spaced capitals (the current page underlined in the accent), the light/dark
+  toggle, all standing on one ink rule on the paper colour. The document's own head follows it,
+  without repeating the project name.
+- Specimens: `print/out/specimen-head.png` (first page, print size) and
+  `print/out/specimen-head-web-light.png` / `-dark.png`.
 
-The stylesheet is `design/web/roofs.css` and the build script is `design/web/build.py`. The
-generated `tokens.css` supplies @font-face rules for the self-hosted WOFF2 files and all custom
-properties.
+## 9 HTML and print
 
-- `roofs.css` uses only those variables, never a literal colour, size or face.
-- **Maths** goes through pandoc `--math-method=mathml`, with the macros of `macros.tex` expanded,
-  and is rendered by the browser in the maths face (`math { font-family: var(--font-math) }`).
-- **Proof steps** become fenced divs with hanging tags (`design/web/tex2md.py`).
-- **Light and dark.** The page follows the system setting, and a small button overrides it. There
-  are no third-party requests: fonts, CSS and scripts are all local, and `build.py` checks this.
-- **Templates** cover an article page, the contents index, a node page, the table-heavy `dag.md`
-  page and a figure page.
+`print/PLAN.md` fixes the HTML contract; `print/styles/` styles it.
+
+| file | what |
+|---|---|
+| `tokens.css` | generated by `print/styles/gen.py` from the tokens: @font-face for the self-hosted WOFF2 files, every custom property in light and dark, the named @page rules |
+| `page-journal.css`, `page-working.css` | generated: the unnamed @page of each shape (the PDF sheet size) and its geometry as `--pg-*` for the running heads |
+| `doc.css` | the documents themselves, shared by print and web: head, contents, node head, hypotheses, statements, proofs, displays, references, tables, lists, code, check paragraphs |
+| `print.css` | the PDF: sizes in pt, breaks, Paged.js page boxes, running heads, continuations, wide displays |
+| `screen.css` | the web: site head, measure, links, light/dark, narrow screens |
+
+- The stylesheets use only variables, never a literal colour, size or face. A missing value is
+  added to `tokens.toml` first, then `gen.py` is run.
+- Paged.js renders in screen media and drops every @media block except print, so `print.css`
+  hangs nothing on a media query, and no selector of the form `+ … :first-of-type` is used.
+- **Light and dark.** The web page follows the system setting, and a toggle sets
+  `<html data-theme>`. The PDF is always light (cream paper, printed).
+- **No outside requests.** Fonts, CSS and scripts are local (`print/PLAN.md`); `print/styles/specimen.mjs`
+  aborts and reports any request that is not to its own local server.
+- `design/web/` (the first web build, with `roofs.css`) is the specimen site of the three
+  directions; it agrees with this section (no band in `series`) but is not the project's site.
 
 ## 10 Motion and video
+
+The film is the one place where the field colour is a ground: the title and end cards stand on it. It
+is never a band on a page.
 
 Tokens are in `[base.motion]` and `[base.video]`.
 
@@ -257,12 +290,12 @@ Elements arrive with `ease_out` = cubic-bezier(0.2, 0.7, 0.2, 1). Transitions us
 
 **Grammar** (`design/video/film.html`; `make_film.py` renders it):
 
-- **Title card.** The device is traced on the dark field like an oscilloscope beam (Bute), the red
+- **Title card.** The device is traced on the field (the series blue; in `journal` the near-black screen, after Bute) like an oscilloscope beam, the accent
   bridge snaps in, then the name fades up.
 - **Section card.** A numbered head in the direction's section style, on paper.
 - **Builds.** One element per cue, each over `build`. Nothing moves after it has arrived.
-- **Lower third.** A short red rule and two lines of sans, inside title-safe.
-- **Transition.** A paper wipe with a red leading edge. There are no other transitions.
+- **Lower third.** A short accent rule and two lines of sans, inside title-safe.
+- **Transition.** A paper wipe with an accent leading edge. There are no other transitions.
 - **Captions.** Open captions are on all video, and the same text ships beside it as a WebVTT file.
   Each caption is tied to a cue event, so it moves with the timeline. Sounds are described in
   brackets. While a lower third is up, the caption moves beside it.
@@ -313,19 +346,15 @@ Nothing is sampled.
 
 ## 12 Adding a document type
 
-1. Choose a page shape. Use `journal` for a paper or anything read straight through, `working` for
-   notes and reports. (`twocolumn` is unfinished; see §5.)
-2. Start the file with `\documentclass[<shape>]{roofs}`. The class does not reflow mathematics.
-   A document written for a wider page must have its displays broken in the source; `build_print.py`
-   lists every line wider than the measure in `specimens/OVERFLOW.md` (the dictionary has five on the
-   journal page, the widest 70 pt). Add `\shorttitle`, `\docnumber` (the next
-   free CR number) and `\volumeline`. Build it with `design/bin/roofs-latex file.tex`.
-3. If it needs a new environment, define it in the class from existing tokens: a label style from
-   `theorem_label`, sizes from `type.*` and colours from the palette. Never add a literal value; if
-   a value is missing, add a token to `tokens.toml`, run `build.py`, then use it.
-4. For a web version, write or convert it to Markdown and run `design/web/build.py --md`.
-5. Add the new type to `design/specimens/build_print.py` so that it is typeset in every direction,
-   and check it against the consistency sheet.
+1. Write it in the house Markdown (`print/FORMAT.md`): pandoc Markdown with TeX maths, front matter
+   with `title`, `shorttitle`, `docnumber` (the next free CR number) and `date`.
+2. Choose a page shape: `journal` for a paper or anything read straight through, `working` for
+   notes and reports. Add the document to the renderer's list (`print/render/`).
+3. If it needs a new element, style it in `print/styles/doc.css` from existing tokens: a label from
+   the sans, sizes from `type.*`, colours from the palette. Never add a literal value; if a value is
+   missing, add a token to `tokens.toml`, run `design/tokens/build.py` and `print/styles/gen.py`.
+4. Build it: `bin/roofs-pdf <document>` (the PDF and its proof pages under `print/out/`) and the
+   static site (`print/render/site.mjs`).
 
 ## 13 What was taken from where
 
@@ -342,7 +371,9 @@ Nothing is sampled.
 | one accent on editorial pages | ten periodicals, seen (periodicals.md) |
 | dark field and luminous trace in film | Mary Ellen Bute, *Abstronic* (1952) (artist-bute.md) |
 | translucent planes, 5:4, earth and teal (`layers`) | I. Rice Pereira (artist-pereira.md) |
-| series zones, three flat colours on cream (`series`) | Elaine Lustig Cohen, Meridian jackets (artist-lustig-cohen.md) |
+| series zones, three flat colours on cream, the black identifier box, the geometric sans over Century (`series`, in use) | Elaine Lustig Cohen, Meridian jackets (artist-lustig-cohen.md) |
+| no coloured band at the head of a page | the owner's decision, 2026-12-08 (`waves/typeset-01.md`) |
+| HTML first, PDF by Paged.js in Chromium | the owner's PicoGPT.jl print pipeline (`~/Projects/PicoGPT.jl/print/`) |
 | no Shannon as decoration | Weaver 1949; Oswald (discourse.md) |
 | titles close to body size | Burtin's notes (discourse.md) |
 | 120 Hz series | AT&T *Notes on Distance Dialing* 1956: 600 Hz modulated by 120 Hz (sourced; depth and waveform not stated) |

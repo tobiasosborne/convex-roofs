@@ -1,5 +1,19 @@
 # Three directions on the same content, and the choice
 
+> **Decision, 2026-12-08: `series`, without the band.** The owner chose `series` over the
+> recommendation below ("I like the 'series' design, but i do not like the blue bar there"). The
+> field-colour band across the head of the first page and of every web page is removed; the
+> rest of `series` stays (cream paper, Schola text and maths, League Spartan heads, the black
+> identifier box, the date line, the title flush left, the heavy rule, now 2.4 pt). The risk named
+> in the table below, "the band and the box are the most visible thing on the page", is answered
+> by removing the band; the box stays as the series mark. At the same time the renderer changed:
+> documents are HTML paginated in Chromium (`print/`), and the LaTeX class that made the specimens
+> on this page is retired. The new head: `print/out/specimen-head.png` and
+> `print/out/specimen-head-web-light.png` / `-dark.png`; the spec: `design/DESIGN.md` §8.
+>
+> The comparison below is kept as it was written. Its PDFs and PNGs were made with the LaTeX class
+> and show the band in `series`.
+
 Each direction was used to typeset the same material, using the same class, figure helper and web
 build. The only change between runs is `direction=`.
 
@@ -23,7 +37,7 @@ and each direction's folder `<direction>/` (PDFs, PNGs and figures). The web pag
 | risk | can look like "just LaTeX" to a hurried eye. The measured page, the tracked running head and the red have to carry the difference | can turn into branding: the band and the box are the most visible thing on the page | pastiche risk: the planes are decoration unless they mean something |
 | web and film | dark mode becomes Bute's screen, and the oscilloscope title card follows naturally | the strongest web headers | the planes animate well, but meaning would have to be found for them |
 
-## Recommendation: **journal**
+## Recommendation (2026-12-08, not adopted): **journal**
 
 It is the only direction whose page is taken from a source: the measure and line count are measured,
 and the trim and margins are read approximately from the same journal. Its maths is typeset
@@ -37,5 +51,5 @@ the cover of a bound collection. Keep `layers` as a sketch, to be used only if a
 layered planes that actually mean something (for example, a measure and its barycentre on two
 planes).
 
-The package therefore has `active = "journal"`. Switching direction means changing one line in
-`design/tokens/tokens.toml` and rebuilding.
+The package first had `active = "journal"`; it now has `active = "series"` (the decision above).
+Switching direction means changing one line in `design/tokens/tokens.toml` and rebuilding.

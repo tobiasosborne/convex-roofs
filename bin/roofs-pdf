@@ -1,0 +1,95 @@
+#!/usr/bin/env bash
+# bin/roofs-pdf — the PDFs of convex-roofs, from HTML (print/README.md).
+#
+#   bin/roofs-pdf <doc>… | --all [--proof] [--strict] [--tolerant] [--skip-md] [--skip-html]
+#
+#   <doc>        dictionary | nodes | summary | plan | overview
+#   --all        every document (overview only if its HTML exists)
+#   --proof      page PNGs in print/.work/<doc>/pages/, contact sheet print/out/<doc>-contact.png,
+#                first page print/out/<doc>-p001.png
+#   --strict     warnings fail the build (holes, displays set smaller, text in the margin, …)
+#   --tolerant   proofs while sources are in flux: the converter and renderer run tolerant, and
+#                unresolved references and Temml errors become warnings in the PDF build
+#   --skip-md    do not rerun the converter (print/tex2md --all)
+#   --skip-html  do not rerun the renderer (node print/render/render.mjs --all) nor the fidelity check
+#
+# Steps: print/tex2md --all → node print/render/render.mjs --all → fidelity check
+# (.venv/bin/python print/check/fidelity.py --all; skipped with a warning if absent) →
+# node print/build.mjs (Paged.js in headless Chromium, under bin/light) → print/out/<doc>.pdf.
+# Exit status: non-zero if any step or any document fails.
+set -uo pipefail
+cd "$(dirname "$0")/.."
+
+docs=() ; all=0 ; proof=0 ; strict=0 ; tolerant=0 ; skipmd=0 ; skiphtml=0
+for a in "$@"; do
+  case "$a" in
+    --all) all=1 ;;
+    --proof) proof=1 ;;
+    --strict) strict=1 ;;
+    --tolerant) tolerant=1 ;;
+    --skip-md) skipmd=1 ;;
+    --skip-html) skiphtml=1 ;;
+    -h|--help) sed -n '2,22p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+    --*) echo "roofs-pdf: unknown flag $a" >&2; exit 2 ;;
+    dictionary|nodes|summary|plan|overview) docs+=("$a") ;;
+    *) echo "roofs-pdf: unknown document '$a' (dictionary, nodes, summary, plan, overview)" >&2; exit 2 ;;
+  esac
+done
+if (( ! all )) && (( ${#docs[@]} == 0 )); then
+  echo "usage: bin/roofs-pdf <doc>… | --all [--proof] [--strict] [--tolerant] [--skip-md] [--skip-html]" >&2; exit 2
+fi
+
+red=$'\e[31m' ; yel=$'\e[33m' ; grn=$'\e[32m' ; dim=$'\e[2m' ; off=$'\e[0m'
+step() { echo "${dim}── $*${off}"; }
+fail() { echo "${red}✗ roofs-pdf: $*${off}" >&2; exit 1; }
+tol=() ; (( tolerant )) && tol=(--tolerant)
+
+if (( ! skipmd )); then
+  if [[ -x print/tex2md ]]; then
+    step "print/tex2md --all"
+    bin/light -- print/tex2md --all || fail "the converter failed (print/tex2md --all)"
+  else
+    echo "${yel}! print/tex2md is missing: using the Markdown already in print/build/md/${off}"
+  fi
+fi
+if (( ! skiphtml )); then
+  if [[ -f print/render/render.mjs ]]; then
+    step "node print/render/render.mjs --all"
+    bin/light -- node print/render/render.mjs --all "${tol[@]}" || fail "the renderer failed (node print/render/render.mjs --all)"
+  else
+    echo "${yel}! print/render/render.mjs is missing: using the HTML already in print/build/print/${off}"
+  fi
+  if [[ -f print/check/fidelity.py ]]; then
+    step ".venv/bin/python print/check/fidelity.py --all"
+    if ! bin/light -- .venv/bin/python print/check/fidelity.py --all; then
+      (( tolerant )) && echo "${yel}! the fidelity check failed (--tolerant: going on)${off}" || fail "the fidelity check failed"
+    fi
+  else
+    echo "${yel}! print/check/fidelity.py does not exist yet: fidelity not checked${off}"
+  fi
+fi
+
+args=()
+(( all )) && args+=(--all) || args+=("${docs[@]}")
+(( proof )) && args+=(--proof)
+(( strict )) && args+=(--strict)
+(( tolerant )) && args+=(--tolerant)
+step "node print/build.mjs ${args[*]}"
+bin/light -m 6 -- node print/build.mjs "${args[@]}"
+status=$?
+
+# the page count of each PDF written
+echo
+for d in dictionary nodes summary plan overview; do
+  f="print/out/$d.pdf"
+  r="print/.work/$d/report.json"
+  [[ -f "$r" ]] || continue
+  if (( ! all )) && [[ ! " ${docs[*]} " == *" $d "* ]]; then continue; fi
+  ok=$(node -e "const r=require('./$r');process.stdout.write(r.ok?'ok':'failed')")
+  if [[ $ok == ok && -f "$f" ]]; then
+    printf '%s%-11s%s %4s pages  %s\n' "$grn" "$d" "$off" "$(pdfinfo "$f" 2>/dev/null | awk '/^Pages:/{print $2}')" "$f"
+  else
+    printf '%s%-11s%s failed (see %s)\n' "$red" "$d" "$off" "$r"
+  fi
+done
+exit $status

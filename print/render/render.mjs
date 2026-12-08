@@ -1,0 +1,651 @@
+#!/usr/bin/env node
+// render.mjs — house Markdown → HTML for convex-roofs (print/PLAN.md, part B).
+// Adapted from PicoGPT.jl web/src/lib/server/book.js (same owner).
+//
+//   pandoc (+ house.lua) → HTML fragment with <tex-m>/<tex-d> markers → maths by Temml
+//   (MathML, annotate: true, throwOnError: true) → <article> / <section class="node">.
+//
+// API (for the site, delegate F):
+//   renderDoc(mdPath, opts)      -> {html, meta, toc, warnings, unresolved, mathErrors, counts}
+//   renderCollection(mdDir, opts)-> {html, meta, toc, warnings, unresolved, mathErrors, counts, nodes:[…]}
+//   printDocument(name, opts)    -> {html (standalone page), …}   (one print document)
+//   buildAll(opts)               -> report                         (what the CLI --all does)
+//
+// CLI:  node print/render/render.mjs --all [--tolerant] [--md DIR] [--out DIR]
+//       node print/render/render.mjs --doc nodes|dictionary|summary|plan|overview [--tolerant]
+
+import { execFileSync } from 'node:child_process';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import temml from 'temml';
+
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+export const PRINT = path.resolve(HERE, '..');
+export const REPO = path.resolve(PRINT, '..');
+export const BUILD = path.join(PRINT, 'build');
+const FILTER = path.join(HERE, 'house.lua');
+
+// ── macros: print/macros.js (delegate A), else the stub built from nodes/macros.tex ──
+async function loadMacros() {
+	const main = path.join(PRINT, 'macros.js');
+	const file = fs.existsSync(main) ? main : path.join(HERE, 'macros-stub.js');
+	const mod = await import(pathToFileURL(file).href);
+	return { MACROS: mod.MACROS ?? mod.default ?? {}, source: path.relative(REPO, file) };
+}
+const { MACROS, source: MACRO_SOURCE } = await loadMacros();
+export { MACROS, MACRO_SOURCE };
+
+// ── the printed documents ──────────────────────────────────────────────────
+// CR numbers as in design/specimens/build_print.py (CR 4 is the survey report, not printed here).
+export const DOCS = {
+	dictionary: { docnumber: 'CR 1', shorttitle: 'Dictionary', shape: 'journal' },
+	summary: { docnumber: 'CR 2', shorttitle: 'Summary of the current state', shape: 'working' },
+	nodes: { docnumber: 'CR 3', shorttitle: 'Theory nodes', shape: 'journal' },
+	plan: { docnumber: 'CR 5', shorttitle: 'Argument plan', shape: 'working' },
+	overview: { docnumber: 'CR 6', shorttitle: 'Overview', shape: 'working' },
+};
+
+export class MathError extends Error {
+	constructor(doc, errors) {
+		super(errors.map((e) => `${doc}: Temml: ${e.message}\n    formula: ${e.tex}`).join('\n'));
+		this.name = 'MathError';
+		this.doc = doc;
+		this.errors = errors;
+	}
+}
+
+const firstWord = (s) => (s ?? '').replace(/[*_`]/g, '').trim().split(/[\s,;.(]+/)[0]?.toLowerCase() ?? '';
+const escHtml = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const unescape = (s) => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&');
+
+function pandocBin() {
+	if (process.env.PANDOC) return process.env.PANDOC;
+	return 'pandoc';
+}
+
+// ── front matter: the `macros:` map (pandoc would read its values as Markdown) ──
+export function frontMatter(src) {
+	const m = src.match(/^---\r?\n([\s\S]*?)\r?\n(?:---|\.\.\.)\s*(?:\r?\n|$)/);
+	return m ? m[1] : '';
+}
+
+function yamlScalar(v) {
+	v = v.trim();
+	if (v.startsWith("'")) return v.slice(1, v.lastIndexOf("'")).replace(/''/g, "'");
+	if (v.startsWith('"')) return JSON.parse(v.slice(0, v.lastIndexOf('"') + 1));
+	return v.replace(/\s+#.*$/, '');
+}
+
+export function docMacros(src) {
+	const fm = frontMatter(src);
+	const out = {};
+	const lines = fm.split(/\r?\n/);
+	const k = lines.findIndex((l) => /^macros:\s*$/.test(l));
+	if (k < 0) {
+		const inline = fm.match(/^macros:\s*\{(.*)\}\s*$/m);
+		if (inline) for (const part of inline[1].split(/,(?=\s*['"\\])/)) {
+			const kv = part.match(/^\s*('(?:[^']|'')*'|"(?:[^"\\]|\\.)*"|[^:]+):\s*(.*)$/);
+			if (kv) out[yamlScalar(kv[1])] = yamlScalar(kv[2]);
+		}
+		return out;
+	}
+	for (const l of lines.slice(k + 1)) {
+		if (!/^\s+\S/.test(l)) break;
+		if (/^\s*#/.test(l)) continue;
+		const kv = l.match(/^\s+('(?:[^']|'')*'|"(?:[^"\\]|\\.)*"|[^:\s][^:]*):\s*(.*)$/);
+		if (!kv) continue;
+		out[yamlScalar(kv[1])] = yamlScalar(kv[2]);
+	}
+	return out;
+}
+
+// ── maths ───────────────────────────────────────────────────────────────────
+function makeTex(docName, macros, opts, errors, warnings) {
+	return function tex(src, display, original) {
+		try {
+			let out = temml.renderToString(src, {
+				displayMode: display,
+				macros: { ...macros },
+				throwOnError: true,
+				annotate: true,
+				wrap: display ? 'none' : 'tex',
+			});
+			if (original !== undefined && original !== src) {
+				// the annotation carries the TeX as written, not the numbered copy given to Temml
+				out = out.replace(/(<annotation encoding="application\/x-tex">)[\s\S]*?(<\/annotation>)/,
+					(_, a, b) => a + escHtml(original).replace(/"/g, '&quot;') + b);
+			}
+			return out;
+		} catch (e) {
+			const err = { doc: docName, tex: original ?? src, message: e.message.split('\n')[0] };
+			errors.push(err);
+			if (opts.tolerant) warnings.push(`Temml error (tolerated): ${err.message} in ${err.tex}`);
+			return `<span class="math-error" data-tex="${escHtml(original ?? src)}">${escHtml(original ?? src)}</span>`;
+		}
+	};
+}
+
+function renderMath(html, tex) {
+	html = html.replace(/<tex-d data-src="([^"]*)">([\s\S]*?)<\/tex-d>/g,
+		(_, orig, body) => tex(unescape(body), true, unescape(orig)));
+	html = html.replace(/<tex-m>([\s\S]*?)<\/tex-m>/g, (_, body) => tex(unescape(body), false));
+	// inline maths and the punctuation after it do not part at a line break
+	html = html.replace(/(<math\b(?![^>]*display="block")[^>]*>(?:(?!<\/math>)[\s\S])*<\/math>)([.,;:!?)]+)/g,
+		'<span class="math-punct">$1$2</span>');
+	return html;
+}
+
+// ── pandoc ──────────────────────────────────────────────────────────────────
+let indexFile = null;
+function writeIndex(index) {
+	// the filter reads the index from a file: one per process, under print/build/.render/
+	const dir = path.join(BUILD, '.render');
+	fs.mkdirSync(dir, { recursive: true });
+	const f = path.join(dir, `index-${process.pid}-${(indexFile = (indexFile ?? 0) + 1)}.json`);
+	fs.writeFileSync(f, JSON.stringify(index));
+	process.once('exit', () => { try { fs.rmSync(f); } catch {} });
+	return f;
+}
+
+function runPandoc(mdPath, meta) {
+	const args = ['--from', 'markdown+smart', '--to', 'html5', '--wrap=none', '--lua-filter', FILTER];
+	for (const [k, v] of Object.entries(meta)) if (v !== undefined && v !== null && v !== '') args.push('-M', `${k}=${v}`);
+	args.push(mdPath);
+	try {
+		return execFileSync(pandocBin(), args, { encoding: 'utf8', maxBuffer: 256 << 20, stdio: ['ignore', 'pipe', 'pipe'] });
+	} catch (e) {
+		throw new Error(`pandoc failed on ${mdPath}:\n${e.stderr || e.message}`);
+	}
+}
+
+/** The rows of dag.md: Map id -> first word of the status cell. Cells are split at unescaped `|`. */
+export function dagRows(dagPath = path.join(REPO, 'dag.md')) {
+	const rows = new Map();
+	if (!fs.existsSync(dagPath)) return rows;
+	for (const line of fs.readFileSync(dagPath, 'utf8').split('\n')) {
+		const m = line.match(/^\|\s*([a-z]{2}-[a-z0-9-]+)(?:\s*★)?\s*\|/);
+		if (!m) continue;
+		const cells = line.trim().replace(/^\|/, '').replace(/\|$/, '').split(/(?<!\\)\|/).map((c) => c.trim());
+		rows.set(m[1], cells.length >= 4 ? firstWord(cells[3]) : '');
+	}
+	return rows;
+}
+export const dagIds = (dagPath) => [...dagRows(dagPath).keys()];
+
+export function dictIds(dictMd) {
+	if (!dictMd || !fs.existsSync(dictMd)) return null;
+	const src = fs.readFileSync(dictMd, 'utf8');
+	const ids = new Set();
+	for (const m of src.matchAll(/\{([^{}\n]*)\}/g)) for (const id of m[1].matchAll(/(?:^|\s)#([\w:.-]+)/g)) ids.add(id[1]);
+	return [...ids];
+}
+
+function makeIndex(mdRoot) {
+	const nodesDir = path.join(mdRoot, 'nodes');
+	const present = fs.existsSync(nodesDir) ? fs.readdirSync(nodesDir).filter((f) => f.endsWith('.md')).map((f) => f.slice(0, -3)) : [];
+	const index = { present, dag: dagIds() };
+	const dict = dictIds(path.join(mdRoot, 'dictionary.md'));
+	if (dict) index.dict = dict;
+	return index;
+}
+
+const cachedIndex = new Map();
+function indexPath(mdRoot, opts) {
+	if (opts.indexPath) return opts.indexPath;
+	if (opts.index) return writeIndex(opts.index);
+	const key = path.resolve(mdRoot);
+	if (!cachedIndex.has(key)) cachedIndex.set(key, writeIndex(makeIndex(mdRoot)));
+	return cachedIndex.get(key);
+}
+
+function guessMdRoot(mdPath) {
+	const dir = path.dirname(path.resolve(mdPath));
+	return path.basename(dir) === 'nodes' ? path.dirname(dir) : dir;
+}
+
+// ── one Markdown file ───────────────────────────────────────────────────────
+/**
+ * Render one house-Markdown file to an HTML fragment.
+ * opts: {tolerant, kind:'node'|'doc', nodeHref:'#%s', dictHref:'dictionary.html#%s', mdRoot, index, name,
+ *        status (status that wins over the file's, for nodes)}
+ * Returns {html, body, meta, toc, warnings, unresolved, mathErrors, counts}. For a node, html is the
+ * <section class="node">; for a document, the <article class="doc">.
+ * Throws MathError on a formula Temml refuses (unless opts.tolerant).
+ */
+export function renderDoc(mdPath, opts = {}) {
+	const src = fs.readFileSync(mdPath, 'utf8');
+	const mdRoot = opts.mdRoot ?? guessMdRoot(mdPath);
+	const isNode = opts.kind ? opts.kind === 'node' : /^id:\s*\S/m.test(frontMatter(src));
+	const name = opts.name ?? path.basename(mdPath, '.md');
+	const docName = isNode ? `nodes/${name}` : name;
+	const nodeHref = opts.nodeHref ?? (isNode || name === 'nodes' ? '#%s' : 'nodes.html#%s');
+	const dictHref = opts.dictHref ?? (name === 'dictionary' ? '#%s' : 'dictionary.html#%s');
+	let out = runPandoc(mdPath, {
+		kind: isNode ? 'node' : 'doc',
+		nodehref: nodeHref,
+		dicthref: dictHref,
+		index: indexPath(mdRoot, opts),
+	});
+	const mm = out.match(/<!--DOCMETA (.*?)-->\n?/);
+	const meta = mm ? JSON.parse(mm[1]) : {};
+	// an empty Lua table is encoded as {}: lists are normalised here
+	for (const k of ['warnings', 'toc']) if (!Array.isArray(meta[k])) meta[k] = [];
+	out = out.replace(/<!--DOCMETA .*?-->\n?/, '');
+	out = out.replace(/<p><!--CONT-->\s*/g, '<p class="continued">');
+
+	const warnings = [...(meta.warnings ?? [])].map((w) => `${docName}: ${w}`);
+	const unresolved = (meta.warnings ?? []).filter((w) => /^unresolved reference/.test(w)).map((w) => w.replace(/^unresolved reference (to (node|dictionary entry) )?/, ''));
+	const macros = { ...MACROS, ...docMacros(src), ...(opts.macros ?? {}) };
+	const mathErrors = [];
+	const tex = makeTex(docName, macros, opts, mathErrors, warnings);
+	let body = renderMath(out, tex);
+	const fix = (s) => (s ? renderMath(s, tex) : s);
+	meta.titleHtml = fix(meta.titleHtml);
+	meta.subtitleHtml = fix(meta.subtitleHtml);
+	meta.depends = fix(meta.depends);
+	meta.statusNote = fix(meta.statusNote);
+	for (const t of meta.toc ?? []) t.html = fix(t.html);
+	if (mathErrors.length && !opts.tolerant) throw new MathError(docName, mathErrors);
+	const xr = (h) => resolveXrefs(h ?? '', { ...opts, mdRoot, nodeHref, self: isNode ? (opts.name ?? name) : null, selfTargets: meta.targets }, warnings, unresolved, docName);
+	body = xr(body);
+	if (meta.depends) meta.depends = xr(meta.depends);
+
+	const counts = { ...(meta.counts ?? {}), math: (body.match(/<math\b/g) ?? []).length + countMath(meta) };
+	if (isNode && !Array.isArray(meta.targets)) rememberTargets(mdPath, meta.targets);
+	const res = { body, meta, toc: meta.toc ?? [], warnings, unresolved, mathErrors, counts, name, docName, src: mdPath };
+	if (opts.registry && !isNode) resolveAcrossNodes(res, opts.registry, nodeHref, opts.xrefHref);
+	res.html = isNode ? nodeSection(res, opts) : docArticle(res, opts);
+	return res;
+}
+
+// ── references to a label of another node: `@node:label` ─────────────────────
+const nodeTargetCache = new Map();   // path of the node's .md -> {mtime, targets}
+
+/** The targets (local id -> {text, kind, href}) of a node, from a render of that node. */
+export function nodeTargets(mdRoot, node) {
+	const file = path.join(mdRoot, 'nodes', `${node}.md`);
+	if (!fs.existsSync(file)) return null;
+	const mtime = fs.statSync(file).mtimeMs;
+	const hit = nodeTargetCache.get(file);
+	if (hit && hit.mtime === mtime) return hit.targets;
+	const r = renderDoc(file, { mdRoot, kind: 'node', name: node, tolerant: true, noXref: true });
+	return r.meta.targets;
+}
+
+function rememberTargets(file, targets) {
+	if (fs.existsSync(file)) nodeTargetCache.set(file, { mtime: fs.statSync(file).mtimeMs, targets });
+}
+
+function resolveXrefs(html, opts, warnings, unresolved, docName) {
+	if (opts.noXref) return html;
+	return html.replace(/<a class="ref xref" data-xref="([^"]+)" data-mode="(\w+)">[^<]*<\/a>/g, (all, ref, mode) => {
+		const k = ref.indexOf(':');
+		const node = ref.slice(0, k), label = ref.slice(k + 1);
+		const t = (opts.self === node ? opts.selfTargets : null) ?? nodeTargets(opts.mdRoot, node);
+		const target = t && !Array.isArray(t) ? t[label] : null;
+		if (!target) {
+			warnings.push(`${docName}: unresolved reference ${ref}`);
+			unresolved.push(ref);
+			return `<a class="ref unresolved" data-ref="${escHtml(ref)}">@${escHtml(ref)}</a>`;
+		}
+		const anchor = target.href.replace(/^#/, '');
+		const href = opts.xrefHref ? opts.xrefHref(node, anchor) : opts.nodeHref.replace('%s', anchor);
+		const text = mode === 'SuppressAuthor' && target.kind === 'eq' ? target.text.replace(/[()]/g, '') : target.text;
+		return `<a class="ref ref-${target.kind} ref-other" data-node="${escHtml(node)}" href="${escHtml(href)}">${escHtml(text)}</a>`;
+	});
+}
+
+/**
+ * Labels were global in the LaTeX collection: a node may cite another node's equation by its bare
+ * label. An unresolved @label is looked up in every node of the registry (Map node -> targets);
+ * if exactly one node has it, the reference goes there.
+ */
+export function resolveAcrossNodes(r, registry, nodeHref = '#%s', xrefHref = null) {
+	if (!registry || !r.unresolved.length) return r;
+	const fix = (h) => h.replace(/<a class="ref unresolved" data-ref="([^"]+)">[^<]*<\/a>/g, (all, ref) => {
+		const key = unescape(ref);
+		const cands = [key, key.replace(/^(eq|sec):/, '$1-')];
+		const hits = [];
+		for (const [node, t] of registry) {
+			if (node === r.name || !t || Array.isArray(t)) continue;
+			for (const c of cands) if (t[c]) { hits.push([node, t[c]]); break; }
+		}
+		if (hits.length !== 1) return all;
+		const [node, target] = hits[0];
+		const anchor = target.href.replace(/^#/, '');
+		const href = xrefHref ? xrefHref(node, anchor) : nodeHref.replace('%s', anchor);
+		const k = r.unresolved.indexOf(key);
+		if (k >= 0) r.unresolved.splice(k, 1);
+		const w = r.warnings.findIndex((x) => x.endsWith(`unresolved reference ${key}`));
+		if (w >= 0) r.warnings[w] = `${r.docName}: ${key} is a label of ${node}, cited without its node; linked there`;
+		return `<a class="ref ref-${target.kind} ref-other" data-node="${escHtml(node)}" href="${escHtml(href)}">${escHtml(target.text)}</a>`;
+	});
+	r.body = fix(r.body);
+	if (r.html) r.html = fix(r.html);
+	return r;
+}
+
+function countMath(meta) {
+	let n = 0;
+	for (const k of ['titleHtml', 'subtitleHtml', 'depends']) n += ((meta[k] ?? '').match(/<math\b/g) ?? []).length;
+	return n;
+}
+
+// ── nodes ───────────────────────────────────────────────────────────────────
+
+
+function nodeSection(r, opts) {
+	const m = r.meta;
+	const id = m.id ?? r.name;
+	const fileStatus = firstWord(m.status);
+	const status = opts.status ? firstWord(opts.status) : fileStatus;
+	r.status = status;
+	r.fileStatus = fileStatus;
+	const differs = opts.status && fileStatus && fileStatus !== status;
+	if (differs) r.warnings.push(`nodes/${id}: status in dag.md is "${status}", the file says "${fileStatus}"`);
+	const notInDag = opts.inDag === false;
+	const statusDd = `<dd class="status" data-status="${escHtml(status)}">${escHtml(status || 'unknown')}` +
+		(differs ? ` <span class="status-file" data-status="${escHtml(fileStatus)}">(the node file says ${escHtml(fileStatus)})</span>` : '') +
+		(m.statusNote ? ` <span class="status-note">${m.statusNote}</span>` : '') +
+		(notInDag ? ' <span class="status-note">(not a row of <code>dag.md</code>)</span>' : '') + '</dd>';
+	const dep = (m.companion ? `<dt>Companion of</dt><dd class="companion"><a class="ref ref-node" href="${escHtml((opts.nodeHref ?? '#%s').replace('%s', m.companion))}">${escHtml(m.companion)}</a></dd>` : '') +
+		(m.depends ? `<dt>Depends on</dt><dd class="depends">${m.depends}</dd>` : '');
+	return `<section class="node" id="${escHtml(id)}" data-status="${escHtml(status)}"${differs ? ` data-status-file="${escHtml(fileStatus)}"` : ''}${notInDag ? ' data-in-dag="false"' : ''}>\n` +
+		`<header class="nodehead"><span class="node-id">${escHtml(id)}</span>` +
+		`<h2 class="node-title" id="${escHtml(id)}-title">${m.titleHtml ?? escHtml(id)}</h2>` +
+		`<dl class="node-meta"><dt>Status</dt>${statusDd}${dep}</dl></header>\n` +
+		r.body.trim() + '\n</section>';
+}
+
+/** _order.json in any of the shapes [id…], [{id,status}…], [[id,status]…], {order:[…]}, {id:status}. */
+export function readOrder(file) {
+	if (!fs.existsSync(file)) return null;
+	let data = JSON.parse(fs.readFileSync(file, 'utf8'));
+	if (data && !Array.isArray(data)) data = data.order ?? data.nodes ?? Object.entries(data).map(([id, status]) => ({ id, status }));
+	return data.map((x) => (typeof x === 'string' ? { id: x } : Array.isArray(x) ? { id: x[0], status: x[1] } : { id: x.id, status: x.status }));
+}
+
+/**
+ * Render the node collection: every <id>.md in mdDir (the nodes directory), in the order of
+ * mdDir/_order.json, the status from _order.json winning over the file's own.
+ */
+export function renderCollection(mdDir, opts = {}) {
+	const mdRoot = opts.mdRoot ?? path.dirname(path.resolve(mdDir));
+	const files = fs.readdirSync(mdDir).filter((f) => f.endsWith('.md')).sort();
+	const ids = files.map((f) => f.slice(0, -3));
+	const order = readOrder(path.join(mdDir, '_order.json'));
+	const warnings = [];
+	let seq;
+	if (order) {
+		seq = order.filter((o) => ids.includes(o.id));
+		for (const id of ids) if (!order.some((o) => o.id === id)) {
+			warnings.push(`nodes: ${id}.md is not in _order.json; set at the end`);
+			seq.push({ id });
+		}
+	} else {
+		warnings.push('nodes: no _order.json; nodes in alphabetical order');
+		seq = ids.map((id) => ({ id }));
+	}
+	const dag = opts.dag ?? dagRows();
+	for (const o of seq) {
+		const d = dag.get(o.id);
+		o.inDag = dag.size ? dag.has(o.id) : o.in_dag;
+		if (d && firstWord(o.status) !== d) {
+			if (o.status !== undefined) warnings.push(`nodes: _order.json gives ${o.id} the status "${o.status}", dag.md says "${d}"; dag.md used`);
+			o.status = d;
+		}
+	}
+	const nodes = [];
+	const mathErrors = [];
+	for (const o of seq) {
+		try {
+			const r = renderDoc(path.join(mdDir, `${o.id}.md`), { ...opts, kind: 'node', mdRoot, status: o.status, inDag: o.inDag, name: o.id, nodeHref: opts.nodeHref ?? '#%s' });
+			nodes.push(r);
+		} catch (e) {
+			if (e instanceof MathError) { mathErrors.push(...e.errors); continue; }
+			throw e;
+		}
+	}
+	if (mathErrors.length) throw new MathError('nodes', mathErrors);
+	const registry = new Map(nodes.map((n) => [n.name, n.meta.targets]));
+	for (const n of nodes) resolveAcrossNodes(n, registry, opts.nodeHref ?? '#%s', opts.xrefHref);
+	for (const n of nodes) warnings.push(...n.warnings);
+	const meta = {
+		title: 'Theory nodes',
+		subtitle: 'Convex roofs as measures, operators and bosons',
+		date: opts.date ?? new Date().toISOString().slice(0, 10),
+		doc: 'nodes',
+		count: nodes.length,
+	};
+	const toc = nodes.map((n) => ({ level: 2, id: n.meta.id ?? n.name, text: n.meta.title, html: n.meta.titleHtml, status: n.status, fileStatus: n.fileStatus }));
+	const res = {
+		name: 'nodes', docName: 'nodes', meta, toc, nodes, warnings, registry,
+		unresolved: nodes.flatMap((n) => n.unresolved.map((u) => `${n.name}: ${u}`)),
+		mathErrors: nodes.flatMap((n) => n.mathErrors),
+		counts: sumCounts(nodes.map((n) => n.counts)),
+	};
+	const intro = '<p class="collection-intro">Each section is one node of the node graph (<code>dag.md</code>); ' +
+		'the status shown is the one in <code>dag.md</code>. Nothing is proved unless its status is <em>accepted</em>. ' +
+		'Notation: the dictionary.</p>';
+	res.body = intro + '\n' + nodes.map((n) => n.html).join('\n');
+	res.html = docArticle(res, { ...opts, contents: nodesContents(toc) });
+	return res;
+}
+
+function sumCounts(list) {
+	const out = {};
+	for (const c of list) for (const [k, v] of Object.entries(c ?? {})) out[k] = (out[k] ?? 0) + v;
+	return out;
+}
+
+function nodesContents(toc) {
+	return '<nav class="contents" aria-label="Contents"><h2 class="contents-title no-outline">Contents</h2><ol class="contents-nodes">' +
+		toc.map((t) => `<li><a href="#${escHtml(t.id)}"><span class="node-id">${escHtml(t.id)}</span> <span class="toc-title">${t.html ?? escHtml(t.text ?? '')}</span></a>` +
+			` <span class="status" data-status="${escHtml(t.status ?? '')}">${escHtml(t.status ?? '')}</span></li>`).join('') +
+		'</ol></nav>';
+}
+
+function docContents(toc, want = false) {
+	const items = toc.filter((t) => t.level <= 3);
+	if (!want && items.filter((t) => t.level === 2 && t.num).length < 3) return '';
+	let h = '<nav class="contents" aria-label="Contents"><h2 class="contents-title no-outline">Contents</h2><ol class="contents-sections">';
+	let open = false;
+	for (const t of items) {
+		const a = `<a href="#${escHtml(t.id)}">${t.num ? `<span class="secno">${escHtml(t.num)}</span> ` : ''}${t.html}</a>`;
+		if (t.level === 2) {
+			if (open) { h += '</ol></li>'; open = false; }
+			h += `<li>${a}`;
+			const next = items[items.indexOf(t) + 1];
+			if (next && next.level === 3) { h += '<ol>'; open = true; } else h += '</li>';
+		} else if (open) h += `<li>${a}</li>`;
+	}
+	if (open) h += '</ol></li>';
+	return h + '</ol></nav>';
+}
+
+// ── the title block ─────────────────────────────────────────────────────────
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+
+export function datelineParts(meta) {
+	const text = [meta.date, meta.title].filter(Boolean).join(' ');
+	let date = null;
+	const iso = (meta.date ?? '').match(/(\d{4})-(\d{2})-(\d{2})/);
+	if (iso) date = `${+iso[3]} ${MONTHS[+iso[2] - 1]} ${iso[1]}`;
+	else {
+		const long = (meta.date ?? '').match(/(\d{1,2})\s+(January|February|March|April|May|June|July|August|September|October|November|December)\s+(\d{4})/);
+		if (long) date = `${+long[1]} ${long[2]} ${long[3]}`;
+	}
+	let version = meta.version ?? null;
+	if (!version) {
+		const v = text.match(/[Vv]ersion\s*(\d+)/) ?? (meta.date ?? '').match(/\(v(\d+)\b/);
+		if (v) version = v[1];
+	}
+	return { date, version };
+}
+
+function cleanTitle(html, version) {
+	if (!html) return html;
+	return version ? html.replace(/,?\s*\(?[Vv]ersion\s*\d+\)?\s*$/, '') : html;
+}
+
+function titleBlock(r, info) {
+	const m = r.meta;
+	const { date, version } = datelineParts(m);
+	let title = cleanTitle(m.titleHtml ?? escHtml(m.title ?? info.shorttitle), version);
+	let subtitle = m.subtitleHtml ?? (m.subtitle ? escHtml(m.subtitle) : null);
+	if (!subtitle && title.includes(': ')) {
+		// "Argument plan: convex roofs as …" → title "Argument plan", subtitle "Convex roofs as …"
+		const k = title.indexOf(': ');
+		const head = title.slice(0, k), tail = title.slice(k + 2);
+		if (!/<[^>]*$/.test(head)) {
+			title = head;
+			subtitle = tail.charAt(0).toUpperCase() + tail.slice(1);
+		}
+	}
+	const parts = [];
+	if (r.name === 'nodes') parts.push(`${m.count} node${m.count === 1 ? '' : 's'}`);
+	else if (version) parts.push(`Version ${version}`);
+	if (date) parts.push(date);
+	return '<header class="titleblock">\n' +
+		`<p class="idbox">${escHtml(info.docnumber)}</p>\n` +
+		`<p class="dateline">${parts.map(escHtml).join(' · ')}</p>\n` +
+		`<h1 class="title" id="title">${title}</h1>\n` +
+		(subtitle ? `<p class="subtitle">${subtitle}</p>\n` : '') +
+		'<hr class="title-rule">\n</header>';
+}
+
+function docArticle(r, opts) {
+	const name = r.meta.doc ?? r.name;
+	const info = DOCS[name] ?? { docnumber: r.meta.docnumber ?? '', shorttitle: r.meta.shorttitle ?? r.meta.title ?? name, shape: 'working' };
+	if (r.meta.docnumber && DOCS[name] && r.meta.docnumber.replace(/\s+/g, ' ') !== info.docnumber) {
+		r.warnings.push(`${name}: front matter docnumber "${r.meta.docnumber}" differs from ${info.docnumber}; ${info.docnumber} used`);
+	}
+	const shorttitle = r.meta.shorttitle ?? info.shorttitle;
+	const contents = opts.contents ?? docContents(r.toc ?? [], /^(true|yes|1)$/i.test(r.meta.wantToc ?? ''));
+	return `<article class="doc" data-doc="${escHtml(name)}" data-shape="${info.shape}" data-shorttitle="${escHtml(shorttitle)}">\n` +
+		titleBlock(r, info) + '\n' + (contents ? contents + '\n' : '') + r.body.trim() + '\n</article>';
+}
+
+// ── print documents ─────────────────────────────────────────────────────────
+function standalone(r) {
+	const name = r.meta.doc ?? r.name;
+	const info = DOCS[name] ?? {};
+	const title = `${info.docnumber ?? ''} ${(r.meta.title ?? info.shorttitle ?? name).replace(/<[^>]+>/g, '')}`.trim();
+	return '<!doctype html>\n<html lang="en" data-direction="series">\n<head>\n<meta charset="utf-8">\n' +
+		'<meta name="viewport" content="width=device-width, initial-scale=1">\n' +
+		`<title>${escHtml(title)}</title>\n` +
+		'<meta name="generator" content="convex-roofs print/render (pandoc + Temml)">\n' +
+		'<link rel="stylesheet" href="../styles/print.css">\n</head>\n<body>\n' + r.html + '\n</body>\n</html>\n';
+}
+
+/** Render one print document by name from mdRoot (default print/build/md). */
+export function printDocument(name, opts = {}) {
+	const mdRoot = opts.mdRoot ?? path.join(BUILD, 'md');
+	let r;
+	if (name === 'nodes') r = renderCollection(path.join(mdRoot, 'nodes'), { ...opts, mdRoot });
+	else r = renderDoc(path.join(mdRoot, `${name}.md`), { ...opts, mdRoot, kind: 'doc', name });
+	r.page = standalone(r);
+	return r;
+}
+
+function copyAssets(outRoot, warnings) {
+	const styles = path.join(PRINT, 'styles');
+	const sOut = path.join(outRoot, 'styles');
+	fs.mkdirSync(sOut, { recursive: true });
+	if (fs.existsSync(styles)) {
+		for (const f of fs.readdirSync(styles).filter((f) => f.endsWith('.css'))) fs.copyFileSync(path.join(styles, f), path.join(sOut, f));
+		if (!fs.existsSync(path.join(styles, 'print.css'))) warnings.push('print/styles/print.css does not exist yet (delegate D)');
+	} else warnings.push('print/styles/ does not exist yet (delegate D): the print pages have no stylesheet');
+	const fonts = path.join(REPO, 'design', 'fonts', 'web');
+	const fOut = path.join(outRoot, 'fonts');
+	fs.mkdirSync(fOut, { recursive: true });
+	for (const f of fs.readdirSync(fonts).filter((f) => f.endsWith('.woff2'))) fs.copyFileSync(path.join(fonts, f), path.join(fOut, f));
+}
+
+/** What `--all` does. Returns the report (also written to <out>/print/report.json). */
+export function buildAll(opts = {}) {
+	const mdRoot = opts.mdRoot ?? path.join(BUILD, 'md');
+	const outRoot = opts.outRoot ?? BUILD;
+	const outDir = path.join(outRoot, 'print');
+	fs.mkdirSync(outDir, { recursive: true });
+	const report = {
+		generated: new Date().toISOString(), tolerant: !!opts.tolerant, macros: MACRO_SOURCE,
+		mdRoot: path.relative(REPO, mdRoot), docs: {}, warnings: [], unresolved: [], mathErrors: [], ok: true,
+	};
+	copyAssets(outRoot, report.warnings);
+	let registry = null;
+	for (const name of ['nodes', 'dictionary', 'summary', 'plan', 'overview']) {
+		const exists = name === 'nodes' ? fs.existsSync(path.join(mdRoot, 'nodes')) : fs.existsSync(path.join(mdRoot, `${name}.md`));
+		if (!exists) {
+			if (name !== 'overview') report.warnings.push(`${name}: no Markdown in ${path.relative(REPO, mdRoot)}; not built`);
+			continue;
+		}
+		const entry = { file: `print/${name}.html` };
+		try {
+			const r = printDocument(name, { ...opts, mdRoot, registry });
+			if (name === 'nodes') registry = r.registry;
+			fs.writeFileSync(path.join(outDir, `${name}.html`), r.page);
+			Object.assign(entry, {
+				ok: true,
+				counts: r.counts,
+				maths: r.counts.math,
+				numberedDisplays: r.counts.numbered ?? 0,
+				warnings: r.warnings,
+				unresolved: r.unresolved,
+				mathErrors: r.mathErrors,
+			});
+			if (name === 'nodes') entry.nodes = r.nodes.map((n) => ({ id: n.name, status: n.status, fileStatus: n.fileStatus, counts: n.counts, unresolved: n.unresolved, mathErrors: n.mathErrors.length }));
+			report.warnings.push(...r.warnings);
+			report.unresolved.push(...r.unresolved.map((u) => `${name}: ${u}`));
+			report.mathErrors.push(...r.mathErrors);
+		} catch (e) {
+			report.ok = false;
+			entry.ok = false;
+			entry.error = e.message;
+			if (e instanceof MathError) report.mathErrors.push(...e.errors);
+			else report.warnings.push(`${name}: ${e.message}`);
+		}
+		report.docs[name] = entry;
+	}
+	fs.writeFileSync(path.join(outDir, 'report.json'), JSON.stringify(report, null, 2) + '\n');
+	return report;
+}
+
+// ── CLI ─────────────────────────────────────────────────────────────────────
+function main(argv) {
+	const opts = { tolerant: argv.includes('--tolerant') };
+	const val = (flag) => { const k = argv.indexOf(flag); return k >= 0 ? argv[k + 1] : undefined; };
+	if (val('--md')) opts.mdRoot = path.resolve(val('--md'));
+	if (val('--out')) opts.outRoot = path.resolve(val('--out'));
+	if (argv.includes('--all')) {
+		const rep = buildAll(opts);
+		for (const [name, d] of Object.entries(rep.docs)) {
+			if (d.ok) console.log(`ok   ${name}: ${d.maths} formulas, ${d.numberedDisplays} numbered displays, ${d.unresolved.length} unresolved, ${d.warnings.length} warnings`);
+			else console.error(`FAIL ${name}:\n${d.error}`);
+		}
+		for (const w of rep.warnings) console.warn(`\x1b[33mwarn\x1b[0m ${w}`);
+		console.log(`report: ${path.relative(process.cwd(), path.join(opts.outRoot ?? BUILD, 'print', 'report.json'))}`);
+		return rep.ok ? 0 : 1;
+	}
+	const doc = val('--doc');
+	if (doc) {
+		try {
+			const r = printDocument(doc, opts);
+			const outDir = path.join(opts.outRoot ?? BUILD, 'print');
+			fs.mkdirSync(outDir, { recursive: true });
+			fs.writeFileSync(path.join(outDir, `${doc}.html`), r.page);
+			for (const w of r.warnings) console.warn(`\x1b[33mwarn\x1b[0m ${w}`);
+			console.log(`ok   ${doc}: ${r.counts.math} formulas`);
+			return 0;
+		} catch (e) {
+			console.error(e.message);
+			return 1;
+		}
+	}
+	console.error('usage: node print/render/render.mjs --all [--tolerant] [--md DIR] [--out DIR]\n       node print/render/render.mjs --doc <name> [--tolerant]');
+	return 2;
+}
+
+if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) process.exit(main(process.argv.slice(2)));

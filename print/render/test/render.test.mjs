@@ -1,0 +1,148 @@
+// node --test print/render/test/   — the renderer on its fixtures (print/render/fixtures/).
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { renderDoc, renderCollection, printDocument, buildAll, MathError, docMacros } from '../render.mjs';
+
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+const FX = path.resolve(HERE, '..', 'fixtures');
+const dag = new Map([['fx-alpha', 'accepted'], ['fx-beta', 'accepted']]);
+const nodes = renderCollection(path.join(FX, 'nodes'), { mdRoot: FX, dag });
+const alpha = nodes.nodes.find((n) => n.name === 'fx-alpha');
+const beta = nodes.nodes.find((n) => n.name === 'fx-beta');
+const strip = (h) => h.replace(/<math[\s\S]*?<\/math>/g, '<math/>');
+
+test('collection follows _order.json and its status wins over the file', () => {
+	assert.deepEqual(nodes.nodes.map((n) => n.name), ['fx-beta', 'fx-alpha']);
+	assert.match(beta.html, /<section class="node" id="fx-beta" data-status="accepted" data-status-file="draft">/);
+	assert.match(beta.html, /<span class="status-file" data-status="draft">/);
+	assert.ok(nodes.warnings.some((w) => /status in dag.md is "accepted", the file says "draft"/.test(w)));
+	assert.match(nodes.html, /<article class="doc" data-doc="nodes" data-shape="journal" data-shorttitle="Theory nodes">/);
+	assert.match(nodes.html, /<p class="idbox">CR 3<\/p>/);
+	assert.match(nodes.html, /<nav class="contents"/);
+});
+
+test('step tags come from the nesting; qed steps in small capitals', () => {
+	const h = strip(alpha.html);
+	const tags = [...h.matchAll(/<div class="step( qed)?"(?: id="([^"]*)")? data-level="(\d)"><span class="step-tag">(.*?)<\/span><div/g)]
+		.map((m) => [m[2] ?? '', m[3], m[4]]);
+	assert.deepEqual(tags, [
+		['fx-alpha-s1', '1', '⟨1⟩1.'],
+		['fx-alpha-s1-1', '2', '⟨2⟩1.'],
+		['', '2', '⟨2⟩<span class="sc">qed</span>.'],
+		['fx-alpha-s2', '1', '⟨1⟩2.'],
+		['', '1', '⟨1⟩<span class="sc">qed</span>.'],
+	]);
+	assert.match(h, /<span class="pf-label">Proof:<\/span> By/);
+	assert.match(h, /<a class="ref ref-step" href="#fx-alpha-s1-1">⟨2⟩1<\/a>/);
+	assert.match(h, /<span class="qed-mark" aria-hidden="true"><\/span><\/div>/);
+});
+
+test('equations are numbered per node; align lines get \\tag; refs resolve', () => {
+	const h = alpha.html;
+	assert.match(strip(h), /<div class="equation numbered" id="fx-alpha-eq-witness"><math\/><span class="eqno">\(1\)<\/span><\/div>/);
+	// the align: lines 1 and 3 numbered (2), (3); the \nonumber line not
+	const tags = [...h.matchAll(/<mtext class="tml-tag">\((\d+)\)<\/mtext>/g)].map((m) => +m[1]);
+	assert.deepEqual(tags, [2, 3]);
+	assert.match(h, /<span class="eq-anchor" id="fx-alpha-eq-two"><\/span>/);
+	assert.match(h, /<a class="ref ref-eq" href="#fx-alpha-eq-witness">\(1\)<\/a> and <a class="ref ref-eq" href="#fx-alpha-eq-two">\(2\)<\/a>/);
+	// the annotation keeps the TeX as written (with \label and \nonumber, without \tag)
+	assert.match(h, /<annotation encoding="application\/x-tex">\\begin\{align\}\na &amp;= b \\label\{eq-two\}\\\\\nc &amp;= d \\nonumber/);
+	assert.doesNotMatch(h, /annotation[^>]*>[^<]*\\tag\{/);
+	// the second node starts again at (1), with its own ids
+	assert.match(strip(beta.html), /id="fx-beta-eq-witness"><math\/><span class="eqno">\(1\)<\/span>/);
+	assert.equal(alpha.counts.numbered, 3);
+});
+
+test('a reference to a label of another node: @node:label', () => {
+	assert.match(beta.html, /<a class="ref ref-eq ref-other" data-node="fx-alpha" href="#fx-alpha-eq-two">\(2\)<\/a>/);
+	assert.match(beta.html, /<a class="ref unresolved" data-ref="fx-alpha:eq-nothing">/);
+});
+
+test('a bare label of another node resolves across the collection (LaTeX labels were global)', () => {
+	assert.match(beta.html, /<a class="ref ref-eq ref-other" data-node="fx-alpha" href="#fx-alpha-eq-two">\(2\)<\/a> again/);
+	assert.ok(!beta.unresolved.includes('eq-two'));
+});
+
+test('ids are unique across the collection', () => {
+	const ids = [...nodes.html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);
+	const dup = ids.filter((x, k) => ids.indexOf(x) !== k);
+	assert.deepEqual(dup, []);
+});
+
+test('hypotheses, usehyp, statements, remarks, check', () => {
+	const h = strip(alpha.html);
+	assert.match(h, /<div class="hyp" id="fx-alpha-H1"><span class="hyp-tag">H1<\/span><div class="hyp-body">/);
+	assert.match(h, /<strong class="usehyp"><a href="#fx-alpha-H1">H1<\/a>–<a href="#fx-alpha-H2">H2<\/a><\/strong>/);
+	assert.match(h, /<div class="statement">\n<p><span class="env-label">Statement<\/span> <span class="env-title">\(Graph, witnesses and optimal laws of /);
+	assert.match(h, /<div class="remark">\n<p><span class="env-label">Remark<\/span>\. A remark/);
+	assert.match(h, /<div class="check">\n<p><span class="env-label">Check<\/span>\. The numbers agree/);
+	assert.match(h, /<p class="continued">and the maximum is attained/);
+});
+
+test('an unresolved reference is marked and reported', () => {
+	assert.match(alpha.html, /<a class="ref unresolved" data-ref="eq-missing">@eq-missing<\/a>/);
+	// a hypothesis cited but not stated: bold, unlinked, a warning (as \usehyp in LaTeX)
+	assert.match(beta.html, /<strong class="usehyp"><span class="unlinked">H7<\/span><\/strong>/);
+	assert.ok(beta.warnings.some((w) => /hypothesis H7 is cited but not stated/.test(w)));
+	assert.ok(alpha.unresolved.includes('eq-missing'));
+	assert.ok(alpha.warnings.some((w) => /unresolved reference eq-missing/.test(w)));
+	// a node id that is neither a file nor a row of dag.md
+	assert.match(alpha.html, /<a class="ref ref-node unresolved" data-ref="fx-absent">fx-absent<\/a>/);
+});
+
+test('document: sections numbered, refs, node and dictionary links, title block', () => {
+	const r = printDocument('summary', { mdRoot: FX });
+	const h = strip(r.html);
+	assert.match(h, /<h2 id="sec-question"><span class="secno">1<\/span> The question<\/h2>/);
+	assert.match(h, /<h3 id="a-subsection"><span class="secno">1\.1<\/span> A subsection<\/h3>/);
+	assert.match(h, /<a class="ref ref-sec" href="#sec-tools">§2<\/a>/);
+	assert.match(h, /<a class="ref ref-eq" href="#eq-sum">\(1\)<\/a>/);
+	assert.match(h, /<a class="ref ref-node" href="nodes.html#fx-alpha">fx-alpha<\/a>/);
+	assert.match(h, /<a class="ref ref-dict" href="dictionary.html#roof">roof<\/a>/);
+	assert.match(h, /<a class="ref ref-dict unresolved" data-ref="nope">nope<\/a>/);
+	assert.match(h, /<p class="idbox">CR 2<\/p>\n<p class="dateline">Version 2 · 8 December 2026<\/p>/);
+	assert.match(h, /<h1 class="title" id="title">Convex roofs as measures, operators and bosons<\/h1>\n<p class="subtitle">Summary of the current state<\/p>\n<hr class="title-rule">/);
+	assert.match(r.page, /^<!doctype html>\n<html lang="en" data-direction="series">/);
+	assert.match(r.page, /<link rel="stylesheet" href="..\/styles\/print.css">/);
+	assert.doesNotMatch(r.page, /<script|https?:\/\//);
+	assert.equal(r.counts.numbered, 2);
+});
+
+test('a formula Temml refuses is a build error naming document and formula', () => {
+	assert.throws(() => renderDoc(path.join(FX, 'bad.md'), { mdRoot: FX }), (e) => {
+		assert.ok(e instanceof MathError);
+		assert.match(e.message, /^bad: Temml: .*\\nosuchmacro/);
+		assert.match(e.message, /formula: \\nosuchmacro/);
+		return true;
+	});
+});
+
+test('--tolerant turns it into span.math-error and a warning', () => {
+	const r = renderDoc(path.join(FX, 'bad.md'), { mdRoot: FX, tolerant: true });
+	assert.match(r.body, /<span class="math-error" data-tex="\\nosuchmacro">/);
+	assert.ok(r.warnings.some((w) => /Temml error/.test(w)));
+	assert.equal(r.mathErrors.length, 1);
+});
+
+test('front-matter macros are read and merged', () => {
+	assert.deepEqual(docMacros("---\nid: x\nmacros:\n  '\\src': '\\mathrm{src}'\n  \"\\\\v\": \"\\\\mathbf{#1}\"\ntitle: t\n---\n"), { '\\src': '\\mathrm{src}', '\\v': '\\mathbf{#1}' });
+	assert.match(alpha.html, /<mi mathvariant="normal">src<\/mi>|<mtext>src<\/mtext>|<mi>src<\/mi>/);
+});
+
+test('--all writes the print documents and report.json', () => {
+	const out = fs.mkdtempSync(path.join(os.tmpdir(), 'roofs-render-test-'));
+	const md = fs.mkdtempSync(path.join(os.tmpdir(), 'roofs-render-md-'));
+	fs.cpSync(FX, md, { recursive: true });
+	fs.rmSync(path.join(md, 'bad.md'));
+	const rep = buildAll({ mdRoot: md, outRoot: out, dag });
+	assert.ok(rep.ok);
+	for (const d of ['dictionary', 'nodes', 'summary']) assert.ok(fs.existsSync(path.join(out, 'print', `${d}.html`)), d);
+	const j = JSON.parse(fs.readFileSync(path.join(out, 'print', 'report.json'), 'utf8'));
+	assert.equal(j.docs.nodes.numberedDisplays, 4);
+	assert.ok(j.unresolved.length >= 2);
+	assert.ok(fs.readdirSync(path.join(out, 'fonts')).some((f) => f.endsWith('.woff2')));
+});

@@ -1,0 +1,86 @@
+/* print/render/templates/site.css — the parts only the static site has (site head, contents,
+   node links, the graph, the table page). Loaded after styles/screen.css; colours and faces come
+   from its custom properties, with the series values as fallbacks. No coloured band: the head sits
+   on the paper, separated from the text by a hair rule. */
+body.site { margin: 0; background: var(--c-paper, #fbf5eb); }
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 1rem; top: 1rem; background: var(--c-paper, #fbf5eb); padding: .3em .6em; z-index: 2; }
+
+/* the graph and the table need more than the measure */
+body.site-wide .site-main { max-width: 76rem; }
+body.site-wide .doc { max-width: none; }
+body.site-wide .doc > p, body.site-wide .doc > ul { max-width: var(--web-measure, 34rem); }
+
+/* status marks: ink and accent only */
+.status-mark { display: inline-block; min-width: 5.2em; font: 600 .7rem/1.5 var(--font-sans, sans-serif); letter-spacing: .1em;
+  text-transform: uppercase; text-align: center; padding: .05em .4em 0; border: 1px solid var(--c-ink, #161514); }
+.status-mark[data-status="accepted"] { background: var(--c-ink, #161514); color: var(--c-paper, #fbf5eb); }
+.status-mark[data-status="draft"] { border-color: var(--c-accent, #b7401c); color: var(--c-accent, #b7401c); }
+.status-mark[data-status="merged"], .status-mark[data-status="folded"], .status-mark[data-status="renamed"],
+.status-mark[data-status="other"] { border-style: dashed; color: var(--c-ink-3, #7a756c); border-color: var(--c-ink-3, #7a756c); }
+.status-mark[data-status="input"] { border-style: double; border-width: 3px; padding-block: 0; }
+
+/* contents */
+.contents-docs { list-style: none; padding: 0; margin: 0 0 2rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: .5rem 1.5rem; }
+.contents-docs a { font: 600 1rem/1.3 var(--font-sans, sans-serif); text-decoration: none; }
+.contents-docs a:hover { text-decoration: underline; text-decoration-color: var(--c-accent, #b7401c); }
+.contents-docs span { display: block; font-size: .88em; color: var(--c-ink-2, #45423d); }
+.contents-group { font: 600 .82rem/1.3 var(--font-sans, sans-serif); letter-spacing: .1em; text-transform: uppercase;
+  margin: 2.2rem 0 .4rem; padding-bottom: .3rem; border-bottom: 1.5px solid var(--c-ink, #161514); }
+.contents-nodes { list-style: none; padding: 0; margin: 0; }
+.contents-nodes li { display: grid; grid-template-columns: 10.5rem 1fr auto; gap: .2rem 1rem; align-items: baseline;
+  padding: .35rem 0; border-bottom: 0.5px solid var(--c-rule-2, #e8dfcf); }
+.contents-nodes .nid { font: .86rem var(--font-mono, monospace); }
+.contents-nodes .ntitle { font-size: .95em; }
+.contents-nodes .star { color: var(--c-accent, #b7401c); }
+.contents-nodes .nosource { color: var(--c-ink-3, #7a756c); }
+@media (max-width: 40rem) {
+  .contents-nodes li { grid-template-columns: 1fr auto; }
+  .contents-nodes .ntitle { grid-column: 1 / -1; grid-row: 2; }
+}
+
+/* node page: where it sits in the graph */
+.node-links { margin-top: 3rem; padding-top: .8rem; border-top: 1.5px solid var(--c-ink, #161514);
+  font: .9rem/1.5 var(--font-sans, sans-serif); }
+.node-links dl { display: grid; grid-template-columns: max-content 1fr; gap: .3rem 1.2rem; margin: 0 0 1rem; }
+.node-links dt { font-weight: 600; letter-spacing: .06em; text-transform: uppercase; font-size: .8em; padding-top: .15em; }
+.node-links dd { margin: 0; }
+.node-links dd a { font-family: var(--font-mono, monospace); font-size: .95em; margin-right: .7em; white-space: nowrap; }
+.prevnext { display: flex; justify-content: space-between; gap: 1rem; }
+.prevnext a { text-decoration: none; }
+.prevnext a:hover { text-decoration: underline; text-decoration-color: var(--c-accent, #b7401c); }
+.prevnext .next { margin-left: auto; text-align: right; }
+.prevnext small { display: block; font-size: .75em; letter-spacing: .1em; text-transform: uppercase; color: var(--c-ink-3, #7a756c); }
+.dag-row { margin: 1rem 0; }
+.dag-row dt { font: 600 .8rem/1.4 var(--font-sans, sans-serif); letter-spacing: .08em; text-transform: uppercase; margin-top: .9rem; }
+.dag-row dd { margin: .2rem 0 0; }
+.note-nosource { font-style: italic; color: var(--c-ink-2, #45423d); }
+
+/* the node graph */
+.graph-frame { overflow-x: auto; border-block: 0.5px solid var(--c-rule, #cfc6b6); margin: 1.5rem 0; }
+.graph-frame:focus-visible { outline: 2px solid var(--c-accent, #b7401c); }
+svg.dag { display: block; font-family: var(--font-mono, monospace); }
+svg.dag .edge { stroke: var(--c-ink-3, #7a756c); stroke-width: .7; fill: none; opacity: .55; }
+svg.dag .layer-label { fill: var(--c-ink-3, #7a756c); font: 600 10px var(--font-sans, sans-serif); letter-spacing: .1em; text-transform: uppercase; }
+svg.dag .n rect { fill: var(--c-paper, #fbf5eb); stroke: var(--c-ink, #161514); stroke-width: 1; }
+svg.dag .n text { fill: var(--c-ink, #161514); font-size: 10.5px; }
+svg.dag .n[data-status="accepted"] rect { fill: var(--c-ink, #161514); }
+svg.dag .n[data-status="accepted"] text { fill: var(--c-paper, #fbf5eb); }
+svg.dag .n[data-status="draft"] rect { stroke: var(--c-accent, #b7401c); stroke-width: 1.6; }
+svg.dag .n[data-status="draft"] text { fill: var(--c-accent, #b7401c); }
+svg.dag .n[data-status="input"] rect { stroke-dasharray: 1.5 1.5; }
+svg.dag .n[data-status="merged"] rect, svg.dag .n[data-status="folded"] rect, svg.dag .n[data-status="renamed"] rect,
+svg.dag .n[data-status="other"] rect { stroke: var(--c-ink-3, #7a756c); stroke-dasharray: 4 2; }
+svg.dag .n[data-status="merged"] text, svg.dag .n[data-status="folded"] text, svg.dag .n[data-status="other"] text { fill: var(--c-ink-3, #7a756c); }
+svg.dag a:hover rect, svg.dag a:focus rect { stroke: var(--c-accent, #b7401c); stroke-width: 2; }
+svg.dag .hl .edge, svg.dag .edge.hl { stroke: var(--c-accent, #b7401c); opacity: 1; stroke-width: 1.4; }
+.graph-legend { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; list-style: none; padding: 0; font: .8rem var(--font-sans, sans-serif); }
+.graph-legend li { display: flex; gap: .5em; align-items: center; }
+
+/* the table of dag.md */
+.table-frame { overflow-x: auto; margin: 1.5rem 0; }
+.table-frame table { font-size: .82rem; line-height: 1.4; min-width: 60rem; }
+.table-frame td:first-child { white-space: nowrap; font-family: var(--font-mono, monospace); }
+.table-frame tr.group td { font: 600 .82rem/1.3 var(--font-sans, sans-serif); letter-spacing: .08em; text-transform: uppercase;
+  padding-top: 1.4rem; border-bottom: 1.5px solid var(--c-ink, #161514); }
+.table-frame tr.group td strong { font-weight: 600; }

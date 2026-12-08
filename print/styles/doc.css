@@ -1,0 +1,459 @@
+/* doc.css: the documents of convex-roofs, in the `series` design without the band.
+
+   What it styles: the HTML contract of print/PLAN.md (title block, contents, node head,
+   hypotheses, statements, remarks, the structured proof, numbered displays, references, tables,
+   lists, code, the check paragraphs). It is shared: print.css (Paged.js, the PDF) and screen.css
+   (the web) both import it after tokens.css, and each sets only the size of the text:
+
+     --size        the body size (print: --fs-body = 9.5 pt; web: --web-body-px)
+     --lead-ratio  the body leading as a ratio (print 13/9.5; web --web-line)
+     --lead        one body line, as a length (set on :root, so the --html-* and --head-* gaps of
+                   tokens.css, which are counted in lines, follow it)
+
+   Values: only custom properties of tokens.css (generated from design/tokens/tokens.toml by
+   print/styles/gen.py). The literals here are ratios (1em, 0, 100%) and structural keywords.
+   Rules that hold everywhere:
+     - no coloured band and no coloured fill anywhere: the head stands on plain paper; table heads,
+       the node status and the callouts are ink on paper, ruled, never tinted with the field colour;
+     - the accent (vermilion) marks only section numbers and an unresolved reference;
+     - ink-3 is for lines and marks (the QED square, list dashes), never for words.
+   Paged.js lessons (PicoGPT print.css): it renders in screen media and drops every @media block
+   except print, so nothing here hangs on a media query; and it cannot rewrite `+ … :first-of-type`,
+   so no such selector is used. */
+
+.doc {
+  --size: var(--fs-body);
+  --lead-ratio: calc(var(--type-lead-pt) / var(--type-body-pt));
+  --r-small: calc(var(--type-small-pt) / var(--type-body-pt));
+  --r-foot: calc(var(--type-foot-pt) / var(--type-body-pt));
+  --r-micro: calc(var(--type-micro-pt) / var(--type-body-pt));
+  --r-h2: calc(var(--type-h2-pt) / var(--type-body-pt));
+  --r-h1: calc(var(--type-h1-pt) / var(--type-body-pt));
+  --r-title: calc(var(--type-title-pt) / var(--type-body-pt));
+  --f-small: calc(var(--size) * var(--r-small));
+  --f-foot: calc(var(--size) * var(--r-foot));
+  --f-micro: calc(var(--size) * var(--r-micro));
+  --f-h2: calc(var(--size) * var(--r-h2));
+  --f-h1: calc(var(--size) * var(--r-h1));
+  --f-title: calc(var(--size) * var(--r-title));
+  --l-small: calc(var(--type-small-lead-pt) / var(--type-small-pt));
+  --l-foot: calc(var(--type-foot-lead-pt) / var(--type-foot-pt));
+  --l-h2: calc(var(--type-h2-lead-pt) / var(--type-h2-pt));
+  --l-h1: calc(var(--type-h1-lead-pt) / var(--type-h1-pt));
+  --l-title: calc(var(--type-title-lead-pt) / var(--type-title-pt));
+
+  font-family: var(--font-serif);
+  font-size: var(--size);
+  line-height: var(--lead-ratio);
+  color: var(--c-ink);
+  font-kerning: normal;
+  font-variant-ligatures: common-ligatures;
+  font-synthesis: none;            /* no fake bold, italic or small capitals */
+  font-variant-numeric: lining-nums;
+  hyphens: auto;
+  hyphenate-limit-chars: 6 3 3;
+  overflow-wrap: break-word;
+  orphans: 2;
+  widows: 2;
+}
+.doc *, .doc *::before, .doc *::after { box-sizing: border-box; }
+
+/* ── running text ─────────────────────────────────────────────────────────── */
+/* series: paragraphs are set apart by half a line and not indented (print.parskip, parindent) */
+.doc p { margin: 0 0 var(--print-parskip); text-indent: var(--print-parindent); text-wrap: pretty; }
+.doc p:last-child { margin-bottom: 0; }
+.doc em, .doc i { font-style: italic; }
+.doc strong, .doc b { font-weight: 700; }
+.doc .sc { font-variant-caps: small-caps; letter-spacing: var(--track-sc); }
+.doc sup, .doc sub { line-height: 0; }
+.doc a { color: inherit; text-decoration: none; }
+/* defined terms: term_style = sans */
+.doc dfn, .doc .term { font-family: var(--font-sans); font-style: normal; font-weight: 600; }
+
+/* ── the head of the document: on plain paper, no band ───────────────────────
+   The masthead line stands on an ink rule: the black identifier box sits on the rule at the
+   left edge of the measure (the axis the title hangs from), the project in spaced capitals and
+   the date line follow it. Below, the title flush left in League Spartan Bold, the subtitle, and
+   the heavy rule that closes the zone. The weight the field band carried is now carried by the
+   box, the bold title and a heavier rule (head.title_rule). */
+.doc .titleblock {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  column-gap: 0.9em;
+  margin: 0 0 var(--head-gap-after);
+  break-inside: avoid;
+  break-after: avoid;
+}
+.doc .titleblock .idbox {
+  order: 0;
+  margin: 0;
+  padding: var(--head-idbox-pad-y) var(--head-idbox-pad-x);
+  background: var(--c-ink);
+  color: var(--c-paper);
+  font: 700 var(--f-foot) / 1.15 var(--font-sans);
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+.doc .titleblock .dateline {
+  order: 1;
+  flex: 1 1 0;
+  min-width: 0;
+  margin: 0;
+  padding-bottom: var(--head-idbox-pad-y);
+  font: 400 var(--f-foot) / 1.15 var(--font-sans);
+  color: var(--c-ink-2);
+  text-indent: 0;
+}
+.doc .titleblock .dateline::before {
+  content: var(--head-project);
+  margin-right: 1.1em;
+  color: var(--c-ink);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: var(--track-caps);
+}
+/* the rule the masthead stands on: a full-width line drawn under the flex row */
+.doc .titleblock::before {
+  content: "";
+  order: 2;
+  flex: 0 0 100%;
+  height: 0;
+  border-top: var(--head-mast-rule) solid var(--c-ink);
+}
+.doc .titleblock .title {
+  order: 3;
+  flex: 0 0 100%;
+  margin: var(--head-gap-mast) 0 0;
+  font: 700 var(--f-title) / var(--l-title) var(--font-sans);
+  letter-spacing: var(--head-title-track);
+  color: var(--c-ink);
+  text-wrap: balance;
+  hyphens: manual;
+}
+.doc .titleblock .subtitle {
+  order: 4;
+  flex: 0 0 100%;
+  margin: calc(0.45 * var(--lead)) 0 0;
+  font: 500 var(--f-h2) / var(--l-h2) var(--font-sans);
+  color: var(--c-ink-2);
+  text-indent: 0;
+  text-wrap: balance;
+  hyphens: manual;
+}
+.doc .titleblock .byline, .doc .titleblock .docstatus {
+  order: 5;
+  flex: 0 0 100%;
+  margin: calc(0.4 * var(--lead)) 0 0;
+  font: 400 var(--f-small) / var(--l-small) var(--font-sans);
+  color: var(--c-ink-2);
+}
+.doc .titleblock .title-rule {
+  order: 6;
+  flex: 0 0 100%;
+  height: 0;
+  margin: var(--head-gap-rule) 0 0;
+  border: 0;
+  border-top: var(--head-title-rule) solid var(--c-ink);
+  color: var(--c-ink);
+}
+
+/* ── contents ─────────────────────────────────────────────────────────────── */
+.doc nav.contents { margin: 0 0 calc(1.5 * var(--lead)); break-inside: auto; }
+.doc nav.contents > h2, .doc nav.contents .contents-title {
+  margin: 0 0 calc(0.5 * var(--lead));
+  font: 600 var(--f-foot) / 1.2 var(--font-sans);
+  text-transform: uppercase;
+  letter-spacing: var(--track-caps);
+  color: var(--c-ink);
+}
+.doc nav.contents ol, .doc nav.contents ul { list-style: none; margin: 0; padding: 0; }
+.doc nav.contents > ol > li, .doc nav.contents > ul > li {
+  border-top: var(--rule-hair) solid var(--c-rule);
+  padding: calc(0.18 * var(--lead)) 0;
+  break-inside: avoid;
+}
+.doc nav.contents > ol > li:last-child, .doc nav.contents > ul > li:last-child { border-bottom: var(--rule-hair) solid var(--c-rule); }
+.doc nav.contents li li { padding-left: var(--print-step-indent); font-size: var(--f-small); }
+.doc nav.contents a { display: flex; align-items: baseline; gap: 0.6em; }
+.doc nav.contents .toc-id, .doc nav.contents .node-id { font-family: var(--font-mono); font-size: calc(var(--html-code-scale) * 1em); color: var(--c-ink-2); flex: none; }
+.doc nav.contents .toc-title { flex: 1 1 auto; min-width: 0; }
+.doc nav.contents .secno { font-family: var(--font-sans); font-weight: 600; color: var(--c-accent); min-width: 1.6em; flex: none; }
+.doc nav.contents .toc-status, .doc nav.contents .status {
+  flex: none;
+  min-width: 7.2em;
+  text-align: left;
+  font: 500 var(--f-micro) / 1 var(--font-sans);
+  text-transform: uppercase;
+  letter-spacing: var(--track-caps);
+  color: var(--c-ink-2);
+}
+
+/* ── section heads (ordinary documents): section_style = sans-left ────────────── */
+.doc h2:not(.node-title), .doc h3, .doc h4 {
+  font-family: var(--font-sans);
+  color: var(--c-ink);
+  text-align: left;
+  hyphens: manual;
+  break-after: avoid;
+  break-inside: avoid;
+}
+.doc h2:not(.node-title) {
+  margin: var(--html-section-above) 0 var(--html-section-below);
+  font-size: var(--f-h2);
+  line-height: var(--l-h2);
+  font-weight: 700;
+}
+.doc h3 { margin: calc(1.1 * var(--lead)) 0 calc(0.35 * var(--lead)); font-size: 1em; line-height: var(--lead-ratio); font-weight: 700; }
+.doc h4 { margin: calc(0.6 * var(--lead)) 0 0; font-size: 1em; line-height: var(--lead-ratio); font-weight: 500; }
+.doc .secno { color: var(--c-accent); margin-right: 0.75em; font-variant-numeric: lining-nums tabular-nums; }
+
+/* ── node head: id in mono, title in the sans, status and dependencies as a small table ── */
+.doc section.node { margin: 0 0 calc(2 * var(--lead)); }
+.doc .nodehead { margin: 0 0 var(--html-nodehead-after); break-inside: avoid; break-after: avoid; }
+.doc .nodehead .node-id {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: calc(var(--r-small) * 1em);
+  line-height: var(--lead-ratio);
+  color: var(--c-ink-2);
+}
+.doc .nodehead .node-title {
+  margin: calc(0.2 * var(--lead)) 0 calc(0.5 * var(--lead));
+  font: 700 var(--f-h1) / var(--l-h1) var(--font-sans);
+  letter-spacing: var(--head-title-track);
+  color: var(--c-ink);
+  hyphens: manual;
+  text-wrap: balance;
+}
+.doc .nodehead .node-meta {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  column-gap: 1em;
+  row-gap: calc(0.1 * var(--lead));
+  margin: 0;
+  padding: calc(0.3 * var(--lead)) 0;
+  border-top: var(--rule-hair) solid var(--c-rule);
+  border-bottom: var(--rule-hair) solid var(--c-rule);
+  font-size: var(--f-small);
+  line-height: var(--l-small);
+}
+.doc .nodehead .node-meta dt {
+  font-variant-caps: all-small-caps;
+  letter-spacing: var(--track-sc);
+  color: var(--c-ink-2);
+}
+.doc .nodehead .node-meta dd { margin: 0; text-align: left; hyphens: manual; }
+/* the status is a word in spaced capitals: ink on paper, no coloured strip */
+.doc .nodehead .node-meta dd.status {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: var(--track-caps);
+}
+
+/* ── hypotheses: hanging tags ─────────────────────────────────────────────── */
+.doc .hyp { margin: var(--html-hyp-skip) 0; padding-left: var(--print-step-tag); break-inside: avoid; }
+.doc .hyp-tag {
+  float: left;
+  width: var(--print-step-tag);
+  margin-left: calc(-1 * var(--print-step-tag));
+  font-weight: 700;
+}
+.doc .hyp-body > p:first-child { margin-top: 0; }
+.doc .usehyp { font-weight: 700; }
+
+/* ── statements and remarks ───────────────────────────────────────────────── */
+.doc .statement, .doc .theorem, .doc .lemma, .doc .proposition, .doc .corollary, .doc .definition {
+  margin: var(--html-statement-skip) 0;
+}
+.doc .remark, .doc .note { margin: var(--html-statement-skip) 0; }
+/* theorem_label = sans: the label in League Spartan, the optional title after it in roman */
+.doc .env-label { font-family: var(--font-sans); font-weight: 700; font-style: normal; }
+.doc .remark .env-label { font-family: var(--font-serif); font-weight: 400; font-style: italic; }
+.doc .env-title { font-style: normal; }
+
+/* ── the structured proof (Lamport) ───────────────────────────────────────────
+   Each step hangs its tag ⟨1⟩2. in the sans in a box of print.step_tag; each level is indented by
+   print.step_indent; a child step is a div inside its parent's body, so it moves back by
+   (step_tag − step_indent) from the parent's body. "Proof:" under a step is in small capitals. */
+.doc .proof { margin: var(--html-statement-skip) 0; }
+.doc .proof-label {
+  margin: 0 0 calc(0.25 * var(--lead));
+  font-variant-caps: small-caps;
+  letter-spacing: var(--track-sc);
+  text-indent: 0;
+  break-after: avoid;
+}
+.doc .proof-label::after { content: "."; }
+.doc .step { margin-top: var(--print-step-skip); padding-left: var(--print-step-tag); }
+.doc .step-body > .step { margin-left: calc(var(--print-step-indent) - var(--print-step-tag)); }
+.doc .step-tag {
+  float: left;
+  width: var(--print-step-tag);
+  margin-left: calc(-1 * var(--print-step-tag));
+  font-family: var(--font-sans);
+  font-size: var(--f-small);
+  font-weight: 500;
+  line-height: calc(var(--lead-ratio) * var(--size) / var(--f-small));
+  font-variant-numeric: lining-nums tabular-nums;
+  white-space: nowrap;
+}
+/* a Q.E.D. step has no claim: its tag stands on its own line and "Proof:" follows below it,
+   as \qedstep followed by \pf did in the class */
+.doc .step.qed > .step-tag { float: none; display: block; width: auto; }
+.doc .step.qed > .step-body > .pf:first-child { margin-top: 0; }
+/* League Spartan has no small capitals: "qed" in the tag stays lower case, slightly tracked */
+.doc .step-tag .sc { font-variant-caps: normal; letter-spacing: var(--track-sc); }
+.doc .step-body > p:first-child { margin-top: 0; }
+.doc .step-body > p { margin-bottom: 0; }
+.doc .pf { margin-top: calc(0.25 * var(--lead)); }
+.doc .pf > p { margin: 0; }
+.doc .pf > p + p { margin-top: calc(0.25 * var(--lead)); }
+.doc .pf-label {
+  font-size: var(--f-small);
+  font-variant-caps: all-small-caps;
+  letter-spacing: var(--track-sc);
+  color: var(--c-ink-2);
+  margin-right: 0.4em;
+}
+/* the QED mark: a small square in ink-3, flush right under the last step */
+.doc .qed-mark {
+  display: block;
+  width: calc(0.45 * var(--size));
+  height: calc(0.45 * var(--size));
+  margin: calc(0.2 * var(--lead)) 0 0 auto;
+  background: var(--c-ink-3);
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+/* ── maths ────────────────────────────────────────────────────────────────── */
+.doc math { font-family: var(--font-math); font-size: 1em; }
+/* inline formulae with scripts would open the leading of their line; a small negative margin
+   lets them borrow the space between lines, as TeX's \lineskiplimit does (PicoGPT habit) */
+.doc p math:not([display="block"]),
+.doc li math:not([display="block"]),
+.doc dd math:not([display="block"]),
+.doc td math:not([display="block"]) { margin-block: var(--html-inline-math-borrow); }
+.doc math[display="block"] { margin: var(--html-display-skip) 0; overflow-x: visible; }
+/* numbered displays: the formula centred on the measure, the number flush right in the text face */
+.doc .equation {
+  display: grid;
+  grid-template-columns: minmax(2.6em, 1fr) auto minmax(2.6em, 1fr);
+  align-items: center;
+  margin: var(--html-display-skip) 0;
+  break-inside: avoid;
+}
+.doc .equation > math { grid-column: 2; margin: 0; min-width: 0; }
+.doc .equation > .eqno {
+  grid-column: 3;
+  justify-self: end;
+  font-family: var(--font-serif);
+  font-style: normal;
+  font-variant-numeric: lining-nums tabular-nums;
+  white-space: nowrap;
+}
+/* B wraps an inline formula and the punctuation after it, so that a line never starts with
+   the comma (PicoGPT book.js: .math-punct) */
+.doc .math-punct, .doc .nobr { white-space: nowrap; }
+.doc .math-error {
+  font-family: var(--font-mono);
+  border-bottom: var(--rule-light) dashed var(--c-accent);
+}
+
+/* ── references ───────────────────────────────────────────────────────────── */
+.doc .ref { color: inherit; white-space: nowrap; }
+.doc .ref-node, .doc span.node, .doc a.node { font-family: var(--font-mono); font-size: calc(var(--html-code-scale) * 1em); }
+.doc .ref.unresolved { color: var(--c-accent); border-bottom: var(--rule-light) dashed var(--c-accent); }
+.doc .ref.unresolved:empty::after { content: "??"; }
+
+/* ── the check paragraphs ─────────────────────────────────────────────────── */
+.doc .check {
+  margin: var(--html-statement-skip) 0;
+  padding-left: calc(0.9 * var(--print-step-indent));
+  border-left: var(--rule-light) solid var(--c-ink-3);
+  font-size: var(--f-small);
+  line-height: var(--l-small);
+  color: var(--c-ink);
+}
+.doc .check > p { margin-bottom: calc(0.3 * var(--lead)); }
+.doc .check > p:last-child { margin-bottom: 0; }
+
+/* ── lists ────────────────────────────────────────────────────────────────── */
+.doc ul, .doc ol { margin: calc(0.35 * var(--lead)) 0 var(--print-parskip); padding-left: var(--print-step-indent); }
+.doc li { margin: 0; }
+.doc li + li { margin-top: calc(0.12 * var(--lead)); }
+.doc li > p { margin-bottom: calc(0.2 * var(--lead)); }
+.doc ul > li { list-style: none; position: relative; }
+.doc ul > li::before {
+  content: "–";
+  position: absolute;
+  left: calc(-1 * var(--print-step-indent));
+  color: var(--c-ink-3);
+}
+.doc ol > li::marker { font-family: var(--font-sans); font-weight: 500; font-size: var(--f-small); }
+.doc dl { margin: calc(0.35 * var(--lead)) 0 var(--print-parskip); }
+.doc dl:not(.node-meta) > dt { font-family: var(--font-sans); font-weight: 600; break-after: avoid; }
+.doc dl:not(.node-meta) > dd { margin: 0 0 calc(0.3 * var(--lead)) var(--print-step-indent); }
+
+/* ── code ─────────────────────────────────────────────────────────────────── */
+.doc code, .doc kbd, .doc samp { font-family: var(--font-mono); font-size: calc(var(--html-code-scale) * 1em); hyphens: none; }
+.doc pre {
+  margin: calc(0.5 * var(--lead)) 0;
+  padding: calc(0.4 * var(--lead)) 0 calc(0.4 * var(--lead)) calc(0.9 * var(--print-step-indent));
+  border-left: var(--rule-light) solid var(--c-rule);
+  font-size: var(--f-small);
+  line-height: var(--l-small);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.doc pre code { font-size: calc(var(--html-code-scale) * 1em); }
+
+/* ── tables: booktabs rules in ink, head in the sans, never a tinted head ─────── */
+.doc table {
+  width: 100%;
+  margin: calc(0.6 * var(--lead)) 0;
+  border-collapse: collapse;
+  border-top: var(--rule-heavy) solid var(--c-ink);
+  border-bottom: var(--rule-heavy) solid var(--c-ink);
+  font-size: var(--f-small);
+  line-height: var(--l-small);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.doc thead th {
+  border-bottom: var(--rule-hair) solid var(--c-ink);
+  background: none;
+  color: var(--c-ink);
+  font-family: var(--font-sans);
+  font-weight: 600;
+  text-align: left;
+  vertical-align: bottom;
+}
+.doc th, .doc td { padding: calc(0.18 * var(--lead)) 0.8em calc(0.18 * var(--lead)) 0; vertical-align: top; text-align: left; hyphens: manual; }
+.doc th:last-child, .doc td:last-child { padding-right: 0; }
+.doc tbody tr + tr td { border-top: var(--rule-hair) solid var(--c-rule-2); }
+.doc caption, .doc figcaption {
+  caption-side: top;
+  margin: 0 0 calc(0.3 * var(--lead));
+  font: 400 var(--f-small) / var(--l-small) var(--font-sans);
+  text-align: left;
+  color: var(--c-ink-2);
+}
+.doc figure { margin: calc(0.8 * var(--lead)) 0; break-inside: avoid; }
+.doc figure img, .doc figure svg { display: block; max-width: 100%; height: auto; }
+.doc figcaption { margin: calc(0.4 * var(--lead)) 0 0; }
+
+/* ── footnotes, rules, quotations ─────────────────────────────────────────── */
+.doc hr:not(.title-rule) { height: 0; margin: var(--lead) 0; border: 0; border-top: var(--rule-hair) solid var(--c-rule); }
+.doc blockquote { margin: calc(0.5 * var(--lead)) 0; padding-left: var(--print-step-indent); }
+.doc .footnotes, .doc section.footnotes {
+  margin-top: calc(1.5 * var(--lead));
+  padding-top: calc(0.4 * var(--lead));
+  border-top: var(--rule-hair) solid var(--c-rule);
+  font-size: var(--f-foot);
+  line-height: var(--l-foot);
+}
+.doc .colophon { margin-top: calc(2 * var(--lead)); font: 400 var(--f-foot) / var(--l-foot) var(--font-sans); color: var(--c-ink-2); }

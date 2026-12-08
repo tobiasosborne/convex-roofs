@@ -1,0 +1,96 @@
+<!doctype html>
+<!-- fixture.html: a print document after print/PLAN.md's HTML contract, for D's specimens and
+     for checking the stylesheets before B's renderer exists. Text from nodes/rf-duality.tex and
+     design/specimens/src/spec-convex.tex, verbatim. Maths is written as <m>TeX</m> (inline) and
+     <md>TeX</md> (display); print/styles/specimen.mjs turns it into Temml MathML. -->
+<html lang="en" data-direction="series">
+<head>
+<meta charset="utf-8">
+<title>Nodes — Convex roofs</title>
+<link rel="stylesheet" href="../styles/print.css">
+<link rel="stylesheet" href="../styles/page-journal.css">
+</head>
+<body>
+<article class="doc" data-doc="nodes" data-shape="journal" data-shorttitle="Nodes">
+  <header class="titleblock">
+    <p class="idbox">CR 3</p>
+    <p class="dateline">Wave 3 · 8 December 2026</p>
+    <h1 class="title" id="title">The nodes</h1>
+    <p class="subtitle">Accepted and draft nodes of the graph, each with its status from dag.md</p>
+    <hr class="title-rule">
+  </header>
+  <nav class="contents">
+    <h2 class="no-outline contents-title">Contents</h2>
+    <ol>
+      <li><a href="#fd-ensembles"><span class="toc-id">fd-ensembles</span><span class="toc-title">Ensembles are rank-one measurements</span><span class="toc-status">accepted</span></a></li>
+      <li><a href="#fd-fock"><span class="toc-id">fd-fock</span><span class="toc-title">The condensate symbol and the Fock space</span><span class="toc-status">accepted</span></a></li>
+      <li><a href="#rf-duality"><span class="toc-id">rf-duality</span><span class="toc-title">The least cost at a fixed average</span><span class="toc-status">accepted</span></a></li>
+      <li><a href="#rf-continuity"><span class="toc-id">rf-continuity</span><span class="toc-title">The roof is continuous</span><span class="toc-status">accepted</span></a></li>
+      <li><a href="#spec-convex"><span class="toc-id">spec-convex</span><span class="toc-title">The convex roof is convex (specimen)</span><span class="toc-status">specimen</span></a></li>
+    </ol>
+  </nav>
+
+  <section class="node" id="rf-duality" data-status="accepted">
+    <header class="nodehead">
+      <span class="node-id">rf-duality</span>
+      <h2 class="node-title" id="rf-duality-title">The least cost at a fixed average</h2>
+      <dl class="node-meta"><dt>Status</dt><dd class="status" data-status="accepted">accepted</dd>
+        <dt>Depends on</dt><dd class="depends">Dictionary entries on states, ensemble measures, roofs and witnesses</dd></dl>
+    </header>
+    <p>For a qubit write <m>z=y_Z(P)=\Tr(ZP)</m>, the height of the Bloch vector of a ray <m>P</m>, and let <m>f(P)=z^2</m>. Let <m>\rho</m> have Bloch height <m>s</m>. The function <m>2sz-s^2</m> is affine in the Bloch vector, so its average over any law of mean <m>\rho</m> is <m>2s\cdot s-s^2=s^2</m>. Since <m>z^2-(2sz-s^2)=(z-s)^2\ge0</m>, every law of mean <m>\rho</m> costs at least <m>s^2</m>. Equality holds exactly when the law lives on the circle <m>z=s</m>, and the horizontal disk at height <m>s</m> through <m>\rho</m> is the convex hull of that circle, so <m>\roof_f(\rho)=s^2</m>.</p>
+    <div class="hyp" id="rf-duality-H1"><span class="hyp-tag">H1</span><div class="hyp-body"><p><m>\rho</m> is a density matrix of finite rank <m>r\ge1</m>, <m>V=\supp\rho</m>, and <m>\lambda_{\min}&gt;0</m> is its least eigenvalue on <m>V</m>.</p></div></div>
+    <div class="hyp" id="rf-duality-H2"><span class="hyp-tag">H2</span><div class="hyp-body"><p><m>f</m> is a real continuous cost on the rays of <m>V</m>.</p></div></div>
+    <p>A <em>law</em> is an ensemble measure (<a class="ref ref-dict" href="#">dictionary</a>): the probability distribution of a random ray, defined on the Borel sets. Its mean is <m>\int P\,\dd\mu</m>, and <m>\mathcal M(\sigma)</m> is the set of laws of mean <m>\sigma</m>.</p>
+    <div class="statement" id="rf-duality-nearest"><p><span class="env-label">Statement</span> <span class="env-title">(Nearest point (a lemma))</span>. Let <m>C</m> be a nonempty closed convex set in a finite-dimensional real inner-product space and <m>b\notin C</m>. Then <m>C</m> has a point <m>q</m> nearest to <m>b</m>, and <m>u=q-b\ne0</m> satisfies <m>u\cdot x\ge u\cdot q=u\cdot b+\norm u^2</m> for every <m>x\in C</m>.</p></div>
+    <div class="proof">
+      <p class="proof-label">Proof</p>
+      <div class="step" data-level="1" id="rf-duality-a-s1"><span class="step-tag">⟨1⟩1.</span><div class="step-body"><p>A nearest point exists.</p>
+        <div class="pf"><span class="pf-label">Proof:</span> Pick <m>c\in C</m>. The points of <m>C</m> within distance <m>\norm{c-b}</m> of <m>b</m> form a nonempty compact set, on which the distance to <m>b</m> attains its minimum. Points of <m>C</m> outside it are farther from <m>b</m>.</div></div></div>
+      <div class="step" data-level="1" id="rf-duality-a-s2"><span class="step-tag">⟨1⟩2.</span><div class="step-body"><p>The inequality holds.</p>
+        <div class="pf"><span class="pf-label">Proof:</span> For <m>x\in C</m> and <m>0&lt;t\le1</m>, <m>q+t(x-q)\in C</m> by convexity, so <m>\norm{q+t(x-q)-b}^2=\norm u^2+2t\,u\cdot(x-q)+t^2\norm{x-q}^2\ge\norm u^2</m>. Divide by <m>t</m> and let <m>t\to0</m>: <m>u\cdot(x-q)\ge0</m>. Finally <m>u\cdot q-u\cdot b=u\cdot u=\norm u^2</m>, and <m>u\ne0</m> since <m>b\notin C</m>.</div></div></div>
+      <div class="step qed" data-level="1"><span class="step-tag">⟨1⟩<span class="sc">qed</span>.</span><div class="step-body"><div class="pf"><span class="pf-label">Proof:</span> Steps <a class="ref ref-step" href="#rf-duality-a-s1">⟨1⟩1</a>–<a class="ref ref-step" href="#rf-duality-a-s2">⟨1⟩2</a>.</div></div></div>
+      <span class="qed-mark" aria-hidden="true"></span>
+    </div>
+    <p>In the limit of step ⟨1⟩5 of Statement 2,</p>
+    <div class="equation" id="rf-duality-eq-plane"><md>\Tr\big(B(y-\sigma)\big)+s\big(t-m(\sigma)\big)\ge0\qquad\text{for all }(y,t)\in A .</md><span class="eqno">(1)</span></div>
+    <p>Suppose <m>s=0</m> (a vertical plane). Then <m>\Tr(B(y-\sigma))\ge0</m> for every state <m>y</m> of <m>U</m>, each being an average; this contradicts <a class="ref ref-eq" href="#rf-duality-eq-plane">(1)</a> under <strong class="usehyp"><a href="#rf-duality-H1">H1</a></strong>.</p>
+    <div class="remark"><p><span class="env-label">Remark</span>. The moments are the means of <m>r^2</m> real coordinates of <m>P</m>; taking the trace as one coordinate fixes the total mass.</p></div>
+    <div class="check"><p><span class="env-label">Check.</span> The numerical script <code>test/rf-duality/check_rf-duality.py</code> compares, on the qubit sphere, the least cost over laws on a finite grid of rays (a linear programme: nonnegative weights, a linear cost, and the linear constraint that the mean is <m>\rho</m>) with the exact roofs of <m>z^2</m> and <m>\exp(z)</m>. The feasibility tolerance is <m>10^{-10}</m> and the comparison tolerance <m>10^{-8}</m>.</p></div>
+    <table>
+      <thead><tr><th>height <m>s</m></th><th>grid least cost</th><th>exact <m>s^2</m></th><th>excess</th></tr></thead>
+      <tbody><tr><td>1/64</td><td>0.000488</td><td>0.000244</td><td>1/4096</td></tr>
+      <tr><td>1/2</td><td>0.250000</td><td>0.250000</td><td>0</td></tr></tbody>
+    </table>
+  </section>
+
+  <section class="node" id="spec-convex" data-status="specimen">
+    <header class="nodehead">
+      <span class="node-id">spec-convex</span>
+      <h2 class="node-title" id="spec-convex-title">The convex roof is convex (specimen)</h2>
+      <dl class="node-meta"><dt>Status</dt><dd class="status" data-status="specimen">specimen, not a node</dd>
+        <dt>Depends on</dt><dd class="depends">dictionary: Convex roof, Ensemble measure; no other node</dd></dl>
+    </header>
+    <div class="hyp" id="spec-convex-H1"><span class="hyp-tag">H1</span><div class="hyp-body"><p><m>H</m> is a finite-dimensional complex Hilbert space and <m>f</m> is a real continuous function on the pure states of <m>H</m>.</p></div></div>
+    <div class="hyp" id="spec-convex-H2"><span class="hyp-tag">H2</span><div class="hyp-body"><p><m>\rho_1,\rho_2</m> are density matrices on <m>H</m> and <m>p\in[0,1]</m>. Every roof below is taken over ensemble measures on the pure states of <m>H</m>, with the infimum in place of the minimum, so that no attainment result is used.</p></div></div>
+    <div class="statement" id="spec-convex-st"><p><span class="env-label">Statement</span>. Under <strong class="usehyp"><a href="#spec-convex-H1">H1</a></strong> and <strong class="usehyp"><a href="#spec-convex-H2">H2</a></strong>, with <m>\rho=p\rho_1+(1-p)\rho_2</m>,</p>
+      <div class="equation" id="spec-convex-eq-conv"><md>R_f(\rho)\le p\,R_f(\rho_1)+(1-p)\,R_f(\rho_2).</md><span class="eqno">(1)</span></div></div>
+    <div class="proof">
+      <p class="proof-label">Proof</p>
+      <div class="step" data-level="1" id="spec-convex-s1"><span class="step-tag">⟨1⟩1.</span><div class="step-body"><p>Fix <m>\varepsilon&gt;0</m>. There are ensemble measures <m>\mu_1,\mu_2</m> with barycentres <m>\rho_1,\rho_2</m> and <m>\int f\,\dd\mu_i\le R_f(\rho_i)+\varepsilon</m> for <m>i=1,2</m>.</p>
+        <div class="pf"><span class="pf-label">Proof:</span> Definition of the infimum (dictionary, Convex roof), which is finite because <m>f</m> is bounded by <strong class="usehyp"><a href="#spec-convex-H1">H1</a></strong> and the sets <m>\mathcal M(\rho_i)</m> are not empty: they contain the measure of a spectral decomposition.</div></div></div>
+      <div class="step" data-level="1" id="spec-convex-s2"><span class="step-tag">⟨1⟩2.</span><div class="step-body"><p><m>\mu=p\mu_1+(1-p)\mu_2</m> lies in <m>\mathcal M(\rho)</m>.</p>
+        <div class="step" data-level="2" id="spec-convex-s2-1"><span class="step-tag">⟨2⟩1.</span><div class="step-body"><p><m>\mu</m> is a Borel probability measure.</p>
+          <div class="pf"><span class="pf-label">Proof:</span> A convex combination of probability measures, by <strong class="usehyp"><a href="#spec-convex-H2">H2</a></strong>.</div></div></div>
+        <div class="step" data-level="2" id="spec-convex-s2-2"><span class="step-tag">⟨2⟩2.</span><div class="step-body"><p><m>\int P\,\dd\mu(P)=p\rho_1+(1-p)\rho_2=\rho</m>.</p>
+          <div class="pf"><span class="pf-label">Proof:</span> Linearity of the integral in the measure, and ⟨1⟩1.</div></div></div>
+        <div class="step qed" data-level="2"><span class="step-tag">⟨2⟩<span class="sc">qed</span>.</span><div class="step-body"><div class="pf"><span class="pf-label">Proof:</span> ⟨2⟩1 and ⟨2⟩2 are the definition of <m>\mathcal M(\rho)</m>.</div></div></div>
+      </div></div>
+      <div class="step" data-level="1" id="spec-convex-s3"><span class="step-tag">⟨1⟩3.</span><div class="step-body"><p><m>R_f(\rho)\le p\,R_f(\rho_1)+(1-p)\,R_f(\rho_2)+\varepsilon</m>.</p>
+        <div class="pf"><span class="pf-label">Proof:</span> <m>R_f(\rho)\le\int f\,\dd\mu</m> by ⟨1⟩2; the integral is <m>p\int f\,\dd\mu_1+(1-p)\int f\,\dd\mu_2</m> by linearity; then ⟨1⟩1.</div></div></div>
+      <div class="step qed" data-level="1"><span class="step-tag">⟨1⟩<span class="sc">qed</span>.</span><div class="step-body"><div class="pf"><span class="pf-label">Proof:</span> <m>\varepsilon&gt;0</m> was arbitrary in ⟨1⟩3, which gives <a class="ref ref-eq" href="#spec-convex-eq-conv">(1)</a>.</div></div></div>
+      <span class="qed-mark" aria-hidden="true"></span>
+    </div>
+  </section>
+</article>
+</body>
+</html>

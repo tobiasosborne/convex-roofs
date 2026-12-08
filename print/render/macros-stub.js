@@ -1,0 +1,27 @@
+// Stand-in for print/macros.js (delegate A) while it does not exist: the macros of
+// nodes/macros.tex, in Temml's form. render.mjs uses print/macros.js as soon as it exists.
+export const MACROS = {
+	'\\R': '\\mathbb R',
+	'\\C': '\\mathbb C',
+	'\\Z': '\\mathbb Z',
+	'\\CP': '\\mathbb{CP}',
+	'\\E': '\\mathbb E',
+	'\\abs': '\\lvert #1\\rvert',
+	'\\norm': '\\lVert #1\\rVert',
+	'\\ip': '\\langle #1\\vert #2\\rangle',
+	'\\bra': '\\langle #1\\rvert',
+	'\\ket': '\\lvert #1\\rangle',
+	'\\Tr': '\\operatorname{tr}',
+	'\\Sym': '\\operatorname{Sym}',
+	'\\Var': '\\operatorname{Var}',
+	'\\supp': '\\operatorname{supp}',
+	'\\osc': '\\operatorname{osc}',
+	'\\Sep': '\\operatorname{Sep}',
+	'\\dd': '\\mathrm d',
+	'\\ii': '\\mathrm i',
+	'\\dG': '\\mathrm d\\Gamma',
+	'\\roof': 'R',
+	'\\EF': 'E_F',
+	'\\EC': 'E_C',
+	'\\FQ': 'F_Q',
+};

@@ -1,0 +1,176 @@
+/* screen.css: the web pages of convex-roofs (print/render/site.mjs, F), `series` without the band.
+
+   Imports the tokens and the document styles shared with the PDF (doc.css), then adds what only
+   the web has: the site head on plain paper, the page measure, links, the light/dark toggle and
+   narrow screens. Light and dark follow the system (prefers-color-scheme in tokens.css) unless
+   <html data-theme="light|dark"> says otherwise; the toggle script sets that attribute.
+
+   The site head (markup in REPORT-D.md): the project name in League Spartan, the pages in spaced
+   capitals, the toggle, all standing on one ink rule, on the paper colour. No field-colour band:
+   the rule and the type carry the head. The document's own head (doc.css: identifier box, date
+   line, title, heavy rule) follows below it, as on the first page of the PDF.
+
+   Values only from tokens.css; literals are ratios and structural keywords. */
+
+@import url("tokens.css");
+@import url("doc.css");
+
+:root {
+  --lead: calc(var(--web-body-px) * var(--web-line));
+  --gutter: clamp(1rem, 5vw, 2.5rem);
+  --frame: calc(var(--web-measure) + var(--web-gap) + var(--web-margin-col));
+}
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  background: var(--c-paper);
+  scroll-padding-top: var(--space-xl);
+}
+body {
+  margin: 0;
+  background: var(--c-paper);
+  color: var(--c-ink);
+  font: var(--web-body-px) / var(--web-line) var(--font-serif);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+*, *::before, *::after { box-sizing: border-box; }
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  a, button { transition: text-decoration-color var(--motion-quick) var(--motion-ease-out),
+                          color var(--motion-quick) var(--motion-ease-out),
+                          border-color var(--motion-quick) var(--motion-ease-out); }
+}
+
+/* ── links and focus: ink with an ink-3 underline; the accent on hover and focus ── */
+a { color: inherit; }
+.doc a[href], .site-foot a[href] {
+  text-decoration: underline;
+  text-decoration-color: var(--c-ink-3);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+.doc a[href]:hover, .doc a[href]:focus-visible,
+.site-foot a[href]:hover, .site-foot a[href]:focus-visible {
+  text-decoration-color: var(--c-accent);
+  text-decoration-thickness: 2px;
+}
+.doc nav.contents a[href], .doc .usehyp a[href] { text-decoration: none; }
+.doc nav.contents a[href]:hover .toc-title, .doc nav.contents a[href]:focus-visible .toc-title {
+  text-decoration: underline;
+  text-decoration-color: var(--c-accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+}
+:focus-visible { outline: 2px solid var(--c-accent); outline-offset: 3px; }
+.skip {
+  position: absolute; left: var(--gutter); top: 0;
+  transform: translateY(-120%);
+  background: var(--c-ink); color: var(--c-paper);
+  padding: var(--space-s) var(--space-m);
+  font: 600 var(--fs-small) / 1 var(--font-sans);
+  z-index: 2;
+}
+.skip:focus { transform: none; }
+
+/* ── the site head: on plain paper, standing on one ink rule ─────────────────── */
+.site-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: var(--space-l);
+  row-gap: var(--space-s);
+  max-width: calc(var(--frame) + 2 * var(--gutter));
+  margin: 0 auto;
+  padding: var(--space-l) var(--gutter) 0;
+  background: var(--c-paper);
+  color: var(--c-ink);
+  font-family: var(--font-sans);
+}
+.site-head::after {
+  content: "";
+  flex: 0 0 100%;
+  order: 9;
+  height: 0;
+  margin-top: var(--space-s);
+  border-top: var(--head-mast-rule) solid var(--c-ink);
+}
+.site-name {
+  font-weight: 700;
+  font-size: calc(var(--web-body-px) * var(--type-h2-pt) / var(--type-body-pt));
+  line-height: 1;
+  letter-spacing: var(--head-title-track);
+  text-decoration: none;
+  color: var(--c-ink);
+}
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs) var(--space-m);
+  flex: 1 1 auto;
+  font-size: calc(var(--web-body-px) * var(--type-foot-pt) / var(--type-body-pt));
+  line-height: 1.6;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: var(--track-caps);
+}
+.site-nav a {
+  color: var(--c-ink-2);
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+  padding-bottom: 1px;
+}
+.site-nav a:hover, .site-nav a:focus-visible { color: var(--c-ink); border-bottom-color: var(--c-ink-3); }
+.site-nav a[aria-current="page"] { color: var(--c-ink); border-bottom-color: var(--c-accent); }
+.theme-toggle {
+  margin-left: auto;
+  padding: 0.25em 0.7em 0.2em;
+  border: var(--rule-light) solid var(--c-ink-3);
+  border-radius: 0;
+  background: transparent;
+  color: var(--c-ink-2);
+  font: 500 calc(var(--web-body-px) * var(--type-micro-pt) / var(--type-body-pt)) / 1.2 var(--font-sans);
+  text-transform: uppercase;
+  letter-spacing: var(--track-caps);
+  cursor: pointer;
+}
+.theme-toggle:hover, .theme-toggle:focus-visible { color: var(--c-ink); border-color: var(--c-ink); }
+
+/* ── the page: one measure, a margin column on wide screens ─────────────────── */
+.site-main {
+  max-width: calc(var(--frame) + 2 * var(--gutter));
+  margin: 0 auto;
+  padding: var(--space-xl) var(--gutter) var(--space-xxl);
+}
+.doc {
+  --size: var(--web-body-px);
+  --lead-ratio: var(--web-line);
+  max-width: var(--web-measure);
+}
+/* on the web the site head already names the project: the masthead line keeps box and date */
+.site .doc .titleblock .dateline::before { content: none; }
+.doc .titleblock .title { font-size: clamp(calc(var(--web-body-px) * 1.8), 7.4vw, var(--f-title)); }
+.doc .equation, .doc math[display="block"], .doc table, .doc pre { max-width: 100%; overflow-x: auto; overflow-y: hidden; }
+.doc section.node + section.node { margin-top: calc(3 * var(--lead)); padding-top: calc(1 * var(--lead)); border-top: var(--rule-light) solid var(--c-ink); }
+
+.site-foot {
+  max-width: calc(var(--frame) + 2 * var(--gutter));
+  margin: 0 auto;
+  padding: var(--space-m) var(--gutter) var(--space-xl);
+  border-top: var(--rule-hair) solid var(--c-rule);
+  font: 400 calc(var(--web-body-px) * var(--type-foot-pt) / var(--type-body-pt)) / 1.5 var(--font-sans);
+  color: var(--c-ink-2);
+}
+
+/* narrow screens: the hanging tags come in a little, so the proof keeps its measure */
+@media (max-width: 30rem) {
+  .doc { --print-step-tag: 2.6em; --print-step-indent: 0.9em; }
+  .site-nav { flex-basis: 100%; order: 3; }
+}
+
+/* any web page printed from the browser: the page as it is, without the chrome */
+@media print {
+  .site-head nav, .theme-toggle, .skip, .site-foot { display: none !important; }
+  .site-main { padding: 0; }
+}

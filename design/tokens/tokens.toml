@@ -6,8 +6,10 @@
 # [direction.<name>] holds a direction's palette, faces, type scale and page shapes, and may
 # override anything in [base]. `active` names the direction the package uses.
 # Switching direction = changing `active`. Sources for each value: design/DESIGN.md §13.
+# In use since 2026-12-08: `series`, without the coloured band (the owner's decision). `field`
+# stays for the film's title card and for data; it is never a bar on a page.
 
-active = "journal"
+active = "series"
 
 [base.meta]
 name = "base"
@@ -435,6 +437,32 @@ step_tag = "3.1em"
 step_skip = "3pt"
 step_tag_font = "sans"
 colophon_faces = "TeX Gyre Schola and Schola Math, League Spartan, and Courier Prime"
+
+# The head of the first page (print) and of every web page, on plain paper: the identifier box,
+# the date line, the title flush left in the sans, the heavy rule. No coloured band (2026-12-08).
+[direction.series.head]
+project = "Convex roofs"      # set in spaced capitals before the date line
+mast_rule = "0.6pt"           # the ink rule the masthead line (box and date) stands on
+title_rule = "2.4pt"          # the heavy rule under the title: carries the weight the band had
+idbox_pad_x = "0.42em"        # the black box: padding around the identifier, in its own em
+idbox_pad_y = "0.16em"
+title_track = "-0.012em"      # League Spartan Bold at display size, set a little tight
+gap_mast = "2.6"              # space from the masthead line to the title, in body lines
+gap_rule = "0.7"              # title (or subtitle) to the heavy rule, in body lines
+gap_after = "1.6"             # heavy rule to the text, in body lines
+
+# Habits of the HTML renderer (print/styles/): numbers are multiples of the body line unless
+# a unit is given.
+[direction.series.html]
+glyph_fallback = ["Roofs Serif", "Roofs Math"]   # every stack falls back to the package's own faces first
+statement_skip = "0.6"        # space around statements, hypotheses blocks, remarks (lines)
+display_skip = "0.75"         # space around a display (lines)
+hyp_skip = "0.35"             # between hypotheses (lines)
+section_above = "1.6"
+section_below = "0.6"
+nodehead_after = "1.0"
+code_scale = "0.9"            # Courier Prime beside Schola, matched by eye to the x-height
+inline_math_borrow = "-0.2em" # inline maths borrows leading (TeX's \lineskiplimit), PicoGPT habit
 
 [direction.series.page.journal]
 paper_w = "6in"

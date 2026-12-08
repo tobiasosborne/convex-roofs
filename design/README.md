@@ -1,13 +1,16 @@
 # The convex-roofs design package
 
 One look for everything the project makes: papers and notes, web pages, figures, a short film and
-its sounds. The look comes from Shannon's own page, the *Bell System Technical Journal* of July 1948,
-as read from scans. It is set in free faces and uses one red.
+its sounds. **In use: the direction `series`, without the coloured band** (the owner's decision,
+2026-12-08): cream paper, Schola text and maths, League Spartan heads, the black identifier box,
+the date line, the title flush left and a heavy rule under it, after Elaine Lustig Cohen's
+Meridian series. Every document is HTML first; its PDF is the same HTML paginated in Chromium
+(`print/`).
 
 - [`DESIGN.md`](DESIGN.md) is the binding spec.
 - [`research/SYNTHESIS.md`](research/SYNTHESIS.md) says where each choice comes from.
-- [`specimens/COMPARISON.md`](specimens/COMPARISON.md) explains why this direction was chosen over
-  two others.
+- [`specimens/COMPARISON.md`](specimens/COMPARISON.md) compares the three directions and records
+  the decision.
 
 Commands run from the repo root, inside the repo's `.venv`. Heavy steps are wrapped in
 `bin/light --`, which limits them to 2 threads and 4 GB.
@@ -24,39 +27,31 @@ design/build.sh                              # builds everything (about 6 minute
 Every value lives in `design/tokens/tokens.toml`. After editing it, run
 `.venv/bin/python design/tokens/build.py`. This regenerates CSS, LaTeX, matplotlib and JSON in
 `design/tokens/out/`. Then run `build.py --check` to confirm nothing has drifted and every text
-colour passes WCAG contrast.
+colour passes WCAG contrast, and `print/styles/gen.py` for the renderer's stylesheets.
 
-## Print (LaTeX)
+## Print and web (HTML → PDF): `print/`
 
-Change the first line of a document, and nothing else:
-
-```latex
-\documentclass[journal]{roofs}      % 6 x 9 in, the BSTJ page; or [working] (A4) or [letter]
-\shorttitle{Dictionary}\docnumber{CR\,1}\volumeline{Version 0}   % optional, after the class
-```
-
-Then delete `\usepackage[T1]{fontenc}`, the `geometry` line and the `hyperref` line, because the
-class sets all three.
-
-Build with LuaLaTeX through the wrapper, which puts the class, tokens and fonts on the path:
+The renderer lives in `print/` (its plan: `print/PLAN.md`; the house Markdown: `print/FORMAT.md`).
+The stylesheets are in `print/styles/` and are generated from the tokens:
 
 ```sh
-design/bin/roofs-latex dictionary.tex     # = latexmk -lualatex with TEXINPUTS/OSFONTDIR set
+.venv/bin/python print/styles/gen.py           # tokens.toml → print/styles/tokens.css, page-*.css
+.venv/bin/python print/styles/gen.py --check   # fails if they have drifted
+bin/roofs-pdf <document> | --all               # Markdown → HTML → PDF in print/out/
+bin/light -- node print/styles/specimen.mjs [--doc print/build/print/dictionary.html]
+                                               # the head specimens: print/out/specimen-head*.png
 ```
 
-Class options:
+`print/styles/doc.css` styles the documents for both media; `print.css` adds the pages (Paged.js),
+`screen.css` the web (site head, light and dark). Their header comments say what each holds.
 
-- `direction=series|layers` selects one of the alternative looks;
-- `house` uses the owner's installed Baskerville 10 Pro and Whitney, falling back to the free faces;
-- `twocolumn` sets two columns with a 12 pt gutter. It is unfinished: titles and wide tables do not
-  span both columns yet.
+### Retired: the LaTeX class
 
-`nodes/macros.tex` works unchanged: `\step`, `\pf`, `\hyp`, `\usehyp`, `\nodehead` and `\qedstep`
-are restyled by the class.
-
-The specimens are the project's real documents, typeset from copies in every direction:
-`bin/light -- .venv/bin/python design/specimens/build_print.py`, writing to
-`design/specimens/<direction>/`.
+`tex/roofs.cls` and `bin/roofs-latex` (LuaLaTeX, `\documentclass[journal]{roofs}`) are **retired**.
+They are kept unchanged only until the switch of `print/SWITCH.md`, because the `.tex` sources are
+still the source of truth until then; they still draw the old `series` band and are not updated.
+The LaTeX specimens (`specimens/build_print.py`, `specimens/<direction>/`) are a record of the
+comparison, not of what is in use.
 
 ## Figures (matplotlib)
 
@@ -76,18 +71,16 @@ label face.
 Example: `bin/light -- .venv/bin/python design/figures/redraw.py` redraws two session figures from
 their data. Colour checks: `.venv/bin/python design/check/palettes.py`.
 
-## Web (HTML)
+## The specimen site of the three directions (`design/web/`)
 
 ```sh
 bin/light -- .venv/bin/python design/web/build.py                  # specimen site, all directions
-bin/light -- .venv/bin/python design/web/build.py --md NOTE.md --out site/note.html --toc --number
 bin/light -- .venv/bin/python design/web/shots.py                  # screenshots + checks
 ```
 
-Maths goes through pandoc's MathML and is rendered by the browser in the maths face. The node
-format (`\step`, `\pf`, `\hyp`, …) converts with `design/web/tex2md.py`. Pages follow the system's
-light or dark setting and have a toggle. They make no request to any other site; `build.py` checks
-this.
+This is the first web build, kept to compare the directions; the project's own site is built by
+`print/` from `print/styles/screen.css`. Its `series` pages agree with the design in use: the head
+stands on plain paper, without the band.
 
 ## Identity
 
@@ -105,8 +98,10 @@ These are plain paths and need no font.
 bin/light -- .venv/bin/python design/video/make_film.py      # about 1.5 minutes
 ```
 
-This writes `design/specimens/video/sample-journal.mp4`: 26 s at 1920 × 1080 and 30 fps, with
-sound at −16 LUFS and open captions. It also writes a WebVTT caption file and stills.
+This writes `design/specimens/video/sample-<direction>.mp4` for the active direction: 26 s at
+1920 × 1080 and 30 fps, with sound at −16 LUFS and open captions, plus a WebVTT caption file and
+stills. The sample in the repo, `sample-journal.mp4`, was made before `series` was adopted; in
+`series` the title card stands on the field blue (the one place the field is a ground).
 
 A film is an HTML page that draws itself from the time `t` (`design/video/film.html`). One cue list
 (`design/video/sample/cues.json`) places the pictures, the sounds and the captions. For a new film,
@@ -131,6 +126,7 @@ number is in `design/sound/RECIPES.md`. Nothing is sampled.
 | check | command |
 |---|---|
 | tokens: drift and contrast | `.venv/bin/python design/tokens/build.py --check` |
+| renderer stylesheets: drift | `.venv/bin/python print/styles/gen.py --check` |
 | fonts present, with licences | `.venv/bin/python design/fonts/fonts.py --check` |
 | data palettes: separation, colour-blind simulation, ramps | `.venv/bin/python design/check/palettes.py` |
 | every reference indexed with URL, date, credit and rights | `.venv/bin/python design/check/refs.py --check` |
@@ -142,7 +138,8 @@ number is in `design/sound/RECIPES.md`. Nothing is sampled.
 |---|---|
 | `tokens/` | the one source (`tokens.toml`), the generator, and the generated `out/` |
 | `fonts/` | the free faces with their licence files (OFL, GUST); `web/` holds the WOFF2 versions |
-| `tex/roofs.cls`, `bin/roofs-latex` | the LaTeX class and its build wrapper |
+| `tex/roofs.cls`, `bin/roofs-latex` | RETIRED: the LaTeX class and its wrapper, kept until the switch (`print/SWITCH.md`) |
+| `../print/styles/` | the stylesheets of the renderer in use (generated tokens, doc, print, screen) |
 | `figures/`, `web/`, `identity/`, `video/`, `sound/` | one folder per medium |
 | `specimens/` | built outputs: print PDFs, figures, the web site, the film, comparison and consistency sheets |
 | `research/` | six research reports, three artist profiles, the synthesis |

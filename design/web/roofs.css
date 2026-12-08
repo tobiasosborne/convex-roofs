@@ -201,12 +201,12 @@ a:hover, a:focus-visible {
 [data-title="journal"] .runhead { flex-direction: column; align-items: center; gap: var(--space-xs); }
 [data-title="journal"] .runhead-row { justify-content: center; }
 
-/* series: a band of the field colour across the head of every page */
-[data-title="series"] .site-head { background: var(--c-field); color: var(--c-trace); padding-block: var(--space-l) var(--space-m); }
-[data-title="series"] .site-head a { color: var(--c-trace); }
-[data-title="series"] .runhead a[aria-current="page"] { text-decoration-color: var(--c-trace); }
-[data-title="series"] .runhead a:hover, [data-title="series"] .runhead a:focus-visible { text-decoration-color: var(--c-trace); }
-[data-title="series"] .runhead :focus-visible { outline-color: var(--c-trace); }
+/* series: the head on plain paper, standing on one ink rule. Until 2026-12-08 a band of the field
+   colour ran across the head of every page; the owner disliked it, and it is gone (DESIGN §8). */
+[data-title="series"] .site-head .runhead {
+  padding-bottom: var(--space-s); border-bottom: var(--rule-light) solid var(--c-ink);
+}
+[data-title="series"] .runhead .masthead { font-weight: 700; text-transform: none; letter-spacing: 0; color: var(--c-ink); }
 
 /* the first page (contents) has a masthead: the journal's name in the display serif */
 [data-title="journal"] .is-index .masthead {
@@ -270,11 +270,14 @@ a:hover, a:focus-visible {
   font: 600 calc(var(--r-micro) * 1.25em) / 1 var(--font-sans); letter-spacing: var(--track-caps);
   text-transform: uppercase; padding: var(--space-xs) var(--space-s); margin-bottom: var(--space-m);
 }
-[data-title="series"] .titleblock .date { display: none; }
+[data-title="series"] .titleblock .date {
+  display: inline-block; margin-left: var(--space-m);
+  font: 400 calc(var(--r-micro) * 1.25em) / 1 var(--font-sans); color: var(--c-ink-2);
+}
 [data-title="series"] .titleblock .title {
   font-family: var(--font-sans); font-weight: 700; line-height: 1.05;
   font-size: min(calc(var(--r-title) * 1em), 11.5vw);
-  padding-bottom: var(--space-m); border-bottom: var(--rule-heavy) solid var(--c-ink);
+  padding-bottom: var(--space-m); border-bottom: calc(3 * var(--rule-heavy)) solid var(--c-ink);
 }
 [data-title="series"] .titleblock .subtitle { font-family: var(--font-sans); font-style: normal; font-size: calc(var(--r-h2) * 1em); }
 [data-title="series"] .titleblock .byline, [data-title="series"] .titleblock .docstatus { font-family: var(--font-sans); }

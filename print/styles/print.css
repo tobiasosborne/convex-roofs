@@ -1,0 +1,112 @@
+/* print.css: the PDF of every convex-roofs document, paginated by Paged.js in headless Chromium.
+
+   A print document (print/build/print/<doc>.html) links this file and then
+   ../styles/page-<shape>.css (the unnamed @page of its shape: the PDF sheet size; see
+   REPORT-D.md). Paged.js renders in SCREEN media and drops every @media block except print, so
+   everything here is unconditional and scoped to the document (.doc) or to Paged.js's own page
+   boxes (.pagedjs_*). Running heads and folios are DOM drawn by print/paginate.js (C) and styled
+   here (.pg-head, .pg-foot).
+
+     A. the text at print size (pt, from the tokens)
+     B. the page: paper tone, breaks, the node collection, the contents with page numbers
+     C. Paged.js furniture: page boxes, running heads, folios, continuations
+     D. wide displays (OVERFLOW rule)
+
+   The design is `series` without the band: the first page carries the head of doc.css on plain
+   cream paper; no element is filled with the field colour. */
+
+@import url("tokens.css");
+@import url("doc.css");
+
+/* ── A. print size ───────────────────────────────────────────────────────── */
+:root {
+  --lead: var(--lh-body);
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+html, body { margin: 0; padding: 0; background: var(--c-paper); }
+.doc {
+  --size: var(--fs-body);
+  --lead-ratio: calc(var(--type-lead-pt) / var(--type-body-pt));
+  width: auto;
+  margin: 0;
+}
+/* the first page: the head starts at the top of the text block */
+.doc > .titleblock { margin-top: 0; }
+
+/* ── B. breaks and the page ───────────────────────────────────────────────── */
+/* the node collection: each node opens a page, as \nodehead's \clearpage did */
+.doc[data-doc="nodes"] section.node { break-before: page; margin-bottom: 0; }
+.doc h2, .doc h3, .doc h4, .doc .nodehead, .doc .proof-label { break-after: avoid; }
+.doc .hyp, .doc .equation, .doc figure, .doc .nodehead, .doc table tr { break-inside: avoid; }
+.doc .step-tag { break-after: avoid; }
+.doc pre { break-inside: auto; }
+.doc a { text-decoration: none; color: inherit; }
+
+/* contents: the page number of each entry, flush right in the sans */
+.doc nav.contents a::after {
+  content: target-counter(attr(href url), page);
+  flex: none;
+  min-width: 1.8em;
+  margin-left: auto;
+  text-align: right;
+  font: 400 var(--f-small) / 1 var(--font-sans);
+  font-variant-numeric: lining-nums tabular-nums;
+  color: var(--c-ink);
+}
+
+/* ── C. Paged.js page boxes, running heads and folios ─────────────────────── */
+.pagedjs_sheet, .pagedjs_page { background: var(--c-paper); }
+.pagedjs_pagebox { position: relative; }
+.pagedjs_page_content { position: relative; }
+
+/* running head (series: runhead_style = sans-caps): the project on the verso, the short title or
+   the node id on the recto, in spaced capitals of the sans at the micro size; the folio in the
+   sans at the outer corner. The first page has no head and a centred folio at the foot. */
+.pg-head, .pg-foot {
+  position: absolute;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1em;
+  font-family: var(--font-sans);
+  font-size: var(--fs-micro);
+  line-height: 1;
+  color: var(--c-ink-2);
+  font-variant-numeric: lining-nums tabular-nums;
+  white-space: nowrap;
+}
+.pg-rh {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  letter-spacing: var(--track-caps);
+}
+.pg-rh .node-id, .pg-rh code { font-family: var(--font-mono); text-transform: none; letter-spacing: 0; font-size: var(--fs-foot); }
+.pg-folio { font-size: var(--fs-foot); font-weight: 500; color: var(--c-ink); letter-spacing: 0; }
+.pg-head--verso { flex-direction: row; }
+.pg-head--recto { flex-direction: row-reverse; }
+.pg-foot--first { justify-content: center; }
+/* the hairline under the running head: none (series keeps the head free of rules) */
+
+/* continuations: a block resumed at the head of a page is not a new paragraph or step */
+.pagedjs_page .doc [data-split-from] { margin-top: 0 !important; }
+.pagedjs_page .doc p[data-split-from] { text-indent: 0 !important; }
+.pagedjs_page .doc [data-split-to] { margin-bottom: 0 !important; }
+.pagedjs_page .doc .step[data-split-from] > .step-tag,
+.pagedjs_page .doc .hyp[data-split-from] > .hyp-tag { visibility: hidden; }
+/* the first block on a page starts at the head of the text block (marked by paginate.js) */
+.pagedjs_page .doc .pg-first { margin-top: 0 !important; }
+
+/* ── D. wide displays ─────────────────────────────────────────────────────────
+   OVERFLOW rule (DESIGN §6): a display wider than the measure may run into the outer margin up to
+   the margin-note width of its shape (journal 0.8 in, working 40 mm); paginate.js marks it
+   .pg-wide, on the side of the outer margin. Wider than that, the build fails and names it: the
+   source must break the display. Nothing is scaled. */
+.doc[data-shape="journal"] { --pg-wide-room: var(--page-journal-margin-note); }
+.doc[data-shape="working"] { --pg-wide-room: var(--page-working-margin-note); }
+.doc .pg-wide { width: calc(100% + var(--pg-wide-room, 0px)); max-width: none; }
+/* the outer margin is on the left of a journal verso, and always on the left of the one-sided
+   working page (its wide `inner` margin) */
+.pagedjs_left_page .doc[data-shape="journal"] .pg-wide,
+.doc[data-shape="working"] .pg-wide { margin-left: calc(-1 * var(--pg-wide-room, 0px)); }
