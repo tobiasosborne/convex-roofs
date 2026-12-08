@@ -1,7 +1,7 @@
-\nodehead{fd-fock}{What can a condensate measure?}{draft}
+\nodehead{fd-fock}{What can a condensate measure?}{accepted}
   {Dictionary entries on symbols, doubled modes, harmonics and roofs.
   Vector form from Aschieri--Ruba--Solovej, Ch.~4 of Aschieri's thesis,
-  Props.~4--5, Eqs.~(2.12)--(2.16). Roof stability also appears in \texttt{rf-duality}}
+  Props.~4--5, Eqs.~(2.12)--(2.16). Roof stability also appears in \texttt{rf-continuity}}
 
 For a qubit, measuring $Z$ in the state $P$ reads the height $n_z$ on the Bloch sphere.
 Measuring $Z$ on each of two particles prepared in that same state and multiplying the
@@ -24,7 +24,8 @@ is a linear bijection from operators on $\Sym^NV$ onto polynomial functions of
 degree at most $N$ in the entries of $P$. Polynomials are
 identified when they agree on all pure states. Hermitian operators correspond exactly
 to real-valued functions. The unique operator with the same symbol at level $N+1$ is
-the compression of $K\otimes I_V$ to $\Sym^{N+1}V$. With inner products
+the compression $\Pi^{(N+1)}(K\otimes I_V)\Pi^{(N+1)}$ of $K\otimes I_V$ to $\Sym^{N+1}V$,
+where $\Pi^{(m)}$ is the projector onto the symmetric tensors of $m$ factors. With inner products
 $\Tr(K^\dagger L)$ and $\int\overline f g\,\dd\nu$, the adjoint of $s_N$ is $T_N/D_N$.
 
 The union of these nested symbol spaces is uniformly dense in the continuous functions and
@@ -62,7 +63,7 @@ therefore has the required symbol and is unique by injectivity.
  =\Tr\!\left(K^\dagger\int g(P)P^{\otimes N}\,\dd\nu(P)\right)
  =\Tr\big(K^\dagger T_N(g)/D_N\big).
 \]
-Write $\Pi^{(m)}$ for the symmetric projector on $m$ tensor factors. Then
+With the symmetric projector $\Pi^{(m)}$ on $m$ tensor factors,
 \begin{equation}\label{eq:fdf-moment}
  \int P^{\otimes m}\,\dd\nu(P)=\Pi^{(m)}/D_m .
 \end{equation}
@@ -72,7 +73,9 @@ since a unitary moves any ray to any other ray. That constant times the identity
 has the same symbol, so step $\langle1\rangle1$ identifies the matrices. Trace one
 fixes the constant. Every nonempty open patch has positive $\nu$-mass, since finitely
 many unitary translates cover the compact set of rays. Thus continuous functions
-equal $\nu$-almost everywhere agree everywhere.
+equal $\nu$-almost everywhere agree everywhere. This is what lets a polynomial be
+treated as an element of $L^2(\nu)$ without losing injectivity, which the adjoint
+statement here and the second statement (onto $\mathcal H_\ell$) both use.
 
 \step{1}{3} $B_N f$ approximates $f$ in the uniform norm.
 \pf By \eqref{eq:fdf-moment}, the weight $D_N(\Tr PQ)^N\,\dd\nu(P)$ in $B_N f(Q)$
@@ -104,7 +107,7 @@ linear combinations of these indicators. Apply step $\langle1\rangle3$.
 $\norm{f-g}_\infty$. Each roof is the infimum of the average cost over ensembles
 of mean $\sigma$. Taking the two infima over this same set gives
 $\abs{\roof_f(\sigma)-\roof_g(\sigma)}\le\norm{f-g}_\infty$, the stability statement
-of \texttt{rf-duality}. At a pure input $Q$ the only ensemble law is $\delta_Q$, since $\int(1-\Tr QP)\,\dd\mu(P)=0$ forces $P=Q$ almost surely.
+also proved in \texttt{rf-continuity}. At a pure input $Q$ the only ensemble law is $\delta_Q$, since $\int(1-\Tr QP)\,\dd\mu(P)=0$ forces $P=Q$ almost surely.
 Thus the supremum over inputs reaches the largest pure-state error, giving
 \eqref{eq:fdf-roofs}, independently of $\lambda_{\min}$.
 \qedstep{1} \pf Steps $\langle1\rangle1$--$\langle1\rangle4$ give the symbol
@@ -161,9 +164,13 @@ $1/\sqrt{c_\ell}$ gives a map with a proper dense range.
 $\Sym^pV\otimes\Sym^q\bar V$ with its ordinary tensor inner product. The matrix
 units at $p=q=\ell$ are therefore orthonormal for $\Tr(K^\dagger L)$.
 For $\ell\ge1$ put $C_i=(I^{\otimes(\ell-1)}\otimes\bra{e_i})|_{\Sym^\ell V}$.
-On an occupation vector with $n_i$ particles in mode $i$, the fraction of tensor
-words ending in $i$ is $n_i/\ell$. Hence $C_i$ lowers this occupation with coefficient
-$\sqrt{n_i/\ell}$ and $a_i=\sqrt\ell\,C_i$. The conjugate modes obey the conjugate
+On an occupation vector $\ket n$ with $n_i$ particles in mode $i$ ($\abs n=\ell$), the
+normalised vector is $\sqrt{n!/\ell!}$ times the sum of its tensor words. Contracting the
+last slot with $e_i$ keeps the words ending in $i$ and leaves $\sqrt{n!/\ell!}$ times the
+sum of the words of $n-e_i$, that is
+$\sqrt{n!/\ell!}\,\sqrt{(\ell-1)!/(n-e_i)!}\,\ket{n-e_i}=\sqrt{n_i/\ell}\,\ket{n-e_i}$.
+Hence $C_i$ lowers this occupation with coefficient $\sqrt{n_i/\ell}$ and
+$a_i=\sqrt\ell\,C_i$. The conjugate modes obey the conjugate
 formula. On matrices this gives
 \[
  \left(\sum_i a_i b_i\right) K=\ell\sum_i C_i K C_i^\dagger
@@ -213,8 +220,9 @@ $\int y_W^2\,\dd\nu=\Tr(W^2)/6$.
 \pf The finite sums in \eqref{eq:fdf-unitary} preserve squared norms by orthogonality
 and \eqref{eq:fdf-constant}. Their domain is dense in the square-summable sequences
 of pair-free matrices by truncation. Their range consists of all polynomials and
-is dense in $L^2(\nu)$ by the first statement. Completing therefore gives the
-claimed unitary.
+is dense in $L^2(\nu)$ by the first statement. An isometry defined on a dense
+subspace extends uniquely to the closure; its range is then complete, hence closed,
+and it contains the dense polynomials. Completing therefore gives the claimed unitary.
 
 \step{1}{5} Dropping the factors loses even some continuous functions when $r\ge2$.
 \pf Choose orthonormal modes $e_0,e_1$. For $\ell\ge1$ set
@@ -255,16 +263,26 @@ convergence on continuous functions in Cor.~12.
 \end{remark}
 
 \begin{remark}[Proposed dictionary entries]
-In the entry on doubled modes, write the vector identification
+The projector $\Pi^{(m)}$ onto symmetric tensors of $m$ factors (the dictionary's
+$\Pi_{\rm sym}$ with the number of factors shown). In the entry on doubled modes, write the vector identification
 $u\otimes\bar v\leftrightarrow\ket u\bra v$ and the unitary map
 \eqref{eq:fdf-unitary}. They fix the order of the two kinds of bosons and the
 normalisation of a sum over degrees.
 \end{remark}
 
 \begin{remark}[Is this the natural form?]
-A condensate expectation gives the polynomial that an experiment reads.
-Lifting an operator by one particle repeats its symbol. The matrices killed by
-partial trace give exactly the new, orthogonal functions at that degree. Normalising
-each level gives the mean-square norm. For roofs, \eqref{eq:fdf-roofs} identifies
-the error exactly in the uniform norm.
+Mostly yes. The first statement is the form an experiment sees: a condensate
+expectation is a polynomial, every polynomial arises once, and for roofs only the
+uniform norm matters, with the sharp constant of \eqref{eq:fdf-roofs}. The second
+statement is natural for the reason given before it: functions on rays are exactly
+the vectors that the phase $z\mapsto e^{\ii\theta}z$ does not see, which forces equal
+numbers of particles and antiparticles, and the pair-free condition picks the new
+functions at each degree. A more natural form would drop the restriction to charge
+zero: on the unit sphere of $V$ (vectors, not rays) the square-integrable functions are
+the whole pair-free Fock space over $V\oplus\bar V$, with $p$ particles and $q$
+antiparticles and constant $c_{p,q}=p!\,q!/((p+q)!\,D_{p+q})$ (Aschieri--Ruba--Solovej,
+Prop.~4 of the cited chapter). The rays are then the charge-zero part, and the paragraph
+on the phase becomes a one-line corollary. That restatement is left for a later
+revision; the proof above carries over with $(\ell,\ell)$ replaced by $(p,q)$
+(not checked here).
 \end{remark}
