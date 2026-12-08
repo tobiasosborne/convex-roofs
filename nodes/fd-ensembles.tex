@@ -1,0 +1,303 @@
+\nodehead{fd-ensembles}{Which measurement prepares this ensemble?}{draft}
+  {Dictionary entries on states, support, pure states and ensemble measures.
+  See also Halvorson (Thms.~1--2), Nielsen (Thm.~2) and Wootters (Eqs.~(7)--(10))}
+
+A qubit source can toss a fair coin and prepare the north or south pole of the
+Bloch sphere, $\ket0$ or $\ket1$. It can also draw $\phi$ uniformly from
+$[0,2\pi)$ and prepare an equatorial ray with unit vector
+$z_\phi=(\ket0+e^{\ii\phi}\ket1)/\sqrt2$. The off-diagonal entries of
+$P_{z_\phi}$ average to zero, so both sources give the state $I/2$. Suppose we keep
+the preparation record. For any event in that record, we can ask both how
+often it occurs and which state it delivers. One matrix gives both answers.
+
+\hyp{H1}{Use the dictionary's finite-dimensional density matrix $\rho$,
+support $V$, rank $r$ and least support eigenvalue $\lambda_{\min}$.
+All inverse powers of $\rho$ act on $V$.}
+\hyp{H2}{The outcome labels form a set $\Omega$ with a specified collection of
+events containing $\Omega$ and closed under complements and countable unions.
+On a space of rays we use the Borel events, the smallest such collection
+containing the open sets (for a qubit, the open patches of the sphere).}
+
+A \emph{labelled decomposition} consists of an outcome probability $q$ and
+a ray $P(x)$ prepared at label $x$, with average $\rho$. The ray assignment is
+measurable, meaning the labels giving rays in any Borel event form an event. Its matrix entries
+can thus be averaged separately. Ray assignments that differ only on a set
+of probability zero describe the same preparation. Reporting just the ray
+gives the law $\mu(B)=q\{x:P(x)\in B\}$, called the pushforward of $q$.
+Two coin labels preparing the same pole contribute a single mass to $\mu$.
+
+A measurement on $V$ assigns each event $B$ a positive matrix $M(B)$ (its
+effect), with $M(\Omega)=I_V$ and with the matrices adding entry by entry for
+countably many disjoint events. This is a positive operator-valued measure
+(POVM). In state $\sigma$ the chance of $B$ is $\Tr(\sigma M(B))$.
+For the pole measurement the effects for the two individual outcomes are
+$P_{\ket0}$ and $P_{\ket1}$. In general, put $s(B)=\Tr M(B)$. The measurement
+has \emph{rank-one density} if a measurable field of rank-one projectors $Q(x)$
+satisfies $M(B)=\int_B Q(x)\,\dd s(x)$ for every event. The field is the matrix
+density relative to $s$ (Radon--Nikodym density). At a discrete label it is
+the effect divided by its trace, whenever that trace is positive. For the
+uniform equator, integrating $Q(\phi)=P_{z_\phi}$ against $s(\dd\phi)=2\,\dd\phi/(2\pi)$
+gives zero effect for each singleton and effect $I$ for the whole circle.
+
+\begin{statement}[Ensembles as measurements]
+Under \usehyp{H1}--\usehyp{H2}, labelled decompositions and measurements with
+rank-one density on $V$ determine each other uniquely by
+\begin{equation}\label{eq:fd-event}
+  \boxed{\displaystyle \sqrt\rho\, M(B)\sqrt\rho=\int_B P(x)\,\dd q(x)}
+  \qquad\text{for every event } B .
+\end{equation}
+Measuring the transposed effects on the partner of a purification of $\rho$
+gives labels with law $q$ and prepares the ray $P(x)$ at label $x$.
+
+In particular, a Borel probability $\mu$ on the ambient pure states has
+barycentre $\rho$ exactly when it gives full mass to the rays of $V$ and
+the following $M_\mu$ is a measurement on those rays, with inverse as shown.
+\begin{equation}\label{eq:fd-ray}
+ M_\mu(B)=\rho^{-1/2}\Big(\int_B P\,\dd\mu(P)\Big)\rho^{-1/2},
+ \qquad \mu(B)=\Tr(\rho M_\mu(B)).
+\end{equation}
+This is a bijection from $\mathcal M(\rho)$ onto the measurements whose
+density at the outcome ray $P$ is proportional to $\rho^{-1/2}P\rho^{-1/2}$
+for $s$-almost every $P$.
+\end{statement}
+
+\begin{proof}
+\step{1}{1} All prepared rays lie in $V$ almost surely.
+\pf If $K$ projects onto $\ker\rho$, the nonnegative random variable
+$\Tr(KP)$ has mean $\Tr(K\rho)=0$. For $P=P_z$ it equals $\norm{Kz}^2$.
+This also covers a pure input state, for which there is only one possible ray.
+
+\step{1}{2} The matrix for an event in \eqref{eq:fd-event} determines both
+descriptions of the preparation.
+\step{2}{1} From the labelled ensemble, multiply the event matrix on both
+sides by $\rho^{-1/2}$.
+\pf The resulting $M$ is positive and countably additive by integration.
+Its total is $I_V$ by the barycentre condition and step $\langle1\rangle1$.
+Writing $A(x)=\rho^{-1/2}P(x)\rho^{-1/2}$ gives
+$\dd s=\Tr(A)\,\dd q$ and $Q=A/\Tr A$. Each $A$ is nonzero of rank one
+by \usehyp{H1}, so $Q$ is a rank-one projector.
+\step{2}{2} From the measurement, multiply its density on both sides by
+$\sqrt\rho$ and take its trace.
+\pf Put $t(x)=\Tr(\rho Q(x))$. Then
+\[
+  \dd q(x)=t(x)\,\dd s(x),\qquad
+  P(x)=\frac{\sqrt\rho\, Q(x)\sqrt\rho}{t(x)} .
+\]
+Here $t\ge\lambda_{\min}>0$ by \usehyp{H1}. Thus $P(x)$ is a measurable
+rank-one projector, and integration gives \eqref{eq:fd-event}.
+At $B=\Omega$ its trace yields $q(\Omega)=1$ and the matrix yields barycentre
+$\rho$. Taking the trace on every event forces $q(B)=\Tr(\rho M(B))$.
+For this $q$, \eqref{eq:fd-event} also forces $P$ almost surely. Indeed, two
+entries with equal integrals on every event have equal real and imaginary
+parts almost surely (test where either difference is positive or negative).
+The finite matrix has a single common exceptional null set. Conversely $M(B)$
+is forced for every $B$ by step $\langle2\rangle1$.
+\step{2}{3} On the space of rays, the label equals the prepared ray precisely
+for the densities stated in \eqref{eq:fd-ray}.
+\pf Step $\langle2\rangle1$ gives $Q(P)=\rho^{-1/2}P\rho^{-1/2}/\Tr(\rho^{-1}P)$.
+Conversely proportionality fixes this normalisation since $\Tr Q=1$.
+Step $\langle2\rangle2$ then returns $P$ at that label. For a law carried
+by $V$, multiplying $M_\mu(\Omega)=I_V$ on both sides by $\sqrt\rho$
+recovers its barycentre. This proves both directions, including the support
+condition from step $\langle1\rangle1$. For the two fair poles, exchanging
+the outcome labels preserves their probabilities but exchanges the prepared
+states. The density condition in \eqref{eq:fd-ray} detects that exchange.
+
+\step{1}{3} The same event matrix is the unnormalised state prepared remotely.
+\pf In an eigenbasis $e_a$ of $\rho$ with positive eigenvalues $s_a$, take the
+joint unit vector $\Psi=\sum_a\sqrt{s_a}\,e_a\otimes e_a$. Ignoring the second
+system gives $\rho$ on the first, which is the meaning of \emph{purification}.
+For $I/2$ this vector is $(\ket{00}+\ket{11})/\sqrt2$. Transpose $M(B)$ in this
+basis on the second system. For every observable $D$ on the first, the joint
+measurement rule gives
+\[
+ \bra\Psi D\otimes M(B)^{\mathsf T}\ket\Psi
+   =\sum_{a,b}\sqrt{s_as_b}\,D_{ab}M(B)_{ba}
+   =\Tr\big(D\sqrt\rho\,M(B)\sqrt\rho\big).
+\]
+Thus the event has probability $q(B)$, and for $q(B)>0$ the first system's
+conditional state is $\int_B P(x)\,\dd q(x)/q(B)$. This event formula gives
+the operational meaning of preparation even for a continuously distributed label.
+\qedstep{1} \pf Steps $\langle1\rangle1$--$\langle1\rangle3$ give the
+bijections and the preparation rule.
+\end{proof}
+
+\paragraph{Where the unitary goes.}
+The space $L^2(\mu)$ consists of complex functions $g$ of the random ray with
+$\int |g|^2\,\dd\mu<\infty$, identifying functions equal almost surely.
+Its inner product is $\int\overline{g}h\,\dd\mu$, linear in $h$. For two
+equiprobable poles the squared length is $(|g(0)|^2+|g(1)|^2)/2$.
+An isometry is a linear map preserving this inner product. For example, on
+these two outcomes multiplying each value by $\sqrt2$ takes the usual
+coordinates of $\C^2$ isometrically into $L^2(\mu)$.
+
+\begin{statement}[Amplitudes of the outcome law]
+For every $\mu\in\mathcal M(\rho)$, choose a measurable unit vector $z(P)$
+on each ray. There is an isometry $J_\mu:V\to L^2(\mu)$ given by
+\begin{equation}\label{eq:fd-J}
+   (J_\mu v)(P)=\ip{\rho^{-1/2}z(P)}{v},\qquad
+   M_\mu(B)=J_\mu^*\mathbf1_B J_\mu ,
+\end{equation}
+where $\mathbf1_B$ multiplies a function by the indicator of $B$. Conversely
+every isometry from $V$ into the scalar $L^2$ of any probability space gives
+a labelled decomposition of $\rho$. Two such ray laws $\mu,\mu'$ have a
+canonical comparison for the chosen vectors, $J_{\mu'}J_\mu^*$, which is a
+unitary between their ranges. It extends from those ranges to a unitary of
+the whole outcome spaces exactly when their orthogonal complements have equal
+Hilbert space dimension. Finite lists always allow this extension after padding.
+\end{statement}
+
+\begin{proof}
+\step{1}{1} The amplitudes are measurable and give the effects.
+\pf For example, choose the first $j$ in a fixed orthonormal basis with
+$P_{jj}>0$ and take $z(P)=Pe_j/\sqrt{P_{jj}}$. Each choice is made on a
+Borel set and gives a unit vector on the required ray. Formula \eqref{eq:fd-ray}
+then gives
+\[
+  \int_B \overline{(J_\mu u)(P)}(J_\mu v)(P)\,\dd\mu(P)
+    =\bra u M_\mu(B)\ket v .
+\]
+Taking $B$ to be the whole space gives both square integrability and the
+isometry, and allowing every $B$ gives \eqref{eq:fd-J}. Changing $z(P)$ by
+a measurable phase multiplies each output by its conjugate phase.
+
+\step{1}{2} An arbitrary isometry $J:V\to L^2(\alpha)$ supplies the
+preparation amplitudes, even when the outcome probability differs from $\alpha$.
+\pf For an orthonormal basis $e_a$ choose measurable representatives $g_a$
+of $Je_a$. Put $h(x)=\sum_a\overline{g_a(x)}e_a$. Then
+$(Jv)(x)=\ip{h(x)}{v}$ as an $L^2$ function. The finitely many basis choices
+can change $h$ only on a common $\alpha$-null set. By orthonormality of the
+$g_a$, $\int\ket h\bra h\,\dd\alpha=I_V$. Consequently $w(x)=\sqrt\rho\,h(x)$
+satisfies
+\[
+  \int\ket w\bra w\,\dd\alpha=\rho,\qquad
+  \dd q=\norm w^2\,\dd\alpha,\qquad
+  P(x)=\ket w\bra w/\norm w^2\quad(w\ne0).
+\]
+The trace gives $q(\Omega)=1$. Assign any fixed ray where $w=0$ since that
+set has $q$-mass zero. Restricting the integral to $B$ gives
+\eqref{eq:fd-event} with $M(B)=J^*\mathbf1_BJ$.
+
+\step{1}{3} Only the occupied subspaces have a prescribed unitary.
+\pf Write $J=J_\mu$, $J'=J_{\mu'}$. Since $J^*J=J'^*J'=I_V$, $J'J^*$ sends
+$Jv$ to $J'v$ and vanishes on the perpendicular complement of $JV$.
+Such a map is called a partial isometry. A unitary extending its action on
+$JV$ must map one complement onto the other. Conversely, when the complements
+have orthonormal bases of the same size, matching these bases completes the
+unitary. If the complements differ, padding each outcome space by the other's
+complement gives a common complement up to swapping the two summands.
+For the poles $J$ fills a two-dimensional space. For the uniform
+equator \eqref{eq:fd-J} gives $v_0+e^{-\ii\phi}v_1$, while the outcome
+space contains the infinitely many orthonormal functions $e^{\ii k\phi}$
+($k$ integral). These two whole spaces cannot be unitarily identified.
+
+\step{1}{4} For finite lists this is the Schr\"odinger--Hughston--Jozsa--Wootters
+unitary freedom.
+\pf Keep the $m$ labels of positive mass, allowing repeated rays. In the
+labelled version of \eqref{eq:fd-J}, evaluation at label $i$ times $\sqrt{p_i}$
+gives ordinary Euclidean outcome coordinates. The $m\times r$ matrix $J$
+has rows $\sqrt{p_i}\bra{z_i}\rho^{-1/2}$ and orthonormal columns. Complete
+its columns to a unitary $U$ on $\C^m$ using an eigenbasis $e_a$ in $V$.
+Column $i$ of $\sqrt\rho J^*$ reads
+\[
+ \sqrt{p_i}\,z_i=\sum_{a=1}^r \overline{U_{ia}}\sqrt{s_a}\,e_a .
+\]
+Conversely the first $r$ columns of any $U$ give an isometry, so the vectors
+on the right have outer products summing to $\rho$. Zero vectors represent
+zero-probability labels. For two lists, append zero rows to the shorter
+isometry to obtain the same outcome dimension, and use step $\langle1\rangle3$.
+\qedstep{1} \pf Steps $\langle1\rangle1$--$\langle1\rangle4$ give the two
+amplitude constructions and their finite and continuous comparison.
+\end{proof}
+
+\paragraph{Change of weights.}
+Consider using the same measurement with two different purifications, one
+for $I_V/r$ and the other for $\rho$. Both the probability of a label and
+the ray it prepares can change.
+\begin{statement}[Changing the input state]
+For $Q$ a ray of $V$ write $F_\rho(Q)=\sqrt\rho\,Q\sqrt\rho/\Tr(\rho Q)$.
+There is a bijection from $\mathcal M(I_V/r)$ to $\mathcal M(\rho)$. Starting
+from $\xi$, weight each $Q$ by $r\Tr(\rho Q)$ and then report $P=F_\rho(Q)$.
+Conversely, starting from $\mu$, weight each $P$ by $\Tr(\rho^{-1}P)/r$ and
+then report $Q=\rho^{-1/2}P\rho^{-1/2}/\Tr(\rho^{-1}P)$.
+\end{statement}
+
+\begin{proof}
+\step{1}{1} The weighted rays have the prescribed barycentres.
+\pf A law $\xi$ for $I_V/r$ gives the measurement $M(B)=r\int_B Q\,\dd\xi(Q)$
+by \eqref{eq:fd-ray}. Using it for $\rho$ gives the event matrix
+\[
+  \sqrt\rho\,M(B)\sqrt\rho
+   =\int_B F_\rho(Q)\,r\Tr(\rho Q)\,\dd\xi(Q).
+\]
+The total is $\rho$ and its trace is one. In the reverse direction, conjugating
+$P\,\dd\mu(P)$ by $\rho^{-1/2}$ and dividing by $r$ gives total $I_V/r$.
+Its trace is exactly the claimed inverse weight times $\dd\mu(P)$.
+
+\step{1}{2} Both changes undo each other on every ray and every mass.
+\pf At $P=F_\rho(Q)$, $\Tr(\rho^{-1}P)=1/\Tr(\rho Q)$, so the weights have
+product one. The two conjugations cancel after normalising in either order.
+Both ray maps are continuous on $V$'s rays. The forward weight lies between
+$r\lambda_{\min}$ and $r\|\rho\|$, and the inverse between $1/(r\|\rho\|)$
+and $1/(r\lambda_{\min})$, where $\|\rho\|$ is the largest eigenvalue.
+Thus the formulas apply to discrete, continuous and mixed laws alike.
+\qedstep{1} \pf Steps $\langle1\rangle1$ and $\langle1\rangle2$ give mutually
+inverse maps on the full sets of ensemble measures.
+\end{proof}
+
+For a qubit take $\rho=tP_{\ket0}+(1-t)P_{\ket1}$, $0<t<1$, $t\ne1/2$.
+Filtering the two fair poles keeps each ray and changes its mass to $t$ or
+$1-t$. Filtering the uniform equator keeps the uniform angle law, since
+$2\Tr(\rho P_{z_\phi})=1$, and moves the rays to the latitude represented by
+\[
+    \sqrt t\,\ket0+e^{\ii\phi}\sqrt{1-t}\,\ket1 .
+\]
+Averaging these vectors' projectors gives $\rho$ directly. On the north
+pole the inverse weight is $1/(2t)$, restoring mass $1/2$.
+
+\begin{remark}[Closest prior results]
+Halvorson's Thm.~1, Eq.~(6), already gives the event identity tested against
+every observable, for probability measures on the state space of a more
+general observable algebra, including measures on mixed states. Given a joint
+vector with that average on the observed system, the effects commute with all
+its observables. Thm.~2, Eq.~(20), supplies a local measurement operation
+implementing those statistics when the algebra of commuting operators is
+finite dimensional, as it is for our two finite systems. Thus remote
+preparation for arbitrary laws is a literature input. The two theorems are
+existence results. Here restriction to $V$ makes the effect unique on the
+chosen partner. The trace and normalisation give the inverse for arbitrary
+labels, and \eqref{eq:fd-J} identifies exactly which outcome subspaces a
+unitary must match. These explicit conclusions are derived here.
+
+For the finite unitary formula we use Nielsen's Thm.~2, Eq.~(2.2), as the
+source for the Schr\"odinger--Hughston--Jozsa--Wootters classification.
+Wootters gives the forward change of rays and masses in Eqs.~(7)--(10),
+including its extension to continuous ensembles. His uniform input gives the
+Scrooge ensemble (the paragraph following Eq.~(9)). The inverse above
+applies to each law in $\mathcal M(\rho)$.
+\end{remark}
+
+\paragraph{Proposed dictionary entries.}
+Add \emph{labelled decomposition} and \emph{measurement with rank-one density}
+with the event and null-set conventions preceding \eqref{eq:fd-event}.
+$J_\mu$ and $F_\rho$ can stay local to this node.
+
+\paragraph{References fetched.}
+The three sources were already archived in \texttt{refs/}. The local copies
+read here are Halvorson's \emph{Remote preparation of arbitrary ensembles and
+quantum bit commitment} (quant-ph/0310001, Thms.~1--2),
+Nielsen's \emph{Probability distributions consistent with a mixed state}
+(quant-ph/9909020, Thm.~2), and Wootters's \emph{A classical interpretation
+of the Scrooge distribution} (arXiv:1808.05179, Eqs.~(7)--(10)).
+
+\begin{remark}[Is this the natural form?]
+The matrix contributed by an event gives its probability as the trace.
+Dividing by a positive trace gives the state prepared on that event. Equation
+\eqref{eq:fd-event} therefore works for any choice of outcome labels and
+requires no phase convention. Choosing vectors on the rays gives the factorisation
+$(J_\mu\sqrt\rho)^*\mathbf1_B(J_\mu\sqrt\rho)$ of the same matrix. Changing
+the input while keeping the effects gives the change of weights. In the inverse direction
+the trace of the conjugated projector is $\|\rho^{-1/2}z\|^{2}$.
+The reciprocal exponent in the \texttt{muse-alt} draft, S1(d), would give the
+north pole mass $t^2/2$ in the qubit example. Its required mass is $1/2$.
+\end{remark}
