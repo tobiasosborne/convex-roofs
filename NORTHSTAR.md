@@ -56,6 +56,13 @@ states is called `CP^{d-1}` (for a qubit it is the Bloch sphere). `P_ψ = |ψ⟩
    Bose system is on the table: `n` copies of a purification of `ρ` are themselves a condensate
    of `n` bosons, and by step 1 the ensembles of `ρ^{⊗n}` are the measurements on its reference
    modes. Whether cost is natural there is a question of wave 2.
+   *After wave 2:* steps 1 to 4 and the formation half of step 5 are accepted nodes. The second
+   Bose system fails: copies of a purification are a condensate only by relabelling, because
+   exchange symmetry gives no access to the separate reference systems. The statement of cost
+   that stands is the one read off step 1: the cost is the entropy of `A` less what the best
+   measurement on the environment of many copies can learn about `A`, per copy (Koashi and
+   Winter). The analysis view and the symplectic view have no accepted roof theorem yet; wave 3
+   is for them, for code, and for the first overview.
 
 ## The points of view
 
