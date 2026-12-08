@@ -58,6 +58,18 @@ Status lives in `dag.md`; nothing below is "proved" unless its row says accepted
 | Node | Author | Reviewer | Rounds | Verdict |
 |---|---|---|---|---|
 
+## Cancelled at the pause (11:50Z, task_cancel; id suffixes as in LOG.md)
+
+Cancelled while running: symplectic explorer opus-b (…cf68c9b1), attacks of al-grid (…f04aa521),
+al-flow (…dd9a71cc), sh-rates (…894dbc95), the Opus review of the bo-lastparticle sharpening
+(…6841c2e3), author an-ldp (…657511b3). Already ended when cancelled: an-fieldfit/an-curvature
+(…be661d1c), bo-locc (…e392eae3), co-level (…f88a7b60), co-grid (…4a273501), co-interval (…9961bfcf),
+explorer opus-a (…d73dae1b), bo-rate (Astra, …a2a07f42), attack al-entropic (…89e38ec2). The Muse
+review of al-grid (…49868d54) failed to start (provider session). Their files on disk are committed
+as they stood; whether each is complete must be read from the file (an "Unfinished" first section, or
+none). Their completion messages did not reach this orchestrator before the pause, so the table below
+does not summarise them.
+
 ## Drafts and research so far (all `draft`: none reviewed by another provider yet)
 
 | Node | Author | Commit | Attack | Next |
@@ -71,10 +83,10 @@ Status lives in `dag.md`; nothing below is "proved" unless its row says accepted
 | sh-rates | Opus | e522e87 | running | — |
 | bo-toeplitz | Opus | 5414170 | saved (`reviews/bo-toeplitz-attack.md`) | — |
 | rf-fisher | Opus | 20e68da | stopped 'Unfinished': nothing false; wrong bo-lift statement number; space of K_A unstated | — |
-| al-entropic | Opus | efc6f9c | running | — |
+| al-entropic | Opus | efc6f9c | stopped 'Unfinished' (by hand only): no numbered statement affected; a remark's rate claim false (qutrit torus example); wrong rf-duality statement numbers; Prokhorov avoidable | — |
 | bo-lastparticle (new statement, fragment `nodes/bo-lastparticle-sharp.tex`) | Astra | 96ae765 | — | Opus review r1 running |
 | nv-novelty (research note) | Opus | d78a86c | — | — |
-| Book pass (eleven accepted nodes) | Opus | 0653185 | — | Astra check running |
+| Book pass (eleven accepted nodes) | Opus | 0653185 | — | Astra: **CONTENT UNCHANGED** (`reviews/book-pass-check.md`); stale references in al-grid, an-equation, nv-novelty |
 
 Symplectic exploration: Muse's file `explore/symplectic-2/muse.md` (9e4e1fa); the two Opus explorers are running.
 
