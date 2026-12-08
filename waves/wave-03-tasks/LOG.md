@@ -11,7 +11,7 @@ Targets: Opus = Claude Opus 5.5 (`claudeAgent`, effort high); Astra = GPT-6.2 As
 | 11:09 | author al-flow (E4) | Opus | …9adfbddd | done 11:25; draft committed d34ef73 |
 | 11:09 | author rf-width (A4) | Opus | …a954d763 | done 11:20; draft committed 8b0ec5e; plan statements hold, both bounds sharp |
 | 11:09 | author al-grid (A8) | Opus | …61cab91e | done 11:21; draft committed 927c3cc; plan's bound proved plus sharper form |
-| 11:09 | author bo-toeplitz (B8) | Opus | …68eb5198 | running |
+| 11:09 | author bo-toeplitz (B8) | Opus | …68eb5198 | done 11:28; draft committed 5414170; plan's monotone convergence false, sandwich instead |
 | 11:09 | author bo-hbar (D2) | Opus | …5f44432a | done 11:22; draft committed 829eecf; all five parts proved, nothing new claimed beyond explicit sharp rates |
 | 11:09 | author rf-fisher (Br3) | Opus | …a6bf5450 | running |
 | 11:09 | author bo-limits (C6, vital) | Opus | …eaf40a71 | done 11:24; draft committed d1894d8; all four parts; sufficient threshold with r_A (new), necessary 2E_C |
@@ -38,3 +38,4 @@ Targets: Opus = Claude Opus 5.5 (`claudeAgent`, effort high); Astra = GPT-6.2 As
 | 11:25 | attack al-flow | Opus | …dd9a71cc | running |
 | 11:25 | review bo-lastparticle-sharp r1 | Opus | …6841c2e3 | running |
 | 11:26 | attack sh-rates | Opus | …894dbc95 | running |
+| 11:28 | attack bo-toeplitz | Opus | …e604ef40 | running |
