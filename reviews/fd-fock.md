@@ -201,3 +201,239 @@ against a matrix with `Tr_1 K = 0`. Three things I would change:
   check it is isometric…", "it is easy to check that different `H_{n,m}` are orthogonal". So the
   node's self-contained proof does real work. The novelty claim (only the particle–antiparticle
   reading is new) is honest.
+
+# Check of the standards revision
+Reviewer: Claude Opus 5.5 (Anthropic)
+Verdict: ACCEPT
+
+The node stays accepted. The revision is `nodes/fd-fock.tex` in the working tree, 446 lines, against
+the accepted version `git show HEAD:nodes/fd-fock.tex`, 288 lines. The author is GPT-6.2 Astra.
+I checked every new or changed step from scratch. Every statement is true as stated and proved by
+the proof given. I found no wrong or unproved step. The changes of content are all
+strengthenings or rearrangements, each one proved; nothing was weakened. What remains are minor
+fixes for the orchestrator.
+
+## Blockers
+None.
+
+## Major issues
+None.
+
+## Minor issues and nits (for the orchestrator)
+
+1. **The status in the header went back to `draft`.** `\nodehead{fd-fock}{…}{draft}` should read
+   `accepted` again, since `dag.md` is authoritative and the node stays accepted.
+2. **Delete the remark "Changes after the standards reading."** It is a note to reviewers inside
+   the node. Its three points are correct, but out of context the reader cannot follow them. It
+   belongs in this review file, not in the Book text. Deleting it is the main cut against bloat.
+3. **Mean-square density lost its statement status.** In the accepted version it was part of
+   Statement 1. Now it is a `\paragraph` with a proof and no statement environment. Make it a
+   small numbered lemma ("Lemma on mean-square density", under H1). The content is unchanged.
+4. **The modulus is misattributed.** Corollary, step ⟨1⟩1, says "the dictionary's modulus
+   `m_f(h)=max_{dist≤h}|f(P)−f(Q)|`". The dictionary defines *a* modulus, meaning any
+   nondecreasing bound. Write "the smallest modulus, `m_f(h)=max…`".
+5. **Completeness of `L²(ν)` is used but not listed as an assumed fact.** It is used in
+   completion corollary, step ⟨1⟩1, where it is named and glossed but not proved. The node already
+   says once that it takes uniform continuity on closed bounded sets as known. Put completeness
+   (mean-square Cauchy sums have a limit) in the `L²(ν)` paragraph as the second such fact. Item 1
+   of the standards reading asked for exactly this.
+6. **A clause about pure inputs was dropped.** Corollary, step ⟨1⟩2, says "Tr(QP)≤1 with
+   equality only on the same ray, μ=δ_Q". This skips the step that `1−Tr QP ≥ 0` has mean zero,
+   so it vanishes with probability one. The accepted version had that step. Restore the clause.
+7. **The sphere remark should match the conventions to the source in one clause.**
+   - For `p≠q`, the node's pair-free condition is ARS's kernel of the contraction `A`
+     (Eq. (2.4)). The reason is the `C_i` computation: `Σ a_i b_i = √(pq)·(contraction)`.
+   - ARS's dual factor carries the conjugated coordinates, so ARS's `n` is the node's `p`.
+
+   With these conventions the cited constant is exactly right. I checked it (item 4 under
+   Checked).
+8. **The first equivalence in the Fock statement is a definition.** In "One particle trace in
+   Fock notation", the step `K∈A_ℓ ⇔ Tr_1K=0` holds by definition. Say "by definition" or drop
+   that link.
+9. **Keep the dag row literal.** The `dag.md` row says "uniformly dense in the continuous
+   functions". The revision says only "`B_N f` converges uniformly", which implies this. Add one
+   clause to the corollary: "so `∪_N 𝒫_N` is uniformly dense in the continuous functions".
+10. **Optional Book improvement: the new lemma gives the Berezin eigenvalues at once.**
+    - Iterating (fdf-lift-trace) gives `Tr_1^{N−ℓ}Λ^{N−ℓ}K = μ_{N,ℓ}K` with
+      `μ_{N,ℓ}=∏_{j=1}^{N−ℓ} j(r+2ℓ+j−1)/(ℓ+j)²`.
+    - By the adjoint, `B_N = D_N s_N^*s_N` then acts on `𝓗_ℓ` by `D_N c_ℓ/μ_{N,ℓ}`.
+    - This equals `N!(N+r−1)!/((N−ℓ)!(N+ℓ+r−1)!)`, which is ARS Prop. 11, Eq. (4.4), the input
+      `in-berezin`. I verified the identity in exact arithmetic.
+
+    One sentence in the closing remark, or in the corollary, would let the node prove its own
+    `B_N` spectrum. Then uniform convergence on polynomials becomes visible at a glance. Not
+    required.
+11. **Nit on the "Exact check" paragraph.** It should say that no proof step uses it. The
+    author's script tests `r=4` only at `ℓ≤1`; my probe covers `r=4`, `ℓ≤3`.
+
+## Changes of content against the accepted version
+- **Moment identity.** It moved from a proof step into the Lemma statement. Same content.
+- **New: the finite orthogonal decomposition.** This is the boxed `End(Sym^N V)=⊕Λ^{N−ℓ}A_ℓ`,
+  together with:
+  - the polarised identity for every pair `(ℓ,k)`;
+  - the lift-trace lemma (fdf-lift-trace);
+  - `𝒫_N=⊕_{ℓ≤N}𝓗_ℓ`.
+
+  This is a strengthening. It is proved, and I checked it numerically.
+- **Pair-free ⇔ `Tr_1=0`.** It moved from a proof step to a statement of its own. Same content.
+- **Roofs.**
+  - The supremum equality (fdf-roofs) is unchanged.
+  - It is repackaged as an isometric embedding with restriction to pure states as left inverse.
+    "Bounded" is automatic.
+  - "Independent of `λ_min`" moved into the statement.
+  - `B_N f→f` uniformly is unchanged. "Uniformly dense" is now implicit (minor 9).
+- **`L²` density.** Same claim. It moved to after the roof corollary and before the completion,
+  and it is no longer a statement (minor 3).
+- **Unitary.** Same map and same constant `1/√c_ℓ`.
+  - It now also states `L²(ν)=⊕̂𝓗_ℓ`, which the accepted proof already implied.
+  - The domain is written `⊕̂A_ℓ`, identified with the charge-zero pair-free Fock space through
+    the Fock statement.
+- **Unscaled map.** The accepted statement said "proper dense range". The revision says "dense
+  image that misses even some continuous functions". This is a slight strengthening, and the
+  accepted proof already proved it.
+- **All-charge sphere form.** In the accepted closing remark it was "not checked here". Now it is
+  an explicit literature input (a remark), with `σ`, `F_K`, `c_{p,q}` and the phase averaging. The
+  only in-house reasoning is the phase computation and "averaging keeps exactly `p=q`". Both are
+  correct.
+- **Hypotheses.** H1 makes the rays explicit. H2 renames the input `σ` to `ρ`, since `σ` is now
+  the law on the sphere. Same content.
+- **Prior work.** The novelty claim is now more honest: it credits ARS Eqs. (2.6)–(2.8) for the
+  finite matrix decomposition.
+
+Nothing was weakened silently.
+
+## The two standards
+**Elementary.** The standards reader's main items are met:
+- `L²(ν)` is defined in the language of random variables: almost-sure identification, the inner
+  product, mean-square convergence, density.
+- `V̄` is defined: its vectors, scalar multiplication and inner product.
+- The Fock sectors `Sym^pV⊗Sym^qV̄` and the normalisation of `a_i` are stated.
+- The case `ℓ=1` is worked in four places: scalar plus traceless at `N=1`; identity plus swap
+  giving `c_1=1/(r(r+1))`; `Tr K` times the vacuum; the three Pauli symbols.
+- The qubit occupation expansion is shown.
+- `Tr_1` is defined in indices.
+
+Remaining notions beyond the background:
+- completeness of `L²` (minor 5);
+- total boundedness ("finitely many balls of the same radius cover"), which is acceptable as
+  stated.
+
+No undefined notion is needed by the argument.
+
+**From the Book.** The standards reader's main items are met:
+- One finite decomposition carries both former statements, with two corollaries. The uniform roof
+  isometry comes first, with the mean-square counterexample right after it. The completion comes
+  second.
+- Density sits immediately before the completion, where it is spent.
+- "Traceless" comes first and the Fock reading is a stated equivalence.
+- The sphere is a cited parent, with a named future node.
+
+The proof of the decomposition is short and natural. The derivative identity
+`Σ∂_{z_i}∂_{\bar z_i}h_M=m²h_{Tr_1M}` reduces the lift-trace constant to differentiating `t^j h_K`.
+That is a Book proof.
+
+The closing remark is now earned:
+- it speaks of the Hermitian slice at fixed `N`;
+- it explains why the new directions are traceless (adjointness);
+- it says why the uniform norm is the right one for roofs;
+- it says the sphere is natural for classification and the rays for roofs.
+
+Minor 10 would make it stronger. **Bloat.** The node grew by about 50% in words, from 2327 to
+3496. Most of the growth is the definitions the standards reader asked for, plus the
+decomposition. Delete the "Changes" remark (minor 2). Otherwise the length is earned. The density
+proof stays the longest unused-by-roofs block, and it is now out of the roof reader's way.
+
+## Checked
+- **Read.**
+  - `_reviewer-common.md`, `REVIEWER.md`, `CLAUDE.md`.
+  - The `dag.md` row and the relevant `dictionary.tex` entries: modulus, roof, harmonics, doubled
+    modes, Toeplitz.
+  - The revised node and the accepted node (`git show HEAD:…`).
+  - `reviews/fd-fock-standards.md` and round 1 above.
+  - `nodes/rf-continuity.tex`, lines 25–26, for the cited distance identity, which is present.
+
+  I did not read `session/` or `plan/drafts/`.
+- **Lemma by hand.**
+  - `Σ_i∂_{z_i}∂_{\bar z_i}h_M=m²h_{Tr_1M}`: each derivative picks one of `m` slots, and the
+    symmetry of `M` in its input slots and in its output slots, separately, makes every choice
+    equal.
+  - `Δt^j=j(r+j−1)t^{j−1}`.
+  - The cross terms are `jt^{j−1}(Σ\bar z_i∂_{\bar z_i}+Σz_i∂_{z_i})h_K=2jℓ t^{j−1}h_K`.
+  - With `Δh_K=0` this gives `Tr_1Λ^jK=j(r+2ℓ+j−1)/(ℓ+j)²·Λ^{j−1}K`, and `(r+2ℓ)/(ℓ+1)²` at
+    `j=1`.
+  - Check at `ℓ=0`: `Tr_1Π^{(j)}=(D_j/D_{j−1})Π^{(j−1)}=((r+j−1)/j)Π^{(j−1)}`.
+
+  Correct.
+- **Orthogonality by hand.** For `ℓ>k`, moving the `N−ℓ` lifts across leaves
+  `μ·Tr(K^†Λ^{ℓ−k}L)`, and this is zero because `ℓ−k≥1` and `Tr_1K=0`. The orthogonal summands
+  span by iterating `End_{m+1}=ΛEnd_m⊕A_{m+1}`. Correct.
+- **Other steps by hand.**
+  - Step ⟨2⟩2: the slots of `K^†` are relabelled independently on the input and output side. The
+    remark is right to correct "simultaneous" here.
+  - The QED step gives `s_ℓ(A_ℓ)=𝓗_ℓ`.
+  - The completion argument by projections onto `𝒫_N` is correct and cleaner than the accepted
+    version.
+  - The unscaled counterexample is correct.
+  - The `C_i` coefficient `√(α_i/ℓ)` and `Σa_ib_i=ℓTr_1` are correct.
+  - The phase: `F_K(e^{iθ}z)=e^{i(q−p)θ}F_K(z)`, with `\bar z` acquiring `e^{−iθ}` in `V̄`.
+  - `c_ℓ`: both closed forms agree.
+  - The adjoint example: `T_2(g)=2(1+i)|2,0⟩⟨0,2|/5`, and the pairing is `2/5+2i/15`, both by
+    hand.
+- **The author's script and pytest.**
+  - Command: `bin/light -- .venv/bin/python test/fd-fock/check_fd_fock.py`.
+    - Ranks 4, 9, 16 at `r=2`, with `c=1/6, 1/30, 1/140` on pair-free dimensions 3, 5, 7.
+    - `r=3`: rank 36, `c_2=1/90` on 27 dimensions.
+    - Qubit `1/3`.
+    - Adjoint `2/5+2I/15`.
+    - Decomposition orthogonal and of full rank for `r=2,3` at `N≤3`, and for `r=4` at `N≤1`.
+    - Multipliers `2,1,2/3,1/2` (`r=2`), `3,5/4,7/9,9/16` (`r=3`), `4,3/2` (`r=4`).
+
+    These match the node's "Exact check" paragraph exactly. Time: 4 s.
+  - Command: `bin/light -- .venv/bin/pytest -q test/fd-fock`. Result: 1 passed in 4.0 s.
+- **My probe.**
+  - Command: `bin/light -- .venv/bin/python scratch/review-fd-fock-standards/probe.py`. Seed 7,
+    about 30 s, output in `probe.out`.
+  - It shares no code with the author's script. It works in the full tensor space: `Π` is the
+    average of slot permutations and `Tr_1` is a reshape. Integrals use exact sphere moments
+    `E|z^γ|²=(r−1)!γ!/(|γ|+r−1)!`. A Monte Carlo check of that formula (4·10⁵ points,
+    `r=3`, `γ=(2,1,0)`) gives 0.03337 against 1/30.
+  1. **Lift-trace lemma**, random `K∈A_ℓ`, all `j` up to level 8, 6 and 5 respectively:
+     - `r=2`: `ℓ≤3`, `j≤8−ℓ`;
+     - `r=3`: `ℓ≤3`, `j≤6−ℓ`;
+     - `r=4`: `ℓ≤3`, `j≤5−ℓ`.
+
+     Largest relative error `1.4e−15`.
+  2. **Orthogonality and spanning** of `⊕Λ^{N−ℓ}A_ℓ`:
+     - `r=2`: `N=0…5`;
+     - `r=3`: `N=0…4`;
+     - `r=4`: `N=0…3`.
+
+     The normalised cross inner products are at most `3e−16`. The rank is `D_N²` every time (up
+     to 400). Each summand has dimension `D_ℓ²−D_{ℓ−1}²`.
+  3. **Polarised identity**, random complex non-Hermitian `K∈A_ℓ`, `L∈A_k`, at `r=2,3,4` and
+     `ℓ,k≤3`, by exact moments:
+     - diagonal relative error `≤3.3e−15`;
+     - off-diagonal `≤1.8e−15`;
+     - for arbitrary (not pair-free) `L` at lower levels, orthogonality to `A_ℓ` holds to `2e−15`.
+  4. **The cited sphere input.** For random pair-free `K:Sym^q→Sym^p` at `r=2,3`, with
+     `(p,q)∈{(0,0),(1,0),(0,2),(1,1),(2,1),(1,2),(3,1),(2,2)}`:
+     - `∫|F_K|²dσ=c_{p,q}Tr K^†K` to `3e−16`, with `c_{p,q}=p!q!/((p+q)!D_{p+q})`;
+     - different `(p,q)` are orthogonal to `2e−15`.
+  5. **`c_ℓ`.** Both closed forms agree for `r≤6`, `ℓ≤5`.
+- **Berezin eigenvalues from the lemma** (minor 10).
+  - Command: `bin/light -- .venv/bin/python scratch/review-fd-fock-standards/berezin_from_lemma.py`.
+  - `D_Nc_ℓ/μ_{N,ℓ}=N!(N+r−1)!/((N−ℓ)!(N+ℓ+r−1)!)` in exact arithmetic for `r≤6`, `N≤11` and all
+    `ℓ≤N`: true.
+- **Citation**, `refs/aschieri-2025-sharp-quantization-thesis/paper.txt`, Ch. 4.
+  - Eq. (2.4): `H_{n,m}` is the kernel of the contraction `A`.
+  - Eqs. (2.6)–(2.8): the finite decomposition, with `End(Sym^n)≅⊕H_{j,j}`.
+  - Prop. 4, Eq. (2.12): the isometric embedding with factor
+    `√((d+n+m−1)!/((d−1)!n!m!))=1/√c_{n,m}`.
+  - Eq. (2.13): `L²(S^{2d−1})≅⊕H_{n,m}`, with the sphere measure normalised to 1.
+  - Prop. 5, Eq. (2.16): `L²(CP^{d−1})≅⊕H_{n,n}`.
+  - Prop. 11, Eq. (4.4), and Cor. 12: as cited.
+
+  All the equation numbers and constants are right. ARS only sketch the proof of Prop. 4 ("easy to
+  check"). The node's own proofs at charge zero, and my probe at all charges, confirm it.
+- **Compilation.** `fd-fock.tex` compiles alone with `nodes/macros.tex` and pdflatex, with no
+  errors and no undefined references. The output went to `scratch/review-fd-fock-standards/`.
