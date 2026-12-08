@@ -19,7 +19,7 @@
 | 09:24 | review bo-lift + bo-gap r1 | Opus 5.5 (high) | …b0d4a92c | ACCEPT ×2 (10:10); uniqueness of the witness needs differentiability (|n_z| counterexample) |
 | 09:24 | review bo-freebose r1 | Opus 5.5 (high) | …c9fab7d9 | FIX NEEDED (09:31): three majors, all on the DH step |
 | 09:27 | review bo-schur r1 | Opus 5.5 (high) | …40c7a1b4 | ACCEPT (09:38) |
-| 09:27 | review bo-twobody r1 | Opus 5.5 (high) | …f4b14f84 | running |
+| 09:27 | review bo-twobody r1 | Opus 5.5 (high) | …f4b14f84 | ACCEPT (10:27), ten minor fixes |
 | 09:29 | review rf-ratio + rf-flat r1 | Opus 5.5 (high) | …0ae57825 | rf-ratio ACCEPT, rf-flat FIX NEEDED (09:42) |
 | 09:29 | review bo-lastparticle r1 | Opus 5.5 (high) | …c40a6fa4 | running |
 | 09:29 | author bo-formation (batch 3) | Astra | …fa05feb1 | done 09:36 |

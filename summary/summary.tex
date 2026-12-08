@@ -98,6 +98,13 @@ unique, so the level is exact if and only if one explicit matrix is positive.
 \item \texttt{bo-gap} (author Astra; reviewer Opus). For a qubit with cost $(\operatorname{tr} ZP)^2$ at
 $\rho=I/2$ the roof is $0$, while $N$ bosons reach $-1/(N-1)$ (even $N$) or $-1/N$ (odd $N$):
 the relaxation is strict at every $N$, and an error of order $1/N$ is unavoidable.
+\item \texttt{bo-twobody} (author Astra; reviewer Opus). For a two-body cost, the bosonic
+level is within $t(K_2)/(N-1)\le\sqrt{r-1}\,\|K_2\|/(N-1)$ of the roof, where $t$ measures only
+the part of the interaction that moves both particles out of a common state; equivalently, the
+two-body marginal of any $N$-boson state with one-body density $\rho$ is within
+$\sqrt{r-1}/(N-1)$ in trace norm of a mixture of condensate pairs with exactly the same one-body
+density. This is Jeronimo, Wu and Xu's constant: fixing the density costs nothing. It is attained
+for a qubit at even $N$.
 \item \texttt{rf-flat} (author Astra; reviewer Opus, round 2). If some optimal preparation for
 a cost keeps the cost constant on its states, then applying an increasing convex function to the
 cost applies it to the roof. For two qubits this gives Wootters' formula with a closed-form
