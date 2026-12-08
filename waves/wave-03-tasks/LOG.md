@@ -28,7 +28,7 @@ Targets: Opus = Claude Opus 5.5 (`claudeAgent`, effort high); Astra = GPT-6.2 As
 | 11:09 | symplectic explorer opus-b (leads in reverse order) | Opus | …cf68c9b1 | running |
 | 11:09 | overview v0 writer | Opus | …9eb26f5e | running |
 | 11:09 | prior work nv-novelty | Opus | …cae04539 | running |
-| 11:20 | attack an-equation | Opus | …93edca1a | running |
+| 11:20 | attack an-equation | Opus | …93edca1a | done 11:32; 11 findings (2 false: Statement 4 zero-length segments; a derivative), no counterexample to Statements 1–3; committed 1941bca |
 | 11:20 | attack rf-width | Opus | …eb5d6d33 | running |
 | 11:21 | attack al-grid | Opus | …f04aa521 | running |
 | 11:22 | attack bo-hbar | Opus | …c7a49450 | running |
@@ -39,3 +39,4 @@ Targets: Opus = Claude Opus 5.5 (`claudeAgent`, effort high); Astra = GPT-6.2 As
 | 11:25 | review bo-lastparticle-sharp r1 | Opus | …6841c2e3 | running |
 | 11:26 | attack sh-rates | Opus | …894dbc95 | running |
 | 11:28 | attack bo-toeplitz | Opus | …e604ef40 | running |
+| 11:32 | revise an-equation after attack (same author thread) | Opus | …99b57b6b | running |
