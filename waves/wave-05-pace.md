@@ -13,3 +13,4 @@
 | 14:07 | 10% / 13.2% (+3.2) go | 55% / 56.3% (+1.3) go | (−2.4) hold | (−2.0) hold | Opus → qb-formation review (Neon, Muse on hold) |
 | 14:11 | 10% / 13.2% (+3.2) go | 55% / 56.4% (+1.4) go | (−2.3) hold | (−2.0) hold | Astra → bo-hbar + rf-width reviews |
 | 14:16 | 10% / 13.3% (+3.3) go | 56% / 56.4% (+0.4) go | (−2.3) hold | (−1.9) hold (cache 13:37Z) | Opus → bo-limits r2. Codex margin down to +0.4: next Astra job only on go |
+| 14:20 | 10% / 13.3% (+3.3) go | 56% / 56.4% (+0.4) go | (−2.2) hold (cache 14:19Z) | (−1.9) hold | advisor told (moment 2, qb-formation); Opus → al-grid + bo-toeplitz |

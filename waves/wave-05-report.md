@@ -35,8 +35,8 @@ another provider, at most three rounds; `dag.md` and `summary/summary.tex` on ea
 | 3 | bo-lastparticle-sharp | Astra | Opus r1 provisional ACCEPT, checks killed | Opus r1 **ACCEPT** (13:43); nine minors (On the circle, unsimplified bound, the remark's 1.077 at N=12, k=7, wording) → Astra applies after `qb-formation` |
 | 4 | bo-hbar | Opus | attack applied; one overfull line | finished 14:06 (f4b0345; F10 applied, F11 declined; On the circle/sphere) → **Astra review r1 running (14:12)** |
 | 5 | rf-width | Opus | attack saved; fixes listed, not applied | finished 14:06 (f4b0345; all fixes; On the circle: width of cos²θ is 1−abs(m)², cos kθ widest on a regular 2k-gon) → **Astra review r1 running (14:12, after bo-hbar)** |
-| 6 | al-grid | Opus | attack cancelled (no file) | Opus: On the circle → review (Muse) |
-| 7 | bo-toeplitz | Opus | attack saved | Opus applies → review |
+| 6 | al-grid | Opus | attack cancelled (no file) | Opus finishing with bo-toeplitz (14:21; self-attack, On the circle) → review |
+| 7 | bo-toeplitz | Opus | attack saved | Opus applying (14:21) → review |
 | 8 | rf-fisher | Opus | attack stopped 'Unfinished' (nothing false) | Opus applies → review |
 | 9 | al-entropic | Opus | attack stopped 'Unfinished' (a remark false) | Opus applies → review |
 | 10 | al-flow | Opus | attack cancelled | Opus: On the circle → review |
@@ -69,6 +69,8 @@ Astra after the referee), `qb-table`; second implementation by Neon; figures and
 4. The brief's row `qb-symmetry`: "Local filtering of two qubits is such a push" is not right as stated: a local filter `A ⊗ B` maps the sphere of the support `V` to the sphere of `KV`, the same ball only when `KV = V`. And the roof's covariance under a push (the rebit paper's Proposition 19 with complex `A`) needs no homogeneity hypothesis; homogeneity (degree two in the amplitudes and `g(Aψ) = κ g(ψ)`) gives only the scaling law `R_f(K_A 𝐫) = κ R_f(𝐫)/t_A(𝐫)` (Opus, `qb-symmetry`, draft, not yet reviewed).
 
 ## Decisions
+
+- 14:20Z: advisor told (moment 2: `qb-formation` has a verdict).
 
 - 13:57Z: the minors of Astra's two accepted texts (`bo-lastparticle-sharp`, `qb-moments`) go to Astra in one job after `qb-formation`; `bo-limits`' review is Astra's next review. Opus takes `qb-setup` and `qb-symmetry` together (qb-formation needs the push).
 

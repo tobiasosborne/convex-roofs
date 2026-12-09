@@ -21,3 +21,4 @@ one Neon, one Muse running at once.
 | 14:08 | review qb-formation r1 (vital) | review-qb-formation-r1.md | Opus | …0eb6ffa6 | done ≈14:17; **ACCEPT r1**, 0 blockers, 0 majors, 11 minors (to Astra); 3000 states vs Wootters ≤ 7e-15 with own code; lead-6 correction confirmed (Osborne Eq. (25); Flag shows his bound (27) strict) |
 | 14:12 | review bo-hbar + rf-width r1 | review-bo-hbar-rf-width-r1.md | Astra | …8eacefdf | running |
 | 14:17 | bo-limits round 2 revision | bo-limits-r2.md | Opus | …8249326b | running |
+| 14:21 | finish al-grid + bo-toeplitz | finish-al-grid-bo-toeplitz.md | Opus | …66e3e101 | running |
