@@ -128,6 +128,7 @@ statement first, then the proof); page texts, the film script and their critics 
 
 ## Decisions
 
+- Advisor message (received 11:39Z): **page 3 "Cooling" published privately: https://claude.ai/artifact/DZ6dgAcKhUveh9xaKaY5xg** (from `print/out/artifacts/rebit-cooling.html` at 5a6e5b0), nothing to change. All three pages, the summary and the film are with the user. Next to tell the advisor: the paper when it has passed its review; the site front page when built.
 - 11:38Z: advisor told page 3 is final (t3_thread_send delivered), with every rebit node accepted and paper v2 in progress.
 - 11:30Z: advisor told the film is final (t3_thread_send delivered), with page 3's state, pipeline phase 3 and the paper reading.
 
