@@ -17,5 +17,6 @@ one Neon, one Muse running at once.
 | 13:46 | review qb-moments r1 (vital) | review-qb-moments-r1.md | Opus | …295dd630 | done 13:54; **ACCEPT r1**, 0 blockers, 0 majors, 5 minors + 5 nits (to Astra); all four matrices rebuilt (≤ 2e-15), roof recomputed another way, five-boson certificate rebuilt |
 | 13:52 | finish bo-hbar, rf-width (On the circle; rf-width attack fixes) | finish-bo-hbar-rf-width.md | Opus | …ea7b739c | done ≈14:06; committed f4b0345; nothing false; bo-hbar F10 applied (constant not lowerable), F11 declined; rf-width all fixes, one suggestion declined (r²+1 rays, not proved); circle: cos²θ width 1−abs(m)², cos kθ widest on a regular 2k-gon | reviews wait for Astra / Muse / Neon |
 | 13:57 | author qb-setup + qb-symmetry | qb-setup-symmetry.md | Opus | …8eadd5ad | running |
-| 14:01 | review bo-limits r1 (vital) | review-bo-limits-r1.md | Astra | …f7075dc1 | running |
+| 14:01 | review bo-limits r1 (vital) | review-bo-limits-r1.md | Astra | …f7075dc1 | done ≈14:10; **FIX NEEDED r1**: all five statements hold (incl. 4^n on the circle), no blockers; 3 majors (window bounds successful sequences wrongly; one boson with an unrestricted observable already estimates cost; circle check needs the tableau/projector link) | round 2 by Opus queued (Opus slots full) |
 | 14:08 | review qb-formation r1 (vital) | review-qb-formation-r1.md | Opus | …0eb6ffa6 | running |
+| 14:12 | review bo-hbar + rf-width r1 | review-bo-hbar-rf-width-r1.md | Astra | …8eacefdf | running |

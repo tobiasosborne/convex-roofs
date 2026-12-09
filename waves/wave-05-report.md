@@ -31,10 +31,10 @@ another provider, at most three rounds; `dag.md` and `summary/summary.tex` on ea
 | # | Node | Author | State at start | Next |
 |---|---|---|---|---|
 | 1 | an-equation (vital) | Opus | attack applied; read-through missing | finished 13:30 (d1ab657): opening sentence false ("bends up" → "bends down"), a gap in St. 3 ⟨1⟩2 closed, On the circle/sphere added → Muse r1 **ACCEPT**; six minors applied by the orchestrator → **accepted** |
-| 2 | bo-limits (vital) | Opus | attack saved, not applied; Astra r1 stopped with no verdict | revised 13:50 (0220b11): 14 findings applied, one declined (`reviews/bo-limits-response.md`); threshold `min(r_A, r_B)`; honest sizes (Schmidt (4/5, 1/5): first positive bound at n = 43, ≈ 2^62 bosons); **new Statement 5 on the circle** (≈ 4^n bosons suffice, window [2F(abs x), 2] bits per use), unattacked → **Astra review r1 running (14:01)** |
+| 2 | bo-limits (vital) | Opus | attack saved, not applied; Astra r1 stopped with no verdict | revised 13:50 (0220b11): 14 findings applied, one declined (`reviews/bo-limits-response.md`); threshold `min(r_A, r_B)`; honest sizes (Schmidt (4/5, 1/5): first positive bound at n = 43, ≈ 2^62 bosons); **new Statement 5 on the circle** (≈ 4^n bosons suffice, window [2F(abs x), 2] bits per use), unattacked → Astra r1 **FIX NEEDED** (14:10): all five statements hold, no blockers; majors: the window wrongly bounds successful sequences (and `E_C = 0` makes every sequence work); an unrestricted observable already estimates cost with one boson (so the open question must name the operational properties wanted); the circle check must justify its tableau counts → **round 2 by Opus queued** (`bo-limits-r2.md`) |
 | 3 | bo-lastparticle-sharp | Astra | Opus r1 provisional ACCEPT, checks killed | Opus r1 **ACCEPT** (13:43); nine minors (On the circle, unsimplified bound, the remark's 1.077 at N=12, k=7, wording) → Astra applies after `qb-formation` |
-| 4 | bo-hbar | Opus | attack applied; one overfull line | finished 14:06 (f4b0345; F10 applied, F11 declined; On the circle/sphere) → review waits (Astra, Muse, Neon) |
-| 5 | rf-width | Opus | attack saved; fixes listed, not applied | finished 14:06 (f4b0345; all fixes; On the circle: width of cos²θ is 1−abs(m)², cos kθ widest on a regular 2k-gon) → review waits |
+| 4 | bo-hbar | Opus | attack applied; one overfull line | finished 14:06 (f4b0345; F10 applied, F11 declined; On the circle/sphere) → **Astra review r1 running (14:12)** |
+| 5 | rf-width | Opus | attack saved; fixes listed, not applied | finished 14:06 (f4b0345; all fixes; On the circle: width of cos²θ is 1−abs(m)², cos kθ widest on a regular 2k-gon) → **Astra review r1 running (14:12, after bo-hbar)** |
 | 6 | al-grid | Opus | attack cancelled (no file) | Opus: On the circle → review (Muse) |
 | 7 | bo-toeplitz | Opus | attack saved | Opus applies → review |
 | 8 | rf-fisher | Opus | attack stopped 'Unfinished' (nothing false) | Opus applies → review |
@@ -56,6 +56,7 @@ Astra after the referee), `qb-table`; second implementation by Neon; figures and
 | Node | Author | Reviewer | Rounds | Verdict |
 |---|---|---|---|---|
 | qb-moments (vital) | Astra | Opus | 1 | ACCEPT (13:54Z): four printed matrices rebuilt from tensor products (≤ 2e-15), Tura list rebuilt, roof at the centre recomputed by another reduction (inside the node's bracket), five-boson certificate rebuilt; minors: "smallest" as an explicit remark (least degree), credit Tura et al. for impossibility (the two-latitude proof is new), letter clashes, two wording slips in On the circle, solver values above five bosons carry nothing beyond 1e-9, two terms glossed (Sturm sequence, nonsingular affine real surface) |
+| bo-limits (vital) | Opus | Astra | 1 | FIX NEEDED (14:10Z): statements hold; three majors (above) |
 | bo-lastparticle-sharp | Astra | Opus | 1 | ACCEPT (13:43Z): every step re-derived, exact Dicke checks to N = 30, qutrit to (5,5,5); nine minors to the author; best coefficient open (≈ 1.08 numerically) |
 | an-equation (vital) | Opus | Muse | 1 | ACCEPT (13:38Z); six minors (leaf wording; subsolution on rank-d states; each count attained in its own case; X = 0; order of choosing ρ₀; convex envelope defined, Hessian off the kinks) applied by the orchestrator; in `nodes/main.tex` |
 

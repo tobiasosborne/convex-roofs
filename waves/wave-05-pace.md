@@ -11,3 +11,4 @@
 | 13:56 | 9% / 13.1% (+4.1) go | 55% / 56.2% (+1.2) go | (−2.5) hold | (−2.1) hold | Opus → qb-setup + qb-symmetry |
 | 14:00 | go | go | hold | hold | Astra → bo-limits review |
 | 14:07 | 10% / 13.2% (+3.2) go | 55% / 56.3% (+1.3) go | (−2.4) hold | (−2.0) hold | Opus → qb-formation review (Neon, Muse on hold) |
+| 14:11 | 10% / 13.2% (+3.2) go | 55% / 56.4% (+1.4) go | (−2.3) hold | (−2.0) hold | Astra → bo-hbar + rf-width reviews |
