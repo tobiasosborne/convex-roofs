@@ -5,6 +5,27 @@ Dispatch log: `waves/wave-04-tasks/LOG.md`. Pace log: `waves/wave-04-pace.md`. T
 current after every result. Status lives in `dag.md`; nothing below is "proved" unless its row says
 accepted.
 
+## Where things are (13:15Z)
+
+Every deliverable of the brief exists; all but the site's last link are final.
+
+| Thing | Where | State |
+|---|---|---|
+| Nodes | `nodes/rb-*.md`, `dag.md` | all twelve theory nodes **accepted**, each by another provider (`rb-numerics` done); `print/out/nodes-rb.pdf` |
+| Paper | `rebit/paper.md` → `print/out/rebit-paper.pdf` (35 pp), `print/out/artifacts/rebit-paper.html` | **accepted** after three readings (Astra) and eleven verbatim edits; 0 warnings; advisor told 13:13Z |
+| Summary | `rebit/summary.md` → `print/out/rebit-summary.pdf` (4 pp), `print/out/artifacts/rebit-summary.html` | published; rebuilt with the shrink-wrap phrase, ready to republish (advisor told) |
+| Pages | `rebit/web/` → `print/out/artifacts/rebit-{roof,bosons,cooling}.html` | all three published, final |
+| Film | `rebit/film/` → `print/out/rebit-film.mp4`, `-small.mp4`, `.vtt` | final (9/10 ACCEPT), with the user |
+| Figures | `rebit/figures/` (8) | accepted after critique |
+| Site | `print/out/site/index.html`, `print/out/artifacts/rebit-site.html` | published; to be rebuilt once the paper has an address (one constant) |
+| Code and data | `src/rebit*`, `test/rebit/`, `runs/rebit/` | three independent implementations agree (≤ 1.86e-13) |
+| Pipeline | `print/`, `bin/roofs-pdf`, `bin/roofs-check` | `bin/roofs-check` exits 0; two builds identical (685 pages); phases 1–4 reports in `print/REPORT-W4-*.md` |
+| Ledger | `summary/summary.tex`, `refs/README.md` | up to date with `dag.md`; every reference folder named |
+
+**Open:** degrees 4–5 on the sphere; the leading 1/N gap coefficients; the other open items of the nodes (in `summary/summary.tex`, "What is open"); Hayden–Horodecki–Terhal (cited by `rb-formation`) has no local copy; film findings 7–9, 12 (pacing, cue order); page 3's three small items (not misleading); 18 wave-3 drafts paused, unreviewed. **Waiting on:** the paper's address from the advisor, then one rebuild of the site.
+
+**Quota used this wave** (weekly windows, 08:56Z → 13:12Z): Claude 1% → 8% (+7 points; margin +9.1 → +4.6); Codex 39% → 54% (+15; +14.2 → +1.8); Gemini 35% → 49% (+14; +8.6 → −2.5, on hold since 11:49Z); Muse 24% (first reading) → 37% (+13; +10.1 → −0.6, on hold 11:09Z–13:12Z). No Claude Fable used (its weekly 3–4% is outside this wave's delegates).
+
 ## How to resume if stopped
 
 Read `waves/wave-04-tasks/LOG.md` (running jobs and their task files); every delegate saves an
@@ -167,12 +188,14 @@ statement first, then the proof); page texts, the film script and their critics 
 
 ## Open
 
-- `refs/NEW-wave04.md` is git-ignored (all of `refs/` except `refs/README.md`): the new sources of this wave must be added to the tracked index `refs/README.md` at the end.
+- ~~`refs/` index~~: done 12:03Z (`refs/README.md`).
 
-- Queue: reviews of `rb-analysis`, `rb-closed`, `rb-schur` (Neon, when free; or a fresh Opus); page 3 "Cooling" (Opus, when an Opus job ends); `rb-beyond` (Astra, after the vital reviews); the paper (Opus prose, after `rb-shape` and `rb-formation` reviews); nodes `rb-symplectic`/`rb-hyperbolic`, `rb-table`.
+- ~~Queue~~: all done (see "Where things are").
 
-- `summary/summary.tex` (CLAUDE.md rule 10) not yet updated for `rb-toeplitz` accepted: to do with the next status change.
+- ~~`summary/summary.tex`~~: done ≈11:41Z (all accepted nodes).
 
 ## Quota
+
+End (13:12Z): Claude 8% (12.6% elapsed), Codex 54% (55.8%), Gemini 49% (46.2%), Muse 37% (36.4%).
 
 Start (08:56Z): Claude 1% of week (10.1% elapsed), Codex 39% (53.2%), Gemini 35% (43.6%), Muse no window.

@@ -47,3 +47,4 @@ A reading less than five minutes old counts as the check for a dispatch (the too
 | 12:00:13 | go (8%/11.9%, +3.9) | go (52%/55.1%, +3.1) | hold (cache 11:49) | hold (−1.3) | Astra: the paper's final reading |
 | 12:09:40 | go (8%/12.0%, +4.0) | go (52%/55.2%, +3.2) | hold | hold (−1.2) | Sonnet: the paper's verbatim edits; then Astra: pipeline phase 4 (written, waits for the edits) |
 | (12:09:40) | — | go (+3.2) | — | — | Astra: pipeline phase 4, on the 12:09 reading (five minutes not yet passed) |
+| 13:12:44 | go (8%/12.6%, +4.6) | go (54%/55.8%, **+1.8**) | hold (weekly 49%/46.2%, −2.5) | go (cache) / live weekly 37%/36.4% (−0.6) | none: nothing left to dispatch but the site rebuild after the paper's address |
