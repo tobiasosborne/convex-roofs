@@ -13,14 +13,19 @@
 //              changes with N and is below the entropy even on a condensate, so the polynomial costs'
 //              argument ("the bosons win only by matrices that are not constant along diagonals") is
 //              not said of it.
+//              At m = ±1 the pairs are |00⟩ or |11⟩, products: yield and entropy roof are both
+//              zero (Statement 9, rb-formation), and the page says so instead of "below".
 //   levelsPlan the scales of plate 3: every level at its true height, and an enlargement of the
 //              crowded approach to the roof when it would otherwise be squeezed
+//   zoomFactor how much the enlargement magnifies heights, from the two drawn plot heights
 //   counts     the outcomes of the Z count in the experiment, with their probabilities
 //
 // The page inlines this file verbatim (rebit/web/build.mjs strips only the word `export`); it imports
 // nothing: whether m is on the rim is the solver's own answer (levelAt(...).rim, bosons.mjs onRim).
 
 const MINUS = "−";
+// m = ±1 on the rim: Im m = sin θ is zero to the rim test's own tolerance (bosons.mjs RIM_TOL)
+const PRODUCT_TOL = 1e-12;
 export const fmt = (v, d = 4) => { const s = Math.abs(v).toFixed(d); return (v < 0 && +s !== 0 ? MINUS : "") + s; };
 export const cfmt = (re, im, d = 3) => {
   const a = Math.abs(re) < 0.5 * 10 ** -d ? 0 : re, b = Math.abs(im) < 0.5 * 10 ** -d ? 0 : im;
@@ -103,7 +108,16 @@ export function words(ctx) {
         : `The bosons pay ${fmt(gap, 4)} less than any mixture of condensates.`;
     W.matnote = rim ? "On the rim only one state has this <i>m</i>: the condensate itself. The two matrices are the same, and so are level and roof."
       : same ? "Here the bosons can do no better than a mixture of condensates: the level is the roof."
-        : `The bosons’ matrix is not constant along its diagonals, and that is how they pay ${fmt(gap, 4)} less. Their dots grow toward the corners, where a condensate has almost nothing.`;
+        : `The bosons’ matrix is not constant along its diagonals, and that is how they pay ${fmt(gap, 4)} less: along some diagonal its numbers change, while the mixture repeats one number all along each.`;
+  } else if (rim && Math.abs(y) < PRODUCT_TOL) {
+    // m = 1 or −1: every pair is |00⟩ or |11⟩, a product state (sin θ = Im m = 0)
+    const ket = x > 0 ? "|00⟩" : "|11⟩";
+    W.save = `Every pair is ${ket}, a product state: there is no entanglement to extract. Yield per pair and entropy roof are both zero, at every <i>N</i> (Statement 9).`;
+    W.matnote = `On the rim only one preparation has this <i>m</i>: the condensate, drawn twice, ${N} copies of the product pair ${ket}. The matrices agree, and yield per pair and entropy roof are both zero.`;
+  } else if (rim && fmt(roof, 4) === fmt(level, 4)) {
+    // near m = ±1 on the rim: a little entanglement, and yield and roof the same to the digits shown
+    W.save = `The only preparation is the condensate itself. Its entanglement, ${fmt(roof, 4)} bits per pair, and the yield of ${N} copies per pair agree to the four places shown.`;
+    W.matnote = `On the rim only one preparation has this <i>m</i>: the condensate, drawn twice. The matrices agree; this close to the product pairs |00⟩ and |11⟩ the yield per pair and the entropy roof agree to four places.`;
   } else {
     W.save = rim ? `The only preparation is the condensate itself. Its entanglement is ${fmt(roof, 4)} bits per pair, but ${N} copies yield only ${fmt(level, 4)} per pair: the gap is the finite number of copies.`
       : same ? "Here the least yield per pair is the entropy roof."
@@ -117,7 +131,7 @@ export function words(ctx) {
 
 // Rail notes: the cost on the circle, and the rule that measures it on the bosons.
 export function opNote(key, degree) {
-  if (key === "ent") return "Here a boson is a pair of qubits held by Alice and Bob, |0⟩ = |00⟩ and |1⟩ = |11⟩, so the state at <i>θ</i> is an entangled pair with entanglement <i>f</i>(<i>θ</i>) bits. The cost of <i>N</i> pairs is the entanglement Alice can extract from them by measuring the symmetry type of her <i>N</i> qubits, per pair (<i>rb-bosons</i>, Statement 9): a different rule at each <i>N</i>, never more than <i>f</i>(<i>θ</i>) on a condensate and at small <i>N</i> much less.";
+  if (key === "ent") return "Here a boson is a pair of qubits held by Alice and Bob, |0⟩ = |00⟩ and |1⟩ = |11⟩, so the state at <i>θ</i> is the pair cos(<i>θ</i>/2)|00⟩ + sin(<i>θ</i>/2)|11⟩, with entanglement <i>f</i>(<i>θ</i>) bits: none at <i>θ</i> = 0 and π, where it is the product |00⟩ or |11⟩. The cost of <i>N</i> pairs is the entanglement Alice can extract from them by measuring the symmetry type of her <i>N</i> qubits, per pair (<i>rb-bosons</i>, Statement 9): a different rule at each <i>N</i>, never more than <i>f</i>(<i>θ</i>) on a condensate and at small <i>N</i> much less.";
   if (key === "sq") return "On the bosons: <i>Z</i>⊗<i>Z</i>, averaged over pairs; on a condensate it is cos²<i>θ</i>.";
   return `On the bosons: the operator that reads frequency <i>d</i> off diagonal <i>d</i> of <i>G</i>, averaged over sets of ${degree}; on a condensate it is <i>f</i>(<i>θ</i>). Needs ${degree} bosons.`;
 }
@@ -130,7 +144,7 @@ export function coefNote(key, lastLabel) {
 
 // Plate 3's scales. series[N] = level (or undefined while computing), lo = the fewest bosons.
 // Returns { ymin, ymax, zoom } with every computed level and the roof inside [ymin, ymax]; zoom (or
-// null) = { from, ymin, ymax, factor } enlarges N >= from when those levels would fill less than a
+// null) = { from, ymin, ymax } enlarges N >= from when those levels would fill less than a
 // quarter of the main plot's height.
 export function levelsPlan(series, lo, roof, nmax) {
   const vals = [];
@@ -147,8 +161,14 @@ export function levelsPlan(series, lo, roof, nmax) {
     for (let N = from; N <= nmax; N++) if (series[N] != null) zv.push(series[N]);
     if (zv.length) {
       const zl = Math.min(roof, ...zv), zh = Math.max(roof, ...zv), zs = Math.max(zh - zl, 1e-9);
-      if (zs < 0.25 * span) zoom = { from, ymin: zl - 0.12 * zs, ymax: zh + 0.18 * zs, factor: span / (1.3 * zs) };
+      if (zs < 0.25 * span) zoom = { from, ymin: zl - 0.12 * zs, ymax: zh + 0.18 * zs };
     }
   }
   return { ymin, ymax, zoom };
 }
+
+// The enlargement of heights in plate 3's second panel: pixels per unit there over pixels per unit in
+// the main panel, from the two plot heights as drawn (they differ on a phone), and its label.
+export const zoomFactor = (plan, mainHeight, zoomHeight) =>
+  (zoomHeight / (plan.zoom.ymax - plan.zoom.ymin)) / (mainHeight / (plan.ymax - plan.ymin));
+export const zoomLabel = (f) => (f >= 10 ? String(Math.round(f)) : f.toFixed(1));

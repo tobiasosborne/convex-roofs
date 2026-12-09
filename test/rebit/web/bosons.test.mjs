@@ -263,3 +263,61 @@ test("r1 findings 4-6: paired strips 2,0,2 and 1,1,1; every level at its height;
     out.forEach((o, i) => assert.ok(o.b === want[i][0] && Math.abs(o.p - want[i][1]) < 1e-6, `N=${N}: ${JSON.stringify(out)}`));
   }
 });
+
+// ── 7. critique r2 (reviews/critic-web-bosons-r2.md): the product endpoints, the matrix caption, the
+//    enlargement label ────────────────────────────────────────────────────────────────────────────
+import * as view from "../../../rebit/web/js/bosons-view.mjs";
+
+test("r2 finding 1: at m = ±1 the pairs are products; the entropy words are true at every rim point", () => {
+  // m = 1 and m = -1 exactly as the disc's arrow keys reach them (the critic's route)
+  for (const N of [2, 3, 4, 8]) for (const [x, ket] of [[1, "|00⟩"], [-1, "|11⟩"]]) {
+    const { L, R, W } = wordsAt("ent", N, x, 0);
+    assert.ok(L.rim && Math.abs(L.value) < 1e-12 && Math.abs(R.value) < 1e-12, `m = ${x}, N = ${N}: yield ${L.value}, roof ${R.value}`);
+    const text = W.save + " " + W.matnote;
+    assert.doesNotMatch(text, /entangled|below|less than|yield only/, `m = ${x}, N = ${N}: "${text}"`);
+    assert.match(text, /product/);
+    assert.ok(text.includes(ket), `m = ${x} names ${ket}`);
+    assert.match(text, /both zero/);
+  }
+  // every rim point: where yield and roof print the same, nothing says one is below the other
+  for (const N of [2, 4, 12]) for (const t of [0, 1e-9, 1e-6, 1e-3, 0.01, 0.3, Math.PI / 2, 2, Math.PI - 1e-3, Math.PI, Math.PI + 1e-6, -0.01]) {
+    const x = Math.cos(t), y = Math.sin(t), { L, R, W } = wordsAt("ent", N, x, y), text = W.save + " " + W.matnote;
+    assert.ok(L.rim);
+    if (view.fmt(R.value, 4) === view.fmt(L.value, 4)) assert.doesNotMatch(text, /below|yield only|less than/, `θ = ${t}, N = ${N}: "${text}"`);
+    else assert.ok(R.value > L.value, `θ = ${t}: the yield is below the roof`);
+  }
+  // the rule's note does not call every pair entangled; the footer qualifies "less than"
+  assert.match(view.opNote("ent"), /none at <i>θ<\/i> = 0 and π/);
+  const foot = readFileSync(join(root, "rebit/web/bosons.html"), "utf8").replace(/\s+/g, " ").split('<footer')[1];
+  assert.doesNotMatch(foot, /gives a condensate less than its entanglement/);
+  assert.match(foot, /\|00⟩ and \|11⟩/);
+});
+
+test("r2 finding 9: the matrix caption says what the drawing shows, at every N", () => {
+  // the drawn matrices are the rescaled G and T: a condensate is all ones in modulus, corners included
+  for (const [key, x, y, Ns] of [["sq", 0, 0, [2, 3, 4, 5, 6, 8, 10, 12]], ["sq", 0.2, 0, [2, 4, 8, 12]], ["c4", 0, 0, [4, 6, 8]], ["c3", 0.3, 0.4, [3, 5, 8]]]) for (const N of Ns) {
+    const { L, R, W } = wordsAt(key, N, x, y);
+    assert.ok(R.value - L.value > 1e-4, `${key}, N = ${N}: a saving`);
+    assert.doesNotMatch(W.matnote, /corner|almost nothing/, `${key}, N = ${N}`);
+    // what the caption claims: some diagonal of the bosons' matrix changes along it, the mixture's never does
+    assert.match(W.matnote, /not constant along its diagonals/);
+    const G = toG(L.Gamma, N), T = toeplitz(R.atoms, N), spread = (M, d) => { const e = diagonal(M, d); return Math.max(...e.map((a) => Math.hypot(a.re - e[0].re, a.im - e[0].im))); };
+    let gmax = 0, tmax = 0;
+    for (let d = -N; d <= N; d++) { gmax = Math.max(gmax, spread(G, d)); tmax = Math.max(tmax, spread(T, d)); }
+    assert.ok(gmax > 1e-3 && tmax < 1e-9, `${key}, N = ${N}: G spread ${gmax}, T spread ${tmax}`);
+  }
+});
+
+test("r2 finding 10: the enlargement label is the ratio of the drawn heights, at every width", () => {
+  assert.equal(typeof view.zoomFactor, "function", "bosons-view.mjs exports zoomFactor");
+  const series = [];
+  for (let N = 4; N <= 24; N++) series[N] = levelAt(opFor("c4", N), N, 0, 0).value;
+  const plan = levelsPlan(series, 4, roofFor("c4", 0, 0).value, 24), z = plan.zoom;
+  // plot heights (panel height − 54) of the critic's phone (249, 219) and desktop (299, 299) panels, and others
+  for (const [hm, hz, want] of [[195, 165, "7.4"], [245, 245, "8.7"], [120, 300, null], [400, 90, null]]) {
+    const f = view.zoomFactor(plan, hm, hz);
+    const dMain = hm * (series[24] - series[8]) / (plan.ymax - plan.ymin), dZoom = hz * (series[24] - series[8]) / (z.ymax - z.ymin);
+    assert.ok(Math.abs(f - dZoom / dMain) < 1e-12, `${hm}/${hz}: factor ${f}, drawn ${dZoom / dMain}`);
+    if (want) assert.equal(view.zoomLabel(f), want);
+  }
+});

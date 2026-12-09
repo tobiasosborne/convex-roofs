@@ -5,7 +5,7 @@
 import { EXAMPLES, trigCost, fourier, buildHull, roofAt, TAU } from "./roof.mjs";
 import { costOperator, levelAt, toG, toeplitz, minBosons, degree } from "./bosons.mjs";
 import { OPERATORS } from "./bosons-costs.mjs";
-import { fmt, shortC, stateKey, discPress, discDrag, cellOf, rowCol, validSel, diagonal, counts, words, opNote, coefNote, levelsPlan } from "./bosons-view.mjs";
+import { fmt, shortC, stateKey, discPress, discDrag, cellOf, rowCol, validSel, diagonal, counts, words, opNote, coefNote, levelsPlan, zoomFactor, zoomLabel } from "./bosons-view.mjs";
 
 {
   const DEG = 4, NMAX = 24, NH = 360;
@@ -368,7 +368,7 @@ import { fmt, shortC, stateKey, discPress, discDrag, cellOf, rowCol, validSel, d
 
   // ── plate 3: the level against 1/N, every level at its height, and an enlargement ─────────────
   const levGeom = {};
-  function drawLevelPanel(id, { lo, from, ymin, ymax, roof, main, zoom }) {
+  function drawLevelPanel(id, { lo, from, ymin, ymax, roof, main, zoom, plan }) {
     const box = $(id), W = box.clientWidth, H = box.clientHeight, W_ = S.W;
     const ml = 58, mr = 18, mt = 40, mb = 14, pw = W - ml - mr, ph = H - mt - mb;
     const X = (N) => ml + pw * (N === Infinity ? 0 : from / N), Y = (v) => mt + ph * (1 - (v - ymin) / (ymax - ymin));
@@ -398,7 +398,8 @@ import { fmt, shortC, stateKey, discPress, discDrag, cellOf, rowCol, validSel, d
       s += `<rect x="${ml - 3}" y="${ya}" width="${x1 - ml + 6}" height="${yb - ya}" fill="none" stroke="var(--ink-2)" stroke-width="0.8" stroke-dasharray="3 2"/>`;
       s += `<text x="${ml - 3}" y="${yb + 13}" font-size="11">enlarged: <tspan class="serif" font-style="italic">N</tspan> ≥ ${zoom.from}</text>`;
     }
-    if (!main) s += `<text x="${ml + pw}" y="${H - 4}" text-anchor="end" font-size="11">enlarged: <tspan class="serif" font-style="italic">N</tspan> ≥ ${from}, heights ×${zoom.factor >= 10 ? Math.round(zoom.factor) : zoom.factor.toFixed(1)}</text>`;
+    // the label's factor is measured on the drawing: the two panels' plot heights differ on a phone
+    if (!main) s += `<text x="${ml + pw}" y="${H - 4}" text-anchor="end" font-size="11">enlarged: <tspan class="serif" font-style="italic">N</tspan> ≥ ${from}, heights ×${zoomLabel(zoomFactor(plan, $("v-lev").clientHeight - mt - mb, ph))}</text>`;
     // the levels
     let d = "";
     for (let N = from; N <= NMAX; N++) if (S.series[N] != null) d += `${d ? "L" : "M"}${X(N).toFixed(2)},${Y(S.series[N]).toFixed(2)}`;
@@ -437,7 +438,7 @@ import { fmt, shortC, stateKey, discPress, discDrag, cellOf, rowCol, validSel, d
     zbox.hidden = !plan.zoom; zbox.parentElement.classList.toggle("one", !plan.zoom);
     if (wasHidden !== zbox.hidden) { request(); }
     drawLevelPanel("v-lev", { lo, from: lo, ymin: plan.ymin, ymax: plan.ymax, roof, main: true, zoom: plan.zoom });
-    if (plan.zoom) drawLevelPanel("v-zoom", { lo, from: plan.zoom.from, ymin: plan.zoom.ymin, ymax: plan.zoom.ymax, roof, main: false, zoom: plan.zoom });
+    if (plan.zoom) drawLevelPanel("v-zoom", { lo, from: plan.zoom.from, ymin: plan.zoom.ymin, ymax: plan.zoom.ymax, roof, main: false, zoom: plan.zoom, plan });
   }
   for (const id of ["v-lev", "v-zoom"]) {
     const el = $(id);

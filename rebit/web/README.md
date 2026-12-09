@@ -410,3 +410,41 @@ requests or sideways scroll.
 the chart confirms it). The levels' title says "rises" for the polynomial costs because there it is proved
 (a state of *N* + 1 bosons with one forgotten is a state of *N*); for the entropy it says "toward". Status: r2,
 not yet reviewed again.
+
+## Page 2, critique r2: what changed
+
+The critique is `reviews/critic-web-bosons-r2.md` (Astra, 8/10, CHANGES). Round 3 is the last (CLAUDE.md
+rule 9) and makes exactly its three changes, each with a test in `test/rebit/web/bosons.test.mjs`, section 7,
+that fails on the r2 page and passes now (`scratch/rebit-web-bosons/r3-tests-before.txt`, `r3-tests-after.txt`).
+
+1. **The product endpoints.** At *m* = ±1 every pair is |00⟩ or |11⟩, a product state: the readout and the
+   matrix caption now say so, and that yield per pair and entropy roof are both zero (Statement 9: at
+   *x* = 0 both are zero), instead of "entangled" and "below". The test is the critic's route (the disc's
+   arrow keys reach *x* = ±1, *y* = 0 exactly; the product test is |Im *m*| < 10⁻¹², the rim test's own
+   tolerance) at *N* = 2, 3, 4, 8, and every rim point: on a grid of angles that includes 10⁻⁹, 10⁻⁶ and
+   10⁻³ from the endpoints, wherever yield and roof print the same the page says they agree to four
+   places, and says "below" only where they print differently. The rail no longer calls every pair
+   entangled ("none at θ = 0 and π"), and the footer qualifies "less than its entanglement": never more;
+   strictly less at *m* = i (Statement 9's lower bound); both zero at *m* = ±1.
+2. **The matrix caption (new blocker 9).** "Their dots grow toward the corners, where a condensate has almost
+   nothing" is gone: in the drawn, rescaled matrices a condensate has every entry of modulus one. The caption
+   now says what the strips show: along some diagonal the bosons' numbers change, while the mixture repeats
+   one number along each. The test computes both matrices for the square at *m* = 0 (*N* = 2–12) and
+   *m* = 0.2, cos 4θ and cos 3θ, and checks the caption against them: a diagonal of *G* varies by more than
+   10⁻³, no diagonal of the Toeplitz matrix by more than 10⁻⁹.
+3. **The enlargement label.** Its factor is now measured on the drawing (`zoomFactor` in `bosons-view.mjs`:
+   pixels per unit in the enlarged plot over pixels per unit in the main one, from the two rendered plot
+   heights), and `levelsPlan` no longer carries a factor that assumed equal heights. The test checks the
+   factor against the drawn distance between the *N* = 8 and 24 marks: ×7.4 at the critic's 360 px panels,
+   ×8.7 on the desktop.
+
+**Checks.** `node rebit/web/build.mjs bosons`; `node --test test/rebit/web/bosons.test.mjs
+test/rebit/web/roof.test.mjs test/rebit/web/cooling.test.mjs`: 31 tests, 30 pass; the one failure is
+cooling's "the built page inlines the modules" (page 3's sources are being edited by another agent and its
+page was not rebuilt here). `node print/check/single.mjs`: rules 1–9 hold for `rebit-bosons.html`. The
+critic's probe, run as a copy writing to `scratch/rebit-web-bosons/probe-r3/` (`critic-probe-r3.py`):
+at *m* = ±1 "|00⟩ / |11⟩, a product state … both zero"; the label reads 7.4 against a measured 7.40 on the
+phone and 8.7 against 8.74 on the desktop; no page errors. Shots retaken (`scratch/rebit-web-bosons/shoot.py`)
+and three new ones at 360 px (`shoot-r3.py`): `bosons-ent-product.png`, `bosons-ent-product-read.png`,
+`bosons-levels-c4-phone.png`, `bosons-matrices-phone.png`. Findings 2's "mixed" suggestion and 6, 10's label
+contact and 11 were not in this round's task and are unchanged. Status: r3, not yet reviewed.
