@@ -11,7 +11,7 @@ says accepted. Stop: tracks A and B have verdicts, or the user or advisor says s
 | Thing | Where | State |
 |---|---|---|
 | Track A: wave-3 drafts | `nodes/*.tex`, table below | 2 of 18 with a verdict (also the `bo-lastparticle` sharpening, accepted, minors to Astra): `an-equation` (vital) **accepted** (Muse r1); `bo-limits` (vital) being revised by Opus |
-| Track B: qubit nodes | `nodes/qb-*.md`, `dag.md` (rows added) | `qb-moments` (vital) **accepted** (Astra; Opus r1, 13:54; minors to Astra; second implementation pending); `qb-formation` (vital) **accepted** (Astra; Opus r1 14:17; 11 minors to Astra); `qb-setup`, `qb-symmetry` drafts (Opus, 3786930), Astra r1 **FIX NEEDED** for both (no blockers), round 2 by Opus queued; others not started |
+| Track B: qubit nodes | `nodes/qb-*.md`, `dag.md` (rows added) | `qb-moments` (vital) **accepted** (Astra; Opus r1, 13:54; minors to Astra; second implementation pending); `qb-formation` (vital) **accepted** (Astra; Opus r1 14:17; 11 minors to Astra); `qb-setup`, `qb-symmetry` drafts (Opus, 3786930), Astra r1 **FIX NEEDED** for both (no blockers), round 2 by Opus running (14:47); others not started |
 | Dictionary | `dictionary.tex` § "The qubit" | added 13:24Z (orchestrator): Bloch vector `𝐫` (bold; plain `r` stays the rank), `P(𝐧)`, preparations, qubit roof `R_f(𝐫)`, degree on the sphere, spin coherent states; the rebit is `n_y = 0` |
 | Qubit summary | `qubit/summary.md` | not started |
 | Layout | `CLAUDE.md` | `qubit/` row added |

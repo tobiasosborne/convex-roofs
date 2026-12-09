@@ -26,3 +26,11 @@ changed). Rerun the checks and tests under `bin/light`; parse both nodes with pa
 May write: `nodes/qb-setup.md`, `nodes/qb-symmetry.md`, the two response files, `src/qubit/symmetry/`,
 `test/qubit/symmetry/`, `runs/qubit/qb-setup/`, `runs/qubit/qb-symmetry/`, `scratch/qb-setup/`,
 `scratch/qb-symmetry/`. Nothing else. Reply as `_common.md` says.
+
+**Also, after both nodes (small):** apply the three round-2 minors of `reviews/bo-limits.md` (section
+"Round 2", "Minor issues and nits") to `nodes/bo-limits.tex` (Matsumoto 2007 Eqs. (5), (7) for the
+yield on a mixed bosonic state, read in `refs/matsumoto-2007-symmetric-entanglement-0708.3129/`;
+"does not determine the cost in general" in "On the sphere"; qualify the final remark on the least
+exponent). Append the lines to `reviews/bo-limits-response.md` under "Round 2 minors". May write
+also: `nodes/bo-limits.tex`, `reviews/bo-limits-response.md`, `scratch/bo-limits/`. Compile it in a
+copy of `nodes/main.tex` under `scratch/`.

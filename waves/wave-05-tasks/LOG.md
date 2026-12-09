@@ -25,3 +25,4 @@ one Neon, one Muse running at once.
 | 14:24 | review qb-setup + qb-symmetry r1 | review-qb-setup-symmetry-r1.md | Astra | …ad834bb0 | done ≈14:33; both **FIX NEEDED**, no blockers; qb-setup 4 majors (transposed effect on the partner; every two-qubit plane has a product ray; rb-real hypotheses; search gives upper bounds); qb-symmetry 4 majors (atomless optimal laws; equal-cost a.s. and zero-cost exception; code fails on scalar A and near the rim; small quadratic vs all-product plane) | round 2 by Opus queued |
 | 14:34 | bo-hbar + rf-width round 2 revision | bo-hbar-rf-width-r2.md | Opus | …a24ea863 | running |
 | 14:39 | review bo-limits r2 (vital) | review-bo-limits-r2.md | Astra | …49f5c659 | done 14:44; **ACCEPT r2**; 2032 multiplicities enumerated independently; three minors |
+| 14:47 | qb-setup + qb-symmetry round 2; bo-limits r2 minors | qb-setup-symmetry-r2.md | Opus | …7dfab91d | running |
