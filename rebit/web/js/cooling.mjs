@@ -5,7 +5,7 @@
 // relative entropy to the uniform one,
 //     R_{f,tau}(m) = min { ∫ f dμ + tau D(μ || dθ/2π) : ∫ e^{iθ} dμ = m } ,
 // and how does it gather onto the atoms of the roof as tau -> 0? (nodes/rb-analysis.md, Statements
-// 2-4: a draft, not yet reviewed.)
+// 2-4: accepted, review round 1.)
 //
 // Method.
 //  1. The minimiser is the Gibbs density p(θ) = exp((a + b·u(θ) - f(θ))/tau), u = (cos θ, sin θ),
@@ -26,7 +26,7 @@
 //
 // The page inlines this file verbatim (rebit/web/build.mjs strips only the word `export`), and
 // test/rebit/web/cooling.test.mjs runs it in Node against runs/rebit/rb-analysis/cooling.json.
-import { TAU, wrap, roofAt, contacts } from "./roof.mjs";
+import { TAU, wrap, roofAt, contacts, buildHull } from "./roof.mjs";
 
 // ─── the Gibbs fit ─────────────────────────────────────────────────────────────────────────────
 
@@ -103,13 +103,48 @@ export function densityAt(cost, fit, t, tau) {
 
 // ─── the cold limit ────────────────────────────────────────────────────────────────────────────
 
+// The roof, certified. roofAt (roof.mjs) returns a mixture with mean m (its cost: an upper bound)
+// and a plane (shifted below the cost: a lower bound); err = upper − lower. Its Newton's method is
+// started from a sampled hull, and where that start is poor (the quartic at m = 0.6 − 0.1i on 360
+// angles) it falls back to the sampled hull itself, whose bracket is wide. So: retry on other hulls
+// until the two bounds agree to ROOF_TOL; if none does, return the bracket, certified = false, and
+// the page draws no cold limit. `hullOf(N)` gives the hull on N angles (cached: see hullsOf).
+export const ROOF_TOL = 1e-9;
+export const ROOF_RETRY = [360, 361, 719, 1440, 2881];
+export function hullsOf(cost, first = null) {
+  const cache = new Map();
+  if (first) cache.set(first.N, first);
+  return (N) => { if (!cache.has(N)) cache.set(N, buildHull(cost, N)); return cache.get(N); };
+}
+export function certifiedRoof(cost, mx, my, hullOf = hullsOf(cost)) {
+  let best = null;
+  for (const N of ROOF_RETRY) {
+    const r = roofAt(cost, mx, my, hullOf(N));
+    if (!best || r.err < best.err) best = { ...r, hullN: N };
+    if (best.err <= ROOF_TOL) break;
+  }
+  return { ...best, certified: best.err <= ROOF_TOL, upper: best.value, lower: best.value - best.err };
+}
+
+// Are these weights a mixture of the contacts with mean m (non-negative, total one, mean m)?
+export function checkWeights(w, ts, mx, my, tol = 1e-9) {
+  if (!w || w.length !== ts.length || w.some((v) => !Number.isFinite(v) || v < -tol)) return false;
+  let s = 0, ex = 0, ey = 0;
+  w.forEach((v, j) => { s += v; ex += v * Math.cos(ts[j]); ey += v * Math.sin(ts[j]); });
+  return Math.abs(s - 1) <= tol && Math.hypot(ex - mx, ey - my) <= tol;
+}
+
 // The contacts of the roof's plane at m, the width of each well, and the weights cooling selects.
-// Returns { roof, contacts: [{ t, g2, A, w, lo, hi }], tie, H, ok }:
+// Returns { roof, contacts: [{ t, g2, A, w, lo, hi }], tie, H, ok, certified, wOk }:
 //   w = selected cold weight; [lo, hi] = the range of that weight over all optimal mixtures;
 //   tie = more than one optimal mixture; H = Σ w log(w/A) (the τ-coefficient of the price);
-//   ok = false where the rule's hypothesis (quadratic wells) fails or the solve did not converge.
+//   certified = the roof's two bounds agree (else no contacts, and nothing of the cold limit is drawn);
+//   wOk = the weights pass checkWeights; ok = also every well quadratic (the rule's hypothesis).
+// `hull` is a hull (buildHull) or a hullsOf function.
 export function coldLimit(cost, mx, my, hull = null) {
-  const roof = roofAt(cost, mx, my, hull);
+  const hullOf = typeof hull === "function" ? hull : hullsOf(cost, hull);
+  const roof = certifiedRoof(cost, mx, my, hullOf);
+  if (!roof.certified) return { roof, contacts: [], tie: false, H: NaN, ok: false, certified: false, wOk: false };
   const P = roof.plane;
   let ts = contacts(cost, P, 1e-7);
   // every atom of the roof's mixture is a contact (keep the solver's angle if the grid missed one)
@@ -119,21 +154,23 @@ export function coldLimit(cost, mx, my, hull = null) {
     const g2 = cost.d2(t) + P.b1 * Math.cos(t) + P.b2 * Math.sin(t);
     return { t, g2, A: g2 > 0 ? 1 / Math.sqrt(TAU * g2) : Infinity, w: 0, lo: 0, hi: 0 };
   });
-  let ok = C.every((c) => c.g2 > 1e-6 && c.g2 < 1e6);  // quadratic wells only (the entropy at 0, π is not)
+  const quad = C.every((c) => c.g2 > 1e-6 && c.g2 < 1e6);  // quadratic wells only (the entropy at 0, π is not)
   const used = (c) => roof.atoms.find((A) => Math.abs(Math.atan2(Math.sin(c.t - A.t), Math.cos(c.t - A.t))) < 1e-4);
-  let tie = false;
+  let tie = false, sel = null;
   if (C.length >= 4 && roof.atoms.length >= 2 && insideStrictly(C.map((c) => c.t), mx, my)) {
     tie = true;
-    const sel = maxEntWeights(C.map((c) => c.t), C.map((c) => c.A), mx, my);
-    if (sel) sel.forEach((v, j) => (C[j].w = v)); else ok = false;
+    sel = quad ? selectWeights(C.map((c) => c.t), C.map((c) => c.A), mx, my) : null;
     const R = weightRanges(C.map((c) => c.t), mx, my);
     R.forEach((r, j) => { C[j].lo = r[0]; C[j].hi = r[1]; });
   } else {
-    for (const c of C) { const A = used(c); c.w = c.lo = c.hi = A ? A.w : 0; }
+    sel = C.map((c) => { const A = used(c); return A ? A.w : 0; });
+    C.forEach((c, j) => (c.lo = c.hi = sel[j]));
   }
+  const wOk = checkWeights(sel, ts, mx, my, 1e-7);
+  if (wOk) sel.forEach((v, j) => (C[j].w = Math.max(0, v)));
   let H = 0;
   for (const c of C) if (c.w > 0) H += c.w * Math.log(c.w / c.A);
-  return { roof, contacts: C, tie, H, ok };
+  return { roof, contacts: C, tie, H: wOk ? H : NaN, ok: quad && wOk, certified: true, wOk };
 }
 
 // Is m strictly inside the convex polygon with corners at these angles (sorted)?
@@ -149,7 +186,49 @@ function insideStrictly(ts, mx, my) {
   return minD > 1e-6;
 }
 
-// w_j ∝ A_j e^{λ·u_j} with mean m: Newton's method on the convex log Σ A_j e^{λ·u_j} - λ·m.
+// The weights cooling selects at a tie (Statement 4, quadratic wells): among the mixtures of the
+// contacts with mean m, the one of least H_A(w) = Σ w_j log(w_j/A_j). Four corners (every tie of the
+// page's costs) leave one free weight: w = w0 + s d on an interval, and H_A is strictly convex in s,
+// so bisection on its derivative Σ d_j log(w_j/A_j) finds it (it runs from −∞ to +∞ across the
+// interval). More corners: Newton on the dual, w_j ∝ A_j e^{λ·u_j}. Either way the answer is checked
+// (checkWeights) before it is returned; null if it fails.
+export function selectWeights(ts, As, mx, my) {
+  const w = ts.length === 4 ? fourCorners(ts, As, mx, my) : maxEntWeights(ts, As, mx, my);
+  return checkWeights(w, ts, mx, my, 1e-9) ? w : null;
+}
+function fourCorners(ts, As, mx, my) {
+  const u = ts.map((t) => [1, Math.cos(t), Math.sin(t)]);
+  // a mixture with mean m: the corners of some triangle that contains m
+  let w0 = null;
+  for (let i = 0; i < 4 && !w0; i++) {
+    const T = [0, 1, 2, 3].filter((q) => q !== i);
+    const M = [0, 1, 2].map((r) => T.map((q) => u[q][r])), rhs = [1, mx, my];
+    const x = solve3(M, rhs);
+    if (x && x.every((v) => v >= -1e-12)) { w0 = [0, 0, 0, 0]; T.forEach((q, n) => (w0[q] = Math.max(0, x[n]))); }
+  }
+  if (!w0) return null;
+  // the direction that keeps total and mean: the 3×4 system's null vector (signed 3×3 minors)
+  const d = [0, 1, 2, 3].map((q) => { const T = [0, 1, 2, 3].filter((r) => r !== q); return (q % 2 ? -1 : 1) * det3([0, 1, 2].map((r) => T.map((c) => u[c][r]))); });
+  let lo = -Infinity, hi = Infinity;
+  d.forEach((dj, j) => { if (dj > 0) lo = Math.max(lo, -w0[j] / dj); else if (dj < 0) hi = Math.min(hi, -w0[j] / dj); });
+  if (!(hi > lo)) return w0;                                     // a single mixture (m on a side)
+  const at = (s) => w0.map((v, j) => Math.max(0, v + s * d[j]));
+  const slope = (s) => at(s).reduce((acc, v, j) => acc + d[j] * Math.log(v / As[j]), 0);
+  for (let it = 0; it < 200 && hi - lo > 1e-17 * (1 + Math.abs(lo)); it++) {
+    const mid = (lo + hi) / 2, g = slope(mid);
+    if (g < 0) lo = mid; else if (g > 0) hi = mid; else { lo = hi = mid; }
+  }
+  return at((lo + hi) / 2);
+}
+const det3 = (M) => M[0][0] * (M[1][1] * M[2][2] - M[1][2] * M[2][1]) - M[0][1] * (M[1][0] * M[2][2] - M[1][2] * M[2][0]) + M[0][2] * (M[1][0] * M[2][1] - M[1][1] * M[2][0]);
+function solve3(M, b) {
+  const D = det3(M);
+  if (Math.abs(D) < 1e-14) return null;
+  return [0, 1, 2].map((c) => det3(M.map((row, r) => row.map((v, k) => (k === c ? b[r] : v)))) / D);
+}
+
+// w_j ∝ A_j e^{λ·u_j} with mean m: Newton's method on the convex log Σ A_j e^{λ·u_j} - λ·m. Stops when
+// the residual stops shrinking (at rounding level); the caller checks the answer.
 export function maxEntWeights(ts, As, mx, my) {
   const n = ts.length, cx = ts.map(Math.cos), sx = ts.map(Math.sin);
   let l1 = 0, l2 = 0;
@@ -158,12 +237,13 @@ export function maxEntWeights(ts, As, mx, my) {
     const v = e.map((x) => Math.exp(x - M)), S = v.reduce((p, q) => p + q, 0);
     return { w: v.map((x) => x / S), F: M + Math.log(S) - l1 * mx - l2 * my };
   };
-  let cur = evalAt(l1, l2);
+  let cur = evalAt(l1, l2), prev = Infinity;
   for (let it = 0; it < 200; it++) {
     const w = cur.w;
     let e1 = 0, e2 = 0; for (let j = 0; j < n; j++) { e1 += w[j] * cx[j]; e2 += w[j] * sx[j]; }
-    const g1 = e1 - mx, g2 = e2 - my;
-    if (Math.hypot(g1, g2) < 1e-15) return w;
+    const g1 = e1 - mx, g2 = e2 - my, gn = Math.hypot(g1, g2);
+    if (gn < 1e-15 || (gn < 1e-11 && gn > 0.5 * prev)) return w;
+    prev = gn;
     let c11 = 0, c12 = 0, c22 = 0;
     for (let j = 0; j < n; j++) { const d1 = cx[j] - e1, d2 = sx[j] - e2; c11 += w[j] * d1 * d1; c12 += w[j] * d1 * d2; c22 += w[j] * d2 * d2; }
     const det = c11 * c22 - c12 * c12;
@@ -172,11 +252,11 @@ export function maxEntWeights(ts, As, mx, my) {
     let st = 1, moved = false;
     for (let k = 0; k < 60; k++, st *= 0.5) {
       const nx = evalAt(l1 + st * d1, l2 + st * d2);
-      if (nx.F <= cur.F + 1e-4 * st * (g1 * d1 + g2 * d2) || Math.hypot(g1, g2) < 1e-9) { l1 += st * d1; l2 += st * d2; cur = nx; moved = true; break; }
+      if (nx.F <= cur.F + 1e-4 * st * (g1 * d1 + g2 * d2) || gn < 1e-9) { l1 += st * d1; l2 += st * d2; cur = nx; moved = true; break; }
     }
-    if (!moved) return Math.hypot(g1, g2) < 1e-10 ? w : null;
+    if (!moved) return w;
   }
-  return null;
+  return cur.w;
 }
 
 // The range of each weight over all mixtures of these corners with mean m (an optimal mixture of a

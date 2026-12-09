@@ -257,9 +257,8 @@ sideways scroll). Status: r3, the critic's two blocks done; not reviewed again.
 ## Cooling (`cooling.html`)
 
 The third page (task `waves/wave-04-tasks/web-cooling.md`; statements from `nodes/rb-analysis.md`,
-Statements 2–5, **still a draft**, which the page says under its title and in its colophon. The task said
-"not yet reviewed"; while the page was built, `dag.md` recorded review r1 ACCEPT (Muse) with minors being
-applied, so the page now says "its first review accepted it, and the small changes asked for are being made").
+Statements 2–5, **accepted** (review r1, minors applied), which the page says under its title and in its
+colophon; round 1 of the page said "draft", see "Cooling, critique r1" below).
 One idea, in the lede: *give every way of mixing a small entropy bonus and the cheapest one becomes a smooth
 spread; cool it and the spread gathers onto the roof's atoms, and where many mixtures tie, the temperature
 picks one.* The reader picks a cost (the five examples, and a sixth, "unequal wells", the node's own check
@@ -337,9 +336,82 @@ changed: superscript digits in the figures are raised by hand (the label face ha
 identical for every corner of a symmetric square, are drawn once, pale; the density's scale on the circle
 is logarithmic (linear, the uniform spread vanished and cold peaks left the box).
 
-Status: first version, not yet seen by a critic of another provider; the node behind it is a draft (review
-r1 accept, minors pending). The page's tests were re-run against `cooling.json` and `checks.json` as rewritten
-at 11:37 with the node's revision: 7/7.
+Status: round 1 was reviewed by `reviews/critic-web-cooling-r1.md` (Astra, 5/10); round 2 below. Where the
+two disagree (the slider runs hot → cold left to right, "narrower wells win less" is gone, the cold weights
+are solved and checked as below), round 2 holds.
+
+## Cooling, critique r1: what changed
+
+The critique is `reviews/critic-web-cooling-r1.md` (Astra, 5/10, four blocking). The page the critic saw is
+kept as `scratch/rebit-web-cooling/r1-built.html` (sources in `scratch/rebit-web-cooling/r1/`, shots in
+`scratch/rebit-web-cooling/shots-r1/`). Each blocking finding has a test that fails there and passes now:
+`node scratch/rebit-web-cooling/block-maths.mjs <dir of the maths>` (findings 1, 2 on the modules: 0/6 on
+`r1/js`, 6/6 on `rebit/web/js`; outputs `block-maths-r1.txt`, `block-maths-now.txt`) and
+`.venv/bin/python scratch/rebit-web-cooling/block.py <built page>` (headless Chrome, real mouse presses at
+1280 px and real touch taps at 360 px: 11/28 on `r1-built.html`, 28/28 now; `block-r1-built.txt`,
+`block-rebit-cooling.txt`); and section 6 of `test/rebit/web/cooling.test.mjs`.
+
+1. **Every roof shown is certified.** At *m* = 0.6 − 0.1i the quartic's Newton start from the 360-angle hull
+   was poor and `roofAt` fell back to the sampled hull (bracket 5·10⁻⁴), so the page printed a roof above a
+   feasible mixture. `certifiedRoof` (cooling.mjs) now accepts a roof only when `roofAt`'s two bounds (the
+   cost of a mixture with mean *m*, and the plane shifted below the cost) agree to 10⁻⁹, retrying on hulls of
+   360, 361, 719, 1440, 2881 angles; if none agrees, the page prints the bracket and draws no cold limit (plates
+   3–4 say so). There the roof is now −1.04618695 (three atoms, one of weight 0.0002), below the critic's LP
+   mixture −1.04618693. On a grid of 1127 states (|m| ≤ 0.95, step 0.05) for each of the six costs, every roof is
+   certified (the test); the retries were needed at 19 of 4511 finer-grid quartic states, all resolved.
+2. **Cold weights are solved on their feasible interval and checked.** The dual Newton asked for a residual of
+   10⁻¹⁵ that rounding cannot reach near the square's side, returned nothing, and its zeros were drawn. Four
+   corners (every tie of the six costs) leave one free weight: `selectWeights` now bisects the derivative of
+   Σ w log(w/A) on that interval (it runs from −∞ to +∞), and more corners use the dual Newton, stopping at
+   rounding level; `checkWeights` (non-negative, total one, mean *m*) gates every set of weights before it is
+   drawn. At −0.35 + 0.6i the weights are 0.0075, 0.6175, 0.3575, 0.0175 (largest at the upper corner, as the
+   critic found).
+3. **Hot is left, cold is right, everywhere.** The slider holds −log₁₀ τ, so its left end (τ = 10) is hot and its
+   right end (10⁻⁴) cold, as labelled; the buttons read "← Heat" and "Cool slowly →" in that order; plates 3
+   and 4 each keep their own margins and read a press through the inverse of their own scale (round 1 used
+   plate 3's width for plate 4), with "hot" and "cold" under their axes.
+4. **The selection rule as the node states it.** "Narrower wells win less" is gone. Plate 4 says what
+   Statement 4 proves, with its hypotheses (m inside the polygon of contacts, wells that are parabolas at the
+   bottom): among all cheapest mixtures, cooling picks the least Σ w log(w/A); a broad well admits more
+   probability at the same cost, and the fixed mean decides how much of that preference the mixture can use
+   (the node's own words). Choosing the unequal wells now opens at the centre, where the comparison is fair
+   (the narrow pair gets 1/3, computed live), with a "Back to m = …" link; off-centre a "Compare at the centre"
+   link, and the live split of narrow and broad. The √τ width is qualified to quadratic wells beside the peak
+   ("peak about √(τ/g″) = … wide"; for the entropy's wells at 0 and π: "narrower than √τ: steeper than a parabola").
+
+Then the others, in the critic's order:
+
+5. **Plate 3, prediction against measurement.** The dotted red curve has a key in the empty corner, "cold price
+   prediction · the node, quadratic wells" (on a chord also "its τ term is numerical"); the lower curve reads
+   "average cost ≈ τ/2 (measured)" only where the page measures it within 5 % at τ = 10⁻⁴; the caption mentions
+   the dotted curve only when it is drawn. The footer now says what the node proves: the τ term inside any
+   polygon of contacts, the triangle included (round 1 wrongly called the triangle numerical), only the first
+   term on a chord.
+6. **One arc from spread to weight** (the critic's best idea). Pointing at an atom (in any plate), or tapping or
+   focusing one of the new atom buttons under the readout (with its cold weight), shades its arc of the rim in
+   plate 1 (every angle counts for the nearest atom), the area under that interval in plate 2 ("shaded area
+   0.608"), and lights its line in plate 4 with the same number at the current τ. Plate 2's caption carries the
+   idea: an atom's weight is the area under its peak, not its height. In plate 4 coincident curves are one
+   label ("four corners · ¼ each" at the square's centre), each tied point has its own pale range bar, left to
+   right in angle, and the hollow, zero-weight contact on a face's side is explained in the readout. The Bessel
+   formula moved to the footer; the dotted curve is labelled "infinite-temperature limit" on the plot.
+7. **The phone.** The lede is in the summary's preparation language (a rebit; rim states with probabilities
+   averaging to *m*; the roof as least average cost), shorter; the status history moved to the colophon. At
+   360 px the order is cost, temperature, plate 1, readout, plates 2–4 (`display: contents` on the rail), and
+   the temperature control is sticky through every plate (`scroll-margin-top` keeps titles clear): the first
+   drawing starts at 773 px (was 993), and `scratch/rebit-web-cooling/sticky.py` checks the slider is on screen
+   with plates 2, 3 and 4. Plate 1 introduces "atoms" at the red dots and says some cheapest mixture never needs
+   more than three.
+
+Not done: no separate "compare" overlay of the centred and off-centre wells (the link moves *m* and back
+instead); the readout is not sticky on the phone (only τ is).
+
+**Checks (2026-12-09).** `node --test test/rebit/web/roof.test.mjs test/rebit/web/bosons.test.mjs
+test/rebit/web/cooling.test.mjs` (cooling 8/8; section 6: 6762 states certified, 1588 ties, four-corner
+solver against dual Newton 7.8·10⁻¹⁶); `node print/check/single.mjs`; `block-maths.mjs`, `block.py`,
+`sticky.py` as above; `shoot.py` retook `shots/cooling-*.png` with two new states,
+`cooling-cost-wells-off.png` (−0.35 + 0.6i, the upper corner in focus) and `cooling-cost-q4-edge.png`
+(the quartic at 0.6 − 0.1i, τ = 10⁻⁴); no console errors, no outside requests, no sideways scroll.
 
 ## Page 2, critique r1: what changed
 

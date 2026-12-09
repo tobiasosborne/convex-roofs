@@ -117,6 +117,15 @@ h1 { margin: 0; font: 700 clamp(34px, 4.4vw, 50px)/1.02 var(--sans); letter-spac
 .read .roofv { color: var(--accent); }
 .read .small { font-size: 14px; color: var(--ink-2); }
 .read .save { font-size: 14.5px; color: var(--ink-2); grid-column: 1 / -1; margin-top: 6px; line-height: 1.45; }
+.atoms { display: flex; flex-wrap: wrap; gap: 6px 6px; margin-top: 10px; }
+.atoms:empty { display: none; }
+.atoms button { display: inline-flex; align-items: center; gap: 6px; min-height: 30px; background: none; border: 0.6pt solid var(--rule); border-radius: 2px; padding: 3px 8px 1px; cursor: pointer; font: 500 13px/1.2 var(--sans); color: var(--ink-2); }
+.atoms button .dot { flex: none; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); margin-top: -2px; }
+.atoms button .dot.hollow { background: var(--paper); border: 1.3px solid var(--accent); }
+.atoms button .w { font: 400 14px/1 var(--serif); color: var(--ink); font-variant-numeric: lining-nums tabular-nums; }
+.atoms button:hover, .atoms button[aria-pressed="true"] { border-color: var(--accent); color: var(--ink); }
+.atoms button[aria-pressed="true"] { box-shadow: inset 0 -2px 0 var(--accent); }
+.linkbtn { background: none; border: 0; padding: 0; cursor: pointer; font: inherit; color: var(--ink); text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; }
 
 input[type="range"] { -webkit-appearance: none; appearance: none; width: 100%; height: 30px; background: transparent; margin: 0; cursor: pointer; display: block; }
 input[type="range"]::-webkit-slider-runnable-track {
@@ -140,7 +149,7 @@ figure > p.cap { min-height: 5.8em; }
 .fig { position: relative; border-top: 0.6pt solid var(--rule); touch-action: pan-y; -webkit-user-select: none; user-select: none; }
 .fig > svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; overflow: visible; }
 #v-circ { aspect-ratio: 1 / 1; max-height: 470px; cursor: crosshair; }
-#v-unr { height: 100%; min-height: 300px; }
+#v-unr { flex: 1 1 auto; min-height: 300px; }
 #v-price, #v-wts { height: 300px; cursor: col-resize; }
 .handle { position: absolute; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; touch-action: none; cursor: grab; }
 .handle:active { cursor: grabbing; }
@@ -150,35 +159,51 @@ svg text.serif { font-family: var(--serif); font-weight: 400; }
 
 .foot { border-top: 0.6pt solid var(--ink); padding: 14px 0 32px; display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 12px 48px; font-size: 13.5px; line-height: 1.5; color: var(--ink-2); }
 .foot p { margin: 0; max-width: 80ch; }
-.draft { display: inline-block; font: 600 11.5px/1 var(--sans); text-transform: uppercase; letter-spacing: var(--track-caps); color: var(--ink); border: 0.6pt solid var(--ink); padding: 0.32em 0.5em 0.2em; margin-right: 0.4em; vertical-align: 0.12em; }
+.status { display: inline-block; font: 600 11.5px/1 var(--sans); text-transform: uppercase; letter-spacing: var(--track-caps); color: var(--ink); border: 0.6pt solid var(--ink); padding: 0.32em 0.5em 0.2em; margin-right: 0.4em; vertical-align: 0.12em; }
 
 @media (max-width: 1080px) {
   .stage { grid-template-columns: 236px minmax(0, 1fr); gap: 0 28px; }
   .views { grid-template-columns: minmax(0, 1fr); grid-template-areas: "circ" "unr" "price" "wts"; }
-  #v-unr { height: 260px; min-height: 0; }
+  #v-unr { flex: none; height: 260px; min-height: 0; }
   figure > p.cap { min-height: 0; }
   .titlerow { grid-template-columns: minmax(0, 1fr); }
   .lede { justify-self: start; }
 }
 @media (max-width: 720px) {
-  .stage { grid-template-columns: minmax(0, 1fr); grid-template-areas: "rail" "views"; gap: 0; padding-top: 16px; }
-  .rail { display: grid; grid-template-columns: minmax(0, 1fr); }
+  /* one column, in reading order: the cost, the temperature (it stays at the top while the plates
+     scroll past), plate 1, the readout, plates 2-4 */
+  .stage { grid-template-columns: minmax(0, 1fr); grid-template-areas: none; gap: 0; padding-top: 12px; }
+  .rail, .views { display: contents; }
+  #f-circ, #f-unr, #f-price, #f-wts { grid-area: auto; }
+  .pick { order: 1; }
+  .block { order: 2; position: sticky; top: 0; z-index: 3; background: var(--paper); margin-top: 10px; padding: 6px 0 4px;
+           border-bottom: 0.6pt solid var(--rule); display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "tv sl" "cb te"; gap: 0 14px; align-items: center; }
+  .block .label { display: none; }
+  .block .trow { grid-area: tv; } .block .trow .tval { font-size: 19px; min-width: 0; }
+  .block input[type="range"] { grid-area: sl; }
+  .block .tends { grid-area: te; }
+  .block .cool { grid-area: cb; margin-top: 0; gap: 12px; }
+  #f-circ { order: 3; margin-top: 14px; }
+  .read { order: 4; margin: 10px 0 0; padding: 8px 0 10px; }
+  #f-unr { order: 5; margin-top: 26px; } #f-price { order: 6; margin-top: 26px; } #f-wts { order: 7; margin-top: 26px; }
   .examples { display: flex; flex-wrap: wrap; gap: 0 18px; border-top: 0; }
   .examples li, .examples li.sixth { border: 0; margin: 0; }
-  .examples button { padding: 8px 0 6px; }
+  .examples button { padding: 6px 0 4px; }
   .examples button .k { display: none; }
-  .read { position: sticky; top: 0; z-index: 2; margin: 12px 0 0; padding: 8px 0 8px; }
+  .formula { margin-top: 4px; font-size: 14px; }
   .read dl { grid-template-columns: auto auto auto minmax(0, 1fr); gap: 2px 10px; }
   .read dt { letter-spacing: 0.1em; }
   .read .big { font-size: 19px; }
   .read dd { font-size: 15px; }
   .read dd.wide { grid-column: span 3; }
-  .read .save { display: none; }
-  .views { margin-top: 18px; }
+  .read .save { font-size: 13.5px; }
+  figure { scroll-margin-top: 80px; }
   #v-circ { max-height: none; }
-  #v-unr { height: 220px; }
-  #v-price, #v-wts { height: 250px; }
+  #v-unr { flex: none; height: 230px; }
+  #v-price, #v-wts { height: 260px; }
   h1 { white-space: normal; }
+  .titlerow { padding: 14px 0 12px; }
+  .lede { font-size: 15px; }
   .foot { grid-template-columns: minmax(0, 1fr); }
   .mast .date { display: none; }
   .only-desk { display: none; }
@@ -197,14 +222,13 @@ svg text.serif { font-family: var(--serif); font-weight: 400; }
     </div>
     <div class="titlerow">
       <h1>Cooling</h1>
-      <p class="lede">A way of mixing the state <i>m</i> = <i>z</i> + i<i>x</i> from pure rebit states is a spread of
-      probability around the circle of pure states whose average point is <i>m</i>; the roof is the least it can
-      cost, and it is reached by two or three points, never by a smooth spread.
-      <b class="idea">Give every way of mixing a small entropy bonus and the cheapest one becomes a smooth spread;
-      cool it and the spread gathers onto the roof’s atoms, and where many mixtures tie, the temperature picks
-      one.</b> The temperature <i>τ</i> is the size of the bonus.
-      <span class="draft">Draft</span>The statements behind this page are those of the node <i>rb-analysis</i>,
-      still a draft: its first review accepted it, and the small changes asked for are being made.</p>
+      <p class="lede">A <i>rebit</i> is a qubit with real amplitudes: its pure states form a circle, its
+      states fill the disc. To prepare the state <i>m</i>, choose pure states on the rim with probabilities
+      whose average point is <i>m</i>; give each pure state a cost, and the <i>roof</i> is the least average
+      cost. <b class="idea">Give every way of mixing a small entropy bonus and the cheapest one becomes a smooth
+      spread; cool it and the spread gathers onto a few points, and where many mixtures tie, the temperature
+      picks one.</b> The temperature <i>τ</i> is the size of the bonus.
+      <span class="status">Accepted</span>The statements are those of the node <i>rb-analysis</i>.</p>
     </div>
   </header>
 
@@ -219,9 +243,9 @@ svg text.serif { font-family: var(--serif); font-weight: 400; }
       <section class="block" aria-label="Temperature">
         <h3 class="label">The temperature</h3>
         <div class="trow"><span class="tval num" id="tval"></span></div>
-        <input type="range" id="tslider" min="-4" max="1" step="0.01" aria-label="Temperature, on a logarithmic scale">
+        <input type="range" id="tslider" min="-1" max="4" step="0.01" aria-label="Temperature, hot at the left, cold at the right, on a logarithmic scale">
         <div class="tends"><span>hot, 10</span><span>cold, 0.0001</span></div>
-        <div class="cool"><button class="textbtn" id="coolbtn" type="button">Cool slowly</button><button class="textbtn" id="heatbtn" type="button">Heat</button></div>
+        <div class="cool"><button class="textbtn" id="heatbtn" type="button">← Heat</button><button class="textbtn" id="coolbtn" type="button">Cool slowly →</button></div>
       </section>
 
       <section class="read" aria-live="polite">
@@ -231,33 +255,26 @@ svg text.serif { font-family: var(--serif); font-weight: 400; }
           <dt>Price</dt><dd class="num big" id="r-price"></dd>
           <dd class="save" id="r-note"></dd>
         </dl>
+        <div class="atoms" id="r-atoms" role="group" aria-label="The points the spread gathers on: point, tap or focus one to follow its share in every plate"></div>
       </section>
     </div>
 
     <section class="views">
       <figure id="f-circ">
         <h2><span class="n">1</span>The spread on the circle</h2>
-        <p class="cap">The cheapest spread with average point <i>m</i> at this temperature, drawn outward from the
-        circle: the longer, the denser. The red dots are where it ends up as <i>τ</i> → 0, the roof’s mixture
-        (dot area: weight); in red, the piece of the roof that <i>m</i> is in. Drag the ring around <i>m</i>.</p>
+        <p class="cap" id="circ-cap"></p>
         <div class="fig" id="v-circ" tabindex="0" role="application" aria-label="The disc of states and the spread on its rim; drag the ring or use the arrow keys to move m"><svg></svg><div class="handle" id="handle" aria-hidden="true"></div></div>
       </figure>
 
       <figure id="f-unr">
         <h2><span class="n">2</span>The same spread, unrolled</h2>
-        <p class="cap">Its density around the circle, 1 for the uniform spread. Cold, it is a peak at each red dot,
-        about √<i>τ</i> wide. Hot, the cost stops mattering: every cost gives the same spread, the
-        <i>von Mises</i> law e<sup><i>k</i> cos(<i>θ</i>−<i>φ</i>)</sup>/<i>I</i><sub>0</sub>(<i>k</i>) (dotted), with
-        <i>k</i> fixed by |<i>m</i>|. Point at a dot to find it in every plate.</p>
+        <p class="cap" id="unr-cap"></p>
         <div class="fig" id="v-unr" role="img" aria-label="The density of the spread against the angle"><svg></svg></div>
       </figure>
 
       <figure id="f-price">
         <h2><span class="n">3</span>The price comes down to the roof</h2>
-        <p class="cap">Above the roof, as the circle cools (to the right; both scales logarithmic): the
-        price, average cost plus <i>τ</i> times how far the spread is from uniform, and the average cost alone.
-        The price closes like ½<i>τ</i> log(1/<i>τ</i>); dashed, the node’s two leading terms.
-        Click or drag to set <i>τ</i>.</p>
+        <p class="cap" id="price-cap"></p>
         <div class="fig" id="v-price" role="img" aria-label="The price minus the roof, and the average cost minus the roof, against the temperature"><svg></svg></div>
       </figure>
 
@@ -275,20 +292,28 @@ svg text.serif { font-family: var(--serif); font-weight: 400; }
     <i>u</i>(<i>θ</i>) = (cos <i>θ</i>, sin <i>θ</i>); the two numbers of <i>b</i> are fitted so that the average
     point is <i>m</i>, by Newton’s method on a smooth convex function of two variables, with integrals over 8192
     angles (4096 for the curves of plates 3 and 4); <i>a</i> makes it a probability, and the price is <i>a</i> + <i>b</i>·<i>m</i>.
-    The roof, its plane and its corners are those of the first plate. Where the plane touches the cost at
-    more corners than a mixture needs, cooling picks the weights <i>w<sub>j</sub></i> ∝ <i>A<sub>j</sub></i>
-    e<sup><i>λ</i>·<i>u<sub>j</sub></i></sup> with average point <i>m</i>, where
-    <i>A<sub>j</sub></i> = (2π <i>g<sub>j</sub></i>″)<sup>−1/2</sup> is the width of the well at corner <i>j</i> and
-    <i>g</i> is the cost minus the plane: narrower wells win less. The dashed line of plate 3 is
-    ½<i>τ</i> log(1/<i>τ</i>) + <i>τ</i> Σ <i>w<sub>j</sub></i> log(<i>w<sub>j</sub></i>/<i>A<sub>j</sub></i>); the node
-    proves the second term inside a flat face, and on a chord or in the triangle the page shows it numerically.
-    That the average cost sits <i>τ</i>/2 above the roof when cold is measured here, not stated in the node.
-    A test runs this page’s own code against the data of the node’s own script, which shares no code with it;
-    <span id="cert"></span>.</p>
+    Very hot, the cost stops mattering and every cost gives the <i>von Mises</i> law
+    e<sup><i>k</i> cos(<i>θ</i>−<i>φ</i>)</sup>/<i>I</i><sub>0</sub>(<i>k</i>), with <i>φ</i> the angle of <i>m</i> and
+    <i>I</i><sub>1</sub>(<i>k</i>)/<i>I</i><sub>0</sub>(<i>k</i>) = |<i>m</i>| (<i>I</i><sub>0</sub>, <i>I</i><sub>1</sub>: Bessel functions).
+    The roof, its plane and its points are those of the first plate, and the page shows a roof only when a
+    mixture with average point <i>m</i> and a plane below the cost agree on it to 10<sup>−9</sup> (if they do not,
+    it shows the two bounds and no cold limit). Where the plane touches the cost at more points than a mixture
+    needs and <i>m</i> is inside their polygon, cooling picks, among all the cheapest mixtures, the weights
+    of least Σ <i>w<sub>j</sub></i> log(<i>w<sub>j</sub></i>/<i>A<sub>j</sub></i>), where
+    <i>A<sub>j</sub></i> = (2π <i>g<sub>j</sub></i>″)<sup>−1/2</sup> is the width of the well at point <i>j</i> and
+    <i>g</i> is the cost minus the plane (the node’s Statement 4, for wells that are parabolas at the bottom);
+    the weights are checked (none negative, total one, average point <i>m</i>) before they are drawn.
+    The price then sits ½<i>τ</i> log(1/<i>τ</i>) + <i>τ</i> Σ <i>w<sub>j</sub></i> log(<i>w<sub>j</sub></i>/<i>A<sub>j</sub></i>)
+    above the roof, up to terms smaller than <i>τ</i>: the node proves this inside any polygon of contacts,
+    a triangle as well as the square; on a chord it proves the first term, and the second is shown here
+    numerically. That the average cost sits <i>τ</i>/2 above the roof when cold is measured here, not stated
+    in the node. A test runs this page’s own code against the data of the node’s own script, which shares
+    no code with it; <span id="cert"></span>.</p>
     <p>Convex roofs, wave 4: the rebit. Pure state at angle <i>θ</i>: cos(<i>θ</i>/2)|0⟩ + sin(<i>θ</i>/2)|1⟩;
     <i>m</i> = <i>z</i> + i<i>x</i>; angles in multiples of π; logarithms natural. Statements: node
-    <i>rb-analysis</i>, Statements 2–5, <b>a draft</b> (review round 1: accept, minor changes pending). The sixth cost is the node’s own check of
-    unequal wells. Set in TeX Gyre Schola and League Spartan.</p>
+    <i>rb-analysis</i>, Statements 2–5, <b>accepted</b> (review round 1 accepted it; the small changes it
+    asked for are made). The sixth cost is the node’s own check of unequal wells. Set in TeX Gyre Schola and
+    League Spartan.</p>
   </footer>
 </div>
 <script type="module" src="js/cooling-app.mjs"></script>

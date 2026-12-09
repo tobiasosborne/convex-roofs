@@ -21,14 +21,21 @@
 //    the mass near each contact is the selected weight to 10⁻⁵ (Statements 3, 4), for all six costs;
 //    very hot (τ = 10⁶) the spread is the von Mises law (Statement 2, f = 0) to 10⁻⁵.
 // 5. The built page print/out/artifacts/rebit-cooling.html inlines roof.mjs and cooling.mjs verbatim
-//    (but `export`, and cooling.mjs's import line).
+//    (but `export`, and cooling.mjs's import line), and no longer says "narrower wells win less".
+// 6. Critique r1 (reviews/critic-web-cooling-r1.md), blocking findings 1 and 2 (both failed on the r1 page:
+//    scratch/rebit-web-cooling/block-maths.mjs): the quartic at m = 0.6 − 0.1i has a certified roof at most the
+//    cost of the critic's feasible mixture (a linear programme on 36 000 angles, −1.0461869254700882) and three
+//    contacts; on a grid of states in |m| ≤ 0.95 (step 0.05), for all six costs, every roof the page shows is
+//    certified to 10⁻⁹ and every set of cold weights is a mixture with mean m; the unequal wells at
+//    m = −0.35 + 0.6i select weights with mean m, the largest at the upper corner (≈ 0.617); the four-corner
+//    solver agrees with Newton's method on the dual wherever both run (10⁻⁸).
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, existsSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { EXAMPLES, trigCost, buildHull, specPoints } from "../../../rebit/web/js/roof.mjs";
-import { costGrid, fitGibbs, densityAt, coldLimit, arcMasses, leadingGap, vonMises, vonMisesK, WELLS } from "../../../rebit/web/js/cooling.mjs";
+import { costGrid, fitGibbs, densityAt, coldLimit, arcMasses, leadingGap, vonMises, vonMisesK, WELLS, hullsOf, checkWeights, maxEntWeights, ROOF_TOL } from "../../../rebit/web/js/cooling.mjs";
 import { inlineMaths, inlineApp } from "../../../rebit/web/build.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "../../..");
@@ -185,4 +192,41 @@ test("the built page inlines the modules tested here", (t) => {
   assert.ok(html.includes(roof), "roof.mjs inlined verbatim");
   assert.ok(html.includes(cool), "cooling.mjs inlined verbatim");
   assert.ok(!/^import /m.test(html), "no import left");
+  assert.ok(!/narrower wells win less/.test(html), "the r1 width rule is gone");
+});
+
+// 6 ─────────────────────────────────────────────────────────────────────────────────────────────
+test("critique r1, findings 1 and 2: every roof certified, every set of cold weights a mixture with mean m", () => {
+  {
+    const { cost, hull } = get("q4"), C = coldLimit(cost, 0.6, -0.1, hull);
+    assert.ok(C.certified && C.roof.err <= ROOF_TOL, `quartic at 0.6 − 0.1i: err ${C.roof.err}`);
+    assert.ok(C.roof.value <= -1.0461869254700882 + 1e-12, `quartic roof ${C.roof.value} above a feasible mixture`);
+    assert.equal(C.contacts.length, 3, "three contacts");
+  }
+  {
+    const { cost, hull } = get("wells"), C = coldLimit(cost, -0.35, 0.6, hull);
+    const w = C.contacts.map((c) => c.w), ts = C.contacts.map((c) => c.t);
+    assert.ok(C.wOk && checkWeights(w, ts, -0.35, 0.6, 1e-9), `wells weights ${w}`);
+    const top = C.contacts.reduce((p, q) => (q.w > p.w ? q : p));
+    assert.ok(Math.abs(top.t - Math.PI / 2) < 1e-6 && Math.abs(top.w - 0.617) < 1e-3, `largest ${top.w} at ${top.t}`);
+  }
+  let n = 0, ties = 0, dual = 0;
+  for (const key of Object.keys(COSTS)) {
+    const { cost, hull } = get(key), H = hullsOf(cost, hull);
+    for (let x = -0.95; x <= 0.95 + 1e-9; x += 0.05) for (let y = -0.95; y <= 0.95 + 1e-9; y += 0.05) {
+      if (Math.hypot(x, y) > 0.95) continue;
+      const C = coldLimit(cost, x, y, H);
+      n++;
+      assert.ok(C.certified, `${key} at ${x},${y}: roof bracket ${C.roof.err}`);
+      const w = C.contacts.map((c) => c.w), ts = C.contacts.map((c) => c.t);
+      assert.ok(C.wOk && checkWeights(w, ts, x, y, 1e-7), `${key} at ${x},${y}: weights ${w}`);
+      if (C.tie) {
+        ties++;
+        const d = maxEntWeights(ts, C.contacts.map((c) => c.A), x, y);
+        if (d && checkWeights(d, ts, x, y, 1e-9)) dual = Math.max(dual, ...d.map((v, j) => Math.abs(v - w[j])));
+      }
+    }
+  }
+  assert.ok(dual < 1e-8, `four corners vs dual Newton: ${dual}`);
+  console.log(`  ${n} states, all certified; ${ties} ties; four-corner vs dual ${dual.toExponential(1)}`);
 });
