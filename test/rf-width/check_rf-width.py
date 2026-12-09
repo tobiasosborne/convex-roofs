@@ -6,26 +6,33 @@ E_+ and E_-, and does 2 lambda_min a <= w(rho) <= 2a hold (with the sharper midd
 2 a t_*(rho, sigma_*))? Is the bump example exact (a = (1-delta)/2, w(rho) = lambda_min)?
 
 From the repository root:
-    bin/light -- .venv/bin/python test/rf-width/check_rf-width.py
+    bin/light -- .venv/bin/python test/rf-width/check_rf-width.py               (writes scratch only)
+    bin/light -- .venv/bin/python test/rf-width/check_rf-width.py --write-runs  (writes runs/)
 
-Writes runs/rf-width/rf-width-check.json (all numbers, parameters, seeds, commit) and
-runs/rf-width/summary.txt (the lines quoted in the node). Exit status 1 if a check fails.
+Writes rf-width-check.json (all numbers, parameters, seeds; the run-dependent fields, the commit,
+are under the key "run") and summary.txt (the lines quoted in the node), in
+scratch/rf-width/check-output/ by default (untracked, so a rerun by a reviewer does not touch the
+shared checkout), and in runs/rf-width/ only with --write-runs. Exit status 1 if a check fails.
 
 Method. Grid of rays: Bloch heights z = -1 + 0.01 k (k = 0..200) times 64 equally spaced azimuths
 (the poles once). y_W(n) = c + b.n for W = c I + b.sigma.
   * a_grid: linear programme min t s.t. |f - c - b.n| <= t on the grid (a lower bound for a).
   * pair LP: max f.p - f.q over grid laws p, q with equal Bloch mean; it is a rigorous lower bound
-    for max_sigma w(sigma) (grid ensembles are genuine ensembles). It is computed independently of
-    a_grid; by LP duality the two must agree.
+    for max_sigma w(sigma) (grid ensembles are genuine ensembles). It is the LP dual of the
+    programme for a_grid, so pair LP = 2 a_grid is automatic and is NOT evidence for the node; the
+    evidence is a_grid = a_up (the grid against 10^6 random rays) and the exact values. What the
+    pair LP adds is its optimal ensembles, which are checked to sit on E_+ and E_-.
   * a_up: the grid-optimal residual evaluated on 10^6 random rays and refined by local
     maximisation: a numerical upper bound for a, so max w lies in [pair LP, 2 a_up].
   * At random states: both roofs by grid linear programmes, so w_grid(rho) <= w(rho); the two
     grid-optimal witnesses (LP duals), with their extreme residuals recomputed on 2*10^5 random
     rays plus local refinement, give a numerical upper bound w_up(rho) >= w(rho). Checks:
-    w_grid >= 2 lam a_up (the lower bound), w_up <= 2 a_grid (the upper bound), w_up >= 2 a t*
-    (the middle bound is not refuted), and its exact grid analogue w_grid >= 2 a_grid t_grid, where
-    t_grid <= t* keeps the remainder state inside the grid hull.
-Tolerances: LP feasibility 1e-9 (HiGHS defaults tightened), comparisons with exact values 1e-7.
+    w_grid >= 2 lam a_up (the lower bound), w_up <= 2 a_grid (the upper bound), w_up >= 2 a sh
+    (the middle bound is not refuted; sh = sh(rho, sigma_*) is the node's largest share), and its
+    exact grid analogue w_grid >= 2 a_grid sh_grid, where sh_grid <= sh keeps the remainder state
+    inside the grid hull.
+Tolerances: LP primal and dual feasibility 1e-10 (HiGHS options, LP_OPTS); agreement of two LP
+values 1e-8 (10 * TOL_LP); comparisons with exact values 1e-7.
 """
 
 import json
@@ -37,8 +44,10 @@ import numpy as np
 from scipy.optimize import linprog, minimize
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-OUT = os.path.join(ROOT, "runs", "rf-width")
-COMMAND = "bin/light -- .venv/bin/python test/rf-width/check_rf-width.py"
+WRITE_RUNS = "--write-runs" in sys.argv[1:]
+OUT = (os.path.join(ROOT, "runs", "rf-width") if WRITE_RUNS
+       else os.path.join(ROOT, "scratch", "rf-width", "check-output"))
+COMMAND = "bin/light -- .venv/bin/python test/rf-width/check_rf-width.py" + (" --write-runs" if WRITE_RUNS else "")
 SEED_SAMPLE = 20261208
 SEED_STATES = 4
 N_RANDOM_RAYS = 10**6
@@ -180,10 +189,12 @@ def main():
                          "seed_random_rays": SEED_SAMPLE, "seed_states": SEED_STATES,
                          "n_random_rays": N_RANDOM_RAYS, "costs": {}}, [], True
     try:
-        report["commit"] = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT,
-                                          capture_output=True, text=True).stdout.strip()
+        commit = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT,
+                                capture_output=True, text=True).stdout.strip()
     except OSError:
-        report["commit"] = "unknown"
+        commit = "unknown"
+    report["run"] = {"commit": commit,
+                     "note": "run-dependent; every other field is reproduced exactly by a rerun"}
 
     for name in ["zsq", "bump", "mixed"]:
         f = cost(name, N)
@@ -241,8 +252,8 @@ def main():
         lines.append(f"    min (w grid - 2 lam a up) = {worst_low:.4f}, "
                      f"max (w up - 2 a grid) = {worst_up:.4f}, "
                      f"min w grid/(2 lam a up) = {min(ratios):.3f}")
-        lines.append(f"    min (w up - 2a t*) = {worst_mid:.1e}, "
-                     f"grid analogue min (w grid - 2a t grid) = {worst_gridmid:.1e}")
+        lines.append(f"    min (w up - 2a sh) = {worst_mid:.1e}, "
+                     f"grid analogue min (w grid - 2a sh grid) = {worst_gridmid:.1e}")
 
     # The bump at rho = diag(1 - lam, lam): exact w = lam, ratio 1/(1 - delta).
     f = cost("bump", N)
@@ -263,7 +274,7 @@ def main():
     lines.append(f"bump delta {DELTA}: w(rho) at lambda = 0.05, 0.1, 0.2, 0.3, 0.45 equals lambda "
                  f"to {worst:.1e}; ratio w/(2 lam a) = "
                  + ", ".join(f"{e['ratio']:.6f}" for e in bump)
-                 + f" (exact {1/(1-DELTA):.6f}); 2a t* = w")
+                 + f" (exact {1/(1-DELTA):.6f}); 2a sh = w")
 
     # f = 1: all Hermitian W give a = 0; traceless W would give 1.
     f = cost("one", N)
@@ -280,7 +291,7 @@ def main():
     with open(os.path.join(OUT, "summary.txt"), "w") as fh:
         fh.write("\n".join(lines) + "\n")
     print("\n".join(lines))
-    print(f"commit {report['commit']}; wrote runs/rf-width/rf-width-check.json and summary.txt")
+    print(f"commit {commit}; wrote rf-width-check.json and summary.txt in {os.path.relpath(OUT, ROOT)}")
     return 0 if ok else 1
 
 

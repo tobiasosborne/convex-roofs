@@ -1,4 +1,4 @@
-"""Check of node bo-hbar in the smallest case (one qubit, i.e. spin N/2), plus one three-mode case.
+"""Check of node bo-hbar in the smallest case (one qubit, i.e. spin N/2), plus three-mode cases and the rebit.
 
 Question: do the statements of nodes/bo-hbar.tex hold on exact matrices?
   (S1) the area form: Omega(d_theta z, d_phi z horizontal) = sin(theta)/2, total area 2*pi on the
@@ -13,6 +13,11 @@ Question: do the statements of nodes/bo-hbar.tex hold on exact matrices?
        conj(v)^m v'^n <a_v|a_v'> and the bound of Statement 5(4) (Xi_M is A_M in this code);
        qubit for v = 0.7 and v = 1.5+0.5i, N up to 2560; three modes (r = 3), N <= 80, states and
        all 49 pairs of two-mode multi-indices m, n with |m|, |n| <= 2 or (2,1)  (floating point)
+  (S3, S4, r = 3) mean, variance, mixture variance, commutator mean and overlap of three-mode
+       condensates, N = 1, 2, 3, 5, 8 (floating point; added in wave 5, attack finding F12)
+  (circle) rebit condensates: overlap = Fourier series of the binomial weights; |theta;N> =
+       e^{-i theta J_y}|0...0>; mean of [dG(X)/N, dG(Z)/N] = 0; variance of dG(Z)/N and dG(X)/N in a
+       real mixture of condensates in terms of c_1, c_2 (floating point; added in wave 5)
 
 Exact command (from the repository root):
     bin/light -- .venv/bin/python test/bo-hbar/check_bo-hbar.py               (writes scratch only)
@@ -581,6 +586,124 @@ for (va, vb) in PAIRS3:
 results["S5_three_mode_matrix_elements"] = three_me
 
 # ---------------------------------------------------------------------------------------------
+# Added in wave 5 (attack finding F12, and the paragraph "On the circle"). A second generator, so
+# that every number above is unchanged.
+# (a) Statements 3 and 4 for three modes (r = 3), N in {1, 2, 3, 5, 8}, floating point, in the
+#     orthonormal occupation basis of Sym^N C^r built here from a_i^dag a_j.
+# (b) The circle (rebit condensates, qubit): the overlap as the Fourier series of the binomial
+#     weights; the mean of [dG(X)/N, dG(Z)/N] in a real condensate is 0; the variance of dG(Z)/N
+#     and dG(X)/N in a real mixture of condensates, written with the Fourier coefficients c_1, c_2.
+# ---------------------------------------------------------------------------------------------
+rng2 = np.random.default_rng(SEED + 1)
+
+
+def occ_basis(N, r):
+    if r == 1:
+        return [(N,)]
+    return [(k,) + rest for k in range(N, -1, -1) for rest in occ_basis(N - k, r - 1)]
+
+
+def dG_r(A, N, r):
+    basis = occ_basis(N, r)
+    idx = {a: i for i, a in enumerate(basis)}
+    M = np.zeros((len(basis), len(basis)), dtype=complex)
+    for col, a in enumerate(basis):
+        for i in range(r):
+            for j in range(r):
+                if a[j] == 0:
+                    continue
+                b = list(a)
+                b[j] -= 1
+                b[i] += 1
+                M[idx[tuple(b)], col] += A[i, j] * math.sqrt(a[j] * b[i])
+    return M
+
+
+def cond_r(z, N, r):
+    basis = occ_basis(N, r)
+    out = np.zeros(len(basis), dtype=complex)
+    for k, a in enumerate(basis):
+        c = math.sqrt(math.factorial(N) / math.prod(math.factorial(x) for x in a))
+        out[k] = c * np.prod([z[i] ** a[i] for i in range(r)])
+    return out
+
+
+def rand_herm(r):
+    A = rng2.normal(size=(r, r)) + 1j * rng2.normal(size=(r, r))
+    return A + A.conj().T
+
+
+def rand_unit(r):
+    x = rng2.normal(size=r) + 1j * rng2.normal(size=r)
+    return x / np.linalg.norm(x)
+
+
+worst34 = dict(mean=0.0, variance=0.0, overlap=0.0, mixture_variance=0.0, commutator_mean=0.0)
+for N in [1, 2, 3, 5, 8]:
+    for _ in range(5):
+        A, Bm = rand_herm(3), rand_herm(3)
+        z, w = rand_unit(3), rand_unit(3)
+        p = rng2.uniform(0.1, 0.9)
+        DA, DB = dG_r(A, N, 3) / N, dG_r(Bm, N, 3) / N
+        cz, cw = cond_r(z, N, 3), cond_r(w, N, 3)
+        yA = lambda u: np.vdot(u, A @ u).real
+        varP = lambda u: np.vdot(u, A @ (A @ u)).real - yA(u) ** 2
+        m_z = np.vdot(cz, DA @ cz).real
+        v_z = np.vdot(cz, DA @ (DA @ cz)).real - m_z ** 2
+        worst34["mean"] = max(worst34["mean"], abs(m_z - yA(z)))
+        worst34["variance"] = max(worst34["variance"], abs(v_z - varP(z) / N))
+        ov = abs(np.vdot(cz, cw)) ** 2
+        worst34["overlap"] = max(worst34["overlap"], abs(ov - (1 - (1 - abs(np.vdot(z, w)) ** 2)) ** N))
+        G = p * np.outer(cz, cz.conj()) + (1 - p) * np.outer(cw, cw.conj())
+        mean_mix = np.trace(G @ DA).real
+        var_mix = np.trace(G @ DA @ DA).real - mean_mix ** 2
+        pred = (p * yA(z) ** 2 + (1 - p) * yA(w) ** 2 - (p * yA(z) + (1 - p) * yA(w)) ** 2
+                + (p * varP(z) + (1 - p) * varP(w)) / N)
+        worst34["mixture_variance"] = max(worst34["mixture_variance"], abs(var_mix - pred))
+        C = -1j * (A @ Bm - Bm @ A)
+        cm = np.vdot(cz, (DA @ DB - DB @ DA) @ cz)
+        worst34["commutator_mean"] = max(worst34["commutator_mean"], abs(cm - 1j / N * np.vdot(z, C @ z).real))
+results["S3_S4_three_modes_float"] = dict(r=3, N=[1, 2, 3, 5, 8], cases_per_N=5, seed=SEED + 1,
+                                          max_abs_errors={k: float(v) for k, v in worst34.items()})
+check("S3/S4 three modes", max(worst34.values()) < 1e-10, worst34)
+
+from scipy.linalg import expm  # noqa: E402
+
+worst_c = dict(binomial_fourier=0.0, condensate_is_rotation=0.0, commutator_mean_real=0.0,
+               variance_Z_fourier=0.0, variance_X_fourier=0.0)
+for N in range(1, 13):
+    j = np.arange(N + 1)
+    b = np.array([math.comb(N, k) for k in j]) / 2 ** N
+    DX, DZ, DY = dG_occ(X, N) / N, dG_occ(Z, N) / N, dG_occ(Y, N)
+    vac = np.zeros(N + 1, dtype=complex)
+    vac[0] = 1.0
+    for _ in range(4):
+        phi = rng2.uniform(-np.pi, np.pi)
+        worst_c["binomial_fourier"] = max(worst_c["binomial_fourier"],
+                                          abs(np.sum(b * np.exp(1j * (j - N / 2) * phi)) - np.cos(phi / 2) ** N))
+        th = rng2.uniform(0.05, np.pi - 0.05)
+        c = condensate_occ(np.array([np.cos(th / 2), np.sin(th / 2)]), N)
+        rot = expm(-1j * th * DY / 2) @ vac      # e^{-i theta J_y}|0...0>, J_y = dG(Y)/2
+        worst_c["condensate_is_rotation"] = max(worst_c["condensate_is_rotation"], np.abs(rot - c).max())
+        worst_c["commutator_mean_real"] = max(worst_c["commutator_mean_real"],
+                                              abs(np.vdot(c, (DX @ DZ - DZ @ DX) @ c)))
+    # a real mixture of three condensates: thetas t_i, weights q_i; c_l = sum q_i e^{i l t_i}
+    ts = rng2.uniform(0.05, np.pi - 0.05, size=3) * np.array([1, 1, -1])
+    qs = rng2.dirichlet(np.ones(3))
+    G = sum(qs[i] * np.outer(v, v.conj()) for i, v in
+            enumerate(condensate_occ(np.array([np.cos(t / 2), np.sin(t / 2)]), N) for t in ts))
+    c1, c2 = np.sum(qs * np.exp(1j * ts)), np.sum(qs * np.exp(2j * ts))
+    for D, pred in [(DZ, (1 + c2.real) / 2 - c1.real ** 2 + (1 - c2.real) / (2 * N)),
+                    (DX, (1 - c2.real) / 2 - c1.imag ** 2 + (1 + c2.real) / (2 * N))]:
+        mean = np.trace(G @ D).real
+        var = np.trace(G @ D @ D).real - mean ** 2
+        key = "variance_Z_fourier" if D is DZ else "variance_X_fourier"
+        worst_c[key] = max(worst_c[key], abs(var - pred))
+results["circle_float"] = dict(N=list(range(1, 13)), seed=SEED + 1,
+                               max_abs_errors={k: float(v) for k, v in worst_c.items()})
+check("circle", max(worst_c.values()) < 1e-10, worst_c)
+
+# ---------------------------------------------------------------------------------------------
 # write
 # ---------------------------------------------------------------------------------------------
 try:
@@ -637,6 +760,12 @@ lines.append(f"S5 three modes v=(0.6,0.4i), s={three[0]['s']:.2f}, limit of N*di
 for x in three:
     lines.append(f"  {x['N']:3d} {x['distance']:.4e} {x['bound']:.4e} {x['N_times_distance']:.4f} "
                  f"{x['me_B2dag_B3_error']:.3e} {x['me_bound']:.3e}")
+e34 = results["S3_S4_three_modes_float"]["max_abs_errors"]
+lines.append("S3, S4 three modes (r=3, N=1,2,3,5,8, 5 cases each, float): max errors "
+             + ", ".join(f"{k} {v:.1e}" for k, v in e34.items()))
+ec = results["circle_float"]["max_abs_errors"]
+lines.append("circle (rebit condensates, N=1..12, float): max errors "
+             + ", ".join(f"{k} {v:.1e}" for k, v in ec.items()))
 if failures:
     lines.append("FAILURES:")
     lines += failures

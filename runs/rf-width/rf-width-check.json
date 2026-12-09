@@ -1,5 +1,5 @@
 {
- "command": "bin/light -- .venv/bin/python test/rf-width/check_rf-width.py",
+ "command": "bin/light -- .venv/bin/python test/rf-width/check_rf-width.py --write-runs",
  "grid_size": 12738,
  "delta": 0.2,
  "seed_random_rays": 20261208,
@@ -510,7 +510,10 @@
    "min_ratio_w_grid_over_2lam_a_up": 2.8662847816803607
   }
  },
- "commit": "3beb807",
+ "run": {
+  "commit": "b9bb23e",
+  "note": "run-dependent; every other field is reproduced exactly by a rerun"
+ },
  "bump_exact": {
   "entries": [
    {

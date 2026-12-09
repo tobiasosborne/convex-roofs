@@ -2,17 +2,17 @@ cost zsq: a grid 0.5000000000, pair LP/2 0.5000000000, a upper (1e6 rays) 0.5000
   largest-width state Bloch (+0.0000, +0.0000, +0.0000); extremal rays off E+ / E- by 1.1e-16 / 3.3e-16
   10 random states, true w in [w grid, w up], gap at most 1.9e-03:
     min (w grid - 2 lam a up) = 0.1558, max (w up - 2 a grid) = -0.1508, min w grid/(2 lam a up) = 2.777
-    min (w up - 2a t*) = 1.0e-01, grid analogue min (w grid - 2a t grid) = 1.0e-01
+    min (w up - 2a sh) = 1.0e-01, grid analogue min (w grid - 2a sh grid) = 1.0e-01
 cost bump: a grid 0.4000000000, pair LP/2 0.4000000000, a upper (1e6 rays) 0.4000000000, exact 0.4000000000
   largest-width state Bloch (+0.0000, +0.0000, -0.6000); extremal rays off E+ / E- by 1.1e-16 / 3.9e-16
   10 random states, true w in [w grid, w up], gap at most 1.9e-03:
     min (w grid - 2 lam a up) = 0.0203, max (w up - 2 a grid) = -0.0840, min w grid/(2 lam a up) = 1.250
-    min (w up - 2a t*) = 5.4e-04, grid analogue min (w grid - 2a t grid) = -5.6e-17
+    min (w up - 2a sh) = 5.4e-04, grid analogue min (w grid - 2a sh grid) = -5.6e-17
 cost mixed: a grid 0.4999831897, pair LP/2 0.4999831897, a upper (1e6 rays) 0.5000000001
   largest-width state Bloch (+0.0000, +0.0000, +0.0000); extremal rays off E+ / E- by 1.7e-16 / 1.7e-16
   10 random states, true w in [w grid, w up], gap at most 2.6e-03:
     min (w grid - 2 lam a up) = 0.2306, max (w up - 2 a grid) = -0.1876, min w grid/(2 lam a up) = 2.866
-    min (w up - 2a t*) = 1.5e-01, grid analogue min (w grid - 2a t grid) = 1.5e-01
-bump delta 0.2: w(rho) at lambda = 0.05, 0.1, 0.2, 0.3, 0.45 equals lambda to 2.2e-16; ratio w/(2 lam a) = 1.250000, 1.250000, 1.250000, 1.250000, 1.250000 (exact 1.250000); 2a t* = w
+    min (w up - 2a sh) = 1.5e-01, grid analogue min (w grid - 2a sh grid) = 1.5e-01
+bump delta 0.2: w(rho) at lambda = 0.05, 0.1, 0.2, 0.3, 0.45 equals lambda to 2.2e-16; ratio w/(2 lam a) = 1.250000, 1.250000, 1.250000, 1.250000, 1.250000 (exact 1.250000); 2a sh = w
 f = 1: a over all Hermitian W 0.0e+00, over traceless W 1.000000
 all checks passed

@@ -3,12 +3,9 @@
   condensate, symbol, second quantisation, variance, lift of a measure, Hessian at a contact (its
   chart), Toeplitz operator and Berezin transform, and effective Planck constant. Node \texttt{fd-fock}
   for the symbols only. Literature, read locally: Lieb--Solovej 2015, \S2 and eq.~(10); Lieb--Solovej
-  2012, eq.~(2) and Appendix~A; Nam--Seiringer 2015, eqs.~(7)--(8) and the three identities after (8)}
-
-\paragraph{Unfinished (stopped by the orchestrator, wave paused).} All attack findings F1--F9 and F12
-are applied and the check reruns green (\texttt{runs/bo-hbar/} regenerated with \texttt{-{}-write-runs}).
-Missing only: one overfull line in the Check paragraph (a long path; cosmetic), and no rereading of
-the rewritten text by anyone but the author. Delete this paragraph when that is done.
+  2012, eq.~(2) and Appendix~A; Nam--Seiringer 2015, eqs.~(7)--(8) and the three identities after (8).
+  For the paragraphs on the circle and on the sphere: dictionary, ``The rebit'' and ``The qubit'';
+  \texttt{rb-bosons}, H1 and Statement~1; \texttt{rb-symplectic}, Statement~1}
 
 Put $N$ spin-$\tfrac12$ particles in the same state, with Bloch vector $\mathbf n$. The
 average of $X$ over the particles reads $n_x$, the average of $Y$ reads $n_y$. For one
@@ -20,7 +17,7 @@ area form on the pure states (plan item D1), shows that with this area form Dira
 ``commutator $=\ii\hbar\times$ Poisson bracket'' holds with no correction exactly when
 $\hbar=\hbar_{\rm eff}=1/N$, and shows that seen through a magnifying glass of power $\sqrt N$ the
 condensates near one ray are the coherent states of $r-1$ harmonic oscillators. Only the ratio of the
-area form to $\hbar$ is fixed by the physics; the split is a convention (last remark but one).
+area form to $\hbar$ is fixed by the physics; the split is a convention (remark ``Is this the natural form?'').
 
 \hyp{H1}{$V$ is a complex Hilbert space of dimension $r\ge2$, with inner product
 $\ip uv$ antilinear in $u$. $N\ge1$ is an integer. A pure state is written by a unit vector $z$
@@ -248,12 +245,13 @@ Under \usehyp{H1}, \usehyp{H2}:
  \mathcal E_N\ket{\hat z_N(v);N}=(1+\varsigma/N)^{-N/2}\sum_{j=0}^Nc_{N,j}\,\frac{a^\dagger(v)^j}{j!}\ket0 .
  \]
  It lies in the Fock space of the single transverse mode $v/\norm v$; it is the vacuum if $v=0$.
-\item (The states converge at rate $1/N$; for $v\ne0$ the rate is sharp.)
+\item (The states converge at rate $1/N$; for $v\ne0$ the rate is sharp, and so is the constant.)
  \[
  \big\|\mathcal E_N\ket{\hat z_N(v);N}-\ket{\alpha_v}\big\|\le e^{\varsigma^2/(4N)}\frac{\Xi_0(\varsigma)}N,
  \qquad\lim_{N\to\infty}N\big\|\mathcal E_N\ket{\hat z_N(v);N}-\ket{\alpha_v}\big\|=\frac\varsigma2\sqrt{\varsigma+\tfrac12}.
  \]
- For $v=0$ both sides are $0$ for every $N$.
+ For $v=0$ both sides are $0$ for every $N$. The constant $\Xi_0$ cannot be lowered uniformly in $N$:
+ at $N=1$ the ratio of the bound to the distance tends to $1$ as $\varsigma\to0$.
 \item (Canonical commutation up to $1/N$.) $[\tilde a_k,\tilde a_l]=0$ and
  $[\tilde a_k,\tilde a_l^\dagger]=\delta_{kl}\,\dG(\ket{z_*}\bra{z_*})/N-\dG(\ket{e_l}\bra{e_k})/N$; in
  $\ket{\hat z_N(v);N}$ its mean is $\delta_{kl}-(\delta_{kl}\varsigma+\bar v_lv_k)/(N+\varsigma)$.
@@ -324,7 +322,10 @@ the limits (cut the sum at a large $j_0$: the finite part converges, the tail is
 $\sum_{j>j_0}d_j^2$ uniformly in $N$; the literature's dominated convergence). So
 $N\norm{\psi-\psi^\infty}\to\tfrac14(\E[(\varsigma^2-(J)_2)^2])^{1/2}=\tfrac14\big(\E[(J)_2^2]-\varsigma^4\big)^{1/2}
 =\tfrac14(4\varsigma^3+2\varsigma^2)^{1/2}$, which is positive for $v\ne0$. For $v=0$, $\psi=\psi^\infty=\ket0$
-by item 1.
+by item 1. The constant: at $N=1$, $\psi_2=0$, so the distance is at least $\psi^\infty_2=e^{-\varsigma/2}\varsigma/\sqrt2$,
+and it is at most the bound $e^{\varsigma^2/4}\Xi_0(\varsigma)=e^{\varsigma^2/4}\varsigma(\tfrac12+\varsigma+\tfrac9{16}\varsigma^2)^{1/2}$. The bound
+divided by $\psi^\infty_2$ is $e^{\varsigma^2/4+\varsigma/2}(1+2\varsigma+\tfrac98\varsigma^2)^{1/2}\to1$ as $\varsigma\to0$, so the bound divided by
+the distance, which lies between $1$ and this number, tends to $1$.
 
 \step{1}{4} Item 3.
 \pf $\tilde a_k=\dG(\ket{z_*}\bra{e_k})/\sqrt N$ by the dictionary's $\dG(W)=\sum W_{ij}a_i^\dagger a_j$. By
@@ -384,7 +385,7 @@ $\hbar=1/N$ and the area form \eqref{eq:bh-Omega}: Statement~2 (exactly, with no
 the motion is exactly classical); Statements~3--4 (a condensate pins every average to its classical
 value within $\sqrt{\hbar\Var_P(A)}$ and is orthogonal to condensates farther than about $\sqrt\hbar$
 away); and the qubit count, where $\Sym^N\C^2$ has dimension $N+1$ and the Bloch sphere has
-$\varpi$-area $2\pi=N\cdot2\pi\hbar_{\rm eff}$. Statement~5 then zooms in by $\sqrt N$: near $z_*$ the
+$\varpi$-area $2\pi=N\cdot2\pi\hbar_{\rm eff}$: room for $N$ states, one fewer than there are. Statement~5 then zooms in by $\sqrt N$: near $z_*$ the
 pure states, with $\varpi/\hbar_{\rm eff}$, become the flat phase space $\C^{r-1}$ of $r-1$ oscillators with
 $\hbar=1$, up to $O(\norm v^2/N)$ (item 5), the condensates become their coherent states, and the
 rescaled one-body averages $\tilde a_k$ become their annihilators. As $N\to\infty$, the condensate at $z$
@@ -400,6 +401,53 @@ The bounds of Statement~5 hold for every $N\ge1$, but they are small only while 
 $\norm v\ll N^{1/4}$; nothing is claimed about larger displacements.
 \end{remark}
 
+\paragraph{On the circle.} The rebit (dictionary, ``The rebit''): $V=\C^2$, only the real rays
+$P(\theta)$, and the real condensates $\ket{\theta;N}=e^{-\ii\theta J_y}\ket{0\dots0}$ with $J_y=\dG(Y)/2$.
+\emph{The circle has no phase space in the sense used here.} An alternating form vanishes on a curve,
+so the circle carries no nondegenerate area form, and $\varpi$ restricted to it is zero
+(\texttt{rb-symplectic}, Statement~1, which rederives the normalisation of Statement~1(4)). Statement by
+statement:
+(1) For real symmetric $A,B$, $-\ii[A,B]$ is a real multiple of $Y$ (as $[Z,X]=2\ii Y$), so $\{y_A,y_B\}$
+is a multiple of $n_y$ and vanishes on the circle: two functions on the circle have no bracket.
+(2) The identity of Statement~2 holds as written, and the mean of the commutator of two real one-body
+averages in a real condensate is zero. The circle's own motion $\theta\mapsto\theta+t$ is the exact motion
+of Statement~2 with $H=Y/2$; its generator $y_{Y/2}=n_y/2$ vanishes on the circle. The motion along the
+circle is generated by the coordinate that leaves it.
+(3) Items~1 and~3 hold as written; the right side of Robertson's bound in item~2, for two real
+observables, is zero on the circle. In a real mixture of condensates $\Gamma_N[\mu]$, which is
+$D_a\mathbb T_N(c)D_a^\dagger$ in the coordinates of \texttt{rb-bosons}, Statement~1, item~3 reads, with
+$y_Z=\cos\theta$, $y_X=\sin\theta$, $\Var_P(Z)=\sin^2\theta$, $\Var_P(X)=\cos^2\theta$ and
+$\cos^2\theta=\tfrac12(1+\cos2\theta)$,
+\[
+ \Var\Big(\frac{\dG(Z)}N\Big)=\frac{1+\operatorname{Re}c_2}2-(\operatorname{Re}c_1)^2+\frac{1-\operatorname{Re}c_2}{2N},\qquad
+ \Var\Big(\frac{\dG(X)}N\Big)=\frac{1-\operatorname{Re}c_2}2-(\operatorname{Im}c_1)^2+\frac{1+\operatorname{Re}c_2}{2N}.
+\]
+Their sum is $1-\abs m^2+1/N$ for every preparation of $m=c_1$: the mean fixes the total spread of the two
+averages, and the second Fourier coefficient only divides it between them.
+(4) $\ip{\theta;N}{\theta';N}=\cos^N\big(\tfrac{\theta-\theta'}2\big)=\sum_jb_{N,j}e^{\ii(j-N/2)(\theta-\theta')}$, the Fourier
+series of the binomial weights $b_{N,j}=2^{-N}\binom Nj$ of \texttt{rb-bosons}, H1 (the dictionary's
+$\abs{a_\ell}^2$). Real condensates more than about $N^{-1/2}$ apart in angle are nearly orthogonal; this
+width and the width $\sqrt N/2$ of the binomial weights are the two sides of one Fourier pair.
+(5) Take $z_*=\ket0$ ($\theta=0$) and $e_2=\ket1$. For $\abs\theta<\pi$ the real ray at angle $\theta$ is
+$\hat z_N(v)$ with $v=\sqrt N\tan(\theta/2)$, a real number, and for every $v\in\C$ the Bloch vector of
+$\hat z_N(v)$ has $n_x+\ii n_y=2v/(\sqrt N(1+\varsigma/N))$. With $v=(q+\ii p)/\sqrt2$, the circle is exactly the
+line $p=0$ of the oscillator's plane. Real condensates become coherent states centred on the position
+axis (item~2 with $\varsigma=N\tan^2(\theta/2)$; the qubit case $v=0.7$ of the Check is such a rebit), and
+$\varpi$ vanishes on real $u,u'$ in item~5. The circle keeps the position and loses the momentum.
+
+\paragraph{On the sphere.} The qubit is \usehyp{H1} with $r=2$, and it is this node's first example: the
+condensates are the spin coherent states $\ket{\mathbf n;N}$ (dictionary, ``The qubit''), and $N$ bosons in
+two modes are a spin $N/2$ with $\mathbf J=\dG(\boldsymbol\sigma)/2$. The qubit illustrates the opening
+commutator $[\dG(X)/N,\dG(Y)/N]=2\ii\dG(Z)/N^2$ (Statement~2 with $A=X$, $B=Y$); Statement~1(4) ($\varpi$
+is half the area, $\{n_x,n_y\}=2n_z$); the equality case of Statement~3(2) at the north pole; Statement~4,
+with $\theta$ the angle between Bloch vectors; the count $N+1$ against $N$; and Statement~5 with one
+transverse mode. At $z_*=\ket0$, $\tilde a=J_+/\sqrt N$ with $J_+=J_x+\ii J_y$ (since
+$a_1^\dagger a_2=\dG(\ket0\bra1)$ and $\ket0\bra1=(X+\ii Y)/2$), and $\mathcal E_N\tilde a\mathcal E_N^\dagger=\sqrt{1-\mathcal N_+/N}\,a$ is
+the Holstein--Primakoff form of a spin. Unlike on the circle, complex $v$ reach every direction of the
+tangent plane: $\hat z_N(v)$, $v\in\C$, runs over every ray but $\ket1$, and $\varpi/\hbar_{\rm eff}$ is the whole
+area form $\dd q\wedge\dd p$ up to $O(\varsigma/N)$. What the sphere adds to the circle is the momentum $p$, a
+multiple of $n_y$. No \texttt{qb-*} node treats spin coherent states yet.
+
 \begin{remark}[What is known and what is new]
 Nothing in this node is a new theorem. The condensates $z^{\otimes N}$ are the coherent states of the
 symmetric representations of the unitary group, with resolution of the identity
@@ -413,8 +461,8 @@ Lewin--Nam--Serfaty--Solovej, Prop.~14, which is not on disk). The one-mode vers
 Holstein--Primakoff representation of a spin; the 1940 paper and the coherent-spin-state papers of
 Radcliffe and Arecchi et al.\ are not on disk and no statement is taken from them. What this node adds:
 the conventions made consistent (the dictionary's $\operatorname{dist}$, the area form of plan item D1, and
-$\hbar_{\rm eff}=1/N$ fit Dirac's rule with no correction and the qubit count; see the next-but-one remark
-for what is convention), and explicit constants: the rate $1/N$ for the states, sharp for $v\ne0$
+$\hbar_{\rm eff}=1/N$ fit Dirac's rule with no correction and the qubit count; the remark ``Is this the natural
+form?'' says what is convention), and explicit constants: the rate $1/N$ for the states, sharp for $v\ne0$
 (Statement~5(2)); an upper bound of order $1/N$ with explicit constants for every normally ordered
 monomial (Statement~5(4)), where $N$ times the error is observed, numerically, to settle to a nonzero
 constant in every generic case computed; and the flatness of $\varpi/\hbar_{\rm eff}$ to order $1/N$
@@ -423,9 +471,10 @@ constant in every generic case computed; and the flatness of $\varpi/\hbar_{\rm 
 
 \paragraph{Check.} Script \texttt{test/bo-hbar/check\_bo-hbar.py}. Run from the repository root as
 \begin{center}\texttt{bin/light -{}- .venv/bin/python test/bo-hbar/check\_bo-hbar.py}\end{center}
-it writes only to \texttt{scratch/bo-hbar/check-output/}; with the flag \texttt{-{}-write-runs} it writes
-\texttt{runs/bo-hbar/check\_bo-hbar.txt} and \texttt{.json}, whose numbers are quoted here (a few
-seconds, seed 20261208; all checks passed). \emph{Exact} (integer and rational arithmetic, one qubit, every
+it writes only to the untracked folder \texttt{scratch/bo-hbar/check-output/}. With the flag
+\texttt{-{}-write-runs} it writes the files \texttt{check\_bo-hbar.txt} and \texttt{check\_bo-hbar.json} in
+\texttt{runs/bo-hbar/}, whose numbers are quoted here (a few seconds, seeds 20261208 and 20261209;
+all checks passed). \emph{Exact} (integer and rational arithmetic, one qubit, every
 $N=1,\dots,40$): the commutator identity \eqref{eq:bh-comm} for two random Gaussian-integer matrices has
 residual exactly $0$, computed in the polynomial representation $a_i^\dagger=x_i$, $a_i=\partial_i$ (also for
 $r=3$, $N\le12$); the mean and the variance of $\dG(A)/N$ in a condensate equal $y_A$ and $\Var_P(A)/N$
@@ -448,7 +497,11 @@ $((1.2,-0.7\ii),(0.2,1.1+0.4\ii))$, $N=5,10,20,40,80$) lie within the bounds of 
 pair with $m=(1,0)$, $n=(0,1)$, $N$ times the error is $0.58019,\ 0.59331,\ 0.59656,\ 0.59732,\ 0.59748$ at
 $N=5,\dots,80$. In the cases shown, $N$ times the error settles to a
 nonzero constant (numerical evidence that the order $1/N$ of item~4 is attained in generic cases; not a
-proof); at $N=2560$ the bound exceeds the error by a factor of at least $2.13$.
+proof); at $N=2560$ the bound exceeds the error by a factor of at least $2.13$. Statements~3 and~4 for
+three modes ($r=3$; $N=1,2,3,5,8$; random $A$, $B$, $z$, $w$ and two-point mixtures): mean, variance,
+mixture variance, mean of the commutator and overlap agree with the formulas to $2.4\cdot10^{-14}$. The
+identities of the paragraph ``On the circle'' (the overlap as a Fourier series, $\ket{\theta;N}=e^{-\ii\theta J_y}\ket{0\dots0}$,
+the zero mean of the commutator, the two variances in terms of $c_1,c_2$; $N\le12$) hold to $8.9\cdot10^{-16}$.
 
 \begin{remark}[Is this the natural form?]
 Yes for Statements~2--4: they are one-line consequences of the product structure of $z^{\otimes N}$,
