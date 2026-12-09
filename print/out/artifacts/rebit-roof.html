@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>The roof on a circle</title>
+<title>Roof on a circle</title>
 <meta name="description" content="Drag a rebit state in the disc and watch its convex roof: the hull of the cost curve, the disc cut into chords and flat faces, the cheapest mixture, and the polynomial that proves it is cheapest.">
 <style>
 /* VOICE  work: a plate from a designed series, the house direction `series` (Meridian jackets), no band
@@ -311,7 +311,7 @@ svg text.serif { font-family: var(--serif); font-weight: 400; }
 
   <footer class="foot">
     <p>Everything is computed in this page, and each answer carries its own check: the mixture’s cost
-    bounds the roof from above, the plane lowered by the least value of <i>f</i> minus it bounds it from
+    bounds the roof from above, and the plane, lowered by the least value of <i>f</i> − plane, bounds it from
     below; <span id="cert">the two agree</span>. (The roof’s pieces are found as the lower convex hull of 360
     points of the curve, then made exact by Newton’s method.) When <i>f</i> is a trigonometric polynomial,
     plate 4 is a square |<i>q</i>(e<sup>i<i>θ</i></sup>)|² of a polynomial <i>q</i> (Fejér–Riesz).</p>
@@ -996,8 +996,19 @@ function specPoints() {
 
   // ── shared reading of the solution ───────────────────────────────────────────────────────
   const corners = () => {
-    const sol = S.sol;
-    if (sol.kind === "face" && sol.face != null && S.hull.faces[sol.face]) return S.hull.faces[sol.face].v.map((j) => S.hull.th[j]);
+    const sol = S.sol, { faces, th, N } = S.hull;
+    if (sol.kind === "face" && sol.face != null && faces[sol.face]) return faces[sol.face].v.map((j) => th[j]);
+    // two atoms at opposite corners of a flat face with four or more corners (m on its diagonal,
+    // e.g. the centre for cos 4θ): m is inside that face, and the face is the piece to show
+    if (sol.atoms.length === 2) {
+      const tol = (1.5 * TAU) / N;
+      for (const Fc of faces) {
+        if (Fc.v.length < 4) continue;
+        const ix = sol.atoms.map((A) => Fc.v.findIndex((j) => angDist(th[j], A.t) < tol));
+        const d = Math.abs(ix[0] - ix[1]);
+        if (ix[0] >= 0 && ix[1] >= 0 && d !== 1 && d !== Fc.v.length - 1) return Fc.v.map((j) => th[j]);
+      }
+    }
     return null;
   };
   const dotR = (w, rmax) => Math.max(2.4, rmax * Math.sqrt(w));
@@ -1396,7 +1407,7 @@ function specPoints() {
     const aX = sol.atoms.map((A) => X(A.t));
     for (const [t, lab] of axisTicks) {
       s += `<line x1="${X(t)}" y1="${yb}" x2="${X(t)}" y2="${yb + 4}" stroke="var(--ink-3)" stroke-width="0.8"/>`;
-      if (aX.some((x) => Math.abs(x - X(t)) < 34)) continue;
+      if (sol.kind !== "point" && aX.some((x) => Math.abs(x - X(t)) < 34)) continue;   // a point has no angle label of its own
       s += `<text class="serif" x="${X(t)}" y="${yb + 30}" text-anchor="middle" font-size="12.5" font-style="italic">${lab}</text>`;
     }
     sol.atoms.forEach((A, n) => {
@@ -1413,22 +1424,25 @@ function specPoints() {
   // ── the readout ──────────────────────────────────────────────────────────────────────────
   function drawReadout() {
     const sol = S.sol, { x, y } = S.m, r = Math.hypot(x, y);
-    $("r-m").innerHTML = r >= 0.9995
+    // "pure" only where the answer is the pure state itself (not merely near the rim)
+    $("r-m").innerHTML = sol.kind === "point"
       ? `<i>m</i> = e<sup><i>i</i>·${piFmt(Math.atan2(y, x))}</sup>, pure`
+      : r >= 0.9995 ? `<i>m</i> = ${r.toFixed(4)} e<sup><i>i</i>·${piFmt(Math.atan2(y, x))}</sup>`   // near the rim, not on it
       : `<i>m</i> = ${fmt(x, 3)} ${y < 0 ? MINUS : "+"} ${Math.abs(y).toFixed(3)}<i>i</i>`;
     $("r-val").textContent = fmt(sol.value, 4);
     const n = sol.atoms.length, cs = corners();
     let mixTxt;
-    if (sol.kind === "point") mixTxt = "none needed: m is pure";
+    if (sol.kind === "point") mixTxt = "none needed: <i>m</i> is pure";
     else if (cs && cs.length > 3) mixTxt = `a flat face with ${cs.length} corners; many mixtures tie`;
     else if (n === 3) mixTxt = "three pure states, on a flat triangle";
     else if (n === 2) mixTxt = "two pure states, on a chord";
     else mixTxt = `${n} pure states`;
-    $("r-mix").textContent = mixTxt;
+    $("r-mix").innerHTML = mixTxt;
+    // the rival: one sentence, its cost and how far above the roof that is
     const rv = S.rival.value, more = rv - sol.value;
+    const who = r < 1e-9 ? "Mixing |0⟩ and |1⟩ equally" : "Mixing the two eigenstates of <i>m</i>";
     $("r-rival").innerHTML = sol.kind === "point" ? "" :
-      r < 1e-9 ? `Mixing |0⟩ and |1⟩ equally instead costs ${fmt(rv, 4)}${more > 5e-5 ? `, ${fmt(more, 4)} more` : ", no more"}.`
-      : `Mixing the two eigenstates of <i>m</i> instead costs ${fmt(rv, 4)}${more > 5e-5 ? `, ${fmt(more, 4)} more` : ", no more"}.`;
+      `${who} instead costs ${fmt(rv, 4)}, ${more > 5e-5 ? `which is ${fmt(more, 4)} more than the roof` : "the same as the roof"}.`;
     const e = sol.err;
     $("cert").innerHTML = sol.kind === "point" ? "on the circle the roof is <i>f</i> itself"
       : `at this <i>m</i> they agree to within ${e < 1e-15 ? pow10(-15) : pow10(Math.ceil(Math.log10(e)))}${sol.kind === "sampled" ? " (sampled hull only)" : ""}`;

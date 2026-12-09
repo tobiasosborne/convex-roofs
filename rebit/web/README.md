@@ -50,7 +50,7 @@ that the built page inlines `roof.mjs` unchanged.
 **Look.** `.venv/bin/python scratch/rebit-web/shoot2.py` renders the built page (system Chrome via
 Playwright) into `rebit/web/shots/`: `open-{desk,phone}-{light,dark}.png` (the first screen at
 1280×800 and 390×844) and `full-…` (the whole page); `cost-{sq,c3,c4,q4,ent}.png` (one state per
-cost, desk, light); `rim.png` (m on the circle); `linked-dark.png` (an atom pointed at, and the
+cost, desk, light); `rim.png` (m on the circle); `centre.png` (cos 4θ at m = 0); `linked-dark.png` (an atom pointed at, and the
 rival shown). It reports console errors, outside requests and sideways scroll (none).
 `scratch/rebit-web/probe2.py` drives the real pointer: hover links an atom in plates 2–4, the ring
 drags `m`, a tap in the disc moves `m` on a touch phone, the figures are `touch-action: pan-y`.
@@ -109,4 +109,33 @@ finger, and a morph would make the answer lag the hand; the 0.32 s morph on a ch
 rail. (c) Slider thumbs are 18 px, under the 44 px touch guideline, but each row is 30 px tall and
 the whole track is the hit area. (d) On touch, plate 1 does not tilt (a vertical drag scrolls the page).
 
-Status: r2, not yet reviewed by a critic of another provider.
+## Before publication
+
+A stranger's pass over the built page (five costs; centre, inside, |m| = 0.9997, rim; desk and phone,
+light and dark) found and fixed these, and nothing was redesigned:
+
+1. **The rival line said two numbers with no relation** ("instead costs 0.6923, 0.4898 more"). It is
+   now one sentence: "Mixing the two eigenstates of *m* instead costs 0.6923, which is 0.4898 more than
+   the roof." (or "…, the same as the roof." when they agree to four decimals; at m = 0, "|0⟩ and |1⟩
+   equally").
+2. **"pure" near the rim.** The State line said "m = e^{i·φ}, pure" for |m| ≥ 0.9995, while the mixture
+   line said "two pure states" there. "pure" now appears exactly when m is on the circle; between 0.9995
+   and 1 it reads "m = 0.9997 e^{i·φ}" (three-decimal Cartesian form showed "1.000 + 0.000i").
+3. **cos 4θ at the centre** was reported as "two pure states, on a chord" with only the diagonal in red:
+   the solver returns two opposite corners of the flat square. When the two atoms are opposite corners
+   of a flat face with four or more corners, the page now shows the face and says "a flat face with 4
+   corners; many mixtures tie" (`corners()` in `app.mjs`; presentation only, the roof is unchanged).
+4. **Plate 4 on the rim** lost its "0" axis label (skipped for an atom whose own label is not drawn there).
+5. The colophon's "the plane lowered by the least value of f minus it bounds it" now reads "the plane,
+   lowered by the least value of f − plane, bounds it"; "m" is italic in "none needed: m is pure".
+6. The page `<title>` is "Roof on a circle" (the single-file checker's rule 2 asks for 2–4 words; the
+   heading is unchanged).
+
+Checks (2026-12-09): `node --test test/rebit/web/roof.test.mjs` 9/9;
+`node print/check/single.mjs print/out/artifacts/rebit-roof.html` rules 1–9 hold;
+`.venv/bin/python scratch/rebit-web/check-r2fix.py` reads every readout for the five costs at eight
+states (centre, inside, near the rim, rim) and checks the rival's form and its difference (= rival −
+roof to 1.5·10⁻⁴), "pure" ⇔ no mixture, and no NaN: 0 problems; `shoot2.py` and `probe2.py`: no
+console errors, no outside requests, no sideways scroll, hover/drag/tap still work.
+
+Status: r2 with the fixes above, not yet reviewed by a critic of another provider.
