@@ -29,7 +29,7 @@ Read `waves/wave-04-tasks/LOG.md` (running jobs and their task files); every del
 - ≈09:18Z: pipeline phase 1 done (Opus; `print/REPORT-W4-1.md`). Four rulings in; DESIGN.md §6 rewritten; `print/check/single.mjs` checks the single-file contract. Phase 2 (old documents, `bin/roofs-check`, README, SWITCH) waits until the first showing.
 - 09:26Z: core numerics done (Opus, 3f229c0). Seed's guess "2 atoms can be strictly worse inside the flat triangle of cos 3θ" now computed: true (≈0 against −1 at m = 0); the same for cos 4θ off its diagonals. Figures dispatched 09:28Z.
 - Gemini's weekly margin fell from +8.6 to +4.1 in 30 minutes (two Neon jobs): Neon used sparingly from here.
-- ≈09:33Z: `rb-shape` draft (Astra, 1642017): sharp bound Σ(r_j − 2) ≤ k − 2 on the corners of flat polygons; explicit roofs for quadratics, cos 3θ, cos 4θ; a quartic family where a square splits into two triangles. Reviewed by a fresh Opus (Neon saved: Gemini margin). `rb-toeplitz` **accepted** after the author's fixes.
+- ≈09:27Z: `rb-shape` draft (Astra, 1642017): sharp bound Σ(r_j − 2) ≤ k − 2 on the corners of flat polygons; explicit roofs for quadratics, cos 3θ, cos 4θ; a quartic family where a square splits into two triangles. Reviewed by a fresh Opus (Neon saved: Gemini margin). `rb-toeplitz` **accepted** after the author's fixes.
 - Third decision to start a node early: `rb-bosons` (vital) to Astra, which is otherwise idle and wide.
 - Next: figures (Opus), then the summary (Opus prose) through the
   pipeline; critics on the figures and the page (Muse / Neon).
@@ -80,6 +80,8 @@ Read `waves/wave-04-tasks/LOG.md` (running jobs and their task files); every del
   mathematics (primal SDP / dual semi-infinite LP / geometric search), not only the code.
 
 ## Open
+
+- `summary/summary.tex` (CLAUDE.md rule 10) not yet updated for `rb-toeplitz` accepted: to do with the next status change.
 
 ## Quota
 
