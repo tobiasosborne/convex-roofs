@@ -1,65 +1,81 @@
 WEBVTT
 
 1
-00:00:09.800 --> 00:00:15.600
-A rebit is a qubit with real amplitudes. Its states fill a disc; its pure states form the rim.
-
-2
-00:00:15.700 --> 00:00:22.100
-One state, mixed from pure states on the rim: from two, from three, from a spread over the whole circle.
-
-3
-00:00:24.000 --> 00:00:28.600
-Give each pure state a cost. Which way of mixing is cheapest?
-
-4
-00:00:31.600 --> 00:00:37.600
+00:00:31.600 --> 00:00:38.000
 Lift the rim to the height of the cost. A mixture is an average of points of this curve.
 
-5
+2
 00:00:40.200 --> 00:00:49.200
 The cheapest mixture of each state lies on the lowest skin under the curve. That skin is the roof.
 
-6
+3
 00:00:53.800 --> 00:01:00.200
 From above, the roof cuts the disc into chords and flat polygons with corners on the circle.
 
-7
+4
 00:01:00.400 --> 00:01:09.400
 To mix a state most cheaply, find its piece, and mix the ends of its chord — or the corners of its polygon.
 
-8
+5
 00:01:14.200 --> 00:01:21.400
 A plane held under the curve, touching it, proves no mixture of this state can cost less.
 
+6
+00:00:09.800 --> 00:00:14.800
+A rebit is a qubit with real amplitudes. Its states fill a disc; its pure states form the rim.
+
+7
+00:00:15.000 --> 00:00:22.400
+One state, mixed from pure states on the rim: from two, from three, from a spread over the whole circle.
+
+8
+00:00:23.200 --> 00:00:27.800
+Give each pure state a cost. Which way of mixing is cheapest?
+
 9
-00:01:22.000 --> 00:01:33.000
-Subtract the plane: the gap between cost and plane is a square, |q|². It is zero exactly at the pure states to mix.
+00:01:21.800 --> 00:01:26.000
+Subtract the plane. What stays is the gap between cost and plane.
 
 10
-00:01:35.600 --> 00:01:42.000
-A mixture is more than the roof needs. For a cost of degree four, five numbers decide everything.
+00:01:26.400 --> 00:01:33.200
+The gap is a square, |q|², never below zero. It is zero exactly at the pure states to mix.
 
 11
-00:01:42.200 --> 00:01:49.200
-They fill a matrix that is constant along its diagonals. The roof is the cheapest such matrix.
+00:01:35.600 --> 00:01:42.200
+A mixture is more than the roof needs. For degree four only c₀ … c₄ count; c₀ = 1, c₁ = m.
 
 12
-00:01:51.000 --> 00:01:57.600
-For one cost — the entropy of a measurement — the roof is an old friend: the entanglement of formation.
+00:01:42.200 --> 00:01:49.200
+They fill a matrix constant along its diagonals and positive semidefinite. The roof is the cheapest such matrix.
 
 13
-00:01:57.800 --> 00:02:03.300
-It depends on the height x alone. Two states at one height share one roof.
+00:01:51.000 --> 00:01:58.000
+For this cost the roof is an old friend: the entanglement of formation of these two-qubit states.
 
 14
-00:02:06.000 --> 00:02:14.600
-Now prepare N bosons together, each pair feeling the same cost. If every particle sits in a state on the rim, their joint state is this same matrix.
+00:01:58.100 --> 00:02:03.300
+It depends on the height x alone. Two states at one height share one roof.
 
 15
-00:02:14.800 --> 00:02:23.400
-But bosons need not share one rim state. Let the diagonals vary, and at the centre they do better than any mixture: a checkerboard no mixture can make.
+00:02:05.600 --> 00:02:10.600
+Now 4 bosons, all in one rim state, chosen by the mixture of scene 5.
 
 16
-00:02:23.800 --> 00:02:32.400
-The advantage is the level below the roof. As N grows it climbs back, step by step, and the roof is its limit.
+00:02:10.800 --> 00:02:15.600
+Divide out the binomial weights, and their joint state is this matrix.
+
+17
+00:02:15.800 --> 00:02:20.400
+Now a new cost, cos²θ, felt by pairs as Z ⊗ Z, at the centre.
+
+18
+00:02:20.400 --> 00:02:25.800
+Bosons need not share a rim state: at the centre they beat every mixture.
+
+19
+00:02:27.000 --> 00:02:32.000
+For Z ⊗ Z at the centre the level is −1/(N−1), or −1/N for odd N.
+
+20
+00:02:32.200 --> 00:02:37.200
+Always below the roof, it climbs back to it as N grows.

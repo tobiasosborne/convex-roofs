@@ -1,383 +1,424 @@
 {
-  "about": "The one timeline of the film 'The roof on a circle' (rebit/film/SCRIPT.md). make.py reads it for the pictures (cues.js), the captions (rebit-film.vtt and the open captions) and the hold check. `scenes` are the cuts, each under a paper wipe of motion.transition. An event arrives over motion.build, or over its own `dur` when it is a motion. Each caption is tied to an event: start = event time + offset. The film is silent: no event carries a sound (README.md, 'Sound').",
-  "duration": 166.0,
-  "scenes": [
-    {
-      "id": "title",
-      "t": 0.0
-    },
-    {
-      "id": "s1",
-      "t": 8.0
-    },
-    {
-      "id": "s2",
-      "t": 30.0
-    },
-    {
-      "id": "s3",
-      "t": 52.0
-    },
-    {
-      "id": "s4",
-      "t": 72.0
-    },
-    {
-      "id": "s5",
-      "t": 94.0
-    },
-    {
-      "id": "s6",
-      "t": 110.0
-    },
-    {
-      "id": "s7",
-      "t": 124.0
-    },
-    {
-      "id": "end",
-      "t": 158.0
-    }
-  ],
-  "events": [
-    {
-      "id": "title",
-      "t": 0.0
-    },
-    {
-      "id": "trace",
-      "t": 0.2,
-      "dur": 1.6
-    },
-    {
-      "id": "roof-mark",
-      "t": 2.0
-    },
-    {
-      "id": "name",
-      "t": 2.6
-    },
-    {
-      "id": "kicker",
-      "t": 3.0
-    },
-    {
-      "id": "s1",
-      "t": 8.0
-    },
-    {
-      "id": "s1-disc",
-      "t": 8.3
-    },
-    {
-      "id": "s1-ring",
-      "t": 9.0
-    },
-    {
-      "id": "s1-two",
-      "t": 11.0
-    },
-    {
-      "id": "s1-foot",
-      "t": 11.8
-    },
-    {
-      "id": "s1-three",
-      "t": 15.5,
-      "dur": 2.2
-    },
-    {
-      "id": "s1-comb",
-      "t": 20.8,
-      "dur": 2.4
-    },
-    {
-      "id": "s2",
-      "t": 30.0
-    },
-    {
-      "id": "s2-map",
-      "t": 30.3
-    },
-    {
-      "id": "s2-lift",
-      "t": 31.0,
-      "dur": 3.2
-    },
-    {
-      "id": "s2-curve-labels",
-      "t": 34.2
-    },
-    {
-      "id": "s2-skin",
-      "t": 35.2,
-      "dur": 4.6
-    },
-    {
-      "id": "s2-contact",
-      "t": 39.8
-    },
-    {
-      "id": "s2-labels",
-      "t": 40.4
-    },
-    {
-      "id": "s2-plumb",
-      "t": 42.2
-    },
-    {
-      "id": "s3",
-      "t": 52.0
-    },
-    {
-      "id": "s3-tiling",
-      "t": 52.3
-    },
-    {
-      "id": "s3-ring",
-      "t": 53.2
-    },
-    {
-      "id": "s3-slide",
-      "t": 58.4,
-      "dur": 8.0
-    },
-    {
-      "id": "s4",
-      "t": 72.0
-    },
-    {
-      "id": "s4-disc",
-      "t": 72.3
-    },
-    {
-      "id": "s4-cost",
-      "t": 73.1
-    },
-    {
-      "id": "s4-plane",
-      "t": 74.0
-    },
-    {
-      "id": "s4-descent",
-      "t": 81.6,
-      "dur": 4.6
-    },
-    {
-      "id": "s4-zero",
-      "t": 86.2
-    },
-    {
-      "id": "s4-labels",
-      "t": 87.0
-    },
-    {
-      "id": "s5",
-      "t": 94.0
-    },
-    {
-      "id": "s5-grid",
-      "t": 94.3
-    },
-    {
-      "id": "s5-d0",
-      "t": 95.2
-    },
-    {
-      "id": "s5-d1",
-      "t": 96.0
-    },
-    {
-      "id": "s5-d2",
-      "t": 96.8
-    },
-    {
-      "id": "s5-d3",
-      "t": 97.6
-    },
-    {
-      "id": "s5-d4",
-      "t": 98.4
-    },
-    {
-      "id": "s5-disc",
-      "t": 99.4
-    },
-    {
-      "id": "s5-rule",
-      "t": 100.2
-    },
-    {
-      "id": "s6",
-      "t": 110.0
-    },
-    {
-      "id": "s6-disc",
-      "t": 110.3
-    },
-    {
-      "id": "s6-profile",
-      "t": 111.1
-    },
-    {
-      "id": "s6-rings",
-      "t": 112.4
-    },
-    {
-      "id": "s6-slide",
-      "t": 116.2,
-      "dur": 3.0
-    },
-    {
-      "id": "s6-same",
-      "t": 119.2
-    },
-    {
-      "id": "s7",
-      "t": 124.0
-    },
-    {
-      "id": "s7-grid",
-      "t": 124.3
-    },
-    {
-      "id": "s7-bosons",
-      "t": 126.0
-    },
-    {
-      "id": "s7-fill",
-      "t": 131.2
-    },
-    {
-      "id": "s7-checker",
-      "t": 133.0
-    },
-    {
-      "id": "s7-diag",
-      "t": 135.4
-    },
-    {
-      "id": "s7-steps",
-      "t": 142.4,
-      "dur": 6.8
-    },
-    {
-      "id": "s7-disc",
-      "t": 149.8
-    },
-    {
-      "id": "end",
-      "t": 158.0
-    },
-    {
-      "id": "end-device",
-      "t": 158.3
-    },
-    {
-      "id": "end-line",
-      "t": 159.2
-    },
-    {
-      "id": "end-line-2",
-      "t": 159.8
-    }
-  ],
-  "captions": [
-    {
-      "event": "s1-ring",
-      "offset": 0.8,
-      "dur": 5.8,
-      "text": "A rebit is a qubit with real amplitudes. Its states fill a disc; its pure states form the rim."
-    },
-    {
-      "event": "s1-three",
-      "offset": 0.2,
-      "dur": 6.4,
-      "text": "One state, mixed from pure states on the rim: from two, from three, from a spread over the whole circle."
-    },
-    {
-      "event": "s1-comb",
-      "offset": 3.2,
-      "dur": 4.6,
-      "text": "Give each pure state a cost. Which way of mixing is cheapest?"
-    },
-    {
-      "event": "s2-lift",
-      "offset": 0.6,
-      "dur": 6.0,
-      "text": "Lift the rim to the height of the cost. A mixture is an average of points of this curve."
-    },
-    {
-      "event": "s2-contact",
-      "offset": 0.4,
-      "dur": 9.0,
-      "text": "The cheapest mixture of each state lies on the lowest skin under the curve. That skin is the roof."
-    },
-    {
-      "event": "s3-ring",
-      "offset": 0.6,
-      "dur": 6.4,
-      "text": "From above, the roof cuts the disc into chords and flat polygons with corners on the circle."
-    },
-    {
-      "event": "s3-slide",
-      "offset": 2.0,
-      "dur": 9.0,
-      "text": "To mix a state most cheaply, find its piece, and mix the ends of its chord — or the corners of its polygon."
-    },
-    {
-      "event": "s4-plane",
-      "offset": 0.2,
-      "dur": 7.2,
-      "text": "A plane held under the curve, touching it, proves no mixture of this state can cost less."
-    },
-    {
-      "event": "s4-descent",
-      "offset": 0.4,
-      "dur": 11.0,
-      "text": "Subtract the plane: the gap between cost and plane is a square, |q|². It is zero exactly at the pure states to mix."
-    },
-    {
-      "event": "s5-d0",
-      "offset": 0.4,
-      "dur": 6.4,
-      "text": "A mixture is more than the roof needs. For a cost of degree four, five numbers decide everything."
-    },
-    {
-      "event": "s5-rule",
-      "offset": 2.0,
-      "dur": 7.0,
-      "text": "They fill a matrix that is constant along its diagonals. The roof is the cheapest such matrix."
-    },
-    {
-      "event": "s6-disc",
-      "offset": 0.7,
-      "dur": 6.6,
-      "text": "For one cost — the entropy of a measurement — the roof is an old friend: the entanglement of formation."
-    },
-    {
-      "event": "s6-slide",
-      "offset": 1.6,
-      "dur": 5.5,
-      "text": "It depends on the height x alone. Two states at one height share one roof."
-    },
-    {
-      "event": "s7-bosons",
-      "offset": 0.0,
-      "dur": 8.6,
-      "text": "Now prepare N bosons together, each pair feeling the same cost. If every particle sits in a state on the rim, their joint state is this same matrix."
-    },
-    {
-      "event": "s7-fill",
-      "offset": 3.6,
-      "dur": 8.6,
-      "text": "But bosons need not share one rim state. Let the diagonals vary, and at the centre they do better than any mixture: a checkerboard no mixture can make."
-    },
-    {
-      "event": "s7-steps",
-      "offset": 1.4,
-      "dur": 8.6,
-      "text": "The advantage is the level below the roof. As N grows it climbs back, step by step, and the roof is its limit."
-    }
-  ]
+ "about": "The one timeline of the film 'The roof on a circle' (rebit/film/SCRIPT.md). make.py reads it for the pictures (cues.js), the captions (rebit-film.vtt and the open captions) and the hold check. `scenes` are the cuts, each under a paper wipe of motion.transition. An event arrives over motion.build, or over its own `dur` when it is a motion. Each caption is tied to an event: start = event time + offset. The film is silent: no event carries a sound (README.md, 'Sound').",
+ "duration": 166.0,
+ "scenes": [
+  {
+   "id": "title",
+   "t": 0.0
+  },
+  {
+   "id": "s1",
+   "t": 8.0
+  },
+  {
+   "id": "s2",
+   "t": 30.0
+  },
+  {
+   "id": "s3",
+   "t": 52.0
+  },
+  {
+   "id": "s4",
+   "t": 72.0
+  },
+  {
+   "id": "s5",
+   "t": 94.0
+  },
+  {
+   "id": "s6",
+   "t": 110.0
+  },
+  {
+   "id": "s7",
+   "t": 124.0
+  },
+  {
+   "id": "end",
+   "t": 158.0
+  }
+ ],
+ "events": [
+  {
+   "id": "title",
+   "t": 0.0
+  },
+  {
+   "id": "trace",
+   "t": 0.2,
+   "dur": 1.6
+  },
+  {
+   "id": "roof-mark",
+   "t": 2.0
+  },
+  {
+   "id": "name",
+   "t": 2.6
+  },
+  {
+   "id": "kicker",
+   "t": 3.0
+  },
+  {
+   "id": "s1",
+   "t": 8.0
+  },
+  {
+   "id": "s1-disc",
+   "t": 8.3
+  },
+  {
+   "id": "s1-ring",
+   "t": 9.0
+  },
+  {
+   "id": "s1-two",
+   "t": 14.8
+  },
+  {
+   "id": "s1-foot",
+   "t": 15.6
+  },
+  {
+   "id": "s1-three",
+   "t": 17.4,
+   "dur": 2.2
+  },
+  {
+   "id": "s1-comb",
+   "t": 21.6,
+   "dur": 2.4
+  },
+  {
+   "id": "s2",
+   "t": 30.0
+  },
+  {
+   "id": "s2-map",
+   "t": 30.3
+  },
+  {
+   "id": "s2-lift",
+   "t": 31.0,
+   "dur": 3.2
+  },
+  {
+   "id": "s2-curve-labels",
+   "t": 34.2
+  },
+  {
+   "id": "s2-skin",
+   "t": 35.2,
+   "dur": 4.6
+  },
+  {
+   "id": "s2-contact",
+   "t": 39.8
+  },
+  {
+   "id": "s2-labels",
+   "t": 40.4
+  },
+  {
+   "id": "s2-plumb",
+   "t": 42.2
+  },
+  {
+   "id": "s3",
+   "t": 52.0
+  },
+  {
+   "id": "s3-tiling",
+   "t": 52.3
+  },
+  {
+   "id": "s3-ring",
+   "t": 53.2
+  },
+  {
+   "id": "s3-slide",
+   "t": 58.4,
+   "dur": 8.0
+  },
+  {
+   "id": "s4",
+   "t": 72.0
+  },
+  {
+   "id": "s4-disc",
+   "t": 72.3
+  },
+  {
+   "id": "s4-cost",
+   "t": 73.1
+  },
+  {
+   "id": "s4-plane",
+   "t": 74.0
+  },
+  {
+   "id": "s4-descent",
+   "t": 81.6,
+   "dur": 4.6
+  },
+  {
+   "id": "s4-zero",
+   "t": 86.2
+  },
+  {
+   "id": "s4-labels",
+   "t": 87.0
+  },
+  {
+   "id": "s5",
+   "t": 94.0
+  },
+  {
+   "id": "s5-grid",
+   "t": 94.3
+  },
+  {
+   "id": "s5-d0",
+   "t": 95.2
+  },
+  {
+   "id": "s5-d1",
+   "t": 96.0
+  },
+  {
+   "id": "s5-d2",
+   "t": 96.8
+  },
+  {
+   "id": "s5-d3",
+   "t": 97.6
+  },
+  {
+   "id": "s5-d4",
+   "t": 98.4
+  },
+  {
+   "id": "s5-disc",
+   "t": 99.4
+  },
+  {
+   "id": "s5-rule",
+   "t": 100.2
+  },
+  {
+   "id": "s6",
+   "t": 110.0
+  },
+  {
+   "id": "s6-disc",
+   "t": 110.3
+  },
+  {
+   "id": "s6-profile",
+   "t": 111.1
+  },
+  {
+   "id": "s6-rings",
+   "t": 112.4
+  },
+  {
+   "id": "s6-slide",
+   "t": 116.2,
+   "dur": 3.0
+  },
+  {
+   "id": "s6-same",
+   "t": 119.2
+  },
+  {
+   "id": "s7",
+   "t": 124.0
+  },
+  {
+   "id": "s7-grid",
+   "t": 124.3
+  },
+  {
+   "id": "s7-bosons",
+   "t": 125.4
+  },
+  {
+   "id": "s7-rescale",
+   "t": 128.0
+  },
+  {
+   "id": "s7-switch",
+   "t": 135.8,
+   "dur": 1.4
+  },
+  {
+   "id": "s7-cost",
+   "t": 136.0
+  },
+  {
+   "id": "s7-fill",
+   "t": 137.8
+  },
+  {
+   "id": "s7-checker",
+   "t": 139.0
+  },
+  {
+   "id": "s7-norm",
+   "t": 140.4
+  },
+  {
+   "id": "s7-diag",
+   "t": 141.6
+  },
+  {
+   "id": "s7-steps",
+   "t": 146.6,
+   "dur": 5.0
+  },
+  {
+   "id": "s7-steps-lab",
+   "t": 151.8
+  },
+  {
+   "id": "end",
+   "t": 158.0
+  },
+  {
+   "id": "end-device",
+   "t": 158.3
+  },
+  {
+   "id": "end-line",
+   "t": 159.2
+  },
+  {
+   "id": "end-line-2",
+   "t": 159.8
+  }
+ ],
+ "captions": [
+  {
+   "event": "s2-lift",
+   "offset": 0.6,
+   "dur": 6.4,
+   "text": "Lift the rim to the height of the cost. A mixture is an average of points of this curve."
+  },
+  {
+   "event": "s2-contact",
+   "offset": 0.4,
+   "dur": 9.0,
+   "text": "The cheapest mixture of each state lies on the lowest skin under the curve. That skin is the roof."
+  },
+  {
+   "event": "s3-ring",
+   "offset": 0.6,
+   "dur": 6.4,
+   "text": "From above, the roof cuts the disc into chords and flat polygons with corners on the circle."
+  },
+  {
+   "event": "s3-slide",
+   "offset": 2.0,
+   "dur": 9.0,
+   "text": "To mix a state most cheaply, find its piece, and mix the ends of its chord — or the corners of its polygon."
+  },
+  {
+   "event": "s4-plane",
+   "offset": 0.2,
+   "dur": 7.2,
+   "text": "A plane held under the curve, touching it, proves no mixture of this state can cost less."
+  },
+  {
+   "event": "s1-ring",
+   "offset": 0.8,
+   "dur": 5.0,
+   "text": "A rebit is a qubit with real amplitudes. Its states fill a disc; its pure states form the rim."
+  },
+  {
+   "event": "s1-two",
+   "offset": 0.2,
+   "dur": 7.4,
+   "text": "One state, mixed from pure states on the rim: from two, from three, from a spread over the whole circle."
+  },
+  {
+   "event": "s1-comb",
+   "offset": 1.6,
+   "dur": 4.6,
+   "text": "Give each pure state a cost. Which way of mixing is cheapest?"
+  },
+  {
+   "event": "s4-descent",
+   "offset": 0.2,
+   "dur": 4.2,
+   "text": "Subtract the plane. What stays is the gap between cost and plane."
+  },
+  {
+   "event": "s4-zero",
+   "offset": 0.2,
+   "dur": 6.8,
+   "text": "The gap is a square, |q|², never below zero. It is zero exactly at the pure states to mix."
+  },
+  {
+   "event": "s5-d0",
+   "offset": 0.4,
+   "dur": 6.6,
+   "text": "A mixture is more than the roof needs. For degree four only c₀ … c₄ count; c₀ = 1, c₁ = m."
+  },
+  {
+   "event": "s5-rule",
+   "offset": 2.0,
+   "dur": 7.0,
+   "text": "They fill a matrix constant along its diagonals and positive semidefinite. The roof is the cheapest such matrix."
+  },
+  {
+   "event": "s6-disc",
+   "offset": 0.7,
+   "dur": 7.0,
+   "text": "For this cost the roof is an old friend: the entanglement of formation of these two-qubit states."
+  },
+  {
+   "event": "s6-slide",
+   "offset": 1.9,
+   "dur": 5.2,
+   "text": "It depends on the height x alone. Two states at one height share one roof."
+  },
+  {
+   "event": "s7-bosons",
+   "offset": 0.2,
+   "dur": 5.0,
+   "text": "Now 4 bosons, all in one rim state, chosen by the mixture of scene 5."
+  },
+  {
+   "event": "s7-rescale",
+   "offset": 2.8,
+   "dur": 4.8,
+   "text": "Divide out the binomial weights, and their joint state is this matrix."
+  },
+  {
+   "event": "s7-switch",
+   "offset": 0.0,
+   "dur": 4.6,
+   "text": "Now a new cost, cos²θ, felt by pairs as Z ⊗ Z, at the centre."
+  },
+  {
+   "event": "s7-checker",
+   "offset": 1.4,
+   "dur": 5.4,
+   "text": "Bosons need not share a rim state: at the centre they beat every mixture."
+  },
+  {
+   "event": "s7-steps",
+   "offset": 0.4,
+   "dur": 5.0,
+   "text": "For Z ⊗ Z at the centre the level is −1/(N−1), or −1/N for odd N."
+  },
+  {
+   "event": "s7-steps-lab",
+   "offset": 0.4,
+   "dur": 5.0,
+   "text": "Always below the roof, it climbs back to it as N grows."
+  }
+ ]
 }

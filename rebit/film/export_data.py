@@ -200,24 +200,24 @@ def scene4_5(m):
 
 
 def scene6():
-    """The entropy cost: level chords, the profile F(|x|), two states at x = 0.1 sliding inward."""
+    """The entropy cost: level chords, the profile F(|x|), two states on the chord x = 0.6 sliding inward."""
     P = pic("ent")
     chords = K.even_chords([(a, b) for a, b, ok in P["tiling"]["chords"]], 2 * np.pi / 40)
     xs = np.linspace(-1, 1, 201)
     Fx = F_ent(np.abs(xs))
-    sts = [s for s in P["states"] if abs(s["m"][1] - 0.1) < 1e-12]
-    assert len(sts) == 2 and abs(sts[0]["roof"] - sts[1]["roof"]) < 1e-9
-    zA, zB = sorted(s["m"][0] for s in sts)
-    zA1, zB1 = -0.2, 0.45
+    pick = [s for s in P["states"] if abs(s["m"][0]) < 1e-12 and abs(s["m"][1] - 0.6) < 1e-12][0]
+    X = 0.6                                   # the heavy chord, the bar, and the two rings: one height
+    zA, zB, zA1, zB1 = -0.65, 0.7, -0.3, 0.25  # the two rings, start and end of their slide (|z| < 0.8)
+    assert max(abs(zA), abs(zB)) ** 2 + X ** 2 < 1
     checks = []
     for z in np.r_[np.linspace(zA, zA1, 4), np.linspace(zB, zB1, 4)]:
-        v = rebit.roof("ent", complex(z, 0.1))
+        v = rebit.roof("ent", complex(z, X))
         checks.append(round(float(v), 9))
-        assert abs(v - F_ent(0.1)) < 1e-7, (z, v)
-    pick = [s for s in P["states"] if abs(s["m"][0]) < 1e-12 and abs(s["m"][1] - 0.6) < 1e-12][0]
+        assert abs(v - F_ent(X)) < 1e-7, (z, v)
+    assert abs(pick["roof"] - F_ent(X)) < 1e-7
     return {"chords": [r6(c) for c in chords], "x": r6(xs), "F": r6(Fx),
-            "pair_x": 0.1, "pair_z": [zA, zB], "pair_z_end": [zA1, zB1], "pair_roof": round(sts[0]["roof"], 3),
-            "roof_along_slide": checks, "pick": {"x": 0.6, "theta": r6(np.arcsin(0.6)), "F": round(pick["roof"], 3)}}
+            "pair_x": X, "pair_z": [zA, zB], "pair_z_end": [zA1, zB1], "pair_roof": round(float(F_ent(X)), 3),
+            "roof_along_slide": checks, "pick": {"x": X, "theta": r6(np.arcsin(X)), "F": round(pick["roof"], 3)}}
 
 
 def frac(s):
@@ -251,7 +251,25 @@ def scene7():
         assert s["low"] - 1e-9 <= ex <= s["high"] + 1e-9, s
         s["exact"] = f"−1/{n - 1 if n % 2 == 0 else n}" if n > 2 else "−1"
     assert all(r["roof"] == 0.0 for r in rows)
-    return {"matrices": mats, "steps": steps, "roof": 0.0, "operator": "Z ⊗ Z on pairs, cost cos²θ, m = 0",
+    # every N from 2 to 48 by the formula of rb-bosons Statement 4, checked against every solved level
+    solved = {s["N"]: s for s in steps}
+    stairs = []
+    for n in range(2, 49):
+        q = n - 1 if n % 2 == 0 else n
+        lev = Fraction(-1, q)
+        if n in solved:
+            assert solved[n]["low"] - 1e-9 <= float(lev) <= solved[n]["high"] + 1e-9
+        stairs.append({"N": n, "level": float(lev), "exact": "−1" if q == 1 else f"−1/{q}", "solved": n in solved})
+    assert all(a["level"] < b["level"] or a["level"] == b["level"] for a, b in zip(stairs, stairs[1:]))
+    assert all(s["level"] < 0 for s in stairs)
+    from math import comb
+    w4 = [comb(4, j) for j in range(5)]
+    for key in ("checkerboard", "toeplitz_roof"):
+        M4 = mats["4"][key]
+        tr = sum(w * Fraction(M4[j][j].replace("−", "-")) for j, w in enumerate(w4))
+        assert tr == 16, (key, tr)
+    return {"matrices": mats, "steps": steps, "stairs": stairs, "weights4": [str(w) for w in w4], "weighted_trace4": 16,
+            "roof": 0.0, "operator": "Z ⊗ Z on pairs, cost cos²θ, m = 0",
             "about": "checkerboard: G_N of rb-bosons Statement 4 (Γ = 2^-N D G D in occupations); "
                      "toeplitz_roof: the matrix of the optimal mixture, constant along diagonals"}
 

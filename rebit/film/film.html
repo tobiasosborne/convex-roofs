@@ -34,6 +34,7 @@
   text.kick { font-size: 26px; letter-spacing: 0.08em; text-transform: uppercase; }
   tspan.i { font-family: var(--font-serif); font-style: italic; }
   tspan.u { font-family: var(--font-serif); }
+  text.halo { paint-order: stroke; stroke: var(--c-paper); stroke-width: 9px; stroke-linejoin: round; }
   text.cell { font-family: var(--font-serif); font-size: 30px; }
   #cap { position: absolute; left: 50%; transform: translateX(-50%); bottom: 151px; max-width: 1360px; width: max-content;
          font-family: var(--font-sans); font-size: 34px; line-height: 1.3; text-align: center;
@@ -144,13 +145,13 @@ function sceneEnd(t) {
   const fade = 1 - prog(t, C.duration - 1, 1, EIO);           // fade to the field, never to black
   let c = device(840, 300, 240, 240 * 30 / 64, prog(t, cue("end-device"), 1.2, LIN), prog(t, cue("end-device") + 1.0, BUILD));
   c += text(960, 520, "convex roofs", { cls: "h", a: "middle", fill: K.trace, op: prog(t, cue("end-device") + 0.4, BUILD) });
-  c += text(960, 620, "Every picture computed from data in this repository.", { a: "middle", fill: K.trace, op: prog(t, cue("end-line"), BUILD) });
-  c += text(960, 672, "What is proved, what is computed and what is not yet reviewed: the summary, CR 8.", { cls: "s", a: "middle", fill: K.trace, op: 0.8 * prog(t, cue("end-line-2"), BUILD) });
+  c += text(960, 620, "Every plot and every number in the film is computed from data in this repository.", { a: "middle", fill: K.trace, op: prog(t, cue("end-line"), BUILD) });
+  c += text(960, 672, "What is proved, what is computed and what is not yet reviewed: the rebit summary.", { cls: "s", a: "middle", fill: K.trace, op: 0.8 * prog(t, cue("end-line-2"), BUILD) });
   return s + grp(c, fade);
 }
 
 // ------------------------------------------------------------------ scene 1: one state, many mixtures
-const S1 = D.s1, d1 = Disc(960, 445, 300);
+const S1 = D.s1, d1 = Disc(960, 425, 285);
 function sceneOne(t) {
   let s = "";
   const a = prog(t, cue("s1-disc"), BUILD);
@@ -179,11 +180,12 @@ function sceneOne(t) {
     E.theta.forEach((th, i) => { const [x, y] = d1.at(th); s += circ(x, y, 26 * Math.sqrt(E.w[i] * sh), K.ink); });
   for (const [E, sh] of sets) {
     const op = clamp((sh - 0.5) * 2.5 + 0.5) * (sh > 0.002 ? 1 : 0);
-    if (op > 0.01) E.theta.forEach((th, i) => { const [x, y] = d1.at(th, d1.r + 44);
-      s += text(x, y + 9, E.label[i], { a: "middle", op }); });
+    const fade = 1 - prog(t, cue("s1-comb"), 0.4);             // numerals leave before the comb grows over them
+    if (op * fade > 0.01) E.theta.forEach((th, i) => { const [x, y] = d1.at(th, d1.r + 24 + 26 * Math.sqrt(E.w[i] * sh) + 34 * Math.abs(Math.cos(th)));
+      s += text(x, y + 9, E.label[i], { a: "middle", op: op * fade }); });
   }
-  s += grp(ringAt(rx, ry, 12) + text(rx + 20, ry - 16, I("m"), { cls: "h" }), prog(t, cue("s1-ring"), BUILD));
-  s += text(960, 845, "weights add to 1  ·  their average point is " + I("m"), { cls: "s", a: "middle", fill: K.ink_2, op: prog(t, cue("s1-foot"), BUILD) });
+  s += grp(ringAt(rx, ry, 12) + text(rx - 22, ry + 44, I("m"), { cls: "h", a: "end" }), prog(t, cue("s1-ring"), BUILD));
+  s += text(960, 800, "weights add to 1  ·  their average point is " + I("m"), { cls: "s", a: "middle", fill: K.ink_2, op: prog(t, cue("s1-foot"), BUILD) });
   return s;
 }
 
@@ -258,8 +260,9 @@ function sceneTwo(t) {
     const fc = S2.face.map(th => sc3(Math.cos(th), Math.sin(th), S2.face_height));
     const cx = (fc[0][0] + fc[1][0] + fc[2][0]) / 3, cy = (fc[0][1] + fc[1][1] + fc[2][1]) / 3;
     const rl = sc3(Math.cos(3.75), Math.sin(3.75), Math.cos(3 * 3.75));
-    s += grp(text(cx - 10, cy + 34, "flat face, " + I("f") + U(" = −1"), { cls: "h", fill: K.accent, a: "middle" }) +
-             text(rl[0] + 18, rl[1] + 10, "roof", { cls: "h", fill: K.accent }), lb);
+    s += grp(text(cx - 10, cy + 34, "flat face: roof " + U(S2.roof_label), { cls: "h", fill: K.accent, a: "middle" }) +
+             text(rl[0] - 150, rl[1] + 130, "roof", { cls: "h", fill: K.accent, a: "end" }) +
+             line([[rl[0] - 142, rl[1] + 118], [rl[0] + 22, rl[1] + 30]], K.accent, 1.4), lb);
   }
   const pl = prog(t, cue("s2-plumb"), BUILD);
   if (pl > 0) {
@@ -297,18 +300,22 @@ function sceneThree(t) {
   E.theta.forEach((th, i) => { const [x, y] = d3.at(th); e += atom(x, y, 10);
     const [lx, ly] = d3.at(th, d3.r + 46); e += text(lx, ly + 9, E.label[i], { a: "middle" }); });
   e += ringAt(rx, ry, 12);
-  e += text(rx - 18, ry - 22, I("m"), { cls: "h", a: "end" });
+  if (E.w.length === 2) {                 // on a chord: the label stands off the chord, on its upper side
+    const [A, B] = [d3.at(E.theta[0]), d3.at(E.theta[1])], L = Math.hypot(B[0] - A[0], B[1] - A[1]);
+    let nx = -(B[1] - A[1]) / L, ny = (B[0] - A[0]) / L; if (ny > 0) { nx = -nx; ny = -ny; }
+    e += text(rx + 40 * nx, ry + 40 * ny + 10, I("m"), { cls: "h halo", a: "middle" });   // a paper halo masks the hairline it sits on
+  } else e += text(rx - 18, ry - 22, I("m"), { cls: "h", a: "end" });
   s += grp(e, r);
-  s += grp(text(1250, 330, "mix the ends of its chord", { fill: K.ink }) + text(1250, 372, "— or the corners of its polygon", { fill: K.ink }) +
-           text(1250, 450, "pure states mixed: " + E.w.length, { cls: "s", fill: K.ink_2 }), prog(t, cue("s3-ring") + 0.6, BUILD));
+  s += grp(text(1250, 450, "pure states mixed: " + E.w.length, { fill: K.ink }), prog(t, cue("s3-ring") + 0.6, BUILD));
   return s;
 }
 
 // ------------------------------------------------------------------ scene 4: why nothing is cheaper
 const S4 = D.s45, d4 = Disc(390, 440, 245);
-const PL = { x0: 800, x1: 1790, y0: 150, y1: 760 };
+const PL = { x0: 800, x1: 1790, y0: 150, y1: 720 }, THA = 800;   // the value panel; the θ axis below it, apart
 const V4 = (() => { const all = [...S4.f, ...S4.plane, ...S4.gap, 0]; return { lo: Math.min(...all), hi: Math.max(...all) }; })();
 const px4 = th => PL.x0 + (PL.x1 - PL.x0) * th / TAU, py4 = v => PL.y1 - (PL.y1 - PL.y0) * (v - V4.lo) / (V4.hi - V4.lo);
+const CHK = {};                           // what the frame check reads back (make.py --check)
 function sceneFour(t) {
   let s = "";
   // the disc: the flat triangle of the quartic's roof round m, its corners and weights
@@ -322,16 +329,18 @@ function sceneFour(t) {
   c += ringAt(rx, ry, 11) + text(rx + 16, ry + 34, I("m"), { cls: "h" });
   c += text(d4.cx, d4.cy + d4.r + 70, "a quartic cost", { a: "middle", fill: K.ink_2 });
   s += grp(c, a);
-  // the circle unrolled: cost, plane, and the gap between them; subtracting the plane moves both
+  // the circle unrolled. The θ axis sits below the whole panel and never moves. Subtracting the
+  // plane moves cost and plane together: top = f − s·plane, bottom = (1 − s)·plane, so the shaded
+  // gap between them is f − plane = |q|² ≥ 0 at every frame. No zero line is drawn until the plane
+  // has arrived at it (s = 1); only then does the gap turn blue and get its name.
   const de = prog(t, cue("s4-descent"), dur("s4-descent"), EIO);
   const top = S4.theta.map((th, i) => [px4(th), py4(S4.f[i] - de * S4.plane[i])]);
   const bot = S4.theta.map((th, i) => [px4(th), py4((1 - de) * S4.plane[i])]);
   const ax = prog(t, cue("s4-cost"), BUILD);
-  let p = line([[PL.x0, py4(0)], [PL.x1, py4(0)]], K.ink_2, 1.8);
-  p += line([[PL.x0, py4(0) - 8], [PL.x0, py4(0) + 8]], K.ink_2, 1.8) + line([[PL.x1, py4(0) - 8], [PL.x1, py4(0) + 8]], K.ink_2, 1.8);
-  p += text(PL.x0 - 16, py4(0) + 9, "0", { cls: "s", a: "end", fill: K.ink_2 });
-  p += text(PL.x0, py4(0) + 44, U("0"), { cls: "s", a: "middle", fill: K.ink_2 }) + text(PL.x1, py4(0) + 44, U("2π"), { cls: "s", a: "middle", fill: K.ink_2 });
-  p += text(PL.x1, py4(0) + 80, I("θ"), { a: "middle", fill: K.ink_2 });
+  let p = line([[PL.x0, THA], [PL.x1, THA]], K.ink_2, 1.8);
+  p += line([[PL.x0, THA - 8], [PL.x0, THA + 8]], K.ink_2, 1.8) + line([[PL.x1, THA - 8], [PL.x1, THA + 8]], K.ink_2, 1.8);
+  p += text(PL.x0, THA + 44, U("0"), { cls: "s", a: "middle", fill: K.ink_2 }) + text(PL.x1, THA + 44, U("2π"), { cls: "s", a: "middle", fill: K.ink_2 });
+  p += text((PL.x0 + PL.x1) / 2, THA + 44, I("θ"), { a: "middle", fill: K.ink_2 });
   s += grp(p, ax);
   const pa = prog(t, cue("s4-plane"), BUILD);
   if (pa > 0) s += poly([...top, ...bot.slice().reverse()], BLUE, { op: 0.13 * pa }) + line(bot, K.ink_3, 2.6, { op: pa });
@@ -342,18 +351,23 @@ function sceneFour(t) {
     const k = Math.round(4.4 / TAU * S4.plane.length);
     s += grp(text(px4(4.4), py4(S4.plane[k]) + 46, "a plane under the curve, along the rim", { cls: "s", fill: K.ink_2, a: "middle" }), pa * (1 - de * 50));
   }
-  const z = prog(t, cue("s4-zero"), BUILD);
-  if (z > 0) {
-    let q = "";
-    S4.atoms.theta.forEach((th, i) => { q += openAtom(px4(th), py4(0), 9); q += text(px4(th), py4(0) + 44, S4.atoms.label[i], { cls: "s", a: "middle" }); });
-    s += grp(q, z);
+  // the plane has become the zero line: name it, and the gap, at the same instant
+  if (blue > 0) {
+    const k = S4.gap.indexOf(Math.max(...S4.gap.slice(Math.round(S4.gap.length * 0.45), Math.round(S4.gap.length * 0.75))));
+    s += grp(text(PL.x0 - 16, py4(0) + 9, U("0"), { cls: "s", a: "end", fill: K.ink_2 }) +
+             text(px4(S4.theta[k]) + 30, py4(S4.gap[k]) - 10, "|" + I("q") + "|²", { cls: "h", fill: BLUE }), blue);
   }
+  // the zeros of |q|², each with the weight of its corner (the same numbers as on the disc)
   const lb = prog(t, cue("s4-labels"), BUILD);
   if (lb > 0) {
-    const k = S4.gap.indexOf(Math.max(...S4.gap.slice(Math.round(S4.gap.length * 0.45), Math.round(S4.gap.length * 0.75))));
-    s += grp(text(px4(S4.theta[k]) + 30, py4(S4.gap[k]) - 10, "|" + I("q") + "|²", { cls: "h", fill: BLUE }) +
-             text((px4(S4.atoms.theta[1]) + px4(S4.atoms.theta[2])) / 2, py4(0) + 44, "zero only at the mix", { cls: "s", a: "middle", fill: K.ink_2 }), lb);
+    let q = "";
+    S4.atoms.theta.forEach((th, i) => { q += openAtom(px4(th), py4(0), 9); q += text(px4(th), py4(0) + 44, (i === 0 ? "weight " : "") + S4.atoms.label[i], { cls: "s", a: "middle" }); });
+    q += text((px4(S4.atoms.theta[1]) + px4(S4.atoms.theta[2])) / 2, py4(0) + 92, "zero only at the mix", { cls: "s", a: "middle", fill: K.ink_2 });
+    s += grp(q, lb);
   }
+  let mg = Infinity, lowest = -Infinity;
+  S4.theta.forEach((_, i) => { mg = Math.min(mg, (S4.f[i] - de * S4.plane[i]) - (1 - de) * S4.plane[i]); lowest = Math.max(lowest, top[i][1], bot[i][1]); });
+  CHK.s4 = { de, minGap: mg, lowestY: lowest, axisY: THA, named: blue };
   return s;
 }
 
@@ -380,7 +394,7 @@ function diagLabels(g, op) {
   for (let d = 0; d <= 4; d++) {
     const [x, y] = cellC(4 - d, 4, g), v = D.s45.moments[d];
     const lab = I("c") + `<tspan class="u" font-size="0.7em" dy="0.3em">${d}</tspan><tspan dy="-0.3em"> = </tspan>` + (d === 1 ? I("m") + U(" = ") : "") + U(v.replace(/i$/, "")) + (v.endsWith("i") ? I("i") : "");
-    s += text(x + g.c / 2 + 26, y + 10, lab, { op: op[d] });
+    s += text(x + g.c / 2 + 26, y + 10, lab, { op: op[d] }).replace("<text ", d === 1 ? '<text data-c1="1" ' : "<text ");
   }
   return s;
 }
@@ -393,34 +407,39 @@ function sceneFive(t) {
     op.push(prog(t, t0 + 0.3, BUILD));
   }
   s += diagLabels(G, op);
+  // the lower diagonals hold the conjugates: c̄ℓ = c₋ℓ, labelled at their foot
+  for (let d = 1; d <= 4; d++) { const [x, y] = cellC(4, 4 - d, G);
+    s += text(x, y + G.c / 2 + 34, I("c̄") + `<tspan class="u" font-size="0.7em" dy="0.3em">${d}</tspan>`, { a: "middle", fill: K.ink_2, op: op[d] }); }
   const r = prog(t, cue("s5-rule"), BUILD);
-  s += text(G.x0 + 2.5 * G.c, G.y0 + 5 * G.c + 70, "cost = " + U("Σ ") + I("f̂") + `<tspan class="u" font-size="0.7em" dy="0.3em">ℓ</tspan><tspan dy="-0.3em"> </tspan>` + I("c") + `<tspan class="u" font-size="0.7em" dy="0.3em">ℓ</tspan><tspan dy="-0.3em">   ·   the same along every diagonal   ·   the matrix positive</tspan>`, { a: "middle", op: r });
-  // the small disc, for c₁ = m to point at
-  const dd = Disc(1640, 560, 120), dp = prog(t, cue("s5-disc"), BUILD);
-  const [rx, ry] = dd.pm(mz, mx), [lx, ly] = cellC(3, 4, G);
-  s += grp(discFrame(dd) + rimLine(dd, 1.8) + ringAt(rx, ry, 9) + line([[lx + G.c / 2 + 26 + 380, ly], [rx - 14, ry - 8]], K.ink_3, 1.3, { dash: "2 6" }), dp);
+  s += text(G.x0 + 2.5 * G.c, G.y0 + 5 * G.c + 100, "cost = " + U("Σ") + `<tspan class="u" font-size="0.7em" dy="0.3em">|ℓ| ≤ 4</tspan><tspan dy="-0.3em"> </tspan>` + I("f̂") + `<tspan class="u" font-size="0.7em" dy="0.3em">ℓ</tspan><tspan dy="-0.3em"> </tspan>` + I("c") + `<tspan class="u" font-size="0.7em" dy="0.3em">ℓ</tspan><tspan dy="-0.3em">   ·   the same along every diagonal   ·   positive semidefinite</tspan>`, { a: "middle", op: r });
+  // the small disc, for c₁ = m to point at: the leader starts at the end of the c₁ label (placed after layout)
+  const dd = Disc(1640, 600, 120), dp = prog(t, cue("s5-disc"), BUILD);
+  const [rx, ry] = dd.pm(mz, mx), [, ly] = cellC(3, 4, G);
+  s += grp(discFrame(dd) + rimLine(dd, 1.8) + ringAt(rx, ry, 9) + `<polyline data-lead="c1" data-y="${f2(ly)}" data-tx="${f2(rx - 14)}" data-ty="${f2(ry - 8)}" points="0,0 0,0" fill="none" stroke="${K.ink_3}" stroke-width="1.3" stroke-dasharray="2 6"/>`, dp);
   return s;
 }
 
 // ------------------------------------------------------------------ scene 6: the entropy roof
-const S6 = D.s6, d6 = Disc(520, 450, 320);
+const S6 = D.s6, d6 = Disc(520, 460, 280);
 const P6 = { x0: 1080, w: 620 };
 function sceneSix(t) {
   let s = "";
   const a = prog(t, cue("s6-disc"), BUILD);
-  let c = discFrame(d6, { labels: true });
+  let c = discFrame(d6, { labels: true }).replace(/<text[^>]*><tspan class="i">x<\/tspan><\/text>/, "") +
+    text(d6.cx + 14, d6.cy - d6.r - 12, I("x"), { cls: "s", fill: K.ink_3 });
   for (const [t0, t1] of S6.chords) c += line([d6.at(t0), d6.at(t1)], K.accent, 1.6, { op: 0.85 });
   const tp = S6.pick.theta;
   c += line([d6.at(tp), d6.at(Math.PI - tp)], K.ink, 4) + atom(...d6.at(tp), 9) + atom(...d6.at(Math.PI - tp), 9);
   c += text(...d6.at(tp, d6.r + 30), I("θ"), { a: "start" }) + text(d6.at(Math.PI - tp, d6.r + 30)[0], d6.at(Math.PI - tp)[1], U("π − ") + I("θ"), { a: "end" });
   c += rimLine(d6);
-  c += text(110, 92, "the cost: the entropy of a " + I("Z") + " measurement", { fill: K.ink });
+  c += text(110, 82, "the cost: the entropy of a " + I("Z") + " measurement on the pure state " + I("θ"), { fill: K.ink });
+  c += text(110, 124, "= the entanglement of the two-qubit state  cos(" + I("θ") + "/2)|00⟩ + sin(" + I("θ") + "/2)|11⟩", { cls: "s", fill: K.ink_2 });
   s += grp(c, a);
   // the profile: at each chord's height x, a bar as long as the roof on that chord; the ends trace F(|x|)
   const pr = prog(t, cue("s6-profile"), BUILD);
   const yx = x => d6.cy - d6.r * x, xF = v => P6.x0 + P6.w * v;
   let p = line([[P6.x0, yx(1)], [P6.x0, yx(-1)]], K.ink_2, 1.8) + line([[P6.x0, yx(-1) + 26], [P6.x0 + P6.w, yx(-1) + 26]], K.ink_2, 1.8);
-  [0, 0.5, 1].forEach(v => p += line([[xF(v), yx(-1) + 20], [xF(v), yx(-1) + 32]], K.ink_2, 1.8) + text(xF(v), yx(-1) + 66, U(String(v)), { cls: "s", a: "middle", fill: K.ink_2 }));
+  [0, 0.5, 1].forEach(v => p += line([[xF(v), yx(-1) + 20], [xF(v), yx(-1) + 32]], K.ink_2, 1.8) + text(xF(v), yx(-1) + 62, U(String(v)), { cls: "s", a: "middle", fill: K.ink_2 }));
   p += text(xF(1) + 20, yx(-1) + 34, "roof", { cls: "s", fill: K.ink_2 });
   p += text(P6.x0 - 16, yx(0) + 8, U("0"), { cls: "s", a: "end", fill: K.ink_2 }) + text(P6.x0 - 16, yx(1) + 8, U("1"), { cls: "s", a: "end", fill: K.ink_2 }) + text(P6.x0 - 16, yx(-1) + 8, U("−1"), { cls: "s", a: "end", fill: K.ink_2 });
   p += text(P6.x0 - 16, yx(1) - 30, I("x"), { a: "end", fill: K.ink_2 });
@@ -428,83 +447,112 @@ function sceneSix(t) {
   for (const [t0, t1] of S6.chords) { const x = Math.sin(t0); p += line([[P6.x0, yx(x)], [xF(Fi(x)), yx(x)]], K.accent, 1.6, { op: 0.85 }); }
   p += line(S6.x.map((x, i) => [xF(S6.F[i]), yx(x)]), K.accent, 4);
   p += line([[P6.x0, yx(S6.pick.x)], [xF(S6.pick.F), yx(S6.pick.x)]], K.ink, 4) + openAtom(xF(S6.pick.F), yx(S6.pick.x), 9);
-  p += text(xF(S6.pick.F) + 22, yx(S6.pick.x) + 9, I("F") + "(" + U(String(S6.pick.x)) + ") = " + U(S6.pick.F.toFixed(3)), { cls: "s" });
+  p += text(xF(S6.pick.F) + 22, yx(S6.pick.x) + 36, I("F") + "(" + U(String(S6.pick.x)) + ") = " + U(S6.pick.F.toFixed(3)), { cls: "s" });
   p += line([[d6.at(tp)[0] + 40, yx(S6.pick.x)], [P6.x0 - 10, yx(S6.pick.x)]], K.rule, 1.3, { dash: "3 7" });
-  const Fl = S6.x.findIndex(x => x >= 0.75);
+  const Fl = S6.x.findIndex(x => x >= 0.8);
   p += text(xF(S6.F[Fl]) + 26, yx(S6.x[Fl]) + 30, I("F") + "(|" + I("x") + "|)", { cls: "h", fill: K.accent });
   s += grp(p, pr);
-  // two states at one height slide along their chord; the bar at that height does not change
+  // two states on the heavy chord (the height the bar reads) slide along it; the bar does not change
   const rp = prog(t, cue("s6-rings"), BUILD), sl = prog(t, cue("s6-slide"), dur("s6-slide"), EIO);
+  const za = S6.pair_z[0] + sl * (S6.pair_z_end[0] - S6.pair_z[0]), zb = S6.pair_z[1] + sl * (S6.pair_z_end[1] - S6.pair_z[1]);
+  const y = d6.pm(0, S6.pair_x)[1];
   if (rp > 0) {
-    const za = S6.pair_z[0] + sl * (S6.pair_z_end[0] - S6.pair_z[0]), zb = S6.pair_z[1] + sl * (S6.pair_z_end[1] - S6.pair_z[1]);
-    const y = yx(S6.pair_x);
-    let r = line([[d6.pm(zb, 0)[0] + 16, y], [P6.x0 - 10, y]], K.rule, 1.3, { dash: "3 7" });
-    r += ringAt(d6.pm(za, 0)[0], y, 11) + ringAt(d6.pm(zb, 0)[0], y, 11);
-    r += line([[P6.x0, y], [xF(S6.pair_roof), y]], K.ink, 4) + openAtom(xF(S6.pair_roof), y, 9);
-    s += grp(r, rp);
-    s += grp(text(xF(S6.pair_roof) + 26, y + 40, "same height, same roof", { cls: "s" }), prog(t, cue("s6-same"), BUILD));
+    s += grp(ringAt(d6.pm(za, S6.pair_x)[0], y, 12) + ringAt(d6.pm(zb, S6.pair_x)[0], y, 12), rp);
+    s += grp(text(xF(S6.pick.F) + 22, y + 76, "same height, same roof", { cls: "s" }), prog(t, cue("s6-same"), BUILD));
   }
+  CHK.s6 = { rings: rp, ringY: y, barY: yx(S6.pick.x), pairX: S6.pair_x, barX: S6.pick.x };
   return s;
 }
 
-// ------------------------------------------------------------------ scene 7: many particles, the same matrix
-const S7 = D.s7, G2 = { x0: 1200, y0: 120, c: 96, n: 5 };
-const ST = { x0: 300, x1: 1640, y0: 712, y1: 850, Nmax: 50 };
-function cellText(g, M, op, hi) {
+// ------------------------------------------------------------------ scene 7: many particles
+const S7 = D.s7, G2 = { x0: 1180, y0: 176, c: 96, n: 5 }, G7 = { x0: 560, y0: 176, c: 96, n: 5 };
+const ST = { x0: 600, x1: 1760, yr: 200, y1: 690, Nmax: 48.5 };     // the staircase: roof 0 at yr, −1 at y1
+const sub = d => `<tspan class="u" font-size="0.7em" baseline-shift="-0.3em">${d}</tspan>`;   // no dy: nothing to undo
+function cellText(g, M, op) {           // every entry printed, zeros too, in the maths face
   let s = "";
-  M.forEach((row, j) => row.forEach((v, l) => { if (v !== "0") { const [x, y] = cellC(j, l, g);
-    const fr = v.includes("/"); s += text(x, y + 11, fr ? U(v) : U(v), { cls: "cell", a: "middle", op, fill: hi && j === l ? K.accent : K.ink }); } }));
+  M.forEach((row, j) => row.forEach((v, l) => { const [x, y] = cellC(j, l, g);
+    s += text(x, y + 11, U(v.replace("-", "−")), { cls: "cell", a: "middle", op, fill: v === "0" ? K.ink_3 : K.ink }); }));
   return s;
+}
+function diagTint(g, fill) {
+  let s = ""; for (let j = 0; j < g.n; j++) { const [x, y] = cellC(j, j, g);
+    s += `<rect x="${f2(x - g.c / 2 + 2)}" y="${f2(y - g.c / 2 + 2)}" width="${g.c - 4}" height="${g.c - 4}" fill="${fill}"/>`; }
+  return s;
+}
+function weightCol(g, op) {             // the binomial weights, one per row, left of the grid
+  let s = "";
+  S7.weights4.forEach((w, j) => { const [, y] = cellC(j, 0, g); s += text(g.x0 - 22, y + 8, U(w), { cls: "s", a: "end", fill: K.ink_2 }); });
+  return grp(s + text(g.x0 - 22, g.y0 + g.n * g.c + 36, "weight", { cls: "xs", a: "end", fill: K.ink_2 }), op);
 }
 function sceneSeven(t) {
   let s = "";
-  const back = prog(t, cue("s7-grid"), BUILD), fill = prog(t, cue("s7-fill"), BUILD);
-  // (a) the grid of scene 5 returns, at the same place and size
-  let g = gridCells(G);
-  for (let d = 0; d <= 4; d++) { g += diagonal(G, d, 1, 1); if (d) g += diagonal(G, -d, 1, 1); }
-  s += grp(g, back * (1 - 0.8 * fill));
-  s += grp(diagLabels(G, [1, 1, 1, 1, 1]), back * (1 - fill));
-  s += grp(text(G.x0, G.y0 - 30, "4 bosons, each in a state on the rim, mixed", { cls: "h" }), prog(t, cue("s7-bosons"), BUILD) * (1 - fill));
-  // (b) at the centre, cost cos²θ: the best mixture (constant diagonals) against the bosons' checkerboard
+  const back = prog(t, cue("s7-grid"), BUILD), sw = prog(t, cue("s7-switch"), dur("s7-switch"), EIO);
+  const out = prog(t, cue("s7-switch"), 0.6), fill = prog(t, cue("s7-fill"), BUILD);
+  const gone = 1 - prog(t, cue("s7-steps"), 0.6);          // the matrices leave as the staircase comes
+  // (a) the grid of scene 5 returns, with its symbols only; 4 bosons, each in one rim state, mixed
+  let g = "";
+  for (let d = 0; d <= 4; d++) { g += diagonal(G7, d, 1, 1); if (d) g += diagonal(G7, -d, 1, 1); }
+  let lab = "";
+  for (let d = 0; d <= 4; d++) { const [x, y] = cellC(4 - d, 4, G7);
+    lab += text(x + G7.c / 2 + 26, y + 10, I("c") + sub(d) + (d === 0 ? U(" = 1") : d === 1 ? U(" = ") + I("m") : ""), {}); }
+  s += grp(gridCells(G7), back * gone) + grp(g + lab, back * (1 - out));
+  s += grp(text(G7.x0, G7.y0 - 34, "4 bosons, all in one rim state, drawn from the mixture", { cls: "h" }), prog(t, cue("s7-bosons"), BUILD) * (1 - out));
+  s += weightCol(G7, prog(t, cue("s7-bosons"), BUILD) * gone);
+  s += grp(text(G7.x0 + 2.5 * G7.c, G7.y0 + 5 * G7.c + 58, "joint state:  Γ" + sub(I("jl")) + U(" = √(") + I("w") + sub(I("j")) + " " + I("w") + sub(I("l")) + U(") · ") + "𝕋" + sub(I("jl")) + U(" / 16"), { a: "middle" }),
+           prog(t, cue("s7-rescale"), BUILD) * (1 - out));
+  // the switch, announced: a new cost (cos²θ, felt by each pair as Z ⊗ Z) and a new state (the centre)
+  s += grp(text(110, 82, "now: cost cos²" + I("θ") + ", felt by each pair as " + I("Z") + U(" ⊗ ") + I("Z") + ";  state " + I("m") + U(" = 0") + ", the centre", { fill: K.ink }), prog(t, cue("s7-cost"), BUILD));
+  // (b) at the centre: the best mixture (constant diagonals) against the free bosons' checkerboard
   const N4 = S7.matrices["4"];
   if (fill > 0) {
-    s += grp(cellText(G, N4.toeplitz_roof, 1) + text(G.x0, G.y0 - 30, "the best mixture", { cls: "h" }) +
-             text(G.x0 + 2.5 * G.c, G.y0 + 5 * G.c + 52, "energy " + U(String(S7.roof).replace("-", "−")) + " — the roof", { a: "middle" }), fill);
-    s += grp(text(110, 92, "cost cos²" + I("θ") + ", 4 bosons", { cls: "s", fill: K.ink_2 }), fill);
+    s += grp(diagTint(G7, K.paper_2) + cellText(G7, N4.toeplitz_roof, 1) + text(G7.x0, G7.y0 - 34, "the best mixture", { cls: "h" }) +
+             text(G7.x0 + 2.5 * G7.c, G7.y0 + 5 * G7.c + 58, "energy " + U(String(S7.roof)) + ": the roof", { a: "middle" }), fill * gone);
   }
-  const ch = prog(t, cue("s7-checker"), BUILD);
+  const ch = prog(t, cue("s7-checker"), BUILD), dg = prog(t, cue("s7-diag"), BUILD);
   if (ch > 0) {
-    const hi = t >= cue("s7-diag");
-    s += "<!--hl-->" + grp(gridCells(G2) + cellText(G2, N4.checkerboard, 1, hi) + text(G2.x0, G2.y0 - 30, "bosons, free", { cls: "h" }) +
-             text(G2.x0 + 2.5 * G2.c, G2.y0 + 5 * G2.c + 52, "energy " + U(N4.energy), { a: "middle" }), ch);
-    let hl = ""; for (let j = 0; j < 5; j++) { const [x, y] = cellC(j, j, G2); hl += `<rect x="${f2(x - G2.c / 2 + 2)}" y="${f2(y - G2.c / 2 + 2)}" width="${G2.c - 4}" height="${G2.c - 4}" fill="${K.accent_tint}"/>`; }
-    s = s.replace("<!--hl-->", grp(hl, prog(t, cue("s7-diag"), BUILD)));
-    s += grp(text(G2.x0 + 5 * G2.c + 24, G2.y0 + 4.6 * G2.c, "not constant", { cls: "s", fill: K.accent }) +
-             text(G2.x0 + 5 * G2.c + 24, G2.y0 + 4.6 * G2.c + 30, "along the diagonal", { cls: "s", fill: K.accent }), prog(t, cue("s7-diag"), BUILD));
+    s += grp(grp(diagTint(G2, K.accent_tint), dg) + gridCells(G2) + cellText(G2, N4.checkerboard, 1) + weightCol(G2, 1) +
+             text(G2.x0, G2.y0 - 34, "4 bosons, free", { cls: "h" }) +
+             text(G2.x0 + 2.5 * G2.c, G2.y0 + 5 * G2.c + 58, "energy " + U(N4.energy.replace("-", "−")), { a: "middle" }), ch * gone);
+    s += grp(text(G2.x0 + 2.5 * G2.c, G2.y0 + 5 * G2.c + 96, "its diagonal is not constant", { cls: "s", a: "middle" }), dg * gone);
+    s += grp(text(960, 808, "both drawn with the weights divided out:  Σ " + I("w") + sub(I("j")) + " × diagonal entry = " + U(String(S7.weighted_trace4)), { cls: "s", a: "middle", fill: K.ink_2 }),
+             prog(t, cue("s7-norm"), BUILD) * gone);
   }
-  // (c) the level against N, climbing back to the roof
+  // (c) the level of N bosons for Z ⊗ Z at the centre, every N from 2 to 48: a staircase below the roof
   const t0 = cue("s7-steps");
   if (t >= t0) {
-    const yv = v => ST.y1 - (ST.y1 - ST.y0) * (v + 1), xN = N => ST.x0 + (ST.x1 - ST.x0) * N / ST.Nmax;
-    let p = line([[ST.x0, yv(0)], [ST.x1, yv(0)]], K.accent, 3.4) + text(ST.x1 + 16, yv(0) + 9, "roof " + U("0"), { cls: "s", fill: K.accent });
-    p += line([[ST.x0, ST.y1 + 18], [ST.x1, ST.y1 + 18]], K.ink_2, 1.6) + text(ST.x0 - 16, ST.y1 + 26, I("N"), { a: "end", fill: K.ink_2 });
-    [2, 4, 8, 16, 32, 48].forEach(N => p += line([[xN(N), ST.y1 + 12], [xN(N), ST.y1 + 24]], K.ink_2, 1.6) + text(xN(N), ST.y1 + 54, U(String(N)), { cls: "xs", a: "middle", fill: K.ink_2 }));
-    p += text(ST.x0 - 16, yv(-0.45), "level", { cls: "s", a: "end", fill: K.ink_2 });
-    s += grp(p, prog(t, t0, BUILD));
-    const step = 0.4;
-    S7.steps.forEach((st, i) => {
-      const q = prog(t, t0 + 0.3 + i * step, BUILD); if (q <= 0) return;
-      const x = xN(st.N), y = yv(st.level);
-      let e = line([[x, yv(0) + 4], [x, y]], K.ink_3, 1.4) + atom(x, y, 7);
-      if (st.N === 2) e += text(x + 16, y + 8, U(st.exact), { cls: "xs", fill: K.ink_2 });
-      if (st.N === 48) e += text(x, y + 36, U(st.exact), { cls: "xs", a: "middle", fill: K.ink_2 });
-      s += grp(e, q);
-    });
-    s += grp(text(xN(17), yv(-0.55), "the level of " + I("N") + " bosons: always below the roof", { cls: "s", fill: K.ink_2 }), prog(t, t0 + 2.2, BUILD));
+    const yv = v => ST.yr + (ST.y1 - ST.yr) * (-v), xN = N => ST.x0 + (ST.x1 - ST.x0) * (N - 1.5) / (ST.Nmax - 1.5);
+    const ap = prog(t, t0 + 0.6, BUILD);
+    let p = line([[ST.x0, yv(0)], [ST.x1, yv(0)]], K.accent, 3.4) + text(ST.x1 + 14, yv(0) + 9, "roof", { cls: "s", fill: K.accent });
+    p += text(ST.x0 - 16, yv(0) + 8, U("0"), { cls: "s", a: "end", fill: K.ink_2 }) + text(ST.x0 - 16, yv(-1) + 8, U("−1"), { cls: "s", a: "end", fill: K.ink_2 });
+    p += line([[ST.x0, yv(-1)], [ST.x0, yv(0)]], K.ink_2, 1.6);
+    p += line([[ST.x0, ST.y1 + 30], [ST.x1, ST.y1 + 30]], K.ink_2, 1.6) + text(ST.x1 + 14, ST.y1 + 38, I("N"), { fill: K.ink_2 });
+    [2, 8, 16, 24, 32, 40, 48].forEach(N => p += line([[xN(N), ST.y1 + 24], [xN(N), ST.y1 + 36]], K.ink_2, 1.6) + text(xN(N), ST.y1 + 66, U(String(N)), { cls: "xs", a: "middle", fill: K.ink_2 }));
+    p += text(ST.x0, ST.yr - 50, "least energy of " + I("N") + " bosons:  pair operator " + I("Z") + U(" ⊗ ") + I("Z") + ",  state " + I("m") + U(" = 0"), { cls: "s", fill: K.ink });
+    s += grp(p, ap);
+    const reach = 2 + 46.999 * prog(t, t0 + 0.9, dur("s7-steps") - 0.9, LIN);   // the staircase draws left to right
+    const P = [];
+    S7.stairs.forEach((st, i) => { if (st.N > reach + 0.5) return;
+      const xa = xN(st.N - 0.5), xb = xN(Math.min(st.N + 0.5, reach + 0.5)), y = yv(st.level);
+      if (i) P.push([xa, yv(S7.stairs[i - 1].level)]);
+      P.push([xa, y], [xb, y]); });
+    let q = P.length ? line(P, K.ink, 3, { cap: "butt" }) : "";
+    S7.stairs.forEach(st => { if (st.solved && st.N <= reach) q += atom(xN(st.N), yv(st.level), 5); });
+    s += grp(q, ap);
+    const lb = prog(t, cue("s7-steps-lab"), BUILD);
+    let L = "";
+    const at = N => S7.stairs.find(x => x.N === N);
+    L += text(xN(2.5) + 12, yv(at(4).level) + 34, U(at(4).exact), { cls: "xs", fill: K.ink_2 });
+    L += text(xN(14.5) + 12, yv(at(16).level) + 34, U(at(16).exact), { cls: "xs", fill: K.ink_2 });
+    L += text(xN(47.5), yv(at(48).level) + 34, U(at(48).exact), { cls: "xs", a: "middle", fill: K.ink_2 });
+    L += text(xN(20), yv(-0.62), "dots: solved by computer;  steps: −1/(" + I("N") + "−1) for even " + I("N") + ", −1/" + I("N") + " for odd", { cls: "xs", fill: K.ink_2 });
+    L += text(xN(20), yv(-0.62) + 32, "another pair operator with the same cost on the rim can give other levels", { cls: "xs", fill: K.ink_2 });
+    s += grp(L, lb);
   }
-  // (d) the disc, untouched: the state of this scene, the centre
-  const dd = Disc(270, 390, 130), dp = prog(t, cue("s7-disc"), BUILD);
-  s += grp(discFrame(dd) + rimLine(dd, 1.8) + ringAt(dd.cx, dd.cy, 10) + text(dd.cx + 16, dd.cy - 18, I("m") + U(" = 0"), { cls: "s" }), dp);
+  // the small disc: the state, from m (scenes 1–5) to the centre, moved when the caption says so
+  const dd = Disc(270, 400, 130), dp = prog(t, cue("s7-grid"), BUILD);
+  const u = sw, [rx, ry] = dd.pm((1 - u) * mz, (1 - u) * mx);
+  s += grp(discFrame(dd) + rimLine(dd, 1.8) + ringAt(rx, ry, 10) +
+           text(rx + 16, ry - 18, I("m") + (u >= 1 ? U(" = 0") : ""), { cls: "s" }), dp);
   return s;
 }
 
@@ -513,7 +561,11 @@ const SCENES = [sceneTitle, sceneOne, sceneTwo, sceneThree, sceneFour, sceneFive
 const $ = id => document.getElementById(id);
 window.roofsFrame = function (t) {
   let k = 0; while (k + 1 < SC.length && t >= SC[k + 1]) k++;
+  for (const key in CHK) delete CHK[key];
   $("stage").innerHTML = SCENES[k](t);
+  const lead = $("stage").querySelector("polyline[data-lead]"), c1 = $("stage").querySelector("text[data-c1]");
+  if (lead && c1) { const b = c1.getBBox(), y = +lead.dataset.y;
+    lead.setAttribute("points", `${f2(b.x + b.width + 14)},${f2(y)} ${lead.dataset.tx},${lead.dataset.ty}`); }
   // the paper wipe: covers over [cut − TRANS, cut], uncovers over [cut, cut + TRANS]; the accent rides its edge
   let cover = 0, phase = 0, into = null;
   for (let i = 1; i < SC.length; i++) {
@@ -531,6 +583,46 @@ window.roofsFrame = function (t) {
   // captions: one at a time, on the paper plate
   const cp = C.captions.find(c => t >= c.start && t < c.end);
   $("cap").textContent = cp ? cp.text : ""; $("cap").style.opacity = cp ? 1 : 0;
+};
+// ------------------------------------------------------------------ the frame check (make.py)
+// Reads back the frame just drawn: (1) scene 4, the gap f − plane drawn between the two moving curves
+// is never negative, nothing is drawn below the θ axis, and |q|² and its zero line are named only
+// once the plane has arrived (s = 1); (2) scene 6, the rings sit on the height the bar reads; (3) no
+// visible label is crossed by a visible line (a label with a paper halo masks what passes under it
+// and is exempt); (4) no visible label lies under the caption plate.
+function effOp(el) { let o = 1; for (let e = el; e && e.id !== "stage"; e = e.parentNode) { const a = e.getAttribute && e.getAttribute("opacity"); if (a != null) o *= parseFloat(a); } return o; }
+function segHits(ax, ay, bx, by, r) {   // Liang–Barsky: does segment ab meet rectangle r?
+  let t0 = 0, t1 = 1; const dx = bx - ax, dy = by - ay;
+  for (const [p, q] of [[-dx, ax - r.x0], [dx, r.x1 - ax], [-dy, ay - r.y0], [dy, r.y1 - ay]]) {
+    if (p === 0) { if (q < 0) return false; } else { const u = q / p; if (p < 0) { if (u > t1) return false; if (u > t0) t0 = u; } else { if (u < t0) return false; if (u < t1) t1 = u; } }
+  }
+  return true;
+}
+window.roofsCheck = function () {
+  const P = [], st = $("stage");
+  if (CHK.s4) { const c = CHK.s4;
+    if (c.minGap < -1e-9) P.push(`scene 4: the gap drawn is ${c.minGap.toExponential(2)} < 0`);
+    if (c.lowestY > c.axisY - 4) P.push("scene 4: a curve reaches the θ axis");
+    if (c.named > 0 && c.de < 1) P.push(`scene 4: |q|² named while the plane is still moving (s = ${c.de.toFixed(3)})`); }
+  if (CHK.s6 && CHK.s6.rings > 0) { const c = CHK.s6;
+    if (Math.abs(c.ringY - c.barY) > 0.5 || c.pairX !== c.barX) P.push(`scene 6: rings at x = ${c.pairX}, bar at x = ${c.barX}`); }
+  const texts = [...st.querySelectorAll("text")].filter(e => e.textContent.trim() && effOp(e) > 0.25 && !e.classList.contains("halo")).map(e => {
+    const b = e.getBoundingClientRect(); return { e, r: { x0: b.left + 3, x1: b.right - 3, y0: b.top + 0.22 * b.height, y1: b.bottom - 0.22 * b.height } }; });
+  for (const el of st.querySelectorAll("polyline")) {
+    if (effOp(el) <= 0.25) continue;
+    const M = el.getCTM(), pts = [...el.points].map(p => p.matrixTransform(M));
+    for (const { e, r } of texts) {
+      let hit = false;
+      for (let i = 0; i + 1 < pts.length && !hit; i++) hit = segHits(pts[i].x, pts[i].y, pts[i + 1].x, pts[i + 1].y, r);
+      if (hit) P.push(`label "${e.textContent.slice(0, 40)}" crossed by a line`);
+    }
+  }
+  const cap = $("cap");
+  if (cap.style.opacity === "1" && cap.textContent) {
+    const c = cap.getBoundingClientRect();
+    for (const { e, r } of texts) if (r.x1 > c.left && r.x0 < c.right && r.y1 > c.top && r.y0 < c.bottom) P.push(`label "${e.textContent.slice(0, 40)}" under the caption`);
+  }
+  return { problems: P, caption: cap.style.opacity === "1" ? cap.textContent : "" };
 };
 Promise.all(["400 40px 'Roofs Serif'", "italic 400 40px 'Roofs Serif'", "400 40px 'Roofs Sans'",
              "600 40px 'Roofs Sans'", "400 40px 'Roofs Math'"].map(f => document.fonts.load(f, "The roof θ π ρ Σ ℓ f̂ − ²")))
