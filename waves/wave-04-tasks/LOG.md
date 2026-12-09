@@ -32,7 +32,7 @@ Muse = `muse` `muse-wonder-full-1.0` high. At most one Neon and one Muse running
 | 09:48 | critic of figures, round 2 | critic-fig-r2.md | Muse | …bae | done; tilings 8 ACCEPT, entropy-roof 8 ACCEPT, ensembles 7, roof-hull 6, ensemble-dual 7 (one blocking change each) |
 | 09:51 | figures round 3 (final): three blocking changes | fig-r3.md | Opus | …240 | done; committed 533bcaf; figures final (round 3 of 3) |
 | 09:56 | review rb-shape r2 (vital) | review-rb-shape-r2.md | Opus (fresh) | …958 | running |
-| 09:56 | author rb-formation (vital) | rb-formation.md | Astra | …33e | running |
+| 09:56 | author rb-formation (vital) | rb-formation.md | Astra | …33e | done ≈10:05; draft committed cc19762; E_F = E_C = F(|x|); truncation ~ 1/(2 ln2 k²), the seed's log drops out; levels (log N)/N |
 | 09:57 | rb-bosons: apply r1 minors | rb-bosons-fix1.md | Astra | …424 | done; all findings applied; checks reproduced → rb-bosons **accepted** |
 | 09:58 | film script | film-script.md | Muse | …348 | done ≈10:01; committed a8f585c; silent, 2:46, 9 scenes |
 | 09:58 | interactive page 2, Bosons on a circle | web-bosons.md | Opus | …213 | running |
@@ -43,3 +43,4 @@ Muse = `muse` `muse-wonder-full-1.0` high. At most one Neon and one Muse running
 | 10:05 | critic of page 1, round 2 | critic-web-roof-r2.md | Muse | …973 | running |
 | 10:05 | author rb-closed | rb-closed.md | Astra | …17f4 | running |
 | 10:05 | author rb-schur | rb-schur.md | Astra | …6de7 | running |
+| 10:06 | review rb-formation r1 (vital) | review-rb-formation-r1.md | Neon | …d7b | running |

@@ -52,6 +52,8 @@ statement first, then the proof); page texts, the film script and their critics 
 - ≈10:00Z: advisor told (t3_thread_send delivered). Widening: film script (Muse), page 2 "Bosons on a circle" (Opus), `rb-analysis` (Astra; its data feeds page 3 "Cooling").
 - ≈10:01Z: film script (Muse, a8f585c): silent, 2 min 46 s, nine scenes following one state `m = 0.35 + 0.2i` from ensembles through the hull, the tiling, the certificate, the Toeplitz grid and the entropy roof to the bosons ("the same grid with constant diagonals unpinned"). Film v1 dispatched to Opus.
 - `rb-bosons` **accepted**. Non-vital nodes started: `rb-closed`, `rb-schur` (Astra).
+- ≈10:05Z: `rb-formation` draft (Astra, cc19762): `E_F = E_C = F(|x|)` on the real span, attained by the chord endpoints even among complex preparations; at `N = 48` the Bell state yields 0.86346 ebits per pair (from `runs/rebit/rb-formation/check.json`). Neon reviews.
+- 10:06Z pace: Claude's margin is +6.8 and falling about 2 points an hour (I and four Opus delegates). From here: no new Opus job until one of the running four ends; Opus only for page 3, the paper prose and fixes.
 - Next: figures (Opus), then the summary (Opus prose) through the
   pipeline; critics on the figures and the page (Muse / Neon).
 
@@ -70,11 +72,13 @@ statement first, then the proof); page texts, the film script and their critics 
 |---|---|---|---|---|
 | rb-toeplitz (vital) | Astra | Neon | 1 | **accepted**: ACCEPT r1 (0 blockers, 0 majors; 6 minors, 4 nits, applied by the author); `reviews/rb-toeplitz.md` |
 | rb-bosons (vital) | Astra | Opus (fresh) | 1 | ACCEPT r1 (`reviews/rb-bosons.md`): 0 blockers, 0 majors, 8 minors, 3 nits; all nine statements true as printed; 247 independent checks (full tensor product) pass — these serve as the independent implementation by another provider. **accepted** after the author's fixes (uniqueness of the tuned square is now Statement 7.1 with full proof) |
+| rb-formation (vital) | Astra | Neon | 1 | review running |
 | rb-shape (vital) | Astra | Opus (fresh) | 1 | FIX NEEDED r1 (`reviews/rb-shape.md`): nothing false; one major (k = 3, 4 not worked out in full; the reviewer derived an exact criterion for cubics: a flat triangle iff an explicit cubic has three roots on the circle, i.e. a point inside a deltoid); minors. Author revising; round 2 follows |
 
 ## Claims that turned out false or were corrected
 
 - Seed §2 "contact set has at most k points": needs f − y ≢ 0 (an affine cost touches everywhere); seed §5 "quadratics: 2 atoms": needs |m| < 1 (Astra, numerics, 09:07Z). Both are edge-case precisions, not errors of substance (confirmed independently by `rb-shape`).
+- Seed §5 `[GUESS]` "uniform error of degree-k truncation of the entropy cost ~ log k / k²": the logarithm drops out; the worst truncation error of the cost and of its roof is asymptotic to `1/(2 ln 2 · k²)` (`rb-formation`, draft, ≈10:05Z).
 - Seed §6.2 "the one-body constraint involves only the first off-diagonal of G": incomplete. The first off-diagonal fixes `z + ix`, but the main diagonal fixes the `Y` marginal, which is not free (`rb-bosons`, draft, ≈09:45Z).
 - Neon's idea 1 holds with a correction: orthogonality to the Toeplitz matrices holds after a rescaling of the observable; the tuned operator erases the minimum-energy gap, but the balanced four-boson state of `bo-gap` has tuned energy 1/3 (`rb-bosons`, draft).
 - Seed §2 "the atoms are read off as the roots of a kernel vector": an arbitrary kernel vector of the optimal Toeplitz matrix can have extra roots on the circle; the least-degree kernel polynomial gives exactly the atoms. An affine cost can have a full-rank optimal matrix (`rb-toeplitz`, draft, 09:09Z).
