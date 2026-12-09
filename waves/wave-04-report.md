@@ -109,6 +109,8 @@ statement first, then the proof); page texts, the film script and their critics 
 
 ## Pipeline against "robust"
 
+- Phase 2 (Opus, f47c23a; `print/REPORT-W4-2.md`): faults 1–5 and the link rule fixed and tested; four pipeline bugs found and fixed (`@label.` read as a list; native node titles lost; inline maths into the margin; the renderer's report never reached the build); deterministic (599 pages identical in a second build); `bin/roofs-check` added; the switch is one script, `print/switch.py`, run on a copy only. `bin/roofs-check` still exits 1: the stress test fails on **source** faults (16 displays too wide; about 20 `dag.md` rows disagree with their node files; `bo-lastparticle-sharp` cites H1/H2 unstated; `rb-table`'s table too wide; `rb-real` cited a figure not yet written, since written) and the node collection (557 pages) may not print within 6 GB.
+
 | Criterion | State |
 |---|---|
 | `bin/roofs-pdf --all` clean, no warning | no: `tex2md --all` stops on `nodes/an-curvature.tex:1` (source fault); dictionary and old summary 0 warnings; nodes/plan/overview PDFs not built |

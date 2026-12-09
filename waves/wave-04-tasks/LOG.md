@@ -27,7 +27,7 @@ Muse = `muse` `muse-wonder-full-1.0` high. At most one Neon and one Muse running
 | 09:39 | figures revision after critique r1 | fig-r2.md | Opus | …a3ca3 | done ≈09:55; committed c82d501; all 11 findings answered; new ensembles.svg |
 | 09:44 | rb-shape: revise after r1 | rb-shape-fix1.md | Astra | …802 | done ≈09:55; committed 146b0a1; Statements 7 (cubic deltoid), 8 (quartic classification, degree-16 root test), 9 (slope tree, singleton count); 96/96 classifications match |
 | 09:46 | review rb-bosons r1 (vital) | review-rb-bosons-r1.md | Opus (fresh) | …4a6 | done; ACCEPT r1 (0 blockers, 0 majors, 8 minors, 3 nits); 247 independent checks (full tensor product, no shared code) pass |
-| 09:47 | pipeline phase 2 (faults from the summary; --all; determinism; roofs-check; README; SWITCH on a copy) | pipe-2.md | Opus | …081 | running |
+| 09:47 | pipeline phase 2 (faults from the summary; --all; determinism; roofs-check; README; SWITCH on a copy) | pipe-2.md | Opus | …081 | done (f47c23a): see REPORT-W4-2; roofs-check fails on source faults only |
 | 09:48 | summary v1.1: captions and order for the revised figures | summary-2.md | Opus | …e4e | done; v1.1, 4 pages, no warning; single file passes |
 | 09:48 | critic of figures, round 2 | critic-fig-r2.md | Muse | …bae | done; tilings 8 ACCEPT, entropy-roof 8 ACCEPT, ensembles 7, roof-hull 6, ensemble-dual 7 (one blocking change each) |
 | 09:51 | figures round 3 (final): three blocking changes | fig-r3.md | Opus | …240 | done; committed 533bcaf; figures final (round 3 of 3) |
