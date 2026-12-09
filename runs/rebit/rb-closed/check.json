@@ -1,0 +1,81 @@
+{
+  "command": "bin/light -- .venv/bin/python -B test/rebit/rb-closed/check_rb_closed.py",
+  "checker_sha256": "f8c565fb3951c3ef5ba9bf2b41f47c8a44aad51c079c706cf57d08fdd7a266b8",
+  "base_commit": "ad4479c1861355b53bce9227fb2574818fa28b64",
+  "status": "numerical",
+  "seed": 4204,
+  "disc_roundoff_allowance": 1.7763568394002505e-15,
+  "table_tolerance": 1e-10,
+  "quadratics": {
+    "trials": 18,
+    "circle_grid": 2048,
+    "radius_range": [
+      0,
+      0.95
+    ],
+    "includes_second_harmonic_multipliers": [
+      0,
+      1e-12,
+      1
+    ],
+    "grid_excess_limits": [
+      -1e-09,
+      0.0001
+    ],
+    "max_abs_grid_discrepancy": 1.52037006726502e-05,
+    "chord_tolerance": 1e-12,
+    "max_chord_mean_error": 1.2412670766236366e-16,
+    "max_chord_cost_error": 8.881784197001252e-16
+  },
+  "fisher": {
+    "trials": 28,
+    "tolerance": 1e-12,
+    "max_abs_error": 1.7763568394002505e-15
+  },
+  "polygon_sides": {
+    "trials": 147,
+    "side_offset": 0.0001,
+    "tolerance": 1e-13,
+    "max_abs_error": 1.1102230246251565e-15
+  },
+  "entropy_derivatives": {
+    "decimal_precision": 80,
+    "arguments": [
+      "1e-10",
+      "0.001",
+      "0.23",
+      "0.5",
+      "0.93",
+      "0.9999999999"
+    ],
+    "tolerance": 1e-55,
+    "max_abs_errors": [
+      4.163163930010022e-72,
+      4.1631639300100215e-62
+    ]
+  },
+  "tables": {
+    "astra": {
+      "file": "runs/rebit/astra/roof.csv",
+      "sha256": "b31094ffa097a9bf218c82b692591836da4e5bb1c87ce22b039d2858a388a8fc",
+      "states_per_cost": 577,
+      "max_abs_error_by_cost": {
+        "sq": 7.216449660063518e-16,
+        "c3": 3.1086244689504383e-15,
+        "c4": 2.886579864025407e-15,
+        "ent": 6.661338147750939e-16
+      }
+    },
+    "neon": {
+      "file": "runs/rebit/neon/roof.csv",
+      "sha256": "db67bc66ced14541f946b82a6ed4b051da03556ce4987f66660e9040ca8965eb",
+      "states_per_cost": 577,
+      "max_abs_error_by_cost": {
+        "sq": 9.992007221626409e-16,
+        "c3": 3.8441472227646045e-15,
+        "c4": 4.052314039881821e-15,
+        "ent": 7.771561172376096e-16
+      }
+    }
+  }
+}
