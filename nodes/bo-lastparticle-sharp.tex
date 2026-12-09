@@ -4,6 +4,14 @@ one particle to leave the measured ray in a block of $k$. Keeping both
 amplitudes gives a linear error bound for the very same ensemble as in
 \eqref{eq:bolp-mean}.
 
+\paragraph{Hypotheses (from \texttt{bo-lastparticle}).}
+\hyp{H1}{Let $V$ be a space of finite dimension $r\ge1$ (in the energy
+statement, the support of $\rho$, as in the dictionary), $N\ge2$ and $M=N-1$.
+A symmetric vector of $V^{\otimes N}$ is symmetric in its last $M$ factors, so
+$\Sym^NV\subset V\otimes\Sym^MV$; the first factor is the particle we keep.}
+\hyp{H2}{For the energy statement take $V=\supp\rho$ and a real polynomial
+cost $f=s_k(K_k)$ with $K_k$ Hermitian on $\Sym^k V$, $1\le k\le N$.}
+
 \begin{statement}[4. Linear error for last-particle rounding, draft]
 Under \usehyp{H1}, let $\Gamma$ be a trace-one state on $\Sym^N V$ and
 $\mu$ its last-particle rounding law. Every measurable pure decomposition
@@ -47,10 +55,12 @@ $k-1$ extra copies of $az^{\otimes k}$ gives the identity.
 \step{1}{2} A single positive matrix dominates most of the true marginal.
 Write $R_z=C_k(z)\Gamma C_k(z)^\dagger$ and set
 \[
- Z=D_{N-k}\int H_z R_z H_z\,\dd\nu(z),\quad
- c=\frac{D_{N-k}}{D_{N-1}},\quad u=\frac{k(r-1)}{N},\quad
- m=kc-(k-1)\frac{D_{N-k}}{D_N}
+ \begin{gathered}
+  Z=D_{N-k}\int H_z R_z H_z\,\dd\nu(z), \\
+  c=\frac{D_{N-k}}{D_{N-1}},\quad u=\frac{k(r-1)}{N}, \\
+  m=kc-(k-1)\frac{D_{N-k}}{D_N}
    =\frac{D_{N-k}}{D_N}(1+u).
+ \end{gathered}
 \]
 Then $\Tr Z=m>0$ and $Z\ge m^2\Gamma^{(k)}$ (matrix order means that the
 difference is positive semidefinite).

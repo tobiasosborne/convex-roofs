@@ -850,8 +850,10 @@ class _HTMLScan(HTMLParser):
             self.node_stack.append((len(self.stack) + 1, a["id"]))
             self.parts.setdefault(a["id"], HPart(a["id"]))
             self._part().ids.add(a["id"])
-        if tag == "a" and (a.get("href") or "").startswith("#"):
-            self.hrefs.append((a["href"][1:], line))
+        if tag == "a":
+            href = a.get("href") or ""
+            if href.startswith("#") or re.fullmatch(r"nodes-[a-z0-9]+\.html#.+", href):
+                self.hrefs.append((href.removeprefix("#"), line))
         in_nav = self._in("nav")
         in_math = self._in("math")
         if tag == "math" and "math-cont" in cls:
@@ -1210,20 +1212,39 @@ def check(names: list[str] | None, verbose: bool = False, html_dir: Path | None 
     summary: dict = {"macros_js": js_m is not None,
                      "macro_table_differences": macro_tables_diff(tex_m, js_m)}
     scans: dict[str, _HTMLScan] = {}
+    targets: dict[str, set[str]] = {}
+
+    def scan(doc):
+        if doc not in scans:
+            scans[doc] = scan_html(html_dir / f"{doc}.html")
+        return scans[doc]
+
+    def link_targets(doc):
+        if doc not in targets:
+            page = scan(doc)
+            valid = page.all_ids.copy()
+            for href in {h for h, _ in page.hrefs if ".html#" in h}:
+                file, anchor = href.split("#", 1)
+                if (html_dir / file).is_file() and anchor in scan(file[:-5]).all_ids:
+                    valid.add(href)
+            targets[doc] = valid
+        return targets[doc]
+
     results: list[Result] = []
     for name, path, hdoc in documents():
         if names and name not in names and not (hdoc == "nodes" and "nodes" in names):
             continue
         res = Result(name, str(path.relative_to(ROOT)))
+        is_node = hdoc == "nodes"
+        if is_node:
+            hdoc = "nodes-" + name.split("-", 1)[0]
         hpath = html_dir / f"{hdoc}.html"
         if not hpath.exists():
             res.errors.append(f"no HTML: {hpath.relative_to(ROOT)}")
             results.append(res)
             continue
-        if hdoc not in scans:
-            scans[hdoc] = scan_html(hpath)
-        sc = scans[hdoc]
-        part = sc.parts.get(name) if hdoc == "nodes" else sc.parts[""]
+        sc = scan(hdoc)
+        part = sc.parts.get(name) if is_node else sc.parts[""]
         if part is None:
             res.errors.append(f"no <section class=\"node\" id=\"{name}\"> in {hpath.relative_to(ROOT)}")
             results.append(res)
@@ -1239,23 +1260,21 @@ def check(names: list[str] | None, verbose: bool = False, html_dir: Path | None 
         compare_formulas(src, sm, part, hm, res)
         res.stale = path.stat().st_mtime > hpath.stat().st_mtime
         compare_numbers(src, part, res)
-        compare_refs(src, part, sc.all_ids, res)
-        if hdoc != "nodes":
-            pass
+        compare_refs(src, part, link_targets(hdoc), res)
         res.errors.extend(f"{hpath.relative_to(ROOT)}:{ln}: Temml error {what}"
                           for ln, what in sc.errors if _line_in_part(sc, part, ln))
         if res.formula_mismatches:
             res.blame = blame(name, src, sm, hm, md_dir, res)
         results.append(res)
-    # formulas outside every node section of nodes.html (other than the title block)
-    if "nodes" in scans:
-        stray = scans["nodes"].parts[""].maths
-        if stray:
-            summary["nodes_outside_sections"] = [f"line {m.line}: {m.tex}" for m in stray]
+    stray = [f"{doc}.html:{m.line}: {m.tex}" for doc, sc in scans.items()
+             if doc.startswith("nodes-") for m in sc.parts[""].maths]
+    if stray:
+        summary["nodes_outside_sections"] = stray
     # dangling in-page links in each print document
     dangling = {}
-    for hdoc, sc in scans.items():
-        bad = sorted({f"#{h} (line {ln})" for h, ln in sc.hrefs if h and h not in sc.all_ids})
+    for hdoc, sc in list(scans.items()):
+        valid = link_targets(hdoc)
+        bad = sorted({f"{h} (line {ln})" for h, ln in sc.hrefs if h and h not in valid})
         if bad:
             dangling[hdoc] = bad
     summary["dangling_links"] = dangling

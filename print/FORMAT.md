@@ -164,7 +164,10 @@ A native document cites a node as `[rb-toeplitz]{.node}` and another node's disp
 - **Tables**: pipe tables; the row before `\midrule`/`\hline` is the header; `p{0.47\textwidth}`
   columns set relative widths through the dashes of the separator line. A `|` in a cell's text is
   written `\|`; inside maths (`$\|x\|$`, `$|x|$`) and code spans it stays as it is (pandoc keeps
-  those whole). The converter escapes a text `|` itself.
+  those whole). The converter escapes a text `|` itself. For a table with several columns
+  of prose, wrap it in `::: {.compact-table}` and a closing `:::`. The first column holds
+  the question. In print each question heads a two-column table, with each original
+  column label beside its answer. The screen edition keeps the full matrix.
 - **Quotes**: `>`; code: `` `x` `` (from `\texttt`, `\verb`, `\path`); `[text]{.tt}` for
   typewriter text that holds markup; `[x]{.smallcaps}` (`\textsc`); `[x]{.sf}` (`\textsf`).
 

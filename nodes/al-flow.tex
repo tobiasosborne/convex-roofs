@@ -240,8 +240,11 @@ around $P_*$, H2 and Lemma (ii) give $a\le m_f(h)+s(W_\beta)h$; the cap has meas
 \pf By Statement~1(a) and the bound of step $\langle1\rangle2$ applied to
 $-\tau\ln\int e^{-\beta g_W}\dd\nu=e(W)-\tau\zeta(\beta)$,
 \[
- \roof_f(\rho)\le\roof_\tau(\rho)=\Tr(W_\beta\rho)+e(W_\beta)-\tau\zeta(\beta)
- \le\Tr(W_\beta\rho)+e(W_\beta)+m_f(h)+s(W_\beta)h+2(r-1)\tau\ln(1/h)
+ \begin{gathered}
+  \roof_f(\rho)\le\roof_\tau(\rho)=\Tr(W_\beta\rho)+e(W_\beta)-\tau\zeta(\beta) \\
+  \le\Tr(W_\beta\rho)+e(W_\beta)+m_f(h) \\
+  +s(W_\beta)h+2(r-1)\tau\ln(1/h)
+ \end{gathered}
 \]
 (the first inequality because $D\ge0$). Evaluating $g_{W_\beta}$ at a top eigenvector of $W_\beta$ and
 using Lemma (iii): $\Tr(W_\beta\rho)+e(W_\beta)\le\max f-\lambda_{\min}s(W_\beta)$. Take $h=\lambda_{\min}/2$

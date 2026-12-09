@@ -42,6 +42,10 @@ html, body { margin: 0; padding: 0; background: var(--c-paper); }
 .doc .hyp, .doc .equation, .doc figure, .doc .nodehead, .doc table tr { break-inside: avoid; }
 .doc .step-tag { break-after: avoid; }
 .doc pre { break-inside: auto; }
+.doc .compact-table th { width: 23%; font-family: var(--font-sans); }
+.doc .compact-table thead td { font-weight: bold; border-bottom: var(--rule-hair) solid var(--c-ink); }
+.doc .compact-table tbody tr + tr th { border-top: var(--rule-hair) solid var(--c-rule-2); }
+.doc .compact-table thead { break-after: avoid; }
 .doc a { text-decoration: none; color: inherit; }
 
 /* contents: the page number of each entry, flush right in the sans */

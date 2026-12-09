@@ -61,7 +61,59 @@
 	const twoSided = () => (getComputedStyle(document.querySelector('.pagedjs_page') ?? document.documentElement).getPropertyValue('--pg-twoside').trim() || '1') !== '0';
 
 	// ── the pre-pass, on the unpaginated document ─────────────────────────────────────
+	function setSuperscripts(root) {
+		// In the source an exponent may already be a string of raised Unicode
+		// characters. Set it in the current face as a superscript when printing.
+		const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+		const exponents = /[⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⁽⁾ᵀ]+/g;
+		const raised = [];
+		for (let t; (t = walker.nextNode());) {
+			if (t.data.search(exponents) >= 0 && !t.parentElement.closest('math, svg, sup')) raised.push(t);
+		}
+		for (const t of raised) {
+			const fragment = document.createDocumentFragment();
+			let end = 0;
+			for (const m of t.data.matchAll(exponents)) {
+				const sup = document.createElement('sup');
+				sup.textContent = m[0].normalize('NFKC');
+				fragment.append(t.data.slice(end, m.index), sup);
+				end = m.index + m[0].length;
+			}
+			fragment.append(t.data.slice(end));
+			t.replaceWith(fragment);
+		}
+	}
+
 	function prepare(root, opts) {
+		if (root.dataset.doc === 'nodes') setSuperscripts(root);
+		// In a narrow print column, read one question at a time. Move each
+		// source cell intact and repeat the column labels alongside its answers.
+		for (const table of root.querySelectorAll('.compact-table > table')) {
+			const headers = [...(table.tHead?.rows[0]?.cells ?? [])];
+			const rows = [...table.tBodies].flatMap((body) => [...body.rows]);
+			// Only plain rectangular tables have one unambiguous label per cell.
+			if (headers.length < 2 || table.tHead.rows.length !== 1 || table.tFoot || !rows.length ||
+				table.querySelector('[colspan], [rowspan]') || rows.some((row) => row.cells.length !== headers.length)) continue;
+			const groups = document.createDocumentFragment();
+			for (const row of rows) {
+				const cells = [...row.cells];
+				const group = document.createElement('table');
+				if (row === rows[0]) {
+					if (table.id) group.id = table.id;
+					if (table.caption) group.append(table.caption);
+				}
+				const title = group.createTHead().insertRow();
+				title.append(headers[0].cloneNode(true), cells[0]);
+				const body = group.createTBody();
+				for (let i = 1; i < cells.length; i++) {
+					const label = headers[i].cloneNode(true);
+					label.scope = 'row';
+					body.insertRow().append(label, cells[i]);
+				}
+				groups.append(group);
+			}
+			table.replaceWith(groups);
+		}
 		// what must never reach the PDF
 		for (const a of root.querySelectorAll('a.ref.unresolved')) (opts.tolerant ? diag.warnings : diag.errors).push(`unresolved reference: “${plain(a) || a.getAttribute('href') || '?'}”${a.closest('[id]') ? ` (in #${a.closest('[id]').id})` : ''}`);
 		for (const m of root.querySelectorAll('.math-error')) (opts.tolerant ? diag.warnings : diag.errors).push(`maths error (Temml): ${(m.dataset.tex ?? m.textContent).slice(0, 100)}${m.closest('section[id]') ? ` (in #${m.closest('section[id]').id})` : ''}`);
@@ -360,7 +412,7 @@
 	// next pass to set it smaller. Horizontal only: the page's vertical layout is unchanged.
 	function widen(pageEl, content, A, B, verso, n) { // verso: the outer margin is on the left
 		for (const unit of content.querySelectorAll('.pg-display')) {
-			const r0 = unit.getBoundingClientRect();
+			let r0 = unit.getBoundingClientRect();
 			if (!r0.width || r0.left >= A.right - 1) continue; // in the overflow column: not on this page
 			const k = unit.dataset.pgDisp;
 			const room = verso ? (r0.left - B.left) - GAP : (B.right - r0.right) - GAP;
@@ -387,6 +439,14 @@
 			};
 			let e = excess();
 			if (e <= 0.75 && !unit.dataset.pgScale) continue;
+			// A proof's hanging indent also lies inside the text block. On a
+			// recto use it for a wide display before reducing the point size,
+			// just as the same strip is available towards the outer edge on a verso.
+			if (!verso && e > room && unit.closest('section.node .step-body') && r0.left > A.left + 1) {
+				unit.style.marginLeft = `${-Math.min(e - room, r0.left - A.left)}px`;
+				r0 = unit.getBoundingClientRect();
+				e = excess();
+			}
 			let total = 0;
 			for (let i = 0; i < 4 && e > 0.75; i++) {
 				total += e;

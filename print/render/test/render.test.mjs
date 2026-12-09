@@ -146,3 +146,26 @@ test('--all writes the print documents and report.json', () => {
 	assert.ok(j.unresolved.length >= 2);
 	assert.ok(fs.readdirSync(path.join(out, 'fonts')).some((f) => f.endsWith('.woff2')));
 });
+
+test('family pages keep DAG order, local links and cross-family equation targets', (t) => {
+	const root = fs.mkdtempSync(path.join(os.tmpdir(), 'roofs-families-'));
+	t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+	const dir = path.join(root, 'md', 'nodes');
+	fs.mkdirSync(dir, { recursive: true });
+	const order = ['aa-two', 'bb-one', 'aa-one'];
+	fs.writeFileSync(path.join(dir, '_order.json'), JSON.stringify(order));
+	for (const id of order) {
+		const body = id === 'aa-two' ? 'See [aa-one]{.node}, [bb-one]{.node} and @bb-one:eq-value.'
+			: '$$\nx=1\n$$ {#eq-value}';
+		fs.writeFileSync(path.join(dir, id + '.md'), `---\nid: ${id}\ntitle: ${id}\n---\n\n${body}\n`);
+	}
+	const print = path.join(root, 'print');
+	buildAll({ mdRoot: path.dirname(dir), outRoot: root, only: ['nodes'], dag: new Map(order.map((id) => [id, 'draft'])) });
+	assert.deepEqual(JSON.parse(fs.readFileSync(path.join(print, 'nodes.report.json'))).families, ['nodes-aa', 'nodes-bb']);
+	const aa = fs.readFileSync(path.join(print, 'nodes-aa.html'), 'utf8');
+	assert.deepEqual([...aa.matchAll(/<section class="node" id="([^"]+)"/g)].map(([, id]) => id), ['aa-two', 'aa-one']);
+	assert.match(aa, /class="ref ref-node" href="#aa-one"/);
+	assert.match(aa, /href="nodes-bb\.html#bb-one"/);
+	assert.match(aa, /href="nodes-bb\.html#bb-one-eq-value">\(1\)/);
+	assert.match(fs.readFileSync(path.join(print, 'nodes-bb.html'), 'utf8'), /id="bb-one-eq-value"/);
+});

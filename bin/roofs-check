@@ -68,20 +68,37 @@ if (( ! quick )); then
 
   determinism() {
     local tmp; tmp=$(mktemp -d "${TMPDIR:-/tmp}/roofs-check.XXXXXX")
-    local docs=() d w
-    for d in dictionary nodes summary plan overview rebit-paper rebit-summary native-fixture layout-fixture; do
-      # every document the steps above built from the HTML as it is now: its proof pages, or, if
-      # its build failed on a fault of a source, its report
+    local docs=() refresh=() d w documents
+    # Other authors can rebuild a document while the stress test prints the rest.
+    # Compare against a private copy of the inputs and first proofs.
+    mkdir -p "$tmp/input" "$tmp/first" || return 1
+    cp -a --reflink=auto print/build/{print,styles,fonts} "$tmp/input/" || return 1
+    documents=$(node print/build.mjs --all --list --root="$tmp/input") || return 1
+    for d in $documents native-fixture layout-fixture; do
       w=print/.work/$d
-      [[ -f print/build/print/$d.html ]] || continue
-      if [[ -d $w/pages && $w/pages -nt print/build/print/$d.html ]] || [[ -f $w/report.json && $w/report.json -nt print/build/print/$d.html ]]; then docs+=("$d"); fi
+      local input="$tmp/input/print/$d.html"
+      [[ -f $input ]] || { echo "determinism: missing HTML for $d"; return 1; }
+      if [[ ! -f $w/report.json || $w/report.json -ot $input ]] ||
+         { [[ ! -d $w/pages ]] && node -e 'process.exit(require(process.argv[1]).ok ? 0 : 1)' "$PWD/$w/report.json"; }; then
+        refresh+=("$d")
+      else
+        mkdir -p "$tmp/first/$d" || return 1
+        cp "$w/report.json" "$tmp/first/$d/" || return 1
+        if [[ -d $w/pages ]]; then cp -a --reflink=auto "$w/pages" "$tmp/first/$d/" || return 1; fi
+      fi
+      docs+=("$d")
     done
+    if (( ${#refresh[@]} )); then
+      echo "determinism: rebuilding the first proofs for concurrently updated inputs: ${refresh[*]}"
+      bin/light -m 6 -- node print/build.mjs "${refresh[@]}" --proof --root="$tmp/input" --work="$tmp/first" --out="$tmp/reference-out" > "$tmp/reference.log" 2>&1 ||
+        { echo "determinism: first proof rebuild failed (log: $tmp/reference.log)"; return 1; }
+    fi
     (( ${#docs[@]} )) || { echo "determinism: nothing to compare (the steps above built nothing)"; return 1; }
     # the second build (a document that failed fails again)
-    bin/light -m 6 -- node print/build.mjs "${docs[@]}" --proof --work="$tmp/work" --out="$tmp/out" > "$tmp/build.log" 2>&1
+    bin/light -m 6 -- node print/build.mjs "${docs[@]}" --proof --root="$tmp/input" --work="$tmp/work" --out="$tmp/out" > "$tmp/build.log" 2>&1
     local bad=0 n=0 nd=0 f g a b
     for d in "${docs[@]}"; do
-      a=print/.work/$d/pages b=$tmp/work/$d/pages
+      a=$tmp/first/$d/pages b=$tmp/work/$d/pages
       if [[ ! -d $a ]]; then
         # failed both times: the layout's decisions must be the same, page for page (each error,
         # warning and note names its page: a display too wide, a lead-in kept, a figure floated)
@@ -90,7 +107,7 @@ if (( ! quick )); then
           const key = (r) => JSON.stringify([r.ok, r.errors, r.warnings, r.notes]);
           if (key(x) !== key(y)) { console.log(`determinism: ${x.doc}: the two builds decided differently`); process.exit(1); }
           console.log(`determinism: ${x.doc}: failed both times on its sources, with the same ${x.errors.length} errors, ${x.warnings.length} warnings and ${x.notes.length} notes (no pages to compare)`);' \
-          "$PWD/print/.work/$d/report.json" "$tmp/work/$d/report.json" || bad=1
+          "$tmp/first/$d/report.json" "$tmp/work/$d/report.json" || bad=1
         nd=$((nd + 1)); continue
       fi
       [[ -d $b ]] || { echo "determinism: $d: built the first time, failed the second (log: $tmp/build.log)"; bad=1; continue; }

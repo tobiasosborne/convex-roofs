@@ -28,7 +28,7 @@ import http from 'node:http';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
-import { PDFDocument, PDFName, PDFNumber, PDFNull, PDFHexString } from 'pdf-lib';
+import { PDFDict, PDFDocument, PDFName, PDFNumber, PDFNull, PDFHexString, PDFString } from 'pdf-lib';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, '..');
@@ -58,6 +58,13 @@ if (!docs.length) {
 	console.error('usage: node print/build.mjs <doc>… | --all [--proof] [--strict] [--keep-open] [--root=DIR] [--out=DIR]');
 	process.exit(2);
 }
+if (docs.includes('nodes')) {
+	const file = path.join(BUILD, 'print', 'nodes.report.json');
+	const families = fs.existsSync(file) && JSON.parse(fs.readFileSync(file, 'utf8')).families;
+	if (families?.length) docs = docs.flatMap((d) => d === 'nodes' ? families : [d]);
+}
+docs = [...new Set(docs)];
+if (flag('list')) { console.log(docs.join('\n')); process.exit(0); }
 
 // ── serve ─────────────────────────────────────────────────────────────────────────
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.woff2': 'font/woff2', '.woff': 'font/woff', '.ttf': 'font/ttf', '.otf': 'font/otf' };
@@ -140,6 +147,19 @@ async function paginate(browser, base, doc, ctx) {
 		}
 		throw new BuildError(`layout errors${kept}:\n  ${ctx.errors.join('\n  ')}`);
 	}
+	// Chromium only exports destinations used by a link on this page. Sibling volumes
+	// can cite a node or equation that has no incoming link in its own volume.
+	if (doc.startsWith('nodes-')) {
+		result.destinations = await page.evaluate(() => {
+			const dests = [];
+			for (const el of document.querySelectorAll('.pagedjs_pages section.node[id], .pagedjs_pages section.node [id]')) {
+				if (el.closest('svg') || el.dataset.splitFrom) continue;
+				const pg = el.closest('.pagedjs_page');
+				dests.push([el.id, +pg.dataset.pageNumber - 1, el.getBoundingClientRect().top - pg.getBoundingClientRect().top]);
+			}
+			return dests;
+		});
+	}
 	const raw = await page.pdf({ preferCSSPageSize: true, printBackground: true, tagged: true, outline: false, displayHeaderFooter: false });
 	if (flag('keep-open')) { log('--keep-open: browser left running; Ctrl-C to quit'); await new Promise(() => {}); }
 	await context.close();
@@ -147,12 +167,33 @@ async function paginate(browser, base, doc, ctx) {
 }
 
 // ── pdf-lib: outline and metadata ───────────────────────────────────────────────────
-async function finish(raw, result, outFile) {
+async function finish(raw, result, outFile, base) {
 	const pdf = await PDFDocument.load(raw, { updateMetadata: false });
 	const pages = pdf.getPages();
 	if (pages.length !== result.pages) throw new BuildError(`Chromium printed ${pages.length} pages but Paged.js laid out ${result.pages} (a page box overflows the sheet).`);
 	const { height: H } = pages[0].getSize();
 	const ctx = pdf.context;
+	if (result.destinations) {
+		const key = PDFName.of('Dests');
+		const dests = pdf.catalog.lookupMaybe(key, PDFDict) ?? ctx.obj({});
+		for (const [id, page, y] of result.destinations) {
+			const name = PDFName.of(id);
+			if (!dests.has(name)) dests.set(name, ctx.obj([pages[page].ref, 'XYZ', PDFNull, Math.max(0, Math.min(H, H - y * 0.75)), PDFNull]));
+		}
+		pdf.catalog.set(key, dests);
+		// A PDF reader can follow a relative GoToR action with the volumes side by side.
+		const prefix = base + '/print/';
+		for (const page of pages) for (const ref of page.node.Annots()?.asArray() ?? []) {
+			const annotation = ctx.lookup(ref, PDFDict);
+			const action = annotation.lookupMaybe(PDFName.of('A'), PDFDict);
+			const uri = action?.get(PDFName.of('URI'))?.decodeText?.();
+			if (!uri?.startsWith(prefix)) continue;
+			const match = /^(nodes-[a-z0-9]+)\.html#(.+)$/.exec(uri.slice(prefix.length));
+			if (match) annotation.set(PDFName.of('A'), ctx.obj({
+				S: 'GoToR', F: PDFString.of(match[1] + '.pdf'), D: PDFName.of(decodeURIComponent(match[2])),
+			}));
+		}
+	}
 	const outlinesRef = ctx.nextRef();
 	const make = (items, parentRef) => {
 		const refs = items.map(() => ctx.nextRef());
@@ -316,6 +357,7 @@ async function build(browser, base, doc) {
 	const report = { doc, built: new Date().toISOString(), ok: false, pages: 0, errors: ctx.errors, warnings: ctx.warnings, notes: ctx.notes, displays: [], fonts: [] };
 	const writeReport = () => fs.writeFileSync(path.join(work, 'report.json'), JSON.stringify(report, null, 1));
 	try {
+		if (doc === 'nodes') throw new BuildError('missing node families in nodes.report.json; rerun the renderer on nodes');
 		const html = path.join(BUILD, 'print', `${doc}.html`);
 		if (!fs.existsSync(html)) throw new BuildError(`${rel(html)} does not exist (run the renderer: node print/render/render.mjs --all)`);
 		// the renderer's report of this document (print/render/render.mjs writes it beside the HTML,
@@ -351,7 +393,7 @@ async function build(browser, base, doc) {
 			else if (/too wide/.test(dsp.how)) ctx.error(`${at}: display ${dsp.id} on p. ${dsp.page} did not settle (${dsp.how}): ${dsp.tex.slice(0, 80)}`);
 			else if (dsp.scale) report.scaled.push(`${at}: p. ${dsp.page}: display ${dsp.id} ${dsp.how}`);
 		}
-		await finish(raw, result, outFile);
+		await finish(raw, result, outFile, base);
 		report.fonts = checkFonts(outFile, ctx);
 		let text = '';
 		try { text = execFileSync('pdftotext', [outFile, '-'], { encoding: 'utf8', maxBuffer: 64 << 20 }); } catch (e) { ctx.error(`pdftotext failed: ${e.message}`); }

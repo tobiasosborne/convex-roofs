@@ -3,7 +3,7 @@
 #
 #   bin/roofs-pdf <doc>… | --all [--single] [--proof] [--strict] [--tolerant] [--skip-md] [--skip-html]
 #
-#   <doc>        dictionary | nodes | summary | plan | overview      (through print/tex2md: .tex, or .md after the switch)
+#   <doc>        dictionary | nodes | summary | plan | overview      (nodes writes nodes-<family>.pdf for each family)
 #                rebit-paper | rebit-summary                          (native house Markdown)
 #                native-fixture | layout-fixture                     (the test documents; never in --all)
 #   --single     also the single-file page print/out/artifacts/<doc>.html (print/single.mjs), checked
@@ -109,18 +109,17 @@ status=$?
 
 # the page count of each PDF written
 echo
-for d in dictionary nodes summary plan overview rebit-paper rebit-summary native-fixture layout-fixture; do
+while IFS= read -r d; do
   f="print/out/$d.pdf"
   r="print/.work/$d/report.json"
   [[ -f "$r" ]] || continue
-  if (( ! all )) && [[ ! " ${docs[*]} " == *" $d "* ]]; then continue; fi
   ok=$(node -e "const r=require('./$r');process.stdout.write(r.ok?'ok':'failed')")
   if [[ $ok == ok && -f "$f" ]]; then
     printf '%s%-11s%s %4s pages  %s\n' "$grn" "$d" "$off" "$(pdfinfo "$f" 2>/dev/null | awk '/^Pages:/{print $2}')" "$f"
   else
     printf '%s%-11s%s failed (see %s)\n' "$red" "$d" "$off" "$r"
   fi
-done
+done < <(node print/build.mjs "${args[@]}" --list)
 # the single-file pages, and their contract
 if (( single )); then
   sdocs=("${docs[@]-}")

@@ -1,6 +1,6 @@
 # Which reference measurements suffice for entanglement cost?
 
-Research node *sh-reference* · wave 2, question (j) · draft
+Research node *sh-reference* · wave 2, question (j) · accepted (r2 ACCEPT; see `dag.md`)
 
 ## Statement
 

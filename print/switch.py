@@ -73,7 +73,7 @@ What is NOT established; the closest prior result; where the session differs.
 Maths is TeX: `$...$` inline, `$$ ... $$` displayed, `$$ ... $$ {#eq-name}` numbered and cited as
 `@eq-name`. The shared macros are `print/macros.js`; a macro you cannot avoid goes in your front
 matter under `macros:`, its name prefixed by your node id letters. Test that it builds:
-`bin/roofs-pdf nodes --tolerant` (the PDF is `print/out/nodes.pdf`).
+`bin/roofs-pdf nodes --tolerant` (each node is in `print/out/nodes-<family>.pdf`, by ID prefix).
 
 '''
 

@@ -42,9 +42,11 @@ every Alice space and every state $\Gamma$ on $N$ bosons,
 \end{equation}
 \textup{(b)} If Alice's space has dimension $q$, the dictionary's Schur error term obeys
 \begin{equation}\label{eq:bol-delta}
-  N\delta_N^S=\log_2\sum_\lambda\dim U_\lambda
-  \le \frac{N-1}2+\frac12\log_2\binom{N+q^2-1}{N}
+ \begin{gathered}
+  N\delta_N^S=\log_2\sum_\lambda\dim U_\lambda \\
+  \le \frac{N-1}2+\frac12\log_2\binom{N+q^2-1}{N} \\
   \le \frac{N-1}2+\frac N2\log_2\!\Big(e\Big(1+\frac{q^2}N\Big)\Big).
+ \end{gathered}
 \end{equation}
 \textup{(c)} Only Alice's support matters. If $A_0\subseteq A$ is a subspace, the permutation-type
 projectors of $A^{\otimes N}$ map $A_0^{\otimes N}$ into itself and agree there with those of
@@ -147,9 +149,11 @@ $\langle1\rangle4$ gives \eqref{eq:bol-fixedN}.
 Under \usehyp{H2}, the only $N$-boson state with one-boson density $P^{\otimes n}$ is the
 condensate of $\psi^{\otimes n}$, and for all $n,N\ge1$ and every $\epsilon>0$,
 \begin{equation}\label{eq:bol-pure}
- \min\Big(S_P,\frac{\log_2N}{2n}\Big)-2\epsilon-\frac{c_0}n
-     -\frac{v_P}{n\epsilon^2}\Big(S_P+\frac{3\log_2e}{2n}\Big)
- \;\le\;\frac{L_N^S(P^{\otimes n})}n\;\le\;\min\Big(S_P,\frac{\log_2N!}{2Nn}\Big),
+ \begin{gathered}
+  \min\Big(S_P,\frac{\log_2N}{2n}\Big)-2\epsilon-\frac{c_0}n
+     -\frac{v_P}{n\epsilon^2}\Big(S_P+\frac{3\log_2e}{2n}\Big) \\
+  \;\le\;\frac{L_N^S(P^{\otimes n})}n\;\le\;\min\Big(S_P,\frac{\log_2N!}{2Nn}\Big),
+ \end{gathered}
 \end{equation}
 with $c_0=1+\tfrac12\log_2e\approx1.72$. In particular, if $\log_2N(n)/n\to a\in[0,\infty]$,
 \begin{equation}\label{eq:bol-crossover}
@@ -208,8 +212,11 @@ divide by $N$: $L_N^S(P^{\otimes n})\ge pb-\tfrac12(1-p)\log_2e$. Because $1+x\l
 $\tfrac12\log_2(1+q^2/N)\le\tfrac12+\max(0,\log_2q-\tfrac12\log_2N)$. With the two estimates of
 step $\langle1\rangle3$,
 \[
- b\ \ge\ n(S_P-\epsilon)-\max\big(0,n(S_P+\epsilon)-\tfrac12\log_2N\big)-c_0+\log_2p
- \ \ge\ y+\log_2p,\qquad y=\min\big(nS_P,\tfrac12\log_2N\big)-2n\epsilon-c_0 .
+ \begin{gathered}
+  b\ \ge\ n(S_P-\epsilon)-\max\big(0,n(S_P+\epsilon)-\tfrac12\log_2N\big)-c_0+\log_2p \\
+  \ \ge\ y+\log_2p, \\
+  y=\min\big(nS_P,\tfrac12\log_2N\big)-2n\epsilon-c_0 .
+ \end{gathered}
 \]
 Since $y\le nS_P$, $py\ge y-(1-p)nS_P$; and $p\log_2p\ge-(1-p)\log_2e$. Hence
 $L_N^S(P^{\otimes n})\ge y-(1-p)(nS_P+\tfrac32\log_2e)$. Divide by $n$ and use

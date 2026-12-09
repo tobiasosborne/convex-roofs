@@ -604,10 +604,14 @@ export function renderCollection(mdDir, opts = {}) {
 	if (mathErrors.length) throw new MathError('nodes', mathErrors);
 	const registry = new Map(nodes.map((n) => [n.name, n.meta.targets]));
 	for (const n of nodes) resolveAcrossNodes(n, registry, opts.nodeHref ?? '#%s', opts.xrefHref);
-	for (const n of nodes) warnings.push(...n.warnings);
+	return collectionPage(nodes, { ...opts, registry, warnings });
+}
+
+function collectionPage(nodes, opts, family = '') {
+	const warnings = [...opts.warnings, ...nodes.flatMap((n) => n.warnings)];
 	const notes = nodes.flatMap((n) => n.notes ?? []);
 	const meta = {
-		title: 'Theory nodes',
+		title: family ? `Theory nodes · ${family}` : 'Theory nodes',
 		subtitle: 'Convex roofs as measures, operators and bosons',
 		date: opts.date ?? new Date().toISOString().slice(0, 10),
 		doc: 'nodes',
@@ -615,7 +619,8 @@ export function renderCollection(mdDir, opts = {}) {
 	};
 	const toc = nodes.map((n) => ({ level: 2, id: n.meta.id ?? n.name, text: n.meta.title, html: n.meta.titleHtml, status: n.status, fileStatus: n.fileStatus }));
 	const res = {
-		name: 'nodes', docName: 'nodes', meta, toc, nodes, warnings, notes, registry,
+		name: 'nodes', docName: 'nodes', meta, toc, nodes, warnings, notes, registry: opts.registry,
+		orderWarnings: opts.warnings,
 		unresolved: nodes.flatMap((n) => n.unresolved.map((u) => `${n.name}: ${u}`)),
 		mathErrors: nodes.flatMap((n) => n.mathErrors),
 		counts: sumCounts(nodes.map((n) => n.counts)),
@@ -626,6 +631,27 @@ export function renderCollection(mdDir, opts = {}) {
 	res.body = intro + '\n' + nodes.map((n) => n.html).join('\n');
 	res.html = docArticle(res, { ...opts, contents: nodesContents(toc) });
 	return res;
+}
+
+// Keep the full set of labels for resolution, then partition complete node sections.
+// The combined HTML remains the target of existing links from other documents.
+function familyPages(collection, opts) {
+	const byFamily = new Map(), owners = new Map();
+	for (const node of collection.nodes) {
+		const family = node.name.split('-')[0];
+		if (!byFamily.has(family)) byFamily.set(family, []);
+		byFamily.get(family).push(node);
+		for (const [, id] of node.html.matchAll(/\sid="([^"]+)"/g)) owners.set(id, family);
+	}
+	const pages = new Map();
+	for (const [family, members] of byFamily) {
+		const nodes = members.map((node) => ({ ...node, html: node.html.replace(/(<a\b[^>]*?\shref=")#([^"]+)"/g,
+			(link, prefix, id) => owners.has(id) && owners.get(id) !== family ? `${prefix}nodes-${owners.get(id)}.html#${id}"` : link) }));
+		const page = collectionPage(nodes, { ...opts, warnings: pages.size ? [] : collection.orderWarnings, date: collection.meta.date }, family);
+		page.page = standalone(page);
+		pages.set(`nodes-${family}`, page);
+	}
+	return pages;
 }
 
 function sumCounts(list) {
@@ -794,6 +820,16 @@ export function buildAll(opts = {}) {
 	const stale = (name) => {
 		// an output of an earlier run is never left to be read as this run's
 		for (const f of [`${name}.html`, `${name}.report.json`]) fs.rmSync(path.join(outDir, f), { force: true });
+		if (name === 'nodes') for (const f of fs.readdirSync(outDir)) {
+			if (/^nodes-[a-z0-9]+\.(?:html|report\.json)$/.test(f)) fs.rmSync(path.join(outDir, f));
+		}
+	};
+	const writePage = (name, r, extra = {}) => {
+		fs.writeFileSync(path.join(outDir, `${name}.html`), r.page);
+		fs.writeFileSync(path.join(outDir, `${name}.report.json`), JSON.stringify({
+			doc: name, generated: report.generated, warnings: r.warnings, notes: r.notes ?? [],
+			unresolved: r.unresolved.map((u) => `${name}: ${u}`), mathErrors: r.mathErrors, ...extra,
+		}, null, 1) + '\n');
 	};
 	for (const name of order) {
 		const wanted = !only || only.includes(name);
@@ -811,11 +847,9 @@ export function buildAll(opts = {}) {
 			const r = printDocument(name, { ...opts, mdRoot, registry });
 			if (name === 'nodes') registry = r.registry;
 			if (!wanted) continue;
-			fs.writeFileSync(path.join(outDir, `${name}.html`), r.page);
-			fs.writeFileSync(path.join(outDir, `${name}.report.json`), JSON.stringify({
-				doc: name, generated: report.generated, warnings: r.warnings, notes: r.notes ?? [],
-				unresolved: r.unresolved.map((u) => `${name}: ${u}`), mathErrors: r.mathErrors,
-			}, null, 1) + '\n');
+			const families = name === 'nodes' ? familyPages(r, opts) : null;
+			if (families) for (const [volume, page] of families) writePage(volume, page);
+			writePage(name, r, families ? { families: [...families.keys()] } : {});
 			Object.assign(entry, {
 				ok: true,
 				counts: r.counts,

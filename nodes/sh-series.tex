@@ -116,10 +116,12 @@ Bob factors in place. Put
  representative.
 \item[(c)] For every $N\ge L+1$, on $\Sym^N(A\otimes B)$,
  \begin{equation}\label{eq:sh-sector}
+ \begin{gathered}
   \frac1{\ln2}\Pi^{(N)}(Y_L\otimes I)\Pi^{(N)}\Big|_{\Sym^N(A\otimes B)}
-   =\sum_{\lambda}w_\lambda Q_\lambda,\qquad
+   =\sum_{\lambda}w_\lambda Q_\lambda, \\
   w_\lambda=\frac1{\ln2}\sum_{j=1}^L\frac1j\sum_{i=0}^j\binom ji(-1)^i
      \frac{\chi_\lambda(c_{i+1})}{f^\lambda},
+ \end{gathered}
  \end{equation}
  summed over Young diagrams $\lambda$ with $N$ boxes and at most $d_A$ rows. Here $Q_\lambda$
  is the dictionary's projector onto the part of $\Sym^N(A\otimes B)$ where Alice's halves have
@@ -228,9 +230,11 @@ $S_L\circ\Tr_B$ on $\Sym^NV_\rho$, and $L_N^{\rm pol}=L_N^{\rm pol}(S_L\circ\Tr_
    =\min_{\Gamma=\Gamma_N[\mu],\ \Gamma^{(1)}=\rho}\Tr(H_N\Gamma)\le\EF(\rho),
 \end{equation}
 \begin{equation}\label{eq:sh-levels}
- L_N^{\rm pol}\le L_{N+1}^{\rm pol}\le\EF(\rho)
-   \le L_N^{\rm pol}+\varepsilon_L+\frac b2\,\Delta_L(d_A),
- \qquad b=\min\{2(x+\sqrt x),\,6(L+1)x\},\quad x=\frac{rL}{N-1},
+ \begin{gathered}
+  L_N^{\rm pol}\le L_{N+1}^{\rm pol}\le\EF(\rho)
+   \le L_N^{\rm pol}+\varepsilon_L+\frac b2\,\Delta_L(d_A), \\
+  b=\min\{2(x+\sqrt x),\,6(L+1)x\},\quad x=\frac{rL}{N-1},
+ \end{gathered}
 \end{equation}
 the second entry of $b$ only for $N\ge L+2$. For two qubits ($d_A=2$, $\shsr_V\le2$), the
 values of $\Delta_L(2)$ for $L\le20$ are in \texttt{runs/sh-series/check\_sh-series.txt}.

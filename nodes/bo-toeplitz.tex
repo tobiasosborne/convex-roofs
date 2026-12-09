@@ -38,10 +38,12 @@ eigenvalues of $K_k$.}
 
 \paragraph{The objects.} For a state $\sigma$ on $V$ write
 \[
- \ell_N(\sigma)=\min_{\Gamma^{(1)}=\sigma}\Tr\big(T_N(f)\Gamma\big)
- \quad\text{(states $\Gamma$ on $\Sym^NV$)},\qquad
- \tilde\sigma_N=\frac{N\sigma+I_V}{N+r}
+ \begin{gathered}
+  \ell_N(\sigma)=\min_{\Gamma^{(1)}=\sigma}\Tr\big(T_N(f)\Gamma\big)
+ \quad\text{(states $\Gamma$ on $\Sym^NV$)}, \\
+  \tilde\sigma_N=\frac{N\sigma+I_V}{N+r}
  =\Big(1-\frac r{N+r}\Big)\sigma+\frac r{N+r}\,\frac{I_V}r .
+ \end{gathered}
 \]
 The minimum exists: the feasible states form a closed bounded set, nonempty because it
 contains the lift of a spectral decomposition of $\sigma$ (\texttt{bo-lift}, Statement~1).
@@ -165,9 +167,10 @@ With the shifted marginal: if $(N+r)\lambda_{\min}\ge1$ (equivalently $\gamma_N\
 and the Husimi law of every $\Gamma$ with $\Gamma^{(1)}=\gamma_N$ lies in $\mathcal M(\rho)$
 with cost exactly $\Tr(T_N(f)\Gamma)$. The averaged modulus obeys
 \begin{equation}\label{eq:bot-mhat}
- \hat m_f(t)\le\inf_{0<h\le1}\Big\{m_f(h)+\osc f\,\min\Big(1,\frac t{h^2}\Big)\Big\}\xrightarrow[t\to0]{}0,
- \qquad
- \hat m_f(t)=m_f(\sqrt t)\ \text{ if $t\mapsto m_f(\sqrt t)$ is concave}.
+ \begin{gathered}
+  \hat m_f(t)\le\inf_{0<h\le1}\Big\{m_f(h)+\osc f\,\min\Big(1,\frac t{h^2}\Big)\Big\}\xrightarrow[t\to0]{}0, \\
+  \hat m_f(t)=m_f(\sqrt t)\ \text{ if $t\mapsto m_f(\sqrt t)$ is concave}.
+ \end{gathered}
 \end{equation}
 For a cost with Lipschitz constant $\operatorname{Lip}(f)$ this gives
 $\abs{\roof_f(\rho)-L_N^T(f;\rho)}\le\operatorname{Lip}(f)\sqrt{\theta_N}+\theta_N\osc f$.

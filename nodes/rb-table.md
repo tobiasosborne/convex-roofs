@@ -20,6 +20,8 @@ Under [H1]{.usehyp}, **the roof at $m$ is the cheapest way of mixing pure states
 
 The three heights in each example are numerical roof values rounded to six decimal places at $m=0$, $m=0.9e^{i\pi/6}$ and $m=e^{i\pi/4}$, in that order. The middle point lies beyond a side of both regular polygons. The entropy cost is $h_2((1+\cos\theta)/2)$, where $h_2$ is binary entropy in bits and $F(s)=h_2((1+\sqrt{1-s^2})/2)$.
 
+::: {.compact-table}
+
 | Question | Geometry | Matrices | Certificates | Bosons |
 |:--------|:--------------------|:--------------------|:--------------------|:--------------------|
 | What the roof is | Lift the rim to $(\cos\theta,\sin\theta,f(\theta))$. Read the bottom of its convex hull above $m$. [rb-shape]{.node}, Statement 1. | Minimise the mean cost over one positive matrix of size $k+1$. Its diagonals are constant, with entries $c_{l-j}$ (a Toeplitz matrix). [rb-toeplitz]{.node}, Statement 3. | Raise an affine plane $y$ under the rim. Its greatest height at $m$ is the roof. The gap on the rim is a squared modulus $\lvert q(w)\rvert^2$. [rb-toeplitz]{.node}, Statement 3. | At fixed one-particle state, minimising over positive rescaled matrices gives the level. Requiring constant diagonals gives the roof. [rb-bosons]{.node}, Statement 2. |
@@ -29,6 +31,8 @@ The three heights in each example are numerical roof values rounded to six decim
 | $\cos 4\theta$ | Inside the square the corners can trade weight. Beyond it one chord suffices. Heights $-1$, $-0.90755$, $-1$. [rb-closed]{.node}, Statement 2. | Minimise $\operatorname{Re}c_4$ over the positive five-by-five Toeplitz matrix at mean $m$. [rb-toeplitz]{.node}, Statement 3. | Over the square the gap is $\lvert1+w^4\rvert^2/2$. Either fair diagonal at the centre uses just two of its four zeros. [rb-toeplitz]{.node}, Statement 4. | Either fair diagonal gives energy $-1$ at the centre. The harmonic extension has four-particle level $-8$ there. [rb-bosons]{.node}, Statement 3. [rb-toeplitz]{.node}, Statement 4. |
 | Entropy of $Z$ | Both ends of the horizontal chord cost $F(\lvert x\rvert)$. Heights $0$, $0.301023$, $0.600876$. [rb-closed]{.node}, Statement 3. | Keep the Fourier modes through $k$ and solve for their roof. The largest error over the disc falls as $k^{-2}$. [rb-formation]{.node}, Statement 2. | The tangent to the convex profile $F(\lvert x\rvert)$ supports the roof along the chord. Keeping $x$ fixed attains the convexity bound. [rb-closed]{.node}, Statement 3. | On the span of $\lvert00\rangle,\lvert11\rangle$ this height is the entanglement of formation. The worst gap to its $N$-pair level is of order $(\log N)/N$. [rb-formation]{.node}, Statement 1. [rb-formation]{.node}, Statement 3. |
 | On the sphere | For a quadratic, draw the chord through the mean in a direction of least quadratic cost. If two directions tie for least, a whole circle can carry weight. [rb-beyond]{.node}, Statement 1 (not yet reviewed). | Positivity before and after transposing one of three copies tests cubic moments exactly. At four copies even testing every cut can admit impossible quartic moments. [rb-beyond]{.node}, Statement 3 (not yet reviewed). | For a given polynomial and mean, the gap above a supporting plane is a sum of squares on the sphere at some finite degree. [rb-beyond]{.node}, Statement 5 (not yet reviewed). | For $2j$ copies transpose the first $j$. A choice of polynomial basis makes the result the sphere moment matrix. [rb-beyond]{.node}, Statement 2 (not yet reviewed). |
+
+:::
 
 :::
 
