@@ -48,11 +48,14 @@ Read `waves/wave-04-tasks/LOG.md` (running jobs and their task files); every del
 | Node | Author | Reviewer | Rounds | Verdict |
 |---|---|---|---|---|
 | rb-toeplitz (vital) | Astra | Neon | 1 | **accepted**: ACCEPT r1 (0 blockers, 0 majors; 6 minors, 4 nits, applied by the author); `reviews/rb-toeplitz.md` |
+| rb-bosons (vital) | Astra | Opus (fresh) | 1 | review running (Neon not used: it proposed the optimal-lift statement the node proves) |
 | rb-shape (vital) | Astra | Opus (fresh) | 1 | FIX NEEDED r1 (`reviews/rb-shape.md`): nothing false; one major (k = 3, 4 not worked out in full; the reviewer derived an exact criterion for cubics: a flat triangle iff an explicit cubic has three roots on the circle, i.e. a point inside a deltoid); minors. Author revising; round 2 follows |
 
 ## Claims that turned out false or were corrected
 
 - Seed §2 "contact set has at most k points": needs f − y ≢ 0 (an affine cost touches everywhere); seed §5 "quadratics: 2 atoms": needs |m| < 1 (Astra, numerics, 09:07Z). Both are edge-case precisions, not errors of substance (confirmed independently by `rb-shape`).
+- Seed §6.2 "the one-body constraint involves only the first off-diagonal of G": incomplete. The first off-diagonal fixes `z + ix`, but the main diagonal fixes the `Y` marginal, which is not free (`rb-bosons`, draft, ≈09:45Z).
+- Neon's idea 1 holds with a correction: orthogonality to the Toeplitz matrices holds after a rescaling of the observable; the tuned operator erases the minimum-energy gap, but the balanced four-boson state of `bo-gap` has tuned energy 1/3 (`rb-bosons`, draft).
 - Seed §2 "the atoms are read off as the roots of a kernel vector": an arbitrary kernel vector of the optimal Toeplitz matrix can have extra roots on the circle; the least-degree kernel polynomial gives exactly the atoms. An affine cost can have a full-rank optimal matrix (`rb-toeplitz`, draft, 09:09Z).
 - Seed §3 rates `[GUESS]` 1/M² (polynomial densities) and 1/G² (grids): proved, with matching examples at fixed interior means; for irregular grids the bound depends on the largest gap and adding points alone can leave a fixed error (`rb-toeplitz`, draft).
 

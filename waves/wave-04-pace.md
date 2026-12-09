@@ -16,3 +16,4 @@ A reading less than five minutes old counts as the check for a dispatch (the too
 | 09:36:31 | go (2%/10.5%, +8.5) | go (41%/53.6%, +12.6) | go but **+3.1** weekly (5-h 26%) | go (weekly +10.3) | Opus: summary; Muse: critic figures |
 | 09:39 | (09:36 reading) | go | | | Opus: figures r2 |
 | 09:44 | (09:36 reading) | | go | | Astra: rb-shape revision |
+| 09:45:57 | go (2%/10.6%, +8.6) | go (41%/53.7%, +12.7) | go, weekly **+2.1** (5-h 31%) | go (+10.4) | Opus: review rb-bosons (Neon kept off: it proposed the node's Statement on optimal lifts, and its margin is thin) |
