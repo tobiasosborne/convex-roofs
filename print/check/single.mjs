@@ -19,6 +19,8 @@
 //     in dark mode
 //   7 phone width (360 px and 390 px): no sideways scroll, and the text keeps a gutter of 16 px
 //   8 no font fell back: every face in use is loaded from the page
+//   9 every link resolves inside the file: an href is #id of an element of the page, or an
+//     absolute address (https:, mailto:); a relative link (nodes.html#x, #missing) fails
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -75,8 +77,10 @@ async function check(file, browser) {
 	const html = fs.readFileSync(file, 'utf8');
 
 	// 2 title
-	const titles = [...html.matchAll(/<title>([\s\S]*?)<\/title>/g)];
-	if (titles.length !== 1) fail(2, `${titles.length} <title> elements`);
+	// the page's title is the one in <head>; an SVG's <title> (a tooltip, if any is left) is not
+	const head = html.match(/<head[\s>][\s\S]*?<\/head>/i)?.[0] ?? '';
+	const titles = [...head.matchAll(/<title>([\s\S]*?)<\/title>/g)];
+	if (titles.length !== 1) fail(2, `${titles.length} <title> elements in <head>`);
 	else {
 		const n = titles[0][1].trim().split(/\s+/).filter(Boolean).length;
 		if (n < 2 || n > 4) fail(2, `title "${titles[0][1].trim()}" has ${n} words`);
@@ -104,6 +108,19 @@ async function check(file, browser) {
 		if (!/^(data:|#)/.test(u)) fail(3, `url(${u.slice(0, 60)}) in the CSS`);
 	}
 	for (const m of html.matchAll(/\sstyle="([^"]*)"/g)) for (const u of m[1].matchAll(/url\(\s*['"]?([^'")]+)/g)) if (!/^(data:|#)/.test(u[1].trim())) fail(3, `url(${u[1]}) in a style attribute`);
+
+	// 9 links
+	{
+		const ids = new Set([...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]));
+		let bad9 = 0;
+		for (const m of html.matchAll(/<a\b[^>]*\shref="([^"]*)"/gi)) {
+			const h = m[1];
+			if (/^[a-z][a-z0-9+.-]*:/i.test(h)) continue;
+			if (h.startsWith('#') && h.length > 1 && ids.has(decodeURIComponent(h.slice(1)))) continue;
+			if (bad9++ < 8) fail(9, `link href="${h.slice(0, 80)}" does not resolve inside the file`);
+		}
+		if (bad9 > 8) fail(9, `… and ${bad9 - 8} more such links`);
+	}
 
 	// 4 colours
 	const decls = cssDecls(css);
@@ -197,7 +214,7 @@ for (const f of files) {
 		bad++;
 		console.log(`\x1b[31m✗ ${name}\x1b[0m (${Math.round(size / 1024)} kB)`);
 		for (const x of fails) console.log(`    ${x}`);
-	} else console.log(`\x1b[32m✓ ${name}\x1b[0m (${Math.round(size / 1024)} kB): rules 1–8 hold`);
+	} else console.log(`\x1b[32m✓ ${name}\x1b[0m (${Math.round(size / 1024)} kB): rules 1–9 hold`);
 	for (const n of notes) console.log(`    \x1b[2m${n}\x1b[0m`);
 }
 await browser.close();

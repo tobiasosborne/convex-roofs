@@ -224,3 +224,23 @@ def test_markdown_reader(tmp_path):
     assert [n.number for n in s.numbered] == ["1", "2"] and s.labels["eq-c"] == "2"
     assert [(r.kind, r.target) for r in s.refs] == [("eq", "eq-one"), ("eq", "eq-two"), ("hyp", "H1")]
     assert r"\nd" in s.macros
+
+
+# ── phase 2 (waves/wave-04-tasks/pipe-2.md) ────────────────────────────────────────────────
+
+def test_text_macro_with_maths_counts_where_it_is_used(tmp_path):
+    """overview.tex: \\exresid is defined as $2\\times10^{-8}$ in an \\input file; LaTeX sets that
+    formula where the macro is used, and the converter writes it there, so the check counts it."""
+    (tmp_path / "nums.tex").write_text("\\newcommand{\\exresid}{$2\\times10^{-8}$}\n")
+    f = tmp_path / "doc.tex"
+    f.write_text("\\input{nums}\nThe residual is \\exresid{} and $x$.\n")
+    src = F.extract_tex(f)
+    assert [x.tex.replace(" ", "") for x in src.formulas] == ["2\\times10^{-8}", "x"]
+
+
+def test_companion_note_is_a_document_of_its_own():
+    """A node with both .tex and .md: the .md is <id>-note in the collection and is checked too."""
+    srcs = F.node_sources()
+    for nid, p in srcs.items():
+        if nid.endswith("-note"):
+            assert p.suffix == ".md" and srcs[nid[:-5]].suffix == ".tex"

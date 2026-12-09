@@ -102,19 +102,19 @@ async function paginate(browser, base, doc, ctx) {
 		if (r.error) throw new BuildError(r.error);
 		if (!r.pages) throw new BuildError('Paged.js produced no pages.');
 		if (errors.length) throw new BuildError(`errors during pagination:\n  ${errors.join('\n  ')}`);
-		log(`${doc}: pass ${k}: ${r.pages} pages in ${(r.ms / 1000).toFixed(1)} s`);
+		log(`${doc}: pass ${k}: ${r.pages} pages in ${(r.ms / 1000).toFixed(1)} s${Object.keys(r.defer ?? {}).length ? `; floats ${JSON.stringify(r.defer)}` : ''}`);
 		return r;
 	};
 	// a reference earns a page number when its target is on another spread (page 1 is a recto)
 	const spread = (p) => Math.floor(p / 2);
 	const decide = (x) => Object.fromEntries(Object.entries(x).filter(([, v]) => v.target && spread(v.page) !== spread(v.target)).map(([k, v]) => [k, String(v.target)]));
 	const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
-	let opts = { xpages: {}, scales: {} };
+	let opts = { xpages: {}, scales: {}, defer: {} };
 	let result = await pass(opts, 1);
 	for (let k = 2; ; k++) {
-		const next = { xpages: decide(result.xrefs), scales: result.scales };
+		const next = { xpages: decide(result.xrefs), scales: result.scales, defer: result.defer ?? {} };
 		if (same(next, opts)) break;
-		if (k > 6) { ctx.warn('cross-reference page numbers or display reductions did not settle after 6 passes'); break; }
+		if (k > 6) { ctx.warn('cross-reference page numbers, display reductions or floating figures did not settle after 6 passes'); break; }
 		opts = next;
 		result = await pass(opts, k);
 	}
@@ -123,9 +123,23 @@ async function paginate(browser, base, doc, ctx) {
 	const d = result.diagnostics;
 	for (const w of d.warnings) ctx.warn(w);
 	for (const e of d.errors) ctx.error(e);
+	for (const n of d.notes ?? []) ctx.note(n);
+	for (const n of ctx.notes) if (!/^paged\.js:/.test(n)) log(`${doc}: ${n}`);
 	// a display too wide even at 85 % in the margin: the build fails and names its source line
 	for (const dsp of result.displays) if (dsp.fail) ctx.error(`${sourceLine(dsp)}: display ${dsp.id} on p. ${dsp.page} is too wide even in the margin: it would have to be set at ${dsp.need} % (the least allowed is 85 %); break it in the source: ${dsp.tex.slice(0, 80)}`);
-	if (ctx.errors.length) throw new BuildError(`layout errors:\n  ${ctx.errors.join('\n  ')}`);
+	if (ctx.errors.length) {
+		// --keep-failed: the pages as they came out, to look at (never in print/out/). Not by
+		// default: printing costs as much memory as the layout, and the node collection is near
+		// bin/light's 6 GB
+		let kept = '';
+		if (flag('keep-failed')) {
+			const failed = path.join(WORKDIR, doc, `${doc}.failed.pdf`);
+			fs.mkdirSync(path.dirname(failed), { recursive: true });
+			fs.writeFileSync(failed, await page.pdf({ preferCSSPageSize: true, printBackground: true, tagged: true, outline: false, displayHeaderFooter: false }));
+			kept = ` (the pages: ${rel(failed)})`;
+		}
+		throw new BuildError(`layout errors${kept}:\n  ${ctx.errors.join('\n  ')}`);
+	}
 	const raw = await page.pdf({ preferCSSPageSize: true, printBackground: true, tagged: true, outline: false, displayHeaderFooter: false });
 	if (flag('keep-open')) { log('--keep-open: browser left running; Ctrl-C to quit'); await new Promise(() => {}); }
 	await context.close();
@@ -265,23 +279,33 @@ function proof(file, doc, work) {
 // The display's TeX as written (its annotation) is looked up in its source file (data-source on
 // the article or the node section), whitespace and \label ignored: "file:line".
 function sourceLine(dsp) {
+	// the display's line in the file it was rendered from; for a converted file (print/build/md/),
+	// its line in the .tex the converter read (front matter `source:`), which is where it is fixed
+	const find = (rel) => {
+		const file = rel ? path.join(ROOT, rel) : null;
+		if (!file || !fs.existsSync(file)) return null;
+		const text = fs.readFileSync(file, 'utf8');
+		const want = (dsp.src || '').replace(/\\label\{[^}]*\}/g, '').replace(/\s+/g, '').slice(0, 40);
+		if (!want) return null;
+		const map = [];
+		let squeezed = '';
+		for (let i = 0; i < text.length; i++) if (!/\s/.test(text[i])) { map.push(i); squeezed += text[i]; }
+		const k = squeezed.indexOf(want);
+		return k < 0 ? null : `${rel}:${text.slice(0, map[k]).split('\n').length}`;
+	};
+	const here = find(dsp.source);
 	const file = dsp.source ? path.join(ROOT, dsp.source) : null;
-	if (!file || !fs.existsSync(file)) return dsp.source || '(source unknown)';
-	const text = fs.readFileSync(file, 'utf8');
-	const want = (dsp.src || '').replace(/\\label\{[^}]*\}/g, '').replace(/\s+/g, '').slice(0, 40);
-	if (!want) return dsp.source;
-	const map = [];
-	let squeezed = '';
-	for (let i = 0; i < text.length; i++) if (!/\s/.test(text[i])) { map.push(i); squeezed += text[i]; }
-	const k = squeezed.indexOf(want);
-	if (k < 0) return dsp.source;
-	return `${dsp.source}:${text.slice(0, map[k]).split('\n').length}`;
+	const orig = file && fs.existsSync(file) ? fs.readFileSync(file, 'utf8').match(/^---\n[\s\S]*?^source:\s*"?([^"\n]+)"?\s*$/m)?.[1] : null;
+	if (orig && orig !== dsp.source) return find(orig) ?? `${orig} (converted: ${here ?? dsp.source})`;
+	return here ?? dsp.source ?? '(source unknown)';
 }
 
 // ── one document ────────────────────────────────────────────────────────────────────
 async function build(browser, base, doc) {
 	const work = path.join(WORKDIR, doc);
 	fs.mkdirSync(work, { recursive: true });
+	// nothing of an earlier run is left to be taken for this one's
+	for (const f of [`${doc}.failed.pdf`, 'pages']) fs.rmSync(path.join(work, f), { recursive: true, force: true });
 	const outFile = path.join(OUTDIR, `${doc}.pdf`);
 	const ctx = {
 		errors: [], warnings: [], notes: [],
@@ -294,17 +318,20 @@ async function build(browser, base, doc) {
 	try {
 		const html = path.join(BUILD, 'print', `${doc}.html`);
 		if (!fs.existsSync(html)) throw new BuildError(`${rel(html)} does not exist (run the renderer: node print/render/render.mjs --all)`);
-		// the renderer's own report, if it lists unresolved references
-		for (const rp of [path.join(BUILD, 'print', `${doc}.report.json`), path.join(BUILD, 'report.json')]) {
-			if (!fs.existsSync(rp)) continue;
-			let r;
-			try { r = JSON.parse(fs.readFileSync(rp, 'utf8')); } catch { continue; }
-			// render.mjs: { unresolved: ["<doc>: <node>: <label>", …], mathErrors: […], docs: {…} }
-			const mine = (list) => (Array.isArray(list) ? list : []).filter((u) => typeof u !== 'string' || u.startsWith(`${doc}:`));
-			const unresolved = [...new Set(mine(r.unresolved).map((u) => (typeof u === 'string' ? u : JSON.stringify(u))))];
-			const mathErrors = mine(r.mathErrors);
+		// the renderer's report of this document (print/render/render.mjs writes it beside the HTML,
+		// and removes both before each render, so it is never older than the page): its warnings
+		// are this build's warnings, its unresolved references and Temml errors its errors
+		const rp = path.join(BUILD, 'print', `${doc}.report.json`);
+		if (!fs.existsSync(rp)) throw new BuildError(`${rel(rp)} does not exist: the HTML was not written by the current renderer (run node print/render/render.mjs --doc ${doc})`);
+		if (fs.statSync(rp).mtimeMs + 5000 < fs.statSync(html).mtimeMs) throw new BuildError(`${rel(rp)} is older than ${rel(html)}: rerun the renderer`);
+		{
+			const r = JSON.parse(fs.readFileSync(rp, 'utf8'));
+			const unresolved = [...new Set(r.unresolved ?? [])];
+			const mathErrors = r.mathErrors ?? [];
 			if (unresolved.length) (TOLERANT ? ctx.warn : ctx.error).call(ctx, `${unresolved.length} unresolved reference(s) in the renderer's report ${rel(rp)}: ${unresolved.slice(0, 8).join('; ')}${unresolved.length > 8 ? '; …' : ''}`);
 			if (mathErrors.length) (TOLERANT ? ctx.warn : ctx.error).call(ctx, `${mathErrors.length} Temml error(s) in the renderer's report: ${mathErrors.slice(0, 5).map((u) => (typeof u === 'string' ? u : JSON.stringify(u))).join('; ')}`);
+			for (const w of r.warnings ?? []) if (!/^(.*: )?unresolved reference/.test(w) && !/Temml error \(tolerated\)/.test(w)) ctx.warn(`renderer: ${w}`);
+			for (const n of r.notes ?? []) ctx.note(`renderer: ${n}`);
 		}
 		if (ctx.errors.length) throw new BuildError(ctx.errors.join('\n  '));
 		const { raw, result, opts } = await paginate(browser, base, doc, ctx);
@@ -355,7 +382,8 @@ async function build(browser, base, doc) {
 function overflowList(reports) {
 	const lines = ['# Displays wider than the measure, HTML build', '', `Written by print/build.mjs (${new Date().toISOString().slice(0, 16)}Z) after \`bin/roofs-pdf --all\`. The rule is in`,
 		'`design/specimens/OVERFLOW.md`: a display wider than its measure extends into the outer margin; one wider still is',
-		'set smaller to fit and reported here (a warning; `--strict` fails on it). Widths in pt past the measure.', ''];
+		'set smaller, to no less than 85 %, and reported (a report line, not a warning); one that would need less fails the build.',
+		'Widths in pt past the measure.', ''];
 	lines.push('| document | page | display | how | past the measure (pt) | formula |', '|---|---|---|---|---|---|');
 	let any = false;
 	for (const r of reports) for (const d of r.displays ?? []) {
@@ -373,15 +401,20 @@ fs.mkdirSync(OUTDIR, { recursive: true });
 if (!fs.existsSync(BUILD)) { console.error(`✗ ${rel(BUILD)} does not exist`); process.exit(1); }
 const server = await serve(BUILD);
 const base = `http://127.0.0.1:${server.address().port}`;
-const browser = await chromium.launch({ args: ['--font-render-hinting=none', '--disable-lcd-text'] });
 const reports = [];
 try {
 	for (const doc of docs) {
-		log(`${doc}: paginating ${rel(path.join(BUILD, 'print', `${doc}.html`))}…`);
-		reports.push(await build(browser, base, doc));
+		// a browser of its own for each document: its memory is returned before the next one, and
+		// a crash (the memory cap of bin/light) takes only this document down
+		const browser = await chromium.launch({ args: ['--font-render-hinting=none', '--disable-lcd-text'] });
+		try {
+			log(`${doc}: paginating ${rel(path.join(BUILD, 'print', `${doc}.html`))}…`);
+			reports.push(await build(browser, base, doc));
+		} finally {
+			await browser.close().catch(() => {});
+		}
 	}
 } finally {
-	await browser.close();
 	server.close();
 }
 if (flag('all')) overflowList(reports);

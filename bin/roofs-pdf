@@ -3,8 +3,9 @@
 #
 #   bin/roofs-pdf <doc>… | --all [--single] [--proof] [--strict] [--tolerant] [--skip-md] [--skip-html]
 #
-#   <doc>        dictionary | nodes | summary | plan | overview      (from .tex, through print/tex2md)
-#                rebit-paper | rebit-summary | native-fixture         (native house Markdown)
+#   <doc>        dictionary | nodes | summary | plan | overview      (through print/tex2md: .tex, or .md after the switch)
+#                rebit-paper | rebit-summary                          (native house Markdown)
+#                native-fixture | layout-fixture                     (the test documents; never in --all)
 #   --single     also the single-file page print/out/artifacts/<doc>.html (print/single.mjs), checked
 #                against its contract (print/check/single.mjs)
 #   --all        every document (overview and the rebit documents only if their source exists;
@@ -24,7 +25,7 @@
 set -uo pipefail
 cd "$(dirname "$0")/.."
 
-docs=() ; all=0 ; proof=0 ; strict=0 ; tolerant=0 ; skipmd=0 ; skiphtml=0 ; single=0
+docs=() ; fidfail=0 ; rendfail=0 ; all=0 ; proof=0 ; strict=0 ; tolerant=0 ; skipmd=0 ; skiphtml=0 ; single=0
 for a in "$@"; do
   case "$a" in
     --all) all=1 ;;
@@ -36,8 +37,8 @@ for a in "$@"; do
     --skip-html) skiphtml=1 ;;
     -h|--help) sed -n '2,27p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
     --*) echo "roofs-pdf: unknown flag $a" >&2; exit 2 ;;
-    dictionary|nodes|summary|plan|overview|rebit-paper|rebit-summary|native-fixture) docs+=("$a") ;;
-    *) echo "roofs-pdf: unknown document '$a' (dictionary, nodes, summary, plan, overview, rebit-paper, rebit-summary, native-fixture)" >&2; exit 2 ;;
+    dictionary|nodes|summary|plan|overview|rebit-paper|rebit-summary|native-fixture|layout-fixture) docs+=("$a") ;;
+    *) echo "roofs-pdf: unknown document '$a' (dictionary, nodes, summary, plan, overview, rebit-paper, rebit-summary, native-fixture, layout-fixture)" >&2; exit 2 ;;
   esac
 done
 if (( ! all )) && (( ${#docs[@]} == 0 )); then
@@ -49,7 +50,14 @@ step() { echo "${dim}── $*${off}"; }
 fail() { echo "${red}✗ roofs-pdf: $*${off}" >&2; exit 1; }
 tol=() ; (( tolerant )) && tol=(--tolerant)
 
-if (( ! skipmd )); then
+if (( skipmd )); then
+  # the converter's output is used as it stands: refuse it if a source is newer (a stale copy
+  # would be built as if current)
+  stamp=print/build/md/nodes/_order.json
+  if [[ ! -f $stamp ]]; then fail "--skip-md: print/build/md/ is empty; run without --skip-md"; fi
+  newer=$(find dictionary.tex dictionary.md summary plan overview nodes dag.md explore -newer "$stamp" \( -name '*.tex' -o -name '*.md' -o -name '*.bib' \) 2>/dev/null | head -3)
+  [[ -z $newer ]] || fail "--skip-md: sources newer than print/build/md/ (${newer//$'\n'/, }…): run without --skip-md"
+else
   if [[ -x print/tex2md ]]; then
     step "print/tex2md --all"
     bin/light -- print/tex2md --all || fail "the converter failed (print/tex2md --all)"
@@ -59,12 +67,19 @@ if (( ! skipmd )); then
 fi
 if (( ! skiphtml )); then
   if [[ -f print/render/render.mjs ]]; then
-    step "node print/render/render.mjs --all"
-    bin/light -- node print/render/render.mjs --all "${tol[@]}" || fail "the renderer failed (node print/render/render.mjs --all)"
-    # the fixture is not part of --all: rendered on its own when asked for
-    if [[ " ${docs[*]-} " == *" native-fixture "* ]]; then
-      step "node print/render/render.mjs --doc native-fixture"
-      bin/light -- node print/render/render.mjs --doc native-fixture "${tol[@]}" || fail "the renderer failed on native-fixture"
+    if (( all )); then
+      step "node print/render/render.mjs --all"
+      # a document that fails to render has no HTML and fails below; the others are still built,
+      # so one run lists every fault
+      bin/light -- node print/render/render.mjs --all "${tol[@]}" \
+        || { rendfail=1; echo "${red}✗ the renderer failed on a document (above): going on with the others, the run will fail${off}" >&2; }
+    fi
+    # the documents asked for by name (and the fixture, never part of --all): only these are
+    # rendered and reported, so another document's old warnings never show here
+    if (( ${#docs[@]} )); then
+      only=$(IFS=,; echo "${docs[*]}")
+      step "node print/render/render.mjs --only $only"
+      bin/light -- node print/render/render.mjs --only "$only" "${tol[@]}" || fail "the renderer failed (node print/render/render.mjs --only $only)"
     fi
   else
     echo "${yel}! print/render/render.mjs is missing: using the HTML already in print/build/print/${off}"
@@ -74,7 +89,9 @@ if (( ! skiphtml )); then
     (( ! all )) && { fid=(); for d in "${docs[@]}"; do fid+=(--doc "$d"); done; }
     step ".venv/bin/python print/check/fidelity.py ${fid[*]}"
     if ! bin/light -- .venv/bin/python print/check/fidelity.py "${fid[@]}"; then
-      (( tolerant )) && echo "${yel}! the fidelity check failed (--tolerant: going on)${off}" || fail "the fidelity check failed"
+      # the pages are still built, so one run lists every fault; the exit status says it failed
+      fidfail=1
+      echo "${red}✗ the fidelity check failed: going on with the PDFs, the run will fail${off}" >&2
     fi
   else
     echo "${yel}! print/check/fidelity.py does not exist yet: fidelity not checked${off}"
@@ -92,7 +109,7 @@ status=$?
 
 # the page count of each PDF written
 echo
-for d in dictionary nodes summary plan overview rebit-paper rebit-summary native-fixture; do
+for d in dictionary nodes summary plan overview rebit-paper rebit-summary native-fixture layout-fixture; do
   f="print/out/$d.pdf"
   r="print/.work/$d/report.json"
   [[ -f "$r" ]] || continue
@@ -120,4 +137,6 @@ if (( single )); then
     bin/light -- node print/check/single.mjs "${files[@]}" || status=1
   fi
 fi
+(( rendfail )) && { echo "${red}✗ roofs-pdf: the renderer failed (above)${off}" >&2; status=1; }
+(( fidfail )) && { echo "${red}✗ roofs-pdf: the fidelity check failed (above)${off}" >&2; status=1; }
 exit $status

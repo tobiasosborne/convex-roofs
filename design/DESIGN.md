@@ -216,7 +216,11 @@ the generated `roofs.mplstyle` and returns the tokens.
   runs). Figures are numbered in document order and cited as "Fig. 3" (`@fig-name`).
 - **In the documents** a figure is an SVG file written by a script (`print/FORMAT.md`, "Figures"),
   inlined into the HTML, so the same picture is in the PDF, on the web page and in the single-file
-  page. It is shown at its drawn width or the measure, whichever is less. Its colours must be the
+  page. It is shown at its drawn width or the measure, whichever is less, unless the source asks
+  for a width (`width=60%`, `width=3in`: the same in print and on the web; the caption keeps at
+  least 24 em) or `width=wide`, which in print lets it into the outer margin as a wide display
+  (§6), its caption keeping the measure. In print a figure that would open a page after a hole
+  floats: the text that follows moves ahead of it. Its colours must be the
   palette's (the renderer turns each into the matching custom property, so the figure follows dark
   mode, and refuses any other colour); its text stays text, in the house faces.
 - **Block diagrams** use the grammar of Shannon's Fig. 1 (`rf.block`, `rf.arrow`): empty boxes with
@@ -271,6 +275,11 @@ show them.
   added to `tokens.toml` first, then `gen.py` is run.
 - Paged.js renders in screen media and drops every @media block except print, so `print.css`
   hangs nothing on a media query, and no selector of the form `+ … :first-of-type` is used.
+- **Pages in print** (`print/paginate.js`): a display never opens a page alone after its
+  lead-in line; the line (or a two-line paragraph whole) goes over with it, and a figure that
+  would leave a hole before it floats (§7). Each such decision is a note in the build log; a
+  display left alone after its lead-in, or a page whose text stops more than 22 % above its foot
+  with no forced break, is a warning.
 - **Light and dark.** The web page follows the system setting, and a toggle sets
   `<html data-theme>`. The PDF is always light (cream paper, printed).
 - **No outside requests.** Fonts, CSS and scripts are local (`print/PLAN.md`); `print/styles/specimen.mjs`

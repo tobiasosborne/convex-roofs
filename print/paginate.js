@@ -71,6 +71,7 @@
 			const unit = m.closest('.equation') ?? m;
 			if (unit.dataset.pgDisp) continue;
 			unit.dataset.pgDisp = String(k);
+			if (unit.previousElementSibling?.tagName === 'P') unit.dataset.pgLead = '1';
 			unit.classList.add('pg-display');
 			const f = opts.scales?.[k];
 			if (f) {
@@ -78,6 +79,17 @@
 				unit.dataset.pgScale = String(f);
 			}
 			k++;
+		}
+		// figures that float: a figure that would open a page after a hole is set after the
+		// next k blocks of its text (opts.defer[id] = k, found by floats() on the pass before), so
+		// the text fills the hole and the figure heads the next page, as a TeX float does
+		for (const [id, k] of Object.entries(opts.defer ?? {})) {
+			const fig = root.querySelector(`figure[id="${CSS.escape(id)}"]`);
+			let after = fig;
+			for (let i = 0; i < k && after?.nextElementSibling && !isBarrier(after.nextElementSibling); i++) after = after.nextElementSibling;
+			// never between a lead-in and its display, nor before the paragraph's continuation
+			while (after?.nextElementSibling?.matches('.equation, math[display="block"], p.continued')) after = after.nextElementSibling;
+			if (fig && after && after !== fig) { after.after(fig); fig.dataset.pgFloated = String(k); diag.notes.push(`figure ${id} floats past ${k} block(s) of its text, so no hole opens before it`); }
 		}
 		// running-head material
 		for (const s of root.querySelectorAll('section.node[id]')) s.dataset.pgRh = s.id;
@@ -93,6 +105,48 @@
 			span.textContent = ` (p. ${p})`;
 			a.after(span);
 		}
+	}
+
+	// a figure floats past text and section headings (as a TeX float does), never past another
+	// figure, a node, a proof or a statement
+	const isBarrier = (el) => el.matches('h1, figure, section, nav, header, .nodehead, .proof, .step, .statement, .footnotes');
+
+	// After a pass: each figure that opens a page while the page before stops more than
+	// FLOAT_HOLE short of its foot gets (more) text set before it on the next pass.
+	const FLOAT_HOLE = 0.12;
+	function floats(prev) {
+		const out = { ...(prev ?? {}) };
+		const pages = [...document.querySelectorAll('.pagedjs_page')];
+		pages.forEach((pg, i) => {
+			if (!i) return;
+			const before = pages[i - 1].querySelector('.pagedjs_page_content');
+			const content = pg.querySelector('.pagedjs_page_content');
+			if (!before || !content) return;
+			let fig = null;
+			for (let e = content.querySelector(':scope > div')?.firstElementChild; e; e = e.firstElementChild) {
+				if (e.matches('figure.figure[id]')) { fig = e; break; }
+				if (!e.dataset.splitFrom && !/^(SECTION|ARTICLE|DIV)$/.test(e.tagName)) break;
+				if (e.matches('.pg-display')) break;
+			}
+			if (!fig) return;
+			const A = before.getBoundingClientRect();
+			let bottom = A.top;
+			for (const el of before.querySelectorAll('p, li, h1, h2, h3, h4, tr, .pg-display, hr, dd, dt, figure, pre, blockquote, .nodehead, nav')) {
+				const r = el.getBoundingClientRect();
+				if (r.height && r.left < A.right - 1) bottom = Math.max(bottom, r.bottom);
+			}
+			const hole = A.bottom - bottom;
+			if (hole / A.height <= FLOAT_HOLE) return;
+			// the text after the figure on its page, block by block, until it would fill the hole
+			let k = 0, h = 0;
+			for (let e = fig.nextElementSibling; e && !isBarrier(e) && h < hole; e = e.nextElementSibling) {
+				const r = e.getBoundingClientRect();
+				h += r.height + parseFloat(getComputedStyle(e).marginTop || '0');
+				k++;
+			}
+			if (k) out[fig.id] = (out[fig.id] ?? 0) + k;
+		});
+		return out;
 	}
 
 	// ── a word is never divided across a page turn (PicoGPT) ─────────────────────────
@@ -124,6 +178,115 @@
 		}
 	}
 
+	// ── a display never starts a page alone after its lead-in line ─────────────────────
+	// When the page breaks just before a display (a .pg-display unit) whose previous sibling is
+	// the paragraph that leads into it ("… is closed (Fig. 4):"), the break moves back to the
+	// start of that paragraph's last line, so the lead-in line goes over with its display. A
+	// paragraph of two lines goes over whole (no single line left behind) unless it is the first
+	// thing on the page, when nothing can be done and the break stays.
+	const isDisplay = (n) => n?.nodeType === 1 && (n.matches('.pg-display') || !!n.querySelector?.(':scope > .pg-display:first-child'));
+	function nextContent(c, o) {
+		// the first node after the point (c, o) that is not white space, climbing out of ends
+		let n;
+		if (c.nodeType === 3) {
+			if (c.textContent.slice(o).trim()) return null;
+			n = c;
+		} else if (c.childNodes[o]) n = c.childNodes[o];
+		else n = c;
+		const skip = (x) => x.nodeType === 3 ? !x.textContent.trim() : x.nodeType === 8;
+		if (n === c) { while (n && !n.nextSibling) n = n.parentNode; n = n?.nextSibling; }
+		else if (c.nodeType === 3) { while (n && !n.nextSibling) n = n.parentNode; n = n?.nextSibling; }
+		while (n && skip(n)) { while (n && !n.nextSibling && skip(n)) n = n.parentNode; if (n && skip(n)) n = n.nextSibling; }
+		return n;
+	}
+	// the starts of the lines of a rendered paragraph: [{node, offset} | {before: element}] per line
+	function lineStarts(p) {
+		const out = [];
+		let lastTop = -Infinity;
+		const push = (pos, rect) => {
+			if (!rect || (!rect.width && !rect.height)) return;
+			if (rect.top > lastTop + 3) { out.push(pos); lastTop = rect.top; }
+			else lastTop = Math.max(lastTop, rect.top);
+		};
+		const walk = (el) => {
+			for (const n of el.childNodes) {
+				if (n.nodeType === 3) {
+					const t = n.textContent;
+					for (let i = 0; i < t.length; i++) {
+						if (/\s/.test(t[i]) || (i > 0 && !/\s/.test(t[i - 1]))) continue;
+						const r = document.createRange();
+						r.setStart(n, i); r.setEnd(n, i + 1);
+						push({ node: n, offset: i }, r.getClientRects()[0]);
+					}
+				} else if (n.nodeType === 1) {
+					if (n.matches('math, .math-punct, .eqno')) push({ before: n }, n.getClientRects()[0]);
+					else walk(n);
+				}
+			}
+		};
+		walk(p);
+		return out;
+	}
+	class RoofsKeepLeadIn extends window.Paged.Handler {
+		onOverflow(overflow, rendered) {
+			if (!overflow) return;
+			const next = nextContent(overflow.startContainer, overflow.startOffset);
+			if (!isDisplay(next)) return;
+			const lead = next.previousElementSibling;
+			if (!lead || lead.tagName !== 'P' || !rendered.contains(lead)) return;
+			const lines = lineStarts(lead);
+			if (!lines.length) return;
+			let k = lines.length - 1;
+			if (k === 1) k = 0;   // two lines: not split one and one
+			const r = document.createRange();
+			const at = lines[k];
+			if (k === 0 && !lead.dataset.splitFrom) r.setStartBefore(lead);
+			else if (at.before) r.setStartBefore(at.before);
+			else r.setStart(at.node, at.offset);
+			// nothing can go over if nothing of this page would stay before it
+			const before = document.createRange();
+			before.setStart(rendered, 0);
+			before.setEnd(r.startContainer, r.startOffset);
+			if (!before.toString().trim() && !before.cloneContents().querySelector('math, svg, img')) return;
+			r.setEnd(overflow.endContainer, overflow.endOffset);
+			const pn = +(lead.closest('.pagedjs_page')?.dataset.pageNumber ?? 0);
+			diag.notes.push(`p. ${pn}: ${k === 0 ? 'the lead-in paragraph' : 'the last line of the lead-in'} before display ${where(next) || `${next.dataset.pgDisp}`} (after “…${plain(lead).slice(-36)}”) goes over with it`);
+			return r;
+		}
+	}
+
+	// ── a figure {width=wide}: into the outer margin, as a wide display ───────────────
+	// Set when the figure is placed on its page (the side is known then), before the page is
+	// measured, so the taller picture is laid out at its real height. It takes the outer margin
+	// only as far as its drawn width needs, and stops GAP short of the trimmed edge.
+	class RoofsWideFigures extends window.Paged.Handler {
+		renderNode(clone, node) {
+			if (clone.nodeType !== 1 || !clone.matches('figure.figure-wide') || clone.dataset.splitFrom) return;
+			const pg = clone.closest('.pagedjs_page');
+			const box = pg?.querySelector('.pagedjs_pagebox'), area = pg?.querySelector('.pagedjs_area');
+			const svg = node.querySelector?.('svg.fig-svg');
+			if (!box || !area || !svg) return;
+			const B = box.getBoundingClientRect(), A = area.getBoundingClientRect(), F = clone.getBoundingClientRect();
+			const outerLeft = twoSided() ? pg.classList.contains('pagedjs_left_page') : (A.left - B.left) > (B.right - A.right);
+			const probe = document.createElement('div');
+			probe.style.cssText = `position:absolute;visibility:hidden;width:${svg.style.maxWidth || '0px'}`;
+			box.appendChild(probe);
+			const natural = probe.getBoundingClientRect().width;
+			probe.remove();
+			const room = outerLeft ? (F.left - B.left) - GAP : (B.right - F.right) - GAP;
+			const extra = Math.min(natural - F.width, room);
+			if (!(extra > 0.75)) return;
+			clone.style[outerLeft ? 'marginLeft' : 'marginRight'] = `${-extra}px`;
+			clone.classList.add('pg-extended', outerLeft ? 'pg-extended--verso' : 'pg-extended--recto');
+			clone.style.setProperty('--pg-measure', `${F.width}px`);
+			clone.dataset.pgWide = `${(extra / PX_PER_PT).toFixed(1)} pt into the outer margin (${outerLeft ? 'left' : 'right'})`;
+		}
+		afterPageLayout(pageEl) {
+			const A = pageEl.querySelector('.pagedjs_area')?.getBoundingClientRect();
+			for (const f of pageEl.querySelectorAll('figure[data-pg-wide]')) if (A && f.getBoundingClientRect().left < A.right - 1) diag.notes.push(`p. ${pageEl.dataset.pageNumber}: figure ${f.id} ${f.dataset.pgWide}`);
+		}
+	}
+
 	// ── running heads, folios, wide displays ───────────────────────────────────────────
 	class RoofsPages extends window.Paged.Handler {
 		constructor(chunker, polisher, caller) {
@@ -149,6 +312,15 @@
 			// the outer margin: two-sided, the left of a verso and the right of a recto; one-sided,
 			// the wider margin (the working page's 62 mm notes margin, on the left)
 			const outerLeft = this.twoside ? verso : (A.left - B.left) > (B.right - A.right);
+			// a page that breaks inside a <pre> before an indented line keeps the line end and the
+			// indent ("\n  "): with pre-wrap that is one more, empty line, pushed into the overflow
+			// column. The next page goes on from the next character, so the white space goes.
+			for (const pre of content.querySelectorAll('pre')) {
+				const w = document.createTreeWalker(pre, NodeFilter.SHOW_TEXT);
+				let last = null;
+				for (let t = w.nextNode(); t; t = w.nextNode()) last = t;
+				if (last && /\n\s*$/.test(last.textContent)) last.textContent = last.textContent.replace(/\s+$/, '');
+			}
 			window.roofsSpreadTags?.(content); // print/render/eqtags.js: align/gather numbers flush right
 			widen(pageEl, content, A, B, outerLeft, n);
 
@@ -222,7 +394,7 @@
 				unit.classList.add('pg-extended', verso ? 'pg-extended--verso' : 'pg-extended--recto');
 				e = excess();
 			}
-			const id = where(unit) || `display ${k}`;
+			const id = where(unit) || `no. ${k}`;
 			const src = unit.closest('[data-source]')?.dataset.source ?? '';
 			const rec = { id, tex: texOf(unit), src: texSrc(unit), source: src, page: n, over: +(total / PX_PER_PT).toFixed(1), room: +(room / PX_PER_PT).toFixed(1) };
 			if (total > room + 0.75 || e > 0.75) {
@@ -285,7 +457,7 @@
 					continue;
 				}
 				// text: past the page edge is lost; into the margin is a warning
-				if (r.right > B.right + 0.5 || r.left < B.left - 0.5) say(diag.errors, `p. ${n}: ${tag} in ${what(el)} runs off the page`);
+				if (r.right > B.right + 0.5 || r.left < B.left - 0.5) say(diag.errors, `p. ${n}: ${tag} in ${what(el)} runs off the page (${r.left < B.left - 0.5 ? `${pt(B.left - r.left)} past the left edge` : `${pt(r.right - B.right)} past the right edge`})`);
 				else if (r.right > A.right + 1.5 && !el.closest('.pg-extended')) say(diag.warnings, `p. ${n}: ${tag} in ${what(el)} runs ${pt(r.right - A.right)} into the right margin`);
 				else if (r.left < A.left - 1.5 && !el.closest('.pg-extended')) say(diag.warnings, `p. ${n}: ${tag} in ${what(el)} runs ${pt(A.left - r.left)} into the left margin`);
 			}
@@ -307,9 +479,15 @@
 					if (/^(page|left|right|recto|verso)$/.test(bb) || e.dataset.previousBreakAfter === 'page' || e.dataset.previousBreakAfter === 'right' || e.dataset.previousBreakAfter === 'left') { forced = true; break; }
 					if (!/^(SECTION|ARTICLE|DIV|HEADER|NAV)$/.test(e.tagName)) break;
 				}
+				// a display opening the page alone, its lead-in left on this one
+				for (let e = next.querySelector('.pagedjs_page_content > div')?.firstElementChild; e; e = e.firstElementChild) {
+					if (e.matches('[data-pg-lead]') && !e.dataset.splitFrom) { diag.warnings.push(`p. ${n + 1}: display ${where(e) || texOf(e).slice(0, 40)} opens the page, its lead-in line is on p. ${n}`); break; }
+					if (!e.dataset.splitFrom && !/^(SECTION|ARTICLE|DIV)$/.test(e.tagName)) break;
+					if (e.matches('.pg-display')) break;
+				}
 				if (!forced && !pg.classList.contains('pagedjs_blank_page')) {
 					let bottom = A.top;
-					for (const el of area.querySelectorAll('p, li, h1, h2, h3, h4, tr, .pg-display, hr, dd, dt, figure, figcaption')) {
+					for (const el of area.querySelectorAll('p, li, h1, h2, h3, h4, tr, .pg-display, hr, dd, dt, figure, figcaption, pre, blockquote, .nodehead, nav')) {
 						const r = el.getBoundingClientRect();
 						if (r.height && r.left < A.right - 1) bottom = Math.max(bottom, r.bottom);
 					}
@@ -398,6 +576,8 @@
 .pg-head, .pg-foot { position: absolute; z-index: 2; }
 .pg-xpage { white-space: nowrap; }
 .pg-extended { max-width: none !important; }
+figure.pg-extended > figcaption { max-width: var(--pg-measure, 100%) !important; }
+figure.pg-extended--verso > figcaption { margin-left: auto; }
 ` });
 			prepare(root, opts);
 			if (diag.errors.length) return { error: `the document is not printable:\n  ${diag.errors.join('\n  ')}` };
@@ -409,7 +589,7 @@
 			holder.className = 'pagedjs_pages_holder';
 			document.body.appendChild(holder);
 
-			window.Paged.registerHandlers(RoofsWords, RoofsPageTop, RoofsPages);
+			window.Paged.registerHandlers(RoofsWords, RoofsPageTop, RoofsKeepLeadIn, RoofsWideFigures, RoofsPages);
 			const previewer = new window.Paged.Previewer({ hyphenGlyph: '-' });
 			// Paged.js's base styles give every split block a ::first-letter rule, which cuts a
 			// paragraph-initial ligature in the text layer (PicoGPT): take it out.
@@ -433,6 +613,7 @@
 				xrefs: xrefs(),
 				displays: Object.values(displays),
 				scales: { ...(opts.scales ?? {}), ...needScale },
+				defer: floats(opts.defer),
 				diagnostics: diag,
 				fonts: [...document.fonts].filter((f) => f.status === 'loaded').map((f) => `${f.family.replace(/"/g, '')} ${f.style} ${f.weight}`)
 			};

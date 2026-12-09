@@ -350,8 +350,11 @@ def _brace_end(s: str, i: int) -> int:
 
 
 def shared_tex_macros() -> dict[str, Macro]:
-    src = blank_comments((ROOT / "nodes/macros.tex").read_text())
-    return parse_defs(src)[0]
+    f = ROOT / "nodes/macros.tex"
+    if not f.exists():
+        # after the switch (print/SWITCH.md) print/macros.js is the one table
+        return shared_js_macros() or {}
+    return parse_defs(blank_comments(f.read_text()))[0]
 
 
 def shared_js_macros() -> dict[str, Macro] | None:
@@ -618,6 +621,17 @@ def extract_tex(path: Path, extra_local: dict[str, Macro] | None = None) -> Sour
                     out.refs.append(Ref(kind, t.strip(), line_of(src, i)))
                 i = m.end()
                 continue
+            # a text macro whose body holds maths (overview: \exresid -> $2\times10^{-8}$):
+            # LaTeX sets its formulas where the macro is used, so they count there
+            mm = re.match(r"\\[A-Za-z@]+", src[i:])
+            if mm:
+                mac = out.macros.get(mm.group(0))
+                if mac is not None and mac.nargs == 0 and "$" in mac.body:
+                    body = "".join(mac.body)
+                    for fm in re.finditer(r"\$([^$]+)\$", body):
+                        out.formulas.append(Formula(fm.group(1), False, line_of(src, i)))
+                i += mm.end()
+                continue
             i += 2
             continue
         if c == "$":
@@ -840,7 +854,9 @@ class _HTMLScan(HTMLParser):
             self.hrefs.append((a["href"][1:], line))
         in_nav = self._in("nav")
         in_math = self._in("math")
-        if tag == "math" and not in_nav:
+        if tag == "math" and "math-cont" in cls:
+            pass  # the continuation of a split inline formula: its TeX is the piece before it
+        elif tag == "math" and not in_nav:
             self.math_open.append({"display": a.get("display") == "block", "line": line, "tex": None,
                                    "depth": len(self.stack) + 1})
         if tag == "annotation" and self.math_open and a.get("encoding") == "application/x-tex":
@@ -1090,9 +1106,10 @@ def compare_refs(src: Source, html: HPart, all_ids: set[str], res: Result) -> No
             h = hrefs[j]
             res.ref_problems.append(f"HTML line {h[3]}: link {h[0]} {h[1]} {h[2]!r} has no reference in the source at this position")
             j += 1
-    # every referenced label is an id
+    # every referenced label is an id: of this part, or (a label of another node, which LaTeX's
+    # global labels allowed) of another part of the same HTML file
     targets = {r.target for r in src.refs if r.kind in ("eq", "ref")}
-    nids = {_nlabel(x) for x in html.ids}
+    nids = {_nlabel(x) for x in set(html.ids) | set(all_ids)}
     for t in sorted(targets):
         if not any(x.endswith(_nlabel(t)) for x in nids):
             res.ref_problems.append(f"{rel}: label {t!r} is referenced but no id of the HTML carries it")
@@ -1116,17 +1133,25 @@ def node_sources() -> dict[str, Path]:
     for p in sorted((ROOT / "nodes").glob("*.tex")):
         if p.name in ("main.tex", "macros.tex"):
             continue
+        if p.stem in out:
+            # both exist: the .tex is node <id>, the .md its companion note <id>-note
+            # (print/FORMAT.md, deviation 7), a section of the collection of its own
+            out[f"{p.stem}-note"] = out[p.stem]
         out[p.stem] = p  # .tex wins when both exist (it is the source of truth until the switch)
     return out
 
 
 def documents() -> list[tuple[str, Path, str]]:
     """(name, source, html doc) for every document."""
-    docs = [("dictionary", ROOT / "dictionary.tex", "dictionary"),
-            ("summary", ROOT / "summary/summary.tex", "summary"),
-            ("plan", ROOT / "plan/plan.tex", "plan")]
-    if (ROOT / "overview/overview.tex").exists():
-        docs.append(("overview", ROOT / "overview/overview.tex", "overview"))
+    # the .tex, or after the switch (print/SWITCH.md) the house Markdown that replaced it
+    docs = []
+    for name, tex in (("dictionary", "dictionary.tex"), ("summary", "summary/summary.tex"),
+                      ("plan", "plan/plan.tex"), ("overview", "overview/overview.tex")):
+        p = ROOT / tex
+        if not p.exists() and p.with_suffix(".md").exists():
+            p = p.with_suffix(".md")
+        if p.exists() or name != "overview":
+            docs.append((name, p, name))
     for nid, p in node_sources().items():
         docs.append((nid, p, "nodes"))
     # native house Markdown (no .tex behind it): the source itself against its HTML, formula for
@@ -1134,14 +1159,16 @@ def documents() -> list[tuple[str, Path, str]]:
     # fixture is checked when its HTML has been built.
     for name, rel in NATIVE.items():
         p = ROOT / rel
-        if p.exists() and (name != "native-fixture" or (BUILD / "print" / f"{name}.html").exists()):
+        if p.exists() and (name not in TEST_DOCS or (BUILD / "print" / f"{name}.html").exists()):
             docs.append((name, p, name))
     return docs
 
 
 # the native documents of print/render/render.mjs (DOCS[name].src)
 NATIVE = {"rebit-paper": "rebit/paper.md", "rebit-summary": "rebit/summary.md",
-          "native-fixture": "print/test/fixtures/native/fixture.md"}
+          "native-fixture": "print/test/fixtures/native/fixture.md",
+          "layout-fixture": "print/test/fixtures/layout/layout.md"}
+TEST_DOCS = ("native-fixture", "layout-fixture")   # checked only when their HTML has been built
 
 
 def load_source(path: Path) -> Source:
@@ -1381,7 +1408,7 @@ def cross_check_report(path: Path, results: list[Result]) -> dict | None:
     by = {r.doc: r for r in results}
     totals: dict[str, int] = {}
     for r in results:
-        key = r.doc if r.doc in ("dictionary", "summary", "plan", "overview") else "nodes"
+        key = r.doc if r.doc in ("dictionary", "summary", "plan", "overview") or r.doc in NATIVE else "nodes"
         totals[key] = totals.get(key, 0) + r.n_html
     docs = rep.get("docs", rep) if isinstance(rep, dict) else {}
     if isinstance(docs, list):

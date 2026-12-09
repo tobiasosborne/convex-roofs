@@ -106,7 +106,20 @@ const toggle = `(function () {
 const eqtags = fs.readFileSync(path.join(HERE, 'render', 'eqtags.js'), 'utf8').replace(/^\/\/.*\n/gm, '');
 // hooks (FORMAT.md "Figures"): a figure's data-web / data-film / data-url travel in the markup;
 // the live page or the film player replaces the picture here in phase 2, not yet
-const body = article;
+// links: the page is one file, so a link may only point inside it (#id of an element here) or
+// be an absolute address. A link to another document of the project (nodes.html#rf-duality,
+// dictionary.html#…), or to an id this page lacks, keeps its text and its class and loses its
+// href: <a class="ref ref-node" href="nodes.html#x">x</a> → <span class="ref ref-node">x</span>.
+const ids = new Set([...article.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]));
+let unlinked = 0;
+const body = article.replace(/<a\b([^>]*)>([\s\S]*?)<\/a>/g, (all, attrs, inner) => {
+	const href = attrs.match(/\shref="([^"]*)"/)?.[1];
+	if (href === undefined) return all;
+	if (/^[a-z][a-z0-9+.-]*:/i.test(href)) return all;                       // https:, mailto:, …
+	if (href.startsWith('#') && ids.has(decodeURIComponent(href.slice(1)))) return all;
+	unlinked++;
+	return `<span${attrs.replace(/\s(href|target|rel)="[^"]*"/g, '')}>${inner}</span>`;
+});
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const html = `<!doctype html>
 <html lang="en" data-direction="series">
@@ -143,4 +156,4 @@ fs.mkdirSync(OUT, { recursive: true });
 const out = path.join(OUT, `${doc}.html`);
 fs.writeFileSync(out, html);
 const kb = Math.round(fs.statSync(out).size / 1024);
-console.log(`single ${doc}: wrote ${path.relative(process.cwd(), out)} (${kb} kB, title "${title}", ${fontFiles.length} faces${subsetFonts ? ', text faces subset' : ''})`);
+console.log(`single ${doc}: wrote ${path.relative(process.cwd(), out)} (${kb} kB, title "${title}", ${fontFiles.length} faces${subsetFonts ? ', text faces subset' : ''}${unlinked ? `, ${unlinked} link(s) to other documents kept as text` : ''})`);

@@ -1,0 +1,123 @@
+#!/usr/bin/env bash
+# bin/roofs-check — every check of the print pipeline in one command (print/README.md).
+#
+#   bin/roofs-check [--quick]
+#
+#   1. the converter's tests       .venv/bin/python -m pytest print/test
+#   2. the renderer's tests        node --test print/render/test/*.test.mjs
+#   3. the fidelity check's tests  .venv/bin/python -m pytest print/check/test_fidelity.py
+#                                  (it checks native Markdown too: print/test/fixtures/native)
+#   4. the stress test             bin/roofs-pdf --all --proof: no warning, no fallback face, no
+#                                  unresolved reference, no display set smaller without a report line
+#   5. the fixtures                bin/roofs-pdf native-fixture layout-fixture --strict, and the
+#                                  layout fixture's rules fire (lead-in kept, figure floated, wide
+#                                  figure in the left and the right margin)
+#   6. determinism                 every document built a second time from the same HTML, into a
+#                                  temporary directory: every page image the same as the first
+#                                  (a document that fails on a fault of its source has no pages:
+#                                  its errors, warnings and notes, each with its page, must agree)
+#   7. the single-file contract    node print/check/single.mjs print/out/artifacts/*.html
+#
+#   --quick   steps 1–3 and 7 only (a minute; no PDF is built)
+#
+# Every step runs whatever the one before did; the exit status is non-zero if any step failed,
+# and the summary at the end names each failure.
+set -uo pipefail
+cd "$(dirname "$0")/.."
+quick=0
+for a in "$@"; do
+  case "$a" in
+    --quick) quick=1 ;;
+    -h|--help) sed -n '2,24p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+    *) echo "roofs-check: unknown argument $a" >&2; exit 2 ;;
+  esac
+done
+
+red=$'\e[31m' ; grn=$'\e[32m' ; dim=$'\e[2m' ; off=$'\e[0m'
+failed=() ; passed=()
+run() { # run <name> <command…>
+  local name="$1"; shift
+  echo "${dim}━━ $name: $*${off}"
+  if "$@"; then passed+=("$name"); else failed+=("$name"); echo "${red}✗ $name failed${off}"; fi
+}
+
+run "converter tests" bin/light -- .venv/bin/python -m pytest -q print/test
+run "renderer tests" bin/light -- node --test print/render/test/*.test.mjs
+run "fidelity tests" bin/light -- .venv/bin/python -m pytest -q print/check/test_fidelity.py
+
+if (( ! quick )); then
+  run "stress test" bin/roofs-pdf --all --proof
+
+  fixtures() {
+    bin/roofs-pdf native-fixture layout-fixture --strict --proof || return 1
+    node -e '
+      const r = require("./print/.work/layout-fixture/report.json");
+      const n = r.notes ?? [], want = {
+        "a lead-in line kept with its display": /the last line of the lead-in before display/,
+        "a lead-in paragraph kept with its display": /the lead-in paragraph before display/,
+        "a figure floated": /^figure fig-\S+ floats past/,
+        "a wide figure in the left margin": /into the outer margin \(left\)/,
+        "a wide figure in the right margin": /into the outer margin \(right\)/,
+      };
+      let bad = 0;
+      for (const [what, re] of Object.entries(want)) if (!n.some((x) => re.test(x))) { console.error(`✗ layout fixture: no note for ${what}`); bad++; }
+      if (bad) process.exit(1);
+      console.log(`layout fixture: ${Object.keys(want).length} rules fire, ${r.pages} pages, ${(r.warnings ?? []).length} warnings`);'
+  }
+  run "fixtures" fixtures
+
+  determinism() {
+    local tmp; tmp=$(mktemp -d "${TMPDIR:-/tmp}/roofs-check.XXXXXX")
+    local docs=() d w
+    for d in dictionary nodes summary plan overview rebit-paper rebit-summary native-fixture layout-fixture; do
+      # every document the steps above built from the HTML as it is now: its proof pages, or, if
+      # its build failed on a fault of a source, its report
+      w=print/.work/$d
+      [[ -f print/build/print/$d.html ]] || continue
+      if [[ -d $w/pages && $w/pages -nt print/build/print/$d.html ]] || [[ -f $w/report.json && $w/report.json -nt print/build/print/$d.html ]]; then docs+=("$d"); fi
+    done
+    (( ${#docs[@]} )) || { echo "determinism: nothing to compare (the steps above built nothing)"; return 1; }
+    # the second build (a document that failed fails again)
+    bin/light -m 6 -- node print/build.mjs "${docs[@]}" --proof --work="$tmp/work" --out="$tmp/out" > "$tmp/build.log" 2>&1
+    local bad=0 n=0 nd=0 f g a b
+    for d in "${docs[@]}"; do
+      a=print/.work/$d/pages b=$tmp/work/$d/pages
+      if [[ ! -d $a ]]; then
+        # failed both times: the layout's decisions must be the same, page for page (each error,
+        # warning and note names its page: a display too wide, a lead-in kept, a figure floated)
+        node -e '
+          const [x, y] = process.argv.slice(1).map((f) => require(f));
+          const key = (r) => JSON.stringify([r.ok, r.errors, r.warnings, r.notes]);
+          if (key(x) !== key(y)) { console.log(`determinism: ${x.doc}: the two builds decided differently`); process.exit(1); }
+          console.log(`determinism: ${x.doc}: failed both times on its sources, with the same ${x.errors.length} errors, ${x.warnings.length} warnings and ${x.notes.length} notes (no pages to compare)`);' \
+          "$PWD/print/.work/$d/report.json" "$tmp/work/$d/report.json" || bad=1
+        nd=$((nd + 1)); continue
+      fi
+      [[ -d $b ]] || { echo "determinism: $d: built the first time, failed the second (log: $tmp/build.log)"; bad=1; continue; }
+      if [[ "$(ls "$a")" != "$(ls "$b")" ]]; then echo "determinism: $d: the page counts differ ($(ls "$a" | wc -l) and $(ls "$b" | wc -l))"; bad=1; continue; fi
+      for f in "$a"/*.png; do
+        g="$b/$(basename "$f")"; n=$((n + 1))
+        cmp -s "$f" "$g" && continue
+        # not the same bytes: the same pixels?
+        local ae; ae=$(compare -metric AE "$f" "$g" null: 2>&1 >/dev/null)
+        [[ "$ae" == 0 ]] && continue
+        echo "determinism: $d: $(basename "$f") differs in ${ae} pixels"; bad=1
+      done
+    done
+    (( bad )) || { echo "determinism: ${#docs[@]} documents built twice: $n page images identical ($(( ${#docs[@]} - nd )) documents), $nd failing document(s) with the same decisions"; rm -rf "$tmp"; }
+    return $bad
+  }
+  run "determinism" determinism
+fi
+
+singles() {
+  local files=(print/out/artifacts/*.html)
+  [[ -e "${files[0]}" ]] || { echo "no single-file pages in print/out/artifacts/"; return 0; }
+  bin/light -- node print/check/single.mjs "${files[@]}"
+}
+run "single-file contract" singles
+
+echo
+for p in "${passed[@]}"; do echo "${grn}✓ $p${off}"; done
+for f in "${failed[@]}"; do echo "${red}✗ $f${off}"; done
+(( ${#failed[@]} == 0 ))

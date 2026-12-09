@@ -186,7 +186,9 @@ class Out:
 
 
 LIST_START = re.compile(r"^(\s*)(([-+*])(\s|$)|(\(?)([0-9]+|[a-zA-Z]|[ivxlcdmIVXLCDM]+)([.)])(\s|$)|"
-                        r"#|>|:|\||=+\s*$|-+\s*$)")
+                        r"#|>|:|\||=+\s*$|-+\s*$|\(?@[\w-]*[.)](\s|$))")
+# `@label.`, `(@label)` at a line start: pandoc's example-list marker (extension example_lists);
+# every citation @label in the file would then print the example's number instead of (3)
 
 
 def finish_para(s: str) -> str:
@@ -218,6 +220,10 @@ def finish_para(s: str) -> str:
 
 def escape_line_start(line: str) -> str:
     """Escape the punctuation that would make a line start a list, heading, quote, table or rule."""
+    m = re.match(r"^(\(?)@([\w-]*)([.)])", line)
+    if m:
+        # a reference that would open an example list: bracketed, it stays a reference
+        return f"{m.group(1)}[@{m.group(2)}]{line[m.end(2):]}"
     m = re.match(r"^(\(?)([0-9]+|[a-zA-Z]|[ivxlcdmIVXLCDM]+)([.)])", line)
     if m:
         if m.group(1):
@@ -1634,6 +1640,10 @@ class Converter:
         self.close_check()
         body = self.out.result()
         body = self.resolve_refs(body)
+        # references in front-matter values (a node's "depends" argument cites equations too)
+        for k, v in list(self.meta.items()):
+            if isinstance(v, str) and REF_OPEN in v:
+                self.meta[k] = self.resolve_refs(v)
         return self.front_matter() + "\n" + body + "\n"
 
     def math_macros_used(self) -> set:
@@ -1688,6 +1698,10 @@ class Converter:
             if nxt[:1].isalnum() or nxt[:1] == "_" or (nxt[:1] and nxt[:1] in ":.#$%&-+?<>~/"
                                                          and (nxt[1:2].isalnum() or nxt[1:2] == "_")):
                 return f"[@{hid}]"
+            # at a line start, `@id.` or `@id)` opens a pandoc example list: bracket it
+            st = m.start()
+            if (st == 0 or m.string[st - 1] == "\n") and nxt[:1] in (".", ")") and re.fullmatch(r"[\w-]+", hid):
+                return f"[@{hid}]"
             return f"@{hid}"
         for k, hid in self.labels.items():
             if hid in self.fig_numbers:
@@ -1704,6 +1718,10 @@ class Converter:
             m["doc"] = self.kind
             for k, v in DOCS.get(self.kind, {}).items():
                 m.setdefault(k, v)
+        if self.kind == "node" and "id" not in m:
+            # a node file without \nodehead (a fragment) still names itself, so the Markdown is a
+            # node in the house format after the switch
+            m["id"] = Path(self.rel).stem
         m["source"] = self.rel
         for k in order:
             if k in m:
@@ -1753,7 +1771,37 @@ def indent(s: str, w: int) -> str:
 
 # ── node Markdown files (nodes/<id>.md): normalised, front matter added ───────────────────────
 
+HOUSE_KEY = re.compile(r"^(id|doc):[ \t]*\S", re.M)
+
+
+def house_md(path: Path, nid: str | None = None) -> str | None:
+    """A file already in the house format (its front matter has `id:` or `doc:`): itself, with
+    `source:` set to its path, so nothing the author wrote (title, status_note, depends, macros)
+    is rebuilt from dag.md. None if the file is not in the house format."""
+    text = path.read_text()
+    rel = str(path.resolve().relative_to(REPO))
+    if not text.startswith("---\n"):
+        return None
+    end = text.find("\n---", 4)
+    if end < 0:
+        raise TexError(rel, 1, "front matter not closed")
+    fm, body = text[4:end], text[end:]
+    if not HOUSE_KEY.search(fm):
+        return None
+    m = re.search(r'^id:[ \t]*"?([^"\n]*?)"?[ \t]*$', fm, re.M)
+    if nid and m and m.group(1) != nid:
+        raise TexError(rel, 2, f"front matter id {m.group(1)!r} is not the file name's {nid!r}")
+    if re.search(r"^source:", fm, re.M):
+        fm = re.sub(r"^source:.*$", f"source: {yq(rel)}", fm, count=1, flags=re.M)
+    else:
+        fm = fm.rstrip("\n") + f"\nsource: {yq(rel)}"
+    return "---\n" + fm + body
+
+
 def normalise_md_node(path: Path, nid: str, dag: dict, companion: str | None = None) -> str:
+    house = house_md(path, nid)
+    if house is not None:
+        return house
     text = path.read_text()
     rel = str(path.resolve().relative_to(REPO))
     meta = {}
@@ -1813,7 +1861,15 @@ def kind_of(path: Path) -> str:
 def convert_file(path: Path, node_ids=None, ext_labels=None) -> str:
     if ext_labels is None:
         ext_labels = node_labels(exclude=path)
-    return Converter(path, node_ids, kind_of(path), ext_labels).run()
+    md = Converter(path, node_ids, kind_of(path), ext_labels).run()
+    # no internal placeholder may survive into the output (it would print as a stray mark)
+    for ch, name in ((PROT_OPEN, "protect"), (PROT_CLOSE, "protect"), (REF_OPEN, "reference"), (REF_CLOSE, "reference")):
+        esc = "\\u%04x" % ord(ch)
+        if ch in md or esc in md:
+            k = md.find(ch) if ch in md else md.find(esc)
+            raise TexError(Path(path).resolve().relative_to(REPO) if Path(path).resolve().is_relative_to(REPO) else path,
+                           0, f"internal {name} placeholder left in the output near: {md[max(0, k - 40):k + 20]!r}")
+    return md
 
 
 def node_labels(exclude: Path | None = None, node_ids=None) -> dict:
@@ -1844,8 +1900,13 @@ def node_files() -> tuple[dict[str, Path], dict[str, tuple[Path, str]]]:
             nodes[p.stem] = p
     for p in files:
         if p.suffix == ".md":
+            # a note: beside a .tex of the same id (before the switch), or a file that names its
+            # node in the front matter, `companion: <id>` (after it: nodes/<id>-note.md)
+            m = re.search(r'^companion:[ \t]*"?([\w-]+)"?', p.read_text()[:2000], re.M)
             if p.stem in nodes:
                 notes[p.stem + "-note"] = (p, p.stem)
+            elif m and p.read_text().startswith("---\n"):
+                notes[p.stem] = (p, m.group(1))
             else:
                 nodes[p.stem] = p
     return nodes, notes
@@ -1867,17 +1928,34 @@ def run_all() -> int:
             md = fn()
         except TexError as e:
             errors.append(str(e))
+            # never leave the last good conversion behind: a stale copy would be built as if current
+            if out.exists():
+                out.unlink()
             return
         out.write_text(md)
         written.append(out)
 
+    def source(tex: Path):
+        """A document's source: its .tex, or after the switch (print/SWITCH.md) the house
+        Markdown beside it, which is taken as it stands."""
+        md = tex.with_suffix(".md")
+        if tex.exists():
+            return lambda: convert_file(tex, node_ids, ext)
+        if md.exists():
+            def take():
+                out = house_md(md)
+                if out is None:
+                    raise TexError(str(md.relative_to(REPO)), 1, "no house front matter (doc: …)")
+                return out
+            return take
+        return None
+
     docs = {"dictionary": REPO / "dictionary.tex", "summary": REPO / "summary/summary.tex",
             "plan": REPO / "plan/plan.tex", "overview": REPO / "overview/overview.tex"}
     for name, src in docs.items():
-        if src.exists():
-            emit(BUILD / f"{name}.md", lambda src=src: convert_file(src, node_ids, ext))
-        elif (BUILD / f"{name}.md").exists():
-            (BUILD / f"{name}.md").unlink()
+        fn = source(src)
+        if fn:
+            emit(BUILD / f"{name}.md", fn)
     for nid, p in nodes.items():
         if p.suffix == ".tex":
             emit(BUILD / "nodes" / f"{nid}.md", lambda p=p: convert_file(p, node_ids, ext))
@@ -1886,12 +1964,14 @@ def run_all() -> int:
     for nid, (p, comp) in notes.items():
         emit(BUILD / "nodes" / f"{nid}.md", lambda p=p, nid=nid, comp=comp: normalise_md_node(p, nid, dag, comp))
     for name, src in REPORTS.items():
-        if src.exists():
-            emit(BUILD / "reports" / f"{name}.md", lambda src=src: convert_file(src, node_ids, ext))
-    # stale node outputs (a node file removed) go
-    present = {f"{n}.md" for n in nodes} | {f"{n}.md" for n in notes}
-    for f in (BUILD / "nodes").glob("*.md"):
-        if f.name not in present:
+        fn = source(src)
+        if fn:
+            emit(BUILD / "reports" / f"{name}.md", fn)
+    # stale outputs go: everything in print/build/md/ that this run did not write (a node or
+    # report removed, a document renamed, a file left by an older converter)
+    keep = set(written) | {BUILD / "nodes" / "_order.json"}
+    for f in list(BUILD.rglob("*.md")) + list(BUILD.rglob("*.json")):
+        if f not in keep:
             f.unlink()
     # the order of the collection
     order = []

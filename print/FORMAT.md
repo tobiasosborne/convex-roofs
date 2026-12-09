@@ -13,7 +13,10 @@ Interfaces fixed by `print/PLAN.md`; this page settles the details.
 2. **Bare numbers**: `\ref{x}` becomes `[-@eq-x]` / `[-@sec-x]` (pandoc's suppress-author form):
    the number alone, no parentheses or §, as in "Section [-@sec-formation]". `\S\ref` and `\eqref`
    give `@sec-x` (§2) and `@eq-x` ((3)). A bare `@id` directly followed by a letter is bracketed
-   `[@id]`.
+   `[@id]`. So is one that starts a line and is followed by `.` or `)`: pandoc reads `@id.` or
+   `(@id)` at a line start as an example list, which turns every `@id` in the file into a
+   number; the renderer warns if it still finds one. References in the front matter
+   (`depends:`) are resolved as in the text.
 3. **Status**: `status:` is the first word of `\nodehead`'s status argument; any rest goes to
    `status_note:`. Every file also has `source:` (the path it came from).
 4. **Several proofs in one node**: step ids of the second and later proofs are prefixed `p2-`,
@@ -45,7 +48,7 @@ docnumber: "CR 1"                # identifier box; the renderer's table wins (be
 pagetitle: "The rebit in brief"  # native documents: the <title> of the single-file page, 2 to 4 words
 date: "2026-12-08 (v3, …)"       # the date line, inline Markdown
 author: "…"                      # only if the source has one
-toc: true                        # only if the source asks for a table of contents
+toc: true                        # true: a contents list; false: none; absent: one if ≥ 3 numbered sections
 source: "dictionary.tex"
 macros:                          # document-local maths macros, merged over print/macros.js
   "\\src": "\\texttt{#1}"
@@ -97,6 +100,18 @@ A native document cites a node as `[rb-toeplitz]{.node}` and another node's disp
 - **The build fails** on a missing file, a file that is not an SVG, an SVG without a `viewBox`, a
   colour that is not the palette's, text in another face, and an `@fig-…` that names no figure.
   `--tolerant` turns the figure faults into warnings.
+- **Width**, an attribute on the image, the same in print and on the web:
+  - `{#fig-x width=60%}` (up to 100 %) or a length (`width=3in`, `cm`, `mm`, `pt`, `px`, `em`):
+    the picture is set at that width, never wider than the measure; the caption keeps at least
+    24 em. On a phone (under 30 rem) the picture takes the whole width.
+  - `{#fig-x width=wide}`: in print the picture may use the outer margin as a wide display does
+    (`design/specimens/OVERFLOW.md`), to its drawn width; the caption keeps the measure. On the
+    web it is set at the measure.
+  - Any other value is a warning, and the figure is set at the measure.
+- **Where a figure lands in print.** A figure that would open a page after a hole (more than 12 %
+  of the page left empty) floats: the following text blocks move ahead of it, never past a
+  heading of level 1, another figure, a statement, a proof or the notes, and never between a
+  lead-in and its display. The build log names each move.
 - **Hooks, not built yet** (phase 2): attributes on the image are carried to the HTML as
   `data-*` on the `<figure>`:
   - `web="rebit/web/roof.html"`: an interactive page that takes the picture's place on the web;
@@ -104,9 +119,8 @@ A native document cites a node as `[rb-toeplitz]{.node}` and another node's disp
   - `film="rebit/film/roof.mp4" url="https://…"`: a film; on the web the player takes the
     picture's place; in print the SVG is its still, and the address `url` is printed under the
     caption.
-  - `width="wide"`: the picture may use the outer margin as a wide display does.
 
-  Today every one of these shows the SVG in both media and changes nothing else.
+  Today each of these shows the SVG in both media and changes nothing else.
 
 ## Blocks
 

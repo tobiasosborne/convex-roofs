@@ -470,6 +470,24 @@ local function figure_block(el, ctx)
     local v = img.attributes[k] or el.attributes[k]
     if v then extra = extra .. ' data-' .. k .. '="' .. esc(v) .. '"' end
   end
+  -- width (print/FORMAT.md "Figures"): `60%` of the measure, a length (`3in`, `8cm`, `200pt`),
+  -- or `wide` (the measure and the outer margin, as a wide display). Read by doc.css through
+  -- --fig-w on the figure; `wide` by print/paginate.js and screen.css through .figure-wide.
+  local classes = { 'figure' }
+  local w = img.attributes.width or el.attributes.width
+  if w then
+    w = w:gsub('%s+', '')
+    local pct = w:match('^(%d+%.?%d*)%%$')
+    if w == 'wide' then
+      table.insert(classes, 'figure-wide')
+    elseif pct and tonumber(pct) > 0 and tonumber(pct) <= 100 then
+      extra = extra .. ' style="--fig-w: ' .. pct .. '%"'
+    elseif (function() local u = w:match('^%d+%.?%d*(%a+)$'); return u == 'in' or u == 'cm' or u == 'mm' or u == 'pt' or u == 'px' or u == 'em' end)() then
+      extra = extra .. ' style="--fig-w: ' .. w .. '"'
+    else
+      warn('figure ' .. figno .. ' (' .. img.src .. '): width "' .. w .. '" is not a percentage up to 100%, a length or "wide"; ignored')
+    end
+  end
   local cap = pandoc.Inlines({})
   if el.caption and el.caption.long and #el.caption.long > 0 then
     cap = pandoc.utils.blocks_to_inlines(el.caption.long)
@@ -477,7 +495,7 @@ local function figure_block(el, ctx)
     cap = img.caption
   end
   local out = {
-    rawb('<figure' .. attr_html(id, { 'figure' }, extra) .. '>'),
+    rawb('<figure' .. attr_html(id, classes, extra) .. '>'),
     rawb('<div class="figure-art"><roofs-svg data-src="' .. esc(img.src) .. '" data-fig="' .. esc(id or ('fig' .. figno)) .. '"></roofs-svg></div>'),
     rawb('<figcaption><span class="fig-label">Fig. ' .. figno .. '</span> '),
     pandoc.Plain(cap),
@@ -681,6 +699,13 @@ end
 
 local function run(d)
   read_meta(d.meta)
+  -- a line starting `@label.` or `(@label)` is pandoc's example list: every @label of the file
+  -- then prints that example's number. Never wanted in the house format: a build error.
+  d:walk({ OrderedList = function(l)
+    if l.listAttributes and l.listAttributes.style == 'Example' then
+      warn('unresolved reference: a line starts with @label. or (@label), which pandoc reads as an example list; write [@label] there')
+    end
+  end })
   local m = min_header_level(d.blocks)
   -- documents: the top heading level becomes h2 (h1 is the title); nodes: h3 (h2 is the node title)
   local top = kind == 'node' and 3 or 2
@@ -710,7 +735,9 @@ local function run(d)
     title = mstr('title'), titleHtml = mhtml('title'),
     subtitle = mstr('subtitle'), subtitleHtml = mhtml('subtitle'),
     status = mstr('status'), statusNote = mhtml('status_note'), depends = mhtml('depends'),
-    companion = mstr('companion'), wantToc = mstr('toc'),
+    -- `toc: false` reaches Lua as the boolean false, which mstr would lose: kept as a string
+    companion = mstr('companion'),
+    wantToc = (type(meta.toc) == 'boolean') and tostring(meta.toc) or mstr('toc'),
     doc = mstr('doc'), shorttitle = mstr('shorttitle'), docnumber = mstr('docnumber'),
     date = mstr('date'), version = mstr('version'),
     counts = { inline = inline_count, display = display_count, numbered = numbered_count, notes = note_count, figures = figno },

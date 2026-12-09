@@ -12,7 +12,9 @@
 //   buildAll(opts)               -> report                         (what the CLI --all does)
 //
 // CLI:  node print/render/render.mjs --all [--tolerant] [--md DIR] [--out DIR]
-//       node print/render/render.mjs --doc <name> [--tolerant]
+//       node print/render/render.mjs --doc <name> [--tolerant]      (or --only a,b,…: just those)
+//   Each document's HTML print/build/print/<doc>.html and report <doc>.report.json are removed
+//   before it is rendered, so a failed render never leaves an older page to be built.
 //         <name>: nodes | dictionary | summary | plan | overview   (converted from .tex: print/build/md/)
 //                 rebit-summary | rebit-paper | native-fixture     (native house Markdown: DOCS[name].src)
 
@@ -54,6 +56,8 @@ export const DOCS = {
 	'rebit-summary': { docnumber: 'CR 8', shorttitle: 'The rebit in brief', shape: 'working', src: 'rebit/summary.md' },
 	// the test document of the native format (print/test/fixtures/native/); never built by --all
 	'native-fixture': { docnumber: 'CR 0', shorttitle: 'Native format fixture', shape: 'working', src: 'print/test/fixtures/native/fixture.md', test: true },
+	// the test document of the page-layout rules (print/test/fixtures/layout/); never built by --all
+	'layout-fixture': { docnumber: 'CR 0', shorttitle: 'Layout fixture', shape: 'journal', src: 'print/test/fixtures/layout/layout.md', test: true },
 };
 /** The documents `--all` builds, in order: the converted ones, then the native ones whose source exists. */
 export const ALL_DOCS = ['nodes', 'dictionary', 'summary', 'plan', 'overview', 'rebit-paper', 'rebit-summary'];
@@ -131,6 +135,7 @@ function makeTex(docName, macros, opts, errors, warnings) {
 				annotate: true,
 				wrap: display ? 'none' : 'tex',
 			});
+			if (!display) out = splitInline(out, src, macros) ?? out;
 			// U+203E (overline) is not in Schola Math; U+00AF (macron) is, and draws the same bar
 			// (waves/wave-04.md, ruling 2). Only the MathML is changed, never the TeX annotation.
 			out = out.replace(/(<annotation\b[\s\S]*?<\/annotation>)|\u203E/g, (m, ann) => ann ?? '\u00AF');
@@ -147,6 +152,51 @@ function makeTex(docName, macros, opts, errors, warnings) {
 			return `<span class="math-error" data-tex="${escHtml(original ?? src)}">${escHtml(original ?? src)}</span>`;
 		}
 	};
+}
+
+// ── inline formulae break where TeX breaks them ─────────────────────────────────────
+// Chromium never breaks a line inside one <math>, and Temml leaves out its soft breaks when it
+// annotates. So an inline formula is cut, as TeX would allow, after each top-level relation and
+// binary operator (Temml's wrap: 'tex' finds them) into several <math> elements with a break
+// opportunity (<wbr>) between: the first carries the semantics and the whole TeX annotation, the
+// rest are <math class="math-cont">. An operator that ends a piece keeps its infix spacing.
+function topLevel(inner, tag) {
+	// the top-level <tag>…</tag> children of inner, or null if inner holds anything else
+	const out = [];
+	let i = 0;
+	const open = new RegExp(`^<${tag}\\b[^>]*>`);
+	while (i < inner.length) {
+		const m = inner.slice(i).match(open);
+		if (!m) return null;
+		let depth = 0, j = i;
+		const re = new RegExp(`<(/?)${tag}\\b[^>]*>`, 'g');
+		re.lastIndex = i;
+		let t;
+		while ((t = re.exec(inner))) {
+			depth += t[1] ? -1 : 1;
+			if (!depth) { j = re.lastIndex; break; }
+		}
+		if (depth) return null;
+		out.push(inner.slice(i, j));
+		i = j;
+	}
+	return out;
+}
+function splitInline(annotated, src, macros) {
+	let wrapped;
+	try {
+		wrapped = temml.renderToString(src, { displayMode: false, macros: { ...macros }, throwOnError: true, annotate: false, wrap: 'tex' });
+	} catch { return null; }
+	const m = wrapped.match(/^<math>([\s\S]*)<\/math>$/);
+	if (!m) return null;
+	const pieces = topLevel(m[1], 'mrow');
+	if (!pieces || pieces.length < 2) return null;
+	const ann = annotated.match(/<annotation encoding="application\/x-tex">[\s\S]*?<\/annotation>/)?.[0];
+	if (!ann) return null;
+	const infix = (p, k) => (k < pieces.length - 1 ? p.replace(/<mo>([^<]*)<\/mo>((?:<mspace[^>]*><\/mspace>|<mspace[^>]*\/>)*)<\/mrow>$/, '<mo form="infix">$1</mo>$2</mrow>') : p);
+	return pieces.map((p, k) => (k === 0
+		? `<math><semantics><mrow>${infix(p, k)}</mrow>${ann}</semantics></math>`
+		: `<math class="math-cont">${infix(p, k)}</math>`)).join('<wbr>');
 }
 
 function renderMath(html, tex) {
@@ -280,9 +330,9 @@ export function renderDoc(mdPath, opts = {}) {
 	body = xr(body);
 	if (meta.depends) meta.depends = xr(meta.depends);
 
-	const counts = { ...(meta.counts ?? {}), math: (body.match(/<math\b/g) ?? []).length + countMath(meta) };
+	const counts = { ...(meta.counts ?? {}), math: (body.match(/<math\b(?! class="math-cont")/g) ?? []).length + countMath(meta) };
 	if (isNode && !Array.isArray(meta.targets)) rememberTargets(mdPath, meta.targets);
-	const res = { body, meta, toc: meta.toc ?? [], warnings, unresolved, mathErrors, counts, name, docName, src: mdPath, docKey: opts.docKey };
+	const res = { body, meta, toc: meta.toc ?? [], warnings, notes: [], unresolved, mathErrors, counts, name, docName, src: mdPath, docKey: opts.docKey };
 	if (opts.registry && !isNode) resolveAcrossNodes(res, opts.registry, nodeHref, opts.xrefHref);
 	res.html = isNode ? nodeSection(res, opts) : docArticle(res, opts);
 	return res;
@@ -317,8 +367,14 @@ const FIG_FONTS = {
 	'courier prime': 'var(--font-mono)', 'roofs mono': 'var(--font-mono)',
 };
 
-export function findFigure(src, mdPath) {
-	for (const base of [path.dirname(path.resolve(mdPath)), REPO]) {
+export function findFigure(src, mdPath, sourcePath = null) {
+	// beside the Markdown file; beside the file it was converted or copied from (front matter
+	// `source:`, so a native node copied into print/build/md/nodes/ keeps its relative paths);
+	// the repository root
+	const bases = [path.dirname(path.resolve(mdPath))];
+	if (sourcePath) bases.push(path.dirname(path.resolve(REPO, sourcePath)));
+	bases.push(REPO);
+	for (const base of bases) {
 		const f = path.resolve(base, src);
 		if (fs.existsSync(f)) return f;
 	}
@@ -331,6 +387,10 @@ export function inlineSvg(text, figId, problems = []) {
 	let s = text.replace(/<\?xml[\s\S]*?\?>/g, '').replace(/<!DOCTYPE[\s\S]*?>/gi, '').replace(/<!--[\s\S]*?-->/g, '')
 		.replace(/<metadata[\s\S]*?<\/metadata>/g, '').trim();
 	if (!/^<svg\b/.test(s)) { problems.push(`${figId}: the file is not an SVG`); return ''; }
+	// <title> elements go (a page has one title, in its head; an inlined SVG's own would be a
+	// second): the figure's first title becomes the accessible name of the picture, aria-label
+	const svgTitle = s.match(/<title\b[^>]*>([\s\S]*?)<\/title>/)?.[1]?.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim() ?? '';
+	s = s.replace(/<title\b[^>]*>[\s\S]*?<\/title>\s*/g, '').replace(/<title\b[^>]*\/>/g, '');
 	// ids
 	const ids = new Set([...s.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]));
 	const pre = (id) => (ids.has(id) ? `${figId}-${id}` : id);
@@ -371,17 +431,21 @@ export function inlineSvg(text, figId, problems = []) {
 		attrs = attrs.replace(/\s(width|height)="[^"]*"/g, '');
 		const st = attrs.match(/\sstyle="([^"]*)"/)?.[1] ?? '';
 		attrs = attrs.replace(/\sstyle="[^"]*"/, '');
-		return `<svg${attrs} data-fig="${figId}" class="fig-svg" role="img" style="${w ? `max-width: ${w}; ` : ''}${st}">`;
+		attrs = attrs.replace(/\saria-label="[^"]*"/, '');
+		const label = svgTitle ? ` aria-label="${escHtml(unescape(svgTitle))}"` : '';
+		return `<svg${attrs} data-fig="${figId}" class="fig-svg" role="img"${label} style="${w ? `max-width: ${w}; ` : ''}${st}">`;
 	});
 	if (foreign.size) problems.push(`${figId}: colours that are not house tokens: ${[...foreign].join(', ')} (draw with the palette of print/styles/tokens.css)`);
 	return s;
 }
 
 function inlineFigures(html, mdPath, problems) {
+	const source = frontMatter(fs.readFileSync(mdPath, 'utf8')).match(/^source:\s*(.+)$/m)?.[1];
+	const sourcePath = source ? yamlScalar(source) : null;
 	return html.replace(/<roofs-svg data-src="([^"]*)" data-fig="([^"]*)"><\/roofs-svg>/g, (_, srcEsc, fig) => {
 		const src = unescape(srcEsc);
-		const file = findFigure(src, mdPath);
-		if (!file) { problems.push(`${fig}: file not found: ${src} (looked beside ${path.relative(REPO, mdPath)} and in the repository root)`); return `<span class="figure-missing">${escHtml(src)}</span>`; }
+		const file = findFigure(src, mdPath, sourcePath);
+		if (!file) { problems.push(`${fig}: file not found: ${src} (looked beside ${path.relative(REPO, mdPath)}${sourcePath ? `, beside ${sourcePath}` : ''} and in the repository root)`); return `<span class="figure-missing">${escHtml(src)}</span>`; }
 		if (!/\.svg$/i.test(file)) { problems.push(`${fig}: ${src}: only SVG figures are supported`); return ''; }
 		return inlineSvg(fs.readFileSync(file, 'utf8'), fig, problems);
 	});
@@ -446,7 +510,9 @@ export function resolveAcrossNodes(r, registry, nodeHref = '#%s', xrefHref = nul
 		const k = r.unresolved.indexOf(key);
 		if (k >= 0) r.unresolved.splice(k, 1);
 		const w = r.warnings.findIndex((x) => x.endsWith(`unresolved reference ${key}`));
-		if (w >= 0) r.warnings[w] = `${r.docName}: ${key} is a label of ${node}, cited without its node; linked there`;
+		// resolved exactly (one node has the label): a note, not a warning
+		if (w >= 0) r.warnings.splice(w, 1);
+		(r.notes ??= []).push(`${r.docName}: ${key} is a label of ${node}, cited without its node; linked there`);
 		return `<a class="ref ref-${target.kind} ref-other" data-node="${escHtml(node)}" href="${escHtml(href)}">${escHtml(target.text)}</a>`;
 	});
 	r.body = fix(r.body);
@@ -456,7 +522,7 @@ export function resolveAcrossNodes(r, registry, nodeHref = '#%s', xrefHref = nul
 
 function countMath(meta) {
 	let n = 0;
-	for (const k of ['titleHtml', 'subtitleHtml', 'depends']) n += ((meta[k] ?? '').match(/<math\b/g) ?? []).length;
+	for (const k of ['titleHtml', 'subtitleHtml', 'depends']) n += ((meta[k] ?? '').match(/<math\b(?! class="math-cont")/g) ?? []).length;
 	return n;
 }
 
@@ -539,6 +605,7 @@ export function renderCollection(mdDir, opts = {}) {
 	const registry = new Map(nodes.map((n) => [n.name, n.meta.targets]));
 	for (const n of nodes) resolveAcrossNodes(n, registry, opts.nodeHref ?? '#%s', opts.xrefHref);
 	for (const n of nodes) warnings.push(...n.warnings);
+	const notes = nodes.flatMap((n) => n.notes ?? []);
 	const meta = {
 		title: 'Theory nodes',
 		subtitle: 'Convex roofs as measures, operators and bosons',
@@ -548,7 +615,7 @@ export function renderCollection(mdDir, opts = {}) {
 	};
 	const toc = nodes.map((n) => ({ level: 2, id: n.meta.id ?? n.name, text: n.meta.title, html: n.meta.titleHtml, status: n.status, fileStatus: n.fileStatus }));
 	const res = {
-		name: 'nodes', docName: 'nodes', meta, toc, nodes, warnings, registry,
+		name: 'nodes', docName: 'nodes', meta, toc, nodes, warnings, notes, registry,
 		unresolved: nodes.flatMap((n) => n.unresolved.map((u) => `${n.name}: ${u}`)),
 		mathErrors: nodes.flatMap((n) => n.mathErrors),
 		counts: sumCounts(nodes.map((n) => n.counts)),
@@ -574,9 +641,15 @@ function nodesContents(toc) {
 		'</ol></nav>';
 }
 
-function docContents(toc, want = false) {
+/**
+ * The contents list of an ordinary document. `want` is the front matter's `toc:`: true sets the
+ * list, false never does; unset (a converted document whose source did not say), the list is set
+ * when the document has three or more numbered sections.
+ */
+export function docContents(toc, want = null) {
 	const items = toc.filter((t) => t.level <= 3);
-	if (!want && items.filter((t) => t.level === 2 && t.num).length < 3) return '';
+	if (want === false || !items.length) return '';
+	if (want !== true && items.filter((t) => t.level === 2 && t.num).length < 3) return '';
 	let h = '<nav class="contents" aria-label="Contents"><h2 class="contents-title no-outline">Contents</h2><ol class="contents-sections">';
 	let open = false;
 	for (const t of items) {
@@ -650,7 +723,10 @@ function docArticle(r, opts) {
 		r.warnings.push(`${name}: front matter docnumber "${r.meta.docnumber}" differs from ${info.docnumber}; ${info.docnumber} used`);
 	}
 	const shorttitle = r.meta.shorttitle ?? info.shorttitle;
-	const contents = opts.contents ?? docContents(r.toc ?? [], /^(true|yes|1)$/i.test(r.meta.wantToc ?? ''));
+	const wt = String(r.meta.wantToc ?? '').trim().toLowerCase();
+	const want = /^(true|yes|on|1)$/.test(wt) ? true : /^(false|no|off|0)$/.test(wt) ? false : null;
+	if (wt && want === null) r.warnings.push(`${name}: front matter toc: "${r.meta.wantToc}" is neither true nor false; ignored`);
+	const contents = opts.contents ?? docContents(r.toc ?? [], want);
 	const source = r.src ? ` data-source="${escHtml(path.relative(REPO, r.src))}"` : '';
 	return `<article class="doc" data-doc="${escHtml(name)}" data-shape="${info.shape}" data-shorttitle="${escHtml(shorttitle)}"${source}>\n` +
 		titleBlock(r, info) + '\n' + (contents ? contents + '\n' : '') + r.body.trim() + '\n</article>';
@@ -710,18 +786,36 @@ export function buildAll(opts = {}) {
 	};
 	copyAssets(outRoot, report.warnings);
 	let registry = null;
-	for (const name of opts.only ?? ALL_DOCS) {
+	// --only: just these documents are written and reported; the collection is still rendered
+	// first (not written) when another document is asked for, because its labels resolve theirs
+	const only = opts.only ? opts.only.filter((n) => DOCS[n]) : null;
+	const list = only ? (only.some((n) => n !== 'nodes') && !only.includes('nodes') ? ['nodes', ...only] : only) : ALL_DOCS;
+	const order = list.slice().sort((a, b) => (a === 'nodes' ? -1 : b === 'nodes' ? 1 : 0));
+	const stale = (name) => {
+		// an output of an earlier run is never left to be read as this run's
+		for (const f of [`${name}.html`, `${name}.report.json`]) fs.rmSync(path.join(outDir, f), { force: true });
+	};
+	for (const name of order) {
+		const wanted = !only || only.includes(name);
 		const exists = name === 'nodes' ? fs.existsSync(path.join(mdRoot, 'nodes'))
 			: isNative(name) ? fs.existsSync(path.join(REPO, DOCS[name].src)) : fs.existsSync(path.join(mdRoot, `${name}.md`));
 		if (!exists) {
-			if (name !== 'overview' && !isNative(name)) report.warnings.push(`${name}: no Markdown in ${path.relative(REPO, mdRoot)}; not built`);
+			if (wanted) stale(name);
+			if (wanted && name !== 'overview' && !isNative(name)) report.warnings.push(`${name}: no Markdown in ${path.relative(REPO, mdRoot)}; not built`);
+			else if (wanted && only && isNative(name)) report.warnings.push(`${name}: the source ${DOCS[name].src} does not exist; not built`);
 			continue;
 		}
 		const entry = { file: `print/${name}.html` };
+		if (wanted) stale(name);
 		try {
 			const r = printDocument(name, { ...opts, mdRoot, registry });
 			if (name === 'nodes') registry = r.registry;
+			if (!wanted) continue;
 			fs.writeFileSync(path.join(outDir, `${name}.html`), r.page);
+			fs.writeFileSync(path.join(outDir, `${name}.report.json`), JSON.stringify({
+				doc: name, generated: report.generated, warnings: r.warnings, notes: r.notes ?? [],
+				unresolved: r.unresolved.map((u) => `${name}: ${u}`), mathErrors: r.mathErrors,
+			}, null, 1) + '\n');
 			Object.assign(entry, {
 				ok: true,
 				counts: r.counts,
@@ -736,6 +830,7 @@ export function buildAll(opts = {}) {
 			report.unresolved.push(...r.unresolved.map((u) => `${name}: ${u}`));
 			report.mathErrors.push(...r.mathErrors);
 		} catch (e) {
+			if (!wanted) { report.warnings.push(`${name} (rendered for its labels only): ${e.message.split('\n')[0]}`); continue; }
 			report.ok = false;
 			entry.ok = false;
 			entry.error = e.message;
@@ -755,6 +850,7 @@ function main(argv) {
 	const val = (flag) => { const k = argv.indexOf(flag); return k >= 0 ? argv[k + 1] : undefined; };
 	if (val('--md')) opts.mdRoot = path.resolve(val('--md'));
 	if (val('--out')) opts.outRoot = path.resolve(val('--out'));
+	if (val('--only')) opts.only = val('--only').split(',').map((x) => x.trim()).filter(Boolean);
 	if (argv.includes('--all')) {
 		const rep = buildAll(opts);
 		for (const [name, d] of Object.entries(rep.docs)) {
@@ -765,25 +861,21 @@ function main(argv) {
 		console.log(`report: ${path.relative(process.cwd(), path.join(opts.outRoot ?? BUILD, 'print', 'report.json'))}`);
 		return rep.ok ? 0 : 1;
 	}
-	const doc = val('--doc');
-	if (doc) {
-		try {
-			const r = printDocument(doc, opts);
-			const assetWarnings = [];
-			copyAssets(opts.outRoot ?? BUILD, assetWarnings);
-			for (const w of assetWarnings) console.warn(`\x1b[33mwarn\x1b[0m ${w}`);
-			const outDir = path.join(opts.outRoot ?? BUILD, 'print');
-			fs.mkdirSync(outDir, { recursive: true });
-			fs.writeFileSync(path.join(outDir, `${doc}.html`), r.page);
-			for (const w of r.warnings) console.warn(`\x1b[33mwarn\x1b[0m ${w}`);
-			console.log(`ok   ${doc}: ${r.counts.math} formulas`);
-			return 0;
-		} catch (e) {
-			console.error(e.message);
-			return 1;
+	const doc = val('--doc') ?? (opts.only ? null : undefined);
+	if (doc || opts.only) {
+		// one document (or --only a,b): rendered as --all renders it (the collection's labels in
+		// force), its HTML and its report written, stale ones removed
+		const rep = buildAll({ ...opts, only: opts.only ?? [doc] });
+		let ok = rep.ok;
+		for (const [name, d] of Object.entries(rep.docs)) {
+			if (d.ok) console.log(`ok   ${name}: ${d.maths} formulas, ${d.unresolved.length} unresolved, ${d.warnings.length} warnings`);
+			else console.error(`FAIL ${name}:\n${d.error}`);
 		}
+		for (const n of opts.only ?? [doc]) if (!rep.docs[n]) { ok = false; console.error(`FAIL ${n}: not built`); }
+		for (const w of rep.warnings) console.warn(`\x1b[33mwarn\x1b[0m ${w}`);
+		return ok ? 0 : 1;
 	}
-	console.error('usage: node print/render/render.mjs --all [--tolerant] [--md DIR] [--out DIR]\n       node print/render/render.mjs --doc <name> [--tolerant]');
+	console.error('usage: node print/render/render.mjs --all [--tolerant] [--md DIR] [--out DIR]\n       node print/render/render.mjs --doc <name> | --only <a,b,…> [--tolerant]');
 	return 2;
 }
 

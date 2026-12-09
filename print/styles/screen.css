@@ -179,3 +179,10 @@ a { color: inherit; }
   .site-head nav, .theme-toggle, .skip, .site-foot { display: none !important; }
   .site-main { padding: 0; }
 }
+
+/* a figure the source sets narrower ({width=60%}) takes the full measure on a phone, where 60 %
+   would make its labels too small to read */
+@media (max-width: 30rem) {
+  .doc figure.figure .figure-art { width: 100%; }
+  .doc figure.figure[style*="--fig-w"] figcaption { max-width: 100%; }
+}

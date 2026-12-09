@@ -456,9 +456,13 @@
    small size, ink_2. The SVG is inline: its colours are the palette's custom properties, so it
    follows dark mode. */
 .doc figure.figure { margin: calc(1 * var(--lead)) 0 calc(0.9 * var(--lead)); }
-.doc figure.figure .figure-art { margin: 0; }
+/* a width asked for in the source ({width=60%}, {width=3in}: --fig-w on the figure) sets the
+   picture's width; its caption keeps at least 24 em (or the measure), so a small picture does not
+   squeeze its words. {width=wide}: print/paginate.js lets it into the outer margin. */
+.doc figure.figure .figure-art { margin: 0; width: var(--fig-w, 100%); max-width: 100%; }
 .doc figure.figure svg.fig-svg { width: 100%; height: auto; overflow: visible; }
 .doc figure.figure figcaption { margin-top: calc(0.45 * var(--lead)); max-width: 100%; hyphens: manual; }
+.doc figure.figure[style*="--fig-w"] figcaption { max-width: max(var(--fig-w), min(24em, 100%)); }
 .doc .fig-label { font-weight: 700; color: var(--c-ink); margin-right: 0.45em; font-variant-numeric: lining-nums; }
 .doc a.ref-fig { white-space: nowrap; }
 .doc .figure-missing { font-family: var(--font-mono); color: var(--c-accent); }
