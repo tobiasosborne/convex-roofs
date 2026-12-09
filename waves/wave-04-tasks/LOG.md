@@ -24,7 +24,9 @@ Muse = `muse` `muse-wonder-full-1.0` high. At most one Neon and one Muse running
 | 09:28 | author rb-bosons (vital) | rb-bosons.md | Astra | …5d | done ≈09:45; draft committed 3950b07; corrects seed §6.2 (main diagonal fixes the Y marginal); Neon idea 1 proved (one k-body operator attains the roof at every N ≥ k); quadratic levels; entropy (log N)/N |
 | 09:37 | summary v1 through the pipeline | summary-1.md | Opus | …c7 | done ≈09:47; committed 9e51ecf; 4 pages, PDF no warning, fidelity OK; single file fails checker (inlined SVG titles); 5 pipeline faults reported |
 | 09:37 | critic of figures 1–4, round 1 | critic-fig-r1.md | Muse | …87a | done ≈09:41; roof-hull 5, tilings 7, ensemble-dual 5, entropy-roof 4 (of 10) |
-| 09:39 | figures revision after critique r1 | fig-r2.md | Opus | …a3ca3 | running |
+| 09:39 | figures revision after critique r1 | fig-r2.md | Opus | …a3ca3 | done ≈09:55; committed c82d501; all 11 findings answered; new ensembles.svg |
 | 09:44 | rb-shape: revise after r1 | rb-shape-fix1.md | Astra | …802 | running |
 | 09:46 | review rb-bosons r1 (vital) | review-rb-bosons-r1.md | Opus (fresh) | …4a6 | running |
 | 09:47 | pipeline phase 2 (faults from the summary; --all; determinism; roofs-check; README; SWITCH on a copy) | pipe-2.md | Opus | …081 | running |
+| 09:48 | summary v1.1: captions and order for the revised figures | summary-2.md | Opus | …e4e | running |
+| 09:48 | critic of figures, round 2 | critic-fig-r2.md | Muse | …bae | running |
