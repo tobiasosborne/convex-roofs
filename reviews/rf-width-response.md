@@ -64,3 +64,28 @@ scripts pass all their checks. The node compiles inside a copy of `nodes/main.te
 The uniqueness of the best observable for cos kθ on the circle is not claimed, and nothing depends on
 it: (iii) needs only that W = 0 is best. The closed form that the `cos 3θ` widths outside the hexagon
 seem to follow along the real axis is not stated in the node.
+
+## Round 2
+
+Author: Claude Opus 5.5, 2026-12-09. Review: `reviews/rf-width.md` (GPT-6.2 Astra, round 1, FIX NEEDED, no blockers).
+Copies of the round-1 texts in `scratch/rf-width/`: `rf-width.before-round2.tex`, `check_rf-width.before-round2.py`,
+`circle_rf-width.before-round2.py`, `summary.before-round2.txt`, `circle.before-round2.txt`. Both scripts were rerun
+with `--write-runs` (labels and the upper-side numbers changed); both pass all checks. `runs/rf-width/circle.txt`
+changed only in the column label and one added line; its numbers are identical. The node compiles in
+`scratch/rf-width/main.tex` (a copy of `nodes/main.tex` with this node only), with no error and no overfull line.
+
+| Finding | Done | One line |
+|---|---|---|
+| Major 1: sampled extrema given the force of bounds; contacts | applied, with a real bound | `check_rf-width.py` now certifies the upper side: extremes of the residual on a θ–φ covering grid (4001 × 8000, geodesic radius h = π/8000 + π/8000) widened by (L_f + \|b\|)h, with L_f = 2, 1/(2δ), 3/2 derived in the docstring. So a ∈ [a_grid, a_cert] and w ∈ [w_grid, w_cert] are genuine brackets, and the three tests of (iv) now use only them. The sampled values remain in the summary, labelled "sampled estimate, not a bound". The pair LP's ensembles are now said to sit on the *grid contacts*, in the script, the summary, and the node, which explains why these are not continuum contacts. |
+| Major 1: the mixed cost | applied | Its exact value a = ½ (the reviewer's argument: \|xz\| ≤ (1−y²)/2, antipodal pairs on (1,0,±1)/√2) is in the node and in the script, which checks that a_grid ≤ ½ ≤ a_cert (0.4999832 ≤ ½ ≤ 0.501178). |
+| Major 2: Sukhorukova–Ugon–Yost (5)–(7) | applied | Theorems 2.2–2.3 are cited in words only. The remark states the correction: conv(G⁺ ∪ (−G⁻)) for (5)–(6), and (7) is empty as printed (first coordinates ±1). It says nothing rests on their formulas, and that the criterion is proved here in both directions. "Need only compactness, so their criterion also holds" is removed. Checked against `refs/sukhorukova-…/paper.txt` §2.1–2.2. |
+| Minor: count three on the circle for continuous f | applied | Now cites `rb-analysis`, Statement 1, steps 1.1–1.3 (supporting plane, contacts, mean in their hull), plus affine dependence in the plane. One point on the rim. `rb-toeplitz` Statement 4 is dropped from this use and from the header. |
+| Minor: cos²θ chords | applied | Cites `rb-closed`, Statement 1, applied to f and −f. |
+| Minor: circle header tolerances; "best 2 sh" | applied | The docstring now states the tolerances as coded: two-sided 1e-4, one-sided 1e-6, exact 1e-6 / 1e-4. The column is renamed "max 2 sh (grid)" with a footnote line saying that the exact best value inside the hexagon is 2 (σ_* = ρ), and the JSON key is renamed to match. The node says the same. |
+| Minor: sphere at every Bloch vector; `qb-moments` | applied | The end of "On the circle" gives w = 1 − \|r\|² for n_z² at every r (`rb-beyond`, St. 1, f and −f). It cites `qb-moments`, St. 2, as the exact route for both roofs of the cubic example (not used here). The remark "What is and is not established" points to this. |
+| Book: r² + 1 total atoms | applied, credited | The proof the node had declined in wave 5 is now given in "Is this the natural form?": Carathéodory in the r²-dimensional space of Hermitian matrices, trace forces ½ on each side, and doubling gives extremal ensembles of a (possibly different) widest state. Also there: four on the circle, and not at every widest state (cos 3θ needs three points on each side at the centre). |
+| Elementary: "apothem" | applied | Glossed at its first use: "apothem (distance from the centre to a side)". |
+
+Changed numbers in the node: none are typed in by hand. The two included files `runs/rf-width/summary.txt` and
+`runs/rf-width/circle.txt` are regenerated. The rewritten Check paragraph quotes only parameters: grid sizes, h, the
+Lipschitz bounds, seeds, and tolerances.

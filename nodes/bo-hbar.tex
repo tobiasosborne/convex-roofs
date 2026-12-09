@@ -230,9 +230,9 @@ $\tilde a^{\dagger m}\tilde a^n$, with every $\tilde a_k^\dagger$ to the left of
 $J_x$ be a Poisson random variable of mean $x$ and
 \[
  \begin{gathered}
-  \Xi_M(x)=\Big(\E\big[(J_x)_M\big(\tfrac{x^2}4+\tfrac{J_x(J_x-1)}2\big)^2\big]\Big)^{1/2} \\
+  \Xi_M(x)=\Big(\E\big[(J_x)_M\big(\tfrac{x^4}{16}+\tfrac{J_x^2(J_x-1)^2}4\big)\big]\Big)^{1/2} \\
   +M\Big(\E\big[(J_x)_MJ_x^2\big]\Big)^{1/2}, \\
-  \Xi_0(x)=\Big(\tfrac9{16}x^4+x^3+\tfrac12x^2\Big)^{1/2}.
+  \Xi_0(x)=\Big(\tfrac5{16}x^4+x^3+\tfrac12x^2\Big)^{1/2}.
  \end{gathered}
 \]
 Each $\Xi_M$ is a sum of two square roots of polynomials in $x$, and $\Xi_M(0)=0$.
@@ -245,13 +245,16 @@ Under \usehyp{H1}, \usehyp{H2}:
  \mathcal E_N\ket{\hat z_N(v);N}=(1+\varsigma/N)^{-N/2}\sum_{j=0}^Nc_{N,j}\,\frac{a^\dagger(v)^j}{j!}\ket0 .
  \]
  It lies in the Fock space of the single transverse mode $v/\norm v$; it is the vacuum if $v=0$.
-\item (The states converge at rate $1/N$; for $v\ne0$ the rate is sharp, and so is the constant.)
+\item (The states converge at rate $1/N$; for $v\ne0$ the rate is sharp.)
  \[
  \big\|\mathcal E_N\ket{\hat z_N(v);N}-\ket{\alpha_v}\big\|\le e^{\varsigma^2/(4N)}\frac{\Xi_0(\varsigma)}N,
  \qquad\lim_{N\to\infty}N\big\|\mathcal E_N\ket{\hat z_N(v);N}-\ket{\alpha_v}\big\|=\frac\varsigma2\sqrt{\varsigma+\tfrac12}.
  \]
- For $v=0$ both sides are $0$ for every $N$. The constant $\Xi_0$ cannot be lowered uniformly in $N$:
- at $N=1$ the ratio of the bound to the distance tends to $1$ as $\varsigma\to0$.
+ For $v=0$ both sides are $0$ for every $N$. What is sharp, and what is not: the limit is exact; no
+ single factor $c<1$ in front of the right side gives a bound valid for all $\varsigma>0$ and $N\ge1$ (at
+ $N=1$ the ratio of the bound to the distance tends to $1$ as $\varsigma\to0$); but at a fixed $\varsigma>0$ the
+ bound is not the best possible, since as $N\to\infty$ it exceeds the distance by a factor tending to
+ $2\big((\tfrac5{16}\varsigma^2+\varsigma+\tfrac12)/(\varsigma+\tfrac12)\big)^{1/2}\ge2$.
 \item (Canonical commutation up to $1/N$.) $[\tilde a_k,\tilde a_l]=0$ and
  $[\tilde a_k,\tilde a_l^\dagger]=\delta_{kl}\,\dG(\ket{z_*}\bra{z_*})/N-\dG(\ket{e_l}\bra{e_k})/N$; in
  $\ket{\hat z_N(v);N}$ its mean is $\delta_{kl}-(\delta_{kl}\varsigma+\bar v_lv_k)/(N+\varsigma)$.
@@ -262,7 +265,9 @@ Under \usehyp{H1}, \usehyp{H2}:
  \le e^{(\varsigma^2+\varsigma'^2)/(4N)}\,\frac{\Xi_M(\varsigma)\,\varsigma'^{L/2}+\varsigma^{M/2}\,\Xi_L(\varsigma')}N .
  \]
  In particular ($m=n=0$) $|\ip{\hat z_N(v);N}{\hat z_N(v');N}|^2\to e^{-\norm{v-v'}^2}=|\ip{\alpha_v}{\alpha_{v'}}|^2$.
- No lower bound is claimed: the error can vanish identically (for $v=v'=0$, or $m=n=0$ and $v=v'$).
+ The order $1/N$ is attained: for one lowering operator ($m=0$, $n$ the $k$-th unit index) and $v'=v$
+ the matrix element is exactly $v_k/(1+\varsigma/N)$, so $N$ times the error tends to $\abs{v_k}\varsigma$. No
+ general lower bound is claimed: the error can vanish identically (for $v=v'=0$, or $m=n=0$ and $v=v'$).
 \item (The area form becomes flat.) For $u\in z_*^\perp$ let $\dd\hat z(u)$ be the change of the ray along
  $t\mapsto\hat z_N(v+tu)$ at $t=0$ (the part of the velocity orthogonal to $\hat z_N(v)$). Then
  \[
@@ -298,34 +303,41 @@ $\psi^\infty:=\ket{\alpha_v}=\sum_j\psi^\infty_j\ket j_{\hat v}$ with
  \psi_j=0\ (j>N),\qquad \kappa_N=(1+\varsigma/N)^{-N/2},
 \]
 and for all $j\ge0$: $0\le\psi_j\le e^{\varsigma^2/(4N)}\psi^\infty_j$ and
-$|\psi_j-\psi^\infty_j|\le e^{\varsigma^2/(4N)}\psi^\infty_j\big(\tfrac{\varsigma^2}{4N}+\tfrac{j(j-1)}{2N}\big)$.
+$(\psi_j-\psi^\infty_j)^2\le e^{\varsigma^2/(2N)}(\psi^\infty_j)^2\big(\big(\tfrac{\varsigma^2}{4N}\big)^2+\big(\tfrac{j(j-1)}{2N}\big)^2\big)$.
 \step{2}{1} $e^{-\varsigma/2}\le\kappa_N\le e^{-\varsigma/2}e^{\varsigma^2/(4N)}$.
 \pf $x-x^2/2\le\ln(1+x)\le x$ for $x\ge0$, applied to $x=\varsigma/N$ and multiplied by $-N/2$.
 \step{2}{2} $0\le1-c_{N,j}\le j(j-1)/(2N)$ for $j\le N$.
 \pf $c_{N,j}^2=\prod_{i<j}(1-i/N)$, and $1-\prod(1-x_i)\le\sum x_i$ for $x_i\in[0,1]$; and $1-c\le1-c^2$.
 \step{2}{3} The bounds.
-\pf For $j\le N$, $|\kappa_Nc_{N,j}-e^{-\varsigma/2}|\le(\kappa_N-e^{-\varsigma/2})+\kappa_N(1-c_{N,j})$, and
-$e^x-1\le xe^x$ with $x=\varsigma^2/(4N)$; multiply by $\varsigma^{j/2}/\sqrt{j!}$. For $j>N$,
-$|\psi_j-\psi^\infty_j|=\psi^\infty_j$ and $j(j-1)/(2N)\ge j/2\ge1$ because $N\le j-1$ and $j\ge2$.
+\pf Put $R=e^{\varsigma/2}\kappa_N\in[1,e^{x}]$ with $x=\varsigma^2/(4N)$ (by $\langle2\rangle1$), and $c_{N,j}=0$ for $j>N$.
+Then $\psi_j=Rc_{N,j}\psi^\infty_j$ for every $j$, and $Rc_{N,j}-1=\alpha-\beta$ with $\alpha=R-1$ and
+$\beta=R(1-c_{N,j})$, both $\ge0$. The difference of two nonnegative numbers is at most the larger, so
+$(\alpha-\beta)^2\le\alpha^2+\beta^2$. Here $\alpha\le e^x-1\le xe^x$, and $\beta\le e^xj(j-1)/(2N)$: for $j\le N$ by
+$\langle2\rangle2$, and for $j>N$ because $\beta=R\le e^x$ while $j(j-1)/(2N)\ge j/2\ge1$ ($N\le j-1$, $j\ge2$).
+(Summing the two squares, in place of squaring the sum $\alpha+\beta$, is the reviewer's, \texttt{reviews/bo-hbar.md},
+round~1; it lowers the coefficient $\tfrac9{16}$ of an earlier version of $\Xi_0$ to $\tfrac5{16}$.)
 
 \step{1}{3} Item 2.
-\pf By $\langle1\rangle2$, $N^2\norm{\psi-\psi^\infty}^2\le e^{\varsigma^2/(2N)}\E[(\varsigma^2/4+J(J-1)/2)^2]$ with
+\pf By $\langle1\rangle2$, $N^2\norm{\psi-\psi^\infty}^2\le e^{\varsigma^2/(2N)}\E[\varsigma^4/16+(J(J-1))^2/4]$ with
 $J=J_\varsigma$, since the weights $(\psi^\infty_j)^2$ are the Poisson law of mean $\varsigma$. With
 $\E[(J)_k]=\varsigma^k$ and $(J(J-1))^2=(J)_4+4(J)_3+2(J)_2$ the expectation is
-$\tfrac9{16}\varsigma^4+\varsigma^3+\tfrac12\varsigma^2=\Xi_0(\varsigma)^2$. For the limit: for fixed $j$,
+$\tfrac1{16}\varsigma^4+\tfrac14(\varsigma^4+4\varsigma^3+2\varsigma^2)=\tfrac5{16}\varsigma^4+\varsigma^3+\tfrac12\varsigma^2=\Xi_0(\varsigma)^2$. For the limit: for fixed $j$,
 $N(\kappa_N-e^{-\varsigma/2})\to e^{-\varsigma/2}\varsigma^2/4$ (since
 $\ln\kappa_N=-\varsigma/2+\varsigma^2/(4N)+O(N^{-2})$) and $N(c_{N,j}-1)\to-j(j-1)/4$, so
 $N(\psi_j-\psi^\infty_j)\to\psi^\infty_j(\varsigma^2-j(j-1))/4$. Step $\langle1\rangle2$ bounds $N|\psi_j-\psi^\infty_j|$,
-for every $N\ge1$, by $d_j=e^{\varsigma^2/4}\psi^\infty_j(\varsigma^2/4+j(j-1)/2)$, and $\sum_jd_j^2<\infty$. A sum
+for every $N\ge1$, by $d_j=e^{\varsigma^2/4}\psi^\infty_j(\varsigma^4/16+(j(j-1))^2/4)^{1/2}$, and $\sum_jd_j^2<\infty$. A sum
 $\sum_j|t_{N,j}|^2$ whose terms converge for each $j$ and satisfy $|t_{N,j}|\le d_j$ converges to the sum of
 the limits (cut the sum at a large $j_0$: the finite part converges, the tail is below
 $\sum_{j>j_0}d_j^2$ uniformly in $N$; the literature's dominated convergence). So
 $N\norm{\psi-\psi^\infty}\to\tfrac14(\E[(\varsigma^2-(J)_2)^2])^{1/2}=\tfrac14\big(\E[(J)_2^2]-\varsigma^4\big)^{1/2}
 =\tfrac14(4\varsigma^3+2\varsigma^2)^{1/2}$, which is positive for $v\ne0$. For $v=0$, $\psi=\psi^\infty=\ket0$
-by item 1. The constant: at $N=1$, $\psi_2=0$, so the distance is at least $\psi^\infty_2=e^{-\varsigma/2}\varsigma/\sqrt2$,
-and it is at most the bound $e^{\varsigma^2/4}\Xi_0(\varsigma)=e^{\varsigma^2/4}\varsigma(\tfrac12+\varsigma+\tfrac9{16}\varsigma^2)^{1/2}$. The bound
-divided by $\psi^\infty_2$ is $e^{\varsigma^2/4+\varsigma/2}(1+2\varsigma+\tfrac98\varsigma^2)^{1/2}\to1$ as $\varsigma\to0$, so the bound divided by
-the distance, which lies between $1$ and this number, tends to $1$.
+by item 1. No factor $c<1$: at $N=1$, $\psi_2=0$, so the distance is at least $\psi^\infty_2=e^{-\varsigma/2}\varsigma/\sqrt2$,
+and it is at most the bound $e^{\varsigma^2/4}\Xi_0(\varsigma)=e^{\varsigma^2/4}\varsigma(\tfrac12+\varsigma+\tfrac5{16}\varsigma^2)^{1/2}$. The bound
+divided by $\psi^\infty_2$ is $e^{\varsigma^2/4+\varsigma/2}(1+2\varsigma+\tfrac58\varsigma^2)^{1/2}\to1$ as $\varsigma\to0$, so the bound divided by
+the distance, which lies between $1$ and this number, tends to $1$; for a given $c<1$ and small $\varsigma$,
+$c$ times the bound is below the distance. Not best at fixed $\varsigma$: $N$ times the bound tends to
+$\Xi_0(\varsigma)=\varsigma(\tfrac5{16}\varsigma^2+\varsigma+\tfrac12)^{1/2}$ and $N$ times the distance to $\tfrac\varsigma2(\varsigma+\tfrac12)^{1/2}$;
+their ratio is the factor stated in item~2.
 
 \step{1}{4} Item 3.
 \pf $\tilde a_k=\dG(\ket{z_*}\bra{e_k})/\sqrt N$ by the dictionary's $\dG(W)=\sum W_{ij}a_i^\dagger a_j$. By
@@ -339,16 +351,23 @@ $\sqrt{N-\mathcal N_+}\,a_k\ket n$, since after the annihilation $\mathcal N_+=|
 second identity after Nam--Seiringer eq.~(8), $U_Na_m^\dagger a_0U_N^\dagger=a_m^\dagger\sqrt{N-\mathcal N_+}$ in their notation.)
 
 \step{1}{5} Item 4.
-\step{2}{1} Under $\mathcal E_N$, $\tilde a^n\mapsto a^n\Phi_L(\mathcal N_+)$ and $\tilde a^{\dagger m}\mapsto\Phi_M(\mathcal N_+)a^{\dagger m}$,
-with $\Phi_L(j)=\prod_{i=1}^L(1-(j-i)/N)^{1/2}$. For $L\le j\le N$ it lies in $[0,1]$ and
-$1-\Phi_L(j)\le Lj/N$; for $j<L$ the factor $a^n$ annihilates the vector, so those $j$ never enter.
+\step{2}{1} Only lowering operators are needed: the $\tilde a_k$ commute (item~3), so $\tilde a^{\dagger m}$ is the adjoint
+of $\tilde a^m$ and the matrix element is the inner product of $\tilde a^m\ket{\hat z_N(v);N}$ and $\tilde a^n\ket{\hat z_N(v');N}$.
+On $\mathcal F_+^{\le N}$, $\mathcal E_N\tilde a^n\mathcal E_N^\dagger=a^n\Phi_L(\mathcal N_+)$ with
+$\Phi_L(j)=\prod_{i=1}^L(1-(j-i)/N)^{1/2}$ for $L\le j\le N$, a number in $[0,1]$ with $1-\Phi_L(j)\le Lj/N$; for
+$j<L$ the factor $a^n$ annihilates the vector, so those $j$ never enter. (A formula for the raising monomial
+would have to be the adjoint on $\mathcal F_+^{\le N}$, that is, include the projection onto at most $N$
+transverse bosons: raising the top occupation gives zero there. It is not used.)
 \pf Each factor is $\sqrt{1-\mathcal N_+/N}\,a_k$ by $\langle1\rangle4$, and
-$f(\mathcal N_+)a_k=a_kf(\mathcal N_+-1)$; move every function to the right. The second map is the
-adjoint. On $j<L$ the operator $a^n$ annihilates anyway. The bound is $1-\Phi\le1-\Phi^2\le\sum_i(j-i)/N$.
-\step{2}{2} $\norm{a^m\xi}^2\le\bra\xi(\mathcal N_+)_M\ket\xi$ for every $\xi\in\mathcal F_+$.
-\pf Both $a^{\dagger m}a^m=\prod_k(n_k)_{m_k}$ and $(\mathcal N_+)_M$ are diagonal in the transverse
-occupation basis, and $\prod_k(n_k)_{m_k}\le(\sum_kn_k)_M$: choosing $m_k$ ordered distinct items
-from each of disjoint sets of sizes $n_k$ is a way of choosing $M$ ordered distinct items from their union.
+$f(\mathcal N_+)a_k=a_kf(\mathcal N_+-1)$; move every function to the right. The bound is
+$1-\Phi\le1-\Phi^2\le\sum_i(j-i)/N$.
+\step{2}{2} $\norm{a^m\xi}^2\le\sum_n(\abs n)_M\abs{\xi_n}^2$ for every vector $\xi=\sum_n\xi_n\ket n$ of $\mathcal F_+$ for
+which the right side is finite (the vectors $\psi$, $\psi^\infty$ and $\Phi_M\psi$ used below are such); then
+$a^m\xi=\sum_n\xi_na^m\ket n$ converges.
+\pf $a^m\ket n=(\prod_k(n_k)_{m_k})^{1/2}\ket{n-m}$ (zero unless $n\ge m$), and distinct $n$ give orthogonal
+$\ket{n-m}$, so $\norm{a^m\xi}^2=\sum_n\prod_k(n_k)_{m_k}\abs{\xi_n}^2$. And $\prod_k(n_k)_{m_k}\le(\sum_kn_k)_M$:
+choosing $m_k$ ordered distinct items from each of disjoint sets of sizes $n_k$ is a way of choosing $M$
+ordered distinct items from their union.
 \step{2}{3} The estimate.
 \pf Let $\psi,\psi^\infty$ be as in $\langle1\rangle2$ and $\psi',\psi'^\infty$ the same for $v'$. The
 matrix element is $\ip xy$ with $x=a^m\Phi_M\psi$, $y=a^n\Phi_L\psi'$, and the target is $\ip{x_0}{y_0}$ with
@@ -357,13 +376,17 @@ $|\ip xy-\ip{x_0}{y_0}|\le\norm{x-x_0}\norm y+\norm{x_0}\norm{y-y_0}$, with $\no
 By $\langle2\rangle2$ and $\langle1\rangle2$ (the $\ket j_{\hat v}$ are eigenvectors of $\mathcal N_+$), and $\Phi\le1$:
 $\norm y^2\le\sum_j(j)_L\psi_j'^2\le e^{\varsigma'^2/(2N)}\E[(J_{\varsigma'})_L]=e^{\varsigma'^2/(2N)}\varsigma'^L$;
 $\norm{a^m(\psi-\psi^\infty)}^2\le\sum_j(j)_M(\psi_j-\psi^\infty_j)^2\le
-e^{\varsigma^2/(2N)}N^{-2}\E[(J)_M(\varsigma^2/4+J(J-1)/2)^2]$;
+e^{\varsigma^2/(2N)}N^{-2}\E[(J)_M(\varsigma^4/16+(J(J-1))^2/4)]$;
 $\norm{a^m(1-\Phi_M)\psi}^2\le\sum_j(j)_M(Mj/N)^2\psi_j^2\le e^{\varsigma^2/(2N)}M^2N^{-2}\E[(J)_MJ^2]$, with
 $J=J_\varsigma$. Since $x-x_0=a^m(\Phi_M-1)\psi+a^m(\psi-\psi^\infty)$,
 $\norm{x-x_0}\le e^{\varsigma^2/(4N)}\Xi_M(\varsigma)/N$; likewise $\norm{y-y_0}\le e^{\varsigma'^2/(4N)}\Xi_L(\varsigma')/N$.
 Finally $|\ip{\alpha_v}{\alpha_{v'}}|^2=e^{-\varsigma-\varsigma'+2\operatorname{Re}\ip v{v'}}=e^{-\norm{v-v'}^2}$. The two
 vanishing cases: for $v=v'=0$ both states are the vacuum (item 1), so both sides are $0$ for $M+L\ge1$ and
-$1$ for $m=n=0$; for $m=n=0$ and $v=v'$ both sides equal $1$.
+$1$ for $m=n=0$; for $m=n=0$ and $v=v'$ both sides equal $1$. One lowering operator: by Statement~2 the
+mean of $\tilde a_k=\sqrt N\,\dG(\ket{z_*}\bra{e_k})/N$ in a condensate is
+$\sqrt N\,\ip{\hat z}{z_*}\ip{e_k}{\hat z}=\sqrt N\,\vartheta^{-1/2}\,v_k(N\vartheta)^{-1/2}=v_k/\vartheta$, with
+$\hat z=\hat z_N(v)$ and $\vartheta=1+\varsigma/N$; the target is $v_k\ip{\alpha_v}{\alpha_v}=v_k$, and the error
+$\abs{v_k}\varsigma/(N+\varsigma)$.
 
 \step{1}{6} Item 5.
 \pf Write $\vartheta=1+\varsigma/N$ and $\hat z=\hat z_N(v)$. Differentiating
@@ -382,9 +405,11 @@ Planck's constant enters quantum mechanics in three places: commutators are $\ii
 brackets, states cannot be sharper than $\sqrt\hbar$ in phase space, and a region of area $2\pi\hbar$
 holds one state. For the one-body averages $\dG(A)/N$ in $N$ bosons all three hold with
 $\hbar=1/N$ and the area form \eqref{eq:bh-Omega}: Statement~2 (exactly, with no correction, and
-the motion is exactly classical); Statements~3--4 (a condensate pins every average to its classical
-value within $\sqrt{\hbar\Var_P(A)}$ and is orthogonal to condensates farther than about $\sqrt\hbar$
-away); and the qubit count, where $\Sym^N\C^2$ has dimension $N+1$ and the Bloch sphere has
+the motion is exactly classical); Statements~3--4 (in a condensate every average has its classical
+value as mean and the standard deviation $\sqrt{\hbar\Var_P(A)}$, and the overlap with a condensate farther
+than about $\sqrt\hbar$ away is exponentially small; at finite $N$ it is exactly zero only when the two
+one-particle rays are orthogonal: for the north pole and the $+X$ ray the squared overlap is $2^{-N}$); and
+the qubit count, where $\Sym^N\C^2$ has dimension $N+1$ and the Bloch sphere has
 $\varpi$-area $2\pi=N\cdot2\pi\hbar_{\rm eff}$: room for $N$ states, one fewer than there are. Statement~5 then zooms in by $\sqrt N$: near $z_*$ the
 pure states, with $\varpi/\hbar_{\rm eff}$, become the flat phase space $\C^{r-1}$ of $r-1$ oscillators with
 $\hbar=1$, up to $O(\norm v^2/N)$ (item 5), the condensates become their coherent states, and the
@@ -395,7 +420,8 @@ times the squared modulus of the overlap of Statement~4, which is why $B_N$ blur
 $N^{-1/2}$.
 
 \emph{Not proved here.} For general $r$ the $\varpi$-volume of all pure states,
-$\int\varpi^{r-1}/(r-1)!$, should be $(2\pi)^{r-1}/(r-1)!$, which would give
+$\int\varpi^{r-1}/(r-1)!$ (in orthonormal complex tangent coordinates this volume element is $2^{r-1}$ times
+ordinary volume), should be $(2\pi)^{r-1}/(r-1)!$, which would give
 $D_N(2\pi\hbar_{\rm eff})^{r-1}/\mathrm{vol}=\prod_{j=1}^{r-1}(1+j/N)$; only $r=2$ is shown (Statement~1(4)).
 The bounds of Statement~5 hold for every $N\ge1$, but they are small only while $\norm v^4\ll N$, that is
 $\norm v\ll N^{1/4}$; nothing is claimed about larger displacements.
@@ -429,10 +455,12 @@ series of the binomial weights $b_{N,j}=2^{-N}\binom Nj$ of \texttt{rb-bosons}, 
 $\abs{a_\ell}^2$). Real condensates more than about $N^{-1/2}$ apart in angle are nearly orthogonal; this
 width and the width $\sqrt N/2$ of the binomial weights are the two sides of one Fourier pair.
 (5) Take $z_*=\ket0$ ($\theta=0$) and $e_2=\ket1$. For $\abs\theta<\pi$ the real ray at angle $\theta$ is
-$\hat z_N(v)$ with $v=\sqrt N\tan(\theta/2)$, a real number, and for every $v\in\C$ the Bloch vector of
+$\hat z_N(v)$ with $v=\sqrt N\tan(\theta/2)$, a real number. The zoom of Statement~5 holds $v$ fixed as $N$
+grows, so the angle $\theta=2\arctan(v/\sqrt N)$ shrinks like $N^{-1/2}$; a fixed nonzero $\theta$ is a different
+limit, with $\varsigma=N\tan^2(\theta/2)\to\infty$, about which item~2 says nothing. For every $v\in\C$ the Bloch vector of
 $\hat z_N(v)$ has $n_x+\ii n_y=2v/(\sqrt N(1+\varsigma/N))$. With $v=(q+\ii p)/\sqrt2$, the circle is exactly the
 line $p=0$ of the oscillator's plane. Real condensates become coherent states centred on the position
-axis (item~2 with $\varsigma=N\tan^2(\theta/2)$; the qubit case $v=0.7$ of the Check is such a rebit), and
+axis (item~2 at fixed real $v$; the qubit case $v=0.7$ of the Check is such a rebit), and
 $\varpi$ vanishes on real $u,u'$ in item~5. The circle keeps the position and loses the momentum.
 
 \paragraph{On the sphere.} The qubit is \usehyp{H1} with $r=2$, and it is this node's first example: the
@@ -445,8 +473,12 @@ transverse mode. At $z_*=\ket0$, $\tilde a=J_+/\sqrt N$ with $J_+=J_x+\ii J_y$ (
 $a_1^\dagger a_2=\dG(\ket0\bra1)$ and $\ket0\bra1=(X+\ii Y)/2$), and $\mathcal E_N\tilde a\mathcal E_N^\dagger=\sqrt{1-\mathcal N_+/N}\,a$ is
 the Holstein--Primakoff form of a spin. Unlike on the circle, complex $v$ reach every direction of the
 tangent plane: $\hat z_N(v)$, $v\in\C$, runs over every ray but $\ket1$, and $\varpi/\hbar_{\rm eff}$ is the whole
-area form $\dd q\wedge\dd p$ up to $O(\varsigma/N)$. What the sphere adds to the circle is the momentum $p$, a
-multiple of $n_y$. No \texttt{qb-*} node treats spin coherent states yet.
+area form $\dd q\wedge\dd p$ up to $O(\varsigma/N)$. What the sphere adds to the circle is the momentum
+$p=\sqrt2\operatorname{Im}v$. Since $n_z=(1-\varsigma/N)/(1+\varsigma/N)$, the formula of (5) inverts to
+$v=\sqrt N(n_x+\ii n_y)/(1+n_z)$, so exactly $p=\sqrt{2N}\,n_y/(1+n_z)$ off the south pole; only to first order
+at the north pole is $p$ the multiple $\sqrt{N/2}\,n_y$. Mixtures of spin coherent states,
+$\int P^{\otimes N}\dd\mu(P)$, and their partial transposes are the subject of \texttt{qb-moments}, Statement~1;
+the contraction to an oscillator is treated only here.
 
 \begin{remark}[What is known and what is new]
 Nothing in this node is a new theorem. The condensates $z^{\otimes N}$ are the coherent states of the
@@ -462,10 +494,11 @@ Holstein--Primakoff representation of a spin; the 1940 paper and the coherent-sp
 Radcliffe and Arecchi et al.\ are not on disk and no statement is taken from them. What this node adds:
 the conventions made consistent (the dictionary's $\operatorname{dist}$, the area form of plan item D1, and
 $\hbar_{\rm eff}=1/N$ fit Dirac's rule with no correction and the qubit count; the remark ``Is this the natural
-form?'' says what is convention), and explicit constants: the rate $1/N$ for the states, sharp for $v\ne0$
-(Statement~5(2)); an upper bound of order $1/N$ with explicit constants for every normally ordered
-monomial (Statement~5(4)), where $N$ times the error is observed, numerically, to settle to a nonzero
-constant in every generic case computed; and the flatness of $\varpi/\hbar_{\rm eff}$ to order $1/N$
+form?'' says what is convention), and explicit constants: the rate $1/N$ for the states, sharp for $v\ne0$,
+with the exact limit of $N$ times the distance (Statement~5(2); the coefficient $\tfrac5{16}$ of $\Xi_0$ is the
+reviewer's); an upper bound of order $1/N$ with explicit constants for every normally ordered
+monomial (Statement~5(4)), attained for one lowering operator and observed, numerically, to be
+attained in every generic case computed; and the flatness of $\varpi/\hbar_{\rm eff}$ to order $1/N$
 (Statement~5(5)).
 \end{remark}
 
@@ -486,7 +519,7 @@ $10^{-6}$), and $\varpi(X_{y_A},u)=\dd y_A(u)$ and $\{y_A,y_B\}=y_{-\ii[A,B]}$ h
 $6.9\cdot10^{-10}$ ($r=2,3,4$). Statement~5, qubit, $v=0.7$ ($\varsigma=0.49$):
 $N\norm{\mathcal E_N\ket{\hat z_N(v);N}-\ket{\alpha_v}}=0.246225,\ 0.243829,\ 0.243772$ at $N=5,40,2560$, against
 the predicted limit $0.243772$; at $N=40$ the distance is $6.095719\cdot10^{-3}$ and the bound
-$1.301292\cdot10^{-2}$. For $v=1.5+0.5\ii$ ($\varsigma=2.5$): $1.832960,\ 2.112385,\ 2.164218$ against
+$1.266103\cdot10^{-2}$. For $v=1.5+0.5\ii$ ($\varsigma=2.5$): $1.832960,\ 2.112385,\ 2.164218$ against
 $2.165064$. All 20 qubit state distances, all 160 qubit matrix elements of $\tilde a^{\dagger m}\tilde a^n$
 (eight monomials up to $(m,n)=(3,1)$, pairs $(v,v')=(0.7,1.5+0.5\ii)$ and $(1.5+0.5\ii,1.5+0.5\ii)$, ten
 values of $N$ from $5$ to $2560$), four three-mode state distances ($r=3$, $v=(0.6,0.4\ii)$,
@@ -497,11 +530,18 @@ $((1.2,-0.7\ii),(0.2,1.1+0.4\ii))$, $N=5,10,20,40,80$) lie within the bounds of 
 pair with $m=(1,0)$, $n=(0,1)$, $N$ times the error is $0.58019,\ 0.59331,\ 0.59656,\ 0.59732,\ 0.59748$ at
 $N=5,\dots,80$. In the cases shown, $N$ times the error settles to a
 nonzero constant (numerical evidence that the order $1/N$ of item~4 is attained in generic cases; not a
-proof); at $N=2560$ the bound exceeds the error by a factor of at least $2.13$. Statements~3 and~4 for
+proof; for one lowering operator it is proved in item~4); at $N=2560$ the bound exceeds the error by a
+factor of at least $2.07$. Statements~3 and~4 for
 three modes ($r=3$; $N=1,2,3,5,8$; random $A$, $B$, $z$, $w$ and two-point mixtures): mean, variance,
 mixture variance, mean of the commutator and overlap agree with the formulas to $2.4\cdot10^{-14}$. The
 identities of the paragraph ``On the circle'' (the overlap as a Fourier series, $\ket{\theta;N}=e^{-\ii\theta J_y}\ket{0\dots0}$,
 the zero mean of the commutator, the two variances in terms of $c_1,c_2$; $N\le12$) hold to $8.9\cdot10^{-16}$.
+Added after review round~1: the inequality of step~$\langle1\rangle2$ holds term by term ($\varsigma$ from $10^{-3}$
+to $6$, $N$ from $1$ to $320$); the Poisson sum gives $\Xi_0^2=\tfrac5{16}\varsigma^4+\varsigma^3+\tfrac12\varsigma^2$ to
+relative $1.3\cdot10^{-15}$; at $N=1$ the bound divided by the distance is $1.137538$, $1.013371$, $1.001334$,
+$1.000133$ at $\varsigma=10^{-1},\dots,10^{-4}$; at $N=2560$ it is $2.0744$ ($\varsigma=0.49$) and $2.5724$ ($\varsigma=2.5$),
+against the limits $2.0744$ and $2.5699$ of item~2; and the mean of $\tilde a$ equals $v/(1+\varsigma/N)$ to
+$8.4\cdot10^{-12}$.
 
 \begin{remark}[Is this the natural form?]
 Yes for Statements~2--4: they are one-line consequences of the product structure of $z^{\otimes N}$,
@@ -518,7 +558,7 @@ and Planck's constant would be $1/(2N)$. For Statement~5 a more natural form may
 statement behind it: $\mathcal E_N\tilde a_k\mathcal E_N^\dagger=\sqrt{1-\mathcal N_+/N}\,a_k$ says that on states with
 few transverse bosons the many-boson system \emph{is} $r-1$ oscillators, and the coherent-state
 convergence is that statement applied to one family of states. A Book form might state the limit as
-convergence of the whole map $A\mapsto\dG(A)$, centred at $Nz_*$ and scaled by $\sqrt N$, to the
+convergence of the whole map $A\mapsto\dG(A)$, centred as $\dG(A)-Ny_A(z_*)I$ and divided by $\sqrt N$, to the
 oscillators' position and momentum operators, of which items 3--4 are the matrix-element version.
 \end{remark}
 

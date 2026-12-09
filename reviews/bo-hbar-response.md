@@ -45,3 +45,28 @@ identical to the old one. The node compiles without overfull lines inside a copy
 - **New paragraph "On the sphere"**: spin coherent states. It lists which statements the qubit illustrates, and gives ã = J_+/√N and the Holstein–Primakoff form. What the sphere adds is the momentum p ∝ n_y. No `qb-*` node treats this yet.
 
 Not changed: Statements 1–4 and 5(1), 5(3)–5(5), and their proofs.
+
+## Round 2
+
+Author: Claude Opus 5.5, 2026-12-09. Review: `reviews/bo-hbar.md` (GPT-6.2 Astra, round 1, FIX NEEDED).
+Copies of the round-1 texts: `scratch/bo-hbar/bo-hbar.before-round2.tex`, `check_bo-hbar.before-round2.py`,
+`check_bo-hbar.before-round2.txt`. Script: `test/bo-hbar/check_bo-hbar.py` (Ξ_M changed; a "round 2"
+section added at the end, no random numbers). Data: `runs/bo-hbar/check_bo-hbar.{txt,json}`, regenerated with
+`--write-runs`; every distance and error is unchanged, only the bound columns moved, and four "round 2" lines are new.
+The node compiles in `scratch/bo-hbar/main.tex` (a copy of `nodes/main.tex` with this node only), no overfull line.
+
+| Finding | Done | One line |
+|---|---|---|
+| Blocker: 5(2) "and so is the constant", "Ξ_0 cannot be lowered uniformly in N" (false) | applied | Both phrases removed. 5(2) now says what is true: the limit (ς/2)√(ς+½) is exact; no single factor c < 1 on the right side works for all ς, N (at N = 1, bound/distance → 1 as ς → 0); at fixed ς the bound is not best, the ratio tends to 2((5ς²/16+ς+½)/(ς+½))^{1/2} ≥ 2. Proved at the end of step ⟨1⟩3. |
+| Blocker: the reviewer's coefficient 5/16 | applied, credited | I checked the proof: with R = e^{ς/2}κ_N and c_{N,j} = 0 past N, Rc−1 = (R−1) − R(1−c), both terms ≥ 0, (α−β)² ≤ α²+β², and E[(J)_2²] = ς⁴+4ς³+2ς². Step ⟨1⟩2 now states the squared, term-by-term bound and credits the reviewer. Ξ_M for every M uses the same sum of squares, so 5(4) improves too (the proof of ⟨1⟩5⟨2⟩3 is unchanged otherwise). Checked numerically term by term (ς ∈ [10⁻³, 6], N ≤ 320). |
+| Minor: spread is a standard deviation; exact orthogonality | applied | "Why this is the classical limit": mean y_A and standard deviation √(ħ Var_P(A)); overlaps exponentially small; exactly zero at finite N only for orthogonal rays (north pole and +X: 2^{−N}). |
+| Minor: circle zoom holds v fixed | applied | (5) says v = √N tan(θ/2) is held fixed, θ shrinks like N^{−1/2}, and fixed θ ≠ 0 (ς → ∞) is a different limit about which item 2 says nothing. |
+| Minor: p is a multiple of n_y only to first order; `qb-moments` | applied | Sphere paragraph: n_z = (1−ς/N)/(1+ς/N), so v = √N(n_x+in_y)/(1+n_z) and p = √(2N) n_y/(1+n_z) exactly off the south pole; √(N/2) n_y only to first order at the north pole. Cites `qb-moments`, Statement 1, for mixtures of spin coherent states; "no qb-* node" removed. |
+| Minor: raising formula on the truncated space; moments finite | applied | ⟨1⟩5⟨2⟩1 now uses only lowering operators (ã^{†m} is the adjoint of ã^m since the ã_k commute) and says a raising formula would need the projection onto ≤ N transverse bosons. ⟨2⟩2 is stated for vectors with Σ(\|n\|)_M\|ξ_n\|² < ∞, proved coefficientwise, so no unbounded operator acts on an arbitrary vector. |
+| Minor: centring dΓ(A) − N y_A(z_*) I | applied | "Is this the natural form?" corrected. |
+| Elementary: ϖ^{r−1}/(r−1)! | applied | Explained as 2^{r−1} times ordinary volume in orthonormal complex tangent coordinates. |
+| Book: one lowering operator attains order 1/N | applied | 5(4) states it; proof at the end of ⟨1⟩5: mean v_k/(1+ς/N) by Statement 2, error \|v_k\|ς/(N+ς). Checked numerically (to 8.4·10⁻¹²). "What is new" and Check now say "attained for one lowering operator". |
+| Book: binomial vs Poisson reading | declined | A good picture, but the node's proof is already written in those coefficients (ψ_j against ψ^∞_j with Poisson weights); no change of argument. |
+
+Changed numbers in the node (all from `runs/bo-hbar/check_bo-hbar.txt`): the N = 40 bound 1.266103·10⁻²
+(was 1.301292·10⁻²); bound/error at N = 2560 at least 2.07 (was 2.13); a new sentence with the round-2 checks.

@@ -1,18 +1,19 @@
-cost zsq: a grid 0.5000000000, pair LP/2 0.5000000000, a upper (1e6 rays) 0.5000000000, exact 0.5000000000
-  largest-width state Bloch (+0.0000, +0.0000, +0.0000); extremal rays off E+ / E- by 1.1e-16 / 3.3e-16
-  10 random states, true w in [w grid, w up], gap at most 1.9e-03:
-    min (w grid - 2 lam a up) = 0.1558, max (w up - 2 a grid) = -0.1508, min w grid/(2 lam a up) = 2.777
-    min (w up - 2a sh) = 1.0e-01, grid analogue min (w grid - 2a sh grid) = 1.0e-01
-cost bump: a grid 0.4000000000, pair LP/2 0.4000000000, a upper (1e6 rays) 0.4000000000, exact 0.4000000000
-  largest-width state Bloch (+0.0000, +0.0000, -0.6000); extremal rays off E+ / E- by 1.1e-16 / 3.9e-16
-  10 random states, true w in [w grid, w up], gap at most 1.9e-03:
-    min (w grid - 2 lam a up) = 0.0203, max (w up - 2 a grid) = -0.0840, min w grid/(2 lam a up) = 1.250
-    min (w up - 2a sh) = 5.4e-04, grid analogue min (w grid - 2a sh grid) = -5.6e-17
-cost mixed: a grid 0.4999831897, pair LP/2 0.4999831897, a upper (1e6 rays) 0.5000000001
-  largest-width state Bloch (+0.0000, +0.0000, +0.0000); extremal rays off E+ / E- by 1.7e-16 / 1.7e-16
-  10 random states, true w in [w grid, w up], gap at most 2.6e-03:
-    min (w grid - 2 lam a up) = 0.2306, max (w up - 2 a grid) = -0.1876, min w grid/(2 lam a up) = 2.866
-    min (w up - 2a sh) = 1.5e-01, grid analogue min (w grid - 2a sh grid) = 1.5e-01
+cost zsq: a in [a grid, a cert] = [0.5000000000, 0.501571], exact 0.5000000000; pair LP/2 0.5000000000; sampled estimate (1e6 rays, not a bound) 0.5000000000
+  grid optimum: largest-width grid state Bloch (+0.0000, +0.0000, +0.0000); its ensembles off the grid contacts by 1.1e-16 / 3.3e-16
+  10 random states, w in [w grid, w cert], gap at most 6.5e-03 (sampled estimate exceeds w grid by at most 1.9e-03):
+    min (w grid - 2 lam a cert) = 0.1556, max (w cert - 2 a grid) = -0.1469, min w grid/(2 lam a cert) = 2.769
+    min (w cert - 2a sh) = 1.1e-01, grid analogue min (w grid - 2a sh grid) = 1.0e-01
+cost bump: a in [a grid, a cert] = [0.4000000000, 0.402356], exact 0.4000000000; pair LP/2 0.4000000000; sampled estimate (1e6 rays, not a bound) 0.4000000000
+  grid optimum: largest-width grid state Bloch (+0.0000, +0.0000, -0.6000); its ensembles off the grid contacts by 1.1e-16 / 3.9e-16
+  10 random states, w in [w grid, w cert], gap at most 6.9e-03 (sampled estimate exceeds w grid by at most 1.9e-03):
+    min (w grid - 2 lam a cert) = 0.0199, max (w cert - 2 a grid) = -0.0795, min w grid/(2 lam a cert) = 1.242
+    min (w cert - 2a sh) = 4.9e-03, grid analogue min (w grid - 2a sh grid) = -5.6e-17
+cost mixed: a in [a grid, a cert] = [0.4999831897, 0.501178], exact 0.5000000000; pair LP/2 0.4999831897; sampled estimate (1e6 rays, not a bound) 0.5000000001
+  grid optimum: largest-width grid state Bloch (+0.0000, +0.0000, +0.0000); its ensembles off the grid contacts by 1.7e-16 / 1.7e-16
+  10 random states, w in [w grid, w cert], gap at most 6.4e-03 (sampled estimate exceeds w grid by at most 2.6e-03):
+    min (w grid - 2 lam a cert) = 0.2304, max (w cert - 2 a grid) = -0.1843, min w grid/(2 lam a cert) = 2.860
+    min (w cert - 2a sh) = 1.6e-01, grid analogue min (w grid - 2a sh grid) = 1.5e-01
 bump delta 0.2: w(rho) at lambda = 0.05, 0.1, 0.2, 0.3, 0.45 equals lambda to 2.2e-16; ratio w/(2 lam a) = 1.250000, 1.250000, 1.250000, 1.250000, 1.250000 (exact 1.250000); 2a sh = w
 f = 1: a over all Hermitian W 0.0e+00, over traceless W 1.000000
+certified bounds: covering grid 4001 x 8000, geodesic radius h = 7.854e-04, Lipschitz bounds of the costs 2, 2.5, 1.5 plus |b|
 all checks passed

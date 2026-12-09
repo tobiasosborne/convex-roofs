@@ -15,6 +15,10 @@ Question: do the statements of nodes/bo-hbar.tex hold on exact matrices?
        all 49 pairs of two-mode multi-indices m, n with |m|, |n| <= 2 or (2,1)  (floating point)
   (S3, S4, r = 3) mean, variance, mixture variance, commutator mean and overlap of three-mode
        condensates, N = 1, 2, 3, 5, 8 (floating point; added in wave 5, attack finding F12)
+  (S5, round 2) the coefficient bound of step <1>2 term by term; Xi_0(s)^2 = 5/16 s^4 + s^3 + s^2/2
+       against the Poisson sum; at N = 1, s -> 0, bound/distance -> 1 (so no multiplier c < 1 works
+       for all s, N); at fixed s, N -> infinity, bound/distance -> 2 sqrt((5s^2/16 + s + 1/2)/(s + 1/2));
+       the exact mean v/(1 + s/N) of one rescaled lowering operator (order 1/N attained)
   (circle) rebit condensates: overlap = Fourier series of the binomial weights; |theta;N> =
        e^{-i theta J_y}|0...0>; mean of [dG(X)/N, dG(Z)/N] = 0; variance of dG(Z)/N and dG(X)/N in a
        real mixture of condensates in terms of c_1, c_2 (floating point; added in wave 5)
@@ -381,7 +385,9 @@ def falling(J, M):
 
 def A_M(s, M):
     J, w = poisson_moments(s)
-    t1 = np.sum(w * falling(J, M) * (s * s / 4 + J * (J - 1) / 2) ** 2)
+    # Round 2 (review of 2026-12-09): the sum of the squares, s^4/16 + (J(J-1))^2/4, in place of the
+    # square of the sum (s^2/4 + J(J-1)/2)^2; for M = 0 this is 5/16 s^4 + s^3 + s^2/2 (was 9/16 s^4 + ...).
+    t1 = np.sum(w * falling(J, M) * (s**4 / 16 + (J * (J - 1)) ** 2 / 4))
     t2 = np.sum(w * falling(J, M) * J**2)
     return math.sqrt(t1) + M * math.sqrt(t2)
 
@@ -704,6 +710,73 @@ results["circle_float"] = dict(N=list(range(1, 13)), seed=SEED + 1,
 check("circle", max(worst_c.values()) < 1e-10, worst_c)
 
 # ---------------------------------------------------------------------------------------------
+# Added in round 2 (review of 2026-12-09): the bound of Statement 5(2) with the coefficient 5/16
+# and what is and is not sharp about it. No random numbers.
+# ---------------------------------------------------------------------------------------------
+def coeffs(s, N, K):
+    """psi_j (j <= N, else 0) and psi_inf_j, j < K, for a real v with |v|^2 = s (step <1>2)"""
+    j = np.arange(K)
+    pinf = np.exp(-s / 2 + j * 0.5 * math.log(s) - 0.5 * gammaln(j + 1))
+    c = np.zeros(K)
+    for jj in range(min(N, K - 1) + 1):
+        c[jj] = math.sqrt(math.prod(1 - i / N for i in range(jj)))
+    kappa = (1 + s / N) ** (-N / 2)
+    return kappa * c * np.exp(j * 0.5 * math.log(s) - 0.5 * gammaln(j + 1)), pinf
+
+
+r2 = {}
+# (a) step <1>2, term by term: (psi_j - psi_inf_j)^2 <= e^{s^2/2N} psi_inf_j^2 ((s^2/4N)^2 + ((j)_2/2N)^2)
+worst_ratio = 0.0
+for s in [1e-3, 0.1, 0.49, 1.0, 2.5, 6.0]:
+    for N in [1, 2, 3, 5, 10, 40, 320]:
+        psi, pinf = coeffs(s, N, 400)
+        j = np.arange(400)
+        rhs = math.exp(s * s / (2 * N)) * pinf**2 * ((s * s / (4 * N)) ** 2 + (j * (j - 1) / (2 * N)) ** 2)
+        mask = pinf > 1e-150
+        worst_ratio = max(worst_ratio, float(np.max((psi[mask] - pinf[mask]) ** 2 / np.maximum(rhs[mask], 1e-300))))
+r2["step12_max_lhs_over_rhs"] = worst_ratio
+check("round 2 step <1>2", worst_ratio <= 1 + 1e-12, worst_ratio)
+# (b) Xi_0(s)^2 from the Poisson sum against 5/16 s^4 + s^3 + s^2/2
+worst_xi = max(abs(A_M(s, 0) ** 2 - (5 / 16 * s**4 + s**3 + s**2 / 2)) / (5 / 16 * s**4 + s**3 + s**2 / 2)
+               for s in [0.01, 0.49, 1.0, 2.5, 6.0])
+r2["Xi0_closed_form_rel_err"] = worst_xi
+check("round 2 Xi_0 closed form", worst_xi < 1e-12, worst_xi)
+# (c) N = 1: bound / distance -> 1 as s -> 0
+n1 = []
+for s in [1e-1, 1e-2, 1e-3, 1e-4]:
+    psi, pinf = coeffs(s, 1, 400)
+    d = math.sqrt(np.sum((psi - pinf) ** 2))
+    bnd = math.exp(s * s / 4) * A_M(s, 0)
+    n1.append(dict(s=s, distance=d, bound=bnd, ratio=bnd / d))
+    check("round 2 N=1 bound holds", d <= bnd, (s, d, bnd))
+r2["N1_bound_over_distance"] = n1
+check("round 2 N=1 ratio -> 1", n1[-1]["ratio"] < 1.001, n1[-1])
+# (d) fixed s, large N: bound / distance -> 2 sqrt((5s^2/16 + s + 1/2)/(s + 1/2)) >= 2
+big_n = []
+for s in [0.49, 2.5]:
+    N = 2560
+    psi, pinf = coeffs(s, N, 400)
+    d = math.sqrt(np.sum((psi - pinf) ** 2))
+    bnd = math.exp(s * s / (4 * N)) * A_M(s, 0) / N
+    pred = 2 * math.sqrt((5 * s * s / 16 + s + 0.5) / (s + 0.5))
+    big_n.append(dict(s=s, N=N, bound_over_distance=bnd / d, predicted_limit=pred))
+    check("round 2 large-N ratio", abs(bnd / d - pred) < 1e-2 * pred, (s, bnd / d, pred))
+r2["large_N_bound_over_distance"] = big_n
+# (e) one lowering operator: <zhat(v);N| atilde |zhat(v);N> = v / (1 + s/N) exactly; N * error -> |v| s
+low = []
+worst_low = 0.0
+for v in [V1, V2]:
+    s = abs(v) ** 2
+    for N in [5, 40, 2560]:
+        x = hp_state(v, N)
+        val = np.vdot(x, B_apply(x, N))
+        worst_low = max(worst_low, abs(val - v / (1 + s / N)))
+        low.append(dict(v=str(v), N=N, N_times_error=float(N * abs(val - v)), limit=abs(v) * s))
+r2["one_lowering_operator"] = dict(max_abs_err_vs_v_over_1_plus_s_over_N=worst_low, cases=low)
+check("round 2 one lowering operator", worst_low < 1e-10, worst_low)
+results["round2"] = r2
+
+# ---------------------------------------------------------------------------------------------
 # write
 # ---------------------------------------------------------------------------------------------
 try:
@@ -766,6 +839,17 @@ lines.append("S3, S4 three modes (r=3, N=1,2,3,5,8, 5 cases each, float): max er
 ec = results["circle_float"]["max_abs_errors"]
 lines.append("circle (rebit condensates, N=1..12, float): max errors "
              + ", ".join(f"{k} {v:.1e}" for k, v in ec.items()))
+lines.append(f"round 2: step <1>2 term by term, max lhs/rhs {r2['step12_max_lhs_over_rhs']:.4f}; "
+             f"Xi_0^2 = 5/16 s^4 + s^3 + s^2/2 to {r2['Xi0_closed_form_rel_err']:.1e} (relative)")
+lines.append("round 2: N=1, bound/distance at s = 1e-1, 1e-2, 1e-3, 1e-4: "
+             + ", ".join(f"{x['ratio']:.6f}" for x in r2["N1_bound_over_distance"]))
+lines.append("round 2: N=2560, bound/distance against 2 sqrt((5s^2/16+s+1/2)/(s+1/2)): "
+             + ", ".join(f"s={x['s']}: {x['bound_over_distance']:.4f} vs {x['predicted_limit']:.4f}"
+                         for x in r2["large_N_bound_over_distance"]))
+lines.append(f"round 2: <atilde> = v/(1+s/N) to {r2['one_lowering_operator']['max_abs_err_vs_v_over_1_plus_s_over_N']:.1e}; "
+             "N*|<atilde> - v| at N=5, 40, 2560 (limit |v| s): "
+             + "; ".join(f"v={x['v']}, N={x['N']}: {x['N_times_error']:.5f} ({x['limit']:.5f})"
+                         for x in r2["one_lowering_operator"]["cases"]))
 if failures:
     lines.append("FAILURES:")
     lines += failures

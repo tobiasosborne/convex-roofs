@@ -5,8 +5,10 @@
   Statement~5(b) (an optimal ensemble of at most $r^2$ rays); Statement~2 (in a remark).
   Dictionary entries on states, pure states, ensemble measures, convex roof, witness and symbol
   $y_W$, norms, oscillation, least eigenvalues, and ``The rebit''. For the paragraph on the circle:
-  \texttt{rb-toeplitz}, Statements~3 and~4; \texttt{rb-analysis}, Statement~1. Literature, read locally:
-  Jiao--Venkat--Han--Weissman, Lemma~10; Sukhorukova--Ugon--Yost, \S2.1 and Theorems~2.2--2.3}
+  \texttt{rb-toeplitz}, Statement~3; \texttt{rb-analysis}, Statement~1 and steps~1.1--1.3 of its proof;
+  \texttt{rb-closed}, Statement~1. On the sphere: \texttt{rb-beyond}, Statement~1; \texttt{qb-moments},
+  Statement~2. Literature, read locally: Jiao--Venkat--Han--Weissman, Lemma~10;
+  Sukhorukova--Ugon--Yost, \S2.1 and Theorems~2.2--2.3 (in words)}
 
 A qubit source that prepares the two poles of the Bloch sphere with probability $\tfrac12$ each,
 and one that prepares a uniformly random ray of the equator, both give $I/2$. Every observable
@@ -293,8 +295,10 @@ whose symbols are the witnesses on the circle. Statement~1 of \texttt{rf-duality
 circle version, which is elementary: the graph $\theta\mapsto(\cos\theta,\sin\theta,f(\theta))$ lies in
 $\R^3$, so its hull is compact and each point of it is an average of at most four graph points; a law
 with mean on the rim is a point mass; $\roof^{\R}_f$ is convex (\texttt{rb-analysis}, Statement~1). The
-count $r^2$ becomes three (\texttt{rb-toeplitz}, Statement~4: some optimal measure uses at most three
-points). Every matrix the proof builds from real data is real: the $D$ of $\langle1\rangle4$ is a
+count $r^2$ becomes three, for every continuous $f$: at an interior mean a plane supports the roof, and
+every optimal law lives on its contacts, with the mean in their hull (\texttt{rb-analysis}, Statement~1,
+steps~1.1--1.3 of its proof); by affine dependence in the plane a point of that hull is an average of at
+most three contacts. At a mean on the rim one point suffices. Every matrix the proof builds from real data is real: the $D$ of $\langle1\rangle4$ is a
 difference of real states, the $\tau$ of $\langle1\rangle7$ is real, and in the bump the eigenvectors
 $\xi,\zeta$ of a real $\rho$, the rays of $\sqrt{1-\delta}\,\xi\pm\sqrt\delta\,\zeta$ and, for $r=2$, the vectors
 $u_k=(\zeta\pm\xi)/\sqrt2$ are real. So $(1-\abs m)\,a^{\R}_f\le w^{\R}_f(m)\le2a^{\R}_f$ for $\abs m<1$, with the largest width
@@ -310,21 +314,25 @@ The terms $\ell=0,1$ cancel: only the unseen moments $c_2,\dots,c_k$ enter. Two 
 (1) $f=\cos^2\theta$, the squared height $y_Z^2$ on the circle: $w^{\R}_f(m)=1-\abs m^2$ at every $m=z+\ii x$.
 Indeed every law of mean $m$ has $\int\cos^2\theta+\int\sin^2\theta=1$, $\int\cos^2\theta\ge z^2$ and
 $\int\sin^2\theta\ge x^2$; the two-point law on the vertical chord through $m$ attains $z^2$, the one on the
-horizontal chord attains $1-x^2$. So $a^{\R}_f=\tfrac12$, the largest width is at the centre only
-($E_+=\{\pm1\}$, $E_-=\{\pm\ii\}$, two diameters), and on the horizontal axis $m=z$ the circle repeats
-the sphere's $1-z^2$ of the remark below.
+horizontal chord attains $1-x^2$ (these are the chords of \texttt{rb-closed}, Statement~1, applied to $f$ and
+to $-f$). So $a^{\R}_f=\tfrac12$, the largest width is at the centre only ($E_+=\{\pm1\}$, $E_-=\{\pm\ii\}$, two
+diameters), and the circle repeats, at its real Bloch vectors, the sphere's width $1-\abs{\mathbf r}^2$ of the
+remark below.
 (2) $f=\cos k\theta$, $k\ge2$: $a^{\R}_f=1$ with $W=0$ best, since $\norm f_\infty=1$ and the $k$ points where
 $\cos k\theta=1$, and the $k$ where it is $-1$, both have mean $0$, so $w^{\R}_f(0)=2$. These are the
 corners of two regular $k$-gons, one turned by $\pi/k$ against the other, and the Bloch numbers of
 largest width form their intersection: the centre for $k=2$, and for $k\ge3$ the regular $2k$-gon with
-apothem $\cos(\pi/k)$. For $\cos3\theta$ this is a hexagon with apothem $\tfrac12$ and corners at radius
+apothem (distance from the centre to a side) $\cos(\pi/k)$. For $\cos3\theta$ this is a hexagon with apothem $\tfrac12$ and corners at radius
 $1/\sqrt3$: every Bloch number in it has two preparations whose mean costs are $1$ and $-1$.
 The script \texttt{test/rf-width/circle\_rf-width.py}, run as
 \verb|bin/light -- .venv/bin/python test/rf-width/circle_rf-width.py --write-runs| (about ten seconds),
 computes $w^{\R}_f(m)$ for $\cos3\theta$ by the moment matrices above (cvxpy) and, sharing no code, by
 linear programmes over laws on $3600$ equally spaced circle points (a lower bound), along the rays of
 angle $0$ (through the middle of an edge of the hexagon) and $\pi/6$ (through a corner). It also gives
-the middle bound $2a\operatorname{sh}(\rho,\sigma_*)$ of (iv), maximised over a grid of the hexagon. Its output,
+the middle bound $2a\operatorname{sh}(\rho,\sigma_*)$ of (iv), maximised over a grid of states $\sigma_*$ of the hexagon:
+a lower estimate of the best middle bound, whose exact value inside the hexagon is $2$ ($\sigma_*=\rho$).
+The moment-matrix and grid widths agree within $10^{-4}$, and the grid width never exceeds the other by
+more than $10^{-6}$. Its output,
 \texttt{runs/rf-width/circle.txt}:
 \begingroup
 \small\ttfamily\raggedright\obeylines
@@ -336,7 +344,12 @@ the middle bound $2a\operatorname{sh}(\rho,\sigma_*)$ of (iv), maximised over a 
 $\abs m=0.9$ on the real axis, where the lower bound $1-\abs m$ gives $0.1$ and the middle bound $0.4$.
 Outside the hexagon both bounds fall well below the width: the single number $a_f$ does not determine $w_f$.
 There is no separate paragraph on the sphere: the qubit is H1 with $r=2$, and the examples above the
-circle paragraph are already on the sphere.
+circle paragraph are already on the sphere. Two sphere nodes give more. For $f=n_z^2$, \texttt{rb-beyond},
+Statement~1, applied to $f$ and to $-f$, gives both roofs at every Bloch vector $\mathbf r$, from the least and
+the largest eigenvalue of the quadratic form ($0$ and $1$): $\roof_f=r_z^2$, $-\roof_{-f}=r_z^2+1-\abs{\mathbf r}^2$, so
+$w_f(\mathbf r)=1-\abs{\mathbf r}^2$. For a cost of degree at most three, such as the cost $n_xn_z+\tfrac12n_y^3$ of the
+Check, \texttt{qb-moments}, Statement~2, gives both roofs exactly by one three-copy programme; this node
+does not use it.
 
 \begin{remark}[What is and is not established]
 The node proves statements (i)--(v) under H1--H2; it is a draft until reviewed. The plan stated
@@ -348,7 +361,8 @@ $w_f(\rho)\ge2a_f\max_{\sigma_*}\operatorname{sh}(\rho,\sigma_*)$ (maximum over 
 strict. For $f=y_Z^2$ the only state of largest width is $I/2$ (by (iii), with $E_+$ the poles
 and $E_-$ the equator). At Bloch vector $(0,0,z)$ the poles give mean cost $1=\max f$, and every law
 has mean cost at least $(\text{mean height})^2=z^2$, reached by the horizontal circle at height $z$;
-so $w_f(\rho)=1-z^2$, which exceeds $2a_f\operatorname{sh}(\rho,I/2)=1-\abs z$ for $0<\abs z<1$. So the single number
+so $w_f(\rho)=1-z^2$, which exceeds $2a_f\operatorname{sh}(\rho,I/2)=1-\abs z$ for $0<\abs z<1$. (At every Bloch vector
+$\mathbf r$ the width is $1-\abs{\mathbf r}^2$, against $2a_f\operatorname{sh}(\rho,I/2)=1-\abs{\mathbf r}$: paragraph ``On the circle'', end.) So the single number
 $a_f$ does not determine $w_f(\rho)$; the whole concave function $w_f$ does, and it is not computed here
 in general. The best observable is not unique in general (the cone example), and it is unique for the
 qubit bump.
@@ -364,14 +378,18 @@ with constructing it from the best polynomial approximation, for general functio
 ``the same mean $\int P\,\dd\mu$'' in place of ``the same first $L$ moments'' (the matrix entries of $P$ in
 place of the powers $t^l$) and this is the identity of (iii). Sukhorukova, Ugon and Yost (arXiv:1708.09743),
 Theorem~2.2, characterise a best uniform approximation by a constant plus a linear combination of basis
-functions: it is optimal if and only if the convex hulls of the basis vectors at the points of largest
-positive and of largest negative deviation intersect; Theorem~2.3 restates this for linear functions.
-Their \S2.1 starts from any compact set $Q\subset\R^d$ and then, at eq.~(3), takes $Q$ to be a box or a
-finite set of points; the subdifferential formula (5) and the optimality condition (6) on which their
-proof rests need only compactness, so their criterion also holds on the rays, read in real coordinates.
-Their deviation signs are those of the approximation minus the function. Chebyshev's criterion in (iii)
-is their theorem with the matrix entries of $P$ as basis functions, proved here in both directions
-without subdifferentials (steps $\langle1\rangle4$--$\langle1\rangle5$ and the end of $\langle1\rangle6$). The
+functions $g_1,\dots,g_n$: it is optimal if and only if the convex hulls of the vectors $(g_1(x),\dots,g_n(x))$
+over the points of largest positive and of largest negative deviation intersect; Theorem~2.3 restates
+this for linear functions. Only these words are used here. The displayed formulas behind their proof
+are wrong as printed: \S2.1 builds both $G^+$ and $G^-$ from the unsigned vectors $(1,g_1(x),\dots,g_n(x))$,
+so the subdifferential (5) and the condition (6), printed with $\operatorname{conv}(G^+\cap G^-)$, should read
+$\operatorname{conv}(G^+\cup(-G^-))$ (their deviation signs are approximation minus function), and (7), printed
+as $\operatorname{conv}G^+\cap\operatorname{conv}(-G^-)\ne\emptyset$, is never true as printed, since the first
+coordinates are $1$ and $-1$; it should compare the hulls of the unsigned vectors, as the words of the
+theorem do. Their \S2.1 starts from a compact set and at eq.~(3) takes a box or a finite set of points.
+Chebyshev's criterion in (iii) is their theorem with the matrix entries of $P$ as basis functions on the
+compact set of rays; it is proved here in both directions, without subdifferentials (steps
+$\langle1\rangle4$--$\langle1\rangle5$ and the end of $\langle1\rangle6$), and nothing rests on their formulas. The
 vertical interval above a state is Uhlmann's (2010), Prop.~3.5, as recorded in \texttt{rf-duality}. What
 this node adds: the setting (laws on rays with a matrix mean) and the reading through roofs, in which
 the two laws of Jiao et al.\ become two ensembles of one average and the identity bounds how far the
@@ -388,25 +406,34 @@ The script \texttt{test/rf-width/check\_rf-width.py}, run as
 writes only to the untracked folder \texttt{scratch/rf-width/check-output/}), works on one qubit with a
 regular grid of rays: heights $z=-1+0.01k$ ($k=0,\dots,200$) times $64$ equally spaced azimuths. For
 three costs (the squared height $y_Z^2$, the bump $f_{0.2}$ at the south pole, and the non-symmetric
-$f=n_xn_z+\tfrac12n_y^3$) it computes $a_f$ on the grid by a linear programme, and an upper bound for the
-true $a_f$ by evaluating the grid's best residual on $10^6$ random rays (seed 20261208), refined by local
-maximisation; the agreement of the two, and with the exact values $a=\tfrac12$ and $a=0.4$, is the evidence
-for (ii)--(iii). It also solves the pair programme over two grid ensembles with a common mean. That
-programme is the linear-programming dual of the first, so its value $2a_{\rm grid}$ is automatic and is
-not evidence; what it adds is its optimal ensembles, which are checked to sit on $E_\pm$. At $10$
-random states per cost (seed 4, Bloch radius at most $0.9$) it brackets the true width: the grid
-roofs give $w_{\rm grid}\le w_f(\rho)$, and the two grid-optimal witnesses, with their extreme residuals
-recomputed on $2\cdot10^5$ random rays and refined, give $w_{\rm up}\ge w_f(\rho)$ (numerical). It
-tests the lower bound as $w_{\rm grid}\ge2\lambda_{\min}a_{\rm up}$ and the upper bound as
-$w_{\rm up}\le2a_{\rm grid}$, both in the direction that confirms (iv). The middle bound
-$2a_f\operatorname{sh}(\rho,\sigma_*)$ is tight for the bump, closer to $w_f(\rho)$ than the grid error, so for it the
-script only checks that $w_{\rm up}$ does not refute it, together with its exact grid analogue
-$w_{\rm grid}\ge2a_{\rm grid}\operatorname{sh}_{\rm grid}$, where $\operatorname{sh}_{\rm grid}\le\operatorname{sh}$ is the largest share
-that leaves a remainder inside the grid hull. For the bump it computes $w(\rho)$ at
-$\rho=\operatorname{diag}(1-\lambda,\lambda)$, where the grid contains the exact extremal ensembles, against
+$f=n_xn_z+\tfrac12n_y^3$) it computes $a_f$ on the grid by a linear programme, a lower bound
+$a_{\rm grid}\le a_f$, and a certified upper bound $a_{\rm cert}$: for the grid-optimal residual $g$, its
+extremes on a second, finer set of rays (Bloch angles $\theta_i=\pi i/4000$, $\phi_j=2\pi j/8000$), which comes
+within geodesic distance $h=\pi/4000$ of every ray, widened by $h$ times a Lipschitz bound for $g$ (the
+gradient bound $2$, $1/(2\delta)$ or $\tfrac32$ of the cost, plus the length of the Bloch vector of the
+observable). Each exact value lies in $[a_{\rm grid},a_{\rm cert}]$: $a=\tfrac12$ for $y_Z^2$, $a=0.4$ for the bump, and
+$a=\tfrac12$ for the third cost, since $\abs{n_xn_z}\le(1-n_y^2)/2$ gives $\abs f\le(1-n_y^2+\abs{n_y}^3)/2\le\tfrac12$ while the
+antipodal pairs on $(1,0,1)/\sqrt2$ and $(1,0,-1)/\sqrt2$ both have mean $0$ and costs $\tfrac12$ and $-\tfrac12$, so
+$w_f(I/2)\ge1$ and (ii) gives $a_f\ge\tfrac12$ (the reviewer's example). It also
+solves the pair programme over two grid ensembles with a common mean. That programme is the
+linear-programming dual of the first, so its value $2a_{\rm grid}$ is automatic and is not evidence. Its
+optimal ensembles sit on the \emph{grid contacts}, the grid rays where the grid-optimal residual is
+$\pm a_{\rm grid}$; these are contacts of the grid problem, not of the continuous one (for the third cost the
+grid pair has gap $2a_{\rm grid}<1=2a_f$, so its two laws cannot both lie on the deviation sets $E_\pm(W)$ of
+one best observable $W$, where equal means would force the gap $2a_f$). At $10$ random states per cost
+(seed 4, Bloch radius at most $0.9$) it brackets the true width: the grid roofs give
+$w_{\rm grid}\le w_f(\rho)$, and the two grid-optimal witnesses, with their residuals bounded as above, give
+$w_{\rm cert}\ge w_f(\rho)$. It tests the lower bound as $w_{\rm grid}\ge2\lambda_{\min}a_{\rm cert}$, the upper bound as
+$w_{\rm cert}\le2a_{\rm grid}$, and the middle bound $2a_f\operatorname{sh}(\rho,\sigma_*)$ ($\sigma_*$ the grid's state of largest width) as
+not refuted, $w_{\rm cert}\ge2a_{\rm grid}\operatorname{sh}$, with its exact grid analogue $w_{\rm grid}\ge2a_{\rm grid}\operatorname{sh}_{\rm grid}$, where
+$\operatorname{sh}_{\rm grid}\le\operatorname{sh}$ is the largest share that leaves a remainder inside the grid hull. These are true
+inequalities, up to rounding errors far below the margins. The summary also gives \emph{sampled estimates}:
+the same residuals on $10^6$ (for $a$) or $2\cdot10^5$ (for $w$) random rays, seed 20261208, refined by local
+maximisation. They approach a supremum from below and are not bounds. For the bump it computes
+$w(\rho)$ at $\rho=\operatorname{diag}(1-\lambda,\lambda)$, where the grid contains the exact extremal ensembles, against
 the exact $\lambda$ and ratio $1/(1-\delta)=1.25$. Tolerances: linear programmes $10^{-10}$ (HiGHS primal
 and dual feasibility), agreement of two programme values $10^{-8}$, comparisons with exact values
-$10^{-7}$. Runtime about one minute. Script output, from \texttt{runs/rf-width/summary.txt} (the full
+$10^{-7}$. Runtime about one and a half minutes. Script output, from \texttt{runs/rf-width/summary.txt} (the full
 numbers and parameters are in \texttt{runs/rf-width/rf-width-check.json}, whose only run-dependent field,
 the commit, is under the key \texttt{run}):
 \begingroup
@@ -449,7 +476,13 @@ concave function $w_f$ itself, and $\lambda_{\min}$ enters only as the worst sha
 width that $\rho$ can contain; $\operatorname{sh}(\rho,\sigma_*)$ is the right constant for this argument, and the
 bump shows that no bound through $a_f$ and $\lambda_{\min}$ alone can do better. On the circle the
 moment-matrix form of the width shows directly what the width measures: how far the moments $c_2,\dots,c_k$
-can move at a fixed $c_1$, weighted by the cost's Fourier coefficients. A smaller point, not proved here:
-at some state of largest width a highest and a lowest law might together need only $r^2+1$ rays, the
-count of an extreme measure vanishing on a space of dimension $r^2$; the node proves $2r^2$.
+can move at a fixed $c_1$, weighted by the cost's Fourier coefficients. A smaller count, the reviewer's
+(\texttt{reviews/rf-width.md}, round~1): at \emph{some} state of largest width a highest and a lowest law together
+need at most $r^2+1$ rays. Take a best $W$ and finite ensembles $\sigma=\sum_ip_iP_i=\sum_jq_jQ_j$ with $P_i\in E_+(W)$,
+$Q_j\in E_-(W)$. Then $0=\sum_i\tfrac{p_i}2P_i+\sum_j\tfrac{q_j}2(-Q_j)$ is an average of points of $E_+\cup(-E_-)$ in the
+real space of Hermitian matrices, of dimension $r^2$; by affine dependence at most $r^2+1$ of them suffice.
+Taking the trace, the weights on the two sides of the new average are equal, so each is $\tfrac12$; doubling
+them gives two ensembles of one state $\sigma'$ (in general not $\sigma$), on $E_+(W)$ and on $E_-(W)$, so $\sigma'$ has
+largest width and the two ensembles are extremal (step $\langle1\rangle6\langle2\rangle1$). On the circle the count is four;
+it cannot hold at every state of largest width: for $\cos3\theta$ the centre needs three points on each side.
 \end{remark}

@@ -26,9 +26,13 @@ Method (floating point; no random numbers).
     grid (a lower bound for a; W = 0 gives the upper bound ||f||_inf = 1).
   * The middle bound: sh(rho, sigma) = largest t with t sigma <= rho, maximised over sigma on a
     grid of the hexagon (polar grid, 200 x 120 points plus the six vertices); every grid sigma has
-    width 2 (node, (iii)), so each value 2 sh is a valid lower bound for w by (iv).
-Tolerances: SDP and LP widths agree within 1e-6 (the grid spacing costs at most about 1e-5 here);
-comparisons with exact values 1e-6.
+    width 2 (node, (iii)), so each value 2 sh is a valid lower bound for w by (iv). The column
+    "max 2 sh (grid)" is the largest value over these grid states, so it is a lower estimate of the
+    best middle bound; at a mean m inside the hexagon the exact best value is 2 (take sigma = rho).
+Tolerances (as in the code): the SDP and LP widths agree two-sidedly within 1e-4, and one-sidedly
+the LP width (grid laws are genuine laws) is at most the SDP width plus 1e-6; the observed largest
+difference is a few 1e-6. Comparisons with exact values: 1e-6 for a and for the width 2 inside the
+hexagon; 1e-4 for the cos^2 widths against 1 - |m|^2; outside the hexagon w < 2 - 1e-4.
 """
 
 import json
@@ -122,7 +126,7 @@ def main():
     dirs = [("0", 1.0 + 0j), ("pi/6", np.exp(1j * np.pi / 6))]
     radii = [0.0, 0.25, 0.5, 0.55, 0.6, 0.75, 0.9]
     lines.append("cos 3theta: |m| along angle 0 (hexagon edge at 0.5) and pi/6 (vertex at 0.5774):")
-    lines.append("  angle  |m|   in hex  w (moment matrix)  w (grid LP)  1-|m|   best 2 sh   2")
+    lines.append("  angle  |m|   in hex  w (moment matrix)  w (grid LP)  1-|m|  max 2 sh (grid)  2")
     for dname, u in dirs:
         for rr in radii:
             m = rr * u
@@ -137,9 +141,9 @@ def main():
             report["points"].append({"direction": dname, "abs_m": rr, "m": [m.real, m.imag],
                                      "in_hexagon": inside, "w_moment_matrix": w_sdp,
                                      "w_grid_lp": w_lp, "two_lambda_min_a": 1 - rr,
-                                     "best_two_share": 2 * best})
+                                     "max_two_share_over_hexagon_grid": 2 * best})
             lines.append(f"  {dname:>5}  {rr:4.2f}  {str(inside):>5}  {w_sdp:17.6f}  {w_lp:11.6f}"
-                         f"  {1 - rr:5.3f}  {2 * best:9.6f}  2")
+                         f"  {1 - rr:5.3f}  {2 * best:15.6f}  2")
     # cos^2 theta: w(m) = 1 - |m|^2
     f2 = np.cos(TH) ** 2
     worst = 0.0
@@ -151,6 +155,7 @@ def main():
             worst = max(worst, abs(w_sdp - (1 - rr ** 2)), abs(w_lp - (1 - rr ** 2)))
     ok &= worst < 1e-4
     report["cos2_max_error_vs_1_minus_m2"] = worst
+    lines.append("  (max 2 sh (grid): over the grid states of the hexagon; inside the hexagon the exact best is 2)")
     lines.append(f"(cos theta)**2: w(m) = 1 - |m|**2 at 21 points (both methods) to {worst:.1e}")
     lines.append("all checks passed" if ok else "SOME CHECK FAILED")
     report["all_passed"] = bool(ok)
