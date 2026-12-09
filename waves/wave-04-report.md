@@ -128,6 +128,8 @@ statement first, then the proof); page texts, the film script and their critics 
 
 ## Decisions
 
+- 11:30Z: advisor told the film is final (t3_thread_send delivered), with page 3's state, pipeline phase 3 and the paper reading.
+
 - 11:09Z: Muse on hold (weekly −1.8). Critiques and reviews go to Astra (for Opus work) or a fresh Opus/Neon (for Astra work) until Muse is `go` again.
 
 - 10:57Z: `bin/quota-pace` says Gemini `go` (weekly +0.1, rule: used ≤ elapsed + 1); the hold I set at 10:33 was stricter than the rule. One Neon job, the round-2 review of `rb-beyond`, spares Claude (+5.3 and falling).
