@@ -11,12 +11,12 @@ says accepted. Stop: tracks A and B have verdicts, or the user or advisor says s
 | Thing | Where | State |
 |---|---|---|
 | Track A: wave-3 drafts | `nodes/*.tex`, table below | 2 of 18 with a verdict (also the `bo-lastparticle` sharpening, accepted, minors to Astra): `an-equation` (vital) **accepted** (Muse r1); `bo-limits` (vital) being revised by Opus |
-| Track B: qubit nodes | `nodes/qb-*.md`, `dag.md` (rows added) | `qb-moments` (vital) **accepted** (Astra; Opus r1, 13:54; minors to Astra; second implementation pending); `qb-formation` (vital) **draft** (Astra, b9bb23e; 180 random states agree with Wootters' formula to 2.6e-15 bits; **Opus review r1 running, 14:08**); `qb-setup`, `qb-symmetry` **drafts** (Opus, 3786930; reviews wait for Astra, Muse or Neon); others not started |
+| Track B: qubit nodes | `nodes/qb-*.md`, `dag.md` (rows added) | `qb-moments` (vital) **accepted** (Astra; Opus r1, 13:54; minors to Astra; second implementation pending); `qb-formation` (vital) **accepted** (Astra; Opus r1 14:17; 11 minors to Astra); `qb-setup`, `qb-symmetry` **drafts** (Opus, 3786930; reviews wait for Astra, Muse or Neon); others not started |
 | Dictionary | `dictionary.tex` § "The qubit" | added 13:24Z (orchestrator): Bloch vector `𝐫` (bold; plain `r` stays the rank), `P(𝐧)`, preparations, qubit roof `R_f(𝐫)`, degree on the sphere, spin coherent states; the rebit is `n_y = 0` |
 | Qubit summary | `qubit/summary.md` | not started |
 | Layout | `CLAUDE.md` | `qubit/` row added |
 
-**Verdicts:** `an-equation`, `qb-moments` accepted; `bo-lastparticle` sharpening accepted (minors pending). **False claims found:** none yet. **Quota used:** see the end.
+**Verdicts:** `an-equation`, `qb-moments`, `qb-formation` accepted; `bo-lastparticle` sharpening accepted (minors pending). **False claims found:** none yet. **Quota used:** see the end.
 
 ## How to resume if stopped
 
@@ -55,6 +55,7 @@ Astra after the referee), `qb-table`; second implementation by Neon; figures and
 
 | Node | Author | Reviewer | Rounds | Verdict |
 |---|---|---|---|---|
+| qb-formation (vital) | Astra | Opus | 1 | ACCEPT (14:17Z): every statement checked; the reviewer's own code matches Wootters on 3000 random rank-two states (≤ 7e-15), degenerate supports, rim; unique chord by grid; the 2×3 correction confirmed (it is Osborne's Eq. (25); Flag shows his upper bound (27) strict); minors: cite Eq. (25), proof steps as claims, say "positive partial transpose", complete depends (uses neither qb-setup nor qb-symmetry), Uhlmann Eqs. (48)–(49) sign slip; Book: restate Statement 2 as `c = abs(L(n))` with `L` affine |
 | qb-moments (vital) | Astra | Opus | 1 | ACCEPT (13:54Z): four printed matrices rebuilt from tensor products (≤ 2e-15), Tura list rebuilt, roof at the centre recomputed by another reduction (inside the node's bracket), five-boson certificate rebuilt; minors: "smallest" as an explicit remark (least degree), credit Tura et al. for impossibility (the two-latitude proof is new), letter clashes, two wording slips in On the circle, solver values above five bosons carry nothing beyond 1e-9, two terms glossed (Sturm sequence, nonsingular affine real surface) |
 | bo-limits (vital) | Opus | Astra | 1 | FIX NEEDED (14:10Z): statements hold; three majors (above) |
 | bo-lastparticle-sharp | Astra | Opus | 1 | ACCEPT (13:43Z): every step re-derived, exact Dicke checks to N = 30, qutrit to (5,5,5); nine minors to the author; best coefficient open (≈ 1.08 numerically) |
