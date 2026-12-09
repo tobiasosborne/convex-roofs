@@ -172,7 +172,21 @@ Outputs: `print/out/rebit-film.mp4` (master, H.264 crf 16), `print/out/rebit-fil
    ×2); end card as in 1. Not done: restricting vermilion to roof and current piece throughout
    (the tilings of S3 and S6 still draw their chords in vermilion, which is the roof's colour there).
 
+## Critique r2: what changed
+
+`reviews/critic-film-r2.md` (Astra, 8/10, CHANGES). Round 3 is the last (CLAUDE.md rule 9): only its two
+blocking findings were taken; findings 7–9 and 12 and the checkerboard suggestion stay as they were.
+
+10. **B, S1 blend (0:18.30)** — fixed: the weights of the two-point mixture fade out in the first eighth
+    of the blend, those of the three-point mixture fade in over its last eighth, so at every frame the
+    weights on screen belong to one mixture. The dots still change size through the blend. The frame
+    check now reads every drawn weight label in scene 1, however faint, and refuses a frame whose
+    weights do not add to 1 within rounding (0.0005 for each label).
+11. **B, S5 (1:42.2)** — fixed: the caption ends "The least cost among these matrices is the roof."
+    (123 characters over 6.7 s of reading time: 18.4 a second, under the limit of 20; no element
+    arrives under it). Not done: the critic's optional phrase "average the powers of the rim point".
+
 ## Not yet done
 
-- A second look by the critic (round 2) at the v2 frames.
-- The "not done" parts of findings 6–9 above.
+- The "not done" parts of round-1 findings 6–9 above, and round-2 findings 7–9 and 12
+  (`reviews/critic-film-r2.md`); no further critique round is planned (round 3 was the last).

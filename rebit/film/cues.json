@@ -370,7 +370,7 @@
    "event": "s5-rule",
    "offset": 2.0,
    "dur": 7.0,
-   "text": "They fill a matrix constant along its diagonals and positive semidefinite. The roof is the cheapest such matrix."
+   "text": "They fill a matrix constant along its diagonals and positive semidefinite. The least cost among these matrices is the roof."
   },
   {
    "event": "s6-disc",

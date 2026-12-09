@@ -13,7 +13,7 @@ Command (repo root; a light job, about 15 minutes for the whole film):
 Steps: (1) rebit/film/export_data.py writes rebit/film/data/film.json; (2) the page is staged in
 scratch/rebit-film/page/ (film.html, the series tokens and fonts, cues.js, data.js); (3) the timeline
 is checked (holds ≥ motion.hold before every cut, captions inside their scene and never two at
-once, at most 20 characters a second, 15 while two elements arrive); (4) frames are rendered in headless Chrome, one per 1/30 s, each read back by window.roofsCheck (no negative gap in scene 4,
+once, at most 20 characters a second, 15 while two elements arrive); (4) frames are rendered in headless Chrome, one per 1/30 s, each read back by window.roofsCheck (in scene 1 the weights on screen add to 1 within rounding, no negative gap in scene 4,
 rings on the bar's chord in scene 6, no label crossed by a line or under the caption plate, caption
 rates measured on the frames), and encoded with ffmpeg.
 Outputs: print/out/rebit-film.mp4 (1920 × 1080, 30 fps, H.264, silent), print/out/rebit-film-small.mp4

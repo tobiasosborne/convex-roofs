@@ -178,12 +178,15 @@ function sceneOne(t) {
     E.theta.forEach(th => { s += line([[rx, ry], d1.at(th)], K.ink_2, 2, { op: Math.min(1, 1.6 * sh) }); });
   for (const [E, sh] of sets) if (sh > 0.002)
     E.theta.forEach((th, i) => { const [x, y] = d1.at(th); s += circ(x, y, 26 * Math.sqrt(E.w[i] * sh), K.ink); });
-  for (const [E, sh] of sets) {
-    const op = clamp((sh - 0.5) * 2.5 + 0.5) * (sh > 0.002 ? 1 : 0);
+  // weights only of a settled mixture: the two's leave in the first eighth of the blend, the three's
+  // come in the last eighth, so the weights on screen are always one mixture's and add to 1
+  const settled = [1 - clamp(al * 8), clamp((al - 7 / 8) * 8)];
+  sets.forEach(([E, sh], k) => {
+    const op = clamp((sh - 0.5) * 2.5 + 0.5) * (sh > 0.002 ? 1 : 0) * settled[k];
     const fade = 1 - prog(t, cue("s1-comb"), 0.4);             // numerals leave before the comb grows over them
     if (op * fade > 0.01) E.theta.forEach((th, i) => { const [x, y] = d1.at(th, d1.r + 24 + 26 * Math.sqrt(E.w[i] * sh) + 34 * Math.abs(Math.cos(th)));
-      s += text(x, y + 9, E.label[i], { a: "middle", op: op * fade }); });
-  }
+      s += text(x, y + 9, E.label[i], { cls: "wt", a: "middle", op: op * fade }); });
+  });
   s += grp(ringAt(rx, ry, 12) + text(rx - 22, ry + 44, I("m"), { cls: "h", a: "end" }), prog(t, cue("s1-ring"), BUILD));
   s += text(960, 800, "weights add to 1  ·  their average point is " + I("m"), { cls: "s", a: "middle", fill: K.ink_2, op: prog(t, cue("s1-foot"), BUILD) });
   return s;
@@ -606,6 +609,9 @@ window.roofsCheck = function () {
     if (c.named > 0 && c.de < 1) P.push(`scene 4: |q|² named while the plane is still moving (s = ${c.de.toFixed(3)})`); }
   if (CHK.s6 && CHK.s6.rings > 0) { const c = CHK.s6;
     if (Math.abs(c.ringY - c.barY) > 0.5 || c.pairX !== c.barX) P.push(`scene 6: rings at x = ${c.pairX}, bar at x = ${c.barX}`); }
+  const wts = [...st.querySelectorAll("text.wt")].filter(e => effOp(e) > 0);   // scene 1: every weight drawn, however faint
+  if (wts.length) { const sum = wts.reduce((a, e) => a + parseFloat(e.textContent), 0);
+    if (Math.abs(sum - 1) > 5e-4 * wts.length + 1e-9) P.push(`scene 1: the ${wts.length} weights shown add to ${sum.toFixed(3)}, not 1`); }
   const texts = [...st.querySelectorAll("text")].filter(e => e.textContent.trim() && effOp(e) > 0.25 && !e.classList.contains("halo")).map(e => {
     const b = e.getBoundingClientRect(); return { e, r: { x0: b.left + 3, x1: b.right - 3, y0: b.top + 0.22 * b.height, y1: b.bottom - 0.22 * b.height } }; });
   for (const el of st.querySelectorAll("polyline")) {
