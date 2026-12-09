@@ -1,0 +1,188 @@
+{
+  "question": "How close are sphere-moment lower estimates and certified grid brackets for three named supports?",
+  "command": "Command from the repository root: bin/light -- .venv/bin/python -B src/qubit/formation/study.py",
+  "revision": "8735fc4",
+  "code_sha256": {
+    "src/qubit/formation/ball.py": "d17d5a98fa7fcb319aa51f7b8d5355093a4291b65754ab981a4151c8ee267137",
+    "src/qubit/formation/certificate.py": "db5c5bf29f6528571eeb4050dfa3320d0b259b4778daa771f2743d48b765338a",
+    "src/qubit/formation/study.py": "635312536f9a5f2318a059d6c0755bdeba3d342f03707c59c87bd54ad02321d4",
+    "test/qubit/formation/test_ball.py": "323a3ba2496269a3d6eeceea3dffee5e9faec5d4dc166abb620c343a247a920e",
+    "src/qubit/moments/sphere.py": "5a9501a3168eb6973a1899554eba27017fd446af96f1d095b5108b7f4a447ec4"
+  },
+  "numpy": "2.3.5",
+  "cvxpy": "1.9.4",
+  "seed": 9709029,
+  "random_rank_two_states": 180,
+  "maximum_errors": {
+    "wootters": 1.9984014443252818e-15,
+    "root": 7.179542298750167e-16,
+    "mean": 1.760893866893587e-16,
+    "unit": 4.440892098500626e-16,
+    "equal_cost": 9.43689570931383e-16,
+    "formation": 2.55351295663786e-15,
+    "physical_input": 1.2212453270876722e-15,
+    "endpoint_entropy": 1.8318679906315083e-15
+  },
+  "grid_subdivisions": 960,
+  "solver": "CLARABEL",
+  "tolerance": 1e-08,
+  "examples": [
+    {
+      "case": "ladder",
+      "grid": {
+        "mean_z": "1/3",
+        "size": 960,
+        "numerical": 0.8331627153131532,
+        "slope": "327361/2500000",
+        "latitude_indices": [
+          640
+        ]
+      },
+      "moment_levels": [
+        {
+          "n": 2,
+          "objective": 0.7777777769263401,
+          "status": "optimal",
+          "trace_error": 3.397282455352979e-14,
+          "mean_error": 9.009459844833145e-14,
+          "cut_min_eigenvalues": [
+            0.11111111025964551,
+            -1.5325703969781834e-09
+          ]
+        },
+        {
+          "n": 4,
+          "objective": 0.8259399348332465,
+          "status": "optimal",
+          "trace_error": 0.0,
+          "mean_error": 5.551115123125783e-17,
+          "cut_min_eigenvalues": [
+            0.012345678875324815,
+            -3.291783980564098e-10,
+            -6.97066080988533e-10
+          ]
+        },
+        {
+          "n": 6,
+          "objective": 0.832024957323221,
+          "status": "optimal_inaccurate",
+          "trace_error": 2.220446049250313e-16,
+          "mean_error": 1.2518544638517033e-33,
+          "cut_min_eigenvalues": [
+            0.001371742414763069,
+            -2.230187517954343e-10,
+            -1.8012443730244783e-10,
+            -2.3207042738917165e-10
+          ]
+        }
+      ],
+      "certified_bits": [
+        "2498669743339/3000000000000",
+        "416581357657/500000000000"
+      ]
+    },
+    {
+      "case": "flag",
+      "grid": {
+        "mean_z": "1/5",
+        "size": 960,
+        "numerical": 0.40000000000000013,
+        "slope": "-1/2",
+        "latitude_indices": [
+          0,
+          960
+        ]
+      },
+      "moment_levels": [
+        {
+          "n": 2,
+          "objective": 0.4000000001425725,
+          "status": "optimal",
+          "trace_error": 0.0,
+          "mean_error": 1.1102230246251565e-16,
+          "cut_min_eigenvalues": [
+            2.851448056195197e-10,
+            1.425723983313184e-10
+          ]
+        },
+        {
+          "n": 4,
+          "objective": 0.4000000000412191,
+          "status": "optimal",
+          "trace_error": 0.0,
+          "mean_error": 5.551115123125783e-17,
+          "cut_min_eigenvalues": [
+            -2.300767449860636e-12,
+            -1.1504131220308085e-12,
+            -1.5338329010415292e-12
+          ]
+        },
+        {
+          "n": 6,
+          "objective": 0.4000000003464876,
+          "status": "optimal",
+          "trace_error": 0.0,
+          "mean_error": 2.7155612215860026e-31,
+          "cut_min_eigenvalues": [
+            1.6093199656963268e-10,
+            2.1454449168585998e-11,
+            1.0728799771308801e-11,
+            6.436339485014321e-12
+          ]
+        }
+      ],
+      "certified_bits": [
+        "2/5",
+        "2/5"
+      ]
+    },
+    {
+      "case": "trine",
+      "grid": {
+        "size": 960,
+        "orbit_indices": [
+          0,
+          320,
+          640
+        ],
+        "numerical": 0.9999999999999999
+      },
+      "moment_levels": [
+        {
+          "n": 2,
+          "objective": 0.9999999986234502,
+          "status": "optimal",
+          "trace_error": 4.218847493575595e-15,
+          "mean_error": 0.0,
+          "cut_min_eigenvalues": [
+            0.2499999992753451,
+            -1.431222878225681e-09
+          ]
+        },
+        {
+          "n": 3,
+          "objective": 0.999999997276516,
+          "status": "optimal",
+          "trace_error": 2.220446049250313e-16,
+          "mean_error": 5.551115123125783e-17,
+          "cut_min_eigenvalues": [
+            0.12499999781549617,
+            -1.887778103126743e-09
+          ]
+        }
+      ],
+      "certified_bits": [
+        "1",
+        "1"
+      ],
+      "pole_purities": [
+        0.49999999999999983,
+        0.5000000000000002
+      ],
+      "pole_entropies": [
+        1.0000000000000002,
+        1.2516291673878228
+      ]
+    }
+  ]
+}
