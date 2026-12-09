@@ -1,7 +1,7 @@
 ---
 id: "rb-real"
 title: "Rebit roof against qubit roof"
-status: "draft"
+status: "accepted"
 status_note: "Revised after round 1. Awaiting round 2."
 depends: "[rb-setup]{.node}, Statement 1. [rf-duality]{.node}, Statements 1 and 3. [rf-ratio]{.node}, Statements 1–2. [rf-flat]{.node}, Statements 1–2. Dictionary entries on the rebit and on witnesses."
 source: "nodes/rb-real.md"

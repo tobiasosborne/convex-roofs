@@ -74,6 +74,7 @@ Muse = `muse` `muse-wonder-full-1.0` high. At most one Neon and one Muse running
 | 10:51 | film round 2: four blocking + others | film-r2.md | Opus | …a77 | running |
 | 10:51 | review rb-schur r2 | review-rb-schur-r2.md | Muse | …d0 | done: ACCEPT r2 (major resolved; all minors and nits fixed; one new minor) |
 | ≈10:52 | paper v1 "Convex roofs on a circle" | paper-1.md | Opus | …a70e | running |
-| ≈10:52 | critic of figures 4–6, round 1 | critic-fig4-r1.md | Astra | …9e13 | running |
-| 10:54 | review rb-real r2 | review-rb-real-r2.md | Muse | …5776995 | running |
+| ≈10:52 | critic of figures 4–6, round 1 | critic-fig4-r1.md | Astra | …9e13 | done: schur-discs 5/10, boson-matrix 7/10, cooling 7/10; labels too small at journal width; all numbers confirmed independently |
+| 10:54 | review rb-real r2 | review-rb-real-r2.md | Muse | …5776995 | done: ACCEPT r2 (all resolved; one new nit) |
 | 10:58 | review rb-beyond r2 (Neon: the tool says go) | review-rb-beyond-r2.md | Neon | …f8 | running |
+| 10:58 | review rb-symplectic and rb-table r1 | review-rb-symplectic-table-r1.md | Muse | …836d | running |
