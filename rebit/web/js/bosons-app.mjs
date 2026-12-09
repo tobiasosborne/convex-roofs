@@ -263,10 +263,11 @@ import { fmt, shortC, stateKey, discPress, discDrag, cellOf, rowCol, validSel, d
     const sh = shown(), d = sh.d, gd = diagonal(S.G, d), td = diagonal(S.T, d);
     $("d-name").innerHTML = `<i>l</i> − <i>j</i> = ${d < 0 ? MINUS + -d : d}${d === 0 ? `<span class="only-desk">, the main diagonal</span>` : ""}`;
     $("d-prev").disabled = d <= -N; $("d-next").disabled = d >= N;
-    let h = `<span class="lab ix"></span><span class="lab g">The bosons · ${W.levelShort} <i class="num">${fmt(S.lev.value, 4)}</i></span><span class="lab t">The mixture · ${W.roofShort} <i class="num">${fmt(S.roof.value, 4)}</i></span>`;
+    // each column of the strip is one group (display: contents on a laptop, a wrapping block on a phone)
+    let h = `<span class="col labs"><span class="lab ix"></span><span class="lab g">The bosons · ${W.levelShort} <i class="num">${fmt(S.lev.value, 4)}</i></span><span class="lab t">The mixture · ${W.roofShort} <i class="num">${fmt(S.roof.value, 4)}</i></span></span>`;
     gd.forEach((e, t) => {
       const on = t === sh.t ? " on" : "";
-      h += `<span class="ix${on}">${e.j},${e.l}</span><span class="g${on}">${shortC(e.re, e.im)}</span><span class="t${on}">${shortC(td[t].re, td[t].im)}</span>`;
+      h += `<span class="col"><span class="ix${on}">${e.j},${e.l}</span><span class="g${on}">${shortC(e.re, e.im)}</span><span class="t${on}">${shortC(td[t].re, td[t].im)}</span></span>`;
     });
     const cells = $("cells");
     if (cells.innerHTML !== h) cells.innerHTML = h;
@@ -516,7 +517,7 @@ import { fmt, shortC, stateKey, discPress, discDrag, cellOf, rowCol, validSel, d
     $("r-m").innerHTML = W.state;
     $("r-roof-l").textContent = W.roofLabel; $("r-lev-l").textContent = W.levelLabel;
     $("r-roof").textContent = fmt(S.roof.value, 4);
-    $("r-lev").innerHTML = `${fmt(S.lev.value, 4)} <span style="font-size:14px;color:var(--ink-2)">at <i>N</i> = ${S.N}</span>`;
+    $("r-lev").innerHTML = `${fmt(S.lev.value, 4)} <span class="at">at <i>N</i> = ${S.N}</span>`;
     $("r-save").innerHTML = W.save;
     $("nval").innerHTML = `<i>N</i> = ${S.N}`;
     const e = Math.max(S.lev.err, S.roof.err || 0);
