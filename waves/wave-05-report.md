@@ -60,8 +60,8 @@ Astra after the referee), `qb-table`; second implementation by Neon; figures and
 
 ## Claims that turned out false or were corrected
 
-2. `bo-limits` draft: one sentence of step ⟨1⟩1 false (the middle term vanishes; the inequality holds); the value quoted for n = 10 was the n = 9 value (0.32 now, from the run). No statement affected.
 1. `an-equation` draft, opening paragraph: "the graph bends up in no direction" is false (its own trough example bends up vertically); it is "bends down in no direction" (author, 13:30Z). No numbered statement affected.
+2. `bo-limits` draft: one sentence of step ⟨1⟩1 false (the middle term vanishes; the inequality holds); the value quoted for n = 10 was the n = 9 value (0.32 now, from the run). No statement affected.
 
 ## Decisions
 
