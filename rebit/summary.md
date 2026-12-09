@@ -3,7 +3,7 @@ title: "Convex roofs on a circle"
 subtitle: "The whole project on one rebit, in five pictures"
 pagetitle: "Roofs on a circle"
 docnumber: "CR 8"
-version: "1.1"
+version: "1.2"
 date: "2026-12-09 (wave 4, the revised figures)"
 ---
 
@@ -33,8 +33,8 @@ curve (@fig-hull). An ensemble puts weights on points of the curve; their averag
 convex hull of the curve, above the state it mixes, at the height of its average cost. So **the
 roof is the lower surface of the convex hull of the curve**, like a soap film on a bent wire ring
 seen from below. Every point of it is held up by a plane that stays under the curve, as the grey
-strip does along one chord. In general form this is [rf-duality]{.node}, **accepted**; on the
-circle it is [rb-shape]{.node}, not yet reviewed.
+strip does along one chord. In general form this is [rf-duality]{.node}; on the
+circle it is [rb-shape]{.node}; both **accepted**.
 
 ![The roof of $\cos3\theta$, seen from below. Left: the curve $(\cos\theta,\sin\theta,\cos3\theta)$ (black, dashed where hidden) and the roof (vermilion): three ruled pieces of straight segments (a few drawn) and a flat triangle at height $-1$ whose corners (dots) are the curve's lowest points. Grey: a strip of a plane under the curve, touching the roof along the chord $z=0.7$ (black). Right: the same roof from straight above, as a map of the disc; the arrow is the direction of the view.](figures/roof-hull.svg){#fig-hull}
 
@@ -44,7 +44,7 @@ A lower hull is ruled: each point of the roof lies on a straight segment between
 curve, or on a flat face spanned by several. Seen from above (@fig-hull, right), the disc is cut into **chords and flat polygons with corners on the circle** (@fig-tiling). The cut
 answers "how should I mix $\rho$?": find the piece containing $m$, and mix its ends or corners with
 the weights that average to $m$. For a cost of degree $k$ in $\cos\theta$ and $\sin\theta$ a flat
-face has at most $k$ corners ([rb-shape]{.node}, not yet reviewed).
+face has at most $k$ corners ([rb-shape]{.node}, **accepted**).
 
 ## One small semidefinite programme computes it {.unnumbered #sec-sdp}
 
@@ -60,7 +60,7 @@ so the $(k+1)\times(k+1)$ matrix $\mathbb T_k(c)$, constant along its diagonals,
 semidefinite; a classical theorem (Carathéodory–Toeplitz) says this is also enough. Hence the roof
 is **one semidefinite programme of size $k+1$**, exact: minimise $\sum_\ell\hat f_\ell c_\ell$ over
 $c_1=m$ and $\mathbb T_k(c)\succeq0$. For $f=\cos^2\theta$ it gives $R_f=z^2$, constant on each chord
-$z=\text{const}$ (not yet reviewed).
+$z=\text{const}$ ([rb-closed]{.node}, **accepted**).
 
 The dual gives the atoms. A plane $y(u)=a+\operatorname{Re}(\bar b\,u)$ over the disc is the
 expectation of the observable $W=aI+(\operatorname{Re}b)Z+(\operatorname{Im}b)X$. Shifted by
@@ -92,7 +92,7 @@ $$
 As $\theta$ and $\pi-\theta$ cost the same, $f=F(|\sin\theta|)$ with $F$ convex and increasing; so
 $F(|x|)$ is convex, equals $f$ on the rim, bounds every ensemble from below (Jensen), and the ends
 of the chord $x=\text{const}$ through $m$ attain it. Complex ensembles do no better. This is
-[rb-closed]{.node} and [rb-formation]{.node}, not yet reviewed; formation as a function of the
+[rb-closed]{.node} and [rb-formation]{.node}, both **accepted**; formation as a function of the
 concurrence is [rf-flat]{.node}, **accepted**.
 
 ![For the entropy cost the roof depends on $x$ alone. Left: level chords $x=\text{const}$; in black, the one joining $\theta$ and $\pi-\theta$, two pure states of equal cost. Right, at the height of each chord: a bar as long as the roof on it; the bars' ends trace $F(|x|)$. Rings: five computed states, on the disc and at their roof value; the two at the same height $x$ have the same roof.](figures/entropy-roof.svg){#fig-entropy}
@@ -103,7 +103,7 @@ concurrence is [rf-flat]{.node}, **accepted**.
 value bracketed by an actual ensemble above and a plane under the curve below. The three agree to
 $1.9\times10^{-13}$, the bracket is at most $3.8\times10^{-14}$, and the closed forms $z^2$ and
 $F(|x|)$ hold to $10^{-14}$ (`scratch/rebit-summary/numbers.py` on `runs/rebit/`). Floating-point
-checks, not proofs. **Reviewed:** of the rebit nodes, only [rb-toeplitz]{.node}. **Not yet
-reviewed:** [rb-shape]{.node} (the cut of the disc) and [rb-bosons]{.node} (the bosonic levels),
-drafts under review; the closed forms; the entropy section. **Not yet done:** the smoothed problem,
-certified checks, a reading of prior work.
+checks, not proofs. **Reviewed:** [rb-toeplitz]{.node}, [rb-shape]{.node}, [rb-bosons]{.node}, [rb-closed]{.node},
+[rb-formation]{.node}, [rb-analysis]{.node}. **Not yet reviewed:** drafts [rb-setup]{.node},
+[rb-real]{.node}, [rb-schur]{.node} (under revision), [rb-symplectic]{.node}, [rb-beyond]{.node},
+[rb-table]{.node}. **Not yet done:** certified checks, a reading of prior work.

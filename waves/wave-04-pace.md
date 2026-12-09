@@ -30,3 +30,4 @@ A reading less than five minutes old counts as the check for a dispatch (the too
 | 10:33:14 | go (5%/11.0%, +6.0) | go (45%/54.2%, +9.2) | **hold** (weekly −0.2; 5-h 39%) | go (weekly +4.9; session 21%/26%) | Astra: rb-analysis minors; Muse: review rb-schur. Neon on hold: the rb-beyond review goes to a fresh Opus |
 | 10:38:24 | go (5%/11.1%, +6.1) | go (46%/54.2%, +8.2) | **hold** (weekly −0.1) | go (+4.9) | Astra: rb-table |
 | 10:45:24 | go (5%/11.2%, +6.2) | go (47%/54.3%, +7.3) | **hold** (weekly −0.1) | go (weekly +3.0; session 28%/30%) | Astra: rb-setup/rb-real fixes; Muse: film critique |
+| 10:49:43 | go (5%/11.2%, +6.2) | go (47%/54.4%, +7.4) | **hold** (weekly −0.0) | go (weekly +2.0; session 31%/32%) | Opus: film r2; Muse: rb-schur r2 |
