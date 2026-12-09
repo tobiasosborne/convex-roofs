@@ -19,7 +19,10 @@ layout sections of the three readings of the paper: `reviews/read-paper-1.md`, `
 5. **Page holes:** a page ending more than 30 % empty because the next block is kept together gets a warning in the
    build report naming the block; where a figure can float to fill it without separating a statement from its proof,
    let it.
-6. From the first paper's report: `@thm-` references failing the fidelity check; the space lost after a bold run-in
+6. The build of the final text (eb5bcb5) warns twice: "cross-reference page numbers, display reductions or floating
+   figures did not settle after 6 passes" and "p. 21: page 24 % empty at the foot" (log
+   `scratch/rebit-paper/build-apply-final.log`). The build must settle and end with no warning.
+7. From the first paper's report: `@thm-` references failing the fidelity check; the space lost after a bold run-in
    ending in a colon; a display scaled down without a warning (each: test, fix).
 
 **Then** rebuild everything with `bin/light -- bin/roofs-check` (exit 0; two builds identical), look at every page of
