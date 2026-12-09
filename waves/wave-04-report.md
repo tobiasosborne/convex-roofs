@@ -128,6 +128,7 @@ statement first, then the proof); page texts, the film script and their critics 
 
 ## Decisions
 
+- 11:46Z: `summary/summary.tex` brought up to date with `dag.md` (CLAUDE.md rule 10; Neon, 20794cd): the twelve accepted rebit nodes, each with author, reviewer, what is proved, what is numerical only and what was corrected; the 18 wave-3 drafts listed as paused and unreviewed; the rebit open items (degrees 4–5 on the sphere, leading 1/N gap coefficients, and others). Its check script confirms all 27 accepted nodes appear and none is called accepted that `dag.md` does not accept; 9 pages, no warnings. I checked every author and reviewer against `reviews/`, and filled six empty reviewer cells in `dag.md` from them.
 - Advisor message (received 11:39Z): **page 3 "Cooling" published privately: https://claude.ai/artifact/DZ6dgAcKhUveh9xaKaY5xg** (from `print/out/artifacts/rebit-cooling.html` at 5a6e5b0), nothing to change. All three pages, the summary and the film are with the user. Next to tell the advisor: the paper when it has passed its review; the site front page when built.
 - 11:38Z: advisor told page 3 is final (t3_thread_send delivered), with every rebit node accepted and paper v2 in progress.
 - 11:30Z: advisor told the film is final (t3_thread_send delivered), with page 3's state, pipeline phase 3 and the paper reading.
