@@ -27,8 +27,8 @@ Track A (wave-3 drafts, general case; `.tex` nodes) and track B (the qubit; `nod
 | bo-toeplitz | A | draft, finished for review | r1 pending | Opus | — | 65bba4a |
 | rf-fisher | A | draft, finished for review | r1 pending | Opus | — | 9cfb155 |
 | al-entropic | A | draft, finished for review | r1 pending | Opus | — | 9cfb155 |
-| al-flow | A | draft, revision interrupted (see below) | — | Opus | — | this commit |
-| sh-rates | A | draft, revision interrupted (see below) | — | Opus | — | this commit |
+| al-flow | A | draft, finished for review (its 'Unfinished' remark lists what is unreviewed) | r1 pending | Opus | — | this commit |
+| sh-rates | A | draft, untouched in wave 5 (resume: `reviews/sh-rates-response.md`) | — | Opus | — | wave 3 (response file this commit) |
 | bo-rate, sh-series, bo-locc, an-fieldfit, an-curvature, an-ldp, co-level, co-grid, co-interval, nv-novelty | A | draft, untouched since wave 3 (read each file's "Unfinished") | — | Opus / Astra (bo-rate) | — | wave 3 |
 | qb-setup | B | draft, fix needed after r1 (four majors), round 2 written | r2 review pending | Opus | Astra | 7749598 |
 | qb-moments (vital) | B | **accepted**; five minors + five nits to Astra, **not applied**; second implementation by another provider still owed | r1 ACCEPT | Astra | Opus | e6f8a7f |
@@ -49,7 +49,7 @@ All need a reviewer of another provider than the author (Opus authors: Astra, Mu
 2. `rf-width` r2 — `reviews/rf-width.md`, task `bo-hbar-rf-width-r2.md`, response `reviews/rf-width-response.md` "Round 2".
 3. `qb-setup` r2 — `reviews/qb-setup.md`, task `waves/wave-05-tasks/qb-setup-symmetry-r2.md`, response `reviews/qb-setup-response.md`.
 4. `qb-symmetry` r2 — `reviews/qb-symmetry.md`, task `qb-setup-symmetry-r2.md`, response `reviews/qb-symmetry-response.md`.
-5. `al-grid` r1, 6. `bo-toeplitz` r1, 7. `rf-fisher` r1, 8. `al-entropic` r1 — responses `reviews/<id>-response.md`; task texts for the finishing jobs `finish-al-grid-bo-toeplitz.md`, `finish-rf-fisher-al-entropic.md`. No review task text is written yet for 1–8: model them on `review-bo-limits-r2.md` (round 2) and `review-bo-hbar-rf-width-r1.md` (round 1).
+5. `al-grid` r1, 6. `bo-toeplitz` r1, 7. `rf-fisher` r1, 8. `al-entropic` r1, 9. `al-flow` r1 — responses `reviews/<id>-response.md`; task texts for the finishing jobs `finish-al-grid-bo-toeplitz.md`, `finish-rf-fisher-al-entropic.md`. No review task text is written yet for 1–9: model them on `review-bo-limits-r2.md` (round 2) and `review-bo-hbar-rf-width-r1.md` (round 1).
 
 Round 2 is final for these (none is vital): ACCEPT with only minors, else REJECT to the advisor.
 
@@ -64,17 +64,24 @@ Round 2 is final for these (none is vital): ACCEPT with only minors, else REJECT
   Found false while writing: a degenerate mixture of condensates is not always rounded with zero
   error (split into cat vectors, `e_2 > 0`); Statement 5(c) takes an explicit split.
 - `al-flow` + `sh-rates` finishing (Opus, …a70b3024, task `finish-al-flow-sh-rates.md`): told to stop
-  at 15:59Z. AL_FLOW_STATE
+  at 15:59Z; stopped cleanly at about 16:03Z. `al-flow` is finished for review: self-attack found no false
+  statement, two wrong citations fixed (`rf-duality` 3(c), 3(d); uniqueness from `rf-duality` St. 4, not
+  `bo-lift`), St. 1(d), 1(e) and H2 sharpened, "On the circle" and "On the sphere" added (the circle
+  transfer `τ ln(π/2h)` unreviewed), check passes and `runs/al-flow/check.txt` rewritten. `sh-rates` was
+  not started: the file is the wave-3 draft; `reviews/sh-rates-response.md` says where to resume.
 - Nothing else was running. No Astra, Muse or Neon delegate was running at the pause.
+- `bin/roofs-check`: no print source (`rebit/`, `print/`) changed this wave, so the full check was
+  not needed; `bin/roofs-check --quick` was run at the pause anyway and passed (converter, renderer,
+  fidelity, single-file contract). The new `qb-*.md` nodes have not been through the print pipeline.
 
 ### Next five actions, in order
 
 1. Read `bin/quota-pace`. Dispatch Astra (when Codex is `go`; this wave paused Astra below +1 margin
    by its own rule, see Decisions 14:24Z) for the round-2 reviews of `bo-hbar` + `rf-width`, then of
    `qb-setup` + `qb-symmetry` (queue items 1–4); write the review task texts first.
-2. Opus: finish `al-flow` and `sh-rates` from their "Unfinished" state, and `qb-bosons` (run its two
+2. Opus: finish `sh-rates` (from `reviews/sh-rates-response.md`) and `qb-bosons` (run its two
    scripts, fill the placeholders, remove "Unfinished").
-3. Round-1 reviews of `al-grid`, `bo-toeplitz`, `rf-fisher`, `al-entropic` (queue 5–8): Muse or Neon
+3. Round-1 reviews of `al-grid`, `bo-toeplitz`, `rf-fisher`, `al-entropic`, `al-flow` (queue 5–9): Muse or Neon
    when on `go`, else Astra.
 4. Astra, one job: apply the minors of its three accepted texts (`reviews/bo-lastparticle-sharp.md`
    nine; `reviews/qb-moments.md` five and five nits; `reviews/qb-formation.md` eleven, with its

@@ -8,13 +8,17 @@ largest-entropy field K(0) of rho, carrying J(beta) = int_0^beta V(s) ds. At che
       differences E(b_i) - E(b_{i+1}) with J(b_{i+1}) - J(b_i);
   (3) E(beta) with Var_{p_beta}(n_z) (exact for this cost: the mean of n_z is fixed at z0);
   (4) E <= G (dual gap of W_beta), G <= min_h [m_f(h) + s h + 2(r-1) tau ln(1/h)], s(W_beta) <= B(tau).
+  (5) On the circle (node al-flow, "On the circle"; rb-analysis, Statements 2, 3, 5): the same cost
+      f = cos^2(theta) = n_z^2 on pure rebits, rebit mean m = z0 + i x0 = (0.4, 0.3), reference law
+      d theta / 2 pi. Rebit roof = z0^2. At checkpoints: Newton fit of the mean, E(beta), beta*E(beta),
+      and the tail-free differences E(b_i) - E(b_{i+1}) against int V (Gauss-Legendre in ln beta).
 Qubit: y_K = a.n with K = a.sigma, so s(W_beta) = 2|a|/beta; nu is uniform on the sphere,
 d nu = du dphi / (4 pi), u = n_z. f(n) = n_z^2, osc f = 1, m_f(h) = min(4h, 1).
 Quadrature: composite Gauss-Legendre in u (panels refined geometrically at u = z0), periodic
 trapezoid in phi. Deterministic: no random numbers.
 
-Run: bin/light -- .venv/bin/python test/al-flow/check_al-flow.py
-Output: runs/al-flow/check.txt
+Run: bin/light -- .venv/bin/python test/al-flow/check_al-flow.py [--write-runs]
+Output: scratch/al-flow/check.txt; with --write-runs, runs/al-flow/check.txt
 """
 
 import os
@@ -139,6 +143,88 @@ def e_of_w(w):
     return min(res.fun, vals[i])
 
 
+# ---------------------------------------------------------------- the circle (pure rebits)
+CIRC_M = np.array([0.4, 0.3])  # (z0, x0): rebit Bloch number 0.4 + 0.3i
+CIRC_ROOF = CIRC_M[0] ** 2
+CIRC_CHECKPOINTS = [0.5, 1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 1e4]
+CIRC_N = 2**16
+_TH = 2 * np.pi * np.arange(CIRC_N) / CIRC_N
+CIRC_U = np.stack([np.cos(_TH), np.sin(_TH)], axis=1)
+CIRC_F = np.cos(_TH) ** 2
+
+
+def circ_moments(k, beta):
+    expo = CIRC_U @ k - beta * CIRC_F
+    q = np.exp(expo - expo.max())
+    p = q / q.sum()
+    mean = p @ CIRC_U
+    du = CIRC_U - mean
+    C = (du * p[:, None]).T @ du
+    mf = p @ CIRC_F
+    df = CIRC_F - mf
+    cf = (du * (p * df)[:, None]).sum(0)
+    V = p @ df**2 - cf @ np.linalg.solve(C, cf)
+    lnZ = np.log(q.sum() / CIRC_N) + expo.max()
+    return dict(mean=mean, C=C, mf=mf, V=V, lnZ=lnZ)
+
+
+def circ_fit(beta, k0):
+    k = k0.copy()
+    for _ in range(80):
+        mo = circ_moments(k, beta)
+        g = mo["mean"] - CIRC_M
+        if np.linalg.norm(g) < 1e-13:
+            break
+        step = np.linalg.solve(mo["C"], g)
+        phi0 = mo["lnZ"] - k @ CIRC_M
+        t = 1.0
+        for _ in range(40):
+            k1 = k - t * step
+            if circ_moments(k1, beta)["lnZ"] - k1 @ CIRC_M <= phi0 - 1e-4 * t * (g @ step) or t < 1e-9:
+                break
+            t /= 2
+        k = k1
+    return k, np.linalg.norm(circ_moments(k, beta)["mean"] - CIRC_M)
+
+
+def circle_section(out):
+    out.append("# on the circle: f = cos^2(theta) on pure rebits, mean (z0, x0) = "
+               f"{CIRC_M.tolist()}, rebit roof z0^2 = {CIRC_ROOF}, {CIRC_N} trapezoid angles, d theta/2pi")
+    out.append("beta, mean_error, E, beta*E, V, beta^2*V")
+    k = np.zeros(2)
+    b_prev = 0.0
+    Es, ok, rows = [], True, []
+    xg, wg = np.polynomial.legendre.leggauss(16)
+    ints = []
+    for beta in CIRC_CHECKPOINTS:
+        if b_prev > 0:  # int_{b_prev}^{beta} V, Gauss-Legendre in ln(beta), warm-started fits
+            s0, s1 = np.log(b_prev), np.log(beta)
+            J, kk = 0.0, k.copy()
+            for x, w in zip(xg, wg):
+                bb = np.exp(0.5 * (s1 - s0) * x + 0.5 * (s1 + s0))
+                kk, _ = circ_fit(bb, kk)
+                J += 0.5 * (s1 - s0) * w * bb * circ_moments(kk, bb)["V"]
+            ints.append(J)
+        for bb in (np.geomspace(max(b_prev, 0.05), beta, 8) if beta > 0.05 else [beta]):
+            k, _ = circ_fit(bb, k)
+        k, res = circ_fit(beta, k)
+        mo = circ_moments(k, beta)
+        E = mo["mf"] - CIRC_ROOF
+        Es.append(E)
+        ok &= res < 1e-11 and E >= -1e-13
+        out.append(f"{beta:g}, {res:.1e}, {E:.10e}, {beta * E:.6f}, {mo['V']:.6e}, {beta**2 * mo['V']:.6f}")
+        b_prev = beta
+    worst = 0.0
+    out.append("# circle, tail-free check: E(b_i) - E(b_{i+1}) against int_{b_i}^{b_{i+1}} V")
+    for i, J in enumerate(ints):
+        d = Es[i] - Es[i + 1]
+        worst = max(worst, abs(d - J) / max(abs(d), 1e-300))
+        out.append(f"[{CIRC_CHECKPOINTS[i]:g}, {CIRC_CHECKPOINTS[i + 1]:g}]: {d:.10e} vs {J:.10e}")
+    out.append(f"# circle: largest relative tail-free discrepancy {worst:.2e} (tolerance 1e-6)")
+    ok &= worst < 1e-6
+    return ok
+
+
 def main():
     t0 = time.time()
     out = []
@@ -148,7 +234,8 @@ def main():
     except Exception:
         rev = "unknown"
     out.append("# al-flow check: one qubit, f = Tr(ZP)^2 = n_z^2")
-    out.append("# command: bin/light -- .venv/bin/python test/al-flow/check_al-flow.py")
+    out.append("# command: bin/light -- .venv/bin/python test/al-flow/check_al-flow.py"
+               + (" --write-runs" if "--write-runs" in sys.argv[1:] else ""))
     out.append(f"# git HEAD at run: {rev}; deterministic (no seeds)")
     out.append(f"# rho Bloch vector = {RHO_BLOCH.tolist()}, roof R_f = z0^2 = {ROOF}, lambda_min = {LAM_MIN:.6f}")
     out.append(f"# quadrature: {NPANELS} GL panels x {N_GL} nodes in u, {N_PHI} trapezoid nodes in phi"
@@ -225,10 +312,12 @@ def main():
                f"(N_GL, N_PHI, scales) = {FINE}: {grid_dev:.2e}")
     ok &= grid_dev < TOL_E
     out.append(f"# tolerances: field {TOL_FIELD:g} relative, excess {TOL_E:g} absolute, Var identity 1e-10")
+    ok &= circle_section(out)
     out.append(f"# RESULT: {'PASS' if ok else 'FAIL'}; wall time {time.time() - t0:.1f} s")
     text = "\n".join(out) + "\n"
     here = os.path.dirname(os.path.abspath(__file__))
-    rundir = os.path.join(here, "..", "..", "runs", "al-flow")
+    sub = "runs" if "--write-runs" in sys.argv[1:] else "scratch"
+    rundir = os.path.join(here, "..", "..", sub, "al-flow")
     os.makedirs(rundir, exist_ok=True)
     with open(os.path.join(rundir, "check.txt"), "w") as fh:
         fh.write(text)
