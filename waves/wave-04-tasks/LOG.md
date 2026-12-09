@@ -81,7 +81,7 @@ Muse = `muse` `muse-wonder-full-1.0` high. At most one Neon and one Muse running
 | 10:59 | pipeline phase 3: split collection, source faults, DAG mismatch list | pipe-3.md | Astra | …f2a6 | running |
 | 11:01 | critic of page 3, round 2 | critic-web-cooling-r2.md | Astra | …8d | done: 8/10 CHANGES (#4 partly: entropy width at π; new: corner highlight at the square centre; 360 px clipping of endpoint weights) |
 | 11:01 | page 2: fix clipping at 360 px (advisor's request) | web-bosons-clip.md | Opus | …a0 | done: readout two columns, strip wraps; browser check 2298 failures → 0 over 72 states; desktop byte-identical |
-| 11:01 | figures 4–6 round 2 | fig-5.md | Opus | …9f | running |
+| 11:01 | figures 4–6 round 2 | fig-5.md | Opus | …9f | done: all six findings; smallest text 7.0 pt at journal width; deterministic |
 | 11:08 | page 3 round 3 (final): three changes | web-cooling-r3.md | Opus | …8f68 | running |
 | 11:09 | rb-symplectic: apply r1 minors; rb-real depends nit | rb-symplectic-fix1.md | Astra | …85fd | running |
 | 11:10 | critic of film, round 2 (Astra: Muse on hold) | critic-film-r2.md | Astra | …299f | running |
