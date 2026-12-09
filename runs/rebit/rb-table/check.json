@@ -1,0 +1,183 @@
+{
+  "result": "pass",
+  "command": "bin/light -- .venv/bin/python -I test/rebit/rb-table/check_rb_table.py",
+  "checkout_commit": "9922481e85efe9dbf45fdf513d7827b6b54e01fd",
+  "sha256": {
+    "nodes/rb-table.md": "7e136795ea48750646c82cdbed6b35b90ba6bb2ea03e51822346eaf2b38b7157",
+    "test/rebit/rb-table/check_rb_table.py": "ee8729212f1b077651b067a0579d608e294abb1a14ba95f6bb0e0006b2b6759e",
+    "runs/rebit/core/roof.csv": "44957bfbda7c66f40ed130f20da2e18d85ba9f61cd3fb4378176f9688a076a29"
+  },
+  "table": {
+    "rows": 7,
+    "columns": [
+      "Geometry",
+      "Matrices",
+      "Certificates",
+      "Bosons"
+    ],
+    "citations": 32,
+    "open_cells": [],
+    "not_yet_reviewed_cells": [
+      "Where the weight sits / Matrices",
+      "On the sphere / Geometry",
+      "On the sphere / Matrices",
+      "On the sphere / Certificates",
+      "On the sphere / Bosons"
+    ]
+  },
+  "seed": null,
+  "angular_grid_size": 48,
+  "absolute_tolerance": {
+    "coordinates": 1e-14,
+    "formula": 1e-12,
+    "printed": 5e-07
+  },
+  "max_formula_error": 3.497202527569243e-15,
+  "max_printed_error": 4.624355191551466e-07,
+  "comparisons": [
+    {
+      "cost": "sq",
+      "r": 0.0,
+      "j": 0,
+      "z": 0.0,
+      "x": 0.0,
+      "printed": 0.0,
+      "core": 0.0,
+      "formula": 0.0,
+      "formula_error": 0.0,
+      "printed_error": 0.0
+    },
+    {
+      "cost": "sq",
+      "r": 0.9,
+      "j": 4,
+      "z": 0.7794228634059949,
+      "x": 0.44999999999999996,
+      "printed": 0.6075,
+      "core": 0.6075000000000002,
+      "formula": 0.6075000000000002,
+      "formula_error": 0.0,
+      "printed_error": 1.1102230246251565e-16
+    },
+    {
+      "cost": "sq",
+      "r": 1.0,
+      "j": 6,
+      "z": 0.7071067811865476,
+      "x": 0.7071067811865475,
+      "printed": 0.5,
+      "core": 0.5,
+      "formula": 0.5000000000000001,
+      "formula_error": 1.1102230246251565e-16,
+      "printed_error": 0.0
+    },
+    {
+      "cost": "c3",
+      "r": 0.0,
+      "j": 0,
+      "z": 0.0,
+      "x": 0.0,
+      "printed": -1.0,
+      "core": -1.0,
+      "formula": -1.0,
+      "formula_error": 0.0,
+      "printed_error": 0.0
+    },
+    {
+      "cost": "c3",
+      "r": 0.9,
+      "j": 4,
+      "z": 0.7794228634059949,
+      "x": 0.44999999999999996,
+      "printed": -0.444271,
+      "core": -0.4442710321414164,
+      "formula": -0.4442710321414168,
+      "formula_error": 3.885780586188048e-16,
+      "printed_error": 3.214141636176393e-08
+    },
+    {
+      "cost": "c3",
+      "r": 1.0,
+      "j": 6,
+      "z": 0.7071067811865476,
+      "x": 0.7071067811865475,
+      "printed": -0.707107,
+      "core": -0.7071067811865475,
+      "formula": -0.7071067811865475,
+      "formula_error": 0.0,
+      "printed_error": 2.1881345257934726e-07
+    },
+    {
+      "cost": "c4",
+      "r": 0.0,
+      "j": 0,
+      "z": 0.0,
+      "x": 0.0,
+      "printed": -1.0,
+      "core": -1.0,
+      "formula": -1.0,
+      "formula_error": 0.0,
+      "printed_error": 0.0
+    },
+    {
+      "cost": "c4",
+      "r": 0.9,
+      "j": 4,
+      "z": 0.7794228634059949,
+      "x": 0.44999999999999996,
+      "printed": -0.90755,
+      "core": -0.9075499999999993,
+      "formula": -0.9075499999999997,
+      "formula_error": 4.440892098500626e-16,
+      "printed_error": 6.661338147750939e-16
+    },
+    {
+      "cost": "c4",
+      "r": 1.0,
+      "j": 6,
+      "z": 0.7071067811865476,
+      "x": 0.7071067811865475,
+      "printed": -1.0,
+      "core": -1.0,
+      "formula": -1.0,
+      "formula_error": 0.0,
+      "printed_error": 0.0
+    },
+    {
+      "cost": "ent",
+      "r": 0.0,
+      "j": 0,
+      "z": 0.0,
+      "x": 0.0,
+      "printed": 0.0,
+      "core": 4.038739356268638e-31,
+      "formula": 0.0,
+      "formula_error": 4.038739356268638e-31,
+      "printed_error": 4.038739356268638e-31
+    },
+    {
+      "cost": "ent",
+      "r": 0.9,
+      "j": 4,
+      "z": 0.7794228634059949,
+      "x": 0.44999999999999996,
+      "printed": 0.301023,
+      "core": 0.30102346243551914,
+      "formula": 0.30102346243551564,
+      "formula_error": 3.497202527569243e-15,
+      "printed_error": 4.624355191551466e-07
+    },
+    {
+      "cost": "ent",
+      "r": 1.0,
+      "j": 6,
+      "z": 0.7071067811865476,
+      "x": 0.7071067811865475,
+      "printed": 0.600876,
+      "core": 0.6008760366928562,
+      "formula": 0.6008760366928562,
+      "formula_error": 0.0,
+      "printed_error": 3.6692856197895196e-08
+    }
+  ]
+}

@@ -59,7 +59,7 @@ Muse = `muse` `muse-wonder-full-1.0` high. At most one Neon and one Muse running
 | 10:34 | rb-analysis: apply r1 minors | rb-analysis-fix1.md | Astra | …b69b | done: seven findings applied; check reproduces (stamps only); node accepted |
 | 10:34 | review rb-schur r1 | review-rb-schur-r1.md | Muse | …2e6e | done: FIX NEEDED r1 (0 blockers, 1 major: Brownian step not elementary; 5 minors, 6 nits); nested-discs.json confirmed |
 | 10:37 | review rb-beyond r1 (fresh Opus; Neon on hold) | review-rb-beyond-r1.md | Opus | …008d | running |
-| 10:40 | node rb-table "The same statement four times" | rb-table.md | Astra | …6fb2 | running |
+| 10:40 | node rb-table "The same statement four times" | rb-table.md | Astra | …6fb2 | done: 7 rows × 4 columns, 28 cells cited (5 not yet reviewed, 0 open); two gaps; checker 32 citations, 12 heights ≤ 3.5e-15 |
 | 10:41 | critic of page 3, round 1 | critic-web-cooling-r1.md | Astra | …9b29 | done: 5/10, four blocking (quartic roof above a feasible mixture at one state; weight fit fails for unequal wells; temperature controls reversed; "narrower wells win less" false off-centre) |
 | 10:41 | rb-schur: revise after r1 (one major) | rb-schur-fix1.md | Astra | …100f | done: all 12 findings; Statement 3 now from the Poisson kernel; data reproduce byte for byte |
 | 10:41 | review rb-setup and rb-real r1 | review-rb-setup-real-r1.md | Muse | …3f | done: rb-setup ACCEPT r1 (4 minors, 2 nits); rb-real FIX NEEDED r1 (1 major: lower bound in St. 3 step 1 missing; 4 minors, 2 nits); nothing false |
