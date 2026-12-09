@@ -1,0 +1,218 @@
+{
+  "status": "numerical",
+  "command": "bin/light -- .venv/bin/python test/rebit/rb-symplectic/check_rb_symplectic.py",
+  "seed": 427319,
+  "regular_rim_atoms": 8192,
+  "lp_feasibility_tolerance": 1e-09,
+  "sdp_tolerance": 1e-08,
+  "git_head": "b6cfa54",
+  "checks": {
+    "sphere_area_coefficient": {
+      "trials": 1,
+      "max_abs_error": 1.1102230246251565e-16,
+      "limit": 2e-10
+    },
+    "klein_distance_cosh": {
+      "trials": 12,
+      "max_abs_error": 1.199040866595169e-14,
+      "limit": 2e-10
+    },
+    "inverse_state": {
+      "trials": 12,
+      "max_abs_error": 8.899114524108741e-16,
+      "limit": 2e-10
+    },
+    "covariance_grid_vs_sdp": {
+      "trials": 12,
+      "max_abs_error": 5.262290114710702e-07,
+      "limit": 5e-05
+    },
+    "covariance_paired_grids": {
+      "trials": 12,
+      "max_abs_error": 1.27675647831893e-15,
+      "limit": 3e-08
+    },
+    "measure_mean": {
+      "trials": 12,
+      "max_abs_error": 3.510833468576701e-16,
+      "limit": 2e-10
+    },
+    "measure_inverse": {
+      "trials": 12,
+      "max_abs_error": 1.247457973265988e-15,
+      "limit": 2e-10
+    },
+    "measure_weights": {
+      "trials": 12,
+      "max_abs_error": 2.220446049250313e-16,
+      "limit": 2e-10
+    },
+    "rim_mobius": {
+      "trials": 12,
+      "max_abs_error": 1.355199909595506e-15,
+      "limit": 2e-10
+    },
+    "negative_ratio_vs_rf_ratio": {
+      "trials": 12,
+      "max_abs_error": 7.105427357601002e-15,
+      "limit": 2e-10
+    },
+    "positive_ratio_grid": {
+      "trials": 12,
+      "max_abs_error": 3.4010764267122795e-06,
+      "limit": 5e-05
+    },
+    "positive_chord_mean": {
+      "trials": 12,
+      "max_abs_error": 5.117875266520903e-16,
+      "limit": 2e-10
+    },
+    "positive_chord_price": {
+      "trials": 12,
+      "max_abs_error": 7.105427357601002e-15,
+      "limit": 2e-10
+    },
+    "negative_ratio_grid": {
+      "trials": 12,
+      "max_abs_error": 1.186463798319437e-06,
+      "limit": 5e-05
+    },
+    "negative_chord_mean": {
+      "trials": 12,
+      "max_abs_error": 2.0014830212433605e-16,
+      "limit": 2e-10
+    },
+    "negative_chord_price": {
+      "trials": 12,
+      "max_abs_error": 3.552713678800501e-15,
+      "limit": 2e-10
+    },
+    "concurrence_eigenfunction": {
+      "trials": 10,
+      "max_abs_error": 1.3322676295501878e-15,
+      "limit": 2e-10
+    },
+    "concurrence_grid": {
+      "trials": 10,
+      "max_abs_error": 1.1102230246251565e-16,
+      "limit": 2e-10
+    },
+    "concurrence_equal_cost_chord": {
+      "trials": 10,
+      "max_abs_error": 1.3877787807814457e-16,
+      "limit": 2e-10
+    },
+    "concurrence_general_filter_grid": {
+      "trials": 4,
+      "max_abs_error": 8.881784197001252e-16,
+      "limit": 5e-05
+    },
+    "off_axis_boost_at_zero": {
+      "trials": 1,
+      "max_abs_error": 0.0,
+      "limit": 2e-10
+    },
+    "harmonic_3_grid": {
+      "trials": 6,
+      "max_abs_error": 3.0022725083789226e-07,
+      "limit": 5e-05
+    },
+    "harmonic_3_rational_sdp": {
+      "trials": 5,
+      "max_abs_error": 6.565686994086661e-09,
+      "limit": 3e-07
+    },
+    "harmonic_3_polygon_mean": {
+      "trials": 1,
+      "max_abs_error": 1.7298445662006223e-16,
+      "limit": 2e-10
+    },
+    "harmonic_3_polygon_plane": {
+      "trials": 1,
+      "max_abs_error": 0.0,
+      "limit": 2e-10
+    },
+    "harmonic_3_cap_chord": {
+      "trials": 1,
+      "max_abs_error": 2.231432376669456e-16,
+      "limit": 2e-10
+    },
+    "harmonic_3_rim_moment_rank": {
+      "trials": 1,
+      "max_abs_error": 1.2096081763202476e-15,
+      "limit": 2e-10
+    },
+    "harmonic_3_rim_mass": {
+      "trials": 1,
+      "max_abs_error": 6.661338147750939e-16,
+      "limit": 2e-10
+    },
+    "harmonic_3_rim_price": {
+      "trials": 1,
+      "max_abs_error": 9.992007221626409e-16,
+      "limit": 2e-10
+    },
+    "harmonic_4_grid": {
+      "trials": 6,
+      "max_abs_error": 4.6794953023621133e-07,
+      "limit": 5e-05
+    },
+    "harmonic_4_rational_sdp": {
+      "trials": 5,
+      "max_abs_error": 8.314975263878921e-09,
+      "limit": 3e-07
+    },
+    "harmonic_4_polygon_mean": {
+      "trials": 1,
+      "max_abs_error": 1.6199010924212654e-16,
+      "limit": 2e-10
+    },
+    "harmonic_4_polygon_plane": {
+      "trials": 1,
+      "max_abs_error": 0.0,
+      "limit": 2e-10
+    },
+    "harmonic_4_cap_chord": {
+      "trials": 1,
+      "max_abs_error": 1.5299743249386425e-16,
+      "limit": 2e-10
+    },
+    "harmonic_4_rim_moment_rank": {
+      "trials": 1,
+      "max_abs_error": 7.371404899853384e-17,
+      "limit": 2e-10
+    },
+    "harmonic_4_rim_mass": {
+      "trials": 1,
+      "max_abs_error": 0.0,
+      "limit": 2e-10
+    },
+    "harmonic_4_rim_price": {
+      "trials": 1,
+      "max_abs_error": 0.0,
+      "limit": 2e-10
+    },
+    "general_rational_sdp_vs_grid": {
+      "trials": 4,
+      "max_abs_error": 7.79474494949639e-08,
+      "limit": 5e-05
+    }
+  },
+  "exact_example": {
+    "filter": [
+      [
+        2,
+        0
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "pole": "-1/3",
+    "pole_orders_by_harmonic": {
+      "3": 2,
+      "4": 3
+    }
+  }
+}

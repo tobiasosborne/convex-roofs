@@ -1,7 +1,7 @@
 {
   "script": "test/rebit/rb-analysis/check_rb_analysis.py",
   "command": "bin/light -- .venv/bin/python -I test/rebit/rb-analysis/check_rb_analysis.py",
-  "commit": "7cb9251",
+  "commit": "b6cfa54",
   "quadrature": "14400 equally spaced angles, checked on a shifted grid of 28800",
   "seed": null,
   "status": "numerical",

@@ -1,9 +1,9 @@
 ---
 id: "rb-analysis"
 title: "The roof as the largest convex function below the rim cost"
-status: "draft"
-status_note: "Not yet reviewed."
-depends: "The rebit and entropic regularisation dictionaries. [rf-duality]{.node}, Statements 1–3. [rb-toeplitz]{.node}, Statement 4. [bo-freebose]{.node}, Statement 1."
+status: "accepted"
+status_note: "Round 1 returned ACCEPT. The author's responses follow the node."
+depends: "The rebit and entropic regularisation dictionaries. The nearest-point argument of [rf-duality]{.node}, Statement 2, Step 5. [rb-toeplitz]{.node}, Statement 4. The partition formula in [bo-freebose]{.node}, “The same fixed rays at finite occupation and in the limit”."
 source: "nodes/rb-analysis.md"
 ---
 
@@ -21,7 +21,7 @@ Identify $m=z+ix$ with $(z,x)$, put $u(\theta)=(\cos\theta,\sin\theta)$, and use
 
 ::: {.hyp #H2}
 
-For cooling, $|m|<1$, $\nu(d\theta)=d\theta/(2\pi)$, and the search temperature $\tau$ is positive. Write $D(\mu\Vert\nu)=\int p\log p\,d\nu$ if $d\mu=p\,d\nu$, and $+\infty$ otherwise. Logarithms in $D$ and in the cooling formulas are natural, including when $f$ itself is an entropy in bits.
+For cooling, $|m|<1$, $\nu(d\theta)=d\theta/(2\pi)$, and the search temperature $\tau$ is positive. For probability laws $\mu$ and $\sigma$, write $D(\mu\Vert\sigma)=\int p\log p\,d\sigma$ if $d\mu=p\,d\sigma$, and $+\infty$ otherwise, with $0\log 0=0$. Logarithms in $D$ and in the cooling formulas are natural, including when $f$ itself is an entropy in bits.
 
 :::
 
@@ -31,11 +31,11 @@ For cooling, $|m|<1$, $\nu(d\theta)=d\theta/(2\pi)$, and the search temperature 
 
 Under [H1]{.usehyp}, $R_f$ is the largest convex function on the closed disc with rim values at most $f$. It is continuous, equals $f$ on the rim, and at every interior point is affine on a segment passing through the point in both directions. At every point where a second-order Taylor expansion exists,
 $$
-D^2 R_f\succeq 0,\qquad \lambda_{\min}(D^2R_f)=0,\qquad \det D^2R_f=0.
+D^2 R_f\succeq 0,\qquad \lambda_{\rm low}(D^2R_f)=0,\qquad \det D^2R_f=0.
 $$
 This is the homogeneous Monge–Ampère equation on its convex branch. On an open flat piece the whole matrix vanishes.
 
-Here is the equation without a smoothness assumption. A twice differentiable function touching the graph from above has positive semidefinite Hessian. One touching from below has a direction of nonpositive second derivative. These two tests hold throughout the open disc, including the sides of flat pieces. Together with the rim values they characterise the roof among continuous convex functions. If $f$ is $C^1$, the slope is continuous across every interior side. Its derivative can jump there.
+In the dictionary’s “Touching test”, a twice differentiable function touches the graph from above or below if it agrees with the graph at the point and lies on that side in a neighbourhood. At the point of contact an upper test has positive semidefinite Hessian, and a lower test has a direction of nonpositive second derivative. These two tests hold throughout the open disc, including the sides of flat pieces. Together with equality to $f$ on the rim they characterise the roof among continuous convex functions. If $f$ is $C^1$, the slope is continuous across every interior side. Its derivative can jump there.
 
 :::
 
@@ -45,13 +45,46 @@ Here is the equation without a smoothness assumption. A twice differentiable fun
 
 A supporting plane picks out all the ways of attaining the roof.
 
+::: {.step #s1-1}
+
+The possible pairs of mean and cost fill the compact convex hull $K$ of the lifted rim $(u,f)$.
+
 ::: pf
 
-The possible pairs of mean and cost fill the convex hull of $(u,f)$. Indeed finite averages give this hull, and it is compact because linear dependence reduces every average in three dimensions to at most four points. Approximating an integral by finite averages gives the same hull for arbitrary laws. Its lowest height is convex and attained. Jensen's inequality for a finite optimal average bounds every convex competitor by that height. These are the arguments of [rf-duality]{.node}, Statements 1 and 2, applied to this circle. At an interior mean the finite convex height has a supporting plane $y(v)=a+b\cdot v$. Equivalently, separate points just below the lower hull and take a limit of unit normals. A vertical limiting plane would support the disc at an interior point.
+Finite averages give $K$. By affine dependence, an average in three dimensions reduces to at most four points, as in [rf-duality]{.node}, Statement 1, Step 1. Thus $K$ is the continuous image of four copies of the rim and the compact simplex of four weights. Approximating the integrals of $u$ and $f$ by finite averages puts the pair for any law in $K$. Its lowest height at each mean is therefore attained and is convex. Jensen’s inequality for a finite optimal average bounds every convex function with rim values at most $f$ by that height.
+:::
+:::
 
-The excess cost is $\int(f-y)\,d\mu$. It vanishes exactly for laws carried by the contacts $f=y$, so the whole region where the roof equals $y$ is their convex hull. This is the circle version of [rf-duality]{.node}, Statement 3(a). A finite optimal ensemble of an interior point has at least two distinct positive weights. Transferring a little weight in either direction between them gives the required segment. On a two-contact hull the segment extends to the full chord between the contacts. Inside a face the plane interpolates all its corners.
+::: {.step #s1-2}
+
+At each interior mean $m$, a plane $y$ supports the roof from below.
+
+::: pf
+
+Apply the nearest-point argument of [rf-duality]{.node}, Statement 2, Step 5, to $K$. Set $P=(m,R_f(m))$, take $P_j=(m,R_f(m)-1/j)$ just below it, and choose a nearest point $Q_j$ of $K$ to $P_j$. Then $|Q_j-P_j|\le 1/j$ and $Q_j\to P$. The inward unit normal $N_j=(Q_j-P_j)/|Q_j-P_j|$ satisfies $N_j\cdot(X-Q_j)\ge0$ for every $X\in K$, by differentiating squared distance from $P_j$ along the segment from $Q_j$ to $X$. Taking $X=P$ gives $N_j\cdot(P-P_j)\ge |Q_j-P_j|>0$, so the last component of $N_j$ is positive.
+
+A subsequence of the unit normals converges to a unit vector $(d,s)$ with $s\ge0$. For every $(v,t)\in K$ the limiting inequality is $d\cdot(v-m)+s(t-R_f(m))\ge0$. If $s=0$, then $|d|=1$ and the inequality holds for every $v$ in the disc, the projection of $K$. The interior point $m$ can move a small distance in direction $-d$, contradicting the inequality. Hence $s>0$ and $y(v)=R_f(m)-d\cdot(v-m)/s$ is the required plane.
+:::
+:::
+
+::: {.step #s1-3}
+
+The contact hull is the region where the roof equals $y$.
+
+::: pf
+
+For any law of mean $v$, its excess cost over $y(v)$ is the integral of the nonnegative gap $f-y\circ u$. This vanishes exactly for laws carried by the contacts. Since a finite optimal law exists at every mean, the equality region is precisely the convex hull of those contacts. An optimal finite law at an interior mean has positive weights at two or more distinct contacts. Transferring a little weight between two of them in either direction gives the required segment through the mean. On a two-contact hull it extends to the full chord. Inside a face the plane interpolates all its corners.
+:::
+:::
+
+::: {.step .qed}
+
+The height is continuous up to the rim and takes the prescribed values there.
+
+::: pf
 
 For a rim point $v$, $\int|u-v|^2\,d\mu=2(1-m\cdot v)$. At $m=v$ this forces the point mass. As $m\to v$ it forces the mass outside each neighbourhood of $v$ to vanish, uniformly over feasible laws. Uniform continuity of $f$ gives continuity of the height at the rim. Finite convexity gives continuity in the interior.
+:::
 :::
 :::
 
@@ -63,7 +96,7 @@ The segment supplies a direction for every lower test.
 
 A function touching from below lies below the affine height along the segment, so its second derivative there is nonpositive. An upper test lies above a supporting plane with equality at the contact, so all of its second derivatives along lines are nonnegative. At any twice differentiable point convexity and the segment give a nonnegative Hessian with a null direction.
 
-For uniqueness let $v$ be a continuous convex competitor satisfying the tests and the rim data. Step 1 gives $v\le R_f$. If $v(m)<R_f(m)$, take a supporting plane $y$ there and choose small $\epsilon>0$ so that $\phi(w)=y(w)+\epsilon(|w|^2-1)$ still exceeds $v(m)$ at $m$. On the rim $\phi\le v$. The negative minimum of $v-\phi$ is attained inside. Shifting $\phi$ down by the magnitude of that minimum produces a lower test with Hessian $2\epsilon I$, a contradiction.
+For uniqueness let $v$ be a continuous convex competitor satisfying the tests and equal to $f$ on the rim. Step 1 gives $v\le R_f$. If $v(m)<R_f(m)$, take a plane $y$ supporting $R_f$ at $m$ and choose small $\epsilon>0$ so that $\phi(w)=y(w)+\epsilon(|w|^2-1)$ still exceeds $v(m)$ at $m$. On the rim $\phi=y\le f=v$. The negative minimum of $v-\phi$ is attained inside. Shifting $\phi$ down by the magnitude of that minimum produces a lower test with Hessian $2\epsilon I$, a contradiction.
 :::
 :::
 
@@ -143,15 +176,15 @@ Rotation and reflection give this projection and zero transverse mean. Its deriv
 
 ::: {.statement title="3. An error bound at the specified mean"}
 
-Assume [H1]{.usehyp} and [H2]{.usehyp}. Write $r=|m|$, $B=\max f-\min f$ and $\omega(h)=\max_{|t|\le h,\theta}|f(\theta+t)-f(\theta)|$. For $0<h\le1$ with $s=\sin h/h\ge r$,
+Assume [H1]{.usehyp} and [H2]{.usehyp}. Write $r=|m|$ and let $m_f^{\rm ang}(h)=\max_{|t|\le h,\theta}|f(\theta+t)-f(\theta)|$ be the angular modulus of continuity. For $0<h\le1$ with $s=\sin h/h\ge r$,
 $$
 0\le \mathbb E_{p_\tau} f-R_f(m)\le R_{f,\tau}(m)-R_f(m)
-\le \omega(h)+B\,\frac{r(1-s)}{s(1-r)}+\tau\log(\pi/h).
+\le m_f^{\rm ang}(h)+(\operatorname{osc} f)\,\frac{r(1-s)}{s(1-r)}+\tau\log(\pi/h).
 $$
-For $C^2$ costs one may replace $\omega(h)$ by $\|f''\|_\infty h^2/6$. Both prices tend to the roof for every continuous $f$. For Lipschitz data take $h=\tau$ for small $\tau$ to obtain $O(\tau\log(1/\tau))$. For $C^2$ data, $h=\sqrt{\tau}$ gives the sharper upper bound
+For $C^2$ costs one may replace $m_f^{\rm ang}(h)$ by $\|f''\|_\infty h^2/6$. Both prices tend to the roof for every continuous $f$. For Lipschitz data take $h=\tau$ for small $\tau$ to obtain $O(\tau\log(1/\tau))$. For $C^2$ data, $h=\sqrt{\tau}$ gives the sharper upper bound
 $$
 R_{f,\tau}-R_f\le \tfrac12\tau\log(1/\tau)
-+\tau\left(\log\pi+\tfrac16\|f''\|_\infty+\frac{Br}{5(1-r)}\right)
++\tau\left(\log\pi+\tfrac16\|f''\|_\infty+\frac{r\,\operatorname{osc} f}{5(1-r)}\right)
 $$
 whenever $\tau\le1$ and $\sin(\sqrt{\tau})/\sqrt{\tau}\ge r$. For a $C^2$ cost, if a supporting gap at $m$ has only finitely many zeros and they are all quadratic with positive second derivative, the gap in regularised value is exactly $\tfrac12\tau\log(1/\tau)+O(\tau)$. These bounds concern a fixed interior mean.
 
@@ -165,7 +198,7 @@ Prepare a slightly larger mean, then blur it back to $m$.
 
 ::: pf
 
-Take an optimal law at $m$. If $r>0$, mix in the point mass at $m/r$ with fraction $r(1-s)/(s(1-r))$. This lies in $[0,1]$ and puts the new mean at $m/s$, raising cost by at most $B$ times that fraction. At $r=0$ take the original law. Now rotate each point by an independent uniform angle in $[-h,h]$. This multiplies its mean by $s$ and hence restores $m$ exactly. The cost changes by at most $\omega(h)$, or by $\|f''\|_\infty h^2/6$ from symmetric Taylor averaging. The resulting density relative to $\nu$ is at most $\pi/h$, so its relative entropy is at most $\log(\pi/h)$.
+Take an optimal law at $m$. If $r>0$, mix in the point mass at $m/r$ with fraction $r(1-s)/(s(1-r))$. This lies in $[0,1]$ and puts the new mean at $m/s$, raising cost by at most $\operatorname{osc} f$ times that fraction. At $r=0$ take the original law. Now rotate each point by an independent uniform angle in $[-h,h]$. This multiplies its mean by $s$ and hence restores $m$ exactly. The cost changes by at most $m_f^{\rm ang}(h)$, or by $\|f''\|_\infty h^2/6$ from symmetric Taylor averaging. The resulting density relative to $\nu$ is at most $\pi/h$, so its relative entropy is at most $\log(\pi/h)$.
 :::
 :::
 
@@ -175,7 +208,7 @@ Insert the blurred law into the minimum.
 
 ::: pf
 
-The lower bounds follow from feasibility and $D\ge0$. Taking $h=\sqrt{\tau}$ proves convergence by continuity. For $h\le1$, $1-s\le h^2/6$ and $s\ge5/6$, giving the explicit constant. For the matching lower bound let $g=f-y$ be the supporting gap. Dropping the mean constraint after subtracting the affine price gives $R_{f,\tau}-R_f\ge-\tau\log\int e^{-g/\tau}\,d\nu$, by the same relative entropy identity as in Statement 2. At quadratic zeros the integral divided by $\sqrt{\tau}$ tends to $\sum_j(2\pi g''(\theta_j))^{-1/2}$ by the angular rescaling in Statement 4, Step 2. This lower bound and the explicit upper bound give the claimed sharp leading term.
+The lower bounds follow from feasibility and $D\ge0$. Taking $h=\sqrt{\tau}$ proves convergence by continuity. For $h\le1$, $1-s\le h^2/6$ and $s\ge5/6$, giving the explicit constant. For the matching lower bound let $g=f-y$ be the supporting gap. Subtract the affine price and drop the mean constraint. With $Z_g=\int e^{-g/\tau}\,d\nu$ and $d\sigma=e^{-g/\tau}d\nu/Z_g$, the unconstrained objective is $\int g\,d\mu+\tau D(\mu\Vert\nu)=-\tau\log Z_g+\tau D(\mu\Vert\sigma)$, so its minimum at $\mu=\sigma$ gives $R_{f,\tau}-R_f\ge-\tau\log Z_g$. At quadratic zeros the integral divided by $\sqrt{\tau}$ tends to $\sum_j(2\pi g''(\theta_j))^{-1/2}$ by the angular rescaling in Statement 4, Step 2. This lower bound and the explicit upper bound give the claimed sharp leading term.
 :::
 :::
 :::
@@ -198,7 +231,7 @@ Write $\alpha_j=1/d_j$ and $A_j=(2\pi)^{-1}\int_{\mathbb R}\exp(-c_j |v|^{d_j})\
 
 Under [H1]{.usehyp} and [H2]{.usehyp}, every weak limit of the fitted laws is optimal. Here weak convergence means convergence of the averages of every continuous function of the angle. If the optimal law is unique, the whole path converges to it.
 
-Under [H3]{.usehyp} a chord or the open side of a contact polygon selects the unique endpoint weights. Suppose now that $m$ is in the two-dimensional interior of the contact polygon. Among vectors $w_j\ge0$ with $\sum w_j=1$, $\sum w_ju_j=m$, make two successive choices.
+Under [H3]{.usehyp}, if the contact hull is a chord or $m$ lies on the open side of a contact polygon, the conclusion here is convergence to the unique endpoint weights. The following value expansion requires $m$ to lie in the two-dimensional interior of the contact polygon. In that interior, among vectors $w_j\ge0$ with $\sum w_j=1$, $\sum w_ju_j=m$, make two successive choices.
 
 1. Minimise $\sum_j\alpha_j w_j$. Call its minimum $\alpha_*$.
 2. Among those minimisers, minimise $H_A(w)=\sum_j w_j\log(w_j/A_j)$, with $0\log 0=0$.
@@ -316,7 +349,7 @@ Only the residual contributes to the price change.
 
 ::: pf
 
-Multiplying the path equation by $f$ and integrating uses orthogonality to turn the derivative into minus the squared residual. It vanishes only for an affine $f$, since the density is everywhere positive and $f$ is continuous. Integrate and apply Statement 3. Differentiating $D$ gives $\int(1+\log p_\beta)\partial_\beta p_\beta\,d\nu=\beta\,\mathbb E_\beta(f-\Pi_\beta f)^2$. Equivalently $dR_{f,\tau}/d\tau=D(p_\tau\nu\Vert\nu)$ by the price formula. For $\cos4\theta$ at the centre, take an angle of cost $-1/2$. Symmetry makes the affine fit constant, so the logarithmic derivative there is $\mathbb E_\beta f+1/2$. It starts positive and tends to $-1/2$.
+Multiplying the path equation by $f$ and integrating uses orthogonality to turn the derivative into minus the squared residual. It vanishes only for an affine $f$, since the density is everywhere positive and $f$ is continuous. Integrate and apply Statement 3. Differentiating $D$ gives $\int(1+\log p_\beta)\partial_\beta p_\beta\,d\nu=\beta\,\mathbb E_\beta(f-\Pi_\beta f)^2$. In the derivative of $R_{f,\tau}=b_\tau\cdot m-\tau\log Z_\tau$ at fixed $m$, the terms involving $db_\tau/d\tau$ cancel because $\mathbb E_{p_\tau}u=m$, leaving $dR_{f,\tau}/d\tau=-\log Z_\tau+\mathbb E_{p_\tau}(b_\tau\cdot u-f)/\tau=D(p_\tau\nu\Vert\nu)$. For $\cos4\theta$ at the centre, take an angle of cost $-1/2$. Symmetry makes the affine fit constant, so the logarithmic derivative there is $\mathbb E_\beta f+1/2$. It starts positive and tends to $-1/2$.
 :::
 :::
 :::
@@ -338,7 +371,7 @@ $$
 D^2 R_f=\kappa\,nn^T,\qquad
 \frac1\kappa=\sin^2\delta\left(\frac{p_1}{\gamma_1}+\frac{p_2}{\gamma_2}\right).
 $$
-The reciprocal curvature is affine as the mean moves along a fixed chord. As the supporting slope moves with velocity $n$, the endpoint angles have opposite velocities and $\theta'_1/(-\theta'_2)=\gamma_2/\gamma_1$. With the circle reference in [H2]{.usehyp}, the corresponding fluctuation formula is
+The reciprocal curvature is affine as the mean moves along a fixed chord. Let $b(s)$ follow the curve of slopes through $b(0)=b_0$ along which the two local minima of $f-b(s)\cdot u$ near the contacts have equal height. With $b'(0)=n$, their angles have opposite velocities at $s=0$ and $\theta'_1(0)/(-\theta'_2(0))=\gamma_2/\gamma_1$. With the circle reference in [H2]{.usehyp}, the corresponding fluctuation formula is
 $$
 \lim_{\tau\downarrow0}\frac{\tau}{\operatorname{Var}_{p_\tau}(n\cdot u)}=\kappa.
 $$
@@ -429,7 +462,7 @@ Within well $j$ expand $n\cdot u-n\cdot m$ about its shifted centre. The constan
 
 The Newton fit uses 14400 angles. Reintegrating the fitted field on 28800 shifted angles gives maximum errors $1.07\times10^{-10}$ in total mass and $4.00\times10^{-11}$ in the mean, and a maximum change $5.97\times10^{-12}$ in the partition-based price. The 720 plotted samples alone have a maximum mass discrepancy $7.83\times10^{-7}$. They are samples of the fitted density. The quadrature mass of a plotted sample is its density divided by 720. The numerical assertions and their tolerances are in the script.
 
-The checks compare the zero-cost fit with an independent Bessel evaluation, inspect all four square weights at central and off-centre means, and distinguish wells of unequal widths and unequal orders. Finite differences check the fitted mean-cost derivative against minus the residual mean square (error $1.36\times10^{-10}$) and the movement of the two contact angles against their curvature ratio (error $7.35\times10^{-11}$). For a nonsymmetric pair of wells the chord formula gives $1.69634702$, and the measured $\tau/\operatorname{Var}(n\cdot u)$ at $\tau=10^{-5}$ is $1.69635259$. Direct grid linear programmes check the two sides of the cubic triangle and compare the last temperature for every cost against its zero-temperature price. These are floating-point checks.
+The checks compare the zero-cost fit with an independent Bessel evaluation, inspect all four square weights at central and off-centre means, and distinguish wells of unequal widths and unequal orders. Finite differences check the fitted mean-cost derivative against minus the residual mean square (error $1.36\times10^{-10}$) and the movement of the two contact angles against their curvature ratio (error $7.35\times10^{-11}$). For a nonsymmetric pair of wells the chord formula gives $1.69634702$, and the measured $\tau/\operatorname{Var}(n\cdot u)$ at $\tau=10^{-5}$ is $1.69635259$. Direct grid linear programmes check the two sides of the cubic triangle. Restricting atoms to a grid gives an upper bound on the continuum roof. For each of the five costs on the grids used here, this grid error was smaller than the excess mean cost at the coldest sampled temperature. These are floating-point checks.
 
 :::
 
@@ -437,8 +470,20 @@ The checks compare the zero-cost fit with an independent Bessel evaluation, insp
 
 Oberman and Silvestre, *The Dirichlet problem for the convex envelope*, Definition 2.1, Theorem 2.2, §2.3 Lemma 1 and Theorem 3.2, give the upper and lower tests, their relation to convexity and the determinant, and the description by contact hulls. Statement 1 is their classical boundary-value problem on the rebit disc. The elementary edge calculation shows what a classical Hessian would miss. The local copy is `refs/oberman-2011-dirichlet-envelope-1007.0773/paper.txt`. [Paper](https://arxiv.org/abs/1007.0773)
 
-Wainwright and Jordan, *Graphical Models, Exponential Families, and Variational Inference*, Proposition 2, equations (3.41a,b), and Theorem 1 in the local author edition, give the derivatives of the log partition and the existence of a fitted field at every interior mean. The source read here is `refs/wainwright-2008-exponential-families/paper.txt`. Statements 2 and 5 specialise those identities to the two rim coordinates and the cost. The selection rule and the transverse fluctuation calculation are derived here. Their priority is open. The shape catalogue in [rb-shape]{.node} is a separate draft, not yet reviewed. All geometry used here has an argument above. Independent review of this node is pending.
+Wainwright and Jordan, *Graphical Models, Exponential Families, and Variational Inference*, Proposition 2, equations (3.41a,b), and Theorem 1 in the local author edition, give the derivatives of the log partition and the existence of a fitted field at every interior mean. The source read here is `refs/wainwright-2008-exponential-families/paper.txt`. Statements 2 and 5 specialise those identities to the two rim coordinates and the cost. The selection rule and the transverse fluctuation calculation are derived here. Their priority is open.
 
-**What the qubit adds.** For a qubit the pure states form a sphere. In a field of magnitude $k$ the uniform spherical height has density $1/2$ on $[-1,1]$, so the zero-cost partition is $\sinh(k)/k$, with limiting value one at zero. This also follows from [bo-freebose]{.node}, Statement 1 with eigenvalues $k,-k$. On the rebit circle that height is $\cos\theta$ with density $1/(\pi\sqrt{1-h^2})$ at $-1<h<1$, giving $I_0(k)$ instead. The elementary difference is the amount of uniform measure at each height. A latitude on the sphere can carry a whole circle of optimal rays where a rebit chord has just its two ends.
+For polynomial costs, [rb-shape]{.node}, Statements 1 and 4, describe the contact hulls and the triangle and square examples. The exact quadratic, cubic cosine, quartic cosine and entropy roofs are in [rb-closed]{.node}, Statements 1–3. For the entropy example, [rb-formation]{.node}, Statement 1, identifies the roof with entanglement of formation, and [rb-bosons]{.node}, Statement 9, bounds the error of its finite boson levels.
+
+**What the qubit adds.** For a qubit the pure states form a sphere. In a field of magnitude $k$ the uniform spherical height has density $1/2$ on $[-1,1]$, so the zero-cost partition is $\sinh(k)/k$, with limiting value one at zero. This also follows by substituting eigenvalues $k,-k$ in @bo-freebose:eq-bfb-partition. On the rebit circle that height is $\cos\theta$ with density $1/(\pi\sqrt{1-h^2})$ at $-1<h<1$, giving $I_0(k)$ instead. The elementary difference is the amount of uniform measure at each height. A latitude on the sphere can carry a whole circle of optimal rays where a rebit chord has just its two ends.
 
 **Is this the natural form?** The supporting plane determines a nonnegative function on the rim. Its zeros give the cold ensembles. The orders and widths at those same zeros determine which optimal weights cooling selects, and the two widths of an exposed chord determine how its height bends. For continuous costs the tests and the concentration bound still apply, even when individual well widths have no limiting scale.
+
+## Review r1: responses
+
+1. Split Statement 1, Step 1 into the hull, the supporting plane, the contacts and the rim limit. Adapted the nearest-point argument of [rf-duality]{.node}, Statement 2, Step 5, to the lifted circle and recorded that argument in the dependencies.
+2. Defined touching at the contact point, imposed equality to $f$ on the rim in the characterisation, and identified the plane in the uniqueness proof as a support of $R_f$ at $m$.
+3. Used $\lambda_{\rm low}$ for the least Hessian eigenvalue, $m_f^{\rm ang}$ for the angular modulus, and $\operatorname{osc} f$ for the oscillation.
+4. Identified the unconstrained Gibbs minimiser in Statement 3 and differentiated the fitted price at fixed mean in Statement 5.
+5. Specified the curve of equal well heights and its parameter at the point where the endpoint velocities are compared.
+6. Replaced the stale shape status with numbered citations to the accepted rebit nodes and cited the spherical partition display in [bo-freebose]{.node}.
+7. Defined relative entropy for a general pair of laws, restricted Statement 4’s value expansion to the two-dimensional polygon interior, and labelled the grid comparison in the check as a numerical observation.

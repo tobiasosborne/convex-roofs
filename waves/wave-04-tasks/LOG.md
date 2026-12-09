@@ -54,8 +54,8 @@ Muse = `muse` `muse-wonder-full-1.0` high. At most one Neon and one Muse running
 | 10:22 | interactive page 3 "Cooling" | web-cooling.md | Opus | …032b | running |
 | 10:25 | rb-closed: apply r1 minors | rb-closed-fix1.md | Astra | …3b70 | done: all findings applied; check reproduces; node accepted |
 | 10:25 | review rb-analysis r1 | review-rb-analysis-r1.md | Muse | …156c | done: ACCEPT r1 (0 blockers, 0 majors, 5 minors, 2 nits); own Gibbs fit by root-finding, cold roof by LPs, von Mises, leading gap, atom rule (square, triangle, unequal wells), chord curvature by finite differences, 15 rows of cooling.json |
-| 10:27 | node rb-symplectic (the honest negative, then the disc's hyperbolic symmetry) | rb-symplectic.md | Astra | …dea6 | running |
+| 10:27 | node rb-symplectic (the honest negative, then the disc's hyperbolic symmetry) | rb-symplectic.md | Astra | …dea6 | done: draft; negative half proved; filters act as hyperbolic motions and carry optimal ensembles with an exact reweighting; three leads proved in corrected form; check ≤ 3.4e-6 (grid), 7.1e-15 against the accepted formula |
 | 10:27 | page 2 round 2: three blocking + findings 4–8 | web-bosons-r2.md | Opus | …c4fc | running |
-| 10:34 | rb-analysis: apply r1 minors | rb-analysis-fix1.md | Astra | …b69b | running |
+| 10:34 | rb-analysis: apply r1 minors | rb-analysis-fix1.md | Astra | …b69b | done: seven findings applied; check reproduces (stamps only); node accepted |
 | 10:34 | review rb-schur r1 | review-rb-schur-r1.md | Muse | …2e6e | running |
 | 10:37 | review rb-beyond r1 (fresh Opus; Neon on hold) | review-rb-beyond-r1.md | Opus | …008d | running |

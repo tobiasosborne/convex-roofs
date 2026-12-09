@@ -118,7 +118,7 @@ def cooling_data(meta):
         data["series"][key] = rows
     assert max(err["mean"], err["mass"], err["value"]) < 1e-8
     assert err["variational_identity"] < 1e-10
-    # Compare each cold endpoint and each warm upper price with a separate zero-temperature LP.
+    # Compare the coldest sampled temperature with a separate grid LP for each cost.
     lp_theta, lp_circle = grid(7200)
     equality = np.vstack((np.ones(len(lp_theta)), lp_circle.T))
     gaps = {}
@@ -127,7 +127,10 @@ def cooling_data(meta):
                            method="highs")
         assert solution.success
         cold = rows[-1]
-        assert solution.fun <= cold["mean_cost"] <= cold["value"]
+        # The grid LP bounds the continuum roof from above. On these grids its
+        # discretisation error is smaller than the thermal excess in mean cost.
+        assert solution.fun <= cold["mean_cost"]
+        assert cold["mean_cost"] <= cold["value"]
         gaps[key] = dict(grid_roof=solution.fun, regularised_gap=cold["value"]-solution.fun,
                          mean_cost_gap=cold["mean_cost"]-solution.fun)
     return data, err, gaps
