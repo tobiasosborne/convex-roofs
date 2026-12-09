@@ -36,7 +36,7 @@ Muse = `muse` `muse-wonder-full-1.0` high. At most one Neon and one Muse running
 | 09:57 | rb-bosons: apply r1 minors | rb-bosons-fix1.md | Astra | …424 | done; all findings applied; checks reproduced → rb-bosons **accepted** |
 | 09:58 | film script | film-script.md | Muse | …348 | done ≈10:01; committed a8f585c; silent, 2:46, 9 scenes |
 | 09:58 | interactive page 2, Bosons on a circle | web-bosons.md | Opus | …213 | running |
-| 09:58 | author rb-analysis | rb-analysis.md | Astra | …798 | running |
+| 09:58 | author rb-analysis | rb-analysis.md | Astra | …798 | done ≈10:08; draft committed; cooling selection rule; cos 4θ at 0 cools to all four corners at 1/4; a continuous cost with two cooling limits; cooling.json for page 3 |
 | 10:00 | page 1: readout fault and self-check before publication | web-roof-r2fix.md | Opus | …6b53 | done; committed ec9d7e6; rival readout fixed + four more readout faults; advisor told "ready to publish" |
 | 10:00 | (steer) pipe-2: single-file links must resolve inside the file; checker rule | — | Opus (pipe-2) | …081 | steered |
 | 10:02 | film v1 from the script | film-1.md | Opus | …df7 | running |

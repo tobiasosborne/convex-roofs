@@ -54,6 +54,7 @@ statement first, then the proof); page texts, the film script and their critics 
 - `rb-bosons` **accepted**. Non-vital nodes started: `rb-closed`, `rb-schur` (Astra).
 - ≈10:05Z: `rb-formation` draft (Astra, cc19762): `E_F = E_C = F(|x|)` on the real span, attained by the chord endpoints even among complex preparations; at `N = 48` the Bell state yields 0.86346 ebits per pair (from `runs/rebit/rb-formation/check.json`). Neon reviews.
 - 10:06Z pace: Claude's margin is +6.8 and falling about 2 points an hour (I and four Opus delegates). From here: no new Opus job until one of the running four ends; Opus only for page 3, the paper prose and fixes.
+- ≈10:08Z: `rb-analysis` draft (Astra): cooling selects, for `cos 4θ` at `m = 0`, all four corners with weight 1/4; a selection rule for every trigonometric polynomial; a continuous cost with two different cooling limits; Neon's curvature/thermal formulas need exactly two nondegenerate contacts. Review queued for Neon; page 3 "Cooling" (Opus) queued until an Opus job ends.
 - Next: figures (Opus), then the summary (Opus prose) through the
   pipeline; critics on the figures and the page (Muse / Neon).
 
@@ -119,6 +120,8 @@ statement first, then the proof); page texts, the film script and their critics 
   mathematics (primal SDP / dual semi-infinite LP / geometric search), not only the code.
 
 ## Open
+
+- Queue: review `rb-analysis` (Neon, when free); page 3 "Cooling" (Opus, when an Opus job ends); `rb-beyond` (Astra, after the vital reviews); the paper (Opus prose, after `rb-shape` and `rb-formation` reviews); nodes `rb-setup`, `rb-real`, `rb-symplectic`/`rb-hyperbolic`, `rb-table`.
 
 - `summary/summary.tex` (CLAUDE.md rule 10) not yet updated for `rb-toeplitz` accepted: to do with the next status change.
 
