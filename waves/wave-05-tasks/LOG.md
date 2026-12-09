@@ -20,3 +20,4 @@ one Neon, one Muse running at once.
 | 14:01 | review bo-limits r1 (vital) | review-bo-limits-r1.md | Astra | …f7075dc1 | done ≈14:10; **FIX NEEDED r1**: all five statements hold (incl. 4^n on the circle), no blockers; 3 majors (window bounds successful sequences wrongly; one boson with an unrestricted observable already estimates cost; circle check needs the tableau/projector link) | round 2 by Opus queued (Opus slots full) |
 | 14:08 | review qb-formation r1 (vital) | review-qb-formation-r1.md | Opus | …0eb6ffa6 | running |
 | 14:12 | review bo-hbar + rf-width r1 | review-bo-hbar-rf-width-r1.md | Astra | …8eacefdf | running |
+| 14:17 | bo-limits round 2 revision | bo-limits-r2.md | Opus | …8249326b | running |
