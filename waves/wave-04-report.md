@@ -92,6 +92,8 @@ statement first, then the proof); page texts, the film script and their critics 
 
 ## Decisions
 
+- 10:20Z: advisor's amendment (`waves/wave-04.md`, b21a7ce): node `rb-beyond` ("What generalises", the user's question about the sphere), author Astra, reviewer Neon or a fresh Opus; scheduled after the vital nodes' reviews, before the paper's last section. Task text ready: `waves/wave-04-tasks/rb-beyond.md`.
+
 - ≈09:42Z: Neon's ideas (`explore/rebit/ideas-neon.md`, unreviewed): (1) zero-gap bosonic lifting — steered into the running `rb-bosons` author to prove, refute or leave open; (2) the witness tree and the count of singletons — for `rb-shape` round 2 or a new node; (3) hyperbolic (PSL(2,ℝ)) equivariance, proposed to replace `rb-symplectic` with `rb-hyperbolic` — decided when that node is dispatched; (4) curvature and thermal fluctuations — for `rb-analysis`; (5) a Schur law for chords — for `rb-schur`.
 
 - 09:37Z: **orientation** of every rebit picture and text: the disc is the complex plane of `m = z + ix`, `z` to the right, `x` up (as the page and figures already draw it); chords are named by equation (`z = const`, `x = const`), never "vertical"/"horizontal" (the figure author found the seed's and FINDINGS' "vertical" ambiguous).

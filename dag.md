@@ -125,5 +125,6 @@ rows are kept so that old references resolve; their content lives in the row nam
 | rb-symplectic | What the phase-space view becomes on the circle (possibly: nothing, and why) | — | open | — | — |
 | rb-table | The same statement four times: one table, every cell citing a node | all rb-* | open | — | — |
 | rb-numerics | Code: the rebit roof three ways (`src/rebit/` Opus, Toeplitz SDP + grid LP + hull; `src/rebit-astra/` Astra, dual exchange; `src/rebit-neon/` Neon, chords and triangles), spec `waves/wave-04-tasks/_numerics-spec.md`, compared by `test/rebit/test_agree.py` | — | open (three implementations being written, 2026-12-09) | Opus, Astra, Neon | — |
+| rb-beyond | **What generalises** (advisor amendment 10:20Z): quadratic costs on the Bloch ball in closed form; the sphere's moment matrix as a partial transpose; where exactness stops (literature, read locally) | rb-toeplitz, fd-fock, rf-ratio | open (scheduled) | — | — |
 | **Standing** | | | | | |
 | nv-novelty | For each headline of `NORTHSTAR.md`: the closest prior result, read locally, and what is new beyond it | in-prior | open (research node) | — | — |
