@@ -11,12 +11,15 @@
 // 4. The rival the page shows (the two eigenstates of m): mean m, cost >= the roof (to 1e-12) at every
 //    spec point, and = cos^2(arg m) for cos^2 (r > 0), so the page's "more" is never negative.
 // 5. The built page print/out/artifacts/rebit-roof.html inlines roof.mjs verbatim (but `export`).
+// 6. Where the plane touches f (critique r2, finding 1): every atom is a contact at every spec point
+//    inside the disc; cos 4θ at m = 0 has four contacts, at the corners 0.25π, 0.75π, 1.25π, 1.75π,
+//    though the mixture uses two; cos 3θ at m = 0.5 (an edge of its triangle) has three.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, existsSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { EXAMPLES, buildHull, roofAt, specPoints, eigenMix } from "../../../rebit/web/js/roof.mjs";
+import { EXAMPLES, buildHull, roofAt, specPoints, eigenMix, contacts } from "../../../rebit/web/js/roof.mjs";
 import { inlineMaths } from "../../../rebit/web/build.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "../../..");
@@ -92,4 +95,23 @@ test("the built page inlines roof.mjs verbatim", (t) => {
   const html = readFileSync(BUILT, "utf8");
   const maths = inlineMaths(readFileSync(join(root, "rebit/web/js/roof.mjs"), "utf8"));
   assert.ok(html.includes(maths), "the built page's maths differs from rebit/web/js/roof.mjs: rebuild it");
+});
+
+test("contacts of the plane: every atom, and the unused corners of a flat face", () => {
+  const near = (s, t) => Math.abs(Math.atan2(Math.sin(s - t), Math.cos(s - t))) < 1e-6;
+  for (const key of Object.keys(EXAMPLES)) {
+    const H = buildHull(EXAMPLES[key].make(), 360).H, cost = EXAMPLES[key].make();
+    const tol = 1e-7 * Math.max(Math.max(...H) - Math.min(...H), 1e-6);
+    for (const P of table(key)) {
+      if (P.r >= 1) continue;
+      const C = contacts(cost, P.R.plane, tol);
+      for (const A of P.R.atoms) if (A.w > 1e-9) assert.ok(C.some((t) => near(t, A.t)), `${key}: atom ${A.t} not a contact at r=${P.r} j=${P.j}`);
+    }
+  }
+  const c4 = table("c4")[0].R, C4 = contacts(EXAMPLES.c4.make(), c4.plane, 1e-7 * 2);
+  assert.equal(C4.length, 4);
+  [0.25, 0.75, 1.25, 1.75].forEach((u, n) => assert.ok(near(C4[n], u * Math.PI), `corner ${u}π`));
+  assert.ok(c4.atoms.length < 4, "the solver's mixture uses fewer than the four corners");
+  const c3 = roofAt(EXAMPLES.c3.make(), 0.5, 0), C3 = contacts(EXAMPLES.c3.make(), c3.plane, 1e-7 * 2);
+  assert.equal(C3.length, 3);
 });

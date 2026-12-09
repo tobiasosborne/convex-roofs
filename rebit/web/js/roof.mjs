@@ -301,6 +301,29 @@ export function minOfGap(cost, P, M = 2048) {
   return { gmin, tmin: wrap(tmin) };
 }
 
+// Where the plane touches f: every local minimum of g = f - y on the circle (grid of M points,
+// golden-section search on each) at which g <= tol. On a flat face with more corners than the
+// mixture uses (cos 4θ at m = 0), these are more points than the atoms. Sorted by angle.
+export function contacts(cost, P, tol, M = 2048) {
+  const g = (t) => cost.f(t) - P.a - P.b1 * Math.cos(t) - P.b2 * Math.sin(t);
+  const h = TAU / M, v = new Float64Array(M), out = [];
+  for (let j = 0; j < M; j++) v[j] = g(j * h);
+  const R = (Math.sqrt(5) - 1) / 2;
+  for (let j = 0; j < M; j++) {
+    const l = v[(j + M - 1) % M], c = v[j], r = v[(j + 1) % M];
+    if (!(c <= l && c <= r) || c > tol + 1e-2) continue;
+    let lo = (j - 1) * h, hi = (j + 1) * h;
+    let x1 = hi - R * (hi - lo), x2 = lo + R * (hi - lo), f1 = g(x1), f2 = g(x2);
+    for (let it = 0; it < 70; it++) {
+      if (f1 < f2) { hi = x2; x2 = x1; f2 = f1; x1 = hi - R * (hi - lo); f1 = g(x1); }
+      else { lo = x1; x1 = x2; f1 = f2; x2 = lo + R * (hi - lo); f2 = g(x2); }
+    }
+    const best = Math.min(c, f1, f2), t = wrap(best === c ? j * h : f1 < f2 ? x1 : x2);
+    if (best <= tol && !out.some((u) => Math.abs(Math.atan2(Math.sin(u - t), Math.cos(u - t))) < 2 * h)) out.push(t);
+  }
+  return out.sort((p, q) => p - q);
+}
+
 // The certificate of an ensemble and a witness: upper = its cost, lower = the witness at m shifted
 // down by max(0, -min g). err = upper - lower >= 0 bounds |reported value - roof|.
 export function certify(cost, mx, my, sol) {

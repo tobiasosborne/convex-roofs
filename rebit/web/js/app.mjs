@@ -5,7 +5,7 @@
 // across all views, named by their angle in multiples of π, and pointing at one lights it in every
 // view; the disc carries the mixture; plate 3 draws f itself with the plane under the roof; plate 4
 // is their difference on the same vertical scale.
-import { EXAMPLES, trigCost, mixCost, fourier, buildHull, roofAt, eigenMix, wrap, TAU } from "./roof.mjs";
+import { EXAMPLES, trigCost, mixCost, fourier, buildHull, roofAt, eigenMix, contacts, wrap, TAU } from "./roof.mjs";
 
 {
   const DEG = 4;            // coefficients up to cos 4θ, sin 4θ
@@ -20,6 +20,7 @@ import { EXAMPLES, trigCost, mixCost, fourier, buildHull, roofAt, eigenMix, wrap
     key: "sq", last: "sq",
     a: [0, 0, 0, 0, 0], b: [0, 0, 0, 0, 0],
     cost: null, hull: null, sol: null, rival: null,
+    extra: [], everywhere: false, tie: false,   // contacts of the plane the mixture leaves unused
     m: { x: 0.45, y: 0.3 },            // a plain chord of cos²θ, off centre
     az: AZ0, el: EL0,
     tween: null,
@@ -149,8 +150,25 @@ import { EXAMPLES, trigCost, mixCost, fourier, buildHull, roofAt, eigenMix, wrap
   function solveAndDraw() {
     S.sol = roofAt(S.cost, S.m.x, S.m.y, S.hull);
     S.rival = eigenMix(S.cost, S.m.x, S.m.y);
+    readContacts();
     if (S.hov && S.hov.atom != null) S.hov = null;   // the atoms have moved
     request();
+  }
+
+  // Every point where the plane touches f. Those the mixture leaves unused are drawn hollow; when
+  // they and the atoms surround m (four or more of them, m strictly inside), many mixtures tie.
+  function readContacts() {
+    const sol = S.sol;
+    S.extra = []; S.everywhere = false; S.tie = false;
+    if (sol.kind !== "face" && sol.kind !== "chord") return;
+    const span = Math.max(S.fRange[1] - S.fRange[0], 1e-6);
+    const C = contacts(S.cost, sol.plane, 1e-7 * span);
+    if (C.length > 8) { S.everywhere = true; return; }
+    S.extra = C.filter((t) => !sol.atoms.some((A) => angDist(A.t, t) < 1e-3));
+    if (C.length >= 4) {
+      const v = C.map((t) => [Math.cos(t), Math.sin(t)]);
+      S.tie = v.every((a, n) => { const b = v[(n + 1) % v.length]; return (b[0] - a[0]) * (S.m.y - a[1]) - (b[1] - a[1]) * (S.m.x - a[0]) > 1e-9; });
+    }
   }
 
   let pending = false;
@@ -181,8 +199,9 @@ import { EXAMPLES, trigCost, mixCost, fourier, buildHull, roofAt, eigenMix, wrap
     el.addEventListener("pointerdown", (e) => {
       const onHandle = e.target === hd;
       if (e.pointerType === "touch" && !onHandle) { tap = { id: e.pointerId, x: e.clientX, y: e.clientY }; return; }
-      el.setPointerCapture(e.pointerId);
       const p = toM(e);
+      if (!onHandle && Math.hypot(...p) > 1) return;   // outside the disc: not a state; leave m where it is
+      el.setPointerCapture(e.pointerId);
       drag = { id: e.pointerId, off: onHandle ? [S.m.x - p[0], S.m.y - p[1]] : [0, 0] };
       if (!onHandle) setM(...p);
       setHov(null);
@@ -195,7 +214,7 @@ import { EXAMPLES, trigCost, mixCost, fourier, buildHull, roofAt, eigenMix, wrap
       setHov(n != null ? { t: S.sol.atoms[n].t, atom: n } : r > 0.86 && r < 1.25 ? { t, atom: null } : null);
     });
     const end = (e) => {
-      if (tap && tap.id === e.pointerId && e.type === "pointerup" && Math.hypot(e.clientX - tap.x, e.clientY - tap.y) < 10) setM(...toM(e));
+      if (tap && tap.id === e.pointerId && e.type === "pointerup" && Math.hypot(e.clientX - tap.x, e.clientY - tap.y) < 10) { const p = toM(e); if (Math.hypot(...p) <= 1) setM(...p); }
       tap = null;
       if (drag && drag.id === e.pointerId) drag = null;
     };
@@ -417,6 +436,12 @@ import { EXAMPLES, trigCost, mixCost, fourier, buildHull, roofAt, eigenMix, wrap
       g.beginPath(); g.arc(A.p[0], A.p[1], r, 0, TAU); g.stroke(); g.fill();
       if (n === ha) { g.strokeStyle = C.accent; g.lineWidth = 1; g.beginPath(); g.arc(A.p[0], A.p[1], r + 4, 0, TAU); g.stroke(); }
     });
+    // where the plane also touches f, unused by this mixture: hollow
+    for (const t of S.extra) {
+      const p = P(Math.cos(t), Math.sin(t), Z(S.cost.f(t)));
+      g.fillStyle = C.paper; g.strokeStyle = C.ink; g.lineWidth = 1.5;
+      g.beginPath(); g.arc(p[0], p[1], 4, 0, TAU); g.fill(); g.stroke();
+    }
     if (S.hov && S.hov.atom == null) {
       const t = S.hov.t, p = P(Math.cos(t), Math.sin(t), Z(S.cost.f(t)));
       g.strokeStyle = C.ink; g.lineWidth = 1.2; g.beginPath(); g.arc(p[0], p[1], 4.5, 0, TAU); g.stroke();
@@ -515,7 +540,7 @@ import { EXAMPLES, trigCost, mixCost, fourier, buildHull, roofAt, eigenMix, wrap
     for (let q = 0; q < 4; q++) {
       const t = (q * Math.PI) / 2, a = xy(t, 1), b = xy(t, 1 + 6 / R);
       s += `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="var(--ink)" stroke-width="1"/>`;
-      if (sol.atoms.some((A) => angDist(A.t, t) < 0.42)) continue;
+      if (sol.atoms.some((A) => angDist(A.t, t) < 0.42) || S.extra.some((u) => angDist(u, t) < 0.42)) continue;
       const lp = xy(t, 1 + 16 / R), anchor = q === 0 ? "start" : q === 2 ? "end" : "middle", dy = q === 1 ? -2 : q === 3 ? 10 : 4;
       s += `<text class="serif" x="${lp[0] + (q === 0 ? -4 : q === 2 ? 4 : 0)}" y="${lp[1] + dy}" text-anchor="${anchor}" font-size="12.5" font-style="italic">${q === 0 ? "θ = 0" : ["", "0.5π", "π", "1.5π"][q]}</text>`;
     }
@@ -550,6 +575,12 @@ import { EXAMPLES, trigCost, mixCost, fourier, buildHull, roofAt, eigenMix, wrap
       const dy = sn > 0.35 ? -10 : sn < -0.35 ? 10 : -2;
       s += `<text class="serif num" x="${lp[0]}" y="${lp[1] + dy}" text-anchor="${anchor}" font-size="14" fill="var(--ink)">${sol.kind === "point" ? "pure" : A.w.toFixed(2)}</text>`;
       s += `<text x="${lp[0]}" y="${lp[1] + dy + 14}" text-anchor="${anchor}" font-size="11.5"${on ? ' fill="var(--ink)"' : ""}>${piFmt(A.t)}</text>`;
+    }
+    // the plane's other contacts: corners the mixture leaves unused, hollow, with their angle
+    for (const t of S.extra) {
+      const p = xy(t), c = Math.cos(t), sn = Math.sin(t), lp = xy(t, 1 + 14 / R);
+      s += `<circle cx="${p[0]}" cy="${p[1]}" r="4.5" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5"/>`;
+      s += `<text x="${lp[0]}" y="${lp[1] + (sn > 0.35 ? -4 : sn < -0.35 ? 12 : 4)}" text-anchor="${c > 0.35 ? "start" : c < -0.35 ? "end" : "middle"}" font-size="11.5">${piFmt(t)}</text>`;
     }
     // m, with its ring: the handle to drag
     s += `<circle cx="${mp[0]}" cy="${mp[1]}" r="12" fill="none" stroke="var(--ink-2)" stroke-width="1"/>`;
@@ -632,7 +663,8 @@ import { EXAMPLES, trigCost, mixCost, fourier, buildHull, roofAt, eigenMix, wrap
         s += `<text x="${ys[jg][0]}" y="${ys[jg][1] - 7}" text-anchor="middle" font-size="12" fill="var(--ink-2)">the plane at m</text>`;
       }
     }
-    // the mixture's states, on the curve
+    // the mixture's states, on the curve; the plane's other contacts hollow
+    for (const t of S.extra) s += `<circle cx="${X(t)}" cy="${Y(cost.f(t))}" r="4" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5"/>`;
     const ha = hovAtom();
     sol.atoms.forEach((A, n) => {
       const p = [X(A.t), Y(cost.f(A.t))], on = n === ha;
@@ -690,7 +722,7 @@ import { EXAMPLES, trigCost, mixCost, fourier, buildHull, roofAt, eigenMix, wrap
       if (best.y > -Infinity) s += `<text class="serif" x="${best.x}" y="${best.y}" text-anchor="middle" font-size="14" font-style="italic" fill="var(--ink)">f − plane ≥ 0</text>`;
     }
     // the angle axis: the atoms' angles, then the quarter marks where there is room
-    const aX = sol.atoms.map((A) => X(A.t));
+    const aX = sol.atoms.map((A) => X(A.t)).concat(S.extra.map(X));
     for (const [t, lab] of axisTicks) {
       s += `<line x1="${X(t)}" y1="${yb}" x2="${X(t)}" y2="${yb + 4}" stroke="var(--ink-3)" stroke-width="0.8"/>`;
       if (sol.kind !== "point" && aX.some((x) => Math.abs(x - X(t)) < 34)) continue;   // a point has no angle label of its own
@@ -701,6 +733,10 @@ import { EXAMPLES, trigCost, mixCost, fourier, buildHull, roofAt, eigenMix, wrap
       s += `<circle cx="${x}" cy="${yb}" r="${dotR(A.w, 6.5)}" fill="${on ? "var(--accent)" : "var(--ink)"}" stroke="var(--paper)" stroke-width="1.5"/>`;
       if (sol.kind !== "point") s += `<text x="${x}" y="${yb + 30}" text-anchor="middle" font-size="11.5"${on ? ' fill="var(--ink)"' : ""}>${piFmt(A.t)}</text>`;
     });
+    for (const t of S.extra) {
+      s += `<circle cx="${X(t)}" cy="${yb}" r="4" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5"/>`;
+      s += `<text x="${X(t)}" y="${yb + 30}" text-anchor="middle" font-size="11.5">${piFmt(t)}</text>`;
+    }
     s += hoverLine(fr, mt, yb, "");
     const svg = box.querySelector("svg");
     svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
@@ -719,11 +755,12 @@ import { EXAMPLES, trigCost, mixCost, fourier, buildHull, roofAt, eigenMix, wrap
     const n = sol.atoms.length, cs = corners();
     let mixTxt;
     if (sol.kind === "point") mixTxt = "none needed: <i>m</i> is pure";
-    else if (cs && cs.length > 3) mixTxt = `a flat face with ${cs.length} corners; many mixtures tie`;
+    else if (cs && cs.length > 3) mixTxt = `a flat face with ${cs.length} corners${S.tie ? "; many mixtures tie" : ""}`;
     else if (n === 3) mixTxt = "three pure states, on a flat triangle";
     else if (n === 2) mixTxt = "two pure states, on a chord";
     else mixTxt = `${n} pure states`;
     $("r-mix").innerHTML = mixTxt;
+    drawCaptions();
     // the rival: one sentence, its cost and how far above the roof that is
     const rv = S.rival.value, more = rv - sol.value;
     const who = r < 1e-9 ? "Mixing |0⟩ and |1⟩ equally" : "Mixing the two eigenstates of <i>m</i>";
@@ -732,6 +769,28 @@ import { EXAMPLES, trigCost, mixCost, fourier, buildHull, roofAt, eigenMix, wrap
     const e = sol.err;
     $("cert").innerHTML = sol.kind === "point" ? "on the circle the roof is <i>f</i> itself"
       : `at this <i>m</i> they agree to within ${e < 1e-15 ? pow10(-15) : pow10(Math.ceil(Math.log10(e)))}${sol.kind === "sampled" ? " (sampled hull only)" : ""}`;
+  }
+
+  // the captions of plates 2-4 say what the dots are, and when the plane touches more than the mixture uses
+  const CAP = {
+    disc: "Its ends are the pure states to mix (dot area: probability).",
+    cost: "It touches <i>f</i> exactly at the mixture’s states; the shaded gap is what plate 4 draws.",
+    gap: "The cost minus that plane: never below zero, zero at the mixture’s states.",
+  };
+  function drawCaptions() {
+    const k = S.extra.length, n = S.sol.atoms.length + k;
+    let disc = CAP.disc, cost = CAP.cost, gap = CAP.gap;
+    if (S.everywhere) {
+      cost = "Here it touches <i>f</i> all the way round, so every mixture with average point <i>m</i> costs the same; the shaded gap is what plate 4 draws.";
+      gap = "The cost minus that plane: zero all the way round.";
+    } else if (k) {
+      disc = "The filled dots are the pure states this mixture uses (dot area: probability); the hollow ones are corners it leaves unused.";
+      cost = `It touches <i>f</i> at ${["", "one", "two", "three", "four", "five", "six", "seven", "eight"][n]} points, all the dots; the mixture shown uses the filled ones` +
+        (S.tie ? ". Any mixture of the dotted states with average point <i>m</i> costs the same: many mixtures tie." : ".") +
+        " The shaded gap is what plate 4 draws.";
+      gap = "The cost minus that plane: never below zero, and zero at every dot, filled or hollow.";
+    }
+    $("cap-disc").innerHTML = disc; $("cap-cost").innerHTML = cost; $("cap-gap").innerHTML = gap;
   }
 
   function drawAll() {
