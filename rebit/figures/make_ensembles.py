@@ -20,6 +20,7 @@ import figkit as K
 
 THETA_2 = 2.10            # first end of the chord through m (the other end is solved)
 THETA_3 = (0.60, 2.30, 4.90)
+DENS_LABEL_AT = -1.05       # where on the comb its name "density" is put
 
 
 def chord_through(m, a):
@@ -76,21 +77,23 @@ def main():
             else:
                 for t in th:
                     body.append(K.line([(mx, my), xy(t)], ink2, w=0.6))
-                body.append(K.line([xy(t) for t in th], K.C["rule"], w=K.HAIR, close=True, dash="1.2 1.6"))
             body.append(K.line([xy(t) for t in np.linspace(0, 2 * np.pi, 241)], ink3, w=K.AXIS, close=True) if k else "")
             for t, s in zip(th, K.wfmt(p)):
                 body.append(K.atom(*xy(t)))
                 x, y = xy(t, r + 12)
                 body.append(K.text(x, y + 2.5, s, size=K.TICK_PT, fill=ink, anchor="middle"))
         else:
-            # the spread: a comb of radial hairlines, length ∝ density (every 10th sample drawn;
-            # 40 rays to m stand for the mixing)
+            # the spread: a comb of radial hairlines outside the circle, length ∝ density (every 10th
+            # sample drawn), named "density" in the figure with a leader to the comb
             sc = 14.0 / dens.max()
             for t, d in zip(thc[::10], dens[::10]):
                 body.append(K.line([xy(t), xy(t, r + sc * d)], ink, w=0.3))
-            for t in thc[::50]:
-                body.append(K.line([(mx, my), xy(t)], ink2, w=0.2, op=0.6))
             body.append(K.line([xy(t) for t in np.linspace(0, 2 * np.pi, 241)], ink3, w=K.AXIS, close=True))
+            ta = DENS_LABEL_AT
+            da = (1 - abs(m) ** 2) / (2 * np.pi * abs(np.exp(1j * ta) - m) ** 2)
+            body.append(K.line([xy(ta, r + sc * da + 1.2), xy(ta, r + sc * da + 6)], ink3, w=K.HAIR))
+            lx, ly = xy(ta, r + sc * da + 8)
+            body.append(K.text(lx, ly + 5, "density", size=K.TICK_PT, fill=ink, anchor="middle"))
         body.append(K.state(mx, my))
         if k == 0:
             body.append(K.text(mx + 3, my - 5, [("m", "math")], size=9, fill=ink))

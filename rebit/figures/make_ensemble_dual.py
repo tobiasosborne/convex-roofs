@@ -3,8 +3,10 @@
 Question: why is the ensemble optimal? The dual witness y(θ) = a + Re(conj(b) e^{iθ}) is a plane
 under the curve; t = f − y − e = |q|² ≥ 0 is a nonnegative trigonometric polynomial, and it is
 zero exactly at the atoms of the optimal ensemble. Left: the disc, the state m, its three atoms
-(small rings, weights printed) joined to m, and t wrapped round the circle (radius 1 + κ·t), touching the
-circle at the atoms. Right: the same t over the angle, touching zero at the same three angles.
+(small rings, weights printed) joined to m, in the flat triangle of the roof that contains m. Right: t
+over the angle, touching zero at the same three angles, each zero carrying its atom's weight.
+(Round 3: the copy of t wrapped round the circle on the left is gone; it repeated the right panel in a
+harder code.)
 
 Command (repo root): bin/light -- .venv/bin/python rebit/figures/make_ensemble_dual.py
 Reads:  runs/rebit/core/pictures/q4.json → states[m = 0.35 + 0.2i]: atoms, witness, t_on_circle
@@ -31,13 +33,10 @@ def main():
 
     W = K.W_WORKING
     r = 62.0                       # disc radius, pt
-    kappa = 0.22                   # radial scale of the wrapped t (t ≤ max t)
     tmax = t.max()
-    Rw = r * (1 + kappa)           # outer reach of the wrap at t = max ... scaled below
-    sc = kappa * r / tmax * 1.6    # pt per unit of t, wrapped
-    reach = r + sc * tmax
+    reach = r + 20                 # room round the circle for the weights and the θ key
     cx, cy = reach + 10, reach + 6
-    H = 2 * reach + 12
+    H = cy + r + 12                # the lowest label (a weight) sits above this
     body = []
     xy = lambda a, rad=r: (cx + rad * np.cos(a), cy - rad * np.sin(a))
 
@@ -45,7 +44,7 @@ def main():
     face = min(pic["tiling"]["faces"], key=lambda F: np.abs(np.sort(F["corners"])[:, None] - np.sort(atoms[:, 0])).min(axis=0).sum())
     body.append(K.poly([xy(a) for a in face["corners"]], acc, op=0.10, stroke=acc, w=0.8))
     # frame: θ = 0 tick and the direction of θ (the weights tie each atom to its zero on the right)
-    body += K.compass(cx, cy, r, axes=False, labels=True)
+    body += K.compass(cx, cy, r, axes=True, labels=True)
     # circle of pure states
     body.append(K.line([xy(a) for a in th_c], ink3, w=K.AXIS))
     # the ensemble: atoms joined to m
@@ -55,8 +54,6 @@ def main():
     ring = lambda x, y: K.circle(x, y, 2.1, fill=K.C["paper"], stroke=ink, w=0.8)
     for a, p in atoms:
         body.append(ring(*xy(a)))
-    # t wrapped: radius r + sc·t, drawn over the rings so the touching shows
-    body.append(K.line([xy(a, r + sc * v) for a, v in zip(th_c, t_c)], blue, w=1.0))
     body.append(K.state(mx, my))
     body.append(K.text(mx + 4, my + 9, [("m", "math")], size=9, fill=ink))
     W3 = K.wfmt(atoms[:, 1])
@@ -94,8 +91,8 @@ def main():
     svg = K.svg(W, H, body, "Ensemble and dual polynomial",
                 "Left: the disc of states with the flat triangle of the roof that contains m = 0.35 + 0.2i, "
                 "the three atoms of the optimal ensemble (small rings, weights printed) "
-                "joined to m, and the dual polynomial t = f − y − e wrapped round the circle, touching it at "
-                "the atoms. Right: t over the angle θ, touching zero at the same three angles.")
+                "joined to m. Right: the dual polynomial t = f − y − e over the angle θ, touching zero at the "
+                "same three angles, each zero carrying its atom's weight.")
     K.write("ensemble-dual", svg)
 
 

@@ -47,6 +47,26 @@ def hidden_mask(R, X, steps=260, reach=4.0):
     return h
 
 
+def backed(R, X, steps=400, reach=4.0):
+    """True where the roof lies behind the point X as seen from the camera: the ray from X away
+    from the camera meets the roof (height − roof turns ≥ 0) before it leaves the cylinder. A point
+    of a plane under the curve passes exactly when it is seen against the roof's underside."""
+    X = np.atleast_2d(X)
+    dirv = -R.cam.copy()
+    dirv[2] /= R.zs
+    hit = np.zeros(len(X), bool)
+    gone = np.zeros(len(X), bool)
+    for t in np.linspace(0.002, reach, steps):
+        Q = X + t * dirv
+        inside = Q[:, 0] ** 2 + Q[:, 1] ** 2 < 1
+        live = ~hit & ~gone
+        gone |= live & ~inside
+        k = live & inside
+        if k.any():
+            hit[k] |= Q[k, 2] >= R.roof(Q[k, :2])
+    return hit
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--az", type=float, default=-45.0)
@@ -137,21 +157,32 @@ def main():
     FQ, _ = scr(np.c_[np.cos(cs), np.sin(cs), f(cs)])
     body.append(K.poly(FQ, "none", stroke=acc, w=0.9))
 
-    # ---- the supporting plane: a strip of it, under the roof, touching along the chord z = Z0
-    SQ, _ = scr(sheet)
-    body.append(K.poly(SQ, ink, op=0.06, stroke=ink3, w=0.4))
+    # ---- the supporting plane: a strip of it, under the roof, touching it along the chord z = Z0.
+    # Only the part seen against the roof's underside is drawn (`backed`: from such a point the roof
+    # lies behind, away from the camera); row by row in z it is one interval of x, all but a sliver
+    # at the far rim. Seen from below that part is in front of the roof, so it is drawn opaque, after
+    # the rulings and the hidden curve, which it covers; the chord, on plane and roof, runs on top.
+    rows = []
+    for z in np.linspace(Z0 - dz, Z0 + dz, 45):
+        xs = np.linspace(-1, 1, 801) * np.sqrt(1 - z * z) * (1 - 1e-9)
+        ok = backed(R, np.c_[np.full_like(xs, z), xs, plane(z, xs)])
+        i0, i1 = np.flatnonzero(ok)[[0, -1]]
+        assert ok[i0:i1 + 1].all(), "the backed part of a row is not one interval"
+        rows.append((z, xs[i0], xs[i1]))
+    rz, rlo, rhi = (np.array(v) for v in zip(*rows))
+    bd2 = np.r_[np.c_[rz, rlo], np.c_[rz, rhi][::-1]]
+    SQ, _ = scr(np.c_[bd2, plane(bd2[:, 0], bd2[:, 1])])
     ch = np.array([[Z0, -np.sin(t0), f(t0)[0]], [Z0, np.sin(t0), f(t0)[0]]])
     CQ, _ = scr(ch)
-    body.append(K.line(CQ, ink, w=1.1))
-
     # ---- the curve: solid where seen, dashed where the roof hides it
     hid = hidden_mask(R, curve)
     Q, _ = scr(curve)
-    for v, i0, i1 in K.split_runs(hid):
-        seg = Q[max(i0 - 1, 0):i1 + 1]
-        if len(seg) < 2:
-            continue
-        body.append(K.line(seg, ink3, w=0.45, dash="1.2 1.8") if v else K.line(seg, ink, w=K.DATA))
+    runs = [(v, Q[max(i0 - 1, 0):i1 + 1]) for v, i0, i1 in K.split_runs(hid) if i1 - max(i0 - 1, 0) >= 1]
+    body += [K.line(seg, ink3, w=0.45, dash="1.2 1.8") for v, seg in runs if v]
+    body.append(K.poly(SQ, paper))
+    body.append(K.poly(SQ, ink, op=0.10, stroke=ink3, w=0.4))
+    body.append(K.line(CQ, ink, w=1.1))
+    body += [K.line(seg, ink, w=K.DATA) for v, seg in runs if not v]
     for c in cs:
         body.append(K.atom(*scr([np.cos(c), np.sin(c), f(c)[0]])[0][0]))
 
@@ -168,10 +199,9 @@ def main():
     lx, ly = at([np.cos(3.75), np.sin(3.75), f(3.75)[0]])
     body.append(K.text(lx + 6, ly + 3, "roof", fill=acc, weight=600))
     # the plane's label, outside the surface, with a leader to the strip
-    P0, P1 = (CQ[0], CQ[1]) if CQ[0][0] < CQ[1][0] else (CQ[1], CQ[0])
-    ex, ey = P0 + 0.8 * (P1 - P0)
+    ex, ey = (CQ[0] + CQ[1]) / 2                     # the leader ends on the chord, at its midpoint
     tx, ty = W3 + 6, H - 30
-    body.append(K.line([(ex, ey + 1.5), (tx - 3, ty - 4)], ink3, w=K.HAIR))
+    body.append(K.line([(ex, ey), (tx - 3, ty - 4)], ink3, w=K.HAIR))
     body.append(K.text(tx, ty, [("a plane under the curve", "sans")], size=K.TICK_PT, fill=ink2))
     body.append(K.text(tx, ty + 9, [("touches the roof along ", "sans"), ("z", "math"), (" = 0.7", "up")], size=K.TICK_PT, fill=ink2))
 

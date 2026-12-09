@@ -1,4 +1,4 @@
-# `rebit/figures/`: the static rebit figures (wave 4, second showing)
+# `rebit/figures/`: the static rebit figures (wave 4, third and final showing)
 
 Five SVG figures, each written by a script from `runs/rebit/core/pictures/*.json` and `src/rebit/`,
 at the A4 working measure (`roofsfig.width("working")`, 126 mm), in the `series` palette. Order of
@@ -105,6 +105,39 @@ Critique: `reviews/critic-fig-r1.md`. Every finding, in its order:
 Not done: a supporting plane over the whole disc (it runs far below the curve and covers the roof;
 a strip of it around the chord shows the touching without hiding the surface). A second, small
 top view as "locator" beside the 3D surface is the map itself.
+
+## Critique r2: what changed
+
+Critique: `reviews/critic-fig-r2.md` (`tilings` and `entropy-roof` accepted and left untouched:
+their SVGs are byte-identical to round 2). The one blocking change of each other figure, and the
+small findings that cost nothing:
+
+- **`ensembles` (N2, N4).** The 40 evenly spaced rays from the rim to `m` in the right panel are
+  gone (they carried no weight, so their ends did not average to `m`). The comb outside the circle
+  is named in the figure: "density", with a short leader, at its lower right. The dashed triangle
+  of the middle panel (hairline `rule`, invisible in dark mode, a repeat of the three spokes) is cut.
+- **`roof-hull` (N1).** The plane strip is drawn only where it lies under the surface: a point of the
+  strip is kept when the ray from it away from the camera meets the roof before it leaves the
+  cylinder (`backed` in the script); row by row that is one interval, all of the strip but a sliver
+  at the far rim. Seen from below, that part is *in front* of the roof (checked for every point), so
+  it is now drawn opaque, after the rulings and the hidden curve, which it covers; before, rulings
+  and the dashed curve showed through the translucent strip, which is what made it look as if it cut
+  through the ruled piece. The black chord `z = 0.7` is drawn on top of the strip and below the
+  curve, so it runs visibly from rim to rim; the leader of "touches the roof along `z = 0.7`" ends at
+  the chord's midpoint. The layout (frame, map, labels) is unchanged.
+- **`ensemble-dual` (N3, and #3 there).** The blue loop wrapped round the circle on the left is
+  deleted, not labelled: it repeated the right panel in a harder code with an unstated scale. With
+  it gone, the `θ` key no longer meets a blue line, and blue means one thing, the graph of `t` on the
+  right. The disc now has its `z`, `x` axes (it was the one figure without them). The figure is
+  shorter by the space the loop took.
+
+Captions changed for `ensembles` (the comb's name), `roof-hull` (rim to rim; the strip in front)
+and `ensemble-dual` (the loop is gone). Not done: N5 (`tilings`, the quartic's two thin triangles)
+and N6 (`entropy-roof`, upper branch unnamed), both non-blocking on accepted figures; the "pale
+band" on the `roof-hull` map (N1, last sentence) could not be found in the round-2 PNGs and was
+left. Checks: `preview.mjs` passes for the three figures; two runs of all five scripts give
+byte-identical SVGs (`scratch/rebit-figures/md5-3a`, `md5-3b`); each PNG was looked at, light and
+dark, with zooms of the strip in `scratch/rebit-figures/r3-rh-zoom-*.png`.
 
 ## Craft notes
 
