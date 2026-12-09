@@ -47,3 +47,46 @@ chord; the bars' ends trace the profile `F(|x|) = h₂((1 + √(1 − x²))/2)`,
 same `x` and different `z` have the same roof. Read for two qubits, the real states on
 span{|00⟩, |11⟩}, `|x|` is the concurrence and `F` is Wootters' formula for the entanglement of
 formation.
+
+## The last three figures (wave 4, fig-4; not yet reviewed)
+
+Numbers drawn come from `runs/rebit/rb-schur/nested-discs.json`, `runs/rebit/rb-bosons/exact.json`
+and `levels.json`, and `runs/rebit/rb-analysis/cooling.json`; what each script computes itself, and
+checks against those files, is in its header.
+
+**schur-discs.** Every way of mixing one state is a list of points, each free in its own disc, and
+the discs are the same for every state. Each row is one ensemble of `m = 0.35 + 0.2i` (ring), on the
+left as it sits on the circle: a continuous spread drawn as a comb whose length is the probability
+in each small arc, or pure states (dots) with their weights. To its right, its next choices `γ₂`,
+`γ₃`, `γ₄`, each a point of a unit disc (`γ₁ = m` is fixed by the state). Top: the Poisson spread,
+the place where a Brownian path from `m` first meets the circle, is the centre of every disc. Middle:
+two narrow Poisson peaks; its first choice lies near the rim, and since its spread covers the whole
+circle the list never reaches the rim. Bottom: four pure states; the fourth choice lies on the rim,
+and a choice on the rim ends the list: the ensemble has exactly four pure states. (The discs are
+drawn at one size: each is the true disc of possible next moments, rescaled; those true discs
+shrink, and need not lie inside one another.)
+
+**boson-matrix.** Bosons pay less than any mixture of condensates because their matrix need not be
+constant along its diagonals; with more bosons the advantage fades. The cost is `cos²θ` (on the
+bosons, `Z⊗Z` averaged over pairs) at the state `m = 0`. (a) Each matrix is an `N`-boson state
+written in a basis suited to the circle and rescaled (the matrix `G` of the bosons page); a dot's
+area is the size of the entry, its white hand the sign, and a pale band joins the dots along each
+diagonal. Below, in vermilion, the cheapest mixture of condensates, the roof's mixture: every
+diagonal is one straight stripe, and its cost is the roof, 0. Above, in black, the bosons' cheapest
+state: its odd diagonals are zero too, but along the even ones the entries change (at `N = 3` only
+the main diagonal differs: 3, 1/3, 1/3, 3; at even `N` whole rows vanish), and its cost, the level,
+is below the roof. (b) The level
+against `1/N` (`N` along the top; infinitely many bosons at the left edge): −1 at `N = 2`,
+rising in pairs (`N = 3` and 4 share one level, as do 5 and 6, …) toward the roof, the vermilion
+line.
+
+**cooling.** Reward every mixture a little for spreading out, then take the reward away: the
+cheapest spread gathers onto the roof's corners, and where many mixtures tie for the roof the
+cooling picks one. The cost is `cos 4θ`, the state `m = 0.35 + 0.2i` (ring) lies in the flat square
+of its roof (vermilion). Top: the cheapest spread at four temperatures `τ`, drawn as a band outward
+from the circle whose length grows with the logarithm of the density (the scale of the cooling
+page). Hot, it covers the whole circle; cold, it is four narrow peaks at the corners. Bottom: at `τ = 0` the
+mixtures of the four corners with mean `m` all cost the roof, −1: the two three-corner mixtures
+(left) and every mixture between them. Cooling ends on one of them (right, under the coldest
+spread), the mixture that weights each corner as an independent choice of left/right and up/down,
+weights printed. The coldest spread holds these weights in its four quarters to within 0.001.

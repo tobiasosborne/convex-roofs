@@ -11,6 +11,9 @@ reading: as listed.
 | `tilings.svg` | `make_tilings.py` | each cost cuts the disc into chords and flat polygons |
 | `ensemble-dual.svg` | `make_ensemble_dual.py` | the dual polynomial touches zero exactly at the atoms |
 | `entropy-roof.svg` | `make_entropy_roof.py` | the entropy roof depends on `x` alone: the profile F(\|x\|) |
+| `schur-discs.svg` | `make_schur_discs.py` | every ensemble of one state is a list of points in the same discs (fig-4) |
+| `boson-matrix.svg` | `make_boson_matrix.py` | bosons beat mixtures by breaking the diagonals; the level rises to the roof (fig-4) |
+| `cooling.svg` | `make_cooling.py` | cooling gathers the spread onto atoms and picks among tied mixtures (fig-4) |
 
 Captions: `CAPTIONS.md`. Previews: `png/<name>-light.png`, `png/<name>-dark.png` (2×).
 Shared drawing code: `figkit.py`. The first-showing scripts and PNGs are kept in
@@ -19,7 +22,7 @@ Shared drawing code: `figkit.py`. The first-showing scripts and PNGs are kept in
 ## Remake all (repo root)
 
 ```sh
-for f in ensembles roof_hull tilings ensemble_dual entropy_roof; do bin/light -- .venv/bin/python rebit/figures/make_$f.py; done && node rebit/figures/preview.mjs
+for f in ensembles roof_hull tilings ensemble_dual entropy_roof schur_discs boson_matrix cooling; do bin/light -- .venv/bin/python rebit/figures/make_$f.py; done && node rebit/figures/preview.mjs
 ```
 
 `preview.mjs` is also the check: it passes each SVG through the renderer's own `inlineSvg`
@@ -147,3 +150,23 @@ are the exact chords and corners of the tiling data; hidden parts of the curve a
 test against the roof), hidden parts of rulings are not drawn. Lineage: the hairline ruled-surface
 drawings of descriptive geometry (Hilbert and Cohn-Vossen's *Anschauliche Geometrie*), in the
 house palette.
+
+## The last three figures (fig-4, not yet reviewed)
+
+`schur-discs`, `boson-matrix` and `cooling` read `runs/rebit/rb-schur/`, `runs/rebit/rb-bosons/` and
+`runs/rebit/rb-analysis/` (not `core/pictures`), at the same measure and with the same `figkit`. They are
+the printed siblings of `rebit/web/bosons.html` and `cooling.html`: the matrix is drawn with the page's
+dots (area by its `dotFrac`, a paper-coloured hand for the sign, a tinted band along each diagonal), the
+cooling band with the page's logarithmic length (full at density 1000). Colour meanings as above:
+vermilion is the roof (the roof's mixture matrix, the roof line, the flat square); ink is the bosons,
+the spreads and the atoms. `boson-matrix` is one figure with two panels and one caption: (a) says
+why the bosons pay less, (b) how much less as `N` grows, for the same cost and state; (b) without (a)
+is a number with no reason, so they are not split. What changed after looking (PNG, light and dark):
+weight labels on the left of `schur-discs` were clipped and are now anchored outward; the "×" of the
+product runs on to "⋯"; in `boson-matrix` a key for the hand (sign) was added and the "N = 3 and 4"
+note moved off the curve; in `cooling` an arbitrary "between" mixture was cut from the tie row (it sat
+next to the picked one and read as a second answer), the hot/cold arrow no longer collides with the
+row below, and the `τ` labels were set at label size. Checks: each script asserts its data (see its
+header); two runs give byte-identical SVGs (`scratch/rebit-figures-4/md5-a`, `md5-b`); the previews
+were made with a copy of `preview.mjs` that keeps its temporary pages in `scratch/rebit-figures-4/`,
+and pass the same renderer checks.

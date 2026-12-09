@@ -1,0 +1,205 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="357.17pt" height="368pt" viewBox="0 0 357.17 368">
+<title>Bosons against mixtures of condensates</title>
+<desc>Panel a: for the cost cos squared theta at m = 0 and N = 2, 3, 4, the bosons' cheapest state (black dots, a checkerboard whose main diagonal is not constant) above the cheapest mixture of condensates (vermilion, constant along each diagonal); dot area is the size of each entry, a hand its sign. Panel b: the bosons' least cost against 1/N, rising from −1 at N = 2 toward the roof 0.</desc>
+<text x="0" y="11" font-size="8" fill="#161514" text-anchor="start" font-weight="600"><tspan font-family="League Spartan">a</tspan></text>
+<text x="10" y="11" font-size="7.5" fill="#45423d" text-anchor="start"><tspan font-family="League Spartan">the cost cos²</tspan><tspan font-family="TeX Gyre Schola" font-style="italic">θ</tspan><tspan font-family="League Spartan">  at </tspan><tspan font-family="TeX Gyre Schola" font-style="italic">m</tspan><tspan font-family="League Spartan"> = 0, in the basis of the circle</tspan></text>
+<text x="229.17" y="11" font-size="6.5" fill="#45423d" text-anchor="start"><tspan font-family="League Spartan">hand: the sign</tspan></text>
+<circle cx="287.17" cy="8.5" r="3.52" fill="#161514"/>
+<path d="M287.17,8.5L290.19,8.5" fill="none" stroke="#fbf5eb" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="296.17" y="11" font-size="7" fill="#45423d" text-anchor="start"><tspan font-family="League Spartan">+</tspan></text>
+<circle cx="313.17" cy="8.5" r="3.52" fill="#161514"/>
+<path d="M313.17,8.5L310.15,8.5" fill="none" stroke="#fbf5eb" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="322.17" y="11" font-size="7" fill="#45423d" text-anchor="start"><tspan font-family="League Spartan">−</tspan></text>
+<text x="98" y="24" font-size="8" fill="#161514" text-anchor="middle"><tspan font-family="TeX Gyre Schola" font-style="italic">N</tspan><tspan font-family="TeX Gyre Schola"> = 2</tspan></text>
+<path d="M74,62L122,62L122,110L74,110Z" fill="none" stroke="#cfc6b6" stroke-width="0.35" stroke-linejoin="round"/>
+<path d="M84.94,67.06L98,86L98,86L79.06,72.94Z" fill="#161514" fill-opacity="0.130"/>
+<path d="M98,86L116.94,99.06L111.06,104.94L98,86Z" fill="#161514" fill-opacity="0.130"/>
+<circle cx="82" cy="70" r="4.16" fill="#161514"/>
+<path d="M82,70L85.66,70" fill="none" stroke="#fbf5eb" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="114" cy="70" r="4.16" fill="#161514"/>
+<path d="M114,70L110.34,70" fill="none" stroke="#fbf5eb" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="82" cy="102" r="4.16" fill="#161514"/>
+<path d="M82,102L78.34,102" fill="none" stroke="#fbf5eb" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="114" cy="102" r="4.16" fill="#161514"/>
+<path d="M114,102L117.66,102" fill="none" stroke="#fbf5eb" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M74,172L122,172L122,220L74,220Z" fill="none" stroke="#cfc6b6" stroke-width="0.35" stroke-linejoin="round"/>
+<path d="M84.49,177.51L100.49,193.51L95.51,198.49L79.51,182.49Z" fill="#b7401c" fill-opacity="0.200"/>
+<path d="M100.49,193.51L116.49,209.51L111.51,214.49L95.51,198.49Z" fill="#b7401c" fill-opacity="0.200"/>
+<circle cx="82" cy="180" r="3.52" fill="#b7401c"/>
+<path d="M82,180L85.02,180" fill="none" stroke="#fbf5eb" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="114" cy="180" r="3.52" fill="#b7401c"/>
+<path d="M114,180L110.98,180" fill="none" stroke="#fbf5eb" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="98" cy="196" r="3.52" fill="#b7401c"/>
+<path d="M98,196L101.02,196" fill="none" stroke="#fbf5eb" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="82" cy="212" r="3.52" fill="#b7401c"/>
+<path d="M82,212L78.98,212" fill="none" stroke="#fbf5eb" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="114" cy="212" r="3.52" fill="#b7401c"/>
+<path d="M114,212L117.02,212" fill="none" stroke="#fbf5eb" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="98" y="120" font-size="7" fill="#161514" text-anchor="middle"><tspan font-family="League Spartan">level −1</tspan></text>
+<text x="98" y="230" font-size="7" fill="#161514" text-anchor="middle"><tspan font-family="League Spartan">roof 0</tspan></text>
+<text x="176" y="24" font-size="8" fill="#161514" text-anchor="middle"><tspan font-family="TeX Gyre Schola" font-style="italic">N</tspan><tspan font-family="TeX Gyre Schola"> = 3</tspan></text>
+<path d="M144,46L208,46L208,110L144,110Z" fill="none" stroke="#cfc6b6" stroke-width="0.35" stroke-linejoin="round"/>
+<path d="M154.49,83.51L170.49,99.51L165.51,104.49L149.51,88.49Z" fill="#161514" fill-opacity="0.130"/>
+<path d="M155.13,50.87L169.44,68.56L166.56,71.44L148.87,57.13Z" fill="#161514" fill-opacity="0.130"/>
+<path d="M169.44,68.56L185.44,84.56L182.56,87.44L166.56,71.44Z" fill="#161514" fill-opacity="0.130"/>
+<path d="M185.44,84.56L203.13,98.87L196.87,105.13L182.56,87.44Z" fill="#161514" fill-opacity="0.130"/>
+<path d="M186.49,51.51L202.49,67.51L197.51,72.49L181.51,56.49Z" fill="#161514" fill-opacity="0.130"/>
+<circle cx="152" cy="54" r="4.43" fill="#161514"/>
+<path d="M152,54L155.93,54" fill="none" stroke="#fbf5eb" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="184" cy="54" r="3.52" fill="#161514"/>
+<path d="M184,54L180.98,54" fill="none" stroke="#fbf5eb" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="168" cy="70" r="2.03" fill="#161514"/>
+<circle cx="200" cy="70" r="3.52" fill="#161514"/>
+<path d="M200,70L196.98,70" fill="none" stroke="#fbf5eb" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="152" cy="86" r="3.52" fill="#161514"/>
+<path d="M152,86L148.98,86" fill="none" stroke="#fbf5eb" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="184" cy="86" r="2.03" fill="#161514"/>
+<circle cx="168" cy="102" r="3.52" fill="#161514"/>
+<path d="M168,102L164.98,102" fill="none" stroke="#fbf5eb" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="200" cy="102" r="4.43" fill="#161514"/>
+<path d="M200,102L203.93,102" fill="none" stroke="#fbf5eb" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M144,156L208,156L208,220L144,220Z" fill="none" stroke="#cfc6b6" stroke-width="0.35" stroke-linejoin="round"/>
+<path d="M154.49,193.51L170.49,209.51L165.51,214.49L149.51,198.49Z" fill="#b7401c" fill-opacity="0.200"/>
+<path d="M154.49,161.51L170.49,177.51L165.51,182.49L149.51,166.49Z" fill="#b7401c" fill-opacity="0.200"/>
+<path d="M170.49,177.51L186.49,193.51L181.51,198.49L165.51,182.49Z" fill="#b7401c" fill-opacity="0.200"/>
+<path d="M186.49,193.51L202.49,209.51L197.51,214.49L181.51,198.49Z" fill="#b7401c" fill-opacity="0.200"/>
+<path d="M186.49,161.51L202.49,177.51L197.51,182.49L181.51,166.49Z" fill="#b7401c" fill-opacity="0.200"/>
+<circle cx="152" cy="164" r="3.52" fill="#b7401c"/>
+<path d="M152,164L155.02,164" fill="none" stroke="#fbf5eb" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="184" cy="164" r="3.52" fill="#b7401c"/>
+<path d="M184,164L180.98,164" fill="none" stroke="#fbf5eb" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="168" cy="180" r="3.52" fill="#b7401c"/>
+<path d="M168,180L171.02,180" fill="none" stroke="#fbf5eb" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="200" cy="180" r="3.52" fill="#b7401c"/>
+<path d="M200,180L196.98,180" fill="none" stroke="#fbf5eb" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="152" cy="196" r="3.52" fill="#b7401c"/>
+<path d="M152,196L148.98,196" fill="none" stroke="#fbf5eb" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="184" cy="196" r="3.52" fill="#b7401c"/>
+<path d="M184,196L187.02,196" fill="none" stroke="#fbf5eb" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="168" cy="212" r="3.52" fill="#b7401c"/>
+<path d="M168,212L164.98,212" fill="none" stroke="#fbf5eb" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="200" cy="212" r="3.52" fill="#b7401c"/>
+<path d="M200,212L203.02,212" fill="none" stroke="#fbf5eb" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="176" y="120" font-size="7" fill="#161514" text-anchor="middle"><tspan font-family="League Spartan">level −1/3</tspan></text>
+<text x="176" y="230" font-size="7" fill="#161514" text-anchor="middle"><tspan font-family="League Spartan">roof 0</tspan></text>
+<text x="270" y="24" font-size="8" fill="#161514" text-anchor="middle"><tspan font-family="TeX Gyre Schola" font-style="italic">N</tspan><tspan font-family="TeX Gyre Schola"> = 4</tspan></text>
+<path d="M230,30L310,30L310,110L230,110Z" fill="none" stroke="#cfc6b6" stroke-width="0.35" stroke-linejoin="round"/>
+<path d="M240.94,67.06L254,86L254,86L235.06,72.94Z" fill="#161514" fill-opacity="0.130"/>
+<path d="M254,86L272.94,99.06L267.06,104.94L254,86Z" fill="#161514" fill-opacity="0.130"/>
+<path d="M241.38,34.62L254,54L254,54L234.62,41.38Z" fill="#161514" fill-opacity="0.130"/>
+<path d="M254,54L272.03,67.97L267.97,72.03L254,54Z" fill="#161514" fill-opacity="0.130"/>
+<path d="M272.03,67.97L286,86L286,86L267.97,72.03Z" fill="#161514" fill-opacity="0.130"/>
+<path d="M286,86L305.38,98.62L298.62,105.38L286,86Z" fill="#161514" fill-opacity="0.130"/>
+<path d="M272.94,35.06L286,54L286,54L267.06,40.94Z" fill="#161514" fill-opacity="0.130"/>
+<path d="M286,54L304.94,67.06L299.06,72.94L286,54Z" fill="#161514" fill-opacity="0.130"/>
+<circle cx="238" cy="38" r="4.78" fill="#161514"/>
+<path d="M238,38L242.28,38" fill="none" stroke="#fbf5eb" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="270" cy="38" r="4.16" fill="#161514"/>
+<path d="M270,38L266.34,38" fill="none" stroke="#fbf5eb" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="302" cy="38" r="4.78" fill="#161514"/>
+<path d="M302,38L306.28,38" fill="none" stroke="#fbf5eb" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="238" cy="70" r="4.16" fill="#161514"/>
+<path d="M238,70L234.34,70" fill="none" stroke="#fbf5eb" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="270" cy="70" r="2.87" fill="#161514"/>
+<path d="M270,70L272.37,70" fill="none" stroke="#fbf5eb" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="302" cy="70" r="4.16" fill="#161514"/>
+<path d="M302,70L298.34,70" fill="none" stroke="#fbf5eb" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="238" cy="102" r="4.78" fill="#161514"/>
+<path d="M238,102L242.28,102" fill="none" stroke="#fbf5eb" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="270" cy="102" r="4.16" fill="#161514"/>
+<path d="M270,102L266.34,102" fill="none" stroke="#fbf5eb" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="302" cy="102" r="4.78" fill="#161514"/>
+<path d="M302,102L306.28,102" fill="none" stroke="#fbf5eb" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M230,140L310,140L310,220L230,220Z" fill="none" stroke="#cfc6b6" stroke-width="0.35" stroke-linejoin="round"/>
+<path d="M240.49,177.51L256.49,193.51L251.51,198.49L235.51,182.49Z" fill="#b7401c" fill-opacity="0.200"/>
+<path d="M256.49,193.51L272.49,209.51L267.51,214.49L251.51,198.49Z" fill="#b7401c" fill-opacity="0.200"/>
+<path d="M240.49,145.51L256.49,161.51L251.51,166.49L235.51,150.49Z" fill="#b7401c" fill-opacity="0.200"/>
+<path d="M256.49,161.51L272.49,177.51L267.51,182.49L251.51,166.49Z" fill="#b7401c" fill-opacity="0.200"/>
+<path d="M272.49,177.51L288.49,193.51L283.51,198.49L267.51,182.49Z" fill="#b7401c" fill-opacity="0.200"/>
+<path d="M288.49,193.51L304.49,209.51L299.51,214.49L283.51,198.49Z" fill="#b7401c" fill-opacity="0.200"/>
+<path d="M272.49,145.51L288.49,161.51L283.51,166.49L267.51,150.49Z" fill="#b7401c" fill-opacity="0.200"/>
+<path d="M288.49,161.51L304.49,177.51L299.51,182.49L283.51,166.49Z" fill="#b7401c" fill-opacity="0.200"/>
+<circle cx="238" cy="148" r="3.52" fill="#b7401c"/>
+<path d="M238,148L241.02,148" fill="none" stroke="#fbf5eb" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="270" cy="148" r="3.52" fill="#b7401c"/>
+<path d="M270,148L266.98,148" fill="none" stroke="#fbf5eb" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="302" cy="148" r="3.52" fill="#b7401c"/>
+<path d="M302,148L305.02,148" fill="none" stroke="#fbf5eb" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="254" cy="164" r="3.52" fill="#b7401c"/>
+<path d="M254,164L257.02,164" fill="none" stroke="#fbf5eb" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="286" cy="164" r="3.52" fill="#b7401c"/>
+<path d="M286,164L282.98,164" fill="none" stroke="#fbf5eb" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="238" cy="180" r="3.52" fill="#b7401c"/>
+<path d="M238,180L234.98,180" fill="none" stroke="#fbf5eb" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="270" cy="180" r="3.52" fill="#b7401c"/>
+<path d="M270,180L273.02,180" fill="none" stroke="#fbf5eb" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="302" cy="180" r="3.52" fill="#b7401c"/>
+<path d="M302,180L298.98,180" fill="none" stroke="#fbf5eb" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="254" cy="196" r="3.52" fill="#b7401c"/>
+<path d="M254,196L250.98,196" fill="none" stroke="#fbf5eb" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="286" cy="196" r="3.52" fill="#b7401c"/>
+<path d="M286,196L289.02,196" fill="none" stroke="#fbf5eb" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="238" cy="212" r="3.52" fill="#b7401c"/>
+<path d="M238,212L241.02,212" fill="none" stroke="#fbf5eb" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="270" cy="212" r="3.52" fill="#b7401c"/>
+<path d="M270,212L266.98,212" fill="none" stroke="#fbf5eb" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="302" cy="212" r="3.52" fill="#b7401c"/>
+<path d="M302,212L305.02,212" fill="none" stroke="#fbf5eb" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="270" y="120" font-size="7" fill="#161514" text-anchor="middle"><tspan font-family="League Spartan">level −1/3</tspan></text>
+<text x="270" y="230" font-size="7" fill="#161514" text-anchor="middle"><tspan font-family="League Spartan">roof 0</tspan></text>
+<text x="0" y="66" font-size="7.5" fill="#161514" text-anchor="start"><tspan font-family="League Spartan">the bosons’</tspan></text>
+<text x="0" y="75.5" font-size="7.5" fill="#161514" text-anchor="start"><tspan font-family="League Spartan">cheapest state</tspan></text>
+<text x="0" y="85" font-size="6.5" fill="#45423d" text-anchor="start"><tspan font-family="League Spartan">not constant along</tspan></text>
+<text x="0" y="93" font-size="6.5" fill="#45423d" text-anchor="start"><tspan font-family="League Spartan">its diagonals</tspan></text>
+<text x="0" y="176" font-size="7.5" fill="#161514" text-anchor="start"><tspan font-family="League Spartan">the cheapest mixture</tspan></text>
+<text x="0" y="185.5" font-size="7.5" fill="#161514" text-anchor="start"><tspan font-family="League Spartan">of condensates</tspan></text>
+<text x="0" y="195" font-size="6.5" fill="#45423d" text-anchor="start"><tspan font-family="League Spartan">constant along</tspan></text>
+<text x="0" y="203" font-size="6.5" fill="#45423d" text-anchor="start"><tspan font-family="League Spartan">every diagonal</tspan></text>
+<text x="0" y="254" font-size="8" fill="#161514" text-anchor="start" font-weight="600"><tspan font-family="League Spartan">b</tspan></text>
+<text x="10" y="254" font-size="7.5" fill="#45423d" text-anchor="start"><tspan font-family="League Spartan">the level rises to the roof as </tspan><tspan font-family="TeX Gyre Schola" font-style="italic">N</tspan><tspan font-family="League Spartan"> grows</tspan></text>
+<path d="M74,268L327.17,268" fill="none" stroke="#cfc6b6" stroke-width="0.35" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M327.17,268L327.17,265.5" fill="none" stroke="#7a756c" stroke-width="0.35" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="327.17" y="263" font-size="6.5" fill="#45423d" text-anchor="middle"><tspan font-family="League Spartan">2</tspan></text>
+<path d="M242.78,268L242.78,265.5" fill="none" stroke="#7a756c" stroke-width="0.35" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="242.78" y="263" font-size="6.5" fill="#45423d" text-anchor="middle"><tspan font-family="League Spartan">3</tspan></text>
+<path d="M200.58,268L200.58,265.5" fill="none" stroke="#7a756c" stroke-width="0.35" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="200.58" y="263" font-size="6.5" fill="#45423d" text-anchor="middle"><tspan font-family="League Spartan">4</tspan></text>
+<path d="M158.39,268L158.39,265.5" fill="none" stroke="#7a756c" stroke-width="0.35" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="158.39" y="263" font-size="6.5" fill="#45423d" text-anchor="middle"><tspan font-family="League Spartan">6</tspan></text>
+<path d="M137.29,268L137.29,265.5" fill="none" stroke="#7a756c" stroke-width="0.35" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="137.29" y="263" font-size="6.5" fill="#45423d" text-anchor="middle"><tspan font-family="League Spartan">8</tspan></text>
+<path d="M116.19,268L116.19,265.5" fill="none" stroke="#7a756c" stroke-width="0.35" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="116.19" y="263" font-size="6.5" fill="#45423d" text-anchor="middle"><tspan font-family="League Spartan">12</tspan></text>
+<path d="M95.1,268L95.1,265.5" fill="none" stroke="#7a756c" stroke-width="0.35" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="95.1" y="263" font-size="6.5" fill="#45423d" text-anchor="middle"><tspan font-family="League Spartan">24</tspan></text>
+<text x="74" y="263" font-size="6.5" fill="#45423d" text-anchor="middle"><tspan font-family="League Spartan">∞</tspan></text>
+<text x="66" y="263" font-size="7" fill="#45423d" text-anchor="end"><tspan font-family="TeX Gyre Schola" font-style="italic">N</tspan></text>
+<path d="M71,280L71,358" fill="none" stroke="#cfc6b6" stroke-width="0.35" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M68.5,280L71,280" fill="none" stroke="#7a756c" stroke-width="0.35" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="66" y="282.4" font-size="6.5" fill="#45423d" text-anchor="end"><tspan font-family="League Spartan">0</tspan></text>
+<path d="M68.5,306L71,306" fill="none" stroke="#7a756c" stroke-width="0.35" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="66" y="308.4" font-size="6.5" fill="#45423d" text-anchor="end"><tspan font-family="League Spartan">−1/3</tspan></text>
+<path d="M68.5,358L71,358" fill="none" stroke="#7a756c" stroke-width="0.35" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="66" y="360.4" font-size="6.5" fill="#45423d" text-anchor="end"><tspan font-family="League Spartan">−1</tspan></text>
+<path d="M74,280L327.17,280" fill="none" stroke="#b7401c" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="327.17" y="276.5" font-size="7" fill="#161514" text-anchor="end"><tspan font-family="League Spartan">roof</tspan></text>
+<path d="M327.17,358L242.78,306L200.58,306L175.27,295.6L158.39,295.6L146.33,291.14L137.29,291.14L130.26,288.67L124.63,288.67L120.03,287.09L116.19,287.09L105.65,285.2L99.32,284.11L95.1,283.39L89.82,282.52L84.55,281.66" fill="none" stroke="#45423d" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="327.17" cy="358" r="1.7" fill="#161514"/>
+<circle cx="242.78" cy="306" r="1.7" fill="#161514"/>
+<circle cx="200.58" cy="306" r="1.7" fill="#161514"/>
+<circle cx="175.27" cy="295.6" r="1.7" fill="#161514"/>
+<circle cx="158.39" cy="295.6" r="1.7" fill="#161514"/>
+<circle cx="146.33" cy="291.14" r="1.7" fill="#161514"/>
+<circle cx="137.29" cy="291.14" r="1.7" fill="#161514"/>
+<circle cx="130.26" cy="288.67" r="1.7" fill="#161514"/>
+<circle cx="124.63" cy="288.67" r="1.7" fill="#161514"/>
+<circle cx="120.03" cy="287.09" r="1.7" fill="#161514"/>
+<circle cx="116.19" cy="287.09" r="1.7" fill="#161514"/>
+<circle cx="105.65" cy="285.2" r="1.7" fill="#161514"/>
+<circle cx="99.32" cy="284.11" r="1.7" fill="#161514"/>
+<circle cx="95.1" cy="283.39" r="1.7" fill="#161514"/>
+<circle cx="89.82" cy="282.52" r="1.7" fill="#161514"/>
+<circle cx="84.55" cy="281.66" r="1.7" fill="#161514"/>
+<text x="322.17" y="360.5" font-size="7" fill="#161514" text-anchor="end"><tspan font-family="League Spartan">level, </tspan><tspan font-family="TeX Gyre Schola" font-style="italic">N</tspan><tspan font-family="TeX Gyre Schola"> = 2</tspan></text>
+<text x="240.78" y="316" font-size="6.5" fill="#45423d" text-anchor="end"><tspan font-family="TeX Gyre Schola" font-style="italic">N</tspan><tspan font-family="League Spartan"> = 3 and 4: the same level</tspan></text>
+</svg>
