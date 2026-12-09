@@ -1,9 +1,9 @@
 {
   "result": "pass",
   "command": "bin/light -- .venv/bin/python -I test/rebit/rb-table/check_rb_table.py",
-  "checkout_commit": "9922481e85efe9dbf45fdf513d7827b6b54e01fd",
+  "checkout_commit": "143452a5a239966a90788adc3e76dde84e30ae18",
   "sha256": {
-    "nodes/rb-table.md": "7e136795ea48750646c82cdbed6b35b90ba6bb2ea03e51822346eaf2b38b7157",
+    "nodes/rb-table.md": "d4fa3d64be8d9d674247a1dae5823bd87d7612b22ef2d30795e4e0a2d7c3eee1",
     "test/rebit/rb-table/check_rb_table.py": "ee8729212f1b077651b067a0579d608e294abb1a14ba95f6bb0e0006b2b6759e",
     "runs/rebit/core/roof.csv": "44957bfbda7c66f40ed130f20da2e18d85ba9f61cd3fb4378176f9688a076a29"
   },
@@ -15,15 +15,9 @@
       "Certificates",
       "Bosons"
     ],
-    "citations": 32,
+    "citations": 34,
     "open_cells": [],
-    "not_yet_reviewed_cells": [
-      "Where the weight sits / Matrices",
-      "On the sphere / Geometry",
-      "On the sphere / Matrices",
-      "On the sphere / Certificates",
-      "On the sphere / Bosons"
-    ]
+    "not_yet_reviewed_cells": []
   },
   "seed": null,
   "angular_grid_size": 48,
