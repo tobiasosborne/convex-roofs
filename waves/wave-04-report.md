@@ -121,7 +121,7 @@ statement first, then the proof); page texts, the film script and their critics 
 
 ## Open
 
-- Queue: review `rb-analysis` (Neon, when free); page 3 "Cooling" (Opus, when an Opus job ends); `rb-beyond` (Astra, after the vital reviews); the paper (Opus prose, after `rb-shape` and `rb-formation` reviews); nodes `rb-setup`, `rb-real`, `rb-symplectic`/`rb-hyperbolic`, `rb-table`.
+- Queue: review `rb-analysis` (Neon, when free); page 3 "Cooling" (Opus, when an Opus job ends); `rb-beyond` (Astra, after the vital reviews); the paper (Opus prose, after `rb-shape` and `rb-formation` reviews); nodes `rb-symplectic`/`rb-hyperbolic`, `rb-table`.
 
 - `summary/summary.tex` (CLAUDE.md rule 10) not yet updated for `rb-toeplitz` accepted: to do with the next status change.
 

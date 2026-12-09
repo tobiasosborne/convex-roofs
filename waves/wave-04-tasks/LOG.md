@@ -44,3 +44,4 @@ Muse = `muse` `muse-wonder-full-1.0` high. At most one Neon and one Muse running
 | 10:05 | author rb-closed | rb-closed.md | Astra | …17f4 | running |
 | 10:05 | author rb-schur | rb-schur.md | Astra | …6de7 | running |
 | 10:06 | review rb-formation r1 (vital) | review-rb-formation-r1.md | Neon | …d7b | running |
+| 10:10 | author rb-setup and rb-real | rb-setup-real.md | Astra | …267 | running |
