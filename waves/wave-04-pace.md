@@ -8,3 +8,4 @@ A reading less than five minutes old counts as the check for a dispatch (the too
 | 08:59:02 | go (08:56 reading) | go | go | unknown | 3 Opus (num-core, pipe-1, web-roof), 2 Astra (num-astra, rb-toeplitz), 1 Neon (num-neon) |
 | 09:10:30 | go (1%/10.2%, +9.2) | go (40%/53.4%, +13.4) | go (weekly +8.7; 5-h 3%) | unknown | Astra: rb-shape |
 | 09:14 | (09:10 reading) | | go | | Neon: review rb-toeplitz r1 |
+| 09:22 | (09:10 reading) | | | unknown (one job) | Muse: critic page 1 r1 |

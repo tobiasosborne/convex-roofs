@@ -25,6 +25,7 @@ Read `waves/wave-04-tasks/LOG.md` (running jobs and their task files); every del
 - 09:09Z: `rb-toeplitz` draft (Astra, 2979a3f). Corrects the seed twice (below). Its review waits for Neon (busy with num-neon; one Neon at a time); a fresh Opus is the fallback.
 - 09:12Z: `rb-shape` (vital) dispatched to Astra: second decision to start a node before the first showing, because Codex is idle and wide and the summary's tiling pictures need this statement.
 - 09:14Z: Neon's table agrees with Astra's (max 1.8e-13). Neon reviews `rb-toeplitz` r1.
+- 09:20Z: page 1 "The roof on a circle" done (Opus, ea30942). Four linked views; hull of 360 samples refined by Newton with certified bounds. Muse critic r1 dispatched 09:22Z.
 - Next, when the core numerics land: figures (Opus), then the summary (Opus prose) through the
   pipeline; critics on the figures and the page (Muse / Neon).
 
@@ -35,7 +36,7 @@ Read `waves/wave-04-tasks/LOG.md` (running jobs and their task files); every del
 | numerics three ways | Astra (09:07, dual exchange) and Neon (09:12, interval-certified tangent search) agree on all 2885 rows to 1.8e-13 (q4), ≤ 4.2e-15 elsewhere; core (Opus) running |
 | 3–4 figures | waits for core numerics |
 | summary → HTML → PDF, no warning | pipeline running; summary text waits for figures |
-| interactive page 1, single file | running |
+| interactive page 1, single file | built (ea30942): `print/out/artifacts/rebit-roof.html`, 271 KiB; its own functions match `runs/rebit/core` to 2.4e-11; Muse critique r1 running |
 
 ## Verdicts
 
