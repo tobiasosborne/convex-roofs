@@ -1,7 +1,7 @@
 ---
 id: "rb-beyond"
 title: "What generalises"
-status: "draft"
+status: "accepted"
 depends: "[rb-toeplitz]{.node} Statements 1–3, [fd-fock]{.node} Statement 1, [rf-ratio]{.node} Statements 1–2 and [rb-bosons]{.node} Statements 1 and 4. Literature inputs are identified by number below."
 source: "nodes/rb-beyond.md"
 ---

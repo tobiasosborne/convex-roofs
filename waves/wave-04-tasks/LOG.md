@@ -76,7 +76,7 @@ Muse = `muse` `muse-wonder-full-1.0` high. At most one Neon and one Muse running
 | ≈10:52 | paper v1 "Convex roofs on a circle" | paper-1.md | Opus | …a70e | running |
 | ≈10:52 | critic of figures 4–6, round 1 | critic-fig4-r1.md | Astra | …9e13 | done: schur-discs 5/10, boson-matrix 7/10, cooling 7/10; labels too small at journal width; all numbers confirmed independently |
 | 10:54 | review rb-real r2 | review-rb-real-r2.md | Muse | …5776995 | done: ACCEPT r2 (all resolved; one new nit) |
-| 10:58 | review rb-beyond r2 (Neon: the tool says go) | review-rb-beyond-r2.md | Neon | …f8 | running |
+| 10:58 | review rb-beyond r2 (Neon: the tool says go) | review-rb-beyond-r2.md | Neon | …f8 | done: ACCEPT r2 (all resolved; own checks of Statements 1–3 incl. exact 16D arithmetic; Horodecki Thm 3 says what is used) |
 | 10:58 | review rb-symplectic and rb-table r1 | review-rb-symplectic-table-r1.md | Muse | …836d | running |
 | 10:59 | pipeline phase 3: split collection, source faults, DAG mismatch list | pipe-3.md | Astra | …f2a6 | running |
 | 11:01 | critic of page 3, round 2 | critic-web-cooling-r2.md | Astra | …8d | running |
