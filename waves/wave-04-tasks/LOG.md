@@ -33,7 +33,7 @@ Muse = `muse` `muse-wonder-full-1.0` high. At most one Neon and one Muse running
 | 09:51 | figures round 3 (final): three blocking changes | fig-r3.md | Opus | …240 | done; committed 533bcaf; figures final (round 3 of 3) |
 | 09:56 | review rb-shape r2 (vital) | review-rb-shape-r2.md | Opus (fresh) | …958 | running |
 | 09:56 | author rb-formation (vital) | rb-formation.md | Astra | …33e | running |
-| 09:57 | rb-bosons: apply r1 minors | rb-bosons-fix1.md | Astra | …424 | running |
+| 09:57 | rb-bosons: apply r1 minors | rb-bosons-fix1.md | Astra | …424 | done; all findings applied; checks reproduced → rb-bosons **accepted** |
 | 09:58 | film script | film-script.md | Muse | …348 | done ≈10:01; committed a8f585c; silent, 2:46, 9 scenes |
 | 09:58 | interactive page 2, Bosons on a circle | web-bosons.md | Opus | …213 | running |
 | 09:58 | author rb-analysis | rb-analysis.md | Astra | …798 | running |

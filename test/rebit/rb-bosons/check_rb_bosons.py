@@ -30,7 +30,16 @@ SAMPLE = {(0., 0), (.4, 0), (.6, 5), (.8, 12), (.95, 17), (.99, 7), (1., 5)}
 
 
 def write(name, obj):
-    (OUT / name).write_text(json.dumps({**META, **obj}, indent=1, allow_nan=False) + "\n")
+    path = OUT / name
+    document = json.dumps({**META, **obj}, indent=1, allow_nan=False) + "\n"
+    if path.exists():
+        # Keep the generating commit when a rerun reproduces the same data.
+        previous = json.loads(path.read_text())
+        if previous.get("commit"):
+            previous["commit"] = META["commit"]
+            if previous == json.loads(document):
+                return
+    path.write_text(document)
 
 
 def binomial(n, j):

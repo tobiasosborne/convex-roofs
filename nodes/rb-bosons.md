@@ -1,27 +1,27 @@
 ---
 id: "rb-bosons"
 title: "Bosons on a circle"
-status: "draft"
-depends: "[rb-toeplitz]{.node} Statements 2–3, [fd-fock]{.node} Statement 1, [bo-lift]{.node} Statements 1–2, [bo-gap]{.node} Statement 1, [bo-lastparticle]{.node} Statements 1 and 3, [bo-schur]{.node} Statements 1–2 and [bo-formation]{.node} Statement 1."
+status: "accepted"
+depends: "Dictionary § “The rebit”, [rb-toeplitz]{.node} Statements 1–3, [fd-fock]{.node} *Lemma on finite symbols*, [bo-lift]{.node} Statements 1–3, [bo-gap]{.node} *The gap at both parities*, [bo-lastparticle]{.node} Statements 1 and 3, [bo-schur]{.node} Statements 1–2 and [bo-formation]{.node} *Two-qubit check*."
 source: "nodes/rb-bosons.md"
 ---
 
-Two bosons can have opposite $Z$ outcomes with certainty, even though each particle separately has density $I/2$. Drawing one real orbital and putting both bosons in it can never give a negative mean product of their $Z$ outcomes. In a basis adapted to the circle, the difference between these preparations is visible in the diagonals of a single matrix. The same basis explains why specifying a cost on real orbitals alone leaves its bosonic level undetermined. **Draft, not yet reviewed.**
+Two bosons can have opposite $Z$ outcomes with certainty, even though each particle separately has density $I/2$. Drawing one real orbital and putting both bosons in it can never give a negative mean product of their $Z$ outcomes. In a basis adapted to the circle, the difference between these preparations is visible in the diagonals of a single matrix. The same basis explains why specifying a cost on real orbitals alone leaves its bosonic level undetermined. **Round 1 accepted the node with minor revisions.**
 
 ::: {.hyp #H1}
 
 $N\ge1$ particles occupy two modes. A density matrix $\Gamma$ acts on the symmetric subspace of $(\mathbb C^2)^{\otimes N}$. A real density matrix means real entries in the computational occupation basis. The target marginal is $\rho=(I+zZ+xX)/2$, with $m=z+ix$ and $|m|\le1$. Use $Y=\left(\begin{smallmatrix}0&-i\\ i&0\end{smallmatrix}\right)$. In the circular modes $|-\rangle=(|0\rangle-i|1\rangle)/\sqrt2$ and $|+\rangle=\overline{|-\rangle}$, index an occupation by its number $j$ of plus signs. Its $J_y$ eigenvalue is $j-N/2$. Choose the occupation vector to be the normalised sum of its distinct words. Put
 $$
  b_{n,j}=2^{-n}\binom nj,\qquad a_{n,j}=\sqrt{b_{n,j}},\qquad
- D_a=\operatorname{diag}(a_{N,0},\ldots,a_{N,N}).
+ D_{a,n}=\operatorname{diag}(a_{n,0},\ldots,a_{n,n}).
 $$
-A binomial coefficient outside its range is zero. In a computational occupation basis $j$ will instead count ones, explicitly indicated below.
+At particle number $N$, $D_{a,N}$ is the dictionary's $D_a$ in this phase convention. A binomial coefficient outside its range is zero. In a computational occupation basis $j$ will instead count ones, explicitly indicated below.
 
 :::
 
 ::: {.hyp #H2}
 
-For a polynomial level fix a Hermitian operator $K_k$ on $k$ symmetric particles, $1\le k\le N$. $H_N$ is its average over all sets of $k$ slots. Its real condensate expectation is the specified circle cost $f$. Unless stated otherwise, $K_k$ is real in computational occupations, so complex conjugation preserves the energy. The circle roof $R_f(m)$ needs only $f$. Write $L_N(K_k;m)$ when the choice of representative matters.
+For a polynomial level fix a Hermitian operator $K_k$ on $k$ symmetric particles, $1\le k\le N$. $H_N$ is its average over all sets of $k$ slots. Its real condensate expectation is the specified circle cost $f$. Unless stated otherwise, $K_k$ is real in computational occupations, so complex conjugation preserves the energy. The circle roof $R_f(m)$ needs only $f$. Write $L_N(K_k;m)$ for the dictionary's $L_N^{\rm pol}$, the least $\operatorname{Tr}(H_N\Gamma)$ over all states on $\operatorname{Sym}^N\mathbb C^2$ with $\Gamma^{(1)}=(I+zZ+xX)/2$. Statement 2 shows that for real $K_k$ the same minimum is attained by a real $\Gamma$.
 
 :::
 
@@ -50,7 +50,7 @@ Rotation by $\theta$ about $Y$ multiplies the $j$th circular component of $|0\ra
 
 ::: pf
 
-Every $a_{N,j}$ is positive, so congruence preserves positivity in both directions. If $G$ is constant along its diagonals, $1=\operatorname{Tr}\Gamma=c_0\sum_j b_{N,j}=c_0$. Statement 2 of [rb-toeplitz]{.node} supplies a circle measure for exactly this finite list. The preceding step reconstructs $\Gamma$.
+Every $a_{N,j}$ is positive, so congruence preserves positivity in both directions. If $G$ is constant along its diagonals, $1=\operatorname{Tr}\Gamma=c_0\sum_j b_{N,j}=c_0$. Statement 2 of [rb-toeplitz]{.node} supplies a circle measure for exactly this finite list. Step $\langle1\rangle1$ reconstructs $\Gamma$.
 
 :::
 :::
@@ -105,7 +105,7 @@ The expected $Y$ on one particle is the mean of $(2j-N)/N$. In the chosen modes 
 
 ::: pf
 
-Statement 1 identifies the additional matrix constraint. On it $B_{pq}^{(k)}=a_{k,p}a_{k,q}c_{q-p}$. The energy is the integrated circle symbol by linearity, as also in [rb-toeplitz]{.node}, Statement 3. If computational reality is imposed before minimising, it means $G_{jl}=\overline{G_{N-j,N-l}}$ since conjugation interchanges the modes. For real $K_k$, averaging any feasible $\Gamma$ with its conjugate preserves the prescribed marginal and energy. Thus the unrestricted positive-matrix programme and the real-state programme give identical levels. A pure marginal forces the unique product state, since the total expected population in the orthogonal mode is zero.
+Steps $\langle1\rangle1$ and $\langle1\rangle2$ give the level programme. Statement 1 adds constancy along each diagonal for the roof. In the average of step $\langle1\rangle1$, every entry on diagonal $q-p$ then equals $c_{q-p}$ and the weights sum to one. Thus taking a marginal sends $\mathbb T_N(c)$ to $\mathbb T_k(c)$ in the rescaled coordinates, with the same moments through $k$. The energy is the integrated circle symbol by linearity, as also in [rb-toeplitz]{.node}, Statement 3. If computational reality is imposed before minimising, it means $G_{jl}=\overline{G_{N-j,N-l}}$ since conjugation interchanges the modes. For real $K_k$, averaging any feasible $\Gamma$ with its conjugate preserves the prescribed marginal and energy. Thus the unrestricted positive-matrix programme and the real-state programme give identical levels. A pure marginal forces the unique product state, since the total expected population in the orthogonal mode is zero.
 
 :::
 :::
@@ -142,8 +142,13 @@ in the circular basis. For a Hermitian $K$, $\widehat f_{-d}=\overline{\widehat 
 
 ::: {.step #p3-s1}
 
-Expand the symbol using the amplitudes in Statement 1. Its $e^{id\theta}$ terms have row index minus column index $d$, giving the displayed sum. The same calculation for arbitrary complex operators uses a separate sum on each negative diagonal.
+The symbol reads one weighted sum from each diagonal.
 
+::: pf
+
+Expand the condensate expectation using the amplitudes in Statement 1. Its $e^{id\theta}$ terms have row index minus column index $d$, giving the displayed sum. The same calculation for arbitrary complex operators uses a separate sum on each negative diagonal.
+
+:::
 :::
 
 ::: {.step #p3-s2}
@@ -166,13 +171,13 @@ by $A=2|+\rangle\langle-|$. This choice, called the harmonic extension below, us
 
 ::: pf
 
-Fourier coefficients determine the circle polynomial. Subtract its real dimension $2N+1$ from the Hermitian dimension $(N+1)^2$, or from the real symmetric dimension $(N+1)(N+2)/2$. On the whole complex sphere the symbol determines the operator uniquely by [fd-fock]{.node}, Statement 1.
+Step $\langle1\rangle1$ identifies the kernel, since Fourier coefficients determine the circle polynomial. Step $\langle1\rangle2$ gives the full image even for real symmetric operators. Subtract its real dimension $2N+1$ from the Hermitian dimension $(N+1)^2$, or from the real symmetric dimension $(N+1)(N+2)/2$. On the whole complex sphere the symbol determines the operator uniquely by [fd-fock]{.node}, *Lemma on finite symbols*.
 
 :::
 :::
 :::
 
-**Why the representative matters.** The constant circle cost $1$ has two real two-particle representatives $I$ and $I-Y\otimes Y$. At $m=0$ the first gives level $1$. The second is positive and the equal mixture of the two circular-mode condensates has zero energy at every $N\ge2$. This mixture is a real density matrix. Thus even the limiting level can depend on the representative. For $\cos^2\theta$, [bo-gap]{.node} uses $Z\otimes Z$. The harmonic extension of the *same* boundary function is $n_z^2+n_y^2/2$. These choices must be distinguished in comparing experiments.
+**Why the representative matters.** The constant circle cost $1$ has two real two-particle representatives $I$ and $I-Y\otimes Y$. At $m=0$ the first gives level $1$. The second is positive and the equal mixture of the two circular-mode condensates has zero energy at every $N\ge2$. This mixture is a real density matrix. Thus even the limiting level can depend on the representative. For $\cos^2\theta$, [bo-gap]{.node}, *The gap at both parities*, uses $Z\otimes Z$. The harmonic extension of the *same* boundary function is $n_z^2+n_y^2/2$. These choices must be distinguished in comparing experiments.
 
 For the harmonic extension of $\cos(k\theta)$ at $N=k\ge2$, the operator is $2^{k-1}(|+\rangle^{\otimes k}\langle-|^{\otimes k}+|-\rangle^{\otimes k}\langle+|^{\otimes k})$. Its negative eigenvector is the normalised difference of the two circular condensates. Tracing out one or more slots removes their coherence, so its one-particle marginal is $I/2$. This gives the level $-2^{k-1}$ at the centre, where an equally weighted set of the circle minima has roof $-1$.
 
@@ -196,7 +201,7 @@ Count the two populations in the computational basis.
 
 ::: pf
 
-Averaging $Z\otimes Z$ on distinct slots gives $H_N=(\mathrm d\Gamma(Z)^2-NI)/(N(N-1))$. Statement 1 of [bo-gap]{.node} gives the unique minimiser at $I/2$. For $N=2h$ it has exactly $h$ ones. For $N=2h+1$ it is the equal incoherent mixture of the occupations with $h$ and $h+1$ ones. These states are real. The two real rays $\theta=\pm\pi/2$ attain zero and a squared mean is nonnegative on the whole sphere.
+Averaging $Z\otimes Z$ on distinct slots gives $H_N=(\mathrm d\Gamma(Z)^2-NI)/(N(N-1))$. The statement *The gap at both parities* in [bo-gap]{.node} gives the unique minimiser at $I/2$. Write $j_*=\lfloor N/2\rfloor$. For even $N$ it has exactly $j_*$ ones. For odd $N$ it is the equal incoherent mixture of occupations with $j_*$ and $j_*+1$ ones. These states are real. The two real rays $\theta=\pm\pi/2$ attain zero and a squared mean is nonnegative on the whole sphere.
 
 :::
 :::
@@ -210,7 +215,7 @@ Changing basis gives a polynomial with the parity visible.
 For $b$ computational ones, the circular occupation amplitude divided by $a_{N,j}$ is, up to the common phase $i^b$,
 $$
  v_j(b)=\frac{\sqrt{\binom Nb}}{\binom Nj}
-             [s^j](1+s)^{N-b}(1-s)^b.
+             [\xi^j](1+\xi)^{N-b}(1-\xi)^b.
 $$
 Indeed, the signs come from the intersection of the $b$ ones with the $j$ plus modes, and each intersection of size $i$ contributes $(-1)^i\binom bi\binom{N-b}{j-i}$. The occupation normalisations give the prefactor. The rescaled projector is $v(b)v(b)^T$.
 
@@ -221,7 +226,7 @@ Indeed, the signs come from the intersection of the $b$ ones with the $j$ plus m
 
 ::: pf
 
-At even $N$ the polynomial is $(1-s^2)^h$. At odd $N$ the two polynomials are $(1-s^2)^h(1\pm s)$ with the same prefactor. Averaging the two projectors cancels exactly the opposite-parity entries. For the two real roof rays Statement 1 gives the stated $c_d$.
+Insert the occupations of step $\langle1\rangle1$ in the polynomial of step $\langle1\rangle2$. At even $N$ it is $(1-\xi^2)^{j_*}$. At odd $N$ the two polynomials are $(1-\xi^2)^{j_*}(1\pm\xi)$ with the same prefactor. Averaging the two projectors cancels exactly the opposite-parity entries. For the two real roof rays Statement 1 gives the stated $c_d$.
 
 :::
 :::
@@ -259,24 +264,29 @@ For $C>0$ take $e^{-2i\phi}=\widehat f_2/|\widehat f_2|$. Specify the extension 
 
 Under [H3]{.usehyp} put $s+it=me^{-i\phi}$, $v=|t|$. The roof is $A_0+2\operatorname{Re}(\widehat f_1m)+Cs^2$. The level replaces $s^2$ by the following $Q_N(s,v)$. On the rim $Q_N=s^2$. In the interior, in the computational occupation basis rotated to the square axis, set
 $$
- s_j=1-2j/N,\quad h_j=(Ns_j^2-1)/(N-1),\quad
+ s_j=1-2j/N,\quad E_j=(Ns_j^2-1)/(N-1),\quad
  d_j=\sqrt{(j+1)(N-j)}/N\quad(0\le j<N),
 $$
-with $s_N=-1$, $h_N=1$. Put $u=N(1-s)/2$, $j=\min(\lfloor u\rfloor,N-1)$, $\delta=u-j$.
+with $s_N=-1$, $E_N=1$. Here $H_N=\operatorname{diag}(E_j)$ is the Hamiltonian of the square, $S=\operatorname{diag}(s_j)$, and $T$ is symmetric with entries $T_{j,j+1}=T_{j+1,j}=d_j$ and zeros elsewhere. Put $u=N(1-s)/2$, $j=\min(\lfloor u\rfloor,N-1)$, $\delta=u-j$.
 
-- If $v\le 2d_j\sqrt{\delta(1-\delta)}$, then $Q_N=(1-\delta)h_j+\delta h_{j+1}$.
+- If $v\le 2d_j\sqrt{\delta(1-\delta)}$, then $Q_N=(1-\delta)E_j+\delta E_{j+1}$.
 - Else, for $N=2$, put $w=1-\sqrt{1-s^2-v^2}$. Then $Q_2=w+s^2/w-1$.
-- For every remaining case there is an exact algebraic prescription. Form the tridiagonal matrix with diagonal $h_j-a s_j$ and neighbors $-b d_j$. Write $P(e,a,b)$ for the determinant after subtracting $eI$. Take a real solution
-$$
- P=0,\qquad P_a=sP_e,\qquad P_b=vP_e
-$$
-with $b>0$ and $e$ the lowest eigenvalue. Then $Q_N=e+as+bv$. Such a solution exists and every selected solution gives the same value. The determinant starts from $D_0=1$, $D_1=h_0-a s_0-e$ and
-$$
- D_{i+1}=(h_i-a s_i-e)D_i-b^2d_{i-1}^2D_{i-1},
- \qquad 1\le i\le N,\qquad P=D_{N+1}.
-$$
+- For every remaining case, maximise a concave function of two real fields.
+    $$
+    Q_N(s,v)=\max_{a,b\in\mathbb R}
+      \bigl\{\lambda_{\rm low}(H_N-aS-bT)+as+bv\bigr\}.
+    $$
+    The maximum has the following algebraic form. Write $P(e,a,b)=\det(H_N-aS-bT-eI)$. Solve
+    $$
+     P=0,\qquad P_a=sP_e,\qquad P_b=vP_e
+    $$
+    with $b>0$ and $e$ the lowest eigenvalue. Then $Q_N=e+as+bv$. Such a solution exists and every selected solution gives the same value. The determinant starts from $P_0=1$, $P_1=E_0-a s_0-e$ and
+    $$
+     P_{i+1}=(E_i-a s_i-e)P_i-b^2d_{i-1}^2P_{i-1},
+     \qquad 1\le i\le N,\qquad P=P_{N+1}.
+    $$
 
-This gives the value for every $m,N$ without a search over density matrices. There is a radical formula throughout the disc for $N=2$. An elementary closed form at general $N$ outside the adjacent-occupation regions is open here.
+There is a radical formula throughout the disc for $N=2$. An elementary closed form at general $N$ outside the adjacent-occupation regions is open here.
 
 :::
 
@@ -288,15 +298,20 @@ Fix the mean along the square axis.
 
 ::: pf
 
-Rotation about $Y$ gives coordinates $s,t$; reflecting the transverse component gives $v$. A square is convex and the two ends of the chord with first coordinate $s$ attain $s^2$. This works on both the circle and sphere. Every affine term has its prescribed one-particle mean. By Statement 4's operator identity the energy is diagonal with entries $h_j$. The two marginal observables are $S=\operatorname{diag}(s_j)$ and the symmetric matrix $T$ with neighboring entries $d_j$ and zero elsewhere. For the latter, changing one of $N-j$ zeros to a one connects the two normalised occupations with matrix element $\sqrt{(N-j)(j+1)}$ before division by $N$.
+Rotation about $Y$ gives coordinates $s,t$; reflecting the transverse component gives $v$. A square is convex and the two ends of the chord with first coordinate $s$ attain $s^2$. This works on both the circle and sphere. Every affine term has its prescribed one-particle mean. By Statement 4's operator identity the energy is diagonal with entries $E_j$. The two marginal observables are $S=\operatorname{diag}(s_j)$ and the symmetric matrix $T$ with neighboring entries $d_j$ and zero elsewhere. For the latter, changing one of $N-j$ zeros to a one connects the two normalised occupations with matrix element $\sqrt{(N-j)(j+1)}$ before division by $N$.
 
 :::
 :::
 
 ::: {.step #p5-s2}
 
-First ignore the transverse constraint. Joining adjacent points $(s_j,h_j)$ by straight lines gives the lower convex hull because their values lie on a strictly convex parabola. The minimum uses masses $1-\delta,\delta$ on the two neighbors. Their only allowed coherence has magnitude at most $\sqrt{\delta(1-\delta)}$ by positivity, and every real value in that interval is possible. This gives exactly the first case, including a single occupied mode when $\delta=0$.
+The two adjacent occupations give the minimum precisely in the first region.
 
+::: pf
+
+First fix only the longitudinal mean. Joining adjacent points $(s_j,E_j)$ by straight lines gives the lower convex hull because their values lie on a strictly convex parabola. The minimum uses masses $1-\delta,\delta$ on the two neighbors. Their only allowed coherence has magnitude at most $\sqrt{\delta(1-\delta)}$ by positivity, and every real value in that interval is possible. This gives exactly the first case, including a single occupied mode when $\delta=0$.
+
+:::
 :::
 
 ::: {.step #p5-s3}
@@ -328,7 +343,7 @@ The set of triples of means of $S,T,H_N$ is compact and convex. Its projection o
 
 ::: pf
 
-With $b>0$, any eigenvector of this tridiagonal matrix is determined by its first coordinate via the row equations; a zero first coordinate would give the zero vector. Every eigenvalue is simple. Differentiating the eigenvalue equation against a normalised ground vector shows $e_a=-\langle S\rangle$, $e_b=-\langle T\rangle$. Implicit differentiation of $P=0$ gives precisely the two polynomial conditions. Conversely those conditions on a simple lowest root give a state with the prescribed means and a supporting field with equal energy. Expanding successive leading determinants proves the recurrence. The rim follows from the pure marginal in Statement 2.
+Step $\langle1\rangle4$ gives the field maximum in the region left by steps $\langle1\rangle2$ and $\langle1\rangle3$, using the matrices of step $\langle1\rangle1$. With $b>0$, any eigenvector of this tridiagonal matrix is determined by its first coordinate via the row equations; a zero first coordinate would give the zero vector. Every eigenvalue is simple. Differentiating the eigenvalue equation against a normalised ground vector shows $e_a=-\langle S\rangle$, $e_b=-\langle T\rangle$. Implicit differentiation of $P=0$ gives precisely the two polynomial conditions. Conversely those conditions on a simple lowest root give a state with the prescribed means and a supporting field with equal energy. Expanding successive leading determinants proves the recurrence. The rim follows from the pure marginal in Statement 2.
 
 :::
 :::
@@ -338,7 +353,7 @@ With $b>0$, any eigenvector of this tridiagonal matrix is determined by its firs
 
 ::: {.statement title="6. The leading gap of the square"}
 
-For [H3]{.usehyp}'s unit square, $0\le s^2-Q_N\le(1-s^2)/(N-1)$. At every fixed interior point,
+For the square $f(\theta)=\cos^2(\theta-\phi)$ in [H3]{.usehyp}, take $C=1$, $A_0=0$ and $\widehat f_1=0$. Then $0\le s^2-Q_N\le(1-s^2)/(N-1)$. At every fixed interior point,
 $$
  \lim_{N\to\infty}N(s^2-Q_N(s,v))=1-s^2 .
 $$
@@ -400,8 +415,13 @@ Here the level on the right allows all bosonic states with the specified real ma
 
 ::: {.step #p7-s1}
 
-An optimal circle ensemble has energy $R_f(m)$ for every representative and every lift, by Statement 2. This gives the upper bound on the maximum.
+Every representative has level at most $R_f(m)$.
 
+::: pf
+
+An optimal circle ensemble gives a feasible state of energy $R_f(m)$ for every representative and every lift by Statement 2.
+
+:::
 :::
 
 ::: {.step #p7-s2}
@@ -410,11 +430,11 @@ Turn the circle witness into an operator inequality.
 
 ::: pf
 
-Statements 1 and 3 of [rb-toeplitz]{.node} give an affine $y$ with $y(m)=R_f(m)$ and $f-y=|q|^2$ on the circle, also at the rim. Take a real one-body field $W$ with symbol $y$. Write $q$ also for its coefficient column, padded to length $k+1$, and $D=\operatorname{diag}(a_{k,j})$. In the circular basis put
+Statements 1 and 3 of [rb-toeplitz]{.node} give an affine $y$ with $y(m)=R_f(m)$ and $f-y=|q|^2$ on the circle, also at the rim. Take a real one-body field $W$ with symbol $y$. Write $q$ also for its coefficient column, padded to length $k+1$, and use the amplitude matrix $D_{a,k}$ from [H1]{.usehyp}. In the circular basis put
 $$
- K^*(m)=\mathrm d\Gamma_k(W)/k+D^{-\dagger}qq^\dagger D^{-1}.
+ K^*(m)=\mathrm d\Gamma_k(W)/k+D_{a,k}^{-\dagger}qq^\dagger D_{a,k}^{-1}.
 $$
-The expectation of the positive term is $|q(w)|^2$, since $D^{-1}|\theta;k\rangle$ is $(1,\bar w,\ldots,\bar w^k)^T$ up to phase. If desired, average $K^*$ with its conjugate in the *computational* basis. The positive remainder stays positive and the pure real symbols agree.
+The expectation of the positive term is $|q(w)|^2$, since $D_{a,k}^{-1}|\theta;k\rangle$ is $(1,\bar w,\ldots,\bar w^k)^T$ up to phase. If desired, average $K^*$ with its conjugate in the *computational* basis. The positive remainder stays positive and the pure real symbols agree.
 
 :::
 :::
@@ -423,19 +443,73 @@ The expectation of the positive term is $|q(w)|^2$, since $D^{-1}|\theta;k\rangl
 
 ::: pf
 
-The $N$-slot average of a positive $k$-particle operator is positive on the symmetric subspace. The average of the one-body field is $\mathrm d\Gamma_N(W)/N$. Every feasible state therefore has energy at least $\operatorname{Tr}(W\rho)=y(m)$. Step 1 gives equality for this same representative simultaneously at all $N$. It supplies an admissible $N$-particle representative as well.
+Averaging the positive remainder in step $\langle1\rangle2$ gives $H_N-\mathrm d\Gamma_N(W)/N\succeq0$ for every $N\ge k$. A contact of the optimal circle ensemble has zero remainder, so the least condensate expectation of this operator, even on the sphere, is $e(W)=0$. This is the exactness test of [bo-lift]{.node}, Statement 3. Hence every feasible energy is at least $\operatorname{Tr}(W\rho)=y(m)$, and the ensemble in step $\langle1\rangle1$ attains it. The same lift also supplies an admissible $N$-particle representative.
 
 :::
 :::
 :::
 
-**Where orthogonality holds.** With the Hilbert–Schmidt inner product $\operatorname{Tr}(AB)$ on Hermitian matrices, the *rescaled observable* $D^\dagger K D$ is orthogonal to the real vector space of Hermitian matrices constant along diagonals exactly when $K$ is invisible. This is Statement 3's diagonal-sum test. In physical coordinates the orthogonal space is taken against $D\mathbb T D^\dagger$. For instance $Y\otimes Y=\operatorname{diag}(1,-1,1)$ in the circular two-particle basis has zero circle symbol and trace one. Hence it is not orthogonal to the ordinary identity matrix. This qualifies the orthogonality claim in Neon's note.
+**Where orthogonality holds.** With the Hilbert–Schmidt inner product $\operatorname{Tr}(AB)$ on Hermitian matrices, the *rescaled observable* $D_{a,k}^\dagger K D_{a,k}$ is orthogonal to the real vector space of Hermitian matrices constant along diagonals exactly when $K$ is invisible. This is Statement 3's diagonal-sum test. In physical coordinates the orthogonal space is taken against $D_{a,k}\mathbb T_k(c)D_{a,k}^\dagger$. For instance $Y\otimes Y=\operatorname{diag}(1,-1,1)$ in the circular two-particle basis has zero circle symbol and trace one. Hence it is not orthogonal to the ordinary identity matrix. This qualifies the orthogonality claim in Neon's note.
 
-**Erasing the gap of the square.** Fix the target longitudinal mean $s$. In computational two-particle occupations the real representative
+::: {.statement number="7.1" title="The unique real two-body lift of the square at an interior target"}
+
+Take $f(\theta)=\cos^2\theta$ in [H3]{.usehyp} and a target with $z=s$. The real two-body operator
 $$
  K^*=Z\otimes Z+(1-s^2)Y\otimes Y
 $$
-minus its affine field with symbol $2sn_z-s^2$ equals $|g\rangle\langle g|$, with $g=(1-s)|00\rangle-(1+s)|11\rangle$. This follows by applying $Y\otimes Y$ to $|00\rangle$, $|11\rangle$ and their middle occupation. Its level is exactly $s^2$ at all $N\ge2$ by the same averaging argument. For an interior target it is the unique **real two-body** representative attaining equality simultaneously at all levels. Indeed by Statement 3 every other one differs by $\lambda Y\otimes Y$. At $N=2$ an optimal real supporting field must also support the differentiable roof $z^2$ at that interior point, so its affine function is $2sn_z-s^2$. Both distinct real chord endpoints belong to the kernel of the positive remainder, since their mixture has both weights positive and zero excess energy. Changing the coefficient of $Y\otimes Y$ destroys this property because $Y\otimes Y$ is invertible. In the full Hermitian class any multiple of $\mathrm d\Gamma_k(Y)/k$ can be added without affecting a real marginal's level. On the rim every representative is exact. There is no single real two-body choice that attains the square roof throughout the disc.
+has level $s^2$ for every $N\ge2$. At an interior target, equality at $N=2$ already determines $K^*$ uniquely among real two-body representatives of $f$ on the symmetric subspace. Thus no single real two-body representative attains the roof throughout the disc.
+
+:::
+
+::: proof
+
+::: {.step #p7a-s1}
+
+Subtracting the tangent plane of the roof leaves a positive operator.
+
+::: pf
+
+Statement 5 gives the roof $z^2$. Its tangent plane at $z=s$ has value $2sz-s^2$ and one-body field $W_s=2sZ-s^2I$. The corresponding two-body field is
+$$
+ A_s=\mathrm d\Gamma_2(W_s)/2=s(Z\otimes I+I\otimes Z)-s^2I .
+$$
+In computational occupations $Y\otimes Y$ sends $|00\rangle$ to $-|11\rangle$, sends $|11\rangle$ to $-|00\rangle$, and fixes $(|01\rangle+|10\rangle)/\sqrt2$. Substituting these three actions gives
+$$
+ K^*-A_s=|g\rangle\langle g|,\qquad
+ |g\rangle=(1-s)|00\rangle-(1+s)|11\rangle .
+$$
+At every $N$ the average of this remainder is positive, so each feasible state has energy at least $\operatorname{Tr}(W_s\rho)=s^2$. The real chord mixture of Statement 5 attains it because $Y\otimes Y$ has zero symbol on real condensates.
+
+:::
+:::
+
+::: {.step #p7a-s2}
+
+At an interior target, every real representative $K'$ exact at $N=2$ satisfies $K'-A_s\succeq0$.
+
+::: pf
+
+The level $L_2(K';m)$ bounds the sphere roof for the symbol of $K'$ from below by [bo-lift]{.node}, Statement 1. The real chord ensemble bounds that sphere roof from above by $s^2$. Exactness makes both bounds equal. Since the interior marginal has full rank, Statements 2–3 of [bo-lift]{.node} give an optimal field $W$ with $K'-\mathrm d\Gamma_2(W)/2\succeq e(W)I$ and $\operatorname{Tr}(W\rho)+e(W)=s^2$. Add $e(W)I$ to $W$ to absorb the constant. Average the resulting field with its computational conjugate. Both matrix inequalities have the same real $K'$, and both field expectations at the real $\rho$ equal $s^2$. Their average is a real field $\widetilde W$ with
+$$
+ K'-\mathrm d\Gamma_2(\widetilde W)/2\succeq0,\qquad
+ \operatorname{Tr}(\widetilde W\rho)=s^2 .
+$$
+Testing this inequality on real condensate mixtures makes the affine expectation of $\widetilde W$ a lower bound for $z^2$ on the whole disc. It touches at our interior point, so its two slopes equal the derivatives $2s$ and $0$ there. Its value fixes the constant $-s^2$. These three coefficients determine a real field, giving $\widetilde W=W_s$.
+
+:::
+:::
+
+::: {.step .qed}
+
+::: pf
+
+By Statement 3 the real invisible space at two particles is one-dimensional and contains the nonzero $Y\otimes Y$. Hence $K'=K^*+\lambda Y\otimes Y$. At an interior target the chord $z=s$ has two distinct endpoints, both with positive weight. Its mixture has zero expectation for each positive remainder in steps $\langle1\rangle1$ and $\langle1\rangle2$. Each remainder therefore annihilates both endpoint condensates. Their difference $\lambda Y\otimes Y$ must annihilate either one. Since $(Y\otimes Y)^2=I$, this forces $\lambda=0$. Step $\langle1\rangle1$ gives exactness at every level, and the coefficient $1-s^2$ varies with the target.
+
+:::
+:::
+:::
+
+On the rim every representative is exact by Statement 2. In the full Hermitian class any real multiple of $\mathrm d\Gamma_k(Y)/k$ can be added without affecting a real marginal's level, since its expectation is $\operatorname{Tr}(Y\rho)=0$.
 
 At $m=0$ the tuned symbol is $1-n_x^2$. Its Hamiltonian is $(N^2 I-\mathrm d\Gamma(X)^2)/(N(N-1))$; its zero-energy states include the two $X$ condensates. The old balanced minimiser generally moves *above* zero. In a computational occupation with $b$ ones, the two distinct-slot averages of $X\otimes X$ and $Y\otimes Y$ both equal $2b(N-b)/(N(N-1))$, since only swapping unlike bits preserves the population. Thus its tuned energy is $(N-2)/(2(N-1))$ for even $N$ and $(N-1)/(2N)$ for odd $N$. The assertion in Neon's note that the old even-$N$ checkerboard itself rises to zero holds only at $N=2$.
 
@@ -449,12 +523,16 @@ $$
  \frac{4(k-1)}{N-1}+2\sqrt{\frac{k-1}{N+1}},\,
  \frac{2k(k-1)}{N+1}+\frac{8k(k-1)}{N-1}\right\},
 $$
-where the last entry applies only for $k<N$. There is no circle-supported version with a vanishing uniform two-particle error, even for real input states. For a fixed lift with sphere symbol $F$, the levels rise to its sphere roof $R_F^{\mathbb C}(\rho)$. In particular,
+where the last entry applies only for $k<N$. For the real state $\Gamma=\tfrac12\bigl((|+\rangle\langle+|)^{\otimes N}+(|-\rangle\langle-|)^{\otimes N}\bigr)$ of marginal $I/2$, every circle law $\mu$ with mean $I/2$ satisfies
+$$
+ \bigl\|\Gamma^{(2)}-\Gamma_2[\mu]\bigr\|_1\ge1\qquad(N\ge2).
+$$
+For a fixed lift with sphere symbol $F$, the levels rise to its sphere roof $R_F^{\mathbb C}(\rho)$. In particular,
 $$
  0\le R_F^{\mathbb C}(\rho)-L_N(K_k;m)
  \le \tfrac12\epsilon_{N,k}\bigl(\lambda_{\max}(K_k)-\lambda_{\min}(K_k)\bigr).
 $$
-For the harmonic extension of Statement 3, or the square extension in [H3]{.usehyp}, $R_F^{\mathbb C}(\rho)=R_f(m)$. The resulting uniform gap at fixed $k$ is $O(1/N)$. On a pure rebit target a polynomial level already equals the roof.
+For the harmonic extension of Statement 3, or the square extension in [H3]{.usehyp}, $R_F^{\mathbb C}(\rho)=R_f^{\mathbb R}(m)$. The resulting uniform gap at fixed $k$ is $O(1/N)$. On a pure rebit target a polynomial level already equals the roof.
 
 :::
 
@@ -462,8 +540,13 @@ For the harmonic extension of Statement 3, or the square extension in [H3]{.useh
 
 ::: {.step #p8-s1}
 
+Rounding on the sphere controls the cost of the prescribed lift.
+
+::: pf
+
 Apply [bo-lastparticle]{.node}, Statements 1 and 3, with support dimension $r=2$. For a pure input vector $\Psi$, draw a unit orbital $u$ on the complex sphere with density $N\|(I\otimes\langle u|^{\otimes(N-1)})\Psi\|^2$ relative to uniform rays. Keep the ray of the contracted vector. For a mixed $\Gamma$, first draw a pure summand. The theorem gives mean $\Gamma^{(1)}$, expected squared ray distance $\theta_N$ from the measured orbital, and the two trace-norm bounds above. Subtracting the spectral midpoint of $K_k$ gives the factor half its spectral width. Monotonicity follows by tracing one particle from a feasible level $N+1$ state, as in [bo-lift]{.node}, Statement 1. A pure marginal is handled by Statement 2.
 
+:::
 :::
 
 ::: {.step #p8-s2}
@@ -492,7 +575,7 @@ For $u=n_z+in_x$ in the open disc the density $(1-|u|^2)/|e^{i\theta}-u|^2$ rela
 
 ::: pf
 
-These replacements give equality of the two roofs for the indicated extensions. For general $F$, the limiting difference from the circle roof is exactly $R_f(m)-R_F^{\mathbb C}(\rho)$, which can be strictly positive by the constant-cost example following Statement 3. No inverse eigenvalue of the marginal enters any bound.
+The replacements in step $\langle1\rangle3$ give equality of the two roofs for the indicated extensions, so the gap bound of step $\langle1\rangle1$ applies to the circle cost. Step $\langle1\rangle2$ gives the two-particle obstruction. For general $F$, the limiting difference from the circle roof is exactly $R_f^{\mathbb R}(m)-R_F^{\mathbb C}(\rho)$, which can be strictly positive by the constant-cost example following Statement 3. No inverse eigenvalue of the marginal enters any bound.
 
 :::
 :::
@@ -532,7 +615,9 @@ $$
         \frac{f_\ell}{\binom Nj}\log_2 f_\ell,\qquad
  f_\ell=\binom N\ell-\binom N{\ell-1}.
 $$
-This is the two-qubit calculation following [bo-formation]{.node}, Statement 1. Tracing Bob out of occupation $j$ leaves Alice uniform on the strings with $j$ ones. A permutation sector of spin $N/2-\ell$ contains one vector of each weight $j$ in its range $\ell\le j\le N-\ell$ per copy. Subtracting successive weight-space dimensions gives its multiplicity $f_\ell$; the yield is $\log_2 f_\ell$. Computational conjugation therefore preserves the level. The upper bound $L_N^S\le F(|x|)$ is [bo-schur]{.node}, Statement 2. At $x=0$ a mixture of the two end occupations has zero yield and the specified mean.
+To count the terms, follow the paragraph *Two-qubit check* in [bo-formation]{.node}. In occupation $j$, Alice and Bob have matching strings with $j$ ones. Tracing out Bob removes cross terms, including those between different occupations, and leaves Alice uniform on the $\binom Nj$ strings. Each has spin component $S_z=N/2-j$.
+
+Alice's $N$ spins split into multiplets of total spin $S=N/2-\ell$. A spin-$S$ multiplet has one state for each component $-S,-S+1,\ldots,S$. The number of independent multiplets of spin exactly $S$ is the dimension at $S_z=S$ minus that at $S_z=S+1$, since each larger spin contributes once to both. The difference is $\binom N\ell-\binom N{\ell-1}=f_\ell$. This is the dictionary's $f^{(N-\ell,\ell)}$, the dimension of the matching block of permutations. Each such multiplet contains one state with $j$ ones precisely when $\ell\le\min(j,N-j)$. Alice's uniform state therefore gives this outcome probability $f_\ell/\binom Nj$ and the measurement yields $\log_2 f_\ell$ bits. Computational conjugation therefore preserves the level. The upper bound $L_N^S\le F(|x|)$ is [bo-schur]{.node}, Statement 2. At $x=0$ a mixture of the two end occupations has zero yield and the specified mean.
 
 :::
 :::
@@ -573,7 +658,7 @@ For the last bound, the smaller binary probability increases from $(1-|s_j|)/2$ 
 
 ::: pf
 
-Write $h=\lfloor N/2\rfloor$. Every $f_\ell$ is at most the largest binomial coefficient $\binom Nh$. For even $N=2h$, $\binom{2h}h/4^h=\prod_{j=1}^h(1-1/(2j))\le(h+1)^{-1/2}$ by taking logs and using $\sum_{j=1}^h1/j\ge\ln(h+1)$. At odd $N$ the normalised central coefficient is smaller than the preceding even one. Thus each yield per pair is at most $1-\log_2(h+1)/(2N)$. The ray $m=i$ has roof one. Finally $\eta=O(1/N)$ and $h_2(\eta)=O((\log N)/N)$, giving the matching worst-case orders.
+Write $j_*=\lfloor N/2\rfloor$. Every $f_\ell$ is at most the largest binomial coefficient $\binom N{j_*}$. For even $N=2j_*$, $\binom{2j_*}{j_*}/4^{j_*}=\prod_{j=1}^{j_*}(1-1/(2j))\le(j_*+1)^{-1/2}$ by taking logs and using $\sum_{j=1}^{j_*}1/j\ge\ln(j_*+1)$. At odd $N$ the normalised central coefficient is smaller than the preceding even one. Thus each yield per pair is at most $1-\log_2(j_*+1)/(2N)$. The ray $m=i$ has roof one. Together with the upper bound from steps $\langle1\rangle1$–$\langle1\rangle3$, this gives the stated order since $\eta=O(1/N)$ and $h_2(\eta)=O((\log N)/N)$.
 
 :::
 :::
@@ -585,8 +670,9 @@ Write $h=\lfloor N/2\rfloor$. Every $f_\ell$ is at most the largest binomial coe
 
 **Check.** Run `bin/light -- .venv/bin/python -I test/rebit/rb-bosons/check_rb_bosons.py` from the repository root. `runs/rebit/rb-bosons/exact.json` contains the printed matrices, the word counts for each marginal matrix unit and harmonic diagonal through $N=8$, and the exact checkerboard energies. The checker enumerates signs of individual words and compares them with polynomial coefficients, then traces down to two slots for the energy. It also checks the tuned two-body square by symbolic multiplication and an independent two-contact quartic by exact diagonal sums and annihilation of both condensates through $N=8$.
 
-**Numerical.** `runs/rebit/rb-bosons/levels.json` compares all five specified costs to `runs/rebit/core/roof.csv`. The polynomial lifts are the square in [H3]{.usehyp} for `sq` and the harmonic extension for `c3`, `c4` and `q4`. The entropy uses [H4]{.usehyp}. The code constructs the operators independently in computational occupations. It solves the three-variable supporting-field programme, checks a lower bound by a least eigenvalue, and clips the primal spectrum to a positive trace-one state. A convex admixture restores its mean, with weight at most $\varepsilon/(1-|m|+\varepsilon)$ when its mean error is $\varepsilon$. Neighboring feasible energies sharpen the bracket when needed. Rim values use the unique condensate. All these brackets are floating-point estimates. `runs/rebit/rb-bosons/quadratic.json` compares the square SDP with the piecewise formula. The checker differentiates the determinant recurrence for its small simple-root cases. The samples include rotated squares with affine terms, occupation degeneracies and pure targets.
+**Independent check.** Run `bin/light -- .venv/bin/python -I test/rebit/rb-bosons/check_review_levels.py`. This version of the round-1 reviewer's table check constructs the small Hamiltonians in the full tensor product and minimises over complex density matrices. It checks all five costs against `levels.json`, including a separate maximisation over fields for the square. The broader independent checks of the matrices, the tuned square and the spin counts are documented in `reviews/rb-bosons.md`.
 
+**Numerical.** `runs/rebit/rb-bosons/levels.json` compares all five specified costs to `runs/rebit/core/roof.csv`. The polynomial lifts are the square in [H3]{.usehyp} for `sq` and the harmonic extension for `c3`, `c4` and `q4`. The entropy uses [H4]{.usehyp}. The code constructs the operators independently in computational occupations. It solves the three-variable supporting-field programme, checks a lower bound by a least eigenvalue, and clips the primal spectrum to a positive trace-one state. A convex admixture restores its mean, with weight at most $\varepsilon/(1-|m|+\varepsilon)$ when its mean error is $\varepsilon$. Neighboring feasible energies sharpen the bracket when needed. Rim values use the unique condensate. All these brackets are floating-point estimates. `runs/rebit/rb-bosons/quadratic.json` compares the square SDP with the piecewise formula. The checker differentiates the determinant recurrence for its small simple-root cases. The samples include rotated squares with affine terms, occupation degeneracies and pure targets.
 
 The run compares 23,325 level values, using the full specification grid at $N=2,3,4,5,6,7,8,12,16$ whenever the cost is defined, and seven specified points per cost at each other sampled level through $N=48$. The widest numerical bracket is $9.15\times10^{-8}$. The 698 independent quadratic comparisons have maximum absolute midpoint error $2.70\times10^{-8}$.
 
@@ -606,10 +692,27 @@ The entries below are **numerical** values of roof minus level at $m=0.6e^{2\pi 
 
 The square in Statement 5 is the ensemble constrained search for the two-site boson interaction, after scaling and adding a constant. For left and right populations $n_L,n_R$, $n_L(n_L-1)+n_R(n_R-1)=((n_L-n_R)^2+N^2-2N)/2$. Benavides-Riveros, Wolff, Marques and Schilling give the occupation and coherence equations (A2)–(A3), the adjacent-occupation ellipses (A7)–(A8), the two-boson pure-state functional (B7)–(B8) and the large-$N$ ensemble construction (B9)–(B11). Statement 5 gives the ensemble formula directly, including the interiors of the ellipses, in the coordinates of the rebit. Wang and Mølmer's collective-spin identities, equation (10), give the pair moment used in Statement 4. All four sources were read in the existing copies in `refs/`. [Benavides-Riveros and coauthors](https://arxiv.org/abs/2002.06943), [Wang–Mølmer](https://arxiv.org/abs/quant-ph/0106145)
 
+Statement 7 uses the classical duality between moments and sums of squares. Equations (5.4)–(5.5) of *Orbitopes* give the circle factorisation of [rb-toeplitz]{.node}, Statements 1 and 3. The positive operator is the Gram certificate of [bo-lift]{.node}, Statement 3 and the remark *The Gram certificate* (the merged `al-gram` row). Here choosing the part of the representative invisible to real condensates makes that test hold at a prescribed mean. [*Orbitopes*, §5](https://arxiv.org/abs/0911.5436)
+
+The second survey (§10, recorded in the `bo-rate` row of `dag.md`) gives an unreviewed derivation of order $(\log N)/N$ for each fixed entangled state. Statement 9 settles the worst-case order on the real states of $\operatorname{span}\{|00\rangle,|11\rangle\}$ with an explicit uniform upper bound and a matching lower bound at $m=i$. Statement 9 retains the rate proof for the formation levels also treated in [rb-formation]{.node}.
+
 ## What the qubit adds
 
 The qubit has two circular polar condensates in addition to the real equator. Their equal mixture is a real matrix with $Y$-pair correlation one. It explains both the failure of circle tomography in Statement 3 and the obstruction to rounding in Statement 8. For a fixed real Hamiltonian and a real target, conjugation gives identical real and complex **levels**. Equality of the **roofs** depends on the specified sphere symbol. The harmonic, square and logical entropy extensions admit mean-preserving real replacements. A general extension can have a strictly smaller sphere roof. A complex sphere symbol fixes the operator uniquely, so the freedom used in Statement 7 disappears once that symbol is prescribed. Special fixed Hamiltonians can still have exact levels.
 
 ## Is this the natural form?
 
-For a fixed interaction, the diagram test on $G$ places the level, the missing correlations and the circle roof in the same coordinates. For a cost specified only on the circle, the witness square in Statement 7 picks an interaction attaining the roof at the chosen mean. Keeping the two questions distinct gives a physical reading to both the checkerboard and the exact moment programme.
+A partial trace averages entries along each diagonal of $G$. On a constant diagonal it returns the same moment, so one circle law describes every marginal of a real condensate mixture. This makes the gap visible in Statement 4. A balanced occupation has the right one-particle mean, but its rescaled entries vary along a diagonal. Statement 3 identifies exactly which operators can detect such variation while giving zero on every real condensate. Statement 7 uses that freedom to make the level attain the roof at a chosen mean.
+
+## Review r1: responses
+
+1. [H2]{.usehyp} defines the level by its energy and full one-particle marginal, including the zero $Y$ mean. Statement 2 justifies restricting to real states for a real interaction.
+2. The dependencies now include [rb-toeplitz]{.node}, Statements 1–3. The finite-symbol and parity results and the two-qubit calculation are cited by their source titles. Statement 7 applies the exactness test of [bo-lift]{.node}, Statement 3.
+3. Statement 7.1 gives the two-body field explicitly, derives a real supporting field from exactness at two particles, and uses the chord endpoints to show uniqueness.
+4. Statement 9 counts spin multiplets by subtracting two adjacent spin-component dimensions and identifies the count with the permutation-block dimension $f^{(N-\ell,\ell)}$.
+5. The third case of Statement 5 gives the concave maximum over two fields before its lowest-root equations.
+6. The prior-work discussion traces Statement 7 to the circle sum of squares and the bosonic Gram certificate. It distinguishes Statement 9's uniform bound and sharp worst-case order from the survey's fixed-state rate and records the overlap with [rb-formation]{.node}.
+7. Statement 8 exhibits a real state of marginal $I/2$ and gives the two-particle trace-norm lower bound for every mean-preserving circle law and every $N\ge2$.
+8. The proof steps separate their claims and justifications, and each Q.E.D. names the steps it uses. Statement 2 and the closing remark spell out how a marginal preserves the moments on constant diagonals.
+9. The coefficient variable is $\xi$, the occupation energies are $E_j$, the middle occupation is $j_*$, the leading determinants are $P_i$, and $D_{a,k}$ is the dictionary's amplitude matrix at $k$ particles. Statement 6 spells out the cost and its coefficients.
+10. The opening records the round-1 verdict. Both checkers live in `test/rebit/rb-bosons/`, the location assigned to this node. The second preserves the reviewer's independent comparison. A rerun that reproduces the saved data keeps their generating commit.
