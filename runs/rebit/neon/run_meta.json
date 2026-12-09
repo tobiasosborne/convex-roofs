@@ -1,0 +1,65 @@
+{
+  "git_head": "2979a3fc3cd810e96a1bd788caa71a7826f6def2",
+  "command": "bin/light -- .venv/bin/python src/rebit-neon/run_roof.py",
+  "parameters": {
+    "n_alpha": 512,
+    "n_grid": 1009,
+    "cert_tol": 1e-13,
+    "n_init_verifier": 512,
+    "weight_drop_tol": 1e-09
+  },
+  "total_elapsed_s": 34.14757134000001,
+  "total_rows": 2885,
+  "costs": {
+    "sq": {
+      "points": 577,
+      "elapsed_s": 1.794025751999925,
+      "max_err_est": 1.3385460516287537e-13,
+      "worst_plane_violation": 9.641544087489798e-14,
+      "n_boundary": 48,
+      "n_chord": 529,
+      "n_triangle": 0,
+      "n_unconverged": 0
+    },
+    "c3": {
+      "points": 577,
+      "elapsed_s": 7.124031682999885,
+      "max_err_est": 1.9557210582005268e-13,
+      "worst_plane_violation": 9.79438958373082e-14,
+      "n_boundary": 48,
+      "n_chord": 237,
+      "n_triangle": 292,
+      "n_unconverged": 0
+    },
+    "c4": {
+      "points": 577,
+      "elapsed_s": 7.901190489000328,
+      "max_err_est": 2.546164165628408e-13,
+      "worst_plane_violation": 9.55613703964345e-14,
+      "n_boundary": 48,
+      "n_chord": 205,
+      "n_triangle": 324,
+      "n_unconverged": 0
+    },
+    "q4": {
+      "points": 577,
+      "elapsed_s": 12.460588950999863,
+      "max_err_est": 2.7367268499059647e-13,
+      "worst_plane_violation": 1.0506905039711049e-13,
+      "n_boundary": 48,
+      "n_chord": 208,
+      "n_triangle": 321,
+      "n_unconverged": 0
+    },
+    "ent": {
+      "points": 577,
+      "elapsed_s": 4.867328067000017,
+      "max_err_est": 1.1653863394594743e-13,
+      "worst_plane_violation": 9.15147588289364e-14,
+      "n_boundary": 48,
+      "n_chord": 529,
+      "n_triangle": 0,
+      "n_unconverged": 0
+    }
+  }
+}
