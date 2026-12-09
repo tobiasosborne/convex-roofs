@@ -28,3 +28,4 @@ one Neon, one Muse running at once.
 | 14:47 | qb-setup + qb-symmetry round 2; bo-limits r2 minors | qb-setup-symmetry-r2.md | Opus | …7dfab91d | done ≈14:56; all majors and minors applied; code faults reproduced and fixed (9 tests); bo-limits minors in | round-2 reviews wait for Astra |
 | 14:51 | finish rf-fisher + al-entropic | finish-rf-fisher-al-entropic.md | Opus | …7ba461c5 | done ≈15:07; committed 9cfb155; all findings applied; rf-fisher new St. 4 (qubit: least two-boson noise = abs(a×r)²/(1+√(1−abs(r)²)), the skew information), qutrit PPT question open; al-entropic F1 confirmed (rate depends on the state), 3(c) reproved without Prokhorov | reviews wait |
 | 14:58 | author qb-bosons | qb-bosons.md | Opus | …dab0917a | running |
+| 15:10 | finish al-flow + sh-rates (self-attack, On the circle) | finish-al-flow-sh-rates.md | Opus | …a70b3024 | running |

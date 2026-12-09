@@ -20,3 +20,4 @@
 | 14:45 | 11% / 13.6% (+2.6) go | 56% / 56.7% (+0.7) go | (−2.0) hold (cache 14:44Z) | (−1.6) hold | advisor told (moment 1). Opus → qb-setup/symmetry r2. Astra paused (margin < +1; remaining reviews not vital) |
 | 14:50 | 11% / 13.6% (+2.6) go | 56% / 56.8% (+0.8) go | (−1.9) hold | (−1.6) hold | Opus → rf-fisher + al-entropic; Astra still paused (+0.8) |
 | 14:57 | 11% / 13.7% (+2.7) go | 56% / 56.8% (+0.8) go | (−1.9) hold | (−1.5) hold (cache 13:37Z) | Opus → qb-bosons; Astra paused; six texts wait for a non-Opus reviewer |
+| 15:08 | 11% / 13.8% (+2.8) go | 56% / 56.9% (+0.9) go | (−1.8) hold | (−1.4) hold (cache 13:37Z) | Opus → al-flow + sh-rates; Astra paused (+0.9) |

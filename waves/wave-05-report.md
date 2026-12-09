@@ -39,8 +39,8 @@ another provider, at most three rounds; `dag.md` and `summary/summary.tex` on ea
 | 7 | bo-toeplitz | Opus | attack saved | finished 14:45 (M1 proved as a new Statement 5: the level of abs(y_Z) at I/2 is binom(2m+1, m)/2^(2m+1); S1 local letters; S2 as a proposed dictionary entry; qutrit sandwich test) → review waits |
 | 8 | rf-fisher | Opus | attack stopped 'Unfinished' (nothing false) | finished 15:07 (9cfb155): new Statement 4 for qubits (least two-boson noise is the skew information), unreviewed; qutrit PPT question left open → review waits |
 | 9 | al-entropic | Opus | attack stopped 'Unfinished' (a remark false) | finished 15:07: F1 confirmed numerically (the remark's rate is false: it depends on the state), 3(c) reproved without Prokhorov → review waits |
-| 10 | al-flow | Opus | attack cancelled | Opus: On the circle → review |
-| 11 | sh-rates | Opus | attack cancelled | Opus: On the circle → review |
+| 10 | al-flow | Opus | attack cancelled | Opus finishing with sh-rates (15:10; self-attack, On the circle) → review |
+| 11 | sh-rates | Opus | attack cancelled | Opus finishing (15:10; consistent with accepted `bo-limits`) → review |
 | 12– | an-fieldfit/an-curvature, bo-locc, co-level, co-grid, co-interval, bo-rate (Astra), an-ldp, nv-novelty | various | stopped at the pause; read each file's "Unfinished" | finish → review |
 | — | nv-novelty's nine corrections to accepted nodes' prior-work remarks | Opus | — | one job |
 | — | Book changes to `rf-duality`, `bo-lift` (`waves/wave-03-tasks/book-pass-CHANGES.md`) | Opus | — | one job, then a check by another provider |
