@@ -1,15 +1,16 @@
-"""Question: Which chords and planar faces cover the rebit disc, including at a quartic transition?
+"""Question: Which chords and planar faces cover the rebit disc, and do the coefficient and counting tests agree with the hull?
 Command (repository root): bin/light -- .venv/bin/python -B test/rebit/rb-shape/check_rb_shape.py
 Writes runs/rebit/rb-shape/tilings.json. No project solver or prior numerical table is used.
 """
 from pathlib import Path
+import hashlib
 import json
 import subprocess
 
 import numpy as np
 from scipy.optimize import root
 from scipy.spatial import ConvexHull
-from sympy import QQ, QQ_I
+from sympy import I, Poly, QQ, QQ_I, Rational, conjugate, symbols
 from sympy.polys.rings import ring
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -18,6 +19,8 @@ TAU = 2 * np.pi
 MESH = 6144
 EPS_HEIGHT = 2e-5
 EPS_ANGLE = 4 * TAU / MESH
+RANDOM_SEED = 41037
+TRIALS_PER_DEGREE = 48
 COMMAND = "bin/light -- .venv/bin/python -B test/rebit/rb-shape/check_rb_shape.py"
 # Coefficients of Re sum a_n w^n (twice the positive Fourier coefficient).
 Q4 = [0, .1, .4 - .3j, .5 + .2j, .6 - .25j]
@@ -35,15 +38,212 @@ def critical_angles(coeffs):
     return np.angle(roots[np.abs(np.abs(roots) - 1) < 3e-5]) % TAU
 
 
-def partner(coeffs, theta):
+def radial_coefficients(coeffs, theta):
     n = np.arange(len(coeffs))
     at_point = coeffs * np.exp(1j * n * theta)
     b = [np.dot(n, at_point)]
     for j in range(1, len(n) - 1):
         b.append(2 * np.dot(n[j+1:] - j, at_point[j+1:]))
+    return b
+
+
+def partner(coeffs, theta):
+    b = radial_coefficients(coeffs, theta)
     angles = np.r_[0., critical_angles(b)]
     delta = angles[np.argmax(value(b, angles))]
     return (theta + delta) % TAU
+
+
+def discriminant(s, p):
+    return abs(s)**4 - 8 * (s**3 * np.conj(p)).real + 18 * abs(s)**2 - 27
+
+
+def cubic_corners(s, p):
+    vertices = np.roots([1, -s, p * np.conj(s), -p])
+    assert np.max(abs(abs(vertices) - 1)) < 1e-6
+    return vertices / abs(vertices)
+
+
+def quartic_corners(coeffs, exact_normalised=None):
+    """Statement 8, including L=M=0. Inputs use Re sum A_n w^n."""
+    phi = -np.angle(coeffs[4]) / 4
+    normalised = coeffs * np.exp(1j * np.arange(5) * phi) / abs(coeffs[4])
+    b, c = normalised[3] / 2, normalised[2]
+
+    def coefficients(p):
+        return 2 * (b*p + p**4), (c - b**2)*p**2 + 2*b.conjugate()*p**3 - 1
+
+    if exact_normalised is None:
+        # E has degree 16. Invert its values at the 17th roots of unity.
+        grid = np.exp(1j * TAU * np.arange(17) / 17)
+        a, d = coefficients(grid)
+        ell, em = a - a.conj(), d - d.conj()
+        values = grid**8 * (3*em**2 - a*em*ell + d*ell**2)
+        polynomial = np.fft.fft(values) / len(grid)
+        assert np.allclose(polynomial[[0, -1]], -4, atol=1e-8)
+        products = np.polynomial.polynomial.polyroots(polynomial)
+    else:
+        # At the rational fixtures, remove exact repeated factors before
+        # numerical root finding. A multiple unit root can split off-circle.
+        b0, c0 = exact_normalised
+        assert abs(b-complex(b0)) + abs(c-complex(c0)) < 1e-12
+
+        def reverse_conjugate(poly):
+            return poly.xreplace({p: 1/p, I: -I})
+
+        p = symbols("p")
+        a = 2 * (b0*p + p**4)
+        d = (c0 - b0**2)*p**2 + 2*conjugate(b0)*p**3 - 1
+        ell, em = a - reverse_conjugate(a), d - reverse_conjugate(d)
+        polynomial = Poly((p**8 * (3*em**2 - a*em*ell + d*ell**2)).expand(), p, extension=I)
+        assert polynomial.degree() == 16 and polynomial.TC() == polynomial.LC() == -4
+        products = np.roots([complex(v) for v in polynomial.sqf_part().all_coeffs()])
+
+    result = []
+    for product in products:
+        if abs(abs(product) - 1) > 1e-6:
+            continue
+        p = product / abs(product)
+        a, d = coefficients(p)
+        if abs(a.imag) > 1e-8:
+            radii = [-d.imag / a.imag]
+        elif abs(d.imag) < 1e-8:
+            radii = np.roots([3, a.real, d.real])
+        else:
+            continue
+        for radius in radii:
+            r = radius.real
+            if abs(radius.imag) > 1e-7 or r < 1-1e-7 or abs(3*r*r+a*r+d) > 1e-6*(1+r*r):
+                continue
+            s = -b - r*p.conjugate()
+            if discriminant(s, p) >= -1e-9:
+                continue
+            vertices = cubic_corners(s, p)
+            if abs(r-1) < 1e-7 and min(abs(vertices - p.conjugate())) > 1e-6:
+                vertices = np.r_[vertices, p.conjugate()]
+            vertices *= np.exp(1j * phi)
+            if not any(len(seen) == len(vertices) and
+                       max(abs(vertices[:, None] - seen).min(axis=1)) < 1e-6 for seen in result):
+                result.append(vertices)
+    return result
+
+
+def broad_facet_indices(facets, size):
+    ordered = np.sort(facets, axis=1)
+    gaps = np.diff(np.column_stack((ordered, ordered[:, 0] + size)), axis=1)
+    return facets[gaps.min(axis=1) > 8]
+
+
+def broad_hull_facets(coeffs, size):
+    theta = TAU * np.arange(size) / size
+    points = np.column_stack((np.cos(theta), np.sin(theta), value(coeffs, theta)))
+    hull = ConvexHull(points)
+    triangles = hull.simplices[hull.equations[:, 2] < -1e-9]
+    return np.exp(1j * theta[broad_facet_indices(triangles, size)])
+
+
+def match_corners(faces, facets):
+    """Match both the vertex locations and the triangulated polygon weights."""
+    assert sum(len(face) - 2 for face in faces) == len(facets)
+    assigned = [[] for _ in faces]
+    largest = 0.
+    for facet in facets:
+        errors = [abs(facet[:, None] - face).min(axis=1).max() for face in faces]
+        index = int(np.argmin(errors))
+        largest = max(largest, errors[index])
+        assigned[index].extend(facet)
+    for face, hits in zip(faces, assigned):
+        assert len(hits) == 3*(len(face)-2)
+        largest = max(largest, abs(face[:, None] - np.asarray(hits)).min(axis=1).max())
+    assert largest < EPS_ANGLE
+    return float(largest)
+
+
+def count_minima_and_singletons(coeffs):
+    n = np.arange(len(coeffs))
+    curvature = (1 - n**2) * coeffs
+    angles = critical_angles(curvature)
+    minima = angles[value(-n**2 * curvature, angles) > 0]
+    singleton_count = 0
+    for alpha in minima:
+        radial = radial_coefficients(coeffs, alpha)
+        angles = critical_angles(radial)
+        other = angles[abs(np.exp(1j * angles) - 1) > 1e-6]
+        # Each sampled minimum is simple. A singleton has its unique maximum
+        # at d=0. Check the separation rather than rounding a near tie.
+        margin = value(radial, 0) - max(value(radial, other))
+        assert abs(margin) > 1e-9
+        singleton_count += int(margin > 0)
+    return len(minima), singleton_count
+
+
+def random_counts():
+    rng = np.random.default_rng(RANDOM_SEED)
+    trials = []
+    for k in (3, 4, 5):
+        for trial in range(TRIALS_PER_DEGREE):
+            coeffs = np.r_[0, rng.normal(size=k) + 1j*rng.normal(size=k)]
+            coeffs[1:] /= np.arange(1, k+1)**rng.uniform(0, 2)
+            facets = broad_hull_facets(coeffs, MESH)
+            weight = len(facets)  # a triangulated r-gon contributes r-2 facets
+            minima, singletons = count_minima_and_singletons(coeffs)
+            assert weight <= minima-2 <= k-2, (k, trial, weight, minima)
+            assert singletons == 2+weight, (k, trial, singletons, weight)
+            row = {"degree": k, "trial": trial, "weighted_hull_count": weight,
+                   "local_minima": minima, "singletons": singletons}
+            if k <= 4:
+                if k == 3:
+                    s = -coeffs[2] / (2*coeffs[3])
+                    p = -np.conj(coeffs[3]) / abs(coeffs[3])
+                    delta = discriminant(s, p)
+                    faces = [cubic_corners(s, p)] if delta < 0 else []
+                    row["cubic_discriminant"] = float(delta)
+                else:
+                    faces = quartic_corners(coeffs)
+                row["algebraic_face_sizes"] = sorted(len(face) for face in faces)
+                row["max_vertex_distance"] = match_corners(faces, facets)
+            trials.append(row)
+    return trials
+
+
+def boundary_fixtures():
+    # These symmetric quartics can have repeated product roots. r=1 either
+    # adds a fourth corner or coalesces with a root of Q. A nonzero
+    # discriminant is essential for Q itself to contribute a triangle.
+    examples = []
+    # The four asymmetric vertices have product one. Read b and h from
+    # their monic quartic and build f_2=b^2+2h, f_3=2b directly.
+    u = Rational(3, 5) + Rational(4, 5)*I
+    roots = [1, I, u, -I*conjugate(u)]
+    b_asym = -sum(roots).expand()
+    h_asym = sum(v*w for j, v in enumerate(roots) for w in roots[j+1:]).expand()
+    for key, b, c, sizes in [("square", 0, 0, [4]),
+                              ("asymmetric_quadrilateral", b_asym, (b_asym**2+2*h_asym).expand(), [4]),
+                              ("order_four_corner", -2, 8, [3]),
+                              ("double_order_four_chord", 0, 4, [])]:
+        coeffs = np.array([0, 0, c, 2*b, 1], dtype=complex)
+        faces = quartic_corners(coeffs, exact_normalised=(b, c))
+        assert sorted(len(face) for face in faces) == sizes
+        # Independent direct four-corner test, including repeated unit roots.
+        h = (Rational(1, 2) * (c - b**2)).expand()
+        p = symbols("p")
+        four = Poly(p**4 + b*p**3 + h*p**2 + conjugate(b)*p + 1, p, extension=I)
+        square_free = four.sqf_part().degree() == 4
+        direct = h == conjugate(h) and square_free and all(
+            abs(abs(v)-1) < 1e-6 for v in np.roots([complex(v) for v in four.all_coeffs()]))
+        assert direct == (sizes == [4]), key
+        error = match_corners(faces, broad_hull_facets(coeffs, MESH))
+        examples.append({"case": key, "normalised_b": str(b), "normalised_c": str(c),
+                         "direct_quadrilateral_test": bool(direct),
+                         "face_sizes": sizes, "max_vertex_distance": error})
+    for s, roots in [(-1, [1, -1, -1]), (3, [1, 1, 1])]:
+        assert discriminant(s, 1) == 0
+        assert np.array_equal(np.poly(roots), [1, -s, s, -1])
+        coeffs = np.array([0, 0, 2*s, -1], dtype=complex)
+        assert len(broad_hull_facets(coeffs, MESH)) == 0
+        examples.append({"case": "cubic_collision", "S": s, "P": 1,
+                         "roots_with_multiplicities": roots, "face_sizes": []})
+    return examples
 
 
 def fit_triangle(coeffs, guess):
@@ -153,9 +353,7 @@ def compare(key, coeffs, faces, extra_pairs=()):
     # An inscribed polygon is triangulated by Qhull. A broad facet has three
     # separated vertices. Record the union of such vertices, and match facets
     # to their predicted polygon (including both triangles of a square).
-    ordered = np.sort(facets, axis=1)
-    gaps = np.diff(np.column_stack((ordered, ordered[:, 0] + MESH)), axis=1)
-    broad = facets[np.min(gaps, axis=1) > 8]
+    broad = broad_facet_indices(facets, MESH)
     predicted = [np.exp(1j * np.array(face)) for face in faces]
     broad_count = [0 for _ in faces]
     vertex_error = 0.
@@ -324,23 +522,37 @@ def main():
     for t in (-24, -20, -19.5, -4, -.125, 0, .125, 4, 19.5, 20, 24):
         coeffs = np.asarray([0, 0, t, 0, -1], dtype=complex)
         family.append({"t": t, **compare(f"family({t})", coeffs, family_faces(t), family_chords(t))})
+    random_trials = random_counts()
+    fixtures = boundary_fixtures()
+    q4_faces = quartic_corners(np.asarray(Q4, dtype=complex))
+    q4_error = match_corners(q4_faces, broad_hull_facets(Q4, MESH))
     report = {
         "question": __doc__.splitlines()[0], "command": COMMAND,
         "source": str(Path(__file__).relative_to(ROOT)),
+        "source_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
         "git_head": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
-        "circle_mesh": MESH, "seeds": "deterministic, no random input",
+        "circle_mesh": MESH, "seeds": {"numpy_default_rng": RANDOM_SEED},
         "tolerances": {"height": EPS_HEIGHT, "broad_facet_vertex_chordal": EPS_ANGLE,
                        "ruling_endpoint_chordal": .016, "explicit_partner_chordal": 2e-7},
         "examples_numerical": examples, "quartic_family_numerical": family,
         "additional_low_degree_cases_numerical": extra_shapes,
         "q4_exact_inequalities": rational_q4(),
+        "q4_coefficient_test_max_vertex_distance": q4_error,
+        "root_collision_fixtures": fixtures,
+        "random_count_check": {
+            "trials_per_degree": TRIALS_PER_DEGREE, "degrees": [3, 4, 5],
+            "distribution": "Independent standard Gaussian real and imaginary A_n, divided by n^u with u uniform on [0,2] per cost.",
+            "facet_cutoff": "All three cyclic vertex gaps exceed eight mesh spacings.",
+            "trials": random_trials,
+        },
     }
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     OUTPUT.write_text(json.dumps(report, indent=2, allow_nan=False) + "\n")
     for member in family:
         polygons = [len(face) for face in member["polygon_angles_radians"]]
         print(f't={member["t"]:7g}  polygon vertex counts {polygons}')
-    print(f"{OUTPUT.relative_to(ROOT)}: {len(examples)} examples, {len(family)} family members")
+    print(f"{OUTPUT.relative_to(ROOT)}: {len(examples)} examples, {len(family)} family members, "
+          f"{len(random_trials)} random costs, {len(fixtures)} collision fixtures")
 
 
 if __name__ == "__main__":

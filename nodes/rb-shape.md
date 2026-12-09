@@ -2,12 +2,12 @@
 id: "rb-shape"
 title: "The roof as a surface over the disc"
 status: "draft"
-status_note: "Not yet reviewed."
-depends: "The rebit dictionary. [rf-duality]{.node}, Statements 1–4 (convex-hull and supporting-plane arguments)."
+status_note: "Revised after round 1. Independent review of this revision is pending."
+depends: "The rebit dictionary. [rf-duality]{.node}, Statements 1–2 (convex hulls and supporting planes). [rb-toeplitz]{.node}, Statements 1 and 4 (nonnegative gaps and optimal laws)."
 source: "nodes/rb-shape.md"
 ---
 
-For the cost $\cos 4\theta$, four pure states cost $-1$. Their mixtures fill a square. Beyond each side, a single pair of pure states prepares the cheapest mixture, and the pair moves out towards the rim. A quartic can also have two triangular faces. Between them there must be room for other chords, because two different flat faces cannot even share a vertex.
+For the cost $\cos 4\theta$, four pure states cost $-1$. Their mixtures fill a square. Beyond each side, a single pair of pure states prepares the cheapest mixture, and the pair moves out towards the rim. A quartic can also have two triangular faces. Between them there must be room for other chords, because two different flat faces cannot even share a vertex. Statements 7 and 8 decide the shape from the coefficients for every cubic and quartic, including collisions of contacts. Cubics have a single inequality. Quartics have a finite polynomial root test. On the curved pieces the general answer gives the chord through each rim point. Closed roof formulas here cover quadratics and the special costs in Statements 4 and 5.
 
 ::: {.hyp #H1}
 
@@ -28,6 +28,8 @@ The real cost $f$ is a trigonometric polynomial, with $\widehat f_\ell=(2\pi)^{-
 Under [H1]{.usehyp} and [H2]{.usehyp}, the graph of $R_f$ is the lower boundary of the convex hull of $(\cos\theta,\sin\theta,f(\theta))$. A plane $y(m)=a+\operatorname{Re}(\bar b m)$ below the circle graph has *contacts* at the circle points where $y=f$. The full set where $R_f=y$ is the convex hull of its contacts.
 
 Each point of the **open** disc lies in exactly one such full contact hull for a plane attaining the roof there. It is either a chord with two contacts, or a flat polygon with $r$ contacts as vertices, $3\le r\le k$. This convention assigns polygon sides to their polygon. On a two-contact chord and on the open side of a polygon the unique optimal law has the two endpoints with the usual linear weights. Inside a polygon all laws on its vertices with the prescribed mean are optimal, and some such law uses at most three vertices. The weights are unique in a triangle and nonunique at every interior point of a polygon with four or more vertices.
+
+At each mixed state the roof is affine on a segment passing through the state in its relative interior. Wherever the roof has a Hessian, that matrix has a zero eigenvalue.
 
 Every point on the circumference has the unique law concentrated there and roof value $f(\theta)$. A boundary point belongs to at most one contact hull with more than one vertex. The roof approaches each rim value continuously. An affine cost has its own single piece, the entire disc, and every feasible law is optimal.
 
@@ -51,7 +53,7 @@ There is an affine supporting plane at every lower point above the open disc.
 
 ::: pf
 
-Separate points just below $(m,R_f(m))$ from the compact convex hull by their nearest points in $K$. The unit normals directed into $K$ have a convergent subsequence. Its limit gives a lower supporting plane at the lower point with nonnegative vertical coefficient (compare the separating inequality at the lower point itself). A zero vertical coefficient would support the disc at an interior point. Division by the positive coefficient gives $y$. This is the finite-dimensional argument of [rf-duality]{.node}, Statement 2. Integrating the nonnegative gap $f-y$ gives equality exactly for laws carried by its zeros, as in Statement 3(a,b) there.
+Separate points just below $(m,R_f(m))$ from the compact convex hull by their nearest points in $K$. The unit normals directed into $K$ have a convergent subsequence. Its limit gives a lower supporting plane at the lower point with nonnegative vertical coefficient (compare the separating inequality at the lower point itself). A zero vertical coefficient would support the disc at an interior point. Division by the positive coefficient gives $y$. This is the finite-dimensional argument of [rf-duality]{.node}, Statement 2. For a supporting plane, [rb-toeplitz]{.node}, Statement 4, characterises the optimal laws as exactly the feasible laws carried by its contacts.
 :::
 :::
 
@@ -61,7 +63,7 @@ The contact hull and all its optimal laws follow from the zeros.
 
 ::: pf
 
-Multiplying $g=f-y$ by $w^k$, $w=e^{i\theta}$, gives a nonzero polynomial in $w$ of degree $2k$. Every circle zero has even multiplicity, since $g$ is real and nonnegative and $dw/d\theta=iw\ne0$. Thus there are at most $k$ distinct contacts. This is also the zero count of [rb-toeplitz]{.node}, Statement 1 (not yet reviewed). Strict convexity of the disc makes every contact a vertex of their hull. Step 2 gives the characterisation of laws. A polygon triangulates from any one vertex. A triangle's barycentric weights are unique by affine independence. To give every vertex positive weight at an interior mean of an $r$-gon, subtract a small share of the vertex centroid and renormalise the remaining mean, which is still inside. For $r>3$ an affine dependence then permits small weight changes in both directions. On an open side only its two endpoints can receive mass, by evaluating the linear function maximised on that side.
+For a non-affine cost, [rb-toeplitz]{.node}, Statement 1, bounds the number of zeros of the nonnegative gap by $k$. By Step 2 their convex hull is precisely the set where the plane attains the roof. Strict convexity of the disc makes every contact a vertex. The three-atom bound is [rb-toeplitz]{.node}, Statement 4. A triangle's barycentric weights are unique by affine independence. To give every vertex positive weight at an interior mean of an $r$-gon, subtract a small share of the vertex centroid and renormalise the remaining mean, which is still inside. For $r>3$ an affine dependence then permits small weight changes in both directions. On an open side only its two endpoints can receive mass, by evaluating the linear function maximised on that side.
 :::
 :::
 
@@ -83,18 +85,18 @@ At every $d\not\equiv0$ this is strictly decreasing with $u$. If a lower plane m
 
 ::: pf
 
-Steps 1–4 give the covering and uniqueness. Any open part on which the roof agrees with an affine function lies in a single contact hull because a supporting plane at an interior point of that part must agree with the affine function in both slope directions. At every mixed state the roof is affine along a nontrivial segment passing through the state in its relative interior. Thus wherever a Hessian exists it has a zero direction, even when the transverse curvature is positive.
+Steps 1–4 give the covering and uniqueness. Any open part on which the roof agrees with an affine function lies in a single contact hull because a supporting plane at an interior point of that part must agree with the affine function in both slope directions. At every mixed state the roof is affine along a nontrivial segment passing through the state in its relative interior. The second derivative in that direction is zero. Convexity makes the Hessian positive semidefinite wherever it exists, so the direction belongs to its kernel.
 :::
 :::
 :::
 
 ::: {.statement title="2. How many flat polygons"}
 
-Let $r_j$ be the vertex counts of the distinct polygonal pieces. If $U$ is the number of changes from negative to positive of $f'''+f'$ around the circle in increasing angle, then
+Assume [H1]{.usehyp} and [H2]{.usehyp} with actual degree $k\ge2$. When at least one polygon is present, let $r_j$ be the vertex counts of the distinct polygons and $U$ the number of local minima of $f+f''$ around the circle. Then
 $$
-\sum_j(r_j-2)\ \le\ U-2\ \le\ k-2
+\sum_j(r_j-2)\ \le\ U-2\ \le\ k-2 .
 $$
-when at least one polygon is present. In particular there are at most $k-2$ polygons. The count with weights is sharp, and the count of polygons is sharp as well.
+Here $U$ counts upward sign changes of the derivative $f'''+f'$. Adding an affine cost changes $f+f''$ only by a constant. For the lifted curve $\gamma=(\cos\theta,\sin\theta,f)$, expanding $\det(\gamma',\gamma'',\gamma''')$ gives $f'''+f'$. Dividing by the positive $|\gamma'\times\gamma''|^2$ gives the torsion, which measures the signed twist of the curve. In particular there are at most $k-2$ polygons. The count with weights is sharp, and the count of polygons is sharp as well.
 
 :::
 
@@ -132,7 +134,7 @@ The degree controls the total, and both bounds can be attained.
 
 The nonzero trigonometric polynomial $f'''+f'$ has at most $2k$ zeros. Upward and downward sign changes alternate. Steps 1 and 2 give the bound for every finite selection, so also finiteness. For $f=\cos k\theta$ the plane of height $-1$ gives one $k$-gon when $k\ge3$, attaining the weighted count.
 
-For the unweighted count, start with these $k$ equally spaced minima and perturb the cost to $\cos k\theta+\epsilon h(\theta)$. Choose the trigonometric polynomial $h$ to equal $-1$ at the first minimum $\alpha$ and $0$ at the other minima, for instance $h=-|\sum_{\ell=0}^{k-1}e^{i\ell(\theta-\alpha)}|^2/k^2$. On the finite set of vertices these first-order heights give $k-2$ strict triangular lower faces. Indeed the plane through the lowered vertex and either consecutive pair among the other $k-1$ is zero on that pair's line and negative at every remaining vertex. Here a triangulation by diagonals from one vertex is used only for the finite set.
+For the unweighted count, start with these $k$ equally spaced minima and perturb the cost to $\cos k\theta+\epsilon v(\theta)$. Choose the trigonometric polynomial $v$ to equal $-1$ at the first minimum $\alpha$ and $0$ at the other minima, for instance $v=-|\sum_{\ell=0}^{k-1}e^{i\ell(\theta-\alpha)}|^2/k^2$. On the finite set of vertices these first-order heights give $k-2$ strict triangular lower faces. Indeed the plane through the lowered vertex and either consecutive pair among the other $k-1$ is zero on that pair's line and negative at every remaining vertex. Here a triangulation by diagonals from one vertex is used only for the finite set.
 
 For each of those triangles, adjust its three angles and its plane so that values and angular slopes agree. At $\epsilon=0$ the linearised value equations in the plane coefficients are invertible because the three vertices are noncollinear. The angular changes drop out of these equations at the minima. In the three derivative equations their coefficients are $k^2$ on the diagonal. Thus the six equations $G(X,\epsilon)=0$ give nearby adjusted angles and plane coefficients $X$. For the local existence argument take the invertible derivative $J=G_X(X_0,0)$ and iterate $X\mapsto X-J^{-1}G(X,\epsilon)$ on a small closed ball about the old solution $X_0$. By continuity its derivative in $X$ has norm below $1/2$ there, and for small $\epsilon$ it moves the centre by less than half the radius. Iteration stays inside and converges by a geometric series to the unique zero. The displacement is $O(\epsilon)$ by the same series. Expanding $G$ at $(X_0,0)$ then gives the first derivative of the solution there. The plane's first derivative in $\epsilon$ is the finite triangular plane just described. Around every old minimum the residual still has positive second derivative. Its local minimum is zero at the three chosen contacts, and at each other old minimum its local minimum value has strictly positive first derivative in $\epsilon$. Away from these neighborhoods the original residual has a positive minimum. Thus all $k-2$ triangles are true lower faces for sufficiently small $\epsilon>0$. For $k=2$ the bound is attained by every genuine quadratic.
 :::
@@ -151,7 +153,7 @@ This gives the degree bound and its sharpness for every $k\ge2$.
 
 ::: {.statement title="3. The other end of the chord"}
 
-For an angle $\alpha$, the other contacts can be found by maximising a single trigonometric polynomial of degree $k-1$ in the relative angle $d$.
+Under [H1]{.usehyp} and [H2]{.usehyp} with $k\ge2$, fix a rim angle $\alpha$. The other contacts can be found by maximising a single trigonometric polynomial of degree $k-1$ in the relative angle $d$.
 $$
 \begin{aligned}
 B_\alpha(d)&=\frac{f(\alpha)+f'(\alpha)\sin d-f(\alpha+d)}{1-\cos d},
@@ -160,9 +162,9 @@ B_\alpha(d)&=2\operatorname{Re}\sum_{n=1}^{k}\widehat f_n e^{in\alpha}
 \left(n+2\sum_{j=1}^{n-1}(n-j)e^{ijd}\right).
 \end{aligned}
 $$
-The plane through $p_\alpha$ with radial slope $\max B_\alpha$ has precisely $p_\alpha$ and the $p_{\alpha+d}$ for its nonzero maximisers as contacts. Thus a rim point either has a unique partner, is a polygon vertex, or is an endpoint where chords shrink to a point. Call the latter a *singleton*. These three possibilities and the maximisation rule include multiple roots.
+The plane through $p_\alpha$ with radial slope $\max B_\alpha$ has precisely $p_\alpha$ and the $p_{\alpha+d}$ for its nonzero maximisers as contacts. Thus a rim point either has a unique partner, is a polygon vertex, or is an endpoint where chords shrink to a point. Call the latter a *singleton*. The rule includes contacts of order four or more.
 
-Remove the polygon vertices and the singletons from the circle. The remaining open arcs are paired. On a paired pair of arcs, the chord endpoints move continuously in opposite circular orders, from one limiting chord or point to the other. The limiting objects are polygon sides and singletons. The motion is smooth when both contact zeros are double. Chords in one family can change direction. Each lifted chord is straight, as is every affine projection of it (a projection can also be a point). No open part of the non-affine roof is ruled by chords all sharing a boundary point. In the affine case all chords are optimal and an open disc can indeed be swept by chords from a fixed rim point.
+Remove the polygon vertices and the singletons from the circle. The remaining open arcs are paired. On a paired pair of arcs, the chord endpoints move continuously in opposite circular orders, from one limiting chord or point to the other. The limiting objects are polygon sides and singletons. The motion is smooth when both contact zeros are double. Chords in one family can change direction. No open part of the non-affine roof is ruled by chords all sharing a boundary point. In the affine case all chords are optimal and an open disc can indeed be swept by chords from a fixed rim point.
 
 :::
 
@@ -179,7 +181,7 @@ $$
 \frac{2v(v^n-1)-n(v^2-1)}{(v-1)^2}
 =n+2\sum_{j=1}^{n-1}(n-j)v^j.
 $$
-This gives the displayed polynomial, whose top coefficient is nonzero. Its maximum can be found among the zeros of its derivative, obtained by clearing negative powers of $v$ and keeping roots on the unit circle. The contact rule follows. The maximum is continuous in $\alpha$ by uniform continuity of $B$ on the two circles.
+This gives the displayed polynomial, whose top coefficient is nonzero. Its maximum can be found among the zeros of its derivative, obtained by multiplying by $v^{k-1}$ and keeping the unit roots of the resulting polynomial of degree $2k-2$. The contact rule follows. The maximum is continuous in $\alpha$ by uniform continuity of $B$ on the two circles.
 :::
 :::
 
@@ -224,7 +226,7 @@ The lifted mixtures interpolate both coordinates and cost on one line. The uniqu
 
 ::: {.statement title="4. All quadratics and the two regular polygons"}
 
-For $k=2$, choose $\alpha$ so $\widehat f_2=|\widehat f_2|e^{-2i\alpha}$ and put $u=\operatorname{Re}(e^{-i\alpha}m)$. Then
+Assume [H1]{.usehyp} and [H2]{.usehyp}. For actual degree $k=2$, choose $\alpha$ so $\widehat f_2=|\widehat f_2|e^{-2i\alpha}$ and put $u=\operatorname{Re}(e^{-i\alpha}m)$. Then
 $$
 R_f(m)=\widehat f_0+2\operatorname{Re}(\widehat f_1 m)
        -2|\widehat f_2|+4|\widehat f_2|u^2 .
@@ -277,13 +279,11 @@ Statement 1 gives the optimal laws and excludes other two-dimensional pieces. Th
 :::
 :::
 
-**Possible shapes in low degree.** A cubic has zero or one triangle. A quartic has zero polygons, one triangle, one quadrilateral, or two triangles. These exhaust Statement 2 and all occur. To realise a genuine cubic with no polygon, add a sufficiently small nonzero multiple of $\cos3\theta$ to $\cos2\theta$. To realise a quartic with just one triangle, perturb $\cos3\theta$ by a sufficiently small nonzero multiple of $\cos4\theta$. Its triangle persists by the same value-and-slope argument as Statement 2, Step 3. In both perturbations the number of upward changes of $f'''+f'$ stays that of the initial harmonic. Indeed outside small neighborhoods of its simple zeros its sign persists, and within each neighborhood the derivative keeps its sign and the endpoint values have opposite signs. The remaining cases follow from Statements 4 and 5. For arbitrary coefficients in these degrees, Statement 3 gives all vertices, chords and prices, including tilted triangles.
-
 ## A square splits and the triangles disappear
 
 ::: {.statement title="5. A quartic transition, including the intervening chords"}
 
-Let $f_t(\theta)=-\cos4\theta+t\cos2\theta$, $t\in\mathbb R$. At $t=0$ the square has corners $1,i,-1,-i$ and Statement 4 applies after rotation. For $0<t<20$, let $a\in(0,1)$ solve $t=8a+12a^2$ and let $\eta=\arccos a$. The right triangle has vertices at angles $0,\eta,-\eta$, and the left triangle is its negative. On each, the roof is the plane interpolating the three costs. The open strip $|z|<a$ between them is ruled by the parallel chords $z=\text{constant}$, with roof
+Under [H1]{.usehyp} and [H2]{.usehyp}, take the degree-four cost $f_t(\theta)=-\cos4\theta+t\cos2\theta$, $t\in\mathbb R$. At $t=0$ the square has corners $1,i,-1,-i$ and Statement 4 applies after rotation. For $0<t<20$, let $a\in(0,1)$ solve $t=8a+12a^2$ and let $\eta=\arccos a$. The right triangle has vertices at angles $0,\eta,-\eta$, and the left triangle is its negative. On each, the roof is the plane interpolating the three costs. The open strip $|z|<a$ between them is ruled by the parallel chords $z=\text{constant}$, with roof
 $$
 F_t(z)=-8z^4+(8+2t)z^2-1-t .
 $$
@@ -329,7 +329,7 @@ $$
 $$
 This follows by writing the affine function as $A+B\cos(\theta-\beta)+C\sin(\theta-\beta)$. For $\cos n\theta$ the difference of the two sides is $2\sin(n\beta)$ times $n\cos(n\delta)\sin\delta-\sin(n\delta)\cos\delta$. This last expression is $-\sin^3\delta$ times the derivative, in $s=\cos\delta$, of $\sin(n\delta)/\sin\delta$. For $n=2,4$ the two ratios are $2s$ and $8s^3-4s$. Consequently $t=(24s^2-4)\cos2\beta$, using $0<\beta<\eta<\pi/2$.
 
-All intermediate $s$ occur. As an interior mean moves in the cap, its chord endpoints vary continuously as an unordered pair. Indeed any limiting pair must span its limiting mean and must be contacts of one plane by Statement 3, Step 1. An interior mean in the cap has only one such chord. At the open side the two limiting endpoints must be the endpoints of the side. The rim arc contains a singleton, since otherwise the partner map would be a fixed-point-free involution of this same open interval, excluded in Statement 3. Approaching that singleton shrinks the chord. The cap is connected, so $s$ ranges from $\cos(\eta/2)$ to $1$, including the two limits. At each $s$ the equation has precisely one $\beta$ in the cap. This proves sufficiency as well as necessity.
+All intermediate $s$ occur. As an interior mean moves in the cap, its chord endpoints vary continuously as an unordered pair. Indeed any limiting pair must span its limiting mean and must be contacts of one plane by Statement 3, Step 1. An interior mean in the cap has only one such chord. At the open side the two limiting endpoints must be the endpoints of the side. The rim arc contains a singleton, since otherwise the partner map would be a fixed-point-free involution of this same open interval, excluded in Statement 3. Approaching that singleton shrinks the chord. The cap is connected, so $s$ ranges from $\cos(\eta/2)$ to $1$, including the two limits. As $s$ increases, $t/(24s^2-4)$ decreases from $t/(8+12a)=a$ to $t/20$, with $0<t/20<a<1$. At the side $\beta=\delta=\eta/2$. At each $s$ the equation has precisely one $\beta$ in the cap. This proves sufficiency as well as necessity.
 :::
 :::
 
@@ -346,7 +346,7 @@ The limit $a\downarrow0$ gives the two halves of the square and $a\uparrow1$ col
 
 ::: {.statement title="6. Two different triangles for the specified cost"}
 
-Write the project's $\mathtt{q4}$ as $f(\theta)=\operatorname{Re}\sum_{n=1}^4 A_n w^n$, $w=e^{i\theta}$, with
+Under [H1]{.usehyp} and [H2]{.usehyp}, take the quartic $\mathtt{q4}$ defined by the `cost` entry in `runs/rebit/core/pictures/q4.json`. Write it as $f(\theta)=\operatorname{Re}\sum_{n=1}^4 A_n w^n$, $w=e^{i\theta}$, with $A_n=2\widehat f_n$ and
 $$
 (A_1,A_2,A_3,A_4)
 =\left(\tfrac1{10},\,\tfrac{4-3i}{10},\,\tfrac{5+2i}{10},\,\tfrac{12-5i}{20}\right).
@@ -405,9 +405,206 @@ Step 1 puts both means in polygon interiors. Step 2 forces distinct polygons. Tw
 :::
 :::
 
+## Deciding the shape from the coefficients
+
+::: {.statement title="7. The triangle of a cubic"}
+
+Under [H1]{.usehyp} and [H2]{.usehyp} with actual degree $k=3$, form
+$$
+S=-\frac{\widehat f_2}{2\widehat f_3},\qquad
+P=-\frac{\overline{\widehat f_3}}{|\widehat f_3|},\qquad
+q(w)=w^3-Sw^2+P\bar S w-P .
+$$
+There is a flat triangle exactly when $q$ has three distinct unit roots. Equivalently,
+$$
+D(S,P)=|S|^4-8\operatorname{Re}(S^3\bar P)+18|S|^2-27<0 .
+$$
+Its corners are the roots and its plane on the circle is $y=f-|\widehat f_3||q|^2$. The inequality describes the interior of a three-cusped curve (a deltoid) in the $S$-plane. On the smooth part of the curve two corners coincide and the contact hull of this plane is a chord. At a cusp they all coincide at a singleton. Outside the curve the roof has only chords and their rim limits. Statement 3 gives the intervening chords in every case.
+
+:::
+
+::: proof
+
+::: {.step #p7-s1}
+
+Three contacts determine the squared factor and its scale.
+
+::: pf
+
+By [rb-toeplitz]{.node}, Statement 1, the gap of a triangular plane is a positive multiple of $|q|^2$, where the monic cubic $q$ has the three contacts as roots. If their sum is $S$ and product is $P$, their pairwise products sum to $P\bar S$, giving the displayed $q$. On the circle $\overline{q(w)}=-\bar P w^{-3}q(w)$. The top two coefficients of $|q|^2$ are therefore $-\bar P$ and $2\bar P S$, in decreasing order. Matching them to $\widehat f_3,\widehat f_2$ fixes the positive multiplier, $P$ and $S$ as stated. Conversely, for these choices the same polynomial identity holds by its coefficients. Subtracting $|\widehat f_3||q|^2$ leaves only the constant and first harmonics. This is a lower plane, and its contacts are exactly the unit roots. Statement 1 identifies their hull.
+:::
+:::
+
+::: {.step #p7-s2}
+
+The discriminant separates the circle-root configurations.
+
+::: pf
+
+Choose any $\eta^3=P$ and write $w=\eta v$, $A=S/\eta$. The new monic polynomial is $v^3-Av^2+\bar A v-1$. Its roots come in pairs $v,1/\bar v$, counting multiplicity. Expanding the product of the three squared pairwise differences (the discriminant) gives $|A|^4-8\operatorname{Re}(A^3)+18|A|^2-27=D(S,P)$. At a repeated root the discriminant vanishes. Such a root $u$ must be on the circle since a repeated off-circle pair would require degree four. The third root is $u^{-2}$, so the zero set is exactly $S=\eta(2u+u^{-2})$, $|u|=1$.
+
+Along the ray $A=R e^{i\phi}$ the radial derivative of $D$ is $4R((R-3)^2+6R(1-\cos3\phi))$. Thus $D$ increases strictly from $-27$ to infinity on each ray. The parametrisation has three cusps at $u^3=1$ (there $2e^{it}+e^{-2it}=3-3t^2+it^3+O(t^4)$ after rotation). Away from this boundary, simple roots vary continuously and an isolated unit root stays on the circle: its reciprocal conjugate must be the same nearby root. Starting at $A=0$ gives three distinct unit roots throughout the interior. Starting at $|A|>3$ rules them out throughout the exterior, since three unit numbers cannot have such a sum.
+:::
+:::
+
+::: {.step .qed}
+
+::: pf
+
+Steps 1 and 2 give the sign test and the corners. With exactly two distinct unit roots the limiting plane has two contacts. At a triple root its gap has order six, so its slope equals $B_\alpha(0)=-f''(\alpha)$ at its only contact. Statement 3 makes that point a singleton. Both open regimes occur, for instance at $S=0$ and at $|S|>3$.
+:::
+:::
+:::
+
+::: {.statement title="8. All quartic shapes and a finite test for their corners"}
+
+Under [H1]{.usehyp} and [H2]{.usehyp} with actual degree $k=4$, the possibilities are no polygon, one triangle, two triangles, or one quadrilateral. All four occur.
+
+To decide for a given cost, rotate the angular origin by $\phi$ such that $e^{4i\phi}\widehat f_4=|\widehat f_4|$ and divide the cost by $|\widehat f_4|$. In the following formulas $\widehat f_n$ are the resulting coefficients, so $\widehat f_4=1$. Put $b=\widehat f_3/2$, $c=\widehat f_2$. A quadrilateral has a short test of its own. It occurs exactly when $h=(c-b^2)/2$ is real and
+$$
+w^4+bw^3+hw^2+\bar b w+1
+$$
+has four distinct unit roots. They are its corners.
+
+The following test finds all polygons, including triangles. For a unit number $p$ and a real $r\ge1$ put
+$$
+\begin{aligned}
+a(p)&=2(bp+p^4),&
+d(p)&=(c-b^2)p^2+2\bar b p^3-1,\\
+S&=-b-r\bar p,&
+Q(w)&=w^3-Sw^2+p\bar S w-p .
+\end{aligned}
+$$
+Keep exactly the solutions of
+$$
+3r^2+a(p)r+d(p)=0,\qquad D(S,p)<0 ,
+$$
+where $D$ is the real polynomial of Statement 7. There are finitely many candidates, given explicitly in Step 2. Each solution gives one set of corners: take the three roots of $Q$, and at $r=1$ also include $\bar p$. Count each distinct set once. The plane on the normalised rim is
+$$
+y=f-|Q(w)|^2\bigl(2r-2\operatorname{Re}(pw)\bigr).
+$$
+Rotate the corners back by $e^{i\phi}$ and restore the cost scale for the heights. Off the polygons, Statements 1 and 3 give the price by linear interpolation of the chord ends. At each rim angle the polynomial for the partner has degree six for quartics and four for cubics.
+
+:::
+
+::: proof
+
+::: {.step #p8-s1}
+
+Three chosen contacts leave a nonnegative factor of degree one.
+
+::: pf
+
+By [rb-toeplitz]{.node}, Statement 1, the gap is the squared modulus of a degree-four polynomial. First suppose all four roots lie on the circle. Write the gap as $t|V|^2$ with $V$ monic and $t>0$. Its fourth harmonic is $t$ times the conjugate of the product of the roots, so the normalisation forces $t=1$ and product $1$. Thus $V=w^4+Bw^3+Hw^2+\bar B w+1$ with $H$ real, and $|V|^2=w^{-4}V^2$ on the circle. Its next coefficients $2B,B^2+2H$ force $B=b,H=h$. Conversely with these coefficients and four distinct unit roots, $f-|V|^2$ is affine with exactly those four contacts.
+
+Now select any three distinct corners of a polygon. Factor out their monic cubic $Q$ and write $p$ for their product and $S$ for their sum. The remaining squared modulus of a linear polynomial is a real first harmonic plus a constant. Since the fourth coefficient of the gap is $1$ and the third coefficient of $|Q|^2$ is $-\bar p$, the remaining factor is $2r-pw-\bar p w^{-1}$. Its minimum is $2r-2$, hence $r\ge1$.
+
+As in Statement 7, $|Q|^2=-\bar p w^{-3}Q^2$. Multiplying by the remaining factor gives the third and second coefficients of the gap as
+$$
+-2S-2r\bar p,\qquad
+S^2+2p\bar S+4r\bar p S+\bar p^2 .
+$$
+Setting these equal to $2b,c$, substituting $S=-b-r\bar p$, and multiplying the second equation by $p^2$ gives the quadratic in $r$ in the statement. Conversely, the sign test makes the three roots distinct and on the circle. The three matched coefficients and their conjugates then make $y$ affine, and $r\ge1$ makes it a lower plane. The remaining factor has a unit zero precisely when $r=1$, and that zero is $\bar p$. This also covers a triangle with order-four contact at one corner and a quadrilateral counted from different triples.
+:::
+:::
+
+::: {.step #p8-s2}
+
+One polynomial of degree sixteen lists all candidate products $p$.
+
+::: pf
+
+For a polynomial $h$ put $h^*(p)=\overline{h(1/\bar p)}$, a polynomial in $p^{-1}$. Set $L=a-a^*$ and $M=d-d^*$. For unit $p$, subtraction of the conjugate quadratic gives $Lr+M=0$. Every candidate is a unit root of the ordinary polynomial
+$$
+E(p)=p^8\bigl(3M^2-aML+dL^2\bigr).
+$$
+Indeed, for $L\ne0$ this is the quadratic with $r=-M/L$ substituted and denominators cleared. For $L=0$ the equations require $M=0$; then take all real roots of the original quadratic. In both cases enforce the original equation, $r\ge1$ and $D<0$.
+
+To check the degree even for special inputs, $L=-2p^{-4}+O(p^{-1})$, $M=O(p^{-3})$, $a=O(p)$ and $d=-1+O(p^2)$ at zero. Thus the lowest term in parentheses is $-4p^{-8}$. The expression in parentheses is fixed by the star operation: replacing $a,d$ by $a-L,d-M$ and $L,M$ by $-L,-M$ leaves it unchanged. The highest term is therefore $-4p^8$. In particular the candidate polynomial never vanishes identically.
+:::
+:::
+
+::: {.step #p8-s3}
+
+Each possible list of polygons occurs.
+
+::: pf
+
+By Statement 2 the sum of the numbers of corners minus two per polygon is at most two. Statement 5 supplies a quadrilateral, two triangles and no polygon. For a single triangle take $f=(1-\cos3\theta)(1+\epsilon\cos\theta)$ with $\epsilon>0$ sufficiently small. Its zero plane contacts exactly the three cube roots of unity for $\epsilon<1$. At $\epsilon=0$ the function $f'''+f'$ is $-24\sin3\theta$, with six simple zeros. Choose disjoint short closed intervals about them on which its derivative has constant strict sign. On the complement its absolute value has a positive minimum. The perturbed function and its derivative converge uniformly to the original ones. Consequently each interval still contains exactly one crossing (opposite endpoint signs and strict monotonicity) and the complement contains none. Hence $U=3$, and Statement 2 allows only the displayed triangle. The product has actual degree four for $\epsilon>0$.
+:::
+:::
+
+::: {.step .qed}
+
+::: pf
+
+Step 1 recovers every polygon from any three of its corners and constructs a supporting plane from every retained solution. Step 2 gives a finite calculation including multiple roots. Step 3 exhausts the possibilities. The chord calculation uses Statement 3, Step 1, at the actual degree.
+:::
+:::
+:::
+
+## Counting the singletons
+
+::: {.statement title="9. The supporting slopes form a tree"}
+
+Under [H1]{.usehyp} and [H2]{.usehyp} with $k\ge2$, take the slope $b$ of the plane with radial slope $\max B_\alpha$ in Statement 3 at each rim point. These slopes form a finite tree embedded in the $b$-plane. Each paired family of chords gives one edge, an $r$-gon gives a vertex of degree $r$, and the leaves correspond one-to-one to singletons. Consequently
+$$
+\#\{\text{singletons}\}=2+\sum_j(r_j-2).
+$$
+Each singleton is a local minimum of $f+f''$. A tangent to a smooth edge, wherever its velocity is nonzero, is perpendicular to the corresponding chord.
+
+:::
+
+::: proof
+
+::: {.step #p9-s1}
+
+The sets of rim points giving the same slope are exactly the contact sets of Statement 3.
+
+::: pf
+
+The slope at $\alpha$ is $b(\alpha)=p_\alpha(\max B_\alpha+i f'(\alpha))$, continuous by Statement 3. Once $b$ is given, touching the rim fixes the plane's constant to $\min_\theta(f(\theta)-\operatorname{Re}(\bar b p_\theta))$. Thus equal slopes give equal planes. Conversely, at any vertex of a contact hull with at least two vertices, Statement 1, Step 4, forces that plane to be the one selected by Statement 3. Singletons give the remaining one-point sets.
+:::
+:::
+
+::: {.step #p9-s2}
+
+The paired arcs give the edges and determine their endpoint degrees.
+
+::: pf
+
+By Statement 3 there are finitely many pairs of open arcs. One arc from each pair maps injectively to the slopes of its chords by Step 1, and its partner maps onto the same set. Its two limits are sides of polygons or singletons. Take one closed interval for each pair and identify endpoints giving the same limiting slope. Step 1 and continuity give a continuous bijection from this finite graph to the slope image. It has a continuous inverse because its domain is compact and disjoint compact sets in the plane have positive distance.
+
+At a singleton, the two adjacent arcs must be paired because their partners tend to that same point and no arc pairs with itself. They give a single incident end. At an $r$-gon, the two arcs approaching the endpoints from outside any one side pair there, by the one-sided limits in Statement 3. Each side gives one incident end, and these use all the approaches to the $r$ vertices.
+:::
+:::
+
+::: {.step #p9-s3}
+
+Every open edge disconnects the graph when cut at an interior point.
+
+::: pf
+
+The image of the whole circle is connected. The inverse image of an interior edge point consists of the two ends of its chord. Removing them cuts the circle into two nonempty open arcs. Their images are disjoint: a contact set meeting both arcs would span a chord crossing the removed chord, contrary to Statement 1. Each image is closed relative to the graph with the edge point deleted, since the only extra limits from the closed rim arc could be the deleted slope. Thus the cut disconnects the graph. A connected finite graph with this property has no cycle and is a tree.
+:::
+:::
+
+::: {.step .qed}
+
+::: pf
+
+Apply the leaf count in Statement 2, Step 2, with the degrees from Step 2 above. At a singleton the nonnegative gap $g=f-y$ has a zero of even order $j\ge4$ by Statement 3, Step 2. In the local angular coordinate $t$ its leading term is $Ct^j$ with $C>0$. Thus $g'''+g'=f'''+f'$ changes from negative to positive there, giving the minimum. Along a smoothly moving pair of contacts $w_1,w_2$, differentiate $a+\operatorname{Re}(\bar b w_j)=f(\arg w_j)$. Tangency cancels the terms involving the motion of $w_j$. Subtracting the two identities gives $\operatorname{Re}(\overline{b'}(w_2-w_1))=0$.
+:::
+:::
+:::
+
 ## Prior work and checks
 
-Sanyal, Sottile and Sturmfels, *Orbitopes*, Theorem 5.2 and Corollary 5.3, represent the convex hull of a trigonometric curve as a linear image of a set of positive matrices. Their Corollary 5.4 describes the faces before projection, indexed by subsets of at most $k$ circle points. Our three coordinates keep the first harmonic and the chosen cost. For this projection a lower plane must leave all harmonics of $f$ above the first unchanged in its gap. Statements 2 and 3 count and locate the faces surviving that constraint. The underlying moment and convex-hull descriptions are classical. [Local copy, §5.1](../refs/sanyal-2011-orbitopes-0911.5436/paper.pdf)
+Sanyal, Sottile and Sturmfels, *Orbitopes*, Theorem 5.2 and Corollary 5.3, represent the convex hull of a trigonometric curve as a linear image of a set of positive matrices. Their Corollary 5.4 indexes the faces before projection by subsets of at most $k$ circle points. Figure 3 (left) is exactly the quadratic lift $(\cos\theta,\sin\theta,\cos2\theta)$ of Statement 4. The right panel and its accompanying text describe triangular faces of a different space curve. In our projection, the lower plane leaves every harmonic above the first unchanged in its gap. Statements 7 and 8 use those prescribed coefficients to recover the corners. [Local copy, §5.1](../refs/sanyal-2011-orbitopes-0911.5436/paper.pdf)
+
+The prior-work search for Statement 2 covered *Orbitopes* and the literature on Sedykh's four-vertex theorem, torsion sign changes and supporting polygons. Ghomi's *Boundary torsion and convex caps of locally convex surfaces*, Lemma 2.2, bounds the weighted count for a partition of the circle by noncrossing contact sets. Note 2.5 gives the equality criterion for finitely many singleton parts, and Note 2.6 describes the corresponding tree for centres of maximal inscribed circles. Theorem 6.16 gives at least $2(T+2)$ torsion sign changes for maximal caps of weighted count $T$. We treat Statements 2 and 9 as circle-roof versions of classical vertex-counting results. The direct calculation here identifies the derivative, bounds the count by the Fourier degree and exhibits costs attaining both bounds. [Ghomi, §§2.1–2.2 and Theorem 6.16](https://arxiv.org/pdf/1501.07626)
+
+The deltoid for sums of three unit numbers of product one is also classical. Bakry and Zribi give the boundary equation and the map $Z=(u_1+u_2+u_3)/3$ in equations (3.2) and (3.4). In Statement 7 the cost determines both the sum and the product, so that the same curve detects a flat triangle. [Bakry and Zribi, §3](https://www.numdam.org/item/AFST_2016_6_25_1_65_0.pdf)
 
 ::: check
 
@@ -415,9 +612,13 @@ Sanyal, Sottile and Sturmfels, *Orbitopes*, Theorem 5.2 and Corollary 5.3, repre
 
 The largest height differences against the sampled hull were $2.18\times10^{-6}$ or less for the four named costs and $1.28\times10^{-5}$ or less for the eleven family members, against a tolerance of $2\times10^{-5}$. The largest distance between tested ruling endpoints and sampled facet vertices for the four named costs was below $7.11\times10^{-4}$ in the unit disc. The run lists the vertices and representative ruling angles, including at the transitions, and records the tolerances and the point selections. These discrepancies and the computed coordinates are numerical. The four rational lower bounds and the strict midpoint gap are exact.
 
+The same file records the seed and all trials in **random_count_check**. For 48 costs at each of degrees three, four and five, the script counts well-separated triangles of the sampled lower hull (an $r$-gon contributes $r-2$). It counts the local minima of $f+f''$ from the roots of its derivative and checks each for a unique radial maximum at zero. Both the bound of Statement 2 and the equality of Statement 9 held in all 144 trials. In 32 trials the bound was strict. In the 96 cubic and quartic trials the coefficient tests of Statements 7 and 8 also matched the hull count, with largest corner displacement below $5.11\times10^{-4}$ on the unit disc.
+
+The boundary cases in **root_collision_fixtures** include an ordinary point and a cusp of the cubic deltoid, a square, an asymmetric quadrilateral, a triangle with a repeated contact root, and a chord with two order-four contacts. For the rational quartics the check removes repeated factors of the candidate polynomial exactly before locating its roots numerically. It checks the short quadrilateral criterion separately. The asymmetric example tests the phases of the complex coefficients. The full quartic test also recovers the corners for the project's generic cost.
+
 :::
 
-**Domain and seed corrections.** The covering and count use a non-affine trigonometric polynomial. For an affine cost the touching gap may vanish identically, giving infinitely many contacts and optimal laws with densities. Even for a genuine quadratic, the two distinct atoms in the seed's §5 occur only in the open disc. The flat triangle and square in §5 are correct. Independent review of this node is pending.
+**Domain and seed corrections.** The covering and count use a non-affine trigonometric polynomial. For an affine cost the touching gap may vanish identically, giving infinitely many contacts and optimal laws with densities. Even for a genuine quadratic, the two distinct atoms in the seed's §5 occur only in the open disc. The flat triangle and square in §5 are correct. Round 1 requested the low-degree classification. The revision is pending independent review.
 
 **Proposed dictionary entries.** None. The radial slope and partner map are defined locally.
 
@@ -428,3 +629,15 @@ For a qubit the graph lies over a sphere and means fill a ball. A smooth non-aff
 ## Is this the natural form?
 
 For a mean already in hand, the useful object is its optimal ensemble. To draw the whole surface, start at a pure state instead. Its value and tangential derivative are given, leaving just the radial slope to determine. The first slope that clears the whole boundary gives the other endpoint or all the corners at once. Counting the changes of sign of $f'''+f'$ then bounds how often those corners can occur, before a single plane has been computed.
+
+## Review r1: responses
+
+1. Replaced the low-degree sketch with Statements 7 and 8. The cubic discriminant locates the deltoid and distinguishes a collision on its smooth boundary from a triple collision at a cusp. For quartics the short four-corner test and the degree-sixteen candidate polynomial decide all four shapes, including multiple contacts. Each shape has an example. Statement 3 supplies the chords for general coefficients. Statement 9 develops candidate 2 of `explore/rebit/ideas-neon.md`, the tree of supporting slopes and its singleton count.
+2. Added [rb-toeplitz]{.node} to the dependencies. Statement 1 cites its Statements 1 and 4 for the zero count and optimal laws.
+3. Named [H1]{.usehyp}, [H2]{.usehyp} and the degree or fixed cost in Statements 2–9. Statement 2 specifies when the selection of polygons must be nonempty.
+4. Added seeded random tests of the weighted bound, the singleton count and both coefficient tests, with collision cases tested separately. The run identifies its base commit and the digest of the actual check script.
+5. Statement 2 identifies $U$ with the local minima of $f+f''$ and relates its derivative to the signed twisting of the lifted curve.
+6. Added Figure 3 of *Orbitopes*, the Bose-type counts in Ghomi and the classical deltoid parametrisation. The prior-work paragraph records the search and attributes the counting principle.
+7. Renamed the perturbation in Statement 2, specified contact order in Statement 3 and removed the projection aside. Statement 1 now states the Hessian consequence and uses positive semidefiniteness in its proof.
+8. The ratio decreases as $s$ increases, so the interval proposed in finding 8 has its endpoints reversed. Statement 5 gives the range $[t/20,a]$ and evaluates $\beta=\delta=\eta/2$ at the side.
+9. Statement 6 identifies the source record for the generic quartic and gives $A_n=2\widehat f_n$.

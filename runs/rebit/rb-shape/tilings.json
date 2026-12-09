@@ -1,10 +1,13 @@
 {
-  "question": "Question: Which chords and planar faces cover the rebit disc, including at a quartic transition?",
+  "question": "Question: Which chords and planar faces cover the rebit disc, and do the coefficient and counting tests agree with the hull?",
   "command": "bin/light -- .venv/bin/python -B test/rebit/rb-shape/check_rb_shape.py",
   "source": "test/rebit/rb-shape/check_rb_shape.py",
-  "git_head": "d6783169a436025f865f1a1603d063863cd32872",
+  "source_sha256": "281232e52d4168391d42b4745f61285d16bf671518e0061de110f1b3ef9444f9",
+  "git_head": "d2b881330f86cc313e75007a56135287ab0beafa",
   "circle_mesh": 6144,
-  "seeds": "deterministic, no random input",
+  "seeds": {
+    "numpy_default_rng": 41037
+  },
   "tolerances": {
     "height": 2e-05,
     "broad_facet_vertex_chordal": 0.0040906154343617095,
@@ -8998,5 +9001,1519 @@
     ],
     "midpoint_chord_cost": "-18701/18750",
     "strict_convexity_gap_at_least": "567/6250"
+  },
+  "q4_coefficient_test_max_vertex_distance": 0.0004095260698846487,
+  "root_collision_fixtures": [
+    {
+      "case": "square",
+      "normalised_b": "0",
+      "normalised_c": "0",
+      "direct_quadrilateral_test": true,
+      "face_sizes": [
+        4
+      ],
+      "max_vertex_distance": 4.710277376051326e-16
+    },
+    {
+      "case": "asymmetric_quadrilateral",
+      "normalised_b": "-4/5 - 6*I/5",
+      "normalised_c": "-8/5 + 48*I/25",
+      "direct_quadrilateral_test": true,
+      "face_sizes": [
+        4
+      ],
+      "max_vertex_distance": 0.000251831739241539
+    },
+    {
+      "case": "order_four_corner",
+      "normalised_b": "-2",
+      "normalised_c": "8",
+      "direct_quadrilateral_test": false,
+      "face_sizes": [
+        3
+      ],
+      "max_vertex_distance": 6.277862297221653e-16
+    },
+    {
+      "case": "double_order_four_chord",
+      "normalised_b": "0",
+      "normalised_c": "4",
+      "direct_quadrilateral_test": false,
+      "face_sizes": [],
+      "max_vertex_distance": 0.0
+    },
+    {
+      "case": "cubic_collision",
+      "S": -1,
+      "P": 1,
+      "roots_with_multiplicities": [
+        1,
+        -1,
+        -1
+      ],
+      "face_sizes": []
+    },
+    {
+      "case": "cubic_collision",
+      "S": 3,
+      "P": 1,
+      "roots_with_multiplicities": [
+        1,
+        1,
+        1
+      ],
+      "face_sizes": []
+    }
+  ],
+  "random_count_check": {
+    "trials_per_degree": 48,
+    "degrees": [
+      3,
+      4,
+      5
+    ],
+    "distribution": "Independent standard Gaussian real and imaginary A_n, divided by n^u with u uniform on [0,2] per cost.",
+    "facet_cutoff": "All three cyclic vertex gaps exceed eight mesh spacings.",
+    "trials": [
+      {
+        "degree": 3,
+        "trial": 0,
+        "weighted_hull_count": 0,
+        "local_minima": 2,
+        "singletons": 2,
+        "cubic_discriminant": 145.8025553789469,
+        "algebraic_face_sizes": [],
+        "max_vertex_distance": 0.0
+      },
+      {
+        "degree": 3,
+        "trial": 1,
+        "weighted_hull_count": 0,
+        "local_minima": 2,
+        "singletons": 2,
+        "cubic_discriminant": 107.92075656650564,
+        "algebraic_face_sizes": [],
+        "max_vertex_distance": 0.0
+      },
+      {
+        "degree": 3,
+        "trial": 2,
+        "weighted_hull_count": 1,
+        "local_minima": 3,
+        "singletons": 3,
+        "cubic_discriminant": -0.20701253800467612,
+        "algebraic_face_sizes": [
+          3
+        ],
+        "max_vertex_distance": 0.0004265049219601564
+      },
+      {
+        "degree": 3,
+        "trial": 3,
+        "weighted_hull_count": 1,
+        "local_minima": 3,
+        "singletons": 3,
+        "cubic_discriminant": -24.367181372051736,
+        "algebraic_face_sizes": [
+          3
+        ],
+        "max_vertex_distance": 0.0004962062620112142
+      },
+      {
+        "degree": 3,
+        "trial": 4,
+        "weighted_hull_count": 1,
+        "local_minima": 3,
+        "singletons": 3,
+        "cubic_discriminant": -23.629830390644262,
+        "algebraic_face_sizes": [
+          3
+        ],
+        "max_vertex_distance": 0.00046281264664927856
+      },
+      {
+        "degree": 3,
+        "trial": 5,
+        "weighted_hull_count": 1,
+        "local_minima": 3,
+        "singletons": 3,
+        "cubic_discriminant": -25.979367768037463,
+        "algebraic_face_sizes": [
+          3
+        ],
+        "max_vertex_distance": 0.0003406204813223355
+      },
+      {
+        "degree": 3,
+        "trial": 6,
+        "weighted_hull_count": 1,
+        "local_minima": 3,
+        "singletons": 3,
+        "cubic_discriminant": -23.156173384977013,
+        "algebraic_face_sizes": [
+          3
+        ],
+        "max_vertex_distance": 0.00035550547961659415
+      },
+      {
+        "degree": 3,
+        "trial": 7,
+        "weighted_hull_count": 1,
+        "local_minima": 3,
+        "singletons": 3,
+        "cubic_discriminant": -0.8644668229173895,
+        "algebraic_face_sizes": [
+          3
+        ],
+        "max_vertex_distance": 0.00048146818470078264
+      },
+      {
+        "degree": 3,
+        "trial": 8,
+        "weighted_hull_count": 1,
+        "local_minima": 3,
+        "singletons": 3,
+        "cubic_discriminant": -23.797835900512965,
+        "algebraic_face_sizes": [
+          3
+        ],
+        "max_vertex_distance": 0.0004930500383625116
+      },
+      {
+        "degree": 3,
+        "trial": 9,
+        "weighted_hull_count": 1,
+        "local_minima": 3,
+        "singletons": 3,
+        "cubic_discriminant": -26.861128524034438,
+        "algebraic_face_sizes": [
+          3
+        ],
+        "max_vertex_distance": 0.0004433829447862969
+      },
+      {
+        "degree": 3,
+        "trial": 10,
+        "weighted_hull_count": 1,
+        "local_minima": 3,
+        "singletons": 3,
+        "cubic_discriminant": -9.061360396327018,
+        "algebraic_face_sizes": [
+          3
+        ],
+        "max_vertex_distance": 7.018778648175552e-05
+      },
+      {
+        "degree": 3,
+        "trial": 11,
+        "weighted_hull_count": 1,
+        "local_minima": 3,
+        "singletons": 3,
+        "cubic_discriminant": -24.67937679762562,
+        "algebraic_face_sizes": [
+          3
+        ],
+        "max_vertex_distance": 0.0001857599506327808
+      },
+      {
+        "degree": 3,
+        "trial": 12,
+        "weighted_hull_count": 1,
+        "local_minima": 3,
+        "singletons": 3,
+        "cubic_discriminant": -12.372619572900817,
+        "algebraic_face_sizes": [
+          3
+        ],
+        "max_vertex_distance": 0.00042213001994278673
+      },
+      {
+        "degree": 3,
+        "trial": 13,
+        "weighted_hull_count": 1,
+        "local_minima": 3,
+        "singletons": 3,
+        "cubic_discriminant": -24.531945191916687,
+        "algebraic_face_sizes": [
+          3
+        ],
+        "max_vertex_distance": 0.00020835850817763673
+      },
+      {
+        "degree": 3,
+        "trial": 14,
+        "weighted_hull_count": 1,
+        "local_minima": 3,
+        "singletons": 3,
+        "cubic_discriminant": -5.378690634494326,
+        "algebraic_face_sizes": [
+          3
+        ],
+        "max_vertex_distance": 0.0005006722215571475
+      },
+      {
+        "degree": 3,
+        "trial": 15,
+        "weighted_hull_count": 1,
+        "local_minima": 3,
+        "singletons": 3,
+        "cubic_discriminant": -18.09340469611955,
+        "algebraic_face_sizes": [
+          3
+        ],
+        "max_vertex_distance": 0.0003855085876146361
+      },
+      {
+        "degree": 3,
+        "trial": 16,
+        "weighted_hull_count": 1,
+        "local_minima": 3,
+        "singletons": 3,
+        "cubic_discriminant": -16.17840807867735,
+        "algebraic_face_sizes": [
+          3
+        ],
+        "max_vertex_distance": 0.0004992732127355264
+      },
+      {
+        "degree": 3,
+        "trial": 17,
+        "weighted_hull_count": 1,
+        "local_minima": 3,
+        "singletons": 3,
+        "cubic_discriminant": -26.3928729692567,
+        "algebraic_face_sizes": [
+          3
+        ],
+        "max_vertex_distance": 0.00033143710608879125
+      },
+      {
+        "degree": 3,
+        "trial": 18,
+        "weighted_hull_count": 0,
+        "local_minima": 2,
+        "singletons": 2,
+        "cubic_discriminant": 23.078306598894756,
+        "algebraic_face_sizes": [],
+        "max_vertex_distance": 0.0
+      },
+      {
+        "degree": 3,
+        "trial": 19,
+        "weighted_hull_count": 0,
+        "local_minima": 3,
+        "singletons": 2,
+        "cubic_discriminant": 1.5700451498407304,
+        "algebraic_face_sizes": [],
+        "max_vertex_distance": 0.0
+      },
+      {
+        "degree": 3,
+        "trial": 20,
+        "weighted_hull_count": 1,
+        "local_minima": 3,
+        "singletons": 3,
+        "cubic_discriminant": -23.73524600830791,
+        "algebraic_face_sizes": [
+          3
+        ],
+        "max_vertex_distance": 0.00048574870905537495
+      },
+      {
+        "degree": 3,
+        "trial": 21,
+        "weighted_hull_count": 1,
+        "local_minima": 3,
+        "singletons": 3,
+        "cubic_discriminant": -20.836042620458233,
+        "algebraic_face_sizes": [
+          3
+        ],
+        "max_vertex_distance": 0.0004326724245044821
+      },
+      {
+        "degree": 3,
+        "trial": 22,
+        "weighted_hull_count": 0,
+        "local_minima": 3,
+        "singletons": 2,
+        "cubic_discriminant": 38.16833430520701,
+        "algebraic_face_sizes": [],
+        "max_vertex_distance": 0.0
+      },
+      {
+        "degree": 3,
+        "trial": 23,
+        "weighted_hull_count": 1,
+        "local_minima": 3,
+        "singletons": 3,
+        "cubic_discriminant": -19.96790163395638,
+        "algebraic_face_sizes": [
+          3
+        ],
+        "max_vertex_distance": 0.0004069163656970527
+      },
+      {
+        "degree": 3,
+        "trial": 24,
+        "weighted_hull_count": 1,
+        "local_minima": 3,
+        "singletons": 3,
+        "cubic_discriminant": -5.003766818060445,
+        "algebraic_face_sizes": [
+          3
+        ],
+        "max_vertex_distance": 0.0004960797020242542
+      },
+      {
+        "degree": 3,
+        "trial": 25,
+        "weighted_hull_count": 1,
+        "local_minima": 3,
+        "singletons": 3,
+        "cubic_discriminant": -25.31843014898,
+        "algebraic_face_sizes": [
+          3
+        ],
+        "max_vertex_distance": 0.00023548224126966437
+      },
+      {
+        "degree": 3,
+        "trial": 26,
+        "weighted_hull_count": 1,
+        "local_minima": 3,
+        "singletons": 3,
+        "cubic_discriminant": -22.34211831343212,
+        "algebraic_face_sizes": [
+          3
+        ],
+        "max_vertex_distance": 0.000467531336099341
+      },
+      {
+        "degree": 3,
+        "trial": 27,
+        "weighted_hull_count": 1,
+        "local_minima": 3,
+        "singletons": 3,
+        "cubic_discriminant": -12.043780699422193,
+        "algebraic_face_sizes": [
+          3
+        ],
+        "max_vertex_distance": 0.00036535514177856305
+      },
+      {
+        "degree": 3,
+        "trial": 28,
+        "weighted_hull_count": 1,
+        "local_minima": 3,
+        "singletons": 3,
+        "cubic_discriminant": -24.690131691981975,
+        "algebraic_face_sizes": [
+          3
+        ],
+        "max_vertex_distance": 0.00036016636355799294
+      },
+      {
+        "degree": 3,
+        "trial": 29,
+        "weighted_hull_count": 1,
+        "local_minima": 3,
+        "singletons": 3,
+        "cubic_discriminant": -26.135635195771023,
+        "algebraic_face_sizes": [
+          3
+        ],
+        "max_vertex_distance": 0.00026231033748221944
+      },
+      {
+        "degree": 3,
+        "trial": 30,
+        "weighted_hull_count": 1,
+        "local_minima": 3,
+        "singletons": 3,
+        "cubic_discriminant": -18.918033135836495,
+        "algebraic_face_sizes": [
+          3
+        ],
+        "max_vertex_distance": 0.000507772391973989
+      },
+      {
+        "degree": 3,
+        "trial": 31,
+        "weighted_hull_count": 1,
+        "local_minima": 3,
+        "singletons": 3,
+        "cubic_discriminant": -25.85749310031886,
+        "algebraic_face_sizes": [
+          3
+        ],
+        "max_vertex_distance": 0.00034444979618756437
+      },
+      {
+        "degree": 3,
+        "trial": 32,
+        "weighted_hull_count": 0,
+        "local_minima": 2,
+        "singletons": 2,
+        "cubic_discriminant": 161.08860665387536,
+        "algebraic_face_sizes": [],
+        "max_vertex_distance": 0.0
+      },
+      {
+        "degree": 3,
+        "trial": 33,
+        "weighted_hull_count": 0,
+        "local_minima": 3,
+        "singletons": 2,
+        "cubic_discriminant": 12.52183674513293,
+        "algebraic_face_sizes": [],
+        "max_vertex_distance": 0.0
+      },
+      {
+        "degree": 3,
+        "trial": 34,
+        "weighted_hull_count": 1,
+        "local_minima": 3,
+        "singletons": 3,
+        "cubic_discriminant": -21.32792426521851,
+        "algebraic_face_sizes": [
+          3
+        ],
+        "max_vertex_distance": 0.0004936632834956683
+      },
+      {
+        "degree": 3,
+        "trial": 35,
+        "weighted_hull_count": 1,
+        "local_minima": 3,
+        "singletons": 3,
+        "cubic_discriminant": -22.356897474855067,
+        "algebraic_face_sizes": [
+          3
+        ],
+        "max_vertex_distance": 0.00036803745857140485
+      },
+      {
+        "degree": 3,
+        "trial": 36,
+        "weighted_hull_count": 0,
+        "local_minima": 3,
+        "singletons": 2,
+        "cubic_discriminant": 15.458965643750162,
+        "algebraic_face_sizes": [],
+        "max_vertex_distance": 0.0
+      },
+      {
+        "degree": 3,
+        "trial": 37,
+        "weighted_hull_count": 1,
+        "local_minima": 3,
+        "singletons": 3,
+        "cubic_discriminant": -22.558555805014162,
+        "algebraic_face_sizes": [
+          3
+        ],
+        "max_vertex_distance": 0.0004203126304305103
+      },
+      {
+        "degree": 3,
+        "trial": 38,
+        "weighted_hull_count": 0,
+        "local_minima": 2,
+        "singletons": 2,
+        "cubic_discriminant": 70.12331209318835,
+        "algebraic_face_sizes": [],
+        "max_vertex_distance": 0.0
+      },
+      {
+        "degree": 3,
+        "trial": 39,
+        "weighted_hull_count": 1,
+        "local_minima": 3,
+        "singletons": 3,
+        "cubic_discriminant": -24.832181833634362,
+        "algebraic_face_sizes": [
+          3
+        ],
+        "max_vertex_distance": 0.00040165769321547475
+      },
+      {
+        "degree": 3,
+        "trial": 40,
+        "weighted_hull_count": 1,
+        "local_minima": 3,
+        "singletons": 3,
+        "cubic_discriminant": -26.178818647408637,
+        "algebraic_face_sizes": [
+          3
+        ],
+        "max_vertex_distance": 0.0004369014807075115
+      },
+      {
+        "degree": 3,
+        "trial": 41,
+        "weighted_hull_count": 0,
+        "local_minima": 3,
+        "singletons": 2,
+        "cubic_discriminant": 9.687665343659923,
+        "algebraic_face_sizes": [],
+        "max_vertex_distance": 0.0
+      },
+      {
+        "degree": 3,
+        "trial": 42,
+        "weighted_hull_count": 1,
+        "local_minima": 3,
+        "singletons": 3,
+        "cubic_discriminant": -21.635886862444007,
+        "algebraic_face_sizes": [
+          3
+        ],
+        "max_vertex_distance": 0.0004902709102891875
+      },
+      {
+        "degree": 3,
+        "trial": 43,
+        "weighted_hull_count": 1,
+        "local_minima": 3,
+        "singletons": 3,
+        "cubic_discriminant": -26.780728102257008,
+        "algebraic_face_sizes": [
+          3
+        ],
+        "max_vertex_distance": 0.0003201630072511468
+      },
+      {
+        "degree": 3,
+        "trial": 44,
+        "weighted_hull_count": 0,
+        "local_minima": 3,
+        "singletons": 2,
+        "cubic_discriminant": 30.75922137187382,
+        "algebraic_face_sizes": [],
+        "max_vertex_distance": 0.0
+      },
+      {
+        "degree": 3,
+        "trial": 45,
+        "weighted_hull_count": 0,
+        "local_minima": 3,
+        "singletons": 2,
+        "cubic_discriminant": 5.364655995043499,
+        "algebraic_face_sizes": [],
+        "max_vertex_distance": 0.0
+      },
+      {
+        "degree": 3,
+        "trial": 46,
+        "weighted_hull_count": 1,
+        "local_minima": 3,
+        "singletons": 3,
+        "cubic_discriminant": -22.101046273893907,
+        "algebraic_face_sizes": [
+          3
+        ],
+        "max_vertex_distance": 0.0003923368888775972
+      },
+      {
+        "degree": 3,
+        "trial": 47,
+        "weighted_hull_count": 1,
+        "local_minima": 3,
+        "singletons": 3,
+        "cubic_discriminant": -15.172440638145499,
+        "algebraic_face_sizes": [
+          3
+        ],
+        "max_vertex_distance": 0.00043900297411622136
+      },
+      {
+        "degree": 4,
+        "trial": 0,
+        "weighted_hull_count": 1,
+        "local_minima": 3,
+        "singletons": 3,
+        "algebraic_face_sizes": [
+          3
+        ],
+        "max_vertex_distance": 0.0004174443833086782
+      },
+      {
+        "degree": 4,
+        "trial": 1,
+        "weighted_hull_count": 2,
+        "local_minima": 4,
+        "singletons": 4,
+        "algebraic_face_sizes": [
+          3,
+          3
+        ],
+        "max_vertex_distance": 0.00031333417400641097
+      },
+      {
+        "degree": 4,
+        "trial": 2,
+        "weighted_hull_count": 2,
+        "local_minima": 4,
+        "singletons": 4,
+        "algebraic_face_sizes": [
+          3,
+          3
+        ],
+        "max_vertex_distance": 0.000447597391922132
+      },
+      {
+        "degree": 4,
+        "trial": 3,
+        "weighted_hull_count": 0,
+        "local_minima": 3,
+        "singletons": 2,
+        "algebraic_face_sizes": [],
+        "max_vertex_distance": 0.0
+      },
+      {
+        "degree": 4,
+        "trial": 4,
+        "weighted_hull_count": 1,
+        "local_minima": 3,
+        "singletons": 3,
+        "algebraic_face_sizes": [
+          3
+        ],
+        "max_vertex_distance": 0.0004716738016497911
+      },
+      {
+        "degree": 4,
+        "trial": 5,
+        "weighted_hull_count": 1,
+        "local_minima": 4,
+        "singletons": 3,
+        "algebraic_face_sizes": [
+          3
+        ],
+        "max_vertex_distance": 0.0004191926771920091
+      },
+      {
+        "degree": 4,
+        "trial": 6,
+        "weighted_hull_count": 2,
+        "local_minima": 4,
+        "singletons": 4,
+        "algebraic_face_sizes": [
+          3,
+          3
+        ],
+        "max_vertex_distance": 0.0004881498042430517
+      },
+      {
+        "degree": 4,
+        "trial": 7,
+        "weighted_hull_count": 2,
+        "local_minima": 4,
+        "singletons": 4,
+        "algebraic_face_sizes": [
+          3,
+          3
+        ],
+        "max_vertex_distance": 0.00042590471849460285
+      },
+      {
+        "degree": 4,
+        "trial": 8,
+        "weighted_hull_count": 1,
+        "local_minima": 4,
+        "singletons": 3,
+        "algebraic_face_sizes": [
+          3
+        ],
+        "max_vertex_distance": 0.00046322472975634003
+      },
+      {
+        "degree": 4,
+        "trial": 9,
+        "weighted_hull_count": 1,
+        "local_minima": 3,
+        "singletons": 3,
+        "algebraic_face_sizes": [
+          3
+        ],
+        "max_vertex_distance": 0.00037958573921165607
+      },
+      {
+        "degree": 4,
+        "trial": 10,
+        "weighted_hull_count": 2,
+        "local_minima": 4,
+        "singletons": 4,
+        "algebraic_face_sizes": [
+          3,
+          3
+        ],
+        "max_vertex_distance": 0.0005101642393269274
+      },
+      {
+        "degree": 4,
+        "trial": 11,
+        "weighted_hull_count": 2,
+        "local_minima": 4,
+        "singletons": 4,
+        "algebraic_face_sizes": [
+          3,
+          3
+        ],
+        "max_vertex_distance": 0.0004959381301149094
+      },
+      {
+        "degree": 4,
+        "trial": 12,
+        "weighted_hull_count": 2,
+        "local_minima": 4,
+        "singletons": 4,
+        "algebraic_face_sizes": [
+          3,
+          3
+        ],
+        "max_vertex_distance": 0.0005038557825999199
+      },
+      {
+        "degree": 4,
+        "trial": 13,
+        "weighted_hull_count": 1,
+        "local_minima": 4,
+        "singletons": 3,
+        "algebraic_face_sizes": [
+          3
+        ],
+        "max_vertex_distance": 0.0003812678717711275
+      },
+      {
+        "degree": 4,
+        "trial": 14,
+        "weighted_hull_count": 1,
+        "local_minima": 3,
+        "singletons": 3,
+        "algebraic_face_sizes": [
+          3
+        ],
+        "max_vertex_distance": 0.00032472802764974554
+      },
+      {
+        "degree": 4,
+        "trial": 15,
+        "weighted_hull_count": 2,
+        "local_minima": 4,
+        "singletons": 4,
+        "algebraic_face_sizes": [
+          3,
+          3
+        ],
+        "max_vertex_distance": 0.0004013171890965226
+      },
+      {
+        "degree": 4,
+        "trial": 16,
+        "weighted_hull_count": 2,
+        "local_minima": 4,
+        "singletons": 4,
+        "algebraic_face_sizes": [
+          3,
+          3
+        ],
+        "max_vertex_distance": 0.0004620375127744762
+      },
+      {
+        "degree": 4,
+        "trial": 17,
+        "weighted_hull_count": 2,
+        "local_minima": 4,
+        "singletons": 4,
+        "algebraic_face_sizes": [
+          3,
+          3
+        ],
+        "max_vertex_distance": 0.0003392957519995975
+      },
+      {
+        "degree": 4,
+        "trial": 18,
+        "weighted_hull_count": 1,
+        "local_minima": 3,
+        "singletons": 3,
+        "algebraic_face_sizes": [
+          3
+        ],
+        "max_vertex_distance": 0.00012256732135181248
+      },
+      {
+        "degree": 4,
+        "trial": 19,
+        "weighted_hull_count": 1,
+        "local_minima": 3,
+        "singletons": 3,
+        "algebraic_face_sizes": [
+          3
+        ],
+        "max_vertex_distance": 0.0003888228648604315
+      },
+      {
+        "degree": 4,
+        "trial": 20,
+        "weighted_hull_count": 2,
+        "local_minima": 4,
+        "singletons": 4,
+        "algebraic_face_sizes": [
+          3,
+          3
+        ],
+        "max_vertex_distance": 0.00048329034327824696
+      },
+      {
+        "degree": 4,
+        "trial": 21,
+        "weighted_hull_count": 2,
+        "local_minima": 4,
+        "singletons": 4,
+        "algebraic_face_sizes": [
+          3,
+          3
+        ],
+        "max_vertex_distance": 0.00046760177023572876
+      },
+      {
+        "degree": 4,
+        "trial": 22,
+        "weighted_hull_count": 1,
+        "local_minima": 3,
+        "singletons": 3,
+        "algebraic_face_sizes": [
+          3
+        ],
+        "max_vertex_distance": 0.00041391067239989447
+      },
+      {
+        "degree": 4,
+        "trial": 23,
+        "weighted_hull_count": 1,
+        "local_minima": 4,
+        "singletons": 3,
+        "algebraic_face_sizes": [
+          3
+        ],
+        "max_vertex_distance": 0.0005091998156085189
+      },
+      {
+        "degree": 4,
+        "trial": 24,
+        "weighted_hull_count": 2,
+        "local_minima": 4,
+        "singletons": 4,
+        "algebraic_face_sizes": [
+          3,
+          3
+        ],
+        "max_vertex_distance": 0.0002672163180278376
+      },
+      {
+        "degree": 4,
+        "trial": 25,
+        "weighted_hull_count": 2,
+        "local_minima": 4,
+        "singletons": 4,
+        "algebraic_face_sizes": [
+          3,
+          3
+        ],
+        "max_vertex_distance": 0.00046930521541813525
+      },
+      {
+        "degree": 4,
+        "trial": 26,
+        "weighted_hull_count": 2,
+        "local_minima": 4,
+        "singletons": 4,
+        "algebraic_face_sizes": [
+          3,
+          3
+        ],
+        "max_vertex_distance": 0.00033483790716628707
+      },
+      {
+        "degree": 4,
+        "trial": 27,
+        "weighted_hull_count": 2,
+        "local_minima": 4,
+        "singletons": 4,
+        "algebraic_face_sizes": [
+          3,
+          3
+        ],
+        "max_vertex_distance": 0.0004424010798038033
+      },
+      {
+        "degree": 4,
+        "trial": 28,
+        "weighted_hull_count": 2,
+        "local_minima": 4,
+        "singletons": 4,
+        "algebraic_face_sizes": [
+          3,
+          3
+        ],
+        "max_vertex_distance": 0.00044862233149878386
+      },
+      {
+        "degree": 4,
+        "trial": 29,
+        "weighted_hull_count": 1,
+        "local_minima": 4,
+        "singletons": 3,
+        "algebraic_face_sizes": [
+          3
+        ],
+        "max_vertex_distance": 0.0003782932340212424
+      },
+      {
+        "degree": 4,
+        "trial": 30,
+        "weighted_hull_count": 1,
+        "local_minima": 3,
+        "singletons": 3,
+        "algebraic_face_sizes": [
+          3
+        ],
+        "max_vertex_distance": 0.0003150649095288043
+      },
+      {
+        "degree": 4,
+        "trial": 31,
+        "weighted_hull_count": 2,
+        "local_minima": 4,
+        "singletons": 4,
+        "algebraic_face_sizes": [
+          3,
+          3
+        ],
+        "max_vertex_distance": 0.00020523195880183356
+      },
+      {
+        "degree": 4,
+        "trial": 32,
+        "weighted_hull_count": 1,
+        "local_minima": 3,
+        "singletons": 3,
+        "algebraic_face_sizes": [
+          3
+        ],
+        "max_vertex_distance": 0.0003358770518915513
+      },
+      {
+        "degree": 4,
+        "trial": 33,
+        "weighted_hull_count": 2,
+        "local_minima": 4,
+        "singletons": 4,
+        "algebraic_face_sizes": [
+          3,
+          3
+        ],
+        "max_vertex_distance": 0.0005017154977180226
+      },
+      {
+        "degree": 4,
+        "trial": 34,
+        "weighted_hull_count": 2,
+        "local_minima": 4,
+        "singletons": 4,
+        "algebraic_face_sizes": [
+          3,
+          3
+        ],
+        "max_vertex_distance": 0.0004891964605327204
+      },
+      {
+        "degree": 4,
+        "trial": 35,
+        "weighted_hull_count": 2,
+        "local_minima": 4,
+        "singletons": 4,
+        "algebraic_face_sizes": [
+          3,
+          3
+        ],
+        "max_vertex_distance": 0.00048537746661386967
+      },
+      {
+        "degree": 4,
+        "trial": 36,
+        "weighted_hull_count": 1,
+        "local_minima": 3,
+        "singletons": 3,
+        "algebraic_face_sizes": [
+          3
+        ],
+        "max_vertex_distance": 0.0003276927128575838
+      },
+      {
+        "degree": 4,
+        "trial": 37,
+        "weighted_hull_count": 2,
+        "local_minima": 4,
+        "singletons": 4,
+        "algebraic_face_sizes": [
+          3,
+          3
+        ],
+        "max_vertex_distance": 0.0004928409560304552
+      },
+      {
+        "degree": 4,
+        "trial": 38,
+        "weighted_hull_count": 1,
+        "local_minima": 3,
+        "singletons": 3,
+        "algebraic_face_sizes": [
+          3
+        ],
+        "max_vertex_distance": 0.00034479977585867675
+      },
+      {
+        "degree": 4,
+        "trial": 39,
+        "weighted_hull_count": 1,
+        "local_minima": 4,
+        "singletons": 3,
+        "algebraic_face_sizes": [
+          3
+        ],
+        "max_vertex_distance": 0.0003801653071392939
+      },
+      {
+        "degree": 4,
+        "trial": 40,
+        "weighted_hull_count": 1,
+        "local_minima": 3,
+        "singletons": 3,
+        "algebraic_face_sizes": [
+          3
+        ],
+        "max_vertex_distance": 0.0005056593020689975
+      },
+      {
+        "degree": 4,
+        "trial": 41,
+        "weighted_hull_count": 1,
+        "local_minima": 3,
+        "singletons": 3,
+        "algebraic_face_sizes": [
+          3
+        ],
+        "max_vertex_distance": 0.00035232277505810967
+      },
+      {
+        "degree": 4,
+        "trial": 42,
+        "weighted_hull_count": 2,
+        "local_minima": 4,
+        "singletons": 4,
+        "algebraic_face_sizes": [
+          3,
+          3
+        ],
+        "max_vertex_distance": 0.0004297117098706097
+      },
+      {
+        "degree": 4,
+        "trial": 43,
+        "weighted_hull_count": 1,
+        "local_minima": 3,
+        "singletons": 3,
+        "algebraic_face_sizes": [
+          3
+        ],
+        "max_vertex_distance": 0.0005087210612966986
+      },
+      {
+        "degree": 4,
+        "trial": 44,
+        "weighted_hull_count": 1,
+        "local_minima": 3,
+        "singletons": 3,
+        "algebraic_face_sizes": [
+          3
+        ],
+        "max_vertex_distance": 0.0003483801493041947
+      },
+      {
+        "degree": 4,
+        "trial": 45,
+        "weighted_hull_count": 2,
+        "local_minima": 4,
+        "singletons": 4,
+        "algebraic_face_sizes": [
+          3,
+          3
+        ],
+        "max_vertex_distance": 0.000506125057033535
+      },
+      {
+        "degree": 4,
+        "trial": 46,
+        "weighted_hull_count": 2,
+        "local_minima": 4,
+        "singletons": 4,
+        "algebraic_face_sizes": [
+          3,
+          3
+        ],
+        "max_vertex_distance": 0.0005038558419894794
+      },
+      {
+        "degree": 4,
+        "trial": 47,
+        "weighted_hull_count": 1,
+        "local_minima": 3,
+        "singletons": 3,
+        "algebraic_face_sizes": [
+          3
+        ],
+        "max_vertex_distance": 0.00019615329269730532
+      },
+      {
+        "degree": 5,
+        "trial": 0,
+        "weighted_hull_count": 2,
+        "local_minima": 5,
+        "singletons": 4
+      },
+      {
+        "degree": 5,
+        "trial": 1,
+        "weighted_hull_count": 2,
+        "local_minima": 5,
+        "singletons": 4
+      },
+      {
+        "degree": 5,
+        "trial": 2,
+        "weighted_hull_count": 2,
+        "local_minima": 4,
+        "singletons": 4
+      },
+      {
+        "degree": 5,
+        "trial": 3,
+        "weighted_hull_count": 3,
+        "local_minima": 5,
+        "singletons": 5
+      },
+      {
+        "degree": 5,
+        "trial": 4,
+        "weighted_hull_count": 3,
+        "local_minima": 5,
+        "singletons": 5
+      },
+      {
+        "degree": 5,
+        "trial": 5,
+        "weighted_hull_count": 2,
+        "local_minima": 5,
+        "singletons": 4
+      },
+      {
+        "degree": 5,
+        "trial": 6,
+        "weighted_hull_count": 2,
+        "local_minima": 5,
+        "singletons": 4
+      },
+      {
+        "degree": 5,
+        "trial": 7,
+        "weighted_hull_count": 1,
+        "local_minima": 3,
+        "singletons": 3
+      },
+      {
+        "degree": 5,
+        "trial": 8,
+        "weighted_hull_count": 3,
+        "local_minima": 5,
+        "singletons": 5
+      },
+      {
+        "degree": 5,
+        "trial": 9,
+        "weighted_hull_count": 3,
+        "local_minima": 5,
+        "singletons": 5
+      },
+      {
+        "degree": 5,
+        "trial": 10,
+        "weighted_hull_count": 2,
+        "local_minima": 5,
+        "singletons": 4
+      },
+      {
+        "degree": 5,
+        "trial": 11,
+        "weighted_hull_count": 2,
+        "local_minima": 4,
+        "singletons": 4
+      },
+      {
+        "degree": 5,
+        "trial": 12,
+        "weighted_hull_count": 2,
+        "local_minima": 5,
+        "singletons": 4
+      },
+      {
+        "degree": 5,
+        "trial": 13,
+        "weighted_hull_count": 2,
+        "local_minima": 4,
+        "singletons": 4
+      },
+      {
+        "degree": 5,
+        "trial": 14,
+        "weighted_hull_count": 1,
+        "local_minima": 3,
+        "singletons": 3
+      },
+      {
+        "degree": 5,
+        "trial": 15,
+        "weighted_hull_count": 2,
+        "local_minima": 5,
+        "singletons": 4
+      },
+      {
+        "degree": 5,
+        "trial": 16,
+        "weighted_hull_count": 2,
+        "local_minima": 5,
+        "singletons": 4
+      },
+      {
+        "degree": 5,
+        "trial": 17,
+        "weighted_hull_count": 3,
+        "local_minima": 5,
+        "singletons": 5
+      },
+      {
+        "degree": 5,
+        "trial": 18,
+        "weighted_hull_count": 3,
+        "local_minima": 5,
+        "singletons": 5
+      },
+      {
+        "degree": 5,
+        "trial": 19,
+        "weighted_hull_count": 2,
+        "local_minima": 4,
+        "singletons": 4
+      },
+      {
+        "degree": 5,
+        "trial": 20,
+        "weighted_hull_count": 1,
+        "local_minima": 4,
+        "singletons": 3
+      },
+      {
+        "degree": 5,
+        "trial": 21,
+        "weighted_hull_count": 2,
+        "local_minima": 5,
+        "singletons": 4
+      },
+      {
+        "degree": 5,
+        "trial": 22,
+        "weighted_hull_count": 2,
+        "local_minima": 4,
+        "singletons": 4
+      },
+      {
+        "degree": 5,
+        "trial": 23,
+        "weighted_hull_count": 2,
+        "local_minima": 4,
+        "singletons": 4
+      },
+      {
+        "degree": 5,
+        "trial": 24,
+        "weighted_hull_count": 3,
+        "local_minima": 5,
+        "singletons": 5
+      },
+      {
+        "degree": 5,
+        "trial": 25,
+        "weighted_hull_count": 3,
+        "local_minima": 5,
+        "singletons": 5
+      },
+      {
+        "degree": 5,
+        "trial": 26,
+        "weighted_hull_count": 2,
+        "local_minima": 5,
+        "singletons": 4
+      },
+      {
+        "degree": 5,
+        "trial": 27,
+        "weighted_hull_count": 1,
+        "local_minima": 4,
+        "singletons": 3
+      },
+      {
+        "degree": 5,
+        "trial": 28,
+        "weighted_hull_count": 3,
+        "local_minima": 5,
+        "singletons": 5
+      },
+      {
+        "degree": 5,
+        "trial": 29,
+        "weighted_hull_count": 3,
+        "local_minima": 5,
+        "singletons": 5
+      },
+      {
+        "degree": 5,
+        "trial": 30,
+        "weighted_hull_count": 3,
+        "local_minima": 5,
+        "singletons": 5
+      },
+      {
+        "degree": 5,
+        "trial": 31,
+        "weighted_hull_count": 3,
+        "local_minima": 5,
+        "singletons": 5
+      },
+      {
+        "degree": 5,
+        "trial": 32,
+        "weighted_hull_count": 1,
+        "local_minima": 4,
+        "singletons": 3
+      },
+      {
+        "degree": 5,
+        "trial": 33,
+        "weighted_hull_count": 3,
+        "local_minima": 5,
+        "singletons": 5
+      },
+      {
+        "degree": 5,
+        "trial": 34,
+        "weighted_hull_count": 2,
+        "local_minima": 4,
+        "singletons": 4
+      },
+      {
+        "degree": 5,
+        "trial": 35,
+        "weighted_hull_count": 3,
+        "local_minima": 5,
+        "singletons": 5
+      },
+      {
+        "degree": 5,
+        "trial": 36,
+        "weighted_hull_count": 2,
+        "local_minima": 4,
+        "singletons": 4
+      },
+      {
+        "degree": 5,
+        "trial": 37,
+        "weighted_hull_count": 1,
+        "local_minima": 4,
+        "singletons": 3
+      },
+      {
+        "degree": 5,
+        "trial": 38,
+        "weighted_hull_count": 2,
+        "local_minima": 5,
+        "singletons": 4
+      },
+      {
+        "degree": 5,
+        "trial": 39,
+        "weighted_hull_count": 2,
+        "local_minima": 4,
+        "singletons": 4
+      },
+      {
+        "degree": 5,
+        "trial": 40,
+        "weighted_hull_count": 2,
+        "local_minima": 4,
+        "singletons": 4
+      },
+      {
+        "degree": 5,
+        "trial": 41,
+        "weighted_hull_count": 1,
+        "local_minima": 5,
+        "singletons": 3
+      },
+      {
+        "degree": 5,
+        "trial": 42,
+        "weighted_hull_count": 3,
+        "local_minima": 5,
+        "singletons": 5
+      },
+      {
+        "degree": 5,
+        "trial": 43,
+        "weighted_hull_count": 3,
+        "local_minima": 5,
+        "singletons": 5
+      },
+      {
+        "degree": 5,
+        "trial": 44,
+        "weighted_hull_count": 2,
+        "local_minima": 5,
+        "singletons": 4
+      },
+      {
+        "degree": 5,
+        "trial": 45,
+        "weighted_hull_count": 3,
+        "local_minima": 5,
+        "singletons": 5
+      },
+      {
+        "degree": 5,
+        "trial": 46,
+        "weighted_hull_count": 3,
+        "local_minima": 5,
+        "singletons": 5
+      },
+      {
+        "degree": 5,
+        "trial": 47,
+        "weighted_hull_count": 2,
+        "local_minima": 5,
+        "singletons": 4
+      }
+    ]
   }
 }
