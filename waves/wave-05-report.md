@@ -11,7 +11,7 @@ says accepted. Stop: tracks A and B have verdicts, or the user or advisor says s
 | Thing | Where | State |
 |---|---|---|
 | Track A: wave-3 drafts | `nodes/*.tex`, table below | 2 of 18 with a verdict (also the `bo-lastparticle` sharpening, accepted, minors to Astra): `an-equation` (vital) **accepted** (Muse r1); `bo-limits` (vital) being revised by Opus |
-| Track B: qubit nodes | `nodes/qb-*.md`, `dag.md` (rows added) | `qb-moments` (vital) **accepted** (Astra; Opus r1, 13:54; minors to Astra; second implementation pending); `qb-formation` (vital) **draft** (Astra, b9bb23e; 180 random states agree with Wootters' formula to 2.6e-15 bits; **Opus review r1 running, 14:08**); `qb-setup`, `qb-symmetry` Opus writing (13:57); others not started |
+| Track B: qubit nodes | `nodes/qb-*.md`, `dag.md` (rows added) | `qb-moments` (vital) **accepted** (Astra; Opus r1, 13:54; minors to Astra; second implementation pending); `qb-formation` (vital) **draft** (Astra, b9bb23e; 180 random states agree with Wootters' formula to 2.6e-15 bits; **Opus review r1 running, 14:08**); `qb-setup`, `qb-symmetry` **drafts** (Opus, 3786930; reviews wait for Astra, Muse or Neon); others not started |
 | Dictionary | `dictionary.tex` § "The qubit" | added 13:24Z (orchestrator): Bloch vector `𝐫` (bold; plain `r` stays the rank), `P(𝐧)`, preparations, qubit roof `R_f(𝐫)`, degree on the sphere, spin coherent states; the rebit is `n_y = 0` |
 | Qubit summary | `qubit/summary.md` | not started |
 | Layout | `CLAUDE.md` | `qubit/` row added |
@@ -65,6 +65,7 @@ Astra after the referee), `qb-table`; second implementation by Neon; figures and
 1. `an-equation` draft, opening paragraph: "the graph bends up in no direction" is false (its own trough example bends up vertically); it is "bends down in no direction" (author, 13:30Z). No numbered statement affected.
 2. `bo-limits` draft: one sentence of step ⟨1⟩1 false (the middle term vanishes; the inequality holds); the value quoted for n = 10 was the n = 9 value (0.32 now, from the run). No statement affected.
 3. The advisor's lead 6 for `qb-formation` ("beyond two qubits the entropy is no function of a quadratic"): false as stated for the two 2×3 examples computed: there the pure entropy is still `F(√q)` with `q` quadratic (Alice has two eigenvalues and her Bloch vector is affine in `𝐧`). What fails is the step after mixing: `F(√R_q)` can exceed the formation (example Flag: `R_q = 2/5` and the pole mixture costs 2/5 bits, below `F(√(2/5))`); in example Trine marginal purity loses information even on pure rays (Astra, `qb-formation`, draft, not yet reviewed).
+4. The brief's row `qb-symmetry`: "Local filtering of two qubits is such a push" is not right as stated: a local filter `A ⊗ B` maps the sphere of the support `V` to the sphere of `KV`, the same ball only when `KV = V`. And the roof's covariance under a push (the rebit paper's Proposition 19 with complex `A`) needs no homogeneity hypothesis; homogeneity (degree two in the amplitudes and `g(Aψ) = κ g(ψ)`) gives only the scaling law `R_f(K_A 𝐫) = κ R_f(𝐫)/t_A(𝐫)` (Opus, `qb-symmetry`, draft, not yet reviewed).
 
 ## Decisions
 
