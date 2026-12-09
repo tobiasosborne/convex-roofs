@@ -90,3 +90,16 @@ Nothing in the node turned out false in this round beyond what the review listed
 For the orchestrator:
 - `refs/README.md`: the row for `christandl-2006-one-and-a-half-finetti-quant-ph-0602130` should add `bo-limits` (Lemma III.1, Eq. (16)). It is not my path.
 - `dag.md`: the `bo-limits` row could now read "sufficient exponent `log₂ r + 2 log₂ min(r_A, r_B)` (on the circle 2); least exponent γ_* ∈ [2E_C, that]; every N(n) works when E_C = 0".
+
+## Round 2 minors
+
+Applied by Claude Opus 5.5, 2026-12-09, after the round-2 review (accepted). The text before these
+changes is saved as `scratch/bo-limits/bo-limits.before-r2minors.tex`. The node compiles without errors,
+undefined references or overfull lines in the copy `scratch/bo-limits/main.tex` (two pdflatex passes,
+log `scratch/bo-limits/r2minors-build.log`). No number changed; no script was rerun.
+
+| Finding | Verdict | What changed |
+|---|---|---|
+| Source for the yield on a mixed bosonic state | applied | Remark "What is not established", (3): the common maximally entangled vector of each sector survives superpositions and mixtures, since condensates span the symmetric subspace; Matsumoto (2007), Eq. (5) (standard form $\bigoplus_\lambda a_\lambda\|\phi_\lambda\rangle\|\Phi_\lambda\rangle$) and Eq. (7) (the state after the local measurement and partial traces), read in `refs/matsumoto-2007-symmetric-entanglement-0708.3129/paper.txt`. |
+| Scope of the open cases ("On the sphere") | applied | "says nothing about $n$ uses, hence nothing about the cost" → "does not determine the formation of $n$ uses, hence does not determine the cost in general; it gives only $E_C\le E_F$". Added: local-unitary images of $W$ inherit Statement 5; on span$\{\|00\rangle,\|1+\rangle\}$ tracing out Alice is measure-and-prepare ($\|0\rangle$ or $\|+\rangle$ on Bob), the hypothesis Eq. (11) of Vidal–Dür–Cirac with the parties exchanged, so their Theorem, Eq. (12), gives additive formation and $E_C=E_F$ (read in `refs/vidal-2001-entanglement-cost-mixed-quant-ph-0112131/paper.txt`). |
+| Least exponent for a general mixed input | applied | "Is this the natural form?": "only for pure inputs and for $E_C=0$" → proved for pure inputs, for $E_C=0$, and for inputs that reduce to a pure one, with the reviewer's example (pure $P$ plus an independent mixed register on Bob: $\gamma_*=2S_P$); open for a general mixed input with $E_C>0$, window unchanged. Remark (1) now says "open in general" and points there. |

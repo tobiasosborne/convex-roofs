@@ -1,14 +1,38 @@
 {
  "seed": 50921,
  "command": "bin/light -- .venv/bin/python -B runs/qubit/qb-setup/check.py",
- "commit": "b4e9463bfd188c3022f9f36ed0b78c4414b4e783",
+ "commit": "9918d4e1a27a9d37369fd1397d3cfb7e7fe5cfad",
  "S1": {
   "cases": 50,
   "spectrum_max_error": 4.440892098500626e-16,
   "two_point_mean_max_error": 1.1102230246251565e-16,
-  "spread_identity_max_error": 5.100087019371813e-16
+  "spread_identity_max_error": 5.100087019371813e-16,
+  "tetrahedron": {
+   "lp_value_at_centre": 0.0,
+   "vertex_weights": [
+    0.25,
+    0.25,
+    0.25,
+    0.25
+   ],
+   "weight_off_vertices": 0.0
+  }
  },
  "S2": {
+  "bell_y_example": {
+   "measure_P+y_prepares": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "measure_P+y_probability": 0.4999999999999999,
+   "measure_P+y_transpose_prepares": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "P+y_transpose_equals_P-y": 0.0
+  },
   "cases": 40,
   "centre_cases": 10,
   "sum_of_effects_max_error": 2.562520731671661e-15,
@@ -31,7 +55,8 @@
    "root_concurrences": [
     0.0,
     0.0
-   ]
+   ],
+   "verdict": "two roots with multiplicity"
   },
   "double": {
    "q_matrix_max_abs": 0.9999999999999998,
@@ -39,11 +64,13 @@
    "root_concurrences": [
     0.0,
     0.0
-   ]
+   ],
+   "verdict": "two roots with multiplicity"
   },
   "all_products": {
    "q_matrix_max_abs": 0.0,
-   "discriminant_abs": 0.0
+   "discriminant_abs": 0.0,
+   "verdict": "all products (q_V exactly zero)"
   },
   "random_two_qubit": {
    "cases": 100,
@@ -52,11 +79,19 @@
   },
   "none_2x3_example": {
    "min_nonproduct_weight": 0.2499999999999999,
-   "predicted": 0.25
+   "predicted": 0.25,
+   "minor_certificate": [
+    0.4999999999999999,
+    2.426548568806976e-15
+   ]
   },
   "random_2x3": {
    "cases": 10,
-   "min_nonproduct_weight_min": 0.018696628504890844,
+   "no_product_ray_certified": true,
+   "minor_third_singular_value_min": 0.10509279729604651,
+   "minor_error_bound_max": 3.5462700581951564e-15,
+   "observed_least_nonproduct_weight_min": 0.018696628504890844,
+   "observed_least_nonproduct_weight_note": "upper bounds on each plane's least weight (grid + local search)",
    "values": [
     0.019990764966511865,
     0.032221350495384216,
@@ -72,7 +107,11 @@
   },
   "random_3x3": {
    "cases": 10,
-   "min_nonproduct_weight_min": 0.047140446424949745,
+   "no_product_ray_certified": true,
+   "minor_third_singular_value_min": 0.22858470744085133,
+   "minor_error_bound_max": 3.7893815401347175e-15,
+   "observed_least_nonproduct_weight_min": 0.047140446424949745,
+   "observed_least_nonproduct_weight_note": "upper bounds on each plane's least weight (grid + local search)",
    "values": [
     0.11810279802424495,
     0.06656767977046896,

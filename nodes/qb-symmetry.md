@@ -2,11 +2,11 @@
 id: "qb-symmetry"
 title: "The ball’s own symmetry"
 status: "draft"
-depends: "[qb-setup]{.node}, Statements 1, 3 and 4. [rb-symplectic]{.node}, Statements 1–4 and 6. [rf-duality]{.node}, Statement 1. [rb-beyond]{.node}, Statement 1. Loustau, Hyperbolic Geometry, Theorems 8.28, 8.34 and 8.36, Proposition 8.31 and Corollary 9.46. Verstraete, Dehaene and De Moor, Eq. (2) and Theorem 2. Uhlmann (1999), Eqs. (10), (11) and (14)."
+depends: "[qb-setup]{.node}, Statements 1, 3 and 4. [rb-symplectic]{.node}, Statements 1–4 and 6. [rf-duality]{.node}, Statement 1. [rb-beyond]{.node}, Statement 1. [rb-real]{.node}, Statement 1. Loustau, Hyperbolic Geometry, Theorems 8.28, 8.34 and 8.36, Proposition 8.31 and Corollary 9.46. Verstraete, Dehaene and De Moor, Eq. (2) and Theorem 2. Uhlmann (1999), Eqs. (10), (11), (14), and Example 4, Eqs. (45), (51)–(52)."
 source: "nodes/qb-symmetry.md"
 ---
 
-Take the Bloch ball and pull its centre towards the north pole, carrying everything along. Points of the sphere stay on the sphere, and straight chords stay straight. The southern hemisphere spreads out and the northern one shrinks. Any two points of the sphere can be dragged to the two poles in this way. If each pure state has a price and we know the cheapest mixtures, the dragged picture gives the cheapest mixtures for a new price. Only the weights change. For concurrence the new price is the old one times a constant. That is what a local filter does to a pair of qubits.
+Take the Bloch ball and pull its centre towards the north pole, carrying everything along. Points of the sphere stay on the sphere, and straight chords stay straight. The southern hemisphere spreads out and the northern one shrinks. Any two points of the sphere can be dragged to the two poles in this way. If each pure state has a price and we know the cheapest mixtures, the dragged picture gives the cheapest mixtures for a new price. Only the weights change. That is what a local filter does to a pair of qubits, and for concurrence the new price is then the old one times a constant. For a push that does not come from a local filter this can fail.
 
 ::: {.hyp #H1}
 
@@ -117,7 +117,7 @@ Let $G$ keep $d$ and fix $0$. Since $\cosh d(0,\mathbf r)=1/\sqrt{1-|\mathbf r|^
 
 ::: pf
 
-Let $F$ keep $d$. Put $\mathbf s=F(0)$ and let $S=\sqrt{\rho(\mathbf s)}$, for which $K_S(0)=\mathbf s$ (Statement 3(c)). Then $K_{S^{-1}}\circ F$ fixes the centre and is an orthogonal $O$ by step $\langle1\rangle3$. If $\det O=1$, $O$ is a rotation. Rotations come from unitaries: $e^{-i\varphi Z/2}$ turns the sphere through $\varphi$ about the $z$ axis, $e^{-i\theta Y/2}$ through $\theta$ about the $y$ axis, and every rotation is a product of these three (Euler angles). So $F=K_SK_W=K_{SW}$ for a unitary $W$. If $\det O=-1$, then $O$ followed by $n_y\to-n_y$ is a rotation. The reflection $\rho\mapsto\bar\rho$ reverses orientation, so by step $\langle1\rangle2$ it is not a push. The pushes form the group $\mathrm{PGL}(2,\mathbb C)=\mathrm{PSL}(2,\mathbb C)$. On the four coordinates $(s,\mathbf v)$ they act as the proper orthochronous Lorentz group (Verstraete, Dehaene and De Moor, Theorem 2; Loustau, Theorem 8.36 and Corollary 9.46).
+Let $F$ keep $d$. Put $\mathbf s=F(0)$ and let $S=\sqrt{\rho(\mathbf s)}$, for which $K_S(0)=\mathbf s$ (Statement 3(c)). Then $K_{S^{-1}}\circ F$ fixes the centre and is an orthogonal $O$ by step $\langle1\rangle3$. If $\det O=1$, $O$ is a rotation. Rotations come from unitaries: $e^{-i\varphi Z/2}$ turns the sphere through $\varphi$ about the $z$ axis, and $e^{-i\theta Y/2}$ through $\theta$ about the $y$ axis. A turn about $y$ and then one about $z$ take the north pole to its image under $O$. What is left of $O$ fixes the north pole, so it is a turn about the $z$ axis. So $F=K_SK_W=K_{SW}$ for a unitary $W$. If $\det O=-1$, then $O$ followed by $n_y\to-n_y$ is a rotation. The reflection $\rho\mapsto\bar\rho$ reverses orientation, so by step $\langle1\rangle2$ it is not a push. The pushes form the group $\mathrm{PGL}(2,\mathbb C)=\mathrm{PSL}(2,\mathbb C)$. On the four coordinates $(s,\mathbf v)$ they act as the proper orthochronous Lorentz group (Verstraete, Dehaene and De Moor, Theorem 2; Loustau, Theorem 8.36 and Corollary 9.46).
 
 :::
 :::
@@ -139,9 +139,9 @@ $$
 $$
 n_z'=\frac{n_z+\tanh s}{1+n_z\tanh s},\qquad n_x'+in_y'=\frac{e^{i\varphi}(n_x+in_y)}{\cosh s+n_z\sinh s},
 $$
-with $t_A(\mathbf r)=\cosh s+r_z\sinh s$. In the chart it is $\zeta\mapsto e^{-s+i\varphi}\zeta$. The pushes that exchange the two poles are those of the antidiagonal matrices.
+with $t_A(\mathbf r)=\cosh s+r_z\sinh s$ for this representative (multiplying $A$ by $\lambda$ multiplies $t_A$ by $|\lambda|^2$). In the chart it is $\zeta\mapsto e^{-s+i\varphi}\zeta$. The pushes that exchange the two poles are those of the antidiagonal matrices.
 
-(c) For $|\mathbf r|<1$ the push by $\sqrt{\rho(\mathbf r)}$ (the positive square root) sends the centre to $\mathbf r$. It fixes the two ends of the diameter through $\mathbf r$ and slides along it (a *boost*).
+(c) For $|\mathbf r|<1$ the push by $\sqrt{\rho(\mathbf r)}$ (the positive square root) sends the centre to $\mathbf r$. For $\mathbf r\ne0$ it fixes the two ends of the diameter through $\mathbf r$ and slides along it (a *boost*). For $\mathbf r=0$ it is the identity, which fixes every diameter.
 
 :::
 
@@ -173,7 +173,7 @@ $K_A$ fixes $|0\rangle$ and $|1\rangle$ exactly when both are eigenvectors of $A
 
 ::: pf
 
-$\sqrt\rho$ has the eigenvectors of $\rho$, which are the ends $\pm\mathbf r/|\mathbf r|$ of the diameter, so both are fixed. With $t=\operatorname{Tr}(\rho\,I/2)=1/2$, $K_{\sqrt\rho}(I/2)=(\rho/2)/(1/2)=\rho$. In the eigenbasis of $\rho$, the push is the diagonal case of (b) with $\varphi=0$ and $\tanh s=|\mathbf r|$.
+At $\mathbf r=0$, $\sqrt\rho=I/\sqrt2$ and the push is the identity. Otherwise $\sqrt\rho$ has the eigenvectors of $\rho$, which are the ends $\pm\mathbf r/|\mathbf r|$ of the diameter, so both are fixed. With $t=\operatorname{Tr}(\rho\,I/2)=1/2$, $K_{\sqrt\rho}(I/2)=(\rho/2)/(1/2)=\rho$. In the eigenbasis of $\rho$, the push is the diagonal case of (b) with $\varphi=0$ and $\tanh s=|\mathbf r|$.
 
 :::
 :::
@@ -205,7 +205,11 @@ In normalised form, at every point of the closed ball,
 $$
 R_{A\cdot f}(\mathbf r)=t_A(\mathbf r)\,R_f\big(K_A(\mathbf r)\big).
 $$
-The optimal laws for $A\cdot f$ at $\mathbf r$ are obtained from those for $f$ at $K_A(\mathbf r)$ in two moves. Each atom $Q$ goes to $K_{A^{-1}}(Q)$, and its mass is multiplied by $t_{A^{-1}}(Q)/t_{A^{-1}}(K_A(\mathbf r))$. The planes under the cost move with them: the plane $\operatorname{Tr}(H\,\cdot)$ under $f$ becomes the plane $\operatorname{Tr}(A^\dagger HA\,\cdot)$ under $A\cdot f$, with the contact points carried by $K_{A^{-1}}$.
+Every law moves with the ball, atoms or not. A law $\mu$ of mean $\mathbf r$ has a *weighted image* $A_*\mu$, defined by
+$$
+\int h\,d(A_*\mu)=\frac1{t_A(\mathbf r)}\int t_A(P)\,h\big(K_A(P)\big)\,d\mu(P)\qquad\text{for every continuous }h,
+$$
+that is, $(A_*\mu)(B)=\frac1{t_A(\mathbf r)}\int_{K_A^{-1}(B)}t_A\,d\mu$ for every event $B$. It is a law of mean $K_A(\mathbf r)$. Every law of mean $K_A(\mathbf r)$ is the weighted image of exactly one law of mean $\mathbf r$, namely of its own weighted image under $A^{-1}$. Costs go with it: $\int f\,d(A_*\mu)=\int(A\cdot f)\,d\mu\,/\,t_A(\mathbf r)$. So **$\mu$ is optimal for $A\cdot f$ at $\mathbf r$ exactly when $A_*\mu$ is optimal for $f$ at $K_A(\mathbf r)$.** An atom of mass $p$ at $P$ becomes an atom of mass $p\,t_A(P)/t_A(\mathbf r)$ at $K_A(P)$. The planes under the cost move too: the plane $\operatorname{Tr}(H\,\cdot)$ under $f$ becomes the plane $\operatorname{Tr}(A^\dagger HA\,\cdot)$ under $A\cdot f$, with the contact points carried by $K_{A^{-1}}$.
 
 :::
 
@@ -217,7 +221,7 @@ Unnormalised lists are laws with their masses attached.
 
 ::: pf
 
-A list $\phi_k$ with $\sum_k|\phi_k\rangle\langle\phi_k|=\omega$ is the same as a law with masses $p_k=\|\phi_k\|^2/\operatorname{Tr}\omega$ on the rays $P_{\phi_k}$, with mean $\omega/\operatorname{Tr}\omega$. Its price is $\sum_kg(\phi_k)=\operatorname{Tr}\omega\sum_kp_kf(P_{\phi_k})$. Finite laws reach the roof and attain it, on at most five rays ([qb-setup]{.node}, Statement 1; [rf-duality]{.node}, Statement 1(a) and (c)). This gives the first identity, with the minimum attained.
+A list $\phi_k$ with $\sum_k|\phi_k\rangle\langle\phi_k|=\omega$ is the same as a law with masses $p_k=\|\phi_k\|^2/\operatorname{Tr}\omega$ on the rays $P_{\phi_k}$, with mean $\omega/\operatorname{Tr}\omega$. Its price is $\sum_kg(\phi_k)=\operatorname{Tr}\omega\sum_kp_kf(P_{\phi_k})$. Finite laws reach the roof and attain it, on at most four rays ([qb-setup]{.node}, Statement 1; [rf-duality]{.node}, Statements 1(c) and 5(b)). This gives the first identity, with the minimum attained.
 
 :::
 :::
@@ -233,17 +237,28 @@ If $\sum_k|\phi_k\rangle\langle\phi_k|=\omega$, then $\sum_k|A\phi_k\rangle\lang
 :::
 :::
 
+::: {.step #p4-s3}
+
+The weighted image is a law of the right mean, its inverse is the weighted image under $A^{-1}$, and it divides every cost by $t_A(\mathbf r)$.
+
+::: pf
+
+$t_A$ is positive and affine, so $A_*\mu$ is a positive measure, and $h=1$ gives mass $\int t_A\,d\mu/t_A(\mathbf r)=1$. As matrices $t_A(P)K_A(P)=APA^\dagger$, which is linear in $P$. Taking for $h$ the three Bloch coordinates therefore gives $\int t_A(P)K_A(P)\,d\mu=A\rho A^\dagger=t_A(\mathbf r)K_A(\mathbf r)$, so the mean is $K_A(\mathbf r)$. Taking $h=f$ gives $\int t_A(P)f(K_A(P))\,d\mu=\int(A\cdot f)\,d\mu$. For the inverse, $t_{A^{-1}}(K_A(P))=\operatorname{Tr}(PA^\dagger(A^{-1})^\dagger A^{-1}A)/t_A(P)=1/t_A(P)$, for states $P$ and also for $P=\rho$. So the weighted image under $A^{-1}$ of $A_*\mu$ integrates $h$ to $t_A(\mathbf r)\cdot\frac1{t_A(\mathbf r)}\int t_A(P)\,t_{A^{-1}}(K_A(P))\,h(P)\,d\mu=\int h\,d\mu$, and it is $\mu$. The same holds with $A$ and $A^{-1}$ exchanged. So $A_*$ is a one-to-one correspondence between the laws of mean $\mathbf r$ and those of mean $K_A(\mathbf r)$, and it divides costs by the constant $t_A(\mathbf r)$.
+
+:::
+:::
+
 ::: {.step .qed}
 
 ::: pf
 
-Apply step $\langle1\rangle1$ on both sides at $\omega=\rho$. On the left $g\circ A$ is the extension of $A\cdot f$, and on the right $\operatorname{Tr}(A\rho A^\dagger)=t_A(\rho)$. Reading the minimising list $A^{-1}\chi_k$ for $\rho$ as a law gives the stated masses. Indeed, $\|A^{-1}\chi\|^2=t_{A^{-1}}(Q)\|\chi\|^2$ for $\chi$ on the ray $Q$, and the masses of the law of $K_A(\rho)$ are $\|\chi_k\|^2/t_A(\rho)$. Finally, $t_{A^{-1}}(K_A(\rho))=1/t_A(\rho)$. For the planes, if $\operatorname{Tr}(HP)\le f(P)$ on the sphere, then $\langle\psi|A^\dagger HA|\psi\rangle\le g(A\psi)$ for every $\psi$, with equality exactly where the old plane touched at $K_A(P_\psi)$.
+Step $\langle1\rangle3$ gives the normalised identity and the correspondence of optimal laws at once. The boxed identity follows from it and step $\langle1\rangle1$ at $\omega=\rho$, since on the left $g\circ A$ is the extension of $A\cdot f$, and on the right $\operatorname{Tr}(A\rho A^\dagger)=t_A(\rho)$. It also follows from step $\langle1\rangle2$ directly. For an atom, $h\mapsto t_A(P)h(K_A(P))p/t_A(\mathbf r)$ is the stated mass at $K_A(P)$. For the planes, if $\operatorname{Tr}(HP)\le f(P)$ on the sphere, then $\langle\psi|A^\dagger HA|\psi\rangle\le g(A\psi)$ for every $\psi$, with equality exactly where the old plane touched at $K_A(P_\psi)$.
 
 :::
 :::
 :::
 
-This is the rebit paper's Proposition 19 with complex $A$ and $A^\dagger$ in place of $A^{\mathsf T}$. The boxed form needs no weights: the minimising lists simply move by $A$. Multiplying $A$ by $\lambda$ multiplies the cost and the roof by $|\lambda|^2$ but gives the same push.
+This is the rebit paper's Proposition 19 with complex $A$ and $A^\dagger$ in place of $A^{\mathsf T}$, and the law transport is that of [rb-symplectic]{.node}, Statement 4. The boxed form needs no weights: the minimising lists simply move by $A$. Multiplying $A$ by $\lambda$ multiplies the cost and the roof by $|\lambda|^2$ but gives the same push. The weights matter for laws without atoms. The uniform law on the sphere is optimal at the centre for the constant price $1$. Under $A=\operatorname{diag}(2,1)$ its weighted image has mean $K_A(0)$, at height $n_z=3/5$. Moving its points without the weights gives a law of mean height $5/3-(8/9)\ln4\approx0.434$, which is not even a preparation of $K_A(0)$.
 
 ::: {.statement title="5. Costs that a push only rescales"}
 
@@ -255,7 +270,7 @@ Then $A\cdot f=\kappa f$, and at every point of the closed ball
 $$
 \boxed{R_f\big(K_A(\mathbf r)\big)=\frac{\kappa\,R_f(\mathbf r)}{t_A(\mathbf r)}.}
 $$
-$K_A$ carries the optimal laws at $\mathbf r$ onto the optimal laws at $K_A(\mathbf r)$, with each mass multiplied by $t_A(P)/t_A(\mathbf r)$. An atom of cost $f(P)$ goes to an atom of cost $\kappa f(P)/t_A(P)$. So an optimal law whose atoms all cost the same is carried to one with the same property exactly when $t_A$ takes one value on its atoms of nonzero cost.
+The weighted image $A_*$ of Statement 4 carries the optimal laws at $\mathbf r$ onto the optimal laws at $K_A(\mathbf r)$. A point $P$ of cost $f(P)$ goes to the point $K_A(P)$ of cost $\kappa f(P)/t_A(P)$. So let $\mu$ be a law on which $f=c_0$ almost surely. Then $f$ is again constant almost surely for $A_*\mu$ exactly when $c_0=0$ or $t_A$ is constant $\mu$-almost surely.
 
 :::
 
@@ -265,13 +280,13 @@ $K_A$ carries the optimal laws at $\mathbf r$ onto the optimal laws at $K_A(\mat
 
 ::: pf
 
-For unit $\psi$, $(A\cdot f)(P_\psi)=g(A\psi)=\kappa f(P_\psi)$. Statement 4 gives $\kappa R_f(\mathbf r)=t_A(\mathbf r)R_f(K_A(\mathbf r))$ and the correspondence of optimal laws. The atom cost is $f(K_A(P))=(A\cdot f)(P)/t_A(P)=\kappa f(P)/t_A(P)$.
+For unit $\psi$, $(A\cdot f)(P_\psi)=g(A\psi)=\kappa f(P_\psi)$. Statement 4 gives $\kappa R_f(\mathbf r)=t_A(\mathbf r)R_f(K_A(\mathbf r))$ and the correspondence of optimal laws, since a law is optimal for $\kappa f$ exactly when it is optimal for $f$. The new cost is $f(K_A(P))=(A\cdot f)(P)/t_A(P)=\kappa f(P)/t_A(P)$. The weight $t_A/t_A(\mathbf r)$ is positive and bounded, so an event has mass zero for $A_*\mu$ exactly when its preimage under $K_A$ has mass zero for $\mu$. Hence $f$ is constant $A_*\mu$-almost surely exactly when $\kappa c_0/t_A(P)$ is constant $\mu$-almost surely, that is, when $c_0=0$ or $t_A$ is constant $\mu$-almost surely.
 
 :::
 :::
 :::
 
-**Concurrence has the right degree.** For two qubits put $g(\psi)=|\psi^{\mathsf T}(Y\otimes Y)\psi|$. Then $g(\lambda\psi)=|\lambda|^2g(\psi)$, and $g=c$ on unit vectors ([qb-setup]{.node}, Statement 4(c)). For $2\times2$ matrices $A^{\mathsf T}YA=(\det A)\,Y$, so $(A\otimes B)^{\mathsf T}(Y\otimes Y)(A\otimes B)=\det A\det B\,(Y\otimes Y)$. Hence $g((A\otimes B)\psi)=|\det A\det B|\,g(\psi)$, the hypothesis of Statement 5 with $\kappa=|\det A\det B|$ (Verstraete, Dehaene and De Moor, the line before Eq. (2)). The entanglement entropy is different. Its extension of degree two, $\|\psi\|^2S(\psi)$, is not rescaled by a constant under a local filter. For two qubits its roof is a fixed function of the concurrence roof (Wootters, Eq. (9) of `refs/wootters-1998-formation-quant-ph-9709029`; [qb-formation]{.node}). By the last sentence of Statement 5, the equal-cost chords that formation needs survive a push exactly when $t_A$ is constant along them.
+**Concurrence has the right degree.** For two qubits put $g(\psi)=|\psi^{\mathsf T}(Y\otimes Y)\psi|$. Then $g(\lambda\psi)=|\lambda|^2g(\psi)$, and $g=c$ on unit vectors ([qb-setup]{.node}, Statement 4(c)). For $2\times2$ matrices $A^{\mathsf T}YA=(\det A)\,Y$, so $(A\otimes B)^{\mathsf T}(Y\otimes Y)(A\otimes B)=\det A\det B\,(Y\otimes Y)$. Hence $g((A\otimes B)\psi)=|\det A\det B|\,g(\psi)$, the hypothesis of Statement 5 with $\kappa=|\det A\det B|$ (Verstraete, Dehaene and De Moor, the line before Eq. (2)). The entanglement entropy is different. Its extension of degree two, $\|\psi\|^2S(\psi)$, is not rescaled by a constant under a local filter. For two qubits its roof is a fixed function of the concurrence roof (Wootters, Eq. (9) of `refs/wootters-1998-formation-quant-ph-9709029`; [qb-formation]{.node}). By the last sentence of Statement 5, an optimal chord whose two ends have positive weight and the same concurrence $c_0$ stays an equal-cost chord after the push exactly when $c_0=0$ or $t_A$ takes the same value at its two ends. The case $c_0=0$ is not empty. On span$\{|00\rangle,|11\rangle\}$ the chord between the poles has concurrence zero at both ends. The filter $\operatorname{diag}(2,1)\otimes I$ fixes both poles, with trace factors $4$ and $1$, and the chord still attains formation. Testing atoms alone is not enough for a law without atoms. The uniform law on the circle $n_x=1/2$ is optimal for the price $n_x$, as every law is for an affine price. For $A=\operatorname{diag}(2,1)$, $g(A\psi)=2g(\psi)$, but $t_A=(5+3n_z)/2$ varies along the circle, and so does the new cost along its image.
 
 ## Local filters on a rank-two support
 
@@ -285,7 +300,7 @@ Two qubits, $\mathcal H=\mathbb C^2\otimes\mathbb C^2$. Let $V$ be a plane with 
 
 Under [H3]{.usehyp}:
 
-(a) For every state $\rho$ supported in $V$, $\mathbf r_{U'}(K_*\rho)=K_L(\mathbf r_U(\rho))$ and $\operatorname{Tr}(K^\dagger K\rho)=t_L(\mathbf r_U(\rho))$. Moreover $q_{V'}(L\alpha)=\det A\det B\;q_V(\alpha)$, so the push carries the product points of $V$ onto those of $V'$, with multiplicity.
+(a) For every state $\rho$ supported in $V$, $\mathbf r_{U'}(K_*\rho)=K_L(\mathbf r_U(\rho))$ and $\operatorname{Tr}(K^\dagger K\rho)=t_L(\mathbf r_U(\rho))$. Moreover $q_{V'}(L\alpha)=\det A\det B\;q_V(\alpha)$. If $q_V\not\equiv0$, the push carries the product points of $V$ onto those of $V'$, with multiplicity. If $q_V\equiv0$, then $q_{V'}\equiv0$, and the whole sphere of $V$, all of it product points, goes onto the whole sphere of $V'$.
 
 (b) The concurrence roof obeys
 $$
@@ -293,6 +308,8 @@ C(K_*\rho)=\frac{|\det A\det B|}{\operatorname{Tr}(K^\dagger K\rho)}\,C(\rho).
 $$
 
 (c) Suppose $V$ and $V'$ each have exactly two product points. A logical matrix $L$ (any invertible $2\times2$ matrix) multiplies concurrence by a constant, $|q_{V'}(L\alpha)|=\kappa|q_V(\alpha)|$, exactly when its push carries the two product points of $V$ onto the two of $V'$. Every such $L$ is the logical matrix of a local filter $A\otimes B$ that maps $V$ onto $V'$.
+
+Here $A$ and $B$ are any invertible matrices. Dividing both by a large number changes neither the push nor $K_*\rho$ nor the right side of (b), and makes $K^\dagger K\le I$, so the same push is the successful branch of a physical operation. A prescribed unnormalised logical matrix, such as $2I$, need not itself come from such a branch.
 
 :::
 
@@ -364,7 +381,7 @@ The canonical roof.
 
 ::: pf
 
-For $\psi=\alpha|00\rangle+\beta|11\rangle$, $c=2|\alpha\beta|$, and $n_x+in_y=2\bar\alpha\beta$. So $c=\sqrt{n_x^2+n_y^2}$, the distance from the $z$ axis. This function is convex on the ball and equals $c$ on the sphere, so Jensen's inequality bounds every preparation below by $\sqrt{r_x^2+r_y^2}$. The chord through $\mathbf r$ parallel to the $z$ axis has both ends at that distance from the axis, so it attains the bound. At a point of the sphere the chord is the point itself.
+For $\psi=\alpha|00\rangle+\beta|11\rangle$, $c=2|\alpha\beta|$, and $n_x+in_y=2\bar\alpha\beta$. So $c=\sqrt{n_x^2+n_y^2}$, the distance from the $z$ axis. This function is convex on the ball and equals $c$ on the sphere, so Jensen's inequality bounds every preparation below by $\sqrt{r_x^2+r_y^2}$. The chord through $\mathbf r$ parallel to the $z$ axis has both ends at that distance from the axis, so it attains the bound. At a point of the sphere the vertical chord usually has a second end, but the only law there is the point mass, and it attains the bound.
 
 :::
 :::
@@ -390,15 +407,16 @@ The filter exists by Statement 6(c), with $V'$ the canonical plane. Statement 6(
 :::
 :::
 
-The canonical roof is Uhlmann's explicit two-dimensional formula, Eq. (10), $C_\Theta=\sqrt{x_1^2+x_2^2}$, for the conjugation that reflects the third axis. On span$\{|00\rangle,|11\rangle\}$ that conjugation is complex conjugation followed by logical $X$. A logical Hadamard is a push that rescales nothing. It sends the north pole $|00\rangle$, of concurrence zero, to the equator point $(|00\rangle+|11\rangle)/\sqrt2$, of concurrence one.
+The canonical roof is Uhlmann's explicit two-dimensional formula, Eq. (10), $C_\Theta=\sqrt{x_1^2+x_2^2}$, for the conjugation that reflects the third axis. For a plane spanned by any two product vectors, Uhlmann's Example 4, Eqs. (45) and (51)–(52), computes the concurrence directly, in a basis built from the two product vectors. The filter of the second half of Statement 7 is a different route to the same function. On span$\{|00\rangle,|11\rangle\}$ that conjugation is complex conjugation followed by logical $X$. A logical Hadamard is a push that rescales nothing. It sends the north pole $|00\rangle$, of concurrence zero, to the equator point $(|00\rangle+|11\rangle)/\sqrt2$, of concurrence one.
 
 ## On the circle
 
 The rebit is the disc $n_y=0$, a flat slice of the ball and a hyperbolic plane inside hyperbolic space.
 
-- [rb-symplectic]{.node}, Statement 2, is Statement 2 restricted to the slice. **A push maps the rebit disc onto itself exactly when $A$ is a complex multiple of a real matrix.** If $A$ is real, it sends real rays to real rays. Conversely, if real rays go to real rays, write $A|0\rangle=\lambda_0u_0$, $A|1\rangle=\lambda_1u_1$ and $A(|0\rangle+|1\rangle)=\lambda_2u_2$ with real unit $u_i$. Then $u_2$ has real coordinates $(c_0,c_1)$ in the real basis $u_0,u_1$, so $\lambda_0=\lambda_2c_0$, $\lambda_1=\lambda_2c_1$, and $A=\lambda_2\,(c_0u_0\ \ c_1u_1)$. The rebit's group $\mathrm{PGL}(2,\mathbb R)$ is therefore the part of $\mathrm{PSL}(2,\mathbb C)$ that keeps the disc. A real matrix with negative determinant reflects the disc, and in the ball it is a turn that swaps the two sides $n_y>0$ and $n_y<0$.
+- [rb-symplectic]{.node}, Statement 2, is Statement 2 restricted to the slice. **A push maps the rebit disc onto itself exactly when $A$ is a complex multiple of a real matrix.** If $A$ is real, it sends real rays to real rays. Conversely, if real rays go to real rays, write $A|0\rangle=\lambda_0u_0$, $A|1\rangle=\lambda_1u_1$ and $A(|0\rangle+|1\rangle)=\lambda_2u_2$ with real unit $u_i$. Then $u_2$ has real coordinates $(c_0,c_1)$ in the real basis $u_0,u_1$, so $\lambda_0=\lambda_2c_0$, $\lambda_1=\lambda_2c_1$, and $A=\lambda_2\,(c_0u_0\ \ c_1u_1)$. The rebit's group $\mathrm{PGL}(2,\mathbb R)$ is therefore the part of $\mathrm{PSL}(2,\mathbb C)$ that keeps the disc. For real $A$, $A^{\mathsf T}YA=(\det A)Y$, so $n_y$ of the image has the sign of $\det A\cdot n_y$. A real matrix with negative determinant therefore reverses the orientation of the disc and swaps the two sides $n_y>0$ and $n_y<0$ of the ball. It need not be a reflection of order two, nor a rotation about the centre. $A=\operatorname{diag}(2,-1)$ moves the centre to $n_z=3/5$, and $K_A^2=K_{\operatorname{diag}(4,1)}$.
 - [rb-symplectic]{.node}, Statement 3 (the boost seen from the rim, $w\mapsto(w+a)/(1+\bar aw)$), is Statement 3(c) for real $\mathbf r$, read in the rim coordinate $w=e^{i\theta}$ rather than in the chart $\zeta$. On the circle $\zeta=\tan(\theta/2)$ is real.
-- [rb-symplectic]{.node}, Statement 4, is Statement 4 for real $A$, where $A^\dagger=A^{\mathsf T}$.
+- [rb-symplectic]{.node}, Statement 4, is Statement 4 for real $A$, where $A^\dagger=A^{\mathsf T}$, restricted to real laws: the weighted image of a law on the circle is again a law on the circle. On the sphere a real matrix and a real mean still allow preparations off the circle, and the circle roof can then be above the sphere roof ([rb-real]{.node}, Statement 1). The two statements are about different sets of laws.
+- Statements 5 and 6 on the circle. The same trace reweighting applies to real laws. A real filter $A\otimes B$, between two real planes with real logical bases, has a real logical matrix, so it is a push between the two rebit discs. Its real rescalers of concurrence on span$\{|00\rangle,|11\rangle\}$, the real diagonal and antidiagonal matrices, are [rb-symplectic]{.node}, Statement 6.
 - [rb-symplectic]{.node}, Statement 6, is Statement 7 at $y=0$. On real rays $c=|x|$, the rebit roof is $|x|$, and $2|\operatorname{Tr}(A^{\mathsf T}|0\rangle\langle1|A\rho)|=|y_{A^{\mathsf T}XA}(\rho)|$ for real symmetric $\rho$. The rescaling matrices are the real diagonal and antidiagonal ones. The sphere adds the turns about the $z$ axis, which move the rebit disc and keep $c$.
 - [rb-symplectic]{.node}, Statement 1, says the circle has no area form. The sphere has one, but pushes do not keep it. A slide along the $z$ axis moves the equator, which bounds half the area, to the latitude $n_z=\tanh s$. Rotations keep it. What the area gives is for [qb-symplectic]{.node}.
 - [rb-symplectic]{.node}, Statements 5, 7 and 8 (ratio roofs, boosted polygons, rational costs), are not lifted here.
@@ -409,11 +427,13 @@ Verstraete, Dehaene and De Moor (local copy `refs/verstraete-2001-local-filterin
 
 ::: check
 
-**Numerical check.** The script `runs/qubit/qb-symmetry/check.py` (seed 77141) writes `runs/qubit/qb-symmetry/check.json`. The code is `src/qubit/symmetry/ball.py`, and its quick tests are `test/qubit/symmetry/test_ball.py` (domain refusals included). For 60 random complex $A$, Statements 1–2 hold to $3.8\times10^{-15}$ (chords, composition, inverse, multiples), to $1.3\times10^{-13}$ (the Möbius chart) and to a relative $6.0\times10^{-14}$ (the distance). The least Jacobian determinant seen was positive, $5.0\times10^{-5}$. Statement 3 holds to $9.9\times10^{-14}$ on 40 cases. Multiples of real matrices keep the disc to $7.9\times10^{-16}$, while 40 generic complex $A$ lift the image circle at least $0.29$ off it.
+**Numerical check.** The script `runs/qubit/qb-symmetry/check.py` (seed 77141) writes `runs/qubit/qb-symmetry/check.json`. The code is `src/qubit/symmetry/ball.py`, and its quick tests are `test/qubit/symmetry/test_ball.py`. The tests include the refusals: a singular or non-finite matrix, a point outside the ball or not finite, the distance at or within $10^{-8}$ of the sphere in $1-|\mathbf r|^2$, and a plane whose form $q_V$ cannot be decided. They also check that $10^{-200}I$ and $10^{200}I$ push like $I$, and that the chart stays finite near the south pole. For 60 random complex $A$, Statements 1–2 hold to $5.1\times10^{-15}$ (chords, composition, inverse, multiples), to $1.1\times10^{-14}$ (the Möbius chart) and to a relative $2.8\times10^{-14}$ (the distance). The least Jacobian determinant seen was positive, $5.0\times10^{-5}$. Statement 3 holds to $1.1\times10^{-13}$ on 40 cases. Multiples of real matrices keep the disc to $4.4\times10^{-16}$, while 40 generic complex $A$ lift the image circle at least $0.29$ off it.
 
-Statement 4 was tested on 24 random quadratic costs $f$, 3 of them at pure states, with $R_f$ from [rb-beyond]{.node}, Statement 1. The pulled-back law has mean $\mathbf r$ to $3.8\times10^{-15}$ and price $t_A(\mathbf r)R_f(K_A(\mathbf r))$ to $5.7\times10^{-14}$. A linear programme over 3000 Fibonacci points plus those atoms found no cheaper law: its value minus the formula lies in $[-4.5\times10^{-12},\,1.9\times10^{-13}]$. Without the atoms the grid value exceeds the formula by between $2.5\times10^{-4}$ and $1.1\times10^{-2}$, never less.
+Statement 4 was tested on 24 random quadratic costs $f$, 3 of them at pure states, with $R_f$ from [rb-beyond]{.node}, Statement 1. The pulled-back law has mean $\mathbf r$ to $2.7\times10^{-15}$ and price $t_A(\mathbf r)R_f(K_A(\mathbf r))$ to $4.3\times10^{-14}$. A linear programme over 3000 Fibonacci points plus those atoms found no cheaper law: its value minus the formula lies in $[-4.1\times10^{-13},\,2.4\times10^{-13}]$. Without the atoms the grid value exceeds the formula by between $2.5\times10^{-4}$ and $1.1\times10^{-2}$, never less. Two laws without atoms were moved by the weighted image. For the uniform law on the sphere and $A=\operatorname{diag}(2,1)$, the weighted image has mean height $0.6000000000000001$ and mass $1.0$, against $K_A(0)$ at height $0.6$. The points moved without weights average to height $0.43440501233787565$, and $5/3-(8/9)\ln4=0.4344050123378751$. The uniform law on a circle $n_z=c$ is optimal for the price $n_z^2$ ([rb-beyond]{.node}, Statement 1). For 10 random $A$ and $c$, with 2000 points on the circle, its weighted image has mass, mean and price for $A^{-1}\cdot n_z^2$ correct to $1.3\times10^{-15}$. A linear programme over the 3000 grid points plus 200 image points finds nothing cheaper, to $1.7\times10^{-12}$. The image without weights misses the mean by at least $0.0068$.
 
-Statements 6–7 were tested on 40 random planes and filters, with concurrence from Wootters' formula (Eq. (10) of `refs/wootters-1998-formation-quant-ph-9709029`), which shares no code with the push. Eq. (2) and part (a) hold to $1.7\times10^{-8}$. The square roots of nearly zero eigenvalues limit this accuracy. The rescaling of $q_V$ holds to $1.4\times10^{-14}$, and roots go to product rays exactly. The canonical roof matches to $1.7\times10^{-15}$, and the general formula through the poles to $2.0\times10^{-8}$. For 10 random logical $L$ the transformed canonical roof matches a linear programme with its atoms to $4.1\times10^{-12}$. Without the atoms the grid lies above it by at most $7.3\times10^{-5}$. On 500 points the ratio $(L\cdot c)/c$ is constant and equal to $|\det L|$ for a diagonal and an antidiagonal $L$, and ranges from $0.044$ to $15.8$ for the Hadamard. These are floating-point results.
+Statements 6–7 were tested on 40 random planes and filters, with concurrence from Wootters' formula (Eq. (10) of `refs/wootters-1998-formation-quant-ph-9709029`), which shares no code with the push. Eq. (2) and part (a) hold to $9.1\times10^{-9}$. The square roots of nearly zero eigenvalues limit this accuracy. The rescaling of $q_V$ holds to $1.3\times10^{-14}$. The computed images of the two roots were product rays within numerical precision; the exact statement is Statement 6(a). The canonical roof matches to $1.1\times10^{-15}$, and the general formula through the poles to $1.0\times10^{-8}$. For 10 random logical $L$ the transformed canonical roof matches a linear programme with its atoms to $9.5\times10^{-14}$. Without the atoms the grid lies above it by at most $1.8\times10^{-4}$. On 500 points the ratio $(L\cdot c)/c$ is constant and equal to $|\det L|$ for a diagonal and an antidiagonal $L$, and ranges from $0.044$ to $15.8$ for the Hadamard.
+
+The code tells a small nonzero form from an all-product plane. It counts $q_V$ as nonzero only where an entry exceeds a bound on its rounding error, and then finds the two roots without a cutoff. For span$\{|00\rangle,(|01\rangle+\epsilon|10\rangle)/\sqrt{1+\epsilon^2}\}$ with $\epsilon=10^{-3},10^{-8},10^{-13}$, the form is $2\epsilon/(1+\epsilon^2)$ times $\beta^2$, and both roots found are the single product ray $|00\rangle$. For $\epsilon=10^{-13}$ the largest entry is $2\times10^{-13}$ against an error bound $7.1\times10^{-28}$. span$\{|00\rangle,|01\rangle\}$ is reported as all products, every term of $q_V$ being exactly zero. The same plane after a random local unitary has entries up to $5.6\times10^{-17}$ against a bound of $3.4\times10^{-15}$, and is refused as undecided. These are floating-point results.
 
 :::
 

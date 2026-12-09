@@ -5,8 +5,17 @@ psi(n) = cos(t/2)|0> + e^{i p} sin(t/2)|1>; the chart zeta = psi_1/psi_0 = (n_x 
 A push by an invertible complex 2x2 matrix A is K_A(rho) = A rho A^dag / t_A(rho),
 t_A(rho) = Tr(A^dag A rho).
 
-Domain: Bloch vectors with |r| <= 1 (to 1e-9), unit vectors on the sphere (to 1e-9),
-invertible A (condition number below 1e12). Anything else raises ValueError.
+Domain (anything else raises ValueError):
+  - Bloch vectors: finite, |r| <= 1 (to 1e-9); unit vectors on the sphere: finite, ||n| - 1| <= 1e-9;
+  - matrices A: finite 2x2, condition number below 1e12, any scale. Operations that do not
+    depend on the scale of A (push, mobius) first divide A by its largest singular value, so
+    1e-200*I and 1e200*I push like I. The trace factor keeps the scale; if t_A is not a
+    positive finite floating-point number it is refused;
+  - the hyperbolic distance: interior points with 1 - |r|^2 >= 1e-8 (closer to the sphere the
+    difference 1 - |r|^2 has too few correct digits);
+  - product_rays: a plane of two qubits given by a 4x2 matrix of independent columns. If the
+    form q_V is not resolved above its rounding-error bound, it refuses with Undecided; if it
+    vanishes with a zero error bound (every term is exactly zero), it refuses with AllProducts.
 """
 import numpy as np
 from scipy.optimize import linprog
@@ -17,6 +26,15 @@ Y = np.array([[0, -1j], [1j, 0]], dtype=complex)
 Z = np.array([[1, 0], [0, -1]], dtype=complex)
 PAULI = (X, Y, Z)
 TOL = 1e-9
+EPS = np.finfo(float).eps
+
+
+class AllProducts(ValueError):
+    """Every ray of the plane is a product: q_V vanishes identically (established exactly)."""
+
+
+class Undecided(ValueError):
+    """q_V is below its rounding-error bound: an all-product plane cannot be told from a tiny form."""
 
 
 # ---------------------------------------------------------------- domain checks
@@ -24,15 +42,26 @@ def check_matrix(A):
     A = np.asarray(A, dtype=complex)
     if A.shape != (2, 2):
         raise ValueError("a push needs a 2x2 matrix")
-    if not np.all(np.isfinite(A)) or np.linalg.cond(A) > 1e12:
+    if not np.all(np.isfinite(A)):
+        raise ValueError("a push needs a finite matrix")
+    s = np.linalg.norm(A, 2)
+    if not (np.isfinite(s) and s > 0) or np.linalg.cond(A / s) > 1e12:
         raise ValueError("a push needs an invertible matrix")
     return A
+
+
+def unit_scale(A):
+    """A divided by its largest singular value: the same push, entries of size at most one."""
+    A = check_matrix(A)
+    return A / np.linalg.norm(A, 2)
 
 
 def check_ball(r):
     r = np.asarray(r, dtype=float)
     if r.shape[-1] != 3:
         raise ValueError("a Bloch vector has three coordinates")
+    if not np.all(np.isfinite(r)):
+        raise ValueError("a Bloch vector must be finite")
     if np.any(np.linalg.norm(r, axis=-1) > 1 + TOL):
         raise ValueError("Bloch vector outside the closed ball")
     return r
@@ -73,16 +102,23 @@ def ray_bloch(psi):
 
 
 def chart(n):
-    """zeta = psi_1/psi_0 = (n_x + i n_y)/(1 + n_z); infinity at the south pole."""
+    """zeta = psi_1/psi_0 = (n_x + i n_y)/(1 + n_z) = (1 - n_z)/(n_x - i n_y); infinity only at the south pole.
+
+    The first form is used on the northern half (n_z >= 0), the second on the southern half,
+    so that no cap near the south pole is rounded to infinity."""
     n = check_sphere(n)
-    if 1 + n[2] < 1e-14:
+    n = n / np.linalg.norm(n)
+    if n[2] >= 0:
+        return (n[0] + 1j * n[1]) / (1 + n[2])
+    den = n[0] - 1j * n[1]
+    if den == 0:
         return np.inf
-    return (n[0] + 1j * n[1]) / (1 + n[2])
+    return (1 - n[2]) / den
 
 
 def mobius(A, zeta):
     """The push of A in the chart: zeta -> (c + d zeta)/(a + b zeta)."""
-    (a, b), (c, d) = check_matrix(A)
+    (a, b), (c, d) = unit_scale(A)
     if zeta == np.inf:
         return d / b if b != 0 else np.inf
     den = a + b * zeta
@@ -91,15 +127,21 @@ def mobius(A, zeta):
 
 # ---------------------------------------------------------------- the push
 def trace_factor(A, r):
-    """t_A(r) = Tr(A^dag A rho(r)), affine in r and positive on the closed ball."""
+    """t_A(r) = Tr(A^dag A rho(r)), affine in r and positive on the closed ball (keeps the scale of A)."""
     A = check_matrix(A)
-    return np.trace(A.conj().T @ A @ state(r)).real
+    s = np.linalg.norm(A, 2)
+    B = A / s
+    with np.errstate(over="ignore", under="ignore"):
+        t = s * s * np.trace(B.conj().T @ B @ state(r)).real
+    if not (np.isfinite(t) and t > 0):
+        raise ValueError("t_A is not representable in floating point for this scale of A")
+    return t
 
 
 def push(A, r):
-    """K_A(r): the Bloch vector of A rho A^dag / t_A."""
-    A = check_matrix(A)
-    return bloch(A @ state(r) @ A.conj().T)
+    """K_A(r): the Bloch vector of A rho A^dag / t_A (independent of the scale of A)."""
+    B = unit_scale(A)
+    return bloch(B @ state(r) @ B.conj().T)
 
 
 def boost(r):
@@ -120,9 +162,12 @@ def to_poles(n1, n2):
 
 
 def hyperbolic_cosh(r, s):
-    """cosh of the invariant distance between two interior points."""
+    """cosh of the invariant distance between two interior points (1 - |r|^2 >= 1e-8 for both)."""
     r, s = check_ball(r), check_ball(s)
-    return (1 - r @ s) / np.sqrt((1 - r @ r) * (1 - s @ s))
+    dr, ds = 1 - r @ r, 1 - s @ s
+    if dr < 1e-8 or ds < 1e-8:
+        raise ValueError("the distance needs interior points with 1 - |r|^2 >= 1e-8")
+    return (1 - r @ s) / np.sqrt(dr * ds)
 
 
 # ---------------------------------------------------------------- costs and roofs
@@ -216,17 +261,53 @@ def support_form(U):
     return U.T @ YY @ U
 
 
+def support_form_bound(U):
+    """Entrywise bound on the rounding error of support_form(U): 16 eps |U|^T |YY| |U|."""
+    U = np.asarray(U, dtype=complex)
+    aU = np.abs(U)
+    return 16 * EPS * (aU.T @ np.abs(YY) @ aU)
+
+
+def check_plane(U):
+    U = np.asarray(U, dtype=complex)
+    if U.shape != (4, 2):
+        raise ValueError("a plane of two qubits needs a 4x2 matrix")
+    if not np.all(np.isfinite(U)):
+        raise ValueError("the plane must be finite")
+    s = np.linalg.svd(U, compute_uv=False)
+    if not s[0] > 0 or s[0] > 1e12 * s[1]:
+        raise ValueError("the two columns must be independent")
+    return U
+
+
 def product_rays(U):
-    """Logical vectors of the product rays of span(U) (two qubits): zeros of q_V."""
+    """Logical vectors of the product rays of span(U) (two qubits): the two zeros of q_V, with multiplicity.
+
+    q(alpha, beta) = S00 alpha^2 + 2 S01 alpha beta + S11 beta^2 with S = U^T (Y x Y) U.
+    The form counts as nonzero only if some entry of S exceeds its rounding-error bound. Then S is
+    divided by its largest entry and the roots are taken in homogeneous form, without a cutoff.
+    Refuses with AllProducts if every term of S is exactly zero (q_V = 0, all rays products),
+    and with Undecided if S is nonzero but nowhere above its error bound."""
+    U = check_plane(U)
     S = support_form(U)
-    if np.max(np.abs(S)) < 1e-12:
-        raise ValueError("every ray of this support is a product")
-    # q(alpha, beta) = S00 alpha^2 + 2 S01 alpha beta + S11 beta^2; two roots with multiplicity
-    if abs(S[0, 0]) < 1e-14:
-        other = np.array([-S[1, 1], 2 * S[0, 1]]) if abs(S[0, 1]) > 1e-14 else np.array([1.0, 0.0])
-        roots = [np.array([1.0, 0.0], dtype=complex), other.astype(complex)]
+    bound = support_form_bound(U)
+    if not np.any(np.abs(S) > bound):
+        if np.max(bound) == 0:
+            raise AllProducts("q_V vanishes identically: every ray of this support is a product")
+        raise Undecided("q_V is below its rounding-error bound %.1e: an all-product plane cannot be "
+                        "told from a tiny nonzero form" % np.max(bound))
+    S = S / np.max(np.abs(S))
+    a, b, c = S[0, 0], S[0, 1], S[1, 1]
+    root = np.sqrt(complex(b * b - a * c))
+    if (np.conj(b) * root).real < 0:
+        root = -root
+    q = -(b + root)  # |q| >= |b - root|, so no cancellation; q * (-(b - root)) = ... = a c
+    if q == 0:  # b = 0 and a c = 0: a single square
+        v = np.array([1.0, 0.0]) if a == 0 else np.array([0.0, 1.0])
+        roots = [v.astype(complex), v.astype(complex)]
     else:
-        roots = [np.array([z, 1.0], dtype=complex) for z in np.roots([S[0, 0], 2 * S[0, 1], S[1, 1]])]
+        # roots alpha/beta = q/a and c/q, written as vectors (q, a) and (c, q)
+        roots = [np.array([q, a], dtype=complex), np.array([c, q], dtype=complex)]
     return [v / np.linalg.norm(v) for v in roots]
 
 

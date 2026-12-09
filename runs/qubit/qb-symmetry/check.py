@@ -11,10 +11,17 @@ Questions checked (node nodes/qb-symmetry.md):
   S4  roof covariance R_{A.f}(r) = t_A(r) R_f(K_A r) for random quadratic f (rb-beyond
       Statement 1 gives R_f): the pulled-back law is exact, and a linear programme over a
       Fibonacci grid of 3000 sphere points plus those atoms finds nothing cheaper;
+  S4b laws without atoms move by the weighted image  int h d(A_*mu) = int t_A(P) h(K_A P) dmu / t_A(r):
+      the uniform law on the sphere under diag(2, 1) (Gauss-Legendre in n_z, 64 nodes), and the
+      uniform law on a circle n_z = c, which is optimal for n_z^2, under random A (2000 equally
+      spaced points, an LP over the grid plus the image points);
   S5  concurrence: Verstraete-Dehaene-De Moor Eq. (2) against Wootters' formula, product rays
       carried to product rays, q_{V'}(L a) = det A det B q_V(a), the canonical roof
       sqrt(r_x^2 + r_y^2), the general rank-two concurrence after moving the product rays to the
-      poles, and the transformed canonical roof 2|Tr(L^dag |0><1| L rho)| against an LP.
+      poles, and the transformed canonical roof 2|Tr(L^dag |0><1| L rho)| against an LP;
+  S6a a small nonzero q_V against an all-product plane: span{|00>, (|01> + eps|10>)/norm} has one
+      product ray (a double root) for every eps > 0; span{|00>, |01>} is all products with every
+      term of q_V exactly zero; the same plane after a random local unitary is refused as undecided.
 Command from the repository root:
   bin/light -- .venv/bin/python -B runs/qubit/qb-symmetry/check.py
 Writes runs/qubit/qb-symmetry/check.json. Seed 77141. Floating point throughout; the LP uses
@@ -151,6 +158,88 @@ out["S4"] = {"cases": len(rows), "grid_points": len(grid), "pulled_back_law_mean
              "lp_grid_only_minus_formula_min": min(r_["lp_grid_only_minus_formula"] for r_ in rows if not r_["pure"]),
              "lp_grid_only_minus_formula_max": max(r_["lp_grid_only_minus_formula"] for r_ in rows if not r_["pure"]),
              "rows": rows}
+
+# ---------------------------------------------------------------- S4b laws without atoms
+# (i) uniform law on the sphere, A = diag(2, 1): n_z is uniform on [-1, 1]
+zq, wq = np.polynomial.legendre.leggauss(64)
+wq = wq / 2
+Ad = np.diag([2.0, 1.0])
+tz = np.array([ball.trace_factor(Ad, np.array([0, 0, z])) for z in zq])
+imz = np.array([ball.push(Ad, np.array([np.sqrt(1 - z * z), 0, z]))[2] for z in zq])
+t0 = ball.trace_factor(Ad, np.zeros(3))
+weighted_mean_z = float(wq @ (tz * imz) / t0)
+moved_only_mean_z = float(wq @ imz)
+s4b = {"uniform_sphere_diag21": {
+    "weighted_image_mean_z": weighted_mean_z, "push_of_centre_z": float(ball.push(Ad, np.zeros(3))[2]),
+    "weighted_mass": float(wq @ tz / t0),
+    "points_moved_without_weights_mean_z": moved_only_mean_z,
+    "five_thirds_minus_eight_ninths_ln4": 5 / 3 - 8 / 9 * np.log(4)}}
+# (ii) uniform law on the circle n_z = c is optimal for h = n_z^2 at (0, 0, c) (rb-beyond Statement 1,
+# lowest eigenspace the xy-plane). Its weighted image is optimal for A^{-1}.h at K_A(0, 0, c).
+h = ball.quadratic_cost(0.0, np.zeros(3), np.diag([0.0, 0.0, 1.0]))
+M = 2000
+e_mean, e_mass, e_cost, gaps, unweighted_off = 0.0, 0.0, 0.0, [], np.inf
+for _ in range(10):
+    A = cgauss(2, 2)
+    c = rng.uniform(-0.9, 0.9)
+    ang = 2 * np.pi * np.arange(M) / M
+    circ = np.column_stack([np.sqrt(1 - c * c) * np.cos(ang), np.sqrt(1 - c * c) * np.sin(ang), np.full(M, c)])
+    r0 = np.array([0, 0, c])
+    tA = np.array([ball.trace_factor(A, P) for P in circ])
+    img = np.array([ball.push(A, P) for P in circ])
+    wts = tA / M / ball.trace_factor(A, r0)
+    target = ball.push(A, r0)
+    Ai = np.linalg.inv(A)
+    g = ball.transformed_cost(Ai, h)  # A^{-1}.h
+    pred = c * c / ball.trace_factor(A, r0)  # t_{A^{-1}}(K_A r0) R_h(r0) = R_h(r0) / t_A(r0)
+    e_mass = max(e_mass, abs(wts.sum() - 1))
+    e_mean = max(e_mean, np.max(np.abs(wts @ img - target)))
+    e_cost = max(e_cost, abs(wts @ g(img) - pred))
+    unweighted_off = min(unweighted_off, np.max(np.abs(img.mean(axis=0) - target)))
+    allp = np.vstack([grid, img[::10] / np.linalg.norm(img[::10], axis=1, keepdims=True)])
+    lp, _ = ball.lp_roof(allp, g(allp), target)
+    gaps.append(lp - pred)
+s4b["uniform_circle_optimal_for_nz2"] = {
+    "cases": 10, "circle_points": M, "weighted_image_mass_max_error": e_mass,
+    "weighted_image_mean_max_error": e_mean, "weighted_image_cost_minus_formula_max": e_cost,
+    "lp_grid_plus_image_minus_formula_min": min(gaps), "lp_grid_plus_image_minus_formula_max": max(gaps),
+    "unweighted_image_mean_error_least": unweighted_off}
+out["S4b"] = s4b
+
+# ---------------------------------------------------------------- S6a small form against all-product plane
+k00, k01, k10, k11 = np.eye(4)
+small = {}
+for eps in (1e-3, 1e-8, 1e-13):
+    U = np.column_stack([k00, (k01 + eps * k10) / np.sqrt(1 + eps ** 2)]).astype(complex)
+    roots = ball.product_rays(U)
+    small[f"eps_{eps:g}"] = {"q_entry_max": float(np.max(np.abs(ball.support_form(U)))),
+                             "q_error_bound_max": float(np.max(ball.support_form_bound(U))),
+                             "roots_distance_from_00": max(float(1 - abs(v[0])) for v in roots),
+                             "roots_nonproduct_weight_max": max(float(ball.nonproduct_weight(U @ v, 2, 2))
+                                                                for v in roots)}
+verdicts = {}
+for name, U in {"span_00_01": np.column_stack([k00, k01]).astype(complex)}.items():
+    try:
+        ball.product_rays(U)
+        verdicts[name] = "resolved"
+    except ball.AllProducts:
+        verdicts[name] = "all products (q_V exactly zero)"
+    except ball.Undecided:
+        verdicts[name] = "undecided"
+from scipy.stats import unitary_group  # noqa: E402
+W = np.kron(unitary_group.rvs(2, random_state=rng), unitary_group.rvs(2, random_state=rng))
+Uw = W @ np.column_stack([k00, k01]).astype(complex)
+try:
+    ball.product_rays(Uw)
+    verdicts["span_00_01_after_local_unitary"] = "resolved"
+except ball.AllProducts:
+    verdicts["span_00_01_after_local_unitary"] = "all products (q_V exactly zero)"
+except ball.Undecided:
+    verdicts["span_00_01_after_local_unitary"] = "undecided"
+small["verdicts"] = verdicts
+small["span_00_01_after_local_unitary_q_entry_max"] = float(np.max(np.abs(ball.support_form(Uw))))
+small["span_00_01_after_local_unitary_error_bound_max"] = float(np.max(ball.support_form_bound(Uw)))
+out["S6a"] = small
 
 # ---------------------------------------------------------------- S5 concurrence
 k00, k01, k10, k11 = np.eye(4)

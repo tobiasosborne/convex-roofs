@@ -2,13 +2,21 @@
 
 Questions checked (node nodes/qb-setup.md):
   S1  the spectrum (1 +- |r|)/2, the two-point law along r, and the point mass at a pure state;
-  S2  ensembles of a full-rank qubit state <-> rank-one measurements on the purifying partner,
-      sqrt(rho) M_i sqrt(rho) = p_i P_i, also at I/2 where M_i = 2 p_i P_i and the mean is zero;
+      four points can be needed: for f = squared distance to the nearest vertex of a regular
+      tetrahedron, an LP at the centre over a Fibonacci grid plus the vertices puts weight 1/4 on each;
+  S2  ensembles of a full-rank qubit state <-> rank-one measurements on the purifying partner:
+      the partner measures F_i = M_i^T (transpose in the eigenbasis), sqrt(rho) M_i sqrt(rho) = p_i P_i,
+      also at I/2 where M_i = 2 p_i P_i and the mean is zero; for the Bell pair, measuring P_{+y}
+      on the partner prepares P_{-y}, and measuring P_{+y}^T = P_{-y} prepares P_{+y};
   S3  ensembles of a rank-two state of C^3 x C^3 lie on the rays of its support, and in a
       basis of the support they are laws on the Bloch sphere with the right mean;
   S4  product points of two-dimensional supports: two qubits (two, one, all), C^2 x C^3
       (an exact example with none: every ray keeps weight at least 1/4 outside
-      its largest Schmidt term) and random supports.
+      its largest Schmidt term) and random supports. For a random plane of C^2 x C^3 or C^3 x C^3
+      (as stored, in binary floating point) the coefficient vectors (s^2, st, t^2) of all its 2x2
+      minors span C^3 when their third singular value exceeds a bound on its rounding error; then
+      no ray is a product. The smallest weight seen on a grid plus a local search is an UPPER
+      bound on the least weight over the plane, and is reported as observed.
 Command from the repository root:
   bin/light -- .venv/bin/python -B runs/qubit/qb-setup/check.py
 Writes runs/qubit/qb-setup/check.json. Seed 50921. Floating point throughout.
@@ -71,6 +79,13 @@ for _ in range(50):
     err_pure = max(err_pure, abs(law @ np.sum((pts4 - n) ** 2, axis=1) - (2 - 2 * n @ mean)))
 out["S1"] = {"cases": 50, "spectrum_max_error": err_spec, "two_point_mean_max_error": err_two,
              "spread_identity_max_error": err_pure}
+# four points can be needed: the tetrahedron cost
+tet = np.array([[1, 1, 1], [1, -1, -1], [-1, 1, -1], [-1, -1, 1]]) / np.sqrt(3)
+tet_cost = lambda P: np.min(np.sum((P[:, None, :] - tet[None]) ** 2, axis=2), axis=1)  # noqa: E731
+grid_t = np.vstack([tet, ball.fibonacci_sphere(2000)])
+val_t, x_t = ball.lp_roof(grid_t, tet_cost(grid_t), np.zeros(3))
+out["S1"]["tetrahedron"] = {"lp_value_at_centre": float(val_t), "vertex_weights": [float(w) for w in x_t[:4]],
+                            "weight_off_vertices": float(x_t[4:].sum())}
 
 # ---------------------------------------------------------------- S2
 err_meas, err_rank, err_prep, err_centre = 0.0, 0.0, 0.0, 0.0
@@ -95,7 +110,18 @@ for case in range(40):
         nvec = np.array([ball.ray_bloch(z) for z in Z])
         err_centre = max(err_centre, np.max(np.abs(p @ nvec)),
                          max(np.max(np.abs(Mi - 2 * pi * np.outer(z, z.conj()))) for pi, z, Mi in zip(p, Z, M)))
-out["S2"] = {"cases": 40, "centre_cases": 10, "sum_of_effects_max_error": err_meas,
+# Bell pair (|00> + |11>)/sqrt2: measure F on the partner, read the first qubit
+bell = np.array([1, 0, 0, 1]) / np.sqrt(2)
+Ppy = ball.state(np.array([0, 1.0, 0]))
+Pmy = ball.state(np.array([0, -1.0, 0]))
+def prepared(F):
+    joint = np.kron(np.eye(2), F) @ np.outer(bell, bell.conj())
+    cond = joint.reshape(2, 2, 2, 2).trace(axis1=1, axis2=3)
+    return ball.bloch(cond), float(np.trace(cond).real)
+bell_out = {"measure_P+y_prepares": prepared(Ppy)[0].tolist(), "measure_P+y_probability": prepared(Ppy)[1],
+            "measure_P+y_transpose_prepares": prepared(Ppy.T)[0].tolist(),
+            "P+y_transpose_equals_P-y": float(np.max(np.abs(Ppy.T - Pmy)))}
+out["S2"] = {"bell_y_example": bell_out, "cases": 40, "centre_cases": 10, "sum_of_effects_max_error": err_meas,
              "second_singular_value_max": err_rank, "prepared_state_max_error": err_prep,
              "centre_mean_and_effect_max_error": err_centre}
 
@@ -145,8 +171,11 @@ for name, cols in {"two_distinct": [k00, k11], "double": [k00, (k01 + k10) / np.
     S = ball.support_form(U)
     disc = S[0, 1] ** 2 - S[0, 0] * S[1, 1]
     entry = {"q_matrix_max_abs": float(np.max(np.abs(S))), "discriminant_abs": float(abs(disc))}
-    if np.max(np.abs(S)) > 1e-12:
+    try:
         entry["root_concurrences"] = [float(ball.pure_concurrence(U @ v)) for v in ball.product_rays(U)]
+        entry["verdict"] = "two roots with multiplicity"
+    except ball.AllProducts:
+        entry["verdict"] = "all products (q_V exactly zero)"
     s4[name] = entry
 # random two-qubit supports: two distinct product rays, of zero concurrence
 worst, mindisc = 0.0, np.inf
@@ -163,14 +192,47 @@ idx = lambda i, j: 3 * i + j  # noqa: E731
 U = np.column_stack([(e[idx(0, 0)] + e[idx(1, 1)]) / np.sqrt(2), (e[idx(0, 1)] + e[idx(1, 2)]) / np.sqrt(2)])
 s4["none_2x3_example"] = {"min_nonproduct_weight": float(min_nonproduct_weight(U, 2, 3, rng)),
                           "predicted": 0.25}
+def minor_certificate(U, dA, dB):
+    """Coefficients (s^2, st, t^2) of every 2x2 minor of s Z1 + t Z2; their third singular value and an
+    upper bound on its rounding error (Weyl: |sigma_3 - fl(sigma_3)| <= ||C - fl(C)||_F + SVD error)."""
+    Z1, Z2 = U[:, 0].reshape(dA, dB), U[:, 1].reshape(dA, dB)
+    rows, mags = [], []
+    for i in range(dA):
+        for j in range(i + 1, dA):
+            for k in range(dB):
+                for l in range(k + 1, dB):
+                    a, b = (Z1[i, k], Z2[i, k]), (Z1[j, l], Z2[j, l])
+                    c, d = (Z1[i, l], Z2[i, l]), (Z1[j, k], Z2[j, k])
+                    rows.append([a[0] * b[0] - c[0] * d[0],
+                                 a[0] * b[1] + a[1] * b[0] - c[0] * d[1] - c[1] * d[0],
+                                 a[1] * b[1] - c[1] * d[1]])
+                    mags.append([abs(a[0] * b[0]) + abs(c[0] * d[0]),
+                                 abs(a[0] * b[1]) + abs(a[1] * b[0]) + abs(c[0] * d[1]) + abs(c[1] * d[0]),
+                                 abs(a[1] * b[1]) + abs(c[1] * d[1])])
+    C = np.array(rows)
+    sv = np.linalg.svd(C, compute_uv=False)
+    eps = np.finfo(float).eps
+    bound = 8 * eps * np.linalg.norm(np.array(mags)) + 8 * eps * sv[0]
+    return float(sv[2]), float(bound)
+
+
 for dims, cases in [((2, 3), 10), ((3, 3), 10)]:
     d = dims[0] * dims[1]
-    vals = []
+    vals, certs = [], []
     for _ in range(cases):
         U, _ = np.linalg.qr(rng.normal(size=(d, 2)) + 1j * rng.normal(size=(d, 2)))
         vals.append(float(min_nonproduct_weight(U, *dims, rng)))
-    s4[f"random_{dims[0]}x{dims[1]}"] = {"cases": cases, "min_nonproduct_weight_min": min(vals),
-                                         "values": vals}
+        certs.append(minor_certificate(U, *dims))
+    s4[f"random_{dims[0]}x{dims[1]}"] = {
+        "cases": cases,
+        "no_product_ray_certified": all(sv > bd for sv, bd in certs),
+        "minor_third_singular_value_min": min(sv for sv, _ in certs),
+        "minor_error_bound_max": max(bd for _, bd in certs),
+        "observed_least_nonproduct_weight_min": min(vals),
+        "observed_least_nonproduct_weight_note": "upper bounds on each plane's least weight (grid + local search)",
+        "values": vals}
+s4["none_2x3_example"]["minor_certificate"] = list(minor_certificate(
+    np.column_stack([(e[idx(0, 0)] + e[idx(1, 1)]) / np.sqrt(2), (e[idx(0, 1)] + e[idx(1, 2)]) / np.sqrt(2)]), 2, 3))
 out["S4"] = s4
 
 (ROOT / "runs/qubit/qb-setup/check.json").write_text(json.dumps(out, indent=1, default=float))

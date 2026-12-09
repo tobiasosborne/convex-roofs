@@ -444,8 +444,15 @@ with $\abs x$ replaced by $\sqrt{x^2+y^2}$ (\texttt{rb-formation}, ``What the qu
 formation $F(\sqrt{x^2+y^2})$ on the whole ball is in \texttt{qb-formation}, the paragraph ``Two
 supports one can read by eye'' after its Statement~2), and it changes neither the levels nor the
 formation, since it commutes with the type projectors. For any other two-dimensional support of two
-qubits, \texttt{qb-formation}, Statement~2, gives the formation of one use; it says nothing about
-$n$ uses, hence nothing about the cost, and there this node has only Statements~1--4.
+qubits, \texttt{qb-formation}, Statement~2, gives the formation of one use. That does not
+determine the formation of $n$ uses, hence does not determine the cost in general; it gives only
+the upper bound $\EC\le\EF$, and there this node has only Statements~1--4. Some other supports are
+covered all the same. Every image of $W$ under a local unitary inherits Statement~5 at every block
+size. On span$\{\ket{00},\ket{1+}\}$ of \texttt{qb-formation} (the paragraph ``Two supports one can
+read by eye''), tracing out Alice measures the logical bit and prepares $\ket0$ or $\ket+$ on Bob,
+which is the hypothesis of Vidal--D\"ur--Cirac, Eq.~(11), with the parties exchanged; their
+Theorem, Eq.~(12), then makes formation additive there, so $\EC=\EF$ (the reviewer's observation,
+\texttt{reviews/bo-limits.md}, round~2).
 
 \paragraph{What fails, and why.}
 For every fixed $n$, \texttt{bo-formation} turns the formation of $n$ uses,
@@ -472,7 +479,8 @@ whose $C_{\rm cr}^{R\to A}$ is itself a limit over blocks.
 
 \begin{remark}[What is not established]
 \textup{(1)} For mixed inputs with $\EC>0$ the least exponent $\gamma_*(\rho)$ of Statement~4 is
-open. The window is $2\EC(\rho)\le\gamma_*(\rho)\le\log_2r+2\log_2r_{\min}$; it bounds the least
+open in general (for the special mixed inputs of the remark ``Is this the natural form?'' it is
+$2\EC$). The window is $2\EC(\rho)\le\gamma_*(\rho)\le\log_2r+2\log_2r_{\min}$; it bounds the least
 exponent of a successful sequence, not the exponent of every successful sequence, which may be
 as large as one likes. The two ends agree for maximally entangled pure inputs and differ
 otherwise; for pure inputs the truth is the left end (Statement~4(iii)), and when $\EC=0$ it is
@@ -498,7 +506,14 @@ with $k$ growing slowly; it uses \texttt{rf-continuity}, Statement~1, and Statem
 have not written it out. Such an observable estimates a number. The Schur yield does more: on each
 outcome $\lambda$ Alice and Bob hold a maximally entangled pair of Schmidt rank $f^\lambda$, and
 $M_N$ averages its ebits per boson (\texttt{bo-schur}, the paragraph before Statement~1, from
-Matsumoto--Hayashi, Lemma~1, stated there for condensates). A fair rival to $M_N$ would be fixed in
+Matsumoto--Hayashi, Lemma~1, stated there for condensates). This holds for mixed bosonic states
+too. The maximally entangled vector of each sector is the same for every condensate, condensates
+span the symmetric subspace, so the common factor survives superpositions and mixtures: Matsumoto
+(2007), Eq.~(5), writes every pure state of the symmetric subspace as
+$\bigoplus_\lambda a_\lambda\ket{\phi_\lambda}\ket{\Phi_\lambda}$ with $\ket{\Phi_\lambda}$
+maximally entangled and independent of the state, and his Eq.~(7) writes the state left after the
+local measurement of $\lambda$ and the partial traces, a mixture of the $\ket{\Phi_\lambda}$ (local
+copy \texttt{refs/matsumoto-2007-symmetric-entanglement-0708.3129}). A fair rival to $M_N$ would be fixed in
 advance, commute with permutations of the bosons, and have this property: its reading is
 entanglement obtained from the bosons by local operations and classical communication. Whether such
 an observable reads the cost with subexponentially many bosons is a question this node does not
@@ -652,8 +667,13 @@ there and what it can count''. A better formulation would replace the sufficient
 $\log_2r+2\log_2r_{\min}$ by the true one; we expect that the right object is not a rank but an
 entropy, as for pure inputs, where the answer is $2S_P$. If that is so, the natural theorem would
 read ``$L_{N(n)}^S(\rho^{\otimes n})/n\to\EC(\rho)$ if and only if $\liminf\log_2N(n)/n\ge
-2\EC(\rho)$'', so that $\gamma_*=2\EC$; we can prove it only for pure inputs and for $\EC=0$
-(Statement~4(iii), (iv)), and it is a guess, not a claim. The circle points the way: there the
+2\EC(\rho)$'', so that $\gamma_*=2\EC$. We can prove it for pure inputs and for $\EC=0$
+(Statement~4(iii), (iv)), and for inputs that reduce to a pure one. For example, append to a pure
+entangled $P$ an independent mixed register held by Bob. The pure $AB$ marginal fixes the $AB$ part of
+every feasible extension, so Alice sees exactly what she sees for the pure input at every level,
+and $\gamma_*=2S_P=2\EC$ again (the reviewer's example, \texttt{reviews/bo-limits.md}, round~2).
+For a general mixed input with $\EC>0$ the least exponent remains open, the window of
+Statement~4 is unchanged, and the theorem above is a guess, not a claim. The circle points the way: there the
 word count of Statement~5 removes the last-particle error altogether, and what remains,
 $2\log_2r_A$, is the cost of counting labels, not of the state. Two smaller improvements are
 available and not made: Chebyshev's inequality in Statement~3, step $\langle1\rangle3$, could be
