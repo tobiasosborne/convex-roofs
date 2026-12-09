@@ -74,11 +74,13 @@ statement first, then the proof); page texts, the film script and their critics 
 | rb-toeplitz (vital) | Astra | Neon | 1 | **accepted**: ACCEPT r1 (0 blockers, 0 majors; 6 minors, 4 nits, applied by the author); `reviews/rb-toeplitz.md` |
 | rb-bosons (vital) | Astra | Opus (fresh) | 1 | ACCEPT r1 (`reviews/rb-bosons.md`): 0 blockers, 0 majors, 8 minors, 3 nits; all nine statements true as printed; 247 independent checks (full tensor product) pass — these serve as the independent implementation by another provider. **accepted** after the author's fixes (uniqueness of the tuned square is now Statement 7.1 with full proof) |
 | rb-formation (vital) | Astra | Neon | 1 | review running |
-| rb-shape (vital) | Astra | Opus (fresh) | 1 | FIX NEEDED r1 (`reviews/rb-shape.md`): nothing false; one major (k = 3, 4 not worked out in full; the reviewer derived an exact criterion for cubics: a flat triangle iff an explicit cubic has three roots on the circle, i.e. a point inside a deltoid); minors. Author revising; round 2 follows |
+| rb-shape (vital) | Astra | Opus (fresh) | 1 | FIX NEEDED r1 (`reviews/rb-shape.md`): nothing false; one major (k = 3, 4 not worked out in full; the reviewer derived an exact criterion for cubics: a flat triangle iff an explicit cubic has three roots on the circle, i.e. a point inside a deltoid); minors. Round 2 (`reviews/rb-shape-r2.md`): **ACCEPT** — major resolved, Statements 7–9 true and proved (300/300 cubics, 240/240 quartics, 12 hand-picked boundary cases, singleton count on 172 costs); minors (sources as local copies, a floating-point warning for the degree-16 test, wording) with the author |
 
 ## Claims that turned out false or were corrected
 
 - Seed §2 "contact set has at most k points": needs f − y ≢ 0 (an affine cost touches everywhere); seed §5 "quadratics: 2 atoms": needs |m| < 1 (Astra, numerics, 09:07Z). Both are edge-case precisions, not errors of substance (confirmed independently by `rb-shape`).
+- Seed §4 Proposition C: the centre of the disc of admissible `c_n` is `a*𝕋^{-1}b`, not `b*𝕋^{-1}a` as written; and `γ_n = conj(α_{n−1})` in Simon's convention (read locally) (`rb-schur`, draft).
+- Neon's candidate 5: the triangle *interiors* correspond bijectively; each open edge collapses to one point, and `γ₂` is undefined at a pure vertex (`rb-schur`, draft).
 - Seed §5 `[GUESS]` "uniform error of degree-k truncation of the entropy cost ~ log k / k²": the logarithm drops out; the worst truncation error of the cost and of its roof is asymptotic to `1/(2 ln 2 · k²)` (`rb-formation`, draft, ≈10:05Z).
 - Seed §6.2 "the one-body constraint involves only the first off-diagonal of G": incomplete. The first off-diagonal fixes `z + ix`, but the main diagonal fixes the `Y` marginal, which is not free (`rb-bosons`, draft, ≈09:45Z).
 - Neon's idea 1 holds with a correction: orthogonality to the Toeplitz matrices holds after a rescaling of the observable; the tuned operator erases the minimum-energy gap, but the balanced four-boson state of `bo-gap` has tuned energy 1/3 (`rb-bosons`, draft).
@@ -121,7 +123,9 @@ statement first, then the proof); page texts, the film script and their critics 
 
 ## Open
 
-- Queue: page 1 round-3 fix (Opus, two small blocking changes of `reviews/critic-web-roof-r2.md`; then tell the advisor to republish); reviews of `rb-analysis` and `rb-closed` (Neon, when free; or a fresh Opus); page 3 "Cooling" (Opus, when an Opus job ends); `rb-beyond` (Astra, after the vital reviews); the paper (Opus prose, after `rb-shape` and `rb-formation` reviews); nodes `rb-symplectic`/`rb-hyperbolic`, `rb-table`.
+- `refs/NEW-wave04.md` is git-ignored (all of `refs/` except `refs/README.md`): the new sources of this wave must be added to the tracked index `refs/README.md` at the end.
+
+- Queue: reviews of `rb-analysis`, `rb-closed`, `rb-schur` (Neon, when free; or a fresh Opus); page 3 "Cooling" (Opus, when an Opus job ends); `rb-beyond` (Astra, after the vital reviews); the paper (Opus prose, after `rb-shape` and `rb-formation` reviews); nodes `rb-symplectic`/`rb-hyperbolic`, `rb-table`.
 
 - `summary/summary.tex` (CLAUDE.md rule 10) not yet updated for `rb-toeplitz` accepted: to do with the next status change.
 

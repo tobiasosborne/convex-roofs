@@ -42,6 +42,8 @@ Muse = `muse` `muse-wonder-full-1.0` high. At most one Neon and one Muse running
 | 10:02 | film v1 from the script | film-1.md | Opus | …df7 | running |
 | 10:05 | critic of page 1, round 2 | critic-web-roof-r2.md | Muse | …973 | done; 8/10; two blocking (cos 4θ centre: unused corners unmarked; click outside the disc jumps to the rim) |
 | 10:05 | author rb-closed | rb-closed.md | Astra | …17f4 | done; draft committed; 4 costs × 577 states vs astra/neon tables ≤ 4.1e-15 |
-| 10:05 | author rb-schur | rb-schur.md | Astra | …6de7 | running |
+| 10:05 | author rb-schur | rb-schur.md | Astra | …6de7 | done; draft committed; seed disc centre corrected to a*A^{-1}b; γ_n = conj(α_{n−1}) in Simon's convention; candidate 5 holds for interiors only |
 | 10:06 | review rb-formation r1 (vital) | review-rb-formation-r1.md | Neon | …d7b | running |
 | 10:10 | author rb-setup and rb-real | rb-setup-real.md | Astra | …267 | running |
+| 10:15 | rb-shape: apply r2 minors | rb-shape-fix2.md | Astra | …4a4 | running |
+| 10:15 | page 1 round 3 (final): two blocking changes | web-roof-r3.md | Opus | …8e8 | running |
