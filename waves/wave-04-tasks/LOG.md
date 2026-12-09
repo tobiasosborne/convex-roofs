@@ -80,5 +80,5 @@ Muse = `muse` `muse-wonder-full-1.0` high. At most one Neon and one Muse running
 | 10:58 | review rb-symplectic and rb-table r1 | review-rb-symplectic-table-r1.md | Muse | …836d | running |
 | 10:59 | pipeline phase 3: split collection, source faults, DAG mismatch list | pipe-3.md | Astra | …f2a6 | running |
 | 11:01 | critic of page 3, round 2 | critic-web-cooling-r2.md | Astra | …8d | running |
-| 11:01 | page 2: fix clipping at 360 px (advisor's request) | web-bosons-clip.md | Opus | …a0 | running |
+| 11:01 | page 2: fix clipping at 360 px (advisor's request) | web-bosons-clip.md | Opus | …a0 | done: readout two columns, strip wraps; browser check 2298 failures → 0 over 72 states; desktop byte-identical |
 | 11:01 | figures 4–6 round 2 | fig-5.md | Opus | …9f | running |
