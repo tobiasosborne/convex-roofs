@@ -13,7 +13,7 @@ Read `waves/wave-04-tasks/LOG.md` (running jobs and their task files); every del
 ## Published by the advisor
 
 - 10:35Z: the single-file summary v1.1, privately for the user: https://claude.ai/artifact/8GWao67ubH1gLeCg7gHtVx — republished from `print/out/artifacts/rebit-summary.html` (keep that path).
-- `rebit-roof.html` held by the advisor until the garbled rival readout is fixed (Opus fix dispatched 10:3xZ); the advisor is told when it is ready.
+- `rebit-roof.html` held by the advisor until the garbled rival readout is fixed (Opus fix dispatched ≈10:01Z by this clock; the advisor's message was stamped 10:35Z); the advisor is told when it is ready.
 
 ## The user on the summary (relayed by the advisor, 09:57Z)
 
@@ -49,6 +49,7 @@ statement first, then the proof); page texts, the film script and their critics 
 - ≈09:47Z: summary v1 done (Opus, 9e51ecf). It found five pipeline faults (SVG titles break the single-file contract; `toc:` ignored; figure width hook inert; no keep-with-next before displays; stale `print/build/md`). Pipeline phase 2 dispatched (Opus, `pipe-2.md`): those five, then `--all`, determinism, `bin/roofs-check`, README, SWITCH on a copy.
 - ≈10:00Z: **first showing reached.** Summary rebuilt by the orchestrator with the final figures: 4 pages, 0 warnings, single file passes rules 1–8. `rb-bosons` ACCEPT r1 (fresh Opus), minors with the author; `rb-shape` r2 running; `rb-formation` being written.
 - ≈10:00Z: advisor told (t3_thread_send delivered). Widening: film script (Muse), page 2 "Bosons on a circle" (Opus), `rb-analysis` (Astra; its data feeds page 3 "Cooling").
+- ≈10:01Z: film script (Muse, a8f585c): silent, 2 min 46 s, nine scenes following one state `m = 0.35 + 0.2i` from ensembles through the hull, the tiling, the certificate, the Toeplitz grid and the entropy roof to the bosons ("the same grid with constant diagonals unpinned"). Film v1 dispatched to Opus.
 - Next: figures (Opus), then the summary (Opus prose) through the
   pipeline; critics on the figures and the page (Muse / Neon).
 
