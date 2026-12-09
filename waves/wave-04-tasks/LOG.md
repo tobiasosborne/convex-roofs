@@ -39,7 +39,7 @@ Muse = `muse` `muse-wonder-full-1.0` high. At most one Neon and one Muse running
 | 09:58 | author rb-analysis | rb-analysis.md | Astra | …798 | done ≈10:08; draft committed; cooling selection rule; cos 4θ at 0 cools to all four corners at 1/4; a continuous cost with two cooling limits; cooling.json for page 3 |
 | 10:00 | page 1: readout fault and self-check before publication | web-roof-r2fix.md | Opus | …6b53 | done; committed ec9d7e6; rival readout fixed + four more readout faults; advisor told "ready to publish" |
 | 10:00 | (steer) pipe-2: single-file links must resolve inside the file; checker rule | — | Opus (pipe-2) | …081 | steered |
-| 10:02 | film v1 from the script | film-1.md | Opus | …df7 | running |
+| 10:02 | film v1 from the script | film-1.md | Opus | …df7 | done (ed3c9d7): 2:46 silent, 1080p 4.1 MB, 720p 1.4 MB, captions; every on-screen number asserted against src/rebit and runs/rebit |
 | 10:05 | critic of page 1, round 2 | critic-web-roof-r2.md | Muse | …973 | done; 8/10; two blocking (cos 4θ centre: unused corners unmarked; click outside the disc jumps to the rim) |
 | 10:05 | author rb-closed | rb-closed.md | Astra | …17f4 | done; draft committed; 4 costs × 577 states vs astra/neon tables ≤ 4.1e-15 |
 | 10:05 | author rb-schur | rb-schur.md | Astra | …6de7 | done; draft committed; seed disc centre corrected to a*A^{-1}b; γ_n = conj(α_{n−1}) in Simon's convention; candidate 5 holds for interiors only |
