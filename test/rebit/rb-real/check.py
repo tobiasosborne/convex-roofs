@@ -177,7 +177,7 @@ def main():
     }
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     OUTPUT.write_text(json.dumps(result, indent=2, allow_nan=False) + "\n")
-    print(f"{OUTPUT}: {len(rows)} comparisons, maximum absolute error {result['max_absolute_error']:.3g}")
+    print(f"{OUTPUT}: {len(rows)} cases, maximum absolute error {result['max_absolute_error']:.3g}")
 
 
 if __name__ == "__main__":

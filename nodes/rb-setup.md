@@ -1,9 +1,9 @@
 ---
 id: "rb-setup"
 title: "States in a disc, pure states on a circle"
-status: "draft"
-status_note: "Not yet reviewed."
-depends: "[fd-ensembles]{.node}, Statement 1. [rf-duality]{.node}, Statement 1. Dictionary entries on the rebit, measurements and purification."
+status: "accepted"
+status_note: "Round 1 accepted by Muse. Review responses below."
+depends: "[fd-ensembles]{.node}, Statement 1. [rf-duality]{.node}, Statement 1. [rb-toeplitz]{.node}, Statement 2. Dictionary entries on the rebit, measurements and purification."
 source: "nodes/rb-setup.md"
 ---
 
@@ -56,7 +56,7 @@ The mean matrix has coordinates $\int\cos\theta\,d\mu$ and $\int\sin\theta\,d\mu
 
 ::: pf
 
-Step $\langle1\rangle2$ identifies exactly the feasible laws. Their mean cost has a minimum for continuous $f$ by the compact graph-hull argument of [rf-duality]{.node}, Statement 1(a,c), applied to the circle graph $(\cos\theta,\sin\theta,f(\theta))$.
+For continuous $f$ the circle graph $(\cos\theta,\sin\theta,f(\theta))$ is compact. Its convex hull is compact and consists exactly of the averages of graph points over circle laws, by the finite-dimensional argument in steps $\langle1\rangle2$–$\langle1\rangle3$ of the proof of [rf-duality]{.node}, Statement 1. The two rim points in step $\langle1\rangle2$ above give a real ensemble at every $m$. The vertical slice of the hull over $m$ is therefore nonempty and compact, so its lowest height is attained and is the least mean cost.
 
 :::
 :::
@@ -68,17 +68,17 @@ At $I/2$ two opposite rim points balance with equal weights. They are orthogonal
 
 ::: {.hyp #H2}
 
-Work on $V=\operatorname{supp}\rho$, the span of the positive-eigenvalue directions. Inverse powers act only there. The labels have probability law $q$, and each label has an assigned prepared ray $P$. A real rank-one measurement assigns positive real symmetric effects to events, with total $I_V$ and rank-one density relative to its trace measure. For discrete labels this says that each nonzero effect has rank one and all effects sum to $I_V$.
+Work on $V=\operatorname{supp}\rho$, the span of the positive-eigenvalue directions. Inverse powers act only there. The partner is a copy of $V$ with the same real orthonormal eigenbasis $\rho e_a=s_a e_a$. Use the purification $\sum_a\sqrt{s_a}\,e_a\otimes e_a$. The labels have probability law $q$, and each label has an assigned prepared ray $P$. A real rank-one measurement assigns positive real symmetric effects $M(B)$ to events, with total $I_V$. Its density relative to the trace measure $s(B)=\operatorname{Tr}M(B)$ is the matrix of ratios of the effect's entries to the trace mass on small events. It has rank one $s$-almost everywhere. For discrete labels this says that each nonzero effect has rank one and all effects sum to $I_V$.
 
 :::
 
 ::: {.statement title="2. The effect for an event"}
 
-For fixed labels the real ensembles of $\rho$ and real rank-one measurements on its purifying partner determine each other, up to changes on null sets. For every event $B$ the effect $M(B)$ and the unnormalised state it prepares obey
+Under [H2]{.usehyp}, for fixed labels the real ensembles of $\rho$ and real rank-one measurements on its purifying partner determine each other, up to changes on null sets. For every event $B$ the effect $M(B)$ and the unnormalised state it prepares obey
 $$
-\sqrt\rho\, M(B)\sqrt\rho=\int_B P\,dq .
+\boxed{\sqrt\rho\, M(B)\sqrt\rho=\int_B P\,dq}.
 $$
-For an atom of weight $w_i>0$ the effect is $M_i=w_i\rho^{-1/2}P_i\rho^{-1/2}$. Conversely $w_i=\operatorname{Tr}(\rho M_i)$ and $P_i=\sqrt\rho M_i\sqrt\rho/w_i$.
+For an atom of weight $p_i>0$ the effect is $M_i=p_i\rho^{-1/2}P_i\rho^{-1/2}$. Conversely $p_i=\operatorname{Tr}(\rho M_i)$ and $P_i=\sqrt\rho M_i\sqrt\rho/p_i$.
 
 :::
 
@@ -90,7 +90,7 @@ The event state specifies a measurement on the support.
 
 ::: pf
 
-All the prepared rays belong to $V$ almost surely. Indeed, their squared projection onto $\ker\rho$ has mean zero. Conjugating the event integral by $\rho^{-1/2}$ gives positive, countably additive effects of total $I_V$ and rank-one density, since each $P$ has rank one on $V$. This also fixes the effects uniquely.
+All the prepared rays belong to $V$ almost surely. Indeed, their squared projection onto $\ker\rho$ has mean zero. In the real basis of [H2]{.usehyp}, $\rho^{-1/2}P\rho^{-1/2}$ is real symmetric, positive and rank one. Integrating it over each event gives countably additive real effects of total $I_V$. Dividing this matrix by its positive trace gives the rank-one density relative to the trace measure. The event identity fixes the effects uniquely.
 
 :::
 :::
@@ -101,7 +101,9 @@ Measuring those effects gives the stated ensemble.
 
 ::: pf
 
-Use the purification $\sum_a\sqrt{s_a}\,e_a\otimes e_a$ in a real eigenbasis $\rho e_a=s_a e_a$. By [fd-ensembles]{.node}, Statement 1, measuring the transposed effect on the second system gives the event state on the left. Here $M(B)^T=M(B)$. For any such measurement the event state's trace gives $q(B)$. Writing $dM=Q\,ds$ with $s(B)=\operatorname{Tr}M(B)$ gives $dq=\operatorname{Tr}(\rho Q)\,ds$ and the real ray $P=\sqrt\rho Q\sqrt\rho/\operatorname{Tr}(\rho Q)$. The denominator is positive on $V$.
+For the purification of [H2]{.usehyp}, measuring $M(B)$ on the partner gives the event state $\sqrt\rho M(B)^T\sqrt\rho$ by [fd-ensembles]{.node}, Statement 1. The change to the chosen real eigenbasis is orthogonal and preserves symmetry, so $M(B)^T=M(B)$ there.
+
+Write $dM=Q\,ds$. Since the effect entries are real and the two transposed entries give the same mass on every event, their densities can be chosen real and symmetric. Thus $Q$ is a real rank-one projector $s$-almost everywhere, with trace one by the definition of $s$. The event state's trace gives $dq=\operatorname{Tr}(\rho Q)\,ds$. On $V$, $\rho\ge\lambda_{\min}I_V$, so $\operatorname{Tr}(\rho Q)\ge\lambda_{\min}>0$ and $q$ and $s$ have the same null sets. Dividing $\sqrt\rho Q\sqrt\rho$ by this trace gives a real positive matrix of rank one and trace one, the prepared ray $P$.
 
 :::
 :::
@@ -116,9 +118,9 @@ The two constructions invert each other on each event. Reporting only the prepar
 :::
 :::
 
-At the centre the formula becomes $M_i=2w_iP(\theta_i)$. Thus $\sum_i M_i=I$ says precisely $\sum_iw_i=1$ and $\sum_iw_i e^{i\theta_i}=0$. A continuous example is the uniform circle law, with $M(B)=2\int_B P(\theta)\,d\theta/(2\pi)$. Away from the centre take $\rho=\operatorname{diag}(t,1-t)$, $0<t<1$. Measuring the partner in the basis $(|0\rangle\pm|1\rangle)/\sqrt2$ gives the two vectors $\sqrt t\,|0\rangle\pm\sqrt{1-t}\,|1\rangle$ with equal weights. Their midpoint is at $z=2t-1$.
+At the centre the formula becomes $M_i=2p_iP(\theta_i)$. Thus $\sum_i M_i=I$ says precisely $\sum_ip_i=1$ and $\sum_ip_i e^{i\theta_i}=0$. A continuous example is the uniform circle law, with $M(B)=2\int_B P(\theta)\,d\theta/(2\pi)$. Away from the centre take $\rho=\operatorname{diag}(t,1-t)$, $0<t<1$. Measuring the partner in the basis $(|0\rangle\pm|1\rangle)/\sqrt2$ gives the two vectors $\sqrt t\,|0\rangle\pm\sqrt{1-t}\,|1\rangle$ with equal weights. Their midpoint is at $z=2t-1$.
 
-**Closest prior result.** Halvorson's Theorem 1, equation (6), gives remote preparation for arbitrary outcome events. Statement 2 is the real two-dimensional case of the explicit inverse in [fd-ensembles]{.node}, Statement 1. [Remote preparation of arbitrary ensembles](https://arxiv.org/abs/quant-ph/0310001)
+**Closest prior result.** Halvorson's Theorem 1, equation (6), gives remote preparation for arbitrary outcome events (local copy at `refs/halvorson-2003-arbitrary-ensembles-quant-ph-0310001/paper.pdf`). Statement 2 is the real two-dimensional case of the explicit inverse in [fd-ensembles]{.node}, Statement 1. [Remote preparation of arbitrary ensembles](https://arxiv.org/abs/quant-ph/0310001)
 
 ::: check
 
@@ -133,3 +135,12 @@ A complex qubit has a third coordinate $y=\operatorname{Tr}(Y\rho)$. Its pure st
 ## Is this the natural form?
 
 For the cost problem the marked circle already contains all that is needed. Retaining the labels answers a different experimental question. It specifies which measurement prepares a given ray on each outcome, even when two outcomes prepare the same ray.
+
+## Review r1: responses
+
+1. Statement 1 now identifies the compact hull of the circle graph and the real ensemble in each vertical slice. Its lowest point gives attainment.
+2. Statement 2 now checks reality in both directions. The effect density is real symmetric, transposition fixes each effect in the purification basis, and the positive lower bound on the outcome density gives the same null sets for both measures.
+3. The dependencies now include [rb-toeplitz]{.node}, Statement 2. Hypothesis [H2]{.usehyp} specifies the partner and its real eigenbasis, and Statement 2 invokes it and boxes the event identity.
+4. Hypothesis [H2]{.usehyp} explains the measurement density entry by entry in terms of trace mass.
+5. Atom weights are $p_i$ throughout, leaving $w$ for a rim point.
+6. The citation to Halvorson's Theorem 1, equation (6), now identifies the local copy.

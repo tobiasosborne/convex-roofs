@@ -2,12 +2,14 @@
 id: "rb-real"
 title: "Rebit roof against qubit roof"
 status: "draft"
-status_note: "Not yet reviewed."
-depends: "[rf-duality]{.node}, Statements 1 and 3. [rf-ratio]{.node}, Statements 1–2. [rf-flat]{.node}, Statements 1–2. Dictionary entries on the rebit and on witnesses."
+status_note: "Revised after round 1. Awaiting round 2."
+depends: "[rb-setup]{.node}, Statement 1. [rf-duality]{.node}, Statements 1 and 3. [rf-ratio]{.node}, Statements 1–2. [rf-flat]{.node}, Statements 1–2. Dictionary entries on the rebit and on witnesses."
 source: "nodes/rb-real.md"
 ---
 
 Two opposite points of the real circle prepare its centre. So do the two poles of the qubit sphere above and below that centre. Suppose every point on the circle costs one and the two poles are free. A real preparation must pay one. A qubit preparation can toss a fair coin and pay nothing.
+
+![The two poles have midpoint zero. Away from the centre, the dots on the coloured chord lie a distance $h=\sqrt{1-|m|^2}$ above and below the real disc. Equal weights at those dots prepare their common projection $m$ (ring).](runs/rebit/rb-real/reflected-pair.svg){#fig-rb-real-pair}
 
 ::: {.hyp #H1}
 
@@ -35,7 +37,7 @@ Every real preparation is feasible on the sphere and has the same cost there.
 
 ::: pf
 
-The first moment gives the right mean and each ray has $y=0$. Both minima are attained by the compact graph-hull argument of [rf-duality]{.node}, Statement 1(a,c), on the respective pure sets. Hence equality is equivalent to the claimed real optimum. At a real pure state the only ensemble on either set is its point mass, by Statement 1(b,d) there.
+The first moment gives the right mean and each real ray has $y=0$. The minimum is attained on the circle by [rb-setup]{.node}, Statement 1, and on the sphere by [rf-duality]{.node}, Statement 1(a,c). Hence equality is equivalent to the claimed real optimum. At a real pure state the only qubit ensemble is its point mass by [rf-duality]{.node}, Statement 1(b), and that ray is real.
 
 :::
 :::
@@ -81,7 +83,7 @@ Each reflected pair prepares its projection.
 
 ::: pf
 
-Use weights $1/2,1/2$ at $(u,\pm y)$. By symmetry their mean cost is $g(u,y)$. If the roofs agree at $u$, this cost is at least their common minimum.
+Use weights $1/2,1/2$ at $(u,\pm y)$ as in @fig-rb-real-pair. By symmetry their mean cost is $g(u,y)$. If the roofs agree at $u$, this cost is at least their common minimum.
 
 :::
 :::
@@ -90,7 +92,7 @@ Use weights $1/2,1/2$ at $(u,\pm y)$. By symmetry their mean cost is $g(u,y)$. I
 
 ::: pf
 
-Conversely choose a finite optimal qubit ensemble by [rf-duality]{.node}, Statement 1(c). The real roof is convex, since one can mix its attaining ensembles. If the test holds, the mean sphere cost is at least the mean of the real roof at the projections, which by convexity is at least $R_f^{\mathbb R}(m)$. Statement 1 gives the reverse inequality.
+Conversely choose a finite optimal qubit ensemble by [rf-duality]{.node}, Statement 1(c). The real roof is convex. Mixing two attaining circle laws from [rb-setup]{.node}, Statement 1, mixes their means and costs with the same weights, giving an upper bound on the minimum at the mixed mean. If the test holds, the mean sphere cost is at least the mean of the real roof at the projections, which by convexity is at least $R_f^{\mathbb R}(m)$. Statement 1 gives the reverse inequality.
 
 :::
 :::
@@ -100,7 +102,7 @@ Conversely choose a finite optimal qubit ensemble by [rf-duality]{.node}, Statem
 
 ::: {.hyp #H2}
 
-The sphere cost is a reflection-invariant quadratic. With $v=(z,x)^T$ write $g=\ell(v)+v^TQv+d y^2$, where $\ell$ is affine, $Q$ is real symmetric and $d$ is real. Put $\lambda=\lambda_{\min}(Q)$.
+The sphere cost is a reflection-invariant quadratic. With $v=(z,x)^T$ write $g=\ell(v)+v^TQv+d y^2$, where $\ell$ is affine, $Q$ is real symmetric and $d$ is real. Its planar matrix $Q$ has least eigenvalue $\lambda_{\rm low}(Q)$.
 
 :::
 
@@ -108,13 +110,13 @@ The sphere cost is a reflection-invariant quadratic. With $v=(z,x)^T$ write $g=\
 
 Under [H1]{.usehyp} and [H2]{.usehyp} the real roof is
 $$
-H(v)=\ell(v)+v^TQv+\lambda(1-|v|^2).
+H(v)=\ell(v)+v^TQv+\lambda_{\rm low}(Q)(1-|v|^2).
 $$
 The amount saved by permitting complex rays is
 $$
-R_f^{\mathbb R}(m)-R_g(\rho)=\max\{0,\lambda-d\}(1-|m|^2).
+R_f^{\mathbb R}(m)-R_g(\rho)=\max\{0,\lambda_{\rm low}(Q)-d\}(1-|m|^2).
 $$
-Hence $d\ge\lambda$ gives equality throughout the disc, and $d<\lambda$ gives a strict saving at every interior point.
+Hence $d\ge\lambda_{\rm low}(Q)$ gives equality throughout the disc, and $d<\lambda_{\rm low}(Q)$ gives a strict saving at every interior point.
 
 :::
 
@@ -122,12 +124,37 @@ Hence $d\ge\lambda$ gives equality throughout the disc, and $d<\lambda$ gives a 
 
 ::: {.step #p3-s1}
 
-A chord parallel to a $\lambda$-eigenvector attains $H$.
+$H(v)$ bounds the cost of every real preparation and a chord attains it.
+
+::: {.step #p3-s1-1}
+
+Every real ensemble with mean $v$ costs at least $H(v)$.
 
 ::: pf
 
-The function $H$ equals the circle cost on the rim and is convex because $Q-\lambda I\succeq0$. Along the chosen chord its quadratic curvature vanishes, so the endpoint mixture at $v$ costs exactly $H(v)$. At a rim point its point mass suffices.
+Let $U=(\cos\theta,\sin\theta)^T$ be the random rim point of the ensemble. On the rim $f(\exp(i\theta))=H(U)$, and $H$ is convex on the disc because $Q-\lambda_{\rm low}(Q)I\succeq0$. By Jensen's inequality the mean cost is $\mathbb{E}[H(U)]\ge H(\mathbb{E}[U])=H(v)$. Taking the minimum gives $R_f^{\mathbb R}(m)\ge H(v)$.
 
+:::
+:::
+
+::: {.step #p3-s1-2}
+
+At an interior $v$, the chord parallel to an eigenvector for the least eigenvalue of $Q$ attains $H(v)$.
+
+::: pf
+
+The chord direction lies in the kernel of $Q-\lambda_{\rm low}(Q)I$, so $H$ is affine along the chord. Mix its endpoints with the weights that give $v$. Their mean cost is $H(v)$. At a rim point its point mass has this cost.
+
+:::
+:::
+
+::: {.step .qed}
+
+::: pf
+
+The bound and the attaining preparation give $R_f^{\mathbb R}(m)=H(v)$.
+
+:::
 :::
 :::
 
@@ -137,7 +164,7 @@ The sphere optimum either stays on the real chord or uses the reflected pair.
 
 ::: pf
 
-On the sphere $g-H=(d-\lambda)y^2$, so Statement 2 gives equality when $d\ge\lambda$. For $d<\lambda$ the sphere cost is the function $K(v)=\ell(v)+v^TQv+d(1-|v|^2)$ of the projection. It is convex on the disc since $Q-dI\succeq0$. The equal mixture of the two sphere points with projection $v$ attains the convex lower bound $K(v)$.
+On the sphere $g-H=(d-\lambda_{\rm low}(Q))y^2$, so Statement 2 gives equality when $d\ge\lambda_{\rm low}(Q)$. For $d<\lambda_{\rm low}(Q)$ the sphere cost is the function $K(v)=\ell(v)+v^TQv+d(1-|v|^2)$ of the projection. It is convex on the disc since $Q-dI\succeq0$. The equal mixture of the two sphere points with projection $v$ attains the convex lower bound $K(v)$.
 
 :::
 :::
@@ -152,11 +179,15 @@ Subtract the height in step $\langle1\rangle2$ from $H(v)$ in step $\langle1\ran
 :::
 :::
 
-Every quadratic on the circle therefore has extensions giving equality. For $g=z^2$, $d=\lambda=0$ and the common roof is $z^2$ ([rf-duality]{.node}, opening example).
+Every quadratic on the circle therefore has extensions giving equality. For $g=z^2$, $d=\lambda_{\rm low}(Q)=0$ and the common roof is $z^2$ ([rf-duality]{.node}, opening example).
 
-**Variance and related costs.** For the sphere cost $g=y_B-y_A^2/y_C$, write $y_A(P)=\operatorname{Tr}(AP)$ and likewise for $B,C$. If $A,B,C$ are real symmetric and $C>0$, [rf-ratio]{.node}, Statement 1, constructs an optimal ensemble from an orthonormal eigenbasis of the unique Hermitian solution of a matrix equation with real coefficients. Conjugation fixes that solution by uniqueness. A real eigenbasis and the real $\sqrt\rho$ therefore give real preparing rays. This includes the variance of a real observable ($B=A^2$, $C=I$), whose common roof is $F_Q(\rho,A)/4$ by [rf-ratio]{.node}, Statement 2.
+**Variance and related costs.** For $g=y_B-y_A^2/y_C$ the subscript denotes the expectation $y_W(P)=\operatorname{Tr}(WP)$. Every preparing ray lies in $V=\operatorname{supp}\rho$ almost surely by [rf-duality]{.node}, Statement 1(b). Read $A,B,C$ on $V$ in a real eigenbasis of $\rho$, and assume they are real symmetric with $C$ positive definite there. Then [rf-ratio]{.node}, Statement 1, constructs an optimal ensemble from an orthonormal eigenbasis of the unique Hermitian solution of a matrix equation on $V$. Its coefficients are real in this basis, so conjugation fixes the solution by uniqueness. A real eigenbasis and the real $\sqrt\rho$ therefore give real preparing rays. For the variance of a real observable $A$ on the whole qubit, let $\Pi$ project onto $V$. The three coefficients on $V$ are $\Pi A\Pi$, $\Pi A^2\Pi$ and $I_V$, with the observable squared before compression in the second coefficient. The common roof is $F_Q(\rho,A)/4$ by [rf-ratio]{.node}, Statement 2.
 
-**Entropy of a $Z$ measurement.** Here $g=h_2((1+z)/2)$ is specified on the sphere. In the logical span of $|00\rangle,|11\rangle$ this is the entropy of entanglement, with pure concurrence $c=\sqrt{x^2+y^2}$. The bound $c\ge |x|$ gives a lower bound $|\operatorname{Im}m|$ on its mean. The ends of the real chord with that fixed signed $x$ have exactly this concurrence and prepare $m$ with the chord weights. Applying the flat-ensemble rule in [rf-flat]{.node}, Statements 1–2, gives the common entropy roof $F(|\operatorname{Im}m|)$, where $F(s)=h_2((1-\sqrt{1-s^2})/2)$ and $h_2$ is the binary entropy in bits.
+**Entropy of a $Z$ measurement.** Here $g=h_2((1+z)/2)$, where $h_2$ is the binary entropy in bits. In the logical span of $|00\rangle,|11\rangle$ this is the entanglement entropy of a ray with concurrence $c=\sqrt{x^2+y^2}$. The entropy is $F(c)$ with $F(s)=h_2((1-\sqrt{1-s^2})/2)$ convex and increasing, by step $\langle1\rangle1$ of the proof of [rf-flat]{.node}, Statement 2. For every qubit preparation of $m$,
+$$
+\int c\,d\mu\ge\int |x|\,d\mu\ge\left|\int x\,d\mu\right|=|\operatorname{Im}m|.
+$$
+The ends of the real chord at the fixed signed coordinate $x=\operatorname{Im}m$ prepare $m$ and each has concurrence $|\operatorname{Im}m|$. Thus their mixture attains the lower bound with constant concurrence. By the flat-ensemble rule in [rf-flat]{.node}, Statement 1, the chord also attains the common entropy roof $F(|\operatorname{Im}m|)$. Its weights are given in [rb-formation]{.node}, Statement 1.
 
 ## What the qubit adds
 
@@ -166,10 +197,20 @@ The opening example has the smooth, reflection-invariant cost $g(u,y)=1-y^2=|u|^
 
 ::: check
 
-**Numerical check.** Linear programmes chose weights on circle and sphere samples at the centre, on the rim and at interior states. With candidate contact rays included, the largest absolute error against the analytic values in 140 comparisons was $7.417\times10^{-12}$ (tolerance $2\times10^{-8}$). On the unaugmented grids for the square, variance, ratio and entropy costs, the largest excess was $3.636\times10^{-5}$. The script is `test/rebit/rb-real/check.py`. Parameters and results are in `runs/rebit/rb-real/check.json`.
+**Numerical check.** Linear programmes chose weights on circle and sphere samples at the centre, on the rim and at interior states. Each of the 140 cases compares both roofs with their analytic values. With candidate contact rays included, the largest absolute error was $7.417\times10^{-12}$ (tolerance $2\times10^{-8}$). On the unaugmented grids for the square, variance, ratio and entropy costs, the largest excess was $3.636\times10^{-5}$. The script is `test/rebit/rb-real/check.py`. Parameters and results are in `runs/rebit/rb-real/check.json`.
 
 :::
 
 ## Is this the natural form?
 
 For one state the simplest certificate is a plane through the proposed roof value. Its free slope records the single missing mean constraint. For all real states of a reflection-invariant problem the reflected pair makes the answer visible directly above each point of the disc.
+
+## Review r1: responses
+
+1. Statement 3, step $\langle1\rangle1$, now bounds every real ensemble below by $H(v)$ using Jensen's inequality, then gives the chord that attains the bound.
+2. Statement 1 cites [rb-setup]{.node}, Statement 1, for circle attainment. Statement 2 uses its attaining laws to justify convexity. The node is listed in the dependencies.
+3. The quadratic calculation uses the dictionary's $\lambda_{\rm low}(Q)$ throughout.
+4. The ratio argument uses a real basis on the support, with $C$ positive definite there. It identifies $y_W$ as an expectation and writes the variance coefficients with $A^2$ compressed after squaring.
+5. The entropy example gives both inequalities for mean concurrence and cites the proof step for $F$ separately from the statement for a flat optimal ensemble.
+6. The opening figure shows the two poles and an off-centre reflected pair with their projections, using states from the numerical check.
+7. The check counts cases. Each contributes a real roof and a qubit roof.
