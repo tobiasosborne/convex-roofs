@@ -6,3 +6,4 @@
 | 13:25 | go | go | (not re-read) | (not re-read) | before the first three dispatches; read 2 min after the first (rule is 5 min: noted) |
 | 13:30 | 9% / 12.8% (+3.8) go | 54% / 56.0% (+2.0) go | 49% / 46.3% (−2.7) hold (cache 13:24Z) | go (cache 11:08Z) | before review dispatches |
 | 13:42 | 9% / 12.9% (+3.9) go | 54% / 56.1% (+2.1) go | 49% / 46.4% (−2.6) hold | 39% / 36.7% (−2.3) **hold** (cache 13:37Z) | Astra → qb-formation; qb-moments review waits for an Opus slot |
+| 13:44 | go | go | hold | hold | read 2 min after 13:42 (rule 5 min: noted); Opus → qb-moments review |

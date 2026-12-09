@@ -10,13 +10,13 @@ says accepted. Stop: tracks A and B have verdicts, or the user or advisor says s
 
 | Thing | Where | State |
 |---|---|---|
-| Track A: wave-3 drafts | `nodes/*.tex`, table below | 1 of 18 with a verdict: `an-equation` (vital) **accepted** (Muse r1); `bo-limits` (vital) being revised by Opus |
+| Track A: wave-3 drafts | `nodes/*.tex`, table below | 2 of 18 with a verdict (also the `bo-lastparticle` sharpening, accepted, minors to Astra): `an-equation` (vital) **accepted** (Muse r1); `bo-limits` (vital) being revised by Opus |
 | Track B: qubit nodes | `nodes/qb-*.md` | `qb-moments` (vital) **draft** (Astra, e6f8a7f; review waits for a reviewer: Muse and Neon on hold, Opus slots full); `qb-formation` (vital) being written by Astra (13:46); others not started |
 | Dictionary | `dictionary.tex` § "The qubit" | added 13:24Z (orchestrator): Bloch vector `𝐫` (bold; plain `r` stays the rank), `P(𝐧)`, preparations, qubit roof `R_f(𝐫)`, degree on the sphere, spin coherent states; the rebit is `n_y = 0` |
 | Qubit summary | `qubit/summary.md` | not started |
 | Layout | `CLAUDE.md` | `qubit/` row added |
 
-**Verdicts:** `an-equation` accepted. **False claims found:** none yet. **Quota used:** see the end.
+**Verdicts:** `an-equation` accepted; `bo-lastparticle` sharpening accepted (minors pending). **False claims found:** none yet. **Quota used:** see the end.
 
 ## How to resume if stopped
 
@@ -32,7 +32,7 @@ another provider, at most three rounds; `dag.md` and `summary/summary.tex` on ea
 |---|---|---|---|---|
 | 1 | an-equation (vital) | Opus | attack applied; read-through missing | finished 13:30 (d1ab657): opening sentence false ("bends up" → "bends down"), a gap in St. 3 ⟨1⟩2 closed, On the circle/sphere added → Muse r1 **ACCEPT**; six minors applied by the orchestrator → **accepted** |
 | 2 | bo-limits (vital) | Opus | attack saved, not applied; Astra r1 stopped with no verdict | Opus revising (13:26) → review Astra |
-| 3 | bo-lastparticle-sharp | Astra | Opus r1 provisional ACCEPT, checks killed | **Opus finishing r1 (13:32)** |
+| 3 | bo-lastparticle-sharp | Astra | Opus r1 provisional ACCEPT, checks killed | Opus r1 **ACCEPT** (13:43); nine minors (On the circle, unsimplified bound, the remark's 1.077 at N=12, k=7, wording) → Astra applies after `qb-formation` |
 | 4 | bo-hbar | Opus | attack applied; one overfull line | Opus: On the circle → review |
 | 5 | rf-width | Opus | attack saved; fixes listed, not applied | Opus applies → review |
 | 6 | al-grid | Opus | attack cancelled (no file) | Opus: On the circle → review (Muse) |
@@ -55,6 +55,7 @@ Astra after the referee), `qb-table`; second implementation by Neon; figures and
 
 | Node | Author | Reviewer | Rounds | Verdict |
 |---|---|---|---|---|
+| bo-lastparticle-sharp | Astra | Opus | 1 | ACCEPT (13:43Z): every step re-derived, exact Dicke checks to N = 30, qutrit to (5,5,5); nine minors to the author; best coefficient open (≈ 1.08 numerically) |
 | an-equation (vital) | Opus | Muse | 1 | ACCEPT (13:38Z); six minors (leaf wording; subsolution on rank-d states; each count attained in its own case; X = 0; order of choosing ρ₀; convex envelope defined, Hessian off the kinks) applied by the orchestrator; in `nodes/main.tex` |
 
 ## Claims that turned out false or were corrected

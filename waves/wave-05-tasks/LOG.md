@@ -12,5 +12,6 @@ one Neon, one Muse running at once.
 | 13:26 | revise bo-limits after attack | bo-limits-rev.md | Opus | …44049078 | running |
 | 13:26 | author qb-moments (vital) | qb-moments.md | Astra | …09545d23 | done ≈13:41; committed e6f8a7f; quadratic and cubic matrices printed; exact through degree 3; centre quartic: four bosons give 0, roof in [5.11033e-4] (exact bounds), five bosons ≥ 5.11023e-4 (numerical); 10 tests | review waits: Muse, Neon on hold; Opus slots full |
 | 13:32 | review an-equation r1 (vital) | review-an-equation-r1.md | Muse | …52b4a333 | done ≈13:45; **ACCEPT r1**, 0 blockers, 0 majors, 6 minors (applied by the orchestrator, compiles) |
-| 13:32 | finish review bo-lastparticle-sharp r1 | review-bo-lastparticle-sharp-finish.md | Opus | …b854875b | running |
+| 13:32 | finish review bo-lastparticle-sharp r1 | review-bo-lastparticle-sharp-finish.md | Opus | …b854875b | done 13:43; **ACCEPT r1**, 0 blockers, 0 majors, 9 minors (to Astra); old review's "sweep unfinished" was wrong (it had finished) |
 | 13:46 | author qb-formation (vital) | qb-formation.md | Astra | …6f7fb2aa | running |
+| 13:46 | review qb-moments r1 (vital) | review-qb-moments-r1.md | Opus | …295dd630 | running |
