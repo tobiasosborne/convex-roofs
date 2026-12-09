@@ -123,6 +123,8 @@ statement first, then the proof); page texts, the film script and their critics 
 
 ## Decisions
 
+- 10:58Z: the pipeline's stress test fails on source faults and on memory for the 557-page node collection. Decision: the node collection is to be printed **one family per PDF** (split, not more memory); the source faults (wide displays, `dag.md` rows, unstated H1/H2, the wide `rb-table` table) go to a phase-3 job after the paper's first build, so that one job fixes what both reveal. `dag.md` rows are the orchestrator's to fix, from the job's list.
+
 - 10:33Z: Gemini's weekly margin is −0.2: **Neon on hold**. The review of `rb-beyond` (brief: Neon or a fresh Opus) goes to a fresh Opus.
 
 - 10:27Z: `rb-symplectic` keeps its id and does both halves: the brief's honest negative (the circle is not a phase space; what the sphere's area form adds), then Neon's proposal (`explore/rebit/ideas-neon.md` §3): real 2×2 matrices act on the disc as hyperbolic motions, chords to chords, and carry roofs to roofs. Each of Neon's consequences proved or marked numerical.
