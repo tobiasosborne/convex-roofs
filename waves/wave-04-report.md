@@ -110,6 +110,8 @@ statement first, then the proof); page texts, the film script and their critics 
 
 ## Decisions
 
+- 10:27Z: `rb-symplectic` keeps its id and does both halves: the brief's honest negative (the circle is not a phase space; what the sphere's area form adds), then Neon's proposal (`explore/rebit/ideas-neon.md` §3): real 2×2 matrices act on the disc as hyperbolic motions, chords to chords, and carry roofs to roofs. Each of Neon's consequences proved or marked numerical.
+
 - 10:17Z: Gemini's weekly margin is +0.7, so Neon is held. The brief names Neon or a fresh Opus as reviewers of Astra's proofs; for the **non-vital** Astra nodes (`rb-closed`, `rb-schur`, `rb-analysis`, `rb-setup`, `rb-real`) Muse reviews instead (another provider, so CLAUDE.md rule 9 holds), to keep Claude's share for pictures and prose. Vital nodes keep Neon or a fresh Opus.
 
 - 10:35Z (advisor): single-file pages must not link outside themselves (`nodes.html#rf-duality` led nowhere); steered into pipe-2 with a checker rule.

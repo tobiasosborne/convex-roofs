@@ -54,3 +54,4 @@ Muse = `muse` `muse-wonder-full-1.0` high. At most one Neon and one Muse running
 | 10:22 | interactive page 3 "Cooling" | web-cooling.md | Opus | …032b | running |
 | 10:25 | rb-closed: apply r1 minors | rb-closed-fix1.md | Astra | …3b70 | done: all findings applied; check reproduces; node accepted |
 | 10:25 | review rb-analysis r1 | review-rb-analysis-r1.md | Muse | …156c | running |
+| 10:27 | node rb-symplectic (the honest negative, then the disc's hyperbolic symmetry) | rb-symplectic.md | Astra | …dea6 | running |
