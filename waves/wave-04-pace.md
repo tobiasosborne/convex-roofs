@@ -38,3 +38,4 @@ A reading less than five minutes old counts as the check for a dispatch (the too
 | 11:14:47 | go (7%/11.5%, +4.5) | go (50%/54.6%, +4.6) | go (+0.2) | hold (−1.7) | Opus: film round 3 |
 | 11:22:34 | go | go | go (T3 cache 10:24) | hold (T3 cache 11:08) | Astra: page 3 critique r3 (Opus work, Muse on hold). Paper v2 on Opus was dispatched at ≈11:20 on the 11:14 reading (within five minutes of none newer; noted) |
 | 11:25:12 | go (7%/11.6%, +4.6) | go (50%/54.7%, +4.7) | 5-h 39%/74% | (hold, 11:08 cache) | Astra: rb-table minors, film critique r3. Two pace runs (11:22, 11:25) less than five minutes apart: slip, noted |
+| 11:34:13 | go (7%/11.6%, +4.6) | go (51%/54.8%, **+3.8**) | go (weekly 45%/45.2%, +0.4; 5-h 39%/77%) | hold (weekly −1.5) | Neon: summary.tex (one Neon job). Codex falling: no new Astra job until the paper's second reading |
