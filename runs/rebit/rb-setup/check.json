@@ -1,0 +1,86 @@
+{
+  "kind": "numerical",
+  "command": "bin/light -- .venv/bin/python test/rebit/rb-setup/check.py",
+  "seed": 410321,
+  "absolute_tolerance": 2e-10,
+  "checkout": "5302c38",
+  "random_ensemble_label_counts": [
+    2,
+    3,
+    5,
+    11,
+    2,
+    3,
+    5,
+    11,
+    2,
+    3,
+    5,
+    11,
+    2,
+    3,
+    5,
+    11
+  ],
+  "measurement_lower_eigenvalues": [
+    0.5,
+    0.29,
+    0.035,
+    1e-05,
+    0.0
+  ],
+  "measurement_labels": 7,
+  "off_centre_diagonal_entry": 0.23,
+  "quadrature_order": 32,
+  "examples": {
+    "pure_with_repeated_label": {
+      "weights": [
+        0.4,
+        0.6
+      ],
+      "mean_zx": [
+        0.7648421872844885,
+        0.644217687237691
+      ]
+    },
+    "fair_poles": {
+      "weights": [
+        0.5,
+        0.5
+      ],
+      "mean_zx": [
+        0.0,
+        6.123233995736766e-17
+      ]
+    },
+    "equilateral_triangle": {
+      "weights": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "mean_zx": [
+        -5.551115123125783e-17,
+        1.1102230246251565e-16
+      ]
+    }
+  },
+  "max_absolute_residuals": {
+    "mean_matrix": 2.220446049250313e-16,
+    "spectrum": 1.6653345369377348e-16,
+    "effect_total_on_support": 8.881784197001252e-16,
+    "born_label_weight": 1.2212453270876722e-15,
+    "born_event_matrix": 9.992007221626409e-16,
+    "rank_one_effect_determinant": 5.618901870079984e-16,
+    "central_balance": 1.2412670766236366e-16,
+    "central_effects": 2.220446049250313e-16,
+    "measurement_rays_idempotent": 1.1102230246251565e-16,
+    "measurement_mean": 2.220446049250313e-16,
+    "measurement_weight": 5.551115123125783e-16,
+    "measurement_recovered": 1.5131472463902895e-13,
+    "union_of_events": 2.220446049250313e-16,
+    "off_centre_half_weight_state": 1.1102230246251565e-16,
+    "continuous_semicircle_effect": 2.220446049250313e-16,
+    "continuous_semicircle_event_state": 1.3877787807814457e-16
+  }
+}

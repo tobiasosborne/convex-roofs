@@ -44,8 +44,8 @@ Muse = `muse` `muse-wonder-full-1.0` high. At most one Neon and one Muse running
 | 10:05 | author rb-closed | rb-closed.md | Astra | …17f4 | done; draft committed; 4 costs × 577 states vs astra/neon tables ≤ 4.1e-15 |
 | 10:05 | author rb-schur | rb-schur.md | Astra | …6de7 | done; draft committed; seed disc centre corrected to a*A^{-1}b; γ_n = conj(α_{n−1}) in Simon's convention; candidate 5 holds for interiors only |
 | 10:06 | review rb-formation r1 (vital) | review-rb-formation-r1.md | Neon | …d7b | done; ACCEPT r1 (0 blockers, 0 majors, 5 minors, 4 nits); independent HJW search, LP, SDP, projectors |
-| 10:10 | author rb-setup and rb-real | rb-setup-real.md | Astra | …267 | running |
+| 10:10 | author rb-setup and rb-real | rb-setup-real.md | Astra | …267 | done: drafts; measurement check 1.5e-13, 140 roof comparisons 7.4e-12 |
 | 10:15 | rb-shape: apply r2 minors | rb-shape-fix2.md | Astra | …4a4 | running |
-| 10:15 | page 1 round 3 (final): two blocking changes | web-roof-r3.md | Opus | …8e8 | running |
+| 10:15 | page 1 round 3 (final): two blocking changes | web-roof-r3.md | Opus | …8e8 | done (aacf9b5): both blocking changes; tests 10/10, single-file rules 1–9, desk and phone probes clean |
 | 10:17 | rb-formation: apply r1 minors | rb-formation-fix1.md | Astra | …ad2 | running |
 | 10:17 | review rb-closed r1 | review-rb-closed-r1.md | Muse | …a0d | running |

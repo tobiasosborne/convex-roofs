@@ -1,0 +1,1894 @@
+{
+  "kind": "numerical",
+  "command": "bin/light -- .venv/bin/python test/rebit/rb-real/check.py",
+  "seed": 410322,
+  "checkout": "6c82bcf",
+  "circle_size": 512,
+  "extra_random_reflected_pairs": 768,
+  "sampling": "Sphere also contains the circle and both y poles. Contact runs add the listed real chord or matrix-equation contacts and the two sphere points above the mean.",
+  "coordinates": "z,x,y",
+  "real_observable_direction_zx": [
+    0.6,
+    -0.8
+  ],
+  "ratio_A_B_C": [
+    [
+      [
+        0.07637373842334194,
+        -0.1442626864614341
+      ],
+      [
+        -0.1442626864614341,
+        -1.3671439282640883
+      ]
+    ],
+    [
+      [
+        1.0132948709170086,
+        -0.005224276943805062
+      ],
+      [
+        -0.005224276943805062,
+        -0.9360447721314703
+      ]
+    ],
+    [
+      [
+        4.330147818028836,
+        1.064442258011604
+      ],
+      [
+        1.064442258011604,
+        1.8852559520222676
+      ]
+    ]
+  ],
+  "quadratics_low_high_normal": {
+    "quadratic_above": [
+      -0.6,
+      1.4,
+      0.1
+    ],
+    "quadratic_tie": [
+      -0.6,
+      1.4,
+      -0.6
+    ],
+    "quadratic_below": [
+      -0.6,
+      1.4,
+      -1.1
+    ],
+    "isotropic_plane": [
+      0.8,
+      0.8,
+      0.1
+    ],
+    "isotropic_sphere": [
+      0.8,
+      0.8,
+      0.8
+    ],
+    "near_tie": [
+      0.4,
+      0.400001,
+      0.399999
+    ]
+  },
+  "lp_feasibility_tolerance": 1e-10,
+  "absolute_tolerance": 2e-08,
+  "unaugmented_grid_upper_tolerance": 0.001,
+  "tilted_witness_y_slope_at_centre": 1.0,
+  "max_absolute_error": 7.417400027520671e-12,
+  "max_unaugmented_grid_excess": 3.6359583595270764e-05,
+  "results": [
+    {
+      "case": "constant",
+      "mean_zx": [
+        0,
+        0
+      ],
+      "real": 1.0,
+      "qubit": 1.0000000000000002,
+      "real_reference": 1.0,
+      "qubit_reference": 1.0,
+      "max_abs_error": 2.220446049250313e-16
+    },
+    {
+      "case": "z_squared",
+      "mean_zx": [
+        0,
+        0
+      ],
+      "real": 1.8746997283273217e-32,
+      "qubit": 1.8746997283273217e-32,
+      "real_reference": 0.0,
+      "qubit_reference": 0.0,
+      "max_abs_error": 1.8746997283273217e-32,
+      "unaugmented_grid_excess_real_qubit": [
+        1.8746997283273217e-32,
+        1.8746997283273217e-32
+      ]
+    },
+    {
+      "case": "real_variance",
+      "mean_zx": [
+        0,
+        0
+      ],
+      "real": 0.0,
+      "qubit": 0.0,
+      "real_reference": 0.0,
+      "qubit_reference": 0.0,
+      "max_abs_error": 0.0,
+      "unaugmented_grid_excess_real_qubit": [
+        2.8784032914952462e-05,
+        2.8784032914952462e-05
+      ]
+    },
+    {
+      "case": "entropy",
+      "mean_zx": [
+        0,
+        0
+      ],
+      "real": 0.0,
+      "qubit": 0.0,
+      "real_reference": 0.0,
+      "qubit_reference": 0.0,
+      "max_abs_error": 0.0,
+      "unaugmented_grid_excess_real_qubit": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "case": "real_ratio",
+      "mean_zx": [
+        0,
+        0
+      ],
+      "real": -0.4779226825838885,
+      "qubit": -0.4779226825838854,
+      "real_reference": -0.47792268258388565,
+      "qubit_reference": -0.47792268258388565,
+      "max_abs_error": 2.831068712794149e-15,
+      "unaugmented_grid_excess_real_qubit": [
+        2.2821607831291502e-07,
+        2.2821596340483197e-07
+      ]
+    },
+    {
+      "case": "one_minus_y_squared",
+      "mean_zx": [
+        0,
+        0
+      ],
+      "real": 1.0,
+      "qubit": 0.0,
+      "real_reference": 1.0,
+      "qubit_reference": 0.0,
+      "max_abs_error": 0.0
+    },
+    {
+      "case": "tilted_witness",
+      "mean_zx": [
+        0,
+        0
+      ],
+      "real": 0.0,
+      "qubit": 0.0,
+      "real_reference": 0.0,
+      "qubit_reference": 0.0,
+      "max_abs_error": 0.0
+    },
+    {
+      "case": "negative_abs_y",
+      "mean_zx": [
+        0,
+        0
+      ],
+      "real": 0.0,
+      "qubit": -1.0,
+      "real_reference": 0.0,
+      "qubit_reference": -1.0,
+      "max_abs_error": 0.0
+    },
+    {
+      "case": "quadratic_above",
+      "mean_zx": [
+        0,
+        0
+      ],
+      "real": -0.3500000000000527,
+      "qubit": -0.35000000000000003,
+      "real_reference": -0.35,
+      "qubit_reference": -0.35,
+      "max_abs_error": 5.2735593669694936e-14
+    },
+    {
+      "case": "quadratic_tie",
+      "mean_zx": [
+        0,
+        0
+      ],
+      "real": -0.3500000000000527,
+      "qubit": -0.35,
+      "real_reference": -0.35,
+      "qubit_reference": -0.35,
+      "max_abs_error": 5.2735593669694936e-14
+    },
+    {
+      "case": "quadratic_below",
+      "mean_zx": [
+        0,
+        0
+      ],
+      "real": -0.3500000000000527,
+      "qubit": -0.8500000000000001,
+      "real_reference": -0.35,
+      "qubit_reference": -0.8500000000000001,
+      "max_abs_error": 5.2735593669694936e-14
+    },
+    {
+      "case": "isotropic_plane",
+      "mean_zx": [
+        0,
+        0
+      ],
+      "real": 1.0499999999999898,
+      "qubit": 0.35,
+      "real_reference": 1.05,
+      "qubit_reference": 0.35,
+      "max_abs_error": 1.021405182655144e-14
+    },
+    {
+      "case": "isotropic_sphere",
+      "mean_zx": [
+        0,
+        0
+      ],
+      "real": 1.0499999999999898,
+      "qubit": 1.0499999999999998,
+      "real_reference": 1.05,
+      "qubit_reference": 1.05,
+      "max_abs_error": 1.021405182655144e-14
+    },
+    {
+      "case": "near_tie",
+      "mean_zx": [
+        0,
+        0
+      ],
+      "real": 0.6500000000000001,
+      "qubit": 0.649999,
+      "real_reference": 0.65,
+      "qubit_reference": 0.649999,
+      "max_abs_error": 1.1102230246251565e-16
+    },
+    {
+      "case": "constant",
+      "mean_zx": [
+        0.35,
+        -0.2
+      ],
+      "real": 0.999999999998548,
+      "qubit": 1.0000000000000098,
+      "real_reference": 1.0,
+      "qubit_reference": 1.0,
+      "max_abs_error": 1.4519496716047797e-12
+    },
+    {
+      "case": "z_squared",
+      "mean_zx": [
+        0.35,
+        -0.2
+      ],
+      "real": 0.1224999999999988,
+      "qubit": 0.12250000000006742,
+      "real_reference": 0.12249999999999998,
+      "qubit_reference": 0.12249999999999998,
+      "max_abs_error": 6.743217095817045e-14,
+      "unaugmented_grid_excess_real_qubit": [
+        1.5647216705313993e-05,
+        5.336074097958554e-06
+      ]
+    },
+    {
+      "case": "real_variance",
+      "mean_zx": [
+        0.35,
+        -0.2
+      ],
+      "real": 0.02560000000000256,
+      "qubit": 0.025599999999998305,
+      "real_reference": 0.02559999999999999,
+      "qubit_reference": 0.02559999999999999,
+      "max_abs_error": 2.570860191397628e-15,
+      "unaugmented_grid_excess_real_qubit": [
+        3.150388740088064e-05,
+        3.1503887400797376e-05
+      ]
+    },
+    {
+      "case": "entropy",
+      "mean_zx": [
+        0.35,
+        -0.2
+      ],
+      "real": 0.081468915014351,
+      "qubit": 0.08146891501435374,
+      "real_reference": 0.08146891501435435,
+      "qubit_reference": 0.08146891501435435,
+      "max_abs_error": 3.3584246494910985e-15,
+      "unaugmented_grid_excess_real_qubit": [
+        3.506902201935724e-05,
+        3.506902202146667e-05
+      ]
+    },
+    {
+      "case": "real_ratio",
+      "mean_zx": [
+        0.35,
+        -0.2
+      ],
+      "real": 0.04131303933974351,
+      "qubit": 0.041313039339825997,
+      "real_reference": 0.041313039339823,
+      "qubit_reference": 0.041313039339823,
+      "max_abs_error": 7.949196856316121e-14,
+      "unaugmented_grid_excess_real_qubit": [
+        9.447503353382514e-06,
+        9.447503346554642e-06
+      ]
+    },
+    {
+      "case": "one_minus_y_squared",
+      "mean_zx": [
+        0.35,
+        -0.2
+      ],
+      "real": 0.999999999998548,
+      "qubit": 0.16249999999999945,
+      "real_reference": 1.0,
+      "qubit_reference": 0.16249999999999998,
+      "max_abs_error": 1.4519496716047797e-12
+    },
+    {
+      "case": "tilted_witness",
+      "mean_zx": [
+        0.35,
+        -0.2
+      ],
+      "real": 0.0,
+      "qubit": 0.0,
+      "real_reference": 0.0,
+      "qubit_reference": 0.0,
+      "max_abs_error": 0.0
+    },
+    {
+      "case": "negative_abs_y",
+      "mean_zx": [
+        0.35,
+        -0.2
+      ],
+      "real": 0.0,
+      "qubit": -0.9151502608861584,
+      "real_reference": 0.0,
+      "qubit_reference": -0.9151502608861564,
+      "max_abs_error": 1.9984014443252818e-15
+    },
+    {
+      "case": "quadratic_above",
+      "mean_zx": [
+        0.35,
+        -0.2
+      ],
+      "real": -0.7087999999999969,
+      "qubit": -0.7087999999999677,
+      "real_reference": -0.7087999999999999,
+      "qubit_reference": -0.7087999999999999,
+      "max_abs_error": 3.219646771412954e-14
+    },
+    {
+      "case": "quadratic_tie",
+      "mean_zx": [
+        0.35,
+        -0.2
+      ],
+      "real": -0.7087999999999969,
+      "qubit": -0.7087999999999804,
+      "real_reference": -0.7087999999999999,
+      "qubit_reference": -0.7087999999999999,
+      "max_abs_error": 1.942890293094024e-14
+    },
+    {
+      "case": "quadratic_below",
+      "mean_zx": [
+        0.35,
+        -0.2
+      ],
+      "real": -0.7087999999999969,
+      "qubit": -1.1275499999999945,
+      "real_reference": -0.7087999999999999,
+      "qubit_reference": -1.12755,
+      "max_abs_error": 5.551115123125783e-15
+    },
+    {
+      "case": "isotropic_plane",
+      "mean_zx": [
+        0.35,
+        -0.2
+      ],
+      "real": 0.6400000000000909,
+      "qubit": 0.05375000000000006,
+      "real_reference": 0.64,
+      "qubit_reference": 0.053750000000000034,
+      "max_abs_error": 9.092726571680032e-14
+    },
+    {
+      "case": "isotropic_sphere",
+      "mean_zx": [
+        0.35,
+        -0.2
+      ],
+      "real": 0.6400000000000909,
+      "qubit": 0.6400000000000066,
+      "real_reference": 0.64,
+      "qubit_reference": 0.64,
+      "max_abs_error": 9.092726571680032e-14
+    },
+    {
+      "case": "near_tie",
+      "mean_zx": [
+        0.35,
+        -0.2
+      ],
+      "real": 0.24000002559941744,
+      "qubit": 0.23999918809996848,
+      "real_reference": 0.24000002560000006,
+      "qubit_reference": 0.23999918810000004,
+      "max_abs_error": 5.826172877476665e-13
+    },
+    {
+      "case": "constant",
+      "mean_zx": [
+        0,
+        0.6
+      ],
+      "real": 1.00000000000035,
+      "qubit": 0.9999999999995066,
+      "real_reference": 1.0,
+      "qubit_reference": 1.0,
+      "max_abs_error": 4.933831121434196e-13
+    },
+    {
+      "case": "z_squared",
+      "mean_zx": [
+        0,
+        0.6
+      ],
+      "real": 9.748438587302072e-33,
+      "qubit": 9.748438587302072e-33,
+      "real_reference": 0.0,
+      "qubit_reference": 0.0,
+      "max_abs_error": 9.748438587302072e-33,
+      "unaugmented_grid_excess_real_qubit": [
+        9.748438587302073e-33,
+        9.748438587302073e-33
+      ]
+    },
+    {
+      "case": "real_variance",
+      "mean_zx": [
+        0,
+        0.6
+      ],
+      "real": 0.12960000000000133,
+      "qubit": 0.12959999999997202,
+      "real_reference": 0.1296,
+      "qubit_reference": 0.1296,
+      "max_abs_error": 2.7977620220553945e-14,
+      "unaugmented_grid_excess_real_qubit": [
+        2.8605274653537016e-05,
+        2.860527463185991e-05
+      ]
+    },
+    {
+      "case": "entropy",
+      "mean_zx": [
+        0,
+        0.6
+      ],
+      "real": 0.4689955935892812,
+      "qubit": 0.46899559358927734,
+      "real_reference": 0.46899559358928117,
+      "qubit_reference": 0.46899559358928117,
+      "max_abs_error": 3.83026943495679e-15,
+      "unaugmented_grid_excess_real_qubit": [
+        9.964808509954626e-06,
+        9.964808510065648e-06
+      ]
+    },
+    {
+      "case": "real_ratio",
+      "mean_zx": [
+        0,
+        0.6
+      ],
+      "real": -0.3105895682979005,
+      "qubit": -0.31058956829860074,
+      "real_reference": -0.31058956829859524,
+      "qubit_reference": -0.31058956829859524,
+      "max_abs_error": 6.947220576591917e-13,
+      "unaugmented_grid_excess_real_qubit": [
+        3.159365046911944e-06,
+        3.159365047356033e-06
+      ]
+    },
+    {
+      "case": "one_minus_y_squared",
+      "mean_zx": [
+        0,
+        0.6
+      ],
+      "real": 1.00000000000035,
+      "qubit": 0.3599999999999996,
+      "real_reference": 1.0,
+      "qubit_reference": 0.36,
+      "max_abs_error": 3.4994229736184934e-13
+    },
+    {
+      "case": "tilted_witness",
+      "mean_zx": [
+        0,
+        0.6
+      ],
+      "real": 0.0,
+      "qubit": 0.0,
+      "real_reference": 0.0,
+      "qubit_reference": 0.0,
+      "max_abs_error": 0.0
+    },
+    {
+      "case": "negative_abs_y",
+      "mean_zx": [
+        0,
+        0.6
+      ],
+      "real": 0.0,
+      "qubit": -0.800000000000011,
+      "real_reference": 0.0,
+      "qubit_reference": -0.8,
+      "max_abs_error": 1.099120794378905e-14
+    },
+    {
+      "case": "quadratic_above",
+      "mean_zx": [
+        0,
+        0.6
+      ],
+      "real": 0.08919999999990075,
+      "qubit": 0.08920000000000688,
+      "real_reference": 0.0892,
+      "qubit_reference": 0.0892,
+      "max_abs_error": 9.9253938401489e-14
+    },
+    {
+      "case": "quadratic_tie",
+      "mean_zx": [
+        0,
+        0.6
+      ],
+      "real": 0.08919999999990075,
+      "qubit": 0.08919999999999245,
+      "real_reference": 0.0892,
+      "qubit_reference": 0.0892,
+      "max_abs_error": 9.9253938401489e-14
+    },
+    {
+      "case": "quadratic_below",
+      "mean_zx": [
+        0,
+        0.6
+      ],
+      "real": 0.08919999999990075,
+      "qubit": -0.23080000000000028,
+      "real_reference": 0.0892,
+      "qubit_reference": -0.23080000000000006,
+      "max_abs_error": 9.9253938401489e-14
+    },
+    {
+      "case": "isotropic_plane",
+      "mean_zx": [
+        0,
+        0.6
+      ],
+      "real": 1.229999999999999,
+      "qubit": 0.7820000000000075,
+      "real_reference": 1.23,
+      "qubit_reference": 0.782,
+      "max_abs_error": 7.438494264988549e-15
+    },
+    {
+      "case": "isotropic_sphere",
+      "mean_zx": [
+        0,
+        0.6
+      ],
+      "real": 1.229999999999999,
+      "qubit": 1.230000000000635,
+      "real_reference": 1.23,
+      "qubit_reference": 1.23,
+      "max_abs_error": 6.350475700855895e-13
+    },
+    {
+      "case": "near_tie",
+      "mean_zx": [
+        0,
+        0.6
+      ],
+      "real": 0.8300001295990571,
+      "qubit": 0.8299994895994686,
+      "real_reference": 0.8300001295999999,
+      "qubit_reference": 0.8299994895999999,
+      "max_abs_error": 9.42801392511683e-13
+    },
+    {
+      "case": "constant",
+      "mean_zx": [
+        0.97,
+        -0.17
+      ],
+      "real": 0.9999999999999967,
+      "qubit": 0.9999999999999999,
+      "real_reference": 1.0,
+      "qubit_reference": 1.0,
+      "max_abs_error": 3.3306690738754696e-15
+    },
+    {
+      "case": "z_squared",
+      "mean_zx": [
+        0.97,
+        -0.17
+      ],
+      "real": 0.9409000000000057,
+      "qubit": 0.9409000000001485,
+      "real_reference": 0.9409,
+      "qubit_reference": 0.9409,
+      "max_abs_error": 1.4854784069484595e-13,
+      "unaugmented_grid_excess_real_qubit": [
+        9.44949377634785e-08,
+        2.5407230652696455e-08
+      ]
+    },
+    {
+      "case": "real_variance",
+      "mean_zx": [
+        0.97,
+        -0.17
+      ],
+      "real": 0.4542759999996967,
+      "qubit": 0.4542760000000194,
+      "real_reference": 0.45427600000000007,
+      "qubit_reference": 0.45427600000000007,
+      "max_abs_error": 3.03368441478824e-13,
+      "unaugmented_grid_excess_real_qubit": [
+        1.6969182429382723e-05,
+        1.6969182393411497e-05
+      ]
+    },
+    {
+      "case": "entropy",
+      "mean_zx": [
+        0.97,
+        -0.17
+      ],
+      "real": 0.06215153014031657,
+      "qubit": 0.062151530140319065,
+      "real_reference": 0.062151530140316484,
+      "qubit_reference": 0.062151530140316484,
+      "max_abs_error": 2.581268532253489e-15,
+      "unaugmented_grid_excess_real_qubit": [
+        1.2034847273537097e-05,
+        1.2034847273197091e-05
+      ]
+    },
+    {
+      "case": "real_ratio",
+      "mean_zx": [
+        0.97,
+        -0.17
+      ],
+      "real": 0.9746863546664982,
+      "qubit": 0.9746863546664822,
+      "real_reference": 0.9746863546664798,
+      "qubit_reference": 0.9746863546664798,
+      "max_abs_error": 1.84297022087776e-14,
+      "unaugmented_grid_excess_real_qubit": [
+        7.0840807234739955e-06,
+        7.084080727470798e-06
+      ]
+    },
+    {
+      "case": "one_minus_y_squared",
+      "mean_zx": [
+        0.97,
+        -0.17
+      ],
+      "real": 0.9999999999999967,
+      "qubit": 0.969800000000008,
+      "real_reference": 1.0,
+      "qubit_reference": 0.9698,
+      "max_abs_error": 7.993605777301127e-15
+    },
+    {
+      "case": "tilted_witness",
+      "mean_zx": [
+        0.97,
+        -0.17
+      ],
+      "real": 0.0,
+      "qubit": 6.071532165918825e-18,
+      "real_reference": 0.0,
+      "qubit_reference": 0.0,
+      "max_abs_error": 6.071532165918825e-18
+    },
+    {
+      "case": "negative_abs_y",
+      "mean_zx": [
+        0.97,
+        -0.17
+      ],
+      "real": 0.0,
+      "qubit": -0.17378147196983013,
+      "real_reference": 0.0,
+      "qubit_reference": -0.17378147196982768,
+      "max_abs_error": 2.4424906541753444e-15
+    },
+    {
+      "case": "quadratic_above",
+      "mean_zx": [
+        0.97,
+        -0.17
+      ],
+      "real": -0.4624480000000051,
+      "qubit": -0.4624480000000033,
+      "real_reference": -0.46244799999999997,
+      "qubit_reference": -0.46244799999999997,
+      "max_abs_error": 5.10702591327572e-15
+    },
+    {
+      "case": "quadratic_tie",
+      "mean_zx": [
+        0.97,
+        -0.17
+      ],
+      "real": -0.4624480000000051,
+      "qubit": -0.46244799999999703,
+      "real_reference": -0.46244799999999997,
+      "qubit_reference": -0.46244799999999997,
+      "max_abs_error": 5.10702591327572e-15
+    },
+    {
+      "case": "quadratic_below",
+      "mean_zx": [
+        0.97,
+        -0.17
+      ],
+      "real": -0.4624480000000051,
+      "qubit": -0.47754800000001163,
+      "real_reference": -0.46244799999999997,
+      "qubit_reference": -0.477548,
+      "max_abs_error": 1.1657341758564144e-14
+    },
+    {
+      "case": "isotropic_plane",
+      "mean_zx": [
+        0.97,
+        -0.17
+      ],
+      "real": 0.02899999999999816,
+      "qubit": 0.007860000000000074,
+      "real_reference": 0.02900000000000007,
+      "qubit_reference": 0.007860000000000067,
+      "max_abs_error": 1.9116652705264414e-15
+    },
+    {
+      "case": "isotropic_sphere",
+      "mean_zx": [
+        0.97,
+        -0.17
+      ],
+      "real": 0.02899999999999816,
+      "qubit": 0.029000000000000963,
+      "real_reference": 0.02900000000000007,
+      "qubit_reference": 0.02900000000000007,
+      "max_abs_error": 1.9116652705264414e-15
+    },
+    {
+      "case": "near_tie",
+      "mean_zx": [
+        0.97,
+        -0.17
+      ],
+      "real": -0.37099954572394245,
+      "qubit": -0.370999575924,
+      "real_reference": -0.370999545724,
+      "qubit_reference": -0.370999575924,
+      "max_abs_error": 5.756506382681437e-14
+    },
+    {
+      "case": "constant",
+      "mean_zx": [
+        1,
+        0
+      ],
+      "real": 1.0,
+      "qubit": 1.0,
+      "real_reference": 1.0,
+      "qubit_reference": 1.0,
+      "max_abs_error": 0.0
+    },
+    {
+      "case": "z_squared",
+      "mean_zx": [
+        1,
+        0
+      ],
+      "real": 1.0,
+      "qubit": 1.0,
+      "real_reference": 1.0,
+      "qubit_reference": 1.0,
+      "max_abs_error": 0.0
+    },
+    {
+      "case": "real_variance",
+      "mean_zx": [
+        1,
+        0
+      ],
+      "real": 0.64,
+      "qubit": 0.64,
+      "real_reference": 0.6400000000000001,
+      "qubit_reference": 0.6400000000000001,
+      "max_abs_error": 1.1102230246251565e-16
+    },
+    {
+      "case": "entropy",
+      "mean_zx": [
+        1,
+        0
+      ],
+      "real": 0.0,
+      "qubit": 0.0,
+      "real_reference": 0.0,
+      "qubit_reference": 0.0,
+      "max_abs_error": 0.0
+    },
+    {
+      "case": "real_ratio",
+      "mean_zx": [
+        1,
+        0
+      ],
+      "real": 1.011947815766496,
+      "qubit": 1.011947815766496,
+      "real_reference": 1.011947815766496,
+      "qubit_reference": 1.011947815766496,
+      "max_abs_error": 0.0
+    },
+    {
+      "case": "one_minus_y_squared",
+      "mean_zx": [
+        1,
+        0
+      ],
+      "real": 1.0,
+      "qubit": 1.0,
+      "real_reference": 1.0,
+      "qubit_reference": 1.0,
+      "max_abs_error": 0.0
+    },
+    {
+      "case": "tilted_witness",
+      "mean_zx": [
+        1,
+        0
+      ],
+      "real": 0.0,
+      "qubit": 0.0,
+      "real_reference": 0.0,
+      "qubit_reference": 0.0,
+      "max_abs_error": 0.0
+    },
+    {
+      "case": "negative_abs_y",
+      "mean_zx": [
+        1,
+        0
+      ],
+      "real": 0.0,
+      "qubit": 0.0,
+      "real_reference": 0.0,
+      "qubit_reference": -0.0,
+      "max_abs_error": 0.0
+    },
+    {
+      "case": "quadratic_above",
+      "mean_zx": [
+        1,
+        0
+      ],
+      "real": -0.06999999999999984,
+      "qubit": -0.06999999999999984,
+      "real_reference": -0.06999999999999984,
+      "qubit_reference": -0.06999999999999984,
+      "max_abs_error": 0.0
+    },
+    {
+      "case": "quadratic_tie",
+      "mean_zx": [
+        1,
+        0
+      ],
+      "real": -0.06999999999999984,
+      "qubit": -0.06999999999999984,
+      "real_reference": -0.06999999999999984,
+      "qubit_reference": -0.06999999999999984,
+      "max_abs_error": 0.0
+    },
+    {
+      "case": "quadratic_below",
+      "mean_zx": [
+        1,
+        0
+      ],
+      "real": -0.06999999999999984,
+      "qubit": -0.06999999999999984,
+      "real_reference": -0.06999999999999984,
+      "qubit_reference": -0.06999999999999984,
+      "max_abs_error": 0.0
+    },
+    {
+      "case": "isotropic_plane",
+      "mean_zx": [
+        1,
+        0
+      ],
+      "real": 0.0500000000000001,
+      "qubit": 0.0500000000000001,
+      "real_reference": 0.0500000000000001,
+      "qubit_reference": 0.0500000000000001,
+      "max_abs_error": 0.0
+    },
+    {
+      "case": "isotropic_sphere",
+      "mean_zx": [
+        1,
+        0
+      ],
+      "real": 0.0500000000000001,
+      "qubit": 0.0500000000000001,
+      "real_reference": 0.0500000000000001,
+      "qubit_reference": 0.0500000000000001,
+      "max_abs_error": 0.0
+    },
+    {
+      "case": "near_tie",
+      "mean_zx": [
+        1,
+        0
+      ],
+      "real": -0.3499993599999999,
+      "qubit": -0.3499993599999999,
+      "real_reference": -0.3499993599999999,
+      "qubit_reference": -0.3499993599999999,
+      "max_abs_error": 0.0
+    },
+    {
+      "case": "constant",
+      "mean_zx": [
+        0.6,
+        0.8
+      ],
+      "real": 1.0000000000000087,
+      "qubit": 1.0000000000000002,
+      "real_reference": 1.0,
+      "qubit_reference": 1.0,
+      "max_abs_error": 8.659739592076221e-15
+    },
+    {
+      "case": "z_squared",
+      "mean_zx": [
+        0.6,
+        0.8
+      ],
+      "real": 0.3600000000000003,
+      "qubit": 0.36,
+      "real_reference": 0.36,
+      "qubit_reference": 0.36,
+      "max_abs_error": 3.3306690738754696e-16
+    },
+    {
+      "case": "real_variance",
+      "mean_zx": [
+        0.6,
+        0.8
+      ],
+      "real": 0.9215999999999791,
+      "qubit": 0.9216,
+      "real_reference": 0.9216,
+      "qubit_reference": 0.9216,
+      "max_abs_error": 2.0872192862952943e-14
+    },
+    {
+      "case": "entropy",
+      "mean_zx": [
+        0.6,
+        0.8
+      ],
+      "real": 0.7219280948873624,
+      "qubit": 0.7219280948873625,
+      "real_reference": 0.7219280948873625,
+      "qubit_reference": 0.7219280948873625,
+      "max_abs_error": 1.1102230246251565e-16
+    },
+    {
+      "case": "real_ratio",
+      "mean_zx": [
+        0.6,
+        0.8
+      ],
+      "real": 0.596358152426658,
+      "qubit": 0.5963581524266577,
+      "real_reference": 0.5963581524266576,
+      "qubit_reference": 0.5963581524266576,
+      "max_abs_error": 4.440892098500626e-16
+    },
+    {
+      "case": "one_minus_y_squared",
+      "mean_zx": [
+        0.6,
+        0.8
+      ],
+      "real": 1.0000000000000087,
+      "qubit": 1.0,
+      "real_reference": 1.0,
+      "qubit_reference": 1.0,
+      "max_abs_error": 8.659739592076221e-15
+    },
+    {
+      "case": "tilted_witness",
+      "mean_zx": [
+        0.6,
+        0.8
+      ],
+      "real": 0.0,
+      "qubit": 0.0,
+      "real_reference": 0.0,
+      "qubit_reference": 0.0,
+      "max_abs_error": 0.0
+    },
+    {
+      "case": "negative_abs_y",
+      "mean_zx": [
+        0.6,
+        0.8
+      ],
+      "real": 0.0,
+      "qubit": 0.0,
+      "real_reference": 0.0,
+      "qubit_reference": -0.0,
+      "max_abs_error": 0.0
+    },
+    {
+      "case": "quadratic_above",
+      "mean_zx": [
+        0.6,
+        0.8
+      ],
+      "real": 1.133199999999998,
+      "qubit": 1.1332000000000002,
+      "real_reference": 1.1331999999999998,
+      "qubit_reference": 1.1331999999999998,
+      "max_abs_error": 1.7763568394002505e-15
+    },
+    {
+      "case": "quadratic_tie",
+      "mean_zx": [
+        0.6,
+        0.8
+      ],
+      "real": 1.133199999999998,
+      "qubit": 1.1332000000000002,
+      "real_reference": 1.1331999999999998,
+      "qubit_reference": 1.1331999999999998,
+      "max_abs_error": 1.7763568394002505e-15
+    },
+    {
+      "case": "quadratic_below",
+      "mean_zx": [
+        0.6,
+        0.8
+      ],
+      "real": 1.133199999999998,
+      "qubit": 1.1332000000000033,
+      "real_reference": 1.1331999999999998,
+      "qubit_reference": 1.1331999999999998,
+      "max_abs_error": 3.552713678800501e-15
+    },
+    {
+      "case": "isotropic_plane",
+      "mean_zx": [
+        0.6,
+        0.8
+      ],
+      "real": 0.6900000000000125,
+      "qubit": 0.690000000000002,
+      "real_reference": 0.6900000000000002,
+      "qubit_reference": 0.6900000000000002,
+      "max_abs_error": 1.2323475573339238e-14
+    },
+    {
+      "case": "isotropic_sphere",
+      "mean_zx": [
+        0.6,
+        0.8
+      ],
+      "real": 0.6900000000000125,
+      "qubit": 0.69,
+      "real_reference": 0.6900000000000002,
+      "qubit_reference": 0.6900000000000002,
+      "max_abs_error": 1.2323475573339238e-14
+    },
+    {
+      "case": "near_tie",
+      "mean_zx": [
+        0.6,
+        0.8
+      ],
+      "real": 0.29000092160003343,
+      "qubit": 0.29000092159999985,
+      "real_reference": 0.2900009216,
+      "qubit_reference": 0.2900009216,
+      "max_abs_error": 3.341771304121721e-14
+    },
+    {
+      "case": "constant",
+      "mean_zx": [
+        0.23719977946396809,
+        -0.944091659902771
+      ],
+      "real": 0.9999999999999738,
+      "qubit": 1.0000000000000548,
+      "real_reference": 1.0,
+      "qubit_reference": 1.0,
+      "max_abs_error": 5.484501741648273e-14
+    },
+    {
+      "case": "z_squared",
+      "mean_zx": [
+        0.23719977946396809,
+        -0.944091659902771
+      ],
+      "real": 0.05626373537777428,
+      "qubit": 0.056263735377795346,
+      "real_reference": 0.05626373537775509,
+      "qubit_reference": 0.05626373537775509,
+      "max_abs_error": 4.025252353656583e-14,
+      "unaugmented_grid_excess_real_qubit": [
+        3.550131880619006e-05,
+        3.391911166205491e-05
+      ]
+    },
+    {
+      "case": "real_variance",
+      "mean_zx": [
+        0.23719977946396809,
+        -0.944091659902771
+      ],
+      "real": 0.14189925288724642,
+      "qubit": 0.14189925288724642,
+      "real_reference": 0.14189925288723174,
+      "qubit_reference": 0.14189925288723174,
+      "max_abs_error": 1.4682699500667695e-14,
+      "unaugmented_grid_excess_real_qubit": [
+        4.175960847341287e-06,
+        4.175960847341287e-06
+      ]
+    },
+    {
+      "case": "entropy",
+      "mean_zx": [
+        0.23719977946396809,
+        -0.944091659902771
+      ],
+      "real": 0.9201101542812002,
+      "qubit": 0.9201101542812002,
+      "real_reference": 0.9201101542812001,
+      "qubit_reference": 0.9201101542812001,
+      "max_abs_error": 1.1102230246251565e-16,
+      "unaugmented_grid_excess_real_qubit": [
+        9.945590856430542e-07,
+        9.94559088862701e-07
+      ]
+    },
+    {
+      "case": "real_ratio",
+      "mean_zx": [
+        0.23719977946396809,
+        -0.944091659902771
+      ],
+      "real": 0.20095942667089967,
+      "qubit": 0.20095942667090008,
+      "real_reference": 0.20095942667090994,
+      "qubit_reference": 0.20095942667090994,
+      "max_abs_error": 1.0269562977782698e-14,
+      "unaugmented_grid_excess_real_qubit": [
+        7.123205637449281e-06,
+        7.123205648829067e-06
+      ]
+    },
+    {
+      "case": "one_minus_y_squared",
+      "mean_zx": [
+        0.23719977946396809,
+        -0.944091659902771
+      ],
+      "real": 0.9999999999999738,
+      "qubit": 0.9475727976757246,
+      "real_reference": 1.0,
+      "qubit_reference": 0.9475727976757246,
+      "max_abs_error": 2.6201263381153694e-14
+    },
+    {
+      "case": "tilted_witness",
+      "mean_zx": [
+        0.23719977946396809,
+        -0.944091659902771
+      ],
+      "real": 0.0,
+      "qubit": -6.245004513516506e-17,
+      "real_reference": 0.0,
+      "qubit_reference": 0.0,
+      "max_abs_error": 6.245004513516506e-17
+    },
+    {
+      "case": "negative_abs_y",
+      "mean_zx": [
+        0.23719977946396809,
+        -0.944091659902771
+      ],
+      "real": 0.0,
+      "qubit": -0.22896987208861186,
+      "real_reference": 0.0,
+      "qubit_reference": -0.22896987208861222,
+      "max_abs_error": 3.608224830031759e-16
+    },
+    {
+      "case": "quadratic_above",
+      "mean_zx": [
+        0.23719977946396809,
+        -0.944091659902771
+      ],
+      "real": -0.5866287716603371,
+      "qubit": -0.5866287716603347,
+      "real_reference": -0.5866287716603357,
+      "qubit_reference": -0.5866287716603357,
+      "max_abs_error": 1.4432899320127035e-15
+    },
+    {
+      "case": "quadratic_tie",
+      "mean_zx": [
+        0.23719977946396809,
+        -0.944091659902771
+      ],
+      "real": -0.5866287716603371,
+      "qubit": -0.5866287716608429,
+      "real_reference": -0.5866287716603357,
+      "qubit_reference": -0.5866287716603357,
+      "max_abs_error": 5.07260899951234e-13
+    },
+    {
+      "case": "quadratic_below",
+      "mean_zx": [
+        0.23719977946396809,
+        -0.944091659902771
+      ],
+      "real": -0.5866287716603371,
+      "qubit": -0.6128423728224699,
+      "real_reference": -0.5866287716603357,
+      "qubit_reference": -0.6128423728224734,
+      "max_abs_error": 3.552713678800501e-15
+    },
+    {
+      "case": "isotropic_plane",
+      "mean_zx": [
+        0.23719977946396809,
+        -0.944091659902771
+      ],
+      "real": 0.5295727225658367,
+      "qubit": 0.49287368093821005,
+      "real_reference": 0.5295727225652006,
+      "qubit_reference": 0.49287368093820777,
+      "max_abs_error": 6.360467708077522e-13
+    },
+    {
+      "case": "isotropic_sphere",
+      "mean_zx": [
+        0.23719977946396809,
+        -0.944091659902771
+      ],
+      "real": 0.5295727225658367,
+      "qubit": 0.5295727225652005,
+      "real_reference": 0.5295727225652006,
+      "qubit_reference": 0.5295727225652006,
+      "max_abs_error": 6.360467708077522e-13
+    },
+    {
+      "case": "near_tie",
+      "mean_zx": [
+        0.23719977946396809,
+        -0.944091659902771
+      ],
+      "real": 0.12957286446833582,
+      "qubit": 0.1295728120372512,
+      "real_reference": 0.12957286446445349,
+      "qubit_reference": 0.12957281203725116,
+      "max_abs_error": 3.88233889481171e-12
+    },
+    {
+      "case": "constant",
+      "mean_zx": [
+        0.09092159689282799,
+        0.3371193444174787
+      ],
+      "real": 1.0000000000013314,
+      "qubit": 0.9999999999992881,
+      "real_reference": 1.0,
+      "qubit_reference": 1.0,
+      "max_abs_error": 1.3313794511304877e-12
+    },
+    {
+      "case": "z_squared",
+      "mean_zx": [
+        0.09092159689282799,
+        0.3371193444174787
+      ],
+      "real": 0.00826673678154182,
+      "qubit": 0.00826673678154671,
+      "real_reference": 0.008266736781541908,
+      "qubit_reference": 0.008266736781541908,
+      "max_abs_error": 4.801714581503802e-15,
+      "unaugmented_grid_excess_real_qubit": [
+        3.6359583595270764e-05,
+        1.2956332917403446e-05
+      ]
+    },
+    {
+      "case": "real_variance",
+      "mean_zx": [
+        0.09092159689282799,
+        0.3371193444174787
+      ],
+      "real": 0.07562988636954082,
+      "qubit": 0.07562988636954457,
+      "real_reference": 0.07562988636954067,
+      "qubit_reference": 0.07562988636954067,
+      "max_abs_error": 3.899658373995862e-15,
+      "unaugmented_grid_excess_real_qubit": [
+        2.1168228573273384e-05,
+        2.1168228572884806e-05
+      ]
+    },
+    {
+      "case": "entropy",
+      "mean_zx": [
+        0.09092159689282799,
+        0.3371193444174787
+      ],
+      "real": 0.19071277851337537,
+      "qubit": 0.19071277851344365,
+      "real_reference": 0.19071277851337556,
+      "qubit_reference": 0.19071277851337556,
+      "max_abs_error": 6.808442698513772e-14,
+      "unaugmented_grid_excess_real_qubit": [
+        1.798819212611713e-06,
+        1.7988192125284463e-06
+      ]
+    },
+    {
+      "case": "real_ratio",
+      "mean_zx": [
+        0.09092159689282799,
+        0.3371193444174787
+      ],
+      "real": -0.27665019224297377,
+      "qubit": -0.2766501922429863,
+      "real_reference": -0.2766501922429808,
+      "qubit_reference": -0.2766501922429808,
+      "max_abs_error": 7.049916206369744e-15,
+      "unaugmented_grid_excess_real_qubit": [
+        3.809777900487532e-06,
+        3.8097779071488702e-06
+      ]
+    },
+    {
+      "case": "one_minus_y_squared",
+      "mean_zx": [
+        0.09092159689282799,
+        0.3371193444174787
+      ],
+      "real": 1.0000000000013314,
+      "qubit": 0.12191618916201248,
+      "real_reference": 1.0,
+      "qubit_reference": 0.12191618916201254,
+      "max_abs_error": 1.3313794511304877e-12
+    },
+    {
+      "case": "tilted_witness",
+      "mean_zx": [
+        0.09092159689282799,
+        0.3371193444174787
+      ],
+      "real": 0.0,
+      "qubit": 0.0,
+      "real_reference": 0.0,
+      "qubit_reference": 0.0,
+      "max_abs_error": 0.0
+    },
+    {
+      "case": "negative_abs_y",
+      "mean_zx": [
+        0.09092159689282799,
+        0.3371193444174787
+      ],
+      "real": 0.0,
+      "qubit": -0.9370612631188979,
+      "real_reference": 0.0,
+      "qubit_reference": -0.9370612631188996,
+      "max_abs_error": 1.6653345369377348e-15
+    },
+    {
+      "case": "quadratic_above",
+      "mean_zx": [
+        0.09092159689282799,
+        0.3371193444174787
+      ],
+      "real": -0.18852602082849923,
+      "qubit": -0.18852602082856496,
+      "real_reference": -0.18852602082850295,
+      "qubit_reference": -0.18852602082850295,
+      "max_abs_error": 6.200595592531499e-14
+    },
+    {
+      "case": "quadratic_tie",
+      "mean_zx": [
+        0.09092159689282799,
+        0.3371193444174787
+      ],
+      "real": -0.18852602082849923,
+      "qubit": -0.18852602082108555,
+      "real_reference": -0.18852602082850295,
+      "qubit_reference": -0.18852602082850295,
+      "max_abs_error": 7.417400027520671e-12
+    },
+    {
+      "case": "quadratic_below",
+      "mean_zx": [
+        0.09092159689282799,
+        0.3371193444174787
+      ],
+      "real": -0.18852602082849923,
+      "qubit": -0.6275679262474956,
+      "real_reference": -0.18852602082850295,
+      "qubit_reference": -0.6275679262474969,
+      "max_abs_error": 3.7192471324942744e-15
+    },
+    {
+      "case": "isotropic_plane",
+      "mean_zx": [
+        0.09092159689282799,
+        0.3371193444174787
+      ],
+      "real": 1.060214206432416,
+      "qubit": 0.44555553884581867,
+      "real_reference": 1.0602142064324158,
+      "qubit_reference": 0.44555553884582444,
+      "max_abs_error": 5.773159728050814e-15
+    },
+    {
+      "case": "isotropic_sphere",
+      "mean_zx": [
+        0.09092159689282799,
+        0.3371193444174787
+      ],
+      "real": 1.060214206432416,
+      "qubit": 1.0602142064300633,
+      "real_reference": 1.0602142064324158,
+      "qubit_reference": 1.0602142064324158,
+      "max_abs_error": 2.3525625891807067e-12
+    },
+    {
+      "case": "near_tie",
+      "mean_zx": [
+        0.09092159689282799,
+        0.3371193444174787
+      ],
+      "real": 0.6602142820628107,
+      "qubit": 0.6602134039784738,
+      "real_reference": 0.660214282062302,
+      "qubit_reference": 0.6602134039784913,
+      "max_abs_error": 5.087041898832467e-13
+    },
+    {
+      "case": "constant",
+      "mean_zx": [
+        0.07081801608661537,
+        -0.07504597455458857
+      ],
+      "real": 1.0,
+      "qubit": 1.0,
+      "real_reference": 1.0,
+      "qubit_reference": 1.0,
+      "max_abs_error": 0.0
+    },
+    {
+      "case": "z_squared",
+      "mean_zx": [
+        0.07081801608661537,
+        -0.07504597455458857
+      ],
+      "real": 0.005015191402444075,
+      "qubit": 0.005015191402444118,
+      "real_reference": 0.005015191402444112,
+      "qubit_reference": 0.005015191402444112,
+      "max_abs_error": 3.729655473350135e-17,
+      "unaugmented_grid_excess_real_qubit": [
+        2.608473017261248e-05,
+        1.732941202668703e-06
+      ]
+    },
+    {
+      "case": "real_variance",
+      "mean_zx": [
+        0.07081801608661537,
+        -0.07504597455458857
+      ],
+      "real": 0.00013518313251637185,
+      "qubit": 0.00013518313251637253,
+      "real_reference": 0.00013518313251661854,
+      "qubit_reference": 0.00013518313251661854,
+      "max_abs_error": 2.466830992947644e-16,
+      "unaugmented_grid_excess_real_qubit": [
+        2.851042727923506e-05,
+        2.851042727923487e-05
+      ]
+    },
+    {
+      "case": "entropy",
+      "mean_zx": [
+        0.07081801608661537,
+        -0.07504597455458857
+      ],
+      "real": 0.015385236481538583,
+      "qubit": 0.01538523648153916,
+      "real_reference": 0.01538523648153844,
+      "qubit_reference": 0.01538523648153844,
+      "max_abs_error": 7.199102425303749e-16,
+      "unaugmented_grid_excess_real_qubit": [
+        2.6026058071873873e-05,
+        2.6026058071896424e-05
+      ]
+    },
+    {
+      "case": "real_ratio",
+      "mean_zx": [
+        0.07081801608661537,
+        -0.07504597455458857
+      ],
+      "real": -0.3788937176709344,
+      "qubit": -0.37889371767063695,
+      "real_reference": -0.37889371767063196,
+      "qubit_reference": -0.37889371767063196,
+      "max_abs_error": 3.0242475190789264e-13,
+      "unaugmented_grid_excess_real_qubit": [
+        3.4281534886382303e-06,
+        3.4281534750379983e-06
+      ]
+    },
+    {
+      "case": "one_minus_y_squared",
+      "mean_zx": [
+        0.07081801608661537,
+        -0.07504597455458857
+      ],
+      "real": 1.0,
+      "qubit": 0.010647089699291956,
+      "real_reference": 1.0,
+      "qubit_reference": 0.010647089699292067,
+      "max_abs_error": 1.1102230246251565e-16
+    },
+    {
+      "case": "tilted_witness",
+      "mean_zx": [
+        0.07081801608661537,
+        -0.07504597455458857
+      ],
+      "real": 0.0,
+      "qubit": 0.0,
+      "real_reference": 0.0,
+      "qubit_reference": 0.0,
+      "max_abs_error": 0.0
+    },
+    {
+      "case": "negative_abs_y",
+      "mean_zx": [
+        0.07081801608661537,
+        -0.07504597455458857
+      ],
+      "real": 0.0,
+      "qubit": -0.9946622091447468,
+      "real_reference": 0.0,
+      "qubit_reference": -0.9946622091447468,
+      "max_abs_error": 0.0
+    },
+    {
+      "case": "quadratic_above",
+      "mean_zx": [
+        0.07081801608661537,
+        -0.07504597455458857
+      ],
+      "real": -0.44306144218809274,
+      "qubit": -0.44306144218798277,
+      "real_reference": -0.44306144218795873,
+      "qubit_reference": -0.44306144218795873,
+      "max_abs_error": 1.340039190722564e-13
+    },
+    {
+      "case": "quadratic_tie",
+      "mean_zx": [
+        0.07081801608661537,
+        -0.07504597455458857
+      ],
+      "real": -0.44306144218809274,
+      "qubit": -0.44306144218823884,
+      "real_reference": -0.44306144218795873,
+      "qubit_reference": -0.44306144218795873,
+      "max_abs_error": 2.80109269112927e-13
+    },
+    {
+      "case": "quadratic_below",
+      "mean_zx": [
+        0.07081801608661537,
+        -0.07504597455458857
+      ],
+      "real": -0.44306144218809274,
+      "qubit": -0.9377378973383128,
+      "real_reference": -0.44306144218795873,
+      "qubit_reference": -0.9377378973383128,
+      "max_abs_error": 1.340039190722564e-13
+    },
+    {
+      "case": "isotropic_plane",
+      "mean_zx": [
+        0.07081801608661537,
+        -0.07504597455458857
+      ],
+      "real": 0.9566681915465631,
+      "qubit": 0.2641211543365126,
+      "real_reference": 0.9566681915470081,
+      "qubit_reference": 0.2641211543365125,
+      "max_abs_error": 4.4497738826976274e-13
+    },
+    {
+      "case": "isotropic_sphere",
+      "mean_zx": [
+        0.07081801608661537,
+        -0.07504597455458857
+      ],
+      "real": 0.9566681915465631,
+      "qubit": 0.9566681915470078,
+      "real_reference": 0.9566681915470081,
+      "qubit_reference": 0.9566681915470081,
+      "max_abs_error": 4.4497738826976274e-13
+    },
+    {
+      "case": "near_tie",
+      "mean_zx": [
+        0.07081801608661537,
+        -0.07504597455458857
+      ],
+      "real": 0.5566681916821927,
+      "qubit": 0.5566672023292802,
+      "real_reference": 0.5566681916821912,
+      "qubit_reference": 0.5566672023292809,
+      "max_abs_error": 1.5543122344752192e-15
+    },
+    {
+      "case": "constant",
+      "mean_zx": [
+        0.19980371040429928,
+        -0.45184426326219135
+      ],
+      "real": 1.0000000000005416,
+      "qubit": 1.0000000000009914,
+      "real_reference": 1.0,
+      "qubit_reference": 1.0,
+      "max_abs_error": 9.914291609902648e-13
+    },
+    {
+      "case": "z_squared",
+      "mean_zx": [
+        0.19980371040429928,
+        -0.45184426326219135
+      ],
+      "real": 0.0399215226913266,
+      "qubit": 0.039921522691331174,
+      "real_reference": 0.039921522691325095,
+      "qubit_reference": 0.039921522691325095,
+      "max_abs_error": 6.078471059822732e-15,
+      "unaugmented_grid_excess_real_qubit": [
+        3.4443867068953415e-05,
+        1.1575812020103715e-05
+      ]
+    },
+    {
+      "case": "real_variance",
+      "mean_zx": [
+        0.19980371040429928,
+        -0.45184426326219135
+      ],
+      "real": 0.012379586378215634,
+      "qubit": 0.012379586378215634,
+      "real_reference": 0.012379586378215417,
+      "qubit_reference": 0.012379586378215417,
+      "max_abs_error": 2.1684043449710089e-16,
+      "unaugmented_grid_excess_real_qubit": [
+        2.9710618271385977e-05,
+        2.9710618271385977e-05
+      ]
+    },
+    {
+      "case": "entropy",
+      "mean_zx": [
+        0.19980371040429928,
+        -0.45184426326219135
+      ],
+      "real": 0.3029515552746055,
+      "qubit": 0.3029515552745261,
+      "real_reference": 0.30295155527460566,
+      "qubit_reference": 0.30295155527460566,
+      "max_abs_error": 7.954747971439247e-14,
+      "unaugmented_grid_excess_real_qubit": [
+        1.0607394626882538e-05,
+        1.0607394627326627e-05
+      ]
+    },
+    {
+      "case": "real_ratio",
+      "mean_zx": [
+        0.19980371040429928,
+        -0.45184426326219135
+      ],
+      "real": -0.1434740055364303,
+      "qubit": -0.14347400553642253,
+      "real_reference": -0.14347400553643203,
+      "qubit_reference": -0.14347400553643203,
+      "max_abs_error": 9.492406860545088e-15,
+      "unaugmented_grid_excess_real_qubit": [
+        1.3303441123768689e-05,
+        1.3303441124129511e-05
+      ]
+    },
+    {
+      "case": "one_minus_y_squared",
+      "mean_zx": [
+        0.19980371040429928,
+        -0.45184426326219135
+      ],
+      "real": 1.0000000000005416,
+      "qubit": 0.24408476093427728,
+      "real_reference": 1.0,
+      "qubit_reference": 0.24408476093427758,
+      "max_abs_error": 5.415667914121514e-13
+    },
+    {
+      "case": "tilted_witness",
+      "mean_zx": [
+        0.19980371040429928,
+        -0.45184426326219135
+      ],
+      "real": 0.0,
+      "qubit": 0.0,
+      "real_reference": 0.0,
+      "qubit_reference": 0.0,
+      "max_abs_error": 0.0
+    },
+    {
+      "case": "negative_abs_y",
+      "mean_zx": [
+        0.19980371040429928,
+        -0.45184426326219135
+      ],
+      "real": 0.0,
+      "qubit": -0.8694338612371394,
+      "real_reference": 0.0,
+      "qubit_reference": -0.8694338612371401,
+      "max_abs_error": 6.661338147750939e-16
+    },
+    {
+      "case": "quadratic_above",
+      "mean_zx": [
+        0.19980371040429928,
+        -0.45184426326219135
+      ],
+      "real": -0.6605978166265156,
+      "qubit": -0.6605978166265285,
+      "real_reference": -0.6605978166265258,
+      "qubit_reference": -0.6605978166265258,
+      "max_abs_error": 1.021405182655144e-14
+    },
+    {
+      "case": "quadratic_tie",
+      "mean_zx": [
+        0.19980371040429928,
+        -0.45184426326219135
+      ],
+      "real": -0.6605978166265156,
+      "qubit": -0.6605978166265247,
+      "real_reference": -0.6605978166265258,
+      "qubit_reference": -0.6605978166265258,
+      "max_abs_error": 1.021405182655144e-14
+    },
+    {
+      "case": "quadratic_below",
+      "mean_zx": [
+        0.19980371040429928,
+        -0.45184426326219135
+      ],
+      "real": -0.6605978166265156,
+      "qubit": -1.038555436159397,
+      "real_reference": -0.6605978166265258,
+      "qubit_reference": -1.0385554361593872,
+      "max_abs_error": 1.021405182655144e-14
+    },
+    {
+      "case": "isotropic_plane",
+      "mean_zx": [
+        0.19980371040429928,
+        -0.45184426326219135
+      ],
+      "real": 0.7146430106170403,
+      "qubit": 0.18550234327103715,
+      "real_reference": 0.7146430106170434,
+      "qubit_reference": 0.1855023432710376,
+      "max_abs_error": 3.1086244689504383e-15
+    },
+    {
+      "case": "isotropic_sphere",
+      "mean_zx": [
+        0.19980371040429928,
+        -0.45184426326219135
+      ],
+      "real": 0.7146430106170403,
+      "qubit": 0.7146430106166349,
+      "real_reference": 0.7146430106170434,
+      "qubit_reference": 0.7146430106170434,
+      "max_abs_error": 4.084510507595951e-13
+    },
+    {
+      "case": "near_tie",
+      "mean_zx": [
+        0.19980371040429928,
+        -0.45184426326219135
+      ],
+      "real": 0.3146430229966296,
+      "qubit": 0.3146422670813996,
+      "real_reference": 0.3146430229966297,
+      "qubit_reference": 0.3146422670813906,
+      "max_abs_error": 8.992806499463768e-15
+    }
+  ]
+}
