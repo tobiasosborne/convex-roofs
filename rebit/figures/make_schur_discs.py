@@ -5,13 +5,16 @@ disc. An ensemble of mean m is named by its list of next choices γ₂, γ₃, �
 closed unit disc (node rb-schur, Statements 1 and 2): the same discs whatever m is. A choice on the
 rim ends the list, and the ensemble then has exactly that many pure states. Choosing the centre
 every time gives the Poisson (Brownian exit) ensemble (Statement 3). The figure draws three
-ensembles of m = 0.35 + 0.2i, each beside its first three free choices.
+ensembles of m = 0.35 + 0.2i, each beside its first three free choices. (For a pure m, |m| = 1,
+there is one ensemble and no free choice: the discs are free only for mixed states.)
+Drawn at the journal column width (4.30 in), so every label is at its printed size (≥ 7 pt).
 
 Command (repo root): bin/light -- .venv/bin/python rebit/figures/make_schur_discs.py
 Reads:  runs/rebit/rb-schur/nested-discs.json (m; for each ensemble its locations, weights and the
         levels n = 2, 3, 4 with centre, radius, moment, gamma and the stopping flag).
         The density drawn for the Poisson ensembles is the Poisson kernel of rb-schur Statement 3 at
-        the data's locations, mixed with the data's weights. Checked below: weights add to 1 and
+        the data's locations, mixed with the data's weights, on a logarithmic scale from 1/100 to 100
+        times the uniform density (checked: the thinnest tail is still more than 1 pt long). Checked below: weights add to 1 and
         their mean is m; each gamma = (moment − centre) / radius; the moments of the drawn
         ensemble agree with the data's moments; the last gamma of the four-atom ensemble is
         (−1)³ times the product of its atoms (rb-schur, equation eq-last-parameter).
@@ -68,35 +71,57 @@ def check(d):
             assert not any(lv["terminates"] for lv in e["levels"])
 
 
+def band(cx, cy, R, dens_fn, L):
+    """A density on the circle as a band outward from the rim: length L·log10(p/P_LO)/log10(P_HI/P_LO),
+    p relative to uniform; one scale for every row (P_LO..P_HI), so the tails show as a thin band."""
+    th = 2 * np.pi * np.arange(720) / 720
+    ln = L * np.clip(np.log10(dens_fn(th) / P_LO) / np.log10(P_HI / P_LO), 0, 1)
+    outer = [(cx + (R + l) * np.cos(t), cy - (R + l) * np.sin(t)) for t, l in zip(th, ln)]
+    inner = [(cx + R * np.cos(t), cy - R * np.sin(t)) for t in th[::-1]]
+    return [f'<path d="{K.path_d(outer, True)} {K.path_d(inner, True)}" fill="{K.C["ink"]}" '
+            f'fill-opacity="0.13" fill-rule="evenodd"/>',
+            K.line(outer, K.C["ink"], w=0.5, close=True)], ln.min()
+
+
+def subtext(*a, **k):
+    """K.text with every subscript at least the house minimum, 7 pt (K.text sets it at 0.7 of the size)."""
+    size = k.get("size", K.LABEL_PT)
+    return K.text(*a, **k).replace(f'font-size="{K.f2(size * 0.7)}"', f'font-size="{K.f2(max(7.0, size * 0.7))}"')
+
+
+P_LO, P_HI = 0.01, 100.0      # the band's scale: density 1/100 to 100 times uniform (logarithmic)
+LOUPE = 6.0                   # enlargement of the detail at the rim
+
+
 def main():
     d = json.loads(DATA.read_text())
     check(d)
     m = cx_(d["m"])
     ink, ink2, ink3, rule = K.C["ink"], K.C["ink_2"], K.C["ink_3"], K.C["rule"]
 
-    W = K.W_WORKING
-    R0 = 27.0                 # the disc of states
-    r = 19.0                  # each disc of a free choice
-    x0 = 54.0                 # centre of the disc of states
-    xs = [136.0, 194.0, 252.0]  # centres of the discs of γ₂, γ₃, γ₄
-    xe = 284.0                # where each list ends or goes on
-    top = 46.0
-    row_h = 86.0
-    H = top + 3 * row_h - 12
+    W = K.rf.width("column") * K.PT   # the journal column, 4.30 in: labels at their printed size
+    R0 = 24.0                 # the disc of states
+    L = 14.0                  # longest band (density 100 times uniform)
+    r = 18.0                  # each disc of a free choice
+    x0 = 50.0                 # centre of the disc of states
+    xs = [128.0, 180.0, 232.0]  # centres of the discs of γ₂, γ₃, γ₄
+    xe = 259.0                # where the note on how the list goes on starts
+    cys = [70.0, 170.0, 262.0]
+    H = cys[-1] + R0 + 24
+    lab, tick = K.LABEL_PT, K.TICK_PT
     body = []
 
     # column heads
-    body.append(K.text(x0, 14, [("the ensemble, mean ", "sans"), ("m", "math")], size=K.LABEL_PT, fill=ink2, anchor="middle"))
-    body.append(K.text(xs[1], 14, [("its next choices, the same discs for every ", "sans"), ("m", "math")],
-                       size=K.LABEL_PT, fill=ink2, anchor="middle"))
+    body.append(K.text(0, 11, [("the ensemble, mean ", "sans"), ("m", "math")], size=lab, fill=ink2))
+    body.append(K.text(xs[1], 11, [("rescaled choices: the same discs for every mixed ", "sans"), ("m", "math")],
+                       size=lab, fill=ink2, anchor="middle"))
+    body.append(K.text(0, 22, "dotted: the uniform density", size=tick, fill=ink3))
     for k, x in enumerate(xs):
-        body.append(K.text(x, 30, [("γ", "math"), (str(k + 2), "sub")], size=9, fill=ink, anchor="middle"))
-    for x in ((xs[0] + xs[1]) / 2, (xs[1] + xs[2]) / 2, (xs[2] + xe) / 2 + 2):
-        body.append(K.text(x, 30, "×", size=9, fill=ink3, anchor="middle"))
-    body.append(K.text(xe + 2, 30, "⋯", size=9, fill=ink3))
+        body.append(subtext(x, 36, [("γ", "math"), (str(k + 2), "sub")], size=9, fill=ink, anchor="middle"))
 
+    gaps = {}
     for i, e in enumerate(d["ensembles"]):
-        cy = top + R0 + 6 + i * row_h
+        cy = cys[i]
         loc = np.array([cx_(v) for v in e["locations"]])
         w = np.array(e["weights"])
         xy = lambda t, rad=R0: (x0 + rad * np.cos(t), cy - rad * np.sin(t))
@@ -108,29 +133,24 @@ def main():
             for t in np.angle(loc):
                 body.append(K.line([(mx, my), xy(t)], ink2, w=0.6))
         else:
-            # comb outside the circle: length ∝ the probability in each of 180 equal arcs (exact
-            # bin averages of the density, so a narrow peak is not missed between samples)
-            nb, sub = 180, 200
-            fine = 2 * np.pi * (np.arange(nb * sub) + 0.5) / (nb * sub)
-            dens = sum(wk * poisson(a, fine) for wk, a in zip(w, loc))
-            binned = dens.reshape(nb, sub).mean(axis=1)
-            tb = 2 * np.pi * (np.arange(nb) + 0.5) / nb
-            sc = 13.0 / binned.max()
-            for t, v in zip(tb, binned):
-                if sc * v > 0.25:
-                    body.append(K.line([xy(t), xy(t, R0 + sc * v)], ink, w=0.3))
+            dens = lambda th, loc=loc, w=w: sum(wk * 2 * np.pi * poisson(a, th) for wk, a in zip(w, loc))
+            b, lmin = band(x0, cy, R0, dens, L)
+            assert lmin > 1.0, (e["name"], lmin)       # the thinnest tail still shows (≥ 1 pt)
+            body += b
+            body.append(K.line([xy(t, R0 + L / 2) for t in np.linspace(0, 2 * np.pi, 181)], ink3, w=K.HAIR,
+                               close=True, dash="0.5 1.6"))
         body.append(K.line([xy(t) for t in np.linspace(0, 2 * np.pi, 241)], ink3, w=K.AXIS, close=True))
         if e["support_type"] == "circle atoms":
             for t, s in zip(np.angle(loc), K.wfmt(w)):
                 body.append(K.atom(*xy(t)))
                 c = np.cos(t)
                 anc = "start" if c > 0.45 else "end" if c < -0.45 else "middle"
-                lx, ly = xy(t, R0 + (4.5 if anc != "middle" else 8.5))
-                body.append(K.text(lx, ly + 2.4, s, size=K.TICK_PT - 0.5, fill=ink, anchor=anc))
+                lx, ly = xy(t, R0 + (4.0 if anc != "middle" else 8.0))
+                body.append(K.text(lx, ly + 2.4, s, size=tick, fill=ink, anchor=anc))
         body.append(K.state(mx, my))
         if i == 0:
-            body.append(K.text(mx + 3.2, my - 4.2, [("m", "math")], size=8.5, fill=ink))
-        body.append(K.text(x0, cy + R0 + 12.5, NAMES.get(e["name"], e["name"]), size=K.LABEL_PT, fill=ink, anchor="middle"))
+            body.append(K.text(mx + 3.0, my - 4.0, [("m", "math")], size=8.5, fill=ink))
+        body.append(K.text(x0, cy + R0 + 19, NAMES.get(e["name"], e["name"]), size=lab, fill=ink, anchor="middle"))
 
         # the free choices
         for k, (x, lv) in enumerate(zip(xs, e["levels"])):
@@ -139,23 +159,67 @@ def main():
             body.append(K.line([(x + r * np.cos(t), cy - r * np.sin(t)) for t in np.linspace(0, 2 * np.pi, 181)],
                                ink3, w=K.AXIS, close=True))
             g = cx_(lv["gamma"])
-            body.append(K.atom(x + r * g.real, cy - r * g.imag, r=2.1))
+            body.append(K.atom(x + r * g.real, cy - r * g.imag, r=1.8))
+            gaps[(i, k)] = r * (1 - abs(g))
+
+        # an interior choice near the rim: an enlarged detail shows the paper between it and the rim
+        g2 = cx_(e["levels"][0]["gamma"])
+        if not e["levels"][0]["terminates"] and abs(g2) > 0.85:
+            x = xs[0]
+            px, py = x + r * g2.real, cy - r * g2.imag
+            lr = 12.0                                  # radius of the loupe
+            qx, qy = x - 3.0, cy - r - 23.0            # its centre, above the disc
+            sr = lr / LOUPE                            # radius of the spot it enlarges
+            body.append(K.circle(px, py, sr, stroke=ink2, w=K.HAIR))
+            # the two tangents from the spot to the loupe (outer common tangents of two circles)
+            dx, dy = qx - px, qy - py
+            dd = np.hypot(dx, dy)
+            ang = np.arctan2(dy, dx)
+            beta = np.arccos((sr - lr) / dd)
+            for s in (+1, -1):
+                a = ang + s * beta
+                body.append(K.line([(px + sr * np.cos(a), py + sr * np.sin(a)),
+                                    (qx + lr * np.cos(a), qy + lr * np.sin(a))], ink3, w=K.HAIR))
+            body.append(K.circle(qx, qy, lr, fill=K.C["paper"], stroke=ink2, w=K.HAIR))
+            # inside: the rim of the γ₂ disc enlarged LOUPE times about the choice
+            ccx, ccy = qx + LOUPE * (x - px), qy + LOUPE * (cy - py)
+            Rr = LOUPE * r
+            phi = np.arctan2(-(py - cy), px - x)
+            arc = []
+            for t in np.linspace(phi - 0.2, phi + 0.2, 121):
+                ax_, ay_ = ccx + Rr * np.cos(t), ccy - Rr * np.sin(t)
+                if np.hypot(ax_ - qx, ay_ - qy) <= lr - 0.4:
+                    arc.append((ax_, ay_))
+            body.append(K.line(arc, ink3, w=K.AXIS))
+            body.append(K.atom(qx, qy, r=1.8))
+            assert LOUPE * gaps[(i, 0)] - 1.8 > 5.0      # paper between dot and rim in the loupe
+            body.append(subtext(qx + lr + 4, qy - 1.5, [("|γ", "math"), ("2", "sub"), ("| = ", "up"),
+                                                       (f"{abs(g2):.2f}", "up")], size=tick + 0.5, fill=ink))
+            body.append(K.text(qx + lr + 4, qy + 7.5, f"inside; shown {LOUPE:g}× larger", size=tick, fill=ink2))
+
         # how the list goes on
         last = e["levels"][-1]
         if last["terminates"]:
-            body.append(K.text(xe - 4, cy - 2, "on the rim:", size=K.TICK_PT - 0.5, fill=ink2))
-            body.append(K.text(xe - 4, cy + 7, f"stops, {len(loc)} atoms", size=K.TICK_PT - 0.5, fill=ink2))
+            g = cx_(last["gamma"])
+            x = xs[len(e["levels"]) - 1]
+            body.append(subtext(x + r * g.real + 3.5, cy - r * g.imag - 3.5, [("|γ", "math"), (str(last["n"]), "sub"),
+                                                                            ("| = 1", "up")],
+                               size=tick + 0.5, fill=ink))
+            lines = ["on the rim:", "the list stops,", f"{len(loc)} pure states"]
         elif e["support_type"] == "Poisson kernels" and len(loc) == 1:
-            body.append(K.text(xe - 4, cy + 2.5, "centres for ever", size=K.TICK_PT - 0.5, fill=ink2))
+            lines = ["every choice", "the centre,", "for ever"]
         else:
-            body.append(K.text(xe - 4, cy + 2.5, "inside for ever", size=K.TICK_PT - 0.5, fill=ink2))
+            lines = ["every choice", "inside,", "for ever"]
+        for j, s in enumerate(lines):
+            body.append(K.text(xe, cy - 6 + 9 * j, s, size=tick, fill=ink2))
 
-    svg = K.svg(W, H, [b for b in body if b], "Every ensemble of one state, as points in discs",
+    svg = K.svg(W, H, [b for b in body if b], "Every ensemble of one mixed state, as points in discs",
                 "Three ensembles of the state m = 0.35 + 0.2i, one per row: the Poisson spread, two "
-                "Poisson peaks, and four pure states with their weights. Beside each, its next three "
-                "choices gamma 2, 3, 4, each a point of its own unit disc; the discs are the same for "
-                "every m. The Poisson spread sits at every centre; the four-atom ensemble ends on the rim "
-                "at gamma 4.")
+                "Poisson peaks (both drawn as a band whose length is the logarithm of the density, the dotted "
+                "circle marking the uniform density), and four pure states with their weights. Beside each, its "
+                "next three choices gamma 2, 3, 4, each a point of its own unit disc; the discs are the same for "
+                "every mixed m. The Poisson spread sits at every centre; the two peaks' first choice is near the "
+                "rim but inside it (modulus 0.92, enlarged); the four-atom ensemble ends on the rim at gamma 4.")
     K.write("schur-discs", svg)
 
 

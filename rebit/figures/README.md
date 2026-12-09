@@ -151,7 +151,7 @@ test against the roof), hidden parts of rulings are not drawn. Lineage: the hair
 drawings of descriptive geometry (Hilbert and Cohn-Vossen's *Anschauliche Geometrie*), in the
 house palette.
 
-## The last three figures (fig-4, not yet reviewed)
+## The last three figures (fig-4, first showing; superseded in part by the next section)
 
 `schur-discs`, `boson-matrix` and `cooling` read `runs/rebit/rb-schur/`, `runs/rebit/rb-bosons/` and
 `runs/rebit/rb-analysis/` (not `core/pictures`), at the same measure and with the same `figkit`. They are
@@ -170,3 +170,52 @@ row below, and the `τ` labels were set at label size. Checks: each script asser
 header); two runs give byte-identical SVGs (`scratch/rebit-figures-4/md5-a`, `md5-b`); the previews
 were made with a copy of `preview.mjs` that keeps its temporary pages in `scratch/rebit-figures-4/`,
 and pass the same renderer checks.
+
+## Figures 4–6, critique r1: what changed
+
+Critique: `reviews/critic-fig4-r1.md` (schur-discs 5/10, boson-matrix 7/10, cooling 7/10). The round-1
+scripts, SVGs and PNGs are kept in `scratch/rebit-figures-5/r1/`. Every finding, in its order:
+
+1. **Schur: the middle row reads as two stops.** The comb (which dropped most small arcs and scaled
+   each row to its own maximum) is replaced by a continuous band, one logarithmic scale for both
+   Poisson rows (rim = 1/100 of uniform, dotted circle = uniform, full length = 100 times uniform), so
+   the two peaks' thin tails show all round the circle (the script asserts the thinnest tail is over
+   1 pt). The near-rim first choice (modulus 0.92) is shown in a 6× enlargement above its disc, with
+   clear paper between dot and rim (asserted > 5 pt), and labelled with its modulus; the rim choice of
+   the bottom row is labelled `|γ₄| = 1` opposite it. At true size the gap (1.4 pt) is smaller than any
+   readable dot, which is why an enlargement and not a smaller dot.
+2. **Schur wording.** Heading: "rescaled choices: the same discs for every mixed m"; columns labelled
+   `γ₂`, `γ₃`, `γ₄` one by one; the "×" signs are gone. Caption: free only for mixed states; the true
+   discs never grow but need not shrink or nest (top row: one radius, moving centres). The centre of
+   the second disc in the data is `m²` (unconjugated), as the critic found; the figure uses only the data.
+3. **Legibility at the journal column.** All three figures are now drawn at `roofsfig.width("column")`
+   (4.30 in = 309.6 pt), so sizes in the SVG are printed sizes. No text is under 7 pt (checked by
+   listing every `font-size` in the three SVGs: 7, 7.5, 8, 8.5, 9). Subscripts, which `figkit.text`
+   sets at 0.7 of the size, are raised to 7 pt in `schur-discs` by a local wrapper (`subtext`).
+   `boson-matrix` says "roof 0" once, in the row heading.
+4. **Boson: N = 48 touches the roof.** Panel (b) has an enlargement of the corner near `N = ∞`
+   (`N ≥ 11`), where the last dot is labelled "N = 48: level −1/47" (the fraction recovered from the
+   data) and sits more than 6 pt under the roof line (asserted). The connecting polyline is gone:
+   dots only, with a short tie between the two members of a pair where both were computed (`N` up
+   to 12); beyond 12 the data has even `N` only, and nothing is drawn between them.
+5. **Boson: scale and sign.** Dot area is now proportional to the size of the entry on one scale for
+   all six matrices (largest 6); the sign is solid (positive) or an open ring (negative), readable on
+   every nonzero entry in both themes; the paper-coloured hands are gone. The main diagonal of each
+   matrix is labelled with its values (exact, from `exact.json`), each one cell to the right of its
+   dot, in a cell that is zero (asserted): 2, 0, 2; 3, 1/3, 1/3, 3; 6, 0, 2/3, 0, 6; and 1s for the
+   mixture. This departs from the bosons page's `dotFrac` and hands, on purpose: print needs a scale
+   that can be stated in one line.
+6. **Cooling.** The empty slot is used: under the two end mixtures a segment joins them, with a ring
+   where cooling's choice lies (computed in the script: 35.9 % of the way from the first end; the
+   critic's figure reproduced) and a leader to that mixture, which stays under the coldest spread.
+   The upper right quarter of the coldest spread is marked by an arc and its mass printed in bold
+   (from the data's density: 0.479), repeated in bold at the matching atom below (the script asserts
+   the two agree to three decimals). End weights are now set above and below their corners, so the
+   two end discs' labels no longer meet at column width.
+
+Checks: `preview.mjs` checks pass for the three figures (run from a copy,
+`scratch/rebit-figures-5/preview.mjs`, that keeps its temporary pages in `scratch/rebit-figures-5/`);
+two runs give byte-identical SVGs (`scratch/rebit-figures-5/md5-a`, `md5-b`); every PNG was looked at,
+light and dark, at print width, and changed after looking (the end weights of `cooling` collided; the
+`N = 48` label overlapped a dot; the enlargement first cut the `N = 10` dot at its edge; subscripts
+were under 7 pt).
