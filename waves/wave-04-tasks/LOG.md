@@ -55,7 +55,7 @@ Muse = `muse` `muse-wonder-full-1.0` high. At most one Neon and one Muse running
 | 10:25 | rb-closed: apply r1 minors | rb-closed-fix1.md | Astra | …3b70 | done: all findings applied; check reproduces; node accepted |
 | 10:25 | review rb-analysis r1 | review-rb-analysis-r1.md | Muse | …156c | done: ACCEPT r1 (0 blockers, 0 majors, 5 minors, 2 nits); own Gibbs fit by root-finding, cold roof by LPs, von Mises, leading gap, atom rule (square, triangle, unequal wells), chord curvature by finite differences, 15 rows of cooling.json |
 | 10:27 | node rb-symplectic (the honest negative, then the disc's hyperbolic symmetry) | rb-symplectic.md | Astra | …dea6 | done: draft; negative half proved; filters act as hyperbolic motions and carry optimal ensembles with an exact reweighting; three leads proved in corrected form; check ≤ 3.4e-6 (grid), 7.1e-15 against the accepted formula |
-| 10:27 | page 2 round 2: three blocking + findings 4–8 | web-bosons-r2.md | Opus | …c4fc | running |
+| 10:27 | page 2 round 2: three blocking + findings 4–8 | web-bosons-r2.md | Opus | …c4fc | done: three blocking fixed, each with a test failing before (probe 2/11 → 11/11); findings 4–8 done; 28/28 page tests |
 | 10:34 | rb-analysis: apply r1 minors | rb-analysis-fix1.md | Astra | …b69b | done: seven findings applied; check reproduces (stamps only); node accepted |
 | 10:34 | review rb-schur r1 | review-rb-schur-r1.md | Muse | …2e6e | done: FIX NEEDED r1 (0 blockers, 1 major: Brownian step not elementary; 5 minors, 6 nits); nested-discs.json confirmed |
 | 10:37 | review rb-beyond r1 (fresh Opus; Neon on hold) | review-rb-beyond-r1.md | Opus | …008d | running |
@@ -64,3 +64,4 @@ Muse = `muse` `muse-wonder-full-1.0` high. At most one Neon and one Muse running
 | 10:41 | rb-schur: revise after r1 (one major) | rb-schur-fix1.md | Astra | …100f | running |
 | 10:41 | review rb-setup and rb-real r1 | review-rb-setup-real-r1.md | Muse | …3f | running |
 | 10:43 | summary v1.2: statuses only (Sonnet: a cheap job for a bookkeeping change) | summary-3.md | Sonnet | …f38 | running |
+| 10:47 | critic of page 2, round 2 | critic-web-bosons-r2.md | Astra | …7571 | running |
