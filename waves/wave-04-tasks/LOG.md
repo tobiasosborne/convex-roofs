@@ -71,7 +71,7 @@ Muse = `muse` `muse-wonder-full-1.0` high. At most one Neon and one Muse running
 | 10:50 | page 3 round 2: four blocking + others | web-cooling-r2.md | Opus | …c134 | done (7c79190): four blocking fixed, each with a test failing on r1 (maths 0/6 → 6/6; browser 11/28 → 28/28); 32/32 page tests |
 | 10:49 | rb-beyond: revise after r1 (the opening) | rb-beyond-fix1.md | Astra | …c1 | done: all findings; new opening (what replaces the Toeplitz matrix; exact to degree 3, this test fails at 4, no finite programme from 6, 4–5 open); Horodecki Thm 3 fetched and read; check reproduces |
 | 10:50 | page 2 round 3 (final): three changes | web-bosons-r3.md | Opus | …8325 | done: three changes, each with a test failing on r2; single file rules 1–9 |
-| 10:51 | film round 2: four blocking + others | film-r2.md | Opus | …a77 | running |
+| 10:51 | film round 2: four blocking + others | film-r2.md | Opus | …a77 | done (e68ef52): four blocking fixed; frame-level check in make.py (4980 frames, 0 problems; it found five more faults); caption rule tightened |
 | 10:51 | review rb-schur r2 | review-rb-schur-r2.md | Muse | …d0 | done: ACCEPT r2 (major resolved; all minors and nits fixed; one new minor) |
 | ≈10:52 | paper v1 "Convex roofs on a circle" | paper-1.md | Opus | …a70e | running |
 | ≈10:52 | critic of figures 4–6, round 1 | critic-fig4-r1.md | Astra | …9e13 | done: schur-discs 5/10, boson-matrix 7/10, cooling 7/10; labels too small at journal width; all numbers confirmed independently |
@@ -84,3 +84,4 @@ Muse = `muse` `muse-wonder-full-1.0` high. At most one Neon and one Muse running
 | 11:01 | figures 4–6 round 2 | fig-5.md | Opus | …9f | running |
 | 11:08 | page 3 round 3 (final): three changes | web-cooling-r3.md | Opus | …8f68 | running |
 | 11:09 | rb-symplectic: apply r1 minors; rb-real depends nit | rb-symplectic-fix1.md | Astra | …85fd | running |
+| 11:10 | critic of film, round 2 (Astra: Muse on hold) | critic-film-r2.md | Astra | …299f | running |
