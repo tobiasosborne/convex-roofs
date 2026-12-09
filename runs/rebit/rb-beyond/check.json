@@ -1,7 +1,7 @@
 {
   "command": "bin/light -- .venv/bin/python -I test/rebit/rb-beyond/check_rb_beyond.py",
   "seed": 494206,
-  "head": "0d96b2c",
+  "head": "bec7931",
   "tolerances": {
     "roof": 3e-08,
     "matrix": 2e-13

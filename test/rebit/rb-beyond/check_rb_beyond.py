@@ -2,10 +2,11 @@
 
 From the repository root:
 bin/light -- .venv/bin/python -I test/rebit/rb-beyond/check_rb_beyond.py
+Append --json to print the full per-case report.
 """
+import argparse
 from itertools import product
 from math import comb, sqrt
-from pathlib import Path
 import json
 import subprocess
 
@@ -16,7 +17,6 @@ import sympy as sp
 
 SEED = 494206
 COMMAND = "bin/light -- .venv/bin/python -I test/rebit/rb-beyond/check_rb_beyond.py"
-OUTPUT = Path("runs/rebit/rb-beyond/check.json")
 ROOF_TOL = 3e-8
 MATRIX_TOL = 2e-13
 
@@ -248,6 +248,9 @@ def motzkin_check():
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--json", action="store_true", help="print the full report")
+    args = parser.parse_args()
     rng = np.random.default_rng(SEED)
     roof, moment = roof_checks(rng), moment_checks(rng)
     # First two moments of a non-measure on [-1,1], with a positive Gram matrix.
@@ -260,9 +263,7 @@ def main():
                     covariance=max(x["covariance_error"] for x in roof), chord=max(x["chord_error"] for x in roof),
                     moment_j1=max(x["error"] for x in moment if x["j"] == 1),
                     moment_j2=max(x["error"] for x in moment if x["j"] == 2)))
-    OUTPUT.parent.mkdir(parents=True, exist_ok=True)
-    OUTPUT.write_text(json.dumps(report, indent=2, allow_nan=False)+"\n")
-    print(json.dumps(report["maxima"], indent=2))
+    print(json.dumps(report if args.json else report["maxima"], indent=2, allow_nan=False))
 
 
 if __name__ == "__main__":

@@ -69,10 +69,11 @@ Muse = `muse` `muse-wonder-full-1.0` high. At most one Neon and one Muse running
 | 10:46 | rb-setup and rb-real: apply r1 | rb-setup-real-fix1.md | Astra | …7705 | done: all findings in both; rb-real lower bound by Jensen; checks reproduce; rb-setup accepted |
 | 10:46 | critic of film v1, round 1 | critic-film-r1.md | Muse | …c2f1 | done: 6/10, four blocking (scene 7 false on screen: operator and rescaling unnamed, limit unbounded; scene 7 matrices; scene 4 labels and a negative |q|² mid-motion; scene 6 rings off the chord; pace) |
 | 10:50 | page 3 round 2: four blocking + others | web-cooling-r2.md | Opus | …c134 | running |
-| 10:49 | rb-beyond: revise after r1 (the opening) | rb-beyond-fix1.md | Astra | …c1 | running |
+| 10:49 | rb-beyond: revise after r1 (the opening) | rb-beyond-fix1.md | Astra | …c1 | done: all findings; new opening (what replaces the Toeplitz matrix; exact to degree 3, this test fails at 4, no finite programme from 6, 4–5 open); Horodecki Thm 3 fetched and read; check reproduces |
 | 10:50 | page 2 round 3 (final): three changes | web-bosons-r3.md | Opus | …8325 | done: three changes, each with a test failing on r2; single file rules 1–9 |
 | 10:51 | film round 2: four blocking + others | film-r2.md | Opus | …a77 | running |
 | 10:51 | review rb-schur r2 | review-rb-schur-r2.md | Muse | …d0 | done: ACCEPT r2 (major resolved; all minors and nits fixed; one new minor) |
 | ≈10:52 | paper v1 "Convex roofs on a circle" | paper-1.md | Opus | …a70e | running |
 | ≈10:52 | critic of figures 4–6, round 1 | critic-fig4-r1.md | Astra | …9e13 | running |
 | 10:54 | review rb-real r2 | review-rb-real-r2.md | Muse | …5776995 | running |
+| 10:58 | review rb-beyond r2 (Neon: the tool says go) | review-rb-beyond-r2.md | Neon | …f8 | running |
