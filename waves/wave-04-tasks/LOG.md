@@ -49,9 +49,10 @@ Muse = `muse` `muse-wonder-full-1.0` high. At most one Neon and one Muse running
 | 10:15 | page 1 round 3 (final): two blocking changes | web-roof-r3.md | Opus | …8e8 | done (aacf9b5): both blocking changes; tests 10/10, single-file rules 1–9, desk and phone probes clean |
 | 10:17 | rb-formation: apply r1 minors | rb-formation-fix1.md | Astra | …ad2 | done: nine findings applied; checks reproduce; node accepted |
 | 10:17 | review rb-closed r1 | review-rb-closed-r1.md | Muse | …a0d | done: ACCEPT r1 (0 blockers, 0 majors, 5 minors, 3 nits); own LPs at random states, centre, sides, rim and sphere; F' derivatives at 60 digits |
-| 10:22 | critic of page 2, round 1 | critic-web-bosons-r1.md | Astra | …a76429 | running |
+| 10:22 | critic of page 2, round 1 | critic-web-bosons-r1.md | Astra | …a76429 | done: 6/10, three blocking (entropy wording at the rim; rounded state keys and outside clicks; stale pinned cell when N shrinks) |
 | 10:22 | node rb-beyond "What generalises" | rb-beyond.md | Astra | …8671a3 | running |
 | 10:22 | interactive page 3 "Cooling" | web-cooling.md | Opus | …032b | running |
 | 10:25 | rb-closed: apply r1 minors | rb-closed-fix1.md | Astra | …3b70 | done: all findings applied; check reproduces; node accepted |
 | 10:25 | review rb-analysis r1 | review-rb-analysis-r1.md | Muse | …156c | running |
 | 10:27 | node rb-symplectic (the honest negative, then the disc's hyperbolic symmetry) | rb-symplectic.md | Astra | …dea6 | running |
+| 10:27 | page 2 round 2: three blocking + findings 4–8 | web-bosons-r2.md | Opus | …c4fc | running |
