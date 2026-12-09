@@ -16,3 +16,4 @@
 | 14:20 | 10% / 13.3% (+3.3) go | 56% / 56.4% (+0.4) go | (−2.2) hold (cache 14:19Z) | (−1.9) hold | advisor told (moment 2, qb-formation); Opus → al-grid + bo-toeplitz |
 | 14:23 | 10% / 13.3% (+3.3) go | 56% / 56.5% (+0.5) go | (−2.2) hold | (−1.9) hold | read 3 min after 14:20 (noted); Astra → qb-setup + qb-symmetry reviews. Codex used ≈2 points in the first hour against ≈0.6 refilled: after this job Astra pauses unless the margin recovers |
 | 14:33 | 10% / 13.4% (+3.4) go | 56% / 56.6% (+0.6) go | (−2.1) hold | (−1.8) hold | Opus → bo-hbar + rf-width r2 |
+| 14:38 | 10% / 13.5% (+3.5) go | 56% / 56.6% (+0.6) go | (−2.1) hold (cache 14:34Z) | (−1.7) hold | Astra → bo-limits r2 review (vital, its round-1 reviewer: the exception of 14:24Z) |
