@@ -60,7 +60,7 @@ statement first, then the proof); page texts, the film script and their critics 
 | Node | Author | Reviewer | Rounds | Verdict |
 |---|---|---|---|---|
 | rb-toeplitz (vital) | Astra | Neon | 1 | **accepted**: ACCEPT r1 (0 blockers, 0 majors; 6 minors, 4 nits, applied by the author); `reviews/rb-toeplitz.md` |
-| rb-bosons (vital) | Astra | Opus (fresh) | 1 | review running (Neon not used: it proposed the optimal-lift statement the node proves) |
+| rb-bosons (vital) | Astra | Opus (fresh) | 1 | ACCEPT r1 (`reviews/rb-bosons.md`): 0 blockers, 0 majors, 8 minors, 3 nits; all nine statements true as printed; 247 independent checks (full tensor product) pass — these serve as the independent implementation by another provider. Author applying minors; accepted when applied |
 | rb-shape (vital) | Astra | Opus (fresh) | 1 | FIX NEEDED r1 (`reviews/rb-shape.md`): nothing false; one major (k = 3, 4 not worked out in full; the reviewer derived an exact criterion for cubics: a flat triangle iff an explicit cubic has three roots on the circle, i.e. a point inside a deltoid); minors. Author revising; round 2 follows |
 
 ## Claims that turned out false or were corrected
