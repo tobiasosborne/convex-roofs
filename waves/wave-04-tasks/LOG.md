@@ -78,3 +78,4 @@ Muse = `muse` `muse-wonder-full-1.0` high. At most one Neon and one Muse running
 | 10:54 | review rb-real r2 | review-rb-real-r2.md | Muse | …5776995 | done: ACCEPT r2 (all resolved; one new nit) |
 | 10:58 | review rb-beyond r2 (Neon: the tool says go) | review-rb-beyond-r2.md | Neon | …f8 | running |
 | 10:58 | review rb-symplectic and rb-table r1 | review-rb-symplectic-table-r1.md | Muse | …836d | running |
+| 10:59 | pipeline phase 3: split collection, source faults, DAG mismatch list | pipe-3.md | Astra | …f2a6 | running |

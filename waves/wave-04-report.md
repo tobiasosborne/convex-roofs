@@ -127,7 +127,7 @@ statement first, then the proof); page texts, the film script and their critics 
 
 - 10:57Z: `bin/quota-pace` says Gemini `go` (weekly +0.1, rule: used ≤ elapsed + 1); the hold I set at 10:33 was stricter than the rule. One Neon job, the round-2 review of `rb-beyond`, spares Claude (+5.3 and falling).
 
-- ≈10:52Z: the pipeline's stress test fails on source faults and on memory for the 557-page node collection. Decision: the node collection is to be printed **one family per PDF** (split, not more memory); the source faults (wide displays, `dag.md` rows, unstated H1/H2, the wide `rb-table` table) go to a phase-3 job after the paper's first build, so that one job fixes what both reveal. `dag.md` rows are the orchestrator's to fix, from the job's list.
+- ≈10:52Z: the pipeline's stress test fails on source faults and on memory for the 557-page node collection. Decision: the node collection is to be printed **one family per PDF** (split, not more memory); the source faults (wide displays, `dag.md` rows, unstated H1/H2, the wide `rb-table` table) go to a phase-3 job; Astra was idle at 10:59Z, so it starts now (Astra: +6.4, Claude is the scarce one), told to keep the paper's build working. `dag.md` rows are the orchestrator's to fix, from the job's list.
 
 - 10:33Z: Gemini's weekly margin is −0.2: **Neon on hold**. The review of `rb-beyond` (brief: Neon or a fresh Opus) goes to a fresh Opus.
 
