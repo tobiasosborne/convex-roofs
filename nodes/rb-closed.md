@@ -1,8 +1,8 @@
 ---
 id: "rb-closed"
 title: "Closed formulas on the rebit disc"
-status: "draft"
-status_note: "Not yet reviewed."
+status: "accepted"
+status_note: "Round 1 accepted by Muse. Review responses below."
 depends: "[rb-toeplitz]{.node}, Statements 3–4. [rf-ratio]{.node}, Statement 2. [rf-flat]{.node}, Statements 1–2. Dictionary entries on the rebit, variance, Fisher information and the entropy function."
 source: "nodes/rb-closed.md"
 ---
@@ -43,7 +43,7 @@ Under [H1]{.usehyp} and [H2]{.usehyp},
 $$
 R_f(m)=u_f(m)-2|\widehat f_2|(1-|m|^2).
 $$ {#eq-closed-quadratic}
-If $\widehat f_2\ne0$, choose a unit direction $d$ with $\widehat f_2d^2=-|\widehat f_2|$. The unique optimal law at every mixed state uses the two ends of the line $m+\mathbb R d$. A linear term in $f$ can tilt the roof along these chords. If $\widehat f_2=0$, every ensemble of the given mean is optimal.
+If $\widehat f_2\ne0$, choose a unit direction $d$ with $\widehat f_2d^2=-|\widehat f_2|$. At every state with $|m|<1$, the unique optimal law uses the two points where $m+\mathbb R d$ meets the circle. A linear term in $f$ can tilt the roof along these chords. If $\widehat f_2=0$, every ensemble of the given mean is optimal.
 
 :::
 
@@ -74,7 +74,7 @@ For $\widehat f_2\ne0$, the pointwise inequality $\operatorname{Re}(\widehat f_2
 
 ::: {.hyp #H3}
 
-Take $f(\theta)=\cos k\theta$, with $k=3$ or $4$. Put $\nu_j=e^{2\pi i j/k}$, $0\le j<k$, and $b_k=\cos(\pi/k)$. The outward normals of the polygon of minima are $\nu_j$. Projection on the $j$th normal gives $s_j=\operatorname{Re}(\bar\nu_j m)$.
+Take $f(\theta)=\cos k\theta$, with $k=3$ or $4$. Put $\zeta_j=e^{2\pi i j/k}$, $0\le j<k$, and $b_k=\cos(\pi/k)$. The outward normals of the polygon of minima are $\zeta_j$. Projection on the $j$th normal gives $s_j=\operatorname{Re}(\bar\zeta_j m)$.
 
 :::
 
@@ -87,7 +87,7 @@ t_3=\max\left(\tfrac12,z,\tfrac{\sqrt3\,|x|-z}{2}\right),
 $$
 The roof is $R_{\cos k\theta}(m)=\cos(k\arccos t_k)$, the corresponding polynomial in the table. Where $t_k=b_k$ the value is $-1$. The optimal laws there are precisely the mixtures of the vertices $e^{(2j+1)\pi i/k}$ with mean $m$. Where $s_j>b_k$ the unique optimal law uses the ends
 $$
-w_\pm=\nu_j\left(s_j\pm i\sqrt{1-s_j^2}\right).
+w_\pm=\zeta_j\left(s_j\pm i\sqrt{1-s_j^2}\right).
 $$
 The same ends at $s_j=b_k$ are the vertices of that side. At the rim discard zero weights and use the single point if the ends coincide.
 
@@ -101,7 +101,7 @@ Each side gives a one-dimensional convex lower bound for all ensembles.
 
 ::: pf
 
-Fix $j$ and let $S=\operatorname{Re}(\bar\nu_j w)$. The multiple-angle identity gives $f(\theta)=T_k(S)$, where $T_3(s)=4s^3-3s$ and $T_4(s)=8s^4-8s^2+1$. On $[-1,1]$ put $H(s)=T_k(\max(b_k,s))$. To the left of $b_k$ this is $-1$, a lower bound for the cost. At $b_k$, $T_k'(b_k)=0$. To its right, $T_k''(s)$ is $24s$ or $96s^2-16$, respectively, and is positive. Thus $H$ is convex and nondecreasing. Jensen gives $\mathbb E f\ge\mathbb E H(S)\ge H(s_j)$. Taking the largest such bound gives $T_k(t_k)$.
+Fix $j$ and let $S=\operatorname{Re}(\bar\zeta_j w)$. The multiple-angle identity gives $f(\theta)=T_k(S)$, where $T_3(s)=4s^3-3s$ and $T_4(s)=8s^4-8s^2+1$. On $[-1,1]$ put $H(s)=T_k(\max(b_k,s))$. To the left of $b_k$ this is $-1$, a lower bound for the cost. At $b_k$, $T_k'(b_k)=0$. To its right, $T_k''(s)$ is $24s$ or $96s^2-16$, respectively, and is positive. Thus $H$ is convex and nondecreasing. Jensen gives $\mathbb E f\ge\mathbb E H(S)\ge H(s_j)$. Taking the largest such bound gives $T_k(t_k)$.
 
 :::
 :::
@@ -112,7 +112,9 @@ Every point inside the polygon attains the bound at its vertices.
 
 ::: pf
 
-The line $s_j=b_k$ joins the neighbouring minima at angles $2\pi j/k\pm\pi/k$. The half-planes $s_j\le b_k$ intersect in their regular polygon. A mixture of the vertices costs $-1$, and equality requires $f=-1$ almost surely. This is the contact criterion of [rb-toeplitz]{.node}, Statement 4, for the horizontal plane. The triangle has unique barycentric weights. At each interior point of the square one can choose positive weights on all four corners (mix a little of the centre's uniform law into a point slightly farther out). Adding a small amount to opposite corners and subtracting it from the other two preserves the mean. On a side only its two ends can have positive weight.
+The line $s_j=b_k$ passes through the two minima at angles $2\pi j/k\pm\pi/k$, so consecutive side lines meet at their shared minimum. Each minimum is at angular distance at least $\pi/k$ from every normal and therefore obeys every inequality $s_j\le b_k$. These are the inward half-planes of the regular polygon, one for each edge, so their intersection is the polygon.
+
+A mixture of the vertices costs $-1$, and equality requires $f=-1$ almost surely. This is the contact criterion of [rb-toeplitz]{.node}, Statement 4, for the horizontal plane. The triangle has unique barycentric weights. At each interior point of the square one can choose positive weights on all four corners (mix a little of the centre's uniform law into a point slightly farther out). Adding a small amount to opposite corners and subtracting it from the other two preserves the mean. On the side $s_j=b_k$, every vertex except its two ends has projection strictly below $b_k$. Giving any such vertex positive weight would put the mean projection below $b_k$.
 
 :::
 :::
@@ -121,7 +123,9 @@ The line $s_j=b_k$ joins the neighbouring minima at angles $2\pi j/k\pm\pi/k$. T
 
 ::: pf
 
-Beyond a side, $s_j>b_k$ puts the direction of $m$ within $\pi/k$ of $\nu_j$, so only one such side is possible. Its chord has constant projection $s_j$ and both ends cost $T_k(s_j)$ by Step 1. This attains the lower bound. For $b_k<s_j<1$ the tangent to $H$ at $s_j$ lies strictly below $H$ at every other projection, by its strict curvature on $[b_k,1]$ and its constant left part. Equality in the bound therefore requires $S=s_j$ almost surely. The chord weights, or the point mass at the rim, finish the construction.
+Beyond a side, let $\delta$ be the angle between $m$ and $\zeta_j$. Since $0<b_k<s_j\le |m|\le1$, we have $\cos\delta=s_j/|m|>\cos(\pi/k)$. Thus $\delta<\pi/k$. These open angular sectors are disjoint, so only one side is possible. The sideways coordinate satisfies $|\operatorname{Im}(\bar\zeta_j m)|\le\sqrt{1-s_j^2}$ because $|m|\le1$. Hence $m$ lies between the stated ends $w_-$ and $w_+$. Both have projection $s_j$ and cost $T_k(s_j)$ by Step 1, so mixing them attains the bound.
+
+For $b_k<s_j<1$ the tangent to $H$ at $s_j$ lies strictly below $H$ at every other projection, by its strict curvature on $[b_k,1]$ and its constant left part. Equality in the bound therefore requires $S=s_j$ almost surely. The chord weights, or the point mass at the rim, finish the construction.
 
 :::
 :::
@@ -133,7 +137,7 @@ Beyond a side, $s_j>b_k$ puts the direction of $m$ within $\pi/k$ of $\nu_j$, so
 
 ::: {.hyp #H4}
 
-The cost is the entropy in bits of a $Z$ measurement, $f(\theta)=h_2((1+\cos\theta)/2)$. Here $h_2(p)=-p\log_2p-(1-p)\log_2(1-p)$ with zero endpoint terms, and $F(s)=h_2((1+\sqrt{1-s^2})/2)$ for $0\le s\le1$.
+The cost is the entropy in bits of a $Z$ measurement, $f(\theta)=h_2((1+\cos\theta)/2)$. Here $h_2(p)=-p\log_2p-(1-p)\log_2(1-p)$ with zero endpoint terms, and $F(s)=h_2((1-\sqrt{1-s^2})/2)$ for $0\le s\le1$ (equivalently with a plus sign, since $h_2(p)=h_2(1-p)$).
 
 :::
 
@@ -156,7 +160,9 @@ $$
 F'(s)=\frac{sL(q)}{q\ln2},\qquad
 F''(s)=\frac{L(q)-q}{q^3\ln2}.
 $$
-Both are positive since $L(q)-q=\int_0^q v^2/(1-v^2)\,dv>0$. Continuity gives the strict inequalities for monotonicity and convexity through the endpoints. The one-sided slopes are $F'(0+)=0$ and $F'(1-)=1/\ln2$, using $L(q)=\ln((1+q)/s)$ at the first end and $L(q)/q\to1$ at the other.
+Both are positive since $L(q)-q=\int_0^q v^2/(1-v^2)\,dv>0$. For any $0\le a<b\le1$, continuity at the endpoints lets us apply the mean value theorem on $[a,b]$. Its secant slope is a positive interior derivative. On two adjacent intervals these slopes strictly increase because $F'$ strictly increases inside $(0,1)$. This gives strict increase and strict convexity on the closed interval.
+
+The one-sided slopes are $F'(0+)=0$ and $F'(1-)=1/\ln2$, since $L(q)=\ln((1+q)/s)$ and $s\ln(1/s)\to0$ as $s\downarrow0$, while $L(q)/q\to1$ as $s\uparrow1$.
 
 :::
 :::
@@ -169,7 +175,7 @@ Write $X_w=\operatorname{Im}w$. On the circle, $f=F(|X_w|)$ by the symmetry of b
 $$
 \mathbb E F(|X_w|)\ \ge\ F(\mathbb E|X_w|)\ \ge\ F(|\mathbb E X_w|)=F(|x|).
 $$
-The chord $X_w=x$ attains both inequalities. Equality in the first requires constant $|X_w|$, and in the second it requires one sign almost surely. Thus every optimum uses the same signed $x$, also at $x=0$. This gives the unique law and illustrates the constant-cost preparation of [rf-flat]{.node}, Statement 1.
+The chord $X_w=x$ attains both inequalities. For $x\ne0$, equality in the first inequality requires constant $|X_w|$ by strict convexity. Strict increase then makes equality in the second possible only when $X_w$ has the sign of $x$ almost surely, so $X_w=x$. For $x=0$, equality gives $F(\mathbb E|X_w|)=F(0)$, and strict increase forces $\mathbb E|X_w|=0$, hence $X_w=0$ almost surely. This gives the unique law and illustrates the constant-cost preparation of [rf-flat]{.node}, Statement 1.
 
 :::
 :::
@@ -181,13 +187,13 @@ A complex ray can leave the disc in the $y$ direction even when the ensemble mea
 
 ::: {.hyp #H5}
 
-The qubit cost is either the variance $\operatorname{Tr}(PA^2)-\operatorname{Tr}(PA)^2$ of the real observable $A=a_0I+a_z Z+a_x X$, or the entropy in [H4]{.usehyp} of the same $Z$ measurement on the sphere. The target has Bloch vector $(z,x,0)$ in the coordinate order $(z,x,y)$. Use the symmetric-logarithmic-derivative convention for the quantum Fisher information $F_Q$.
+The qubit cost is either the variance $\operatorname{Tr}(PA^2)-\operatorname{Tr}(PA)^2$ of the real observable $A=a_0I+a_z Z+a_x X$, or the entropy in [H4]{.usehyp} of the same $Z$ measurement on the sphere. The qubit roof minimises the mean cost over probability laws on the pure Bloch sphere with mean $(z,x,0)$ in the coordinate order $(z,x,y)$. Use the symmetric-logarithmic-derivative convention for the quantum Fisher information $F_Q$.
 
 :::
 
 ::: {.statement title="4. Variance, Fisher information and equality of the two roofs"}
 
-Under [H1]{.usehyp} and [H5]{.usehyp}, the rebit and qubit variance roofs both equal $(a_z x-a_x z)^2=F_Q(\rho,A)/4$. For $(a_z,a_x)\ne(0,0)$ the optimal chord through each mixed state is parallel to $(a_z,a_x)$ in the disc. For $A=a_0I$ every law has variance zero. The two entropy roofs both equal $F(|x|)$.
+Under [H1]{.usehyp} and [H5]{.usehyp}, the rebit and qubit variance roofs both equal $(a_z x-a_x z)^2=F_Q(\rho,A)/4$. For $(a_z,a_x)\ne(0,0)$, the optimal chord at every state with $|m|<1$ is parallel to $(a_z,a_x)$ in the disc. For $A=a_0I$ every law has variance zero. The two entropy roofs both equal $F(|x|)$.
 
 :::
 
@@ -214,17 +220,23 @@ Averaging and applying Jensen to the first square gives the bound $(a_z x-a_x z)
 
 ::: pf
 
-The cost on a complex ray is $h_2((1+n_z)/2)=F(\sqrt{n_x^2+n_y^2})\ge F(|n_x|)$. Statement 3's Jensen bound still applies to $n_x$ and its real chord still attains equality. In the logical span of $|00\rangle,|11\rangle$ this measurement entropy is also the pure entanglement entropy, since the reduced density matrix has these two measurement probabilities as its eigenvalues. Every ensemble of a state supported on that span stays in it almost surely (the mean probability outside is zero). The same chord there gives the two-qubit entanglement of formation, as in [rf-flat]{.node}, Statement 2.
+The cost on a complex ray is $h_2((1+n_z)/2)=F(\sqrt{n_x^2+n_y^2})\ge F(|n_x|)$. Statement 3's Jensen bound still applies to $n_x$ and its real chord still attains equality.
 
 :::
 :::
+:::
+
+::: remark
+
+Identify logical $|0\rangle,|1\rangle$ with $|00\rangle,|11\rangle$, so the target has diagonal entries $(1\pm z)/2$ and real off-diagonal entry $x/2$ in that basis. Every ensemble of this target stays in the logical span almost surely, since the mean probability outside it is zero. For a pure logical Bloch point $n$, tracing out either qubit leaves the two $Z$ probabilities $(1\pm n_z)/2$ as eigenvalues. Their entropy is therefore the pure entanglement entropy. Statement 4 gives $E_F(\rho)=F(|x|)$ on the same real chord. Equivalently, the concurrence roof $\kappa$ of [rf-flat]{.node}, Statement 2, is $2|\rho_{00,11}|=|x|$ here, as computed in [rb-formation]{.node}, Statement 1.
+
 :::
 
 ## Prior work and checks
 
-Uhlmann, *Roofs and Convexity*, Example 2.1, Eqs. (6) and (10), gives both the parallel-chord construction on the Bloch ball and the entropy roof of the qubit diagonal channel. Statement 3 takes its real slice and identifies the unique optimal law. Yu (2013), Eqs. (1) and (4), gives the Fisher normalisation and the general variance roof. Wootters (1998), Eqs. (8)–(10), gives formation as a function of concurrence.
+Uhlmann, *Roofs and Convexity*, Example 2.1, Eqs. (6)–(10), gives both the parallel-chord construction on the Bloch ball and the entropy roof of the qubit diagonal channel. Statement 3 takes its real slice and identifies the unique optimal law. Yu (2013), Eqs. (1) and (4), gives the Fisher normalisation and the general variance roof. Wootters (1998), Eqs. (8)–(10), gives formation as a function of concurrence.
 
-The classification of general degree-three and degree-four costs appears in [rb-shape]{.node}. Its Statement 4 also gives the regular polygons and quadratics (revised draft, not yet reviewed in that form). Statements 1–3 above give the value and the attaining laws directly. Two details amend §5 of the seed. At a pure target the quadratic chord law has one atom. With the axes of [H1]{.usehyp}, the entropy chords are horizontal.
+Statements 7–8 of [rb-shape]{.node} classify general degree-three and degree-four costs. Its Statement 4 also gives the regular polygons and quadratics. Statements 1–3 above give the value and the attaining laws directly. Two details amend §5 of the seed. At a pure target the quadratic chord law has one atom. With the axes of [H1]{.usehyp}, the entropy chords are horizontal.
 
 ::: check
 
@@ -237,3 +249,12 @@ Across the 577 states per cost in each table, the largest absolute difference fr
 ## Is this the natural form?
 
 For a quadratic, mix equally the chord laws through $m$ in two perpendicular directions. Their squared displacements have opposite phases and the same mean magnitude $1-|m|^2$, so this mixture costs $u_f(m)$. In @eq-closed-quadratic, the term $2|\widehat f_2|(1-|m|^2)$ says exactly how much the best chord saves. For the other costs the drawing gives the shorter prescription. For a regular polygon, find the side facing the state and read the rim profile from that side outwards. For the entropy, keep $x$ fixed and read the value at either end.
+
+## Review r1: responses
+
+1. Statement 2 now identifies the side intersections and explains which vertices can contribute on a side. In each cap the angle bound singles out the side and the transverse bound puts the mean on its chord.
+2. Statement 3 now gives the limit for the slope at zero, compares secant slopes through the endpoints, and treats equality at $x=0$ separately.
+3. H5 specifies the sphere laws and their mean. The remark after Statement 4 identifies the logical basis, the reduced eigenvalues and the concurrence $\kappa=|x|$.
+4. H3 and Statement 2 use $\zeta_j$ for the side normals. H4 uses the dictionary's minus-sign formula for $F$ and gives the entropy symmetry that permits either sign.
+5. Statements 1 and 4 specify $|m|<1$ for the two-end chord description.
+6. The Uhlmann citation now covers Eqs. (6)–(10). The reference to [rb-shape]{.node}, Statements 4 and 7–8, replaces the outdated draft note.

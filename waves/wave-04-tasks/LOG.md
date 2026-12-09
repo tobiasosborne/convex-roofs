@@ -52,5 +52,5 @@ Muse = `muse` `muse-wonder-full-1.0` high. At most one Neon and one Muse running
 | 10:22 | critic of page 2, round 1 | critic-web-bosons-r1.md | Astra | …a76429 | running |
 | 10:22 | node rb-beyond "What generalises" | rb-beyond.md | Astra | …8671a3 | running |
 | 10:22 | interactive page 3 "Cooling" | web-cooling.md | Opus | …032b | running |
-| 10:25 | rb-closed: apply r1 minors | rb-closed-fix1.md | Astra | …3b70 | running |
+| 10:25 | rb-closed: apply r1 minors | rb-closed-fix1.md | Astra | …3b70 | done: all findings applied; check reproduces; node accepted |
 | 10:25 | review rb-analysis r1 | review-rb-analysis-r1.md | Muse | …156c | running |
