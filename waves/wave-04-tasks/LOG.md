@@ -29,4 +29,5 @@ Muse = `muse` `muse-wonder-full-1.0` high. At most one Neon and one Muse running
 | 09:46 | review rb-bosons r1 (vital) | review-rb-bosons-r1.md | Opus (fresh) | …4a6 | running |
 | 09:47 | pipeline phase 2 (faults from the summary; --all; determinism; roofs-check; README; SWITCH on a copy) | pipe-2.md | Opus | …081 | running |
 | 09:48 | summary v1.1: captions and order for the revised figures | summary-2.md | Opus | …e4e | running |
-| 09:48 | critic of figures, round 2 | critic-fig-r2.md | Muse | …bae | running |
+| 09:48 | critic of figures, round 2 | critic-fig-r2.md | Muse | …bae | done; tilings 8 ACCEPT, entropy-roof 8 ACCEPT, ensembles 7, roof-hull 6, ensemble-dual 7 (one blocking change each) |
+| 09:51 | figures round 3 (final): three blocking changes | fig-r3.md | Opus | …240 | running |
