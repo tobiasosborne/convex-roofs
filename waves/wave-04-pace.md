@@ -40,3 +40,4 @@ A reading less than five minutes old counts as the check for a dispatch (the too
 | 11:25:12 | go (7%/11.6%, +4.6) | go (50%/54.7%, +4.7) | 5-h 39%/74% | (hold, 11:08 cache) | Astra: rb-table minors, film critique r3. Two pace runs (11:22, 11:25) less than five minutes apart: slip, noted |
 | 11:34:13 | go (7%/11.6%, +4.6) | go (51%/54.8%, **+3.8**) | go (weekly 45%/45.2%, +0.4; 5-h 39%/77%) | hold (weekly −1.5) | Neon: summary.tex (one Neon job). Codex falling: no new Astra job until the paper's second reading |
 | 11:40:10 | go (8%/11.7%, **+3.7**, falling) | go (51%/54.9%, +3.9) | go (+0.5) | hold (−1.5) | Opus: site front page (advisor asked). Claude +3.7: after the site and paper v2, Opus only for fixes |
+| 11:42:41 | go (+3.7) | go (+3.9) | go | hold (−1.5) | Astra: paper v2 reading. Slip: 2.5 min after the 11:40 reading |
