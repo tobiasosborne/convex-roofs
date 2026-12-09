@@ -41,7 +41,7 @@ Read `waves/wave-04-tasks/LOG.md` (running jobs and their task files); every del
 | numerics three ways | **done** 09:26: core (Opus, SDP+LP+hull, 3f229c0), Astra (dual exchange), Neon (interval-certified tangent search) agree on all 2885 rows to ≤ 1.9e-13; `test/rebit/test_agree.py` |
 | 3–4 figures | Opus drawing since 09:28 (roof-hull, tilings, ensemble-dual, entropy-roof) |
 | summary → HTML → PDF, no warning | pipeline phase 1 done (≈09:18): native Markdown + figures → PDF and single file with no warning (fixture); summary text waits for figures |
-| interactive page 1, single file | built (ea30942): `print/out/artifacts/rebit-roof.html`, 271 KiB; its own functions match `runs/rebit/core` to 2.4e-11; Muse critique r1 running |
+| interactive page 1, single file | revised after critique (5916c85); first built (ea30942): `print/out/artifacts/rebit-roof.html`, 271 KiB; its own functions match `runs/rebit/core` to 2.4e-11; Muse critique r1 running |
 
 ## Verdicts
 
@@ -58,7 +58,7 @@ Read `waves/wave-04-tasks/LOG.md` (running jobs and their task files); every del
 
 ## Pictures: what the critics said and what changed
 
-- Page 1, "The roof on a circle", critique r1 (Muse, `reviews/critic-web-roof-r1.md`): **7/10**. "The right facts in exemplary `series` dress, but they sit side by side and make the reader do the matching." First three: link the same atoms across all four views; open on `cos²θ` with `m` on a chord (the quartic teaches the exceptional case first); merge disc and mixture and draw `f(θ)` so the dual reads as a subtraction. Also a phone scroll trap and an impossible rim readout. Revision dispatched to Opus 09:20Z.
+- Page 1, "The roof on a circle", critique r1 (Muse, `reviews/critic-web-roof-r1.md`): **7/10**. "The right facts in exemplary `series` dress, but they sit side by side and make the reader do the matching." First three: link the same atoms across all four views; open on `cos²θ` with `m` on a chord (the quartic teaches the exceptional case first); merge disc and mixture and draw `f(θ)` so the dual reads as a subtraction. Also a phone scroll trap and an impossible rim readout. Revision by Opus (5916c85): all ten findings acted on (atoms lit across all views in multiples of π; opens on `cos²θ` with a ring handle; disc and mixture merged; `f(θ)` drawn with the supporting plane, so the dual view is the shaded gap; phone scroll fixed). Rival readout: the two eigenstates of `m` instead of the Poisson mixture. Orchestrator's look at the shot `open-desk-light.png`: the rival readout prints two numbers ("costs 0.6923, 0.4898 more"), garbled: for round 2.
 
 ## Pipeline against "robust"
 

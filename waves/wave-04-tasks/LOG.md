@@ -16,7 +16,7 @@ Muse = `muse` `muse-wonder-full-1.0` high. At most one Neon and one Muse running
 | 09:12 | author rb-shape (vital) | rb-shape.md | Astra | …ccea7 | running |
 | 09:14 | review rb-toeplitz r1 | review-rb-toeplitz-r1.md | Neon | …2d0 | done; ACCEPT r1 (0 blockers, 0 majors, 6 minors, 4 nits); reran check; independent Clarabel/HiGHS attack suite |
 | ≈09:16 | critic of page 1, round 1 | critic-web-roof-r1.md | Muse | …635385 | done ≈09:19; 7/10; top three: link atoms across views, open on cos²θ and a chord, merge disc+mixture and draw f(θ) |
-| 09:20 | page 1 revision after critique r1 | web-roof-r2.md | Opus | …6a8bc | running |
+| 09:20 | page 1 revision after critique r1 | web-roof-r2.md | Opus | …6a8bc | done ≈09:33; committed 5916c85; all ten findings acted on; 9 tests; ≤1e-14 vs core |
 | 09:25 | rb-toeplitz: apply r1 minors | rb-toeplitz-fix1.md | Astra | …c77c | done; all ten findings applied; check reproduced → rb-toeplitz **accepted** |
 | 09:25 | ideas: what the rebit list misses | ideas-neon.md | Neon | …b155 | running |
 | 09:28 | figures 1–4 | fig-1.md | Opus | …1c42 | running |
