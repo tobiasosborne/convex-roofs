@@ -158,6 +158,12 @@ equal to the cost on pure states that, in the touching sense, bends down in no d
 in at least one, in the interior of every face of rank at least two. For $d\ge3$ the full-rank states
 alone do not determine it; for a qubit they do. On the circle this is \texttt{rb-analysis},
 Statement~1.
+\item \texttt{bo-limits} (vital; Opus, reviewed by Astra in two rounds): the entanglement cost is
+$\lim_n\frac1n\lim_N L_N^S(\rho^{\otimes n})$, but read at a fixed number of bosons the Schur yield per
+copy goes to zero; to recover the cost the bosons must be exponentially many in the number of copies.
+For entangled inputs the least workable exponent lies between $2E_C$ and $\log_2r+2\log_2\min(r_A,r_B)$;
+when $E_C=0$ every choice works. On the circle (real states on span$\{00,11\}$) about $4^n$ bosons
+suffice. Whether $2E_C$ is the exact exponent for mixed inputs is open.
 \item The sharpening of \texttt{bo-lastparticle} (Astra, reviewed by Opus): keeping the last particle,
 the $k$-particle error is at most $\min\{2,(2+\sqrt2)(r-1)k/N\}$ for every $k\le N$, with no dependence
 on $\lambda_{\min}$. The best constant is open (numerically near $1.08$ where the bound says something).

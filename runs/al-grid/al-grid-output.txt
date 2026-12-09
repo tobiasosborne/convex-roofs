@@ -1,5 +1,5 @@
 # al-grid check output
-# command: bin/light -- .venv/bin/python test/al-grid/check_al-grid.py   (git a080071)
+# command: bin/light -- .venv/bin/python test/al-grid/check_al-grid.py --write-runs  (git c0fbc48)
 # seeds: 20261208 (states, directions), 81 (weight perturbation); tolerance 1e-09
 
 [1] qubit grids: n, d (largest centred ball), h = sqrt((1-d)/2), Monte Carlo h (<= h)
@@ -82,8 +82,8 @@
     chart0.125 h^2=0.00763 U=-0.73356998 U-R=5.31e-06 L_plan=-1.18144 L_2c=-1.08540 L_2d=nan L_3a=-0.880304 L_3a'=nan oscyH=0.6794 b*=3.0267 ok=True
 
 [4] Statement 3(b): LP weights perturbed (relative 1e-6, seed 81), renormalised; t = |D|/(lam+|D|)
-  yZ^2: |Delta|_op=1.34e-07 t=5.83e-07 lam_low(sigma_t)=5.59e-02 U_repaired-U=4.85e-07 ok=True
-  -dist(.,|0>): |Delta|_op=1.08e-07 t=4.67e-07 lam_low(sigma_t)=2.77e-01 U_repaired-U=2.43e-07 ok=True
+  yZ^2: |Delta|_op=1.34e-07 t=5.83e-07 lam_low(sigma_t)=5.59e-02 U_repaired-U=4.88e-07 ok=True
+  -dist(.,|0>): |Delta|_op=1.08e-07 t=4.67e-07 lam_low(sigma_t)=2.77e-01 U_repaired-U=2.57e-07 ok=True
 
 [5] Statement 5: two-pole grid, h^2 = 1/2 >= lam_min
   p=0.10 yZ    R=-0.8000 U=-0.8000 L_plan=+1.3213 L_2c=+0.9678  lower end exceeds U: True
@@ -93,12 +93,16 @@
   p=0.45 yZ    R=-0.1000 U=-0.1000 L_plan=+26.7701 L_2c=+14.0421  lower end exceeds U: True
   p=0.45 yZ^2  R=+0.0100 U=+1.0000 L_plan=+14.1421 L_2c=+0.0000  lower end exceeds U: True
   rho = (I + 0.1 X)/2: programme feasible = False
-  rho = I/2, f = yZ^2: U = 1.0000, roof = 0, gap = osc f
+  boundary h^2 = lam_min = 1/2: rho = I/2, f = yZ^2: U = 1.0000, roof = 0, gap U - R = osc f = 1: True
 
 [6] qutrit, chart grid (Statement 4, h = delta), f = y_A^2, A = diag(1,0,-1), rho = diag(.38,.33,.29)
     exact roof Tr(A rho)^2 (rho commutes with A); m(t) = min(4t,1), kappa = 16
   delta=0.5000 n=  1875 h^2=0.2500 R=0.008100 U=0.008671 U-R=5.71e-04 L_2c=-13.3829 L_2d=-8.9790 L_3a=-1.1951 L_3a'=-2.2963 oscyH=0.408 b*=24.783 ok=True
   delta=0.3333 n=  7203 h^2=0.1111 R=0.008100 U=0.008151 U-R=5.12e-05 L_2c=-2.8400 L_2d=-1.5561 L_3a=-1.1033 L_3a'=-0.9544 oscyH=0.334 b*=5.544 ok=True
   delta=0.2500 n= 19683 h^2=0.0625 R=0.008100 U=0.008101 U-R=1.01e-06 L_2c=-2.0819 L_2d=-0.7811 L_3a=-1.0818 L_3a'=-0.5256 oscyH=0.360 b*=4.360 ok=True
+
+[7] Statement 1, qutrit chart grids: 30 random states (random unitary, eigenvalues > h^2) feasible
+  delta=0.5000 h^2=0.2500: feasible 30/30
+  delta=0.3333 h^2=0.1111: feasible 30/30
 
 ALL CHECKS PASSED: True

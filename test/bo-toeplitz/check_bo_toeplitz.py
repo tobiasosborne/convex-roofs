@@ -26,8 +26,8 @@ numerical (SDP, solver tolerance 1e-8, comparisons with slack 2e-6) for the leve
 quadrature (scipy.integrate.quad, abs. tol. 1e-12) for eps_N.  No random numbers.
 
 From the repository root:
-bin/light -- .venv/bin/python test/bo-toeplitz/check_bo_toeplitz.py
-Output: runs/bo-toeplitz/check.json and runs/bo-toeplitz/check.txt
+bin/light -- .venv/bin/python test/bo-toeplitz/check_bo_toeplitz.py [--write-runs]
+Output: scratch/bo-toeplitz/check.json and check.txt; with --write-runs, the same in runs/bo-toeplitz/
 """
 
 import json
@@ -55,7 +55,7 @@ STATES = {             # Bloch vectors, all of length < 1 (full rank, r = 2)
     "(0,0,0.99)": (0.0, 0.0, 0.99),
 }
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-OUT = os.path.join(ROOT, "runs", "bo-toeplitz")
+OUT = os.path.join(ROOT, "runs" if "--write-runs" in sys.argv[1:] else "scratch", "bo-toeplitz")
 LINES = []
 INACC = []   # (status, marginal residual, most negative eigenvalue) of every SDP
 

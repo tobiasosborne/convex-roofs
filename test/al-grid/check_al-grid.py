@@ -8,8 +8,9 @@ the formula (Statement 5)?  Does the repair of Statement 3(b) work?  Plus one qu
 with the chart grid of Statement 4.
 
 Command (from the repository root):
-    bin/light -- .venv/bin/python test/al-grid/check_al-grid.py
-Output: runs/al-grid/al-grid-output.txt (overwritten).  Runtime: a few seconds.
+    bin/light -- .venv/bin/python test/al-grid/check_al-grid.py [--write-runs]
+Output: scratch/al-grid/al-grid-output.txt and al-grid-summary.txt; with --write-runs, the same two
+files in runs/al-grid/ (read by the node).  Runtime: about 30 s.
 
 Covering radius of a qubit grid (Statement 1, qubit part): h^2 = (1-d)/2 with
 d = min_{|u|=1} max_i u.x_i.  For a grid whose Bloch vectors surround the origin, d is the least
@@ -30,8 +31,9 @@ from scipy.optimize import linprog
 from scipy.spatial import ConvexHull, cKDTree
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-OUT = os.path.join(ROOT, "runs", "al-grid", "al-grid-output.txt")
-SUMMARY = os.path.join(ROOT, "runs", "al-grid", "al-grid-summary.txt")  # short lines, read by the node
+OUTDIR = os.path.join(ROOT, "runs" if "--write-runs" in sys.argv[1:] else "scratch", "al-grid")
+OUT = os.path.join(OUTDIR, "al-grid-output.txt")
+SUMMARY = os.path.join(OUTDIR, "al-grid-summary.txt")  # short lines, read by the node
 TOL = 1e-9  # comparison tolerance for L <= R <= U and steepness bounds
 lines = []
 summary = []
@@ -163,6 +165,7 @@ COSTS = {
     "-dist(.,|0>)": (lambda x: -np.sqrt(np.clip((1 - x[:, 2]) / 2, 0, None)),
                      lambda rv: -np.sqrt((1 - rv[2]) / 2), lambda t: t, 1.0, None),
 }
+MAXF = {"yZ^2": 1.0, "-dist(.,|0>)": 0.0}  # max f over ALL rays (attained at a pole), not over the grid
 
 
 def bounds_row(U, H, P, fvals, rho, h, lam, m, oscf, kappa):
@@ -191,7 +194,7 @@ def main():
     except Exception:
         rev = "?"
     out("# al-grid check output")
-    out(f"# command: bin/light -- .venv/bin/python test/al-grid/check_al-grid.py   (git {rev})")
+    out(f"# command: bin/light -- .venv/bin/python test/al-grid/check_al-grid.py {' '.join(sys.argv[1:])}  (git {rev})")
     out(f"# seeds: 20261208 (states, directions), 81 (weight perturbation); tolerance {TOL:g}")
     ok = True
 
@@ -296,7 +299,7 @@ def main():
         t = nD / (lam + nD)
         sig = rho + (1 - t) / t * D
         psd = np.linalg.eigvalsh(sig)[0] >= -1e-15
-        Ucert = (1 - t) * np.dot(w2, fv) + t * np.max(fv)  # max f attained at a pole for both costs
+        Ucert = (1 - t) * np.dot(w2, fv) + t * MAXF[cname]  # Statement 3(b) needs max f over all rays
         good = psd and roof(rv) <= Ucert + TOL
         ok &= good
         rep.append(f"{cname} t={t:.1e} ok={good}")
@@ -334,11 +337,15 @@ def main():
     feas = grid_lp(P, np.zeros(2), rho) is not None
     ok &= not feas
     out(f"  rho = (I + 0.1 X)/2: programme feasible = {feas}")
-    two_line = (f"lower end > U at p = 0.1, 0.3, 0.45 for yZ (both forms) and yZ^2 (plan form): {exc_all};"
-                f" off-diagonal state feasible: {feas}")
+    two_line = None  # set after the boundary case below
     rho = 0.5 * np.eye(2)
     U, w, H = grid_lp(P, np.array([1.0, 1.0]), rho)
-    out(f"  rho = I/2, f = yZ^2: U = {U:.4f}, roof = 0, gap = osc f")
+    bnd = abs(U - 1.0) < 1e-12
+    ok &= bnd
+    exc_all &= bnd
+    out(f"  boundary h^2 = lam_min = 1/2: rho = I/2, f = yZ^2: U = {U:.4f}, roof = 0, gap U - R = osc f = 1: {bnd}")
+    two_line = (f"lower end > U at p = 0.1, 0.3, 0.45 for yZ (both forms) and yZ^2 (plan form), and"
+                f" U - R = osc f at p = 1/2: {exc_all}; off-diagonal state feasible: {feas}")
 
     # ---- qutrit sanity check, chart grid of Statement 4 ----
     out("")
@@ -364,8 +371,26 @@ def main():
             f"L_2c={bd['L_impr']:.4f} L_2d={bd['L_smooth']:.4f} L_3a={bd['L_post']:.4f} "
             f"L_3a'={bd['L_post2']:.4f} oscyH={bd['b']:.3f} b*={bd['bstar']:.3f} ok={good}")
 
+    # ---- Statement 1 for a qutrit: random non-diagonal states with lambda_low > h^2 are feasible ----
+    out("")
+    out("[7] Statement 1, qutrit chart grids: 30 random states (random unitary, eigenvalues > h^2) feasible")
+    q1 = []
+    for delta in (0.5, 1 / 3):
+        P = chart_grid(3, delta)
+        h2 = (delta * np.sqrt((3 - 1) / 2)) ** 2
+        nfeas = 0
+        for _ in range(30):
+            G = rng.normal(size=(3, 3)) + 1j * rng.normal(size=(3, 3))
+            Q, _ = np.linalg.qr(G)
+            lam3 = h2 + 1e-6 + rng.dirichlet(np.ones(3)) * (1 - 3 * (h2 + 1e-6))
+            rho = Q @ np.diag(lam3) @ Q.conj().T
+            nfeas += grid_lp(P, np.zeros(len(P)), rho) is not None
+        ok &= nfeas == 30
+        q1.append(f"h^2={h2:.3f}: {nfeas}/30")
+        out(f"  delta={delta:.4f} h^2={h2:.4f}: feasible {nfeas}/30")
+
     # ---- summary for the node: widths R - L and fitted orders in h ----
-    summ("al-grid summary (full table: runs/al-grid/al-grid-output.txt)")
+    summ("al-grid summary (full table: al-grid-output.txt in the same folder)")
     summ("qubit covering radii h (from the hull; Monte Carlo never exceeds it):")
     summ("  " + "  ".join(f"{k}:{cov[k][1]:.4f}" for k in ("fib32", "fib128", "fib512", "fib2048", "fib8192")))
     summ("  chart grids h vs bound delta/sqrt2: " + "  ".join(
@@ -398,13 +423,14 @@ def main():
     summ("Statement 3(b) repair: " + rep_line)
     summ("Statement 5, two-pole grid: " + two_line)
     summ("qutrit chart grid: " + "; ".join(q_lines))
+    summ("qutrit Statement 1, random states with lambda_low > h^2 feasible: " + "; ".join(q1))
 
     out("")
     out(f"ALL CHECKS PASSED: {bool(ok)}")
     summ(f"ALL CHECKS PASSED: {bool(ok)}")
+    os.makedirs(OUTDIR, exist_ok=True)
     with open(SUMMARY, "w") as fh:
         fh.write("\n".join(summary) + "\n")
-    os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, "w") as fh:
         fh.write("\n".join(lines) + "\n")
     return 0 if ok else 1

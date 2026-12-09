@@ -1,0 +1,20 @@
+# bo-toeplitz exact checks
+# command: bin/light -- .venv/bin/python test/bo-toeplitz/check_bo_toeplitz_exact.py --write-runs  (git 6ee6f0f)
+
+[1] |y_Z| at I/2: c_j = E|2t-1|, t ~ Beta(N-j+1, j+1)
+  N= 2: smallest c_j at j=1, value 0.3750000000, symmetric True, nonincreasing to the middle True
+  N= 3: smallest c_j at j=1, value 0.3750000000, symmetric True, nonincreasing to the middle True
+  N= 4: smallest c_j at j=2, value 0.3125000000, symmetric True, nonincreasing to the middle True
+  N=10: smallest c_j at j=5, value 0.2255859375, symmetric True, nonincreasing to the middle True
+  N=11: smallest c_j at j=5, value 0.2255859375, symmetric True, nonincreasing to the middle True
+  N=30: smallest c_j at j=15, value 0.1399499341, symmetric True, nonincreasing to the middle True
+  N=31: smallest c_j at j=15, value 0.1399499341, symmetric True, nonincreasing to the middle True
+  N=60: smallest c_j at j=30, value 0.1009236863, symmetric True, nonincreasing to the middle True
+  N = 1..60: symmetric and nonincreasing to the middle: True
+  even N <= 60: c_(N/2) = C(N+1,N/2)/2^(N+1): True; (N+1)/((N+2)sqrt(2N)) <= c_(N/2) <= sqrt(N+1)/(N+2) and 3/(8 sqrt m) <= c_m <= 1/sqrt(2m): True
+  odd N <= 59: c_((N-1)/2) equals the even value at N-1 (Statement 5, step <1>3): True
+
+[2] circle: average of real condensates = diag(b_(N,j)), constant only for N <= 1
+  N = 2..12: diagonal b_(N,j) = C(N,j)/2^N not constant: True;  N = 1: ['1/2', '1/2']
+
+ALL CHECKS PASSED: True

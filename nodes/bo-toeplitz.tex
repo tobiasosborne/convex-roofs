@@ -4,11 +4,17 @@
    \texttt{fd-fock}, Lemma on finite symbols, Eq.~(fdf-moment), and the Corollary on the
    uniform isometry, Eq.~(fdf-roofs) and step $\langle1\rangle2$;
    \texttt{bo-lift}, Statement~1;
-   \texttt{bo-lastparticle}, Statements~1 and~2, the construction in step $\langle2\rangle1$
-   of the first proof and display (bolp-channel), which quotes Chiribella (2010), Thm.~3, Eq.~(13);
+   \texttt{bo-lastparticle}, Statement ``Keep the last particle'' (Eq.~(bolp-mean), the
+   construction in its statement and step $\langle1\rangle2$ of its proof, step $\langle1\rangle1$
+   of that proof, and display (bolp-channel), which quotes Chiribella (2010), Thm.~3, Eq.~(13)) and
+   Statement ``Polynomial energy at the prescribed density'' (step $\langle1\rangle2$ and
+   Eq.~(bolp-fixed));
    \texttt{rf-duality}, Statement~1;
-   \texttt{rf-continuity}, Statement~1.
-   Cross-checks only: Lewin--Nam--Rougerie (2014), Thm.~2.2, Eq.~(2.8);
+   \texttt{rf-continuity}, Statement ``The roof is Lipschitz in the Bures distance'' (its part
+   without H3).
+   For ``On the circle'': \texttt{rb-bosons}, Statements~1, 3 and~8; \texttt{rb-toeplitz},
+   Statement~2; \texttt{rb-real}, Statement~1.
+   Cross-checks only: Lewin--Nam--Rougerie (arXiv:1310.2200v3, 2014), Thm.~2.2, Eq.~(2.8);
    Aschieri (2025), Ch.~4, Prop.~11, Eq.~(4.4)}
 
 Put $N$ qubit bosons in a state whose one-body density has Bloch vector $\mathbf r$, measure
@@ -55,11 +61,12 @@ The \emph{averaged modulus} of $f$ is, for $0\le t\le1$,
  \hat m_f(t)=\sup\big\{\E\,m_f(d)\ :\ d\text{ a random number in }[0,1]\text{ with }\E d^2\le t\big\},
  \qquad b_N=\theta_N\osc f+\hat m_f(\theta_N),
 \]
-the largest mean change of $f$ along a random displacement of mean square distance at most $t$;
+the largest mean of the modulus $m_f$ over a random distance of mean square at most $t$ (an
+upper bound on the mean change of $f$ along such a displacement, built from $m_f$, not from $f$);
 $\hat m_f$ is nondecreasing. The quantities $\theta_N$, $\varepsilon_N$, $\eta_N$, $\tilde\eta_N$
 are the dictionary's.
 
-\begin{statement}[The Toeplitz level lies between two roofs]
+\begin{statement}[1. The Toeplitz level lies between two roofs]
 Under \usehyp{H1}--\usehyp{H2}, for every state $\sigma$ on $V$ and every $N\ge1$,
 \begin{equation}\label{eq:bot-sandwich}
  \boxed{\ \roof_f(\tilde\sigma_N)\ \le\ \ell_N(\sigma)\ \le\ \roof_{B_Nf}(\sigma)\ }
@@ -97,8 +104,8 @@ of $(W\otimes I)P^{\otimes(N+1)}$, Eq.~(fdf-moment) with $m=N+1$ gives
 \]
 Every permutation $\pi$ of $\{0,\dots,N\}$ factors uniquely as $\pi=\tau_{0j}\pi'$, where
 $j=\pi(0)$, $\tau_{0j}$ exchanges $0$ and $j$ (the identity if $j=0$), and $\pi'$ fixes $0$.
-Averaging the slot permutations over $\pi$ (\texttt{fd-fock}, step $\langle2\rangle2$ of the
-decomposition proof),
+Averaging the slot permutations over $\pi$ gives the symmetric projector (\texttt{fd-fock},
+proof of the ``Finite orthogonal decomposition'', step $\langle2\rangle2$), so
 $\Pi^{(N+1)}=\frac1{N+1}\sum_{j=0}^N\tau_{0j}(I_V\otimes\Pi^{(N)})$. The $j=0$ term
 contributes $(\Tr W)\Pi^{(N)}$. For $j\ge1$, writing the swap as
 $\sum_{a,b}\ket a\bra b\otimes\ket b\bra a$ on slots $0,j$ shows
@@ -144,10 +151,11 @@ $\operatorname{dist}(P,Q)=\sqrt{1-\Tr PQ}$. By step $\langle1\rangle5$,
 $\abs{B_Nf(Q)-f(Q)}\le\E\,m_f(\sqrt{1-U})=\varepsilon_N$ at every $Q$. The random distance
 $d=\sqrt{1-U}$ has $\E d^2=\theta_{N+1}$, so $\varepsilon_N\le\hat m_f(\theta_{N+1})$. The
 roofs of two costs differ by at most the largest difference of the costs
-(\texttt{rf-continuity}, Statement~1; \texttt{fd-fock}, Eq.~(fdf-roofs)).
+(the part without H3 of the first statement of \texttt{rf-continuity}; also
+\texttt{fd-fock}, Eq.~(fdf-roofs)).
 \end{proof}
 
-\begin{statement}[Two-sided bounds at fixed density]
+\begin{statement}[2. Two-sided bounds at fixed density]
 Under \usehyp{H1}--\usehyp{H2} and $N\ge2$,
 \begin{equation}\label{eq:bot-twosided}
  -\varepsilon_N\ \le\ \roof_f(\rho)-L_N^T(f;\rho)\ \le\ \min\{b_N,\ \eta_N\osc f\},
@@ -181,32 +189,34 @@ $\abs{\roof_f(\rho)-L_N^T(f;\rho)}\le\operatorname{Lip}(f)\sqrt{\theta_N}+\theta
 \pf Statement~1 at $\sigma=\rho$: $L_N^T(f;\rho)\le\roof_{B_Nf}(\rho)\le\roof_f(\rho)+\varepsilon_N$.
 
 \step{1}{2} The upper side with $\lambda_{\min}$: $\roof_f(\rho)\le\roof_f(\tilde\rho_N)+\eta_N\osc f$.
-\pf Put $t=\eta_N\in[0,1)$ (note $r\lambda_{\min}\le1$). If $t=0$ then $\rho=I_V/r=\tilde\rho_N$.
-Otherwise set $\sigma'=(\rho-(1-t)\tilde\rho_N)/t$, of trace one. With $s=r/(N+r)$,
+\pf Put $\tau=\eta_N\in[0,1)$ (note $r\lambda_{\min}\le1$). If $\tau=0$ then $\rho=I_V/r=\tilde\rho_N$.
+Otherwise set $\sigma'=(\rho-(1-\tau)\tilde\rho_N)/\tau$, of trace one. Since
+$\tilde\rho_N=(N\rho+I_V)/(N+r)$,
 \[
- t\,\sigma'=\big(1-(1-t)(1-s)\big)\rho-(1-t)\frac{s}{r}I_V ,
+ \tau\,\sigma'=\Big(1-\frac{(1-\tau)N}{N+r}\Big)\rho-\frac{1-\tau}{N+r}\,I_V ,
 \]
-which is positive on $V$ exactly when $(1-(1-t)(1-s))\lambda_{\min}\ge(1-t)/(N+r)$, that is
-when $1-t\le\lambda_{\min}(N+r)/(1+N\lambda_{\min})$, which is $t\ge\eta_N$. So
-$\rho=(1-t)\tilde\rho_N+t\sigma'$ with $\sigma'$ a state, and convexity of the roof
+which is positive on $V$ exactly when $(1-(1-\tau)N/(N+r))\lambda_{\min}\ge(1-\tau)/(N+r)$, that is
+when $1-\tau\le\lambda_{\min}(N+r)/(1+N\lambda_{\min})$, which is $\tau\ge\eta_N$. So
+$\rho=(1-\tau)\tilde\rho_N+\tau\sigma'$ with $\sigma'$ a state, and convexity of the roof
 (\texttt{rf-duality}, Statement~1) gives
-$\roof_f(\rho)\le\roof_f(\tilde\rho_N)+t(\roof_f(\sigma')-\roof_f(\tilde\rho_N))$; every roof value
+$\roof_f(\rho)\le\roof_f(\tilde\rho_N)+\tau(\roof_f(\sigma')-\roof_f(\tilde\rho_N))$; every roof value
 lies between $\min f$ and $\max f$. Combine with the left side of \eqref{eq:bot-sandwich}.
 
 \step{1}{3} The upper side without $\lambda_{\min}$: proof of \eqref{eq:bot-round}.
 \step{2}{1} Round $\Gamma$ by keeping the last particle, and record both rays.
-\pf Put $M=N-1\ge1$. In the construction of \texttt{bo-lastparticle} (first proof, step
-$\langle2\rangle1$), measuring $M$ particles gives an outcome ray $z$ with law $p\,\nu$, where
+\pf Put $M=N-1\ge1$. In the construction of \texttt{bo-lastparticle} (Statement ``Keep the last
+particle'' and step $\langle1\rangle2$ of its proof), measuring $M$ particles gives an outcome ray $z$ with law $p\,\nu$, where
 $p=\Tr S$ and $S(z)=D_M(I_V\otimes\bra{z;M})\Gamma(I_V\otimes\ket{z;M})$ is the
 unnormalised conditional state of the remaining particle; then a ray $w$ is drawn with
-$\E(P_w\mid z)=S(z)/p(z)$. By Statement~1 of that node the law $\mu$ of $w$ lies in
+$\E(P_w\mid z)=S(z)/p(z)$ (in that node $\Gamma$ is first split into pure components; given
+$z$, this is the same conditional law). By its Eq.~(bolp-mean) the law $\mu$ of $w$ lies in
 $\mathcal M(\rho)$ and $\E\operatorname{dist}(P_w,P_z)^2=\theta_N$.
 
-\step{2}{2} With $s=\Tr(P_wP_z)\in[0,1]$, $\ \E[f(z)\,s]=(1-\theta_N)\Tr(T_N(f)\Gamma)$.
+\step{2}{2} With $\chi=\Tr(P_wP_z)\in[0,1]$, $\ \E[f(z)\,\chi]=(1-\theta_N)\Tr(T_N(f)\Gamma)$.
 \pf Since $\bra z\otimes\bra{z;M}$ restricted to $\Sym^NV$ is $\bra{z;N}$,
 $\Tr(P_zS(z))=D_M\bra{z;N}\Gamma\ket{z;N}$. Hence
 \[
- \E[f(z)s]=\int f(z)\Tr(P_zS(z))\,\dd\nu(z)
+ \E[f(z)\chi]=\int f(z)\Tr(P_zS(z))\,\dd\nu(z)
  =\frac{D_M}{D_N}\int f\,p_\Gamma\,\dd\nu=\frac N{N+r-1}\Tr(T_N(f)\Gamma),
 \]
 by step $\langle1\rangle1$ of Statement~1, and $N/(N+r-1)=1-\theta_N$.
@@ -214,12 +224,12 @@ by step $\langle1\rangle1$ of Statement~1, and $N/(N+r-1)=1-\theta_N$.
 \step{2}{3} Compare the costs.
 \pf Write $E_T=\Tr(T_N(f)\Gamma)$ and $\theta=\theta_N$. By step $\langle2\rangle2$,
 \[
- \int f\,\dd\mu-E_T=\E[f(w)-f(z)]+\E\Big[g(z)\Big(1-\frac s{1-\theta}\Big)\Big],
+ \int f\,\dd\mu-E_T=\E[f(w)-f(z)]+\E\Big[g(z)\Big(1-\frac\chi{1-\theta}\Big)\Big],
  \qquad g=f-\min f ,
 \]
-where subtracting the constant $\min f$ changes nothing because $\E[1-s/(1-\theta)]=0$
-(take $f=1$ in step $\langle2\rangle2$). Since $1-s/(1-\theta)=(1-s)-s\theta/(1-\theta)$ and
-$0\le g\le\osc f$, the second term is at most $\osc f\,\E(1-s)=\theta\osc f$. The first term
+where subtracting the constant $\min f$ changes nothing because $\E[1-\chi/(1-\theta)]=0$
+(take $f=1$ in step $\langle2\rangle2$). Since $1-\chi/(1-\theta)=(1-\chi)-\chi\theta/(1-\theta)$ and
+$0\le g\le\osc f$, the second term is at most $\osc f\,\E(1-\chi)=\theta\osc f$. The first term
 is at most $\E\,m_f(d)$ with $d=\operatorname{dist}(P_w,P_z)\in[0,1]$ and $\E d^2=\theta$,
 so at most $\hat m_f(\theta)$.
 
@@ -237,18 +247,18 @@ $\theta_{N+1}\le\theta_N$.
 \pf $\tilde\gamma_N=((N+r)\rho-I_V+I_V)/(N+r)=\rho$, so the left side of
 \eqref{eq:bot-sandwich} at $\sigma=\gamma_N$, and its proof, give $\roof_f(\rho)\le
 U_N(f;\rho)$ and the exact Husimi rounding. For the right side,
-$U_N(f;\rho)\le\roof_f(\gamma_N)+\varepsilon_N$ by Statement~1. Put $t=\tilde\eta_N$, which
-lies in $[0,1]$ exactly when $(N+r)\lambda_{\min}\ge1$. For $t>0$,
-$\sigma''=(\gamma_N-(1-t)\rho)/t=\big((r/N+t)\rho-I_V/N\big)/t$ is a state because
-$(r/N+t)\lambda_{\min}\ge1/N$, and $\gamma_N=(1-t)\rho+t\sigma''$. Convexity gives
-$\roof_f(\gamma_N)\le\roof_f(\rho)+t\osc f$.
+$U_N(f;\rho)\le\roof_f(\gamma_N)+\varepsilon_N$ by Statement~1. Put $\tau=\tilde\eta_N$, which
+lies in $[0,1]$ exactly when $(N+r)\lambda_{\min}\ge1$. For $\tau>0$,
+$\sigma''=(\gamma_N-(1-\tau)\rho)/\tau=\big((r/N+\tau)\rho-I_V/N\big)/\tau$ is a state because
+$(r/N+\tau)\lambda_{\min}\ge1/N$, and $\gamma_N=(1-\tau)\rho+\tau\sigma''$. Convexity gives
+$\roof_f(\gamma_N)\le\roof_f(\rho)+\tau\osc f$.
 
 \qedstep{1} \pf Steps $\langle1\rangle1$--$\langle1\rangle3$ give \eqref{eq:bot-twosided}
 (apply \eqref{eq:bot-round} to a minimiser), step $\langle1\rangle4$ the bounds on $\hat m_f$
 and $\abs{\roof_f-L_N^T}\le b_N$.
 \end{proof}
 
-\begin{statement}[Polynomial costs: order $1/N$]
+\begin{statement}[3. Polynomial costs: order $1/N$]
 Under \usehyp{H1} and \usehyp{H3}, with $a_k=4\big(1-\sqrt{D_{N-k}/D_N}\big)\le2rk/N$,
 for every state $\Gamma$ on $\Sym^NV$,
 $\abs{\Tr(T_N(f)\Gamma)-\Tr(H_N\Gamma)}\le a_k\kappa$. Consequently
@@ -257,6 +267,9 @@ $\norm{B_Nf-f}_\infty\le a_k\kappa$ and
  -a_k\kappa\ \le\ \roof_f(\rho)-L_N^T(f;\rho)\ \le\
  \Big(a_k+\min\Big\{2,\ 2k(k-1)\theta_N+\frac{4rk(k-1)}{N-1}\Big\}\Big)\kappa .
 \end{equation}
+For $k=1$ the first bound is sharp as $N\to\infty$: for $W=\operatorname{diag}(1,-1,\dots,-1)$ the
+largest $\abs{\Tr(T_N(y_W)\Gamma)-\Tr(H_N\Gamma)}$ is $2(r-1)/(N+r)$, while $a_1\kappa=a_1$ has the
+leading term $2(r-1)/N$.
 \end{statement}
 
 \begin{proof}
@@ -269,15 +282,24 @@ $\langle1\rangle1$), and $\Gamma^{(k)}$ is the output of $T_{N,k}$ (keep $k$ par
 Display (bolp-channel) of \texttt{bo-lastparticle} with $M=N$, $j=k$ (Chiribella's Thm.~3,
 Eq.~(13)) bounds the trace norm of the difference by $a_k\le2rk/N$; the difference has trace
 zero, so its pairing with $K_k$ is at most $\kappa$ times its trace norm
-(\texttt{bo-lastparticle}, Statement~2, step $\langle1\rangle2$).
-\qedstep{1} \pf For $\Gamma=\ket{q;N}\bra{q;N}$ the step gives $\abs{B_Nf(Q)-f(Q)}\le a_k\kappa$.
+(\texttt{bo-lastparticle}, Statement ``Polynomial energy at the prescribed density'', step
+$\langle1\rangle2$).
+\step{1}{2} For $k=1$ the constant $a_1$ is sharp as $N\to\infty$. (Found by the wave-3 attack.)
+\pf Take $W=\operatorname{diag}(1,-1,\dots,-1)$, so $\kappa=1$, $\Tr W=2-r$ and $H_N=\dG(W)/N$.
+By step $\langle1\rangle2$ of Statement~1,
+$T_N(y_W)-H_N=\big((2-r)I-r\,\dG(W)/N\big)/(N+r)$. The eigenvalues of $\dG(W)$ fill
+$\{-N,-N+2,\dots,N\}$, so the largest $\abs{\Tr((T_N(y_W)-H_N)\Gamma)}$ over states is
+$2(r-1)/(N+r)$, at $\dG(W)=N$; and $a_1=4(1-\sqrt{N/(N+r-1)})$ has the same leading term
+$2(r-1)/N$.
+\qedstep{1} \pf Step $\langle1\rangle2$ is the last claim. For $\Gamma=\ket{q;N}\bra{q;N}$ step $\langle1\rangle1$ gives $\abs{B_Nf(Q)-f(Q)}\le a_k\kappa$.
 Applied to minimisers of the two level problems, it gives
 $\abs{L_N^T(f;\rho)-L_N^{\rm pol}(f;\rho)}\le a_k\kappa$. Combine with
 $0\le\roof_f(\rho)-L_N^{\rm pol}(f;\rho)\le\min\{2,2k(k-1)\theta_N+4rk(k-1)/(N-1)\}\kappa$
-(\texttt{bo-lastparticle}, Statement~2 with its Eq.~(bolp-fixed)).
+(\texttt{bo-lastparticle}, Statement ``Polynomial energy at the prescribed density'', with
+Eq.~(bolp-fixed) as its bound $b$).
 \end{proof}
 
-\begin{statement}[Neither side is one-sided; the constants are sharp in order]
+\begin{statement}[4. Neither side is one-sided; the constants are sharp in order]
 Under \usehyp{H1}:
 (i) For Hermitian $W$ on $V$,
 $L_N^T(y_W;\rho)-\roof_{y_W}(\rho)=\Tr\big(W(I_V-r\rho)\big)/(N+r)$.
@@ -294,7 +316,8 @@ $\rho_\delta=(1-\delta)Q_0+\delta I_V/r$. Then, with $U\sim\mathrm{Beta}(N+1,r-1
 \]
 which is the $\varepsilon_N$ of $f_+$ (here $G$ is Euler's gamma function; at $r=2$ the value is
 $2^{N+1}(N+1)!/(3\cdot5\cdots(2N+3))$). So the
-lower bound $-\varepsilon_N$ of \eqref{eq:bot-twosided} cannot be improved for any $r,N$, and
+lower bound $-\varepsilon_N$, which holds for every $N\ge1$ by Statement~1 (the full
+\eqref{eq:bot-twosided} needs $N\ge2$), cannot be improved for any $r$ and any $N\ge1$, and
 the upper bound $b_N=\theta_N+\sqrt{\theta_N}$ of $f_-$ is attained up to a factor tending
 to $G(r-\frac12)/(G(r-1)\sqrt{r-1})$ as $N\to\infty$ ($\sqrt\pi/2\approx0.886$ at
 $r=2$, tending to one as $r$ grows).
@@ -317,7 +340,7 @@ $e_1,\dots,e_r$, $\dG(I_V-Q_0)$ counts the particles outside $q_0$; it is diagon
 $\Psi_0$ and at least one on every other occupation vector, so
 $I-\ket{\Psi_0}\bra{\Psi_0}\le\dG(I_V-Q_0)$ on $\Sym^NV$. Taking expectations,
 $F=\bra{\Psi_0}\Gamma\ket{\Psi_0}\ge1-N\Tr((I_V-Q_0)\rho_\delta)\ge1-N\delta$. For a
-spectral decomposition $\Gamma=\sum_at_a\ket{\Psi_a}\bra{\Psi_a}$ with
+spectral decomposition $\Gamma=\sum_aq_a\ket{\Psi_a}\bra{\Psi_a}$ with
 $F_a=\abs{\ip{\Psi_0}{\Psi_a}}^2$, the trace norm of the difference of two pure projectors is
 $2\sqrt{1-F_a}$ (dictionary, distance), and concavity of the square root gives
 $\norm{\Gamma-\ket{\Psi_0}\bra{\Psi_0}}_1\le2\sqrt{1-F}\le2\sqrt{N\delta}$. Since
@@ -325,7 +348,7 @@ $\norm{T_N(f)}_{\rm op}\le\norm f_\infty$ (Statement~1, step $\langle1\rangle1$)
 $\Tr(T_N(f)\Gamma)\ge B_Nf(Q_0)-2\norm f_\infty\sqrt{N\delta}$.
 
 \qedstep{1} \pf The roof is continuous on the whole state space, also where the rank drops
-(\texttt{rf-continuity}, Statement~1), and equals $f$ at a pure state (\texttt{fd-fock},
+(\texttt{rf-continuity}, first statement, part without H3), and equals $f$ at a pure state (\texttt{fd-fock},
 Corollary, step $\langle1\rangle2$); so $\roof_{f_\pm}(\rho_\delta)\to f_\pm(Q_0)=0$. By
 step $\langle1\rangle2$ and the proof of Statement~1,
 $B_Nf_\pm(Q_0)-f_\pm(Q_0)=\pm\E\sqrt{1-U}$ exactly, since $f_\pm(P)-f_\pm(Q_0)=\pm\sqrt{1-\Tr PQ_0}$.
@@ -336,16 +359,72 @@ As $N\to\infty$, $G(N+r)/G(N+r+\frac12)\sim N^{-1/2}$ and
 $\sqrt{\theta_N}\sim\sqrt{r-1}\,N^{-1/2}$, which gives the ratio.
 \end{proof}
 
+\begin{statement}[5. A kink costs order $N^{-1/2}$ at a full-rank state]
+Let $r=2$ (one qubit), $f=\abs{y_Z}$ and $\rho=I/2$, where $\roof_f(I/2)=0$ (the equator). Put
+$c_j=\E\abs{2t-1}$ for $t\sim\mathrm{Beta}(N-j+1,j+1)$, $j=0,\dots,N$, and $m=\lfloor N/2\rfloor$.
+Then for every $N\ge1$
+\[
+ L_N^T(\abs{y_Z};I/2)=c_m=\binom{2m+1}{m}2^{-(2m+1)},
+ \qquad
+ \frac3{8\sqrt m}\le L_N^T(\abs{y_Z};I/2)-\roof_f(I/2)\le\frac1{\sqrt{2m}}\quad(N\ge2).
+\]
+So at a fixed state of full rank the Toeplitz level lies above the roof by order $N^{-1/2}$, and the
+lower bound $-\varepsilon_N$ of \eqref{eq:bot-twosided} is sharp in order there too, not only near
+pure states.
+\end{statement}
+
+\begin{proof}
+\step{1}{1} In the Dicke basis $\ket j=\ket{N-j,j}$ the operator $T_N(f)$ is diagonal with entries
+$c_j$, and the level is $\min\{\sum_jp_jc_j\}$ over probability vectors $p$ with $\sum_jjp_j=N/2$.
+\pf The phase rotations $\ket1\mapsto e^{\ii\varphi}\ket1$ fix $f$ and $\nu$, hence commute with
+$T_N(f)$, and fix $I/2$. Averaging a feasible $\Gamma$ over them keeps it feasible with the same
+energy and removes every entry between different $j$ (which pick up $e^{\ii(j-j')\varphi}$). A
+Dicke-diagonal $\Gamma$ has one-body density $\operatorname{diag}(1-\bar j/N,\bar j/N)$ with
+$\bar j=\sum_jjp_j$. Under $\nu$ the number $t=\abs{\ip0z}^2$ is uniform on $[0,1]$ (step
+$\langle1\rangle5$ of Statement~1 with $r=2$), $f=\abs{2t-1}$, and $\abs{\ip j{z;N}}^2=\binom Nj
+t^{N-j}(1-t)^j$; so the diagonal entry is $(N+1)\binom Nj\int_0^1\abs{2t-1}t^{N-j}(1-t)^j\dd t=c_j$.
+\step{1}{2} $c_j=c_{N-j}$, and $c_j\ge c_{j+1}$ for $0\le j\le(N-1)/2$. Hence $\min_jc_j=c_m$.
+\pf $\mathrm{Beta}(N-j+1,j+1)$ is the law of the $(N-j+1)$-th smallest of $n=N+1$ independent
+uniform numbers. For $0\le s\le\frac12$ put $q=\frac12-s$ and $X\sim\mathrm{Bin}(n,q)$. The
+$k$-th smallest of $n$ uniforms is below $q$ exactly when at least $k$ of them are, and above $1-q$
+exactly when at least $n-k+1$ of them are above $1-q$, which has the law of $X$ again. So
+\[
+ \tfrac12c_j=\E\abs{t-\tfrac12}=\int_0^{1/2}\Pr\big(\abs{t-\tfrac12}>s\big)\dd s
+ =\int_0^{1/2}\big(\Pr(X\ge N-j+1)+\Pr(X\ge j+1)\big)\dd s ,
+\]
+which is symmetric in $j\leftrightarrow N-j$. The integrand at $j$ minus that at $j+1$ is
+$\Pr(X=j+1)-\Pr(X=N-j)=\binom{n}{j+1}(q\bar q)^{j+1}\big(\bar q^{\,N-2j-1}-q^{N-2j-1}\big)\ge0$
+with $\bar q=1-q\ge q$, when $N-2j-1\ge0$.
+\step{1}{3} The level equals $c_m$, and $c_m=\binom{2m+1}m2^{-(2m+1)}$.
+\pf By step $\langle1\rangle2$ every feasible $p$ costs at least $c_m$. For even $N$ the middle Dicke
+state ($p_m=1$) is feasible; for odd $N$ the mixture of $j=m$ and $j=m+1$ with weights $\frac12$ is,
+and costs $c_m=c_{m+1}$. For the value, take first $N=2m$: with $u=2t-1$,
+$\int_{1/2}^1(2t-1)t^m(1-t)^m\dd t=4^{-(m+1)}/(m+1)$ and $\int_0^1t^m(1-t)^m\dd t=(m!)^2/(2m+1)!$,
+which gives $\binom{2m+1}m2^{-(2m+1)}$. For $N=2m+1$ the integrand of step $\langle1\rangle2$ at
+$j=m$ equals twice $\Pr(X'\ge m+1)$ with $X'\sim\mathrm{Bin}(2m+1,q)$, which is the integrand for
+$N=2m$, $j=m$: write $X=X'+B$ with $B$ an independent coin of bias $q$; then
+$\Pr(X\ge m+2)+\Pr(X\ge m+1)=2\Pr(X'\ge m+1)+q\Pr(X'=m)-\bar q\Pr(X'=m+1)$, and the last two terms
+cancel because $\Pr(X'=m)\,q=\binom{2m+1}m(q\bar q)^{m+1}=\Pr(X'=m+1)\,\bar q$.
+\step{1}{4} The bounds.
+\pf $a_m=\binom{2m}m4^{-m}=\prod_{i=1}^m\frac{2i-1}{2i}$, and $c_m=a_m\frac{2m+1}{2(m+1)}$. From
+$(2i-1)^2\ge(2i-2)2i$ and $(2i-1)^2\le(2i-1)(2i+1)$ the products telescope to
+$\frac1{4m}\le a_m^2\le\frac1{2m+1}$. Hence $c_m\ge\frac{2m+1}{4(m+1)\sqrt m}\ge\frac3{8\sqrt m}$ and
+$c_m\le\frac{\sqrt{2m+1}}{2(m+1)}\le\frac1{\sqrt{2m}}$ for $m\ge1$.
+\qedstep{1} \pf Steps $\langle1\rangle1$--$\langle1\rangle4$, with $\roof_{\abs{y_Z}}(I/2)=0$ by the
+equator law.
+\end{proof}
+
 \paragraph{Check.}
 The script \texttt{test/bo-toeplitz/check\_bo\_toeplitz.py}, run as
-\texttt{bin/light -{}- .venv/bin/python} \texttt{test/bo-toeplitz/check\_bo\_toeplitz.py}
-from the repository root (41\,s), writes
+\texttt{bin/light -{}- .venv/bin/python} \texttt{test/bo-toeplitz/check\_bo\_toeplitz.py
+-{}-write-runs} from the repository root (about 30\,s; without the flag it writes to
+\texttt{scratch/bo-toeplitz/}), writes
 \texttt{runs/bo-toeplitz/check.txt} and \texttt{check.json}; every number below is
 quoted from there. One qubit, $r=2$, Dicke basis $\ket{N-j,j}$. The costs $\abs{y_Z}$,
-$-\abs{y_Z}$ and $y_Z^2$ depend only on $t=\abs{z_0}^2$, which is uniform on $[0,1]$ under $\nu$,
+$-\abs{y_Z}$ and $y_Z^2$ depend only on $x=\abs{z_0}^2$, which is uniform on $[0,1]$ under $\nu$,
 so they are invariant under phase rotations of the second mode; these have distinct eigenvalues
 on the Dicke states, hence $T_N(f)$ is diagonal there, with entries
-$(N+1)\binom Nj\int_0^1f\,t^{N-j}(1-t)^j\dd t$ computed in exact rationals. Their roofs are
+$(N+1)\binom Nj\int_0^1f\,x^{N-j}(1-x)^j\dd x$ computed in exact rationals. Their roofs are
 exact: for $f=g(n_z)$ with $g$ convex (here $\abs x$ and $x^2$) the convex function
 $\mathbf r\mapsto g(r_z)$ lies below $f$ on the sphere and equals it on the circle at height
 $r_z$, whose disc contains $\mathbf r$, so $\roof_f=g(r_z)$; for $-\abs{y_Z}$ the convex function
@@ -356,7 +435,8 @@ computed by quadrature (tolerance $10^{-12}$). The levels are semidefinite progr
 with Clarabel, tolerance $10^{-9}$); a phase rotation commuting with $T_N(f)$ makes the data real,
 and real and complex formulations agree to $4.5\times10^{-9}$. Each returned $\Gamma$ is
 rechecked independently: largest marginal residual $7.2\times10^{-10}$, least eigenvalue
-$-3.0\times10^{-8}$, over 427 programmes.
+$-3.0\times10^{-8}$, over 427 programmes, of which the solver flagged 3 as inaccurate (they are
+kept, since the recheck bounds their residuals as above).
 
 \emph{Self-tests.} The marginal of $\ket{z;N}$ is $P_z$ to $5.6\times10^{-16}$;
 $T_N(1)=I$ and $T_N(y_Z)=(\dG(Z)+\Tr Z)/(N+2)$ hold exactly for $N=2,5,9$.
@@ -379,8 +459,25 @@ averaging a minimiser over them keeps it feasible and optimal and makes it diago
 basis; the level is then the linear programme $\min\sum_jp_jc_j$ over probability vectors with
 $\sum_jp_jj=N/2$, solved exactly. For every tested $N$ the exact value agrees with the
 semidefinite programme to $4.2\times10^{-10}$, and equals $\binom{N+1}{N/2}2^{-(N+1)}$ for
-even $N\le30$ (the middle Dicke state; this is $\approx\sqrt{2/(\pi N)}$), and the value at $N-1$
-for odd $N\le11$. So the lower error is of order $N^{-1/2}$ at a fixed full-rank state.
+even $N\le30$ (the middle Dicke state), and the value at $N-1$
+for odd $N\le11$, as Statement~5 proves for every $N$. The script
+\texttt{test/bo-toeplitz/check\_bo\_toeplitz\_exact.py} (with \texttt{-{}-write-runs}, a few seconds;
+output \texttt{runs/bo-toeplitz/check-exact.txt}) checks the steps of Statement~5 in exact
+rationals for $N\le60$: symmetry and monotonicity of $c_j$, the closed form, the equality for odd
+$N$, and both bounds.
+
+\emph{A general qutrit.} \texttt{test/bo-toeplitz/check\_bo\_toeplitz\_qutrit.py} (with
+\texttt{-{}-write-runs}, about 20\,s; output \texttt{runs/bo-toeplitz/check-qutrit.txt}; seed
+20261209) takes $r=3$, three random degree-two costs $f=s_2(K)$ and three random non-diagonal
+states of full rank, $N=2,3,4$, with no symmetry. It builds $T_N(f)$ in two independent ways
+(anti-normally ordered mode operators, and the defining integral from the moments of $\nu$), which
+agree to rounding; solves the level as a complex semidefinite programme; checks that the Husimi
+law of the minimiser has mean $\tilde\sigma_N$ (step $\langle1\rangle2$ of Statement~1, which
+with the definition of $T_N(f)$ is the left side of the sandwich); checks the right side against a
+grid ensemble, $\ell_N(\sigma)\le\sum_iw_iB_Nf(P_i)$ (chart grid of \texttt{al-grid},
+Statement~4); checks the left side against the polynomial levels, which lie below the roof
+(\texttt{bo-lift}, Statement~1), $L_6^{\rm pol}(f;\tilde\sigma_N)\le\ell_N(\sigma)$ (a weak test at
+these $N$: the gap is of order one); and checks Statement~4(i) for a random linear cost. All pass.
 
 \emph{Sharpness.} For $f_\pm=\pm\operatorname{dist}(\cdot,\ket0)$ at
 $\rho_\delta=\mathrm{diag}(1-\delta,\delta)$ (roofs $\delta$ and $-\sqrt\delta$: the first because
@@ -390,26 +487,77 @@ $N=30$, $\E\sqrt{1-U}=0.15728$, and at $\delta=10^{-6}$, $\roof-L=-0.15728$ for 
 for $f_-$. The ratio of $\E\sqrt{1-U}$ to $b_N$ of $f_-$ is $0.571$, $0.659$, $0.742$ at $N=4,10,30$,
 rising towards $\sqrt\pi/2$.
 
+\paragraph{On the circle.} Take a rebit target $\rho=\frac12(I+zZ+xX)$ with Bloch number $m=z+\ii x$
+(dictionary, ``The rebit''). The Toeplitz operator $T_N(f)$ averages over the whole sphere, so it
+needs the cost on the whole sphere: a cost given only on the circle fixes just one number per
+diagonal of an $N$-particle operator in the circular basis (\texttt{rb-bosons}, Statement~3). For a
+cost on the sphere the sandwich at a rebit target is the qubit one ($r=2$): the blurred state has
+Bloch number $Nm/(N+2)$, and the roofs are qubit roofs. For a linear cost
+$y_W$, $W=aI+(\operatorname{Re}b)Z+(\operatorname{Im}b)X$, Statement~4(i) reads
+$L_N^T(y_W;\rho)-\roof_{y_W}(\rho)=-2\operatorname{Re}(\bar b\,m)/(N+2)$, of either sign as $b$
+turns, and zero only at the centre. The circle separates the two halves of the sandwich (this
+reading is ours, not reviewed separately).
+
+\emph{Blurring the cost has an exact circle form.} The lift of a real ensemble $\mu$ is
+$\Gamma_N[\mu]=D_a\,\mathbb T_N(c)\,D_a^\dagger$ with $c$ the Fourier coefficients of $\mu$
+(\texttt{rb-bosons}, Statement~1; here $\mathbb T_N(c)$ is the Toeplitz \emph{matrix} of the
+dictionary, not the Toeplitz operator $T_N(f)$), and its energy is $\int B_Nf\,\dd\mu$ (step
+$\langle1\rangle4$ of Statement~1). On the circle $B_Nf$ is a trigonometric polynomial of degree at
+most $N$, so $\int B_Nf\,\dd\mu$ depends on $c_0,\dots,c_N$ only, and by \texttt{rb-toeplitz},
+Statement~2, the lists $c$ that occur are exactly those with $\mathbb T_N(c)\succeq0$. So the
+right side of the sandwich, taken over real ensembles only, is one semidefinite programme in an
+$(N+1)\times(N+1)$ Toeplitz matrix:
+\[
+ L_N^T(f;\rho)\le\roof_{B_Nf}(\rho)\le\roof^{\R}_{B_Nf}(m)
+ =\min\big\{\Tr\big(T_N(f)\,D_a\mathbb T_N(c)D_a^\dagger\big):\ \mathbb T_N(c)\succeq0,\ c_0=1,\ c_1=m\big\}.
+\]
+Here the two meanings of ``Toeplitz'' meet.
+
+\emph{Blurring the state has no circle form for $N\ge2$.} Real condensates do not make a
+measurement: for every positive measure $\mu$ on the circle,
+$\int\ket{\theta;N}\bra{\theta;N}\dd\mu=D_a\mathbb T_N(c)D_a^\dagger$ (\texttt{rb-bosons},
+Statement~1, without the normalisation $c_0=1$), and this is a multiple of $I$ only if
+$\mathbb T_N(c)$ is a multiple of $D_a^{-2}=\operatorname{diag}(1/b_{N,j})$, which is constant
+along its diagonal only for $N\le1$. (For the uniform measure the average is
+$\operatorname{diag}(b_{N,j})$; \texttt{runs/bo-toeplitz/check-exact.txt}.) So a real bosonic
+state measured with condensates gives rays off the circle, and the left side of the sandwich bounds
+a qubit roof at $Nm/(N+2)$, not the rebit roof. The same holds for the constructive upper side of
+Statement~2: last-particle rounding leaves the circle, and for the real state
+$\frac12\big((\ket+\bra+)^{\otimes N}+(\ket-\bra-)^{\otimes N}\big)$ with marginal $I/2$ every law on
+the circle has two-particle trace distance at least one from it (\texttt{rb-bosons},
+Statement~8). So for a rebit target Statement~2 brackets the qubit roof $\roof_f(\rho)$, which can
+lie strictly below the rebit roof (\texttt{rb-real}, Statement~1).
+
+\paragraph{On the sphere.} The qubit is this node's own check ($r=2$): $\theta_N=1/(N+1)$, the
+blurred state has Bloch vector $N\mathbf r/(N+2)$, the overlap of step $\langle1\rangle5$ has law
+$\mathrm{Beta}(N+1,1)$, and Statement~5 is a statement on the sphere. Unlike the circle, the sphere
+has both halves of the sandwich, because its condensates do make a measurement
+(\texttt{bo-lastparticle}, step $\langle1\rangle1$ of the first proof).
+
 \begin{remark}[What is established, what is not, and prior work]
 Established: the exact sandwich \eqref{eq:bot-sandwich} for every continuous cost and every
 one-body state; the two-sided bound \eqref{eq:bot-twosided} with $b_N\to0$ uniformly in
 $\rho$ and with no $\lambda_{\min}$; the $\lambda_{\min}$ forms $\eta_N\osc f$ and
 \eqref{eq:bot-shifted}; order $1/N$ for polynomial costs; sharpness in order of both sides
-for Lipschitz costs over states of rank $r$. Not established: whether the upper error is of
+for Lipschitz costs over states of rank $r$; and (Statement~5) a full-rank state at which the
+lower side is of order $N^{-1/2}$. ``Established'' means proved in this node, not yet reviewed. Not established: whether the upper error is of
 order $1/N$, without $\lambda_{\min}$, for smooth non-polynomial costs (the polynomial
 statement and approximation by polynomials would give it, with constants growing with
 the degree; not done); the best uniform interpolation between $b_N$ and
 $\eta_N\osc f$ as $\lambda_{\min}$ decreases from $1/r$ to $0$. At a fixed full-rank $\rho$ the
 upper side is $O(1/(N\lambda_{\min}))$ for every continuous cost, so the sharpness of the upper
 side in (ii) needs states near the boundary; the lower side is of order $N^{-1/2}$ already at
-$\rho=I/2$ for $\abs{y_Z}$ (Check; numerical for $N\le30$). The closed form observed there is
-not proved for all $N$.
+$\rho=I/2$ for $\abs{y_Z}$ (Statement~5).
 Prior work: without the constraint $\Gamma^{(1)}=\sigma$, the two inequalities
 \eqref{eq:bot-sandwich} become $\min f\le\lambda_{\rm low}(T_N(f))\le\min B_Nf$, the
-ground-state case of what the literature calls the Berezin--Lieb inequalities (no source on
-disk; not cited). The literature calls $f$ the upper and $B_Nf$ the lower symbol of
+ground-state case of what the literature calls the Berezin--Lieb inequalities. They are
+stated, for spin coherent states (our $r=2$ condensates), in Lieb--Solovej
+(arXiv:1208.3632, local copy in \texttt{refs/}), introduction, p.~2, and Eq.~(4); there they are
+inequalities for $\Tr g(\rho)$ with $g$ convex or concave, from which the ground-state form
+follows, and Berezin's and Lieb's original papers are not on disk. Our unconstrained form needs
+only positivity of $T_N$, $T_N(1)=I$ and a test on condensates. The literature calls $f$ the upper and $B_Nf$ the lower symbol of
 $T_N(f)$, and $p_\Gamma$ the lower symbol or Husimi function of $\Gamma$
-(Lewin--Nam--Rougerie, Section~2.1, Eqs.~(2.2)--(2.4)). The Husimi mean
+(Lewin--Nam--Rougerie, arXiv:1310.2200v3, 2014, Section~2.1, Eqs.~(2.2)--(2.4)). The Husimi mean
 $(N\Gamma^{(1)}+I)/(N+r)$ is their Eq.~(2.8) at $k=1$, first derived by Chiribella; the
 Berezin eigenvalues $N!(N+r-1)!/((N-\ell)!(N+r-1+\ell)!)$ on $\mathcal H_\ell$ are
 Aschieri's Prop.~11, Eq.~(4.4) (thesis $d,m,n$ are our $r,N,\ell$; at $\ell=1$ it is $N/(N+r)$,
@@ -423,8 +571,15 @@ last-particle rounding, and the sharpness statements.
 $N$-boson state with one-body density $\sigma$; note $\tilde\gamma_N=\rho$.
 \emph{Averaged modulus} $\hat m_f(t)$, the supremum of $\E\,m_f(d)$ over random $d\in[0,1]$
 with $\E d^2\le t$. \emph{$b_N$}: $\theta_N\osc f+\hat m_f(\theta_N)$ (\texttt{bo-toeplitz}),
-replacing the plan's local $b_N$. A convention for the error terms: replace $m_f$ by
-$\min\{m_f,\osc f\}$. The notation $\ell_N(\sigma)$ is local to this node.
+replacing the plan's local $b_N$ (one index; not the Berezin eigenvalue $b_{N,\ell}$ of the
+dictionary's table of clashes). The notation $\ell_N(\sigma)$ is local to this node.
+
+\emph{Proposed entry, to be added after ``Oscillation, modulus'' (requested by the wave-3 attack,
+finding S2; not adopted until the orchestrator edits the dictionary):} ``Modulus convention. Since
+$\abs{f(P)-f(Q)}\le\osc f$ always, $\min\{m_f,\osc f\}$ is again a modulus of continuity; a node may
+replace $m_f$ by it and then assume $m_f\le\osc f$. Every statement proved for an arbitrary
+modulus stays true. Quantities built from a modulus, such as $\varepsilon_N$, can only decrease,
+and a number quoted for them in a node that did not adopt the convention may be larger.''
 \end{remark}
 
 \begin{remark}[Is this the natural form?]
@@ -441,7 +596,7 @@ does not. The rates are then read off: $N^{-1/2}$ for Lipschitz costs, uniformly
 and sharp, and $1/N$ for polynomial costs. The two blurs behave differently at a fixed
 full-rank state: the state blur costs only $O(1/(N\lambda_{\min}))$ for every continuous cost,
 while the cost blur costs order $N^{-1/2}$ for a cost with a kink along its optimal rays
-($\abs{y_Z}$ at $I/2$), so there the Toeplitz level sits above the roof. A Book version might state only
+($\abs{y_Z}$ at $I/2$, Statement~5), so there the Toeplitz level sits above the roof. A Book version might state only
 \eqref{eq:bot-sandwich} and $\abs{\roof_f-L_N^T}\le\hat m_f(\theta_N)+\theta_N\osc f$.
 The symmetry between the two sides would be complete if the state blur also had an
 exact inverse; the shifted marginal $\gamma_N$ is that inverse, $\tilde\gamma_N=\rho$, but it

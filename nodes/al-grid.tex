@@ -1,9 +1,11 @@
 \nodehead{al-grid}{A grid of rays brackets the roof}{draft}
   {Dictionary entries on support, pure states, distance, oscillation and modulus, ensemble measures,
-  convex roof, witness, certified interval; \texttt{rf-duality}, Statement ``Graph, witnesses and
-  optimal laws'' (the roof is a minimum; a law of mean $\sigma$ lives on the rays of $\supp\sigma$);
-  \texttt{rf-continuity}, Statement ``Continuity in the state and in the cost'' (only in the remark
-  on nearly singular states)}
+  convex roof, witness, certified interval; \texttt{rf-duality}, Statement~1(b),(c) (a law of mean
+  $\sigma$ lives on the rays of $\supp\sigma$; the roof is attained) and Statement~3(d) (only in the
+  comparison after Statement~2); \texttt{rf-continuity}, Statement ``The roof is Lipschitz in the
+  Bures distance'' and its proof, step~$\langle1\rangle6$ (only in two remarks). For the sections
+  ``On the circle'' and ``On the sphere'': \texttt{rb-toeplitz}, Statement~5; \texttt{rb-real},
+  Statement~1; the dictionary's sections ``The rebit'' and ``The qubit''}
 
 For a qubit, put finitely many points on the Bloch sphere and allow only those rays in a
 decomposition of $\rho$. The least cost over such decompositions is a finite linear programme. Its
@@ -45,8 +47,8 @@ For a qubit this is exact. Let $x_i$ be the Bloch vectors of the grid and
 $d=\min_{\abs u=1}\max_iu\cdot x_i$. Then the least covering radius is $h=\sqrt{(1-d)/2}$, when
 $d>0$ the mixtures of grid rays contain the Bloch ball of radius $d=1-2h^2$ and no larger centred ball, and
 $\lambda_{\rm low}(\sigma)>h^2$ says exactly that the Bloch vector of $\sigma$ is shorter than $d$.
-So for every qubit grid and every $\lambda<h^2$ some state with least eigenvalue $\lambda$ is not a
-mixture of grid rays.
+So for every qubit grid and every $\lambda$ with $0\le\lambda<h^2$ and $\lambda\le\tfrac12$ some state
+with least eigenvalue $\lambda$ is not a mixture of grid rays.
 \end{statement}
 
 \begin{statement}[2. Two-sided bound]
@@ -75,13 +77,15 @@ most $\kappa_f$ (hypothesis H4 below), then
 \hyp{H4}{For every ray $z$ and unit $w\perp z$ of $V$, the function
 $s\mapsto f\big(\text{ray of }\cos s\,z+\sin s\,w\big)$ is twice differentiable on $\R$ with second
 derivative at most $\kappa_f$. (Such a curve is a \emph{great circle of rays}; its distance from $z$ is
-$\abs{\sin s}$. For a qubit it runs once around a great circle of the Bloch sphere, at angle $2s$.)}
+$\abs{\sin s}$. For a qubit it runs once around a great circle of the Bloch sphere, at angle $2s$.)
+Necessarily $\kappa_f\ge0$: the curve returns to the same ray at $s=\pi$, so the derivative of the
+function at $s=\pi$ equals that at $s=0$ and its second derivative cannot be negative throughout.}
 
 So the width of the bracket is $O(m_f(h))$ for every continuous cost, $O(h)$ for a Lipschitz cost
 and $O(h^2)$ for a cost that is twice differentiable along great circles. As $h\to0$ the constant
 $b_*$ has limit superior at most $(\max f-\roof_f(\rho))/\lambda_{\min}\le\osc f/\lambda_{\min}$; the
-last is the bound that \texttt{rf-duality} (first statement) proves for the normalised witnesses of the
-roof itself and shows to be sharp.
+last is the bound that \texttt{rf-duality}, Statement~3(d), proves for the optimal witnesses of the
+roof itself, $\norm{MI_V-H}_{\rm op}\le\osc f/\lambda_{\min}$, and shows to be sharp.
 
 \begin{statement}[3. What a computer must check]
 Under H1 and H2, with no condition on $h$ and no optimality of anything:
@@ -133,7 +137,8 @@ at most $r(2A+1)^{2r-2}$ rays and covering radius $h=\delta\sqrt{(r-1)/2}$. More
 box of side $\delta'$ in the real and imaginary parts of the coordinates $u_j$ ($j\ne k$) of chart
 $k$ has centre $u^c$, every ray $u$ in the box with $\abs{u_j}\le1$ is within
 $\delta'\sqrt{(r-1)/2}$ of the ray of $u^c$; boxes covering the square $[-1,1]^{2r-2}$ of each chart
-cover all rays. The grid rays have Gaussian-rational vectors, so their projectors are rational.
+cover all rays. In the fixed basis the grid rays have Gaussian-rational vectors, so their projectors
+have Gaussian-rational entries in that basis.
 \end{statement}
 
 \begin{statement}[5. The hypothesis $h^2<\lambda_{\min}$ cannot be dropped]
@@ -143,8 +148,12 @@ is feasible only at diagonal $\rho$. At $\rho=\operatorname{diag}(p,1-p)$ with $
 expressions of Statement~2(c) are finite and exceed $U$: for $f=y_Z$ (roof $\Tr(Z\rho)=2p-1=U$, modulus
 $m_f(h)=\min(2h,2)$) the left side of the box is
 $U-\sqrt2+\sqrt2(1-p)/(\tfrac12-p)>U+\sqrt2$, and for every nonconstant $f$ with $m_f\le\osc f$ the
-plan's form is at least $U+(\sqrt2-1)\osc f$. At $p=\tfrac12$ the denominator vanishes, and for
-$f=y_Z^2$ the gap $U-\roof_f(I/2)=1-0$ equals $\osc f$.
+plan's form is at least $U+(\sqrt2-1)\osc f$. At the boundary $p=\tfrac12$, where
+$h^2=\lambda_{\min}$, the denominator vanishes, and for $f=y_Z^2$ the gap $U-\roof_f(I/2)=1-0$ equals
+$\osc f$, the largest gap any upper bound $U\le\max f$ can have.
+
+What fails here is the formula, not a theorem: for $h^2>\lambda_{\min}$ the denominator is negative
+and the ``lower end'' is not a lower bound. Statement~3(a) needs no condition on $h$ and stays valid.
 \end{statement}
 
 \begin{proof}
@@ -189,7 +198,8 @@ ball were outside $C$, the nearest-point argument of step $\langle1\rangle2$ app
 a direction $u$ with $\max_iu\cdot x_i<u\cdot y\le s$; conversely the point $su$ of the ball lies in
 $C$ only if $s=u\cdot(su)\le\max_iu\cdot x_i$. So the largest centred ball has radius $d$. A qubit
 state of Bloch vector $\mathbf r$ has $\lambda_{\rm low}=(1-\abs{\mathbf r})/2$, which exceeds $h^2$
-exactly when $\abs{\mathbf r}<d$. If $\lambda<h^2$, the state with Bloch vector $(1-2\lambda)u_*$,
+exactly when $\abs{\mathbf r}<d$. If $0\le\lambda\le\tfrac12$ and $\lambda<h^2$, the state with Bloch
+vector $(1-2\lambda)u_*$,
 for $u_*$ attaining the minimum $d$, has $u_*\cdot\mathbf r=1-2\lambda>d$ and is not in $C$.
 
 \step{1}{4} Statement 2(a).
@@ -255,7 +265,8 @@ $0\le s_0\le\arcsin h_j$. Write a unit vector of $Q_j$, after a phase, as $\cos 
 with $w\perp z$ a unit vector (possible since $\abs{\ip z{q}}^2=1-\sin^2s_0$). On this great circle
 $\varphi(s)=g_H(\gamma(s))$ has its minimum at $s=0$, an interior point, so $\varphi'(0)=0$; and
 $\varphi''\le\kappa_f+2b$ by H4 and step $\langle2\rangle1$. Taylor's formula with the mean-value
-remainder gives $\varphi(s_0)\le\varphi(0)+\tfrac12(\kappa_f+2b)s_0^2$.
+remainder gives $\varphi(s_0)\le\varphi(0)+\tfrac12(\kappa_f+2b)s_0^2$, and
+$s_0^2\le\arcsin(h_j)^2$ with $\kappa_f+2b\ge0$ (H4) gives the claim.
 \qedstep{2} \pf As in step $\langle1\rangle6$, $\roof_f(\rho)\ge\Tr(H\rho)+e(H)$, and
 $e(H)\ge\min_j[g_H(Q_j)-\tfrac12(\kappa_f+2b)\arcsin(h_j)^2]$.
 
@@ -306,7 +317,7 @@ $\abs{u_z^2-u_z'^2}\le2\abs{u_z-u'_z}\le4\operatorname{dist}$) and $\kappa_f=8$:
 $u_z=C\cos(2s-\phi_0)$ with $\abs C\le1$, so $y_Z^2=\tfrac{C^2}2(1+\cos(4s-2\phi_0))$ has second
 derivative at most $8$.
 (ii) $f(P)=-\sqrt{\bra1P\ket1}=-\operatorname{dist}(P,\ket0\bra0)$: $\roof_f(\rho)=-\sqrt{\bra1\rho\ket1}$
-(\texttt{rf-continuity}, first proof, step $\langle1\rangle6$), $m_f(t)=t$ (triangle inequality for
+(\texttt{rf-continuity}, proof, step $\langle1\rangle6$), $m_f(t)=t$ (triangle inequality for
 $\operatorname{dist}$), $\osc f=1$; H4 fails at the pole, so only Statement~2(c) applies.
 \end{remark}
 
@@ -320,7 +331,8 @@ basis of $V$ (exact kernel of a rational $\rho$). If $\rho$ is full rank but nea
 constant $1/(\lambda_{\min}-h^2)$ is large. One option is to run the programme at a nearby state
 $\rho'$ of smaller support or larger least eigenvalue and pay
 $K_f\norm{\sqrt{\rho'}-\sqrt\rho}_2$ on each end, with $K_f=\osc f+\operatorname{Lip}(f)$, by
-\texttt{rf-continuity} (Statement, Lipschitz case).
+\texttt{rf-continuity} (Statement ``The roof is Lipschitz in the Bures distance'' and its corollary;
+this needs $f$ Lipschitz).
 \end{remark}
 
 \begin{remark}[Cheap improvements, and what is not established]
@@ -347,10 +359,12 @@ about speed in $r$.
 \end{remark}
 
 \begin{remark}[Closest prior results]
-Carrijo, Cardoso and Avelar (2021), p.~3, Eqs.~(4)--(6), write the roof as a linear semi-infinite
-programme, list discretisation among the solution methods, and use a central cutting-plane algorithm
-that returns lower bounds at dual-feasible points; feasibility of a dual point there requires the
-global minimum of the adjusted cost over all rays, which they compute by a numerical global search.
+Carrijo, Cardoso and Avelar (2021; arXiv:2007.13818, local copy in \texttt{refs/}),
+p.~3, Eq.~(4), and p.~4, Eqs.~(5)--(6), write the dual of the roof as a linear semi-infinite
+programme, list discretisation among the solution methods (p.~3, Sec.~III.B), and use a central
+cutting-plane algorithm that returns lower bounds at dual-feasible points; feasibility of a dual
+point there requires the global minimum of the adjusted cost over all rays (Step~2 of their
+algorithm, p.~4), which they compute by a numerical global search (MATLAB's GlobalSearch).
 Their App.~B, Lemma~1, bounds the optimal dual matrices by $(r-1)\lambda_{\max}/\lambda_{\min}$ for
 costs in $[0,1]$. What the present node adds: feasibility of the discretised programme from the
 covering radius, with the exact qubit threshold; a bound on the steepness of the \emph{grid} dual,
@@ -361,7 +375,8 @@ Carrijo et al.) are not in \texttt{refs/}, so the two-sided bound is not claimed
 \end{remark}
 
 \paragraph{Check.} The numerical script \texttt{test/al-grid/check\_al-grid.py} (run as
-\texttt{bin/light -- .venv/bin/python test/al-grid/check\_al-grid.py}, about 25\,s) writes the full
+\texttt{bin/light -- .venv/bin/python test/al-grid/check\_al-grid.py --write-runs}, a few seconds;
+without the flag it writes to \texttt{scratch/al-grid/}) writes the full
 table to \texttt{runs/al-grid/al-grid-output.txt} and the summary below to
 \texttt{runs/al-grid/al-grid-summary.txt}. Qubit grids: Fibonacci points on the Bloch sphere with
 $n=8,32,\dots,8192$, the chart grids of Statement~4 with $\delta=\tfrac12,\tfrac14,\tfrac18$, and
@@ -376,7 +391,9 @@ Checked, with tolerance $10^{-9}$: $L\le\roof_f(\rho)\le U$ for the plan's form,
 both forms of Statement~3(a) with the solver's $H$; $\osc y_H\le b_*$; $\Tr(H\rho)=U$; the exact
 feasibility threshold of Statement~1 (the state $(d\mp10^{-3})u_*$ is inside, resp.\ outside, and
 20 random states with $\abs{\mathbf r}<d$ are inside, for each grid); the repair of Statement~3(b)
-after a relative perturbation $10^{-6}$ of the weights (seed 81); Statement~5; and a qutrit sanity check
+after a relative perturbation $10^{-6}$ of the weights (seed 81), with $\max f$ over all rays; Statement~5
+and its boundary case; Statement~1 for 30 random non-diagonal qutrit states with
+$\lambda_{\rm low}>h^2$ on each of two chart grids; and a qutrit sanity check
 with the chart grid of Statement~4 ($f=y_A^2$, $A=\operatorname{diag}(1,0,-1)$, diagonal
 $\rho=\operatorname{diag}(0.38,0.33,0.29)$, exact roof $\Tr(A\rho)^2$: Jensen's inequality from below, and from above the rays of
 $\sqrt{3\rho}\,u_k$ with weights $\tfrac13$, $u_k$ the discrete Fourier basis, each of which has
@@ -396,6 +413,77 @@ optimal ensembles here lie on a circle of the Bloch sphere, which a grid approac
 order $h^2$, a heuristic not proved). So the width of the bracket is the error of the lower end, and
 the solver's dual is less steep than the a priori $b_*$. This is numerical, not certified.
 
+
+\paragraph{On the circle.} On the rebit (dictionary, ``The rebit'') only real rays $P(\theta)$ are
+allowed, the witnesses are real symmetric matrices, with symbol $y(\theta)=a+\operatorname{Re}(\bar
+b\,e^{\ii\theta})$ and steepness $\osc y=2\abs b$, and the roof is the rebit roof $\roof^{\R}_f(m)$.
+Every step of the proof above goes through word for word with real vectors and real symmetric
+matrices: the top eigenvector in step $\langle2\rangle1$ of $\langle1\rangle1$ is real, and the only
+great circle of real rays is the circle itself, on which $s=\theta/2$. (This reading is ours and has
+not been reviewed separately.) Take the regular grid of $G$ Bloch angles $2\pi j/G$, which is the
+last row of \texttt{rb-toeplitz}, Statement~5. A real ray is at Bloch angle at most $\pi/G$ from the
+grid, so the covering radius among real rays is $h=\sin(\pi/2G)$, and
+\[
+  1-2h^2=\cos(\pi/G)=r_G,\qquad \lambda_{\min}-h^2=\tfrac12\,(r_G-\abs m).
+\]
+So Statement~1 on the circle says that the largest centred disc in the grid polygon has radius
+$r_G$, the feasibility condition $\abs m<r_G$ of \texttt{rb-toeplitz}, Statement~5. With
+$B=\max\abs{f''(\theta)}$, H4 holds with $\kappa_f=4B$ (since $\dd^2/\dd s^2=4\,\dd^2/\dd\theta^2$)
+and $\arcsin h=\pi/2G$, and Statement~2(d) reads
+\[
+  0\le V_G-\roof^{\R}_f(m)\le\Big(\frac{\pi}{2G}\Big)^2\big(2B+b_*\big),\qquad
+  b_*=\frac{2(M_G-V_G)}{r_G-\abs m}\le\frac{2\osc f}{r_G-\abs m},
+\]
+with $V_G$ the grid value. With $\osc f$ in place of $M_G-V_G$ this is \emph{exactly} the grid
+estimate of \texttt{rb-toeplitz}, Statement~5, $\frac{(2\pi/G)^2}8\big(B+\osc f/(r_G-r_0)\big)$,
+including its constant; with $M_G-V_G$ it is slightly better. The two proofs are different:
+\texttt{rb-toeplitz} rounds an optimal measure onto the grid and corrects its mean (the primal side),
+this node bounds the steepness of the grid's witness (the dual side). For an irregular grid with
+largest gap $h_\theta<\pi$ the covering radius is $\sin(h_\theta/4)$ and $1-2h^2=\cos(h_\theta/2)$,
+again the replacement made in \texttt{rb-toeplitz}, Statement~5. Its sharp example,
+$f=\cos^2\theta$ at $m=0$ on grids with $G=4j+2$, has $V_G-\roof^{\R}_f=\sin^2(\pi/G)$; there
+$M_G-V_G=\cos^2(\pi/G)$ and the bound above is $(1+\tfrac12\cos(\pi/G))(\pi/G)^2$, so the a priori
+bound is too large by a factor tending to $3/2$, and the order $G^{-2}$, that is $h^2$, cannot be
+improved on the circle. The other row of \texttt{rb-toeplitz}, Statement~5, polynomial densities
+of degree $M$ with error of order $M^{-2}$, has no counterpart here. On the circle a grid is also
+not needed for the lower end: for a polynomial cost the moment matrix of \texttt{rb-toeplitz},
+Statement~3, gives the roof itself.
+
+\emph{Check (numerical).} \texttt{test/al-grid/check\_al-grid\_circle.py} (run with
+\texttt{--write-runs}, a few seconds) writes \texttt{runs/al-grid/al-grid-circle.txt}. For
+$G=6,10,\dots,1026$ it confirms $1-2h^2=r_G$ and the feasibility threshold just inside and outside
+$r_G$; for the four polynomial costs of the rebit code (\texttt{rb-numerics}: \texttt{sq},
+\texttt{c3}, \texttt{c4}, \texttt{q4}) at four interior Bloch numbers, with $B$ replaced by the
+provable bound $A_f=2\sum_\ell\ell^2\abs{\hat f_\ell}$ of \texttt{rb-toeplitz}, H3, it checks
+$V_G-E\le\roof^{\R}_f(m)\le V_G$ for the bound $E$ above, against the rebit roof computed by
+\texttt{src/rebit} (Toeplitz matrix, grid programme and hull, which agree with each other); that
+$E$ never exceeds the bound of \texttt{rb-toeplitz}; the lower end of Statement~3(a), smooth form,
+with the grid programme's own witness; that the witness's steepness $2\abs b$ is at most $b_*$; and
+the sharp example, with $V_G=\sin^2(\pi/G)$ and the ratio tending to $3/2$. The gap $V_G-\roof^{\R}_f$
+is not monotone in $G$ (it depends on where the contacts fall between grid angles), but $G^2$ times
+it stays bounded, as the file shows.
+
+\paragraph{On the sphere.} The examples of this node are already qubit examples (dictionary,
+``The qubit''): Statement~1 is exact there, as on the circle, with the largest centred ball of
+radius $1-2h^2$. Two things are different from the circle.
+
+(1) \emph{A grid on the circle is not a grid on the sphere.} As a set of qubit rays, every grid of
+real rays has covering radius at least $1/\sqrt2$: the two points $\pm\hat y$ of the sphere are at Bloch
+angle $\pi/2$, hence at distance $1/\sqrt2$, from every real ray. So $h^2=\tfrac12\ge\lambda_{\min}$
+for every qubit state, Statement~2 never applies, and the grid value is an upper bound on the rebit
+roof $\roof^{\R}_f(m)$, which can be strictly larger than the qubit roof (\texttt{rb-real},
+Statement~1 and the example that opens that node: a cost that is one on the circle and zero at the
+poles $\pm\hat y$). The two-pole grid of Statement~5 is the smallest such grid: its two rays are the
+Bloch angles $0$ and $\pi$ of the circle.
+
+(2) \emph{The grid value converges faster on the sphere for the costs of the check.} On the circle
+the gap $V_G-\roof^{\R}_f$ is of exact order $h^2$ in the sharp example. On the sphere, for the costs
+and states of the check, the fitted order of $U-\roof_f$ lies between about $3$ and $4$ in $h$
+(summary above). The circle example $\cos^2\theta$ is the restriction of the qubit cost $y_Z^2$; on
+the circle its cheapest preparations of the centre use two points, which a grid misses at
+distance of order $h$, paying order $h^2$, while on the sphere they use any points of a whole
+circle, near which there are grid points much closer. This explanation is a heuristic, not proved;
+the a priori bound of Statement~2(d) is $O(h^2)$ on both.
 
 \begin{remark}[Proposed dictionary entries]
 \emph{Grid, covering radius, grid programme, grid-feasible witness}: as in H3 and the paragraph after
