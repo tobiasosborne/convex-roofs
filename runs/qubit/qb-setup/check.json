@@ -1,0 +1,90 @@
+{
+ "seed": 50921,
+ "command": "bin/light -- .venv/bin/python -B runs/qubit/qb-setup/check.py",
+ "commit": "b4e9463bfd188c3022f9f36ed0b78c4414b4e783",
+ "S1": {
+  "cases": 50,
+  "spectrum_max_error": 4.440892098500626e-16,
+  "two_point_mean_max_error": 1.1102230246251565e-16,
+  "spread_identity_max_error": 5.100087019371813e-16
+ },
+ "S2": {
+  "cases": 40,
+  "centre_cases": 10,
+  "sum_of_effects_max_error": 2.562520731671661e-15,
+  "second_singular_value_max": 5.630954077503522e-16,
+  "prepared_state_max_error": 1.9991268974104532e-15,
+  "centre_mean_and_effect_max_error": 3.608224830031759e-16
+ },
+ "S3": {
+  "cases": 30,
+  "space": "C^3 x C^3",
+  "distance_from_support_max": 1.5873279077766994e-15,
+  "unit_length_max_error": 2.220446049250313e-16,
+  "mean_max_error": 1.4432899320127035e-15,
+  "change_of_basis_is_a_rotation_max_error": 1.4432899320127035e-15
+ },
+ "S4": {
+  "two_distinct": {
+   "q_matrix_max_abs": 1.0,
+   "discriminant_abs": 1.0,
+   "root_concurrences": [
+    0.0,
+    0.0
+   ]
+  },
+  "double": {
+   "q_matrix_max_abs": 0.9999999999999998,
+   "discriminant_abs": 0.0,
+   "root_concurrences": [
+    0.0,
+    0.0
+   ]
+  },
+  "all_products": {
+   "q_matrix_max_abs": 0.0,
+   "discriminant_abs": 0.0
+  },
+  "random_two_qubit": {
+   "cases": 100,
+   "root_nonproduct_weight_max": 0.0,
+   "smallest_discriminant_abs": 0.06661244672221021
+  },
+  "none_2x3_example": {
+   "min_nonproduct_weight": 0.2499999999999999,
+   "predicted": 0.25
+  },
+  "random_2x3": {
+   "cases": 10,
+   "min_nonproduct_weight_min": 0.018696628504890844,
+   "values": [
+    0.019990764966511865,
+    0.032221350495384216,
+    0.04171520116647531,
+    0.057491987027114444,
+    0.04775671155292682,
+    0.02291756435249226,
+    0.12132092976387887,
+    0.018696628504890844,
+    0.022315126710625743,
+    0.026514411098746637
+   ]
+  },
+  "random_3x3": {
+   "cases": 10,
+   "min_nonproduct_weight_min": 0.047140446424949745,
+   "values": [
+    0.11810279802424495,
+    0.06656767977046896,
+    0.13537513600372686,
+    0.22503008466422925,
+    0.15034950289143512,
+    0.10389834821247212,
+    0.10671916188131358,
+    0.1723494189825614,
+    0.047140446424949745,
+    0.16903925972802258
+   ]
+  }
+ }
+}

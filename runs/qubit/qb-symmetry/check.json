@@ -1,0 +1,212 @@
+{
+ "seed": 77141,
+ "command": "bin/light -- .venv/bin/python -B runs/qubit/qb-symmetry/check.py",
+ "commit": "b4e9463bfd188c3022f9f36ed0b78c4414b4e783",
+ "S1": {
+  "cases": 60,
+  "sphere_to_sphere_max": 4.440892098500626e-16,
+  "chord_weight_max": 4.440892098500626e-16,
+  "composition_and_inverse_max": 3.774758283725532e-15,
+  "scalar_multiple_max": 3.3306690738754696e-16,
+  "mobius_chart_max": 1.2533783659293604e-13
+ },
+ "S2": {
+  "cases": 60,
+  "relative_distance_change_max": 5.979280933055427e-14,
+  "least_jacobian_determinant": 5.04440712180723e-05
+ },
+ "S3": {
+  "cases": 40,
+  "two_points_to_poles_max": 9.84638490382665e-14,
+  "diagonal_push_formula_max": 3.552713678800501e-15,
+  "boost_max": 2.886579864025407e-15,
+  "real_multiple_keeps_disc_max_ny": 7.923820309479872e-16,
+  "generic_complex_moves_disc_least_of_max_ny": 0.29092620522901425
+ },
+ "S4": {
+  "cases": 24,
+  "grid_points": 3000,
+  "pulled_back_law_mean_max": 3.83026943495679e-15,
+  "pulled_back_law_cost_max": 5.684341886080802e-14,
+  "lp_with_atoms_minus_formula_min": -4.505729123138735e-12,
+  "lp_with_atoms_minus_formula_max": 1.865174681370263e-13,
+  "lp_grid_only_minus_formula_min": 0.00024810500933014623,
+  "lp_grid_only_minus_formula_max": 0.011240400746512336,
+  "rows": [
+   {
+    "pure": true,
+    "formula": 3.8431143701538693,
+    "lp_with_atoms_minus_formula": -1.3322676295501878e-15
+   },
+   {
+    "pure": true,
+    "formula": -2.914508702216695,
+    "lp_with_atoms_minus_formula": 6.661338147750939e-14
+   },
+   {
+    "pure": true,
+    "formula": 3.3616024471007875,
+    "lp_with_atoms_minus_formula": 4.440892098500626e-15
+   },
+   {
+    "pure": false,
+    "formula": -0.3586208485405226,
+    "lp_with_atoms_minus_formula": -1.27675647831893e-15,
+    "lp_grid_only_minus_formula": 0.0010673565333018664
+   },
+   {
+    "pure": false,
+    "formula": -7.045590004612956,
+    "lp_with_atoms_minus_formula": -1.9539925233402755e-14,
+    "lp_grid_only_minus_formula": 0.0024050339793024733
+   },
+   {
+    "pure": false,
+    "formula": 1.408328044238191,
+    "lp_with_atoms_minus_formula": -6.661338147750939e-16,
+    "lp_grid_only_minus_formula": 0.00042828454624643797
+   },
+   {
+    "pure": false,
+    "formula": 4.230573787237045,
+    "lp_with_atoms_minus_formula": -4.505729123138735e-12,
+    "lp_grid_only_minus_formula": 0.0012565160822530785
+   },
+   {
+    "pure": false,
+    "formula": 2.1659048355405255,
+    "lp_with_atoms_minus_formula": -5.773159728050814e-15,
+    "lp_grid_only_minus_formula": 0.0032386319792974128
+   },
+   {
+    "pure": false,
+    "formula": 4.232464079214155,
+    "lp_with_atoms_minus_formula": 1.865174681370263e-13,
+    "lp_grid_only_minus_formula": 0.00024810500933014623
+   },
+   {
+    "pure": false,
+    "formula": -1.062946702089927,
+    "lp_with_atoms_minus_formula": -8.215650382226158e-15,
+    "lp_grid_only_minus_formula": 0.0006832994049918995
+   },
+   {
+    "pure": false,
+    "formula": -1.7065598878041746,
+    "lp_with_atoms_minus_formula": 2.2426505097428162e-14,
+    "lp_grid_only_minus_formula": 0.0014786041124050797
+   },
+   {
+    "pure": false,
+    "formula": 4.925439057385249,
+    "lp_with_atoms_minus_formula": 1.234568003383174e-13,
+    "lp_grid_only_minus_formula": 0.001642295568506924
+   },
+   {
+    "pure": false,
+    "formula": 3.817743514119985,
+    "lp_with_atoms_minus_formula": 2.842170943040401e-14,
+    "lp_grid_only_minus_formula": 0.002870621179319688
+   },
+   {
+    "pure": false,
+    "formula": -3.1451892537407082,
+    "lp_with_atoms_minus_formula": 1.3322676295501878e-15,
+    "lp_grid_only_minus_formula": 0.0032179386920723196
+   },
+   {
+    "pure": false,
+    "formula": 0.7029009987863063,
+    "lp_with_atoms_minus_formula": -4.6074255521943996e-14,
+    "lp_grid_only_minus_formula": 0.0021527695919635326
+   },
+   {
+    "pure": false,
+    "formula": -4.211177155449318,
+    "lp_with_atoms_minus_formula": -2.842170943040401e-14,
+    "lp_grid_only_minus_formula": 0.011240400746512336
+   },
+   {
+    "pure": false,
+    "formula": -6.505071844666977,
+    "lp_with_atoms_minus_formula": -6.217248937900877e-15,
+    "lp_grid_only_minus_formula": 0.006606128144992951
+   },
+   {
+    "pure": false,
+    "formula": 1.6307583869705882,
+    "lp_with_atoms_minus_formula": -5.284661597215745e-14,
+    "lp_grid_only_minus_formula": 0.002702742815883452
+   },
+   {
+    "pure": false,
+    "formula": -22.942312014209996,
+    "lp_with_atoms_minus_formula": -4.867217739956686e-13,
+    "lp_grid_only_minus_formula": 0.0004326844804474206
+   },
+   {
+    "pure": false,
+    "formula": -6.616468120888368,
+    "lp_with_atoms_minus_formula": -7.993605777301127e-15,
+    "lp_grid_only_minus_formula": 0.005695119464713905
+   },
+   {
+    "pure": false,
+    "formula": 1.3960884080522369,
+    "lp_with_atoms_minus_formula": 3.3306690738754696e-15,
+    "lp_grid_only_minus_formula": 0.0006148460578232484
+   },
+   {
+    "pure": false,
+    "formula": -5.965097872000064,
+    "lp_with_atoms_minus_formula": 4.973799150320701e-14,
+    "lp_grid_only_minus_formula": 0.0018722814202574156
+   },
+   {
+    "pure": false,
+    "formula": -4.9152174914482,
+    "lp_with_atoms_minus_formula": -6.217248937900877e-15,
+    "lp_grid_only_minus_formula": 0.0015684178020674011
+   },
+   {
+    "pure": false,
+    "formula": 0.29412364686600523,
+    "lp_with_atoms_minus_formula": -2.9976021664879227e-15,
+    "lp_grid_only_minus_formula": 0.0008497200161451945
+   }
+  ]
+ },
+ "S5": {
+  "cases": 40,
+  "vdd_eq2_and_logical_push_max": 1.6892341886398654e-08,
+  "product_rays_to_product_rays_max": 0.0,
+  "quadratic_form_rescaling_max": 1.4383281002407285e-14,
+  "canonical_roof_vs_wootters_max": 1.6653345369377348e-15,
+  "general_rank_two_via_poles_vs_wootters_max": 1.974849012098545e-08,
+  "transformed_canonical_roof": {
+   "cases": 10,
+   "lp_with_atoms_minus_formula_min": -4.126476937926782e-12,
+   "lp_with_atoms_minus_formula_max": 3.3084646133829665e-13,
+   "lp_grid_only_minus_formula_min": 1.2189730247413877e-07,
+   "lp_grid_only_minus_formula_max": 7.342026775392085e-05,
+   "pulled_back_law_cost_abs_max": 6.661338147750939e-14
+  },
+  "rescaling_test": {
+   "diagonal": {
+    "ratio_min": 1.2539936203984448,
+    "ratio_max": 1.2539936203984459,
+    "abs_det": 1.2539936203984454
+   },
+   "antidiagonal": {
+    "ratio_min": 1.370583817210753,
+    "ratio_max": 1.370583817210754,
+    "abs_det": 1.3705838172107536
+   },
+   "hadamard": {
+    "ratio_min": 0.04414640434003399,
+    "ratio_max": 15.81714703622095,
+    "abs_det": 0.9999999999999999
+   }
+  }
+ }
+}
