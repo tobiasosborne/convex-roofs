@@ -12,3 +12,4 @@ A reading less than five minutes old counts as the check for a dispatch (the too
 | 09:19:17 | go (2%/10.3%, +8.3) | go (40%/53.5%, +13.5) | go (weekly 37%/43.8%, +6.4; 5-h 12%) | go-ish: weekly 24%/34.1% (+10.1), session cap 2% | Opus: page 1 revision r1 |
 | 09:25 | (09:19 reading) | | go | | Neon: ideas |
 | 09:27:28 | go (2%/10.4%, +8.4) | go (41%/53.5%, +12.5) | go (weekly 40%/43.9%, **+4.1**, falling fast; 5-h 20%) | go (weekly 24%/34.2%, +10.2) | Opus: figures |
+| 09:28 | (09:27 reading) | go | | | Opus: review rb-shape; Astra: rb-bosons |

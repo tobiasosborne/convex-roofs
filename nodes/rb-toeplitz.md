@@ -1,9 +1,8 @@
 ---
 id: "rb-toeplitz"
 title: "The cost of a circle ensemble from its first moments"
-status: "draft"
-status_note: "Not yet reviewed."
-depends: "Dictionary entries on polynomial costs, ensembles and witnesses. The circle moment lemmas are derived here."
+status: "accepted"
+depends: "Dictionary entries on polynomial costs, ensembles and witnesses, and § “The rebit” of `dictionary.tex`. Statement 3 of [rf-duality]{.node} gives the general supporting-plane result for comparison. The circle proof is self-contained."
 source: "nodes/rb-toeplitz.md"
 ---
 
@@ -11,7 +10,7 @@ At the centre of the rebit disc, a fair coin can prepare two opposite points. Ev
 
 ::: {.hyp #H1}
 
-A rebit has state $\rho=(I+zZ+xX)/2$ and Bloch number $m=z+ix$ in the closed unit disc. At a pure state $P(\theta)$ this number is $w=e^{i\theta}$. A probability measure $\mu$ on the circle has moments $c_\ell=\int w^\ell\,d\mu$, with $c_0=1$ and $c_{-\ell}=\overline{c_\ell}$. Integrating the two coordinates of $P(\theta)$ shows that $\mu$ prepares $\rho$ exactly when $c_1=m$.
+A rebit has state $\rho=(I+zZ+xX)/2$ and Bloch number $m=z+ix$ in the closed unit disc. At a pure state $P(\theta)$ this number is $w=e^{i\theta}$. A probability measure $\mu$ on the circle has Fourier coefficients (moments) $c_\ell=\int w^\ell\,d\mu$, with $c_0=1$ and $c_{-\ell}=\overline{c_\ell}$. Integrating the two coordinates of $P(\theta)$ shows that $\mu$ prepares $\rho$ exactly when $c_1=m$.
 
 :::
 
@@ -25,7 +24,7 @@ The real cost $f(\theta)=\sum_{\ell=-k}^k\widehat f_\ell e^{i\ell\theta}$ has de
 
 ::: {.statement title="1. A nonnegative polynomial on the circle is a square"}
 
-For any real trigonometric polynomial $t$ of degree at most $k$, $t(\theta)\ge0$ at every angle if and only if $t(\theta)=|q(e^{i\theta})|^2$ for an ordinary polynomial $q$ of degree at most $k$. A nonzero $t$ has at most $k$ distinct circle zeros.
+Let $k\ge0$ be an integer. For any real trigonometric polynomial $t$ of degree at most $k$, $t(\theta)\ge0$ at every angle if and only if $t(\theta)=|q(e^{i\theta})|^2$ for an ordinary polynomial $q$ of degree at most $k$. A nonzero nonnegative $t$ has at most $k$ distinct circle zeros.
 
 :::
 
@@ -48,7 +47,7 @@ A root on the circle has even multiplicity.
 
 ::: pf
 
-At $w_0=e^{i\theta_0}$ write $p(w)=(w-w_0)^s h(w)$ with $h(w_0)\ne0$. Since $e^{i(\theta_0+u)}-w_0=iw_0u+O(u^2)$, the real function $t(\theta_0+u)=e^{-id(\theta_0+u)}p(e^{i(\theta_0+u)})$ has leading term $C u^s$ with real $C\ne0$. An odd $s$ would give opposite signs on the two sides.
+At $w_0=e^{i\theta_0}$ write $p(w)=(w-w_0)^s h(w)$ with $h(w_0)\ne0$. Since $e^{i(\theta_0+u)}-w_0=iw_0u+O(u^2)$, the real function $t(\theta_0+u)=e^{-id(\theta_0+u)}p(e^{i(\theta_0+u)})$ has leading term $C u^s$ with $C\ne0$. The coefficient $C=\lim_{u\to0}t(\theta_0+u)/u^s$ is real because the quotient is real for real $u\ne0$. An odd $s$ would give opposite signs on the two sides.
 
 :::
 :::
@@ -76,7 +75,7 @@ The construction gives the factor at the actual degree. A squared modulus is non
 
 ::: {.statement title="2. Which moment lists come from measures"}
 
-Given $c_0=1$, $c_1,\ldots,c_k\in\mathbb C$ and $c_{-\ell}=\overline{c_\ell}$, there is a probability measure with these moments exactly when
+Let $k\ge0$ be an integer. Given $c_0=1$, $c_1,\ldots,c_k\in\mathbb C$ and $c_{-\ell}=\overline{c_\ell}$, there is a probability measure with these moments exactly when
 $$
 \mathbb T_k(c)\succeq0,\qquad
 [\mathbb T_k(c)]_{jl}=c_{l-j}\quad(0\le j,l\le k).
@@ -104,13 +103,15 @@ For $v=(v_0,\ldots,v_k)^T$ write $v(w)=\sum_j v_j w^j$. Even before a measure ha
 
 The possible finite positive sums of moment vectors form a closed convex cone.
 
+::: pf
+
 ::: {.step #p2-s2-1}
 
 The convex hull $B$ of $s(w)=(1,w,\ldots,w^k)$ on the unit circle is compact.
 
 ::: pf
 
-Use real coordinates $(c_0,\operatorname{Re}c_1,\operatorname{Im}c_1,\ldots)$. In the hyperplane $c_0=1$ any finite convex combination with more than $2k+1$ positive weights has an affine dependence among its points. Thus some real numbers $\alpha_i$, of both signs, obey $\sum_i\alpha_i=0$ and $\sum_i\alpha_i s(w_i)=0$. Subtract $t\alpha_i$ from each weight $p_i$, taking $t=\min_{\alpha_i>0}p_i/\alpha_i$. The new weights give the same point and one fewer positive weight. Iterating shows $B$ is the continuous image of $2k+1$ circle points and their closed simplex of weights, a compact set.
+Use real coordinates $(c_0,\operatorname{Re}c_1,\operatorname{Im}c_1,\ldots)$. In the hyperplane $c_0=1$ any finite convex combination with more than $2k+1$ positive weights has an affine dependence among its points. Thus some real numbers $\alpha_i$, of both signs, obey $\sum_i\alpha_i=0$ and $\sum_i\alpha_i s(w_i)=0$. Subtract $t\alpha_i$ from each weight $p_i$, taking $t=\min_{\alpha_i>0}p_i/\alpha_i$. The new weights give the same point and at least one fewer positive weight. Iterating shows $B$ is the continuous image of $2k+1$ circle points and their closed simplex of weights, a compact set.
 
 :::
 :::
@@ -123,6 +124,16 @@ The cone $K=\{s b:s\ge0,\ b\in B\}$ is closed, including at zero mass.
 
 If $s_n b_n$ converges, its first coordinate $s_n$ converges to a finite $s\ge0$. Some subsequence of $b_n$ converges in $B$, so the original limit belongs to $K$. Its only member of mass zero is zero.
 
+:::
+:::
+
+::: {.step .qed}
+
+::: pf
+
+For $s_1 b_1,s_2 b_2\in K$ with $s=s_1+s_2>0$, convexity of $B$ gives $(s_1 b_1+s_2 b_2)/s\in B$, so the sum belongs to $K$. For $s=0$ the sum is zero. Since $K$ is also closed under nonnegative scaling, it is a convex cone, closed by step $\langle2\rangle2$.
+
+:::
 :::
 :::
 :::
@@ -157,7 +168,7 @@ $$
 R_f(m)=\min_{\substack{c_0=1,\ c_1=m\\\mathbb T_k(c)\succeq0}}
   \left(\widehat f_0+2\operatorname{Re}\sum_{\ell=1}^k\widehat f_\ell c_\ell\right).
 $$
-The objective is affine in the real variables, as are the entries of the single Hermitian matrix of size $k+1$ required to be positive semidefinite. Such an optimisation is called a semidefinite programme. Its dual maximises $y(m)$ over $y(u)=a+\operatorname{Re}(\bar b u)$, $a\in\mathbb R$, $b\in\mathbb C$, with $f(\theta)-y(e^{i\theta})\ge0$ everywhere. Both extrema are attained throughout the closed disc. In matrix form the dual condition is
+The objective is affine in the real variables, as are the entries of the single Hermitian matrix of size $k+1$ required to be positive semidefinite. Such an optimisation is called a semidefinite programme. Its dual maximises $y(m)$ over $y(u)=a+\operatorname{Re}(\bar b u)$, $a\in\mathbb R$, $b\in\mathbb C$, with $f(\theta)-y(e^{i\theta})\ge0$ everywhere. Both extrema are attained throughout the closed disc. In matrix form the dual condition asks for a Hermitian matrix $D$ satisfying
 $$
 D\succeq0,\qquad
 \sum_{j=0}^{k-\ell}D_{j+\ell,j}=\widehat{(f-y)}_\ell
@@ -242,7 +253,7 @@ The smallest slice showing why positivity matters has $k=2$ and $m=0$. Reorderin
 
 Under [H1]{.usehyp} and [H2]{.usehyp}, fix any optimal dual plane and a factor $f-y=|q|^2$. The circle zeros of $q$ are its contacts. A feasible measure is optimal exactly when it gives these contacts total mass one. For each optimal list $c^*$ one has $\mathbb T_k(c^*)q=0$.
 
-For a nonaffine cost every optimal measure is supported on at most $k$ points. In particular no optimal measure at an interior mean has a density with respect to angle. Some optimal measure uses at most three points for every cost. For $f(\theta)=\cos4\theta$ at the centre, all mixtures of the two fair diagonals of the square of minima are optimal. Any singular feasible moment list has a unique representing measure. Its atoms are precisely the zeros of the monic kernel polynomial of *least* degree, and its weights follow from linear equations.
+For a nonaffine cost every optimal measure is supported on at most $k$ points. Thus for such a cost no optimal measure at any mean in the closed disc has a density with respect to angle. Some optimal measure uses at most three points for every cost. For $f(\theta)=\cos4\theta$ at the centre, all mixtures of the two fair diagonals of the square of minima are optimal. Any singular feasible moment list has a unique representing measure. Its atoms are precisely the zeros of the monic kernel polynomial of *least* degree, and its weights follow from linear equations.
 
 :::
 
@@ -265,7 +276,7 @@ Three atoms suffice, and two can cost more.
 
 ::: pf
 
-By Statement 2 choose a finite optimal measure. Its mean belongs to the convex hull of its contacts in the plane. Apply the weight reduction in Statement 2, step $\langle2\rangle1$, in real dimension two to leave at most three weights. All retained points still have zero excess. For $f(\theta)=\cos3\theta$ and $m=0$, three equally weighted minima give $-1$. Any two-point law of mean zero is a fair antipodal pair, with average cost exactly zero. Throughout the open triangle of the three minima, the barycentric weights on those three points are positive and unique. No two of those points can prepare such a mean, and the compact set of two-point ensembles at fixed mean attains its minimum, so the two-atom gap there is strict.
+By Statement 2 choose a finite optimal measure. Its mean belongs to the convex hull of its contacts in the plane. Apply the weight reduction in Statement 2, step $\langle1\rangle2$, $\langle2\rangle1$, in real dimension two to leave at most three weights. All retained points still have zero excess. For $f(\theta)=\cos3\theta$ and $m=0$, three equally weighted minima give $-1$. Any two-point law of mean zero is a fair antipodal pair, with average cost exactly zero. Throughout the open triangle of the three minima, the barycentric weights on those three points are positive and unique. No two of those points can prepare such a mean, and the compact set of two-point ensembles at fixed mean attains its minimum, so the two-atom gap there is strict.
 
 :::
 :::
@@ -322,33 +333,41 @@ Steps $\langle1\rangle1$–$\langle1\rangle2$ give the support and count asserti
 
 ::: {.hyp #H3}
 
-For the density and approximation bounds take an interior mean $r_0=|m|<1$. A density is relative to $d\theta/(2\pi)$. Write $\omega=\max f-\min f$, $B=\|f''\|_\infty$ and $A_f=2\sum_{\ell=1}^k\ell^2|\widehat f_\ell|$. A polynomial density has degree at most $M\ge0$. A regular grid has $G\ge3$ equally spaced angles including zero.
+For the density and approximation bounds take an interior mean $r_0=|m|<1$. A density is relative to $d\theta/(2\pi)$. Write $\operatorname{osc} f=\max f-\min f$, $B=\|f''\|_\infty$ and $A_f=2\sum_{\ell=1}^k\ell^2|\widehat f_\ell|$. A polynomial density has degree at most $M\ge0$. A regular grid has $G\ge3$ equally spaced angles including zero.
 
 :::
 
 ::: {.statement title="5. Restricting the ensemble"}
 
-Under [H1]{.usehyp}–[H3]{.usehyp} the following table gives the values. Both error rates are analytic upper bounds, with the constants and feasibility conditions below. All statements in this node are **not yet reviewed**.
+Under [H1]{.usehyp}–[H3]{.usehyp} the following table gives the values. Both error rates are analytic upper bounds, with the constants and feasibility conditions below.
 
 | Measures allowed | Programme at fixed $c_1=m$ | Value |
 |:------------------|:---------------------------|:------|
 | All probability measures | $\mathbb T_k(c)\succeq0$, $c_0=1$ | $R_f(m)$, attained |
-| Square-integrable densities | $\mathbb T_k(c)\succ0$, $c_0=1$ | Infimum $R_f(m)$. An affine cost attains it. |
+| Square-integrable densities | $\mathbb T_k(c)\succ0$, $c_0=1$ | Infimum $R_f(m)$. It is attained exactly for affine costs. |
 | Nonnegative polynomial densities of degree $\le M$ | One positive matrix of size $M+1$ for the density, with prescribed mass and mean | Minimum $U_M$ for $r_0\le\lambda_M=\cos(\pi/(M+2))$. $U_M\downarrow R_f(m)$ with error $O(M^{-2})$ |
-| At most $n\ge1$ atoms with free positions | $\mathbb T_k(c)\succeq0$, $c_0=1$, $\operatorname{rank}\mathbb T_k(c)\le n$ | $n\ge3$ gives $R_f(m)$. Two atoms can cost more. The rank constraint can be nonconvex. |
+| At most $n\ge1$ atoms with free positions | $\mathbb T_k(c)\succeq0$, $c_0=1$, $\operatorname{rank}\mathbb T_k(c)\le n$ | $n\ge3$ gives $R_f(m)$. Two atoms can cost more. One atom is infeasible for an interior mean. The rank constraint can be nonconvex. |
 | Atoms on a fixed grid | Linear programme in nonnegative weights of total one and mean $m$ | Minimum $V_G$ on the grid polygon. For the regular grid the error is $O(G^{-2})$ at fixed interior $m$. |
 
 For the third row the objective is $L_c(f)$ with $c_\ell=0$ for $\ell>M$. For $M\ge1$ and $r_0\le\lambda_M$,
 $$
 0\le U_M-R_f(m)\le (1-\lambda_M)
-  \left(A_f+\frac{r_0\,\omega}{\lambda_M(1-r_0)}\right).
+  \left(A_f+\frac{r_0\,\operatorname{osc} f}{\lambda_M(1-r_0)}\right).
 $$
 For the last row put $r_G=\cos(\pi/G)$. For $r_0<r_G$,
 $$
 0\le V_G-R_f(m)\le\frac{(2\pi/G)^2}{8}
-       \left(B+\frac{\omega}{r_G-r_0}\right).
+       \left(B+\frac{\operatorname{osc} f}{r_G-r_0}\right).
 $$
 The grid estimate applies to any real twice continuously differentiable periodic cost. For an irregular grid whose largest angular gap is $h<\pi$, the same estimate holds with $2\pi/G$ replaced by $h$ and $r_G$ by $\cos(h/2)$. Outside the grid polygon the grid value is infeasible. At a pure mean only its own point mass is possible. A density is then infeasible at every degree, and a grid is feasible exactly when it contains that point.
+
+Both inverse-square orders are sharp for $f(\theta)=\cos^2\theta$ at $m=0$, where $R_f(0)=0$ and the restricted minima are
+$$
+\begin{aligned}
+U_M &= \tfrac12\left(1-\cos\frac{\pi}{\lfloor M/2\rfloor+2}\right) && (M\ge0),\\
+V_G &= \sin^2(\pi/G) && (G=4j+2,\ j=1,2,\ldots).
+\end{aligned}
+$$
 
 :::
 
@@ -357,6 +376,8 @@ The grid estimate applies to any real twice continuously differentiable periodic
 ::: {.step #p5-s1}
 
 A degree-$M$ density has a positive matrix description and its possible means form the disc of radius $\lambda_M$.
+
+::: pf
 
 ::: {.step #p5-s1-1}
 
@@ -379,11 +400,23 @@ From the square, $c_1=\sum_{j=0}^{M-1}v_j\bar v_{j+1}$. Its real part is the qua
 
 :::
 :::
+
+::: {.step .qed}
+
+::: pf
+
+Step $\langle2\rangle1$ gives the matrix programme and attainment. Step $\langle2\rangle2$ gives its exact range of feasible means.
+
+:::
+:::
+:::
 :::
 
 ::: {.step #p5-s2}
 
 Smearing each atom by $K_M$ has controlled cost and the mean can be kept exact.
+
+::: pf
 
 ::: {.step #p5-s2-1}
 
@@ -402,8 +435,18 @@ Before smearing, mix an optimal law with a point mass in the direction of $m$.
 
 ::: pf
 
-For $0<r_0\le\lambda_M$ the weight $\eta=r_0(1-\lambda_M)/[\lambda_M(1-r_0)]$ on the point $m/r_0$ lies in $[0,1]$ and makes the mean $m/\lambda_M$. For $m=0$ take $\eta=0$. This costs at most $\eta\omega$ extra. Step $\langle2\rangle1$ now restores exactly $m$. This gives the stated bound. Enlarging $M$ nests the density spaces, and $1-\lambda_M\le\pi^2/[2(M+2)^2]$. Thus the third row follows for each fixed $r_0<1$.
+For $0<r_0\le\lambda_M$ the weight $\eta=r_0(1-\lambda_M)/[\lambda_M(1-r_0)]$ on the point $m/r_0$ lies in $[0,1]$ and makes the mean $m/\lambda_M$. For $m=0$ take $\eta=0$. This costs at most $\eta\,\operatorname{osc} f$ extra. After smearing, the mean is exactly $m$ by step $\langle2\rangle1$.
 
+:::
+:::
+
+::: {.step .qed}
+
+::: pf
+
+Adding the cost bounds in steps $\langle2\rangle1$ and $\langle2\rangle2$ gives the displayed bound for $U_M-R_f(m)$. The density spaces are nested as $M$ increases, and $1-\lambda_M\le\pi^2/[2(M+2)^2]$, so $U_M$ decreases to $R_f(m)$ with the stated order at each fixed $r_0<1$.
+
+:::
 :::
 :::
 :::
@@ -425,14 +468,16 @@ The minimum number of atoms representing a list equals the matrix rank.
 
 ::: pf
 
-Each atom contributes one rank-one matrix. For a singular list, equality follows from Statement 4. For a positive definite $T=\mathbb T_k(c)$ take $u=u(1)$ as in Statement 3, and subtract $tuu^*$ with $t=1/(u^*T^{-1}u)$. Conjugating by $T^{-1/2}$ leaves the identity minus the orthogonal projector onto $T^{-1/2}u$, so the remainder is positive of rank $k$. It is still constant along diagonals. Its mass $1-t$ is positive since the remainder is nonzero and positive with constant diagonal. Divide by $1-t$, apply the singular case, then restore mass and add the removed atom. At most $k+1$ atoms result. This gives the rank test for *at most* $n$ and Statement 4 supplies the roof comparison.
+Each atom contributes one rank-one matrix. For a singular list, equality follows from Statement 4. For a positive definite $T=\mathbb T_k(c)$ take $u=u(1)$ as in Statement 3, and subtract $tuu^*$ with $t=1/(u^*T^{-1}u)$. Conjugating by $T^{-1/2}$ leaves the identity minus the orthogonal projector onto $T^{-1/2}u$, so the remainder is positive of rank $k$. It is still constant along diagonals. Its mass $1-t$ is positive since the remainder is nonzero and positive with constant diagonal. Divide by $1-t$, apply the singular case, then restore mass and add the removed atom. At most $k+1$ atoms result. This gives the rank test for *at most* $n$ and Statement 4 supplies the roof comparison. A single atom has mean on the circle, so it cannot prepare an interior state.
 
 :::
 :::
 
 ::: {.step #p5-s5}
 
-Rounding an optimal ensemble to a regular grid changes its cost and mean by at most second order in the mesh width.
+Rounding a probability measure to a regular grid changes its cost and mean by at most second order in the mesh width.
+
+::: pf
 
 ::: {.step #p5-s5-1}
 
@@ -440,21 +485,29 @@ Put $h=2\pi/G$. Round each angle to its two neighbouring grid angles with the li
 
 ::: pf
 
-At a point $a+t$ of an interval $[a,a+h]$, the endpoint displacements $-t,h-t$ have mean zero under weights $1-t/h,t/h$ and mean square $t(h-t)\le h^2/4$. Taylor's formula with bounded second derivative gives an absolute error at most $\|g''\|_\infty h^2/8$ for interpolating $g$. This also holds for a vector-valued $g$ by the integral remainder and the triangle inequality. Apply it to $f$ and to $e^{i\theta}$, whose second derivative has length one, then average the two estimates over the ensemble.
+At a point $a+t$ of an interval $[a,a+h]$, the endpoint displacements $-t,h-t$ have mean zero under weights $1-t/h,t/h$ and mean square $t(h-t)\le h^2/4$. Taylor's formula with bounded second derivative gives an absolute error at most $\|g''\|_\infty h^2/8$ for interpolating $g$. This also holds for a vector-valued $g$ by the integral remainder and the triangle inequality. Apply it to $f$ and to $e^{i\theta}$, whose second derivative has length one, then integrate the two estimates against the original probability measure.
 
 :::
 :::
 
 ::: {.step #p5-s5-2}
 
-The cost of correcting the mean is at most $\omega |m'-m|/(r_G-r_0)$.
+The cost of correcting the mean is at most $|m'-m|\,\operatorname{osc} f/(r_G-r_0)$.
 
 ::: pf
 
-The grid polygon contains the centred disc of radius $r_G$ because each side is at distance $r_G$ from zero. Write $s=r_G-r_0>0$ and $\delta=|m'-m|$. If $\delta>0$, the point $m+s(m-m')/\delta$ lies in that disc, so some grid weights prepare it. Mix those weights into the rounded ensemble with fraction $\delta/(s+\delta)$. The resulting mean is $m$, and the cost increases by at most $\omega\delta/s$. With $\delta=0$ no correction is needed. Together with the preceding step this gives the displayed grid bound. Feasibility on any fixed grid is exactly membership in its convex hull.
+The grid polygon contains the centred disc of radius $r_G$ because each side is at distance $r_G$ from zero. Write $s=r_G-r_0>0$ and $\delta=|m'-m|$. If $\delta>0$, the point $m+s(m-m')/\delta$ lies in that disc, so some grid weights prepare it. Mix those weights into the rounded ensemble with fraction $\delta/(s+\delta)$. The resulting mean is $m$, and the cost increases by at most $\delta\,\operatorname{osc} f/s$. With $\delta=0$ no correction is needed. Feasibility on any fixed grid is exactly membership in its convex hull.
 
-This construction rounds and corrects any ensemble. Taking the infimum over its initial cost gives the grid estimate for any twice continuously differentiable periodic $f$. For an irregular grid with largest gap $h<\pi$, every side subtends an angle $h'\le h$ and cuts off a cap at distance $\cos(h'/2)\ge\cos(h/2)$ from the origin. Both steps therefore apply with the stated replacements when $r_0<\cos(h/2)$. Counting grid points alone gives no convergence rate. For example, include $1,-1$ and take all other points within $\pi/6$ of either one. Mean zero is feasible for every such grid, but each point costs at least $3/4$ for $f(\theta)=\cos^2\theta$, whose roof there is zero.
+:::
+:::
 
+::: {.step .qed}
+
+::: pf
+
+Steps $\langle2\rangle1$ and $\langle2\rangle2$ round and correct any probability measure of mean $m$. Adding the two cost bounds and taking the infimum over such measures gives the grid estimate for any twice continuously differentiable periodic $f$. For an irregular grid with largest gap $h<\pi$, every side subtends an angle $h'\le h$ and cuts off a cap at distance $\cos(h'/2)\ge\cos(h/2)$ from the origin. Both steps therefore apply with the stated replacements when $r_0<\cos(h/2)$. Counting grid points alone gives no convergence rate. For example, include $1,-1$ and take all other points within $\pi/6$ of either one. Mean zero is feasible for every such grid, but each point costs at least $3/4$ for $f(\theta)=\cos^2\theta$, whose roof there is zero.
+
+:::
 :::
 :::
 :::
@@ -478,7 +531,7 @@ The formula includes $M=0,1$, when the second moment vanishes. The small-angle l
 
 ::: pf
 
-Statement 3 gives the first row. Steps $\langle1\rangle1$–$\langle1\rangle3$ give the density rows, step $\langle1\rangle4$ the atom row and step $\langle1\rangle5$ the grid row. The pure-state assertion is Statement 3, step $\langle1\rangle1$.
+Statement 3 gives the first row. Steps $\langle1\rangle1$–$\langle1\rangle3$ give the density rows, step $\langle1\rangle4$ the atom row and step $\langle1\rangle5$ the grid row. Step $\langle1\rangle6$ gives the exact values of $U_M$ and $V_G$ for $\cos^2\theta$ at the centre, showing that both inverse-square orders are sharp. The pure-state assertion is Statement 3, step $\langle1\rangle1$.
 
 :::
 :::
@@ -486,11 +539,13 @@ Statement 3 gives the first row. Steps $\langle1\rangle1$–$\langle1\rangle3$ g
 
 **Closest prior results.** Sanyal, Sottile and Sturmfels, *Orbitopes*, Theorem 5.2 and equation (5.2), give exactly the moment matrix in Statement 2. Their equation (5.4) in that proof is the square factorisation of Statement 1 (Fejér–Riesz). The moment criterion is the classical Carathéodory–Toeplitz theorem. Their Corollary 5.3 treats convex hulls of trigonometric curves and Corollary 5.4 identifies the proper faces through their circle points. The roof takes a fixed-first-moment slice and minimises the linear functional of the remaining moments. These passages were read in the existing local copy in `refs/sanyal-2011-orbitopes-0911.5436/paper.txt`. [*Orbitopes*, §5.1](https://arxiv.org/abs/0911.5436)
 
+The recovery of atoms from a kernel polynomial in Statement 4 is the idea behind Pisarenko’s method. The extremal density $K_M$ in Proof 5 is the Fejér–Korovkin kernel.
+
 ::: check
 
 **Check (numerical).** `test/rebit/rb-toeplitz/check_rb_toeplitz.py` writes `runs/rebit/rb-toeplitz/check.json`. On 24 random costs of degrees 2 through 5 and random interior states (seed 410276), the largest absolute difference between the matrix programme and a direct linear programme on 4096 angles was $3.380\times10^{-6}$. The grid weights matched mass and mean to $1.460\times10^{-12}$. For each case the script also lowers the grid dual plane by the interpolation error from Statement 5 and checks that the matrix value lies between this lower value and the grid cost, allowing $10^{-8}$ for numerical errors. Solver tolerances were $10^{-10}$ for the matrix programme and $10^{-9}$ for the grid programme.
 
-For a cubic with three prescribed contacts and an added affine cost, recovery from the *optimised* matrix gave maximum root and weight errors below $1.141\times10^{-12}$ and $1.533\times10^{-13}$. The file also records the two- and four-atom solutions of the square example, the antipodal gap for the cubic, an affine cost, a pure state, a small highest harmonic, a fourth-order circle zero, and separate eigenvalue and grid checks of the two sharp error formulas.
+For a cubic with three prescribed contacts and an added affine cost, recovery from the *optimised* matrix gave maximum root and weight errors below $1.141\times10^{-12}$ and $1.533\times10^{-13}$. The file also records the two- and four-atom solutions of the square example, the antipodal gap for the cubic, an affine cost, a pure state, a small highest harmonic, a fourth-order circle zero, and separate eigenvalue and grid checks of the two sharp error formulas. The round-1 reviewer also solved the matrix dual in Statement 3 directly and the polynomial-density programme in Statement 5 at nonzero interior means. The independent implementation and its results are described in `reviews/rb-toeplitz.md`.
 
 :::
 
@@ -500,12 +555,21 @@ A complex qubit has a whole sphere of pure states. Its ensemble must fix a third
 
 ## Proposed dictionary entries
 
-- $m=z+ix$ is the Bloch number of $\rho=(I+zZ+xX)/2$. A pure rebit $P(\theta)$ has $w=e^{i\theta}$.
-- $c_\ell(\mu)=\int e^{i\ell\theta}\,d\mu$ is a measure moment, $\widehat f_\ell=\int f(\theta)e^{-i\ell\theta}\,d\theta/(2\pi)$ a cost coefficient. Their pairing $L_c(f)=\sum_\ell\widehat f_\ell c_\ell$ is the average cost.
-- $\mathbb T_k(c)=(c_{l-j})_{0\le j,l\le k}$ is the circle moment matrix. A coefficient column $q$ stands for the ordinary polynomial $q(w)=\sum_j q_jw^j$.
-- $R_f(m)$ is the roof over real ensembles. Its affine circle witness is $y(u)=a+\operatorname{Re}(\bar b u)$. The Hermitian matrix $D$ represents the nonnegative difference $f-y$ by sums along its diagonals.
-- $U_M$ and $V_G$ are the restricted minima over degree-$M$ densities and $G$ grid angles. Their feasibility radii in Statement 5 are $\lambda_M$ (exact density disc) and $r_G$ (inscribed grid disc). The normalised density $K_M$ attains the largest real first moment $\lambda_M$, and $\kappa_\ell$ is its $\ell$th moment. The bound uses $r_0=|m|$, $\omega=\max f-\min f$, $B=\|f''\|_\infty$ and $A_f=2\sum_{\ell=1}^k\ell^2|\widehat f_\ell|$. These approximation symbols are local to the node.
+$L_c(f)=\sum_{\ell=-k}^k\widehat f_\ell c_\ell$ pairs a cost of degree at most $k$ with a list of Fourier coefficients. For a representing probability measure this is its average cost.
 
 ## Is this the natural form?
 
 Each matrix entry is an average of a product $\bar w^j w^l$. Testing positivity therefore tests precisely the quantities an ensemble must average nonnegatively. On the circle these squares exhaust the nonnegative polynomial costs. The same matrix that gives the minimum then identifies its atoms whenever the optimum is singular.
+
+## Review r1: responses
+
+1. Restricted the zero count in Statement 1 to nonzero nonnegative polynomials. For $k\ge1$, the sign-changing $\cos(k\theta)$ has $2k$ distinct circle zeros.
+2. Adopted $\operatorname{osc} f$, cited the dictionary’s rebit section, and identified the $c_\ell$ as Fourier coefficients in [H1]{.usehyp}. Only $L_c(f)$ is proposed for the dictionary.
+3. Quantified $k\ge0$ in both circle lemmas. The table now gives the attainment criterion for square-integrable densities and excludes a single atom at interior means.
+4. Stated the exact density and grid minima for $\cos^2\theta$ at the centre. The final step of Proof 5 cites the calculation establishing sharpness.
+5. Closed the four nested proofs with Q.E.D. steps, including the convexity argument for the cone of moment vectors.
+6. Wrote the grid rounding and mean correction for arbitrary probability measures throughout Proof 5.
+7. Justified the reality of the leading coefficient at a circle zero by its real-variable limit.
+8. Allowed for simultaneous zero weights in the reduction to a finite ensemble.
+9. Specified that $D$ is Hermitian, extended the density exclusion to the closed disc, and supplied the full reference to the weight-reduction step. Removed the stale review notices and identified [rf-duality]{.node} as a comparison in the dependency line.
+10. Named the classical constructions for atom recovery and the extremal density, and recorded which matrix programmes the independent reviewer solved directly.

@@ -29,6 +29,8 @@ Read `waves/wave-04-tasks/LOG.md` (running jobs and their task files); every del
 - ≈09:18Z: pipeline phase 1 done (Opus; `print/REPORT-W4-1.md`). Four rulings in; DESIGN.md §6 rewritten; `print/check/single.mjs` checks the single-file contract. Phase 2 (old documents, `bin/roofs-check`, README, SWITCH) waits until the first showing.
 - 09:26Z: core numerics done (Opus, 3f229c0). Seed's guess "2 atoms can be strictly worse inside the flat triangle of cos 3θ" now computed: true (≈0 against −1 at m = 0); the same for cos 4θ off its diagonals. Figures dispatched 09:28Z.
 - Gemini's weekly margin fell from +8.6 to +4.1 in 30 minutes (two Neon jobs): Neon used sparingly from here.
+- ≈09:33Z: `rb-shape` draft (Astra, 1642017): sharp bound Σ(r_j − 2) ≤ k − 2 on the corners of flat polygons; explicit roofs for quadratics, cos 3θ, cos 4θ; a quartic family where a square splits into two triangles. Reviewed by a fresh Opus (Neon saved: Gemini margin). `rb-toeplitz` **accepted** after the author's fixes.
+- Third decision to start a node early: `rb-bosons` (vital) to Astra, which is otherwise idle and wide.
 - Next: figures (Opus), then the summary (Opus prose) through the
   pipeline; critics on the figures and the page (Muse / Neon).
 
@@ -45,11 +47,12 @@ Read `waves/wave-04-tasks/LOG.md` (running jobs and their task files); every del
 
 | Node | Author | Reviewer | Rounds | Verdict |
 |---|---|---|---|---|
-| rb-toeplitz (vital) | Astra | Neon | 1 | ACCEPT (0 blockers, 0 majors; 6 minors, 4 nits, applied by the author without further review); `reviews/rb-toeplitz.md` |
+| rb-toeplitz (vital) | Astra | Neon | 1 | **accepted**: ACCEPT r1 (0 blockers, 0 majors; 6 minors, 4 nits, applied by the author); `reviews/rb-toeplitz.md` |
+| rb-shape (vital) | Astra | Opus (fresh) | 1 | review running |
 
 ## Claims that turned out false or were corrected
 
-- Seed §2 "contact set has at most k points": needs f − y ≢ 0 (an affine cost touches everywhere); seed §5 "quadratics: 2 atoms": needs |m| < 1 (Astra, numerics, 09:07Z). Both are edge-case precisions, not errors of substance.
+- Seed §2 "contact set has at most k points": needs f − y ≢ 0 (an affine cost touches everywhere); seed §5 "quadratics: 2 atoms": needs |m| < 1 (Astra, numerics, 09:07Z). Both are edge-case precisions, not errors of substance (confirmed independently by `rb-shape`).
 - Seed §2 "the atoms are read off as the roots of a kernel vector": an arbitrary kernel vector of the optimal Toeplitz matrix can have extra roots on the circle; the least-degree kernel polynomial gives exactly the atoms. An affine cost can have a full-rank optimal matrix (`rb-toeplitz`, draft, 09:09Z).
 - Seed §3 rates `[GUESS]` 1/M² (polynomial densities) and 1/G² (grids): proved, with matching examples at fixed interior means; for irregular grids the bound depends on the largest gap and adding points alone can leave a fixed error (`rb-toeplitz`, draft).
 
