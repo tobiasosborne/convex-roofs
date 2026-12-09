@@ -7,7 +7,7 @@ Muse = `muse` `muse-wonder-full-1.0` high. At most one Neon and one Muse running
 
 | Time (UTC) | Job | Task file | Target | Task id (suffix) | Outcome |
 |---|---|---|---|---|---|
-| 09:01 | numerics, core (`src/rebit/`) | num-core.md | Opus | …5accb99 | running |
+| 09:01 | numerics, core (`src/rebit/`) | num-core.md | Opus | …5accb99 | done 09:26; committed 3f229c0; 23 tests; three methods within core ≤ 4.2e-10; three implementations agree ≤ 1.9e-13; 2-atom gap inside c3 triangle confirmed (≈0 vs −1 at m=0); same for c4 off diagonals |
 | 09:01 | numerics, independent (dual exchange) | num-astra.md | Astra | …8770e68 | done 09:07; 2885 rows, err_est ≤ 5.9e-11; closed forms agree to 3.8e-15; 24 tests pass; two seed caveats (affine cost; pure state = 1 atom) |
 | 09:01 | numerics, independent (chords and triangles) | num-neon.md | Neon | …a0651e | done 09:12; 2885 rows, interval-certified, err ≤ 2.7e-13; 31 tests; agrees with Astra to 1.8e-13 (q4), ≤ 4.2e-15 elsewhere; c3/c4 outer chords parallel; q4: two flat triangles joined by a ruled bridge |
 | 09:01 | pipeline phase 1 (rulings, native Markdown, figures, single file) | pipe-1.md | Opus | …e00c91c | done ≈09:18; committed (see report); native fixture → PDF and single file, no warning; dictionary 0 warnings; nodes 0 unresolved refs; tex2md --all stops on an-curvature.tex:1 (3-argument nodehead) |
@@ -19,3 +19,4 @@ Muse = `muse` `muse-wonder-full-1.0` high. At most one Neon and one Muse running
 | 09:20 | page 1 revision after critique r1 | web-roof-r2.md | Opus | …6a8bc | running |
 | 09:25 | rb-toeplitz: apply r1 minors | rb-toeplitz-fix1.md | Astra | …c77c | running |
 | 09:25 | ideas: what the rebit list misses | ideas-neon.md | Neon | …b155 | running |
+| 09:28 | figures 1–4 | fig-1.md | Opus | …1c42 | running |

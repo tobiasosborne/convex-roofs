@@ -27,15 +27,17 @@ Read `waves/wave-04-tasks/LOG.md` (running jobs and their task files); every del
 - 09:14Z: Neon's table agrees with Astra's (max 1.8e-13). Neon reviews `rb-toeplitz` r1.
 - ≈09:15Z: page 1 "The roof on a circle" done (Opus, ea30942). Four linked views; hull of 360 samples refined by Newton with certified bounds. Muse critic r1 dispatched ≈09:16Z.
 - ≈09:18Z: pipeline phase 1 done (Opus; `print/REPORT-W4-1.md`). Four rulings in; DESIGN.md §6 rewritten; `print/check/single.mjs` checks the single-file contract. Phase 2 (old documents, `bin/roofs-check`, README, SWITCH) waits until the first showing.
-- Next, when the core numerics land: figures (Opus), then the summary (Opus prose) through the
+- 09:26Z: core numerics done (Opus, 3f229c0). Seed's guess "2 atoms can be strictly worse inside the flat triangle of cos 3θ" now computed: true (≈0 against −1 at m = 0); the same for cos 4θ off its diagonals. Figures dispatched 09:28Z.
+- Gemini's weekly margin fell from +8.6 to +4.1 in 30 minutes (two Neon jobs): Neon used sparingly from here.
+- Next: figures (Opus), then the summary (Opus prose) through the
   pipeline; critics on the figures and the page (Muse / Neon).
 
 ## First showing (target ≈ 11:00Z)
 
 | Part | State |
 |---|---|
-| numerics three ways | Astra (09:07, dual exchange) and Neon (09:12, interval-certified tangent search) agree on all 2885 rows to 1.8e-13 (q4), ≤ 4.2e-15 elsewhere; core (Opus) running |
-| 3–4 figures | waits for core numerics |
+| numerics three ways | **done** 09:26: core (Opus, SDP+LP+hull, 3f229c0), Astra (dual exchange), Neon (interval-certified tangent search) agree on all 2885 rows to ≤ 1.9e-13; `test/rebit/test_agree.py` |
+| 3–4 figures | Opus drawing since 09:28 (roof-hull, tilings, ensemble-dual, entropy-roof) |
 | summary → HTML → PDF, no warning | pipeline phase 1 done (≈09:18): native Markdown + figures → PDF and single file with no warning (fixture); summary text waits for figures |
 | interactive page 1, single file | built (ea30942): `print/out/artifacts/rebit-roof.html`, 271 KiB; its own functions match `runs/rebit/core` to 2.4e-11; Muse critique r1 running |
 
