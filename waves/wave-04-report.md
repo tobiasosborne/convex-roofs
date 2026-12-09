@@ -13,7 +13,7 @@ Read `waves/wave-04-tasks/LOG.md` (running jobs and their task files); every del
 ## Published by the advisor
 
 - 10:35Z: the single-file summary v1.1, privately for the user: https://claude.ai/artifact/8GWao67ubH1gLeCg7gHtVx — republished from `print/out/artifacts/rebit-summary.html` (keep that path).
-- `rebit-roof.html` held by the advisor until the garbled rival readout is fixed (Opus fix dispatched ≈10:01Z by this clock; the advisor's message was stamped 10:35Z); the advisor is told when it is ready.
+- `rebit-roof.html` held by the advisor until the garbled rival readout is fixed (Opus fix dispatched ≈10:01Z by this clock; the advisor's message was stamped 10:35Z); the advisor is told when it is ready. **Ready** (ec9d7e6): rival readout now one sentence; a stranger's pass also fixed "pure" inside the rim, `cos 4θ` at the centre (now the flat square, "many mixtures tie"), a lost axis label, a garbled footer; advisor told. Muse round-2 critique running.
 
 ## The user on the summary (relayed by the advisor, 09:57Z)
 

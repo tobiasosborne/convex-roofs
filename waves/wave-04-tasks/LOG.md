@@ -37,6 +37,7 @@ Muse = `muse` `muse-wonder-full-1.0` high. At most one Neon and one Muse running
 | 09:58 | film script | film-script.md | Muse | …348 | done ≈10:01; committed a8f585c; silent, 2:46, 9 scenes |
 | 09:58 | interactive page 2, Bosons on a circle | web-bosons.md | Opus | …213 | running |
 | 09:58 | author rb-analysis | rb-analysis.md | Astra | …798 | running |
-| 10:00 | page 1: readout fault and self-check before publication | web-roof-r2fix.md | Opus | …6b53 | running |
+| 10:00 | page 1: readout fault and self-check before publication | web-roof-r2fix.md | Opus | …6b53 | done; committed ec9d7e6; rival readout fixed + four more readout faults; advisor told "ready to publish" |
 | 10:00 | (steer) pipe-2: single-file links must resolve inside the file; checker rule | — | Opus (pipe-2) | …081 | steered |
 | 10:02 | film v1 from the script | film-1.md | Opus | …df7 | running |
+| 10:05 | critic of page 1, round 2 | critic-web-roof-r2.md | Muse | …973 | running |
