@@ -22,3 +22,4 @@ A reading less than five minutes old counts as the check for a dispatch (the too
 | 09:55:47 | go (3%/10.7%, +7.7) | go (42%/53.8%, +11.8) | go (+2.3) | go (+9.5) | Opus: review rb-shape r2 |
 | 09:58:07 | go (3%/10.7%, +7.7) | go (42%/53.8%, +11.8) | go (+2.3; kept idle) | go (+9.5) | Muse: film script; Opus: page 2; Astra: rb-analysis |
 | 10:02:00 | go (3%/10.7%, +7.7) | go (42%/53.9%, +11.9) | go (+2.4; idle) | go (+8.5) | Opus: film v1 |
+| 10:05 | (10:02 reading) | | go | | Astra: rb-closed, rb-schur |

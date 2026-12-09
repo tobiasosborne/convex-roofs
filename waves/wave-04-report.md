@@ -14,6 +14,7 @@ Read `waves/wave-04-tasks/LOG.md` (running jobs and their task files); every del
 
 - 10:35Z: the single-file summary v1.1, privately for the user: https://claude.ai/artifact/8GWao67ubH1gLeCg7gHtVx — republished from `print/out/artifacts/rebit-summary.html` (keep that path).
 - `rebit-roof.html` held by the advisor until the garbled rival readout is fixed (Opus fix dispatched ≈10:01Z by this clock; the advisor's message was stamped 10:35Z); the advisor is told when it is ready. **Ready** (ec9d7e6): rival readout now one sentence; a stranger's pass also fixed "pure" inside the rim, `cos 4θ` at the centre (now the flat square, "many mixtures tie"), a lost axis label, a garbled footer; advisor told. Muse round-2 critique running.
+- Advisor stamp 10:50Z: page 1 published privately for the user, as read at ec9d7e6: https://claude.ai/artifact/SpGhMRVxyyhJLW1aBAGqq7 — republished from `print/out/artifacts/rebit-roof.html` (keep that path). The advisor wants word when a later page 1 or summary is ready to republish, and when pages 2–3, the film and the paper are worth showing.
 
 ## The user on the summary (relayed by the advisor, 09:57Z)
 
@@ -50,6 +51,7 @@ statement first, then the proof); page texts, the film script and their critics 
 - ≈10:00Z: **first showing reached.** Summary rebuilt by the orchestrator with the final figures: 4 pages, 0 warnings, single file passes rules 1–8. `rb-bosons` ACCEPT r1 (fresh Opus), minors with the author; `rb-shape` r2 running; `rb-formation` being written.
 - ≈10:00Z: advisor told (t3_thread_send delivered). Widening: film script (Muse), page 2 "Bosons on a circle" (Opus), `rb-analysis` (Astra; its data feeds page 3 "Cooling").
 - ≈10:01Z: film script (Muse, a8f585c): silent, 2 min 46 s, nine scenes following one state `m = 0.35 + 0.2i` from ensembles through the hull, the tiling, the certificate, the Toeplitz grid and the entropy roof to the bosons ("the same grid with constant diagonals unpinned"). Film v1 dispatched to Opus.
+- `rb-bosons` **accepted**. Non-vital nodes started: `rb-closed`, `rb-schur` (Astra).
 - Next: figures (Opus), then the summary (Opus prose) through the
   pipeline; critics on the figures and the page (Muse / Neon).
 

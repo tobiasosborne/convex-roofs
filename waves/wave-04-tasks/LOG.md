@@ -41,3 +41,5 @@ Muse = `muse` `muse-wonder-full-1.0` high. At most one Neon and one Muse running
 | 10:00 | (steer) pipe-2: single-file links must resolve inside the file; checker rule | — | Opus (pipe-2) | …081 | steered |
 | 10:02 | film v1 from the script | film-1.md | Opus | …df7 | running |
 | 10:05 | critic of page 1, round 2 | critic-web-roof-r2.md | Muse | …973 | running |
+| 10:05 | author rb-closed | rb-closed.md | Astra | …17f4 | running |
+| 10:05 | author rb-schur | rb-schur.md | Astra | …6de7 | running |
