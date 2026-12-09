@@ -227,3 +227,74 @@ def split_runs(mask):
             runs.append((bool(mask[s]), s, i))
             s = i
     return runs
+
+
+# ------------------------------------------------------------------ shared pieces (critique r1)
+def even_chords(chords, gap):
+    """A subset of the chords [(θ, θ')] spaced evenly: a chord is kept when one of its ends is at
+    least `gap` (radians along the circle) from the matching end of the last kept chord. Chords
+    are taken in the order of their first end, so each kept chord can be followed rim to rim."""
+    def d(a, b):
+        return abs((a - b + np.pi) % (2 * np.pi) - np.pi)
+    norm = sorted(((a % (2 * np.pi), b % (2 * np.pi)) for a, b in chords))
+    kept = []
+    for a, b in norm:
+        if not kept or max(d(a, kept[-1][0]), d(b, kept[-1][1])) >= gap:
+            kept.append((a, b))
+    if len(kept) > 2 and max(d(kept[0][0], kept[-1][0]), d(kept[0][1], kept[-1][1])) < gap:
+        kept.pop()                                   # the wrap-around neighbour is too close
+    return kept
+
+
+def compass(cx, cy, r, size=TICK_PT, axes=True, theta_arrow=True, labels=True):
+    """The frame of a disc of states m = z + ix: the z axis to the right, the x axis up (hairlines
+    in `rule`), a tick at θ = 0 on the circle and a short arrow along the circle for increasing θ."""
+    out = []
+    ink3 = C["ink_3"]
+    if axes:
+        out.append(line([(cx - r, cy), (cx + r, cy)], C["rule"], w=HAIR))
+        out.append(line([(cx, cy + r), (cx, cy - r)], C["rule"], w=HAIR))
+    out.append(line([(cx + r - 2.2, cy), (cx + r + 2.2, cy)], ink3, w=AXIS))
+    if theta_arrow:
+        a = np.linspace(0.10, 0.42, 24)
+        ra = r + 5.0
+        P = [(cx + ra * np.cos(t), cy - ra * np.sin(t)) for t in a]
+        out.append(line(P, ink3, w=AXIS))
+        t = a[-1]
+        tip = np.array(P[-1])
+        tang = np.array([-np.sin(t), -np.cos(t)])         # direction of increasing θ on screen
+        nrm = np.array([np.cos(t), -np.sin(t)])
+        h1 = tip - 2.6 * tang + 1.3 * nrm
+        h2 = tip - 2.6 * tang - 1.3 * nrm
+        out.append(line([tuple(h1), tuple(tip), tuple(h2)], ink3, w=AXIS))
+    if labels:
+        out.append(text(cx + r + 4.5, cy + 2.4, [("θ", "math"), (" = 0", "up")], size=size, fill=C["ink_2"]))
+        if axes:
+            out.append(text(cx + r - 1, cy - 2.6, [("z", "math")], size=size, fill=C["ink_3"], anchor="end"))
+            out.append(text(cx + 2.4, cy - r + 7.5, [("x", "math")], size=size, fill=C["ink_3"]))
+        if theta_arrow:
+            t = 0.5
+            out.append(text(cx + (r + 9) * np.cos(t), cy - (r + 9) * np.sin(t) + 1, [("θ", "math")],
+                            size=size, fill=C["ink_3"]))
+    return out
+
+
+def atom(x, y, r=2.0):
+    """A pure state of an ensemble: a small solid ink dot (all atoms the same size)."""
+    return circle(x, y, r, fill=C["ink"])
+
+
+def state(x, y, r=2.3):
+    """The mixed state m: an open ring."""
+    return circle(x, y, r, fill=C["paper"], stroke=C["ink"], w=0.9)
+
+
+def wfmt(ps, nd=3):
+    """Weights as strings with nd decimals that add up to exactly 1 (largest remainder)."""
+    ps = np.asarray(ps, float)
+    u = 10 ** nd
+    base = np.floor(ps * u).astype(int)
+    rem = int(round(u - base.sum()))
+    for i in np.argsort(-(ps * u - base))[:rem]:
+        base[i] += 1
+    return [f"{b / u:.{nd}f}" for b in base]

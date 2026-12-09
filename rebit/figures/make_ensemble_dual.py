@@ -3,7 +3,7 @@
 Question: why is the ensemble optimal? The dual witness y(θ) = a + Re(conj(b) e^{iθ}) is a plane
 under the curve; t = f − y − e = |q|² ≥ 0 is a nonnegative trigonometric polynomial, and it is
 zero exactly at the atoms of the optimal ensemble. Left: the disc, the state m, its three atoms
-(dot area ∝ weight) joined to m, and t wrapped round the circle (radius 1 + κ·t), touching the
+(small rings, weights printed) joined to m, and t wrapped round the circle (radius 1 + κ·t), touching the
 circle at the atoms. Right: the same t over the angle, touching zero at the same three angles.
 
 Command (repo root): bin/light -- .venv/bin/python rebit/figures/make_ensemble_dual.py
@@ -43,46 +43,47 @@ def main():
 
     # the flat face of the roof that contains m (its corners are the atoms)
     face = min(pic["tiling"]["faces"], key=lambda F: np.abs(np.sort(F["corners"])[:, None] - np.sort(atoms[:, 0])).min(axis=0).sum())
-    body.append(K.poly([xy(a) for a in face["corners"]], K.C["tint"], stroke=acc, w=0.8))
+    body.append(K.poly([xy(a) for a in face["corners"]], acc, op=0.10, stroke=acc, w=0.8))
+    # frame: θ = 0 tick and the direction of θ (the weights tie each atom to its zero on the right)
+    body += K.compass(cx, cy, r, axes=False, labels=True)
     # circle of pure states
     body.append(K.line([xy(a) for a in th_c], ink3, w=K.AXIS))
-    # t wrapped: radius r + sc·t
-    body.append(K.line([xy(a, r + sc * v) for a, v in zip(th_c, t_c)], blue, w=1.0))
     # the ensemble: atoms joined to m
     mx, my = cx + r * M[0], cy - r * M[1]
     for a, p in atoms:
         body.append(K.line([(mx, my), xy(a)], ink2, w=0.6))
-    dot = lambda p: 2.0 + 5.2 * np.sqrt(p)              # area ∝ weight
+    ring = lambda x, y: K.circle(x, y, 2.1, fill=K.C["paper"], stroke=ink, w=0.8)
     for a, p in atoms:
-        x, y = xy(a)
-        body.append(K.circle(x, y, dot(p), fill=ink))
-    body.append(K.circle(mx, my, 2.2, fill=K.C["paper"], stroke=ink, w=0.9))
+        body.append(ring(*xy(a)))
+    # t wrapped: radius r + sc·t, drawn over the rings so the touching shows
+    body.append(K.line([xy(a, r + sc * v) for a, v in zip(th_c, t_c)], blue, w=1.0))
+    body.append(K.state(mx, my))
     body.append(K.text(mx + 4, my + 9, [("m", "math")], size=9, fill=ink))
-    # weights on the atoms, outside the wrap
-    for a, p in atoms:
+    W3 = K.wfmt(atoms[:, 1])
+    assert sum(float(w) for w in W3) == 1.0 or abs(sum(float(w) for w in W3) - 1) < 1e-12
+    for (a, p), s in zip(atoms, W3):
         x, y = xy(a, r + 13)
-        body.append(K.text(x, y + 2.5, f"{p:.2f}", size=K.TICK_PT, fill=ink, anchor="middle"))
+        body.append(K.text(x, y + 2.5, s, size=K.TICK_PT, fill=ink, anchor="middle"))
 
     # ---- right: t over the angle
     x0 = 2 * reach + 40
-    x1 = W - 4
+    x1 = W - 6
     yb = cy + r * 0.62                 # zero line, level with the lowest atom
     ytop = 22
     vs = (yb - ytop) / tmax
     X = lambda a: x0 + (x1 - x0) * a / (2 * np.pi)
     Y = lambda v: yb - vs * v
-    body.append(K.line([(x0, yb), (x1, yb)], ink3, w=K.AXIS))
-    for k, lab in enumerate(["0", "π/2", "π", "3π/2", "2π"]):
-        a = k * np.pi / 2
+    body.append(K.line([(x0, yb), (x1, yb)], ink2, w=0.7))          # the zero line, firm
+    body.append(K.text(x0 - 4, yb + 2.5, [("0", "up")], size=K.TICK_PT, fill=ink2, anchor="end"))
+    for k, lab in [(0, "0"), (2, "2π")]:
+        a = k * np.pi
         body.append(K.line([(X(a), yb), (X(a), yb + 2.5)], ink3, w=K.AXIS))
-        parts = [(lab, "up")] if lab == "0" else [(lab.replace("π", ""), "up"), ("π", "math")] if False else [(lab, "up")]
-        body.append(K.text(X(a), yb + 11, parts, size=K.TICK_PT, anchor="middle"))
+        body.append(K.text(X(a), yb + 11, [(lab, "up")], size=K.TICK_PT, fill=ink2, anchor="middle"))
     body.append(K.text(x1, yb + 21, [("θ", "math")], size=8, anchor="end"))
-    # the atoms on the axis: same dots, and a hairline up to the curve's touching point
+    for (a, p), s in zip(atoms, W3):
+        body.append(ring(X(a), yb))
+        body.append(K.text(X(a), yb + 11, s, size=K.TICK_PT, fill=ink, anchor="middle"))
     curve = [(X(a), Y(v)) for a, v in zip(th_c, t_c)]
-    body.append(K.line(curve, K.C["paper"], w=3.0))
-    for a, p in atoms:
-        body.append(K.circle(X(a), yb, dot(p), fill=ink))
     body.append(K.line(curve, blue, w=1.0))
     # the formula on the curve, at its highest point
     j = int(np.argmax(np.where((th > 1.5) & (th < 4.5), t, -1)))
@@ -92,7 +93,7 @@ def main():
 
     svg = K.svg(W, H, body, "Ensemble and dual polynomial",
                 "Left: the disc of states with the flat triangle of the roof that contains m = 0.35 + 0.2i, "
-                "the three atoms of the optimal ensemble (dot area proportional to weight, weights printed) "
+                "the three atoms of the optimal ensemble (small rings, weights printed) "
                 "joined to m, and the dual polynomial t = f − y − e wrapped round the circle, touching it at "
                 "the atoms. Right: t over the angle θ, touching zero at the same three angles.")
     K.write("ensemble-dual", svg)
