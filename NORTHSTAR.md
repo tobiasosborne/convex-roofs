@@ -87,6 +87,13 @@ statement that cannot be drawn on the circle should say what it becomes there, e
 
 Home: `explore/rebit/` and `explore/qubit/` until they are reviewed.
 
+**The present focus** (the user, 2026-12-09): the rebit first, complete and solid, "with
+extraordinary tasteful and elegant visualisations", and shown as paper, summary, interactive
+pages and film through a typesetting pipeline that is robust. "Once this is all solid and the
+pipeline is robust we can move back to the general case." Until then the general case is parked
+where `waves/wave-03-report.md` left it. The brief is `waves/wave-04.md`; the rebit's home
+becomes `rebit/` and `nodes/rb-*.md`.
+
 ## The points of view
 
 The same objects, seen four ways. Each must end in theorems, and the theorems must connect.

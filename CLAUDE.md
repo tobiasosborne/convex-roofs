@@ -49,6 +49,7 @@ second example.
 | `explore/<topic>/` | Research notes and surveys that are not nodes. Each claim in them carries its own verification flag; a `dag.md` row may point to one. |
 | `plan/` | The argument plan: `plan/drafts/` (independent drafts and their common `BRIEF.md`), `plan/plan.tex` (the synthesis). |
 | `council/<topic>/` | Reviews of a plan or of a headline result by four models from four providers, with a `LEDGER.md` of scores and findings. |
+| `rebit/` | The house example in full (wave 4): `paper.md`, `summary.md`, `figures/`, `web/` (interactive pages), `film/`. Written in the house Markdown of `print/FORMAT.md`; its nodes are `nodes/rb-*.md`, its code `src/rebit/`. |
 | `waves/` | `wave-NN.md`: the advisor's brief for a wave of work. `wave-NN-report.md`: the orchestrator's report. |
 | `design/` | The design package. The user chose the direction `series`, without its blue band (2026-12-08). |
 | `print/` | The renderer: every document is HTML first, and its PDF is that HTML paginated in a browser, as `~/Projects/PicoGPT.jl` does. LaTeX is not the renderer. Being built (`waves/typeset-01.md`); until the advisor makes the switch, the `.tex` files remain the sources and keep the plain style. |
@@ -139,6 +140,11 @@ Dispatch to a provider only when it says `go`. Claude comes first: spend its sha
 others'. When Claude is on `hold`, a worker's job goes to Astra, then Neon, and returns to Opus
 when Claude is `go` again; a review never goes to the author's provider. Reset credits and paid
 extra usage are the user's to spend, never ours.
+
+Gemini and Muse burn fast: **at most one Neon delegate and at most one Muse delegate running at
+any time** (the user, 2026-12-09). Every delegate, of every provider, is started and managed with
+T3 Code's `delegate_task` and its thread and task tools, never with the built-in Agent tool or a
+provider's command line (the user, 2026-12-09).
 
 ## Housekeeping
 
