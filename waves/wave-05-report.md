@@ -11,12 +11,12 @@ says accepted. Stop: tracks A and B have verdicts, or the user or advisor says s
 | Thing | Where | State |
 |---|---|---|
 | Track A: wave-3 drafts | `nodes/*.tex`, table below | 2 of 18 with a verdict (also the `bo-lastparticle` sharpening, accepted, minors to Astra): `an-equation` (vital) **accepted** (Muse r1); `bo-limits` (vital) being revised by Opus |
-| Track B: qubit nodes | `nodes/qb-*.md` | `qb-moments` (vital) **draft** (Astra, e6f8a7f; review waits for a reviewer: Muse and Neon on hold, Opus slots full); `qb-formation` (vital) being written by Astra (13:46); others not started |
+| Track B: qubit nodes | `nodes/qb-*.md`, `dag.md` (rows added) | `qb-moments` (vital) **accepted** (Astra; Opus r1, 13:54; minors to Astra; second implementation pending); `qb-formation` (vital) Astra writing (13:46); `qb-setup`, `qb-symmetry` Opus writing (13:57); others not started |
 | Dictionary | `dictionary.tex` § "The qubit" | added 13:24Z (orchestrator): Bloch vector `𝐫` (bold; plain `r` stays the rank), `P(𝐧)`, preparations, qubit roof `R_f(𝐫)`, degree on the sphere, spin coherent states; the rebit is `n_y = 0` |
 | Qubit summary | `qubit/summary.md` | not started |
 | Layout | `CLAUDE.md` | `qubit/` row added |
 
-**Verdicts:** `an-equation` accepted; `bo-lastparticle` sharpening accepted (minors pending). **False claims found:** none yet. **Quota used:** see the end.
+**Verdicts:** `an-equation`, `qb-moments` accepted; `bo-lastparticle` sharpening accepted (minors pending). **False claims found:** none yet. **Quota used:** see the end.
 
 ## How to resume if stopped
 
@@ -55,6 +55,7 @@ Astra after the referee), `qb-table`; second implementation by Neon; figures and
 
 | Node | Author | Reviewer | Rounds | Verdict |
 |---|---|---|---|---|
+| qb-moments (vital) | Astra | Opus | 1 | ACCEPT (13:54Z): four printed matrices rebuilt from tensor products (≤ 2e-15), Tura list rebuilt, roof at the centre recomputed by another reduction (inside the node's bracket), five-boson certificate rebuilt; minors: "smallest" as an explicit remark (least degree), credit Tura et al. for impossibility (the two-latitude proof is new), letter clashes, two wording slips in On the circle, solver values above five bosons carry nothing beyond 1e-9, two terms glossed (Sturm sequence, nonsingular affine real surface) |
 | bo-lastparticle-sharp | Astra | Opus | 1 | ACCEPT (13:43Z): every step re-derived, exact Dicke checks to N = 30, qutrit to (5,5,5); nine minors to the author; best coefficient open (≈ 1.08 numerically) |
 | an-equation (vital) | Opus | Muse | 1 | ACCEPT (13:38Z); six minors (leaf wording; subsolution on rank-d states; each count attained in its own case; X = 0; order of choosing ρ₀; convex envelope defined, Hessian off the kinks) applied by the orchestrator; in `nodes/main.tex` |
 
@@ -64,6 +65,8 @@ Astra after the referee), `qb-table`; second implementation by Neon; figures and
 2. `bo-limits` draft: one sentence of step ⟨1⟩1 false (the middle term vanishes; the inequality holds); the value quoted for n = 10 was the n = 9 value (0.32 now, from the run). No statement affected.
 
 ## Decisions
+
+- 13:57Z: the minors of Astra's two accepted texts (`bo-lastparticle-sharp`, `qb-moments`) go to Astra in one job after `qb-formation`; `bo-limits`' review is Astra's next review. Opus takes `qb-setup` and `qb-symmetry` together (qb-formation needs the push).
 
 - 13:46Z: Astra goes to `qb-formation` (vital, the headline of track B) before `qb-hull`; `qb-moments`' review goes to the first free reviewer of another provider (Opus if Muse and Neon stay on hold).
 

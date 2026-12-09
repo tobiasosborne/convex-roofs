@@ -163,6 +163,18 @@ the $k$-particle error is at most $\min\{2,(2+\sqrt2)(r-1)k/N\}$ for every $k\le
 on $\lambda_{\min}$. The best constant is open (numerically near $1.08$ where the bound says something).
 \end{itemize}
 
+\subsection*{Wave 5: the qubit}
+Accepted:
+\begin{itemize}
+\item \texttt{qb-moments} (vital; Astra, reviewed by Opus): on the circle one positive Toeplitz matrix
+recognises the possible moments of a preparation at every degree; on the sphere its place is taken by
+the preparation's $2j$-boson state and its partial transpose. These two positivity tests are exact
+for costs of degree at most three. At degree four they fail: at the centre of the ball a quartic cost
+has relaxed value $0$ with four bosons while its roof is strictly positive (about $5\times10^{-4}$,
+bracketed in exact arithmetic); five bosons already come within about $10^{-8}$ of it (certified lower
+bound). Whether five reach it exactly is open.
+\end{itemize}
+
 \subsection*{Wave 4: the rebit}
 A \emph{rebit} is a qubit with real amplitudes: its density matrices $\rho=(I+zZ+xX)/2$ fill the
 closed unit disc via the Bloch number $m=z+ix$ ($|m|\le 1$), and its pure states form the unit

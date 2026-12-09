@@ -14,5 +14,6 @@ one Neon, one Muse running at once.
 | 13:32 | review an-equation r1 (vital) | review-an-equation-r1.md | Muse | …52b4a333 | done ≈13:45; **ACCEPT r1**, 0 blockers, 0 majors, 6 minors (applied by the orchestrator, compiles) |
 | 13:32 | finish review bo-lastparticle-sharp r1 | review-bo-lastparticle-sharp-finish.md | Opus | …b854875b | done 13:43; **ACCEPT r1**, 0 blockers, 0 majors, 9 minors (to Astra); old review's "sweep unfinished" was wrong (it had finished) |
 | 13:46 | author qb-formation (vital) | qb-formation.md | Astra | …6f7fb2aa | running |
-| 13:46 | review qb-moments r1 (vital) | review-qb-moments-r1.md | Opus | …295dd630 | running |
+| 13:46 | review qb-moments r1 (vital) | review-qb-moments-r1.md | Opus | …295dd630 | done 13:54; **ACCEPT r1**, 0 blockers, 0 majors, 5 minors + 5 nits (to Astra); all four matrices rebuilt (≤ 2e-15), roof recomputed another way, five-boson certificate rebuilt |
 | 13:52 | finish bo-hbar, rf-width (On the circle; rf-width attack fixes) | finish-bo-hbar-rf-width.md | Opus | …ea7b739c | running |
+| 13:57 | author qb-setup + qb-symmetry | qb-setup-symmetry.md | Opus | …8eadd5ad | running |
