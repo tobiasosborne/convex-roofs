@@ -12,4 +12,5 @@ Muse = `muse` `muse-wonder-full-1.0` high. At most one Neon and one Muse running
 | 09:01 | numerics, independent (chords and triangles) | num-neon.md | Neon | …a0651e | running |
 | 09:01 | pipeline phase 1 (rulings, native Markdown, figures, single file) | pipe-1.md | Opus | …e00c91c | running |
 | 09:01 | interactive page 1, "The roof on a circle" | web-roof.md | Opus | …502bf5f | running |
-| 09:01 | author rb-toeplitz (vital) | rb-toeplitz.md | Astra | …e57b53e | running |
+| 09:01 | author rb-toeplitz (vital) | rb-toeplitz.md | Astra | …e57b53e | done 09:09; draft committed 2979a3f; check: 24 cases deg 2–5 vs 4096-grid LP, max diff 3.4e-6; corrects seed (kernel vector may have extra roots: least-degree kernel polynomial gives exactly the atoms; affine cost can have full-rank optimum); both 1/M², 1/G² rates proved with matching examples (irregular grids: depends on largest gap) | review waits for Neon |
+| 09:12 | author rb-shape (vital) | rb-shape.md | Astra | …ccea7 | running |

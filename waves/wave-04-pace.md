@@ -6,3 +6,4 @@ A reading less than five minutes old counts as the check for a dispatch (the too
 |---|---|---|---|---|---|
 | 08:56:10 (start) | go (weekly 1% / 10.1% elapsed, +9.1; resets 12-15 16:00Z) | go (39% / 53.2%, +14.2) | go (weekly 35% / 43.6%, +8.6; 5-hour 2%) | unknown (no window; one job at a time) | — |
 | 08:59:02 | go (08:56 reading) | go | go | unknown | 3 Opus (num-core, pipe-1, web-roof), 2 Astra (num-astra, rb-toeplitz), 1 Neon (num-neon) |
+| 09:10:30 | go (1%/10.2%, +9.2) | go (40%/53.4%, +13.4) | go (weekly +8.7; 5-h 3%) | unknown | Astra: rb-shape |

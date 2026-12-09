@@ -22,6 +22,8 @@ Read `waves/wave-04-tasks/LOG.md` (running jobs and their task files); every del
   methods. Pipeline phase 1 (Opus): the four rulings, native Markdown, figures, single-file build.
   Interactive page 1 (Opus). Node `rb-toeplitz` (Astra): the summary's central theorem, cheap on
   Codex, so started now although nodes are "breadth"; recorded as a decision.
+- 09:09Z: `rb-toeplitz` draft (Astra, 2979a3f). Corrects the seed twice (below). Its review waits for Neon (busy with num-neon; one Neon at a time); a fresh Opus is the fallback.
+- 09:12Z: `rb-shape` (vital) dispatched to Astra: second decision to start a node before the first showing, because Codex is idle and wide and the summary's tiling pictures need this statement.
 - Next, when the core numerics land: figures (Opus), then the summary (Opus prose) through the
   pipeline; critics on the figures and the page (Muse / Neon).
 
@@ -42,6 +44,8 @@ Read `waves/wave-04-tasks/LOG.md` (running jobs and their task files); every del
 ## Claims that turned out false or were corrected
 
 - Seed §2 "contact set has at most k points": needs f − y ≢ 0 (an affine cost touches everywhere); seed §5 "quadratics: 2 atoms": needs |m| < 1 (Astra, numerics, 09:07Z). Both are edge-case precisions, not errors of substance.
+- Seed §2 "the atoms are read off as the roots of a kernel vector": an arbitrary kernel vector of the optimal Toeplitz matrix can have extra roots on the circle; the least-degree kernel polynomial gives exactly the atoms. An affine cost can have a full-rank optimal matrix (`rb-toeplitz`, draft, 09:09Z).
+- Seed §3 rates `[GUESS]` 1/M² (polynomial densities) and 1/G² (grids): proved, with matching examples at fixed interior means; for irregular grids the bound depends on the largest gap and adding points alone can leave a fixed error (`rb-toeplitz`, draft).
 
 ## Pictures: what the critics said and what changed
 
