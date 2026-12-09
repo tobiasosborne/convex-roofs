@@ -6,7 +6,7 @@
 // to the contract of
 // waves/wave-04.md ("The single-file pages"): scripts inline, house fonts inline as subset WOFF2,
 // no other external resource.
-// Command (from the repo root):  node rebit/web/build.mjs [roof|bosons|cooling]   (no argument: all three)
+// Command (from the repo root):  node rebit/web/build.mjs [roof|bosons|cooling|site]   (no argument: all four)
 //
 // What it does: (1) every url("…/design/fonts/web/X.woff2") in roof.html becomes a data: URI of X
 // subset by pyftsubset (.venv/bin/pyftsubset) to the characters the page can show; (2) the page's
@@ -30,6 +30,8 @@ const PAGES = [
   { src: "roof.html", out: "rebit-roof.html", maths: ["js/roof.mjs"], app: "js/app.mjs" },
   { src: "bosons.html", out: "rebit-bosons.html", maths: ["js/roof.mjs", "js/bosons.mjs", "js/bosons-costs.mjs", "js/bosons-view.mjs"], app: "js/bosons-app.mjs" },
   { src: "cooling.html", out: "rebit-cooling.html", maths: ["js/roof.mjs", "js/cooling.mjs"], app: "js/cooling-app.mjs", bare: ["js/cooling.mjs"] },
+  // the front page: two versions, print/out/site/index.html and rebit-site.html, by its own builder
+  { src: "site.html", out: "rebit-site.html", build: async () => (await import("./js/site-build.mjs")).buildSite() },
 ];
 const UNICODES = [
   "U+0020-007E", "U+00A0-00FF", "U+0391-03C9", "U+2010-2027", "U+2032-2033", "U+2070-209F",
@@ -76,5 +78,5 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   const only = process.argv[2];
   const todo = PAGES.filter((p) => !only || p.src === `${only}.html`);
   if (!todo.length) throw new Error(`build: no page called ${only}`);
-  for (const page of todo) build(page);
+  for (const page of todo) page.build ? await page.build() : build(page);
 }

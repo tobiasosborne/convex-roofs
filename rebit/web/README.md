@@ -604,3 +604,29 @@ three new ones: `shots/cooling-near-axis.png` (plate 2 at the critic's keyboard 
 Left open (not in this round's task): the last end label of plate 4 ("<0.01 / at 1.25π" for cos 4θ at
 0.69 + 0.64i) ends a little below the plot box, inside the figure (`r4/critic/nearby.json`, field `bottom`; flagged `clipped`, as in
 round 3); the two round-3 open items (the quartic's legend over "uniform"; the square's shared trace) are unchanged.
+
+## Site (`site.html`): the front page
+
+One front page in the register of the summary: the title "Convex roofs on a circle", four sentences and one
+picture (`rebit/figures/png/roof-hull-{light,dark}.png`) saying what the roof of a rebit is and what was found,
+each taken from `rebit/summary.md`; then seven ruled rows (film, summary, the three pages, paper, nodes), each
+with one line on what a reader gets and how long it takes; a last line on review and where code and data live.
+
+- **Two versions from one source.** `node rebit/web/build.mjs site` (the builder is `js/site-build.mjs`) writes
+  `print/out/site/index.html`, every link a relative path into `print/out/` (the film by reference,
+  `../rebit-film.mp4`), and `print/out/artifacts/rebit-site.html`, one self-contained file whose links are the
+  published addresses. Fonts (subset), the picture, the film's still and its captions are inline in both.
+- **Addresses** are constants at the top of `js/site-build.mjs`. The paper is not yet published: `PAPER = null`
+  gives it a place marked "the paper (being revised)"; putting its address there links it (one line).
+- **Numbers** are read at build time, not typed: the page counts with `pdfinfo`, the film's length with
+  `ffprobe`.
+- **The film** in the single file is `print/out/rebit-film-small.mp4` (1.4 MB) as a data URI, with
+  `rebit-film.vtt` as a caption track (not on by default: the captions are also burnt into the picture). Over
+  4 MB the builder puts a still and a sentence instead.
+- **Checks.** `node print/check/single.mjs print/out/artifacts/rebit-site.html` (rules 1–9); and
+  `node rebit/web/js/site-check.mjs`: every relative link of the local version names a file that exists; the
+  single file's addresses are exactly the four published ones; the film decodes with its 20 caption cues in
+  both versions; no sideways scroll and a 16 px gutter at 320, 360 and 390 px, light and dark; Tab reaches the
+  theme switch, the film and every link; then the shots `shots/site-{360,1280}-{light,dark}.png`.
+- **Known.** In the headless shots a loading spinner sits over the film's still; in a browser the still shows
+  with a play button. The film is cream in dark mode too: it was rendered on the light paper.
