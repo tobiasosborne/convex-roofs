@@ -8,19 +8,14 @@
   states). Dictionary entries: face, touching test, least eigenvalues $\lambda_{\rm low}$, convex
   roof, cost. Literature: Oberman--Silvestre 2011, Def.~2.1, Thms.~2.2, 3.2, Cor.~3.4; Uhlmann
   2010, Defs.~2.1a, 2.2, the first Def.~3.2 (``$g^\cap$ and $g^\cup$''), Props.~3.1, 3.3, the
-  second Def.~3.2 (``convex leaves''), Prop.~3.6; Bucicovschi--Lebl, Thm.~1.4, Ex.~5.6}
-
-\begin{remark}[Unfinished]
-Revision after the attack (\texttt{reviews/an-equation-attack.md}) stopped by the orchestrator.
-All eleven findings were applied and the node compiles; the check script was extended and rerun
-(\texttt{runs/an-equation/check.txt}). Missing: a final full read-through of the revised text for
-consistency, and a reply to the orchestrator. Nothing was declined.
-\end{remark}
+  second Def.~3.2 (``convex leaves''), Prop.~3.6; Bucicovschi--Lebl, Thm.~1.4, Ex.~5.6. For the paragraphs on the circle and on the sphere:
+  \texttt{rb-analysis}, Statement~1; \texttt{rb-shape}, Statements~1 and~4; \texttt{rb-beyond},
+  Statement~1}
 
 For a qubit take $f(P)=y_Z(P)^2$, the squared height of the Bloch vector. Its roof is the squared
 height $z^2$ in the whole ball (\texttt{rf-duality}, opening paragraph). The graph of the roof is
 a trough: in the two horizontal directions it is flat, in the vertical direction it bends up.
-That is the equation of this node: at every interior point the graph bends up in no direction
+That is the equation of this node: at every interior point the graph bends down in no direction
 and is flat in at least one. For a qutrit the same equation on the full-rank states does not
 determine the roof, because the boundary of the full-rank states contains mixed states, on which
 nothing is prescribed. One must impose the equation on every face: on the states supported in
@@ -230,7 +225,8 @@ of $F_U$ not in $F_U^\circ$ lie in faces of smaller subspaces (their supports), 
 there. Suppose $v(\sigma_0)<\roof_f(\sigma_0)$ at some $\sigma_0\in F_U^\circ$. By
 \texttt{rf-duality}, Statement~3, applied with $\rho=\sigma_0$ and $V=U=\supp\sigma_0$, there is a
 Hermitian $H$ on $U$ such that the affine function $a(\tau)=\Tr(H\tau)$ satisfies $a\le\roof_f$ on
-the states of $U$, that is on $F_U$, and $a(\sigma_0)=\roof_f(\sigma_0)$. Put $\delta=a(\sigma_0)-v(\sigma_0)>0$,
+the states of $U$, that is on $F_U$, and $a(\sigma_0)=\roof_f(\sigma_0)$ (the roof computed
+with the rays of $U$ is $\roof_f$ on $F_U$, by Statement~1(b) of \texttt{rf-duality}). Put $\delta=a(\sigma_0)-v(\sigma_0)>0$,
 $\epsilon=\delta/4$ and $m(\tau)=v(\tau)-a(\tau)-\epsilon\norm{\tau-\sigma_0}_2^2$ on the compact
 $F_U$. Off $F_U^\circ$, $m\ge\roof_f-a-2\epsilon\ge-\delta/2$, while $m(\sigma_0)=-\delta$. So the
 minimum of $m$ is attained at some $\sigma^*\in F_U^\circ$, and
@@ -301,9 +297,11 @@ at least $d^2-3$ if $Y=(\sigma_E)_0\ne0$; some lower test has exactly that many.
 \pf Upper tests: step $\langle1\rangle1$ of the first proof, by convexity. Let $P_0X=(X_E)_0$; on
 $T_{\C^d}$ with $\Tr(XY)$ it is the orthogonal projection onto $T_E$ (keep the block, then remove its
 multiple of $I_E$), of rank $3$, and by step $\langle1\rangle1$,
-$u(\sigma+X)=\frac1{\sqrt2}\norm{Y+P_0X}_2-\frac12\Tr\sigma_E-\frac12\Tr X_E$. On the kernel $N$ of
-$P_0$, of dimension $d^2-4$, $u$ is affine along every line $\sigma+sX$; if $Y\ne0$ it is also affine
-along $\sigma+sY$ for $\abs s<1$, since $\norm{(1+s)Y}_2=(1+s)\norm Y_2$. So step $\langle1\rangle1$ of
+$u(\sigma+X)=\frac1{\sqrt2}\norm{Y+P_0X}_2-\frac12\Tr\sigma_E-\frac12\Tr X_E$. Let $N$ be the kernel of
+$P_0$, of dimension $d^2-4$. For $X\in N$, $u$ is affine along the line $\sigma+sX$. If $Y\ne0$,
+then for $X=n+cY$ with $n\in N$ and real $c$, $P_0X=cY$ and
+$u(\sigma+sX)=\frac1{\sqrt2}(1+sc)\norm Y_2-\frac12\Tr\sigma_E-\frac s2\Tr n_E$ for $\abs{sc}<1$: $u$ is
+affine along every line in the $(d^2-3)$-dimensional space $N\oplus\R Y$. So step $\langle1\rangle1$ of
 the first proof and the min--max rule give the counts, and $d^2-4\ge d-1$ for $d\ge3$. Attainment:
 if $Y\ne0$, $u$ is twice continuously differentiable near $\sigma$ and is its own lower test; its
 Hessian is $X\mapsto(\norm{P_0X}_2^2-\Tr(\hat YP_0X)^2)/(\sqrt2\norm Y_2)$ with $\hat Y=Y/\norm Y_2$,
@@ -345,7 +343,7 @@ $\roof_f(\mathbf r)=\mathbf r^{\mathsf T}(\mathbf A-a_0I)\mathbf r+a_0+\mathbf b
 function is convex and equals $f$ on the sphere (where $\abs{\mathbf n}=1$), so it is $\le\roof_f$;
 and it is affine along the chord through $\mathbf r$ in direction $\mathbf e$, whose two endpoints
 lie on the sphere, so $\roof_f(\mathbf r)$ is at most its value. Its Hessian is $2(\mathbf A-a_0I)$, with
-$\lambda_{\rm low}=0$ everywhere and flat direction $\mathbf e$. (2) For a convex $k$ on $[-1,1]$
+$\lambda_{\rm low}=0$ everywhere; the flat directions are the eigenvectors of $\mathbf A$ for $a_0$. (2) For a convex $k$ on $[-1,1]$
 the cost $f=k(\mathbf m\cdot\mathbf n)$ has $\roof_f(\mathbf r)=k(\mathbf m\cdot\mathbf r)$: the
 lower bound as in (1), the upper bound from the horizontal disk through $\mathbf r$, the hull of its
 rim. With $k(s)=\max(\abs s-\frac12,0)^2$ the roof is identically $0$ on the slab
@@ -354,6 +352,52 @@ eigenvalues of the Hessian vanish, and has Hessian $2\mathbf m\mathbf m^{\mathsf
 coordinates) outside it. For a nonconvex $k$ the formula $\hat k(\mathbf m\cdot\mathbf r)$, with
 $\hat k$ the convex envelope of $k$ on $[-1,1]$, is only a lower bound: near the equator's rim the
 heights cannot be mixed at full horizontal radius. (The check below caught this in a first draft.)
+
+\paragraph{On the circle.} The rebit is not an instance of H1: its pure states are the real rays
+$P(\theta)$, its states the disc of Bloch numbers $m=z+\ii x$ ($z$ to the right, $x$ up), and its
+roof $\roof_f(m)$ uses laws on the circle only, so it may differ from the qubit roof on the disc
+$n_y=0$ (dictionary, ``The rebit'' and ``Rebit roof''). The statement of this node there is
+\texttt{rb-analysis}, Statement~1: the rebit roof is continuous on the closed disc, equals $f$ on
+the rim, is convex, is affine on a segment through every interior point, and among continuous convex
+functions equal to $f$ on the rim it is the only one that passes the two touching tests in the open
+disc. The disc has two kinds of faces, the points of the rim and the whole disc, so, as for the
+qubit, the equation in the open disc together with the values $f$ on the rim is the whole face
+equation: there are no mixed states of lower rank on which wrong values could sit (Statement~3
+needs $d\ge3$). Three things carry over with no change of argument. (1) \texttt{rb-analysis} asks the
+competitor to be convex; the upper tests alone give that, because steps
+$\langle2\rangle1$--$\langle2\rangle2$ use only that the region where the tests are imposed is
+open and convex and has the whole state space as its closure, which is true of the open disc.
+(2) The count: a real state of rank $r=2$ can move in two directions, $z$ and $x$, and $r-1=1$ of
+them is flat, the segment of \texttt{rb-analysis}. For a trigonometric polynomial cost of
+degree at least two \texttt{rb-shape}, Statement~1, says which: every point of the open disc lies on a chord with two
+contacts or in a flat polygon with at least three contacts, where the roof is affine in both
+directions. Statement~2(a) becomes, on the circle, the cost $f=x^2/2$ (the two off-diagonal
+entries of $P(\theta)$ are $\frac12\sin\theta$); by \texttt{rb-shape}, Statement~4, its roof is
+$x^2/2$, flat along the horizontal chords $x=\text{const}$ and bent in the vertical direction:
+exactly one flat direction out of two. (3) Statement~2(b) on the circle is Bucicovschi and Lebl's
+Ex.~5.6 itself: their $(x+1)x^2$ is the rebit cost $(1+z)z^2$, its roof vanishes on the triangle
+with corners $m=-1,\pm\ii$ and equals $(1+z)z^2$ for $z\ge0$, so on the axis $x=0$ it is
+$(1+z)\max(z,0)^2$, with the same jump of the second derivative from $0$ to $2$ at the centre; the
+proof of step $\langle1\rangle2$ of the proof of Statement~2 runs on the disc with the vertical
+chord at $z=s$ in place of the horizontal disk. The proof of \texttt{rb-analysis}, Statement~1,
+gives another such jump, for $\cos3\theta$: across the side $z=\frac12$ of its flat triangle the
+second derivatives are $0$ and $12$. Statement~4 on the circle is condition (iii) at the one face
+of rank two, the disc, which is the segment of \texttt{rb-analysis}, Statement~1.
+
+\paragraph{On the sphere.} The qubit is H1 with $d=2$, so every statement above holds as written,
+and nothing differs from the general case except that the faces are as simple as on the circle:
+the points of the sphere and the whole ball (dictionary, ``Face''). So the first sentence of
+Statement~3 applies, and the equation in the open ball with the values $f$ on the sphere fixes the
+roof. What changes from the circle is the room left by the count: at a state of rank $2$ the ball
+offers three directions and Statement~1(a) guarantees only one flat one, so one, two or three can
+be flat, and all three occur. For the quadratic cost of Example~(1) the flat directions are the
+eigenvectors of $\mathbf A$ for its least eigenvalue; \texttt{rb-beyond}, Statement~1, proves the
+same formula (its $Q$, $a$ and $\mathbf b$ are $\mathbf A$, $0$ and $\mathbf b$ here) and adds every
+optimal law: exactly those carried by the points of the sphere in $\mathbf r+E$, with $E$ the
+least eigenspace. A simple least eigenvalue gives one flat direction and a chord; a double one gives
+a flat plane and a whole circle of pure states that can take part; the slab cost of Example~(2)
+gives three. What replaces the circle's chords and polygons, that is which contact sets occur on
+the sphere and which are generic, is not decided here.
 
 \paragraph{Check.} The script \texttt{test/an-equation/check\_an-equation.py} (command in its
 header, run under \texttt{bin/light}, about four seconds) writes \texttt{runs/an-equation/check.txt},
@@ -465,11 +509,11 @@ $\gamma$ and $\sigma_U$ are local to this node.
 
 \begin{remark}[Is this the natural form?]
 Statement~4 is, I think, the Book form: \emph{the roof is the only continuous convex extension of $f$
-whose graph has no extreme point over a mixed state}, i.e.\ every mixed state is the midpoint of a
-segment of positive length on which it is affine. It is the local form of Uhlmann's characterisation
+for which no point of the region above its graph that lies over a mixed state is extreme}, i.e.\
+every mixed state is the midpoint of a segment of positive length on which the function is affine. It is the local form of Uhlmann's characterisation
 (Props.~3.1, 3.3), needs no derivatives, its proof is the same induction, and the equation of
 Statement~1 is its infinitesimal version: (ii) is the upper half of the tests, (iii) gives the lower
-half. In neither form can the condition be weakened to the full-rank states, and the qutrit function
+half. For $d\ge3$, in neither form can the condition be weakened to the full-rank states, and the qutrit function
 of Statement~3 shows why in one line: a cone over the centre of a face. The count $r-1$ is the natural
 strengthening of $\lambda_{\rm low}=0$ for a face of rank $r$; imposing it does not rescue the
 full-rank equation (Statement~3 satisfies it with $d^2-4\ge d-1$). A still more economical form may
