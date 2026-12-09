@@ -10,13 +10,13 @@ says accepted. Stop: tracks A and B have verdicts, or the user or advisor says s
 
 | Thing | Where | State |
 |---|---|---|
-| Track A: wave-3 drafts | `nodes/*.tex`, table below | 0 of 18 with a verdict; `an-equation`, `bo-limits` (vital) being finished by Opus |
+| Track A: wave-3 drafts | `nodes/*.tex`, table below | 1 of 18 with a verdict: `an-equation` (vital) **accepted** (Muse r1); `bo-limits` (vital) being revised by Opus |
 | Track B: qubit nodes | `nodes/qb-*.md` | `qb-moments` (vital) being written by Astra; others not started |
 | Dictionary | `dictionary.tex` § "The qubit" | added 13:24Z (orchestrator): Bloch vector `𝐫` (bold; plain `r` stays the rank), `P(𝐧)`, preparations, qubit roof `R_f(𝐫)`, degree on the sphere, spin coherent states; the rebit is `n_y = 0` |
 | Qubit summary | `qubit/summary.md` | not started |
 | Layout | `CLAUDE.md` | `qubit/` row added |
 
-**Verdicts:** none yet. **False claims found:** none yet. **Quota used:** see the end.
+**Verdicts:** `an-equation` accepted. **False claims found:** none yet. **Quota used:** see the end.
 
 ## How to resume if stopped
 
@@ -30,7 +30,7 @@ another provider, at most three rounds; `dag.md` and `summary/summary.tex` on ea
 
 | # | Node | Author | State at start | Next |
 |---|---|---|---|---|
-| 1 | an-equation (vital) | Opus | attack applied; read-through missing | finished 13:30 (d1ab657): opening sentence false ("bends up" → "bends down"), a gap in St. 3 ⟨1⟩2 closed, On the circle/sphere added → **Muse review r1 running (13:32)** |
+| 1 | an-equation (vital) | Opus | attack applied; read-through missing | finished 13:30 (d1ab657): opening sentence false ("bends up" → "bends down"), a gap in St. 3 ⟨1⟩2 closed, On the circle/sphere added → Muse r1 **ACCEPT**; six minors applied by the orchestrator → **accepted** |
 | 2 | bo-limits (vital) | Opus | attack saved, not applied; Astra r1 stopped with no verdict | Opus revising (13:26) → review Astra |
 | 3 | bo-lastparticle-sharp | Astra | Opus r1 provisional ACCEPT, checks killed | **Opus finishing r1 (13:32)** |
 | 4 | bo-hbar | Opus | attack applied; one overfull line | Opus: On the circle → review |
@@ -55,12 +55,15 @@ Astra after the referee), `qb-table`; second implementation by Neon; figures and
 
 | Node | Author | Reviewer | Rounds | Verdict |
 |---|---|---|---|---|
+| an-equation (vital) | Opus | Muse | 1 | ACCEPT (13:38Z); six minors (leaf wording; subsolution on rank-d states; each count attained in its own case; X = 0; order of choosing ρ₀; convex envelope defined, Hessian off the kinks) applied by the orchestrator; in `nodes/main.tex` |
 
 ## Claims that turned out false or were corrected
 
 1. `an-equation` draft, opening paragraph: "the graph bends up in no direction" is false (its own trough example bends up vertically); it is "bends down in no direction" (author, 13:30Z). No numbered statement affected.
 
 ## Decisions
+
+- 13:38Z: minors of a round-1 ACCEPT that are wording only are applied by the orchestrator (rule 9: fixed without another review), to keep Opus slots for authors.
 
 - 13:24Z: dictionary § "The qubit" written by the orchestrator (conventions only, from
   `rb-beyond`'s notation), so that `qb-*` authors can start.
