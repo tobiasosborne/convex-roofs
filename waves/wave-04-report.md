@@ -1,4 +1,4 @@
-# Wave 4 report — IN PROGRESS
+# Wave 4 report — DONE (13:20Z)
 
 Orchestrator: Claude Opus 5.5. Started 2026-12-09 08:55Z. Brief: `waves/wave-04.md` (4411d54).
 Dispatch log: `waves/wave-04-tasks/LOG.md`. Pace log: `waves/wave-04-pace.md`. This file is kept
@@ -12,17 +12,17 @@ Every deliverable of the brief exists; all but the site's last link are final.
 | Thing | Where | State |
 |---|---|---|
 | Nodes | `nodes/rb-*.md`, `dag.md` | all twelve theory nodes **accepted**, each by another provider (`rb-numerics` done); `print/out/nodes-rb.pdf` |
-| Paper | `rebit/paper.md` → `print/out/rebit-paper.pdf` (35 pp), `print/out/artifacts/rebit-paper.html` | **accepted** after three readings (Astra) and eleven verbatim edits; 0 warnings; advisor told 13:13Z |
-| Summary | `rebit/summary.md` → `print/out/rebit-summary.pdf` (4 pp), `print/out/artifacts/rebit-summary.html` | published; rebuilt with the shrink-wrap phrase, ready to republish (advisor told) |
+| Paper | `rebit/paper.md` → `print/out/rebit-paper.pdf` (35 pp), `print/out/artifacts/rebit-paper.html` | **accepted** after three readings (Astra) and eleven verbatim edits; 0 warnings; published https://claude.ai/artifact/XxZ1GFa3TXT2d3dbvLXH85 |
+| Summary | `rebit/summary.md` → `print/out/rebit-summary.pdf` (4 pp), `print/out/artifacts/rebit-summary.html` | v1.3, statuses generated from `dag.md`; ready to republish (advisor told) |
 | Pages | `rebit/web/` → `print/out/artifacts/rebit-{roof,bosons,cooling}.html` | all three published, final |
 | Film | `rebit/film/` → `print/out/rebit-film.mp4`, `-small.mp4`, `.vtt` | final (9/10 ACCEPT), with the user |
 | Figures | `rebit/figures/` (8) | accepted after critique |
-| Site | `print/out/site/index.html`, `print/out/artifacts/rebit-site.html` | published; to be rebuilt once the paper has an address (one constant) |
+| Site | `print/out/site/index.html`, `print/out/artifacts/rebit-site.html` | links all five published pages; ready to republish (advisor told) |
 | Code and data | `src/rebit*`, `test/rebit/`, `runs/rebit/` | three independent implementations agree (≤ 1.86e-13) |
 | Pipeline | `print/`, `bin/roofs-pdf`, `bin/roofs-check` | `bin/roofs-check` exits 0; two builds identical (685 pages); phases 1–4 reports in `print/REPORT-W4-*.md` |
 | Ledger | `summary/summary.tex`, `refs/README.md` | up to date with `dag.md`; every reference folder named |
 
-**Open:** degrees 4–5 on the sphere; the leading 1/N gap coefficients; the other open items of the nodes (in `summary/summary.tex`, "What is open"); film findings 7–9, 12 (pacing, cue order); page 3's three small items (not misleading); 18 wave-3 drafts paused, unreviewed. **Paper published** by the advisor (13:14Z): https://claude.ai/artifact/XxZ1GFa3TXT2d3dbvLXH85 (from `print/out/artifacts/rebit-paper.html` at 143452a); site rebuilt with it; summary v1.3 (statuses from `dag.md`) being made.
+**Open:** degrees 4–5 on the sphere; the leading 1/N gap coefficients; the other open items of the nodes (in `summary/summary.tex`, "What is open"); film findings 7–9, 12 (pacing, cue order); page 3's three small items (not misleading); 18 wave-3 drafts paused, unreviewed. **Paper published** by the advisor (13:14Z): https://claude.ai/artifact/XxZ1GFa3TXT2d3dbvLXH85 (from `print/out/artifacts/rebit-paper.html` at 143452a); site rebuilt with it. Summary v1.3 (Sonnet): every status word generated from `dag.md` by `scratch/rebit-paper/status.py --file rebit/summary.md` ("all twelve rebit theory nodes are accepted"); the two sentences the paper's final reading narrowed, narrowed here too (Fig. 1 "approximates m"; "each interior value bracketed"); "Not yet done: interval arithmetic (only the quartic's two triangles are proved exactly) and a survey of prior work"; 4 pages, 0 warnings. `status.py` and `numbers.py` are now tracked (force-added: `scratch/` is git-ignored, and the generator is what keeps paper and summary from going stale). **Site and summary ready to republish (advisor told). Wave 4 done.**
 
 **Quota used this wave** (weekly windows, 08:56Z → 13:12Z): Claude 1% → 8% (+7 points; margin +9.1 → +4.6); Codex 39% → 54% (+15; +14.2 → +1.8); Gemini 35% → 49% (+14; +8.6 → −2.5, on hold since 11:49Z); Muse 24% (first reading) → 37% (+13; +10.1 → −0.6, on hold 11:09Z–13:12Z). No Claude Fable used (its weekly 3–4% is outside this wave's delegates).
 

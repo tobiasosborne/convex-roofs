@@ -3,16 +3,15 @@ title: "Convex roofs on a circle"
 subtitle: "The whole project on one rebit, in five pictures"
 pagetitle: "Roofs on a circle"
 docnumber: "CR 8"
-version: "1.2"
-date: "2026-12-09 (wave 4, the revised figures)"
+version: "1.3"
+date: "2026-12-09 (wave 4, every node accepted)"
 ---
 
 A *rebit* is a qubit with real amplitudes: its states fill a disc, its pure states form the rim,
 and every question about convex roofs can be drawn. Each picture below is drawn from computed data
-in `runs/rebit/`. Statements that have passed an independent review are marked **accepted**; every
-other one is *not yet reviewed*.
+in `runs/rebit/`. Every statement below is marked **accepted**; one not yet reviewed would say so.
 
-![One state $m=0.35+0.2i$ (ring), mixed three ways; on each disc $z$ is to the right and $x$ up. Left: from two pure states (dots) on a chord through $m$. Middle: from three. Right: from a continuous spread over the circle, drawn as a comb whose length is the density. The printed numbers are weights: they add up to 1 and their weighted mean is $m$.](figures/ensembles.svg){#fig-ensembles}
+![One state $m=0.35+0.2i$ (ring), mixed three ways; on each disc $z$ is to the right and $x$ up. Left: from two pure states (dots) on a chord through $m$. Middle: from three. Right: from a continuous spread over the circle, drawn as a comb whose length is the density. The printed numbers are weights: they add up to 1 and their weighted mean approximates $m$.](figures/ensembles.svg){#fig-ensembles}
 
 ## The question {.unnumbered #sec-question}
 
@@ -100,10 +99,7 @@ concurrence is [rf-flat]{.node}, **accepted**.
 ## What is checked and what is not {.unnumbered #sec-checked}
 
 **Computed three ways**, by implementations that share no code: five costs, 577 states each, each
-value bracketed by an actual ensemble above and a plane under the curve below. The three agree to
+interior value bracketed by an actual ensemble above and a plane under the curve below. The three agree to
 $1.9\times10^{-13}$, the bracket is at most $3.8\times10^{-14}$, and the closed forms $z^2$ and
 $F(|x|)$ hold to $10^{-14}$ (`scratch/rebit-summary/numbers.py` on `runs/rebit/`). Floating-point
-checks, not proofs. **Reviewed:** [rb-toeplitz]{.node}, [rb-shape]{.node}, [rb-bosons]{.node}, [rb-closed]{.node},
-[rb-formation]{.node}, [rb-analysis]{.node}. **Not yet reviewed:** drafts [rb-setup]{.node},
-[rb-real]{.node}, [rb-schur]{.node} (under revision), [rb-symplectic]{.node}, [rb-beyond]{.node},
-[rb-table]{.node}. **Not yet done:** certified checks, a reading of prior work.
+checks, not proofs. **Reviewed:** all twelve rebit theory nodes are **accepted** in `dag.md`, each by a reviewer from another provider. **Not yet done:** interval arithmetic (only the quartic's two triangles are proved exactly) and a survey of prior work.
