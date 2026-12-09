@@ -26,3 +26,4 @@ one Neon, one Muse running at once.
 | 14:34 | bo-hbar + rf-width round 2 revision | bo-hbar-rf-width-r2.md | Opus | …a24ea863 | done ≈14:50; bo-hbar sharpness claims restated (exact limit; no uniform c<1; not pointwise optimal), 5/16 adopted with credit; rf-width upper side now a real grid bound (h ≈ 7.9e-4 with Lipschitz), SUY in words | round-2 reviews wait for Astra |
 | 14:39 | review bo-limits r2 (vital) | review-bo-limits-r2.md | Astra | …49f5c659 | done 14:44; **ACCEPT r2**; 2032 multiplicities enumerated independently; three minors |
 | 14:47 | qb-setup + qb-symmetry round 2; bo-limits r2 minors | qb-setup-symmetry-r2.md | Opus | …7dfab91d | running |
+| 14:51 | finish rf-fisher + al-entropic | finish-rf-fisher-al-entropic.md | Opus | …7ba461c5 | running |

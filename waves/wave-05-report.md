@@ -37,8 +37,8 @@ another provider, at most three rounds; `dag.md` and `summary/summary.tex` on ea
 | 5 | rf-width | Opus | attack saved; fixes listed, not applied | finished 14:06 (f4b0345; all fixes; On the circle: width of cos²θ is 1−abs(m)², cos kθ widest on a regular 2k-gon) → Astra r1 **FIX NEEDED** (14:22): no blockers; majors: sampled extrema stated as continuum bounds (mixed cost `xz + y³/2`: exact gap 1, grid 0.99996638), Sukhorukova–Ugon–Yost eqs. (5)–(6) printed with a sign error → round 2 done (≈14:50: a real grid bound for the upper side, sampled numbers labelled estimates; SUY in words) → round-2 review waits for Astra |
 | 6 | al-grid | Opus | attack cancelled (no file) | finished 14:45 (header citations corrected, two rigour gaps closed, boundary `h² = λ_min` now in Statement 5, On the circle = `rb-toeplitz` St. 5's grid estimate) → review waits |
 | 7 | bo-toeplitz | Opus | attack saved | finished 14:45 (M1 proved as a new Statement 5: the level of abs(y_Z) at I/2 is binom(2m+1, m)/2^(2m+1); S1 local letters; S2 as a proposed dictionary entry; qutrit sandwich test) → review waits |
-| 8 | rf-fisher | Opus | attack stopped 'Unfinished' (nothing false) | Opus applies → review |
-| 9 | al-entropic | Opus | attack stopped 'Unfinished' (a remark false) | Opus applies → review |
+| 8 | rf-fisher | Opus | attack stopped 'Unfinished' (nothing false) | Opus finishing with al-entropic (14:51) → review |
+| 9 | al-entropic | Opus | attack stopped 'Unfinished' (a remark false) | Opus finishing (14:51) → review |
 | 10 | al-flow | Opus | attack cancelled | Opus: On the circle → review |
 | 11 | sh-rates | Opus | attack cancelled | Opus: On the circle → review |
 | 12– | an-fieldfit/an-curvature, bo-locc, co-level, co-grid, co-interval, bo-rate (Astra), an-ldp, nv-novelty | various | stopped at the pause; read each file's "Unfinished" | finish → review |
