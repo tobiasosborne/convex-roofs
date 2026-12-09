@@ -51,12 +51,15 @@ Muse = `muse` `muse-wonder-full-1.0` high. At most one Neon and one Muse running
 | 10:17 | review rb-closed r1 | review-rb-closed-r1.md | Muse | …a0d | done: ACCEPT r1 (0 blockers, 0 majors, 5 minors, 3 nits); own LPs at random states, centre, sides, rim and sphere; F' derivatives at 60 digits |
 | 10:22 | critic of page 2, round 1 | critic-web-bosons-r1.md | Astra | …a76429 | done: 6/10, three blocking (entropy wording at the rim; rounded state keys and outside clicks; stale pinned cell when N shrinks) |
 | 10:22 | node rb-beyond "What generalises" | rb-beyond.md | Astra | …8671a3 | done: lead 3 proved (all optimal ensembles, repeated λ_min); lead 2 proved; PSD+PPT exact to degree 3, explicit quartic counterexample; no single finite SDP for the degree-6 moment body (Scheiderer); Hilbert 1888 not read; check 19 cases ≤ 2.6e-14 |
-| 10:22 | interactive page 3 "Cooling" | web-cooling.md | Opus | …032b | running |
+| 10:22 | interactive page 3 "Cooling" | web-cooling.md | Opus | …032b | done (622abeb): four plates, six costs (adds "unequal wells"); 7/7 tests; against cooling.json ≤ 1.9e-9, roof.csv ≤ 9e-15; corrected the task text: the price closes like ½τ log(1/τ), not √τ |
 | 10:25 | rb-closed: apply r1 minors | rb-closed-fix1.md | Astra | …3b70 | done: all findings applied; check reproduces; node accepted |
 | 10:25 | review rb-analysis r1 | review-rb-analysis-r1.md | Muse | …156c | done: ACCEPT r1 (0 blockers, 0 majors, 5 minors, 2 nits); own Gibbs fit by root-finding, cold roof by LPs, von Mises, leading gap, atom rule (square, triangle, unequal wells), chord curvature by finite differences, 15 rows of cooling.json |
 | 10:27 | node rb-symplectic (the honest negative, then the disc's hyperbolic symmetry) | rb-symplectic.md | Astra | …dea6 | done: draft; negative half proved; filters act as hyperbolic motions and carry optimal ensembles with an exact reweighting; three leads proved in corrected form; check ≤ 3.4e-6 (grid), 7.1e-15 against the accepted formula |
 | 10:27 | page 2 round 2: three blocking + findings 4–8 | web-bosons-r2.md | Opus | …c4fc | running |
 | 10:34 | rb-analysis: apply r1 minors | rb-analysis-fix1.md | Astra | …b69b | done: seven findings applied; check reproduces (stamps only); node accepted |
-| 10:34 | review rb-schur r1 | review-rb-schur-r1.md | Muse | …2e6e | running |
+| 10:34 | review rb-schur r1 | review-rb-schur-r1.md | Muse | …2e6e | done: FIX NEEDED r1 (0 blockers, 1 major: Brownian step not elementary; 5 minors, 6 nits); nested-discs.json confirmed |
 | 10:37 | review rb-beyond r1 (fresh Opus; Neon on hold) | review-rb-beyond-r1.md | Opus | …008d | running |
 | 10:40 | node rb-table "The same statement four times" | rb-table.md | Astra | …6fb2 | running |
+| 10:41 | critic of page 3, round 1 | critic-web-cooling-r1.md | Astra | …9b29 | running |
+| 10:41 | rb-schur: revise after r1 (one major) | rb-schur-fix1.md | Astra | …100f | running |
+| 10:41 | review rb-setup and rb-real r1 | review-rb-setup-real-r1.md | Muse | …3f | running |
