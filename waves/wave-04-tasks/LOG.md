@@ -68,7 +68,7 @@ Muse = `muse` `muse-wonder-full-1.0` high. At most one Neon and one Muse running
 | 10:49 | figures 4–6: schur-discs, boson-matrix, cooling | fig-4.md | Opus | …aad | done: three figures light and dark, deterministic; caption errors caught by the author (checkerboard; "nested") |
 | 10:46 | rb-setup and rb-real: apply r1 | rb-setup-real-fix1.md | Astra | …7705 | done: all findings in both; rb-real lower bound by Jensen; checks reproduce; rb-setup accepted |
 | 10:46 | critic of film v1, round 1 | critic-film-r1.md | Muse | …c2f1 | done: 6/10, four blocking (scene 7 false on screen: operator and rescaling unnamed, limit unbounded; scene 7 matrices; scene 4 labels and a negative |q|² mid-motion; scene 6 rings off the chord; pace) |
-| 10:50 | page 3 round 2: four blocking + others | web-cooling-r2.md | Opus | …c134 | running |
+| 10:50 | page 3 round 2: four blocking + others | web-cooling-r2.md | Opus | …c134 | done (7c79190): four blocking fixed, each with a test failing on r1 (maths 0/6 → 6/6; browser 11/28 → 28/28); 32/32 page tests |
 | 10:49 | rb-beyond: revise after r1 (the opening) | rb-beyond-fix1.md | Astra | …c1 | done: all findings; new opening (what replaces the Toeplitz matrix; exact to degree 3, this test fails at 4, no finite programme from 6, 4–5 open); Horodecki Thm 3 fetched and read; check reproduces |
 | 10:50 | page 2 round 3 (final): three changes | web-bosons-r3.md | Opus | …8325 | done: three changes, each with a test failing on r2; single file rules 1–9 |
 | 10:51 | film round 2: four blocking + others | film-r2.md | Opus | …a77 | running |
@@ -79,3 +79,6 @@ Muse = `muse` `muse-wonder-full-1.0` high. At most one Neon and one Muse running
 | 10:58 | review rb-beyond r2 (Neon: the tool says go) | review-rb-beyond-r2.md | Neon | …f8 | running |
 | 10:58 | review rb-symplectic and rb-table r1 | review-rb-symplectic-table-r1.md | Muse | …836d | running |
 | 10:59 | pipeline phase 3: split collection, source faults, DAG mismatch list | pipe-3.md | Astra | …f2a6 | running |
+| 11:01 | critic of page 3, round 2 | critic-web-cooling-r2.md | Astra | …8d | running |
+| 11:01 | page 2: fix clipping at 360 px (advisor's request) | web-bosons-clip.md | Opus | …a0 | running |
+| 11:01 | figures 4–6 round 2 | fig-5.md | Opus | …9f | running |
