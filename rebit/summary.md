@@ -31,7 +31,7 @@ $$
 Lift the rim to the height of the cost: the points $(\cos\theta,\sin\theta,f(\theta))$ form a closed
 curve (@fig-hull). An ensemble puts weights on points of the curve; their average lies in the
 convex hull of the curve, above the state it mixes, at the height of its average cost. So **the
-roof is the lower surface of the convex hull of the curve**, like a soap film on a bent wire ring
+roof is the lower surface of the convex hull of the curve**, like film shrunk tight around a bent wire ring,
 seen from below. Every point of it is held up by a plane that stays under the curve, as the grey
 strip does along one chord. In general form this is [rf-duality]{.node}; on the
 circle it is [rb-shape]{.node}; both **accepted**.
