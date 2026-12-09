@@ -11,7 +11,7 @@ says accepted. Stop: tracks A and B have verdicts, or the user or advisor says s
 | Thing | Where | State |
 |---|---|---|
 | Track A: wave-3 drafts | `nodes/*.tex`, table below | 2 of 18 with a verdict (also the `bo-lastparticle` sharpening, accepted, minors to Astra): `an-equation` (vital) **accepted** (Muse r1); `bo-limits` (vital) being revised by Opus |
-| Track B: qubit nodes | `nodes/qb-*.md`, `dag.md` (rows added) | `qb-moments` (vital) **accepted** (Astra; Opus r1, 13:54; minors to Astra; second implementation pending); `qb-formation` (vital) **accepted** (Astra; Opus r1 14:17; 11 minors to Astra); `qb-setup`, `qb-symmetry` **drafts** (Opus, 3786930; reviews wait for Astra, Muse or Neon); others not started |
+| Track B: qubit nodes | `nodes/qb-*.md`, `dag.md` (rows added) | `qb-moments` (vital) **accepted** (Astra; Opus r1, 13:54; minors to Astra; second implementation pending); `qb-formation` (vital) **accepted** (Astra; Opus r1 14:17; 11 minors to Astra); `qb-setup`, `qb-symmetry` drafts (Opus, 3786930), Astra r1 **FIX NEEDED** for both (no blockers), round 2 by Opus queued; others not started |
 | Dictionary | `dictionary.tex` § "The qubit" | added 13:24Z (orchestrator): Bloch vector `𝐫` (bold; plain `r` stays the rank), `P(𝐧)`, preparations, qubit roof `R_f(𝐫)`, degree on the sphere, spin coherent states; the rebit is `n_y = 0` |
 | Qubit summary | `qubit/summary.md` | not started |
 | Layout | `CLAUDE.md` | `qubit/` row added |
@@ -57,6 +57,8 @@ Astra after the referee), `qb-table`; second implementation by Neon; figures and
 |---|---|---|---|---|
 | qb-formation (vital) | Astra | Opus | 1 | ACCEPT (14:17Z): every statement checked; the reviewer's own code matches Wootters on 3000 random rank-two states (≤ 7e-15), degenerate supports, rim; unique chord by grid; the 2×3 correction confirmed (it is Osborne's Eq. (25); Flag shows his upper bound (27) strict); minors: cite Eq. (25), proof steps as claims, say "positive partial transpose", complete depends (uses neither qb-setup nor qb-symmetry), Uhlmann Eqs. (48)–(49) sign slip; Book: restate Statement 2 as `c = abs(L(n))` with `L` affine |
 | qb-moments (vital) | Astra | Opus | 1 | ACCEPT (13:54Z): four printed matrices rebuilt from tensor products (≤ 2e-15), Tura list rebuilt, roof at the centre recomputed by another reduction (inside the node's bracket), five-boson certificate rebuilt; minors: "smallest" as an explicit remark (least degree), credit Tura et al. for impossibility (the two-latitude proof is new), letter clashes, two wording slips in On the circle, solver values above five bosons carry nothing beyond 1e-9, two terms glossed (Sturm sequence, nonsingular affine real surface) |
+| qb-setup | Opus | Astra | 1 | FIX NEEDED (14:33Z): four majors (the partner's effect is a transpose; every two-qubit plane has a product ray; `rb-real` hypotheses dropped; search figures are upper bounds) |
+| qb-symmetry | Opus | Astra | 1 | FIX NEEDED (14:33Z): four majors (covariance proof for atomless optimal laws; equal-cost criterion a.s. with the zero-cost exception; code fails on scalar matrices and near the rim; small quadratic vs all-product plane) |
 | bo-hbar | Opus | Astra | 1 | FIX NEEDED (14:22Z): blocker (sharpness claim false) |
 | rf-width | Opus | Astra | 1 | FIX NEEDED (14:22Z): two majors (numerics labelled as bounds; a cited formula's sign) |
 | bo-limits (vital) | Opus | Astra | 1 | FIX NEEDED (14:10Z): statements hold; three majors (above) |
@@ -72,6 +74,7 @@ Astra after the referee), `qb-table`; second implementation by Neon; figures and
 5. `bo-hbar`, Statement 5(2), as revised in wave 5 (applying attack finding F10): "the constant cannot be lowered" at fixed nonzero displacement is false; Astra (r1) proves the coefficient 9/16 can be replaced by 5/16 for every `s > 0`, `N ≥ 1`. What is true: the exact limit `N·distance → (s/2)√(s + 1/2)` and that no single multiplier below one works for all `s, N`.
 6. `rf-width` check: the script's sampled extrema were stated as continuum bounds and contacts; for the mixed cost `xz + y³/2` the exact gap is 1 and the grid gives 0.99996638 (Astra r1). The node's statements (i)–(v) hold.
 7. Sukhorukova–Ugon–Yost, Eqs. (5)–(6) as printed (cited by `rf-width`): `conv(G⁺ ∩ G⁻)` cannot contain the origin; the right set is `conv(G⁺ ∪ (−G⁻))` (Astra r1). An error in the source, not in our node's own proof.
+8. `qb-setup` draft: the sentence after Statement 4 allowed a two-qubit support with no product state; false: every two-qubit plane contains a product ray (Astra r1; the node's own proof gives it). Also its larger-support search reported lower bounds on minimum Schmidt weights where a sampled minimum gives only upper bounds.
 
 ## Decisions
 
