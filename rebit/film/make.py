@@ -197,14 +197,14 @@ def main() -> int:
         return render(page, tok, WORK, [], st)
 
     stills_dir = FILM / "stills"
-    stills_dir.mkdir(exist_ok=True)
-    for old in stills_dir.glob("*.png"):
-        old.unlink()
     stills = [(sc["still_at"], stills_dir / f"{i:02d}-{sc['id']}.png") for i, sc in enumerate(cues["scenes"])]
     stills += [(t, stills_dir / f"{name}.png") for t, name in MID_STILLS]
     n = int(round(cues["duration"] * fps))
-    if a.check:
+    if a.check:      # writes no stills, so it leaves the saved ones alone
         return render(page, tok, WORK, [i / fps for i in range(n)], [], shoot=False)
+    stills_dir.mkdir(exist_ok=True)      # the modes below write new stills: clear the old ones first
+    for old in stills_dir.glob("*.png"):
+        old.unlink()
     if a.stills_only:
         rc = render(page, tok, WORK, [], stills)
         print("wrote", len(stills), "stills into", stills_dir.relative_to(REPO))

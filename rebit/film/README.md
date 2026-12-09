@@ -12,7 +12,8 @@ bin/light -- .venv/bin/python rebit/film/make.py
 
 `--stills-only` writes only the checks, the captions and the stills (under a minute);
 `--at 40.5,88` writes single frames into `scratch/rebit-film/` for looking; `--check` runs the frame
-check below on all 4980 frames without rendering (about 3 minutes).
+check below on all 4980 frames without rendering (about 3 minutes). `--check` and `--at` write no stills and leave
+`stills/` untouched; only the modes that write new stills (the full build, `--stills-only`) clear the old ones first.
 
 | file | what it is |
 |---|---|
