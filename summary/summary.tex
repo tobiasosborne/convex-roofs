@@ -5,7 +5,7 @@
 \usepackage{microtype,enumitem}
 \usepackage[hidelinks]{hyperref}
 \title{Convex roofs as measures, operators and bosons: summary of the current state}
-\author{}\date{Version 2 (in progress), wave 2, 8 December 2026}
+\author{}\date{Version 3, wave 4, 9 December 2026}
 \providecommand{\Tr}{\operatorname{tr}}\providecommand{\dG}{\mathrm d\Gamma}
 \begin{document}\maketitle
 
@@ -34,7 +34,9 @@ convexity, many bosons, symplectic geometry, and analysis.
 
 \section*{Where things stand}
 A statement counts as proved only after it is written as a node and accepted by a reviewer from a
-different provider than its author. \textbf{Accepted so far (wave 2):}
+different provider than its author; status lives in \texttt{dag.md}.
+
+\subsection*{Wave 2: general framework (accepted)}
 \begin{itemize}[leftmargin=2em]
 \item \texttt{fd-ensembles} (author GPT-6.2 Astra; reviewers Gemini Neon, round 1, and Claude Opus,
 round 2). The ways of writing $\rho$ as a mixture of pure states are exactly the measurements with
@@ -48,35 +50,38 @@ observables $W$ on the support, both sides attained; the optimal ensembles are e
 the contact set of an optimal $W$, and $r^2$ rays suffice and are sometimes needed. Every optimal
 witness obeys $0\le MI-H\le(\operatorname{osc}f/\lambda_{\min})I$, and this is attained. On a space
 larger than the support the dual is only a supremum, which refutes one equation in Uhlmann's proof
-(not his result). The duality itself is Carrijo, Cardoso and Avelar's.
+(not his result). The duality itself is Carrijo, Cardoso and Avelar's. A later standards revision
+organised the node around one fixed-average duality lemma; an infeasible family in Statement~6 was
+caught by Astra and corrected.
 \item \texttt{rf-continuity} (author Astra; reviewer Opus, round 2). The roof is continuous on
 all states, across changes of rank, and roofs of costs at uniform distance $\epsilon$ are at
 distance at most $\epsilon$. For a Lipschitz cost it is Lipschitz in the Bures distance, hence
 H\"older with exponent $\tfrac12$ (sharp) in trace norm, with no dimension factor.
 Qualitative continuity was known (Shirokov).
-\item \texttt{fd-fock} (author Astra; reviewer Opus). The functions $N$ bosons can read, the
+\item \texttt{fd-fock} (author Astra; reviewer Opus, round 1). The functions $N$ bosons can read, the
 symbols $s_N(T)(P)=\operatorname{tr}(T P^{\otimes N})$, are exactly the polynomials of degree at most $N$ in
 the pure state, one-to-one with the operators on $N$ bosons; they are uniformly dense in the
 continuous functions, so roofs of nearby costs differ by at most the uniform distance between
 the costs. The square-integrable functions on pure states are the part of the Fock space over
 particles and antiparticles with equal numbers of each and no pairs, with explicit constants.
-\item \texttt{bo-schur} (author Astra; reviewer Opus). Measuring the permutation symmetry of
+\item \texttt{bo-schur} (author Astra; reviewer Opus, round 1). Measuring the permutation symmetry of
 Alice's particles yields, on a condensate of $N$ copies of a pure state, its entanglement entropy
 up to a loss $\delta_N^S\le\frac1N\log_2\binom{N+d_A^2-1}{N}$, which tends to zero. The best
 yield per particle at fixed one-particle density, the level $L_N^S(\rho)$, lies between $0$ and
 the entanglement of formation, and $N L_N^S$ is superadditive in $N$; these are the two
 inequalities the formation limit needs.
-\item \texttt{rf-ratio} (author Astra; reviewer Opus). For a cost of the form
+\item \texttt{rf-ratio} (author Astra; reviewer Opus, round 1). For a cost of the form
 $y_B-y_A^2/y_C$ the roof is $\operatorname{tr}\rho B-\operatorname{tr}(DX^2)$, where $X$ solves one linear matrix equation;
 completing a square gives the witness, every optimal ensemble (unique exactly when $X$ has simple
 spectrum), and Yu's identity that the roof of the variance is a quarter of the quantum Fisher
 information, extended to any positive denominator.
-\item \texttt{sh-reference}, the advisor's question (j) (author Astra; reviewer Opus). The
+\item \texttt{sh-reference}, the advisor's question (j) (author Astra; reviewer Opus, theory round 1,
+research note round 2). The
 natural non-exponential statement of entanglement cost is Koashi--Winter's
 $E_C=S(\rho_A)-C_{\rm cr}^{R\to A}$, the entropy of Alice's half less the best one-way shared
 randomness from the purifying reference; read literally as a Bose system the answer is no, since
 measurements on the references that are unchanged by permuting the copies cannot be complete
-from three copies on. In detail: For $n$ copies of a
+from three copies on. In detail: for $n$ copies of a
 state, an optimal measurement on the purifying reference can be taken symmetric under
 permuting the copies, with a number of kinds of starting vector polynomial in $n$ (though not
 few outcomes); reading the permutation sector first costs extra, half a bit already for two
@@ -89,33 +94,41 @@ The one-body partition function is $Z_1(K)=(r-1)!\sum_i e^{k_i}/\prod_{j\ne i}(k
 term per eigenray, obtained as the limit of the exact finite trace term by term. The
 Duistermaat--Heckman theorem names this formula but is not its reason: the partial fractions
 already give one term per eigenray at finite $N$.
-\item \texttt{bo-lift} (author Astra; reviewer Opus). For a polynomial cost the roof is
+\item \texttt{bo-lift} (author Astra; reviewer Opus, round 1). For a polynomial cost the roof is
 exactly the least energy of a mixture of condensates with one-particle density $\rho$, and the
 least energy over all $N$-boson states, $L_N^{\rm pol}$, rises with $N$ towards it. Both are
 duals with a one-body field $W$, differing in one word: the smallest value of the symbol of
 $H_N-\mathrm{d}\Gamma(W)/N$ against its least eigenvalue. Because the cost is smooth, the optimal field is
-unique, so the level is exact if and only if one explicit matrix is positive.
-\item \texttt{bo-gap} (author Astra; reviewer Opus). For a qubit with cost $(\operatorname{tr} ZP)^2$ at
+unique, so the level is exact if and only if one explicit matrix is positive. A later standards
+revision set both duals side by side with a worked $N=2$ qubit example and moved witness
+uniqueness to \texttt{rf-duality}; a dropped ambient non-attainment claim was caught by Astra and
+restored with a polynomial qubit example.
+\item \texttt{bo-gap} (author Astra; reviewer Opus, round 1). For a qubit with cost $(\operatorname{tr} ZP)^2$ at
 $\rho=I/2$ the roof is $0$, while $N$ bosons reach $-1/(N-1)$ (even $N$) or $-1/N$ (odd $N$):
 the relaxation is strict at every $N$, and an error of order $1/N$ is unavoidable.
-\item \texttt{bo-twobody} (author Astra; reviewer Opus). For a two-body cost, the bosonic
+\item \texttt{bo-twobody} (author Astra; reviewer Opus, round 1). For a two-body cost, the bosonic
 level is within $t(K_2)/(N-1)\le\sqrt{r-1}\,\|K_2\|/(N-1)$ of the roof, where $t$ measures only
 the part of the interaction that moves both particles out of a common state; equivalently, the
 two-body marginal of any $N$-boson state with one-body density $\rho$ is within
 $\sqrt{r-1}/(N-1)$ in trace norm of a mixture of condensate pairs with exactly the same one-body
 density. This is Jeronimo, Wu and Xu's constant: fixing the density costs nothing. It is attained
 for a qubit at even $N$.
-\item \texttt{bo-lastparticle} (author Astra; reviewer Opus). Measure all bosons but one with
+\item \texttt{bo-lastparticle} (author Astra; reviewer Opus, round 1). Measure all bosons but one with
 the condensate measurement and keep the last: the ray it leaves has a law whose mean is
 \emph{exactly} the one-particle density, and whose lift approximates every $k$-particle marginal
 within $\min\{2k(k-1)\theta_N+4rk(k-1)/(N-1),\ 2r(k-1)/(N-1)+2\sqrt{(k-1)\theta_N}\}$ in trace
 norm, $\theta_N=(r-1)/(N+r-1)$, with no dependence on the smallest eigenvalue. So polynomial
-levels converge to the roof at rate $O(1/N)$. Numerically the true error is of order $k/N$.
-\item \texttt{bo-formation} (author Astra; reviewer Opus). The entanglement of formation is the
+levels converge to the roof at rate $O(1/N)$. Numerically the true error is of order $k/N$. A
+later standards revision proved the pure case first, added a one-parameter corollary and worked
+examples, and passed Astra's check.
+\item \texttt{bo-formation} (author Astra; reviewer Opus, round 1). The entanglement of formation is the
 least permutation-measurement yield per pair at fixed one-pair density:
 $E_F(\rho)=\sup_NL_N^S(\rho)=\lim_NL_N^S(\rho)$, each $L_N^S$ a computable lower bound
 (a semidefinite programme), with an explicit gap bound uniform in the eigenvalues of $\rho$. The
-proved rate $(\log N/N)^{1/3}$ is an artefact; computed gaps behave like $\log N/N$.
+proved rate $(\log N/N)^{1/3}$ is an artefact; computed gaps behave like $\log N/N$. A later
+standards revision proved the limit directly without Fekete's lemma and made the rate a corollary;
+three slips caught by Astra (opening ebit count, $N=3$ optimality, threshold $300/315$) were
+repaired and verified.
 \item \texttt{rf-flat} (author Astra; reviewer Opus, round 2). If some optimal preparation for
 a cost keeps the cost constant on its states, then applying an increasing convex function to the
 cost applies it to the roof. For two qubits this gives Wootters' formula with a closed-form
@@ -127,7 +140,195 @@ interlacing eigenvalues of nested blocks; for a qubit an ensemble is a chain of 
 arrows whose partial lengths are uniform on the set the triangle inequalities allow. The
 Duistermaat--Heckman theorem names this density but no proof step uses it.
 \end{itemize}
-Everything else below is still a plan.
+
+\subsection*{Wave 3: general drafts (paused, unreviewed)}
+Wave~3 was paused at quota before any independent review completed, so nothing from it counts as
+proved; eighteen general-case nodes moved from \texttt{open} to \texttt{draft} and are parked while
+wave~4 completes the rebit: \texttt{rf-width}, \texttt{rf-fisher}, \texttt{al-grid},
+\texttt{bo-toeplitz}, \texttt{bo-rate}, \texttt{bo-hbar}, \texttt{bo-limits}, \texttt{sh-series},
+\texttt{sh-rates}, \texttt{bo-locc}, \texttt{an-fieldfit}, \texttt{an-equation},
+\texttt{an-curvature}, \texttt{al-entropic}, \texttt{al-flow}, \texttt{an-ldp}, \texttt{co-level}
+and \texttt{nv-novelty}.
+
+\subsection*{Wave 4: the rebit}
+A \emph{rebit} is a qubit with real amplitudes: its density matrices $\rho=(I+zZ+xX)/2$ fill the
+closed unit disc via the Bloch number $m=z+ix$ ($|m|\le 1$), and its pure states form the unit
+circle $w=e^{i\theta}$. Because every object fits in the plane or on a cylinder, the whole
+programme can be drawn; see \texttt{rebit/summary.md} for the pictures.
+
+\smallskip\noindent\textbf{Accepted (wave 4):}
+\begin{itemize}[leftmargin=2em]
+\item \texttt{rb-setup} (author Astra; reviewer Muse, round 1). A probability measure $\mu$ on the
+circle prepares $\rho$ exactly when its first Fourier coefficient $c_1=\int e^{i\theta}\,d\mu$
+equals $m$, and every continuous cost attains its roof on the closed disc. Specialising
+\texttt{fd-ensembles}, labelled real ensembles of $\rho$ correspond one-to-one with real rank-one
+measurements on its purifying partner via $\sqrt{\rho}\,M(B)\sqrt{\rho}=\int_B P\,dq$ (for $I/2$,
+$\sum p_i e^{i\theta_i}=0$). Numerical only: forward and inverse checks on random mixtures, a split
+pure ray and an integrated semicircle (max residual $1.513\times 10^{-13}$). Nothing failed.
+\item \texttt{rb-toeplitz} (author Astra; reviewer Neon, round 1). A real \emph{trigonometric
+polynomial} of degree $k$ is a cost $f(\theta)=\sum_{|\ell|\le k}\hat f_\ell e^{i\ell\theta}$
+(degree at most $k$ in $\cos\theta,\sin\theta$), and a \emph{Toeplitz matrix} is constant along
+each diagonal, here $[\mathbb{T}_k(c)]_{jl}=c_{l-j}$ for $0\le j,l\le k$. Proving both classical
+circle lemmas in full (Fej\'er--Riesz: nonnegative $t=|q|^2$; Carath\'eodory--Toeplitz: valid
+moments $\iff \mathbb{T}_k(c)\succeq 0$), the node shows the degree-$k$ rebit roof is a single
+exact semidefinite programme of size $k+1$ with an attained supporting-plane dual; for any
+non-affine cost every optimal law sits on the at most $k$ circle zeros of $q$ (never a density),
+at most three atoms suffice while two can cost more ($\cos 3\theta$), a singular optimum fixes its
+atoms from its least-degree kernel polynomial, and restricted classes (degree-$M$ densities and
+$G$-point grids) obey sharp $O(M^{-2})$ and $O(G^{-2})$ upper bounds attained for $\cos^2\theta$
+at $m=0$. Numerical only: comparisons on 24 random costs against a 4096-angle grid linear
+programme, root-and-weight recovery and reviewer dual/density checks. Nothing failed; minor fixes
+and nits were applied after round 1.
+\item \texttt{rb-shape} (author Astra; reviewer Opus, round 2; round 1 needed one major addition,
+nothing false). For a non-affine trigonometric polynomial of degree $k\ge 2$, the graph of $R_f$
+is the lower boundary of the convex hull of $(\cos\theta,\sin\theta,f(\theta))$, partitioning the
+open disc uniquely into straight chords and flat polygons of $3\le r\le k$ corners on the circle;
+maximising one degree-$(k-1)$ polynomial finds the partner of each rim point, and the supporting
+slopes form a finite tree whose leaves are \emph{singletons} (rim points where chords shrink to a
+point), yielding $\#\{\text{singletons}\}=2+\sum_j(r_j-2)$ and the sharp bound
+$\sum_j(r_j-2)\le k-2$. The node gives closed shapes for all quadratics and $\cos 3\theta$,
+$\cos 4\theta$, the full quartic transition $-\cos 4\theta+t\cos 2\theta$, a rational-arithmetic
+proof that the generic quartic \texttt{q4} has two triangles, a single-inequality (deltoid) test
+for cubics and a degree-16 root test deciding all four quartic shapes. Numerical only: computed
+corner angles, sampled chords and comparisons against 6144-point sampled hulls and 144 random
+costs of degrees 3--5. Corrected the seed's quadratic remark: two distinct atoms occur only in the
+open disc, not on the rim.
+\item \texttt{rb-schur} (author Astra; reviewer Muse, round 2). Given positive-definite moments
+through $c_{n-1}$, the allowed next moments $c_n$ fill a closed disc of centre $s_n$ and radius
+$R_n=\prod_{j=1}^{n-1}(1-|\gamma_j|^2)$; the normalised unit-disc coordinates $\gamma_n$ (the
+\emph{Schur} or \emph{Verblunsky parameters}, related to Simon's $\alpha_{n-1}$ by
+$\gamma_n=\overline{\alpha_{n-1}}$) put all ensembles of every mixed rebit in homeomorphic
+bijection with the same parameter space, where stopping on the rim at $\gamma_n$ means exactly
+$n$ atoms. Choosing every centre $\gamma_n=0$ ($n\ge 2$) gives the \emph{Poisson measure}
+$(1-|m|^2)|e^{i\theta}-m|^{-2}\,d\theta/(2\pi)$, whose mean cost is the \emph{harmonic extension}
+of $f$ (zero Laplacian on the disc, equal to $f$ on the rim), and $\gamma_2$ averages squared
+chord directions of two independent draws, mapping any open circle triangle bijectively onto a
+congruent dual triangle. Numerical only: checks on 60 random moment lists through degree 7, atom
+reconstructions, dual triangles and Poisson quadrature. Corrected two claims: the seed swapped
+columns in $s_n$ (giving $\bar m^2$ instead of $m^2$ at $n=2$), and an exploratory proposal of a
+bijection on \emph{closed} triangles fails on the edges, which collapse to vertices.
+\item \texttt{rb-closed} (author Astra; reviewer Muse, round 1). Gives direct closed formulas and
+all optimal laws on the closed disc for every quadratic ($u_f(m)-2|\hat f_2|(1-|m|^2)$, with
+$u_f$ the harmonic extension, on parallel chords), for $\cos 3\theta$ and $\cos 4\theta$
+($4t_3^3-3t_3$ and $8t_4^4-8t_4^2+1$ outside the flat triangle or square), and for the
+\emph{binary entropy} $h_2((1+\cos\theta)/2)$ of a $Z$ measurement
+($h_2(p)=-p\log_2 p-(1-p)\log_2(1-p)$), whose roof is $F(|x|)=h_2((1-\sqrt{1-x^2})/2)$ on
+horizontal chords $x=\text{const}$. For the variance of any real observable $A=a_0I+a_zZ+a_xX$
+and for this entropy, the rebit and complex qubit roofs agree (giving
+$(a_zx-a_xz)^2=F_Q(\rho,A)/4$ and $F(|x|)$). Numerical only: comparisons against the 577-state
+solver tables, rotated-quadratic grid programmes and spectral Fisher checks. Amended two minor
+seed details (one atom on the rim for quadratics; horizontal entropy chords under the binding
+axes).
+\item \texttt{rb-real} (author Astra; reviewer Muse, round 2). For any continuous cost $g(u,y)$ on
+the Bloch sphere restricting to $f$ on the real circle, the qubit roof $R_g(\rho)$ is at most the
+rebit roof $R_f^{\mathbb R}(m)$, with equality at an interior state iff an optimal circle witness
+extends to the sphere with some $y$-slope ($0$ when $g(u,y)=g(u,-y)$); for reflection-invariant
+costs equality holds on the whole real disc iff $g(u,y)\ge R_f^{\mathbb R}(u)$ everywhere on the
+sphere. For reflection-invariant quadratics $\ell(v)+v^TQv+dy^2$ with $v=(z,x)^T$, complex rays
+save $\max\{0,\lambda_{\rm low}(Q)-d\}(1-|m|^2)$, illustrated by $g=1-y^2$ (real roof $1$, qubit
+roof $|m|^2$), whereas real ratio costs and $Z$-entropy agree on both roofs. Numerical only: 140
+circle- and sphere-grid linear-programme comparisons. Noted that at a rim point equality can hold
+without a whole-sphere witness (e.g.\ $g=-|y|$ at $(1,0)$).
+\item \texttt{rb-bosons} (author Astra; reviewer Opus, round 1). In the \emph{circular-mode basis}
+(eigenstates of $J_y=\mathrm{d}\Gamma(Y)/2$), with $D_a$ the diagonal matrix of condensate
+amplitudes, an $N$-boson state $\Gamma$ is a mixture of real condensates iff the rescaled matrix
+$G=D_a^{-1}\Gamma D_a^{-\dagger}$ is positive semidefinite and Toeplitz; minimising over all
+positive $G$ at fixed marginal gives the level $L_N$, while adding constancy along diagonals gives
+the roof (matrices printed for $N=2,3,4$). Real condensates read only one weighted sum per
+diagonal, leaving an $N^2$-dimensional invisible Hermitian space (so different lifts of one circle
+cost can have different levels and limits, while the optimal state-dependent lift $K^*(m)$ attains
+the roof at every $N\ge k$, uniquely $Z\otimes Z+(1-s^2)Y\otimes Y$ at $N=2$ for $\cos^2\theta$);
+\texttt{bo-gap} appears as a checkerboard in $G$, the quadratic level $Q_N(s,v)$ for
+$\cos^2(\theta-\phi)$ obeys $N(s^2-Q_N)\to 1-s^2$ at every interior point, last-particle rounding
+on the sphere gives $O(1/N)$ level gaps for the harmonic and square lifts (though real states can
+remain at two-particle trace distance at least $1$ from every circle law), and the logical entropy
+level has worst-case gap of order $(\log N)/N$. Numerical only: 23,325 level comparisons through
+$N=48$ and 698 quadratic checks (small matrices, word counts through $N=8$, checkerboard energies
+and tuned lifts are checked in exact arithmetic). Supplied the missing zero-$Y$-mean constraint
+from the seed and qualified two exploratory claims (orthogonality holds only after rescaling by
+$D_a$; the tuned even-$N$ checkerboard hits zero only at $N=2$).
+\item \texttt{rb-formation} (author Astra; reviewer Neon, round 1). Identifying $|0\rangle,|1\rangle$
+with $|00\rangle,|11\rangle$, the $Z$-measurement entropy is the pure entanglement of
+$\cos(\theta/2)|00\rangle+\sin(\theta/2)|11\rangle$, so its real and complex roofs both equal the
+two-qubit entanglement of formation $E_F(\rho)=F(|x|)$, and additivity on this span
+(\texttt{in-ecost}) gives $E_C(\rho)=F(|x|)$. Truncating the Fourier series at degree $k$ has exact
+uniform error $T_k=\max|f_k-f|=\max|R_{f_k}-R_f|\sim 1/(2k^2\ln 2)$ (also $\Theta(k^{-2})$ for
+best degree-$k$ approximation), while an exact two-label entropy identity bounds the $N$-pair
+permutation level by $0\le F(|x|)-L_N^S(\rho)\le (\log_2 D)/N$, with
+$D=(\lfloor N/2\rfloor+1)(N+1-\lfloor N/2\rfloor)$, and a matching
+$\log_2(\lfloor N/2\rfloor+1)/(2N)$ lower bound at $m=i$, fixing the worst-case order as
+$(\log N)/N$. Numerical only: checks against the 577 entropy table rows, Fourier quadrature, 5,242
+stored levels and 48 second-order-cone solves, plus the comparison table through $N=k=48$. Refuted
+the seed's $(\log k)/k^2$ guess for Fourier truncation error.
+\item \texttt{rb-analysis} (author Astra; reviewer Muse, round 1). The roof $R_f$ is the largest
+convex function on the disc with rim values at most $f$; where twice differentiable it obeys
+$D^2 R_f\succeq 0$ and $\det D^2 R_f=0$ (the \emph{homogeneous Monge--Amp\`ere equation}, meaning
+straightness in at least one direction), and across the whole open disc---including flat-face edges
+where curvature jumps---it is uniquely characterised by upper and lower \emph{touching tests}
+(local comparison with smooth functions touching from above or below). Adding \emph{relative
+entropy} $\tau D(\mu\|\nu)$ ($\int p\log p\,d\nu$ for $d\mu=p\,d\nu$) at temperature $\tau>0$
+gives a unique smooth Gibbs density $p_\tau\propto\exp((b_\tau\cdot u-f)/\tau)$ (for $f=0$, the
+\emph{von Mises law} $\propto e^{k\cos(\theta-\phi)}$ with modified Bessel partition function
+$I_0$) whose value converges to $R_f$ at sharp rate $\tfrac12\tau\log(1/\tau)+O(\tau)$ for
+isolated quadratic contacts; as $\tau\downarrow 0$, weak limits are optimal, finite-order polygon
+wells select a unique weight vector (equal $1/4$ weights at the centre of $\cos 4\theta$),
+mean cost decreases strictly along the $\beta=1/\tau$ reweighting path, and across an isolated
+two-contact chord with unit normal $n$ the transverse curvature equals
+$\lim_{\tau\downarrow 0}\tau/\operatorname{Var}_{p_\tau}(n\cdot u)$.
+Numerical only: cooling tables at 12 temperatures, 14,400-angle Newton fits and finite-difference
+checks. Showed that continuity alone allows diffuse or oscillating cooling limits (explicit
+counterexamples) and qualified an exploratory curvature formula that fails whenever a third
+contact exists.
+\item \texttt{rb-symplectic} (author Astra; reviewer Muse, round 1). On the one-dimensional real
+circle every alternating bilinear pairing on tangent vectors vanishes, so the qubit sphere's area
+(symplectic) form restricts to zero and the circle has no Hamiltonian phase space. Instead, the
+open disc is the \emph{Beltrami--Klein disc} (the hyperbolic plane in straight-chord coordinates)
+whose isometries are the \emph{real filters} $K_A(\rho)=A\rho A^T/t_A(\rho)$ ($t_A=\Tr(A^TA\rho)$,
+invertible real $2\times 2$ matrix $A$); under $(A\cdot f)(P)=t_A(P)f(K_A(P))$ the roof transforms
+covariantly as $R_{A\cdot f}(m)=t_A(m)R_f(K_A(m))$, recovering both signs of the ratio roof
+$y_B\pm y_D^2/y_C$ with straight chord pencils, classifying concurrence-preserving filters,
+yielding exact non-polynomial roofs from boosted $\cos 3\theta$ and $\cos 4\theta$, and giving a
+single exact Toeplitz semidefinite programme of size $d+1$ for every positive-denominator
+\emph{rational cost} $p/q$. Numerical only: 8,192-atom linear-programme comparisons across 12
+random filters and ratio/concurrence/rational checks (a boosted pole is also checked by exact
+cancellation). Honest negative for circle phase space; clarified the sign sensitivity in
+\texttt{rf-ratio} and showed that off-axis boosts break concurrence invariance.
+\item \texttt{rb-table} (author Astra; reviewer Muse, round 1). A seven-row by four-column
+synthesis table translating the same roof statement across geometry, matrices, certificates and
+bosons (general polynomials, optimal weights, $\cos^2\theta$, $\cos 3\theta$, $\cos 4\theta$,
+$Z$-entropy and the qubit sphere), with proof steps tying every cell to the accepted \texttt{rb-*}
+nodes and recording two open gaps (listed below). Numerical only: twelve sample roof heights
+checked against \texttt{runs/rebit/core/roof.csv} and closed formulas alongside an automated check
+of all 34 citations. Nothing failed; five minor fixes were applied after round 1.
+\item \texttt{rb-beyond} (author Astra; reviewers Opus, round 1, and Neon, round 2). On the qubit
+Bloch ball, every quadratic $a+\mathbf b\cdot\mathbf n+\mathbf n^T Q\mathbf n$ has roof
+$a+\mathbf b\cdot\mathbf r+\mathbf r^T Q\mathbf r+(1-|\mathbf r|^2)\lambda_{\min}(Q)$, attained on
+$(\mathbf r+E)\cap S^2$ ($E$ the lowest eigenspace). What replaces the Toeplitz matrix on the
+sphere is the $2j$-boson state $\Gamma_{2j}$ after a \emph{partial transpose} (transposing the
+first $j$ tensor copies in the computational basis): up to a fixed invertible basis change it
+equals the degree-$\le j$ moment matrix $M_j$. Partial-transpose tests are exact through degree 3
+(Eckert et al.\ / Horodecki on the $2\otimes 3$ cut) but fail at degree 4: the explicit four-qubit
+symmetric state of Tura et al.\ (2018) passes every cut yet gives $0$ for a strictly positive
+degree-4 cost at the centre. Generally, one moment matrix is exact on a compact set iff every
+nonnegative function in its span is a \emph{sum of squares} of lower-degree polynomials; on the
+sphere each individual polynomial cost and state has a finite exact order (Scheiderer 2006), no
+fixed-size semidefinite programme describes all sphere moments from degree 6 onward (Scheiderer's
+\emph{Spectrahedral shadows}, 2016), Lasserre-type bounds converge on compact polynomial sets (Laraki--Lasserre 2008), and in
+real dimension $\ge 3$ (such as pure qutrits) sums of squares omit some nonnegative polynomials at
+every degree (Scheiderer 2000). Numerical only: 19 quadratic sphere instances and $j=1,2$ moment
+checks (four-qubit ranks, incompatible kernels and polynomial obstructions are checked in exact
+arithmetic). Clarified why Hilbert's 1888 ternary quartic theorem does not make degree 4 exact on
+the sphere; round 1 required an opening reorganisation before Neon's round 2 acceptance.
+\end{itemize}
+
+\noindent\textbf{Numerical code (wave 4, status \texttt{done}, not a proof):} \texttt{rb-numerics}
+(Opus, Astra and Neon). Three independent rebit solvers---Toeplitz semidefinite programme, grid
+linear programme and lower hull in \texttt{src/rebit/} (Opus), dual exchange in
+\texttt{src/rebit-astra/} (Astra), and chords and triangles in \texttt{src/rebit-neon/}
+(Neon)---agree to $1.9\times 10^{-13}$ at every specification point across the five example costs
+(\texttt{test/rebit/test\_agree.py}).
+
+\subsection*{Background: wave 1 and the main line of the plan}
 
 \paragraph{Wave 1 (8 December 2026).} Seven independent drafts of a research plan were written:
 five by GPT-6.2 Astra (one per point of view, plus formation and cost), one by Muse (an
@@ -178,14 +379,51 @@ and it has computed no roof so far.
 The roof as a linear programme with a dual is in Carrijo, Cardoso and Avelar (2021); the exact
 bosonic formulation over condensate mixtures is T\'oth, Moroder and G\"uhne (2015); remote
 preparation of arbitrary ensembles is Halvorson (2003); the operational rates of symmetric
-states are Matsumoto (2007). The plan marks each of its statements against these and the other
-sources in \texttt{refs/}.
+states are Matsumoto (2007). On the circle, the Toeplitz moment test and square factorisation
+are classical (Carath\'eodory--Toeplitz and Fej\'er--Riesz; Sanyal, Sottile and Sturmfels, 2011),
+the disc parameter space is Verblunsky's theorem (Simon, 2005), the convex-envelope touching tests
+are Oberman and Silvestre (2011), and the fitted exponential family is Wainwright and Jordan
+(2008); on the sphere and beyond, the cubic and quartic positive partial-transpose results are Eckert et al.\ (2002) and
+Tura et al.\ (2018), the sums-of-squares boundaries are Scheiderer (2000, 2006, 2016), and moment
+convergence for convex envelopes is Laraki and Lasserre (2008). Each node cites the local copies
+in \texttt{refs/} by theorem or equation number.
 
 \section*{What is open}
-Everything that is not marked as cited or accepted above. Wave~2 is to
-write the main line as nodes, in order: duality, functions as a Fock space, the bosonic
-search, keeping the last particle, formation. The open questions for the advisor are whether to
-add ``with particles and antiparticles'' to step~3 of the thesis; which form of step~4 is
-``the'' statement; whether exponentially many bosons is the answer for entanglement cost; and
-whether symplectic geometry stays a separate point of view.
+Everything in \texttt{dag.md} not marked \texttt{accepted} or \texttt{input} remains open or an
+unreviewed draft.
+
+\paragraph{Rebit and qubit sphere (from the accepted wave-4 nodes).}
+\begin{itemize}[leftmargin=2em]
+\item \emph{Degrees 4 and 5 on the sphere} (\texttt{rb-beyond}, \texttt{rb-table}). The four-copy
+partial-transpose test already fails at degree~4, and from degree~6 onward no fixed-size
+semidefinite programme describes all sphere moment lists; whether some \emph{other} fixed-size
+semidefinite programme describes all sphere moments through degree~4 or degree~5 is open.
+\item \emph{Leading $1/N$ coefficients for higher harmonics} (\texttt{rb-bosons}, \texttt{rb-table}).
+For the fixed harmonic extensions of $\cos 3\theta$, $\cos 4\theta$ and \texttt{q4}, the bosonic
+level gap is $O(1/N)$, but its leading coefficient at general interior means is open (unlike
+$Z\otimes Z$, where it is $1-z^2$).
+\item \emph{Quadratic boson levels outside the adjacent-occupation region} (\texttt{rb-bosons}).
+An elementary closed form for the level $Q_N(s,v)$ at general $N\ge 3$ outside the
+adjacent-occupation regions is open (for $N=2$ a radical formula holds everywhere).
+\item \emph{Formation-level constants and real-operation cost} (\texttt{rb-formation}). The leading
+constant and state dependence of $F(|x|)-L_N^S(\rho)$ at a general fixed mixed state remain
+undetermined, as do finite-block-length exact preparation and protocols restricted throughout to
+real operations.
+\item \emph{Literature priority for cooling selection} (\texttt{rb-analysis}). Priority for the
+finite-well cooling selection rule and the transverse chord-fluctuation formula is marked open.
+\item \emph{Finite-order exactness in higher dimension} (\texttt{rb-beyond}). For real dimension
+at least~3 (such as pure qutrits), Scheiderer (2000) blocks the sums-of-squares proof step;
+whether each individual polynomial roof value is nevertheless attained at some finite order of the
+moment hierarchy is open.
+\end{itemize}
+
+\paragraph{General case (parked during wave 4).}
+The eighteen wave-3 drafts (including vital node \texttt{bo-limits}) await independent review, the
+remaining \texttt{open} nodes in \texttt{dag.md} await proofs or code ports, and the assembly
+(\texttt{fd-field}) and overview (\texttt{fd-views}) remain to be written. The standing advisor
+questions remain open: whether any non-artificial proof step uses the Duistermaat--Heckman theorem
+(\texttt{sy-dh}; the remaining candidate is the orbit integral for rank exceeding~$1$), how to classify
+ray-by-ray saturated roofs (\texttt{rf-class}), average-case certified algorithms
+(\texttt{al-average}), general multi-well bosonic fluctuations (\texttt{bo-fluct}), and the full
+bosonic--Shannon dictionary (\texttt{bo-dictionary}).
 \end{document}
