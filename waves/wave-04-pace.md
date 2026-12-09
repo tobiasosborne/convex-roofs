@@ -46,3 +46,4 @@ A reading less than five minutes old counts as the check for a dispatch (the too
 | 11:53:16 | go (+3.8) | — | — | — | Sonnet: site fixes (small, cheaper than Opus). Slip: 2.75 min after the 11:50 reading |
 | 12:00:13 | go (8%/11.9%, +3.9) | go (52%/55.1%, +3.1) | hold (cache 11:49) | hold (−1.3) | Astra: the paper's final reading |
 | 12:09:40 | go (8%/12.0%, +4.0) | go (52%/55.2%, +3.2) | hold | hold (−1.2) | Sonnet: the paper's verbatim edits; then Astra: pipeline phase 4 (written, waits for the edits) |
+| (12:09:40) | — | go (+3.2) | — | — | Astra: pipeline phase 4, on the 12:09 reading (five minutes not yet passed) |
