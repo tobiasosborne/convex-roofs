@@ -26,6 +26,7 @@ Read `waves/wave-04-tasks/LOG.md` (running jobs and their task files); every del
 - 09:12Z: `rb-shape` (vital) dispatched to Astra: second decision to start a node before the first showing, because Codex is idle and wide and the summary's tiling pictures need this statement.
 - 09:14Z: Neon's table agrees with Astra's (max 1.8e-13). Neon reviews `rb-toeplitz` r1.
 - 09:20Z: page 1 "The roof on a circle" done (Opus, ea30942). Four linked views; hull of 360 samples refined by Newton with certified bounds. Muse critic r1 dispatched 09:22Z.
+- 09:27Z: pipeline phase 1 done (Opus; `print/REPORT-W4-1.md`). Four rulings in; DESIGN.md §6 rewritten; `print/check/single.mjs` checks the single-file contract. Phase 2 (old documents, `bin/roofs-check`, README, SWITCH) waits until the first showing.
 - Next, when the core numerics land: figures (Opus), then the summary (Opus prose) through the
   pipeline; critics on the figures and the page (Muse / Neon).
 
@@ -35,7 +36,7 @@ Read `waves/wave-04-tasks/LOG.md` (running jobs and their task files); every del
 |---|---|
 | numerics three ways | Astra (09:07, dual exchange) and Neon (09:12, interval-certified tangent search) agree on all 2885 rows to 1.8e-13 (q4), ≤ 4.2e-15 elsewhere; core (Opus) running |
 | 3–4 figures | waits for core numerics |
-| summary → HTML → PDF, no warning | pipeline running; summary text waits for figures |
+| summary → HTML → PDF, no warning | pipeline phase 1 done (09:27): native Markdown + figures → PDF and single file with no warning (fixture); summary text waits for figures |
 | interactive page 1, single file | built (ea30942): `print/out/artifacts/rebit-roof.html`, 271 KiB; its own functions match `runs/rebit/core` to 2.4e-11; Muse critique r1 running |
 
 ## Verdicts
@@ -57,9 +58,9 @@ Read `waves/wave-04-tasks/LOG.md` (running jobs and their task files); every del
 
 | Criterion | State |
 |---|---|
-| `bin/roofs-pdf --all` clean, no warning | not yet |
+| `bin/roofs-pdf --all` clean, no warning | no: `tex2md --all` stops on `nodes/an-curvature.tex:1` (source fault); dictionary and old summary 0 warnings; nodes/plan/overview PDFs not built |
 | built twice, same pages | not yet |
-| converter, renderer, fidelity tests (native Markdown covered) | not yet |
+| converter, renderer, fidelity tests (native Markdown covered) | pass: renderer 13, converter 3, fidelity 19; fidelity covers native documents (fixture 41/41 formulas) |
 | every page of paper and summary looked at | not yet |
 | `print/README.md` in ten lines | not yet |
 | `print/SWITCH.md` complete, run on a copy | not yet |
