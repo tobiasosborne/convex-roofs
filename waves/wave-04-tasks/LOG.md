@@ -1,0 +1,15 @@
+# Dispatch log, wave 4
+
+Task texts: the files in this folder (`_common.md`, `_numerics-spec.md`, one file per job). All
+delegates started with T3 Code's `delegate_task`. Targets: Opus = `claudeAgent` `claude-opus-5-5`
+effort high; Astra = `codex` `gpt-6.2-astra` xhigh; Neon = `antigravity` `gemini-4-neon` high;
+Muse = `muse` `muse-wonder-full-1.0` high. At most one Neon and one Muse running at any time.
+
+| Time (UTC) | Job | Task file | Target | Task id (suffix) | Outcome |
+|---|---|---|---|---|---|
+| 09:01 | numerics, core (`src/rebit/`) | num-core.md | Opus | …5accb99 | running |
+| 09:01 | numerics, independent (dual exchange) | num-astra.md | Astra | …8770e68 | running |
+| 09:01 | numerics, independent (chords and triangles) | num-neon.md | Neon | …a0651e | running |
+| 09:01 | pipeline phase 1 (rulings, native Markdown, figures, single file) | pipe-1.md | Opus | …e00c91c | running |
+| 09:01 | interactive page 1, "The roof on a circle" | web-roof.md | Opus | …502bf5f | running |
+| 09:01 | author rb-toeplitz (vital) | rb-toeplitz.md | Astra | …e57b53e | running |

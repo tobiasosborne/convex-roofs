@@ -1,0 +1,73 @@
+# Wave 4 report — IN PROGRESS
+
+Orchestrator: Claude Opus 5.5. Started 2026-12-09 08:55Z. Brief: `waves/wave-04.md` (4411d54).
+Dispatch log: `waves/wave-04-tasks/LOG.md`. Pace log: `waves/wave-04-pace.md`. This file is kept
+current after every result. Status lives in `dag.md`; nothing below is "proved" unless its row says
+accepted.
+
+## How to resume if stopped
+
+Read `waves/wave-04-tasks/LOG.md` (running jobs and their task files); every delegate saves an
+"Unfinished" section if stopped. Then the "State" list below.
+
+## State
+
+- 08:55Z: read the brief and its reading list. Added the rebit section to `dictionary.tex`
+  (§ "The rebit", from the seed's proposals; `R_f(m)` kept as the seed's final convention, with
+  `R^ℝ_f(m)` where both roofs appear) and the `rb-*` rows to `dag.md` (all `open`).
+- 09:01Z: first-showing dispatch. Numerics three ways from one written specification
+  (`waves/wave-04-tasks/_numerics-spec.md`: five costs, 577 points each, one CSV format): Opus core
+  (Toeplitz SDP + grid LP + hull, `src/rebit/`), Astra (the dual by exchange, `src/rebit-astra/`),
+  Neon (chords and triangles, no solver, `src/rebit-neon/`); different providers *and* different
+  methods. Pipeline phase 1 (Opus): the four rulings, native Markdown, figures, single-file build.
+  Interactive page 1 (Opus). Node `rb-toeplitz` (Astra): the summary's central theorem, cheap on
+  Codex, so started now although nodes are "breadth"; recorded as a decision.
+- Next, when the core numerics land: figures (Opus), then the summary (Opus prose) through the
+  pipeline; critics on the figures and the page (Muse / Neon).
+
+## First showing (target ≈ 11:00Z)
+
+| Part | State |
+|---|---|
+| numerics three ways | running |
+| 3–4 figures | waits for core numerics |
+| summary → HTML → PDF, no warning | pipeline running; summary text waits for figures |
+| interactive page 1, single file | running |
+
+## Verdicts
+
+| Node | Author | Reviewer | Rounds | Verdict |
+|---|---|---|---|---|
+
+## Claims that turned out false or were corrected
+
+(none yet)
+
+## Pictures: what the critics said and what changed
+
+(none yet)
+
+## Pipeline against "robust"
+
+| Criterion | State |
+|---|---|
+| `bin/roofs-pdf --all` clean, no warning | not yet |
+| built twice, same pages | not yet |
+| converter, renderer, fidelity tests (native Markdown covered) | not yet |
+| every page of paper and summary looked at | not yet |
+| `print/README.md` in ten lines | not yet |
+| `print/SWITCH.md` complete, run on a copy | not yet |
+| `bin/roofs-check` | not yet |
+
+## Decisions
+
+- 09:01Z: `rb-toeplitz` started before the first showing (Astra's margin is wide; it is the summary's
+  central statement). No other node until the first showing.
+- Independent numerics use different methods as well as different providers, so agreement tests the
+  mathematics (primal SDP / dual semi-infinite LP / geometric search), not only the code.
+
+## Open
+
+## Quota
+
+Start (08:56Z): Claude 1% of week (10.1% elapsed), Codex 39% (53.2%), Gemini 35% (43.6%), Muse no window.

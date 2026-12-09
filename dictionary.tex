@@ -345,6 +345,40 @@ $\Sep(\rho,\rho)$ is the set of separable states (mixtures of product states) on
 both marginals equal to $\rho$.
 \end{description}
 
+\section{The rebit}\label{sec:rebit}
+Added in wave 4 (2026-12-09) from the proposals of \texttt{explore/rebit/rebit.md}, whose conventions
+(§1) are final. The rebit is the house example (\texttt{NORTHSTAR.md}).
+\begin{description}[leftmargin=1.2em]
+\item[Rebit, Bloch number.] A rebit is a real $2\times2$ density matrix
+$\rho=\tfrac12(I+zZ+xX)$, $z^2+x^2\le1$. Its Bloch number is the complex number $m=z+\ii x$, $\abs m\le1$.
+\item[Pure rebits, Bloch angle.] $P(\theta)=\tfrac12(I+\cos\theta\,Z+\sin\theta\,X)$, $\theta\in[0,2\pi)$,
+with vector $\cos(\theta/2)\ket0+\sin(\theta/2)\ket1=e^{-\ii\theta Y/2}\ket0$. On the circle $m=e^{\ii\theta}$.
+\item[Fourier coefficients of a measure.] For a probability measure $\mu$ on the circle of pure rebits,
+$c_\ell=c_\ell(\mu)=\int e^{\ii\ell\theta}\,\dd\mu(\theta)$, so $c_0=1$ and $c_{-\ell}=\overline{c_\ell}$.
+The mean of $\mu$ is $\rho$ exactly when $c_1=m$.
+\item[Fourier coefficients of a cost.] For a real function $f$ on the circle,
+$\hat f_\ell=\frac1{2\pi}\int_0^{2\pi}f(\theta)e^{-\ii\ell\theta}\,\dd\theta$, so $f=\sum_\ell\hat f_\ell e^{\ii\ell\theta}$,
+$\hat f_{-\ell}=\overline{\hat f_\ell}$ and $\int f\,\dd\mu=\sum_\ell\hat f_\ell c_\ell$. The letter $k$ is the
+degree of a cost, $\ell$ a frequency, $N$ the number of bosons.
+\item[Toeplitz matrix of a sequence.] $\mathbb T_k(c)$ is the $(k+1)\times(k+1)$ matrix with entries
+$(\mathbb T_k)_{jl}=c_{l-j}$, $j,l=0,\dots,k$; its first row is $(1,c_1,\dots,c_k)$. For
+$v=(v_0,\dots,v_k)$ write $v(w)=\sum_jv_jw^j$; then $v^*\mathbb T_k(c)v=\int\abs{v(e^{\ii\theta})}^2\dd\mu$.
+Distinct from the Berezin--Toeplitz operator $T_N(f)$.
+\item[Rebit roof.] $\roof_f(m)=\min\{\int f\,\dd\mu:\mu$ a probability measure on the circle with $c_1=m\}$:
+the convex roof over real ensembles. It may differ from the roof over all rays of $\C^2$
+(\texttt{explore/rebit/rebit.md} §6); where both appear, the rebit roof is written $\roof^{\R}_f(m)$.
+The argument $m$, a complex number, marks the rebit roof.
+\item[Witness on the circle.] $y(\theta)=a+\operatorname{Re}(\bar b\,e^{\ii\theta})$, $a$ real, $b$ complex:
+the symbol $y_W$ of the real witness $W=aI+(\operatorname{Re}b)Z+(\operatorname{Im}b)X$.
+\item[Schur parameters.] $\gamma_1=m,\gamma_2,\dots$, each in the closed unit disc: the coordinates of a
+positive Toeplitz sequence of \texttt{explore/rebit/rebit.md} §4 (node \texttt{rb-schur}); their relation to
+the literature's Verblunsky coefficients is fixed by that node.
+\item[Rebit condensates, $D_a$.] $\ket{\theta;N}=(\cos(\theta/2)\ket0+\sin(\theta/2)\ket1)^{\otimes N}=e^{-\ii\theta J_y}\ket{0\dots0}$,
+$J_y=\dG(Y)/2$. In the $J_y$ eigenbasis $\ket\ell_y$ ($\ell=-N/2,\dots,N/2$) its components are
+$a_\ell e^{-\ii\ell\theta}$ with $a_\ell=\langle\ell\vert0\dots0\rangle$, $\abs{a_\ell}^2=\binom N{N/2+\ell}/2^N$;
+$D_a=\operatorname{diag}(a_\ell)$.
+\end{description}
+
 \section{Session notation, changes, and what replaces them}\label{sec:clashes}
 \noindent The session's four projects were written separately and disagree. The right-hand column
 is binding. Changes made in version~1 are marked v1.
