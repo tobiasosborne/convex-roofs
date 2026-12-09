@@ -13,7 +13,7 @@ Read `waves/wave-04-tasks/LOG.md` (running jobs and their task files); every del
 ## Published by the advisor
 
 - 10:35Z: the single-file summary v1.1, privately for the user: https://claude.ai/artifact/8GWao67ubH1gLeCg7gHtVx — republished from `print/out/artifacts/rebit-summary.html` (keep that path).
-- `rebit-roof.html` held by the advisor until the garbled rival readout is fixed (Opus fix dispatched ≈10:01Z by this clock; the advisor's message was stamped 10:35Z); the advisor is told when it is ready. **Ready** (ec9d7e6): rival readout now one sentence; a stranger's pass also fixed "pure" inside the rim, `cos 4θ` at the centre (now the flat square, "many mixtures tie"), a lost axis label, a garbled footer; advisor told. Muse round-2 critique running.
+- `rebit-roof.html` held by the advisor until the garbled rival readout is fixed (Opus fix dispatched ≈10:01Z by this clock; the advisor's message was stamped 10:35Z); the advisor is told when it is ready. **Ready** (ec9d7e6): rival readout now one sentence; a stranger's pass also fixed "pure" inside the rim, `cos 4θ` at the centre (now the flat square, "many mixtures tie"), a lost axis label, a garbled footer; advisor told. Muse round-2 critique (`reviews/critic-web-roof-r2.md`): **8/10**, two blocking changes, then ACCEPT: (1) `cos 4θ` at the centre, plates 3–4 say the zeros are exactly the mixture but the plane touches four corners and only two are marked (hollow dots for the unused corners, a truthful caption); (2) a click or tap outside the disc jumps to the rim (ignore radius > 1). Fix queued for Opus (round 3, final).
 - Advisor stamp 10:50Z: page 1 published privately for the user, as read at ec9d7e6: https://claude.ai/artifact/SpGhMRVxyyhJLW1aBAGqq7 — republished from `print/out/artifacts/rebit-roof.html` (keep that path). The advisor wants word when a later page 1 or summary is ready to republish, and when pages 2–3, the film and the paper are worth showing.
 
 ## The user on the summary (relayed by the advisor, 09:57Z)
@@ -121,7 +121,7 @@ statement first, then the proof); page texts, the film script and their critics 
 
 ## Open
 
-- Queue: review `rb-analysis` (Neon, when free); page 3 "Cooling" (Opus, when an Opus job ends); `rb-beyond` (Astra, after the vital reviews); the paper (Opus prose, after `rb-shape` and `rb-formation` reviews); nodes `rb-symplectic`/`rb-hyperbolic`, `rb-table`.
+- Queue: page 1 round-3 fix (Opus, two small blocking changes of `reviews/critic-web-roof-r2.md`; then tell the advisor to republish); review `rb-analysis` (Neon, when free); page 3 "Cooling" (Opus, when an Opus job ends); `rb-beyond` (Astra, after the vital reviews); the paper (Opus prose, after `rb-shape` and `rb-formation` reviews); nodes `rb-symplectic`/`rb-hyperbolic`, `rb-table`.
 
 - `summary/summary.tex` (CLAUDE.md rule 10) not yet updated for `rb-toeplitz` accepted: to do with the next status change.
 
