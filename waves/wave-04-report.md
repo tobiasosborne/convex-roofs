@@ -1,4 +1,4 @@
-# Wave 4 report — DONE (13:20Z)
+# Wave 4 report — DONE (13:19Z)
 
 Orchestrator: Claude Opus 5.5. Started 2026-12-09 08:55Z. Brief: `waves/wave-04.md` (4411d54).
 Dispatch log: `waves/wave-04-tasks/LOG.md`. Pace log: `waves/wave-04-pace.md`. This file is kept
