@@ -10,6 +10,11 @@ accepted.
 Read `waves/wave-04-tasks/LOG.md` (running jobs and their task files); every delegate saves an
 "Unfinished" section if stopped. Then the "State" list below.
 
+## Published by the advisor
+
+- 10:35Z: the single-file summary v1.1, privately for the user: https://claude.ai/artifact/8GWao67ubH1gLeCg7gHtVx — republished from `print/out/artifacts/rebit-summary.html` (keep that path).
+- `rebit-roof.html` held by the advisor until the garbled rival readout is fixed (Opus fix dispatched 10:3xZ); the advisor is told when it is ready.
+
 ## The user on the summary (relayed by the advisor, 09:57Z)
 
 > "the rebit summary is really good: this is exactly the kind of artifact i was hoping for. right level of
@@ -91,6 +96,8 @@ statement first, then the proof); page texts, the film script and their critics 
 | `bin/roofs-check` | not yet |
 
 ## Decisions
+
+- 10:35Z (advisor): single-file pages must not link outside themselves (`nodes.html#rf-duality` led nowhere); steered into pipe-2 with a checker rule.
 
 - 10:20Z: advisor's amendment (`waves/wave-04.md`, b21a7ce): node `rb-beyond` ("What generalises", the user's question about the sphere), author Astra, reviewer Neon or a fresh Opus; scheduled after the vital nodes' reviews, before the paper's last section. Task text ready: `waves/wave-04-tasks/rb-beyond.md`.
 
