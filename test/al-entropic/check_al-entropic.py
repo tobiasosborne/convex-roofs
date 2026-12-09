@@ -2,15 +2,17 @@
 """Smallest-case check of node al-entropic (cooling the smoothed roof).
 
 Question.  For one qubit, does the smoothed roof R_tau, computed numerically through its dual
-(node al-entropic, Statement 1), lie between the node's lower bounds and its upper bounds
-(Statements 2 and 3)?  How does R_tau - R_f scale with tau for a Lipschitz cone cost (rate
+(node al-entropic, Statement 2(b)), lie between the node's lower bounds and its upper bounds
+(Statements 3 and 4)?  How does R_tau - R_f scale with tau for a Lipschitz cone cost (rate
 2 tau ln(1/tau)), a smooth cost with two contacts (rate tau ln(1/tau)) and a cost whose contacts
 form a circle (rate tau ln(1/tau)/2)?  Where do the minimisers p_tau nu go as tau -> 0
-(Statement 4 and the conjecture of the node)?  Part A checks the cap facts (Statement A) by
+(Statements 3(c), 5 and the conjecture of the node)?  Part A checks the cap facts (Statement 1) by
 Monte Carlo for r = 2, 3, 4, and part B checks that kappa is the least admissible constant.
 
 Command (from the repository root):
-    bin/light -- .venv/bin/python test/al-entropic/check_al-entropic.py
+    bin/light -- .venv/bin/python test/al-entropic/check_al-entropic.py --write-runs
+(without --write-runs the outputs go to scratch/al-entropic/).  Labels follow the node's
+statement numbers since wave 5; E = R_tau - R_f is the excess (D is kept for relative entropy).
 
 Outputs: runs/al-entropic/al-entropic-output.txt (LaTeX-safe summary quoted by the node) and
 runs/al-entropic/al-entropic-data.json (all numbers, parameters, seeds, commit).
@@ -34,7 +36,7 @@ from scipy.special import erf, i0e, i1e, logsumexp
 
 T0 = time.time()
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
-OUTDIR = os.path.join(ROOT, "runs", "al-entropic")
+OUTDIR = os.path.join(ROOT, "runs" if "--write-runs" in sys.argv else "scratch", "al-entropic")
 os.makedirs(OUTDIR, exist_ok=True)
 SEED = 20261208
 TAUS = [0.1, 0.05, 0.02, 0.01, 0.005, 0.002, 0.001, 0.0005]
@@ -158,7 +160,7 @@ class Case:
 
     def __init__(self, name, kind, s_target, Rf, L, osc, omega):
         self.name, self.kind, self.s, self.Rf, self.L, self.osc = name, kind, s_target, Rf, L, osc
-        self.omega = omega      # omega_H(h) upper bound used in Statement 3
+        self.omega = omega      # omega_H(h) upper bound used in Statement 4(b)
         self.lmin = (1 - abs(s_target)) / 2
 
     def ell(self, G, tau):
@@ -225,7 +227,7 @@ def b2(case, tau, r=2):
 
 
 def b2_rate(case, tau, r=2):
-    """Statement 2(d): closed form after h = 2(r-1)tau/L, valid for tau <= tau_0."""
+    """Statement 3(d): closed form after h = 2(r-1)tau/L, valid for tau <= tau_0."""
     L, lm = case.L, case.lmin
     tau0 = L * math.sqrt(r * lm / 2) / (2 * (r - 1))
     if tau > tau0:
@@ -257,9 +259,9 @@ def part_c():
     out("   var: f = 1 - x^2 at Bloch (0,0,0.4), R_f = 0.16 (rf-ratio), L = 4, osc f = 1.")
     out("   cone: f = min dist to the poles at Bloch (0,0,0.4), R_f = 0, L = 1, osc f = 1/sqrt2.")
     out("   cone-I/2, band-I/2 (f = z^2): exact R_tau known in closed form.")
-    out("   Columns: tau, D = R_tau - R_f, LB3 = -tau ln int exp(-g_H/tau), B2 = Statement 2 bound")
-    out("   minimised over h, B3 = Statement 3 bound, c = local slope of D/tau against ln(1/tau).")
-    # H5 constant for the smooth cost: min g_H / dist(P, C(H))^2 on a 2-d grid.
+    out("   Columns: tau, E = R_tau - R_f, LB3 = -tau ln int exp(-g_H/tau), B2 = Statement 3(a) bound")
+    out("   minimised over h, B3 = Statement 4(b) bound, c = local slope of E/tau against ln(1/tau).")
+    # the constant c_minus of Statement 4(d) for the smooth cost: min g_H / dist(P, C(H))^2 on a 2-d grid.
     th = np.linspace(1e-4, math.pi - 1e-4, 1501)[:, None]
     ph = np.linspace(0, 2 * math.pi, 3001)[None, :]
     x, y, zz = np.sin(th) * np.cos(ph), np.sin(th) * np.sin(ph), np.cos(th) + 0 * ph
@@ -269,7 +271,7 @@ def part_c():
     mask = d2 > 1e-8
     cminus = float((gH[mask] / d2[mask]).min())
     out_h5 = ("   var: g_H = y^2 + (z - 0.4)^2 (from the rf-ratio witness); min g_H / dist(P,C(H))^2")
-    out_h5b = ("        on a 1501 x 3001 grid = %.4f, so H5 holds with c_minus about %.3f" % (cminus, cminus))
+    out_h5b = ("        on a 1501 x 3001 grid = %.4f, so Statement 4(d) holds with c_minus about %.3f" % (cminus, cminus))
     gap_pred = {"var": 0.0, "cone": 0.7 * math.log(1.4) + 0.3 * math.log(0.6),
                 "cone-I/2": 0.0, "band-I/2": 0.0}
     data["C"] = {"var_H5_constant": cminus}
@@ -288,7 +290,7 @@ def part_c():
             B2, hopt = b2(case, tau)
             B3 = b3(case, tau)
             br = b2_rate(case, tau)
-            lam_lb = tau * math.log(1 / (math.e * case.lmin))      # Statement 2(e)(ii), r = 2
+            lam_lb = tau * math.log(1 / (math.e * case.lmin))      # Statement 3(e)(ii), r = 2
             row = dict(tau=tau, w=w, R=sol["R"], D=D, mean_res=sol["mean_res"], grid_err=gerr,
                        cost_excess=sol["Ef"] - case.Rf, tauD=sol["R"] - sol["Ef"], LB3=lb3,
                        B2=B2, h_opt=hopt, B2rate=br, B3=B3, lmin_lb=lam_lb)
@@ -308,13 +310,13 @@ def part_c():
                 c = (D / tau - prev[1] / prev[0]) / (math.log(1 / tau) - math.log(1 / prev[0]))
             tol = 1e-9 + 10 * gerr
             row["slope"] = c
-            row["gap_rel"] = (D - lb3) / tau                 # = D(p_tau nu | p_H nu), Statement 3
+            row["gap_rel"] = (D - lb3) / tau                 # = D(p_tau nu | p_H nu), Statement 4(a)
             row["gap_rel_limit_pred"] = gap_pred[case.name]
             if case.name == "var":
                 A = 4.0 + 1.0 * (1 + 2 * (1 - 2 * case.lmin) / (2 * case.lmin))
-                row["B3rate"] = tau * (1 + math.log(A / tau))          # Statement 3(a), r = 2
-                row["LB3b"] = tau * math.log(cminus / tau) - tau * math.log(2.0)   # 3(b), k = 2
-                check(D <= row["B3rate"] + tol and row["LB3b"] <= D + tol, f"var 3(a),(b) tau={tau}")
+                row["B3rate"] = tau * (1 + math.log(A / tau))          # Statement 4(c), r = 2
+                row["LB3b"] = tau * math.log(cminus / tau) - tau * math.log(2.0)   # Statement 4(d), k = 2
+                check(D <= row["B3rate"] + tol and row["LB3b"] <= D + tol, f"var 4(c),(d) tau={tau}")
             prev = (tau, D)
             rows.append(row)
             tol = 1e-9 + 10 * gerr
@@ -328,7 +330,7 @@ def part_c():
                 check(D <= br + tol, f"{case.name} D <= closed-form rate bound tau={tau}")
             if "exact" in row:
                 check(abs(row["exact"] - sol["R"]) < 1e-10, f"{case.name} exact tau={tau}")
-            line = ("   tau=%.4f D=%.6e LB3=%.6e B2=%.4e B3=%.4e c=%s gridErr=%.0e"
+            line = ("   tau=%.4f E=%.6e LB3=%.6e B2=%.4e B3=%.4e c=%s gridErr=%.0e"
                     % (tau, D, lb3, B2, B3, "  -  " if math.isnan(c) else "%.3f" % c, gerr))
             out(line)
             extra = []
@@ -343,9 +345,9 @@ def part_c():
             if not math.isnan(br):
                 extra.append("closed-form B2 = %.4e" % br)
             if "B3rate" in row:
-                extra.append("3(a) bound %.4e, 3(b) lower bound %.4e" % (row["B3rate"], row["LB3b"]))
+                extra.append("4(c) bound %.4e, 4(d) lower bound %.4e" % (row["B3rate"], row["LB3b"]))
             extra.append("cost excess %.3e, tau D(p|nu) %.3e" % (row["cost_excess"], row["tauD"]))
-            extra.append("(D - LB3)/tau = D(p_tau nu|p_H nu) = %.5f (limit predicted %.5f)"
+            extra.append("(E - LB3)/tau = D(p_tau nu|p_H nu) = %.5f (limit predicted %.5f)"
                          % (row["gap_rel"], row["gap_rel_limit_pred"]))
             out("        " + "; ".join(extra))
         data["C"][case.name] = rows
@@ -491,23 +493,23 @@ def compact():
     L.append("   largest cap-mean error %.1e." % max(r_["mean_err"] for r_ in a))
     L.append("B. kappa least admissible: residual eigenvalue %.1e; kappa = 1 at the radius up to %.1e."
              % (data["B_kappa"]["worst_least_eig"], data["B_kappa"]["worst_kappa_minus_1"]))
-    L.append("C. rho = (I + 0.4 Z)/2 for var and cone; D = Rtau - Rf; north = mass of z > 0.")
-    L.append("  tau    |var: D     LB3       B3        B2       |cone: D    LB3       B2        north")
+    L.append("C. rho = (I + 0.4 Z)/2 for var and cone; E = Rtau - Rf; north = mass of z > 0.")
+    L.append("  tau    |var: E     LB3       B3        B2       |cone: E    LB3       B2        north")
     for v, c in zip(C["var"], C["cone"]):
         L.append(" %.4f |%.3e %.3e %.3e %.3e |%.3e %.3e %.3e %.5f"
                  % (v["tau"], v["D"], v["LB3"], v["B3"], v["B2"], c["D"], c["LB3"], c["B2"],
                     c["north_mass"]))
-    L.append("  at rho = I/2:   |band z*z: D  error     P(|z|>.1) bound   |cone: D    error     sharp LB")
+    L.append("  at rho = I/2:   |band z*z: E  error     P(|z|>.1) bound   |cone: E    error     sharp LB")
     for b, c in zip(C["band-I/2"], C["cone-I/2"]):
         L.append(" %.4f |%.3e %.1e %.2e %.2e |%.3e %.1e %.3e"
                  % (b["tau"], b["D"], abs(b["exact"] - b["R"]), b["P(|z|>0.1)"], b["P_bound"],
                     c["D"], abs(c["exact"] - c["R"]), c["sharp_lb"]))
-    L.append("  slope c of D/tau against ln(1/tau), last two taus: var %.3f, cone %.3f, cone I/2 %.3f,"
+    L.append("  slope c of E/tau against ln(1/tau), last two taus: var %.3f, cone %.3f, cone I/2 %.3f,"
              % (C["var"][-1]["slope"], C["cone"][-1]["slope"], C["cone-I/2"][-1]["slope"]))
-    L.append("  band %.3f.  cone: (D - LB3)/tau = %.5f at the last tau, predicted limit %.5f."
+    L.append("  band %.3f.  cone: (E - LB3)/tau = %.5f at the last tau, predicted limit %.5f."
              % (C["band-I/2"][-1]["slope"], C["cone"][-1]["gap_rel"],
                 C["cone"][-1]["gap_rel_limit_pred"]))
-    L.append("  var: H5 constant (grid) %.4f; at the last tau the 3(a) bound is %.3e, the 3(b) bound %.3e."
+    L.append("  var: c-minus of 4(d) (grid) %.4f; at the last tau the 4(c) bound is %.3e, the 4(d) bound %.3e."
              % (C["var_H5_constant"], C["var"][-1]["B3rate"], C["var"][-1]["LB3b"]))
     d1 = data["D1"]
     L.append("D1. var, tau = 0.05, three free witness components: |wx|, |wy| < %.0e, |Rtau(2-d) - Rtau(1-d)| = %.0e."
@@ -527,7 +529,7 @@ def compact():
 
 
 def main():
-    data["command"] = "bin/light -- .venv/bin/python test/al-entropic/check_al-entropic.py"
+    data["command"] = "bin/light -- .venv/bin/python test/al-entropic/check_al-entropic.py --write-runs"
     data["commit"] = git_head()
     data["seed"] = SEED
     data["taus"] = TAUS

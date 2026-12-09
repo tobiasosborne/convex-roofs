@@ -1,6 +1,6 @@
 {
- "command": "bin/light -- .venv/bin/python test/al-entropic/check_al-entropic.py",
- "commit": "d7c8ef8",
+ "command": "bin/light -- .venv/bin/python test/al-entropic/check_al-entropic.py --write-runs",
+ "commit": "4ea29b8",
  "seed": 20261208,
  "taus": [
   0.1,

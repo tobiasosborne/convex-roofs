@@ -1,8 +1,12 @@
 \nodehead{rf-fisher}{The Fisher roof is the least noise inside the condensates}{draft}
-  {\texttt{rf-ratio}, Statements 1 and 2 (the optimal laws of the variance and the value
-   $\FQ/4$); \texttt{bo-lift}, Statements 1 and 2 (level ordering, equality test, uniqueness
-   of the witness); \texttt{bo-twobody}, Statement (two-body error); \texttt{bo-gap},
-   Statement (the balanced qubit). Dictionary entries on mixtures of condensates, marginals,
+  {\texttt{rf-ratio}, Statements ``A ratio and all its optimal preparations'' (the optimal
+   laws; cited below as its Statement~1) and ``Variance and Fisher information'' (the value
+   $\FQ/4$; its Statement~2); \texttt{bo-lift}, Statement~1 (level ordering) and Statement~3
+   (the exactness test and the uniqueness of the optimal witness); \texttt{bo-twobody},
+   Statement ``Two-body error: the cost-dependent refinement''; \texttt{bo-gap}, Statement
+   ``The gap at both parities''. For ``On the circle'': \texttt{rb-closed}, Statement~4;
+   \texttt{rb-bosons}, Statements~4--6 and the paragraph ``Other quadratic representatives''.
+   Dictionary entries on mixtures of condensates, marginals,
    second quantisation, variance, Fisher information, two-copy observable, level minima.
    Yu (2013), Eqs.~(4), (13)--(14) (input \texttt{in-yu});
    T\'oth--Moroder--G\"uhne (2015), Observation~1, Eq.~(7)}
@@ -23,7 +27,16 @@ on $V$.}
 restricted to $V$, and $a_+\ge a_-$ for the largest and least eigenvalues of $A_V$.
 $\Var_\Gamma(O)=\Tr(\Gamma O^2)-\Tr(\Gamma O)^2$ for a state $\Gamma$ and Hermitian $O$
 (for a pure $\Gamma=P$ this is the dictionary's $\Var_P$); for a law $\mu$ on rays,
-$\Var_\mu(y_A)=\int y_A^2\,\dd\mu-(\int y_A\,\dd\mu)^2$.}
+$\Var_\mu(y_A)=\int y_A^2\,\dd\mu-(\int y_A\,\dd\mu)^2$. Throughout,
+$K_A=\tfrac12(A\otimes I-I\otimes A)^2$ is built from the ambient $A$ and acts on
+$\mathcal H\otimes\mathcal H$, and $\Sep(\rho,\rho)$ is the set of separable states on
+$\mathcal H\otimes\mathcal H$ with both marginals $\rho$ (each of them lives on $V\otimes V$,
+Statement~2, step $\langle1\rangle1$). On $V\otimes V$ only the compression
+$K_2=(\Pi_V\otimes\Pi_V)K_A(\Pi_V\otimes\Pi_V)$ matters, and $K_2$ is not $K_{A_V}$: it is
+$K_{A_V}+\tfrac12(\Lambda\otimes I_V+I_V\otimes\Lambda)$ with $\Lambda=\Pi_VA(I-\Pi_V)A\Pi_V$
+(Statement~3, step $\langle1\rangle6$). Read literally, the dictionary puts $K_A$ on $V\otimes V$;
+with $A_V$ in place of $A$ every value $\FQ(\rho,A)/4$ below becomes
+$\FQ(\rho,A_V)/4=\FQ(\rho,A)/4-\Tr(\rho\Lambda)$.}
 \hyp{H3}{$X$ is the Hermitian matrix on $V$ of \texttt{rf-ratio}, Statement~1, for the
 variance cost: the solution of $\rho X+X\rho=2\sqrt\rho A_V\sqrt\rho$ on $V$. For an
 eigenvalue $\lambda$ of $X$ with eigenspace $V_\lambda$ put $U_\lambda=\sqrt\rho\,V_\lambda$.}
@@ -246,19 +259,25 @@ $\Gamma^{(1)}=\rho$, and put $n(\Gamma)=\Tr(K_A\Gamma^{(2)})$.
 where the bracket is $\Tr\big((A-a)\otimes(A-a)\,\Gamma^{(2)}\big)$, the covariance of two
 different particles. For a mixture of condensates it is $\Var_\mu(y_A)\ge0$ and
 Statement~1(a) is recovered; in general it can be negative.
-\item[(b)] Write $f=\Var(A)$ for the cost $P\mapsto\Var_P(A)$ on rays of $V$, of degree two.
+\item[(b)] Write $f=\Var(A)$ for the cost $P\mapsto\Var_P(A)$ on rays of $V$, of degree two, and
+$t=(a_+-a_-)^2/4$.
 The least and largest values of $n(\Gamma)$ are $L_N^{\rm pol}(f;\rho)$ and
 $-L_N^{\rm pol}(-f;\rho)$, and
 \begin{align*}
- \frac{\FQ(\rho,A)}4-\frac{(a_+-a_-)^2}{4(N-1)}\;&\le\;L_N^{\rm pol}(f;\rho)\;\le\;
+ \frac{\FQ(\rho,A)}4-\frac{t}{N-1}\;&\le\;L_N^{\rm pol}(f;\rho)\;\le\;
  L_{N+1}^{\rm pol}(f;\rho)\;\le\;\frac{\FQ(\rho,A)}4,\\
- \Var_\rho(A)\;&\le\;-L_N^{\rm pol}(-f;\rho)\;\le\;\frac N{N-1}\Var_\rho(A).
+ \Var_\rho(A)\;&\le\;-L_N^{\rm pol}(-f;\rho)\;\le\;\Var_\rho(A)+\frac{\min\{\Var_\rho(A),\,t\}}{N-1}.
 \end{align*}
-No constant depends on $\lambda_{\min}$.
+No constant depends on $\lambda_{\min}$. (The two terms of the minimum are not ordered:
+$\Var_\rho(A)>t$ happens when the transitions out of $V$ are large, for instance for a pure
+$\rho$ and $A$ with $A_V=0$, where $t=0$ and the largest noise is $\Var_\rho(A)$ exactly.)
 \item[(c)] $L_N^{\rm pol}(f;\rho)=\FQ(\rho,A)/4$ if $A_V$ commutes with $\rho$ on $V$.
 Otherwise $L_N^{\rm pol}(f;\rho)<\FQ(\rho,A)/4$ at every $N\ge2$: among all bosonic states the
 within noise can always be pushed below the Fisher value, by at most
-$(a_+-a_-)^2/(4N(N-1))$ after the factor $1/N$.
+$t/(N(N-1))$ after the factor $1/N$. What decides is the commutator of $A_V$ and $\rho$ on
+$V$, not that of $A$ and $\rho$: if $A$ commutes with $\rho$ inside $V$ but has nonzero
+blocks between $V$ and $\ker\rho$, then $[A,\rho]\ne0$ and $\FQ(\rho,A)=4\Tr(\rho\Lambda)>0$,
+and still there is no drop at any $N$.
 \item[(d)] The balanced qubit of \texttt{bo-gap} ($\mathcal H=\C^2$, $\rho=I/2$, $A=Z$) is the
 other end: $\FQ=0$, $L_N^{\rm pol}(f;I/2)=0$, and the largest noise is
 $-L_N^{\rm pol}(-f;I/2)=1+\frac1{N-1}$ for even $N$ (the upper bound in (b), attained) and
@@ -302,7 +321,12 @@ $c=(a_++a_-)/2$, $\Var_{P_z}(A_V)\le\norm{(A_V-c)z}^2\le(a_+-a_-)^2/4$, with equ
 $z=(e_++e_-)/\sqrt2$ for unit eigenvectors $e_\pm$ of $a_\pm$. So $t(K_2)=(a_+-a_-)^2/4$.
 
 \step{1}{5} The lower line of (b).
-\pf $n(\Gamma)\le N\Var_\rho(A)/(N-1)$ because the left side of (a) is nonnegative. The
+\pf $n(\Gamma)\le N\Var_\rho(A)/(N-1)$ because the left side of (a) is nonnegative. For the
+other bound apply \texttt{bo-twobody} to the cost $-f$, with representative $-K_2$:
+$\roof_{-f}(\rho)-L_N^{\rm pol}(-f;\rho)\le t(-K_2)/(N-1)$. Here $t(-K_2)=t(K_2)=t$ (step
+$\langle1\rangle4$; a sign does not change singular values), and
+$\roof_{-f}(\rho)=-\max_{\mu\in\mathcal M(\rho)}\int f\,\dd\mu=-\Var_\rho(A)$ by Statement~1(c).
+So $-L_N^{\rm pol}(-f;\rho)\le\Var_\rho(A)+t/(N-1)$. The
 condensate mixture of Statement~1(c) with $y_A=a$ almost surely has $n=\Var_\rho(A)$.
 
 \step{1}{6} (c), commuting case.
@@ -343,12 +367,16 @@ $\ip w{A_Vz}=\norm w^2$.
 $\bra{\psi_\epsilon}G\ket{\psi_\epsilon}=-2\epsilon\norm{G\varphi}^2+\epsilon^2\bra{G\varphi}G\ket{G\varphi}<0$
 for small $\epsilon>0$.
 \step{2}{6} The level is strict.
-\pf By \texttt{bo-lift}, Statement~2, the level equals the roof exactly when some optimal roof
-witness passes $H_N-\dG(W')/N\succeq e(W')I$, and (the cost being a polynomial) every
-optimal witness on $V$ is $W'=W+cI_V$. Adding $cI_V$ lowers both sides of the test by $c$, so
+\pf By \texttt{bo-lift}, Statement~3, the level equals the roof exactly when some optimal roof
+witness passes $H_N-\dG(W')/N\succeq e(W')I$, and (the cost being a polynomial; same
+statement, citing \texttt{rf-duality}, Statement~4) every
+optimal witness on $V$ is $W'=W+cI_V$. The $W$ of step $\langle2\rangle3$ is optimal:
+$\Tr(W\rho)+e(W)=\roof_f(\rho)$. Adding $cI_V$ lowers both sides of the test by $c$, so
 by step $\langle2\rangle5$ no optimal witness passes it.
 
-\step{1}{8} The size of the gap in (c) is step $\langle1\rangle4$ divided by $N$.
+\step{1}{8} The size of the gap in (c) is step $\langle1\rangle4$ divided by $N$. The
+example after (c): then $\Lambda\ne0$, $\FQ(\rho,A)/4=\Tr(\rho\Lambda)$ by step
+$\langle1\rangle6$ (the commuting part contributes $0$), and step $\langle1\rangle6$ applies.
 
 \step{1}{9} Statement (d).
 \pf $Z$ commutes with $I/2$ and $\FQ(I/2,Z)=0$ (the two poles have variance $0$), so step
@@ -366,22 +394,39 @@ vanishes (even $N$). The other end, (c), is the same mechanism in reverse: a fie
 optimal on condensates leaves a double excitation $w\otimes w$ unbalanced, and mixing it in
 lowers the noise.
 
-\paragraph{Example (numerical at $N=2$).}
+\paragraph{Example: two bosons.}
 For $\rho=\tfrac12(I+s\sigma_z)$ and $A=\sigma_x$, the vector $\Psi$ of Statement~2(d) is
 symmetric, so it is a two-boson state with one-body density $\rho$: hence
-$L_2^{\rm pol}(\Var(\sigma_x);\rho)\le1-\sqrt{1-s^2}<s^2$ (proved). The check below finds this
-bound to be the minimum at $N=2$ (numerical); $1-\sqrt{1-s^2}=\Tr(\rho\sigma_x^2)-\Tr(\sqrt\rho\,\sigma_x\sqrt\rho\,\sigma_x)$
-is the Wigner--Yanase skew information. For qutrits the minimum at $N=2$ lies strictly above
-the skew information in all cases tried (numerical), so this is not a general formula.
+$L_2^{\rm pol}(\Var(\sigma_x);\rho)\le1-\sqrt{1-s^2}<s^2$. More generally, when $\rho$ and $A$ are
+both real in one basis, the vector $\Psi=\sum_{ij}(\sqrt\rho)_{ij}\ket i\otimes\ket j$ is symmetric
+(the matrix $\sqrt\rho$ is real symmetric) and has both marginals $\rho$; reading $\Psi$ as the
+matrix $\sqrt\rho$ as in Statement~2, step $\langle1\rangle8$,
+$\bra\Psi K_A\ket\Psi=\tfrac12\norm{A\sqrt\rho-\sqrt\rho A}_F^2=\Tr(\rho A^2)-\Tr(\sqrt\rho A\sqrt\rho A)$,
+the Wigner--Yanase skew information $I_{\rm WY}(\rho,A)$ (the name is given only so that the
+reader can look it up). So $L_2^{\rm pol}(\Var(A);\rho)\le I_{\rm WY}(\rho,A)$ for jointly real
+$\rho,A$. For a complex pair $\Psi$ need not be symmetric and the bound need not hold. For a
+qubit the bound is an equality, for every $\rho$ and $A$: that is Statement~4 below. For qutrits
+the minimum at $N=2$ equals $I_{\rm WY}$ to $2\cdot10^{-8}$ in six random real cases and lies
+strictly above it in six random complex cases and in the three complex cases of the wave-3
+check (numerical; \texttt{runs/rf-fisher/check\_rf-fisher\_w5.txt} and
+\texttt{check\_rf-fisher.txt}). So $I_{\rm WY}$ is not a general formula for the two-boson
+minimum.
 
 \begin{remark}[What is not established]
 (1) The exact value of $L_N^{\rm pol}(\Var(A);\rho)$ for general $N$: only the two-sided bound of
-Statement~3(b) and strictness are proved. Whether the gap is of exact order $1/N$, as the
-bound allows, is open; the qubit numbers in the Check are consistent with order $1/N$ for
-$s=0.8$ and show a much smaller gap for $s=0.2$. (2) The lower bound $L_2^{\rm pol}\ge$ skew information
-for qubits is only numerical here. (3) The $\sqrt{r-1}$ question of \texttt{bo-twobody} does not
+Statement~3(b), strictness, and the qubit value at $N=2$ (Statement~4) are proved. Whether the gap
+is of exact order $1/N$, as the bound allows, is open; the qubit numbers in the Check are
+consistent with order $1/N$ for $s=0.8$ and show a much smaller gap for $s=0.2$. (2) For real
+qutrits, whether $L_2^{\rm pol}=I_{\rm WY}$ (seen in six of six random cases) is open; only
+``$\le$'' is proved. (3) The $\sqrt{r-1}$ question of \texttt{bo-twobody} does not
 arise: for this cost the double excitation has rank one, so $t(K_2)$ is exact, but whether
-$(a_+-a_-)^2/(4(N-1))$ is attained is open.
+$t/(N-1)$ is attained is open. (4) Whether the relaxation of $\Sep(\rho,\rho)$ to states that stay
+positive under partial transposition already gives $\FQ/4$ in Statement~2(b) for qutrits is open:
+for qubits it does (numerical, to $3\cdot10^{-9}$); for
+qutrits two independent solver codes end $10^{-8}$ to $3\cdot10^{-7}$ below $\FQ/4$ with status
+``inaccurate'', which decides nothing. An exact test would ask whether
+$K_A-\tfrac12(W\otimes I+I\otimes W)$, with $W$ the witness of \texttt{rf-ratio}, is a sum of a
+positive matrix and the partial transpose of one.
 \end{remark}
 
 \begin{remark}[Closest prior results]
@@ -397,11 +442,14 @@ footnote [23]). Statement~2(a) is that fact in this notation. New here, as far a
 \texttt{refs/} shows: the variance split with its exact $1/N$ (Statement~1), that the symmetry
 can be dropped for $K_A$ without changing the minimum, with the full set of minimisers
 (Statement~2(b)--(c)), and the strict two-sided picture over all bosonic states
-(Statement~3).
+(Statement~3), and the two-boson value of a qubit (Statement~4, wave~5); Yu names the
+Wigner--Yanase skew information only as a relative of $\FQ/4$ (his text after Eq.~(1)), not as a
+minimum over two-boson states.
 \end{remark}
 
 \paragraph{Check (numerical).}
-\texttt{bin/light -- .venv/bin/python test/rf-fisher/check\_rf-fisher.py} (about 50\,s) writes
+\texttt{bin/light -- .venv/bin/python test/rf-fisher/check\_rf-fisher.py} (about 10\,s; rerun in
+wave~5 with identical output) writes
 \texttt{runs/rf-fisher/check\_rf-fisher.txt}; all 130 checks pass. Seeds 3101--3104 give two
 random qubits and two random qutrits; a rank-two qutrit and a commuting qutrit are added.
 $\FQ$ is computed independently, by solving the defining equation of $L$ by least squares.
@@ -430,6 +478,117 @@ $s=0.8$ and falls from $0.0198$ to $0.00047$ at $s=0.2$. In every case tried the
 two-particle states with both marginals $\rho$ equals the two-boson minimum $L_2^{\rm pol}$
 (numerical observation, not used).
 
+\emph{Second check, wave 5} (code that shares nothing with the first; the symmetric subspace is
+built by averaging all $N!$ permutations, $\FQ$ by a Sylvester solve of the dictionary's equation
+and by the eigenbasis sum): \texttt{bin/light -- .venv/bin/python
+test/rf-fisher/check\_rf-fisher\_w5.py --write-runs}, a few seconds, writes
+\texttt{runs/rf-fisher/check\_rf-fisher\_w5.txt}; all checks pass. Seeds 5101--5143. It checks
+Statement~3(b) with the sharpened upper line and 3(c) for a complex qubit ($N=2,\dots,6$), a
+complex, a real and a rank-two qutrit ($N=2,3,4$); the case of (c) with $[A,\rho]\ne0$ and no drop
+(a rank-two qutrit whose $A_V$ is diagonal, $\FQ/4=0.556$, level equal to it to $10^{-10}$ at
+$N=2,3,4$); a case with $\Var_\rho(A)>t$, where the new bound is the better one; the balanced
+qubit of (d) at $N=2,\dots,7$; Statement~4 on twelve rebits and twelve complex qubits (largest
+error $4.4\cdot10^{-9}$); the qutrit comparisons of the Example; and the relaxation of
+Remark~(4).
+
+\paragraph{On the circle.}
+On the rebit (dictionary, ``The rebit''; $\rho=\tfrac12(I+zZ+xX)$, $A=a_0I+a_zZ+a_xX$) the
+variance cost is $(a_z\sin\theta-a_x\cos\theta)^2$ on the circle, and \texttt{rb-closed},
+Statement~4, gives the Fisher roof in closed form: $\FQ(\rho,A)/4=(a_zx-a_xz)^2$, the squared
+distance of the state from the line through the centre in the direction $(a_z,a_x)$, times
+$a_z^2+a_x^2$, attained by the chord through the state parallel to $(a_z,a_x)$ (the rebit and
+qubit roofs agree, same statement). So Statements~1--2 on the circle say: two equally weighted
+condensates, at the two ends of that chord, carry the least quantum noise; their means $y_A$ are
+$a_0$ plus the two ends' projections on $(a_z,a_x)$, and the classical spread between them is
+the rest of $\Var_\rho(A)$. The opening example is the vertical chord at $z=s$.
+
+For two or more bosons the operator matters (\texttt{rb-bosons}, the paragraph ``Why the
+representative matters''). On the rebit, $K_A$ restricted to two bosons is the square of
+\texttt{rb-bosons}, H3, with $C=a_z^2+a_x^2$ and its axis perpendicular to $(a_z,a_x)$, plus
+$C\,Y\otimes Y$: for $A=X$, $K_X=I-X\otimes X=Z\otimes Z+Y\otimes Y$ on symmetric vectors, since
+$X\otimes X+Y\otimes Y+Z\otimes Z$ is the swap $\times2-I$, equal to $I$ there. So it is the case
+$\lambda=C$ of the paragraph ``Other quadratic representatives'' of \texttt{rb-bosons}, whose
+closed forms (Statement~5 at $N=2$, Statement~6 for the rate) are for $\lambda=0$ and do not
+apply. The difference shows at the centre: there \texttt{rb-bosons}, Statement~4
+(= \texttt{bo-gap}), lets $Z\otimes Z$ save $1/(N-1)$ below the roof $0$ at even $N$, while
+$K_A\succeq0$ saves nothing. In its place the variance has its own two-boson formula, on the
+circle and on the whole sphere:
+
+\begin{statement}[4: two bosons of a qubit (wave 5, not yet reviewed)]
+Let $\rho=\tfrac12(I+\mathbf r\cdot\boldsymbol\sigma)$ be any qubit state and $A=a_0I+\mathbf a\cdot\boldsymbol\sigma$
+any Hermitian $2\times2$ matrix. Then $\FQ(\rho,A)/4=\abs{\mathbf a\times\mathbf r}^2$ and
+\[
+ L_2^{\rm pol}(\Var(A);\rho)=\frac{\abs{\mathbf a\times\mathbf r}^2}{1+\sqrt{1-\abs{\mathbf r}^2}}
+ =\Tr(\rho A^2)-\Tr(\sqrt\rho A\sqrt\rho A).
+\]
+The least two-boson noise is the Fisher roof divided by $1+2\sqrt{\det\rho}$, a factor that
+runs from $\tfrac12$ at the centre of the ball to $1$ on the sphere.
+\end{statement}
+
+\begin{proof}
+\step{1}{1} Reduction to $A=X$, $\mathbf r=(x,0,z)$.
+\pf $a_0$ drops out of $K_A$, of $\Var_P(A)$ and of both traces, and all three sides are
+multiplied by $c^2$ when $A$ is; if $\mathbf a=0$ all sides vanish. A rotation of the Bloch ball
+is a unitary $U$; it maps $K_A$ to $(U\otimes U)K_A(U\otimes U)^\dagger=K_{UAU^\dagger}$, keeps
+symmetric vectors symmetric, rotates the marginal's Bloch vector, and leaves $\FQ$, the traces
+and $\abs{\mathbf a\times\mathbf r}$ unchanged. Rotate $\mathbf a/\abs{\mathbf a}$ to $(1,0,0)$
+and then, about that axis, $\mathbf r$ into the plane $y=0$. Then
+$\abs{\mathbf a\times\mathbf r}^2=z^2$, which is $\FQ/4$ by \texttt{rb-closed}, Statement~4
+(with $a_z=0$, $a_x=1$).
+\step{1}{2} On symmetric two-qubit vectors put $J_i=(\sigma_i\otimes I+I\otimes\sigma_i)/2$ (spin one).
+A state $\Gamma$ there has marginal Bloch vector $(\langle J_x\rangle,\langle J_y\rangle,\langle J_z\rangle)$
+and $\Tr(K_X\Gamma)=2-2\langle J_x^2\rangle$.
+\pf $\Tr(\sigma_i\Gamma^{(1)})=\langle\sigma_i\otimes I\rangle=\langle J_i\rangle$ by symmetry.
+$(2J_x)^2=2I+2X\otimes X$, so $K_X=I-X\otimes X=2I-2J_x^2$.
+\step{1}{3} In the Dicke basis $\ket{2,0},\ket{1,1},\ket{0,2}$ the vectors
+$e_\pm=(1,\pm\sqrt2,1)/2$ and $e_0=(1,0,-1)/\sqrt2$ are eigenvectors of $J_x$ with eigenvalues
+$\pm1,0$; $J_z=\operatorname{diag}(1,0,-1)$ has $\bra{e_\pm}J_z\ket{e_0}=1/\sqrt2$ and all other
+entries between them zero; $J_y$ is purely imaginary there.
+\pf Direct multiplication; $J_x$ has entries $1/\sqrt2$ next to the diagonal and $J_y=-\ii[J_z,J_x]$.
+\step{1}{4} Lower bound. Let $p_\pm,w$ be the weights of $\Gamma$ on $e_\pm,e_0$. Then
+$\Tr(K_X\Gamma)=2w$, $x=p_+-p_-$ and
+$\abs z=\sqrt2\abs{\operatorname{Re}(\Gamma_{+0}+\Gamma_{-0})}\le\sqrt{2w}\,(\sqrt{p_+}+\sqrt{p_-})$, since
+positivity bounds $\abs{\Gamma_{\pm0}}$ by $\sqrt{p_\pm w}$. With $q=1-w=p_++p_-$ and
+$u=q+\sqrt{q^2-x^2}=(\sqrt{p_+}+\sqrt{p_-})^2$ this reads $z^2\le2(1-q)u$, and $q=(u+x^2/u)/2$ turns it
+into $(u-1)^2\le1-x^2-z^2=1-\abs{\mathbf r}^2$. So $u\le u_*=1+\sqrt{1-\abs{\mathbf r}^2}$; as $q$ grows
+with $u$, $q\le(u_*+x^2/u_*)/2$ and
+\[
+ \Tr(K_X\Gamma)=2-2q\ge2-u_*-\frac{x^2}{u_*}=\frac{1-(u_*-1)^2-x^2}{u_*}=\frac{z^2}{1+\sqrt{1-\abs{\mathbf r}^2}} .
+\]
+\step{1}{5} Attained. With $u=u_*$, $q=(u_*+x^2/u_*)/2$ and $p_\pm=(q\pm x)/2$ (nonnegative, since
+$q\ge\abs x$ by the arithmetic--geometric mean inequality, and $q\le1$ because $u_*\le1+\sqrt{1-x^2}$),
+the real unit vector $\sqrt{p_+}e_++\operatorname{sign}(z)\sqrt{1-q}\,e_0+\sqrt{p_-}e_-$ has
+$\langle J_x\rangle=x$, $\langle J_z\rangle=z$ (equality in step $\langle1\rangle4$) and
+$\langle J_y\rangle=0$ (a real vector and a purely imaginary Hermitian matrix), so its marginal
+is $\rho$ by step $\langle1\rangle2$.
+\step{1}{6} The skew information.
+\pf Write $\sqrt\rho=c_0I+c_1\hat{\mathbf r}\cdot\boldsymbol\sigma$ with
+$c_0^2+c_1^2=\tfrac12$ and $c_0^2-c_1^2=\sqrt{\det\rho}=\tfrac12\sqrt{1-\abs{\mathbf r}^2}$ (if
+$\mathbf r=0$ both sides of the statement vanish). Expanding,
+$\Tr(\sqrt\rho X\sqrt\rho X)=2(c_0^2-c_1^2)+4c_1^2\hat r_x^2$, so
+$\Tr(\rho X^2)-\Tr(\sqrt\rho X\sqrt\rho X)=4c_1^2(1-\hat r_x^2)
+=(1-\sqrt{1-\abs{\mathbf r}^2})\,z^2/\abs{\mathbf r}^2$, which is the displayed value because
+$1-\sqrt{1-\abs{\mathbf r}^2}=\abs{\mathbf r}^2/(1+\sqrt{1-\abs{\mathbf r}^2})$.
+\qedstep{1} \pf Steps $\langle1\rangle1$--$\langle1\rangle6$; $1-\abs{\mathbf r}^2=4\det\rho$.
+\end{proof}
+
+So on the circle the two-boson noise has the same picture as the roof, the chord parallel to
+$(a_z,a_x)$, with the height divided by $1+\sqrt{1-\abs m^2}$. At the state of the opening
+example it is $s^2/(1+\sqrt{1-s^2})=1-\sqrt{1-s^2}$, the value of Statement~2(d). The gap to the
+roof at $N=2$ is $\FQ/4\cdot\sqrt{1-\abs{\mathbf r}^2}/(1+\sqrt{1-\abs{\mathbf r}^2})$, below the bound
+$t=\abs{\mathbf a}^2$ of Statement~3(b). For $N\ge3$ no closed form is known here.
+
+\paragraph{On the sphere.}
+Nothing changes: step $\langle1\rangle1$ of Statement~4 turns every qubit pair $(\rho,A)$ into a
+rebit pair, so every statement above reads on the sphere as on the circle, with
+$\FQ/4=\abs{\mathbf a\times\mathbf r}^2$, the squared distance from the axis through the centre
+along $\mathbf a$, times $\abs{\mathbf a}^2$; the optimal chords are the chords parallel to
+$\mathbf a$. (On the sphere the optimal law is still unique for $\mathbf a\times\mathbf r\ne0$:
+$X$ has simple spectrum, \texttt{rf-ratio}, Statement~1.) What the sphere adds is only that
+complex observables are allowed, and they are rotations of real ones. The first case where
+Statement~4 has no analogue is the qutrit (the Example above), and nothing about $d\ge3$ is
+claimed from it.
+
 \paragraph{Proposed dictionary entries.}
 (i) \emph{Variance in a state}: $\Var_\Gamma(O)=\Tr(\Gamma O^2)-\Tr(\Gamma O)^2$ for any state
 $\Gamma$ and Hermitian $O$, extending the dictionary's $\Var_P$; and
@@ -451,11 +610,14 @@ $\{\FQ/4\}$ (optimal condensates) $\subset[\FQ/4,\Var_\rho]$ (all condensate mix
 $\subset[L_N^{\rm pol}(f;\rho),-L_N^{\rm pol}(-f;\rho)]$ (all bosons), the last tending to the
 middle one at rate $1/N$. The ``separable couplings'' form looks more general but is
 the same number for the reason of Statement~2, step $\langle1\rangle3$; the natural object is
-the symmetric one, $\Gamma_2[\mu]$. Finally, the matrix $\sqrt\rho X\rho^{-1/2}$ equals
+the symmetric one, $\Gamma_2[\mu]$. Finally, the matrix $M=\sqrt\rho X\rho^{-1/2}$ equals
 $A_V-\tfrac\ii2L$ on $V$, with $L$ the symmetric logarithmic derivative (compare entries in an
-eigenbasis of $\rho$, with eigenvalues $s_a$: both are $2s_aA_{ab}/(s_a+s_b)$). So the optimal
-ensemble can equally be read off the eigenvectors of $\rho^{-1/2}(A_V-\tfrac\ii2L)\rho^{1/2}=X$:
-the estimator's derivative $L$ and the variance roof are one object.
+eigenbasis of $\rho$, with eigenvalues $s_a$: both are $2s_aA_{ab}/(s_a+s_b)$). Since
+$M\sqrt\rho u=\sqrt\rho Xu$, the optimal rays (the rays of the $U_\lambda$) are exactly the
+eigenvectors of the matrix $A_V-\tfrac\ii2L$, which is not Hermitian, and its eigenvalues are the
+means $y_A=\lambda$ on them: the estimator's derivative $L$ and the variance roof are one object.
+On a qubit, Statement~4 suggests one more form: two bosons see the Wigner--Yanase skew
+information where condensates see the Fisher information.
 \end{remark}
 
 \paragraph{References fetched.}

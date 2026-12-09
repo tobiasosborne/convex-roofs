@@ -1,5 +1,5 @@
 Is the Fisher roof the least within-condensate noise, and what happens off the condensates?
-command: bin/light -- .venv/bin/python test/rf-fisher/check_rf-fisher.py   git bb0b220
+command: bin/light -- .venv/bin/python test/rf-fisher/check_rf-fisher.py   git 9918d4e
 seeds (3101, 3102, 3103, 3104); tolerances: exact 1e-10, SDP 1e-07 (Clarabel defaults), strict gap 1e-06
 
 == Fock-space formulas against explicit tensors (qubit N=4, qutrit N=3)

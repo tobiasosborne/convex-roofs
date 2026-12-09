@@ -1,0 +1,108 @@
+check_rf-fisher_w5.py (wave 5, independent of the wave-3 check); commit 9918d4e
+command: bin/light -- .venv/bin/python test/rf-fisher/check_rf-fisher_w5.py --write-runs
+
+== St.3 complex qubit, seed 5101
+  [ok] F_Q two ways (diff 0.0e+00)
+  F_Q/4 = 1.3524974672, Var_rho(A) = 1.8652370958, t = 2.1157972530, ||[A_V, rho_V]|| = 1.64e+00
+  N=2: L_N = 0.9063300862 (optimal), max noise = 2.6638602617 (optimal), (F_Q/4-L_N)(N-1) = 0.446167
+  [ok] St.3(b) bounds and monotonicity at N=2 
+  [ok] St.3(c) strict drop at N=2 (drop 4.462e-01)
+  N=3: L_N = 1.0681963882 (optimal), max noise = 2.4002304614 (optimal), (F_Q/4-L_N)(N-1) = 0.568602
+  [ok] St.3(b) bounds and monotonicity at N=3 
+  [ok] St.3(c) strict drop at N=3 (drop 2.843e-01)
+  N=4: L_N = 1.1431181198 (optimal), max noise = 2.2520497195 (optimal), (F_Q/4-L_N)(N-1) = 0.628138
+  [ok] St.3(b) bounds and monotonicity at N=4 
+  [ok] St.3(c) strict drop at N=4 (drop 2.094e-01)
+  N=5: L_N = 1.1877171381 (optimal_inaccurate), max noise = 2.1737228342 (optimal_inaccurate), (F_Q/4-L_N)(N-1) = 0.659121
+  [ok] St.3(b) bounds and monotonicity at N=5 
+  [ok] St.3(c) strict drop at N=5 (drop 1.648e-01)
+  N=6: L_N = 1.2176410662 (optimal_inaccurate), max noise = 2.1262756370 (optimal_inaccurate), (F_Q/4-L_N)(N-1) = 0.674282
+  [ok] St.3(b) bounds and monotonicity at N=6 
+  [ok] St.3(c) strict drop at N=6 (drop 1.349e-01)
+
+== St.3 complex qutrit, seed 5102
+  [ok] F_Q two ways (diff 4.4e-16)
+  F_Q/4 = 0.7043752379, Var_rho(A) = 1.3286993084, t = 2.0903894190, ||[A_V, rho_V]|| = 9.11e-01
+  N=2: L_N = 0.4535815196 (optimal), max noise = 2.0674890507 (optimal), (F_Q/4-L_N)(N-1) = 0.250794
+  [ok] St.3(b) bounds and monotonicity at N=2 
+  [ok] St.3(c) strict drop at N=2 (drop 2.508e-01)
+  N=3: L_N = 0.5614370931 (optimal_inaccurate), max noise = 1.7511624092 (optimal_inaccurate), (F_Q/4-L_N)(N-1) = 0.285876
+  [ok] St.3(b) bounds and monotonicity at N=3 
+  [ok] St.3(c) strict drop at N=3 (drop 1.429e-01)
+  N=4: L_N = 0.6063719460 (optimal_inaccurate), max noise = 1.6422763134 (optimal_inaccurate), (F_Q/4-L_N)(N-1) = 0.294010
+  [ok] St.3(b) bounds and monotonicity at N=4 
+  [ok] St.3(c) strict drop at N=4 (drop 9.800e-02)
+
+== St.3 real qutrit, seed 5103
+  [ok] F_Q two ways (diff 0.0e+00)
+  F_Q/4 = 1.6977087630, Var_rho(A) = 3.5844433219, t = 5.0468053682, ||[A_V, rho_V]|| = 1.70e+00
+  N=2: L_N = 1.3002748684 (optimal), max noise = 4.9558119046 (optimal), (F_Q/4-L_N)(N-1) = 0.397434
+  [ok] St.3(b) bounds and monotonicity at N=2 
+  [ok] St.3(c) strict drop at N=2 (drop 3.974e-01)
+  N=3: L_N = 1.4649524499 (optimal_inaccurate), max noise = 4.6806914916 (optimal_inaccurate), (F_Q/4-L_N)(N-1) = 0.465513
+  [ok] St.3(b) bounds and monotonicity at N=3 
+  [ok] St.3(c) strict drop at N=3 (drop 2.328e-01)
+  N=4: L_N = 1.5370250170 (optimal_inaccurate), max noise = 4.3749721477 (optimal_inaccurate), (F_Q/4-L_N)(N-1) = 0.482051
+  [ok] St.3(b) bounds and monotonicity at N=4 
+  [ok] St.3(c) strict drop at N=4 (drop 1.607e-01)
+
+== St.3 rank-two qutrit, generic A, seed 5104
+  [ok] F_Q two ways (diff 2.2e-15)
+  F_Q/4 = 0.7664905717, Var_rho(A) = 1.1040576639, t = 0.4786702628, ||[A_V, rho_V]|| = 5.24e-01
+  [ok] rank-deficient: ambient N=2 level = level on Sym^2 V with compressed K_A (to 2e-4) (0.703802026 vs 0.703870916)
+  N=2: L_N = 0.7038709159 (optimal), max noise = 1.4855069143 (optimal), (F_Q/4-L_N)(N-1) = 0.062620
+  [ok] St.3(b) bounds and monotonicity at N=2 
+  [ok] St.3(c) strict drop at N=2 (drop 6.262e-02)
+  N=3: L_N = 0.7335102731 (optimal), max noise = 1.2675305585 (optimal), (F_Q/4-L_N)(N-1) = 0.065961
+  [ok] St.3(b) bounds and monotonicity at N=3 
+  [ok] St.3(c) strict drop at N=3 (drop 3.298e-02)
+  N=4: L_N = 0.7465561320 (optimal), max noise = 1.2377716432 (optimal), (F_Q/4-L_N)(N-1) = 0.059803
+  [ok] St.3(b) bounds and monotonicity at N=4 
+  [ok] St.3(c) strict drop at N=4 (drop 1.993e-02)
+
+== St.3 edge case: rank-two qutrit, A_V diagonal, V-ker blocks only
+  [ok] F_Q two ways (diff 4.4e-16)
+  F_Q/4 = 0.5560000000, Var_rho(A) = 1.0285000000, t = 0.5625000000, ||[A_V, rho_V]|| = 0.00e+00
+  [ok] rank-deficient: ambient N=2 level = level on Sym^2 V with compressed K_A (to 2e-4) (0.555999903 vs 0.556000000)
+  N=2: L_N = 0.5560000000 (optimal), max noise = 1.2310000000 (optimal), (F_Q/4-L_N)(N-1) = -0.000000
+  [ok] St.3(b) bounds and monotonicity at N=2 
+  [ok] St.3(c) no drop (A_V commutes with rho on V) at N=2 (|F_Q/4 - L_N| = 1.2e-11)
+  N=3: L_N = 0.5560000001 (optimal), max noise = 1.2310000000 (optimal), (F_Q/4-L_N)(N-1) = -0.000000
+  [ok] St.3(b) bounds and monotonicity at N=3 
+  [ok] St.3(c) no drop (A_V commutes with rho on V) at N=3 (|F_Q/4 - L_N| = 5.2e-11)
+  N=4: L_N = 0.5560000001 (optimal), max noise = 1.1560000000 (optimal), (F_Q/4-L_N)(N-1) = -0.000000
+  [ok] St.3(b) bounds and monotonicity at N=4 
+  [ok] St.3(c) no drop (A_V commutes with rho on V) at N=4 (|F_Q/4 - L_N| = 1.0e-10)
+  [ok] edge case has F_Q > 0 (F_Q/4 = 0.556000)
+
+== sharper upper bound: Var = 1.957600 > t = 0.032500
+  [ok] N=2: max noise 1.98018335 <= Var + t/(N-1) = 1.99010000 < N Var/(N-1) = 3.91520000 
+  [ok] N=3: max noise 1.96933333 <= Var + t/(N-1) = 1.97385000 < N Var/(N-1) = 2.93640000 
+  [ok] N=4: max noise 1.96572778 <= Var + t/(N-1) = 1.96843333 < N Var/(N-1) = 2.61013333 
+
+== St.3(d) balanced qubit, rho = I/2, A = Z
+  [ok] N=2: min 4.38e-10, max 2.0000000000 vs 2.0000000000 
+  [ok] N=3: min 9.55e-12, max 1.3333333333 vs 1.3333333333 
+  [ok] N=4: min 9.00e-12, max 1.3333333333 vs 1.3333333333 
+  [ok] N=5: min 5.98e-12, max 1.1999999998 vs 1.2000000000 
+  [ok] N=6: min 3.42e-12, max 1.2000000000 vs 1.2000000000 
+  [ok] N=7: min 7.85e-12, max 1.1428571425 vs 1.1428571429 
+
+== N=2 closed form on the circle and on the sphere: L_2 = (F_Q/4)/(1+sqrt(1-|r|^2)) = skew info
+  e.g. |r| = 0.7582: L_2 = 0.6308116967, closed form = 0.6308116972, skew = 0.6308116972, F_Q/4 = 1.0421019920
+  e.g. |r| = 0.7709: L_2 = 0.2049380579, closed form = 0.2049380579, skew = 0.2049380579, F_Q/4 = 0.3354768193
+  [ok] 12 rebit and 12 qubit instances: L_2 = closed form = skew information (largest error 4.4e-09)
+
+== qutrits at N=2: L_2 against the Wigner-Yanase skew information
+  real: L_2 - skew over 6 instances: -1.18e-10 -5.38e-09 +1.46e-09 -2.11e-08 -1.08e-10 -1.17e-10
+  [ok] real qutrits: L_2 <= skew (the symmetric vector sum sqrt(rho)_ij |ij>) 
+  real qutrits: strictly below skew in 0 of 6; equal to it within 2.1e-08 (observation, not a check)
+  complex: L_2 - skew over 6 instances: +9.35e-03 +4.21e-02 +2.94e-02 +4.54e-03 +2.00e-02 +1.92e-02
+  complex qutrits: above skew in 6 of 6, below in 0 of 6
+
+== St.2(b) PPT relaxation for qutrits (a lower bound for the separable minimum)
+  seed 5141: PPT min - F_Q/4 = -7.61e-08 (status optimal_inaccurate, F_Q/4 = 1.96211910)
+  seed 5142: PPT min - F_Q/4 = -1.73e-08 (status optimal_inaccurate, F_Q/4 = 0.52032180)
+  seed 5143: PPT min - F_Q/4 = -1.32e-07 (status optimal_inaccurate, F_Q/4 = 0.43460792)
+
+RESULT: all checks passed

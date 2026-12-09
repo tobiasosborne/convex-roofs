@@ -1,8 +1,10 @@
 \nodehead{al-entropic}{Cooling the smoothed roof}{draft}
-  {\texttt{rf-duality}, Statement~1 (attained minimum with at most $r^2$ rays, optimal witness,
-  contact criterion); \texttt{rf-continuity}, opening paragraph (uniform continuity on compact
+  {\texttt{rf-duality}, Statement~1(c) (attained minimum, by at most $r^2+1$ rays) and
+  Statement~3 with 3(a) (optimal witnesses with $e(H)=0$, contact criterion);
+  \texttt{rf-continuity}, opening paragraph (uniform continuity on compact
   sets); \texttt{rf-ratio}, Statement~1 (the exact roof and witness of the example $1-x^2$, used in
-  the check). Dictionary entries on states, ensemble measures, roofs, witnesses, distance, modulus,
+  the check). For ``On the circle'': \texttt{rb-analysis}, Statements~2--4; \texttt{rb-real},
+Statement~1. Dictionary entries on states, ensemble measures, roofs, witnesses, distance, modulus,
   invariant measure, regularised roof and Gibbs density. Prior work: Carlier--Pegon--Tamanini,
   Prop.~3.1, Example~3.3, Prop.~3.4, Remark~3.5, Thm.~1.1}
 
@@ -13,7 +15,8 @@ many rays then costs $+\infty$, and the cheapest law is the density proportional
 $e^{-z^2/\tau}$: a band of width about $\sqrt\tau$ around the equator. As $\tau\to0$ the band
 shrinks to the uniform law on the equator, an optimal law without atoms, and the price exceeds
 the roof by $\tfrac12\tau\ln(1/\tau)+O(\tau)$. This node bounds the excess for every continuous
-cost, finds its order in $\tau$ (twice as large for a cost with a corner as for a smooth cost),
+cost, finds its order in $\tau$ (twice as large for a cost with a corner at isolated contacts as
+for a smooth cost with isolated nondegenerate contacts),
 and asks which optimal law the band shrinks to. The answer depends on more than the set of optimal
 laws: on how sharply the cost rises at each contact.
 
@@ -117,7 +120,7 @@ $p_\tau\nu$ is the only law attaining $\roof_\tau(\rho)$, and
 \begin{proof}
 \step{1}{1} Part (a).
 \pf If $D(\mu\Vert\nu)=\infty$ there is nothing to prove, since $f$ is bounded. Otherwise $\mu=q\nu$
-and $q\ln q\ge-1/e$, so $\int q\ln q\,\dd\nu$ is finite. The function
+and $\int q\ln q\,\dd\nu$ is finite (by assumption; it is well defined because $q\ln q\ge-1/e$). The function
 $\ln p_W=(y_W-f)/\tau-\ln Z_\tau(W)$ is continuous on a compact set, hence bounded, and
 $\int y_W q\,\dd\nu=\Tr(W\rho)$ because $\mu$ has mean $\rho$. Thus
 \[
@@ -197,9 +200,11 @@ nonnegative and add up to $\roof_\tau(\rho)-\roof_f(\rho)$, so each obeys the sa
 with $(\rho-h^2I_V/r)/(1-h^2)\ge(1-c)\rho$; $\kappa(h)\le1$ exactly when $h^2\le r\lambda_{\min}$,
 and $\kappa(h)=0$ exactly when $\rho=I_V/r$. For $h^2>r\lambda_{\min}$ no smeared law $S_h\mu'$ has
 mean $\rho$.
-\item \emph{Limits.} Every weak limit of $p_{\tau_n}\nu$ along a sequence $\tau_n\to0$ lies in
-$\mathcal M(\rho)$ and is optimal for $\roof_f(\rho)$. Such limits exist. If the optimal law is
-unique, $p_\tau\nu$ converges weakly to it as $\tau\to0$.
+\item \emph{Limits.} As $\tau\to0$, $\int fp_\tau\,\dd\nu\to\roof_f(\rho)$, and for every continuous
+$g$ on the rays every limit point of $\int gp_\tau\,\dd\nu$ lies between the least and the largest
+value of $\int g\,\dd\mu$ over the optimal laws $\mu$ of $\roof_f(\rho)$. Hence every weak limit of
+$p_{\tau_n}\nu$ along a sequence $\tau_n\to0$ lies in $\mathcal M(\rho)$ and is optimal, and if the
+optimal law is unique, $p_\tau\nu$ converges weakly to it.
 \item \emph{Rate for a Lipschitz cost.} If $\abs{f(P)-f(Q)}\le L\operatorname{dist}(P,Q)$ with
 $L>0$, then for $0<\tau\le\tau_0:=L\sqrt{r\lambda_{\min}/2}/(2(r-1))$, taking $h=2(r-1)\tau/L$,
 \[
@@ -236,7 +241,7 @@ $h^2\le r\lambda_{\min}$. If $h^2>r\lambda_{\min}$, any smeared law $S_h\mu'$ ha
 $(1-h^2)\sigma+h^2I_V/r$ with $\sigma\ge0$ the mean of $\mu'$ (Statement~1(b)), whose least
 eigenvalue is at least $h^2/r>\lambda_{\min}$; so the mean is not $\rho$.
 \step{1}{3} A feasible law with bounded density and controlled cost.
-\step{2}{1} The mean to be smeared. By \texttt{rf-duality}, Statement~1, there is an optimal finite
+\step{2}{1} The mean to be smeared. By \texttt{rf-duality}, Statement~1(c), there is an optimal finite
 ensemble $\mu^*$ of $\rho$. If $\kappa>0$, $\omega=(\rho^--(1-\kappa)\rho)/\kappa$ is a state of $V$
 (positive by step $\langle1\rangle2$, of trace one); let $\mu_\omega$ be its spectral ensemble and
 $\mu_0=(1-\kappa)\mu^*+\kappa\mu_\omega$ ($\mu_0=\mu^*$ if $\kappa=0$). Then $\mu_0$ is a finite
@@ -250,17 +255,32 @@ $\mu_0$ and use step $\langle2\rangle1$ and $\max f-\roof_f(\rho)\le\osc f$.
 \pf By Statement~1(a), $S$ has the density $s=h^{-2(r-1)}\sum_ip_i\mathbf1_{B_h(Q_i)}$, which is at
 most $h^{-2(r-1)}$, and $\int s\ln s\,\dd\nu\le\ln(\max s)\int s\,\dd\nu$.
 \step{1}{4} Part (a). \pf $\roof_\tau(\rho)\le\int f\,\dd S+\tau D(S\Vert\nu)$ and step $\langle1\rangle3$.
-\step{1}{5} Part (c).
-\pf Let $p_{\tau_n}\nu\to\mu$ weakly. The entries of $P$ are continuous, so $\mu$ has mean $\rho$.
-By (a), for each admissible $h$,
-$\int f\,\dd\mu=\lim_n\int fp_{\tau_n}\dd\nu\le\roof_f(\rho)+m_f(h)+\kappa(h)\osc f$. Letting
-$h\to0$ ($\kappa(h)\to0$, $m_f(h)\to0$) gives $\int f\,\dd\mu\le\roof_f(\rho)$, so $\mu$ is optimal.
-That every sequence of laws on the compact set of rays has a weakly convergent subsequence is the
-classical theorem of Prokhorov (for a compact set it also follows from the Riesz representation
-of positive linear functionals); it is the one fact used here without proof. If the optimal law
-$\mu^*$ is unique and $p_\tau\nu$ does not converge to it, some continuous $g$, some $\epsilon>0$ and
-some $\tau_n\to0$ have $\abs{\int gp_{\tau_n}\dd\nu-\int g\,\dd\mu^*}\ge\epsilon$; a weakly
-convergent subsequence has an optimal limit, which must be $\mu^*$, a contradiction.
+\step{1}{5} Part (c). (Only compactness in finitely many dimensions is used.)
+\step{2}{1} $\int fp_\tau\,\dd\nu\to\roof_f(\rho)$.
+\pf By (a), for each admissible $h$, $\roof_f(\rho)\le\int fp_\tau\dd\nu\le\roof_f(\rho)+m_f(h)
++\kappa(h)\osc f+2(r-1)\tau\ln(1/h)$. Let $\tau\to0$, then $h\to0$ ($\kappa(h)\to0$, $m_f(h)\to0$).
+\step{2}{2} Fix a continuous $g$ and $\epsilon>0$, and let $\mu_\epsilon$ be an optimal ensemble of
+at most $r^2+1$ rays for the cost $f-\epsilon g$ at $\rho$ (\texttt{rf-duality}, Statement~1(c)).
+Then $\limsup_{\tau\to0}\int gp_\tau\dd\nu\le\int g\,\dd\mu_\epsilon$.
+\pf $p_\tau\nu\in\mathcal M(\rho)$, so $\int(f-\epsilon g)p_\tau\dd\nu\ge\roof_{f-\epsilon g}(\rho)
+=\int f\,\dd\mu_\epsilon-\epsilon\int g\,\dd\mu_\epsilon\ge\roof_f(\rho)-\epsilon\int g\,\dd\mu_\epsilon$.
+Rearrange: $\epsilon\int gp_\tau\dd\nu\le\int fp_\tau\dd\nu-\roof_f(\rho)+\epsilon\int g\,\dd\mu_\epsilon$,
+and apply $\langle2\rangle1$.
+\step{2}{3} Along some $\epsilon_k\to0$ the ensembles $\mu_{\epsilon_k}$ converge to an optimal finite
+ensemble $\mu_0$ of $\rho$, with $\int g\,\dd\mu_{\epsilon_k}\to\int g\,\dd\mu_0$.
+\pf List the rays and weights of $\mu_\epsilon$ as $r^2+1$ pairs (padding with weight zero). Rays of
+$V$ form a compact set and weights a simplex, so a subsequence of the lists converges; the limit list
+is an ensemble $\mu_0$, of mean $\rho$, and integrals of continuous functions converge. Both roofs are
+minima over the same laws, so $\abs{\roof_{f-\epsilon g}(\rho)-\roof_f(\rho)}\le\epsilon\norm g_\infty$ and
+$\int f\,\dd\mu_\epsilon=\roof_{f-\epsilon g}(\rho)+\epsilon\int g\,\dd\mu_\epsilon\to\roof_f(\rho)$; hence
+$\int f\,\dd\mu_0=\roof_f(\rho)$.
+\step{2}{4} Conclusion.
+\pf By $\langle2\rangle2$--$\langle2\rangle3$, $\limsup_\tau\int gp_\tau\dd\nu$ is at most $\int g\,\dd\mu_0$
+for an optimal $\mu_0$; with $-g$ in place of $g$, $\liminf_\tau\int gp_\tau\dd\nu$ is at least
+$\int g\,\dd\mu$ for some optimal $\mu$. A weak limit $\mu$ of $p_{\tau_n}\nu$ has mean $\rho$ (the
+entries of $P$ are continuous) and $\int f\,\dd\mu=\roof_f(\rho)$ by $\langle2\rangle1$. If the optimal law
+$\mu^*$ is unique, both bounds equal $\int g\,\dd\mu^*$ for every continuous $g$: weak convergence.
+(That weak limits exist along subsequences is the theorem of Prokhorov; it is not used.)
 \step{1}{6} Part (d).
 \pf $m_f(h)=Lh$ is a modulus. For $\tau\le\tau_0$, $h=2(r-1)\tau/L$ has $h^2\le r\lambda_{\min}/2\le1/2$,
 so $1-h^2\ge1/2$ and $\kappa(h)\le2h^2(1-r\lambda_{\min})/(r\lambda_{\min})$. Insert into (a):
@@ -295,7 +315,7 @@ optimal rays once the affine part $y_H$ is removed. The following form keeps tha
 
 \begin{statement}[4: the excess through the gap of a witness]
 Assume H1--H3 with $r\ge2$. Let $H$ be an optimal witness normalised to $e(H)=0$ (it exists by
-\texttt{rf-duality}, Statement~1, replacing $W$ by $W+e(W)I_V$), so the gap $g_H=f-y_H\ge0$ vanishes
+\texttt{rf-duality}, Statement~3, whose maximisers are exactly these), so the gap $g_H=f-y_H\ge0$ vanishes
 exactly on the contact set $\mathcal C(H)$. Put $\omega_H(h)=\max\{g_H(P):\operatorname{dist}(P,\mathcal C(H))\le h\}$.
 \begin{enumerate}[label=(\alph*),leftmargin=2em]
 \item For every $\tau>0$,
@@ -333,7 +353,7 @@ $\roof_\tau(\rho)=\Phi_\tau(H)+\tau D(p_\tau\nu\Vert p_H\nu)$, which is (a); the
 nonnegative.
 \step{1}{2} The upper bound in (b).
 \pf Take $\mu^*,\mu_\omega,\mu_0$ as in the proof of Statement~3, step $\langle2\rangle1$. Each atom $Q$ of
-$\mu^*$ has positive mass and $\mu^*(\mathcal C(H))=1$ (\texttt{rf-duality}, Statement~1, contact
+$\mu^*$ has positive mass and $\mu^*(\mathcal C(H))=1$ (\texttt{rf-duality}, Statement~3(a), contact
 criterion), so $Q\in\mathcal C(H)$ and $g_H\le\omega_H(h)$ on $B_h(Q)$. Write $f=y_H+g_H$. The
 smeared law $S_h\mu^*$ has mean $M^*=(1-h^2)\rho+h^2I_V/r$ (Statement~1(b)), so
 \[
@@ -359,14 +379,30 @@ By Statement~1(a) each term is $\int_0^1e^{-c_-u/\tau}\dd(u^{r-1})\le(r-1)!\,(\t
 \end{proof}
 
 Identity (a) splits the excess into the free energy of the gap, which depends only on $f$ near
-its contacts and gives the rate, and $\tau$ times a relative entropy, which measures how far the
-constraint on the mean pushes the minimiser away from the unconstrained Gibbs law of the gap. For a
-cost with a corner at its contacts the first term carries $2(r-1)\tau\ln(1/\tau)$ (Statement~3(e)(i),
-where $H=0$ and $g_H=f$); for a smooth cost with isolated nondegenerate contacts it carries
-$(r-1)\tau\ln(1/\tau)$; for $f=y_Z^2$ at $I/2$, whose contacts form a circle, it carries
-$\tfrac12\tau\ln(1/\tau)$ (Statement~5(a)). In each case the coefficient is half the number of
-real directions in which the gap rises quadratically, or the full number in which it rises
+its contacts, and $\tau$ times a relative entropy, which measures how far the
+constraint on the mean pushes the minimiser away from the unconstrained Gibbs law of the gap. When
+the contacts are all of one kind, the first term carries the whole $\tau\ln(1/\tau)$: for a
+cost with a corner at isolated contacts $2(r-1)\tau\ln(1/\tau)$ (Statement~3(e)(i),
+where $H=0$ and $g_H=f$); for a smooth cost with isolated nondegenerate contacts
+$(r-1)\tau\ln(1/\tau)$, and the second term is then $O(\tau)$ by (c),(d); for $f=y_Z^2$ at $I/2$, whose
+contacts form a circle, $\tfrac12\tau\ln(1/\tau)$, and the second term is $0$ (Statement~5(a),
+$p_\tau=p_H$). In these cases the coefficient is half the number of
+real directions in which the gap rises quadratically, or the full number if it rises
 linearly.
+
+Neither statement holds when the contact set mixes kinds. On a qubit take
+$f=\min\{z^2,\,2(1-\abs z)\}$ at Bloch vector $(0,0,s)$, $0<s<1$: $f\ge0$ vanishes on the equator,
+where it rises in one direction, and at the two poles, where it rises in two; $H=0$ and
+$\roof_f=0$, and every optimal law puts mass at least $s$ on the poles. The check below
+(wave~5, numerical) finds $\roof_\tau-\roof_f=(\tfrac12+\tfrac s2)\tau\ln(1/\tau)+O(\tau)$ (local slopes
+$0.750$ and $0.600$ at $s=0.5,0.2$ down to $\tau=10^{-7}$), while the free energy carries only
+$\tfrac12\tau\ln(1/\tau)$: the relative-entropy term carries $\tfrac s2\tau\ln(1/\tau)$, not $O(\tau)$, and
+the coefficient depends on $\rho$ and is not half an integer. The mass at the north pole tends to $s$
+and at the south pole to $0$. (This is the qubit form of an example of the wave-3 attack, a qutrit
+with a contact torus, which was not computed.) Heuristically the coefficient is the least, over
+the optimal laws, of the mass of each piece of the contact set times its number of rising directions
+divided by the order of the rise, which is what \texttt{rb-analysis}, Statement~4, proves on the circle
+(``On the circle'' below); here it is open.
 
 \begin{statement}[5: which optimal law is the limit]
 One qubit, $\rho=I/2$, Bloch vectors $\mathbf n=(x,y,z)$.
@@ -385,14 +421,15 @@ vectors $\pm\mathbf e_x,\pm\mathbf e_y$, let $k_x,k_y>0$, and
 \[
   f_k(P)=\min\{k_x\operatorname{dist}(P,Q_{\pm x})^2,\ k_y\operatorname{dist}(P,Q_{\pm y})^2\}.
 \]
-For all $k$, $\roof_{f_k}(I/2)=0$, the optimal laws are the same, namely
+For all $k$, $\roof_{f_k}(I/2)=0$, the optimal laws at $I/2$ are the same, namely
 $\tfrac\alpha2(\delta_{Q_x}+\delta_{Q_{-x}})+\tfrac{1-\alpha}2(\delta_{Q_y}+\delta_{Q_{-y}})$ with
 $0\le\alpha\le1$, and $W_\tau=0$. As $\tau\to0$, $p_\tau\nu$ converges weakly to the optimal law with
 \[
   \alpha=\frac{k_y}{k_x+k_y}.
 \]
-So the costs with $(k_x,k_y)=(1,1)$ and $(1,2)$ have the same roof, the same contacts and the same
-optimal laws, and their limits differ ($\alpha=1/2$ and $2/3$). No rule that sees only the set of
+So the costs with $(k_x,k_y)=(1,1)$ and $(1,2)$ have the same roof value $0$ at $I/2$, the same
+contacts and the same optimal laws there (their roofs differ as functions, since each equals its cost
+on rays), and their limits differ ($\alpha=1/2$ and $2/3$). No rule that sees only the set of
 optimal laws, or only the witness and its contacts, can name the limit.
 \end{enumerate}
 \end{statement}
@@ -421,7 +458,7 @@ mean $0$ and cost $0$.
 \step{1}{3} Part (b): the optimal laws.
 \pf $f_k\ge0$ vanishes exactly at the four rays, and they average to $I/2$ with equal weights, so
 $\roof_{f_k}(I/2)=0$ and the optimal laws are the laws on the four rays with Bloch mean $0$
-(\texttt{rf-duality}, Statement~1, contact criterion with $W=0$): $w_{x}=w_{-x}$, $w_y=w_{-y}$.
+(\texttt{rf-duality}, Statement~3(a), contact criterion with $H=0$): $w_{x}=w_{-x}$, $w_y=w_{-y}$.
 \step{1}{4} Part (b): the masses near the four rays.
 \pf Fix $0<c\le1/8$, write $u_j=\operatorname{dist}(P,Q_j)^2$, $k_j\in\{k_x,k_y\}$, $k_{\min}=\min(k_x,k_y)$,
 and $B_j=\{u_j\le c\}$. Distinct rays among the four are at distance at least $1/\sqrt2$, so on $B_j$
@@ -458,8 +495,16 @@ coordinates $w$), and the mean condition in the limit says $\sum_iw_iQ_i=\rho$. 
 $a_ie^{y_K(Q_i)}$ with that mean are exactly the minimiser above (Statement~2(a) on a finite set).
 Equivalently, by Statement~4(a) the order-$\tau$ part of the excess is
 $\tau D(p_\tau\nu\Vert p_H\nu)$, and $p_H\nu$ concentrates on the contacts with weights proportional
-to $a_i$; the minimiser makes this relative entropy as small as the mean allows. The missing step
-is a proof that $K_\tau$ stays bounded. For a contact set that is a smooth curve or surface, as in
+to $a_i$; the minimiser makes this relative entropy as small as the mean allows. The heuristic needs
+every $w_i>0$. If the minimiser gives a contact the weight $0$, $y_{K_\tau}$ must tend to $-\infty$ there
+and $K_\tau$ is unbounded, while the conjecture can still hold: for one qubit,
+$f=k\min\operatorname{dist}(P,\cdot)^2$ over the three rays $Q_x,Q_{-x},Q_y$, at $\rho=\tfrac12(I+0.3X)$,
+the optimal law $0.65\,\delta_{Q_x}+0.35\,\delta_{Q_{-x}}$ is unique ($Q_y$ alone has a nonzero $y$
+component), so $p_\tau\nu$ converges to it by Statement~3(c), as the conjecture predicts, although the
+mass near $Q_y$ must vanish. When every $w_i>0$ the missing step is a proof that $K_\tau$ stays bounded.
+The conjecture is stated for contacts of one kind (isolated and nondegenerate); for mixed kinds a
+first selection comes before it (the example after Statement~4, and \texttt{rb-analysis}, Statement~4,
+choice~1, on the circle). For a contact set that is a smooth curve or surface, as in
 Statement~5(a), the analogue would replace the weights $a_i$ by the density
 $(\det G_\perp)^{-1/2}$ of the transverse Hessian on the contact set; also open.
 \end{remark}
@@ -493,7 +538,9 @@ examples, the witness form, the rate for smooth costs and Statement~5(b) are new
 \end{remark}
 
 \paragraph{Check (numerical).}
-The script \texttt{test/al-entropic/check\_al-entropic.py} (command in its header, about 40 seconds)
+Below, $E=\roof_\tau-\roof_f$ is the excess ($D$ stays the relative entropy).
+The script \texttt{test/al-entropic/check\_al-entropic.py --write-runs} (command in its header, about
+10 seconds; rerun in wave~5 with identical numbers, labels renamed to the statement numbers)
 writes \texttt{runs/al-entropic/al-entropic-data.json} and the summary below. Part A samples
 $200\,000$ uniform rays for each $r=2,3,4$ (seed 20261208) and compares cap masses and cap means with
 Statement~1. Part B checks on 60 random states that $\kappa$ is the least admissible constant and
@@ -508,11 +555,11 @@ gives $c_+=4$ in Statement~4(c)); the cone $\min_\pm\operatorname{dist}(P,P_{\pm
 ($\roof_f=0$, unique optimal law with weights $0.7,0.3$ on the poles); and, at $I/2$, the cone and the
 band $z^2$, whose $\roof_\tau$ is known in closed form (Statement~5(a); for the cone at $I/2$,
 $\roof_\tau=-\tau\ln[4\tau^2(1-e^{-a/\tau}(1+a/\tau))]$, $a=1/\sqrt2$, by the same symmetry). Every row
-satisfies the lower bound $LB3$ of Statement~4(b), the bounds $B2$ (Statement~3(a), minimised over $h$)
+satisfies the lower bound $LB3$ of Statement~4(b) (the free energy of the gap), the bounds $B2$ (Statement~3(a), minimised over $h$)
 and $B3$ (Statement~4(b)), the closed forms of Statements~3(d) and~4(c),(d) and the bound of
-Statement~3(e)(ii); the mean residual is below $10^{-11}$. The local slope $c$ of $D/\tau$ against
+Statement~3(e)(ii); the mean residual is below $10^{-11}$. The local slope $c$ of $E/\tau$ against
 $\ln(1/\tau)$ tends to $2$, $1$ and $\tfrac12$ for the cone, the smooth cost and the band, as
-Statements~3--5 predict. For the cone at the asymmetric state, $(D-LB3)/\tau=D(p_\tau\nu\Vert p_H\nu)$
+Statements~3--5 predict. For the cone at the asymmetric state, $(E-LB3)/\tau=D(p_\tau\nu\Vert p_H\nu)$
 tends to $0.7\ln1.4+0.3\ln0.6$, the relative entropy of the limit weights to the equal weights of
 $p_H\nu$, as the conjecture's heuristic predicts. Part D solves the two-dimensional problem for the
 four-point cost of Statement~5(b): D1 confirms the symmetry reduction for $1-x^2$; D2 is Statement~5(b)
@@ -520,6 +567,19 @@ with $k=(1,1,2,2)$; D3 takes curvatures $k=(1,4,0.5,2)$ on $(Q_x,Q_{-x},Q_y,Q_{-
 mean $(0.2,-0.1,0)$, where $W_\tau\ne0$. There the weights of $p_\tau\nu$ approach the conjectured
 limit, with an error that halves with $\tau$, and stay away from the optimal law of largest entropy.
 Everything is floating point; nothing is certified.
+
+\emph{Second check, wave 5} (a qubit solver sharing no code with the first, the attack's check (i)):
+\texttt{bin/light -m 6 -- .venv/bin/python test/al-entropic/check\_al-entropic\_w5.py --write-runs},
+about 20 seconds, writes \texttt{runs/al-entropic/al-entropic-w5.txt}; all checks pass. It maximises
+$\Phi_\tau$ over all three components of the field on a two-dimensional quadrature of the sphere (about
+$10^7$ points; no symmetry assumed) for $f=1-x^2$ at the Bloch vector $(0.3,0.2,0.4)$, where
+$\roof_f=\FQ(\rho,\sigma_x)/4=0.2$ and the gap of the \texttt{rf-ratio} witness is
+$(y-0.2)^2+(z-0.4)^2$ (both checked; a grid dual programme of \texttt{rf-duality}, Statement~3, agrees
+to $1.3\cdot10^{-4}$). At $\tau=0.1,\dots,0.002$ it confirms the field bound of Statement~2(c) (the
+field is at most $0.21$ of it), the bounds of Statements~3(a), 3(e)(ii) and 4(b), and a local slope of
+$E/\tau$ tending to $1=r-1$ ($1.002$ at the last step). It also computes the mixed example after
+Statement~4, first with the full solver (no transverse field appears) and then, by the rotation
+symmetry, in one variable down to $\tau=10^{-7}$.
 \begingroup
 \footnotesize\ttfamily\raggedright\obeylines
 \InputIfFileExists{runs/al-entropic/al-entropic-summary.txt}{}{%
@@ -529,11 +589,52 @@ Everything is floating point; nothing is certified.
 
 \begin{remark}[What is not established]
 The conjecture of the preceding remark, and convergence of $p_\tau\nu$ when the optimal law is not
-unique, are open. Statement~3(c) uses Prokhorov's theorem without proof. The rate constants in
+unique, are open. The rate when the contact set mixes kinds (the example after Statement~4) is only
+numerical, and its general form only a heuristic. The rate constants in
 Statement~3(d) are sharp only in their leading term (Statement~3(e)(i)); the $O(\tau)$ terms are not
 optimised. Statement~4(c),(d) give the smooth rate only under the stated quadratic rise and isolated
 contacts; for the smooth cost of the check, the constant of (d) was found on a grid, not proved.
 \end{remark}
+
+\paragraph{On the circle.}
+\texttt{rb-analysis} poses the same smoothed problem for the rebit (dictionary, ``The rebit''): real
+rays only, and the uniform law $\dd\theta/2\pi$ on the circle as reference (its H2). Its Statement~2 is
+Statement~2 here on the circle: the minimiser is the Gibbs density $e^{(b_\tau\cdot u-f)/\tau}/Z_\tau$, a
+witness on the circle being $a+\operatorname{Re}(\bar b\,e^{\ii\theta})$; for $f=0$ it is the von Mises law. Its
+Statement~3 is Statement~3(a),(d) here: an arc of half-width $h$ replaces the cap, the mean is repaired
+by mixing in the rim point $m/\abs m$ instead of the state $\omega$ of the factor $\kappa$, and the
+entropy price of the smearing is $\tau\log(\pi/h)$ where here it is $2(r-1)\tau\ln(1/h)$: the circle has
+one real dimension, the rays of $V$ have $2(r-1)$. With $h=\tau$ it gives $\tau\log(1/\tau)+O(\tau)$ for a
+Lipschitz cost, and for a twice differentiable cost with finitely many quadratic contacts the excess
+is exactly $\tfrac12\tau\log(1/\tau)+O(\tau)$.
+
+That $\tfrac12$ is the rule of the paragraph after Statement~4 with one real direction. Against the
+general bounds at $r=2$ (the sphere): the Lipschitz rate $2(r-1)\tau\ln(1/\tau)=2\tau\ln(1/\tau)$ of
+Statement~3(d), sharp by 3(e)(i), is four times the circle's smooth rate and twice the circle's
+Lipschitz bound; the smooth rate $(r-1)\tau\ln(1/\tau)=\tau\ln(1/\tau)$ of Statement~4(c),(d) is twice the circle's smooth rate;
+and the circle's $\tfrac12\tau\log(1/\tau)$ is exactly the sphere's rate for the band $z^2$ of
+Statement~5(a), whose contacts form a circle and whose gap rises in one direction only. The bounds
+here do not apply to the circle's problem as they stand: its reference law lives on the circle, which
+has $\nu$-mass zero on the sphere, and the rebit roof can exceed the qubit roof (\texttt{rb-real},
+Statement~1 and its opening example).
+
+On selection the circle is ahead. \texttt{rb-analysis}, Statement~4, proves for wells
+$g(\theta_j+t)=c_j\abs t^{d_j}(1+o(1))$ that the limit law is found by two choices: first minimise
+$\sum_jw_j/d_j$ over the optimal laws, which (for $m$ inside the contact polygon) is the coefficient of
+$\tau\log(1/\tau)$ and depends on $m$ when the orders differ (the circle's form of the mixed example after Statement~4); then minimise
+$\sum_jw_j\log(w_j/A_j)$, with $A_j=(2\pi g''(\theta_j))^{-1/2}$ for quadratic wells. The second choice is
+the conjecture above in one dimension, with the Laplace width $A_j$ in place of $a_i=(\det G_i)^{-1/2}$.
+Its remark ``Why continuity alone leaves the selection undecided'' gives a diffuse limit although atomic
+optimal laws exist (the circle's analogue of Statement~5(a)), and a continuous cost whose path does not
+converge.
+
+\paragraph{On the sphere.}
+For a qubit ($r=2$) the statements above are the sphere's: $\nu$ is the area law (Statement~1(c)), a cap
+of radius $h$ is a polar cap of area fraction $h^2$, and the rates are $2\tau\ln(1/\tau)$ for a corner,
+$\tau\ln(1/\tau)$ for isolated quadratic contacts, $\tfrac12\tau\ln(1/\tau)$ for a contact circle and, in the
+mixed example, $(\tfrac12+\tfrac s2)\tau\ln(1/\tau)$ (numerical). What the sphere has that the circle has not
+is contact sets of different dimensions; the circle has mixed rates only through wells of different
+orders. Nothing here is claimed for $r\ge3$ from the qubit.
 
 \begin{remark}[Proposed dictionary entries]
 (1) \emph{Weak convergence} of laws: $\int g\,\dd\mu_n\to\int g\,\dd\mu$ for every continuous $g$.
@@ -552,10 +653,12 @@ Prop.~3.1 with Eqs.~(3.2)--(3.4), Example~3.3, Prop.~3.4 with Eq.~(3.6), Remark~
 \begin{remark}[Is this the natural form?]
 Statement~4(a) is the natural form. The excess is the free energy $-\tau\ln\int e^{-g_H/\tau}\dd\nu$ of
 the gap of an optimal witness, plus $\tau$ times the relative entropy from the minimiser to the
-Gibbs law of that gap. The first term is the rate and depends only on how the gap rises near its
-zeros (linearly: $2(r-1)\tau\ln\frac1\tau$; quadratically: half that per real direction); the second
-term is the selection problem, and the conjecture says it is solved by minimising a relative entropy
-over the optimal laws. The cap bound of Statement~3 is the crude, cost-only version of the same
+Gibbs law of that gap. When the contacts are of one kind, the first term is the rate and depends only
+on how the gap rises near its zeros (linearly: $2(r-1)\tau\ln\frac1\tau$ for isolated contacts;
+quadratically: half a unit per real direction); the second term is the selection problem, and the
+conjecture says it is solved by minimising a relative entropy over the optimal laws. When the kinds
+are mixed the second term also carries part of the rate (the example after Statement~4), and the
+natural form is the circle's two-step selection of \texttt{rb-analysis}, Statement~4. The cap bound of Statement~3 is the crude, cost-only version of the same
 inequality, and its radius condition is the price of building a feasible law by uniform smearing.
 A cleaner statement would replace $m_f(h)$ and $\kappa\osc f$ by a single quantity, for instance by
 smearing with the ray map of \texttt{fd-ensembles} instead of repairing the mean with $\kappa$; I did
