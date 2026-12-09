@@ -1,0 +1,10 @@
+# bin/light -- .venv/bin/python test/bo-limits/circle_bo-limits.py
+# git b1e9511, numerical (Clarabel), tolerance 1e-06
+Exact identities sum_lambda f K = |T_t| and sum_t K = dim U_lambda: ok (asserted)
+St.5, 57 SDP levels (points (z,x) = [(0.0, 0.8), (0.5, 0.5), (0.6, 0.0)]; n=1: N=2..12; n=2: N=2..7; n=3: N=2..3): 0 <= nF - L <= delta_N^S, H(w) >= nNF, H(w) - N L <= N delta_N^S: ok
+  n=1 against rb-formation at m=0.8i, 11 values of N: max |diff| = 1.77e-09
+  m=0.8i, n=1: L/n at N=2:0.00000, 3:0.08128, 4:0.14018, 5:0.19939, 6:0.24374, 7:0.28411, 8:0.31629, 9:0.34531, 10:0.36940, 11:0.39124, 12:0.40990; F(0.8) = 0.721928; gap nF-L at largest N 0.3120 <= delta 0.4679
+  m=0.8i, n=2: L/n at N=2:0.00000, 3:0.06612, 4:0.11008, 5:0.15382, 6:0.18939, 7:0.22101; F(0.8) = 0.721928; gap nF-L at largest N 1.0018 <= delta 1.4433
+  m=0.8i, n=3: L/n at N=2:0.00000, 3:0.05474; F(0.8) = 0.721928; gap nF-L at largest N 2.0016 <= delta 2.8088
+Error bound per use, circle (Statement 5) at N=4^n against general (bol-diag) at N=1+n^2 8^n: n=1: 1.7213 vs 5.0138; n=5: 0.3443 vs 0.6828; n=10: 0.1721 vs 0.3214; n=20: 0.0861 vs 0.1557
+ALL CHECKS PASSED

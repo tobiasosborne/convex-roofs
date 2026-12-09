@@ -11,6 +11,11 @@ the Schur polynomial. Do the exact numbers obey the statements of the node?
   St. 3   : min(nS, log2(N!)/(2N)) >= L_N^S(P^n) >= min(nS, log2(N)/2) - c0  (Bell, v_P = 0),
             and the general lower bound of eq. (bol-pure) for t = 1/5.
   St. 2   : at fixed N, L_N^S(P^n)/n <= log2(N!)/(2Nn) -> 0 (Bell, N = 8, 16; n = 1..8).
+  St. 3   : how slowly the general pure lower bound becomes useful: for t = 1/5 at the crossover
+            log2 N = 2 n S_P, the best value of the left side of (bol-pure) over epsilon at
+            n = 10, 100, 1000, and the first n at which it is positive (wave 5, attack S1).
+  St. 4   : the error bound (bol-diag) for the two-qubit model rho_s along N = 1 + n^2 8^n,
+            at n = 1, 5, 9, 10 (wave 5: the label n = 10 of wave 3 was the value at n = 9).
 The sector weights are computed exactly (rational arithmetic) in two independent ways:
 Jacobi-Trudi determinants of complete symmetric functions, and the Frobenius formula with
 Murnaghan-Nakayama characters and power sums; for the Bell block also by the hook-content
@@ -328,7 +333,21 @@ def main():
                      + ", ".join(f"{r['L']:.6f}" for r in row)
                      + f"; n->inf limit (Plancherel mean of log2 f / N) {plancherel:.6f}")
 
-    # St. 4: the explicit diagonal for the two-qubit model rho_s (r = 2, r_A = 2)
+    # St. 3, how slowly the general pure lower bound becomes useful (t = 1/5, at the crossover)
+    def lower_pure_log(S, v, n, log2N, grid=4000):
+        base = min(S, log2N / (2 * n)) - C0 / n
+        return max(base - 2 * (i / grid) - v / (n * (i / grid) ** 2) * (S + 1.5 * log2(e) / n)
+                   for i in range(1, grid))
+    slow = {n: lower_pure_log(S, v, n, 2 * n * S) for n in (10, 100, 1000)}
+    first_pos = next(n for n in range(1, 10000) if lower_pure_log(S, v, n, 2 * n * S) > 0)
+    res["pure_t_1_5_slow"] = {"best_lower_bound_at_crossover": {str(k): x for k, x in slow.items()},
+                              "first_positive_n": first_pos,
+                              "log2_N_at_first_positive": 2 * first_pos * S}
+    lines.append("St.3 pure t=1/5 at the crossover log2 N = 2 n S_P, best lower bound of (bol-pure) "
+                 "over epsilon (grid 1/4000): " + ", ".join(f"n={k}: {x:.4f}" for k, x in slow.items())
+                 + f"; first positive at n={first_pos}, log2 N = {2 * first_pos * S:.2f}")
+
+    # St. 4: the explicit diagonal for the two-qubit model rho_s (r = 2, r_A = r_B = 2)
     r, rA = 2, 2
     diag = []
     for n in range(1, 11):
@@ -338,9 +357,13 @@ def main():
         diag.append({"n": n, "log2_N_over_n": log2(N1 + 1) / n, "error_bound": bound})
     res["diagonal_rho_s"] = {"threshold_bits_per_use": log2(r) + 2 * log2(rA),
                              "necessary_2EC_at_s_4_5": 2 * h2(0.2), "rows": diag}
-    lines.append(f"St.4 rho_s: sufficient threshold log2 r + 2 log2 r_A = {log2(r) + 2 * log2(rA):.1f}; "
+    first_useful = next(d["n"] for d in diag if d["error_bound"] < log2(rA))
+    res["diagonal_rho_s"]["first_n_below_trivial_bound_log2_rA"] = first_useful
+    lines.append(f"St.4 rho_s: sufficient threshold log2 r + 2 log2 min(r_A,r_B) = {log2(r) + 2 * log2(rA):.1f}; "
                  f"necessary 2 E_C(rho_s) at s=4/5 = {2 * h2(0.2):.8f}; error bound (bol-diag) at "
-                 f"N=1+n^2 8^n, n=1,5,10: " + ", ".join(f"{d['error_bound']:.6f}" for d in diag[::4][:3]))
+                 f"N=1+n^2 8^n: " + ", ".join(f"n={d['n']}: {d['error_bound']:.6f}"
+                                              for d in diag if d["n"] in (1, 5, 9, 10))
+                 + f"; first n with bound below log2 r_A = 1: {first_useful}")
 
     res["failures"] = failures
     lines.append("ALL CHECKS PASSED" if not failures else f"FAILURES: {failures}")

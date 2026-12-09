@@ -2,7 +2,7 @@
  "command": "bin/light -- .venv/bin/python test/bo-limits/check_bo-limits.py",
  "tolerance": 1e-12,
  "c0": 1.7213475204444817,
- "git": "56435e2",
+ "git": "6a151e7",
  "cap_f": [
   {
    "N": 1,
@@ -1384,6 +1384,15 @@
  ],
  "plancherel_limit_N8": 0.7345690969592279,
  "plancherel_limit_N16": 1.1906314506084856,
+ "pure_t_1_5_slow": {
+  "best_lower_bound_at_crossover": {
+   "10": -0.6250145053835274,
+   "100": 0.20010567435313883,
+   "1000": 0.4880506236679101
+  },
+  "first_positive_n": 43,
+  "log2_N_at_first_positive": 62.08581616031316
+ },
  "diagonal_rho_s": {
   "threshold_bits_per_use": 3.0,
   "necessary_2EC_at_s_4_5": 1.4438561897747246,
@@ -1438,7 +1447,8 @@
     "log2_N_over_n": 3.664385618978816,
     "error_bound": 0.321382877080506
    }
-  ]
+  ],
+  "first_n_below_trivial_bound_log2_rA": 4
  },
  "failures": []
 }
