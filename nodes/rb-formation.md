@@ -1,9 +1,8 @@
 ---
 id: "rb-formation"
 title: "The entanglement of formation on a circle"
-status: "draft"
-status_note: "Not yet reviewed."
-depends: "The rebit and entanglement dictionaries. [rf-flat]{.node}, Statements 1–2. [rb-toeplitz]{.node}, Statement 3. [bo-formation]{.node}, Statements 1–2. [in-wootters]{.node} and [in-ecost]{.node}."
+status: "accepted"
+depends: "The dictionary sections on the rebit and entanglement. [rf-flat]{.node}, Statement 1 and hypothesis H4. [rb-toeplitz]{.node}, Statement 3. [bo-formation]{.node}, Statements 1–2 and *Two-qubit check*. [in-wootters]{.node} and [in-ecost]{.node}. For comparison, [rb-bosons]{.node}, Statement 9."
 source: "nodes/rb-formation.md"
 ---
 
@@ -51,7 +50,7 @@ The two ends also minimise the mean concurrence among complex preparations.
 
 ::: pf
 
-Every ray in a preparation lies in $V$ almost surely, since the nonnegative weight outside $V$ has zero mean. For a unit vector $\alpha|00\rangle+\beta|11\rangle$ the concurrence is $2|\alpha\beta|$ ([rf-flat]{.node}, Statement 2). The triangle inequality bounds its mean below by twice the modulus of the mean off-diagonal entry, namely $|x|$. Both ends of the proposed chord have concurrence $|x|$, and their stated weights give mean $m$. The endpoint cases include the product-state mixture at $x=0$ and a single Bell ray at $|x|=1$.
+Every ray in a preparation lies in $V$ almost surely, since the nonnegative weight outside $V$ has zero mean. The dictionary entry *Concurrence* gives $c(P)=2|\det Z|$ for a two-qubit ray with coefficient matrix $Z$ (hypothesis H4 in [rf-flat]{.node}). For $\alpha|00\rangle+\beta|11\rangle$, the matrix is diagonal, so $c(P)=2|\alpha\beta|$. The triangle inequality bounds its mean below by twice the modulus of the mean off-diagonal entry, namely $|x|$. Both ends of the proposed chord have concurrence $|x|$, and their stated weights give mean $m$. The endpoint cases include the product-state mixture at $x=0$ and a single Bell ray at $|x|=1$.
 
 :::
 :::
@@ -60,7 +59,7 @@ Every ray in a preparation lies in $V$ almost surely, since the nonnegative weig
 
 ::: pf
 
-$F$ is increasing and convex. For $0<s<1$ and $v=\sqrt{1-s^2}$ its derivatives are $F'(s)=s\,\operatorname{atanh}(v)/(v\ln 2)$ and $F''(s)=(\operatorname{atanh}(v)-v)/(v^3\ln 2)>0$, with continuity of $F$ at both ends. The entropy of a complex ray is likewise $F(2|\alpha\beta|)$, since Alice's two probabilities are $|\alpha|^2,|\beta|^2$. Jensen's inequality gives the lower bound and Step 2 attains it with constant concurrence. This is the flat-ensemble rule of [rf-flat]{.node}, Statement 1. Wootters gives the general two-qubit formula in Eqs. (6)–(10) of [in-wootters]{.node}. The chord picture here follows directly, including for this nonpolynomial cost.
+$F$ is increasing and convex. For $0<s<1$ and $v=\sqrt{1-s^2}$ its derivatives are $F'(s)=s\,\operatorname{atanh}(v)/(v\ln 2)$ and $F''(s)=(\operatorname{atanh}(v)-v)/(v^3\ln 2)>0$, with continuity of $F$ at both ends. The entropy of a complex ray is likewise $F(2|\alpha\beta|)$, since Alice's two probabilities are $|\alpha|^2,|\beta|^2$. Jensen's inequality gives the lower bound. The real endpoints of step $\langle1\rangle2$ attain it with constant concurrence and the entropy from step $\langle1\rangle1$. This is the flat-ensemble rule of [rf-flat]{.node}, Statement 1.
 
 :::
 :::
@@ -68,7 +67,7 @@ $F$ is increasing and convex. For $0<s<1$ and $v=\sqrt{1-s^2}$ its derivatives a
 
 ## Keeping finitely many Fourier modes
 
-The entropy bends sharply near the product states at $\theta=0,\pi$. These two points tell us exactly how much the discarded modes can matter anywhere in the disc. Section 5 of the seed guesses an error of order $(\log k)/k^2$. The even coefficients decay cubically and their signs agree at the product states, giving order $1/k^2$ with an explicit leading constant.
+The entropy bends sharply near the product states at $\theta=0,\pi$. These two points tell us exactly how much the discarded modes can matter anywhere in the disc. The logarithm in the local expansion led to a guess of order $(\log k)/k^2$ in §5 of `explore/rebit/rebit.md`. The even coefficients decay cubically and their signs agree at the product states, giving order $1/k^2$ with an explicit leading constant.
 
 ::: {.hyp #H2}
 
@@ -116,7 +115,7 @@ Every discarded coefficient has the same sign at $\theta=0$.
 
 ::: pf
 
-The coefficients are absolutely summable, so their series converges uniformly to a continuous function with the same coefficients as $f$. To see that coefficients determine a continuous function, average it against translates of $K_M(\theta)=M^{-1}|\sum_{j=0}^{M-1}e^{ij\theta}|^2$, using $d\theta/(2\pi)$. The average depends on finitely many coefficients. The kernel is nonnegative, integrates to one and tends uniformly to zero away from $\theta=0$ modulo $2\pi$ by the geometric sum. Uniform continuity therefore gives convergence of these averages to the function.
+The coefficients are absolutely summable, so their series converges uniformly to a continuous function with the same coefficients as $f$. To see that coefficients determine a continuous function, average it against translates of $K_M(\theta)=M^{-1}|\sum_{j=0}^{M-1}e^{ij\theta}|^2$ (the Fejér kernel), using $d\theta/(2\pi)$. The average depends on finitely many coefficients. The kernel is nonnegative, integrates to one and tends uniformly to zero away from $\theta=0$ modulo $2\pi$ by the geometric sum. Uniform continuity therefore gives convergence of these averages to the function.
 
 The triangle inequality on the discarded series is an equality at $\theta=0,\pi$. Summing the absolute coefficients by the identity below gives $T_k$:
 $$
@@ -133,7 +132,7 @@ Minimising over ensembles preserves the uniform error here.
 
 ::: pf
 
-Every average cost changes by at most $T_k$, so its minimum changes by at most $T_k$. A pure state has only its point mass as a preparation. At $m=1$ it attains the full error. In fact $f_k$ takes its minimum $T_k$ at both product states since its nonconstant coefficients are negative. Their mixtures attain $R_{f_k}=T_k$ all along $x=0$, where $R_f=0$. [rb-toeplitz]{.node}, Statement 3, computes $R_{f_k}$ exactly with one positive moment matrix of size $k+1$ and first moment $m$.
+Every average cost changes by at most $T_k$, so its minimum changes by at most $T_k$. A pure state has only its point mass as a preparation. At $m=1$ it attains the full error. In fact $f_k$ takes its minimum $T_k$ at both product states since its nonconstant coefficients are negative. Their mixtures attain $R_{f_k}=T_k$ all along $x=0$, where $R_f=0$. [rb-toeplitz]{.node}, Statement 3, computes $R_{f_k}$ exactly with one positive moment matrix $\mathbb T_k(c)$ of size $k+1$ and first moment $c_1=m$.
 
 :::
 :::
@@ -142,7 +141,7 @@ Every average cost changes by at most $T_k$, so its minimum changes by at most $
 
 ::: pf
 
-For the best uniform error, average with the signed kernel $2K_{2k}-K_k$ and subtract that average from evaluation at zero. This functional has absolute value at most four times the uniform norm. The coefficient of $K_M$ at $\ell$ is $\max(1-|\ell|/M,0)$ by counting terms. Hence the functional kills every frequency through $k$, assigns weights between zero and one to the next $k$, and weight one beyond $2k$. On $f$ all surviving coefficients have the same sign, so its absolute value is at least $T_{2k}$. Apply it to $f$ minus any degree-$k$ polynomial. The upper bound comes from $f_k$ itself.
+For the best uniform error, average with the signed kernel $2K_{2k}-K_k$ (the de la Vallée Poussin kernel) and subtract that average from evaluation at zero. This functional has absolute value at most four times the uniform norm. The coefficient of $K_M$ at $\ell$ is $\max(1-|\ell|/M,0)$ by counting terms. Hence the functional kills every frequency through $k$, assigns weights between zero and one to the next $k$, and weight one beyond $2k$. On $f$ all surviving coefficients have the same sign, so its absolute value is at least $T_{2k}$. Apply it to $f$ minus any degree-$k$ polynomial. The upper bound comes from $f_k$ itself. Step $\langle1\rangle1$ gives the nonconstant coefficients, step $\langle1\rangle2$ gives the constant coefficient and the sharp tail asymptotic, and step $\langle1\rangle3$ shows that the roof attains the same error.
 
 :::
 :::
@@ -152,7 +151,7 @@ For the best uniform error, average with the signed kernel $2K_{2k}-K_k$ and sub
 
 ::: {.hyp #H3}
 
-A particle is a whole $AB$ pair. At integer $N\ge1$ allow every density matrix $\Gamma$ on the symmetric subspace of $V^{\otimes N}$ with first marginal $\rho$. Alice measures the permutation type of her $N$ qubits, indexed by $j=0,\ldots,h$ with $h=\lfloor N/2\rfloor$. The corresponding permutation factor has dimension $f_j=\binom Nj-\binom N{j-1}$, with $\binom N{-1}=0$. Its yield is $\log_2 f_j$ ebits. $L_N^S(\rho)$ is the least mean yield per pair.
+A particle is a whole $AB$ pair. At integer $N\ge1$ allow every density matrix $\Gamma$ on the symmetric subspace of $V^{\otimes N}$ with first marginal $\rho$. Alice measures the permutation type of her $N$ qubits, indexed by $j=0,\ldots,j_*$ with $j_*=\lfloor N/2\rfloor$. The corresponding permutation factor has dimension $f_j=\binom Nj-\binom N{j-1}$, with $\binom N{-1}=0$. Its yield is $\log_2 f_j$ ebits. $L_N^S(\rho)$ is the least mean yield per pair.
 
 :::
 
@@ -168,14 +167,12 @@ $$
 \sum_{n=0}^N (1-2n/N)p_n=z,\qquad
 |x|\le\frac{2}{N}\sum_{n=0}^{N-1}\sqrt{(n+1)(N-n)p_np_{n+1}} .
 $$
-Real and complex feasible matrices give the same minimum. Write $D=(h+1)(N+1-h)$. Then
+Real and complex feasible matrices give the same minimum. Write $D=(j_*+1)(N+1-j_*)$. Then
 $$
 0\le F(|x|)-L_N^S(\rho)\le\frac{\log_2 D}{N},\qquad
-1-L_N^S(\rho_{m=i})\ge\frac{\log_2(h+1)}{2N}.
+1-L_N^S(\rho_{m=i})\ge\frac{\log_2(j_*+1)}{2N}.
 $$
-Here $\rho_{m=i}$ denotes the Bell ray with $x=1,z=0$. Thus the worst-case gap on the disc is of order $(\log N)/N$, and the gap vanishes identically all along $x=0$.
-
-The accepted general theorem [bo-formation]{.node}, Statement 1, gives $E_F=\lim_N L_N^S=\sup_N L_N^S$. Its Statement 2, at $d_A=2$, gives the uniform bound $(3+\sqrt{r-1})u+(r+1)u^2$, where $r=\operatorname{rank}\rho$ and $u=(\log_2N/(N-1))^{1/3}$ for $N\ge2$. On the open disc the coefficients are $4$ and $3$. For a second derivation of the order on this span see [rb-bosons]{.node}, Statement 9. Here $\log_2 D/N$ is exactly the dictionary's $\delta_N^S$ for a qubit on Alice's side. The $j$th spin factor has dimension $N-2j+1$, and these dimensions sum to $D$. Counting the labels below gives this upper bound even at a mixed target.
+Here $\rho_{m=i}$ denotes the Bell ray with $x=1,z=0$. Thus the worst-case gap on the disc is of order $(\log N)/N$, and the gap vanishes identically all along $x=0$. For Alice's qubit, $\delta_N^S=(\log_2 D)/N$.
 
 :::
 
@@ -187,18 +184,18 @@ Occupation and permutation type determine the yield.
 
 ::: pf
 
-The occupation vector $|n\rangle$ is the equal superposition of $|w\rangle_A|w\rangle_B$ over the binary words $w$ with $n$ ones. Tracing out Bob leaves Alice uniform on these words and kills the matrix elements between different occupations. As counted in the two-qubit calculation of [bo-formation]{.node}, each spin multiplet of spin $N/2-j$ contains one state of weight $n$ when $j\le n\le N-j$. Subtracting successive weight-space dimensions gives the multiplicity $f_j$. Conditional on $n$, type $j$ therefore has probability $\pi_{j|n}=f_j/\binom Nn$ in that range. This gives $b_n$. The $Z$-mean reads the diagonal occupations. The collective $X$ flips one bit and has adjacent matrix element $\sqrt{(n+1)(N-n)}$, by counting the $N-n$ possible flips from each weight-$n$ word and normalising both occupation vectors. Positivity gives $|\Gamma_{n,n+1}|\le\sqrt{p_np_{n+1}}$, hence the bound on $|x|$. Conversely, the real amplitudes $\sqrt{p_n}$ attain its positive endpoint and $(-1)^n\sqrt{p_n}$ attain the negative endpoint. Mixing their projectors realises every $x$ in between with the same $p_n$. On the rim each one-pair marginal is pure, forcing each slot into that ray and hence the whole state into its condensate. This also explains why using $V$ throughout gives the same level as restricting to the support of $\rho$.
+The occupation vector $|n\rangle$ is the equal superposition of $|w\rangle_A|w\rangle_B$ over the binary words $w$ with $n$ ones. Tracing out Bob leaves Alice uniform on these words and kills the matrix elements between different occupations. As counted in *Two-qubit check* in [bo-formation]{.node}, each spin multiplet of spin $N/2-j$ contains one state of weight $n$ when $j\le n\le N-j$. Subtracting successive weight-space dimensions gives the multiplicity $f_j$. Conditional on $n$, type $j$ therefore has probability $\pi_{j|n}=f_j/\binom Nn$ in that range. This gives $b_n$. The $Z$-mean reads the diagonal occupations. The collective $X$ flips one bit and has adjacent matrix element $\sqrt{(n+1)(N-n)}$, by counting the $N-n$ possible flips from each weight-$n$ word and normalising both occupation vectors. Positivity gives $|\Gamma_{n,n+1}|\le\sqrt{p_np_{n+1}}$, hence the bound on $|x|$. Conversely, the real amplitudes $\sqrt{p_n}$ attain its positive endpoint and $(-1)^n\sqrt{p_n}$ attain the negative endpoint. Mixing their projectors realises every $x$ in between with the same $p_n$. Each mixture is real symmetric in the occupation basis, so its $Y$-mean vanishes because the collective $\mathrm d\Gamma(Y)$ is purely imaginary and antisymmetric. On the rim each one-pair marginal is pure, forcing each slot into that ray and hence the whole state into its condensate. This also explains why using $V$ throughout gives the same level as restricting to the support of $\rho$.
 
 :::
 :::
 
 ::: {.step #p3-s2}
 
-The entropy of the word satisfies $H(w)\ge NF(|x|)$ for every feasible state.
+Let $w\in\{0,1\}^N$ be the word obtained by measuring every logical pair in the basis $|00\rangle,|11\rangle$, and let $H$ denote Shannon entropy in bits. Then $H(w)\ge NF(|x|)$ for every feasible $\Gamma$.
 
 ::: pf
 
-Read the logical bits in order. Conditional on the preceding outcomes, let the next logical qubit have probability $q$ of one and $X$-mean $v$. Positivity of its two-by-two matrix gives $|v|\le2\sqrt{q(1-q)}$, hence $h_2(q)\ge F(|v|)$. Averaging over the preceding outcomes restores the original marginal of this slot, so the mean of $v$ is $x$. Convexity of $v\mapsto F(|v|)$ bounds the mean conditional entropy below by $F(|x|)$. The entropy of a whole word is the sum of these conditional entropies, by factoring its probability and taking the logarithm.
+By step $\langle1\rangle1$, a particular word with $n$ ones has probability $p_n/\binom Nn$. Exchange symmetry gives every slot the same marginal $\rho$. Read the bits in order. A prefix of zero probability contributes nothing because its unnormalised conditional block is positive semidefinite with trace zero. After any prefix of positive probability, let the next logical qubit have probability $q$ of one and $X$-mean $v$. Positivity of its two-by-two density matrix gives $|v|\le2\sqrt{q(1-q)}$, hence $h_2(q)\ge F(|v|)$. Averaging over the preceding outcomes restores the original marginal of this slot, so the mean of $v$ is $x$. Convexity of $v\mapsto F(|v|)$ bounds the mean conditional entropy below by $F(|x|)$. The entropy of a whole word is the sum of these conditional entropies, by factoring its probability and taking the logarithm.
 
 :::
 :::
@@ -209,11 +206,11 @@ The entropy missing from the word after counting the yield fits into two labels.
 
 ::: pf
 
-Write $H$ for ordinary Shannon entropy in bits. Words of weight $n$ are equally probable by Step 1, giving $H(w)=H(n)+\sum_n p_n\log_2\binom Nn$. The same step gives $Nb_n=\log_2\binom Nn-H(j|n)$, where the last entropy is evaluated at that $n$. Subtraction gives the exact accounting identity
+Words of weight $n$ are equally probable by step $\langle1\rangle1$, giving $H(w)=H(n)+\sum_n p_n\log_2\binom Nn$. The same step gives $Nb_n=\log_2\binom Nn-H(j|n)$, where the last entropy is evaluated at that $n$. Subtraction gives the exact accounting identity
 $$
 H(w)-N\sum_n p_n b_n=H(n,j).
 $$
-For each $j$ there are $N-2j+1$ possible values of $n$, so there are $\sum_{j=0}^h(N-2j+1)=D$ possible pairs of labels. Their entropy is at most $\log_2 D$. Combine this with Step 2 and minimise. The opposite inequality $L_N^S\le E_F$ is [bo-formation]{.node}, Statement 1. At $x=0$ the mixture of the two end occupations has the prescribed $z$ and zero yield.
+For each $j$ there are $N-2j+1$ possible values of $n$, so there are $\sum_{j=0}^{j_*}(N-2j+1)=D$ possible pairs of labels and $H(n,j)\le\log_2 D$. Each summand is the dimension of the spin-$N/2-j$ factor counted in step $\langle1\rangle1$, so $\log_2 D$ is also $N\delta_N^S$ in the dictionary. Apply step $\langle1\rangle2$ to the accounting identity and minimise over feasible states. The opposite inequality $L_N^S\le E_F$ is [bo-formation]{.node}, Statement 1. At $x=0$ the mixture of the two end occupations has the prescribed $z$ and zero yield.
 
 :::
 :::
@@ -222,10 +219,16 @@ For each $j$ there are $N-2j+1$ possible values of $n$, so there are $\sum_{j=0}
 
 ::: pf
 
-At the Bell ray the unique condensate gives equiprobable words, so Step 3 gives $N(1-L_N^S)=H(n,j)\ge H(n)$. The largest occupation probability is $2^{-N}\binom Nh$. For $N=2h$ it equals $\prod_{j=1}^h(1-1/(2j))\le(h+1)^{-1/2}$ by taking logs and using $\sum_{j=1}^h 1/j\ge\ln(h+1)$. For $N=2h+1$ it is the even value times $(2h+1)/(2h+2)$. Each term $-\log_2 p_n$ is therefore at least $\tfrac12\log_2(h+1)$. Averaging gives the asserted lower bound.
+At the Bell ray the unique condensate gives equiprobable words, so step $\langle1\rangle3$ gives $N(1-L_N^S)=H(n,j)\ge H(n)$. The largest occupation probability is $2^{-N}\binom N{j_*}$. For $N=2j_*$ it equals $\prod_{j=1}^{j_*}(1-1/(2j))\le(j_*+1)^{-1/2}$ by taking logs and using $\sum_{j=1}^{j_*}1/j\ge\ln(j_*+1)$. For $N=2j_*+1$ it is the even value times $(2j_*+1)/(2j_*+2)$. Each term $-\log_2 p_n$ is therefore at least $\tfrac12\log_2(j_*+1)$. Averaging gives the asserted lower bound.
 
 :::
 :::
+:::
+
+::: remark
+
+[bo-formation]{.node}, Statement 1, gives $E_F=\lim_{N\to\infty}L_N^S=\sup_N L_N^S$. For $d_A=2$, its Statement 2 bounds the gap by $(3+\sqrt{r-1})u+(r+1)u^2$, where $r=\operatorname{rank}\rho$ and $u=(\log_2 N/(N-1))^{1/3}$ for $N\ge2$. On the open disc the coefficients are $4$ and $3$. On this logical span, [rb-bosons]{.node}, Statement 9, obtains the same worst-case order and the same Bell-ray lower bound by estimating the yield at each occupation. Counting the two labels in Statement 3 gives the smaller uniform upper bound $(\log_2 D)/N$, including at mixed targets.
+
 :::
 
 ## Two approximations at the same matrix size
@@ -248,7 +251,7 @@ For the mixed state $m=0.8i$ the exact roof is $F(0.8)=h_2(1/5)$, about 0.721928
 
 **Check.** `bin/light -- .venv/bin/python -I test/rebit/rb-formation/check_rb_formation.py` compares the formula and the costs of the recorded ensembles with the 577 entropy rows of `runs/rebit/core/roof.csv`. The largest discrepancy from a stored roof was $9.33\times10^{-15}$ bits. Direct quadrature through frequency 64 tests the coefficient formula to $1.43\times10^{-15}$. Sampling 16,385 angles tests the uniform error against the independent tail integral, including consecutive even and odd cutoffs.
 
-The level check uses the occupation probabilities in Statement 3, implementing the adjacent square-root constraints with ordinary second-order cones. The 5,242 existing entropy levels in `runs/rebit/rb-bosons/levels.json` satisfy both bounds to the stated numerical tolerance. The 48 independent interior solves and the endpoint calculations give a largest absolute difference from the stored midpoints of $8.52\times10^{-9}$ bits per pair, rounded (tolerance $10^{-7}$). Additional checks include the exact three-pair value on $z=0$ from [bo-formation]{.node}, the two-label entropy identity, and the spin-flip concurrence on sampled complex states. Parameters, errors and seed are in `runs/rebit/rb-formation/check.json`.
+The level check uses the occupation probabilities in Statement 3, implementing the adjacent square-root constraints with ordinary second-order cones. The 5,242 existing entropy levels in `runs/rebit/rb-bosons/levels.json` satisfy both bounds to the stated numerical tolerance. The 48 independent interior solves and the endpoint calculations give a largest absolute difference from the stored midpoints of $8.52\times10^{-9}$ bits per pair, rounded (tolerance $10^{-7}$). Additional checks include the exact three-pair value on $z=0$ from the opening calculation in [bo-formation]{.node}, the two-label entropy identity, and the spin-flip concurrence on sampled complex states. Parameters, errors and seed are in `runs/rebit/rb-formation/check.json`.
 
 :::
 
@@ -256,15 +259,15 @@ The level check uses the occupation probabilities in Statement 3, implementing t
 
 ::: {.hyp #H4}
 
-Use the usual complex local operations and classical communication between Alice and Bob. $E_C$ is the infimum of asymptotic rates of Bell pairs consumed per target copy as the preparation error tends to zero. Here $n$ counts independently requested copies of $\rho$.
+Use the usual complex local operations and classical communication between Alice and Bob. $E_C$ is the infimum of asymptotic rates of Bell pairs consumed per target copy as the preparation error tends to zero. Here $n_{\rm uses}$ counts independently requested copies of $\rho$.
 
 :::
 
 ::: {.statement title="4. Formation already gives the preparation rate"}
 
-Under [H1]{.usehyp} and [H4]{.usehyp}, for every positive integer $n$,
+Under [H1]{.usehyp} and [H4]{.usehyp}, for every positive integer $n_{\rm uses}$,
 $$
-E_F(\rho^{\otimes n})=nF(|x|),\qquad E_C(\rho)=F(|x|).
+E_F(\rho^{\otimes n_{\rm uses}})=n_{\rm uses}F(|x|),\qquad E_C(\rho)=F(|x|).
 $$
 More generally $E_F(\rho\otimes\sigma)=E_F(\rho)+E_F(\sigma)$ for every finite-dimensional bipartite companion $\sigma$, with the bipartition grouping Alice's systems and Bob's systems.
 
@@ -287,13 +290,15 @@ Identify $|aa\rangle$ with $|a\rangle$ for $a=0,1$. On this span $\operatorname{
 
 ::: pf
 
-Use Step 1 with companion $\rho^{\otimes(n-1)}$ and induct. Hayden, Horodecki and Terhal, Theorem 1, Eq. (7), identify $E_C$ with $\lim_{n\to\infty} E_F(\rho^{\otimes n})/n$ ([in-ecost]{.node}). Here every term of the sequence equals the single-copy value in Statement 1.
+For $n_{\rm uses}\ge2$, use step $\langle1\rangle1$ with companion $\rho^{\otimes(n_{\rm uses}-1)}$ and induct from the single-copy value. Hayden, Horodecki and Terhal, Theorem 1, Eq. (7), identify $E_C$ with $\lim_{n_{\rm uses}\to\infty} E_F(\rho^{\otimes n_{\rm uses}})/n_{\rm uses}$ ([in-ecost]{.node}). Here every term of the sequence equals the single-copy value in Statement 1.
 
 :::
 :::
 :::
 
-The operational conclusion concerns formation under the operations in [H4]{.usehyp}. An exact preparation at finite block length, or a protocol restricted throughout to real operations, asks a separate question. Additivity here uses the specified support on at least one factor. Distilling Bell pairs from the outputs can give a smaller rate even on this disc. On the diameter $\rho=(I+(1-2p)X)/2$ with $0<p<1/2$, Vidal, Dür and Cirac, Eqs. (2)–(4), give $E_D=1-h_2(p)<E_C$. The boson number $N$ counts pairs in a symmetric extension with one fixed marginal, while $n$ in Statement 4 counts target copies in the preparation task.
+The operational conclusion concerns formation under the operations in [H4]{.usehyp}. An exact preparation at finite block length, or a protocol restricted throughout to real operations, asks a separate question. Additivity here uses the specified support on at least one factor. Distilling Bell pairs from the outputs can give a smaller rate even on this disc. On the diameter $\rho=(I+(1-2p)X)/2$ with $0<p<1/2$, Vidal, Dür and Cirac, Eqs. (2)–(4), give $E_D=1-h_2(p)<E_C$. The boson number $N$ counts pairs in a symmetric extension with one fixed marginal, while $n_{\rm uses}$ in Statement 4 counts target copies in the preparation task.
+
+**Prior work.** Wootters (1998), Eqs. (6)–(10), expresses two-qubit formation in terms of concurrence ([in-wootters]{.node}). Vidal, Dür and Cirac (2002), Example 1 and Eq. (12), give additivity on this logical span. Hayden, Horodecki and Terhal (2001), Theorem 1, Eq. (7), identify the asymptotic preparation cost with formation per copy in the limit ([in-ecost]{.node}). Matsumoto and Hayashi (2007), Lemma 1, identify the maximally entangled permutation factor of rank $f_j$ in each measured type of a condensate ([in-mh]{.node}). For this circle cost, Statement 2 computes the exact tail integral $T_k$ and shows where its full error survives taking the roof. Statement 3 counts the occupation and permutation type together to bound the lost yield by $(\log_2 D)/N$ on the whole disc.
 
 ## What the qubit adds
 
@@ -302,3 +307,15 @@ A relative complex phase fills in the logical Bloch ball. The transverse coordin
 ## Is this the natural form?
 
 For preparation, a chord with constant concurrence gives the answer at once. For the finite measurement, the same count gives $H(w)=N\sum_n p_n b_n+H(n,j)$. It says exactly where the bits go, including for correlated bosons. The bounds fix the worst-case order of the finite-level error. Its leading constant and its dependence on a general fixed mixed state remain undetermined here.
+
+## Review r1: responses
+
+1. The comparison with the general formation bounds and the occupation estimate in [rb-bosons]{.node}, Statement 9, follows Proof 3. Statement 3 identifies the upper bound with $\delta_N^S$.
+2. Proof 3 defines the measured word, its law and its entropy in bits. Exchange symmetry fixes each slot's marginal, and conditioning uses only prefixes of positive probability.
+3. The concurrence formula cites the dictionary and hypothesis H4 of [rf-flat]{.node}. The occupation count cites *Two-qubit check* in [bo-formation]{.node}. The front matter identifies [rb-toeplitz]{.node}, Statement 3, as the moment programme and [rb-bosons]{.node}, Statement 9, as a comparison.
+4. The prior-work remark attributes the formation formula, additivity, preparation rate and permutation yield. Proof 2 names both averaging kernels where their formulas appear.
+5. Statement 4 and its hypothesis and proof use $n_{\rm uses}$ for requested copies. Occupation keeps $n$, and the largest type index in Statement 3 is $j_*$.
+6. Proof 3 gives the zero $Y$-mean of the real mixtures that realise the full interval of $X$-means.
+7. Proof 2 closes by citing its three numbered steps. The other proofs use the same hierarchical step references.
+8. The Fourier discussion identifies §5 of `explore/rebit/rebit.md` as the source of the logarithmic guess.
+9. The optional pre-review note has been removed. The orchestrator owns the draft-to-accepted status update. The numerical results retain their original run provenance.

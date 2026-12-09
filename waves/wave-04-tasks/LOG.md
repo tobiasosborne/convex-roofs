@@ -35,7 +35,7 @@ Muse = `muse` `muse-wonder-full-1.0` high. At most one Neon and one Muse running
 | 09:56 | author rb-formation (vital) | rb-formation.md | Astra | …33e | done ≈10:05; draft committed cc19762; E_F = E_C = F(|x|); truncation ~ 1/(2 ln2 k²), the seed's log drops out; levels (log N)/N |
 | 09:57 | rb-bosons: apply r1 minors | rb-bosons-fix1.md | Astra | …424 | done; all findings applied; checks reproduced → rb-bosons **accepted** |
 | 09:58 | film script | film-script.md | Muse | …348 | done ≈10:01; committed a8f585c; silent, 2:46, 9 scenes |
-| 09:58 | interactive page 2, Bosons on a circle | web-bosons.md | Opus | …213 | running |
+| 09:58 | interactive page 2, Bosons on a circle | web-bosons.md | Opus | …213 | done: page 2 built; 17/17 page tests with page 1, single-file rules 1–9; levels match data to 4e-8 with certificates < 6.4e-9 |
 | 09:58 | author rb-analysis | rb-analysis.md | Astra | …798 | done ≈10:08; draft committed; cooling selection rule; cos 4θ at 0 cools to all four corners at 1/4; a continuous cost with two cooling limits; cooling.json for page 3 |
 | 10:00 | page 1: readout fault and self-check before publication | web-roof-r2fix.md | Opus | …6b53 | done; committed ec9d7e6; rival readout fixed + four more readout faults; advisor told "ready to publish" |
 | 10:00 | (steer) pipe-2: single-file links must resolve inside the file; checker rule | — | Opus (pipe-2) | …081 | steered |
@@ -47,5 +47,5 @@ Muse = `muse` `muse-wonder-full-1.0` high. At most one Neon and one Muse running
 | 10:10 | author rb-setup and rb-real | rb-setup-real.md | Astra | …267 | done: drafts; measurement check 1.5e-13, 140 roof comparisons 7.4e-12 |
 | 10:15 | rb-shape: apply r2 minors | rb-shape-fix2.md | Astra | …4a4 | running |
 | 10:15 | page 1 round 3 (final): two blocking changes | web-roof-r3.md | Opus | …8e8 | done (aacf9b5): both blocking changes; tests 10/10, single-file rules 1–9, desk and phone probes clean |
-| 10:17 | rb-formation: apply r1 minors | rb-formation-fix1.md | Astra | …ad2 | running |
+| 10:17 | rb-formation: apply r1 minors | rb-formation-fix1.md | Astra | …ad2 | done: nine findings applied; checks reproduce; node accepted |
 | 10:17 | review rb-closed r1 | review-rb-closed-r1.md | Muse | …a0d | running |
