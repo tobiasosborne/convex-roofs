@@ -58,3 +58,4 @@ Muse = `muse` `muse-wonder-full-1.0` high. At most one Neon and one Muse running
 | 10:27 | page 2 round 2: three blocking + findings 4–8 | web-bosons-r2.md | Opus | …c4fc | running |
 | 10:34 | rb-analysis: apply r1 minors | rb-analysis-fix1.md | Astra | …b69b | running |
 | 10:34 | review rb-schur r1 | review-rb-schur-r1.md | Muse | …2e6e | running |
+| 10:37 | review rb-beyond r1 (fresh Opus; Neon on hold) | review-rb-beyond-r1.md | Opus | …008d | running |
