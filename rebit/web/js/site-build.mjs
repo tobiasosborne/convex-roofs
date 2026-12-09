@@ -10,7 +10,7 @@
 //          film's length with ffprobe: no count is typed by hand).
 
 // ── The published addresses. The paper is not yet published: when it is, put its address here. ──────────
-export const PAPER = null; // e.g. "https://claude.ai/artifact/…"
+export const PAPER = "https://claude.ai/artifact/XxZ1GFa3TXT2d3dbvLXH85"; // the published paper
 export const PUBLISHED = {
   summary: "https://claude.ai/artifact/8GWao67ubH1gLeCg7gHtVx",
   roof: "https://claude.ai/artifact/SpGhMRVxyyhJLW1aBAGqq7",
