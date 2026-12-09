@@ -76,7 +76,8 @@ statement first, then the proof); page texts, the film script and their critics 
 | rb-bosons (vital) | Astra | Opus (fresh) | 1 | ACCEPT r1 (`reviews/rb-bosons.md`): 0 blockers, 0 majors, 8 minors, 3 nits; all nine statements true as printed; 247 independent checks (full tensor product) pass — these serve as the independent implementation by another provider. **accepted** after the author's fixes (uniqueness of the tuned square is now Statement 7.1 with full proof) |
 | rb-formation (vital) | Astra | Neon | 1 | ACCEPT r1 (`reviews/rb-formation.md`): 0 blockers, 0 majors, 5 minors, 4 nits; `E_F = F(\|x\|)` checked over all complex rays by an independent search (5.6e-10), `k²T_k → 1/(2 ln 2)` to k = 500, citations verbatim against local sources. Minors applied by the author (10:21 Z); **accepted**. The seed's extra logarithm in the truncation error is unnecessary: `T_k ~ 1/(2 ln 2 k²)` |
 | rb-closed | Astra | Muse | 1 | ACCEPT r1 (`reviews/rb-closed.md`): 0 blockers, 0 majors, 5 minors, 3 nits; every formula attacked with the reviewer's own LPs (random states, centre, sides, rim, sphere), derivatives of `F` at 60 digits, Uhlmann, Yu, Wootters read locally. Open, numerical only: the clipped rim profile may hold for every `k`. Minors applied by the author; **accepted** |
-| rb-analysis | Astra | Muse | 1 | review running (page 3 is built on it) |
+| rb-analysis | Astra | Muse | 1 | ACCEPT r1 (`reviews/rb-analysis.md`): 0 blockers, 0 majors, 5 minors, 2 nits; nothing false; the reviewer's own Gibbs fit, LPs and finite differences agree (von Mises, leading gap, atom rule on square, triangle and unequal wells, chord curvature). Author applying minors |
+| rb-schur | Astra | Muse | 1 | review running |
 | rb-shape (vital) | Astra | Opus (fresh) | 1 | FIX NEEDED r1 (`reviews/rb-shape.md`): nothing false; one major (k = 3, 4 not worked out in full; the reviewer derived an exact criterion for cubics: a flat triangle iff an explicit cubic has three roots on the circle, i.e. a point inside a deltoid); minors. Round 2 (`reviews/rb-shape-r2.md`): **ACCEPT** — major resolved, Statements 7–9 true and proved (300/300 cubics, 240/240 quartics, 12 hand-picked boundary cases, singleton count on 172 costs); minors (sources as local copies, a floating-point warning for the degree-16 test, wording) applied by the author with both proof simplifications (polygon bound from the slope tree; the quartic test starts from the factor left after three contacts); **accepted** |
 
 ## Claims that turned out false or were corrected
@@ -109,6 +110,8 @@ statement first, then the proof); page texts, the film script and their critics 
 | `bin/roofs-check` | not yet |
 
 ## Decisions
+
+- 10:33Z: Gemini's weekly margin is −0.2: **Neon on hold**. The review of `rb-beyond` (brief: Neon or a fresh Opus) goes to a fresh Opus.
 
 - 10:27Z: `rb-symplectic` keeps its id and does both halves: the brief's honest negative (the circle is not a phase space; what the sphere's area form adds), then Neon's proposal (`explore/rebit/ideas-neon.md` §3): real 2×2 matrices act on the disc as hyperbolic motions, chords to chords, and carry roofs to roofs. Each of Neon's consequences proved or marked numerical.
 
