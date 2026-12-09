@@ -128,6 +128,7 @@ statement first, then the proof); page texts, the film script and their critics 
 
 ## Decisions
 
+- 11:38Z: advisor told page 3 is final (t3_thread_send delivered), with every rebit node accepted and paper v2 in progress.
 - 11:30Z: advisor told the film is final (t3_thread_send delivered), with page 3's state, pipeline phase 3 and the paper reading.
 
 - 11:09Z: Muse on hold (weekly −1.8). Critiques and reviews go to Astra (for Opus work) or a fresh Opus/Neon (for Astra work) until Muse is `go` again.
