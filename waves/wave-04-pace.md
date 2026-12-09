@@ -43,3 +43,4 @@ A reading less than five minutes old counts as the check for a dispatch (the too
 | 11:42:41 | go (+3.7) | go (+3.9) | go | hold (−1.5) | Astra: paper v2 reading. Slip: 2.5 min after the 11:40 reading |
 | (11:42:41) | — | — | go | — | Neon: site critique r1 at 11:47 on the 11:42 reading (no new reading allowed within five minutes) |
 | 11:50:30 | go (8%/11.8%, +3.8) | go (52%/55.0%, **+3.0**) | **hold** (T3 cache 11:49) | hold (−1.4) | Opus: paper v3. Gemini on hold: the running Neon site critique continues; no new Neon job. Codex +3.0: the paper's third reading is the next Astra job, nothing else |
+| 11:53:16 | go (+3.8) | — | — | — | Sonnet: site fixes (small, cheaper than Opus). Slip: 2.75 min after the 11:50 reading |
