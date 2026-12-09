@@ -37,8 +37,8 @@ another provider, at most three rounds; `dag.md` and `summary/summary.tex` on ea
 | 5 | rf-width | Opus | attack saved; fixes listed, not applied | finished 14:06 (f4b0345; all fixes; On the circle: width of cos²θ is 1−abs(m)², cos kθ widest on a regular 2k-gon) → Astra r1 **FIX NEEDED** (14:22): no blockers; majors: sampled extrema stated as continuum bounds (mixed cost `xz + y³/2`: exact gap 1, grid 0.99996638), Sukhorukova–Ugon–Yost eqs. (5)–(6) printed with a sign error → round 2 done (≈14:50: a real grid bound for the upper side, sampled numbers labelled estimates; SUY in words) → round-2 review waits for Astra |
 | 6 | al-grid | Opus | attack cancelled (no file) | finished 14:45 (header citations corrected, two rigour gaps closed, boundary `h² = λ_min` now in Statement 5, On the circle = `rb-toeplitz` St. 5's grid estimate) → review waits |
 | 7 | bo-toeplitz | Opus | attack saved | finished 14:45 (M1 proved as a new Statement 5: the level of abs(y_Z) at I/2 is binom(2m+1, m)/2^(2m+1); S1 local letters; S2 as a proposed dictionary entry; qutrit sandwich test) → review waits |
-| 8 | rf-fisher | Opus | attack stopped 'Unfinished' (nothing false) | Opus finishing with al-entropic (14:51) → review |
-| 9 | al-entropic | Opus | attack stopped 'Unfinished' (a remark false) | Opus finishing (14:51) → review |
+| 8 | rf-fisher | Opus | attack stopped 'Unfinished' (nothing false) | finished 15:07 (9cfb155): new Statement 4 for qubits (least two-boson noise is the skew information), unreviewed; qutrit PPT question left open → review waits |
+| 9 | al-entropic | Opus | attack stopped 'Unfinished' (a remark false) | finished 15:07: F1 confirmed numerically (the remark's rate is false: it depends on the state), 3(c) reproved without Prokhorov → review waits |
 | 10 | al-flow | Opus | attack cancelled | Opus: On the circle → review |
 | 11 | sh-rates | Opus | attack cancelled | Opus: On the circle → review |
 | 12– | an-fieldfit/an-curvature, bo-locc, co-level, co-grid, co-interval, bo-rate (Astra), an-ldp, nv-novelty | various | stopped at the pause; read each file's "Unfinished" | finish → review |
@@ -75,6 +75,7 @@ Astra after the referee), `qb-table`; second implementation by Neon; figures and
 6. `rf-width` check: the script's sampled extrema were stated as continuum bounds and contacts; for the mixed cost `xz + y³/2` the exact gap is 1 and the grid gives 0.99996638 (Astra r1). The node's statements (i)–(v) hold.
 7. Sukhorukova–Ugon–Yost, Eqs. (5)–(6) as printed (cited by `rf-width`): `conv(G⁺ ∩ G⁻)` cannot contain the origin; the right set is `conv(G⁺ ∪ (−G⁻))` (Astra r1). An error in the source, not in our node's own proof.
 8. `qb-setup` draft: the sentence after Statement 4 allowed a two-qubit support with no product state; false: every two-qubit plane contains a product ray (Astra r1; the node's own proof gives it). Also its larger-support search reported lower bounds on minimum Schmidt weights where a sampled minimum gives only upper bounds.
+9. `al-entropic` draft (wave 3), a closing remark: the cooling rate claim is false; on a qubit with `f = min(z², 2(1−abs(z)))` at Bloch `(0,0,s)` the rate is `(½ + s/2) τ ln(1/τ)`, depending on the state (found by the wave-3 attack, confirmed numerically in wave 5). No numbered statement affected.
 
 ## Decisions
 
@@ -97,7 +98,7 @@ Astra after the referee), `qb-table`; second implementation by Neon; figures and
 
 ## Open
 
-- **Review queue** (14:58Z), all needing a reviewer of another provider than Opus: `al-grid` r1, `bo-toeplitz` r1, `bo-hbar` r2, `rf-width` r2, `qb-setup` r2, `qb-symmetry` r2. Muse and Gemini have been on hold all wave; Astra paused since 14:44Z at Codex +0.6–0.8 (decision of 14:24Z). Next Astra job, when Codex is back above +1: these reviews, two at a time, then Astra's minors on its three accepted texts, then `qb-hull`.
+- **Review queue** (14:58Z), all needing a reviewer of another provider than Opus: `al-grid` r1, `bo-toeplitz` r1, `bo-hbar` r2, `rf-width` r2, `qb-setup` r2, `qb-symmetry` r2, `rf-fisher` r1, `al-entropic` r1. Muse and Gemini have been on hold all wave; Astra paused since 14:44Z at Codex +0.6–0.8 (decision of 14:24Z). Next Astra job, when Codex is back above +1: these reviews, two at a time, then Astra's minors on its three accepted texts, then `qb-hull`.
 
 ## Quota
 
