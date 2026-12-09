@@ -371,6 +371,15 @@ export function roofAt(cost, mx, my, hull = null) {
   return best;
 }
 
+// A rival mixture, for comparison only: the two eigenstates of the state m, i.e. the two ends of the
+// diameter through m, with weights (1 + |m|)/2 and (1 - |m|)/2 (at m = 0 the diameter through
+// theta = 0). Its mean is m, so its cost is an upper bound on the roof.
+export function eigenMix(cost, mx, my) {
+  const r = Math.min(1, Math.hypot(mx, my)), phi = r > 0 ? wrap(Math.atan2(my, mx)) : 0;
+  const atoms = [{ t: phi, w: (1 + r) / 2 }, { t: wrap(phi + Math.PI), w: (1 - r) / 2 }];
+  return { value: atoms[0].w * cost.f(atoms[0].t) + atoms[1].w * cost.f(atoms[1].t), atoms };
+}
+
 // The points of the numerics spec: r in {0, .1, ..., .9, .95, .99, 1}, phi = 2 pi j / 48.
 export function specPoints() {
   const rs = [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 0.95, 0.99, 1];

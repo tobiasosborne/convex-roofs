@@ -8,13 +8,15 @@
 //    <= 1e-5 (entropy). Skipped, with a message, while that file does not exist.
 // 3. Checks against closed formulas that the page does not use (claims of explore/rebit/rebit.md §5,
 //    compared after the fact): cos^2: R = z^2; entropy: R = F(|x|); cos 3θ and cos 4θ: R = -1 at m = 0.
-// 4. The built page print/out/artifacts/rebit-roof.html inlines roof.mjs verbatim (but `export`).
+// 4. The rival the page shows (the two eigenstates of m): mean m, cost >= the roof (to 1e-12) at every
+//    spec point, and = cos^2(arg m) for cos^2 (r > 0), so the page's "more" is never negative.
+// 5. The built page print/out/artifacts/rebit-roof.html inlines roof.mjs verbatim (but `export`).
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, existsSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { EXAMPLES, buildHull, roofAt, specPoints } from "../../../rebit/web/js/roof.mjs";
+import { EXAMPLES, buildHull, roofAt, specPoints, eigenMix } from "../../../rebit/web/js/roof.mjs";
 import { inlineMaths } from "../../../rebit/web/build.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "../../..");
@@ -47,6 +49,19 @@ test("closed formulas (compared after the fact, not used by the page)", () => {
   for (const P of table("sq")) assert.ok(Math.abs(P.R.value - P.mx * P.mx) < 1e-12, `sq at r=${P.r} j=${P.j}`);
   for (const P of table("ent")) assert.ok(Math.abs(P.R.value - F(Math.abs(P.my))) < 1e-10, `ent at r=${P.r} j=${P.j}`);
   for (const k of ["c3", "c4"]) assert.ok(Math.abs(table(k)[0].R.value + 1) < 1e-12, `${k} at m = 0`);
+});
+
+test("the rival mixture (two eigenstates of m): mean m, never cheaper than the roof", () => {
+  for (const key of Object.keys(EXAMPLES)) {
+    const cost = EXAMPLES[key].make();
+    for (const P of table(key)) {
+      const E = eigenMix(cost, P.mx, P.my);
+      const ex = E.atoms.reduce((s, A) => s + A.w * Math.cos(A.t), 0), ey = E.atoms.reduce((s, A) => s + A.w * Math.sin(A.t), 0);
+      assert.ok(Math.hypot(ex - P.mx, ey - P.my) < 1e-12, `${key}: rival mean at r=${P.r} j=${P.j}`);
+      assert.ok(E.value >= P.R.value - 1e-12, `${key}: rival ${E.value} below roof ${P.R.value} at r=${P.r} j=${P.j}`);
+      if (key === "sq" && P.r > 0) assert.ok(Math.abs(E.value - Math.cos(Math.atan2(P.my, P.mx)) ** 2) < 1e-12);
+    }
+  }
 });
 
 test("agreement with runs/rebit/core/roof.csv", (t) => {

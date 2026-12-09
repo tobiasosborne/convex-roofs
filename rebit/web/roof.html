@@ -7,11 +7,13 @@
 <meta name="description" content="Drag a rebit state in the disc and watch its convex roof: the hull of the cost curve, the disc cut into chords and flat faces, the cheapest mixture, and the polynomial that proves it is cheapest.">
 <style>
 /* VOICE  work: a plate from a designed series, the house direction `series` (Meridian jackets), no band
-   IDEA   one state, four exact drawings of the same answer, set in fixed zones like a series of plates
-   PICTURE the roof seen from below, the cut disc, the mixture, and its certificate, all live
-   COLOUR cream paper and ink; the vermilion accent is the roof and nothing else
+   IDEA   one state, one answer, drawn four ways that point at the same atoms in the same angle
+   PICTURE the roof from below; the cut disc with the cheapest mixture on its rim; the cost unrolled
+          with the plane under the roof; the cost minus that plane, which proves the answer
+   COLOUR cream paper and ink; the vermilion accent is the roof, its plane and its corners (r2)
    TYPE   League Spartan for heads and labels, TeX Gyre Schola for text and numbers
-   LAYOUT laptop: head, then a rail of controls beside a 2 x 2 grid of plates; phone: one column */
+   LAYOUT laptop: head, then a rail of controls beside two square plates over two strips that
+          share one angle axis; phone: one column with a sticky readout */
 
 @font-face { font-family: "Roofs Serif"; src: url("../../design/fonts/web/texgyreschola-regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: block; }
 @font-face { font-family: "Roofs Serif"; src: url("../../design/fonts/web/texgyreschola-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: block; }
@@ -96,16 +98,16 @@ button { font: inherit; color: inherit; }
 .idbox { background: var(--ink); color: var(--paper); font-weight: 700; letter-spacing: 0.04em; padding: 0.22em 0.42em 0.1em; }
 .proj { color: var(--ink); font-weight: 500; text-transform: uppercase; letter-spacing: var(--track-caps); padding-bottom: 0.2em; }
 .date { color: var(--ink-2); flex: 1 1 auto; padding-bottom: 0.2em; }
-.theme {
+.textbtn {
   background: none; border: 0; padding: 0 0 0.2em; cursor: pointer;
   font: 500 12.5px/1.15 var(--sans); text-transform: uppercase; letter-spacing: var(--track-caps); color: var(--ink-2);
 }
-.theme:hover { color: var(--accent); }
+.textbtn:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
 .titlerow { display: grid; grid-template-columns: minmax(0, auto) minmax(0, 1fr); gap: 12px 48px; align-items: end; padding: 20px 0 14px; border-bottom: 2.4pt solid var(--ink); }
 h1 { margin: 0; font: 700 clamp(34px, 4.4vw, 50px)/1.02 var(--sans); letter-spacing: -0.012em; white-space: nowrap; }
-.lede { margin: 0; max-width: 76ch; font-size: 15.5px; line-height: 1.5; color: var(--ink); justify-self: end; }
+.lede { margin: 0; max-width: 80ch; font-size: 15.5px; line-height: 1.5; color: var(--ink); justify-self: end; }
 
-/* ── the stage: a rail of controls beside four plates ── */
+/* ── the stage: a rail of controls beside the plates ── */
 .stage {
   display: grid;
   grid-template-columns: 264px minmax(0, 1fr);
@@ -117,82 +119,119 @@ h1 { margin: 0; font: 700 clamp(34px, 4.4vw, 50px)/1.02 var(--sans); letter-spac
 .pick { grid-area: pick; }
 .read { grid-area: read; }
 .coef { grid-area: coef; }
-.views { grid-area: views; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 22px 36px; }
+.views {
+  grid-area: views; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-areas: "roof disc" "cost cost" "gap gap"; gap: 22px 36px;
+}
+#f-roof { grid-area: roof; } #f-disc { grid-area: disc; } #f-cost { grid-area: cost; } #f-gap { grid-area: gap; }
 
 .label {
   margin: 0 0 8px; font: 500 12px/1.2 var(--sans); text-transform: uppercase; letter-spacing: var(--track-caps); color: var(--ink-2);
 }
 .examples { list-style: none; margin: 0; padding: 0; border-top: 0.6pt solid var(--rule); }
 .examples li { border-bottom: 0.6pt solid var(--rule); }
+.examples li[hidden] { display: none; }
 .examples button {
-  display: flex; justify-content: space-between; align-items: baseline; width: 100%;
+  display: flex; justify-content: space-between; align-items: baseline; gap: 10px; width: 100%;
   background: none; border: 0; padding: 7px 0 5px; cursor: pointer; text-align: left;
   font: 500 15px/1.25 var(--sans); color: var(--ink-2);
 }
-.examples button .k { font: italic 14px/1 var(--serif); color: var(--ink-3); }
+.examples button .k { font: italic 13.5px/1 var(--serif); color: var(--ink-3); text-align: right; }
 .examples button:hover { color: var(--ink); }
-.examples button[aria-pressed="true"] { color: var(--ink); font-weight: 700; box-shadow: inset 0 -2px 0 var(--accent); }
+.examples button[aria-pressed="true"] { color: var(--ink); font-weight: 700; box-shadow: inset 0 -2px 0 var(--ink); }
 .formula { margin: 10px 0 0; font-size: 14.5px; line-height: 1.45; color: var(--ink); min-height: 2.9em; }
 
 .read { margin-top: 18px; padding: 12px 0 14px; border-top: 0.6pt solid var(--ink); border-bottom: 0.6pt solid var(--rule); background: var(--paper); }
 .read dl { margin: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 3px 12px; align-items: baseline; }
 .read dt { font: 500 12px/1.3 var(--sans); text-transform: uppercase; letter-spacing: var(--track-caps); color: var(--ink-2); }
-.read dd { margin: 0; font-size: 16px; }
+.read dd { margin: 0; font-size: 16px; line-height: 1.35; }
 .read .big { font-size: 26px; line-height: 1.1; color: var(--accent); }
-.read .how { grid-column: 1 / -1; font-size: 13.5px; line-height: 1.4; color: var(--ink-2); margin-top: 4px; }
+.read .rival { font-size: 14.5px; color: var(--ink-2); }
 
 .coef { margin-top: 18px; }
-.coef table { width: 100%; border-collapse: collapse; }
-.coef th { font: 14px/1.2 var(--serif); text-align: left; padding: 3px 8px 3px 0; white-space: nowrap; color: var(--ink); font-weight: 400; }
-.coef td { padding: 3px 0; }
-.coef td.val { width: 3.6em; text-align: right; font-size: 13.5px; color: var(--ink-2); }
+.coef summary { cursor: pointer; list-style: none; }
+.coef summary::-webkit-details-marker { display: none; }
+.coef summary .label { display: inline-block; margin: 0; }
+.coef summary::after { content: "show"; margin-left: 10px; font: 500 11px var(--sans); text-transform: uppercase; letter-spacing: var(--track-caps); color: var(--ink-3); }
+.coef[open] summary::after { content: "hide"; }
+.coef table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+.coef th { font: 14px/1.2 var(--serif); text-align: left; padding: 2px 8px 2px 0; white-space: nowrap; color: var(--ink); font-weight: 400; width: 5.4em; }
+.coef td { padding: 0; }
+.coef thead th { font: 500 11px/1 var(--sans); color: var(--ink-3); padding-bottom: 0; }
+.coef .ends { display: flex; justify-content: space-between; font: 500 11px/1 var(--sans); color: var(--ink-3); }
 .coef .note { font-size: 13px; line-height: 1.4; color: var(--ink-2); margin: 8px 0 0; min-height: 1.4em; }
-input[type="range"] { -webkit-appearance: none; appearance: none; width: 100%; height: 26px; background: transparent; margin: 0; cursor: pointer; }
-input[type="range"]::-webkit-slider-runnable-track { height: 1px; background: var(--ink-3); }
-input[type="range"]::-moz-range-track { height: 1px; background: var(--ink-3); }
-input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 12px; height: 12px; margin-top: -5.5px; border-radius: 50%; background: var(--paper); border: 1.5px solid var(--ink); }
-input[type="range"]::-moz-range-thumb { width: 10px; height: 10px; border-radius: 50%; background: var(--paper); border: 1.5px solid var(--ink); }
-input[type="range"]:hover::-webkit-slider-thumb { border-color: var(--accent); }
+input[type="range"] { -webkit-appearance: none; appearance: none; width: 100%; height: 30px; background: transparent; margin: 0; cursor: pointer; display: block; }
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 11px;
+  background: linear-gradient(var(--ink-3), var(--ink-3)) center / 100% 1px no-repeat,
+              linear-gradient(var(--ink-3), var(--ink-3)) center / 1px 11px no-repeat,
+              linear-gradient(var(--ink-3), var(--ink-3)) left center / 1px 7px no-repeat,
+              linear-gradient(var(--ink-3), var(--ink-3)) right center / 1px 7px no-repeat;
+}
+input[type="range"]::-moz-range-track {
+  height: 11px;
+  background: linear-gradient(var(--ink-3), var(--ink-3)) center / 100% 1px no-repeat,
+              linear-gradient(var(--ink-3), var(--ink-3)) center / 1px 11px no-repeat;
+}
+input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 18px; height: 18px; margin-top: -3.5px; border-radius: 50%; background: var(--paper); border: 1.5px solid var(--ink); }
+input[type="range"]::-moz-range-thumb { width: 15px; height: 15px; border-radius: 50%; background: var(--paper); border: 1.5px solid var(--ink); }
+input[type="range"]:hover::-webkit-slider-thumb { background: var(--paper-2); }
 input[type="range"]:focus-visible { outline: none; }
-input[type="range"]:focus-visible::-webkit-slider-thumb { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-tint); }
+input[type="range"]:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 3px var(--rule); }
 
 figure { margin: 0; display: flex; flex-direction: column; }
 figure h2 { margin: 0; font: 700 16px/1.2 var(--sans); letter-spacing: -0.005em; display: flex; gap: 0.6em; align-items: baseline; }
 figure h2 .n { color: var(--accent); font-weight: 700; }
-figure p { margin: 3px 0 6px; font-size: 13.5px; line-height: 1.4; color: var(--ink-2); min-height: 2.8em; }
-.fig { position: relative; height: clamp(300px, calc(100svh - 440px), 440px); border-top: 0.6pt solid var(--rule); touch-action: none; }
+figure h2 .textbtn { margin-left: auto; font-size: 11.5px; font-weight: 500; padding: 0; }
+figure p { margin: 3px 0 6px; font-size: 13.5px; line-height: 1.4; color: var(--ink-2); min-height: 2.8em; max-width: 80ch; }
+.fig { position: relative; height: clamp(300px, calc(100svh - 440px), 440px); border-top: 0.6pt solid var(--rule); touch-action: pan-y; -webkit-user-select: none; user-select: none; }
+.fig.strip { height: 200px; }
+#v-gap { height: 220px; }   /* the same plot height as plate 3: its axis carries the atoms' angles */
 .fig > svg, .fig > canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.fig.drag { cursor: grab; }
-.fig.drag:active { cursor: grabbing; }
+.fig.turn { cursor: grab; }
+.fig.turn:active { cursor: grabbing; }
+.fig.pickm { cursor: crosshair; }
 .fig:focus-visible { outline-offset: -2px; }
+.handle { position: absolute; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; touch-action: none; cursor: grab; }
+.handle:active { cursor: grabbing; }
 svg text { font-family: var(--sans); font-weight: 500; fill: var(--ink-2); paint-order: stroke; stroke: var(--paper); stroke-width: 4px; stroke-linejoin: round; }
 svg text.serif { font-family: var(--serif); font-weight: 400; }
+.only-phone { display: none; }
 
 .foot { border-top: 0.6pt solid var(--ink); padding: 14px 0 32px; display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 12px 48px; font-size: 13.5px; line-height: 1.5; color: var(--ink-2); }
 .foot p { margin: 0; max-width: 78ch; }
 
 @media (max-width: 1080px) {
   .stage { grid-template-columns: 236px minmax(0, 1fr); gap: 0 28px; }
-  .views { grid-template-columns: minmax(0, 1fr); }
+  .views { grid-template-columns: minmax(0, 1fr); grid-template-areas: "disc" "roof" "cost" "gap"; }
   .fig { height: min(78vw, 420px); }
   .titlerow { grid-template-columns: minmax(0, 1fr); }
   .lede { justify-self: start; }
 }
 @media (max-width: 720px) {
-  .stage { grid-template-columns: minmax(0, 1fr); grid-template-areas: "pick" "read" "views" "coef"; gap: 0; padding-top: 16px; }
+  .stage { grid-template-columns: minmax(0, 1fr); grid-template-areas: "pick" "read" "coef" "views"; gap: 0; padding-top: 16px; }
   .examples { display: flex; flex-wrap: wrap; gap: 0 18px; border-top: 0; }
   .examples li { border: 0; }
-  .examples button { padding: 6px 0 4px; }
+  .examples button { padding: 8px 0 6px; }
   .examples button .k { display: none; }
   .formula { min-height: 0; }
-  .read { position: sticky; top: 0; z-index: 2; margin: 12px 0 14px; padding: 8px 0 8px; }
-  .read dl { grid-template-columns: auto minmax(0, 1fr) auto minmax(0, 1fr); }
+  .read { position: sticky; top: 0; z-index: 2; margin: 12px 0 0; padding: 8px 0 8px; }
+  .read dl { grid-template-columns: auto auto auto minmax(0, 1fr); gap: 2px 10px; }
+  .read dt { letter-spacing: 0.1em; }
+  .read dd.wide { grid-column: span 3; }
   .read .big { font-size: 20px; }
-  .read .how, .read .opt { display: none; }
-  .fig { height: min(88vw, 400px); }
+  .read dd { font-size: 15px; }
+  #r-m { white-space: nowrap; }
+  .read .rival { display: none; }
+  .coef { margin: 10px 0 14px; }
+  .fig { height: min(92vw, 400px); }
+  .fig.strip { height: 180px; }
+  #v-gap { height: 200px; }
   h1 { white-space: normal; }
   .foot { grid-template-columns: minmax(0, 1fr); }
   .mast .date { display: none; }
+  .only-desk { display: none; }
+  .only-phone { display: inline; }
 }
 </style>
 </head>
@@ -203,15 +242,17 @@ svg text.serif { font-family: var(--serif); font-weight: 400; }
       <span class="idbox">REBIT</span>
       <span class="proj">Convex roofs</span>
       <span class="date">An interactive plate · 9 December 2026</span>
-      <button class="theme" id="theme" type="button" aria-label="Switch between light and dark">Dark</button>
+      <button class="textbtn" id="theme" type="button" aria-label="Switch between light and dark">Dark</button>
     </div>
     <div class="titlerow">
       <h1>The roof on a circle</h1>
-      <p class="lede">A rebit is a qubit with real amplitudes: its pure states lie on a circle, its mixed
-      states fill the disc inside. Give each pure state at angle <i>θ</i> a cost <i>f</i>(<i>θ</i>). A mixed
-      state <i>m</i> can be mixed from pure states in many ways; the <b>roof</b> is the least average cost
-      of any such mixture. In space it is the curve (cos&nbsp;<i>θ</i>, sin&nbsp;<i>θ</i>, <i>f</i>(<i>θ</i>))
-      with a skin pulled tight beneath it: straight along chords, flat over polygons whose corners touch the circle.</p>
+      <p class="lede">A rebit is a qubit whose amplitudes are real, so its Bloch vector never leaves the
+      <i>x</i>–<i>z</i> plane: the pure states form a circle, one for each angle <i>θ</i>, and every state is a
+      point <i>m</i> = <i>z</i> + i<i>x</i> of the disc inside. Give each pure state a cost <i>f</i>(<i>θ</i>).
+      The state <i>m</i> can be made by preparing pure states <i>θ</i><sub>1</sub>, <i>θ</i><sub>2</sub>, … with
+      probabilities <i>p</i><sub>1</sub>, <i>p</i><sub>2</sub>, … whose average point is <i>m</i>; that mixture
+      costs <i>p</i><sub>1</sub><i>f</i>(<i>θ</i><sub>1</sub>) + <i>p</i><sub>2</sub><i>f</i>(<i>θ</i><sub>2</sub>) + ⋯.
+      The <b>roof</b> at <i>m</i> is the least such cost. Drag <i>m</i>, and see which mixture wins and why nothing is cheaper.</p>
     </div>
   </header>
 
@@ -226,51 +267,56 @@ svg text.serif { font-family: var(--serif); font-weight: 400; }
       <dl>
         <dt>State</dt><dd class="num" id="r-m"></dd>
         <dt>Roof</dt><dd class="num big" id="r-val"></dd>
-        <dt class="opt">Mixture</dt><dd class="opt" id="r-mix"></dd>
-        <dd class="how" id="r-how"></dd>
+        <dt>Mixture</dt><dd class="wide" id="r-mix"></dd>
+        <dd class="rival num" id="r-rival" style="grid-column: 1 / -1"></dd>
       </dl>
     </section>
 
-    <section class="coef" aria-label="Fourier coefficients of the cost">
-      <h3 class="label">Coefficients of <span style="text-transform:none"><i>f</i></span></h3>
-      <table><tbody id="coef"></tbody></table>
+    <details class="coef" id="coefbox">
+      <summary><h3 class="label">Coefficients of <span style="text-transform:none"><i>f</i></span></h3></summary>
+      <table>
+        <thead><tr><th></th><td><div class="ends"><span>−1</span><span>0</span><span>+1</span></div></td></tr></thead>
+        <tbody id="coef"></tbody>
+      </table>
       <p class="note" id="coef-note"></p>
-    </section>
+    </details>
 
     <section class="views">
-      <figure>
-        <h2><span class="n">1</span>The roof, from below</h2>
-        <p>The curve on its cylinder, and the lowest convex surface beneath it. Drag to turn it.</p>
-        <div class="fig drag" id="v-roof" tabindex="0" role="img" aria-label="The curve and its roof in three dimensions; drag or use the arrow keys to turn"><canvas></canvas></div>
+      <figure id="f-roof">
+        <h2><span class="n">1</span>The roof, from below<button class="textbtn" id="reset" type="button">Reset view</button></h2>
+        <p>The cost <i>f</i> as a height over the circle of pure states, and the lowest convex skin beneath it.
+        Drag sideways to turn<span class="only-desk"> (up and down to tilt)</span>.</p>
+        <div class="fig turn" id="v-roof" tabindex="0" role="img" aria-label="The curve and its roof in three dimensions; drag or use the arrow keys to turn"><canvas></canvas></div>
       </figure>
-      <figure>
-        <h2><span class="n">2</span>The disc, cut into pieces</h2>
-        <p>Over each line the roof is straight; over each shaded polygon it is flat. Drag <i>m</i>.</p>
-        <div class="fig drag" id="v-tiles" tabindex="0" role="application" aria-label="The disc of states; drag or use the arrow keys to move m"><svg></svg></div>
+      <figure id="f-disc">
+        <h2><span class="n">2</span>The disc, and the cheapest mixture</h2>
+        <p>Over each line the roof is straight, over each grey polygon flat; in red, the piece that <i>m</i> is in.
+        Its ends are the pure states to mix (dot area: probability). Drag the ring around <i>m</i>.</p>
+        <div class="fig pickm" id="v-disc" tabindex="0" role="application" aria-label="The disc of states; drag the ring or use the arrow keys to move m"><svg></svg><div class="handle" id="handle" aria-hidden="true"></div></div>
       </figure>
-      <figure>
-        <h2><span class="n">3</span>The cheapest mixture</h2>
-        <p>The pure states that make <i>m</i> at least cost; the area of each dot is its weight.</p>
-        <div class="fig drag" id="v-ens" tabindex="0" role="application" aria-label="The optimal mixture; drag or use the arrow keys to move m"><svg></svg></div>
+      <figure id="f-cost">
+        <h2><span class="n">3</span>The cost around the circle</h2>
+        <p><i>f</i>(<i>θ</i>) unrolled, and in red the plane that holds the roof up at <i>m</i>, read around the circle.
+        It touches <i>f</i> exactly at the mixture’s states; the shaded gap is what plate 4 draws.</p>
+        <div class="fig strip" id="v-cost" role="img" aria-label="The cost over the angle, and the supporting plane"><svg></svg></div>
       </figure>
-      <figure>
-        <h2><span class="n">4</span>The proof that it is cheapest</h2>
-        <p><i>f</i> minus the plane that holds the roof up at <i>m</i>. It never goes below zero, and the mixture’s states sit where it touches zero.</p>
-        <div class="fig" id="v-dual" role="img" aria-label="The certificate polynomial over the angle"><svg></svg></div>
+      <figure id="f-gap">
+        <h2><span class="n">4</span>The proof that nothing is cheaper</h2>
+        <p>The cost minus that plane: never below zero, zero at the mixture’s states. So any mixture with
+        average point <i>m</i> costs at least the plane’s height at <i>m</i>, which is the roof.</p>
+        <div class="fig strip" id="v-gap" role="img" aria-label="The cost minus the plane, over the angle"><svg></svg></div>
       </figure>
     </section>
   </main>
 
   <footer class="foot">
-    <p>Everything is computed in this page. The roof is first found as the lower convex hull of
-    360 points of the curve; over <i>m</i> its piece is then made exact by Newton’s method on the
-    conditions for two states on a chord or three corners of a flat face. Each answer carries its
-    own check: the mixture’s cost bounds the roof from above, and the plane, lowered by the least
-    value of <i>f</i> minus it anywhere on the circle, bounds it from below. The readout gives the gap.
-    The certificate is <i>f</i> − <i>y</i><sub>W</sub> − <i>e</i> = |<i>q</i>|², a sum of squares
-    (Fejér–Riesz), when <i>f</i> is a trigonometric polynomial.</p>
+    <p>Everything is computed in this page, and each answer carries its own check: the mixture’s cost
+    bounds the roof from above, the plane lowered by the least value of <i>f</i> minus it bounds it from
+    below; <span id="cert">the two agree</span>. (The roof’s pieces are found as the lower convex hull of 360
+    points of the curve, then made exact by Newton’s method.) When <i>f</i> is a trigonometric polynomial,
+    plate 4 is a square |<i>q</i>(e<sup>i<i>θ</i></sup>)|² of a polynomial <i>q</i> (Fejér–Riesz).</p>
     <p>Convex roofs, wave 4: the rebit. Pure state at angle <i>θ</i>: cos(<i>θ</i>/2)|0⟩ + sin(<i>θ</i>/2)|1⟩;
-    state <i>m</i> = <i>z</i> + i<i>x</i>, drawn with <i>z</i> to the right. Set in TeX Gyre Schola and League Spartan.</p>
+    angles in multiples of π throughout. Set in TeX Gyre Schola and League Spartan.</p>
   </footer>
 </div>
 <script type="module" src="js/app.mjs"></script>
