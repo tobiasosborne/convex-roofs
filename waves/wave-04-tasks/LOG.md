@@ -62,7 +62,9 @@ Muse = `muse` `muse-wonder-full-1.0` high. At most one Neon and one Muse running
 | 10:40 | node rb-table "The same statement four times" | rb-table.md | Astra | …6fb2 | running |
 | 10:41 | critic of page 3, round 1 | critic-web-cooling-r1.md | Astra | …9b29 | running |
 | 10:41 | rb-schur: revise after r1 (one major) | rb-schur-fix1.md | Astra | …100f | running |
-| 10:41 | review rb-setup and rb-real r1 | review-rb-setup-real-r1.md | Muse | …3f | running |
+| 10:41 | review rb-setup and rb-real r1 | review-rb-setup-real-r1.md | Muse | …3f | done: rb-setup ACCEPT r1 (4 minors, 2 nits); rb-real FIX NEEDED r1 (1 major: lower bound in St. 3 step 1 missing; 4 minors, 2 nits); nothing false |
 | 10:43 | summary v1.2: statuses only (Sonnet: a cheap job for a bookkeeping change) | summary-3.md | Sonnet | …f38 | running |
 | 10:47 | critic of page 2, round 2 | critic-web-bosons-r2.md | Astra | …7571 | running |
 | 10:49 | figures 4–6: schur-discs, boson-matrix, cooling | fig-4.md | Opus | …aad | running |
+| 10:46 | rb-setup and rb-real: apply r1 | rb-setup-real-fix1.md | Astra | …7705 | running |
+| 10:46 | critic of film v1, round 1 | critic-film-r1.md | Muse | …c2f1 | running |
