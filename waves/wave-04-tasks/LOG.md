@@ -90,5 +90,5 @@ Muse = `muse` `muse-wonder-full-1.0` high. At most one Neon and one Muse running
 | ≈11:20 | paper v2 after the reading | paper-2.md | Opus | …a80e | running |
 | 11:23 | page 3 critique round 3 (last) | critic-web-cooling-r3.md | Astra | …7ebb | done: 8.5/10 CHANGES (round 3 of 3); round-2 findings 5, 8, 9, 10 resolved, 4 partly (just off the real axis a smooth well is called not a parabola); new: label \"at 1.75π\" lights 1.25π; README open items do not mislead |
 | 11:27 | rb-table: the review's five minors | rb-table-fix1.md | Astra | …1b2a | running |
-| 11:27 | film critique round 3 (last) | critic-film-r3.md | Astra | …e2a6 | running |
+| 11:27 | film critique round 3 (last) | critic-film-r3.md | Astra | …e2a6 | done: 9/10 ACCEPT; round-2 blockers resolved; 7–9 partly, 12 minor (cue order); 4980 frames pass; found `make.py --check` deletes the 17 stills (originals intact) |
 | 11:29 | page 3: the last critique's two fixes (no further round; the critic's probes are the test) | web-cooling-r4.md | Opus | …9ef2 | running |
