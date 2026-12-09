@@ -2,8 +2,8 @@
   "question": "Question: Which chords and planar faces cover the rebit disc, and do the coefficient and counting tests agree with the hull?",
   "command": "bin/light -- .venv/bin/python -B test/rebit/rb-shape/check_rb_shape.py",
   "source": "test/rebit/rb-shape/check_rb_shape.py",
-  "source_sha256": "281232e52d4168391d42b4745f61285d16bf671518e0061de110f1b3ef9444f9",
-  "git_head": "d2b881330f86cc313e75007a56135287ab0beafa",
+  "source_sha256": "22591a1a5d65b832c3c7c5d829001ed4afd91516f21e15f705968c4d54338360",
+  "git_head": "af109b39fa3ba3049558f850b6527d0892c6bbff",
   "circle_mesh": 6144,
   "seeds": {
     "numpy_default_rng": 41037

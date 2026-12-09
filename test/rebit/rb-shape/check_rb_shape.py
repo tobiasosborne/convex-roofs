@@ -3,6 +3,7 @@ Command (repository root): bin/light -- .venv/bin/python -B test/rebit/rb-shape/
 Writes runs/rebit/rb-shape/tilings.json. No project solver or prior numerical table is used.
 """
 from pathlib import Path
+from tempfile import TemporaryDirectory
 import hashlib
 import json
 import subprocess
@@ -547,7 +548,15 @@ def main():
         },
     }
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
-    OUTPUT.write_text(json.dumps(report, indent=2, allow_nan=False) + "\n")
+    previous = json.loads(OUTPUT.read_text()) if OUTPUT.exists() else {}
+    # Keep the run's original base commit when the script and its results match.
+    if previous.get("git_head"):
+        previous["git_head"] = report["git_head"]
+    if previous != report:
+        with TemporaryDirectory(dir=OUTPUT.parent) as temp:
+            pending = Path(temp) / OUTPUT.name
+            pending.write_text(json.dumps(report, indent=2, allow_nan=False) + "\n")
+            pending.replace(OUTPUT)
     for member in family:
         polygons = [len(face) for face in member["polygon_angles_radians"]]
         print(f't={member["t"]:7g}  polygon vertex counts {polygons}')

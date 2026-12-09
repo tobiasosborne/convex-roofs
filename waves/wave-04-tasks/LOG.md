@@ -45,10 +45,12 @@ Muse = `muse` `muse-wonder-full-1.0` high. At most one Neon and one Muse running
 | 10:05 | author rb-schur | rb-schur.md | Astra | …6de7 | done; draft committed; seed disc centre corrected to a*A^{-1}b; γ_n = conj(α_{n−1}) in Simon's convention; candidate 5 holds for interiors only |
 | 10:06 | review rb-formation r1 (vital) | review-rb-formation-r1.md | Neon | …d7b | done; ACCEPT r1 (0 blockers, 0 majors, 5 minors, 4 nits); independent HJW search, LP, SDP, projectors |
 | 10:10 | author rb-setup and rb-real | rb-setup-real.md | Astra | …267 | done: drafts; measurement check 1.5e-13, 140 roof comparisons 7.4e-12 |
-| 10:15 | rb-shape: apply r2 minors | rb-shape-fix2.md | Astra | …4a4 | running |
+| 10:15 | rb-shape: apply r2 minors | rb-shape-fix2.md | Astra | …4a4 | done: r2 findings and both simplifications applied; checker 4 examples, 11 family members, 144 random costs, 6 collisions; node accepted |
 | 10:15 | page 1 round 3 (final): two blocking changes | web-roof-r3.md | Opus | …8e8 | done (aacf9b5): both blocking changes; tests 10/10, single-file rules 1–9, desk and phone probes clean |
 | 10:17 | rb-formation: apply r1 minors | rb-formation-fix1.md | Astra | …ad2 | done: nine findings applied; checks reproduce; node accepted |
-| 10:17 | review rb-closed r1 | review-rb-closed-r1.md | Muse | …a0d | running |
+| 10:17 | review rb-closed r1 | review-rb-closed-r1.md | Muse | …a0d | done: ACCEPT r1 (0 blockers, 0 majors, 5 minors, 3 nits); own LPs at random states, centre, sides, rim and sphere; F' derivatives at 60 digits |
 | 10:22 | critic of page 2, round 1 | critic-web-bosons-r1.md | Astra | …a76429 | running |
 | 10:22 | node rb-beyond "What generalises" | rb-beyond.md | Astra | …8671a3 | running |
 | 10:22 | interactive page 3 "Cooling" | web-cooling.md | Opus | …032b | running |
+| 10:25 | rb-closed: apply r1 minors | rb-closed-fix1.md | Astra | …3b70 | running |
+| 10:25 | review rb-analysis r1 | review-rb-analysis-r1.md | Muse | …156c | running |
