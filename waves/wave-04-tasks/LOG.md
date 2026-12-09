@@ -50,7 +50,7 @@ Muse = `muse` `muse-wonder-full-1.0` high. At most one Neon and one Muse running
 | 10:17 | rb-formation: apply r1 minors | rb-formation-fix1.md | Astra | …ad2 | done: nine findings applied; checks reproduce; node accepted |
 | 10:17 | review rb-closed r1 | review-rb-closed-r1.md | Muse | …a0d | done: ACCEPT r1 (0 blockers, 0 majors, 5 minors, 3 nits); own LPs at random states, centre, sides, rim and sphere; F' derivatives at 60 digits |
 | 10:22 | critic of page 2, round 1 | critic-web-bosons-r1.md | Astra | …a76429 | done: 6/10, three blocking (entropy wording at the rim; rounded state keys and outside clicks; stale pinned cell when N shrinks) |
-| 10:22 | node rb-beyond "What generalises" | rb-beyond.md | Astra | …8671a3 | running |
+| 10:22 | node rb-beyond "What generalises" | rb-beyond.md | Astra | …8671a3 | done: lead 3 proved (all optimal ensembles, repeated λ_min); lead 2 proved; PSD+PPT exact to degree 3, explicit quartic counterexample; no single finite SDP for the degree-6 moment body (Scheiderer); Hilbert 1888 not read; check 19 cases ≤ 2.6e-14 |
 | 10:22 | interactive page 3 "Cooling" | web-cooling.md | Opus | …032b | running |
 | 10:25 | rb-closed: apply r1 minors | rb-closed-fix1.md | Astra | …3b70 | done: all findings applied; check reproduces; node accepted |
 | 10:25 | review rb-analysis r1 | review-rb-analysis-r1.md | Muse | …156c | done: ACCEPT r1 (0 blockers, 0 majors, 5 minors, 2 nits); own Gibbs fit by root-finding, cold roof by LPs, von Mises, leading gap, atom rule (square, triangle, unequal wells), chord curvature by finite differences, 15 rows of cooling.json |
