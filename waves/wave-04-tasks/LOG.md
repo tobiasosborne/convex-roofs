@@ -84,5 +84,6 @@ Muse = `muse` `muse-wonder-full-1.0` high. At most one Neon and one Muse running
 | 11:01 | figures 4–6 round 2 | fig-5.md | Opus | …9f | done: all six findings; smallest text 7.0 pt at journal width; deterministic |
 | 11:08 | page 3 round 3 (final): three changes | web-cooling-r3.md | Opus | …8f68 | running |
 | 11:09 | rb-symplectic: apply r1 minors; rb-real depends nit | rb-symplectic-fix1.md | Astra | …85fd | done: six findings; Loustau read locally; 38 comparisons reproduce; rb-real depends fixed; node accepted |
-| 11:10 | critic of film, round 2 (Astra: Muse on hold) | critic-film-r2.md | Astra | …299f | running |
+| 11:10 | critic of film, round 2 (Astra: Muse on hold) | critic-film-r2.md | Astra | …299f | done: 8/10 CHANGES; all round-1 blockers resolved; two new (visible weights sum to 2 in a blend at 0:18; a caption calls the roof a matrix at 1:42) |
 | 11:14 | independent reading of paper v1 (Astra: Muse on hold) | read-paper-1.md | Astra | …02e4 | running |
+| 11:15 | film round 3 (final): two changes | film-r3.md | Opus | …b2 | running |

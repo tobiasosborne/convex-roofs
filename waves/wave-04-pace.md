@@ -35,3 +35,4 @@ A reading less than five minutes old counts as the check for a dispatch (the too
 | 10:57:30 | go (6%/11.3%, +5.3) | go (48%/54.4%, +6.4) | **go** (weekly +0.1; 5-h 39%/65%) | go (+1.1) | Neon: rb-beyond r2 (one Neon job; spares Claude) |
 | 11:07:26 | go (7%/11.4%, **+4.4**, falling) | go (49%/54.5%, +5.5) | go (+0.2) | go (+0.2) | Opus: page 3 round 3. Claude falling ≈1 pt per 15 min: after the paper, film and figures, no new Opus job beyond fixes |
 | 11:09:16 | (11:07 reading) | go | go (+0.2) | **hold** (weekly −1.8; session 43%/38%) | Astra: film critique r2 (Muse on hold) |
+| 11:14:47 | go (7%/11.5%, +4.5) | go (50%/54.6%, +4.6) | go (+0.2) | hold (−1.7) | Opus: film round 3 |
