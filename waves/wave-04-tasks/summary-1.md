@@ -29,3 +29,8 @@ pipeline is at fault, write it down in your reply with the page and what is wron
 
 **You may write only:** `rebit/summary.md`, `scratch/rebit-summary/`, and the build outputs
 `print/out/rebit-summary*`, `print/out/artifacts/rebit-summary.html`. Time: about 60 minutes.
+
+**Orientation (orchestrator's decision, 09:37Z, binding for every rebit picture and text).** The disc is
+drawn as the complex plane of `m = z + i x`: `z` to the right, `x` up, as in `rebit/web` and
+`rebit/figures`. Name chords by their equation (`z = const` for `cos²θ`, `x = const` for the entropy),
+never as "vertical" or "horizontal".

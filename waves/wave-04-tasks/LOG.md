@@ -19,6 +19,8 @@ Muse = `muse` `muse-wonder-full-1.0` high. At most one Neon and one Muse running
 | 09:20 | page 1 revision after critique r1 | web-roof-r2.md | Opus | …6a8bc | done ≈09:33; committed 5916c85; all ten findings acted on; 9 tests; ≤1e-14 vs core |
 | 09:25 | rb-toeplitz: apply r1 minors | rb-toeplitz-fix1.md | Astra | …c77c | done; all ten findings applied; check reproduced → rb-toeplitz **accepted** |
 | 09:25 | ideas: what the rebit list misses | ideas-neon.md | Neon | …b155 | running |
-| 09:28 | figures 1–4 | fig-1.md | Opus | …1c42 | running |
+| 09:28 | figures 1–4 | fig-1.md | Opus | …1c42 | done ≈09:35; committed bb952ef; four SVGs, deterministic, light/dark previews; roofs drawn from above (tiling as shadow) |
 | 09:28 | review rb-shape r1 (vital) | review-rb-shape-r1.md | Opus (fresh) | …f42 | running |
 | 09:28 | author rb-bosons (vital) | rb-bosons.md | Astra | …5d | running |
+| 09:37 | summary v1 through the pipeline | summary-1.md | Opus | …c7 | running |
+| 09:37 | critic of figures 1–4, round 1 | critic-fig-r1.md | Muse | …87a | running |

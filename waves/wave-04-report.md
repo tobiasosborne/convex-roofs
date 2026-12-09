@@ -39,8 +39,8 @@ Read `waves/wave-04-tasks/LOG.md` (running jobs and their task files); every del
 | Part | State |
 |---|---|
 | numerics three ways | **done** 09:26: core (Opus, SDP+LP+hull, 3f229c0), Astra (dual exchange), Neon (interval-certified tangent search) agree on all 2885 rows to ≤ 1.9e-13; `test/rebit/test_agree.py` |
-| 3–4 figures | Opus drawing since 09:28 (roof-hull, tilings, ensemble-dual, entropy-roof) |
-| summary → HTML → PDF, no warning | pipeline phase 1 done (≈09:18): native Markdown + figures → PDF and single file with no warning (fixture); summary text waits for figures |
+| 3–4 figures | **done** (bb952ef): `rebit/figures/{roof-hull,tilings,ensemble-dual,entropy-roof}.svg`; Muse critique r1 running |
+| summary → HTML → PDF, no warning | pipeline phase 1 done (≈09:18); summary v1 being written (Opus, since 09:37) |
 | interactive page 1, single file | revised after critique (5916c85); first built (ea30942): `print/out/artifacts/rebit-roof.html`, 271 KiB; its own functions match `runs/rebit/core` to 2.4e-11; Muse critique r1 running |
 
 ## Verdicts
@@ -73,6 +73,9 @@ Read `waves/wave-04-tasks/LOG.md` (running jobs and their task files); every del
 | `bin/roofs-check` | not yet |
 
 ## Decisions
+
+- 09:37Z: **orientation** of every rebit picture and text: the disc is the complex plane of `m = z + ix`, `z` to the right, `x` up (as the page and figures already draw it); chords are named by equation (`z = const`, `x = const`), never "vertical"/"horizontal" (the figure author found the seed's and FINDINGS' "vertical" ambiguous).
+- 09:37Z: the figures' 3D roofs are drawn from above (the tiling sits under the roof as its shadow); the brief said "seen from below". Left to the critic's ruling.
 
 - 09:01Z: `rb-toeplitz` started before the first showing (Astra's margin is wide; it is the summary's
   central statement). No other node until the first showing.
