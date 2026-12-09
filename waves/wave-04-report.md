@@ -45,7 +45,7 @@ Read `waves/wave-04-tasks/LOG.md` (running jobs and their task files); every del
 
 ## Pictures: what the critics said and what changed
 
-- Seed §2 "contact set has at most k points": needs f − y ≢ 0 (an affine cost touches everywhere); seed §5 "quadratics: 2 atoms": needs |m| < 1 (Astra, numerics, 09:07Z). Both are edge-case precisions, not errors of substance.
+(none yet)
 
 ## Pipeline against "robust"
 
