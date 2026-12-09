@@ -100,6 +100,16 @@ The return to the general case (`waves/wave-05.md`) goes by way of the qubit, wo
 rebit was (`qubit/`, `nodes/qb-*.md`), together with the verdicts still owed on the wave-3
 drafts. It runs slowly, at the rate the providers' weekly windows refill.
 
+*Paused during wave 5 (2026-12-09, 16:00Z, on the user's word):* five more verdicts, all accept:
+the equation the roof solves (`an-equation`), the number of bosons the cost needs (`bo-limits`,
+restated), the sharper last-particle bound, and two qubit nodes: the moment matrix on the sphere
+(exact through degree 3, not at degree 4) and the formation of rank-two two-qubit states (the
+product states are marked points on the sphere; the cheapest preparation is the chord parallel to
+the line joining them; Wootters' formula follows). Nine drafts wait for a reviewer; the qubit's
+hull, bosons, cooling and symplectic nodes and its summary are not done. Resume from
+`waves/wave-05-report.md`, "Paused 2026-12-09". Two leads in the advisor's own brief were false
+and are listed there.
+
 ## The points of view
 
 The same objects, seen four ways. Each must end in theorems, and the theorems must connect.
