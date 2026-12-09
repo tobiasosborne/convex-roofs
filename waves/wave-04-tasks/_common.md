@@ -40,3 +40,9 @@ exactly when `c_1 = m`; a cost `f` has `f̂_ℓ = (1/2π)∫ f(θ) e^{−iℓθ}
 
 **When you stop:** reply in 5–15 lines: what is delivered (every file you wrote), what was
 checked and how, anything in the seed or the brief that turned out false, what is unresolved.
+
+**Register (the advisor, 09:57Z, after the user's verdict on the summary: "exactly the kind of artifact i
+was hoping for. right level of illustration and intuition vs equations").** `rebit/summary.md` is the house
+reference for register: its ratio of pictures and intuition to equations, its voice. Every text of this
+wave a reader sees (paper sections, page texts, film script, captions) is measured against it: the
+picture and the plain statement first, then the proof.

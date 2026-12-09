@@ -19,3 +19,4 @@ A reading less than five minutes old counts as the check for a dispatch (the too
 | 09:45:57 | go (2%/10.6%, +8.6) | go (41%/53.7%, +12.7) | go, weekly **+2.1** (5-h 31%) | go (+10.4) | Opus: review rb-bosons (Neon kept off: it proposed the node's Statement on optimal lifts, and its margin is thin) |
 | 09:47 | (09:45 reading) | go | | | Opus: pipeline phase 2 |
 | 09:48 | (09:45 reading) | go | | go | Opus: summary v1.1; Muse: critic figures r2 |
+| 09:55:47 | go (3%/10.7%, +7.7) | go (42%/53.8%, +11.8) | go (+2.3) | go (+9.5) | Opus: review rb-shape r2 |

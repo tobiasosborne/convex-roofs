@@ -10,6 +10,16 @@ accepted.
 Read `waves/wave-04-tasks/LOG.md` (running jobs and their task files); every delegate saves an
 "Unfinished" section if stopped. Then the "State" list below.
 
+## The user on the summary (relayed by the advisor, 09:57Z)
+
+> "the rebit summary is really good: this is exactly the kind of artifact i was hoping for. right level of
+> illustration and intuition vs equations."
+
+(About v1 at 9e51ecf with the v1.1 edits then on disk.) The advisor's ruling: the summary is the **house
+reference for register** (ratio of pictures and intuition to equations, length, voice). Later revisions fix
+what is wrong and add no equations or prose; the paper opens every section the same way (picture and plain
+statement first, then the proof); page texts, the film script and their critics are measured against it.
+
 ## State
 
 - 08:55Z: read the brief and its reading list. Added the rebit section to `dictionary.tex`

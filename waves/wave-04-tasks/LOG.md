@@ -25,9 +25,10 @@ Muse = `muse` `muse-wonder-full-1.0` high. At most one Neon and one Muse running
 | 09:37 | summary v1 through the pipeline | summary-1.md | Opus | …c7 | done ≈09:47; committed 9e51ecf; 4 pages, PDF no warning, fidelity OK; single file fails checker (inlined SVG titles); 5 pipeline faults reported |
 | 09:37 | critic of figures 1–4, round 1 | critic-fig-r1.md | Muse | …87a | done ≈09:41; roof-hull 5, tilings 7, ensemble-dual 5, entropy-roof 4 (of 10) |
 | 09:39 | figures revision after critique r1 | fig-r2.md | Opus | …a3ca3 | done ≈09:55; committed c82d501; all 11 findings answered; new ensembles.svg |
-| 09:44 | rb-shape: revise after r1 | rb-shape-fix1.md | Astra | …802 | running |
+| 09:44 | rb-shape: revise after r1 | rb-shape-fix1.md | Astra | …802 | done ≈09:55; committed 146b0a1; Statements 7 (cubic deltoid), 8 (quartic classification, degree-16 root test), 9 (slope tree, singleton count); 96/96 classifications match |
 | 09:46 | review rb-bosons r1 (vital) | review-rb-bosons-r1.md | Opus (fresh) | …4a6 | running |
 | 09:47 | pipeline phase 2 (faults from the summary; --all; determinism; roofs-check; README; SWITCH on a copy) | pipe-2.md | Opus | …081 | running |
-| 09:48 | summary v1.1: captions and order for the revised figures | summary-2.md | Opus | …e4e | running |
+| 09:48 | summary v1.1: captions and order for the revised figures | summary-2.md | Opus | …e4e | done; v1.1, 4 pages, no warning; single file passes |
 | 09:48 | critic of figures, round 2 | critic-fig-r2.md | Muse | …bae | done; tilings 8 ACCEPT, entropy-roof 8 ACCEPT, ensembles 7, roof-hull 6, ensemble-dual 7 (one blocking change each) |
 | 09:51 | figures round 3 (final): three blocking changes | fig-r3.md | Opus | …240 | running |
+| 09:56 | review rb-shape r2 (vital) | review-rb-shape-r2.md | Opus (fresh) | …958 | running |
