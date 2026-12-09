@@ -10,9 +10,10 @@ Muse = `muse` `muse-wonder-full-1.0` high. At most one Neon and one Muse running
 | 09:01 | numerics, core (`src/rebit/`) | num-core.md | Opus | …5accb99 | running |
 | 09:01 | numerics, independent (dual exchange) | num-astra.md | Astra | …8770e68 | done 09:07; 2885 rows, err_est ≤ 5.9e-11; closed forms agree to 3.8e-15; 24 tests pass; two seed caveats (affine cost; pure state = 1 atom) |
 | 09:01 | numerics, independent (chords and triangles) | num-neon.md | Neon | …a0651e | done 09:12; 2885 rows, interval-certified, err ≤ 2.7e-13; 31 tests; agrees with Astra to 1.8e-13 (q4), ≤ 4.2e-15 elsewhere; c3/c4 outer chords parallel; q4: two flat triangles joined by a ruled bridge |
-| 09:01 | pipeline phase 1 (rulings, native Markdown, figures, single file) | pipe-1.md | Opus | …e00c91c | done 09:27; committed (see report); native fixture → PDF and single file, no warning; dictionary 0 warnings; nodes 0 unresolved refs; tex2md --all stops on an-curvature.tex:1 (3-argument nodehead) |
-| 09:01 | interactive page 1, "The roof on a circle" | web-roof.md | Opus | …502bf5f | done 09:20; committed ea30942; 271 KiB single file; Node test vs core ≤ 2.4e-11; 8 tests |
+| 09:01 | pipeline phase 1 (rulings, native Markdown, figures, single file) | pipe-1.md | Opus | …e00c91c | done ≈09:18; committed (see report); native fixture → PDF and single file, no warning; dictionary 0 warnings; nodes 0 unresolved refs; tex2md --all stops on an-curvature.tex:1 (3-argument nodehead) |
+| 09:01 | interactive page 1, "The roof on a circle" | web-roof.md | Opus | …502bf5f | done ≈09:15; committed ea30942; 271 KiB single file; Node test vs core ≤ 2.4e-11; 8 tests |
 | 09:01 | author rb-toeplitz (vital) | rb-toeplitz.md | Astra | …e57b53e | done 09:09; draft committed 2979a3f; check: 24 cases deg 2–5 vs 4096-grid LP, max diff 3.4e-6; corrects seed (kernel vector may have extra roots: least-degree kernel polynomial gives exactly the atoms; affine cost can have full-rank optimum); both 1/M², 1/G² rates proved with matching examples (irregular grids: depends on largest gap) | review waits for Neon |
 | 09:12 | author rb-shape (vital) | rb-shape.md | Astra | …ccea7 | running |
 | 09:14 | review rb-toeplitz r1 | review-rb-toeplitz-r1.md | Neon | …0b7bdd…2d0 | running |
-| 09:22 | critic of page 1, round 1 | critic-web-roof-r1.md | Muse | …635385 | running |
+| ≈09:16 | critic of page 1, round 1 | critic-web-roof-r1.md | Muse | …635385 | done ≈09:19; 7/10; top three: link atoms across views, open on cos²θ and a chord, merge disc+mixture and draw f(θ) |
+| 09:20 | page 1 revision after critique r1 | web-roof-r2.md | Opus | …6a8bc | running |
