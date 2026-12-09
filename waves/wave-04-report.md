@@ -43,6 +43,7 @@ statement first, then the proof); page texts, the film script and their critics 
 - Third decision to start a node early: `rb-bosons` (vital) to Astra, which is otherwise idle and wide.
 - ≈09:47Z: summary v1 done (Opus, 9e51ecf). It found five pipeline faults (SVG titles break the single-file contract; `toc:` ignored; figure width hook inert; no keep-with-next before displays; stale `print/build/md`). Pipeline phase 2 dispatched (Opus, `pipe-2.md`): those five, then `--all`, determinism, `bin/roofs-check`, README, SWITCH on a copy.
 - ≈10:00Z: **first showing reached.** Summary rebuilt by the orchestrator with the final figures: 4 pages, 0 warnings, single file passes rules 1–8. `rb-bosons` ACCEPT r1 (fresh Opus), minors with the author; `rb-shape` r2 running; `rb-formation` being written.
+- ≈10:00Z: advisor told (t3_thread_send delivered). Widening: film script (Muse), page 2 "Bosons on a circle" (Opus), `rb-analysis` (Astra; its data feeds page 3 "Cooling").
 - Next: figures (Opus), then the summary (Opus prose) through the
   pipeline; critics on the figures and the page (Muse / Neon).
 
