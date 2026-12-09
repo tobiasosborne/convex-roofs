@@ -4,7 +4,7 @@
     "command": "bin/light -- .venv/bin/python -I test/rebit/rb-schur/check_rb_schur.py",
     "seed": 472910,
     "classification": "numerical",
-    "git_head": "752d947"
+    "git_head": "1f01f8a"
   },
   "m": [
     0.35,
