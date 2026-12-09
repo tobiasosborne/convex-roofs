@@ -31,6 +31,8 @@ Read `waves/wave-04-tasks/LOG.md` (running jobs and their task files); every del
 - Gemini's weekly margin fell from +8.6 to +4.1 in 30 minutes (two Neon jobs): Neon used sparingly from here.
 - ≈09:27Z: `rb-shape` draft (Astra, 1642017): sharp bound Σ(r_j − 2) ≤ k − 2 on the corners of flat polygons; explicit roofs for quadratics, cos 3θ, cos 4θ; a quartic family where a square splits into two triangles. Reviewed by a fresh Opus (Neon saved: Gemini margin). `rb-toeplitz` **accepted** after the author's fixes.
 - Third decision to start a node early: `rb-bosons` (vital) to Astra, which is otherwise idle and wide.
+- ≈09:47Z: summary v1 done (Opus, 9e51ecf). It found five pipeline faults (SVG titles break the single-file contract; `toc:` ignored; figure width hook inert; no keep-with-next before displays; stale `print/build/md`). Pipeline phase 2 dispatched (Opus, `pipe-2.md`): those five, then `--all`, determinism, `bin/roofs-check`, README, SWITCH on a copy.
+- First showing: all four parts exist; waiting for the figure revision (fig-r2), then the summary's captions are rechecked and the PDF rebuilt, then the advisor is told.
 - Next: figures (Opus), then the summary (Opus prose) through the
   pipeline; critics on the figures and the page (Muse / Neon).
 
@@ -40,7 +42,7 @@ Read `waves/wave-04-tasks/LOG.md` (running jobs and their task files); every del
 |---|---|
 | numerics three ways | **done** 09:26: core (Opus, SDP+LP+hull, 3f229c0), Astra (dual exchange), Neon (interval-certified tangent search) agree on all 2885 rows to ≤ 1.9e-13; `test/rebit/test_agree.py` |
 | 3–4 figures | **done** (bb952ef): `rebit/figures/{roof-hull,tilings,ensemble-dual,entropy-roof}.svg`; Muse critique r1 running |
-| summary → HTML → PDF, no warning | pipeline phase 1 done (≈09:18); summary v1 being written (Opus, since 09:37) |
+| summary → HTML → PDF, no warning | **done** (9e51ecf): `rebit/summary.md` → `print/out/rebit-summary.pdf`, 4 pages, no warning, fidelity OK; single file written but its checker fails (inlined SVG `<title>`s), fixed in phase 2; captions to recheck against the revised figures |
 | interactive page 1, single file | revised after critique (5916c85); first built (ea30942): `print/out/artifacts/rebit-roof.html`, 271 KiB; its own functions match `runs/rebit/core` to 2.4e-11; Muse critique r1 running |
 
 ## Verdicts
