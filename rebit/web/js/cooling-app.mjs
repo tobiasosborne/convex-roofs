@@ -2,7 +2,7 @@
 // (the spread at a temperature, the cold limit, the von Mises law) and roof.mjs (the roof and its
 // plane, as on the first page); this file only asks them questions and draws the answers.
 import { EXAMPLES, trigCost, buildHull, wrap, TAU } from "./roof.mjs";
-import { costGrid, fitGibbs, densityAt, coldLimit, hullsOf, nearest, arcMasses, leadingGap, vonMises, WELLS } from "./cooling.mjs";
+import { costGrid, fitGibbs, densityAt, coldLimit, hullsOf, nearest, arcMasses, leadingGap, vonMises, WELLS, peakWidth } from "./cooling.mjs";
 
 {
   const $ = (id) => document.getElementById(id);
@@ -348,14 +348,15 @@ import { costGrid, fitGibbs, densityAt, coldLimit, hullsOf, nearest, arcMasses, 
       s += `<text x="${vx}" y="${vy}" text-anchor="${anc}" font-size="11">infinite-temperature limit</text>`;
     }
     if (tau() <= 0.01 && C.contacts.length) {
-      // the tallest peak: its width, with the hypothesis it needs
+      // the tallest peak: its width, with the hypothesis it needs; where the page cannot tell, nothing
       const top = sm.reduce((p, q) => (q.p > p.p ? q : p));
       const c = C.contacts.reduce((p, q) => (Math.abs(Math.atan2(Math.sin(q.t - top.th), Math.cos(q.t - top.th))) < Math.abs(Math.atan2(Math.sin(p.t - top.th), Math.cos(p.t - top.th))) ? q : p));
+      const P = peakWidth(c, tau());
       // beside the peak, on whichever side the label (at most about 165 px) fits; else flush with the right edge
       const x = X(c.t), LW = 165, right = x + 8 + LW <= W - 2 || x - 8 - LW < 2, lx = x + 8 + LW <= W - 2 ? x + 8 : right ? W - 2 - LW : x - 8;
-      const lab = c.quad ? `peak about √(τ/g″) = ${Math.sqrt(tau() / c.g2).toFixed(3)} wide`
-        : `well not a parabola:<tspan x="${lx}" dy="13">the node does not say how wide</tspan>`;
-      s += `<text x="${lx}" y="${mt + 40}" text-anchor="${right ? "start" : "end"}" font-size="11">${lab}</text>`;
+      const lab = !P ? null : P.notParabola ? `well not a parabola:<tspan x="${lx}" dy="13">the node does not say how wide</tspan>`
+        : `peak about √(τ/g″) = ${P.width.toFixed(3)} wide`;
+      if (lab) s += `<text x="${lx}" y="${mt + 40}" text-anchor="${right ? "start" : "end"}" font-size="11">${lab}</text>`;
     }
     if (F != null && S.masses.length > 1) {
       const x = X(S.ts[F]), right = x < ml + pw - 120;
@@ -495,14 +496,16 @@ import { costGrid, fitGibbs, densityAt, coldLimit, hullsOf, nearest, arcMasses, 
       });
       const gap = 26, labs = groups().map((G) => ({ G, y: Y(C.contacts[G[0]].w) })).sort((a, b) => a.y - b.y);
       for (let k = 1; k < labs.length; k++) if (labs[k].y - labs[k - 1].y < gap) labs[k].y = labs[k - 1].y + gap;
+      // each two-line label carries its contact (data-j) and its band of height, read by pointing (either line)
+      wGeom.labs = labs.map((L) => ({ j: L.G[0], top: L.y - 6, bottom: L.y + 20 }));
       for (const L of labs) {
         const on = L.G.includes(F), c = C.contacts[L.G[0]], many = L.G.length > 1;
         const num = many ? `${c.w === 0.25 || Math.abs(c.w - 0.25) < 5e-5 ? "¼" : wFmt(c.w)} each` : wFmt(c.w);
         const what = many ? `${word(L.G.length)} ${C.tie ? "corners" : "points"}` : piFmt(c.t);
         const txt = `${num}<tspan x="${xLab}" dy="13" font-size="10.5">${many ? what : "at " + what}</tspan>`;
-        s += `<text x="${xLab}" y="${L.y + 4}" font-size="11"${on ? ' style="fill:var(--accent)"' : ""}>${txt}</text>`;
+        s += `<text x="${xLab}" y="${L.y + 4}" font-size="11" data-j="${L.G[0]}"${on ? ' style="fill:var(--accent)"' : ""}>${txt}</text>`;
       }
-    } else s += `<text x="${xLab}" y="${mt + 12}" font-size="11">not computed</text>`;
+    } else { wGeom.labs = []; s += `<text x="${xLab}" y="${mt + 12}" font-size="11">not computed</text>`; }
     // now
     s += nowLine(wGeom, mt, mt + ph);
     const xn = tX(S.lt, wGeom);
@@ -532,9 +535,16 @@ import { costGrid, fitGibbs, densityAt, coldLimit, hullsOf, nearest, arcMasses, 
         const b = el.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top, lt = ltAt(e);
         let best = null, bd = 10;
         // the cold end: each point's own dot, by its column and its height (at the square's centre all
-        // four heights coincide); on the labels, by height (a label names its whole group)
-        if (x > wGeom.ml + wGeom.pw + 4) S.cold.contacts.forEach((c, j) => {
-          const d = x < wGeom.xLab - 3 ? Math.hypot(wGeom.colX(j) - x, wGeom.Y(c.w) - y) : Math.abs(wGeom.Y(c.w) - y) + 0.01 * j;
+        // four heights coincide); a label (either of its two lines) by its own contact, not by the height of
+        // a dot (labels are nudged apart, so a label's second line can sit at another point's height)
+        const lab = e.target.closest && e.target.closest("text[data-j]");
+        if (lab) best = +lab.dataset.j;
+        else if (x >= wGeom.xLab - 3) (wGeom.labs || []).forEach((L) => {
+          const d = y >= L.top && y <= L.bottom ? 0 : Math.min(Math.abs(y - L.top), Math.abs(y - L.bottom));
+          if (d < bd) { bd = d; best = L.j; }
+        });
+        else if (x > wGeom.ml + wGeom.pw + 4) S.cold.contacts.forEach((c, j) => {
+          const d = Math.hypot(wGeom.colX(j) - x, wGeom.Y(c.w) - y);
           if (d < bd) { bd = d; best = j; }
         });
         else {
@@ -592,9 +602,10 @@ import { costGrid, fitGibbs, densityAt, coldLimit, hullsOf, nearest, arcMasses, 
     $("circ-cap").innerHTML = `The cheapest spread with average point <i>m</i> at this temperature, drawn outward from the circle:
       the longer, the denser. Cooled, it gathers onto the red dots, the <i>atoms</i> of a cheapest mixture (dot area: weight, but never smaller than a visible dot;
       some cheapest mixture never needs more than three). In red, the piece of the roof that <i>m</i> is in. Drag the ring.`;
-    const quadAll = C.contacts.every((c) => c.quad);
+    const onKink = C.contacts.some((c) => c.well === "kink"), nearKink = C.contacts.some((c) => c.well !== "kink" && Number.isFinite(c.kinkDist) && !peakWidth(c, tau()));
     $("unr-cap").innerHTML = `Its density, 1 for the uniform spread. Cold, a peak at each atom, about √(<i>τ</i>/<i>g</i>″) wide if the
-      well is a parabola at the bottom${quadAll ? "" : " (the entropy’s wells at 0 and π are not, and there the node gives no width)"}.
+      well is a parabola at the bottom${onKink ? " (the entropy’s wells at 0 and π are not, and there the node gives no width)"
+        : nearKink ? " (close to the entropy’s kinks at 0 and π the page cannot check that here, and gives no width)" : ""}.
       <b class="idea">An atom’s weight is the area under its peak, not its height</b>: pick an atom to shade its share.`;
     $("price-cap").innerHTML = `Above the roof as the circle cools (hot left, cold right; both scales logarithmic): the price, which is
       the average cost plus <i>τ</i> times the spread’s distance from uniform, and the average cost alone. The price closes like

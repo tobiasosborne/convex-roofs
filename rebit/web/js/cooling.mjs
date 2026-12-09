@@ -135,8 +135,9 @@ export function checkWeights(w, ts, mx, my, tol = 1e-9) {
 }
 
 // The contacts of the roof's plane at m, the width of each well, and the weights cooling selects.
-// Returns { roof, contacts: [{ t, g2, quad, A, w, lo, hi }], tie, H, ok, certified, wOk }:
-//   quad = the well at t is a parabola at the bottom (quadraticWell);
+// Returns { roof, contacts: [{ t, g2, well, kinkDist, quad, A, w, lo, hi }], tie, H, ok, certified, wOk }:
+//   well = "parabola" | "kink" | "unsure" (wellOf), kinkDist = the distance to the cost's nearest kink;
+//   quad = the well at t is a parabola at the bottom (well === "parabola");
 //   w = selected cold weight; [lo, hi] = the range of that weight over all optimal mixtures;
 //   tie = more than one optimal mixture; H = Σ w log(w/A) (the τ-coefficient of the price);
 //   certified = the roof's two bounds agree (else no contacts, and nothing of the cold limit is drawn);
@@ -152,8 +153,8 @@ export function coldLimit(cost, mx, my, hull = null) {
   for (const A of roof.atoms) if (!ts.some((t) => Math.abs(Math.atan2(Math.sin(t - A.t), Math.cos(t - A.t))) < 1e-4)) ts.push(A.t);
   ts = ts.map(wrap).sort((p, q) => p - q);
   const C = ts.map((t) => {
-    const g2 = cost.d2(t) + P.b1 * Math.cos(t) + P.b2 * Math.sin(t);
-    return { t, g2, quad: quadraticWell(cost, P, t, g2), A: g2 > 0 ? 1 / Math.sqrt(TAU * g2) : Infinity, w: 0, lo: 0, hi: 0 };
+    const g2 = cost.d2(t) + P.b1 * Math.cos(t) + P.b2 * Math.sin(t), W = wellOf(cost, P, t, g2);
+    return { t, g2, well: W.well, kinkDist: W.kinkDist, quad: W.well === "parabola", A: g2 > 0 ? 1 / Math.sqrt(TAU * g2) : Infinity, w: 0, lo: 0, hi: 0 };
   });
   const quad = C.every((c) => c.quad);  // quadratic wells only (the entropy at 0, π is not)
   const used = (c) => roof.atoms.find((A) => Math.abs(Math.atan2(Math.sin(c.t - A.t), Math.cos(c.t - A.t))) < 1e-4);
@@ -174,16 +175,48 @@ export function coldLimit(cost, mx, my, hull = null) {
   return { roof, contacts: C, tie, H: wOk ? H : NaN, ok: quad && wOk, certified: true, wOk };
 }
 
-// Is the well of g = f − plane at its zero t a parabola at the bottom (g ≈ ½ g2 (θ − t)², g2 > 0 finite),
-// the hypothesis of the node's √τ width and of A = (2π g″)^{-1/2}? The derivative g2 alone cannot say: at
-// a zero where g″ is infinite (the entropy at 0 and π, where g ~ θ² log(1/θ)) a floating-point g″ can
-// come out finite (tan(π/2) is 1.6·10¹⁶ in floating point). So the well is also measured: its second
-// differences 2g(t ± h)/h² at h = 10⁻³ and 3·10⁻³ must both agree with g2 to 2 % (for a smooth cost
-// they differ from it by about h² g⁗/12; for θ² log(1/θ) by the change of log(1/h), about 15 %).
-export function quadraticWell(cost, P, t, g2) {
+// The angles where the cost is not twice differentiable: the entropy's kinks at 0 and π (there f″ = +∞:
+// near 0, f ≈ (θ²/4 ln 2) log(1/θ²)); the trigonometric costs have none. Known from the cost, not measured.
+export const kinksOf = (cost) => (cost.kind === "ent" ? [0, Math.PI] : []);
+const angDist = (a, b) => Math.abs(Math.atan2(Math.sin(a - b), Math.cos(a - b)));
+
+// What kind of well the plane's gap g = f − plane has at its zero t (Statement 4 needs the hypothesis
+// "a parabola at the bottom", g ≈ ½ g″ (θ − t)² with 0 < g″ < ∞, for the √τ width and A = (2π g″)^{-1/2}):
+//   "kink"     t is a kink of the cost (kinksOf, to rounding, 10⁻¹⁵): g″ is infinite, not a parabola
+//              (for the entropy: m on its real axis, where its contacts lie within 3·10⁻¹⁸ of 0 and π;
+//              r4/kinkdist.mjs). Decided from the cost and the contact alone.
+//   "parabola" t is a smooth point and the well, measured, is one (quadraticWell, with steps that stay
+//              on t's side of the nearest kink: at most an eighth of the way to it).
+//   "unsure"   anything else: a smooth point whose measurement fails or would need steps too small to
+//              trust (a kink closer than 8·10⁻⁵), or g″ outside (10⁻⁶, 10⁶). The page then says nothing.
+export function wellOf(cost, P, t, g2) {
+  const kinkDist = Math.min(Infinity, ...kinksOf(cost).map((k) => angDist(t, k)));
+  if (kinkDist < 1e-15) return { well: "kink", kinkDist };
+  const h = Math.min(1e-3, kinkDist / 8);
+  if (h < 1e-5) return { well: "unsure", kinkDist };
+  return { well: quadraticWell(cost, P, t, g2, h) ? "parabola" : "unsure", kinkDist };
+}
+
+// Does the well of g = f − plane at its zero t, measured, look like the parabola ½ g2 (θ − t)²? Its second
+// differences 2g(t ± h)/h² at steps h and 3h (default 10⁻³) must both agree with g2 to 2 % (for a smooth
+// cost they differ from it by about h² g⁗/12; for θ² log(1/θ) by the change of log(1/h), about 15 %). The
+// steps must not reach a kink (wellOf chooses them): a step across one measures the kink, not the well.
+export function quadraticWell(cost, P, t, g2, h0 = 1e-3) {
   if (!(g2 > 1e-6 && g2 < 1e6)) return false;
   const g = (u) => cost.f(u) - P.a - P.b1 * Math.cos(u) - P.b2 * Math.sin(u);
-  return [1e-3, 3e-3].every((h) => Math.abs((g(t + h) + g(t - h) - 2 * g(t)) / (h * h) / g2 - 1) < 0.02);
+  return [h0, 3 * h0].every((h) => Math.abs((g(t + h) + g(t - h) - 2 * g(t)) / (h * h) / g2 - 1) < 0.02);
+}
+
+// What the page may say of the peak at contact c (from coldLimit) at temperature tau:
+//   { width }             about √(τ/g″) wide: the well is a parabola and the peak lies well inside the
+//                         smooth part around t (width at most a quarter of the way to the nearest kink);
+//   { notParabola: true } t is a kink (the entropy on its real axis): no width, and the node gives none;
+//   null                  unsure: say nothing.
+export function peakWidth(c, tau) {
+  if (c.well === "kink") return { notParabola: true };
+  if (c.well !== "parabola") return null;
+  const width = Math.sqrt(tau / c.g2);
+  return width <= c.kinkDist / 4 ? { width } : null;
 }
 
 // Is m strictly inside the convex polygon with corners at these angles (sorted)?

@@ -562,3 +562,45 @@ phone and 8.7 against 8.74 on the desktop; no page errors. Shots retaken (`scrat
 and three new ones at 360 px (`shoot-r3.py`): `bosons-ent-product.png`, `bosons-ent-product-read.png`,
 `bosons-levels-c4-phone.png`, `bosons-matrices-phone.png`. Findings 2's "mixed" suggestion and 6, 10's label
 contact and 11 were not in this round's task and are unchanged. Status: r3, not yet reviewed.
+
+## Cooling, critique r3: what changed
+
+Round 4 against `reviews/critic-web-cooling-r3.md` (Astra, 8.5/10, two blocking); round 3 was the last critique,
+so this round is checked by the critic's own probes, not reviewed again. The r3 page and its sources are kept in
+`scratch/rebit-web-cooling/r4/before.html` and `r4/before-js/`. Two new tests, sections 8 and 9 of
+`test/rebit/web/cooling.test.mjs`, fail on the r3 page and pass now: run on a copy of the tree with the r3 sources
+and page (`r4/before-tree/`), 9 pass and 3 fail (`r4/tests-before.txt`); on this page 12 of 12 pass
+(`r4/tests-after.txt`).
+
+1. **Finding 4, between grid points.** "Well not a parabola" is now decided from the cost and the contact, not
+   from difference steps. `cooling.mjs` gives each contact a kind of well (`wellOf`): `kink` when the contact
+   is one of the cost's kinks (`kinksOf`: the entropy at 0 and π; the trigonometric costs have none), which
+   for the entropy means *m* on its real axis (there the contacts lie on the kinks to rounding,
+   `r4/kinkdist.txt`); otherwise the curvature check runs with steps that stay on the contact's side of the
+   nearest kink (at most an eighth of the way), and the well is `parabola` if it passes, `unsure` if it fails
+   or would need steps too small to trust. What plate 2 may say (`peakWidth`): the sentence only at a kink;
+   a width only for a checked parabola whose peak, √(τ/g″), is at most a quarter of the way to the nearest
+   kink; else nothing, and the caption says that close to the kinks the page cannot check. At the critic's
+   keyboard state (Im *m* = −0.00054945) both contacts are smooth wells of curvature 10.387, but at τ = 10⁻⁴ the
+   peak is wider than its distance to the kink, so the page draws no width and no sentence.
+2. **New, label hover.** Each two-line end label of plate 4 now carries its contact (`data-j`) and its own band
+   of height; pointing at either line lights that contact (the r3 page went by the height of the nearest dot, and
+   labels are nudged apart, so the second line of "0.05 / at 1.75π" sat at the height of 1.25π). For cos 4θ at
+   *m* = 0.69 + 0.64i, either line lights 1.75π with shaded area 0.047 at 1280, 360 and 320 px.
+
+**Checks (2026-12-09).** `node rebit/web/build.mjs cooling`; `node --test test/rebit/web/roof.test.mjs
+test/rebit/web/bosons.test.mjs test/rebit/web/cooling.test.mjs` (36/36, `r4/page-tests.txt`); `node
+print/check/single.mjs print/out/artifacts/rebit-cooling.html` (rules 1–9, `r4/single.txt`). The critic's two
+r3 probes, copied to `scratch/rebit-web-cooling/r4/critic/` (paths only changed): `nearby.json` has no
+"not a parabola" and no width at the keyboard state or at Im *m* = 0.001–0.004 (the sentence stays at Im *m* = 0),
+and every hovered end label at 320, 360 and 1280 px lights its own angle (on the r3 page 1 of 12 did, wrongly);
+`label-hover.json` lights 1.75π with shaded area 0.047 at all three widths. The round-3 probe (`r4/probe-r3.py`,
+`r4/probe-r4.txt`) and the critic's four round-2 probes (`r4/critic-r2/`) pass as before (links and edge cases
+identical to round 3; the inspection differs only in its mid-animation snapshot). `shoot.py` into `r4/shots/`:
+no console errors; every existing shot is unchanged (at most 4 pixels of anti-aliasing), so none was replaced;
+three new ones: `shots/cooling-near-axis.png` (plate 2 at the critic's keyboard state),
+`cooling-label-hover-320.png` and `cooling-label-hover-1280.png` ("at 1.75π" pointed at).
+
+Left open (not in this round's task): the last end label of plate 4 ("<0.01 / at 1.25π" for cos 4θ at
+0.69 + 0.64i) ends a little below the plot box, inside the figure (`r4/critic/nearby.json`, field `bottom`; flagged `clipped`, as in
+round 3); the two round-3 open items (the quartic's legend over "uniform"; the square's shared trace) are unchanged.

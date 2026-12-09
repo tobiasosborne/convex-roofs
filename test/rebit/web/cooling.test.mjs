@@ -33,13 +33,21 @@
 //    per-well test, and the page's own test read the entropy's floating-point g″ at π as finite): the entropy at
 //    m = ±0.2 (and on its whole real axis) touches at 0 and π, and neither well counts as a parabola at the
 //    bottom, so the page states no √τ width there; every contact of the five trigonometric costs on the grid does.
+// 8. Critique r3 (reviews/critic-web-cooling-r3.md), finding 4 between grid points (failed on the r3 page: its
+//    contacts had no notion of a kink, and fixed difference steps crossed the entropy's kink at π): the sentence
+//    "not a parabola" only on a kink, nothing where the check is unsure.
+// 9. Critique r3 in the browser (headless Chrome; failed on the r3 page, scratch/rebit-web-cooling/r4/before.html):
+//    finding 4 on the critic's keyboard path, and the new finding: either line of a plate-4 end label lights its own
+//    point, at 1280, 360 and 320 px.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, existsSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
+import { spawnSync } from "node:child_process";
 import { EXAMPLES, trigCost, buildHull, specPoints } from "../../../rebit/web/js/roof.mjs";
 import { costGrid, fitGibbs, densityAt, coldLimit, arcMasses, leadingGap, vonMises, vonMisesK, WELLS, hullsOf, checkWeights, maxEntWeights, ROOF_TOL, quadraticWell } from "../../../rebit/web/js/cooling.mjs";
+import * as CM from "../../../rebit/web/js/cooling.mjs";
 import { inlineMaths, inlineApp } from "../../../rebit/web/build.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "../../..");
@@ -265,4 +273,129 @@ test("critique r2, finding 4: a width only where the well is a parabola at the b
   assert.ok(quadraticWell(par, flat, 0, 1));
   const steep = { f: (t) => { const u = Math.abs(Math.sin(t / 2)); return u ? -u * u * Math.log(u) : 0; } };
   assert.ok(!quadraticWell(steep, flat, 0, 52), "a well steeper than a parabola, read with a finite g″");
+});
+
+// 8 ─────────────────────────────────────────────────────────────────────────────────────────────
+// Critique r3 (reviews/critic-web-cooling-r3.md), finding 4, between grid points. The sentence "well not a
+// parabola" belongs only to a contact on a kink of the cost (the entropy at 0 and π, i.e. on its real axis,
+// where rb-analysis Statement 4's hypothesis fails); it is decided from the cost and the contact, not from
+// difference steps. Near a kink the curvature check is run with steps that stay on the contact's side of it,
+// and a width is stated only where that check passes and the peak lies well inside the checked part; else
+// nothing. The critic's state: the keyboard path to m = 0.94478 − 0.00054945i, τ = 10⁻⁴, whose contacts
+// (sin θ = Im m) are smooth wells of curvature 10.387 that r3 labelled "not a parabola".
+test("critique r3, finding 4: 'not a parabola' only on the entropy's real axis, nothing where unsure", () => {
+  const peakWidth = CM.peakWidth;
+  assert.equal(typeof peakWidth, "function", "cooling.mjs states what may be said of a peak (peakWidth)");
+  const { cost, hull } = get("ent"), H = hullsOf(cost, hull);
+  const exact = (t) => -1 / Math.LN2 - Math.log2(Math.abs(Math.tan(t / 2))) / Math.cos(t);  // g″ off the axis (sin θ = Im m)
+  const offAxis = [[0.9447801802753358, -0.0005494547078593731], [-0.2, 0.001], [-0.2, -0.002], [0.5, 1e-7], [0.3, -1e-9], [-0.6, 0.004]];
+  for (const [x, y] of offAxis) {
+    const C = coldLimit(cost, x, y, H);
+    assert.ok(C.certified && C.contacts.length === 2, `entropy at ${x},${y}: two contacts`);
+    for (const c of C.contacts) {
+      assert.ok(Math.abs(Math.sin(c.t) - y) < 1e-7, `entropy at ${x},${y}: contact ${c.t} has sin θ = Im m`);
+      assert.notEqual(c.well, "kink", `entropy at ${x},${y}: the contact ${c.t} is not on a kink`);
+      for (const tau of [1e-4, 1e-3, 1e-2]) {
+        const P = peakWidth(c, tau);
+        assert.ok(!P || !P.notParabola, `entropy at ${x},${y}, τ ${tau}: "not a parabola" at the smooth contact ${c.t}`);
+        if (P) {
+          assert.ok(c.well === "parabola" && P.width <= c.kinkDist / 4, `entropy at ${x},${y}, τ ${tau}: width ${P.width} beside a kink ${c.kinkDist} away`);
+          assert.ok(Math.abs(c.g2 / exact(c.t) - 1) < 1e-4, `g″ ${c.g2} vs ${exact(c.t)}`);
+        }
+      }
+    }
+  }
+  // the critic's state itself: the peaks (√(τ/g″) ≈ 0.003) are wider than the distance to the kink: say nothing
+  const K = coldLimit(cost, 0.9447801802753358, -0.0005494547078593731, H);
+  for (const c of K.contacts) {
+    assert.ok(Math.abs(c.g2 / 10.387 - 1) < 1e-3, `curvature ${c.g2}`);
+    assert.equal(peakWidth(c, 1e-4), null, `at the critic's state the contact ${c.t} gets no width and no sentence`);
+  }
+  // on the real axis both contacts are kinks, at every temperature
+  for (const x of [-0.95, -0.2, 0, 0.2, 0.9]) for (const c of coldLimit(cost, x, 0, H).contacts) {
+    assert.equal(c.well, "kink", `entropy at ${x}: ${c.t}`);
+    for (const tau of [1e-4, 1e-2]) assert.ok(peakWidth(c, tau)?.notParabola === true, `entropy at ${x}: sentence at ${c.t}`);
+  }
+  // far from the axis the entropy's wells keep their width; the polynomial costs never meet a kink
+  for (const c of coldLimit(cost, 0.35, 0.2, H).contacts) assert.ok(peakWidth(c, 1e-4)?.width > 0, `entropy at 0.35 + 0.2i: ${c.t}`);
+  for (const key of ["sq", "c3", "c4", "q4", "wells"]) {
+    const { cost: f, hull: h } = get(key), Hf = hullsOf(f, h);
+    for (const [x, y] of [[0, 0], [0.35, 0.2], [-0.5, 0.4], [0.6, -0.1]]) for (const c of coldLimit(f, x, y, Hf).contacts) {
+      assert.equal(c.well, "parabola", `${key} at ${x},${y}: ${c.t}`);
+      assert.ok(peakWidth(c, 1e-4)?.width > 0, `${key} at ${x},${y}: width at ${c.t}`);
+    }
+  }
+});
+
+// 9 ─────────────────────────────────────────────────────────────────────────────────────────────
+// Critique r3 in the browser, on the built page (headless Chrome through the repository's Python playwright;
+// skipped where that is missing): (finding 4) the critic's keyboard path to the entropy near its real axis
+// prints neither "not a parabola" nor a width, and m = −0.2 still prints the sentence; (new) for cos 4θ at
+// m = 0.69 + 0.64i, τ = 10⁻⁴, pointing at either line of the plate-4 label "0.047 / at 1.75π" lights 1.75π
+// and plate 2 reports its own shaded area 0.047, at 1280 px (light) and 360 and 320 px (dark).
+const PROBE = String.raw`
+import json, sys
+from playwright.sync_api import sync_playwright
+url = sys.argv[1]
+def frame(p): p.evaluate('() => new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))')
+out = {}
+with sync_playwright() as pw:
+    b = pw.chromium.launch(channel='chrome')
+    p = b.new_page(viewport={'width':1280,'height':800}, reduced_motion='reduce')
+    p.goto(url); p.evaluate('document.fonts.ready')
+    p.locator('[data-k=wells]').click(); p.locator('[data-k=ent]').click(); p.locator('#tslider').press('End')
+    disc = p.locator('#v-circ')
+    for _ in range(10): disc.press('Shift+ArrowRight')
+    disc.press('Shift+ArrowUp'); disc.press('Shift+ArrowDown'); frame(p)
+    txt = lambda: p.evaluate("() => [...document.querySelectorAll('#v-unr text')].map(t=>t.textContent).join(' | ')")
+    out['keyboard'] = {'m': p.evaluate('() => coolingPage.state().m'), 'text': txt()}
+    p.evaluate("() => {coolingPage.setM(-0.2, 0)}"); frame(p)
+    out['axis'] = txt()
+    p.close()
+    out['hover'] = []
+    for w, scheme in [(1280,'light'),(360,'dark'),(320,'dark')]:
+        p = b.new_page(viewport={'width':w,'height':800}, color_scheme=scheme, reduced_motion='reduce')
+        p.goto(url); p.evaluate('document.fonts.ready')
+        p.evaluate("() => {coolingPage.setExample('c4');coolingPage.setM(.69,.64);coolingPage.setLt(-4)}"); frame(p)
+        p.locator('#v-wts').evaluate('e=>scrollTo(0,e.getBoundingClientRect().top+scrollY-105)'); frame(p)
+        label = p.locator('#v-wts svg > text').filter(has_text='1.75π')
+        boxes = p.evaluate("""() => { const t=[...document.querySelectorAll('#v-wts svg > text')].find(e=>e.textContent.includes('1.75π'));
+          const r=[], ts=t.querySelector('tspan'), a=t.getBoundingClientRect(), s=ts.getBoundingClientRect();
+          // line 1: the part of the text above its tspan; line 2: the tspan
+          r.push({x:a.x+Math.min(a.width,20)/2, y:(a.top+s.top)/2}); r.push({x:s.x+s.width/2, y:s.y+s.height/2}); return r; }""")
+        for k, pt in enumerate(boxes):
+            p.mouse.move(0, 0); frame(p)
+            p.mouse.move(pt['x'], pt['y']); frame(p)
+            out['hover'].append(dict(width=w, line=k+1, **p.evaluate("""() => { const s=coolingPage.state();
+              return {lit: s.hov===null?null:s.ts[s.hov]/Math.PI, area:[...document.querySelectorAll('#v-unr text')].map(t=>t.textContent).find(t=>t.startsWith('shaded area'))||null}; }""")))
+        p.close()
+    b.close()
+print(json.dumps(out))
+`;
+let probed = null;
+function probe(t) {
+  const py = join(root, ".venv/bin/python");
+  if (!existsSync(BUILT) || !existsSync(py)) { t.skip("needs the built page and .venv/bin/python with playwright"); return null; }
+  if (!probed) {
+    const r = spawnSync(py, ["-I", "-c", PROBE, pathToFileURL(BUILT).href], { encoding: "utf8", timeout: 180000 });
+    probed = r.status === 0 ? JSON.parse(r.stdout) : { error: r.stderr || String(r.error) };
+  }
+  if (probed.error && /ModuleNotFoundError|Executable doesn't exist|Failed to launch/.test(probed.error)) { t.skip(`no headless Chrome: ${probed.error.slice(-200)}`); return null; }
+  assert.ok(!probed.error, probed.error);
+  return probed;
+}
+test("critique r3 in the browser, finding 4: no 'not a parabola' on the critic's keyboard path near the axis", (t) => {
+  const out = probe(t);
+  if (!out) return;
+  assert.ok(Math.abs(out.keyboard.m.y + 0.00054945) < 1e-7, `keyboard path reached ${JSON.stringify(out.keyboard.m)}`);
+  assert.ok(!/not a parabola/.test(out.keyboard.text), `near the axis: ${out.keyboard.text}`);
+  assert.ok(!/ wide/.test(out.keyboard.text), `near the axis no width: ${out.keyboard.text}`);
+  assert.ok(/well not a parabola/.test(out.axis), `on the axis: ${out.axis}`);
+});
+test("critique r3 in the browser, new finding: either line of a plate-4 label lights its own point", (t) => {
+  const out = probe(t);
+  if (!out) return;
+  assert.equal(out.hover.length, 6);
+  const bad = out.hover.filter((h) => !(h.lit != null && Math.abs(h.lit - 1.75) < 1e-6 && h.area === "shaded area 0.047"));
+  assert.deepEqual(bad, [], "pointing at \"0.047 / at 1.75π\" lights 1.75π with shaded area 0.047");
 });
