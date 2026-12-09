@@ -1,0 +1,327 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="357.165354pt" height="136.8pt" viewBox="0 0 357.165354 136.8" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-09T10:06:56.590517</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.8, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 136.8 
+L 357.165354 136.8 
+L 357.165354 0 
+L 0 0 
+z
+" style="fill: #fbf5eb"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 15.211802 110.308666 
+L 349.685114 110.308666 
+L 349.685114 3.00024 
+L 15.211802 3.00024 
+z
+" style="fill: #fbf5eb"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <defs>
+       <path id="mef08d585b5" d="M 0 0 
+L 0 3 
+" style="stroke: #7a756c; stroke-width: 0.6"/>
+      </defs>
+      <g>
+       <use xlink:href="#mef08d585b5" x="15.211802" y="110.308666" style="fill: #7a756c; stroke: #7a756c; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="text_1">
+      <text style="font-size: 7px; font-family: 'League Spartan', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #45423d" x="15.211802" y="121.624447" transform="rotate(-0 15.211802 121.624447)">0</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2">
+      <g>
+       <use xlink:href="#mef08d585b5" x="182.448458" y="110.308666" style="fill: #7a756c; stroke: #7a756c; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="text_2">
+      <!-- $\pi$ -->
+      <g style="fill: #45423d" transform="translate(179.928458 121.624447)">
+       <text>
+        <tspan x="0" y="-0.203125" style="font-style: italic; font-size: 7px; font-family: 'TeX Gyre Schola'; fill: #45423d">π</tspan>
+       </text>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_3">
+      <g>
+       <use xlink:href="#mef08d585b5" x="349.685114" y="110.308666" style="fill: #7a756c; stroke: #7a756c; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <!-- $2\pi$ -->
+      <g style="fill: #45423d" transform="translate(345.205114 121.624447)">
+       <text>
+        <tspan x="0" y="-0.6875" style="font-size: 7px; font-family: 'TeX Gyre Schola'; fill: #45423d">2</tspan>
+        <tspan x="3.891998" y="-0.6875" style="font-style: italic; font-size: 7px; font-family: 'TeX Gyre Schola'; fill: #45423d">π</tspan>
+       </text>
+      </g>
+     </g>
+    </g>
+    <g id="text_4">
+     <!-- $\theta$ -->
+     <g style="fill: #45423d" transform="translate(180.423458 132.239994)">
+      <text>
+       <tspan x="0" y="-0.1875" style="font-style: italic; font-size: 7.5px; font-family: 'TeX Gyre Schola'; fill: #45423d">θ</tspan>
+      </text>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_4">
+      <defs>
+       <path id="m7cae1955da" d="M 0 0 
+L -3 0 
+" style="stroke: #7a756c; stroke-width: 0.6"/>
+      </defs>
+      <g>
+       <use xlink:href="#m7cae1955da" x="15.211802" y="105.298156" style="fill: #7a756c; stroke: #7a756c; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="text_5">
+      <text style="font-size: 7px; font-family: 'League Spartan', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #45423d" x="8.711802" y="107.706047" transform="rotate(-0 8.711802 107.706047)">−1</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_5">
+      <g>
+       <use xlink:href="#m7cae1955da" x="15.211802" y="63.543905" style="fill: #7a756c; stroke: #7a756c; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="text_6">
+      <text style="font-size: 7px; font-family: 'League Spartan', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #45423d" x="8.711802" y="65.951795" transform="rotate(-0 8.711802 65.951795)">0</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_6">
+      <g>
+       <use xlink:href="#m7cae1955da" x="15.211802" y="21.789653" style="fill: #7a756c; stroke: #7a756c; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="text_7">
+      <text style="font-size: 7px; font-family: 'League Spartan', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #45423d" x="8.711802" y="24.197544" transform="rotate(-0 8.711802 24.197544)">1</text>
+     </g>
+    </g>
+   </g>
+   <g id="line2d_7">
+    <path d="M 15.211802 21.789653 
+L 16.605441 21.918368 
+L 17.99908 22.303717 
+L 19.392719 22.943326 
+L 20.786358 23.833252 
+L 22.179996 24.968006 
+L 23.573635 26.340594 
+L 25.43182 28.525843 
+L 27.290005 31.094757 
+L 29.14819 34.01919 
+L 31.470922 38.125527 
+L 33.793653 42.666779 
+L 36.580931 48.580519 
+L 40.297301 57.012101 
+L 50.052772 79.522565 
+L 52.84005 85.360441 
+L 55.627328 90.661122 
+L 57.950059 94.573361 
+L 59.808244 97.323804 
+L 61.666429 99.704147 
+L 63.524614 101.688311 
+L 64.918253 102.903194 
+L 66.311892 103.875414 
+L 67.705531 104.598977 
+L 69.099169 105.069422 
+L 70.492808 105.283848 
+L 71.886447 105.240933 
+L 73.280086 104.940943 
+L 74.673725 104.385726 
+L 76.067363 103.578705 
+L 77.461002 102.524857 
+L 78.854641 101.230678 
+L 80.712826 99.145256 
+L 82.571011 96.669779 
+L 84.429196 93.831369 
+L 86.751928 89.820706 
+L 89.074659 85.360441 
+L 91.861936 79.522565 
+L 95.578307 71.153013 
+L 106.727417 45.568236 
+L 109.514695 39.894036 
+L 111.837426 35.604857 
+L 114.160157 31.793723 
+L 116.018342 29.133133 
+L 117.876527 26.849554 
+L 119.734712 24.968006 
+L 121.128351 23.833252 
+L 122.52199 22.943326 
+L 123.915629 22.303717 
+L 125.309268 21.918368 
+L 126.702906 21.789653 
+L 128.096545 21.918368 
+L 129.490184 22.303717 
+L 130.883823 22.943326 
+L 132.277462 23.833252 
+L 133.6711 24.968006 
+L 135.064739 26.340594 
+L 136.922924 28.525843 
+L 138.781109 31.094757 
+L 140.639294 34.01919 
+L 142.962026 38.125527 
+L 145.284757 42.666779 
+L 148.072035 48.580519 
+L 151.788405 57.012101 
+L 161.543876 79.522565 
+L 164.331154 85.360441 
+L 167.118432 90.661122 
+L 169.441163 94.573361 
+L 171.299348 97.323804 
+L 173.157533 99.704147 
+L 175.015718 101.688311 
+L 176.409357 102.903194 
+L 177.802996 103.875414 
+L 179.196635 104.598977 
+L 180.590273 105.069422 
+L 181.983912 105.283848 
+L 183.377551 105.240933 
+L 184.77119 104.940943 
+L 186.164829 104.385726 
+L 187.558467 103.578705 
+L 188.952106 102.524857 
+L 190.345745 101.230678 
+L 192.20393 99.145256 
+L 194.062115 96.669779 
+L 195.9203 93.831369 
+L 198.243031 89.820706 
+L 200.565763 85.360441 
+L 203.35304 79.522565 
+L 207.069411 71.153013 
+L 218.218521 45.568236 
+L 221.005799 39.894036 
+L 223.32853 35.604857 
+L 225.651261 31.793723 
+L 227.509446 29.133133 
+L 229.367631 26.849554 
+L 231.225816 24.968006 
+L 232.619455 23.833252 
+L 234.013094 22.943326 
+L 235.406733 22.303717 
+L 236.800372 21.918368 
+L 238.19401 21.789653 
+L 239.587649 21.918368 
+L 240.981288 22.303717 
+L 242.374927 22.943326 
+L 243.768566 23.833252 
+L 245.162204 24.968006 
+L 246.555843 26.340594 
+L 248.414028 28.525843 
+L 250.272213 31.094757 
+L 252.130398 34.01919 
+L 254.45313 38.125527 
+L 256.775861 42.666779 
+L 259.563139 48.580519 
+L 263.279509 57.012101 
+L 273.03498 79.522565 
+L 275.822258 85.360441 
+L 278.609536 90.661122 
+L 280.932267 94.573361 
+L 282.790452 97.323804 
+L 284.648637 99.704147 
+L 286.506822 101.688311 
+L 287.900461 102.903194 
+L 289.2941 103.875414 
+L 290.687738 104.598977 
+L 292.081377 105.069422 
+L 293.475016 105.283848 
+L 294.868655 105.240933 
+L 296.262294 104.940943 
+L 297.655932 104.385726 
+L 299.049571 103.578705 
+L 300.44321 102.524857 
+L 301.836849 101.230678 
+L 303.695034 99.145256 
+L 305.553219 96.669779 
+L 307.411404 93.831369 
+L 309.734135 89.820706 
+L 312.056867 85.360441 
+L 314.844144 79.522565 
+L 318.560514 71.153013 
+L 329.709625 45.568236 
+L 332.496902 39.894036 
+L 334.819634 35.604857 
+L 337.142365 31.793723 
+L 339.00055 29.133133 
+L 340.858735 26.849554 
+L 342.71692 24.968006 
+L 344.110559 23.833252 
+L 345.504198 22.943326 
+L 346.897837 22.303717 
+L 348.291476 21.918368 
+L 349.685114 21.789653 
+L 349.685114 21.789653 
+" clip-path="url(#p20fe7148d5)" style="fill: none; stroke: #161514; stroke-width: 1.4; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_8">
+    <path d="M 15.211802 63.543905 
+L 349.685114 63.543905 
+" clip-path="url(#p20fe7148d5)" style="fill: none; stroke: #7a756c; stroke-width: 0.6; stroke-linecap: round"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 15.211802 110.308666 
+L 15.211802 3.00024 
+" style="fill: none; stroke: #7a756c; stroke-width: 0.6; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 15.211802 110.308666 
+L 349.685114 110.308666 
+" style="fill: none; stroke: #7a756c; stroke-width: 0.6; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_8">
+    <!-- $f(\theta) = \cos 3\theta$ -->
+    <g style="fill: #45423d" transform="translate(107.390406 15.214653)">
+     <text>
+      <tspan x="0" y="-0.015625" style="font-style: italic; font-size: 7.5px; font-family: 'TeX Gyre Schola'; fill: #45423d">f</tspan>
+      <tspan x="4.994995" y="-0.015625" style="font-style: italic; font-size: 7.5px; font-family: 'TeX Gyre Schola'; fill: #45423d">θ</tspan>
+      <tspan x="34.558168" y="-0.015625" style="font-style: italic; font-size: 7.5px; font-family: 'TeX Gyre Schola'; fill: #45423d">θ</tspan>
+      <tspan x="2.497498" y="-0.015625" style="font-size: 7.5px; font-family: 'TeX Gyre Schola'; fill: #45423d">(</tspan>
+      <tspan x="9.014984" y="-0.015625" style="font-size: 7.5px; font-family: 'TeX Gyre Schola'; fill: #45423d">)</tspan>
+      <tspan x="12.845978" y="-0.015625" style="font-size: 7.5px; font-family: 'TeX Gyre Schola'; fill: #45423d">=</tspan>
+      <tspan x="18.724457" y="-0.015625" style="font-size: 7.5px; font-family: 'TeX Gyre Schola'; fill: #45423d">c</tspan>
+      <tspan x="22.054443" y="-0.015625" style="font-size: 7.5px; font-family: 'TeX Gyre Schola'; fill: #45423d">o</tspan>
+      <tspan x="25.804428" y="-0.015625" style="font-size: 7.5px; font-family: 'TeX Gyre Schola'; fill: #45423d">s</tspan>
+      <tspan x="30.388185" y="-0.015625" style="font-size: 7.5px; font-family: 'TeX Gyre Schola'; fill: #45423d">3</tspan>
+     </text>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p20fe7148d5">
+   <rect x="15.211802" y="3.00024" width="334.473312" height="107.308426"/>
+  </clipPath>
+ </defs>
+</svg>

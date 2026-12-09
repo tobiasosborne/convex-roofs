@@ -1,8 +1,9 @@
 # The house Markdown format
 
 Pandoc Markdown (pandoc 3, default extensions) with TeX maths, YAML front matter and fenced divs.
-It is what `print/tex2md` writes to `print/build/md/` today and what sources will be written in
-after the switch. Interfaces fixed by `print/PLAN.md`; this page settles the details.
+It is what `print/tex2md` writes to `print/build/md/` today, what sources will be written in
+after the switch, and what the rebit documents are written in now (native sources, below).
+Interfaces fixed by `print/PLAN.md`; this page settles the details.
 
 ## Deviations from and additions to PLAN.md
 
@@ -40,7 +41,8 @@ depends: "Dictionary entries on …"           # inline Markdown
 companion: "sh-reference"        # companion notes only
 doc: "dictionary"                # non-node documents: dictionary | summary | plan | overview | report
 shorttitle: "Dictionary"         # running head
-docnumber: "CR 1"                # identifier box (dictionary 1, summary 2, plan 3, overview 4)
+docnumber: "CR 1"                # identifier box; the renderer's table wins (below)
+pagetitle: "The rebit in brief"  # native documents: the <title> of the single-file page, 2 to 4 words
 date: "2026-12-08 (v3, …)"       # the date line, inline Markdown
 author: "…"                      # only if the source has one
 toc: true                        # only if the source asks for a table of contents
@@ -52,6 +54,59 @@ macros:                          # document-local maths macros, merged over prin
 
 Values are JSON-style double-quoted strings (valid YAML). Shared macros live in
 `print/macros.js` (Temml syntax, `#1` for arguments); `node print/macros_dump.mjs` prints them as JSON.
+
+**Document numbers** (the identifier box; `DOCS` in `print/render/render.mjs` is the one table,
+and a front-matter `docnumber` that differs is overruled with a warning): dictionary CR 1,
+summary CR 2, node collection CR 3, (CR 4 the survey report, not printed), plan CR 5, overview
+CR 6, the rebit paper CR 7, the rebit summary CR 8. The fixture of the native format is CR 0.
+
+## Native documents
+
+A native source is written in this format directly; no `.tex` is behind it and the converter does
+not touch it. The rebit documents are the first: `rebit/paper.md` (document `rebit-paper`, CR 7,
+page shape `journal`) and `rebit/summary.md` (`rebit-summary`, CR 8, shape `working`); the test
+document is `print/test/fixtures/native/fixture.md` (`native-fixture`). They are registered in
+`DOCS` of `print/render/render.mjs` (with `src:`), rendered straight from the source, and built
+with `bin/roofs-pdf rebit-summary` → `print/out/rebit-summary.pdf`; `--single` adds
+`print/out/artifacts/rebit-summary.html`. Their front matter is that of an ordinary document
+(`title`, `subtitle`, `date`, `pagetitle`, `macros`); `doc:` and `docnumber:` are not needed.
+Native nodes (`nodes/rb-*.md`) are node files as above (`id`, `title`, `status`, `depends`); the
+converter copies them into the collection, and the fidelity check reads them as their own source.
+A native document cites a node as `[rb-toeplitz]{.node}` and another node's display as
+`@rb-toeplitz:eq-name`.
+
+## Figures
+
+```markdown
+![The cost $\cos 3\theta$ over one turn. The line is the formula, sampled at 721 points.](figures/cost.svg){#fig-cost}
+
+… as @fig-cost shows (→ "Fig. 1"); the bare number: [-@fig-cost] (→ "1").
+```
+
+- An image alone in its paragraph, with an id `{#fig-name}`, is a numbered figure: "Fig. 1",
+  "Fig. 2", … in document order (per node in a node file). Its caption is the image's text, inline
+  Markdown with maths; the renderer sets it in the HTML under the picture (DESIGN.md §7).
+- The file is an SVG written by a script (for the rebit: `rebit/figures/`, from `runs/rebit/`).
+  Its path is read relative to the Markdown file, else relative to the repository root. The SVG
+  is inlined into the HTML (ids prefixed with the figure's id, its `<style>` scoped to it), so it
+  shows in print, on the web and in the single-file page.
+- Colours: only the palette's (`print/styles/tokens.css`, light values: `--c-*`, `--cat-*`,
+  `--seq-*`, `--div-*`); the renderer turns each into its custom property, so the figure follows
+  dark mode. Text: SVG text in the house faces (`design/figures/roofsfig.py` writes it so:
+  League Spartan, TeX Gyre Schola), mapped to the page's font stacks.
+- **The build fails** on a missing file, a file that is not an SVG, an SVG without a `viewBox`, a
+  colour that is not the palette's, text in another face, and an `@fig-…` that names no figure.
+  `--tolerant` turns the figure faults into warnings.
+- **Hooks, not built yet** (phase 2): attributes on the image are carried to the HTML as
+  `data-*` on the `<figure>`:
+  - `web="rebit/web/roof.html"`: an interactive page that takes the picture's place on the web;
+    in print the SVG is its static picture.
+  - `film="rebit/film/roof.mp4" url="https://…"`: a film; on the web the player takes the
+    picture's place; in print the SVG is its still, and the address `url` is printed under the
+    caption.
+  - `width="wide"`: the picture may use the outer margin as a wide display does.
+
+  Today every one of these shows the SVG in both media and changes nothing else.
 
 ## Blocks
 
@@ -93,7 +148,9 @@ Values are JSON-style double-quoted strings (valid YAML). Shared macros live in
   lists for `description` (`Term.` then `:   text`). Continuation lines are indented to the item
   text (at least four spaces).
 - **Tables**: pipe tables; the row before `\midrule`/`\hline` is the header; `p{0.47\textwidth}`
-  columns set relative widths through the dashes of the separator line.
+  columns set relative widths through the dashes of the separator line. A `|` in a cell's text is
+  written `\|`; inside maths (`$\|x\|$`, `$|x|$`) and code spans it stays as it is (pandoc keeps
+  those whole). The converter escapes a text `|` itself.
 - **Quotes**: `>`; code: `` `x` `` (from `\texttt`, `\verb`, `\path`); `[text]{.tt}` for
   typewriter text that holds markup; `[x]{.smallcaps}` (`\textsc`); `[x]{.sf}` (`\textsf`).
 

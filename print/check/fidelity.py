@@ -763,7 +763,7 @@ def extract_md(path: Path) -> Source:
                     i = j + 1
                     continue
         if c == "@" and (i == 0 or not text[i - 1].isalnum()):
-            m = re.match(r"@((?:[a-z][a-z0-9]*(?:-[a-z0-9]+)*:)?)((?:eq|sec|H)[-A-Za-z0-9_:.]*[A-Za-z0-9])", text[i:])
+            m = re.match(r"@((?:[a-z][a-z0-9]*(?:-[a-z0-9]+)*:)?)((?:eq|sec|H|fig|s\d|p\d+-s\d)(?:[-A-Za-z0-9_:.]*[A-Za-z0-9])?)", text[i:])
             if m:
                 # @eq-x, or @node:eq-x for a display of another node
                 out.refs.append(Ref("eq" if m.group(2).startswith("eq") else "ref", m.group(2), line_of(text, i)))
@@ -1129,7 +1129,19 @@ def documents() -> list[tuple[str, Path, str]]:
         docs.append(("overview", ROOT / "overview/overview.tex", "overview"))
     for nid, p in node_sources().items():
         docs.append((nid, p, "nodes"))
+    # native house Markdown (no .tex behind it): the source itself against its HTML, formula for
+    # formula (the rb-* nodes are native too and come in through node_sources above). The test
+    # fixture is checked when its HTML has been built.
+    for name, rel in NATIVE.items():
+        p = ROOT / rel
+        if p.exists() and (name != "native-fixture" or (BUILD / "print" / f"{name}.html").exists()):
+            docs.append((name, p, name))
     return docs
+
+
+# the native documents of print/render/render.mjs (DOCS[name].src)
+NATIVE = {"rebit-paper": "rebit/paper.md", "rebit-summary": "rebit/summary.md",
+          "native-fixture": "print/test/fixtures/native/fixture.md"}
 
 
 def load_source(path: Path) -> Source:
@@ -1227,7 +1239,8 @@ def check(names: list[str] | None, verbose: bool = False, html_dir: Path | None 
         files += sorted(site.rglob("*.html"))
     summary["html_files_scanned"] = len(files)
     summary["temml_errors"] = scan_errors(files)
-    summary["report_json"] = cross_check_report(html_dir / "report.json", results)
+    # the renderer's totals mean the whole build: compared only when every document is checked
+    summary["report_json"] = cross_check_report(html_dir / "report.json", results) if not names else []
     return results, summary
 
 

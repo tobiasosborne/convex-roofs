@@ -16,6 +16,7 @@
    cream paper; no element is filled with the field colour. */
 
 @import url("tokens.css");
+@import url("temml.css");
 @import url("doc.css");
 
 /* ── A. print size ───────────────────────────────────────────────────────── */
@@ -99,14 +100,10 @@ html, body { margin: 0; padding: 0; background: var(--c-paper); }
 .pagedjs_page .doc .pg-first { margin-top: 0 !important; }
 
 /* ── D. wide displays ─────────────────────────────────────────────────────────
-   OVERFLOW rule (DESIGN §6): a display wider than the measure may run into the outer margin up to
-   the margin-note width of its shape (journal 0.8 in, working 40 mm); paginate.js marks it
-   .pg-wide, on the side of the outer margin. Wider than that, the build fails and names it: the
-   source must break the display. Nothing is scaled. */
-.doc[data-shape="journal"] { --pg-wide-room: var(--page-journal-margin-note); }
-.doc[data-shape="working"] { --pg-wide-room: var(--page-working-margin-note); }
-.doc .pg-wide { width: calc(100% + var(--pg-wide-room, 0px)); max-width: none; }
-/* the outer margin is on the left of a journal verso, and always on the left of the one-sided
-   working page (its wide `inner` margin) */
-.pagedjs_left_page .doc[data-shape="journal"] .pg-wide,
-.doc[data-shape="working"] .pg-wide { margin-left: calc(-1 * var(--pg-wide-room, 0px)); }
+   The rule (DESIGN.md §6, the advisor's ruling of 2026-12-09) is applied by print/paginate.js,
+   which measures each display on its page: one wider than the measure is extended into the outer
+   margin (inline negative margin, class .pg-extended, --verso/--recto), up to 0.25 in from the
+   trimmed edge; one wider still is set smaller, to no less than 85 %, and listed in the build
+   report; one that would need less than 85 % fails the build, which names its source line.
+   This sheet only lets an extended display out of its box. */
+.doc .pg-extended { max-width: none; overflow: visible; }

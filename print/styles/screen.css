@@ -13,6 +13,7 @@
    Values only from tokens.css; literals are ratios and structural keywords. */
 
 @import url("tokens.css");
+@import url("temml.css");
 @import url("doc.css");
 
 :root {
@@ -152,6 +153,10 @@ a { color: inherit; }
 .site .doc .titleblock .dateline::before { content: none; }
 .doc .titleblock .title { font-size: clamp(calc(var(--web-body-px) * 1.8), 7.4vw, var(--f-title)); }
 .doc .equation, .doc math[display="block"], .doc table, .doc pre { max-width: 100%; overflow-x: auto; overflow-y: hidden; }
+/* a display wider than the screen scrolls sideways as a whole, its number with it, inside its own
+   box (the page itself never scrolls sideways): the formula keeps its natural width */
+.doc .equation > math { min-width: max-content; }
+.doc .equation:not(:has(> .eqno)) > math { min-width: 0; }
 .doc section.node + section.node { margin-top: calc(3 * var(--lead)); padding-top: calc(1 * var(--lead)); border-top: var(--rule-light) solid var(--c-ink); }
 
 .site-foot {

@@ -2,7 +2,8 @@
 // print/build.mjs — the PDFs of convex-roofs, from the HTML of print/build/print/<doc>.html.
 // Adapted from ~/Projects/PicoGPT.jl/print/build.mjs (one renderer: HTML → Paged.js → Chromium → PDF).
 //
-//   node print/build.mjs <doc> …          dictionary | nodes | summary | plan | overview
+//   node print/build.mjs <doc> …          dictionary | nodes | summary | plan | overview |
+//                                         rebit-paper | rebit-summary | native-fixture
 //   node print/build.mjs --all            every document whose HTML exists (overview only if it does)
 //
 // Flags: --proof (page PNGs + contact sheet)  --strict (warnings fail)  --keep-open
@@ -39,8 +40,8 @@ const OUTDIR = path.resolve(opt('out', path.join(HERE, 'out')));
 const WORKDIR = path.resolve(opt('work', path.join(HERE, '.work')));
 const STRICT = flag('strict');
 const TOLERANT = flag('tolerant'); // proofs while sources are in flux: unresolved references and Temml errors become warnings
-const DOCS = ['dictionary', 'nodes', 'summary', 'plan', 'overview'];
-const OPTIONAL = new Set(['overview']);
+const DOCS = ['dictionary', 'nodes', 'summary', 'plan', 'overview', 'rebit-paper', 'rebit-summary'];
+const OPTIONAL = new Set(['overview', 'rebit-paper', 'rebit-summary']); // built by --all only if their HTML exists
 const PROJECT = 'Convex roofs';
 
 const t0 = Date.now();
@@ -95,6 +96,7 @@ async function paginate(browser, base, doc, ctx) {
 		await page.evaluate(() => document.fonts.ready.then(() => null));
 		if (errors.length) throw new BuildError(`the page reported errors before pagination:\n  ${errors.join('\n  ')}`);
 		await page.addScriptTag({ path: path.join(HERE, 'node_modules', 'pagedjs', 'dist', 'paged.js') });
+		await page.addScriptTag({ path: path.join(HERE, 'render', 'eqtags.js') });
 		await page.addScriptTag({ path: path.join(HERE, 'paginate.js') });
 		const r = await page.evaluate((o) => window.__roofsPaginate(o), { ...opts, tolerant: TOLERANT });
 		if (r.error) throw new BuildError(r.error);
@@ -121,6 +123,8 @@ async function paginate(browser, base, doc, ctx) {
 	const d = result.diagnostics;
 	for (const w of d.warnings) ctx.warn(w);
 	for (const e of d.errors) ctx.error(e);
+	// a display too wide even at 85 % in the margin: the build fails and names its source line
+	for (const dsp of result.displays) if (dsp.fail) ctx.error(`${sourceLine(dsp)}: display ${dsp.id} on p. ${dsp.page} is too wide even in the margin: it would have to be set at ${dsp.need} % (the least allowed is 85 %); break it in the source: ${dsp.tex.slice(0, 80)}`);
 	if (ctx.errors.length) throw new BuildError(`layout errors:\n  ${ctx.errors.join('\n  ')}`);
 	const raw = await page.pdf({ preferCSSPageSize: true, printBackground: true, tagged: true, outline: false, displayHeaderFooter: false });
 	if (flag('keep-open')) { log('--keep-open: browser left running; Ctrl-C to quit'); await new Promise(() => {}); }
@@ -257,6 +261,23 @@ function proof(file, doc, work) {
 	log(`${doc}: proof → ${rel(dir)}/ (${thumbs.length} pages), ${rel(path.join(OUTDIR, `${doc}-contact.png`))}, ${rel(path.join(OUTDIR, `${doc}-p001.png`))}`);
 }
 
+// ── the source line of a display ─────────────────────────────────────────────────────
+// The display's TeX as written (its annotation) is looked up in its source file (data-source on
+// the article or the node section), whitespace and \label ignored: "file:line".
+function sourceLine(dsp) {
+	const file = dsp.source ? path.join(ROOT, dsp.source) : null;
+	if (!file || !fs.existsSync(file)) return dsp.source || '(source unknown)';
+	const text = fs.readFileSync(file, 'utf8');
+	const want = (dsp.src || '').replace(/\\label\{[^}]*\}/g, '').replace(/\s+/g, '').slice(0, 40);
+	if (!want) return dsp.source;
+	const map = [];
+	let squeezed = '';
+	for (let i = 0; i < text.length; i++) if (!/\s/.test(text[i])) { map.push(i); squeezed += text[i]; }
+	const k = squeezed.indexOf(want);
+	if (k < 0) return dsp.source;
+	return `${dsp.source}:${text.slice(0, map[k]).split('\n').length}`;
+}
+
 // ── one document ────────────────────────────────────────────────────────────────────
 async function build(browser, base, doc) {
 	const work = path.join(WORKDIR, doc);
@@ -293,7 +314,16 @@ async function build(browser, base, doc) {
 		report.scales = opts.scales;
 		report.xpages = opts.xpages;
 		report.webfonts = result.fonts;
-		for (const dsp of result.displays) if (dsp.scale || /too wide/.test(dsp.how)) ctx.warn(`p. ${dsp.page}: display ${dsp.id} ${dsp.how}: ${dsp.tex.slice(0, 80)}`);
+		// wide displays (DESIGN.md §6): extended into the margin, silently (OVERFLOW-html.md lists
+		// them); set smaller, to no less than 85 %, with a report line; below 85 %, an error that
+		// names the source line
+		report.scaled = [];
+		for (const dsp of result.displays) {
+			const at = sourceLine(dsp);
+			if (dsp.fail) continue; // failed in paginate() already
+			else if (/too wide/.test(dsp.how)) ctx.error(`${at}: display ${dsp.id} on p. ${dsp.page} did not settle (${dsp.how}): ${dsp.tex.slice(0, 80)}`);
+			else if (dsp.scale) report.scaled.push(`${at}: p. ${dsp.page}: display ${dsp.id} ${dsp.how}`);
+		}
 		await finish(raw, result, outFile);
 		report.fonts = checkFonts(outFile, ctx);
 		let text = '';
@@ -307,6 +337,7 @@ async function build(browser, base, doc) {
 		report.ok = !(STRICT && ctx.warnings.length);
 		writeReport();
 		log(`${doc}: wrote ${rel(outFile)}: ${result.pages} pages, ${report.kb} kB; ${ctx.warnings.length} warning(s); fonts: ${report.fonts.join(', ')}`);
+		for (const l of report.scaled) log(`${doc}: scaled (a report line, not a warning): ${l}`);
 		for (const w of ctx.warnings) console.warn(`\x1b[33m  ! ${doc}: ${w}\x1b[0m`);
 		if (STRICT && ctx.warnings.length) throw new BuildError(`--strict: ${ctx.warnings.length} warning(s) (list: ${rel(path.join(work, 'report.json'))})`);
 		return report;

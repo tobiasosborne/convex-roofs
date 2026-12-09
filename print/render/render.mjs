@@ -12,7 +12,9 @@
 //   buildAll(opts)               -> report                         (what the CLI --all does)
 //
 // CLI:  node print/render/render.mjs --all [--tolerant] [--md DIR] [--out DIR]
-//       node print/render/render.mjs --doc nodes|dictionary|summary|plan|overview [--tolerant]
+//       node print/render/render.mjs --doc <name> [--tolerant]
+//         <name>: nodes | dictionary | summary | plan | overview   (converted from .tex: print/build/md/)
+//                 rebit-summary | rebit-paper | native-fixture     (native house Markdown: DOCS[name].src)
 
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
@@ -38,14 +40,31 @@ const { MACROS, source: MACRO_SOURCE } = await loadMacros();
 export { MACROS, MACRO_SOURCE };
 
 // ── the printed documents ──────────────────────────────────────────────────
-// CR numbers as in design/specimens/build_print.py (CR 4 is the survey report, not printed here).
+// CR numbers as in design/specimens/build_print.py (CR 4 is the survey report, not printed here);
+// the rebit documents take the next two (waves/wave-04.md, ruling 3).
+// A document with `src` is native house Markdown (no .tex behind it): rendered from that file,
+// relative to the repository; the others come from the converter's output in print/build/md/.
 export const DOCS = {
 	dictionary: { docnumber: 'CR 1', shorttitle: 'Dictionary', shape: 'journal' },
 	summary: { docnumber: 'CR 2', shorttitle: 'Summary of the current state', shape: 'working' },
 	nodes: { docnumber: 'CR 3', shorttitle: 'Theory nodes', shape: 'journal' },
 	plan: { docnumber: 'CR 5', shorttitle: 'Argument plan', shape: 'working' },
 	overview: { docnumber: 'CR 6', shorttitle: 'Overview', shape: 'working' },
+	'rebit-paper': { docnumber: 'CR 7', shorttitle: 'Convex roofs on a circle', shape: 'journal', src: 'rebit/paper.md' },
+	'rebit-summary': { docnumber: 'CR 8', shorttitle: 'The rebit in brief', shape: 'working', src: 'rebit/summary.md' },
+	// the test document of the native format (print/test/fixtures/native/); never built by --all
+	'native-fixture': { docnumber: 'CR 0', shorttitle: 'Native format fixture', shape: 'working', src: 'print/test/fixtures/native/fixture.md', test: true },
 };
+/** The documents `--all` builds, in order: the converted ones, then the native ones whose source exists. */
+export const ALL_DOCS = ['nodes', 'dictionary', 'summary', 'plan', 'overview', 'rebit-paper', 'rebit-summary'];
+export const isNative = (name) => !!DOCS[name]?.src;
+
+export class FigureError extends Error {
+	constructor(doc, problems) {
+		super(problems.map((p) => `${doc}: figure: ${p}`).join('\n'));
+		this.name = 'FigureError';
+	}
+}
 
 export class MathError extends Error {
 	constructor(doc, errors) {
@@ -112,6 +131,9 @@ function makeTex(docName, macros, opts, errors, warnings) {
 				annotate: true,
 				wrap: display ? 'none' : 'tex',
 			});
+			// U+203E (overline) is not in Schola Math; U+00AF (macron) is, and draws the same bar
+			// (waves/wave-04.md, ruling 2). Only the MathML is changed, never the TeX annotation.
+			out = out.replace(/(<annotation\b[\s\S]*?<\/annotation>)|\u203E/g, (m, ann) => ann ?? '\u00AF');
 			if (original !== undefined && original !== src) {
 				// the annotation carries the TeX as written, not the numbered copy given to Temml
 				out = out.replace(/(<annotation encoding="application\/x-tex">)[\s\S]*?(<\/annotation>)/,
@@ -248,16 +270,121 @@ export function renderDoc(mdPath, opts = {}) {
 	meta.statusNote = fix(meta.statusNote);
 	for (const t of meta.toc ?? []) t.html = fix(t.html);
 	if (mathErrors.length && !opts.tolerant) throw new MathError(docName, mathErrors);
+	const figProblems = [];
+	body = inlineFigures(body, mdPath, figProblems);
+	if (figProblems.length) {
+		if (!opts.tolerant) throw new FigureError(docName, figProblems);
+		for (const p of figProblems) warnings.push(`${docName}: figure (tolerated): ${p}`);
+	}
 	const xr = (h) => resolveXrefs(h ?? '', { ...opts, mdRoot, nodeHref, self: isNode ? (opts.name ?? name) : null, selfTargets: meta.targets }, warnings, unresolved, docName);
 	body = xr(body);
 	if (meta.depends) meta.depends = xr(meta.depends);
 
 	const counts = { ...(meta.counts ?? {}), math: (body.match(/<math\b/g) ?? []).length + countMath(meta) };
 	if (isNode && !Array.isArray(meta.targets)) rememberTargets(mdPath, meta.targets);
-	const res = { body, meta, toc: meta.toc ?? [], warnings, unresolved, mathErrors, counts, name, docName, src: mdPath };
+	const res = { body, meta, toc: meta.toc ?? [], warnings, unresolved, mathErrors, counts, name, docName, src: mdPath, docKey: opts.docKey };
 	if (opts.registry && !isNode) resolveAcrossNodes(res, opts.registry, nodeHref, opts.xrefHref);
 	res.html = isNode ? nodeSection(res, opts) : docArticle(res, opts);
 	return res;
+}
+
+// ── figures: the SVG file inlined into the HTML ─────────────────────────────────
+// A figure's file is found relative to the Markdown file, else relative to the repository.
+// The SVG is inlined (so it shows in print and on the web, and in the single-file page): its
+// XML prolog, comments and metadata go; every id gets the figure's id as prefix (two figures may
+// both say id="p1"); its <style> rules are scoped to it; a colour that is a house token (the light
+// value of a --c-* or --cat-* property in print/styles/tokens.css) becomes var(--…), so the figure
+// follows dark mode and the page keeps every colour in a custom property. Any other colour is a
+// figure error (the build fails, unless --tolerant).
+let TOKEN_COLOURS = null;
+export function tokenColours() {
+	if (TOKEN_COLOURS) return TOKEN_COLOURS;
+	TOKEN_COLOURS = new Map();
+	const css = fs.readFileSync(path.join(PRINT, 'styles', 'tokens.css'), 'utf8');
+	const root = css.match(/(^|\n):root \{([\s\S]*?)\n\}/);
+	for (const m of (root?.[2] ?? '').matchAll(/(--(?:c|cat|seq|div)[\w-]*):\s*(#[0-9a-fA-F]{6})\b/g)) {
+		const hex = m[2].toLowerCase();
+		if (!TOKEN_COLOURS.has(hex)) TOKEN_COLOURS.set(hex, m[1]);
+	}
+	return TOKEN_COLOURS;
+}
+
+// the faces of the figure style (design/figures/roofsfig.py) → the page's font stacks
+const FIG_FONTS = {
+	'league spartan': 'var(--font-sans)', 'roofs sans': 'var(--font-sans)',
+	'tex gyre schola': 'var(--font-serif)', 'roofs serif': 'var(--font-serif)',
+	'tex gyre schola math': 'var(--font-math)', 'roofs math': 'var(--font-math)',
+	'courier prime': 'var(--font-mono)', 'roofs mono': 'var(--font-mono)',
+};
+
+export function findFigure(src, mdPath) {
+	for (const base of [path.dirname(path.resolve(mdPath)), REPO]) {
+		const f = path.resolve(base, src);
+		if (fs.existsSync(f)) return f;
+	}
+	return null;
+}
+
+export function inlineSvg(text, figId, problems = []) {
+	const colours = tokenColours();
+	const foreign = new Set();
+	let s = text.replace(/<\?xml[\s\S]*?\?>/g, '').replace(/<!DOCTYPE[\s\S]*?>/gi, '').replace(/<!--[\s\S]*?-->/g, '')
+		.replace(/<metadata[\s\S]*?<\/metadata>/g, '').trim();
+	if (!/^<svg\b/.test(s)) { problems.push(`${figId}: the file is not an SVG`); return ''; }
+	// ids
+	const ids = new Set([...s.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]));
+	const pre = (id) => (ids.has(id) ? `${figId}-${id}` : id);
+	s = s.replace(/(\sid=")([^"]+)"/g, (_, a, id) => `${a}${pre(id)}"`)
+		.replace(/url\(\s*#([^)\s]+)\s*\)/g, (_, id) => `url(#${pre(id)})`)
+		.replace(/((?:xlink:)?href=")#([^"]+)"/g, (_, a, id) => `${a}#${pre(id)}"`);
+	// <style>: scope every selector to this figure
+	s = s.replace(/(<style\b[^>]*>)([\s\S]*?)(<\/style>)/g, (_, a, css, b) => a +
+		css.replace(/<!\[CDATA\[|\]\]>/g, '').replace(/([^{}]+)\{/g, (__, sel) => sel.split(',').map((x) => `svg[data-fig="${figId}"] ${x.trim()}`).join(', ') + ' {') + b);
+	// colours: tokens → var(--…); presentation attributes move into the style attribute
+	const tok = (hex) => {
+		const h = hex.length === 4 ? '#' + [...hex.slice(1)].map((c) => c + c).join('').toLowerCase() : hex.toLowerCase();
+		const v = colours.get(h);
+		if (!v) { foreign.add(h); return hex; }
+		return `var(${v})`;
+	};
+	s = s.replace(/<(?![\/!?])([\w:-]+)((?:\s+[\w:-]+="[^"]*")*)\s*(\/?)>/g, (all, tag, attrs, close) => {
+		let style = '';
+		attrs = attrs.replace(/\s(fill|stroke|stop-color|flood-color|color)="(#[0-9a-fA-F]{3,6})"/g, (_, k, hex) => { style += `${k}: ${tok(hex)}; `; return ''; });
+		attrs = attrs.replace(/\sstyle="([^"]*)"/, (_, st) => { style += st.replace(/#[0-9a-fA-F]{6}\b|#[0-9a-fA-F]{3}\b/g, tok); return ''; });
+		return `<${tag}${attrs}${style ? ` style="${style.trim()}"` : ''}${close ? ' /' : ''}>`;
+	});
+	s = s.replace(/<style\b[^>]*>[\s\S]*?<\/style>/g, (st) => st.replace(/#[0-9a-fA-F]{6}\b|#[0-9a-fA-F]{3}\b/g, tok));
+	// text: the house figure style keeps labels as SVG text (svg.fonttype none) in the families'
+	// own names; on the page they are the stacks of the house faces, so no glyph falls back
+	const fam = (list) => {
+		const first = list.split(',')[0].trim().replace(/^['"]|['"]$/g, '').toLowerCase();
+		const v = FIG_FONTS[first];
+		if (!v) { problems.push(`${figId}: text in a face that is not a house face: ${list.trim()}`); return list; }
+		return v;
+	};
+	s = s.replace(/font-family:\s*([^;"]+)/g, (_, list) => `font-family: ${fam(list)}`)
+		.replace(/\sfont-family="([^"]+)"/g, (_, list) => ` style="font-family: ${fam(list)}"`);
+	// the root: its printed width is the most it is ever shown at; its height follows the viewBox
+	s = s.replace(/^<svg\b([^>]*)>/, (_, attrs) => {
+		const w = attrs.match(/\swidth="([^"]+)"/)?.[1];
+		if (!/\sviewBox=/.test(attrs)) problems.push(`${figId}: the SVG has no viewBox (it cannot be scaled to the measure)`);
+		attrs = attrs.replace(/\s(width|height)="[^"]*"/g, '');
+		const st = attrs.match(/\sstyle="([^"]*)"/)?.[1] ?? '';
+		attrs = attrs.replace(/\sstyle="[^"]*"/, '');
+		return `<svg${attrs} data-fig="${figId}" class="fig-svg" role="img" style="${w ? `max-width: ${w}; ` : ''}${st}">`;
+	});
+	if (foreign.size) problems.push(`${figId}: colours that are not house tokens: ${[...foreign].join(', ')} (draw with the palette of print/styles/tokens.css)`);
+	return s;
+}
+
+function inlineFigures(html, mdPath, problems) {
+	return html.replace(/<roofs-svg data-src="([^"]*)" data-fig="([^"]*)"><\/roofs-svg>/g, (_, srcEsc, fig) => {
+		const src = unescape(srcEsc);
+		const file = findFigure(src, mdPath);
+		if (!file) { problems.push(`${fig}: file not found: ${src} (looked beside ${path.relative(REPO, mdPath)} and in the repository root)`); return `<span class="figure-missing">${escHtml(src)}</span>`; }
+		if (!/\.svg$/i.test(file)) { problems.push(`${fig}: ${src}: only SVG figures are supported`); return ''; }
+		return inlineSvg(fs.readFileSync(file, 'utf8'), fig, problems);
+	});
 }
 
 // ── references to a label of another node: `@node:label` ─────────────────────
@@ -352,7 +479,7 @@ function nodeSection(r, opts) {
 		(notInDag ? ' <span class="status-note">(not a row of <code>dag.md</code>)</span>' : '') + '</dd>';
 	const dep = (m.companion ? `<dt>Companion of</dt><dd class="companion"><a class="ref ref-node" href="${escHtml((opts.nodeHref ?? '#%s').replace('%s', m.companion))}">${escHtml(m.companion)}</a></dd>` : '') +
 		(m.depends ? `<dt>Depends on</dt><dd class="depends">${m.depends}</dd>` : '');
-	return `<section class="node" id="${escHtml(id)}" data-status="${escHtml(status)}"${differs ? ` data-status-file="${escHtml(fileStatus)}"` : ''}${notInDag ? ' data-in-dag="false"' : ''}>\n` +
+	return `<section class="node" id="${escHtml(id)}" data-status="${escHtml(status)}"${differs ? ` data-status-file="${escHtml(fileStatus)}"` : ''}${notInDag ? ' data-in-dag="false"' : ''} data-source="${escHtml(path.relative(REPO, r.src))}">\n` +
 		`<header class="nodehead"><span class="node-id">${escHtml(id)}</span>` +
 		`<h2 class="node-title" id="${escHtml(id)}-title">${m.titleHtml ?? escHtml(id)}</h2>` +
 		`<dl class="node-meta"><dt>Status</dt>${statusDd}${dep}</dl></header>\n` +
@@ -517,20 +644,21 @@ function titleBlock(r, info) {
 }
 
 function docArticle(r, opts) {
-	const name = r.meta.doc ?? r.name;
+	const name = r.docKey ?? opts.docKey ?? r.meta.doc ?? r.name;
 	const info = DOCS[name] ?? { docnumber: r.meta.docnumber ?? '', shorttitle: r.meta.shorttitle ?? r.meta.title ?? name, shape: 'working' };
 	if (r.meta.docnumber && DOCS[name] && r.meta.docnumber.replace(/\s+/g, ' ') !== info.docnumber) {
 		r.warnings.push(`${name}: front matter docnumber "${r.meta.docnumber}" differs from ${info.docnumber}; ${info.docnumber} used`);
 	}
 	const shorttitle = r.meta.shorttitle ?? info.shorttitle;
 	const contents = opts.contents ?? docContents(r.toc ?? [], /^(true|yes|1)$/i.test(r.meta.wantToc ?? ''));
-	return `<article class="doc" data-doc="${escHtml(name)}" data-shape="${info.shape}" data-shorttitle="${escHtml(shorttitle)}">\n` +
+	const source = r.src ? ` data-source="${escHtml(path.relative(REPO, r.src))}"` : '';
+	return `<article class="doc" data-doc="${escHtml(name)}" data-shape="${info.shape}" data-shorttitle="${escHtml(shorttitle)}"${source}>\n` +
 		titleBlock(r, info) + '\n' + (contents ? contents + '\n' : '') + r.body.trim() + '\n</article>';
 }
 
 // ── print documents ─────────────────────────────────────────────────────────
 function standalone(r) {
-	const name = r.meta.doc ?? r.name;
+	const name = r.docKey ?? r.meta.doc ?? r.name;
 	const info = DOCS[name] ?? {};
 	const title = `${info.docnumber ?? ''} ${(r.meta.title ?? info.shorttitle ?? name).replace(/<[^>]+>/g, '')}`.trim();
 	return '<!doctype html>\n<html lang="en" data-direction="series">\n<head>\n<meta charset="utf-8">\n' +
@@ -545,7 +673,13 @@ export function printDocument(name, opts = {}) {
 	const mdRoot = opts.mdRoot ?? path.join(BUILD, 'md');
 	let r;
 	if (name === 'nodes') r = renderCollection(path.join(mdRoot, 'nodes'), { ...opts, mdRoot });
-	else r = renderDoc(path.join(mdRoot, `${name}.md`), { ...opts, mdRoot, kind: 'doc', name });
+	else if (isNative(name)) {
+		// native house Markdown: the source itself; references to nodes resolve against the
+		// collection in mdRoot (the converter copies native nodes/rb-*.md there too)
+		const src = path.join(REPO, DOCS[name].src);
+		if (!fs.existsSync(src)) throw new Error(`${name}: the source ${DOCS[name].src} does not exist`);
+		r = renderDoc(src, { ...opts, mdRoot, kind: 'doc', name, docKey: name });
+	} else r = renderDoc(path.join(mdRoot, `${name}.md`), { ...opts, mdRoot, kind: 'doc', name });
 	r.page = standalone(r);
 	return r;
 }
@@ -576,10 +710,11 @@ export function buildAll(opts = {}) {
 	};
 	copyAssets(outRoot, report.warnings);
 	let registry = null;
-	for (const name of ['nodes', 'dictionary', 'summary', 'plan', 'overview']) {
-		const exists = name === 'nodes' ? fs.existsSync(path.join(mdRoot, 'nodes')) : fs.existsSync(path.join(mdRoot, `${name}.md`));
+	for (const name of opts.only ?? ALL_DOCS) {
+		const exists = name === 'nodes' ? fs.existsSync(path.join(mdRoot, 'nodes'))
+			: isNative(name) ? fs.existsSync(path.join(REPO, DOCS[name].src)) : fs.existsSync(path.join(mdRoot, `${name}.md`));
 		if (!exists) {
-			if (name !== 'overview') report.warnings.push(`${name}: no Markdown in ${path.relative(REPO, mdRoot)}; not built`);
+			if (name !== 'overview' && !isNative(name)) report.warnings.push(`${name}: no Markdown in ${path.relative(REPO, mdRoot)}; not built`);
 			continue;
 		}
 		const entry = { file: `print/${name}.html` };
@@ -605,6 +740,7 @@ export function buildAll(opts = {}) {
 			entry.ok = false;
 			entry.error = e.message;
 			if (e instanceof MathError) report.mathErrors.push(...e.errors);
+			else if (e instanceof FigureError) report.warnings.push(e.message);
 			else report.warnings.push(`${name}: ${e.message}`);
 		}
 		report.docs[name] = entry;
@@ -633,6 +769,9 @@ function main(argv) {
 	if (doc) {
 		try {
 			const r = printDocument(doc, opts);
+			const assetWarnings = [];
+			copyAssets(opts.outRoot ?? BUILD, assetWarnings);
+			for (const w of assetWarnings) console.warn(`\x1b[33mwarn\x1b[0m ${w}`);
 			const outDir = path.join(opts.outRoot ?? BUILD, 'print');
 			fs.mkdirSync(outDir, { recursive: true });
 			fs.writeFileSync(path.join(outDir, `${doc}.html`), r.page);

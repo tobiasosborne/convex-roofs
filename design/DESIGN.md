@@ -170,10 +170,18 @@ Cycle) stay in the tokens for those directions.
   inline formula and the punctuation after it never part at a line end (`.math-punct`).
 - **Equations** are centred on the measure and numbered flush right in parentheses in the text
   face: "(3)". The nodes cite equations by number (the IRE habit, shannon.md §For the design 4).
-- **Wide displays.** A display wider than the measure may run into the outer margin up to the
-  margin-note width of its shape (0.8 in on the journal page, 40 mm into the left margin of the
-  working page); `paginate.js` marks it `.pg-wide`. Anything wider fails the build and is named:
-  the source must break the display. Nothing is ever scaled down (`specimens/OVERFLOW.md`).
+- **Wide displays** (the advisor's ruling, 2026-12-09). A display wider than the measure extends
+  into the outer margin (the left of a verso and the right of a recto on the journal page; the
+  wide left margin of the working page), up to 0.25 in from the trimmed edge. If it still does not
+  fit, it is set smaller, to no less than 85 % of its size, and the build report gets a line naming
+  its source line, page and size; this is not a warning. A display that would need less than 85 %
+  fails the build, which names its source line: the source gets a line break. `print/paginate.js`
+  applies the rule, `print/build.mjs` reports it, `print/styles/print.css` §D only lets an extended
+  display out of its box. On the web a display wider than the screen scrolls sideways inside its
+  own box, its number with it; the page never does.
+- **Numbers of multi-line displays** (`align`, `gather`) sit flush right like the others; Temml
+  puts them in a column of the formula, and `print/render/eqtags.js` spreads that column to the
+  measure (Chromium ignores the table width Temml asks for).
 - **Statements.** "**Statement** (title). …" with the label in the sans, bold, and roman text.
   Remarks have an italic label. The QED mark is a small square in ink_3, flush right under the
   proof.
@@ -202,9 +210,15 @@ the generated `roofs.mplstyle` and returns the tokens.
   sans too (`rf.logticks`); maths in labels is in the text face's italic.
 - **Labels, not legends.** Every series is named at its end or at a clear spot (`rf.label`), in its
   own hue. A legend box is allowed only when there are more than four series in small multiples.
-- **Captions** are set in the HTML, not in the figure: "Fig. 3  …", left-aligned in the sans at the
-  small size, saying what the marks are (that the dots are medians, that the band is the range over
-  runs, how many runs).
+- **Captions** are set in the HTML, not in the figure: "**Fig. 3**  …", under the picture,
+  left-aligned in the sans at the small size (the label bold, in ink; the words in ink_2), saying
+  what the marks are (that the dots are medians, that the band is the range over runs, how many
+  runs). Figures are numbered in document order and cited as "Fig. 3" (`@fig-name`).
+- **In the documents** a figure is an SVG file written by a script (`print/FORMAT.md`, "Figures"),
+  inlined into the HTML, so the same picture is in the PDF, on the web page and in the single-file
+  page. It is shown at its drawn width or the measure, whichever is less. Its colours must be the
+  palette's (the renderer turns each into the matching custom property, so the figure follows dark
+  mode, and refuses any other colour); its text stays text, in the house faces.
 - **Block diagrams** use the grammar of Shannon's Fig. 1 (`rf.block`, `rf.arrow`): empty boxes with
   one uniform rule, small solid arrowheads, orthogonal arrows, labels in small sans capitals outside
   the boxes, no fill and no colour; the accent marks only the one thing the figure is about.

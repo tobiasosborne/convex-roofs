@@ -65,6 +65,25 @@ def read_dag(path: Path = REPO / "dag.md") -> list[dict]:
     return rows
 
 
+def escape_cell_pipes(cell: str) -> str:
+    """A `|` in the text of a pipe-table cell would end the cell: write it `\\|`. Pipes inside
+    inline maths (`$…$`) and code spans are left alone (pandoc keeps those spans whole), and a
+    pipe that is already escaped stays as it is."""
+    out, i, n = [], 0, len(cell)
+    while i < n:
+        c = cell[i]
+        if c == "\\" and i + 1 < n:
+            out.append(cell[i:i + 2]); i += 2; continue
+        if c in "$`":
+            run = len(cell[i:]) - len(cell[i:].lstrip(c))
+            j = cell.find(c * run, i + run)
+            if j > 0:
+                out.append(cell[i:j + run]); i = j + run; continue
+        out.append("\\|" if c == "|" else c)
+        i += 1
+    return "".join(out)
+
+
 # ── tokens ───────────────────────────────────────────────────────────────────────────────────
 
 @dataclass
@@ -101,8 +120,8 @@ MD_ESCAPE = set("*_[]<>|@`\\$#^~")
 DOCS = {  # non-node documents: front-matter defaults
     "dictionary": {"shorttitle": "Dictionary", "docnumber": "CR 1"},
     "summary": {"shorttitle": "Summary", "docnumber": "CR 2"},
-    "plan": {"shorttitle": "Plan", "docnumber": "CR 3"},
-    "overview": {"shorttitle": "Overview", "docnumber": "CR 4"},
+    "plan": {"shorttitle": "Plan", "docnumber": "CR 5"},
+    "overview": {"shorttitle": "Overview", "docnumber": "CR 6"},
     "report": {},
 }
 PROT_OPEN, PROT_CLOSE = "\x01", "\x02"   # protect generated maths/code from line-start escaping
@@ -1539,7 +1558,7 @@ class Converter:
         pending_rule_after = False
 
         def cell(end):
-            return " ".join(self.convert_span((cell_start, end)).split("\n")).strip()
+            return escape_cell_pipes(" ".join(self.convert_span((cell_start, end)).split("\n")).strip())
 
         while self.i < b:
             t = self.next()

@@ -348,6 +348,12 @@
   break-inside: avoid;
 }
 .doc .equation > math { grid-column: 2; margin: 0; min-width: 0; }
+/* a multi-line display (align, gather) carries its numbers inside the MathML (Temml's \tag
+   column): it takes the whole measure, so that Temml centres the lines and sets the tags flush
+   right; the anchors of its cited lines take no room */
+.doc .equation { position: relative; }
+.doc .equation > .eq-anchor { position: absolute; top: 0; left: 0; }
+.doc .equation:not(:has(> .eqno)) > math { grid-column: 1 / -1; width: 100%; }
 .doc .equation > .eqno {
   grid-column: 3;
   justify-self: end;
@@ -445,6 +451,17 @@
 .doc figure { margin: calc(0.8 * var(--lead)) 0; break-inside: avoid; }
 .doc figure img, .doc figure svg { display: block; max-width: 100%; height: auto; }
 .doc figcaption { margin: calc(0.4 * var(--lead)) 0 0; }
+/* numbered figures (DESIGN §7): the picture at its printed width or the measure, whichever is
+   less, flush left; under it "Fig. 3" in the sans, bold, ink, then the caption in the sans at the
+   small size, ink_2. The SVG is inline: its colours are the palette's custom properties, so it
+   follows dark mode. */
+.doc figure.figure { margin: calc(1 * var(--lead)) 0 calc(0.9 * var(--lead)); }
+.doc figure.figure .figure-art { margin: 0; }
+.doc figure.figure svg.fig-svg { width: 100%; height: auto; overflow: visible; }
+.doc figure.figure figcaption { margin-top: calc(0.45 * var(--lead)); max-width: 100%; hyphens: manual; }
+.doc .fig-label { font-weight: 700; color: var(--c-ink); margin-right: 0.45em; font-variant-numeric: lining-nums; }
+.doc a.ref-fig { white-space: nowrap; }
+.doc .figure-missing { font-family: var(--font-mono); color: var(--c-accent); }
 
 /* ── footnotes, rules, quotations ─────────────────────────────────────────── */
 .doc hr:not(.title-rule) { height: 0; margin: var(--lead) 0; border: 0; border-top: var(--rule-hair) solid var(--c-rule); }

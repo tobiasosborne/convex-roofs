@@ -19,6 +19,8 @@ Machine-readable markers consumed by render.mjs:
   <tex-d data-src="…">…</tex-d>      display maths: content = TeX to render (with \tag{n}
                                      inserted, \label removed), data-src = TeX as written
   <!--CONT-->                        at the start of a <p> that continues after a display
+  <roofs-svg data-src="…" data-fig="…"></roofs-svg>
+                                     a figure's picture: render.mjs inlines the SVG file
 ]]
 
 local kind, prefix = nil, nil
@@ -28,6 +30,7 @@ local docid = nil
 local warnings = {}
 local targets = {}           -- local id (as written) -> {text=, kind=, href=}
 local eqno, inline_count, display_count, numbered_count = 0, 0, 0, 0
+local figno = 0
 local headers = {}           -- toc entries {level, id, num, content}
 local seccount = {0, 0, 0}
 
@@ -443,6 +446,46 @@ local function header_block(el, ctx)
   return { h }
 end
 
+-- ── figures ───────────────────────────────────────────────────────────────
+-- `![caption](figures/name.svg){#fig-name}` alone in a paragraph is a pandoc Figure. It becomes
+--   <figure class="figure" id="fig-name" data-src="…"> <roofs-svg …/> <figcaption>
+--     <span class="fig-label">Fig. 3</span> caption </figcaption></figure>
+-- numbered in document order (per node in a node), cited as @fig-name → "Fig. 3".
+-- Hooks carried for later (print/FORMAT.md "Figures"): web="…" (an interactive page that
+-- replaces the picture on the web), film="…" (a film; print shows the picture as its still),
+-- url="…" (the address printed under a film's still). Nothing is built from them yet.
+local FIG_HOOKS = { 'web', 'film', 'url', 'width' }
+
+local function figure_block(el, ctx)
+  local img = nil
+  pandoc.Blocks(el.content):walk({ Image = function(i) img = img or i end })
+  if not img then return { el } end
+  figno = figno + 1
+  local label = el.identifier ~= '' and el.identifier or (img.identifier ~= '' and img.identifier or nil)
+  if not label then warn('figure ' .. figno .. ' (' .. img.src .. ') has no id: write {#fig-name}') end
+  local id = label and pid(label) or nil
+  if label then targets[label] = { text = 'Fig. ' .. figno, kind = 'fig', href = '#' .. id } end
+  local extra = ' data-src="' .. esc(img.src) .. '" data-figno="' .. figno .. '"'
+  for _, k in ipairs(FIG_HOOKS) do
+    local v = img.attributes[k] or el.attributes[k]
+    if v then extra = extra .. ' data-' .. k .. '="' .. esc(v) .. '"' end
+  end
+  local cap = pandoc.Inlines({})
+  if el.caption and el.caption.long and #el.caption.long > 0 then
+    cap = pandoc.utils.blocks_to_inlines(el.caption.long)
+  else
+    cap = img.caption
+  end
+  local out = {
+    rawb('<figure' .. attr_html(id, { 'figure' }, extra) .. '>'),
+    rawb('<div class="figure-art"><roofs-svg data-src="' .. esc(img.src) .. '" data-fig="' .. esc(id or ('fig' .. figno)) .. '"></roofs-svg></div>'),
+    rawb('<figcaption><span class="fig-label">Fig. ' .. figno .. '</span> '),
+    pandoc.Plain(cap),
+    rawb('</figcaption></figure>'),
+  }
+  return out
+end
+
 -- `::: {.enum label="A1"}` around an ordered list: items labelled A1, A2, … (the digits of the
 -- pattern count up). The list becomes <ol class="enum-list"> with the label at the head of each item.
 local function enum_div(el, ctx)
@@ -499,6 +542,7 @@ process_blocks = function(blocks, ctx)
     local res
     if b.t == 'Div' then res = div_block(b, ctx)
     elseif b.t == 'Header' then res = header_block(b, ctx)
+    elseif b.t == 'Figure' then res = figure_block(b, ctx)
     elseif b.t == 'Para' or b.t == 'Plain' then res = split_para(b) or { b }
     else
       -- lists, quotes, tables: displays inside them are split too, in document order
@@ -536,7 +580,7 @@ local function cite(el)
     local t = targets[c.id]
     if t then
       local text = t.text
-      if c.mode == 'SuppressAuthor' then text = text:gsub('^%((.*)%)$', '%1'):gsub('^§', '') end
+      if c.mode == 'SuppressAuthor' then text = text:gsub('^%((.*)%)$', '%1'):gsub('^§', ''):gsub('^Fig%. ', '') end
       out:insert(raw('<a class="ref ref-' .. t.kind .. '" href="' .. esc(t.href) .. '">' .. esc(text) .. '</a>'))
     elseif c.id:match('^[%l%d%-]+:.+$') then
       -- `@node:label`, a label of another node: resolved by render.mjs from that node's numbering
@@ -669,7 +713,7 @@ local function run(d)
     companion = mstr('companion'), wantToc = mstr('toc'),
     doc = mstr('doc'), shorttitle = mstr('shorttitle'), docnumber = mstr('docnumber'),
     date = mstr('date'), version = mstr('version'),
-    counts = { inline = inline_count, display = display_count, numbered = numbered_count, notes = note_count },
+    counts = { inline = inline_count, display = display_count, numbered = numbered_count, notes = note_count, figures = figno },
     toc = toc, warnings = warnings, targets = tg,
   }
   -- `--` may not appear inside an HTML comment

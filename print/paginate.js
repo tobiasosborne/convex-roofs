@@ -10,10 +10,12 @@
 //      laid out: verso = folio at the outer corner, the project name centred; recto = the short
 //      title (in the node collection: the node in force) centred, folio at the outer corner.
 //      The first page has no head and a centred folio at the foot.
-//   2. Wide displays, by the rule of design/specimens/OVERFLOW.md: a display wider than its
-//      measure extends into the outer margin, up to the page edge less GAP; a display wider
-//      still is set smaller to fit that, and reported (the build passes `scales` back in, so the
-//      reduction is in force before the page is laid out). Never silently; never broken.
+//   2. Wide displays, by the rule of design/DESIGN.md §6 (the advisor's ruling of 2026-12-09):
+//      a display wider than its measure extends into the outer margin, up to the page edge less
+//      GAP; a display wider still is set smaller to fit, to no less than MIN_SCALE (85 %), with a
+//      line in the build report (the build passes `scales` back in, so the reduction is in force
+//      before the page is laid out). One that would need less than 85 % is marked `fail`: the
+//      build fails and names its source line (the source must break the display).
 //   3. The first block on a page loses its top margin; a word is not divided across a page turn.
 //   4. Cross-reference page numbers: a reference to a node, section or dictionary entry whose
 //      target is on another spread gets "(p. N)". build.mjs repeats passes until they settle.
@@ -23,6 +25,7 @@
 	const PX_PER_PT = 96 / 72;
 	const PX_PER_MM = 96 / 25.4;
 	const GAP = 18 * PX_PER_PT;      // a display stops this far (0.25 in) short of the trimmed edge
+	const MIN_SCALE = 0.85;          // the smallest size a display may be set at (DESIGN.md §6)
 	const UNDERFULL = 0.22;          // report pages whose text stops this far (fraction) above the foot
 	const PROJECT = 'Convex roofs';  // the verso running head (roofs.cls \journalname)
 
@@ -36,6 +39,8 @@
 		c.querySelectorAll('annotation, .secno, .pg-xpage').forEach((n) => n.remove());
 		return c.textContent.replace(/\s+/g, ' ').trim();
 	};
+	// the TeX as written in the source (the first formula of the unit), for finding its line
+	const texSrc = (unit) => unit.querySelector('annotation[encoding="application/x-tex"]')?.textContent ?? '';
 	const texOf = (unit) => [...unit.querySelectorAll('annotation[encoding="application/x-tex"]')].map((a) => a.textContent.trim()).join(' | ') || plain(unit).slice(0, 80);
 	// the display's own id, else the nearest step/section/node that has one (not Paged.js's page ids)
 	const where = (el) => {
@@ -144,6 +149,7 @@
 			// the outer margin: two-sided, the left of a verso and the right of a recto; one-sided,
 			// the wider margin (the working page's 62 mm notes margin, on the left)
 			const outerLeft = this.twoside ? verso : (A.left - B.left) > (B.right - A.right);
+			window.roofsSpreadTags?.(content); // print/render/eqtags.js: align/gather numbers flush right
 			widen(pageEl, content, A, B, outerLeft, n);
 
 			const blank = pageEl.classList.contains('pagedjs_blank_page') || !content.textContent.trim();
@@ -217,13 +223,15 @@
 				e = excess();
 			}
 			const id = where(unit) || `display ${k}`;
-			const rec = { id, tex: texOf(unit), page: n, over: +(total / PX_PER_PT).toFixed(1), room: +(room / PX_PER_PT).toFixed(1) };
+			const src = unit.closest('[data-source]')?.dataset.source ?? '';
+			const rec = { id, tex: texOf(unit), src: texSrc(unit), source: src, page: n, over: +(total / PX_PER_PT).toFixed(1), room: +(room / PX_PER_PT).toFixed(1) };
 			if (total > room + 0.75 || e > 0.75) {
 				// does not fit even in the margin: the next pass sets it at this size
 				const f0 = +(unit.dataset.pgScale || 1);
 				const f = Math.floor(f0 * Math.min(0.99, (r0.width + Math.max(0, room)) / (r0.width + total + e)) * 0.99 * 1000) / 1000;
-				needScale[k] = Math.max(0.5, f);
+				needScale[k] = Math.max(MIN_SCALE, f);
 				rec.how = 'too wide';
+				if (f < MIN_SCALE) { rec.fail = true; rec.need = Math.round(f * 100); unit.dataset.pgFail = '1'; }
 			} else rec.how = total > 0.75 ? `extended ${rec.over} pt into the outer margin` : 'fits after reduction';
 			if (unit.dataset.pgScale) rec.how += `; set at ${Math.round(+unit.dataset.pgScale * 100)} %`, rec.scale = +unit.dataset.pgScale;
 			displays[k] = rec;
@@ -264,6 +272,7 @@
 				if (!r.width && !r.height) continue;
 				const tag = el.matches('.pg-display') ? 'display' : el.tagName.toLowerCase();
 				const inDisplay = el.parentElement?.closest('.pg-display');
+				if (el.closest('[data-pg-fail]')) continue; // reported by build.mjs with its source line
 				if (inDisplay) {
 					// a part of a display (its number): judged with the display, by the page edge
 					if (inDisplay.getBoundingClientRect().left < A.right - 1 && (r.right > B.right - GAP + 1 || r.left < B.left + GAP - 1)) say(diag.errors, `p. ${n}: ${tag} of display ${what(inDisplay)} runs within ${pt(Math.min(B.right - r.right, r.left - B.left))} of the trimmed edge (limit ${pt(GAP)})`);
@@ -300,7 +309,7 @@
 				}
 				if (!forced && !pg.classList.contains('pagedjs_blank_page')) {
 					let bottom = A.top;
-					for (const el of area.querySelectorAll('p, li, h1, h2, h3, h4, tr, .pg-display, hr, dd, dt')) {
+					for (const el of area.querySelectorAll('p, li, h1, h2, h3, h4, tr, .pg-display, hr, dd, dt, figure, figcaption')) {
 						const r = el.getBoundingClientRect();
 						if (r.height && r.left < A.right - 1) bottom = Math.max(bottom, r.bottom);
 					}

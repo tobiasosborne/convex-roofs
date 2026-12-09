@@ -17,7 +17,7 @@ const strip = (h) => h.replace(/<math[\s\S]*?<\/math>/g, '<math/>');
 
 test('collection follows _order.json and its status wins over the file', () => {
 	assert.deepEqual(nodes.nodes.map((n) => n.name), ['fx-beta', 'fx-alpha']);
-	assert.match(beta.html, /<section class="node" id="fx-beta" data-status="accepted" data-status-file="draft">/);
+	assert.match(beta.html, /<section class="node" id="fx-beta" data-status="accepted" data-status-file="draft"[^>]*>/);
 	assert.match(beta.html, /<span class="status-file" data-status="draft">/);
 	assert.ok(nodes.warnings.some((w) => /status in dag.md is "accepted", the file says "draft"/.test(w)));
 	assert.match(nodes.html, /<article class="doc" data-doc="nodes" data-shape="journal" data-shorttitle="Theory nodes">/);
