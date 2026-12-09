@@ -32,3 +32,4 @@ Muse = `muse` `muse-wonder-full-1.0` high. At most one Neon and one Muse running
 | 09:48 | critic of figures, round 2 | critic-fig-r2.md | Muse | …bae | done; tilings 8 ACCEPT, entropy-roof 8 ACCEPT, ensembles 7, roof-hull 6, ensemble-dual 7 (one blocking change each) |
 | 09:51 | figures round 3 (final): three blocking changes | fig-r3.md | Opus | …240 | running |
 | 09:56 | review rb-shape r2 (vital) | review-rb-shape-r2.md | Opus (fresh) | …958 | running |
+| 09:56 | author rb-formation (vital) | rb-formation.md | Astra | …33e | running |
