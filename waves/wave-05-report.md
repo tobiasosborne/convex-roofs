@@ -11,7 +11,7 @@ says accepted. Stop: tracks A and B have verdicts, or the user or advisor says s
 | Thing | Where | State |
 |---|---|---|
 | Track A: wave-3 drafts | `nodes/*.tex`, table below | 2 of 18 with a verdict (also the `bo-lastparticle` sharpening, accepted, minors to Astra): `an-equation` (vital) **accepted** (Muse r1); `bo-limits` (vital) being revised by Opus |
-| Track B: qubit nodes | `nodes/qb-*.md`, `dag.md` (rows added) | `qb-moments` (vital) **accepted** (Astra; Opus r1, 13:54; minors to Astra; second implementation pending); `qb-formation` (vital) Astra writing (13:46); `qb-setup`, `qb-symmetry` Opus writing (13:57); others not started |
+| Track B: qubit nodes | `nodes/qb-*.md`, `dag.md` (rows added) | `qb-moments` (vital) **accepted** (Astra; Opus r1, 13:54; minors to Astra; second implementation pending); `qb-formation` (vital) **draft** (Astra, b9bb23e; 180 random states agree with Wootters' formula to 2.6e-15 bits; review waits: Neon, Muse on hold, Opus slots full); `qb-setup`, `qb-symmetry` Opus writing (13:57); others not started |
 | Dictionary | `dictionary.tex` § "The qubit" | added 13:24Z (orchestrator): Bloch vector `𝐫` (bold; plain `r` stays the rank), `P(𝐧)`, preparations, qubit roof `R_f(𝐫)`, degree on the sphere, spin coherent states; the rebit is `n_y = 0` |
 | Qubit summary | `qubit/summary.md` | not started |
 | Layout | `CLAUDE.md` | `qubit/` row added |
@@ -31,7 +31,7 @@ another provider, at most three rounds; `dag.md` and `summary/summary.tex` on ea
 | # | Node | Author | State at start | Next |
 |---|---|---|---|---|
 | 1 | an-equation (vital) | Opus | attack applied; read-through missing | finished 13:30 (d1ab657): opening sentence false ("bends up" → "bends down"), a gap in St. 3 ⟨1⟩2 closed, On the circle/sphere added → Muse r1 **ACCEPT**; six minors applied by the orchestrator → **accepted** |
-| 2 | bo-limits (vital) | Opus | attack saved, not applied; Astra r1 stopped with no verdict | revised 13:50 (0220b11): 14 findings applied, one declined (`reviews/bo-limits-response.md`); threshold `min(r_A, r_B)`; honest sizes (Schmidt (4/5, 1/5): first positive bound at n = 43, ≈ 2^62 bosons); **new Statement 5 on the circle** (≈ 4^n bosons suffice, window [2F(abs x), 2] bits per use), unattacked → review by Astra after `qb-formation` (Muse, Neon on hold) |
+| 2 | bo-limits (vital) | Opus | attack saved, not applied; Astra r1 stopped with no verdict | revised 13:50 (0220b11): 14 findings applied, one declined (`reviews/bo-limits-response.md`); threshold `min(r_A, r_B)`; honest sizes (Schmidt (4/5, 1/5): first positive bound at n = 43, ≈ 2^62 bosons); **new Statement 5 on the circle** (≈ 4^n bosons suffice, window [2F(abs x), 2] bits per use), unattacked → **Astra review r1 running (14:01)** |
 | 3 | bo-lastparticle-sharp | Astra | Opus r1 provisional ACCEPT, checks killed | Opus r1 **ACCEPT** (13:43); nine minors (On the circle, unsimplified bound, the remark's 1.077 at N=12, k=7, wording) → Astra applies after `qb-formation` |
 | 4 | bo-hbar | Opus | attack applied; one overfull line | Opus finishing with rf-width (13:52) → review |
 | 5 | rf-width | Opus | attack saved; fixes listed, not applied | Opus applying (13:52) → review |
@@ -63,6 +63,7 @@ Astra after the referee), `qb-table`; second implementation by Neon; figures and
 
 1. `an-equation` draft, opening paragraph: "the graph bends up in no direction" is false (its own trough example bends up vertically); it is "bends down in no direction" (author, 13:30Z). No numbered statement affected.
 2. `bo-limits` draft: one sentence of step ⟨1⟩1 false (the middle term vanishes; the inequality holds); the value quoted for n = 10 was the n = 9 value (0.32 now, from the run). No statement affected.
+3. The advisor's lead 6 for `qb-formation` ("beyond two qubits the entropy is no function of a quadratic"): false as stated for the two 2×3 examples computed: there the pure entropy is still `F(√q)` with `q` quadratic (Alice has two eigenvalues and her Bloch vector is affine in `𝐧`). What fails is the step after mixing: `F(√R_q)` can exceed the formation (example Flag: `R_q = 2/5` and the pole mixture costs 2/5 bits, below `F(√(2/5))`); in example Trine marginal purity loses information even on pure rays (Astra, `qb-formation`, draft, not yet reviewed).
 
 ## Decisions
 
