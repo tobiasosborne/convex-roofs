@@ -43,6 +43,7 @@ Read `waves/wave-04-tasks/LOG.md` (running jobs and their task files); every del
 
 | Node | Author | Reviewer | Rounds | Verdict |
 |---|---|---|---|---|
+| rb-toeplitz (vital) | Astra | Neon | 1 | ACCEPT (0 blockers, 0 majors; 6 minors, 4 nits, applied by the author without further review); `reviews/rb-toeplitz.md` |
 
 ## Claims that turned out false or were corrected
 

@@ -14,6 +14,7 @@ Muse = `muse` `muse-wonder-full-1.0` high. At most one Neon and one Muse running
 | 09:01 | interactive page 1, "The roof on a circle" | web-roof.md | Opus | …502bf5f | done ≈09:15; committed ea30942; 271 KiB single file; Node test vs core ≤ 2.4e-11; 8 tests |
 | 09:01 | author rb-toeplitz (vital) | rb-toeplitz.md | Astra | …e57b53e | done 09:09; draft committed 2979a3f; check: 24 cases deg 2–5 vs 4096-grid LP, max diff 3.4e-6; corrects seed (kernel vector may have extra roots: least-degree kernel polynomial gives exactly the atoms; affine cost can have full-rank optimum); both 1/M², 1/G² rates proved with matching examples (irregular grids: depends on largest gap) | review waits for Neon |
 | 09:12 | author rb-shape (vital) | rb-shape.md | Astra | …ccea7 | running |
-| 09:14 | review rb-toeplitz r1 | review-rb-toeplitz-r1.md | Neon | …0b7bdd…2d0 | running |
+| 09:14 | review rb-toeplitz r1 | review-rb-toeplitz-r1.md | Neon | …2d0 | done; ACCEPT r1 (0 blockers, 0 majors, 6 minors, 4 nits); reran check; independent Clarabel/HiGHS attack suite |
 | ≈09:16 | critic of page 1, round 1 | critic-web-roof-r1.md | Muse | …635385 | done ≈09:19; 7/10; top three: link atoms across views, open on cos²θ and a chord, merge disc+mixture and draw f(θ) |
 | 09:20 | page 1 revision after critique r1 | web-roof-r2.md | Opus | …6a8bc | running |
+| 09:25 | rb-toeplitz: apply r1 minors | rb-toeplitz-fix1.md | Astra | …c77c | running |
