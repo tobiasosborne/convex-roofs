@@ -1,11 +1,14 @@
 \nodehead{bo-limits}{Reading cost with the Schur yield needs exponentially many bosons}{draft}
   {\texttt{bo-formation}, Statement (Eqs.~\eqref{eq:bof-limit}, \eqref{eq:bof-block}) and its paragraph
    ``Why $d_A\le d_B$ is no loss'';
-   \texttt{bo-schur}, Statement~1 (Eq.~\eqref{eq:bo-schur-symbol} and its steps $\langle1\rangle1$,
-   $\langle1\rangle3$) and Statement~2 (Eq.~\eqref{eq:bo-schur-operator});
+   \texttt{bo-schur}, Statement~1 (Eq.~\eqref{eq:bo-schur-symbol} and its steps
+   $\langle1\rangle1$--$\langle1\rangle3$) and Statement~2 (Eq.~\eqref{eq:bo-schur-operator});
    \texttt{bo-lastparticle}, Eq.~\eqref{eq:bolp-growing} (in a remark only);
    \texttt{rb-formation}, Statements~1, 3 (step $\langle1\rangle2$) and 4 (on the circle);
-   Hayden--Horodecki--Terhal, Eqs.~(6)--(8) and Thm.~1 (\texttt{in-ecost})}
+   Hayden--Horodecki--Terhal, Eqs.~(6)--(8) and Thm.~1 (\texttt{in-ecost});
+   \texttt{rf-continuity}, Statement~1 (in a remark only);
+   \texttt{qb-formation}, Statement~2 (``On the sphere'' only);
+   Christandl--K\"onig--Mitchison--Renner, Lemma~III.1 and Eq.~(16) (for the numerical check only)}
 
 One Bell pair is one ebit. Put $n$ Bell pairs into one boson, so that the boson's
 one-particle space is $(\C^2\otimes\C^2)^{\otimes n}$ and Alice's half of it is
@@ -14,10 +17,14 @@ permutation type $\lambda$ of her $N$ halves and keeps $\log_2 f^\lambda$ bits, 
 is the number of coordinates that the permutations mix. Here is the catch: however large her
 half is, the permutations of $N$ objects never mix more than $\sqrt{N!}$ coordinates. So she
 reads at most $\tfrac12\log_2 N$ bits per boson, while each boson holds $n$ ebits. To read
-them she needs $N\gtrsim 4^n$ bosons. This node makes that observation exact and draws its
-consequences for the entanglement cost. Everything here is about this one measurement, the
-Schur yield $M_N$ of the dictionary; whether another bosonic observable does better is open
-(Remark ``What is not established'', (3)).
+them, at a vanishing loss per use, $\log_2N$ must grow at least like $2n$: the number of bosons
+must be $4^n$ to exponential order (a factor smaller than every exponential, such as
+$N=\lceil4^n/n\rceil$, is allowed; Statements~4(iii) and~5). This node makes that observation exact and draws
+its consequences for the entanglement cost. All of it concerns states with $\EC>0$: when
+$\EC(\rho)=0$ every number of bosons works (Statement~4(iv)). And all of it concerns this one
+measurement, the Schur yield $M_N$ of the dictionary, whose reading is entanglement that Alice
+and Bob actually hold. The cap is not a limit on what bosons can estimate: an observable with no
+such meaning reads the cost from a single boson (Remark ``What is not established'', (3)).
 
 Throughout, $n=n_{\rm uses}$ counts independent uses of a source (the dictionary's coding block
 length) and $N$ counts bosons; one boson carries a whole block of $n$ uses.
@@ -211,7 +218,7 @@ value is the condensate value of \texttt{bo-schur}, \usehyp{H1} there, with Alic
 $\sigma_n$ on $A^{\otimes n}$.
 \step{1}{2} The upper bound.
 \pf $L_N^S\le\EF(P^{\otimes n})=nS_P$ by \texttt{bo-formation}, Eq.~\eqref{eq:bof-limit}, and
-$L_N^S\le Nc_N$ divided by $N$ by \eqref{eq:bol-cap}.
+$NL_N^S\le Nc_N$ by \eqref{eq:bol-cap}.
 \step{1}{3} Keep the typical part of $\sigma_n$.
 \pf The eigenvectors of $\sigma_n$ are products of eigenvectors of $\sigma$; the one labelled
 $(i_1,\dots,i_n)$ has eigenvalue $s_{i_1}\cdots s_{i_n}$, which is also the probability of that
@@ -222,8 +229,9 @@ inequality gives $1-p_T\le v_P/(n\epsilon^2)$. Each retained eigenvalue is at le
 $2^{-n(S_P+\epsilon)}$ and they sum to at most one, so $q:=\dim T\le2^{n(S_P+\epsilon)}$. If
 $p_T=0$, then $v_P/(n\epsilon^2)\ge1$, the left side of \eqref{eq:bol-pure} is negative, and there
 is nothing to prove; so let $p_T>0$. Then $\sigma_n=p_T\,\omega_g+(1-p_T)\omega_b$,
-where $\omega_g$ is $\sigma_n$ compressed to $T$ and normalised, $\omega_b$ the rest, with
-orthogonal supports. The eigenvalues of $\omega_g$ are at most $2^{-n(S_P-\epsilon)}/p_T$, so
+where $\omega_g$ is $\sigma_n$ compressed to $T$ and normalised, and, if $p_T<1$, $\omega_b$ is
+the rest, normalised, with support orthogonal to $T$ (if $p_T=1$ the second term is absent, here
+and in step $\langle1\rangle4$). The eigenvalues of $\omega_g$ are at most $2^{-n(S_P-\epsilon)}/p_T$, so
 $S(\omega_g)\ge n(S_P-\epsilon)+\log_2p_T$.
 \step{1}{4} Discarding atypical slots only lowers the yield:
 $\Tr(C_N\sigma_n^{\otimes N})\ge\E_J\Tr(C_J\,\omega_g^{\otimes J})$ with $J$ binomial$(N,p_T)$ and
@@ -258,17 +266,21 @@ Since $y\le nS_P$, $p_Ty\ge y-(1-p_T)nS_P$; and $p_T\log_2p_T\ge-(1-p_T)\log_2e$
 $L_N^S(P^{\otimes n})\ge y-(1-p_T)(nS_P+\tfrac32\log_2e)$. Divide by $n$ and use
 $1-p_T\le v_P/(n\epsilon^2)$.
 \qedstep{1} \pf Steps $\langle1\rangle2$ and $\langle1\rangle6$ give \eqref{eq:bol-pure}. If
-$\log_2N/n\to\gamma$, the right side tends to $\min(S_P,\gamma/2)$ (as $\log_2N!\le N\log_2N$), and the
-left side has $\liminf\ge\min(S_P,\gamma/2)-2\epsilon$ for every $\epsilon>0$. For $v_P=0$ every
-eigenvalue of $\sigma_n$ equals $2^{-nS_P}$, so $p_T=1$ for every $\epsilon$; let $\epsilon\to0$.
+$\log_2N/n\to\gamma$, the right side has $\limsup\le\min(S_P,\gamma/2)$ (as $\log_2N!\le N\log_2N$;
+only this upper limit is needed), and the left side has $\liminf\ge\min(S_P,\gamma/2)-2\epsilon$
+for every $\epsilon>0$. For $v_P=0$ every positive eigenvalue of $\sigma_n$ equals $2^{-nS_P}$, so
+$p_T=1$ for every $\epsilon$; let $\epsilon\to0$.
 \end{proof}
 
 \emph{How slowly the general lower bound becomes useful.} For Schmidt weights
 $(\tfrac45,\tfrac15)$, at the crossover $\log_2N=2nS_P$ and with the best $\epsilon$, the left side
 of \eqref{eq:bol-pure} is $-0.625$, $0.200$, $0.488$ at $n=10,100,1000$, and first becomes
 positive at $n=43$, where $\log_2N\approx62$ (numbers from \texttt{runs/bo-limits/check\_bo-limits.txt}).
-The Chebyshev tail $v_P/(n\epsilon^2)$ is what makes it slow. The statement is true and
-asymptotic; at any size one could compute, only the Bell case (error at most $c_0$) says something.
+For $v_P>0$ the best $\epsilon$ is $\big[v_P\big(S_P+3\log_2(e)/(2n)\big)/n\big]^{1/3}$, and the
+three $\epsilon$-terms then cost three times that number. The Chebyshev tail $v_P/(n\epsilon^2)$ is
+what makes the bound slow when the spread is large. When the spread is small it is useful early:
+for Schmidt weights $(0.501,0.499)$ at $n=2$, $N=16$ the left side is already $0.07770$ bits per
+use (the exact level there is $0.52577$; same file).
 
 \begin{statement}[4. How many bosons are needed]
 Under \usehyp{H1}.
@@ -289,6 +301,19 @@ $\liminf_n\log_2N(n)/n\ge2\EC(\rho)$. In fact
 $\liminf_nL_{N(n)}^S(\rho^{\otimes n})/n\le\tfrac12\liminf_n\log_2N(n)/n$ for every sequence.
 \textup{(iii) Pure inputs: the exact answer.} Under \usehyp{H2} with $S_P>0$,
 $L_{N(n)}^S(P^{\otimes n})/n\to S_P=\EC(P)$ if and only if $\liminf_n\log_2N(n)/n\ge2S_P$.
+\textup{(iv) No cost, no condition.} If $\EC(\rho)=0$, then
+$L_{N(n)}^S(\rho^{\otimes n})/n\to0=\EC(\rho)$ for every sequence $N(n)\ge1$.
+
+So (i) and (ii) are two separate implications: every sequence whose exponent
+$\liminf_n\log_2N(n)/n$ reaches $\log_2r+2\log_2r_{\min}$ succeeds, and every sequence that
+succeeds has exponent at least $2\EC(\rho)$. Successful sequences may have any larger exponent.
+Together they bound the least exponent of a successful sequence,
+\[
+ \gamma_*(\rho)=\inf\Big\{\liminf_n\frac{\log_2N(n)}n:\ \frac{L_{N(n)}^S(\rho^{\otimes n})}n\to\EC(\rho)\Big\},
+ \qquad 2\EC(\rho)\le\gamma_*(\rho)\le\log_2r+2\log_2r_{\min},
+\]
+the upper bound witnessed by the example in (i). By (iii) and (iv), $\gamma_*=2S_P$ for pure
+inputs and $\gamma_*=0$ when $\EC=0$.
 \end{statement}
 
 \begin{proof}
@@ -325,15 +350,19 @@ For $N(n)=1+n^2(r\,r_{\min}^2)^n$ the logarithm in \eqref{eq:bol-diag} is $\log_
 \step{1}{5} Necessity, (ii).
 \pf By \eqref{eq:bol-fixedN}, $L_N^S(\rho^{\otimes n})/n\le\log_2N/(2n)$ for every $N$; take
 $\liminf$ along the sequence.
-\qedstep{1} \pf Steps $\langle1\rangle1$--$\langle1\rangle5$ give (i) and (ii). For (iii),
+\step{1}{6} Part (iv).
+\pf By Statement~2, step $\langle1\rangle3$, $0\le L_N^S(\rho^{\otimes n})\le\EF(\rho^{\otimes n})$ for
+every $N$, and $\EF(\rho^{\otimes n})/n\to\EC(\rho)=0$ by steps $\langle1\rangle1$--$\langle1\rangle2$
+there.
+\qedstep{1} \pf Steps $\langle1\rangle1$--$\langle1\rangle6$ give (i), (ii) and (iv). For (iii),
 $\EC(P)=S_P$ by Statement~2 (the formation of $P^{\otimes n}$ is $nS_P$). ``Only if'' is (ii).
 For ``if'', the left side of \eqref{eq:bol-pure} has $\liminf_n\ge\min(S_P,\tfrac12\liminf_n
 \log_2N(n)/n)-2\epsilon=S_P-2\epsilon$ for every $\epsilon>0$, and the right side is at most $S_P$.
 \end{proof}
 
 \paragraph{On the circle.}
-Take the house example: two qubits, $V=\operatorname{span}\{\ket{00},\ket{11}\}$, and the real
-state $\rho=\tfrac12(I+zZ+xX)$ on $V$ with Bloch number $m=z+\ii x$ (dictionary, ``The rebit'';
+Take the house example: two qubits, the logical plane $W=\operatorname{span}\{\ket{00},\ket{11}\}$,
+and the real state $\rho=\tfrac12(I+zZ+xX)$ on $W$ with Bloch number $m=z+\ii x$ (dictionary, ``The rebit'';
 \texttt{rb-formation}, its hypothesis H1). Its formation is $F(\abs x)$, the entropy of either end of the
 horizontal chord through $m$ (\texttt{rb-formation}, Statement~1), and formation is additive here,
 so $\EF(\rho^{\otimes n})=nF(\abs x)$ and $\EC(\rho)=F(\abs x)$ (\texttt{rb-formation}, Statement~4,
@@ -342,15 +371,16 @@ Thm.~1, Eq.~(7); \texttt{in-ecost}). So on the circle the
 outer limit of \eqref{eq:bol-cost} is not needed: every block already has formation $F(\abs x)$
 per use, and Statement~2 says only that $N\to\infty$ must come first. The fixed-$N$ cap
 \eqref{eq:bol-fixedN} is unchanged. For the diagonal, Statement~4 gives, in the interior of the
-disc ($r=r_A=r_B=2$), a window from $2F(\abs x)$ (necessary) to $3$ bits per use (sufficient). On the
-circle one can do better, because the count of \texttt{rb-formation}, Statement~3 (``the entropy
-missing from the word fits into two labels'') works for blocks: the last-particle factor $r^n$
-disappears, and the window becomes $[2F(\abs x),2]$. It closes at the Bell point $\abs x=1$; on the
-rim (pure rebits) the exact threshold is $2F(\abs x)$ by Statement~4(iii); on the diameter $x=0$
-every level is zero and every $N(n)$ works.
+disc ($r=r_A=r_B=2$), $2F(\abs x)\le\gamma_*(\rho)\le3$ bits per use. On the circle one can do
+better, because the count of \texttt{rb-formation}, Statement~3 (``the entropy missing from the
+word fits into two labels'') works for blocks: the last-particle factor $r^n$ disappears, and
+$2F(\abs x)\le\gamma_*(\rho)\le2$. The two ends meet at the Bell points $\abs x=1$; on the rest of
+the rim (pure rebits) $\gamma_*=2F(\abs x)$ by Statement~4(iii); on the diameter $x=0$, where
+$\EC=0$, every level is zero and every $N(n)$ works (Statement~4(iv)).
 
-\hyp{H3}{$A=B=\C^2$, $V=\operatorname{span}\{\ket{00},\ket{11}\}$, $\rho=\tfrac12(I+zZ+xX)$ on $V$ with
-$z^2+x^2\le1$, $F(s)=h_2\big((1+\sqrt{1-s^2})/2\big)$ as in \texttt{rb-formation}, Statement~1.
+\hyp{H3}{$A=B=\C^2$, $W=\operatorname{span}\{\ket{00},\ket{11}\}$ the logical plane,
+$\rho=\tfrac12(I+zZ+xX)$ on $W$ with $z^2+x^2\le1$ (so $\supp\rho\subseteq W$, with equality inside the
+disc; the symbol $V$ keeps its meaning $\supp\rho$ from \usehyp{H1}), $F(s)=h_2\big((1+\sqrt{1-s^2})/2\big)$ as in \texttt{rb-formation}, Statement~1.
 The level $L_N^S(\rho^{\otimes n})$ is that of \usehyp{H1}, read by Alice on $(\C^2)^{\otimes n}$.}
 
 \begin{statement}[5. On the circle, the block count]
@@ -360,15 +390,16 @@ Under \usehyp{H3}, for all $n,N\ge1$, with $\delta_N^S$ taken on an Alice space 
  \le\frac1{2n}\log_2\!\Big(2e\Big(1+\frac{4^n}N\Big)\Big).
 \end{equation}
 Consequently the diagonal levels $L_{N(n)}^S(\rho^{\otimes n})/n$ tend to $\EC(\rho)=F(\abs x)$
-whenever $\liminf_n\log_2N(n)/n\ge2$, and only if $\liminf_n\log_2N(n)/n\ge2F(\abs x)$. At $n=1$,
+whenever $\liminf_n\log_2N(n)/n\ge2$, and only if $\liminf_n\log_2N(n)/n\ge2F(\abs x)$; so
+$2F(\abs x)\le\gamma_*(\rho)\le2$. At $n=1$,
 \eqref{eq:bol-circle} is \texttt{rb-formation}'s bound $(\log_2D)/N$ of Statement~3.
 \end{statement}
 
 \begin{proof}
 \step{1}{1} Alice's state is diagonal in the words.
 \pf Write $w\in\{0,1\}^{nN}$ for the list of logical bits of the $nN$ pairs, and $\ket w_A\ket w_B$
-for the corresponding product vector. These vectors span $V^{\otimes nN}$, which contains every
-feasible $\Gamma$. Since $\Tr_B(\ket w\bra{w'}\otimes\ket w\bra{w'})=\delta_{ww'}\ket w\bra w$, Alice's
+for the corresponding product vector. These vectors span $W^{\otimes nN}$, which contains every
+feasible $\Gamma$ (a state on the bosonic space of $V^{\otimes n}$, $V=\supp\rho\subseteq W$). Since $\Tr_B(\ket w\bra{w'}\otimes\ket w\bra{w'})=\delta_{ww'}\ket w\bra w$, Alice's
 state is $\sum_w\Gamma_{ww}\ket w\bra w$, and $\Gamma_{ww}$ is the probability of the word $w$ when
 every pair is measured in the basis $\ket{00},\ket{11}$. Write $H(w)$ for its Shannon entropy.
 \step{1}{2} $H(w)\ge nN\,F(\abs x)$ for every feasible $\Gamma$.
@@ -379,23 +410,21 @@ probability $t$ of a one and $X$-mean $v$, and positivity gives $\abs v\le2\sqrt
 conditional entropy $h_2(t)$ is at least $F(\abs v)$; averaged over the prefix, $v$ has mean $x$,
 and $v\mapsto F(\abs v)$ is convex. Summing the $nN$ conditional entropies gives $H(w)$.
 \step{1}{3} $H(w)-\Tr(C_N\Gamma)\le N\delta_N^S$ for every feasible $\Gamma$.
-\pf Cut $w$ into $N$ letters $u_1,\dots,u_N\in\{0,1\}^n$, one per boson; a letter is a basis vector
-of Alice's one-boson space $(\C^2)^{\otimes n}$, of dimension $q=2^n$. The \emph{occupation} $t$ of
-$w$ says how many bosons carry each letter; let $T_t$ be the set of words of occupation $t$ and $P_t$
-the projector onto their span. $\Gamma$ is unchanged by permuting bosons, so $\Gamma_{ww}$ depends
-only on the occupation: Alice's state is $\sum_tp_tP_t/\abs{T_t}$, with $p_t$ the probability of
-$t$. Put $K_{\lambda t}=\Tr(\Pi_\lambda^AP_t)/f^\lambda\ge0$. Given the occupation $t$, the type
-$\lambda$ has probability $\pi(\lambda|t)=f^\lambda K_{\lambda t}/\abs{T_t}$ (these sum to one since
-$\sum_\lambda\Pi_\lambda^A=I$), and $\sum_tK_{\lambda t}=\Tr\Pi_\lambda^A/f^\lambda=\dim U_\lambda$
-(since $\sum_tP_t=I$). The yield is $\Tr(C_N\Gamma)=\sum_tp_t\sum_\lambda\pi(\lambda|t)\log_2f^\lambda$,
-and $H(w)=H(t)+\sum_tp_t\log_2\abs{T_t}$. As
-$\log_2\abs{T_t}-\log_2f^\lambda=\log_2K_{\lambda t}-\log_2\pi(\lambda|t)$, with
-$P(t,\lambda)=p_t\pi(\lambda|t)$,
+\pf Let $\tau$ be Alice's state of step $\langle1\rangle1$; a slot of Alice is her half of one boson,
+$(\C^2)^{\otimes n}$. Permuting bosons permutes Alice's slots and Bob's together and leaves $\Gamma$
+unchanged, so $\tau$ commutes with every permutation of Alice's $N$ slots. By \texttt{bo-schur},
+Statement~1, step $\langle1\rangle1$, $\tau=\bigoplus_\lambda p_\lambda\tau_\lambda\otimes I_{[\lambda]}/f^\lambda$,
+with $p_\lambda=\Tr(\Pi_\lambda^A\tau)$ and $\tau_\lambda$ a density matrix on $U_\lambda^A$ when
+$p_\lambda>0$. The eigenvalue count of \texttt{bo-schur}, Statement~1, step $\langle1\rangle2$, uses
+nothing but this form (its tensor-power hypothesis serves only to write the entropy of the state
+as $NS(\sigma)$), and gives
 \[
- H(w)-\Tr(C_N\Gamma)=\sum_{P(t,\lambda)>0}P(t,\lambda)\log_2\frac{K_{\lambda t}}{P(t,\lambda)}
- \le\log_2\sum_{t,\lambda}K_{\lambda t}=\log_2\sum_\lambda\dim U_\lambda=N\delta_N^S,
+ S(\tau)-\Tr(C_N\Gamma)=S\Big(\bigoplus_{\lambda:\,p_\lambda>0}p_\lambda\tau_\lambda\Big)
+ \le\log_2\sum_\lambda\dim U_\lambda^A=N\delta_N^S ,
 \]
-by concavity of the logarithm (Jensen's inequality).
+since $C_N$ acts on Alice's side only and an entropy is at most the logarithm of the dimension.
+Finally $S(\tau)=H(w)$, because $\tau$ is diagonal in the words with the word law as its diagonal
+(step $\langle1\rangle1$).
 \step{1}{4} Equation~\eqref{eq:bol-circle}.
 \pf For a minimiser $\Gamma$, $NL_N^S(\rho^{\otimes n})=\Tr(C_N\Gamma)\ge nNF(\abs x)-N\delta_N^S$ by
 steps $\langle1\rangle2$--$\langle1\rangle3$. The other side is $L_N^S\le\EF(\rho^{\otimes n})=nF(\abs x)$
@@ -410,24 +439,30 @@ $\sum_\lambda\dim U_\lambda$ is \texttt{rb-formation}'s $D$ (its Statement~3).
 \end{proof}
 
 \paragraph{On the sphere.}
-The complex states on $V$ add nothing: a phase on one physical qubit turns them into the real ones
-with $\abs x$ replaced by $\sqrt{x^2+y^2}$ (\texttt{rb-formation}, ``What the qubit adds''), and it
-changes neither the levels nor the formation. For other rank-two supports this node has only
-Statements~1--4; no \texttt{qb-*} node says more yet.
+The complex states on the logical plane $W$ add nothing: a phase on one physical qubit turns them into the real ones
+with $\abs x$ replaced by $\sqrt{x^2+y^2}$ (\texttt{rb-formation}, ``What the qubit adds''; the same
+formation $F(\sqrt{x^2+y^2})$ on the whole ball is in \texttt{qb-formation}, the paragraph ``Two
+supports one can read by eye'' after its Statement~2), and it changes neither the levels nor the
+formation, since it commutes with the type projectors. For any other two-dimensional support of two
+qubits, \texttt{qb-formation}, Statement~2, gives the formation of one use; it says nothing about
+$n$ uses, hence nothing about the cost, and there this node has only Statements~1--4.
 
 \paragraph{What fails, and why.}
 For every fixed $n$, \texttt{bo-formation} turns the formation of $n$ uses,
 $\EF(\rho^{\otimes n})$, into the least Schur yield of $N\to\infty$ bosons at a fixed one-boson
 density. The cost is the limit of these numbers divided by $n$, the \emph{regularised formation}
 $\lim_n\EF(\rho^{\otimes n})/n$. A single limit along a diagonal
-$N(n)$ also gives the cost, but only if the bosons are exponentially many in the number of uses:
-at least $2^{2n\EC(\rho)-o(n)}$ (Statement~4(ii)), and $N(n)=(r\,r_{\min}^2)^{n+o(n)}$ suffices
-(4(i)); on the circle $4^{n+o(n)}$ suffices (Statement~5).
+$N(n)$ also gives the cost, but when $\EC(\rho)>0$ only if the bosons are exponentially many in
+the number of uses: at least $2^{2n\EC(\rho)-o(n)}$ (Statement~4(ii)), and
+$N(n)=(r\,r_{\min}^2)^{n+o(n)}$ suffices (4(i)); on the circle $4^{n+o(n)}$ suffices
+(Statement~5). When $\EC(\rho)=0$ every $N(n)$ works (4(iv)).
 The reason is Statement~1(a). The Schur measurement reads $\log_2f^\lambda$, the size of a
 permutation sector of $N$ objects, and this never exceeds $\tfrac12\log_2N!$, whatever the
 one-boson space. One boson carries a block holding about $n\EC$ ebits, and the measurement can
-read at most $\tfrac12\log_2 N$ of them. For a pure block the reading is exactly the smaller of
-the two (Statement~3). So the honest sentence about cost in the Bose picture is: \emph{cost is
+read at most $\tfrac12\log_2 N$ of them. For pure blocks, in the scaled limit
+$\log_2N/n\to\gamma$, the reading per use is exactly the smaller of the two, $\min(S_P,\gamma/2)$
+(Statement~3). At finite sizes it can be less: for one Bell pair and $N=2$ both permutation
+sectors have dimension one, so the reading is zero, while $\min(1,\tfrac12\log_22)=\tfrac12$. So the honest sentence about cost in the Bose picture is: \emph{cost is
 the regularised formation; the Bose picture computes the formation of each block, and taking the
 limit over blocks inside the Bose picture costs exponentially many bosons, because a permutation
 sector of $N$ bosons holds at most $\tfrac12\log_2N$ bits per boson.} A formula for the cost
@@ -436,19 +471,38 @@ $\EC=S(\rho_A)-C_{\rm cr}^{R\to A}$ (dictionary, ``Reference measurement''; \tex
 whose $C_{\rm cr}^{R\to A}$ is itself a limit over blocks.
 
 \begin{remark}[What is not established]
-\textup{(1)} For mixed inputs the exact threshold is open. Statement~4 leaves the window
-$2\EC(\rho)\le\liminf\log_2N(n)/n\le\log_2r+2\log_2r_{\min}$; the two ends agree for maximally
-entangled pure inputs and differ otherwise (for pure inputs the truth is the left end,
-Statement~4(iii)). The factor $r^n$ comes from the error of keeping the last particle on a
+\textup{(1)} For mixed inputs with $\EC>0$ the least exponent $\gamma_*(\rho)$ of Statement~4 is
+open. The window is $2\EC(\rho)\le\gamma_*(\rho)\le\log_2r+2\log_2r_{\min}$; it bounds the least
+exponent of a successful sequence, not the exponent of every successful sequence, which may be
+as large as one likes. The two ends agree for maximally entangled pure inputs and differ
+otherwise; for pure inputs the truth is the left end (Statement~4(iii)), and when $\EC=0$ it is
+$\gamma_*=0$ (Statement~4(iv)). The factor $r^n$ comes from the error of keeping the last particle on a
 one-boson space of dimension $r^n$ (\texttt{bo-lastparticle}, Eq.~\eqref{eq:bolp-growing}); the
 factor $r_{\min}^{2n}$ from the Schur error on a reader's space of dimension $r_{\min}^n$
 (Statement~1(b)). On the circle the factor $r^n$ is not needed (Statement~5); in general neither
-factor is known to be needed, and on the circle the window $[2F(\abs x),2]$ is still open inside
-the disc. \textup{(2)} The convergence $\EF(\rho^{\otimes n})/n\to\EC(\rho)$
+factor is known to be needed, and on the circle $2F(\abs x)\le\gamma_*\le2$ is all that is known
+inside the disc, off the diameter $x=0$. \textup{(2)} The convergence $\EF(\rho^{\otimes n})/n\to\EC(\rho)$
 has no rate here, so \eqref{eq:bol-diag} controls the Bose approximation of each block and not the
 limit over blocks (on the circle there is nothing to control: every block has formation
-$nF(\abs x)$). \textup{(3)} The cap of Statement~1(a) belongs to the Schur yield $M_N$. Whether
-another bosonic observable reads the cost with subexponentially many bosons is open.
+$nF(\abs x)$). \textup{(3)} The cap of Statement~1(a) belongs to the Schur yield $M_N$, and it is
+not a limit on what bosons can estimate (the reviewer's observation, \texttt{reviews/bo-limits.md},
+round~1). With one boson ($N=1$) the only feasible state is $\rho^{\otimes n}$ itself, so an
+observable $O$ on one boson has level $\Tr(O\rho^{\otimes n})$. On the circle take
+$O_n=nF\big(\abs{\tfrac1n\sum_{i=1}^nX_i}\big)$, with $X_i$ the logical $X$ on use $i$. The $X_i$
+commute; measured on $\rho^{\otimes n}$ they give $n$ independent signs of mean $x$, and since $F$ is
+bounded and continuous, the law of large numbers gives $\Tr(O_n\rho^{\otimes n})/n\to F(\abs x)=\EC(\rho)$
+for every state of the disc, with one observable per $n$ that does not depend on $\rho$. The
+reviewer sketches the same for every finite-dimensional $\rho$ (measure each use with a fixed
+measurement that determines the state, estimate $\rho$, and report $n\,\EF(\hat\rho^{\otimes k})/k$
+with $k$ growing slowly; it uses \texttt{rf-continuity}, Statement~1, and Statement~2 here); we
+have not written it out. Such an observable estimates a number. The Schur yield does more: on each
+outcome $\lambda$ Alice and Bob hold a maximally entangled pair of Schmidt rank $f^\lambda$, and
+$M_N$ averages its ebits per boson (\texttt{bo-schur}, the paragraph before Statement~1, from
+Matsumoto--Hayashi, Lemma~1, stated there for condensates). A fair rival to $M_N$ would be fixed in
+advance, commute with permutations of the bosons, and have this property: its reading is
+entanglement obtained from the bosons by local operations and classical communication. Whether such
+an observable reads the cost with subexponentially many bosons is a question this node does not
+study.
 \end{remark}
 
 \begin{remark}[Closest prior results]
@@ -461,15 +515,22 @@ Vidal--D\"ur--Cirac (Example~1 and the Theorem with Eq.~(12); not from Winter--Y
 here only through \texttt{rb-formation}, Statement~4, in the paragraph ``On the circle''.
 For a Bell block the law of Alice's permutation type is $p_\lambda=f^\lambda\dim U_\lambda/q^N$ with
 $q=2^n$, which Mkrtchyan calls the Schur--Weyl measure (Mkrtchyan, Sec.~1, the displayed
-$P^n_N(\lambda)$; there $n$ is our $N$ and $N$ is our $q$). His Thm.~1.1 shows that, when
-$\sqrt N/q\to c\ne1$, the natural logarithm $\ln p_\lambda$ divided by $-\sqrt N$ tends in
-probability to a constant $H_c$. That regime, $\log_2N\approx2\log_2q=2n$, is exactly the
-crossover point $\gamma=2S_P$ of Statement~3 for a Bell block; our statement is coarser (first order
-in $n$) and covers every pure input. Matsumoto--Hayashi, Eq.~(3), compare $\log f^\lambda/N$ for the
+$P^n_N(\lambda)$; there $n$ is our $N$ and $N$ is our $q$). His Thm.~1.1 assumes that both sizes grow with
+$\sqrt N/q\to c$, $0<c<\infty$, $c\ne1$, and shows that the natural logarithm $\ln p_\lambda$ divided
+by $-\sqrt N$ tends in probability to a constant $H_c$. For a Bell block ($q=2^n$) that regime
+forces $\log_2N/n\to2=2S_P$, the crossover of Statement~3; the converse fails, since $N=4^n$ gives
+$c=1$, which the theorem excludes. Our statement is coarser (first order in $n$) and covers every
+pure input. Matsumoto--Hayashi, Eq.~(3), compare $\log f^\lambda/N$ for the
 measured diagram with the entropy of its normalised row lengths, within $(d^2+2d)\log(N+d)/(2N)$ at
-fixed local dimension $d$, and give the large-deviation rates of the measured diagram; fixed local
-dimension as $N\to\infty$ is the regime $\gamma=\infty$ here. Statement~5 is \texttt{rb-formation}'s
-two-label count (its Statement~3) applied to blocks. The survey \texttt{nv-novelty} covers only
+fixed local dimension $d$, and give the exponential rates at which the probabilities of atypical
+diagrams fall. Their limit is $N\to\infty$ at fixed local dimension, which here is the inner limit
+of Statement~2 at fixed $n$ (local dimension $r_A^n$). Along a diagonal it does not apply: for an
+entangled block that dimension grows with $n$, even when $\gamma=\infty$. Statement~5 is \texttt{rb-formation}'s
+two-label count (its Statement~3) applied to blocks; its proof, step $\langle1\rangle3$, is
+\texttt{bo-schur}'s entropy count (its Statement~1, steps $\langle1\rangle1$--$\langle1\rangle2$)
+applied to a state that is permutation-invariant but not a tensor power (the reviewer's shorter
+route). The count of fillings used in check~(f) is Christandl--K\"onig--Mitchison--Renner,
+Lemma~III.1 with their Eq.~(16) (local copy read). The survey \texttt{nv-novelty} covers only
 accepted nodes and has no entry for this one; for the two nodes this one composes, it finds
 \texttt{bo-formation}'s statement in none of its sources, and Koashi--Winter's $n$-copy identity
 written in the proof of their Eq.~(3) (behind \texttt{sh-reference}, cited in ``What fails''). We
@@ -480,17 +541,21 @@ crossover, or for Statement~5; we searched only \texttt{refs/}, and none is clai
 \paragraph{Check (exact sector weights, two qubits; levels on the circle).}
 The scripts
 \begin{center}\verb|bin/light -- .venv/bin/python test/bo-limits/check_bo-limits.py|\\
-\verb|bin/light -- .venv/bin/python test/bo-limits/circle_bo-limits.py|\end{center}
-(the first deterministic and exact, about 5\,s; the second numerical, about 5 minutes) write
+\verb|bin/light -- .venv/bin/python test/bo-limits/circle_bo-limits.py|\\
+\verb|bin/light -- .venv/bin/python test/bo-limits/weights_bo-limits.py|\end{center}
+(the first deterministic and exact, a few seconds; the second numerical, about 5 minutes; the
+third deterministic, floating-point eigenvalues against integer counts, about 8 minutes) write
 their results to
 \begin{center}\texttt{runs/bo-limits/check\_bo-limits.\{json,txt\}},\quad
-\texttt{runs/bo-limits/circle\_bo-limits.\{json,txt\}};\end{center}
+\texttt{runs/bo-limits/circle\_bo-limits.\{json,txt\}},\quad
+\texttt{runs/bo-limits/weights\_bo-limits.\{json,txt\}};\end{center}
 the numbers below are copied from there.
 For a two-qubit orbital with Schmidt weights $(1-t,t)$ the $n$-use block has, by
 Statement~3, step $\langle1\rangle1$, the single bosonic state at each $N$, and its type law is
 $p_\lambda=\Tr(\Pi_\lambda\sigma_n^{\otimes N})$. The first script computes $p_\lambda$ in rational
 arithmetic by two independent exact formulas (a determinant of the complete symmetric sums of the
-eigenvalues of $\sigma_n$, and an expansion in their power sums weighted by permutation characters),
+eigenvalues of $\sigma_n$, and an expansion in their power sums weighted by the characters
+$\chi^\lambda(\pi)$, the trace of the matrix by which the permutation $\pi$ acts on $[\lambda]$),
 and for $t=\tfrac12$ also as $f^\lambda\dim U_\lambda/2^{nN}$ with $\dim U_\lambda$ from a product
 formula over the boxes of $\lambda$; all 571 weights compared agree exactly and every law sums to
 one. Logarithms are then taken in floating point; every inequality is tested with tolerance
@@ -508,7 +573,9 @@ still matters.
 (c) Fixed $N$: at $N=8$ the whole-block value $L_8^S(\Phi^{\otimes n})$ is $0.5014$, $0.6761$,
 $0.7200$, \dots, $0.7346$ for $n=1,2,3,\dots,8$; it stays below its limit as $n\to\infty$, which is
 the average of $\log_2f^\lambda/N$ when $\lambda$ is drawn with probability $(f^\lambda)^2/N!$ (the
-Plancherel measure; Mkrtchyan, Thm.~1.2), $0.7346$ (as $q=2^n\to\infty$, $\dim U_\lambda/q^N\to
+Plancherel measure; that the type law tends to it for a fixed number of boxes as the dimension
+grows is recalled in Mkrtchyan's \S1.1, just before his Thm.~1.2, which is about a growing number
+of boxes), $0.7346$ (as $q=2^n\to\infty$, $\dim U_\lambda/q^N\to
 f^\lambda/N!$ by the product formula the script uses), and below the cap $c_8=0.9562$, so per use it
 falls like $1/n$, as \eqref{eq:bol-fixedN} says (at $N=16$: limit $1.1906$, cap $1.3828$).
 (d) Generic pure block $t=\tfrac15$ ($S_P=0.7219$, $v_P=0.64$), $n\le3$, $N\le16$:
@@ -520,13 +587,39 @@ bits per use against the necessary $2\EC(\rho_s)=2F(4/5)=1.4439$ at $s=4/5$; alo
 error bound \eqref{eq:bol-diag} is $5.01$, $0.68$, $0.32$ at $n=1,5,10$, and first falls below the
 trivial bound $\log_2r_A=1$ at $n=4$ ($65\,537$ bosons). No mixed-state level at $n\ge2$ enters this
 script.
-(f) On the circle (second script): the levels $L_N^S(\rho^{\otimes n})$ of Statement~5 are
-computed as semidefinite programmes in the occupation basis of $\Sym^N(\C^{2^n})$, where by step
-$\langle1\rangle3$ the yield depends only on the diagonal; the numbers $K_{\lambda t}$ are counted
-exactly as tableaux and checked against $\sum_\lambda f^\lambda K_{\lambda t}=\abs{T_t}$ and
-$\sum_tK_{\lambda t}=\dim U_\lambda$. At $(z,x)=(0,0.8)$, $(0.5,0.5)$, $(0.6,0)$, for $n=1$
+(f) On the circle (second and third scripts). Here the occupation count enters. Cut a word $w$
+of step $\langle1\rangle1$ of Statement~5 into $N$ letters $u_1,\dots,u_N\in\{0,1\}^n$, one per
+boson; a letter is a basis vector of Alice's one-boson space $(\C^2)^{\otimes n}$. The
+\emph{occupation} $t=(t_u)$ of $w$ says how many bosons carry each letter $u$; $T_t$ is the set of
+words of occupation $t$ and $P_t$ the projector onto their span. A feasible $\Gamma$ is unchanged by
+permuting bosons, so its word law depends only on the occupation, Alice's state is
+$\sum_tp_tP_t/\abs{T_t}$ with $p_t$ the probability of $t$, and
+$\Tr(C_N\Gamma)=\sum_t(p_t/\abs{T_t})\sum_\lambda\Tr(\Pi_\lambda^AP_t)\log_2f^\lambda$: a linear function of
+the diagonal of $\Gamma$ in the occupation basis of $\Sym^N(\C^{2^n})$. The weights are counts,
+$\Tr(\Pi_\lambda^AP_t)=f^\lambda K_{\lambda t}$, where $K_{\lambda t}$ is the number of
+\emph{fillings} of the diagram $\lambda$: one letter in each box, letters ordered as binary
+numbers, weakly increasing along each row, strictly increasing down each column, and the letter
+$u$ used $t_u$ times (semistandard tableaux of shape $\lambda$ and content $t$; $K_{\lambda t}$ is
+called a Kostka number). Proof: for positive numbers $a_u$ summing to one put
+$D=\operatorname{diag}(a)$ on $(\C^2)^{\otimes n}$. Then $D^{\otimes N}=\sum_wa^{t(w)}\ket w\bra w$
+with $a^t=\prod_ua_u^{t_u}$, so $\Tr(\Pi_\lambda^AD^{\otimes N})=\sum_ta^t\Tr(\Pi_\lambda^AP_t)$.
+Christandl--K\"onig--Mitchison--Renner, Lemma~III.1 (their $k$, $d$, $P_\lambda$, $\dim V_\lambda$,
+$r$ are our $N$, $2^n$, $\Pi_\lambda^A$, $f^\lambda$, $a$), give
+$\Tr(\Pi_\lambda^AD^{\otimes N})=f^\lambda s_\lambda(a)$, and their Eq.~(16) writes
+$s_\lambda(a)=\sum_tK_{\lambda t}a^t$. Both sides are polynomials in $a$, homogeneous of degree $N$,
+and they agree on all probability vectors; by homogeneity they agree on all positive vectors, an
+open set, so their coefficients agree. (The proof of Statement~5 does not use this.) The second
+script counts $K_{\lambda t}$ by removing the largest letter as a strip with at most one box in
+each column, and checks $\sum_\lambda f^\lambda K_{\lambda t}=\abs{T_t}$ and
+$\sum_tK_{\lambda t}=\dim U_\lambda$; these two sums are consistency checks only. The third script
+checks every weight on its own: on the span of $T_t$ the sum of all transpositions plus
+$\sqrt2/7$ times the sum of all $3$-cycles commutes with every permutation, so it is a number on
+each $[\lambda]$ (as in Statement~1, step $\langle1\rangle1$), computed from the characters; the
+multiplicity of that number among its eigenvalues is $\Tr(\Pi_\lambda^AP_t)$. At the sizes the
+second script solves ($q=2^n$ and $N$ as below), all $2032$ pairs $(\lambda,t)$ with $K_{\lambda t}>0$ agree one by one; no two diagrams shared their number.
+At $(z,x)=(0,0.8)$, $(0.5,0.5)$, $(0.6,0)$, for $n=1$
 ($N\le12$), $n=2$ ($N\le7$), $n=3$ ($N\le3$), all 57 levels satisfy \eqref{eq:bol-circle}, and the
-minimisers satisfy steps $\langle1\rangle2$ and $\langle1\rangle3$, with tolerance $10^{-6}$ (solver
+minimisers satisfy steps $\langle1\rangle2$ and $\langle1\rangle3$ of Statement~5, with tolerance $10^{-6}$ (solver
 tolerance $10^{-9}$). At $n=1$ and $m=0.8\ii$ the eleven levels agree with \texttt{rb-formation}'s
 stored ones to $1.8\times10^{-9}$. At $m=0.8\ii$, $n=2$, $N=7$: $L_N^S/n=0.2210$ against
 $F(0.8)=0.7219$, a gap per block of $1.0018$ within $\delta_7^S=1.4433$. The error bound per use of
@@ -541,8 +634,9 @@ $r_{\min}=\min(r_A,r_B)$. \textup{(3)} \emph{Type law}: for a state $\omega$ on 
 $p_\lambda=\Tr(\Pi_\lambda^A\omega^{\otimes N})$; for $\omega=I/q$ it is $f^\lambda\dim U_\lambda/q^N$
 (the Schur--Weyl measure). \textup{(4)} The convention $C_0=0$. Local to this node: the spread
 $v_P$, the typical subspace $T$ and its weight $p_T$, $c_N$, $c_0$, the growth rate $\gamma$,
-$\phi_n=\EF(\rho^{\otimes n})$, the reader's dimension $q$, and in Statement~5 the occupation $t$,
-$T_t$, $P_t$ and $K_{\lambda t}$.
+$\phi_n=\EF(\rho^{\otimes n})$, the reader's dimension $q$, the least exponent $\gamma_*$, the
+logical plane $W$ of \usehyp{H3}, and in check~(f) the occupation $t$, $T_t$, $P_t$ and
+$K_{\lambda t}$.
 \end{remark}
 
 \begin{remark}[Is this the natural form?]
@@ -553,12 +647,13 @@ The natural headline is the pair
 \]
 and the one fact behind the second: a permutation sector of $N$ objects has dimension at most
 $\sqrt{N!}$. Everything else is bookkeeping around that fact. The pure crossover
-$\min(S_P,\gamma/2)$ then reads ``the Schur measurement reports the smaller of what is there and what it
-can count''. A better formulation would replace the sufficient threshold
+$\min(S_P,\gamma/2)$ then reads ``per use, in the scaled limit, the Schur measurement reports the smaller of what is
+there and what it can count''. A better formulation would replace the sufficient threshold
 $\log_2r+2\log_2r_{\min}$ by the true one; we expect that the right object is not a rank but an
 entropy, as for pure inputs, where the answer is $2S_P$. If that is so, the natural theorem would
 read ``$L_{N(n)}^S(\rho^{\otimes n})/n\to\EC(\rho)$ if and only if $\liminf\log_2N(n)/n\ge
-2\EC(\rho)$'', which we can prove only for pure inputs. The circle points the way: there the
+2\EC(\rho)$'', so that $\gamma_*=2\EC$; we can prove it only for pure inputs and for $\EC=0$
+(Statement~4(iii), (iv)), and it is a guess, not a claim. The circle points the way: there the
 word count of Statement~5 removes the last-particle error altogether, and what remains,
 $2\log_2r_A$, is the cost of counting labels, not of the state. Two smaller improvements are
 available and not made: Chebyshev's inequality in Statement~3, step $\langle1\rangle3$, could be

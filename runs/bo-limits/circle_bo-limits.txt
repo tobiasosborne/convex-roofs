@@ -1,5 +1,5 @@
 # bin/light -- .venv/bin/python test/bo-limits/circle_bo-limits.py
-# git b1e9511, numerical (Clarabel), tolerance 1e-06
+# git c0fbc48, numerical (Clarabel), tolerance 1e-06
 Exact identities sum_lambda f K = |T_t| and sum_t K = dim U_lambda: ok (asserted)
 St.5, 57 SDP levels (points (z,x) = [(0.0, 0.8), (0.5, 0.5), (0.6, 0.0)]; n=1: N=2..12; n=2: N=2..7; n=3: N=2..3): 0 <= nF - L <= delta_N^S, H(w) >= nNF, H(w) - N L <= N delta_N^S: ok
   n=1 against rb-formation at m=0.8i, 11 values of N: max |diff| = 1.77e-09

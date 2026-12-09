@@ -1,0 +1,166 @@
+{
+ "command": "bin/light -- .venv/bin/python test/bo-limits/weights_bo-limits.py",
+ "git": "2f4100d",
+ "status": "numerical",
+ "alpha": 0.20203050891044216,
+ "group_tolerance": 1e-06,
+ "rows": [
+  {
+   "q": 2,
+   "N": 1,
+   "pairs_checked_individually": 2,
+   "pairs_checked_only_in_groups": 0,
+   "mismatches": 0
+  },
+  {
+   "q": 2,
+   "N": 2,
+   "pairs_checked_individually": 4,
+   "pairs_checked_only_in_groups": 0,
+   "mismatches": 0
+  },
+  {
+   "q": 2,
+   "N": 3,
+   "pairs_checked_individually": 6,
+   "pairs_checked_only_in_groups": 0,
+   "mismatches": 0
+  },
+  {
+   "q": 2,
+   "N": 4,
+   "pairs_checked_individually": 9,
+   "pairs_checked_only_in_groups": 0,
+   "mismatches": 0
+  },
+  {
+   "q": 2,
+   "N": 5,
+   "pairs_checked_individually": 12,
+   "pairs_checked_only_in_groups": 0,
+   "mismatches": 0
+  },
+  {
+   "q": 2,
+   "N": 6,
+   "pairs_checked_individually": 16,
+   "pairs_checked_only_in_groups": 0,
+   "mismatches": 0
+  },
+  {
+   "q": 2,
+   "N": 7,
+   "pairs_checked_individually": 20,
+   "pairs_checked_only_in_groups": 0,
+   "mismatches": 0
+  },
+  {
+   "q": 2,
+   "N": 8,
+   "pairs_checked_individually": 25,
+   "pairs_checked_only_in_groups": 0,
+   "mismatches": 0
+  },
+  {
+   "q": 2,
+   "N": 9,
+   "pairs_checked_individually": 30,
+   "pairs_checked_only_in_groups": 0,
+   "mismatches": 0
+  },
+  {
+   "q": 2,
+   "N": 10,
+   "pairs_checked_individually": 36,
+   "pairs_checked_only_in_groups": 0,
+   "mismatches": 0
+  },
+  {
+   "q": 2,
+   "N": 11,
+   "pairs_checked_individually": 42,
+   "pairs_checked_only_in_groups": 0,
+   "mismatches": 0
+  },
+  {
+   "q": 2,
+   "N": 12,
+   "pairs_checked_individually": 49,
+   "pairs_checked_only_in_groups": 0,
+   "mismatches": 0
+  },
+  {
+   "q": 4,
+   "N": 1,
+   "pairs_checked_individually": 4,
+   "pairs_checked_only_in_groups": 0,
+   "mismatches": 0
+  },
+  {
+   "q": 4,
+   "N": 2,
+   "pairs_checked_individually": 16,
+   "pairs_checked_only_in_groups": 0,
+   "mismatches": 0
+  },
+  {
+   "q": 4,
+   "N": 3,
+   "pairs_checked_individually": 40,
+   "pairs_checked_only_in_groups": 0,
+   "mismatches": 0
+  },
+  {
+   "q": 4,
+   "N": 4,
+   "pairs_checked_individually": 99,
+   "pairs_checked_only_in_groups": 0,
+   "mismatches": 0
+  },
+  {
+   "q": 4,
+   "N": 5,
+   "pairs_checked_individually": 196,
+   "pairs_checked_only_in_groups": 0,
+   "mismatches": 0
+  },
+  {
+   "q": 4,
+   "N": 6,
+   "pairs_checked_individually": 390,
+   "pairs_checked_only_in_groups": 0,
+   "mismatches": 0
+  },
+  {
+   "q": 4,
+   "N": 7,
+   "pairs_checked_individually": 676,
+   "pairs_checked_only_in_groups": 0,
+   "mismatches": 0
+  },
+  {
+   "q": 8,
+   "N": 1,
+   "pairs_checked_individually": 8,
+   "pairs_checked_only_in_groups": 0,
+   "mismatches": 0
+  },
+  {
+   "q": 8,
+   "N": 2,
+   "pairs_checked_individually": 64,
+   "pairs_checked_only_in_groups": 0,
+   "mismatches": 0
+  },
+  {
+   "q": 8,
+   "N": 3,
+   "pairs_checked_individually": 288,
+   "pairs_checked_only_in_groups": 0,
+   "mismatches": 0
+  }
+ ],
+ "pairs_checked_individually": 2032,
+ "pairs_checked_only_in_groups": 0,
+ "mismatches": 0
+}

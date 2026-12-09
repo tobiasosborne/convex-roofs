@@ -46,3 +46,47 @@ and `runs/bo-limits/circle_bo-limits.{json,txt}` (new).
   - "pure crossover `min(S, a/2)`" becomes `min(S, γ/2)`;
   - "a sufficient exponential diagonal" may now read "`log₂ r + 2 log₂ min(r_A, r_B)`; on the circle `2`".
 - Statement 5 is new, has not been attacked, and needs the reviewer's attention most.
+
+## Round 2
+
+Author: Claude Opus 5.5, 2026-12-09. Review: `reviews/bo-limits.md` (Astra, round 1, FIX NEEDED: no
+blockers, three majors, minors). New script: `test/bo-limits/weights_bo-limits.py` → `runs/bo-limits/weights_bo-limits.{json,txt}`.
+Updated script: `test/bo-limits/check_bo-limits.py` (closed-form best ε; the near-uniform example), run regenerated.
+`test/bo-limits/circle_bo-limits.py` is unchanged and was rerun. Compiled in `scratch/bo-limits/r2/` (copy of `nodes/main.tex` with `\input{bo-limits}` after `bo-formation`).
+Two passes, no errors, no undefined references, no overfull box from this node.
+
+| Finding | Done | One line |
+|---|---|---|
+| M1a (window bounds successful sequences) | applied | St. 4 now says (i) and (ii) are two separate implications and defines γ_*(ρ), the least exponent of a successful sequence, with 2E_C ≤ γ_* ≤ log₂r + 2log₂r_min. Remark (1), "On the circle" and St. 5 now speak of γ_*. The text says successful sequences may have any larger exponent (the reviewer's Bell example with 8ⁿ). |
+| M1b (qualify by E_C > 0) | applied | New St. 4(iv) with proof step ⟨1⟩6: if E_C = 0, every N(n) works, so γ_* = 0. The opening, "What fails" and Remark (1) are qualified by E_C > 0. On the circle this covers the whole diameter x = 0. |
+| M1c (N ≳ 4ⁿ at exponential order) | applied | The opening now says log₂N must grow like 2n, i.e. 4ⁿ to exponential order, and that N = ⌈4ⁿ/n⌉ is allowed (St. 4(iii), St. 5). |
+| M1d ("exactly the smaller" only in the scaled limit) | applied | "What fails" now says the smaller value is the per-use reading in the limit log₂N/n → γ. It adds the counterexample n = 1, N = 2 (Bell yield 0 against min(1, ½) = ½). "Is this the natural form?" is worded the same way. |
+| M2 (an unrestricted observable reads cost with one boson) | applied | The open claim is removed from the opening and from Remark (3). Remark (3) gives the reviewer's circle observable O_n = nF(\|n⁻¹ΣX_i\|) with its LLN proof. The general-dimension construction is attributed to the reviewer as a sketch we have not written out. The remark names the properties a fair rival to M_N needs: fixed in advance, permutation-invariant, its reading entanglement obtained by LOCC (as M_N's is, via bo-schur / Matsumoto–Hayashi Lemma 1). That question is "not studied here", not "open". |
+| M3 (circle check: define fillings, justify the count) | applied | Check (f) defines occupation, T_t, P_t and the fillings (one letter per box, letters ordered as binary numbers, weak along rows, strict down columns, letter u used t_u times). It proves Tr(Π_λP_t) = f^λK_{λt} from CKMR Lemma III.1 and Eq. (16), read in `refs/christandl-2006-one-and-a-half-finetti-quant-ph-0602130/paper.txt`, comparing coefficients of homogeneous polynomials that agree on probability vectors. The two sum checks are now labelled consistency checks only. **Added**: the new script checks each weight on its own. On span(T_t) it diagonalises (transposition class sum) + (√2/7)·(3-cycle class sum) and compares multiplicities with f^λK_{λt}. All 2032 pairs (λ, t) with K > 0, at every size the circle script solves, agree one by one; no two diagrams shared an eigenvalue. "Permutation character" is now defined in the node and in the script header as the trace of the matrix by which π acts on [λ]. |
+| M3, Book remark (shorter proof of St. 5 step ⟨1⟩3) | applied | Step ⟨1⟩3 is now bo-schur St. 1 steps ⟨1⟩1–⟨1⟩2 applied to Alice's permutation-invariant state τ: S(τ) − Tr(C_NΓ) = S(⊕p_λτ_λ) ≤ log₂Σ dim U_λ, and S(τ) = H(w). The occupation count moved to check (f). The proof no longer uses K_{λt}. The header now cites bo-schur steps ⟨1⟩1–⟨1⟩3. |
+| m1 Mkrtchyan regime | applied | Thm. 1.1 is now stated with 0 < c < ∞, c ≠ 1 and both sizes growing; the regime implies γ = 2 for a Bell block, and the converse fails (N = 4ⁿ gives c = 1). |
+| m1 Plancherel citation | applied | Check (c) cites the fixed-box convergence to Plancherel as Mkrtchyan §1.1, just before Thm. 1.2, and says Thm. 1.2 is about a growing number of boxes. |
+| m1 Matsumoto–Hayashi regime | applied | Their fixed-dimension limit is now matched to the inner limit of St. 2 at fixed n. The text says it does not apply along a diagonal, where q = r_Aⁿ grows even at γ = ∞. |
+| m2 pure proof, step ⟨1⟩2 | applied | Now "NL_N^S ≤ Nc_N". |
+| m2 pure proof, step ⟨1⟩3 | applied | The bad term is defined only when p_T < 1 and is absent when p_T = 1 (here and in step ⟨1⟩4). |
+| m2 pure proof, "positive eigenvalues" | applied | The QED step now says "every positive eigenvalue of σ_n equals 2^{−nS_P}". |
+| m2 pure proof, factorial cap | applied | The QED step now uses lim sup ≤ min(S_P, γ/2) from N! ≤ N^N alone, and says only this upper limit is needed for the squeeze. |
+| m3 finite usefulness | applied | The over-general sentence is removed. The closed-form best ε = [v_P(S_P + 3log₂e/(2n))/n]^{1/3} is stated (the term then costs 3ε). Added the reviewer's example: weights (0.501, 0.499), n = 2, N = 16, bound 0.07770 bits per use, exact level 0.52577. Both numbers come from the regenerated `runs/bo-limits/check_bo-limits.txt`. The script now uses the closed form instead of a grid; −0.625, 0.200, 0.488 and n = 43 are unchanged. |
+| m4 V vs. logical plane | applied | H3 now names the logical plane W = span{00, 11} with supp ρ ⊆ W, and V keeps H1's meaning supp ρ. St. 5 step ⟨1⟩1 says feasible states live on the bosonic space of V^{⊗n} ⊆ W^{⊗n}. "On the circle" and "On the sphere" use W. |
+| Elementary ("large-deviation rates") | applied | Now "the exponential rates at which the probabilities of atypical diagrams fall". |
+| Declined Hoeffding (reviewer agrees) | kept declined | Chebyshev stays. |
+
+Also changed, not asked for:
+- **"On the sphere".** It now cites `qb-formation` (accepted since round 1) for the formation F(√(x²+y²)) on W, and its Statement 2 for one use on other two-qubit supports. It says that this gives nothing about n uses, hence nothing about cost.
+- **"Is this the natural form?".** The guessed iff-theorem is now phrased as γ_* = 2E_C, proved only for pure inputs and for E_C = 0, and called "a guess, not a claim".
+
+Checks rerun:
+- `check_bo-limits.py`: ALL CHECKS PASSED, 1.4 s.
+- `weights_bo-limits.py`: 2032/2032, 0 mismatches, about 8 min.
+- `circle_bo-limits.py`: unchanged script, rerun; ALL CHECKS PASSED. The 57 levels are identical to the previous run (max |ΔL| = 0); against rb-formation the difference is 1.77·10⁻⁹.
+
+Nothing in the node turned out false in this round beyond what the review listed.
+
+For the orchestrator:
+- `refs/README.md`: the row for `christandl-2006-one-and-a-half-finetti-quant-ph-0602130` should add `bo-limits` (Lemma III.1, Eq. (16)). It is not my path.
+- `dag.md`: the `bo-limits` row could now read "sufficient exponent `log₂ r + 2 log₂ min(r_A, r_B)` (on the circle 2); least exponent γ_* ∈ [2E_C, that]; every N(n) works when E_C = 0".

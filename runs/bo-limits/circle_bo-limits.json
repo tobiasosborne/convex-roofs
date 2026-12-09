@@ -1,6 +1,6 @@
 {
  "command": "bin/light -- .venv/bin/python test/bo-limits/circle_bo-limits.py",
- "git": "b1e9511",
+ "git": "c0fbc48",
  "status": "numerical",
  "tolerance": 1e-06,
  "solver": "CLARABEL",

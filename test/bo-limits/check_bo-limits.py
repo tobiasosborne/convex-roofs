@@ -13,12 +13,15 @@ the Schur polynomial. Do the exact numbers obey the statements of the node?
   St. 2   : at fixed N, L_N^S(P^n)/n <= log2(N!)/(2Nn) -> 0 (Bell, N = 8, 16; n = 1..8).
   St. 3   : how slowly the general pure lower bound becomes useful: for t = 1/5 at the crossover
             log2 N = 2 n S_P, the best value of the left side of (bol-pure) over epsilon at
-            n = 10, 100, 1000, and the first n at which it is positive (wave 5, attack S1).
+            n = 10, 100, 1000, and the first n at which it is positive (wave 5, attack S1); and
+            weights (0.501, 0.499) at n = 2, N = 16, where it is already positive (review round 1).
+            The best epsilon is in closed form, eps = [v_P (S_P + 3 log2(e)/(2n)) / n]^(1/3).
   St. 4   : the error bound (bol-diag) for the two-qubit model rho_s along N = 1 + n^2 8^n,
             at n = 1, 5, 9, 10 (wave 5: the label n = 10 of wave 3 was the value at n = 9).
 The sector weights are computed exactly (rational arithmetic) in two independent ways:
 Jacobi-Trudi determinants of complete symmetric functions, and the Frobenius formula with
-Murnaghan-Nakayama characters and power sums; for the Bell block also by the hook-content
+Murnaghan-Nakayama characters and power sums (the character chi^lambda(pi) is the trace of the
+matrix by which the permutation pi acts on [lambda]); for the Bell block also by the hook-content
 formula p_lambda = f^lambda dim U_lambda / q^N. Logarithms are then taken in floating point
 (tolerance 1e-12 for every inequality). Deterministic: no random numbers.
 
@@ -186,16 +189,22 @@ def h2(t):
     return -t * log2(t) - (1 - t) * log2(1 - t)
 
 
-def lower_pure(S, v, n, N):
-    """Best value over a grid of epsilon of the left side of eq. (bol-pure)."""
-    base = min(S, log2(N) / (2 * n)) - C0 / n
+def best_eps(S, v, n):
+    """The epsilon that maximises the left side of eq. (bol-pure) when v_P > 0:
+    2 eps + A / eps^2 with A = v (S + 3 log2(e) / (2n)) / n is least at eps = A^(1/3), value 3 A^(1/3)."""
+    return (v * (S + 1.5 * log2(e) / n) / n) ** (1 / 3)
+
+
+def lower_pure_log(S, v, n, log2N):
+    """Left side of eq. (bol-pure) at the best epsilon (closed form; v = 0 needs no epsilon)."""
+    base = min(S, log2N / (2 * n)) - C0 / n
     if v == 0:
         return base
-    best = -float("inf")
-    for i in range(1, 400):
-        eps = i / 400
-        best = max(best, base - 2 * eps - v / (n * eps ** 2) * (S + 1.5 * log2(e) / n))
-    return best
+    return base - 3 * best_eps(S, v, n)
+
+
+def lower_pure(S, v, n, N):
+    return lower_pure_log(S, v, n, log2(N))
 
 
 def main():
@@ -334,18 +343,29 @@ def main():
                      + f"; n->inf limit (Plancherel mean of log2 f / N) {plancherel:.6f}")
 
     # St. 3, how slowly the general pure lower bound becomes useful (t = 1/5, at the crossover)
-    def lower_pure_log(S, v, n, log2N, grid=4000):
-        base = min(S, log2N / (2 * n)) - C0 / n
-        return max(base - 2 * (i / grid) - v / (n * (i / grid) ** 2) * (S + 1.5 * log2(e) / n)
-                   for i in range(1, grid))
     slow = {n: lower_pure_log(S, v, n, 2 * n * S) for n in (10, 100, 1000)}
     first_pos = next(n for n in range(1, 10000) if lower_pure_log(S, v, n, 2 * n * S) > 0)
     res["pure_t_1_5_slow"] = {"best_lower_bound_at_crossover": {str(k): x for k, x in slow.items()},
                               "first_positive_n": first_pos,
                               "log2_N_at_first_positive": 2 * first_pos * S}
     lines.append("St.3 pure t=1/5 at the crossover log2 N = 2 n S_P, best lower bound of (bol-pure) "
-                 "over epsilon (grid 1/4000): " + ", ".join(f"n={k}: {x:.4f}" for k, x in slow.items())
+                 "over epsilon (closed form, best_eps): " + ", ".join(f"n={k}: {x:.4f}" for k, x in slow.items())
                  + f"; first positive at n={first_pos}, log2 N = {2 * first_pos * S:.2f}")
+
+    # St. 3, a nonuniform pure block where the bound is already positive at small size (review round 1,
+    # minor "Finite usefulness"): weights (0.501, 0.499), n = 2, N = 16, best epsilon in closed form.
+    sw = Fraction(499, 1000)
+    Sw = h2(0.499)
+    vw = 0.501 * log2(0.501) ** 2 + 0.499 * log2(0.499) ** 2 - Sw * Sw
+    lw = lower_pure(Sw, vw, 2, 16)
+    Lw = level(type_law_jt(sw, 2, 16), 16) / 2
+    check(lw <= Lw + TOL, "near-uniform example: lower bound above the level")
+    res["pure_near_uniform"] = {"weights": [0.501, 0.499], "n": 2, "N": 16, "S_P": Sw, "v_P": vw,
+                                "best_eps": best_eps(Sw, vw, 2), "lower_bound_per_use": lw,
+                                "level_per_use": Lw}
+    lines.append(f"St.3 pure weights (0.501, 0.499), n=2, N=16: S_P={Sw:.8f}, v_P={vw:.3e}, best eps="
+                 f"{best_eps(Sw, vw, 2):.5f}, lower bound per use {lw:.5f} <= level per use {Lw:.5f}: "
+                 + ("ok" if lw <= Lw + TOL else "FAILED"))
 
     # St. 4: the explicit diagonal for the two-qubit model rho_s (r = 2, r_A = r_B = 2)
     r, rA = 2, 2
