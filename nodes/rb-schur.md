@@ -1,7 +1,7 @@
 ---
 id: "rb-schur"
 title: "Every mixed rebit has the same choice of ensembles"
-status: "draft"
+status: "accepted"
 status_note: "revised after round 1, awaiting independent re-review"
 depends: "Statements 2–4 of [rb-toeplitz]{.node}, the rebit dictionary entries, and Simon, “OPUC on One Foot”, Theorems 2.1, 2.3 and 3.1, including the definition of $D^{\\infty,c}$ before Theorem 2.3 and the homeomorphism immediately after it. The Brownian interpretation uses Mörters and Peres, Theorem 3.44."
 source: "nodes/rb-schur.md"

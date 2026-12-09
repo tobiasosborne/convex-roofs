@@ -72,6 +72,7 @@ Muse = `muse` `muse-wonder-full-1.0` high. At most one Neon and one Muse running
 | 10:49 | rb-beyond: revise after r1 (the opening) | rb-beyond-fix1.md | Astra | …c1 | running |
 | 10:50 | page 2 round 3 (final): three changes | web-bosons-r3.md | Opus | …8325 | running |
 | 10:51 | film round 2: four blocking + others | film-r2.md | Opus | …a77 | running |
-| 10:51 | review rb-schur r2 | review-rb-schur-r2.md | Muse | …d0 | running |
-| 10:58 | paper v1 "Convex roofs on a circle" | paper-1.md | Opus | …a70e | running |
-| 10:58 | critic of figures 4–6, round 1 | critic-fig4-r1.md | Astra | …9e13 | running |
+| 10:51 | review rb-schur r2 | review-rb-schur-r2.md | Muse | …d0 | done: ACCEPT r2 (major resolved; all minors and nits fixed; one new minor) |
+| ≈10:52 | paper v1 "Convex roofs on a circle" | paper-1.md | Opus | …a70e | running |
+| ≈10:52 | critic of figures 4–6, round 1 | critic-fig4-r1.md | Astra | …9e13 | running |
+| 10:54 | review rb-real r2 | review-rb-real-r2.md | Muse | …5776995 | running |
