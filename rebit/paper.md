@@ -2,8 +2,8 @@
 title: "Convex roofs on a circle"
 subtitle: "The whole project on one rebit: pictures, programmes, certificates and bosons"
 pagetitle: "Convex roofs, rebit paper"
-version: "2.0"
-date: "2026-12-09 (wave 4, paper v2 after its first reading)"
+version: "3.0"
+date: "2026-12-09 (wave 4, paper v3 after its second reading)"
 ---
 
 ::: abstract
@@ -11,8 +11,8 @@ A *rebit* is a qubit with real amplitudes: its states fill a disc and its pure s
 rim. A way of preparing a state by mixing pure states is a probability measure on the circle whose
 average point is the state. Give every pure state a cost; the *convex roof* is the cost of the
 cheapest preparation. On the circle the roof can be drawn, and most of it is proved in a few lines.
-It is the lower surface of the convex hull of a closed curve, which cuts the disc into chords and
-flat polygons with corners on the circle. For a cost of degree $k$ it is one semidefinite programme
+It is the lower surface of the convex hull of a closed curve; for a polynomial cost that is not
+affine this surface cuts the disc into chords and flat polygons with corners on the circle. For a cost of degree $k$ it is one semidefinite programme
 of size $k+1$; its dual certificate is a squared modulus $|q|^2$, and a cheapest preparation can put
 weight only at zeros of $q$. Bosons see the same programme with the condition "constant along
 diagonals" removed. We also treat formation, all preparations as points in discs, real against complex,
@@ -103,8 +103,8 @@ $\sum_ip_i=1$, $\sum_ip_ie^{i\theta_i}=0$.
 Lift the rim to the height of the cost: the points $(\cos\theta,\sin\theta,f(\theta))$ form a closed
 curve in space (@fig-hull). A preparation puts weights on points of the curve; their average lies in
 the convex hull of the curve, straight above the state it prepares, at the height of its average
-cost. So **the roof is the lower surface of the convex hull of the curve**, like a soap film on a
-bent wire ring seen from below. Over every point of the open disc it is held up by a plane that stays
+cost. So **the roof is the lower surface of the convex hull of the curve**, like film shrunk tight
+around a bent wire ring, seen from below. Over every point of the open disc it is held up by a plane that stays
 under the curve. On the rim this needs more than continuity: the curve of $-|\sin\theta|$ has a
 downward kink at $\theta=0$, and no plane under it touches there. For a trigonometric polynomial a
 touching plane exists at every rim point too (Theorem 6).
@@ -139,7 +139,7 @@ $f-y$ is a nonzero nonnegative polynomial of degree $k$, so it has at most $k$ z
 preparation is cheapest exactly when it lives on them; strict convexity of the disc makes each contact
 a corner, and Carathéodory's theorem in the plane keeps three. A plane through a contact has one free
 number, its radial slope $u$, and its rim values decrease strictly in $u$ away from the contact
-(@eq-balpha below), so only one plane through a contact has a second contact. Moving weight between two
+(@eq-balpha below), so at most one plane through a contact touches again (none, at a singleton). Moving weight between two
 atoms of a cheapest preparation moves its mean along a segment on which the roof is straight.
 
 ![How five costs cut the disc (key: bottom right). Over a vermilion chord the roof is straight: a state on it is best mixed from the chord's two ends. Over an outlined polygon it is flat: a state inside is best mixed from the corners (dots). Chords $z=\text{const}$ for $\cos^2\theta$ and $x=\text{const}$ for the entropy cost; a flat triangle for $\cos3\theta$, a square for $\cos4\theta$, two triangles for the quartic. Of the 2,155 sampled chords 123 are drawn (`scratch/rebit-paper/numbers.py`).](figures/tilings.svg){#fig-tiling}
@@ -173,9 +173,11 @@ $$
 \sum_j(r_j-2)\;\le\;U-2\;\le\;k-2,
 $$ {#eq-count}
 so there are at most $k-2$ flat polygons, and both counts are attained for every $k\ge3$. The
-singletons are local minima of $f+f''$; the smallest admissible slopes $(\max B_\alpha)$ of the
-supporting planes at all rim points form a finite tree in the plane whose leaves are the singletons,
-whence $\#\{\text{singletons}\}=2+\sum_j(r_j-2)$.
+singletons are local minima of $f+f''$. At each rim point $e^{i\alpha}$ take the plane of least radial
+slope $\max B_\alpha$; its slope vector $b(\alpha)=e^{i\alpha}\bigl(\max B_\alpha+if'(\alpha)\bigr)$, the
+$b$ of $y(u)=a+\operatorname{Re}(\bar bu)$, traces a finite tree in the $b$-plane: each family of chords is
+an edge, an $r$-gon a vertex of degree $r$, and the leaves are the singletons. Hence
+$\#\{\text{singletons}\}=2+\sum_j(r_j-2)$.
 :::
 
 The proof (three pages in the node) counts these sign changes and the leaves of the tree of slopes
@@ -313,7 +315,9 @@ under the curve and touches at $\theta_0$.
 
 The dual says: raise a plane under the curve as high as possible above $m$. The gap $t=f-y$ that it
 leaves is a nonnegative trigonometric polynomial of degree at most $k$, so by Lemma 4 it is a squared
-modulus $|q(e^{i\theta})|^2$, with $q$ of degree at most $k$ ($q=0$ exactly when $f$ is affine).
+modulus $|q(e^{i\theta})|^2$, with $q$ of degree at most $k$. Here $q=0$ exactly when $y=f$, which
+needs an affine cost; at a rim point other planes are optimal too (for $f=0$ at $m=1$ the plane
+$y=z-1$ leaves $|q|^2=1-\cos\theta$).
 **A cheapest preparation can put weight only where $q$ vanishes** (@fig-dual), but it need not use
 every zero: at the centre of the square of $\cos4\theta$ a diagonal pair leaves two of the four zeros
 unused. The matrix form of the dual asks for a positive Hermitian matrix $D$ whose diagonal sums are
@@ -322,8 +326,8 @@ the coefficients of $f-y$, and $D=qq^*$ is one.
 ![The best preparation and its certificate, for the quartic of @fig-tiling. Left: the state $m=0.35+0.2i$ (ring) in a flat triangle of the roof, mixed from the triangle's corners (small rings, weights printed). Right, in blue: the gap $t=f-y-e=|q|^2$ between the cost and the supporting plane against $\theta$, $q$ of degree 4, where $e$ is the solver's slack, zero up to rounding (`runs/rebit/core/pictures/q4.json`). It is never negative, and zero exactly at the three atoms.](figures/ensemble-dual.svg){#fig-dual}
 
 ::: {.theorem #thm-atoms number="7" title="Where the atoms are"}
-([rb-toeplitz]{.node}, Statement 4; **accepted**.) Under [H1]{.usehyp}, fix an optimal plane in
-@eq-dual and write $f-y=|q|^2$. A preparation of $m$ is cheapest exactly when it lives on the zeros
+([rb-toeplitz]{.node}, Statement 4; **accepted**.) Under [H1]{.usehyp}, for a real cost of degree at
+most $k$, $k\ge1$, fix an optimal plane in @eq-dual and write $f-y=|q|^2$. A preparation of $m$ is cheapest exactly when it lives on the zeros
 of $q$; then $\mathbb T_k(c^*)\,q=0$ for its moment list $c^*$. For a cost that is not affine,
 every cheapest preparation at every point of the closed disc has at most $k$ atoms, so **no cheapest
 preparation has a density**; some cheapest preparation has at most three atoms, and two atoms can be
@@ -354,8 +358,7 @@ points on it. Three free atoms give the roof exactly (Theorem 7).
 
 **Prior work.** Sanyal, Sottile and Sturmfels (*Orbitopes*, Theorem 5.2, Eqs. (5.2), (5.4),
 Corollaries 5.3–5.4) describe the convex hull of the trigonometric moment curve by this matrix, with
-the square factorisation as dual; the roof takes the slice $c_1=m$. Pisarenko's method and the
-extremal density of the degree-$M$ bound are classical.
+the square factorisation as dual; the roof takes the slice $c_1=m$.
 
 ## Closed forms {#sec-closed}
 
@@ -378,7 +381,7 @@ parallel. For $\cos^2\theta$, $R=z^2$ on the chords $z=\text{const}$.
 :::
 
 *Proof.* At fixed $c_1=m$ the cost minus $u_f(m)$ is $2\operatorname{Re}\bigl(\hat f_2\,\mathbb E[(w-m)^2]\bigr)\ge
--2|\hat f_2|\,\mathbb E|w-m|^2=-2|\hat f_2|(1-|m|^2)$, with equality exactly when $w-m$ is a real multiple
+-2|\hat f_2|\,\mathbb E|w-m|^2=-2|\hat f_2|(1-|m|^2)$, with equality, when $\hat f_2\ne0$, exactly when $w-m$ is a real multiple
 of $d$ almost surely: on the two ends of the chord. For $\cos^2\theta$, $\hat f_0=\frac12$, $\hat f_2=\frac14$.
 
 The term $2|\hat f_2|(1-|m|^2)$ in @eq-quad is what the best chord saves. For the
@@ -486,7 +489,7 @@ multiplier, and what is left of $f$ has frequencies $0,\pm1$ only, a plane under
 rotation the displayed polynomial is the discriminant of $q$. The roots of $q$ come in pairs $r,1/\bar r$,
 so a simple root on the circle can leave it only by meeting another root. Along every ray from $S=0$
 (where the roots are on the circle) the displayed polynomial increases, with derivative zero only at
-the three cusps, and it changes sign once, on the deltoid; beyond, the roots are not all on the circle.
+$S=0$ and at the three cusps, and it changes sign once, on the deltoid; beyond, the roots are not all on the circle.
 
 For quartics ([rb-shape]{.node}, Statement 8; **accepted**) a finite root test decides between no
 polygon, one or two triangles and one quadrilateral; all four occur. In the family
@@ -504,6 +507,8 @@ disc. **Every preparation of a mixed state is a list of points, each in its own 
 stops at its first point on a rim; the space of such lists is the same for every mixed state**
 (@fig-schur).
 
+![Every way of mixing one state is a list of points, each free in its own disc. Each row is one preparation of $m=0.35+0.2i$ (ring), on the left as it sits on the circle (a continuous spread as a band whose length grows with the log of the density; pure states with weights), to its right its next choices $\gamma_2,\gamma_3,\gamma_4$, each a point of a unit disc. Top: the Poisson spread is the centre of every disc. Middle: two narrow Poisson peaks; the list never reaches the rim. Bottom: four pure states; the fourth choice lies on the rim and ends the list. The discs are drawn at one size: each is the true disc of possible next moments, rescaled.](figures/schur-discs.svg){#fig-schur width=75%}
+
 ::: {.proposition #prop-disc number="12" title="The disc of possible next moments"}
 ([rb-schur]{.node}, Statement 1; **accepted**.) Suppose $c_1,\dots,c_{n-1}$ are given with
 $\mathbb T_{n-1}(c)$ positive definite, $n\ge2$. The possible next moments $c_n$ fill a closed disc,
@@ -520,20 +525,20 @@ $\mathbb T_{n-2}$ leaves a $2\times2$ matrix whose diagonal entries both equal $
 off-diagonal entry is $c_n-s_n$; and $\det\mathbb T_n=\det\mathbb T_{n-2}\,(R_n^2-|c_n-s_n|^2)$ gives
 the recursion. On the rim $\mathbb T_n$ is singular, and Theorem 7 fixes the measure.
 
-![Every way of mixing one state is a list of points, each free in its own disc. Each row is one preparation of $m=0.35+0.2i$ (ring), on the left as it sits on the circle (a continuous spread as a comb, or pure states with weights), to its right its next choices $\gamma_2,\gamma_3,\gamma_4$, each a point of a unit disc. Top: the Poisson spread is the centre of every disc. Middle: two narrow Poisson peaks; the list never reaches the rim. Bottom: four pure states; the fourth choice lies on the rim and ends the list. The discs are drawn at one size: each is the true disc of possible next moments, rescaled.](figures/schur-discs.svg){#fig-schur width=85%}
-
-With Verblunsky's theorem (Simon's Theorem 2.3, "OPUC on one foot") for infinite lists,
-[rb-schur]{.node}, Statement 2 (**accepted**), concludes: **for every $m$ in the open disc the
+With Verblunsky's theorem (Simon's Theorem 2.3, "OPUC on one foot") for infinite lists, the node
+concludes ([rb-schur]{.node}, Statement 2; **accepted**): **for every $m$ in the open disc the
 preparations of $m$ correspond one to one to the same space of tails**. A tail is a list
 $(\gamma_2,\gamma_3,\dots)$ of points of the closed unit disc, two lists being the same tail when they
 agree up to and including their first entry on the rim (the later entries are then unused). A tail
 whose first rim entry is $\gamma_n$ is a preparation with exactly $n$ atoms; a tail with no rim entry
-has infinite support. The correspondence is continuous both ways (tails entrywise; measures against
-every continuous cost). Our $\gamma_n$ is the conjugate of Simon's $\alpha_{n-1}$.
+has infinite support. The correspondence is continuous both ways, for measures against every
+continuous cost and for tails in the entrywise topology with the unused entries collapsed (a quotient):
+lists converge to a tail that stops at $\gamma_n$ when their entries through $\gamma_n$ converge, whatever
+the later entries do. Our $\gamma_n$ is the conjugate of Simon's $\alpha_{n-1}$.
 
-Choosing the centre of every disc gives one distinguished preparation (Statement 3 of the node,
+Choosing the centre of every disc gives one distinguished preparation ([rb-schur]{.node}, Statement 3;
 **accepted**): the Poisson measure $d\mu_m=\frac{1-|m|^2}{|e^{i\theta}-m|^2}\frac{d\theta}{2\pi}$, with
-moments $c_\ell=m^\ell$. It is where a Brownian path started at $m$ first hits the circle (Mörters and
+moments $c_\ell=m^\ell$ for $\ell\ge0$ (and their conjugates for $\ell<0$). It is where a Brownian path started at $m$ first hits the circle (Mörters and
 Peres, Theorem 3.44), and its average cost is the harmonic extension
 $u_f(m)=\hat f_0+2\operatorname{Re}\sum_{\ell\ge1}\hat f_\ell m^\ell$ of the cost into the disc. The
 first free choice also has a direct meaning (Statement 4): draw two points $w,v$ independently from a
@@ -587,6 +592,8 @@ bosons with one-particle state $\rho$ need not be such a mixture, and it can be 
 adapted to the circle, and after a fixed rescaling, the difference is visible at a glance: mixtures
 of real condensates are exactly the matrices that are constant along their diagonals** (@fig-boson).
 
+![Bosons pay less than any mixture of condensates because their rescaled matrix need not be constant along its diagonals; with more bosons the advantage fades. Cost $\cos^2\theta$ (on the bosons, $Z\otimes Z$ averaged over pairs) at $m=0$. (a) The rescaled $N$-boson matrices $G$; a dot's area is the size of the entry, solid if positive and an open ring if negative; a pale band joins each diagonal. Below, vermilion: the cheapest mixture of condensates, every diagonal one stripe, cost $0$. Above, black: the bosons' cheapest state, whose diagonals change along their length, cost below the roof. (b) The level against $1/N$: $-1$ at $N=2$, rising in pairs toward the roof (vermilion line).](figures/boson-matrix.svg){#fig-boson width=80%}
+
 Use the modes $|\mp\rangle=(|0\rangle\mp i|1\rangle)/\sqrt2$, in which a rotation of the real circle by
 $\theta$ is diagonal, and label the $N$-boson occupation states by $j=0,\dots,N$, the number of
 particles in $|+\rangle$. Put $a_j=\sqrt{\binom Nj/2^N}$ and $D_a=\operatorname{diag}(a_0,\dots,a_N)$. For
@@ -610,8 +617,8 @@ has Bloch number $c_1$.
 
 *Proof.* Rotating $|0\rangle^{\otimes N}$ by $\theta$ multiplies its component $j$, of size $a_j$, by
 $e^{-i(j-N/2)\theta}$, so the rescaled projector of a condensate has entries $e^{i(l-j)\theta}$ and the
-mixture has $c_{l-j}$. Conversely, $G\succeq0$ exactly when $\Gamma\succeq0$, and Lemma 5 gives a measure
-with moments $c$.
+mixture has $c_{l-j}$. Conversely, $G\succeq0$ exactly when $\Gamma\succeq0$, trace one is $c_0=1$ because
+$\sum_ja_j^2=1$, and Lemma 5 gives a measure with moments $c$.
 
 Tracing out bosons averages the entries along each diagonal with binomial weights ([rb-bosons]{.node},
 Statement 2; **accepted**; the matrices for $N=3,4$ are printed there): on a constant diagonal it
@@ -620,7 +627,10 @@ a $k$-body operator whose expectation in a real condensate is $f(\theta)$, the *
 (the least energy of any $N$-boson state with one-particle state $\rho$) and the **roof** are the same
 semidefinite programme in the same unknown $G$, the level over all positive $G$ and the roof over
 positive $G$ constant along diagonals. Mixtures of condensates are feasible for the level, so
-$L_N\le R_f$. The general quadratic level is solved in closed form in [rb-bosons]{.node}, Statement 5.
+$L_N\le R_f$. For a quadratic cost the node computes the level ([rb-bosons]{.node}, Statement 5; **accepted**):
+explicitly where two neighbouring occupations suffice and by radicals at $N=2$; otherwise only
+implicitly, as a maximum over two real fields of the lowest eigenvalue of a tridiagonal matrix (an
+algebraic system). An elementary closed form at general $N$ is open.
 
 **Which operators the circle sees.** A $k$-body operator's expectation in a real condensate reads one
 weighted sum from each diagonal of $D_a^\dagger KD_a$; the operators invisible on real condensates form
@@ -628,11 +638,9 @@ a space of real dimension $k^2$ ([rb-bosons]{.node}, Statement 3; **accepted**).
 not fix the boson energy. For $\cos^2\theta$ the natural two-body operator is $Z\otimes Z$; another one
 with the same values on real condensates is $Z\otimes Z+\lambda\,Y\otimes Y$.
 
-![Bosons pay less than any mixture of condensates because their matrix need not be constant along its diagonals; with more bosons the advantage fades. Cost $\cos^2\theta$ (on the bosons, $Z\otimes Z$ averaged over pairs) at $m=0$. (a) The rescaled $N$-boson matrices $G$; a dot's area is the size of the entry, solid if positive and an open ring if negative; a pale band joins each diagonal. Below, vermilion: the cheapest mixture of condensates, every diagonal one stripe, cost $0$. Above, black: the bosons' cheapest state, whose diagonals change along their length, cost below the roof. (b) The level against $1/N$: $-1$ at $N=2$, rising in pairs toward the roof (vermilion line).](figures/boson-matrix.svg){#fig-boson width=85%}
-
 ::: {.proposition #prop-checker number="15" title="The checkerboard at the centre"}
-([rb-bosons]{.node}, Statement 4, from the project's [bo-gap]{.node}, *The gap at both parities*;
-**accepted**.) For $K=Z\otimes Z$ at $m=0$ the roof is $0$, and the level is $-1/(N-1)$ for even $N$
+([rb-bosons]{.node}, Statement 4; **accepted**; from the project's [bo-gap]{.node}, *The gap at both
+parities*.) For $K=Z\otimes Z$ at $m=0$ the roof is $0$, and the level is $-1/(N-1)$ for even $N$
 and $-1/N$ for odd $N$. The unique minimiser has $G_{jl}\ne0$ only when both indices are even ($N$
 even), or when they have the same parity ($N$ odd): a checkerboard, not constant along its diagonals.
 :::
@@ -652,7 +660,7 @@ real two-body operator $Z\otimes Z+(1-s^2)\,Y\otimes Y$, and at interior points 
 two-body choice with this property (Statement 7.1); so no single real two-body operator attains the
 roof on the whole disc.
 
-**How fast the level rises.** For a fixed $k$-body operator the level rises to its sphere roof at
+**How fast the level approaches the roof.** For a fixed $k$-body operator the level tends to its sphere roof at
 rate $O(1/N)$ by last-particle rounding (the project's
 [bo-lastparticle]{.node}, Statements 1 and 3; [rb-bosons]{.node}, Statement 8; **accepted**); for
 the operators used here that sphere roof equals the circle roof. For $\cos^2\theta$ with $Z\otimes Z$
@@ -676,8 +684,10 @@ three higher harmonics are open.
 | entropy | 0.1825 | 0.1383 | 0.1002 | 0.0533 |
 
 **Prior work.** Tóth, Moroder and Gühne (Eq. (10)) set up the search over symmetric separable
-states with a fixed marginal; circular occupations identify these with the Toeplitz matrices of
-*Orbitopes*. The quadratic level is the ensemble problem for two-site
+states with a fixed marginal. Circular occupations identify the mixtures of *real* condensates among
+them, after the rescaling by $D_a$, with the Toeplitz matrices of *Orbitopes*. General symmetric
+separable states include more: the equal mixture of the two circular-mode condensates has $G=\operatorname{diag}(2,0,2)$
+at $N=2$. The quadratic level is the ensemble problem for two-site
 bosons studied by Benavides-Riveros, Wolff, Marques and Schilling (their Eqs. (A2)–(A3)).
 
 ## The entropy cost and the entanglement of formation {#sec-formation}
@@ -721,7 +731,7 @@ $T_k=\frac1{\ln2}\int_0^1\frac{t^d(1-t)}{1+t}dt$ with $d=2\lfloor k/2\rfloor$, a
 **Bosons:** with $N$ pairs in a symmetric state, Alice measures the permutation type $j$ of her $N$
 qubits, $0\le j\le\lfloor N/2\rfloor$; outcome $j$ leaves a maximally entangled factor of dimension
 $f_j=\binom Nj-\binom N{j-1}$ and yields $\log_2f_j$ ebits. The least mean yield per pair is the formation
-level $L_N^S$. It rises to $E_F$, and its worst gap over the disc is of order $(\log N)/N$: with
+level $L_N^S$. It tends to $E_F$, and its worst gap over the disc is of order $(\log N)/N$: with
 $D_N=(\lfloor N/2\rfloor+1)(N+1-\lfloor N/2\rfloor)$,
 $$
 0\le F(|x|)-L_N^S(\rho)\le\frac{\log_2D_N}N,\qquad
@@ -771,8 +781,9 @@ $$
 D^2R_f\succeq0,\qquad\det D^2R_f=0,
 $$
 the homogeneous Monge–Ampère equation; with the rim values it characterises the roof among
-continuous convex functions in the sense of touching test functions (smooth functions touching from
-above or below must satisfy the inequality there), also across the sides of flat pieces.
+continuous convex functions by touching tests, also across the sides of flat pieces: a twice
+differentiable function that touches the graph from above has a positive semidefinite Hessian at the
+point of contact, and one that touches from below has a direction of nonpositive second derivative there.
 :::
 
 For $\cos3\theta$ the second derivative across the side $z=\frac12$ jumps from $0$ to $12$ (outside,
@@ -795,10 +806,9 @@ and $I_j$ are modified Bessel functions.
 
 As $\tau\to0$ the smoothed roof falls to the roof. For a $C^2$ cost at a fixed interior state,
 $R_{f,\tau}-R_f\le\frac12\tau\log(1/\tau)+O(\tau)$ (Statement 3). This is an upper bound, not the size
-of the error: for $f=0$ at $m=0$ the uniform law is already optimal and the error is zero. It is the
-leading term exactly when a supporting gap $g=f-y$ at $m$ has finitely many zeros, all quadratic
-($g''>0$ there); a quartic well $g\approx ct^4$ gives the smaller leading term $\frac14\tau\log(1/\tau)$
-(Statement 4). Along the way the mean cost decreases as the inverse temperature $\beta=1/\tau$ grows:
+of the error: for $f=0$ at $m=0$ the uniform law is already optimal and the error is zero. When a
+supporting gap $g=f-y$ at $m$ has finitely many zeros, all quadratic ($g''>0$ there), the error is
+exactly $\frac12\tau\log(1/\tau)+O(\tau)$ (Statement 3). Along the way the mean cost decreases as the inverse temperature $\beta=1/\tau$ grows:
 its derivative in $\beta$ is minus the mean square of the part of $f$ that no plane fits under $p_\tau$
 (Statement 5).
 
@@ -859,9 +869,11 @@ $t_A(P)K_A(P)=APA^T$ this is a preparation of $K_A(\rho)$, of cost $\int t_A f\c
 same rule with $A^{-1}$ undoes it, because $t_{A^{-1}}(K_A(P))=1/t_A(P)$. A plane under the curve pulls
 back to the plane of $A^TWA$.
 
-So every tiling comes in a three-parameter family of exact solutions. Rotations keep the degree;
-other pushes give costs with a pole off the circle and roofs rational on each piece (Statement 7). One
-positive Toeplitz matrix still computes them. For a cost $p/q$ with real trigonometric polynomials $p,q$,
+So every tiling comes in a three-parameter family of exact solutions. Rotations keep the degree. For
+$\cos3\theta$ and $\cos4\theta$ every push that moves the centre gives a cost with no finite Fourier
+expansion whose roof is rational on each piece and not a polynomial (Statement 7); for other costs this
+is not claimed (a push of $f=1$ gives the affine $t_A$). One positive Toeplitz matrix still computes
+such roofs. For a cost $p/q$ with real trigonometric polynomials $p,q$,
 $q>0$ on the rim, choose $d\ge\max(\deg p,1+\deg q)$ and let $L_b(g)=\sum_\ell\hat g_\ell b_\ell$ be the
 value that a moment list $b$ assigns to a polynomial $g$ of degree at most $d$. Then the roof is the
 minimum of $L_b(p)$ over $\mathbb T_d(b)\succeq0$ with $L_b(q)=1$ and $L_b(wq)=m$ (Statement 8): absorb the
@@ -875,8 +887,8 @@ accepted theorem is the minus sign (Statement 5).
 
 Take one state in a flat triangle of the quartic (@fig-dual) and read its answer four ways: it lies
 over a flat piece of the hull; its moment matrix is positive and singular; the plane's gap is $|q|^2$
-with zeros at the corners; and three condensates, one per corner, mix to a boson state that is constant
-along its diagonals. The table, after [rb-table]{.node}, now **accepted**, lines
+with zeros at the corners; and three condensates, one per corner, mix to a boson state whose rescaled
+matrix $G$ is constant along its diagonals. The table, after [rb-table]{.node}, now **accepted**, lines
 these views up for a nonaffine polynomial cost; its cells cite statements of this paper.
 
 | View | What the roof is | Where the weight can sit |
@@ -892,13 +904,14 @@ these views up for a nonaffine polynomial cost; its cells cite statements of thi
 A chord through a state in the Bloch ball spends all its variance $1-|\mathbf r|^2$ in one
 direction; for a quadratic cost the roof only asks which direction is cheapest. On the circle the
 theory rests on one fact: **every nonnegative polynomial of degree at
-most $k$ is the squared modulus $|q|^2$ of one polynomial of degree at most $k$** (Lemma 4).  This section is from [rb-beyond]{.node} (**accepted**); beyond Proposition 20 it reports
+most $k$ is the squared modulus $|q|^2$ of one polynomial of degree at most $k$** (Lemma 4).  This section is from the node ([rb-beyond]{.node}; **accepted**); beyond Proposition 20 it reports
 what the literature proves, read locally.
 
-**When one matrix suffices.** Let $K$ be a *compact* set, $h$ a finite column of continuous functions
-on $K$ whose span contains $1$, and $U$ the real span of the products $h_s\bar h_t$, which must contain
-the cost and the coordinates of the mean. Then every candidate list (a linear rule $L$ on $U$ with
-$L(1)=1$) passing $L(hh^\dagger)\succeq0$ comes from a probability measure on $K$ if and only if every
+**When one matrix suffices.** Let $K$ be a nonempty *compact* set, $h$ a finite column of independent
+continuous complex functions on $K$ whose span contains $1$, and $U$ the real span of the real and
+imaginary parts of the products $h_s\bar h_t$, which must contain the cost and the coordinates of the
+mean. Then every candidate list (a real linear rule $L$ on $U$ with $L(1)=1$, extended complex
+linearly) passing $L(hh^\dagger)\succeq0$ comes from a probability measure on $K$ if and only if every
 $p\in U$ that is nonnegative on $K$ is a sum of squared moduli of combinations of the entries of $h$
 ([rb-beyond]{.node}, Statement 4; **accepted**). Compactness matters. On the whole line every
 nonnegative quartic is a sum of squares of quadratics, yet the list $(1,0,0,0,1)$ for the averages of
@@ -930,8 +943,8 @@ rebit that happens only for an affine cost. Osborne's rank-two tangle formula (T
 subtracts the least eigenvalue along the parallel chord.
 
 **What takes the place of the Toeplitz matrix.** Before any measure is known, a *candidate* list of
-sphere moments through degree $2j$ is a linear rule $L$ on polynomials of degree at most $2j$ with
-$L(1)=1$; apply it entry by entry to the $2j$-boson projector to get $\Gamma_{2j}=L(P^{\otimes2j})$, which
+sphere moments through degree $2j$ is a linear rule $L$ on polynomials of degree at most $2j$,
+polynomials that agree on the sphere counted as one, with $L(1)=1$ and $L(\bar p)=\overline{L(p)}$; apply it entry by entry to the $2j$-boson projector to get $\Gamma_{2j}=L(P^{\otimes2j})$, which
 for a true preparation is $\int P^{\otimes2j}d\mu$. Up to a fixed change of basis, the matrix of averages
 of products of sphere polynomials of degree at most $j$, one factor conjugated, is the **partial
 transpose of $\Gamma_{2j}$ on its first $j$ bosons** ([rb-beyond]{.node}, Statement 2; **accepted**;
@@ -951,38 +964,21 @@ onto the disc).
 For one fixed polynomial cost and one fixed state, more bosons repair the test: at some finite order
 $j$, depending on the cost and the state, the relaxation gives the roof exactly (Statement 5, from
 Scheiderer 2006, Corollary 3.4). On a compact set cut out by finitely many polynomial inequalities
-$g_i\ge0$ that come with a boundedness certificate (Assumption 3.1 of Laraki and Lasserre: some
-$s_0+\sum_is_ig_i$, with sums of squares $s_i$, has a compact nonnegativity set; adding $R^2-|x|^2\ge0$
-for a ball containing the set provides one), their Theorem 3.2(a) gives increasing semidefinite lower
-bounds that converge to the convex envelope at each mean.
+$g_i\ge0$ with a boundedness certificate (Assumption 3.1 of Laraki and Lasserre, supplied by adding
+$R^2-|x|^2\ge0$ for a containing ball), their Theorem 3.2(a) gives increasing semidefinite lower
+bounds that converge to the convex envelope of a polynomial cost at each mean.
 
 ## What is checked and what is not {#sec-checked}
 
 **Computed three ways.** The roofs of the five example costs at 577 states were computed by three
-implementations by different authors sharing no code, each value bracketed by a preparation above and
+implementations sharing no code, each value bracketed by a preparation above and
 a plane below. The three agree to $1.9\times10^{-13}$, the
 core bracket is at most $3.8\times10^{-14}$, and the closed forms $z^2$ and $F(|x|)$ hold to $10^{-14}$
 (`runs/rebit/{core,astra,neon}/roof.csv` and `runs/rebit/core/checks.json`, read by
-`scratch/rebit-paper/numbers.py`). These are floating-point estimates, not proofs: the
-preparation meets the mean only to solver tolerance, and the minimum of $f-y$ is not certified. It covers the five example roofs only, not §§6, 8, 10 or 13.
+`scratch/rebit-paper/numbers.py`). These are floating-point estimates, not proofs (the
+mean is met to solver tolerance, the minimum of $f-y$ is not certified), and cover the five roofs only.
 
-**Reviewed.** [rb-setup]{.node}, [rb-toeplitz]{.node}, [rb-shape]{.node}, [rb-schur]{.node}, [rb-closed]{.node}, [rb-real]{.node}, [rb-bosons]{.node}, [rb-formation]{.node}, [rb-analysis]{.node}, [rb-symplectic]{.node}, [rb-table]{.node} and [rb-beyond]{.node} are **accepted** in `dag.md`: an independent reviewer from another model provider accepted the proof and its minors were applied. Every status word in this paper is generated from `dag.md` by `scratch/rebit-paper/status.py`. **This paper itself** had one independent reading (not ready); this is its second version, not yet read again.
-
-## Responses to the reading {.unnumbered #sec-responses}
-
-*(To be removed before version 3.)* **Blockers:** Theorem 16 is for real $\rho$, with the complex Bell ray beside it (@sec-formation);
-the smoothing error is an upper bound, sharp for finitely many quadratic contacts, with $f=0$ and a
-quartic well as boundary cases (@sec-cooling); the one-matrix criterion needs compactness, shown by the
-list $(1,0,0,0,1)$ on the line, and the convergence claims carry their hypotheses (@sec-beyond).
-**Majors:** the hypotheses the nodes state are restored in §§1–4 (continuity, summability, degree at
-most $k$, interior means and feasibility for the rates, a positive singular matrix), in §§5–7 (the Jensen
-recipe with three counterexamples, strict Jensen, root collisions, $1-|\gamma_2|^2$, the tail space), in
-§8 (the test on $G$, an interior state for the limit, the lifts), and in §§11–12 (inverse weights, $L_b$
-and $d$, $C>0$, a nonaffine cost); all status words come from `dag.md`. **Minors:** the bracket is
-rounded up, the scope of the comparison stated, figure keys match their marks, Fig. 3 gives its
-fraction from `numbers.py`, and the sources carry locators. *Not done*, for the 35-page limit: eight v1 proofs
-are now short ideas or short proofs, with the node cited; worked pictures at the head of §§8 and 11; the order changes on p. 4. Caption
-coordinates and quartic coefficients define the examples and stay.
+**Reviewed.** [rb-setup]{.node}, [rb-toeplitz]{.node}, [rb-shape]{.node}, [rb-schur]{.node}, [rb-closed]{.node}, [rb-real]{.node}, [rb-bosons]{.node}, [rb-formation]{.node}, [rb-analysis]{.node}, [rb-symplectic]{.node}, [rb-table]{.node} and [rb-beyond]{.node} are **accepted** in `dag.md`: an independent reviewer from another model provider accepted the proof and its minors were applied. Every status word in this paper is generated from `dag.md` by `scratch/rebit-paper/status.py`. **This paper itself** had two independent readings (both not ready); this is its third version, not yet read again.
 
 ## Sources {.unnumbered #sec-sources}
 
@@ -991,7 +987,7 @@ Sanyal, Sottile and Sturmfels, *Orbitopes* (arXiv:0911.5436), Theorem 5.2, Eqs. 
 Corollaries 5.3–5.4 ([rb-toeplitz]{.node}, [rb-shape]{.node}, [rb-bosons]{.node}); Simon, "OPUC on one
 foot" (arXiv:math/0502485), Theorems 2.1, 2.3, 3.1, and Mörters and Peres, *Brownian motion*, Theorem
 3.44 ([rb-schur]{.node}); Ghomi on boundary torsion, Lemma 2.2, Notes 2.5–2.6, and Bakry and Zribi on
-the deltoid ([rb-shape]{.node}); Uhlmann, *Roofs and convexity* (arXiv:1108.3218), Example 2.1, Eqs.
+the deltoid, Eqs. (3.1), (3.2), (3.4) ([rb-shape]{.node}); Uhlmann, *Roofs and convexity* (arXiv:1108.3218), Example 2.1, Eqs.
 (6)–(10) ([rb-closed]{.node}), Proposition 4 ([rb-symplectic]{.node}); Halvorson (quant-ph/0310001),
 Theorem 1 ([rb-setup]{.node}); Oberman and Silvestre (arXiv:1007.0773), Definition 2.1, Theorems 2.2,
 3.2, Wainwright and Jordan, Proposition 2 ([rb-analysis]{.node}); Tóth, Moroder and Gühne
