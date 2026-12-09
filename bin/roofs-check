@@ -7,18 +7,19 @@
 #   2. the renderer's tests        node --test print/render/test/*.test.mjs
 #   3. the fidelity check's tests  .venv/bin/python -m pytest print/check/test_fidelity.py
 #                                  (it checks native Markdown too: print/test/fixtures/native)
-#   4. the stress test             bin/roofs-pdf --all --proof: no warning, no fallback face, no
+#   4. the stress test             bin/roofs-pdf --all --proof: no fallback face, no
 #                                  unresolved reference, no display set smaller without a report line
 #   5. the fixtures                bin/roofs-pdf native-fixture layout-fixture --strict, and the
 #                                  layout fixture's rules fire (lead-in kept, figure floated, wide
 #                                  figure in the left and the right margin)
-#   6. determinism                 every document built a second time from the same HTML, into a
+#   6. repeated PDF lines          compare each page foot with the following page head
+#   7. determinism                 every document built a second time from the same HTML, into a
 #                                  temporary directory: every page image the same as the first
 #                                  (a document that fails on a fault of its source has no pages:
 #                                  its errors, warnings and notes, each with its page, must agree)
-#   7. the single-file contract    node print/check/single.mjs print/out/artifacts/*.html
+#   8. the single-file contract    node print/check/single.mjs print/out/artifacts/*.html
 #
-#   --quick   steps 1–3 and 7 only (a minute; no PDF is built)
+#   --quick   steps 1–3 and 8 only (a minute; no PDF is built)
 #
 # Every step runs whatever the one before did; the exit status is non-zero if any step failed,
 # and the summary at the end names each failure.
@@ -65,6 +66,7 @@ if (( ! quick )); then
       console.log(`layout fixture: ${Object.keys(want).length} rules fire, ${r.pages} pages, ${(r.warnings ?? []).length} warnings`);'
   }
   run "fixtures" fixtures
+  run "repeated PDF lines" bin/light -- .venv/bin/python print/check/page_repeats.py print/out/*.pdf
 
   determinism() {
     local tmp; tmp=$(mktemp -d "${TMPDIR:-/tmp}/roofs-check.XXXXXX")

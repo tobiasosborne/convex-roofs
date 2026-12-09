@@ -108,10 +108,12 @@ A native document cites a node as `[rb-toeplitz]{.node}` and another node's disp
     (`design/specimens/OVERFLOW.md`), to its drawn width; the caption keeps the measure. On the
     web it is set at the measure.
   - Any other value is a warning, and the figure is set at the measure.
-- **Where a figure lands in print.** A figure that would open a page after a hole (more than 12 %
-  of the page left empty) floats: the following text blocks move ahead of it, never past a
-  heading of level 1, another figure, a statement, a proof or the notes, and never between a
-  lead-in and its display. The build log names each move.
+- **Where a figure lands in print.** A figure that would open a page after a gap of more than
+  12 % may move later in its section. The location advances one eligible block at a time until
+  the figure fits or the remaining gap falls to 30 % or less. A later figure that fits can move
+  up into a gap above 30 %. The paginator keeps a statement with its proof in reading order
+  and a lead-in with its display. The build reports each move and names the next block when
+  more than 30 % of a continuing page remains empty.
 - **Hooks, not built yet** (phase 2): attributes on the image are carried to the HTML as
   `data-*` on the `<figure>`:
   - `web="rebit/web/roof.html"`: an interactive page that takes the picture's place on the web;
@@ -167,7 +169,8 @@ A native document cites a node as `[rb-toeplitz]{.node}` and another node's disp
   those whole). The converter escapes a text `|` itself. For a table with several columns
   of prose, wrap it in `::: {.compact-table}` and a closing `:::`. The first column holds
   the question. In print each question heads a two-column table, with each original
-  column label beside its answer. The screen edition keeps the full matrix.
+  column label beside its answer. The screen edition keeps the full matrix. In print the header
+  stays with the first data row and repeats on each continuation page.
 - **Quotes**: `>`; code: `` `x` `` (from `\texttt`, `\verb`, `\path`); `[text]{.tt}` for
   typewriter text that holds markup; `[x]{.smallcaps}` (`\textsc`); `[x]{.sf}` (`\textsf`).
 
@@ -179,6 +182,10 @@ A native document cites a node as `[rb-toeplitz]{.node}` and another node's disp
   `$$`; the `\label` is removed from the TeX. `equation*`, `\[…\]` and `$$…$$` are unnumbered
   `$$ … $$` (a `\tag` stays in the TeX). `align`, `gather`, `multline` (starred or not) keep their
   environment inside `$$ … $$`: `$$\begin{align}…\end{align}$$`.
+- The PDF keeps an inline formula and its following punctuation on one line. An expression
+  wider than the measure gets a line of its own. It may also use the space towards the inner
+  margin if necessary to meet the 85 % minimum size and the 18 pt trim clearance on both sides.
+  Every display reduction produces a warning with the source, page, and final size.
 - Maths is otherwise the source's TeX, character for character, except that TeX comments
   (`% …`) and blank lines are removed. Macros are expanded by Temml, from `print/macros.js` and
   the front matter.

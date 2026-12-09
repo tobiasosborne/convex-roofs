@@ -777,7 +777,7 @@ def extract_md(path: Path) -> Source:
                     i = j + 1
                     continue
         if c == "@" and (i == 0 or not text[i - 1].isalnum()):
-            m = re.match(r"@((?:[a-z][a-z0-9]*(?:-[a-z0-9]+)*:)?)((?:eq|sec|H|fig|s\d|p\d+-s\d)(?:[-A-Za-z0-9_:.]*[A-Za-z0-9])?)", text[i:])
+            m = re.match(r"@((?:[a-z][a-z0-9]*(?:-[a-z0-9]+)*:)?)((?:eq|sec|H|fig|thm-|lem-|prop-|cor-|def-|st-|s\d|p\d+-s\d)(?:[-A-Za-z0-9_:.]*[A-Za-z0-9])?)", text[i:])
             if m:
                 # @eq-x, or @node:eq-x for a display of another node
                 out.refs.append(Ref("eq" if m.group(2).startswith("eq") else "ref", m.group(2), line_of(text, i)))

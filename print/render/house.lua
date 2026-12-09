@@ -710,6 +710,21 @@ local function run(d)
   -- documents: the top heading level becomes h2 (h1 is the title); nodes: h3 (h2 is the node title)
   local top = kind == 'node' and 3 or 2
   local ctx = { level = 0, counter = { n = 0 }, hshift = (m == 99) and 0 or (top - m) }
+  -- Keep a colon-ended run-in with the word it introduces. Pandoc permits
+  -- adjacent emphasis and text, so supply the same space in that case too.
+  d = d:walk({ Inlines = function(xs)
+    for i = #xs - 1, 1, -1 do
+      if xs[i].t == 'Strong' and pandoc.utils.stringify(xs[i]):match(':$') then
+        local gap = xs[i + 1].t == 'Space' or xs[i + 1].t == 'SoftBreak'
+        local word = xs[i + (gap and 2 or 1)]
+        if word and (word.t == 'Math' or (word.t == 'Str' and word.text:match('^[%w]'))) then
+          local space = pandoc.Str(utf8.char(0xA0))
+          if gap then xs[i + 1] = space else xs:insert(i + 1, space) end
+        end
+      end
+    end
+    return xs
+  end })
   d.blocks = process_blocks(d.blocks, ctx)
   d = d:walk({ Cite = cite, Span = span, Link = link, Note = note })
   d = d:walk({ Math = math_inline })

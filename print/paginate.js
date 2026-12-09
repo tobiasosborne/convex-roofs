@@ -26,11 +26,12 @@
 	const PX_PER_MM = 96 / 25.4;
 	const GAP = 18 * PX_PER_PT;      // a display stops this far (0.25 in) short of the trimmed edge
 	const MIN_SCALE = 0.85;          // the smallest size a display may be set at (DESIGN.md §6)
-	const UNDERFULL = 0.22;          // report pages whose text stops this far (fraction) above the foot
+	const UNDERFULL = 0.30;          // report pages whose text stops this far (fraction) above the foot
 	const PROJECT = 'Convex roofs';  // the verso running head (roofs.cls \journalname)
 
 	const diag = { errors: [], warnings: [], notes: [] };
 	const displays = {};             // data-pg-disp → { id, tex, page, over, how, scale }
+	const promote = new Set();        // inline formulae wider than a full line
 	const needScale = {};            // data-pg-disp → factor the next pass must apply
 	let META = {};                   // the article's data-* (doc, shorttitle, …)
 	const pageNo = (el) => +(el.closest('.pagedjs_page')?.dataset.pageNumber ?? 0);
@@ -84,7 +85,71 @@
 		}
 	}
 
+	const statement = '.statement, .theorem, .lemma, .proposition, .corollary, .definition';
+	const isProof = (el) => el?.matches('.proof') || (el?.matches('p') &&
+		/^(?:proof|idea of the proof)\.?$/i.test(el.firstElementChild?.matches('em,strong') ? el.firstElementChild.textContent.trim() : ''));
+
+	function prepareProofs(root) {
+		// The square belongs to the last line. Give its final text block the
+		// square's depth before measuring; place the ink on its last fragment.
+		for (const [i, mark] of [...root.querySelectorAll('.proof > .qed-mark')].entries()) {
+			let end = mark.previousElementSibling;
+			while (end?.matches('div:not(.equation), section, ul, ol, li, blockquote') && end.lastElementChild) end = end.lastElementChild;
+			if (!end) continue;
+			end.dataset.pgProofEnd = String(i);
+			mark.remove();
+		}
+		for (const fig of root.querySelectorAll('figure')) {
+			if (!fig.previousElementSibling?.matches(statement)) continue;
+			const figures = [fig];
+			let proof = fig.nextElementSibling;
+			while (proof?.matches('figure')) {
+				figures.push(proof);
+				proof = proof.nextElementSibling;
+			}
+			if (!isProof(proof)) continue;
+			while (proof.nextElementSibling?.matches('.equation, p.continued')) proof = proof.nextElementSibling;
+			proof.after(...figures);
+		}
+	}
+
+	function prepareInlineMath(root, opts) {
+		// The screen HTML offers breaks at TeX operators for narrow phones.
+		// In print the complete source formula (and terminal punctuation)
+		// travels as one inline box, even when Paged.js rebuilds a paragraph.
+		for (const k of opts.promote ?? []) promote.add(k);
+		let inlineIndex = 0;
+		for (const first of root.querySelectorAll('math:not([display="block"]):not(.math-cont)')) {
+			const group = document.createElement('span');
+			group.className = 'pg-inline';
+			const key = `inline-${inlineIndex++}`;
+			group.dataset.pgInline = key;
+			if (promote.has(key)) {
+				group.classList.add('pg-display', 'pg-promoted');
+				group.dataset.pgDisp = key;
+				if (opts.scales?.[key]) {
+					group.dataset.pgScale = String(opts.scales[key]);
+					group.style.fontSize = `${100 * opts.scales[key]}%`;
+				}
+			}
+			const unit = first.closest('.math-punct') ?? first;
+			unit.before(group);
+			group.append(unit);
+			while (group.nextSibling?.nodeName === 'WBR') {
+				const br = group.nextSibling, part = br.nextSibling;
+				const math = part?.matches?.('math.math-cont') ? part : part?.querySelector?.(':scope > math.math-cont');
+				if (!math) break;
+				const row = first.querySelector('semantics > mrow') ?? first;
+				row.append(...math.firstElementChild.childNodes);
+				br.remove();
+				if (part !== math) { math.remove(); group.append(...part.childNodes); }
+				part.remove();
+			}
+		}
+	}
+
 	function prepare(root, opts) {
+		prepareProofs(root);
 		if (root.dataset.doc === 'nodes') setSuperscripts(root);
 		// In a narrow print column, read one question at a time. Move each
 		// source cell intact and repeat the column labels alongside its answers.
@@ -114,6 +179,7 @@
 			}
 			table.replaceWith(groups);
 		}
+		prepareInlineMath(root, opts);
 		// what must never reach the PDF
 		for (const a of root.querySelectorAll('a.ref.unresolved')) (opts.tolerant ? diag.warnings : diag.errors).push(`unresolved reference: “${plain(a) || a.getAttribute('href') || '?'}”${a.closest('[id]') ? ` (in #${a.closest('[id]').id})` : ''}`);
 		for (const m of root.querySelectorAll('.math-error')) (opts.tolerant ? diag.warnings : diag.errors).push(`maths error (Temml): ${(m.dataset.tex ?? m.textContent).slice(0, 100)}${m.closest('section[id]') ? ` (in #${m.closest('section[id]').id})` : ''}`);
@@ -132,17 +198,6 @@
 			}
 			k++;
 		}
-		// figures that float: a figure that would open a page after a hole is set after the
-		// next k blocks of its text (opts.defer[id] = k, found by floats() on the pass before), so
-		// the text fills the hole and the figure heads the next page, as a TeX float does
-		for (const [id, k] of Object.entries(opts.defer ?? {})) {
-			const fig = root.querySelector(`figure[id="${CSS.escape(id)}"]`);
-			let after = fig;
-			for (let i = 0; i < k && after?.nextElementSibling && !isBarrier(after.nextElementSibling); i++) after = after.nextElementSibling;
-			// never between a lead-in and its display, nor before the paragraph's continuation
-			while (after?.nextElementSibling?.matches('.equation, math[display="block"], p.continued')) after = after.nextElementSibling;
-			if (fig && after && after !== fig) { after.after(fig); fig.dataset.pgFloated = String(k); diag.notes.push(`figure ${id} floats past ${k} block(s) of its text, so no hole opens before it`); }
-		}
 		// running-head material
 		for (const s of root.querySelectorAll('section.node[id]')) s.dataset.pgRh = s.id;
 		// cross-references that may carry a page number
@@ -157,54 +212,198 @@
 			span.textContent = ` (p. ${p})`;
 			a.after(span);
 		}
+		// The reference keys above belong to the source order, on every pass.
+		placeFigures(root, opts.defer);
 	}
 
-	// a figure floats past text and section headings (as a TeX float does), never past another
-	// figure, a node, a proof or a statement
-	const isBarrier = (el) => el.matches('h1, figure, section, nav, header, .nodehead, .proof, .step, .statement, .footnotes');
+	// Each move names a real gap in the original sibling list. A statement and
+	// its proof, and a lead-in, display and continuation have no gap between them.
+	const floatPlans = new Map();
+	const barrier = 'h1, h2, h3, h4, h5, h6, figure, section, nav, header, .nodehead, .footnotes';
+	function placeFigures(root, previous = {}) {
+		let serial = 0;
+		const moves = [];
+		for (const fig of root.querySelectorAll('figure.figure[id]')) {
+			const siblings = [...fig.parentElement.children];
+			const index = siblings.indexOf(fig);
+			const slots = new Map();
+			for (const direction of [-1, 1]) {
+				for (let k = direction; siblings[index + k]; k += direction) {
+					const block = siblings[index + k];
+					if (block.matches(barrier)) break;
+					block.dataset.pgBlock ??= String(serial++);
+					const right = direction > 0 ? block.nextElementSibling : block;
+					if (right?.matches('.equation, .pg-display, p.continued') || isProof(right)) continue;
+					slots.set(k, block.dataset.pgBlock);
+				}
+			}
+			floatPlans.set(fig.id, slots);
+			const k = previous[fig.id];
+			if (slots.has(k)) moves.push([fig, siblings[index + k], k]);
+		}
+		for (const [fig, anchor, k] of moves) {
+			if (k > 0) anchor.after(fig);
+			else anchor.before(fig);
+			diag.notes.push(`figure ${fig.id} floats ${k > 0 ? 'past' : 'before'} ${Math.abs(k)} block(s) of its text`);
+		}
+	}
 
-	// After a pass: each figure that opens a page while the page before stops more than
-	// FLOAT_HOLE short of its foot gets (more) text set before it on the next pass.
 	const FLOAT_HOLE = 0.12;
-	function floats(prev) {
-		const out = { ...(prev ?? {}) };
-		const pages = [...document.querySelectorAll('.pagedjs_page')];
-		pages.forEach((pg, i) => {
-			if (!i) return;
-			const before = pages[i - 1].querySelector('.pagedjs_page_content');
-			const content = pg.querySelector('.pagedjs_page_content');
-			if (!before || !content) return;
-			let fig = null;
-			for (let e = content.querySelector(':scope > div')?.firstElementChild; e; e = e.firstElementChild) {
-				if (e.matches('figure.figure[id]')) { fig = e; break; }
-				if (!e.dataset.splitFrom && !/^(SECTION|ARTICLE|DIV)$/.test(e.tagName)) break;
-				if (e.matches('.pg-display')) break;
+	function footSpace(content) {
+		const A = content.getBoundingClientRect();
+		let bottom = A.top;
+		for (const el of content.querySelectorAll('p, li, h1, h2, h3, h4, tr, .pg-display, hr, dd, dt, figure, pre, svg, img, .qed-mark, .nodehead, nav')) {
+			// A block can have another fragment in the invisible overflow column.
+			// Taking the union of its boxes would credit the blank foot as content.
+			for (const r of el.getClientRects()) {
+				if (r.height && r.left < A.right - 1 && r.right > A.left) bottom = Math.max(bottom, r.bottom);
 			}
-			if (!fig) return;
-			const A = before.getBoundingClientRect();
-			let bottom = A.top;
-			for (const el of before.querySelectorAll('p, li, h1, h2, h3, h4, tr, .pg-display, hr, dd, dt, figure, pre, blockquote, .nodehead, nav')) {
-				const r = el.getBoundingClientRect();
-				if (r.height && r.left < A.right - 1) bottom = Math.max(bottom, r.bottom);
+		}
+		return {height: A.height, gap: A.bottom - bottom};
+	}
+	function opener(content) {
+		let block = content.querySelector(':scope > div')?.firstElementChild;
+		while (block?.firstElementChild && (block.matches('article, section, div:not([class])') ||
+			(block.dataset.splitFrom && block.matches('div:not(.equation), header, nav'))))
+			block = block.firstElementChild;
+		return block;
+	}
+	function forcedOpener(content) {
+		const forced = /^(page|left|right|recto|verso)$/;
+		for (let e = content.querySelector(':scope > div')?.firstElementChild; e; e = e.firstElementChild) {
+			if (e.dataset.splitFrom) continue;
+			if (forced.test(e.dataset.breakBefore || getComputedStyle(e).breakBefore) || forced.test(e.dataset.previousBreakAfter)) return true;
+			if (!e.matches('section, article, div, header, nav')) break;
+		}
+		return false;
+	}
+	function floats(previous = {}) {
+		const out = {...previous};
+		const pages = [...document.querySelectorAll('.pagedjs_page_content')];
+		const figures = [...document.querySelectorAll('.pagedjs_pages figure.figure[id]')];
+		for (let i = 1; i < pages.length; i++) {
+			const {height, gap} = footSpace(pages[i - 1]);
+			if (gap / height <= FLOAT_HOLE || forcedOpener(pages[i])) continue;
+			const first = opener(pages[i]);
+			if (!first) continue;
+			if (first.matches('figure.figure[id]')) {
+				const plan = floatPlans.get(first.id);
+				const old = previous[first.id] ?? 0;
+				if (!plan || old < 0 || (old > 0 && gap / height <= UNDERFULL)) continue;
+				const next = [...plan.keys()].find(k => k > old);
+				if (next !== undefined) out[first.id] = next;
+			} else if (gap / height > UNDERFULL && first.dataset.pgBlock && !first.dataset.splitFrom) {
+				// Bring a nearby figure ahead of the kept block if the complete
+				// illustration and caption fit in the unused space in this section.
+				for (const fig of figures) {
+					if (out[fig.id] || pageNo(fig) < i + 1 || pageNo(fig) > i + 2) continue;
+					const plan = floatPlans.get(fig.id);
+					const slot = [...plan].find(([k, id]) => k < 0 && id === first.dataset.pgBlock);
+					const m = getComputedStyle(fig);
+					if (slot && fig.getBoundingClientRect().height + parseFloat(m.marginTop) + parseFloat(m.marginBottom) <= gap) {
+						out[fig.id] = slot[0];
+						break;
+					}
+				}
 			}
-			const hole = A.bottom - bottom;
-			if (hole / A.height <= FLOAT_HOLE) return;
-			// the text after the figure on its page, block by block, until it would fill the hole
-			let k = 0, h = 0;
-			for (let e = fig.nextElementSibling; e && !isBarrier(e) && h < hole; e = e.nextElementSibling) {
-				const r = e.getBoundingClientRect();
-				h += r.height + parseFloat(getComputedStyle(e).marginTop || '0');
-				k++;
-			}
-			if (k) out[fig.id] = (out[fig.id] ?? 0) + k;
-		});
+		}
 		return out;
+	}
+
+	function beforeBlock(block, overflow, rendered) {
+		const before = document.createRange();
+		before.setStart(rendered, 0);
+		before.setEndBefore(block);
+		if (!before.toString().trim() && !before.cloneContents().querySelector('img, svg, math')) return;
+		const range = overflow.cloneRange();
+		range.setStartBefore(block);
+		return range;
+	}
+
+	function overflowElement(range) {
+		const c = range.startContainer;
+		const node = c.nodeType === Node.ELEMENT_NODE ? c.childNodes[range.startOffset] ?? c : c;
+		return node.nodeType === Node.ELEMENT_NODE ? node : node.parentElement;
+	}
+
+	function strandedTitle(el, cut) {
+		const env = el.closest('.step, ' + statement);
+		if (!env || env.dataset.splitFrom) return;
+		const p = env.firstElementChild;
+		const title = env.matches('.step') ? env.querySelector(':scope > .step-tag') :
+			p?.querySelector(':scope > .env-title') ?? p?.querySelector(':scope > .env-label');
+		if (!title) return;
+		const body = document.createRange();
+		body.setStartAfter(title);
+		body.setEnd(cut.startContainer, cut.startOffset);
+		const kept = body.cloneContents();
+		kept.querySelectorAll('.pf-label').forEach(label => label.remove());
+		if (!kept.textContent.replace(/^[.\s]+/, '') && !kept.querySelector('math, img, svg')) return env;
+	}
+
+	class RoofsKeepInline extends window.Paged.Handler {
+		onOverflow(overflow, rendered) {
+			if (!overflow) return;
+			const el = overflowElement(overflow);
+			const block = strandedTitle(el, overflow) ?? el.closest('.pg-inline');
+			if (block) return beforeBlock(block, overflow, rendered);
+		}
+	}
+
+	class RoofsTables extends window.Paged.Handler {
+		onOverflow(overflow, rendered) {
+			if (!overflow) return;
+			const el = overflowElement(overflow);
+			const table = el.closest('table');
+			if (!table?.tHead || table.dataset.splitFrom) return;
+			const row = table.tBodies[0]?.rows[0];
+			if (!row || row.contains(el) || (row.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_PRECEDING))
+				return beforeBlock(table, overflow, rendered);
+		}
+		renderNode(clone, source) {
+			if (clone.nodeType !== 1) return;
+			const table = clone.closest('table[data-split-from]');
+			if (!table || table.tHead) return;
+			const original = source.closest('table');
+			if (!original?.tHead) return;
+			for (const part of original.querySelectorAll(':scope > colgroup, :scope > thead')) {
+				const copy = part.cloneNode(true);
+				copy.dataset.pgRepeated = 'true';
+				for (const el of [copy, ...copy.querySelectorAll('*')]) {
+					for (const attr of ['id', 'data-id', 'data-ref', 'data-xi']) el.removeAttribute(attr);
+				}
+				table.insertBefore(copy, table.tBodies[0] ?? null);
+			}
+		}
 	}
 
 	// ── a word is never divided across a page turn (PicoGPT) ─────────────────────────
 	class RoofsWords extends window.Paged.Handler {
+		// Paged.js locates a rendered text child by substring in its source parent.
+		// A short sibling such as " (" can match a much earlier sentence. Track
+		// clone identity instead, including the offset of a resumed text node.
+		sourceText = new WeakMap();
+		onPageLayout(wrapper, start) { this.start = start; }
+		renderNode(clone, source) {
+			if (clone.nodeType === Node.TEXT_NODE) {
+				this.sourceText.set(clone, { node: source, offset: source === this.start?.node ? this.start.offset : 0 });
+			} else if (clone.hasChildNodes()) {
+				const src = document.createTreeWalker(source, NodeFilter.SHOW_TEXT);
+				const dst = document.createTreeWalker(clone, NodeFilter.SHOW_TEXT);
+				for (let text; (text = dst.nextNode());) this.sourceText.set(text, { node: src.nextNode(), offset: 0 });
+			}
+		}
 		onBreakToken(breakToken, overflow) {
-			if (!breakToken || !overflow || !breakToken.node || breakToken.node.nodeType !== 3 || !breakToken.offset) return;
+			if (!breakToken || !overflow) return;
+			const c = overflow.startContainer;
+			const inText = c.nodeType === Node.TEXT_NODE;
+			const at = inText ? c : c.childNodes[overflow.startOffset];
+			const src = this.sourceText.get(at);
+			if (src && (inText || breakToken.node !== src.node.parentNode || src.node.previousSibling)) {
+				breakToken.node = src.node;
+				breakToken.offset = src.offset + (inText ? overflow.startOffset : 0);
+			}
+			if (breakToken.node?.nodeType !== 3 || !breakToken.offset) return;
 			if (overflow.startContainer.nodeType !== 3) return;
 			const t = breakToken.node.textContent;
 			const isW = (c) => !!c && /[\p{L}\p{N}­'’]/u.test(c);
@@ -271,7 +470,7 @@
 						push({ node: n, offset: i }, r.getClientRects()[0]);
 					}
 				} else if (n.nodeType === 1) {
-					if (n.matches('math, .math-punct, .eqno')) push({ before: n }, n.getClientRects()[0]);
+					if (n.matches('math, .pg-inline, .math-punct, .eqno')) push({ before: n }, n.getClientRects()[0]);
 					else walk(n);
 				}
 			}
@@ -447,6 +646,19 @@
 				r0 = unit.getBoundingClientRect();
 				e = excess();
 			}
+			// A source inline may span a whole chain of inequalities. If it
+			// cannot reach the minimum point size even on a line of its own,
+			// center it within the safe sheet width. Both trim clearances hold.
+			let inner = 0;
+			const scale = +(unit.dataset.pgScale || 1);
+			if (unit.matches('.pg-promoted') && (r0.width + e) * MIN_SCALE / scale > r0.width + room) {
+				const property = verso ? 'marginRight' : 'marginLeft';
+				const free = (verso ? B.right - r0.right : r0.left - B.left) - GAP;
+				inner = Math.max(0, Math.min(e - room, free));
+				unit.style[property] = `${parseFloat(unit.style[property] || '0') - inner}px`;
+				r0 = unit.getBoundingClientRect();
+				e = excess();
+			}
 			let total = 0;
 			for (let i = 0; i < 4 && e > 0.75; i++) {
 				total += e;
@@ -456,7 +668,7 @@
 			}
 			const id = where(unit) || `no. ${k}`;
 			const src = unit.closest('[data-source]')?.dataset.source ?? '';
-			const rec = { id, tex: texOf(unit), src: texSrc(unit), source: src, page: n, over: +(total / PX_PER_PT).toFixed(1), room: +(room / PX_PER_PT).toFixed(1) };
+			const rec = { key: k, id, tex: texOf(unit), src: texSrc(unit), source: src, page: n, over: +(total / PX_PER_PT).toFixed(1), room: +(room / PX_PER_PT).toFixed(1) };
 			if (total > room + 0.75 || e > 0.75) {
 				// does not fit even in the margin: the next pass sets it at this size
 				const f0 = +(unit.dataset.pgScale || 1);
@@ -465,6 +677,7 @@
 				rec.how = 'too wide';
 				if (f < MIN_SCALE) { rec.fail = true; rec.need = Math.round(f * 100); unit.dataset.pgFail = '1'; }
 			} else rec.how = total > 0.75 ? `extended ${rec.over} pt into the outer margin` : 'fits after reduction';
+			if (inner > 0) rec.how += `, also uses ${(inner / PX_PER_PT).toFixed(1)} pt towards the inner margin`;
 			if (unit.dataset.pgScale) rec.how += `; set at ${Math.round(+unit.dataset.pgScale * 100)} %`, rec.scale = +unit.dataset.pgScale;
 			displays[k] = rec;
 		}
@@ -521,38 +734,38 @@
 				else if (r.right > A.right + 1.5 && !el.closest('.pg-extended')) say(diag.warnings, `p. ${n}: ${tag} in ${what(el)} runs ${pt(r.right - A.right)} into the right margin`);
 				else if (r.left < A.left - 1.5 && !el.closest('.pg-extended')) say(diag.warnings, `p. ${n}: ${tag} in ${what(el)} runs ${pt(A.left - r.left)} into the left margin`);
 			}
-			// inline maths that runs past the measure (not a display): a warning
-			for (const m of area.querySelectorAll('math:not([display="block"])')) {
-				if (m.closest('.pg-display')) continue;
-				const r = m.getBoundingClientRect();
-				if (r.left < A.right - 1 && r.right > A.right + 1.5) say(diag.warnings, `p. ${n}: inline formula in ${what(m)} runs ${pt(r.right - A.right)} into the margin: ${texOf(m.parentElement ?? m).slice(0, 60)}`);
+			// A formula wider than the line becomes an unbroken display on
+			// the next pass, with exactly the usual margin and reduction rules.
+			for (const group of area.querySelectorAll('.pg-inline:not(.pg-promoted)')) {
+				const r = group.getBoundingClientRect();
+				if (group.dataset.splitFrom || group.dataset.splitTo || group.getClientRects().length > 1)
+					say(diag.errors, `p. ${n}: split inline formula: ${texOf(group)}`);
+				// A table cell can use the margin (reported above). Judge its
+				// inline content against the cell, and every box against the sheet.
+				const cell = group.closest('td, th')?.getBoundingClientRect();
+				const right = Math.min(B.right, Math.max(A.right, cell?.right ?? A.right));
+				const left = Math.max(B.left, Math.min(A.left, cell?.left ?? A.left));
+				if (r.left >= B.right || r.right <= B.left) say(diag.errors, `p. ${n}: inline formula outside the page: ${texOf(group)}`);
+				else if (r.right > right + 1.5 || r.left < left - 1.5)
+					promote.add(group.dataset.pgInline);
 			}
 			// holes: text that stops well above the foot of a page the document continues past
 			const next = pages[pages.indexOf(pg) + 1];
 			if (next) {
-				// the page's opener: down the first branch, past the continuations of split blocks
-				let first = null, forced = false;
-				for (let e = next.querySelector('.pagedjs_page_content > div')?.firstElementChild; e; e = e.firstElementChild) {
-					if (e.dataset.splitFrom) continue;
-					first = first ?? e;
-					const bb = e.dataset.breakBefore || getComputedStyle(e).breakBefore;
-					if (/^(page|left|right|recto|verso)$/.test(bb) || e.dataset.previousBreakAfter === 'page' || e.dataset.previousBreakAfter === 'right' || e.dataset.previousBreakAfter === 'left') { forced = true; break; }
-					if (!/^(SECTION|ARTICLE|DIV|HEADER|NAV)$/.test(e.tagName)) break;
-				}
+				const nextContent = next.querySelector('.pagedjs_page_content');
 				// a display opening the page alone, its lead-in left on this one
 				for (let e = next.querySelector('.pagedjs_page_content > div')?.firstElementChild; e; e = e.firstElementChild) {
 					if (e.matches('[data-pg-lead]') && !e.dataset.splitFrom) { diag.warnings.push(`p. ${n + 1}: display ${where(e) || texOf(e).slice(0, 40)} opens the page, its lead-in line is on p. ${n}`); break; }
 					if (!e.dataset.splitFrom && !/^(SECTION|ARTICLE|DIV)$/.test(e.tagName)) break;
 					if (e.matches('.pg-display')) break;
 				}
-				if (!forced && !pg.classList.contains('pagedjs_blank_page')) {
-					let bottom = A.top;
-					for (const el of area.querySelectorAll('p, li, h1, h2, h3, h4, tr, .pg-display, hr, dd, dt, figure, figcaption, pre, blockquote, .nodehead, nav')) {
-						const r = el.getBoundingClientRect();
-						if (r.height && r.left < A.right - 1) bottom = Math.max(bottom, r.bottom);
+				if (!forcedOpener(nextContent) && !pg.classList.contains('pagedjs_blank_page')) {
+					const {height, gap} = footSpace(area);
+					const block = opener(nextContent);
+					if (gap / height > UNDERFULL && block) {
+						const label = block.id || block.dataset.id || plain(block).slice(0, 60);
+						diag.warnings.push(`p. ${n}: page ${Math.round(100 * gap / height)} % empty at the foot before ${block.localName} “${label}”`);
 					}
-					const gap = (A.bottom - bottom) / A.height;
-					if (gap > UNDERFULL) diag.warnings.push(`p. ${n}: page ${Math.round(gap * 100)} % empty at the foot (next page opens with ${first ? `“${(first.innerText || '').replace(/\s+/g, ' ').trim().slice(0, 40)}”` : '?'})`);
 				}
 			}
 		}
@@ -635,6 +848,10 @@
 .pg-first { margin-top: 0 !important; }
 .pg-head, .pg-foot { position: absolute; z-index: 2; }
 .pg-xpage { white-space: nowrap; }
+.doc .pg-inline { white-space: nowrap; break-inside: avoid; }
+.doc .pg-promoted { display: block; text-align: center; }
+.doc [data-pg-proof-end] { position: relative; padding-bottom: 0.65em; }
+.doc [data-pg-proof-end] > .qed-mark { position:absolute; bottom:0; right:0; margin:0; }
 .pg-extended { max-width: none !important; }
 figure.pg-extended > figcaption { max-width: var(--pg-measure, 100%) !important; }
 figure.pg-extended--verso > figcaption { margin-left: auto; }
@@ -649,7 +866,7 @@ figure.pg-extended--verso > figcaption { margin-left: auto; }
 			holder.className = 'pagedjs_pages_holder';
 			document.body.appendChild(holder);
 
-			window.Paged.registerHandlers(RoofsWords, RoofsPageTop, RoofsKeepLeadIn, RoofsWideFigures, RoofsPages);
+			window.Paged.registerHandlers(RoofsKeepInline, RoofsTables, RoofsWords, RoofsPageTop, RoofsKeepLeadIn, RoofsWideFigures, RoofsPages);
 			const previewer = new window.Paged.Previewer({ hyphenGlyph: '-' });
 			// Paged.js's base styles give every split block a ::first-letter rule, which cuts a
 			// paragraph-initial ligature in the text layer (PicoGPT): take it out.
@@ -664,6 +881,14 @@ figure.pg-extended--verso > figcaption { margin-left: auto; }
 			};
 			const flow = await previewer.preview(html, sheets, holder);
 			await document.fonts.ready;
+			const proofEnds = new Map();
+			for (const el of holder.querySelectorAll('[data-pg-proof-end]')) proofEnds.set(el.dataset.pgProofEnd, el);
+			for (const end of proofEnds.values()) {
+				const mark = document.createElement('span');
+				mark.className = 'qed-mark';
+				mark.setAttribute('aria-hidden', 'true');
+				end.append(mark);
+			}
 			audit();
 			return {
 				pages: flow.total,
@@ -674,6 +899,7 @@ figure.pg-extended--verso > figcaption { margin-left: auto; }
 				displays: Object.values(displays),
 				scales: { ...(opts.scales ?? {}), ...needScale },
 				defer: floats(opts.defer),
+				promote: [...promote],
 				diagnostics: diag,
 				fonts: [...document.fonts].filter((f) => f.status === 'loaded').map((f) => `${f.family.replace(/"/g, '')} ${f.style} ${f.weight}`)
 			};

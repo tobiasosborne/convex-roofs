@@ -42,6 +42,8 @@ html, body { margin: 0; padding: 0; background: var(--c-paper); }
 .doc .hyp, .doc .equation, .doc figure, .doc .nodehead, .doc table tr { break-inside: avoid; }
 .doc .step-tag { break-after: avoid; }
 .doc pre { break-inside: auto; }
+/* Keep five-column comparison tables within the measure with unbroken maths. */
+.doc table:has(> colgroup > col:nth-child(5)) :is(td, th):not(:last-child) { padding-right: 0.5em; }
 .doc .compact-table th { width: 23%; font-family: var(--font-sans); }
 .doc .compact-table thead td { font-weight: bold; border-bottom: var(--rule-hair) solid var(--c-ink); }
 .doc .compact-table tbody tr + tr th { border-top: var(--rule-hair) solid var(--c-rule-2); }

@@ -110,18 +110,22 @@ async function paginate(browser, base, doc, ctx) {
 		if (!r.pages) throw new BuildError('Paged.js produced no pages.');
 		if (errors.length) throw new BuildError(`errors during pagination:\n  ${errors.join('\n  ')}`);
 		log(`${doc}: pass ${k}: ${r.pages} pages in ${(r.ms / 1000).toFixed(1)} s${Object.keys(r.defer ?? {}).length ? `; floats ${JSON.stringify(r.defer)}` : ''}`);
+		r.passes = k;
 		return r;
 	};
 	// a reference earns a page number when its target is on another spread (page 1 is a recto)
 	const spread = (p) => Math.floor(p / 2);
 	const decide = (x) => Object.fromEntries(Object.entries(x).filter(([, v]) => v.target && spread(v.page) !== spread(v.target)).map(([k, v]) => [k, String(v.target)]));
 	const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
-	let opts = { xpages: {}, scales: {}, defer: {} };
+	let opts = { xpages: {}, scales: {}, defer: {}, promote: [] };
+	const seen = new Set([JSON.stringify(opts)]);
 	let result = await pass(opts, 1);
 	for (let k = 2; ; k++) {
-		const next = { xpages: decide(result.xrefs), scales: result.scales, defer: result.defer ?? {} };
+		const next = { xpages: decide(result.xrefs), scales: result.scales, defer: result.defer ?? {}, promote: result.promote };
 		if (same(next, opts)) break;
-		if (k > 6) { ctx.warn('cross-reference page numbers, display reductions or floating figures did not settle after 6 passes'); break; }
+		const state = JSON.stringify(next);
+		if (seen.has(state)) throw new BuildError(`page references, display sizes or figures repeat a previous layout at pass ${k}`);
+		seen.add(state);
 		opts = next;
 		result = await pass(opts, k);
 	}
@@ -338,7 +342,7 @@ function sourceLine(dsp) {
 	const file = dsp.source ? path.join(ROOT, dsp.source) : null;
 	const orig = file && fs.existsSync(file) ? fs.readFileSync(file, 'utf8').match(/^---\n[\s\S]*?^source:\s*"?([^"\n]+)"?\s*$/m)?.[1] : null;
 	if (orig && orig !== dsp.source) return find(orig) ?? `${orig} (converted: ${here ?? dsp.source})`;
-	return here ?? dsp.source ?? '(source unknown)';
+	return here || dsp.source || '(source unknown)';
 }
 
 // ── one document ────────────────────────────────────────────────────────────────────
@@ -378,6 +382,9 @@ async function build(browser, base, doc) {
 		if (ctx.errors.length) throw new BuildError(ctx.errors.join('\n  '));
 		const { raw, result, opts } = await paginate(browser, base, doc, ctx);
 		report.pages = result.pages;
+		report.passes = result.passes;
+		report.floats = opts.defer;
+		report.promoted = opts.promote;
 		report.outline = result.outline;
 		report.displays = result.displays;
 		report.scales = opts.scales;
@@ -391,8 +398,15 @@ async function build(browser, base, doc) {
 			const at = sourceLine(dsp);
 			if (dsp.fail) continue; // failed in paginate() already
 			else if (/too wide/.test(dsp.how)) ctx.error(`${at}: display ${dsp.id} on p. ${dsp.page} did not settle (${dsp.how}): ${dsp.tex.slice(0, 80)}`);
-			else if (dsp.scale) report.scaled.push(`${at}: p. ${dsp.page}: display ${dsp.id} ${dsp.how}`);
+			else if (dsp.scale) {
+				const message = `${at}: p. ${dsp.page}: display ${dsp.id} ${dsp.how}`;
+				report.scaled.push(message);
+				ctx.warn(message);
+			}
 		}
+		const recorded = new Set(result.displays.filter(d => d.scale && d.scale === opts.scales[d.key]).map(d => d.key));
+		for (const key of Object.keys(opts.scales)) if (!recorded.has(key))
+			ctx.error(`missing final size report for reduced display ${key}`);
 		await finish(raw, result, outFile, base);
 		report.fonts = checkFonts(outFile, ctx);
 		let text = '';
@@ -406,7 +420,6 @@ async function build(browser, base, doc) {
 		report.ok = !(STRICT && ctx.warnings.length);
 		writeReport();
 		log(`${doc}: wrote ${rel(outFile)}: ${result.pages} pages, ${report.kb} kB; ${ctx.warnings.length} warning(s); fonts: ${report.fonts.join(', ')}`);
-		for (const l of report.scaled) log(`${doc}: scaled (a report line, not a warning): ${l}`);
 		for (const w of ctx.warnings) console.warn(`\x1b[33m  ! ${doc}: ${w}\x1b[0m`);
 		if (STRICT && ctx.warnings.length) throw new BuildError(`--strict: ${ctx.warnings.length} warning(s) (list: ${rel(path.join(work, 'report.json'))})`);
 		return report;
@@ -424,7 +437,7 @@ async function build(browser, base, doc) {
 function overflowList(reports) {
 	const lines = ['# Displays wider than the measure, HTML build', '', `Written by print/build.mjs (${new Date().toISOString().slice(0, 16)}Z) after \`bin/roofs-pdf --all\`. The rule is in`,
 		'`design/specimens/OVERFLOW.md`: a display wider than its measure extends into the outer margin; one wider still is',
-		'set smaller, to no less than 85 %, and reported (a report line, not a warning); one that would need less fails the build.',
+		'set smaller, to no less than 85 %, and reported as a warning; one that would need less fails the build.',
 		'Widths in pt past the measure.', ''];
 	lines.push('| document | page | display | how | past the measure (pt) | formula |', '|---|---|---|---|---|---|');
 	let any = false;
