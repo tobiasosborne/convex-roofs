@@ -8,7 +8,7 @@ Muse = `muse` `muse-wonder-full-1.0` high. At most one Neon and one Muse running
 | Time (UTC) | Job | Task file | Target | Task id (suffix) | Outcome |
 |---|---|---|---|---|---|
 | 09:01 | numerics, core (`src/rebit/`) | num-core.md | Opus | …5accb99 | running |
-| 09:01 | numerics, independent (dual exchange) | num-astra.md | Astra | …8770e68 | running |
+| 09:01 | numerics, independent (dual exchange) | num-astra.md | Astra | …8770e68 | done 09:07; 2885 rows, err_est ≤ 5.9e-11; closed forms agree to 3.8e-15; 24 tests pass; two seed caveats (affine cost; pure state = 1 atom) |
 | 09:01 | numerics, independent (chords and triangles) | num-neon.md | Neon | …a0651e | running |
 | 09:01 | pipeline phase 1 (rulings, native Markdown, figures, single file) | pipe-1.md | Opus | …e00c91c | running |
 | 09:01 | interactive page 1, "The roof on a circle" | web-roof.md | Opus | …502bf5f | running |

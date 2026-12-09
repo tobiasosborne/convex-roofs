@@ -29,7 +29,7 @@ Read `waves/wave-04-tasks/LOG.md` (running jobs and their task files); every del
 
 | Part | State |
 |---|---|
-| numerics three ways | running |
+| numerics three ways | Astra done 09:07 (dual exchange, err ≤ 5.9e-11); core and Neon running |
 | 3–4 figures | waits for core numerics |
 | summary → HTML → PDF, no warning | pipeline running; summary text waits for figures |
 | interactive page 1, single file | running |
@@ -41,11 +41,11 @@ Read `waves/wave-04-tasks/LOG.md` (running jobs and their task files); every del
 
 ## Claims that turned out false or were corrected
 
-(none yet)
+- Seed §2 "contact set has at most k points": needs f − y ≢ 0 (an affine cost touches everywhere); seed §5 "quadratics: 2 atoms": needs |m| < 1 (Astra, numerics, 09:07Z). Both are edge-case precisions, not errors of substance.
 
 ## Pictures: what the critics said and what changed
 
-(none yet)
+- Seed §2 "contact set has at most k points": needs f − y ≢ 0 (an affine cost touches everywhere); seed §5 "quadratics: 2 atoms": needs |m| < 1 (Astra, numerics, 09:07Z). Both are edge-case precisions, not errors of substance.
 
 ## Pipeline against "robust"
 
