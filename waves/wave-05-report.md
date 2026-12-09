@@ -11,7 +11,7 @@ says accepted. Stop: tracks A and B have verdicts, or the user or advisor says s
 | Thing | Where | State |
 |---|---|---|
 | Track A: wave-3 drafts | `nodes/*.tex`, table below | 2 of 18 with a verdict (also the `bo-lastparticle` sharpening, accepted, minors to Astra): `an-equation` (vital) **accepted** (Muse r1); `bo-limits` (vital) being revised by Opus |
-| Track B: qubit nodes | `nodes/qb-*.md`, `dag.md` (rows added) | `qb-moments` (vital) **accepted** (Astra; Opus r1, 13:54; minors to Astra; second implementation pending); `qb-formation` (vital) **draft** (Astra, b9bb23e; 180 random states agree with Wootters' formula to 2.6e-15 bits; review waits: Neon, Muse on hold, Opus slots full); `qb-setup`, `qb-symmetry` Opus writing (13:57); others not started |
+| Track B: qubit nodes | `nodes/qb-*.md`, `dag.md` (rows added) | `qb-moments` (vital) **accepted** (Astra; Opus r1, 13:54; minors to Astra; second implementation pending); `qb-formation` (vital) **draft** (Astra, b9bb23e; 180 random states agree with Wootters' formula to 2.6e-15 bits; **Opus review r1 running, 14:08**); `qb-setup`, `qb-symmetry` Opus writing (13:57); others not started |
 | Dictionary | `dictionary.tex` § "The qubit" | added 13:24Z (orchestrator): Bloch vector `𝐫` (bold; plain `r` stays the rank), `P(𝐧)`, preparations, qubit roof `R_f(𝐫)`, degree on the sphere, spin coherent states; the rebit is `n_y = 0` |
 | Qubit summary | `qubit/summary.md` | not started |
 | Layout | `CLAUDE.md` | `qubit/` row added |
@@ -33,8 +33,8 @@ another provider, at most three rounds; `dag.md` and `summary/summary.tex` on ea
 | 1 | an-equation (vital) | Opus | attack applied; read-through missing | finished 13:30 (d1ab657): opening sentence false ("bends up" → "bends down"), a gap in St. 3 ⟨1⟩2 closed, On the circle/sphere added → Muse r1 **ACCEPT**; six minors applied by the orchestrator → **accepted** |
 | 2 | bo-limits (vital) | Opus | attack saved, not applied; Astra r1 stopped with no verdict | revised 13:50 (0220b11): 14 findings applied, one declined (`reviews/bo-limits-response.md`); threshold `min(r_A, r_B)`; honest sizes (Schmidt (4/5, 1/5): first positive bound at n = 43, ≈ 2^62 bosons); **new Statement 5 on the circle** (≈ 4^n bosons suffice, window [2F(abs x), 2] bits per use), unattacked → **Astra review r1 running (14:01)** |
 | 3 | bo-lastparticle-sharp | Astra | Opus r1 provisional ACCEPT, checks killed | Opus r1 **ACCEPT** (13:43); nine minors (On the circle, unsimplified bound, the remark's 1.077 at N=12, k=7, wording) → Astra applies after `qb-formation` |
-| 4 | bo-hbar | Opus | attack applied; one overfull line | Opus finishing with rf-width (13:52) → review |
-| 5 | rf-width | Opus | attack saved; fixes listed, not applied | Opus applying (13:52) → review |
+| 4 | bo-hbar | Opus | attack applied; one overfull line | finished 14:06 (f4b0345; F10 applied, F11 declined; On the circle/sphere) → review waits (Astra, Muse, Neon) |
+| 5 | rf-width | Opus | attack saved; fixes listed, not applied | finished 14:06 (f4b0345; all fixes; On the circle: width of cos²θ is 1−abs(m)², cos kθ widest on a regular 2k-gon) → review waits |
 | 6 | al-grid | Opus | attack cancelled (no file) | Opus: On the circle → review (Muse) |
 | 7 | bo-toeplitz | Opus | attack saved | Opus applies → review |
 | 8 | rf-fisher | Opus | attack stopped 'Unfinished' (nothing false) | Opus applies → review |

@@ -15,6 +15,7 @@ one Neon, one Muse running at once.
 | 13:32 | finish review bo-lastparticle-sharp r1 | review-bo-lastparticle-sharp-finish.md | Opus | …b854875b | done 13:43; **ACCEPT r1**, 0 blockers, 0 majors, 9 minors (to Astra); old review's "sweep unfinished" was wrong (it had finished) |
 | 13:46 | author qb-formation (vital) | qb-formation.md | Astra | …6f7fb2aa | done ≈13:58; committed b9bb23e; every rank-two two-qubit state incl. double-root and all-product supports; 180 random states vs Wootters ≤ 2.6e-15 bits; lead 6 corrected (2×3: pure entropy still F(√q); failure is after mixing); Hill–Wootters fetched to refs/ | review waits for a reviewer |
 | 13:46 | review qb-moments r1 (vital) | review-qb-moments-r1.md | Opus | …295dd630 | done 13:54; **ACCEPT r1**, 0 blockers, 0 majors, 5 minors + 5 nits (to Astra); all four matrices rebuilt (≤ 2e-15), roof recomputed another way, five-boson certificate rebuilt |
-| 13:52 | finish bo-hbar, rf-width (On the circle; rf-width attack fixes) | finish-bo-hbar-rf-width.md | Opus | …ea7b739c | running |
+| 13:52 | finish bo-hbar, rf-width (On the circle; rf-width attack fixes) | finish-bo-hbar-rf-width.md | Opus | …ea7b739c | done ≈14:06; committed f4b0345; nothing false; bo-hbar F10 applied (constant not lowerable), F11 declined; rf-width all fixes, one suggestion declined (r²+1 rays, not proved); circle: cos²θ width 1−abs(m)², cos kθ widest on a regular 2k-gon | reviews wait for Astra / Muse / Neon |
 | 13:57 | author qb-setup + qb-symmetry | qb-setup-symmetry.md | Opus | …8eadd5ad | running |
 | 14:01 | review bo-limits r1 (vital) | review-bo-limits-r1.md | Astra | …f7075dc1 | running |
+| 14:08 | review qb-formation r1 (vital) | review-qb-formation-r1.md | Opus | …0eb6ffa6 | running |
