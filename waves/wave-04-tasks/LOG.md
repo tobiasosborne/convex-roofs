@@ -59,3 +59,4 @@ Muse = `muse` `muse-wonder-full-1.0` high. At most one Neon and one Muse running
 | 10:34 | rb-analysis: apply r1 minors | rb-analysis-fix1.md | Astra | …b69b | done: seven findings applied; check reproduces (stamps only); node accepted |
 | 10:34 | review rb-schur r1 | review-rb-schur-r1.md | Muse | …2e6e | running |
 | 10:37 | review rb-beyond r1 (fresh Opus; Neon on hold) | review-rb-beyond-r1.md | Opus | …008d | running |
+| 10:40 | node rb-table "The same statement four times" | rb-table.md | Astra | …6fb2 | running |
