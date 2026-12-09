@@ -125,6 +125,7 @@ figcaption { margin-top: 8px; font-size: 14px; line-height: 1.45; color: var(--i
 .status { font: 500 12px/1 var(--sans); text-transform: uppercase; letter-spacing: var(--track-caps); color: var(--ink-2); white-space: nowrap; }
 
 /* ── the list: one ruled row for each thing ── */
+.guide { margin: 4px 0 10px; color: var(--ink-2); }
 .label { margin: 0 0 4px; font: 500 12.5px/1.2 var(--sans); text-transform: uppercase; letter-spacing: var(--track-caps); color: var(--ink-2); }
 .items { list-style: none; margin: 0; padding: 0; border-top: 0.6pt solid var(--ink); }
 .item {
@@ -155,6 +156,7 @@ figcaption { margin-top: 8px; font-size: 14px; line-height: 1.45; color: var(--i
 @media (max-width: 560px) {
   body { font-size: 16.5px; }
   .mast .date { display: none; }
+  .textbtn { margin-left: auto; }
   h1 { padding-top: 16px; }
   .open { padding-top: 18px; }
   .item { grid-template-columns: 1.6em minmax(0, 1fr); }
@@ -181,7 +183,7 @@ figcaption { margin-top: 8px; font-size: 14px; line-height: 1.45; color: var(--i
         <p>A <i>rebit</i> is a qubit with real amplitudes: its states fill a disc, its pure states form the
         rim, and if each pure state is given a cost, the <b>roof</b> of a state is the least average cost of
         mixing it from pure states. The roof is the lower surface of the convex hull of the cost drawn as a
-        curve over the rim, a soap film on a bent wire ring seen from below; from above, it cuts the disc into
+        curve over the rim, like a soap film on a bent wire ring seen from below; from above, it cuts the disc into
         chords and flat polygons with corners on the circle, and these say how to mix each state most cheaply.</p>
         <p>When the cost is a polynomial in cos&#8239;<i>θ</i> and sin&#8239;<i>θ</i>, one small optimisation
         over a single matrix computes the roof exactly, and a plane held under the curve proves that nothing
@@ -199,12 +201,13 @@ figcaption { margin-top: 8px; font-size: 14px; line-height: 1.45; color: var(--i
 
     <section aria-labelledby="here">
       <h2 class="label" id="here">What is here</h2>
+      <p class="guide">New here? Start with the film or the summary; the pages let you try it; the paper and the nodes are for checking.</p>
       <ol class="items">
         <li class="item">
           <span class="n" aria-hidden="true">1</span>
           <div class="what">
             <h3><span class="kind">Film</span>The roof on a circle, moving</h3>
-            <p>From the first picture of the disc to many bosons on the circle: the roof, its chords and
+            <p>From the first picture of the disc to many bosons (identical particles) on the circle: the roof, its chords and
             polygons, the plane that proves it, and the bosons that can do better.</p>
           </div>
           <div class="how">
@@ -222,7 +225,7 @@ figcaption { margin-top: 8px; font-size: 14px; line-height: 1.45; color: var(--i
         <li class="item">
           <span class="n" aria-hidden="true">2</span>
           <div class="what">
-            <h3><span class="kind">Summary</span><a href="../artifacts/rebit-summary.html">Convex roofs on a circle</a></h3>
+            <h3><span class="kind">Summary</span><a href="../artifacts/rebit-summary.html">Convex roofs on a circle, the summary</a></h3>
             <p>The whole project on one rebit in five pictures, each statement marked accepted or not yet
             reviewed, and what is checked and what is not.</p>
           </div>
@@ -247,7 +250,7 @@ figcaption { margin-top: 8px; font-size: 14px; line-height: 1.45; color: var(--i
           <span class="n" aria-hidden="true">4</span>
           <div class="what">
             <h3><span class="kind">Page</span><a href="../artifacts/rebit-bosons.html">Bosons on a circle</a></h3>
-            <p>Put any number of bosons on the circle and compare their cheapest state with the cheapest
+            <p>Put up to 24 bosons on the circle and compare their cheapest state with the cheapest
             mixture: see where the bosons do better, and how their advantage fades as their number grows.</p>
           </div>
           <div class="how"><span class="time">A few minutes</span>Interactive; works with a keyboard.</div>
@@ -268,7 +271,7 @@ figcaption { margin-top: 8px; font-size: 14px; line-height: 1.45; color: var(--i
           <div class="what">
             <h3><span class="kind">Paper</span><a href="../artifacts/rebit-paper.html">Convex roofs on a circle</a></h3>
             
-            <p>The full account: everything proved, or cited where it is classical.</p>
+            <p>The full account: the main results proved on the page, the others given a proof idea and cited to the accepted node that proves them.</p>
           </div>
           <div class="how">
             <span class="time">35 pages</span>

@@ -628,5 +628,7 @@ with one line on what a reader gets and how long it takes; a last line on review
   single file's addresses are exactly the four published ones; the film decodes with its 20 caption cues in
   both versions; no sideways scroll and a 16 px gutter at 320, 360 and 390 px, light and dark; Tab reaches the
   theme switch, the film and every link; then the shots `shots/site-{360,1280}-{light,dark}.png`.
+- **Critique round 1 (Neon, 8/10), fixed.** Item 6 now says what the paper does (main results proved on the page, the others a proof idea cited to the accepted node); "like a soap film"; "up to 24 bosons" (the cap `NMAX` in `js/bosons-app.mjs`); one orientation line under "What is here"; bosons glossed at first use; the summary's link text is "Convex roofs on a circle, the summary", so it differs from the paper's.
+- **Phone.** At ≤ 560 px the date is hidden, so the theme switch gets `margin-left: auto` and stays at the right end of the bar.
 - **Known.** In the headless shots a loading spinner sits over the film's still; in a browser the still shows
   with a play button. The film is cream in dark mode too: it was rendered on the light paper.
