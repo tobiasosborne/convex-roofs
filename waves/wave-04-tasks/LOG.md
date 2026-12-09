@@ -63,3 +63,4 @@ Muse = `muse` `muse-wonder-full-1.0` high. At most one Neon and one Muse running
 | 10:41 | critic of page 3, round 1 | critic-web-cooling-r1.md | Astra | …9b29 | running |
 | 10:41 | rb-schur: revise after r1 (one major) | rb-schur-fix1.md | Astra | …100f | running |
 | 10:41 | review rb-setup and rb-real r1 | review-rb-setup-real-r1.md | Muse | …3f | running |
+| 10:43 | summary v1.2: statuses only (Sonnet: a cheap job for a bookkeeping change) | summary-3.md | Sonnet | …f38 | running |
