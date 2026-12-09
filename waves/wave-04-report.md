@@ -60,6 +60,8 @@ Read `waves/wave-04-tasks/LOG.md` (running jobs and their task files); every del
 
 - Page 1, "The roof on a circle", critique r1 (Muse, `reviews/critic-web-roof-r1.md`): **7/10**. "The right facts in exemplary `series` dress, but they sit side by side and make the reader do the matching." First three: link the same atoms across all four views; open on `cos²θ` with `m` on a chord (the quartic teaches the exceptional case first); merge disc and mixture and draw `f(θ)` so the dual reads as a subtraction. Also a phone scroll trap and an impossible rim readout. Revision by Opus (5916c85): all ten findings acted on (atoms lit across all views in multiples of π; opens on `cos²θ` with a ring handle; disc and mixture merged; `f(θ)` drawn with the supporting plane, so the dual view is the shaded gap; phone scroll fixed). Rival readout: the two eigenstates of `m` instead of the Poisson mixture. Orchestrator's look at the shot `open-desk-light.png`: the rival readout prints two numbers ("costs 0.6923, 0.4898 more"), garbled: for round 2.
 
+- Figures 1–4, critique r1 (Muse, `reviews/critic-fig-r1.md`): roof-hull 5, tilings 7, ensemble-dual 5, entropy-roof 4 (of 10). First three: re-shoot both roofs from below (from above, a lower hull reads as a hill: the critic rules for the brief); draw the dual curve over open atom rings so the touch at zero is seen; the entropy figure as the profile `F(|x|)`, and a new first figure of ensembles. Revision dispatched to Opus (`fig-r2.md`).
+
 ## Pipeline against "robust"
 
 | Criterion | State |
@@ -73,6 +75,8 @@ Read `waves/wave-04-tasks/LOG.md` (running jobs and their task files); every del
 | `bin/roofs-check` | not yet |
 
 ## Decisions
+
+- ≈09:42Z: Neon's ideas (`explore/rebit/ideas-neon.md`, unreviewed): (1) zero-gap bosonic lifting — steered into the running `rb-bosons` author to prove, refute or leave open; (2) the witness tree and the count of singletons — for `rb-shape` round 2 or a new node; (3) hyperbolic (PSL(2,ℝ)) equivariance, proposed to replace `rb-symplectic` with `rb-hyperbolic` — decided when that node is dispatched; (4) curvature and thermal fluctuations — for `rb-analysis`; (5) a Schur law for chords — for `rb-schur`.
 
 - 09:37Z: **orientation** of every rebit picture and text: the disc is the complex plane of `m = z + ix`, `z` to the right, `x` up (as the page and figures already draw it); chords are named by equation (`z = const`, `x = const`), never "vertical"/"horizontal" (the figure author found the seed's and FINDINGS' "vertical" ambiguous).
 - 09:37Z: the figures' 3D roofs are drawn from above (the tiling sits under the roof as its shadow); the brief said "seen from below". Left to the critic's ruling.
