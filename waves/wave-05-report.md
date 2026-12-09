@@ -31,10 +31,10 @@ another provider, at most three rounds; `dag.md` and `summary/summary.tex` on ea
 | # | Node | Author | State at start | Next |
 |---|---|---|---|---|
 | 1 | an-equation (vital) | Opus | attack applied; read-through missing | finished 13:30 (d1ab657): opening sentence false ("bends up" → "bends down"), a gap in St. 3 ⟨1⟩2 closed, On the circle/sphere added → Muse r1 **ACCEPT**; six minors applied by the orchestrator → **accepted** |
-| 2 | bo-limits (vital) | Opus | attack saved, not applied; Astra r1 stopped with no verdict | Opus revising (13:26) → review Astra |
+| 2 | bo-limits (vital) | Opus | attack saved, not applied; Astra r1 stopped with no verdict | revised 13:50 (0220b11): 14 findings applied, one declined (`reviews/bo-limits-response.md`); threshold `min(r_A, r_B)`; honest sizes (Schmidt (4/5, 1/5): first positive bound at n = 43, ≈ 2^62 bosons); **new Statement 5 on the circle** (≈ 4^n bosons suffice, window [2F(abs x), 2] bits per use), unattacked → review by Astra after `qb-formation` (Muse, Neon on hold) |
 | 3 | bo-lastparticle-sharp | Astra | Opus r1 provisional ACCEPT, checks killed | Opus r1 **ACCEPT** (13:43); nine minors (On the circle, unsimplified bound, the remark's 1.077 at N=12, k=7, wording) → Astra applies after `qb-formation` |
-| 4 | bo-hbar | Opus | attack applied; one overfull line | Opus: On the circle → review |
-| 5 | rf-width | Opus | attack saved; fixes listed, not applied | Opus applies → review |
+| 4 | bo-hbar | Opus | attack applied; one overfull line | Opus finishing with rf-width (13:52) → review |
+| 5 | rf-width | Opus | attack saved; fixes listed, not applied | Opus applying (13:52) → review |
 | 6 | al-grid | Opus | attack cancelled (no file) | Opus: On the circle → review (Muse) |
 | 7 | bo-toeplitz | Opus | attack saved | Opus applies → review |
 | 8 | rf-fisher | Opus | attack stopped 'Unfinished' (nothing false) | Opus applies → review |
@@ -60,6 +60,7 @@ Astra after the referee), `qb-table`; second implementation by Neon; figures and
 
 ## Claims that turned out false or were corrected
 
+2. `bo-limits` draft: one sentence of step ⟨1⟩1 false (the middle term vanishes; the inequality holds); the value quoted for n = 10 was the n = 9 value (0.32 now, from the run). No statement affected.
 1. `an-equation` draft, opening paragraph: "the graph bends up in no direction" is false (its own trough example bends up vertically); it is "bends down in no direction" (author, 13:30Z). No numbered statement affected.
 
 ## Decisions
