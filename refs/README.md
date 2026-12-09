@@ -207,3 +207,89 @@ Fetched for `nodes/nv-novelty.md` with `scratch/nv-novelty/bin/fetch.sh`. "Read"
 | `hayashi-2002-concentration-exponents-quant-ph-0206097` | M. Hayashi, M. Koashi, K. Matsumoto, F. Morikoshi, A. Winter, "Error exponents for entanglement concentration", J. Phys. A 36, 527 (2003), arXiv:quant-ph/0206097 | sy-count | Reader only. |
 | `kirkpatrick-2003-schrodinger-hjw-quant-ph-0305068` | K. A. Kirkpatrick, "The Schrödinger–HJW theorem", Found. Phys. Lett. 19, 95 (2006), arXiv:quant-ph/0305068 | fd-ensembles | Reader: finite ensembles only. |
 | `diaconis-1980-finite-exchangeable` | P. Diaconis, D. Freedman, "Finite exchangeable sequences", Ann. Probab. 8, 745 (1980) | — | Not fetched (publisher bot challenge); `NOTE.txt` only. Not cited directly; its Thm. 13 is cited via Cotar–Friesecke–Pass. |
+
+## Wave 4: the rebit
+
+Folders cited by the `rb-*` nodes, `rebit/paper.md` or `rebit/summary.md`. Each citation was read from the first page or `abstract.txt` in the folder; "Read" lists the theorem and equation numbers the citing node gives, which this index has not rechecked against the local copy (see the warning at the top).
+
+| Folder | Citation | Used by | Read |
+|---|---|---|---|
+| `bakry-2015-deltoid` | D. Bakry, O. Zribi, "Curvature dimension bounds on the deltoid model", Ann. Fac. Sci. Toulouse Math. (6) 25 (2016), no. 1, 65–90, arXiv:1503.07123 (journal reference from `abstract.txt`) | rb-shape | Eqs. (3.1), (3.2), (3.4): the deltoid boundary polynomial and its scaling to the node's `D(A,1)`. |
+| `blekherman-2015-minimal-degree-1308.0751` | G. Blekherman, G. G. Smith, M. Velasco, "Sums of squares and varieties of minimal degree", arXiv:1308.0751v1 (no journal reference in the folder) | rb-beyond | Theorem 1.1 (quadratic forms: nonnegative = sum of squares iff minimal degree); Remarks 4.6–4.7; Example 5.5. |
+| `bohnet-waldraff-2016-partial-transpose-1606.07635` | F. Bohnet-Waldraff, D. Braun, O. Giraud, "Partial transpose criteria for symmetric states", arXiv:1606.07635v1 (no journal reference in the folder) | rb-beyond | Eqs. (14), (25): the PPT test for symmetric states in Pauli coordinates; Eqs. (33)–(34): all cuts. |
+| `doherty-2004-separability-quant-ph-0308032` | A. C. Doherty, P. A. Parrilo, F. M. Spedalieri, "A complete family of separability criteria", arXiv:quant-ph/0308032v3 (no journal reference in the folder) | rb-beyond | Theorem 1: completeness of the symmetric-extension hierarchy for bipartite states. |
+| `eckert-2002-identical-particles-quant-ph-0203060` | K. Eckert, J. Schliemann, D. Bruß, M. Lewenstein, "Quantum correlations in systems of indistinguishable particles", arXiv:quant-ph/0203060v1 (no journal reference in the folder) | rb-beyond | Theorem 6.2 (cited at N = 3: a symmetric three-qubit state passing the one-against-two test is a mixture of condensates). |
+| `ghomi-2015-boundary-torsion` | M. Ghomi, "Boundary torsion and convex caps of locally convex surfaces", J. Differential Geom. 105 (2017), 427–486, arXiv:1501.07626v2 | rb-shape | Lemma 2.2, Notes 2.5–2.6 (counting for noncrossing circle partitions; Umehara's equality), Theorem 6.16. |
+| `horodecki-1996-separability-quant-ph-9605038` | M. Horodecki, P. Horodecki, R. Horodecki, "Separability of mixed states: necessary and sufficient conditions", arXiv:quant-ph/9605038v2 (no journal reference in the folder) | rb-beyond | Theorem 3 and the remark following its proof (PPT = separable on 2⊗2 and 2⊗3, as product-vector mixtures). Not the Hayden–Horodecki–Terhal paper that rb-formation cites. |
+| `laraki-2008-convex-envelopes` | R. Laraki, J. B. Lasserre, "Computing uniform convex approximations for convex envelopes and convex hulls", J. Convex Anal. 15 (2008), no. 3, 635–654 | rb-beyond | Theorem 2.2 (the envelope as a least average cost over measures with the prescribed mean); Assumption 3.1; Theorem 3.2(a) (increasing semidefinite lower bounds); Corollary 3.3 (uniform convergence). |
+| `loustau-hyperbolic-geometry` | B. Loustau, *Hyperbolic geometry*, book draft (`book.pdf`, 305 pp.; no date or version in the file) | rb-symplectic | Theorem 8.28 (projection), Proposition 8.31, Eq. (8.6) (distance), Theorem 8.34 (chords). |
+| `osborne-2005-rank-two-quant-ph-0203087` | T. J. Osborne, "Entanglement for rank-2 mixed states", arXiv:quant-ph/0203087v1; the nodes cite it as Phys. Rev. A 72, 022309 (2005) (not stated in the folder) | rb-beyond | Theorem 1 and Eqs. (13), (19)–(20): the rank-two I-tangle by subtracting the least eigenvalue along the parallel chord. The nodes cite the preprint. |
+| `sanyal-2011-orbitopes-0911.5436` | R. Sanyal, F. Sottile, B. Sturmfels, "Orbitopes", Mathematika 57 (2011), no. 2, 275–314, arXiv:0911.5436v4 | rb-toeplitz, rb-shape, rb-bosons | Theorem 5.2, Eq. (5.2) (the circle moment matrix), Eq. (5.4) (square factorisation), Corollaries 5.3–5.4; Figure 3 (rb-shape). |
+| `scheiderer-2000-regular-functions` | C. Scheiderer, "Sums of squares of regular functions on real algebraic varieties", Trans. Amer. Math. Soc. 352 (2000), no. 3, 1039–1069 | rb-beyond | Proposition 6.1 (a limit to the squares argument: some nonnegative polynomial is missed). |
+| `scheiderer-2006-real-surfaces` | C. Scheiderer, "Sums of squares on real algebraic surfaces", manuscripta math. 119 (2006), 395–410 | rb-beyond | Corollary 3.4 (compact nonsingular real surface: nonnegative = squares times the constraints; applied to the sphere). |
+| `scheiderer-2009-positivity-guide` | C. Scheiderer, "Positivity and sums of squares: a guide to recent results" (survey; the folder gives no journal reference) | rb-beyond | Remark 1.1.2(1) (Motzkin's sextic as an affine polynomial). |
+| `scheiderer-2016-spectrahedral-shadows-1612.07048` | C. Scheiderer, "Spectrahedral shadows", arXiv:1612.07048v3 (no journal reference in the folder) | rb-beyond | Corollary 4.24 (disc moments through degree six have no finite semidefinite representation). |
+| `simon-2005-opuc-one-foot` | B. Simon, "OPUC on one foot", arXiv:math/0502485v1 (no journal reference in the folder) | rb-schur | Theorems 2.1 (stopping rule), 2.3 (Verblunsky), 3.1; Eqs. (2.12), (2.17), (3.7). |
+| `tura-2012-four-qubit-ppt-1203.3711` | J. Tura, R. Augusiak, P. Hyllus, M. Kuś, J. Samsonowicz, M. Lewenstein, "Four-qubit entangled symmetric states with positive partial transpositions", arXiv:1203.3711v3 (no journal reference in the folder) | rb-beyond | Eq. (8) (numerical step of the construction); Theorem 1 (no such entangled example of rank at most four). |
+| `tura-2018-diagonal-symmetric-1706.09423` | J. Tura, A. Aloy, R. Quesada, M. Lewenstein, A. Sanpera, "Separability of diagonal symmetric states: a quadratic conic optimization problem", Quantum (accepted 2017-12-28), arXiv:1706.09423v2 | rb-beyond | Example E.1, Eq. (105): the four-boson PPT-entangled state used for the degree-four counterexample. |
+| `verstraete-2001-local-filtering-quant-ph-0011111` | F. Verstraete, J. Dehaene, B. De Moor, "Local filtering operations on two qubits", Phys. Rev. A 64, 010101(R) (2001), arXiv:quant-ph/0011111 | rb-symplectic | Eq. (2) (determinant scaling of the concurrence under local filters); Theorem 2 (the Lorentz transformations). |
+
+## Fetched, not yet catalogued
+
+No `rb-*` node, `rebit/paper.md` or `rebit/summary.md` cites these; the folder is all that is recorded.
+
+- `arnaudon-2013-means-manifolds`
+- `auffinger-2010-spin-glass-complexity-1003.1129`
+- `azais-2009-level-sets-extrema`
+- `bach-1994-generalized-hartree-fock-cond-mat-9312044`
+- `backhoff-2018-weak-costs-1809.05893`
+- `barak-2017-separable-1701.06321`
+- `baudoin-2019-beckner-kahler-1905.06781`
+- `bennett-1996-mixed-state-entanglement-quant-ph-9604024`
+- `berman-2009-fekete-0907.2820`
+- `berman-2014-determinantal-0812.4224`
+- `berman-2014-permanents-1302.4045`
+- `biliotti-2015-stability-measures-1512.04031`
+- `bleher-1999-universality-math-ph-9904020`
+- `bourguignon-1994-first-eigenvalue`
+- `brambilla-2007-alexander-hirschowitz-math-0701409`
+- `brandao-2012-local-definetti-1210.6367`
+- `bucicovschi-2013-convex-extensions-1012.5796`
+- `burgisser-2018-tensor-scaling-1804.04739`
+- `cannas-2001-lectures-symplectic`
+- `carlier-2022-entropic-ot-rate-2206.03347`
+- `christandl-2004-spectra-quant-ph-0409016`
+- `cordero-erausquin-2005-riemannian-prekopa-leindler`
+- `dartois-2024-injective-2404.03627`
+- `dephilippis-2015-regularity-envelope`
+- `donaldson-2005-balanced-metrics-math-0512625`
+- `douglas-2004-critical-points-vacua-math-0402326`
+- `edelman-1995-random-polynomial-roots-math-9501224`
+- `ekert-2002-direct-estimations-quant-ph-0203016`
+- `gharibian-2008-separability-hardness-0810.4507`
+- `goldstein-2003-scrooge-quant-ph-0309021`
+- `gozlan-2017-weak-transport-1412.7480`
+- `hersch-1970-membranes`
+- `jiao-2015-minimax-functionals-1406.6956`
+- `kaur-2021-extendibility-2108.03137`
+- `keyl-2001-spectrum-quant-ph-0102027`
+- `laface-2020-segre-veronese-identifiability-2006.02395`
+- `lieb-2012-bloch-coherent-1208.3632`
+- `lieb-2015-wehrl-1506.07633`
+- `mcswiggen-2017-harish-chandra-1712.03995`
+- `menz-2012-energy-landscape-1202.1510`
+- `nicola-2024-wehrl-stability-2412.10940`
+- `nie-2006-sdp-degree-math-0611562`
+- `nie-2008-polynomial-degree-0802.1233`
+- `rains-1997-separable-superoperators-quant-ph-9707002`
+- `ranestad-2010-convex-hull-variety-1004.3018`
+- `rhodes-2009-kruskal-0901.1796`
+- `ruskai-2002-entropy-quant-ph-0205064`
+- `schlichting-2019-mixtures-1812.06464`
+- `schliemann-2001-two-fermion-quant-ph-0012094`
+- `sinn-2014-algebraic-boundaries-1405.7822`
+- `sjamaar-1994-moment-convexity-dg-ga-9408001`
+- `subag-2015-spin-second-moment-1504.02251`
+- `vidal-1998-entanglement-monotones-quant-ph-9807077`
+- `vonrenesse-2004-entropy-ricci`
+- `walter-2012-entanglement-polytopes-1208.0365`
