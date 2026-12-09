@@ -253,3 +253,160 @@ print/out/artifacts/rebit-roof.html` rules 1–9 hold; `.venv/bin/python scratch
 the captions at cos 4θ / 0, cos²θ, cos 3θ / 0.5): 0 problems; `.venv/bin/python
 scratch/rebit-web/shoot3.py` retook every shot in `shots/` (no console errors, outside requests or
 sideways scroll). Status: r3, the critic's two blocks done; not reviewed again.
+
+## Cooling (`cooling.html`)
+
+The third page (task `waves/wave-04-tasks/web-cooling.md`; statements from `nodes/rb-analysis.md`,
+Statements 2–5, **still a draft**, which the page says under its title and in its colophon. The task said
+"not yet reviewed"; while the page was built, `dag.md` recorded review r1 ACCEPT (Muse) with minors being
+applied, so the page now says "its first review accepted it, and the small changes asked for are being made").
+One idea, in the lede: *give every way of mixing a small entropy bonus and the cheapest one becomes a smooth
+spread; cool it and the spread gathers onto the roof's atoms, and where many mixtures tie, the temperature
+picks one.* The reader picks a cost (the five examples, and a sixth, "unequal wells", the node's own check
+`sin²2θ (1 + 0.6 cos 2θ)`, because no example has a tie between wells of different widths), drags `m` in
+plate 1 (clamped to |m| ≤ 0.95: on the rim no spread exists; a click outside the disc is ignored), and sets
+the temperature `τ` from 10 to 10⁻⁴ on a logarithmic slider, by "Cool slowly" / "Heat" (about five seconds;
+at once under `prefers-reduced-motion`), or by pointing in plates 3–4. It opens on cos²θ, `m = 0.35 + 0.2i`
+(the node's data), `τ = 0.032`: two bumps on a chord.
+
+1. **The spread on the circle**: the density drawn outward from the rim (length `log(1 + p)` on a fixed
+   scale, so the uniform spread is a thin ring and cold peaks are spikes); the contacts of the roof's plane
+   as red dots sized by the weight cooling selects (hollow if it selects none); the roof's piece under `m`
+   (chord or polygon) in red, as on page 1.
+2. **Unrolled**: the density against θ (1 = uniform), the contacts marked, and dotted the von Mises law
+   with the same mean, what every cost gives when very hot.
+3. **The price comes down to the roof**: price − roof and average cost − roof against τ (both axes
+   logarithmic, hot at the left), with the node's leading terms `½τ log(1/τ) + τ Σ w log(w/A)` as a pale
+   dashed band; the current τ marked.
+4. **Which atoms survive**: the probability near each contact (every angle goes to the nearest contact)
+   against τ; at the cold end (τ = 0) the selected weights as red dots and, where the roof ties, the range
+   of each weight over all cheapest mixtures as a pale bar. Pointing at a dot or a line lights that contact
+   in plates 1, 2 and 4.
+
+| file | what |
+|---|---|
+| `cooling.html` | the page source: markup and CSS (the `series` tokens, light and dark, as pages 1–2) |
+| `js/cooling.mjs` | the mathematics: the Gibbs fit, the cold limit and its weights, the von Mises law, the sixth cost |
+| `js/cooling-app.mjs` | drawing (SVG) and interaction; no mathematics but formatting |
+| `js/roof.mjs` | shared with page 1: the roof, its plane, its contacts |
+
+**Method** (all in `js/cooling.mjs`). The cheapest spread at τ is `p = exp((a + b·u − f)/τ)` relative to
+dθ/2π; `K = b/τ` minimises `log ∫ e^{K·u − f/τ} dν − K·m` (gradient `E u − m`, Hessian `Cov u`), found by
+damped Newton with the exponent shifted by its maximum, integrals by the trapezoid rule on 8192 angles (4096,
+to tolerance 10⁻⁹, for the 41 temperatures of plates 3–4); `a = −τ log Z`, price `a + b·m`. The cold limit:
+the roof's plane at `m` (`roofAt`), its contacts (`contacts`, 10⁻⁷), the well widths `A_j = (2π g_j″)^{−1/2}`
+with `g = f − plane`; if the contacts exceed what a mixture needs and `m` is strictly inside their polygon,
+the selected weights are `w_j ∝ A_j e^{λ·u_j}` with mean `m` (Newton on λ, the discrete twin of the fit),
+otherwise the roof's own mixture; the ranges of weights over all cheapest mixtures come from the triangles
+of corners that contain `m`. The rule needs quadratic wells: where a contact's `g″` is outside
+(10⁻⁶, 10⁶), e.g. the entropy on the z axis, the leading terms are not drawn. Speed: about 10 ms for a new
+`m` (the 41-temperature sweep), under 1 ms for a new τ.
+
+**Build.** `node rebit/web/build.mjs cooling` writes `print/out/artifacts/rebit-cooling.html` (about
+294 KiB): `roof.mjs` and `cooling.mjs` verbatim but for the word `export` (and `cooling.mjs`'s import line:
+the page entry's `bare` list), then `cooling-app.mjs` without its import lines, fonts as before. Pages 1 and 2
+build byte-identically with the old and the new `build.mjs` (checked 2026-12-09 by
+`node scratch/rebit-web-cooling/samebuild.mjs` and an old-build copy, into `scratch/`, without touching
+their outputs). `node print/check/single.mjs print/out/artifacts/rebit-cooling.html`: rules 1–9 hold.
+
+**Test.** `node --test test/rebit/web/cooling.test.mjs` (about 3 s), on the page's own modules: (1)
+`runs/rebit/rb-analysis/cooling.json`, five costs × twelve temperatures: intercept, slope, price, average
+cost within 10⁻⁹, relative entropy 10⁻⁸, density at 720 angles 10⁻⁸ relative (observed 2026-12-09: 5.6·10⁻¹¹,
+1.9·10⁻¹⁰, 2.4·10⁻¹¹, 3.0·10⁻¹¹, 6.9·10⁻¹⁰, 1.9·10⁻⁹; the entropy cost is the largest, its kink at θ = 0, π);
+(2) `runs/rebit/core/roof.csv`, 2645 points with |m| < 1: roof ≤ 9·10⁻¹⁵, unique cold weights = the data's
+atoms ≤ 3.4·10⁻¹³, and at the 369 ties the data's mixture inside the page's ranges; (3)
+`runs/rebit/rb-analysis/checks.json`: the square's corner masses at τ = 10⁻⁴ (10⁻⁶) and the node's product
+formula ¼(1 + s√2 z)(1 + t√2 x) for the selected weights, the unequal wells (narrow pair 1/3), the von Mises
+`k`, the corrected price of cos 4θ at the centre; (4) the statements on the page's functions: price and
+average cost fall and relative entropy rises along the sweep; at τ = 10⁻⁵ the price is the leading terms
+above the roof to 10⁻⁴ τ (observed ≤ 5·10⁻⁶ τ), the average cost τ/2 above it, the masses the selected
+weights to 10⁻⁵, for all six costs (cos 4θ and the wells also at m = 0); at τ = 10⁶ every cost gives the von
+Mises law (10⁻⁵); (5) the built page inlines both maths modules.
+
+**What the numbers say beyond the node** (numerical only): the τ-term `τ Σ w log(w/A)` of the price is
+proved in the node only inside a flat face (Statement 4); the test finds it also on chords and in the
+triangle. The average cost sits τ/2 above the roof when cold, whatever the number of wells (each quadratic
+well holds τ/2, as a classical oscillator); the node does not state this. The task's "gap closing like √τ"
+is not what the node says: the price closes like ½τ log(1/τ) and the average cost like τ/2; √τ is the
+width of each peak.
+
+**Look.** `.venv/bin/python scratch/rebit-web-cooling/shoot.py` writes `shots/cooling-open-{desk,phone}-
+{light,dark}.png`, `cooling-full-…` and `cooling-cost-{sq,c3,c4,q4,ent,wells}.png` (c4 at the centre with
+the corner 0.75π pointed at); no console errors, no outside requests, no sideways scroll. What the shots
+changed: superscript digits in the figures are raised by hand (the label face has none); the tie bars,
+identical for every corner of a symmetric square, are drawn once, pale; the density's scale on the circle
+is logarithmic (linear, the uniform spread vanished and cold peaks left the box).
+
+Status: first version, not yet seen by a critic of another provider; the node behind it is a draft (review
+r1 accept, minors pending). The page's tests were re-run against `cooling.json` and `checks.json` as rewritten
+at 11:37 with the node's revision: 7/7.
+
+## Page 2, critique r1: what changed
+
+The critique is `reviews/critic-web-bosons-r1.md` (Astra, 6/10). The three blocking findings are fixed, each
+with a test that fails on the page the critic reviewed and passes now:
+`scratch/rebit-web-bosons/block.py` drives the built page in headless Chrome (real mouse presses; real touch
+taps at 360 px) and prints 2/11 checks passing on `scratch/rebit-web-bosons/r1-built.html` (a copy of that
+page) and 11/11 on the new build (`block-r1-built.txt`, `block-rebit-bosons.txt` beside it); the Node tests
+(`test/rebit/web/bosons.test.mjs`, section 6) check the same rules through the new module
+`js/bosons-view.mjs`, which holds everything the page says and how it reads input, with no DOM.
+
+1. **The entropy has its own words.** At *m* = i, *N* = 2 the two matrices coincide, the entropy roof is one
+   bit and the yield per pair is zero; the page now says so, and says the gap is the finite number of copies,
+   not the shape of a matrix. The readout reads "Entropy roof" and "Yield per pair"; plate 3 is "The yield per
+   pair rises toward the entropy roof", with Statement 9's claims only (a gap of order (log *N*)/*N*; no fall
+   from *N* to 2*N*, 3*N*, …; between neighbouring *N* the dots are computed values); the rail explains the
+   logical pair |00⟩, |11⟩ and Alice's measurement. The lede and the footer limit "the bosons win only by
+   matrices that are not constant along diagonals" to the polynomial costs, measured by one fixed operator.
+2. **Exact keys, one rim test, page 1's hit test.** Levels and the series are remembered under the state's
+   coordinates exactly as given (`stateKey`); "pure" is said exactly when the solver is on the rim
+   (`onRim` in `bosons.mjs`, the tolerance of `roof.mjs`), and between 0.9995 and the rim the state reads
+   "*m* = 0.9997 e^{i·φ}". A press outside the disc is ignored; only a drag of the ring clamps (`discPress`,
+   `discDrag`).
+3. **A selection is checked against N** (`validSel`) before anything is drawn, and the readout is drawn first.
+   Tested with real taps at 360 px: the bottom-right entry at *N* = 8, then the slider's low end.
+
+Findings 4–8, in the critic's order of change:
+
+4. **Plate 3 (was 2): every level at its height.** The axis starts at the first admissible *N*; the crowded
+   approach to the roof (*N* ≥ 8) has its own enlarged panel, outlined in the main one and labelled with its
+   vertical factor (shown only when those levels would fill under a quarter of the height). "Click or tap a
+   dot"; the mouse only previews.
+5. **Plate 2: "Two preparations, the same one-particle state"**, with one diagonal of each matrix as two
+   aligned strips of numbers above the matrices (initially the main diagonal; at the two-boson centre they
+   read 2.00, 0, 2.00 and 1.00, 1.00, 1.00), each labelled with its cost (level, roof). A tap or click on a dot,
+   the ‹ › buttons, or the arrow keys on a matrix change it. The circular-basis exponential is in a disclosure
+   ("How the matrix is made"), which also says what a blank cell is. The disc's hint defines *m* as the mean of
+   the red rim points and the roof as their least average cost. On the phone the two matrices sit side by side,
+   under the strips.
+6. **The two-boson measurement opens the page** (plate 1, "Fair coins that always disagree"): each boson a fair
+   coin; the black state always one of each (product −1), the red mixture two independent tosses (mean product
+   0); the vertical axis is "probability", with the probabilities on the occupied bars; odd *N* gives the actual
+   counts ("1 or 2, each with probability ½"). The experiment keeps its own − *N* + control; its matrix is no
+   longer repeated: a link sets plate 2 to the same state (cos²θ, *m* = 0, that *N*, the main diagonal). The
+   page now opens there (cos²θ, *m* = 0, *N* = 2), so plate 2 shows the experiment's own state. In dark the
+   text says "white" for the bosons' bars, which are drawn in ink.
+7. **Labels.** SVG text colours are classes (`ink`, `acc`), so the vermilion of "roof" and the mixture's labels
+   is no longer overridden; the matrix key and axis numbers use secondary ink; the cost list's geometric
+   subtitles are gone.
+8. **The coefficient editor** says that moving a slider from cos²θ changes both the circle function and the
+   rule that measures it on the bosons (*Z*⊗*Z* → the harmonic operator), and the rail always shows the rule in
+   use under the formula.
+
+**Build.** `node rebit/web/build.mjs bosons` now inlines `js/bosons-view.mjs` too (my page's entry only; the
+file's header comment, shared with page 3's author, still lists the r1 modules). 323 KiB.
+
+Checks (2026-12-09): `node --test test/rebit/web/bosons.test.mjs` 11/11 (the 9005 levels as before, largest
+difference 4.0·10⁻⁸; new: section 6); `node --test test/rebit/web/roof.test.mjs` (page 1 unchanged);
+`node print/check/single.mjs print/out/artifacts/rebit-bosons.html`: rules 1–9 hold; `block.py` 11/11;
+`scratch/rebit-web-bosons/critic-probe-r2.py` (the critic's probe, copied so that it writes beside itself and
+not into the critic's folder; one tap moved to the bottom-right entry wherever it now is): no page errors, no
+sideways scroll, the near-rim state 0.9898 both after the rim and cold, presses outside the disc ignored on
+desk and phone; `shoot.py` retook `shots/bosons-*.png` (the r1 shots are in `scratch/rebit-web-bosons/shots-r1/`)
+with the new `bosons-ent-rim.png`, `bosons-exp-3.png`, `bosons-levels-c4.png`; no console errors, outside
+requests or sideways scroll.
+
+**Not done, and why.** The experiment's chart sits below its text on the phone (the text is the experiment;
+the chart confirms it). The levels' title says "rises" for the polynomial costs because there it is proved
+(a state of *N* + 1 bosons with one forgotten is a state of *N*); for the entropy it says "toward". Status: r2,
+not yet reviewed again.

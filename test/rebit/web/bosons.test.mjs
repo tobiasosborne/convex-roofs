@@ -16,14 +16,25 @@
 //    harmonic operator was also compared once, at N = 4, with the average of (Z+iX)^{⊗d} over d-sets
 //    built in the full tensor product, scratch/rebit-web-bosons/harm.py); the harmonic
 //    cos kθ at N = k, m = 0 has level -2^{k-1}; the levels rise with N and stay below the roof.
-// 5. The built page print/out/artifacts/rebit-bosons.html inlines bosons.mjs and roof.mjs verbatim.
+// 5. The built page print/out/artifacts/rebit-bosons.html inlines bosons.mjs, bosons-costs.mjs,
+//    bosons-view.mjs and roof.mjs verbatim.
+// 6. The page's behaviour, through bosons-view.mjs (critique r1, reviews/critic-web-bosons-r1.md):
+//    (a) the entropy has its own words: at m = i, N = 2 the two matrices coincide, the entropy roof is
+//        one bit and the yield per pair zero, and the page says that this gap is not the shape of a
+//        matrix; the lede limits the "constant along diagonals" argument to the polynomial costs;
+//    (b) remembered levels are keyed by the exact state (cos 4θ, N = 4: m = i then m = 0.999996i),
+//        "pure" is said exactly when the solver is on the rim, a press outside the disc is ignored and
+//        only a drag of the ring clamps; (c) a selected entry is checked against N (N = 8 → 2);
+//    (d) the paired strips at the two-boson centre read 2, 0, 2 and 1, 1, 1; plate 3 puts every level
+//        at its height; the experiment's counts at N = 3 are 1 and 2, each with probability 1/2.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, existsSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { EXAMPLES, buildHull, roofAt } from "../../../rebit/web/js/roof.mjs";
-import { costOperator, levelAt, toG, toeplitz, mixtureState, condensate, energy, minBosons, aw, circBasis } from "../../../rebit/web/js/bosons.mjs";
+import { costOperator, levelAt, toG, toeplitz, mixtureState, condensate, energy, minBosons, aw, circBasis, onRim } from "../../../rebit/web/js/bosons.mjs";
+import { stateKey, discPress, discDrag, validSel, cellOf, rowCol, diagonal, counts, words, levelsPlan } from "../../../rebit/web/js/bosons-view.mjs";
 import { OPERATORS } from "../../../rebit/web/js/bosons-costs.mjs";
 import { inlineMaths } from "../../../rebit/web/build.mjs";
 
@@ -153,10 +164,102 @@ test("the circular basis is unitary", () => {
   }
 });
 
-test("the built page inlines bosons.mjs, bosons-costs.mjs and roof.mjs verbatim", (t) => {
+test("the built page inlines bosons.mjs, bosons-costs.mjs, bosons-view.mjs and roof.mjs verbatim", (t) => {
   if (!existsSync(BUILT)) { t.skip("print/out/artifacts/rebit-bosons.html not built (node rebit/web/build.mjs)"); return; }
   const html = readFileSync(BUILT, "utf8");
-  for (const f of ["bosons.mjs", "bosons-costs.mjs", "roof.mjs"]) {
+  for (const f of ["bosons.mjs", "bosons-costs.mjs", "bosons-view.mjs", "roof.mjs"]) {
     assert.ok(html.includes(inlineMaths(readFileSync(join(root, "rebit/web/js", f), "utf8"))), `the built page's ${f} differs: rebuild it`);
+  }
+});
+
+// ── 6. the page's behaviour (critique r1) ─────────────────────────────────────────────────────
+const wordsAt = (key, N, x, y) => {
+  const L = levelAt(opFor(key, N), N, x, y), R = roofFor(key, x, y);
+  return { L, R, W: words({ ent: key === "ent", N, x, y, rim: L.rim, roof: R.value, level: L.value }) };
+};
+
+test("r1 block 1: the entropy has its own words; at m = i, N = 2 the matrices coincide, roof 1, yield 0", () => {
+  const { L, R, W } = wordsAt("ent", 2, 0, 1);
+  assert.ok(L.rim, "m = i is on the rim");
+  assert.ok(Math.abs(R.value - 1) < 1e-9 && Math.abs(L.value) < 1e-12, `roof ${R.value}, yield ${L.value}`);
+  const G = toG(L.Gamma, 2), T = toeplitz(R.atoms, 2);
+  for (let j = 0; j <= 2; j++) for (let l = 0; l <= 2; l++) assert.ok(Math.hypot(G.re[j][l] - T.re[j][l], G.im[j][l] - T.im[j][l]) < 1e-9, `(${j},${l})`);
+  assert.equal(W.roofLabel, "Entropy roof");
+  assert.equal(W.levelLabel, "Yield per pair");
+  assert.match(W.matnote, /not the shape of a matrix/);
+  assert.doesNotMatch(W.matnote + W.save, /so are level and roof|level and roof agree|can do no better/);
+  assert.match(W.save, /1\.0000 bits per pair, but 2 copies yield only 0\.0000/);
+  assert.match(W.levTitle, /yield per pair/i);
+  assert.match(W.levCaption, /Statement 9/);
+  // the polynomial costs keep the common-operator story, and at their rim level = roof
+  for (const key of ["sq", "c3", "c4", "q4"]) {
+    const P = wordsAt(key, 4, 0, 1);
+    assert.ok(Math.abs(P.L.value - P.R.value) < 1e-9, `${key} at the rim`);
+    assert.match(P.W.matnote, /so are level and roof/);
+    assert.equal(P.W.levelLabel, "Level");
+  }
+  // the page's text limits the argument to the polynomial costs
+  const html = readFileSync(join(root, "rebit/web/bosons.html"), "utf8").replace(/\s+/g, " ");
+  assert.match(html, /That is the whole story for the polynomial costs/);
+  assert.match(html, /The entropy is different/);
+});
+
+test("r1 block 2: exact state keys, one rim test, page 1's hit test", () => {
+  // the critic's sequence: cos 4θ, N = 4, m = i, then m = 0.999996i, through a cache keyed as the page keys it
+  const cache = new Map();
+  const at = (x, y) => { const k = stateKey("c4", 4, x, y); if (!cache.has(k)) cache.set(k, levelAt(opFor("c4", 4), 4, x, y)); return cache.get(k); };
+  const rim = at(0, 1), near = at(0, 0.999996), cold = levelAt(opFor("c4", 4), 4, 0, 0.999996), R = roofFor("c4", 0, 0.999996);
+  assert.notEqual(stateKey("c4", 4, 0, 1), stateKey("c4", 4, 0, 0.999996));
+  assert.ok(Math.abs(rim.value - 1) < 1e-12 && rim.rim);
+  assert.ok(!near.rim && Math.abs(near.value - cold.value) < 1e-12, `near the rim: ${near.value}, cold ${cold.value}`);
+  assert.ok(near.value <= R.value + 1e-9, `level ${near.value} above its roof ${R.value}`);
+  // keys keep every digit: states differing in the 12th decimal are different states
+  assert.notEqual(stateKey("sq", 8, 0.123456789012, 0), stateKey("sq", 8, 0.123456789013, 0));
+  // "pure" exactly when the solver says rim
+  for (const [x, y] of [[1, 0], [0.6, 0.8], [Math.cos(1), Math.sin(1)], [0.9997, 0], [0.7, 0.7], [0.999, 0.01], [0, 0.999996]]) {
+    const { L, W } = wordsAt("q4", 4, x, y);
+    assert.equal(L.rim, onRim(x, y));
+    assert.equal(/pure/.test(W.state), L.rim, `${x}+${y}i: "${W.state}", rim ${L.rim}`);
+    assert.equal(/level and roof agree/.test(W.save), L.rim);
+  }
+  // a press outside the disc is ignored; inside it moves m; only the ring's drag clamps to the rim
+  assert.equal(discPress([1.2, 0.9], false), null);
+  assert.equal(discPress([-1.3, -1.3], false), null);
+  assert.deepEqual(discPress([0.3, -0.4], false), [0.3, -0.4]);
+  const c = discPress([1.2, 0.9], true);
+  assert.ok(Math.abs(Math.hypot(...c) - 1) < 1e-15);
+  assert.ok(Math.abs(Math.hypot(...discDrag([3, 4])) - 1) < 1e-15);
+});
+
+test("r1 block 3: a selection is checked against N (the bottom-right entry at N = 8, then N = 2)", () => {
+  const s8 = cellOf(8, 8);
+  assert.deepEqual(s8, { d: 0, t: 8 });
+  const s2 = validSel(s8, 2), { j, l } = rowCol(s2);
+  assert.ok(j <= 2 && l <= 2, `(${j},${l}) at N = 2`);
+  assert.deepEqual(validSel(cellOf(0, 8), 2), { d: 0, t: 0 });   // diagonal 8 does not exist at N = 2
+  assert.deepEqual(validSel(cellOf(1, 2), 2), { d: 1, t: 1 });   // a valid selection is kept
+  for (let N = 2; N <= 24; N++) for (const s of [cellOf(24, 0), cellOf(0, 24), cellOf(13, 17), null, { d: 0.5, t: 1 }]) {
+    const v = validSel(s, N), rc = rowCol(v);
+    assert.ok(rc.j >= 0 && rc.l >= 0 && rc.j <= N && rc.l <= N, `N=${N}`);
+  }
+});
+
+test("r1 findings 4-6: paired strips 2,0,2 and 1,1,1; every level at its height; the experiment's counts", () => {
+  const L = levelAt(opFor("sq", 2), 2, 0, 0), R = roofFor("sq", 0, 0);
+  const g = diagonal(toG(L.Gamma, 2), 0).map((e) => e.re), t = diagonal(toeplitz(R.atoms, 2), 0).map((e) => e.re);
+  [2, 0, 2].forEach((v, i) => assert.ok(Math.abs(g[i] - v) < 1e-6, `G diagonal ${g}`));
+  [1, 1, 1].forEach((v, i) => assert.ok(Math.abs(t[i] - v) < 1e-9, `T diagonal ${t}`));
+  // plate 3 at cos 4θ, m = 0: N = 4 and 5 are -8 and -3.58 and must not share a height
+  const series = [];
+  for (let N = 4; N <= 24; N++) series[N] = levelAt(opFor("c4", N), N, 0, 0).value;
+  const plan = levelsPlan(series, 4, roofFor("c4", 0, 0).value, 24);
+  for (let N = 4; N <= 24; N++) assert.ok(series[N] >= plan.ymin && series[N] <= plan.ymax, `N=${N}: ${series[N]} outside [${plan.ymin}, ${plan.ymax}]`);
+  assert.ok(plan.zoom && plan.zoom.from === 8, "the approach to the roof is enlarged");
+  for (let N = 8; N <= 24; N++) assert.ok(series[N] >= plan.zoom.ymin && series[N] <= plan.zoom.ymax);
+  // the experiment: three bosons at m = 0 read 1 or 2, each with probability 1/2; two bosons always 1
+  for (const [N, want] of [[2, [[1, 1]]], [3, [[1, 0.5], [2, 0.5]]], [4, [[2, 1]]]]) {
+    const G3 = levelAt(opFor("sq", N), N, 0, 0).Gamma, out = counts(G3.map((r, b) => r[b]));
+    assert.equal(out.length, want.length, `N=${N}: ${JSON.stringify(out)}`);
+    out.forEach((o, i) => assert.ok(o.b === want[i][0] && Math.abs(o.p - want[i][1]) < 1e-6, `N=${N}: ${JSON.stringify(out)}`));
   }
 });

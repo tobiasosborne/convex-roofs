@@ -258,10 +258,14 @@ function solveSmall(M0, r0) {
 
 // The level L_N(m) for the cost operator H (from costOperator(spec, N)) at m = mx + i my.
 // Returns { value, lower, upper, err, Gamma (real, computational occupations), fields: {yz, yx} }.
+// The one test for "m is on the rim" (a pure state), used by the solver and by everything the page
+// says about the rim; the same tolerance as roof.mjs's roofAt.
+export const RIM_TOL = 1e-12;
+export const onRim = (mx, my) => Math.hypot(mx, my) >= 1 - RIM_TOL;
 export function levelAt(H, N, mx, my) {
   const r = Math.hypot(mx, my), { Z, X } = oneBody(N);
-  if (r > 1 + 1e-12) throw new Error("the state must lie in the disc, |m| <= 1");
-  if (r > 1 - 1e-12) {
+  if (r > 1 + RIM_TOL) throw new Error("the state must lie in the disc, |m| <= 1");
+  if (onRim(mx, my)) {
     const v = condensate(N, Math.atan2(my, mx)), n = N + 1, Gamma = zeros(n);
     for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) Gamma[i][j] = v[i] * v[j];
     const e = dot(H, Gamma);

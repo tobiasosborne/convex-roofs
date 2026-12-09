@@ -4,13 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Bosons on a circle</title>
-<meta name="description" content="Choose a number of bosons, a cost and a rebit state: the cheapest state of the bosons as a matrix, against the cheapest mixture of condensates, whose matrix is constant along its diagonals; the bosons' level rising to the roof as their number grows; and the checkerboard state that beats every condensate.">
+<meta name="description" content="Two bosons, each a fair coin, that always disagree; then any number of bosons, a cost and a rebit state: the cheapest state of the bosons as a matrix, against the cheapest mixture of condensates, whose matrix is constant along its diagonals, and the bosons' level rising to the roof as their number grows.">
 <style>
 /* VOICE  work: the second plate of the series (direction `series`, no band), the family of "The roof on a circle"
    IDEA   a mixture of condensates is a matrix constant along its diagonals; the bosons do better because
           they may use matrices that are not
-   PICTURE two matrices side by side, the bosons' and the mixture's, as dots (area: size, hand: phase);
-          the level climbing to the roof against 1/N; the checkerboard of cos²θ at the centre
+   PICTURE the experiment first (two bosons, fair coins that always disagree); then two matrices side by
+          side, the bosons' and the mixture's, as dots (area: size, hand: phase), with one diagonal of
+          each as a strip of numbers; the level climbing to the roof against 1/N, with an enlargement
    COLOUR cream paper and ink; the vermilion accent is the roof and everything made of condensates
    TYPE   League Spartan for heads and labels, TeX Gyre Schola for text and numbers
    LAYOUT laptop: head, a rail (cost, the disc of states, N, the readout) beside the plates;
@@ -90,19 +91,18 @@ h1 { margin: 0; font: 700 clamp(34px, 4.4vw, 50px)/1.02 var(--sans); letter-spac
 /* ── the stage: a rail beside the plates ── */
 .stage { display: grid; grid-template-columns: 264px minmax(0, 1fr); grid-template-areas: "rail views"; gap: 0 40px; padding: 22px 0 28px; }
 .rail { grid-area: rail; }
-.views { grid-area: views; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "mat mat" "lev chk"; gap: 26px 36px; align-content: start; }
-#f-mat { grid-area: mat; } #f-lev { grid-area: lev; } #f-chk { grid-area: chk; }
+.views { grid-area: views; display: grid; grid-template-columns: minmax(0, 1fr); gap: 30px; align-content: start; }
 
 .label { margin: 0 0 8px; font: 500 12px/1.2 var(--sans); text-transform: uppercase; letter-spacing: var(--track-caps); color: var(--ink-2); }
 .examples { list-style: none; margin: 0; padding: 0; border-top: 0.6pt solid var(--rule); }
 .examples li { border-bottom: 0.6pt solid var(--rule); }
 .examples li[hidden] { display: none; }
-.examples button { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; width: 100%; background: none; border: 0; padding: 7px 0 5px; cursor: pointer; text-align: left; font: 500 15px/1.25 var(--sans); color: var(--ink-2); }
-.examples button .k { font: italic 13.5px/1 var(--serif); color: var(--ink-3); text-align: right; }
+.examples button { display: block; width: 100%; background: none; border: 0; padding: 7px 0 5px; cursor: pointer; text-align: left; font: 500 15px/1.25 var(--sans); color: var(--ink-2); }
 .examples button:hover { color: var(--ink); }
 .examples button[aria-pressed="true"] { color: var(--ink); font-weight: 700; box-shadow: inset 0 -2px 0 var(--ink); }
 .formula { margin: 10px 0 0; font-size: 14.5px; line-height: 1.45; color: var(--ink); }
 .opnote { margin: 4px 0 0; font-size: 13px; line-height: 1.4; color: var(--ink-2); }
+.opnote b { font: 500 11px/1 var(--sans); text-transform: uppercase; letter-spacing: var(--track-caps); color: var(--ink); margin-right: 0.4em; }
 
 .block { margin-top: 18px; padding-top: 10px; border-top: 0.6pt solid var(--ink); }
 .disc { position: relative; width: 100%; aspect-ratio: 1 / 1; max-width: 300px; touch-action: pan-y; -webkit-user-select: none; user-select: none; cursor: crosshair; }
@@ -162,24 +162,66 @@ figure h2 { margin: 0; font: 700 16px/1.2 var(--sans); letter-spacing: -0.005em;
 figure h2 .n { color: var(--accent); font-weight: 700; }
 figure h2 .textbtn { margin-left: auto; font-size: 11.5px; font-weight: 500; padding: 0; }
 figure > p { margin: 3px 0 6px; font-size: 13.5px; line-height: 1.45; color: var(--ink-2); max-width: 86ch; }
-.pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 36px; border-top: 0.6pt solid var(--rule); padding-top: 8px; }
+.pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 36px; padding-top: 6px; }
 .pair h3 { margin: 0 0 2px; font: 600 13.5px/1.25 var(--sans); color: var(--ink); }
 .pair h3.acc { color: var(--accent); }
 .pair .sub { margin: 0 0 4px; font-size: 13px; line-height: 1.4; color: var(--ink-2); min-height: 2.8em; }
-.mat { position: relative; width: 100%; aspect-ratio: 1 / 1; touch-action: pan-y; }
+.mat { position: relative; width: 100%; max-width: 420px; aspect-ratio: 1 / 1; touch-action: pan-y; cursor: pointer; }
+.mat:focus-visible { outline-offset: 0; }
 .mat > canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.matnote { margin: 8px 0 0; font-size: 13px; line-height: 1.45; color: var(--ink-2); min-height: 2.9em; }
-.key { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; margin-top: 6px; font: 500 11.5px/1 var(--sans); color: var(--ink-3); }
+.matnote { margin: 8px 0 0; font-size: 13.5px; line-height: 1.45; color: var(--ink-2); min-height: 2.9em; max-width: 92ch; }
+.key { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; margin-top: 6px; font: 500 11.5px/1 var(--sans); color: var(--ink-2); }
 .key svg { display: block; }
+details.more { margin: 0 0 8px; font-size: 13.5px; line-height: 1.45; color: var(--ink-2); max-width: 86ch; }
+details.more summary { cursor: pointer; font: 500 11.5px/1.4 var(--sans); text-transform: uppercase; letter-spacing: var(--track-caps); color: var(--ink-2); }
+details.more p { margin: 4px 0 0; }
+
+/* the paired strips: one diagonal of each matrix, as numbers, aligned */
+.strips { border-top: 0.6pt solid var(--rule); border-bottom: 0.6pt solid var(--rule); padding: 8px 0 10px; margin-bottom: 10px; }
+.strips .head { display: flex; flex-wrap: nowrap; align-items: baseline; gap: 10px; flex-wrap: wrap; font: 500 12px/1.3 var(--sans); color: var(--ink-2); }
+.strips .head .label { margin: 0; }
+.strips .head .dname { font: 400 15px/1.3 var(--serif); color: var(--ink); }
+.step { background: none; border: 0.6pt solid var(--rule); border-radius: 3px; min-width: 30px; height: 28px; padding: 0 8px; cursor: pointer; font: 500 14px/1 var(--sans); color: var(--ink); }
+.step:hover { background: var(--paper-2); }
+.step:disabled { color: var(--ink-3); cursor: default; background: none; }
+.scroller { margin-top: 6px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: thin; }
+.cells { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(3.4em, max-content); grid-template-rows: auto auto auto; gap: 2px 0; width: max-content; min-width: 100%; }
+.cells span { padding: 2px 6px; text-align: center; font: 400 15px/1.3 var(--serif); font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; border-left: 0.6pt solid var(--rule-2); }
+.cells span.ix { font: 500 10.5px/1.2 var(--sans); color: var(--ink-2); }
+.cells span.g { color: var(--ink); }
+.cells span.t { color: var(--accent); }
+.cells span.on { background: var(--paper-2); box-shadow: inset 0 -1.5px 0 currentColor; }
+.cells span.ix.on { box-shadow: none; color: var(--ink); }
+.cells span.lab { position: sticky; left: 0; z-index: 1; background: var(--paper); text-align: left; border-left: 0; padding: 2px 12px 2px 0; font: 600 12.5px/1.3 var(--sans); }
+.cells span.lab.g { color: var(--ink); } .cells span.lab.t { color: var(--accent); }
+.cells span.lab i { font: 400 15px/1 var(--serif); }
+
 .fig { position: relative; border-top: 0.6pt solid var(--rule); touch-action: pan-y; -webkit-user-select: none; user-select: none; }
 .fig > svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-#v-lev { height: 300px; margin-bottom: 8px; }
-.chk { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 20px; border-top: 0.6pt solid var(--rule); padding-top: 8px; }
-.chk .mat { max-width: 260px; }
-#v-count { position: relative; height: 100%; min-height: 200px; }
+.levs { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 0 28px; }
+#v-lev { height: 300px; }
+#v-zoom { height: 300px; }
+#v-zoom[hidden] { display: none; }
+.levs.one { grid-template-columns: minmax(0, 1fr); }
+
+/* the experiment */
+.exp { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 16px 40px; padding: 18px 0 20px; border-bottom: 0.6pt solid var(--ink); }
+.exp h2 { margin: 0 0 6px; font: 700 18px/1.2 var(--sans); display: flex; gap: 0.6em; align-items: baseline; }
+.exp h2 .n { color: var(--accent); }
+.exp p { margin: 0 0 8px; font-size: 15.5px; line-height: 1.5; max-width: 62ch; }
+.exp .tally { font-size: 14.5px; color: var(--ink-2); }
+.exp .tally b { font-weight: 400; color: var(--ink); }
+.exp .tally b.acc { color: var(--accent); }
+.erow { display: flex; align-items: center; gap: 10px; margin: 10px 0 6px; flex-wrap: wrap; }
+.erow .nv { font: 400 22px/1 var(--serif); min-width: 3.4em; text-align: center; }
+.erow .textbtn { margin-left: 8px; padding: 0; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; text-transform: none; letter-spacing: 0; font: 500 14px/1.3 var(--sans); }
+#v-count { position: relative; height: 270px; border-top: 0.6pt solid var(--rule); touch-action: pan-y; }
 #v-count > svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; overflow: visible; }
+
 svg text { font-family: var(--sans); font-weight: 500; fill: var(--ink-2); paint-order: stroke; stroke: var(--paper); stroke-width: 4px; stroke-linejoin: round; }
 svg text.serif { font-family: var(--serif); font-weight: 400; }
+svg text.ink { fill: var(--ink); }
+svg text.acc { fill: var(--accent); }
 .only-phone { display: none; }
 
 .foot { border-top: 0.6pt solid var(--ink); padding: 14px 0 32px; display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 12px 48px; font-size: 13.5px; line-height: 1.5; color: var(--ink-2); }
@@ -188,9 +230,10 @@ svg text.serif { font-family: var(--serif); font-weight: 400; }
 
 @media (max-width: 1080px) {
   .stage { grid-template-columns: 236px minmax(0, 1fr); gap: 0 28px; }
-  .views { grid-template-columns: minmax(0, 1fr); grid-template-areas: "mat" "lev" "chk"; }
   .titlerow { grid-template-columns: minmax(0, 1fr); }
   .lede { justify-self: start; }
+  .levs { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  #v-zoom { height: 220px; }
 }
 @media (max-width: 720px) {
   .stage { grid-template-columns: minmax(0, 1fr); grid-template-areas: "rail" "views"; gap: 0; padding-top: 16px; }
@@ -198,7 +241,6 @@ svg text.serif { font-family: var(--serif); font-weight: 400; }
   .examples { display: flex; flex-wrap: wrap; gap: 0 18px; border-top: 0; }
   .examples li { border: 0; }
   .examples button { padding: 8px 0 6px; }
-  .examples button .k { display: none; }
   .disc { max-width: 210px; margin: 0 auto; }
   .read { position: sticky; top: 0; z-index: 2; margin: 12px 0 0; padding: 8px 0 8px; order: 5; }
   .read dl { grid-template-columns: auto auto auto minmax(0, 1fr); gap: 2px 10px; }
@@ -208,12 +250,14 @@ svg text.serif { font-family: var(--serif); font-weight: 400; }
   .read dd.wide { grid-column: span 3; }
   .read .save { font-size: 13.5px; }
   .views { margin-top: 18px; }
-  .pair { grid-template-columns: minmax(0, 1fr); gap: 14px; }
-  .pair .sub { min-height: 0; }
-  .chk { grid-template-columns: minmax(0, 1fr); gap: 10px; }
-  .chk .mat { max-width: none; }
-  #v-count { min-height: 190px; }
-  #v-lev { height: 260px; }
+  .pair { gap: 0 12px; }
+  .pair .sub { display: none; }
+  .pair h3 { font-size: 12.5px; min-height: 2.5em; }
+  .exp { grid-template-columns: minmax(0, 1fr); }
+  .exp p { font-size: 15px; }
+  #v-count { height: 230px; }
+  #v-lev { height: 250px; }
+  .cells span.lab { font-size: 11.5px; padding-right: 8px; }
   h1 { white-space: normal; }
   .foot { grid-template-columns: minmax(0, 1fr); }
   .mast .date { display: none; }
@@ -235,13 +279,30 @@ svg text.serif { font-family: var(--serif); font-weight: 400; }
       <h1>Bosons on a circle</h1>
       <p class="lede">Put all <i>N</i> bosons into one real pure state, the rebit at angle <i>θ</i>: that is a
       <i>condensate</i>. Draw <i>θ</i> at random and you have a <i>mixture of condensates</i>, with one-particle
-      state <i>m</i>; the cheapest such mixture costs the roof of the first plate. Now write any state of the
+      state <i>m</i>; the cheapest such mixture costs the roof of the first page. Write any state of the
       <i>N</i> bosons as a matrix <i>G</i>, in a basis suited to the circle.
       <b class="idea">A mixture of condensates is a matrix that is constant along its diagonals; the bosons can do
-      better exactly because they are allowed matrices that are not.</b> The more bosons, the less that freedom
-      is worth: their least cost, the <i>level</i>, rises to the roof.</p>
+      better exactly because they are allowed matrices that are not.</b> That is the whole story for the
+      polynomial costs, which the bosons measure by one fixed rule; the entropy, measured by a rule that
+      changes with <i>N</i>, has its own note. The more bosons, the less the freedom is worth: their least
+      cost, the <i>level</i>, rises to the roof.</p>
     </div>
   </header>
+
+  <section class="exp" id="f-chk" aria-label="The experiment">
+    <div>
+      <h2><span class="n">1</span>Fair coins that always disagree</h2>
+      <p id="exp-text"></p>
+      <div class="erow">
+        <button class="step" id="exp-minus" type="button" aria-label="One boson fewer">−</button>
+        <span class="nv num" id="exp-n" aria-live="polite"></span>
+        <button class="step" id="exp-plus" type="button" aria-label="One boson more">+</button>
+        <button class="textbtn" id="showchk" type="button">See this state as a matrix, in plate 2 ↓</button>
+      </div>
+      <p class="tally num" id="exp-tally"></p>
+    </div>
+    <div id="v-count" role="img" aria-label="The probability of each count of bosons found in |1⟩, for the bosons' state and for the mixture of condensates"><svg></svg></div>
+  </section>
 
   <main class="stage">
     <div class="rail">
@@ -255,7 +316,9 @@ svg text.serif { font-family: var(--serif); font-weight: 400; }
       <section class="block" aria-label="The state">
         <h3 class="label">The state <i style="text-transform:none;letter-spacing:0">m</i></h3>
         <div class="disc" id="v-disc" tabindex="0" role="application" aria-label="The disc of rebit states; drag the ring or use the arrow keys to move m"><svg></svg><div class="handle" id="handle" aria-hidden="true"></div></div>
-        <p class="hint">Drag the ring. On the rim, in red: the cheapest mixture of condensates (dot area: probability).</p>
+        <p class="hint">In red on the rim, the cheapest mixture of condensates: its points, weighted by their
+        probabilities (dot area), average to <i>m</i>, and their average cost is the least possible, the roof.
+        Drag the ring, or tap inside the disc.</p>
       </section>
 
       <section class="block" aria-label="Number of bosons">
@@ -267,8 +330,8 @@ svg text.serif { font-family: var(--serif); font-weight: 400; }
       <section class="read" aria-live="polite">
         <dl>
           <dt>State</dt><dd class="num wide" id="r-m"></dd>
-          <dt>Roof</dt><dd class="num big roofv" id="r-roof"></dd>
-          <dt>Level</dt><dd class="num big" id="r-lev"></dd>
+          <dt id="r-roof-l">Roof</dt><dd class="num big roofv" id="r-roof"></dd>
+          <dt id="r-lev-l">Level</dt><dd class="num big" id="r-lev"></dd>
           <dd class="save num" id="r-save"></dd>
         </dl>
       </section>
@@ -285,21 +348,33 @@ svg text.serif { font-family: var(--serif); font-weight: 400; }
 
     <section class="views">
       <figure id="f-mat">
-        <h2><span class="n">1</span>Two matrices, one state <i style="font-weight:400" class="num" id="mat-n"></i></h2>
-        <p>Row <i>j</i> and column <i>l</i> count the bosons in the mode (|0⟩ + i|1⟩)/√2, from 0 to <i>N</i>. Each entry
-        is divided by the size a condensate gives it, so a condensate at angle <i>θ</i> becomes the matrix with
-        entries e<sup>i(<i>l</i>−<i>j</i>)<i>θ</i></sup>: it depends only on the diagonal <i>l</i> − <i>j</i>, and so does
-        every mixture. Point at an entry to read it and light its diagonal.</p>
+        <h2><span class="n">2</span><span>Two preparations, the same one-particle state <i style="font-weight:400;white-space:nowrap" class="num" id="mat-n"></i></span></h2>
+        <p>Each matrix describes one way to prepare <i>N</i> bosons with the one-particle state <i>m</i>.
+        A mixture of condensates repeats each number all along a diagonal; the bosons need not. Below,
+        one diagonal of each, as numbers: tap a dot, or use the arrow keys on a matrix, to choose another.</p>
+        <details class="more"><summary>How the matrix is made</summary>
+        <p>Row <i>j</i> and column <i>l</i> count the bosons in the mode (|0⟩ + i|1⟩)/√2, from 0 to <i>N</i>. Each
+        entry is divided by the size a condensate gives it, so a condensate at angle <i>θ</i> becomes the matrix
+        with entries e<sup>i(<i>l</i>−<i>j</i>)<i>θ</i></sup>: it depends only on the diagonal <i>l</i> − <i>j</i>,
+        and so does every mixture of condensates (whose entry on diagonal <i>d</i> is the average of e<sup>i<i>dθ</i></sup>).
+        A blank cell is an entry that is zero. A matrix constant along its diagonals is called Toeplitz.</p></details>
+        <div class="strips" id="strips" aria-live="polite">
+          <div class="head"><span class="label">One diagonal</span>
+            <button class="step" id="d-prev" type="button" aria-label="The diagonal to the left">‹</button>
+            <span class="dname num" id="d-name"></span>
+            <button class="step" id="d-next" type="button" aria-label="The diagonal to the right">›</button></div>
+          <div class="scroller" id="scroller"><div class="cells" id="cells"></div></div>
+        </div>
         <div class="pair">
           <div>
             <h3>The bosons’ cheapest state</h3>
-            <p class="sub">The least cost of <i>N</i> bosons with one-particle state <i>m</i>: the level.</p>
-            <div class="mat" id="v-G" role="img" aria-label="The matrix G of the bosons' cheapest state"><canvas></canvas></div>
+            <p class="sub" id="sub-g"></p>
+            <div class="mat" id="v-G" tabindex="0" role="img" aria-label="The matrix G of the bosons' cheapest state; arrow keys choose a diagonal and a place on it"><canvas></canvas></div>
           </div>
           <div>
             <h3 class="acc">The cheapest mixture of condensates</h3>
-            <p class="sub">The same <i>m</i>, the roof: constant along every diagonal.</p>
-            <div class="mat" id="v-T" role="img" aria-label="The Toeplitz matrix of the cheapest mixture of condensates"><canvas></canvas></div>
+            <p class="sub" id="sub-t"></p>
+            <div class="mat" id="v-T" tabindex="0" role="img" aria-label="The Toeplitz matrix of the cheapest mixture of condensates; arrow keys choose a diagonal and a place on it"><canvas></canvas></div>
           </div>
         </div>
         <p class="matnote num" id="matnote"></p>
@@ -307,20 +382,11 @@ svg text.serif { font-family: var(--serif); font-weight: 400; }
       </figure>
 
       <figure id="f-lev">
-        <h2><span class="n">2</span>The level rises to the roof</h2>
-        <p>The bosons’ least cost at <i>m</i> for every <i>N</i>, drawn against 1/<i>N</i>, so that infinitely many
-        bosons sit at the left edge. The red line is the roof. Point at a dot to choose its <i>N</i>.</p>
-        <div class="fig" id="v-lev" role="img" aria-label="The level against 1 over N, and the roof"><svg></svg></div>
-      </figure>
-
-      <figure id="f-chk">
-        <h2><span class="n">3</span>The checkerboard<button class="textbtn" id="showchk" type="button">Show in plate 1</button></h2>
-        <p>cos²<i>θ</i> at the centre, <i>m</i> = 0. A condensate pays cos²<i>θ</i> ≥ 0, the mean of <i>Z</i>⊗<i>Z</i> over
-        pairs of its bosons, so every mixture pays at least 0, the roof. The bosons’ cheapest state pays
-        <span class="num" id="chk-l"></span>: its <i>G</i> is a checkerboard of zeros.</p>
-        <div class="chk">
-          <div class="mat" id="v-C" role="img" aria-label="The matrix G of the checkerboard state"><canvas></canvas></div>
-          <div id="v-count" role="img" aria-label="How many bosons read 1 when Z is measured"><svg></svg></div>
+        <h2><span class="n">3</span><span id="lev-title">The level rises to the roof</span></h2>
+        <p id="lev-cap"></p>
+        <div class="levs">
+          <div class="fig" id="v-lev" role="img" aria-label="The level against 1 over N, and the roof"><svg></svg></div>
+          <div class="fig" id="v-zoom" role="img" aria-label="The approach to the roof, enlarged"><svg></svg></div>
         </div>
       </figure>
     </section>
@@ -330,18 +396,20 @@ svg text.serif { font-family: var(--serif); font-weight: 400; }
     <p>Everything is computed in this page. A level is a small semidefinite programme over the
     (<i>N</i>+1)×(<i>N</i>+1) state of the bosons, solved by an interior-point method; each answer carries its
     own check, a feasible state’s cost above and a bound from the dual fields below, and
-    <span id="cert">the two agree</span>. The roof and its mixture are those of the first plate. No closed
+    <span id="cert">the two agree</span>. The roof and its mixture are those of the first page. No closed
     formula is used; a test compares the page with the closed forms of the node <i>rb-bosons</i>
-    (−1/(<i>N</i>−1) or −1/<i>N</i> for the checkerboard) and with its data, computed independently.
-    The cost of <i>N</i> bosons is the average, over all pairs (for a cost of degree <i>k</i>: all sets of
-    <i>k</i>), of one operator whose value on a condensate at <i>θ</i> is <i>f</i>(<i>θ</i>). Many operators do that,
-    and the level depends on the choice: cos²<i>θ</i> uses <i>Z</i>⊗<i>Z</i>; the other polynomials use the one that
-    reads frequency <i>d</i> from diagonal <i>d</i> of <i>G</i> alone; the entropy uses the entanglement yield of the
-    node’s Statement 9.</p>
+    (−1/(<i>N</i>−1) or −1/<i>N</i> for the experiment of plate 1) and with its data, computed independently.
+    For a polynomial cost of degree <i>k</i>, the cost of <i>N</i> bosons is the average, over all sets of
+    <i>k</i> bosons, of one operator whose value on a condensate at <i>θ</i> is <i>f</i>(<i>θ</i>); a mixture of
+    condensates then pays exactly its average of <i>f</i>, never less than the roof, so only a state whose matrix is not constant along its diagonals can pay less.
+    Many operators do that, and the level depends on the choice: cos²<i>θ</i> uses <i>Z</i>⊗<i>Z</i>; the other
+    polynomials use the one that reads frequency <i>d</i> from diagonal <i>d</i> of <i>G</i> alone. The entropy is
+    different: its rule is the entanglement yield per pair of the node’s Statement 9, which changes with
+    <i>N</i> and gives a condensate less than its entanglement, and the page says only what that statement
+    and the node <i>rb-formation</i> prove about it.</p>
     <p>Convex roofs, wave 4: the rebit. Pure state at angle <i>θ</i>: cos(<i>θ</i>/2)|0⟩ + sin(<i>θ</i>/2)|1⟩;
-    <i>m</i> = <i>z</i> + i<i>x</i>; angles in multiples of π. The matrix constant along diagonals is called Toeplitz.
-    Statements: nodes <i>rb-bosons</i> (reviewed, round 1: accepted) and <i>bo-gap</i>. Set in TeX Gyre Schola and
-    League Spartan.</p>
+    <i>m</i> = <i>z</i> + i<i>x</i>; angles in multiples of π. Statements: nodes <i>rb-bosons</i> (reviewed,
+    round 1: accepted) and <i>bo-gap</i>. Set in TeX Gyre Schola and League Spartan.</p>
   </footer>
 </div>
 <script type="module">
@@ -1021,10 +1089,14 @@ function solveSmall(M0, r0) {
 
 // The level L_N(m) for the cost operator H (from costOperator(spec, N)) at m = mx + i my.
 // Returns { value, lower, upper, err, Gamma (real, computational occupations), fields: {yz, yx} }.
+// The one test for "m is on the rim" (a pure state), used by the solver and by everything the page
+// says about the rim; the same tolerance as roof.mjs's roofAt.
+const RIM_TOL = 1e-12;
+const onRim = (mx, my) => Math.hypot(mx, my) >= 1 - RIM_TOL;
 function levelAt(H, N, mx, my) {
   const r = Math.hypot(mx, my), { Z, X } = oneBody(N);
-  if (r > 1 + 1e-12) throw new Error("the state must lie in the disc, |m| <= 1");
-  if (r > 1 - 1e-12) {
+  if (r > 1 + RIM_TOL) throw new Error("the state must lie in the disc, |m| <= 1");
+  if (onRim(mx, my)) {
     const v = condensate(N, Math.atan2(my, mx)), n = N + 1, Gamma = zeros(n);
     for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) Gamma[i][j] = v[i] * v[j];
     const e = dot(H, Gamma);
@@ -1109,9 +1181,165 @@ const OPERATORS = {
   ent: { op: "ent" },
 };
 
+// bosons-view.mjs: the parts of the page "Bosons on a circle" that decide what it says and how it reads
+// input, with no drawing and no DOM, so that test/rebit/web/bosons.test.mjs can run them in Node.
+//
+//   stateKey   the key of a remembered level: the cost, N and the state's coordinates exactly as given
+//              (no rounding: two different states never share an answer)
+//   discPress  what a press in the disc of states does: inside the disc it moves m there, outside it
+//              is ignored; only a drag of the ring clamps to the rim (as on page 1)
+//   validSel   the selected diagonal of plate 2, checked against N (a stale selection never survives a
+//              change of N)
+//   diagonal   the entries of one diagonal of a matrix, in order
+//   words      every sentence and label that depends on the cost, the state and the answer. The
+//              entropy has its own: its N-boson rule (the yield per pair of rb-bosons Statement 9)
+//              changes with N and is below the entropy even on a condensate, so the polynomial costs'
+//              argument ("the bosons win only by matrices that are not constant along diagonals") is
+//              not said of it.
+//   levelsPlan the scales of plate 3: every level at its true height, and an enlargement of the
+//              crowded approach to the roof when it would otherwise be squeezed
+//   counts     the outcomes of the Z count in the experiment, with their probabilities
+//
+// The page inlines this file verbatim (rebit/web/build.mjs strips only the word `export`); it imports
+// nothing: whether m is on the rim is the solver's own answer (levelAt(...).rim, bosons.mjs onRim).
+
+const MINUS = "−";
+const fmt = (v, d = 4) => { const s = Math.abs(v).toFixed(d); return (v < 0 && +s !== 0 ? MINUS : "") + s; };
+const cfmt = (re, im, d = 3) => {
+  const a = Math.abs(re) < 0.5 * 10 ** -d ? 0 : re, b = Math.abs(im) < 0.5 * 10 ** -d ? 0 : im;
+  if (b === 0) return fmt(a, d);
+  if (a === 0) return `${fmt(b, d)}<i>i</i>`;
+  return `${fmt(a, d)} ${b < 0 ? MINUS : "+"} ${Math.abs(b).toFixed(d)}<i>i</i>`;
+};
+const wrapA = (t) => ((t % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);
+const piFmt = (t) => { let u = Math.round((wrapA(t) / Math.PI) * 100) / 100; if (u >= 2) u = 0; return u === 0 ? "0" : u === 1 ? "π" : `${u.toFixed(2).replace(/0$/, "")}π`; };
+const SUPD = { "-": "⁻", 0: "⁰", 1: "¹", 2: "²", 3: "³", 4: "⁴", 5: "⁵", 6: "⁶", 7: "⁷", 8: "⁸", 9: "⁹" };
+// a short number for a strip cell: three significant figures, powers of ten above 10^4
+function shortNum(v) {
+  if (Math.abs(v) < 5e-4) return "0";
+  const a = Math.abs(v), sgn = v < 0 ? MINUS : "";
+  if (a >= 1e4) { const e = Math.floor(Math.log10(a)), m = a / 10 ** e; return `${sgn}${m.toFixed(1)}·10${String(e).split("").map((c) => SUPD[c]).join("")}`; }
+  const d = a >= 99.95 ? 0 : a >= 9.995 ? 1 : a >= 0.9995 ? 2 : 3;
+  return sgn + a.toFixed(d);
+}
+const shortC = (re, im) => {
+  const r = Math.abs(re) < 5e-4 ? 0 : re, i = Math.abs(im) < 5e-4 ? 0 : im;
+  if (i === 0) return shortNum(r);
+  if (r === 0) return `${shortNum(i)}<i>i</i>`;
+  return `${shortNum(r)}${i < 0 ? MINUS : "+"}${shortNum(Math.abs(i))}<i>i</i>`;
+};
+
+const stateKey = (costId, N, x, y) => `${costId}#${N}#${x},${y}`;
+
+// p = [x, y] in units of the disc's radius; onHandle: the press began on the ring around m.
+// Returns the new m, or null to leave m where it is.
+function discPress(p, onHandle) {
+  const r = Math.hypot(p[0], p[1]);
+  if (!onHandle) return r <= 1 ? [p[0], p[1]] : null;
+  return r > 1 ? [p[0] / r, p[1] / r] : [p[0], p[1]];
+}
+// a drag of the ring: clamps to the rim
+const discDrag = (p) => { const r = Math.hypot(p[0], p[1]); return r > 1 ? [p[0] / r, p[1] / r] : [p[0], p[1]]; };
+
+// A selection of plate 2 is a diagonal d = l − j and a place t along it (t = min(j, l)).
+const cellOf = (j, l) => ({ d: l - j, t: Math.min(j, l) });
+const rowCol = (s) => ({ j: s.t + Math.max(0, -s.d), l: s.t + Math.max(0, s.d) });
+function validSel(s, N) {
+  if (!s || !Number.isInteger(s.d) || !Number.isInteger(s.t)) return { d: 0, t: 0 };
+  const d = Math.abs(s.d) <= N ? s.d : 0;
+  return { d, t: Math.max(0, Math.min(N - Math.abs(d), s.t)) };
+}
+// the entries of diagonal d of a complex matrix {re, im} of size N + 1, as [{ j, l, re, im }]
+function diagonal(M, d) {
+  const n = M.re.length, out = [];
+  for (let t = 0; t + Math.abs(d) < n; t++) { const { j, l } = rowCol({ d, t }); out.push({ j, l, re: M.re[j][l], im: M.im[j][l] }); }
+  return out;
+}
+
+// The outcomes of counting the bosons in |1⟩ (a Z measurement on each), from the populations p[b]:
+// [{ b, p }] for every count with probability above 1e-6.
+const counts = (pop) => pop.map((p, b) => ({ b, p })).filter((o) => o.p > 1e-6);
+
+// What the page says. ctx: { ent (the entropy cost), N, x, y (m), rim (the solver's answer),
+// roof, level, key (the example, or null when edited), last (the example it was edited from) }.
+function words(ctx) {
+  const { ent, N, x, y, rim, roof, level } = ctx;
+  const gap = roof - level, r = Math.hypot(x, y), same = gap < 5e-7;
+  const W = {};
+  W.state = rim ? (piFmt(Math.atan2(y, x)) === "0" ? "<i>m</i> = 1, pure" : `<i>m</i> = e<sup><i>i</i>·${piFmt(Math.atan2(y, x))}</sup>, pure`)
+    : r >= 0.9995 ? (piFmt(Math.atan2(y, x)) === "0" ? `<i>m</i> = ${r.toFixed(4)}` : `<i>m</i> = ${r.toFixed(4)} e<sup><i>i</i>·${piFmt(Math.atan2(y, x))}</sup>`)
+      : `<i>m</i> = ${cfmt(x, y, 3)}`;
+  W.roofLabel = ent ? "Entropy roof" : "Roof";
+  W.levelLabel = ent ? "Yield per pair" : "Level";
+  W.roofShort = ent ? "entropy roof" : "roof";
+  W.levelShort = ent ? "yield per pair" : "level";
+  W.levTitle = ent ? "The yield per pair rises toward the entropy roof" : "The level rises to the roof";
+  W.levCaption = ent
+    ? `The least yield per pair at <i>m</i> for every <i>N</i>, drawn against 1/<i>N</i>, so that infinitely many pairs sit at the left edge; the red line is the entropy roof. Statement 9 of <i>rb-bosons</i> proves that the yield approaches it, within a bound of order (log <i>N</i>)/<i>N</i>, and that it never falls from <i>N</i> to 2<i>N</i>, 3<i>N</i>, …; between neighbouring <i>N</i> the dots are computed values. Click or tap a dot to choose its <i>N</i>.`
+    : `The bosons’ least cost at <i>m</i> for every <i>N</i>, drawn against 1/<i>N</i>, so that infinitely many bosons sit at the left edge. The red line is the roof. Adding a boson can only raise the level: the state of <i>N</i> + 1 bosons, with one forgotten, is a state of <i>N</i>. Click or tap a dot to choose its <i>N</i>.`;
+  W.subG = ent ? "The state of <i>N</i> pairs with this <i>m</i> and the least yield per pair." : "The least cost of <i>N</i> bosons with this <i>m</i>: the level.";
+  W.subT = ent ? "The same <i>m</i>, the entropy roof: constant along every diagonal." : "The same <i>m</i>, the roof: constant along every diagonal.";
+
+  if (!ent) {
+    W.save = rim ? "On the rim the only preparation is the condensate: level and roof agree."
+      : same ? "The bosons can do no better than the condensates here."
+        : `The bosons pay ${fmt(gap, 4)} less than any mixture of condensates.`;
+    W.matnote = rim ? "On the rim only one state has this <i>m</i>: the condensate itself. The two matrices are the same, and so are level and roof."
+      : same ? "Here the bosons can do no better than a mixture of condensates: the level is the roof."
+        : `The bosons’ matrix is not constant along its diagonals, and that is how they pay ${fmt(gap, 4)} less. Their dots grow toward the corners, where a condensate has almost nothing.`;
+  } else {
+    W.save = rim ? `The only preparation is the condensate itself. Its entanglement is ${fmt(roof, 4)} bits per pair, but ${N} copies yield only ${fmt(level, 4)} per pair: the gap is the finite number of copies.`
+      : same ? "Here the least yield per pair is the entropy roof."
+        : `The least yield per pair at <i>N</i> = ${N} is ${fmt(gap, 4)} below the entropy roof.`;
+    W.matnote = rim ? `On the rim only one preparation has this <i>m</i>: the condensate, drawn twice. The matrices agree, and still the yield per pair, ${fmt(level, 4)}, is below the entropy roof, ${fmt(roof, 4)}. That gap is not the shape of a matrix: the entropy is measured on the pairs by a rule that changes with <i>N</i>, and ${N} copies of one entangled pair yield less than ${N} times its entanglement.`
+      : same ? "Both are zero here: on the line <i>x</i> = 0 a mixture of |00⟩ and |11⟩ holds no entanglement."
+        : `For the entropy the gap has two sources: the pairs’ matrix need not be constant along its diagonals, and at finite <i>N</i> even one condensate yields less than its entanglement. Statement 9 bounds the two together by a term of order (log <i>N</i>)/<i>N</i>.`;
+  }
+  return W;
+}
+
+// Rail notes: the cost on the circle, and the rule that measures it on the bosons.
+function opNote(key, degree) {
+  if (key === "ent") return "Here a boson is a pair of qubits held by Alice and Bob, |0⟩ = |00⟩ and |1⟩ = |11⟩, so the state at <i>θ</i> is an entangled pair with entanglement <i>f</i>(<i>θ</i>) bits. The cost of <i>N</i> pairs is the entanglement Alice can extract from them by measuring the symmetry type of her <i>N</i> qubits, per pair (<i>rb-bosons</i>, Statement 9): a different rule at each <i>N</i>, never more than <i>f</i>(<i>θ</i>) on a condensate and at small <i>N</i> much less.";
+  if (key === "sq") return "On the bosons: <i>Z</i>⊗<i>Z</i>, averaged over pairs; on a condensate it is cos²<i>θ</i>.";
+  return `On the bosons: the operator that reads frequency <i>d</i> off diagonal <i>d</i> of <i>G</i>, averaged over sets of ${degree}; on a condensate it is <i>f</i>(<i>θ</i>). Needs ${degree} bosons.`;
+}
+function coefNote(key, lastLabel) {
+  if (key === "ent") return "The entropy is not a polynomial: these sliders are its terms up to 4<i>θ</i>. Moving one replaces the entropy by that polynomial, and the yield per pair by the operator that reads each frequency off its diagonal.";
+  if (key === "sq") return "Moving a slider changes two things at once: the function on the circle, and the rule that measures it on the bosons, from <i>Z</i>⊗<i>Z</i> to the operator that reads each frequency off its diagonal. Both change the level.";
+  if (key === null) return `Your own cost, edited from ${lastLabel}. The bosons now measure it by the operator that reads each frequency off its diagonal. Pick an example above to go back.`;
+  return "Moving a slider changes the function on the circle; the bosons keep measuring it by the operator that reads each frequency off its diagonal.";
+}
+
+// Plate 3's scales. series[N] = level (or undefined while computing), lo = the fewest bosons.
+// Returns { ymin, ymax, zoom } with every computed level and the roof inside [ymin, ymax]; zoom (or
+// null) = { from, ymin, ymax, factor } enlarges N >= from when those levels would fill less than a
+// quarter of the main plot's height.
+function levelsPlan(series, lo, roof, nmax) {
+  const vals = [];
+  for (let N = lo; N <= nmax; N++) if (series[N] != null) vals.push(series[N]);
+  const low = Math.min(roof, ...vals), high = Math.max(roof, ...vals);
+  let span = high - low;
+  if (span < 1e-6) { const h = 0.05 * Math.max(1, Math.abs(roof)); return { ymin: roof - h, ymax: roof + h, zoom: null }; }
+  const ymin = low - 0.06 * span, ymax = high + 0.1 * span;
+  span = ymax - ymin;
+  let zoom = null;
+  const from = Math.max(lo + 2, 8);
+  if (from <= nmax - 4) {
+    const zv = [];
+    for (let N = from; N <= nmax; N++) if (series[N] != null) zv.push(series[N]);
+    if (zv.length) {
+      const zl = Math.min(roof, ...zv), zh = Math.max(roof, ...zv), zs = Math.max(zh - zl, 1e-9);
+      if (zs < 0.25 * span) zoom = { from, ymin: zl - 0.12 * zs, ymax: zh + 0.18 * zs, factor: span / (1.3 * zs) };
+    }
+  }
+  return { ymin, ymax, zoom };
+}
+
 // bosons-app.mjs: the drawing and the interaction of "Bosons on a circle". All mathematics is in
 // bosons.mjs (the levels and the matrices) and roof.mjs (the roof and its cheapest mixture, as on the
-// first page); this file only asks them questions and draws the answers.
+// first page); what the page says, and how it reads a press or a selection, is in bosons-view.mjs
+// (tested in Node). This file only asks them questions and draws the answers.
 
 {
   const DEG = 4, NMAX = 24, NH = 360;
@@ -1122,42 +1350,25 @@ const OPERATORS = {
     key: "sq", last: "sq",
     a: [0, 0, 0, 0, 0], b: [0, 0, 0, 0, 0],
     spec: OPERATORS.sq, cost: null, hull: null, costId: "sq",
-    m: { x: 0.5, y: 0 },
-    N: 8,
-    roof: null, lev: null, G: null, T: null,
+    m: { x: 0, y: 0 },
+    N: 2,
+    roof: null, lev: null, G: null, T: null, W: null,
     series: [], seriesFor: "",
-    hov: null,              // { j, l } : the entry pointed at in plate 1
-    hovN: null,             // the N pointed at in plate 2
+    sel: { d: 0, t: 0 },    // the diagonal shown in the strips (and its place t), pinned by a click, tap or key
+    hov: null,              // a diagonal previewed by the mouse
+    hovN: null,             // the N previewed in plate 3
+    expN: 2,                // the experiment's own number of bosons
   };
-
-  // ── numbers ─────────────────────────────────────────────────────────────────────────────
   const MINUS = "−";
-  const fmt = (v, d = 4) => { const s = Math.abs(v).toFixed(d); return (v < 0 && +s !== 0 ? MINUS : "") + s; };
-  const cfmt = (re, im, d = 3) => {
-    const a = Math.abs(re) < 0.5 * 10 ** -d ? 0 : re, b = Math.abs(im) < 0.5 * 10 ** -d ? 0 : im;
-    if (b === 0) return fmt(a, d);
-    if (a === 0) return `${fmt(b, d)}<i>i</i>`;
-    return `${fmt(a, d)} ${b < 0 ? MINUS : "+"} ${Math.abs(b).toFixed(d)}<i>i</i>`;
-  };
-  const piFmt = (t) => { let u = Math.round((wrap(t) / Math.PI) * 100) / 100; if (u >= 2) u = 0; return u === 0 ? "0" : u === 1 ? "π" : `${u.toFixed(2).replace(/0$/, "")}π`; };
   const SUB = { 0: "₀", 1: "₁", 2: "₂", 3: "₃", 4: "₄", 5: "₅", 6: "₆", 7: "₇", 8: "₈", 9: "₉", "-": "₋" };
   const sub = (n) => String(n).split("").map((c) => SUB[c]).join("");
   const SUP = { "-": "⁻", 0: "⁰", 1: "¹", 2: "²", 3: "³", 4: "⁴", 5: "⁵", 6: "⁶", 7: "⁷", 8: "⁸", 9: "⁹" };
   const pow10 = (e) => "10" + String(e).split("").map((c) => SUP[c]).join("");
-
-  const NOTES = { sq: "the checkerboard", c3: "a flat triangle", c4: "a flat square", q4: "chords and a face", ent: "not a polynomial" };
-  const OPNOTE = {
-    sq: "For the bosons: <i>Z</i>⊗<i>Z</i>, averaged over pairs.",
-    c3: "For the bosons: read off diagonal 3 of <i>G</i>; needs 3 bosons.",
-    c4: "For the bosons: read off diagonal 4 of <i>G</i>; needs 4 bosons.",
-    q4: "For the bosons: frequency <i>d</i> read off diagonal <i>d</i>; needs 4 bosons.",
-    ent: "For the bosons: the entanglement yield of Statement 9.",
-    edit: "For the bosons: frequency <i>d</i> read off diagonal <i>d</i> of <i>G</i>.",
-  };
+  const isEnt = () => S.key === "ent";
 
   function formulaHTML() {
     const th = "<i>θ</i>";
-    if (S.key === "ent") return `<i>f</i>(${th}) = <i>h</i><sub>2</sub>(cos²(${th}/2)), the entropy of a <i>Z</i> measurement`;
+    if (S.key === "ent") return `<i>f</i>(${th}) = <i>h</i><sub>2</sub>(cos²(${th}/2)), the entanglement of the pair cos(${th}/2)|00⟩ + sin(${th}/2)|11⟩`;
     if (S.key === "sq") return `<i>f</i>(${th}) = cos²${th}`;
     const terms = [];
     for (let l = 0; l <= DEG; l++) {
@@ -1182,8 +1393,8 @@ const OPERATORS = {
   // ── the controls ─────────────────────────────────────────────────────────────────────────
   const exList = $("examples");
   exList.innerHTML = Object.entries(EXAMPLES).map(([k, E]) =>
-    `<li><button type="button" data-k="${k}" aria-pressed="false">${E.label}<span class="k">${NOTES[k]}</span></button></li>`).join("") +
-    `<li id="mine" hidden><button type="button" data-k="mine" aria-pressed="true">your cost<span class="k">edited</span></button></li>`;
+    `<li><button type="button" data-k="${k}" aria-pressed="false">${E.label}</button></li>`).join("") +
+    `<li id="mine" hidden><button type="button" data-k="mine" aria-pressed="true">your cost</button></li>`;
   exList.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b && b.dataset.k !== "mine") setExample(b.dataset.k); });
 
   const rows = [];
@@ -1212,13 +1423,8 @@ const OPERATORS = {
       el.setAttribute("aria-valuetext", fmt(v, 2));
     });
     $("formula").innerHTML = formulaHTML();
-    $("opnote").innerHTML = OPNOTE[S.key || "edit"];
-    const lastLabel = EXAMPLES[S.last] ? EXAMPLES[S.last].label : "";
-    $("coef-note").textContent =
-      S.key === "ent" ? "The entropy is not a polynomial: these are its terms up to 4θ. Moving a slider replaces it by them."
-      : S.key === "sq" ? "Moving a slider keeps the cost but changes the bosons’ operator to the one that reads each frequency off its diagonal."
-      : S.key === null ? `Your own cost, edited from ${lastLabel}. Pick an example above to go back.`
-      : "";
+    $("opnote").innerHTML = opNote(S.key, degree(S.spec));
+    $("coef-note").innerHTML = coefNote(S.key, EXAMPLES[S.last] ? EXAMPLES[S.last].label : "");
   }
 
   function setExample(k) {
@@ -1226,6 +1432,7 @@ const OPERATORS = {
     S.key = k; S.last = k;
     const co = cost.kind === "trig" ? { a: cost.a, b: cost.b } : fourier(cost, DEG);
     for (let l = 0; l <= DEG; l++) { S.a[l] = co.a[l] || 0; S.b[l] = l ? co.b[l] || 0 : 0; }
+    S.spec = OPERATORS[k];
     syncControls(true);
     setCost(cost, OPERATORS[k], k);
   }
@@ -1255,23 +1462,26 @@ const OPERATORS = {
   }
   $("nslider").addEventListener("input", (e) => setN(+e.target.value));
 
-  // levels, remembered per (cost, N, m)
+  // levels, remembered per (cost, N, m), with m exactly as given
   const opCache = new Map(), levCache = new Map();
   const opFor = (N) => { const k = S.costId + "#" + N; if (!opCache.has(k)) { if (opCache.size > 400) opCache.clear(); opCache.set(k, costOperator(S.spec, N)); } return opCache.get(k); };
-  const mKey = () => `${S.m.x.toFixed(5)},${S.m.y.toFixed(5)}`;
   function levelFor(N) {
-    const k = `${S.costId}#${N}#${mKey()}`;
+    const k = stateKey(S.costId, N, S.m.x, S.m.y);
     if (!levCache.has(k)) { if (levCache.size > 3000) levCache.clear(); levCache.set(k, levelAt(opFor(N), N, S.m.x, S.m.y)); }
     return levCache.get(k);
   }
 
   function solve() {
+    // a selection made at another N is checked before anything is drawn
+    S.sel = validSel(S.sel, S.N);
+    S.hov = S.hov ? validSel(S.hov, S.N) : null;
     S.roof = roofAt(S.cost, S.m.x, S.m.y, S.hull);
     S.lev = levelFor(S.N);
     S.G = toG(S.lev.Gamma, S.N);
     S.T = toeplitz(S.roof.atoms, S.N);
-    // plate 2: the lowest level first (it fixes the vertical scale), then the rest, a few per frame
-    const id = `${S.costId}#${mKey()}`;
+    S.W = words({ ent: isEnt(), N: S.N, x: S.m.x, y: S.m.y, rim: S.lev.rim, roof: S.roof.value, level: S.lev.value });
+    // plate 3: the first levels at once, then the rest, a few per frame
+    const id = stateKey(S.costId, "all", S.m.x, S.m.y);
     if (S.seriesFor !== id) {
       S.seriesFor = id; S.series = [];
       const lo = minBosons(S.spec);
@@ -1300,13 +1510,10 @@ const OPERATORS = {
     filling = requestAnimationFrame(step);
   }
 
-  // the checkerboard of plate 3: cos²θ (Z⊗Z) at m = 0, for the current N
+  // the experiment of plate 1: cos²θ (Z⊗Z over pairs) at m = 0
   const chkCache = new Map();
   function checker(N) {
-    if (!chkCache.has(N)) {
-      const L = levelAt(costOperator(OPERATORS.sq, N), N, 0, 0);
-      chkCache.set(N, { L, G: toG(L.Gamma, N) });
-    }
+    if (!chkCache.has(N)) chkCache.set(N, levelAt(costOperator(OPERATORS.sq, N), N, 0, 0));
     return chkCache.get(N);
   }
 
@@ -1327,28 +1534,27 @@ const OPERATORS = {
     return { g, W, H };
   }
   const geom = {};
-  // one matrix as dots: area the size of the entry, a hand for its phase; threads along the diagonals
-  function drawMatrix(id, M, N, colour, opts = {}) {
+  const shown = () => S.hov || S.sel;
+  // one matrix as dots: area the size of the entry, a hand for its phase; bands along the diagonals
+  function drawMatrix(id, M, N, colour) {
     const box = $(id), { g, W, H } = canvasFor(box);
-    const lab = opts.labels === false ? 4 : 20, s = Math.min(W, H) - lab - 2, cell = s / (N + 1), x0 = lab, y0 = lab;
+    const lab = W < 200 ? 14 : 20, s = Math.min(W, H) - lab - 2, cell = s / (N + 1), x0 = lab, y0 = lab;
     geom[id] = { x0, y0, cell, N };
     const cx = (l) => x0 + (l + 0.5) * cell, cy = (j) => y0 + (j + 0.5) * cell;
-    // frame
     g.strokeStyle = C.rule; g.lineWidth = 0.8;
     g.strokeRect(x0 + 0.5, y0 + 0.5, s - 1, s - 1);
-    // ribbons: each diagonal drawn as one band through its dots, as wide as the dots it joins; a
-    // matrix constant along its diagonals is a set of straight stripes, any other is beads on a string
+    // each diagonal drawn as one band through its dots, as wide as the dots it joins: a matrix
+    // constant along its diagonals is a set of straight stripes, any other is beads on a string
     const rad = (j, l) => 0.5 * cell * dotFrac(Math.hypot(M.re[j][l], M.im[j][l]));
-    const hd = S.hov && opts.hover ? S.hov.l - S.hov.j : null;
+    const sh = shown(), hd = sh.d, here = rowCol(sh);
     g.fillStyle = colour;
-    for (let d = -N; d <= N && opts.ribbons !== false; d++) {
+    for (let d = -N; d <= N; d++) {
       const j0 = Math.max(0, -d), j1 = Math.min(N, N - d);
       g.globalAlpha = (d === hd ? 2 : 1) * (colour === C.accent ? 0.2 : 0.13);
       for (let j = j0; j < j1; j++) {
         const r1 = rad(j, j + d), r2 = rad(j + 1, j + 1 + d);
         if (r1 < 0.35 && r2 < 0.35) continue;
         const ax = cx(j + d), ay = cy(j), bx = cx(j + 1 + d), by = cy(j + 1), k = Math.SQRT1_2;
-        // the band between two circles along the direction (1, 1)/√2: normals (1, -1)/√2
         g.beginPath();
         g.moveTo(ax + r1 * k, ay - r1 * k); g.lineTo(bx + r2 * k, by - r2 * k);
         g.lineTo(bx - r2 * k, by + r2 * k); g.lineTo(ax - r1 * k, ay + r1 * k); g.closePath(); g.fill();
@@ -1359,15 +1565,13 @@ const OPERATORS = {
       }
     }
     g.globalAlpha = 1;
-    // dots
     for (let j = 0; j <= N; j++) for (let l = 0; l <= N; l++) {
       const re = M.re[j][l], im = M.im[j][l], v = Math.hypot(re, im);
       const r = 0.5 * cell * dotFrac(v);
-      if (r < 0.35) continue;
       const x = cx(l), y = cy(j);
-      const lit = S.hov && opts.hover && S.hov.j === j && S.hov.l === l;
+      if (j === here.j && l === here.l) { g.beginPath(); g.arc(x, y, Math.max(r, 2) + 3, 0, TAU); g.strokeStyle = colour; g.lineWidth = 1.2; g.stroke(); }
+      if (r < 0.35) continue;
       g.beginPath(); g.arc(x, y, Math.max(r, 0.9), 0, TAU); g.fillStyle = colour; g.fill();
-      if (lit) { g.beginPath(); g.arc(x, y, Math.max(r, 2) + 3, 0, TAU); g.strokeStyle = colour; g.lineWidth = 1.2; g.stroke(); }
       if (r > 3.2) {
         const a = Math.atan2(im, re), w = Math.max(1.1, Math.min(2.2, cell * 0.09));
         g.beginPath(); g.moveTo(x, y); g.lineTo(x + (r - w * 0.3) * Math.cos(a), y - (r - w * 0.3) * Math.sin(a));
@@ -1375,38 +1579,35 @@ const OPERATORS = {
       }
     }
     // the count of bosons in |+> along the top and the side: 0, the middle, N
-    if (opts.labels !== false) {
-      g.font = `500 10.5px ${getComputedStyle(document.body).getPropertyValue("--sans")}`;
-      g.fillStyle = C["ink-3"]; g.textAlign = "center"; g.textBaseline = "alphabetic";
-      const marks = [...new Set([0, Math.floor(N / 2), N])];
-      for (const k of marks) { g.fillText(String(k), cx(k), y0 - 6); }
-      g.textAlign = "right"; g.textBaseline = "middle";
-      for (const k of marks) g.fillText(String(k), x0 - 5, cy(k));
-    }
+    g.font = `500 10.5px ${getComputedStyle(document.body).getPropertyValue("--sans")}`;
+    g.fillStyle = C["ink-2"]; g.textAlign = "center"; g.textBaseline = "alphabetic";
+    const marks = [...new Set([0, Math.floor(N / 2), N])];
+    for (const k of marks) g.fillText(String(k), cx(k), y0 - 6);
+    g.textAlign = "right"; g.textBaseline = "middle";
+    for (const k of marks) g.fillText(String(k), x0 - 4, cy(k));
   }
 
   function drawMatrices() {
-    const N = S.N;
+    const N = S.N, W = S.W;
     $("mat-n").textContent = `N = ${N}`;
-    drawMatrix("v-G", S.G, N, C.ink, { hover: true });
-    drawMatrix("v-T", S.T, N, C.accent, { hover: true });
-    // the note under the matrices: the entry pointed at, or what the picture says
-    const note = $("matnote");
-    if (S.hov) {
-      const { j, l } = S.hov, d = l - j;
-      note.innerHTML = `Row ${j}, column ${l}, diagonal <i>l</i> − <i>j</i> = ${d < 0 ? MINUS + -d : d}. The bosons: <i>G</i> = ${cfmt(S.G.re[j][l], S.G.im[j][l])}. ` +
-        `The mixture: <i>c</i>${sub(d)} = ${cfmt(S.T.re[j][l], S.T.im[j][l])}, the same all along its diagonal.`;
-    } else {
-      const gap = S.roof.value - S.lev.value;
-      note.innerHTML = Math.hypot(S.m.x, S.m.y) > 1 - 1e-9
-        ? "On the rim only one state has this <i>m</i>: the condensate itself. The two matrices are the same, and so are level and roof."
-        : gap < 5e-7
-          ? "Here the bosons can do no better than a mixture of condensates: the level is the roof."
-          : `The bosons’ matrix is not constant along its diagonals, and that is how they pay ${fmt(gap, 4)} less. Their dots grow toward the corners, where a condensate has almost nothing.`;
-    }
+    $("sub-g").innerHTML = W.subG; $("sub-t").innerHTML = W.subT;
+    drawMatrix("v-G", S.G, N, C.ink);
+    drawMatrix("v-T", S.T, N, C.accent);
+    // the paired strips: the shown diagonal of each, as numbers, with the two costs
+    const sh = shown(), d = sh.d, gd = diagonal(S.G, d), td = diagonal(S.T, d);
+    $("d-name").innerHTML = `<i>l</i> − <i>j</i> = ${d < 0 ? MINUS + -d : d}${d === 0 ? `<span class="only-desk">, the main diagonal</span>` : ""}`;
+    $("d-prev").disabled = d <= -N; $("d-next").disabled = d >= N;
+    let h = `<span class="lab ix"></span><span class="lab g">The bosons · ${W.levelShort} <i class="num">${fmt(S.lev.value, 4)}</i></span><span class="lab t">The mixture · ${W.roofShort} <i class="num">${fmt(S.roof.value, 4)}</i></span>`;
+    gd.forEach((e, t) => {
+      const on = t === sh.t ? " on" : "";
+      h += `<span class="ix${on}">${e.j},${e.l}</span><span class="g${on}">${shortC(e.re, e.im)}</span><span class="t${on}">${shortC(td[t].re, td[t].im)}</span>`;
+    });
+    const cells = $("cells");
+    if (cells.innerHTML !== h) cells.innerHTML = h;
+    $("matnote").innerHTML = S.W.matnote + ` On diagonal ${d < 0 ? MINUS + -d : d} the mixture’s entry is <i>c</i>${sub(d)}, the same all along it.`;
     const key = $("key");
-    if (!key.dataset.done || key.dataset.theme !== C.ink) {
-      key.dataset.done = "1"; key.dataset.theme = C.ink;
+    if (key.dataset.theme !== C.ink) {
+      key.dataset.theme = C.ink;
       const dot = (v, a = 0) => {
         const r = 7 * dotFrac(v), w = 1.3;
         return `<svg width="18" height="18" viewBox="-9 -9 18 18"><circle r="${Math.max(r, 0.9)}" fill="var(--ink-2)"/>${r > 3 ? `<line x1="0" y1="0" x2="${(r - 0.4) * Math.cos(a)}" y2="${-(r - 0.4) * Math.sin(a)}" stroke="var(--paper)" stroke-width="${w}" stroke-linecap="round"/>` : ""}</svg>`;
@@ -1418,23 +1619,30 @@ const OPERATORS = {
     }
   }
 
-  // hover on the matrices: an entry, lit in both
+  // the matrices: the mouse previews a diagonal, a click or tap chooses it, the arrow keys move it
+  const cellAt = (id, e) => {
+    const q = geom[id]; if (!q || q.N !== S.N) return null;
+    const b = $(id).getBoundingClientRect(), l = Math.floor((e.clientX - b.left - q.x0) / q.cell), j = Math.floor((e.clientY - b.top - q.y0) / q.cell);
+    return j >= 0 && l >= 0 && j <= S.N && l <= S.N ? cellOf(j, l) : null;
+  };
+  const same = (a, b) => (a && b ? a.d === b.d && a.t === b.t : a === b);
   for (const id of ["v-G", "v-T"]) {
     const el = $(id);
-    el.addEventListener("pointermove", (e) => {
-      const q = geom[id]; if (!q) return;
-      const b = el.getBoundingClientRect(), l = Math.floor((e.clientX - b.left - q.x0) / q.cell), j = Math.floor((e.clientY - b.top - q.y0) / q.cell);
-      const h = j >= 0 && l >= 0 && j <= q.N && l <= q.N ? { j, l } : null;
-      if (JSON.stringify(h) !== JSON.stringify(S.hov)) { S.hov = h; request(); }
-    });
-    el.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse" && S.hov) { S.hov = null; request(); } });
-    // a tap reads an entry too (touch has no hover); a second tap on it lets go
-    el.addEventListener("click", (e) => {
-      const q = geom[id]; if (!q || e.pointerType === "mouse") return;
-      const b = el.getBoundingClientRect(), l = Math.floor((e.clientX - b.left - q.x0) / q.cell), j = Math.floor((e.clientY - b.top - q.y0) / q.cell);
-      S.hov = j >= 0 && l >= 0 && j <= q.N && l <= q.N && !(S.hov && S.hov.j === j && S.hov.l === l) ? { j, l } : null; request();
+    el.addEventListener("pointermove", (e) => { if (e.pointerType !== "mouse") return; const h = cellAt(id, e); if (!same(h, S.hov)) { S.hov = h; request(); } });
+    el.addEventListener("pointerleave", () => { if (S.hov) { S.hov = null; request(); } });
+    el.addEventListener("click", (e) => { const h = cellAt(id, e); if (h) { S.sel = h; S.hov = null; request(); } });
+    el.addEventListener("keydown", (e) => {
+      const k = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
+      if (!k) return;
+      e.preventDefault(); moveSel(k[0], k[1]);
     });
   }
+  function moveSel(dd, dt) {
+    const d = Math.max(-S.N, Math.min(S.N, S.sel.d + dd));
+    S.sel = validSel({ d, t: S.sel.t + dt }, S.N); S.hov = null; request();
+  }
+  $("d-prev").addEventListener("click", () => moveSel(-1, 0));
+  $("d-next").addEventListener("click", () => moveSel(1, 0));
 
   // ── the disc of states (svg) ──────────────────────────────────────────────────────────────
   const discGeom = { cx: 0, cy: 0, R: 1 };
@@ -1450,17 +1658,14 @@ const OPERATORS = {
       const t = (q * Math.PI) / 2, a = xy(t, 1), b = xy(t, 1 + 5 / R);
       s += `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="var(--ink)" stroke-width="1"/>`;
     }
-    // the cheapest mixture: spokes from m to its condensates, dots on the rim
     if (sol.atoms.length > 1) for (const A of sol.atoms) { const p = xy(A.t); s += `<line x1="${mp[0]}" y1="${mp[1]}" x2="${p[0]}" y2="${p[1]}" stroke="var(--accent)" stroke-width="1.2"/>`; }
     for (const A of sol.atoms) { const p = xy(A.t); s += `<circle cx="${p[0]}" cy="${p[1]}" r="${dotR(A.w, 8)}" fill="var(--accent)" stroke="var(--paper)" stroke-width="1.4"/>`; }
-    // the axes key: z to the right, x up
     s += `<text class="serif" x="${cx + R + 9}" y="${cy + 4}" font-size="12.5" font-style="italic">z</text>`;
     s += `<text class="serif" x="${cx}" y="${cy - R - 10}" text-anchor="middle" font-size="12.5" font-style="italic">x</text>`;
-    // m, with its ring
     s += `<circle cx="${mp[0]}" cy="${mp[1]}" r="11" fill="none" stroke="var(--ink-2)" stroke-width="1"/>`;
     s += `<circle cx="${mp[0]}" cy="${mp[1]}" r="4" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.6"/>`;
     const lx = S.m.x > 0.4 ? mp[0] - 15 : mp[0] + 15, la = S.m.x > 0.4 ? "end" : "start";
-    s += `<text class="serif" x="${lx}" y="${mp[1] - 9}" text-anchor="${la}" font-size="14" font-style="italic" fill="var(--ink)">m</text>`;
+    s += `<text class="serif ink" x="${lx}" y="${mp[1] - 9}" text-anchor="${la}" font-size="14" font-style="italic">m</text>`;
     const svg = box.querySelector("svg");
     svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
     svg.innerHTML = s;
@@ -1468,20 +1673,22 @@ const OPERATORS = {
     hd.style.left = `${mp[0]}px`; hd.style.top = `${mp[1]}px`;
   }
   {
+    // as on page 1: a press outside the disc is ignored; only a drag of the ring clamps to the rim
     const el = $("v-disc"), hd = $("handle");
     const toM = (e) => { const b = el.getBoundingClientRect(); return [(e.clientX - b.left - discGeom.cx) / discGeom.R, -(e.clientY - b.top - discGeom.cy) / discGeom.R]; };
     let drag = null, tap = null;
     el.addEventListener("pointerdown", (e) => {
       const onHandle = e.target === hd;
       if (e.pointerType === "touch" && !onHandle) { tap = { id: e.pointerId, x: e.clientX, y: e.clientY }; return; }
+      const p = toM(e), to = discPress(p, onHandle);
+      if (!to) return;
       el.setPointerCapture(e.pointerId);
-      const p = toM(e);
       drag = { id: e.pointerId, off: onHandle ? [S.m.x - p[0], S.m.y - p[1]] : [0, 0] };
-      if (!onHandle) setM(...p);
+      if (!onHandle) setM(...to);
     });
-    el.addEventListener("pointermove", (e) => { if (drag && drag.id === e.pointerId) { const p = toM(e); setM(p[0] + drag.off[0], p[1] + drag.off[1]); } });
+    el.addEventListener("pointermove", (e) => { if (drag && drag.id === e.pointerId) { const p = toM(e); setM(...discDrag([p[0] + drag.off[0], p[1] + drag.off[1]])); } });
     const end = (e) => {
-      if (tap && tap.id === e.pointerId && e.type === "pointerup" && Math.hypot(e.clientX - tap.x, e.clientY - tap.y) < 10) setM(...toM(e));
+      if (tap && tap.id === e.pointerId && e.type === "pointerup" && Math.hypot(e.clientX - tap.x, e.clientY - tap.y) < 10) { const to = discPress(toM(e), false); if (to) setM(...to); }
       tap = null;
       if (drag && drag.id === e.pointerId) drag = null;
     };
@@ -1489,130 +1696,170 @@ const OPERATORS = {
     el.addEventListener("pointercancel", end);
     el.addEventListener("keydown", (e) => {
       const d = e.shiftKey ? 0.1 : 0.02, k = { ArrowLeft: [-d, 0], ArrowRight: [d, 0], ArrowUp: [0, d], ArrowDown: [0, -d] }[e.key];
-      if (k) { e.preventDefault(); setM(S.m.x + k[0], S.m.y + k[1]); }
+      if (k) { e.preventDefault(); setM(...discDrag([S.m.x + k[0], S.m.y + k[1]])); }
     });
   }
 
-  // ── plate 2: the level against 1/N, and the roof (svg) ──────────────────────────────────
-  const levGeom = { X: null, lo: 2 };
-  function drawLevels() {
-    const box = $("v-lev"), W = box.clientWidth, H = box.clientHeight;
-    const ml = 58, mr = 18, mt = 34, mb = 30, pw = W - ml - mr, ph = H - mt - mb;
-    const lo = minBosons(S.spec), roof = S.roof.value, nref = Math.min(NMAX, lo + 2);
-    // the vertical scale, fixed per cost and state: from the roof down a little past the level at
-    // the third N; the few lower levels of the smallest N sit on the floor, with their values
-    const gref = roof - (S.series[nref] ?? S.lev.value);
-    let ymin = roof - 1.15 * gref, ymax = roof + 0.14 * gref;
-    if (gref < 1e-6) { const h = 0.05 * Math.max(1, Math.abs(roof)); ymin = roof - h; ymax = roof + h; }
-    const X = (N) => ml + pw * (N === Infinity ? 0 : (1 / N) / 0.5), Y0 = (v) => mt + ph * (1 - (v - ymin) / (ymax - ymin));
-    const floor = mt + ph, Y = (v) => Math.min(floor, Y0(v));
-    levGeom.X = X; levGeom.lo = lo;
+  // ── plate 3: the level against 1/N, every level at its height, and an enlargement ─────────────
+  const levGeom = {};
+  function drawLevelPanel(id, { lo, from, ymin, ymax, roof, main, zoom }) {
+    const box = $(id), W = box.clientWidth, H = box.clientHeight, W_ = S.W;
+    const ml = 58, mr = 18, mt = 40, mb = 14, pw = W - ml - mr, ph = H - mt - mb;
+    const X = (N) => ml + pw * (N === Infinity ? 0 : from / N), Y = (v) => mt + ph * (1 - (v - ymin) / (ymax - ymin));
+    levGeom[id] = { X, from };
     let s = "";
     // the top axis: N
-    s += `<line x1="${ml}" y1="${mt - 10}" x2="${ml + pw}" y2="${mt - 10}" stroke="var(--rule)" stroke-width="0.8"/>`;
-    for (const N of [Infinity, 24, 12, 8, 6, 4, 3, 2]) {
-      if (N !== Infinity && N < lo) continue;
+    s += `<line x1="${ml}" y1="${mt - 12}" x2="${ml + pw}" y2="${mt - 12}" stroke="var(--rule)" stroke-width="0.8"/>`;
+    let lastX = -1e9;
+    for (const N of [Infinity, 24, 16, 12, 10, 8, 6, 5, 4, 3, 2]) {
+      if (N !== Infinity && N < from) continue;
       const x = X(N);
-      s += `<line x1="${x}" y1="${mt - 13}" x2="${x}" y2="${mt - 10}" stroke="var(--ink-3)" stroke-width="0.8"/>`;
-      s += `<text x="${x}" y="${mt - 17}" text-anchor="middle" font-size="11">${N === Infinity ? "∞" : N}</text>`;
+      if (Math.abs(x - lastX) < 18) continue;
+      lastX = x;
+      s += `<line x1="${x}" y1="${mt - 15}" x2="${x}" y2="${mt - 12}" stroke="var(--ink-3)" stroke-width="0.8"/>`;
+      s += `<text x="${x}" y="${mt - 19}" text-anchor="middle" font-size="11">${N === Infinity ? "∞" : N}</text>`;
     }
-    s += `<text class="serif" x="${ml - 10}" y="${mt - 17}" text-anchor="end" font-size="12.5" font-style="italic">N</text>`;
-    // the roof: a red line all the way to infinitely many bosons
+    s += `<text class="serif" x="${ml - 10}" y="${mt - 19}" text-anchor="end" font-size="12.5" font-style="italic">N</text>`;
+    // the roof
     const yr = Y(roof);
     s += `<line x1="${X(Infinity)}" y1="${yr}" x2="${ml + pw}" y2="${yr}" stroke="var(--accent)" stroke-width="1.6"/>`;
     s += `<circle cx="${X(Infinity)}" cy="${yr}" r="3.4" fill="var(--paper)" stroke="var(--accent)" stroke-width="1.6"/>`;
-    s += `<text x="${ml - 8}" y="${yr + 4}" text-anchor="end" font-size="12" fill="var(--accent)" class="num">${fmt(roof, 3)}</text>`;
-    s += `<text x="${ml + pw}" y="${yr - 7}" text-anchor="end" font-size="12" fill="var(--accent)">roof</text>`;
-    // the levels: dots, joined thinly
+    s += `<text class="acc num" x="${ml - 8}" y="${yr + 4}" text-anchor="end" font-size="12">${fmt(roof, 3)}</text>`;
+    s += `<text class="acc" x="${ml + pw}" y="${yr - 7}" text-anchor="end" font-size="12">${W_.roofShort}</text>`;
+    // the enlarged region, outlined in the main panel
+    if (main && zoom) {
+      const x1 = X(zoom.from), ya = Y(zoom.ymax), yb = Y(zoom.ymin);
+      s += `<rect x="${ml - 3}" y="${ya}" width="${x1 - ml + 6}" height="${yb - ya}" fill="none" stroke="var(--ink-2)" stroke-width="0.8" stroke-dasharray="3 2"/>`;
+      s += `<text x="${ml - 3}" y="${yb + 13}" font-size="11">enlarged: <tspan class="serif" font-style="italic">N</tspan> ≥ ${zoom.from}</text>`;
+    }
+    if (!main) s += `<text x="${ml + pw}" y="${H - 4}" text-anchor="end" font-size="11">enlarged: <tspan class="serif" font-style="italic">N</tspan> ≥ ${from}, heights ×${zoom.factor >= 10 ? Math.round(zoom.factor) : zoom.factor.toFixed(1)}</text>`;
+    // the levels
     let d = "";
-    for (let N = lo; N <= NMAX; N++) if (S.series[N] != null) d += `${d ? "L" : "M"}${X(N).toFixed(2)},${Y(S.series[N]).toFixed(2)}`;
+    for (let N = from; N <= NMAX; N++) if (S.series[N] != null) d += `${d ? "L" : "M"}${X(N).toFixed(2)},${Y(S.series[N]).toFixed(2)}`;
     s += `<path d="${d}" fill="none" stroke="var(--ink-3)" stroke-width="0.9"/>`;
-    for (let N = lo; N <= NMAX; N++) {
+    for (let N = from; N <= NMAX; N++) {
       if (S.series[N] == null) continue;
-      const v = S.series[N], x = X(N), on = N === S.N, hv = N === S.hovN;
-      if (Y0(v) > floor + 0.5) {
-        s += `<path d="M${x - 4},${floor - 5}h8l-4,6z" fill="var(--ink)"/>`;
-        s += `<text x="${x}" y="${floor + 16}" text-anchor="middle" font-size="11" class="num">${fmt(v, 2)}</text>`;
-      } else s += `<circle cx="${x}" cy="${Y(v)}" r="${on ? 4.2 : 2.6}" fill="var(--ink)"/>`;
-      if (hv && !on) s += `<circle cx="${x}" cy="${Y(v)}" r="7" fill="none" stroke="var(--ink-3)" stroke-width="1"/>`;
+      const x = X(N), y = Y(S.series[N]);
+      s += `<circle cx="${x}" cy="${y}" r="${N === S.N ? 4.2 : 2.6}" fill="var(--ink)"/>`;
+      if (N === S.hovN && N !== S.N) s += `<circle cx="${x}" cy="${y}" r="7" fill="none" stroke="var(--ink-2)" stroke-width="1"/>`;
     }
-    // the chosen N: its level, and the gap to the roof
-    const xn = X(S.N), yn = Y(S.lev.value), right = xn < ml + pw * 0.6, dx = right ? 12 : -12, anchor = right ? "start" : "end";
-    s += `<circle cx="${xn}" cy="${yn}" r="8" fill="none" stroke="var(--ink)" stroke-width="1.2"/>`;
-    if (yn - yr > 34) {
-      s += `<line x1="${xn}" y1="${yr + 3}" x2="${xn}" y2="${yn - 10}" stroke="var(--ink-2)" stroke-width="1" stroke-dasharray="2 3"/>`;
-      s += `<text x="${xn + dx * 0.6}" y="${(yr + yn) / 2 + 4}" text-anchor="${anchor}" font-size="12" class="num">${fmt(S.roof.value - S.lev.value, 4)} below the roof</text>`;
+    // the chosen N: its level, and its distance to the roof
+    if (S.N >= from) {
+      const xn = X(S.N), yn = Y(S.lev.value), right = xn < ml + pw * 0.55, dx = right ? 12 : -12, anchor = right ? "start" : "end";
+      s += `<circle cx="${xn}" cy="${yn}" r="8" fill="none" stroke="var(--ink)" stroke-width="1.2"/>`;
+      if (yn - yr > 34) {
+        s += `<line x1="${xn}" y1="${yr + 3}" x2="${xn}" y2="${yn - 10}" stroke="var(--ink-2)" stroke-width="1" stroke-dasharray="2 3"/>`;
+        s += `<text class="num" x="${xn + dx * 0.6}" y="${(yr + yn) / 2 + 4}" text-anchor="${anchor}" font-size="12">${fmt(S.roof.value - S.lev.value, 4)} below</text>`;
+      }
+      if (Math.abs(yn - yr) > 16) s += `<text class="ink num" x="${ml - 8}" y="${yn + 4}" text-anchor="end" font-size="12">${fmt(S.lev.value, 3)}</text>`;
+      const ly = yn + 18 > mt + ph ? yn - 12 : yn + 18;
+      s += `<text class="ink" x="${xn + dx}" y="${ly}" text-anchor="${anchor}" font-size="12">${W_.levelShort}, <tspan class="serif" font-style="italic">N</tspan> = ${S.N}</text>`;
     }
-    if (yn - yr > 18 && yn < floor - 1) s += `<text x="${ml - 8}" y="${yn + 4}" text-anchor="end" font-size="12" class="num" fill="var(--ink)">${fmt(S.lev.value, 3)}</text>`;
-    s += `<text x="${xn + dx}" y="${Math.min(floor - 8, yn + 18)}" text-anchor="${anchor}" font-size="12">level, <tspan class="serif" font-style="italic">N</tspan> = ${S.N}</text>`;
+    // the lowest value on the scale
+    if (main) {
+      const vmin = Math.min(...S.series.filter((v) => v != null)), yv = Y(vmin);
+      if (Math.abs(yv - yr) > 16 && Math.abs(yv - Y(S.lev.value)) > 16) s += `<text class="num" x="${ml - 8}" y="${yv + 4}" text-anchor="end" font-size="12">${fmt(vmin, 3)}</text>`;
+    }
     const svg = box.querySelector("svg");
     svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
     svg.innerHTML = s;
   }
-  {
-    const el = $("v-lev");
+  function drawLevels() {
+    const lo = minBosons(S.spec), roof = S.roof.value, plan = levelsPlan(S.series, lo, roof, NMAX);
+    $("lev-title").textContent = S.W.levTitle; $("lev-cap").innerHTML = S.W.levCaption;
+    const zbox = $("v-zoom"), wasHidden = zbox.hidden;
+    zbox.hidden = !plan.zoom; zbox.parentElement.classList.toggle("one", !plan.zoom);
+    if (wasHidden !== zbox.hidden) { request(); }
+    drawLevelPanel("v-lev", { lo, from: lo, ymin: plan.ymin, ymax: plan.ymax, roof, main: true, zoom: plan.zoom });
+    if (plan.zoom) drawLevelPanel("v-zoom", { lo, from: plan.zoom.from, ymin: plan.zoom.ymin, ymax: plan.zoom.ymax, roof, main: false, zoom: plan.zoom });
+  }
+  for (const id of ["v-lev", "v-zoom"]) {
+    const el = $(id);
     const nAt = (e) => {
-      if (!levGeom.X) return null;
+      const q = levGeom[id]; if (!q) return null;
       const b = el.getBoundingClientRect(), x = e.clientX - b.left;
       let best = null;
-      for (let N = levGeom.lo; N <= NMAX; N++) { const d = Math.abs(levGeom.X(N) - x); if (d < 14 && (!best || d < best.d)) best = { d, N }; }
+      for (let N = q.from; N <= NMAX; N++) { const d = Math.abs(q.X(N) - x); if (d < 14 && (!best || d < best.d)) best = { d, N }; }
       return best ? best.N : null;
     };
+    // the mouse only previews; a click or tap chooses
     el.addEventListener("pointermove", (e) => { if (e.pointerType !== "mouse") return; const n = nAt(e); if (n !== S.hovN) { S.hovN = n; request(); } });
     el.addEventListener("pointerleave", () => { if (S.hovN != null) { S.hovN = null; request(); } });
     el.addEventListener("click", (e) => { const n = nAt(e); if (n != null) setN(n); });
   }
 
-  // ── plate 3: the checkerboard, and how many bosons read 1 ──────────────────────────────
-  const binom = (n, k) => { let c = 1; for (let i = 1; i <= k; i++) c = (c * (n - k + i)) / i; return c; };
-  function drawChecker() {
-    const N = S.N, { L, G } = checker(N);
-    $("chk-l").innerHTML = `${fmt(L.value, 4)} at <i>N</i> = ${N}`;
-    drawMatrix("v-C", G, N, C.ink, { hover: false, ribbons: false });
-    // the count of bosons reading 1 under Z: the checkerboard state against the condensates at ±π/2
-    const box = $("v-count"), W = box.clientWidth, H = box.clientHeight;
-    const ml = 8, mr = 8, mt = 44, mb = 34, pw = W - ml - mr, ph = H - mt - mb;
+  // ── plate 1: the experiment ──────────────────────────────────────────────────────────────
+  const binomP = (n, k) => { let c = 1; for (let i = 1; i <= k; i++) c = (c * (n - k + i)) / i; return c / 2 ** n; };
+  const pFmt = (p) => (Math.abs(p - 1) < 5e-7 ? "1" : Math.abs(p - 0.5) < 5e-7 ? "½" : p.toFixed(2));
+  function drawExperiment() {
+    const N = S.expN, L = checker(N);
     const pop = Array.from({ length: N + 1 }, (_, b) => Math.max(0, L.Gamma[b][b]));
-    const bin = Array.from({ length: N + 1 }, (_, b) => binom(N, b) / 2 ** N);
-    const top = Math.max(...pop, ...bin);
-    const bw = pw / (N + 1), X = (b) => ml + (b + 0.5) * bw, Y = (p) => mt + ph * (1 - p / top);
-    let s = `<line x1="${ml}" y1="${mt + ph}" x2="${ml + pw}" y2="${mt + ph}" stroke="var(--ink-3)" stroke-width="0.8"/>`;
-    for (let b = 0; b <= N; b++) if (pop[b] > 1e-9) s += `<rect x="${X(b) - bw * 0.32}" y="${Y(pop[b])}" width="${bw * 0.64}" height="${mt + ph - Y(pop[b])}" fill="var(--ink)"/>`;
+    const out = counts(pop);
+    $("exp-n").innerHTML = `<i>N</i> = ${N}`;
+    $("exp-minus").disabled = N <= 2; $("exp-plus").disabled = N >= NMAX;
+    const outs = out.map((o) => `${o.b}`).join(" or ");
+    const ink = isDark() ? "white" : "black";
+    $("exp-text").innerHTML = N === 2
+      ? `Two bosons share the one-particle state <i>m</i> = 0: measure <i>Z</i> on either one alone and it reads 0 or 1 like a fair coin. Prepare them in two ways. <span style="color:var(--accent)">In red, a mixture of condensates</span>: both bosons in (|0⟩ + |1⟩)/√2, or both in (|0⟩ − |1⟩)/√2, half the time each. The two coins then fall independently, and the product of the two readings (±1) averages to zero. <b style="font-weight:400">In ${ink}, the bosons’ cheapest state</b> (|01⟩ + |10⟩)/√2: always one of each, so the product is −1, every time. The cost cos²<i>θ</i> is the mean of that product, <i>Z</i>⊗<i>Z</i>; no mixture of condensates pays less than 0, and the bosons pay −1.`
+      : `${N} bosons, still with <i>m</i> = 0: each alone is a fair coin. Count how many read 1. <span style="color:var(--accent)">In red, a mixture of condensates</span>: ${N} independent fair coins, so any count from 0 to ${N}. <b style="font-weight:400">In ${ink}, the bosons’ cheapest state</b>: ${out.length === 1 ? `exactly ${out[0].b}, every time` : out.every((o) => Math.abs(o.p - out[0].p) < 1e-6) ? `${outs}, each with probability ${pFmt(out[0].p)}` : out.map((o) => `${o.b} with probability ${pFmt(o.p)}`).join(", ")}. The cost is the mean of <i>Z</i>⊗<i>Z</i> over the ${N * (N - 1) / 2} pairs: the coins can pay no less than 0; the bosons, by always balancing, pay less.`;
+    $("exp-tally").innerHTML = `Mean of <i>Z</i>⊗<i>Z</i> over pairs: <b>the bosons <span id="chk-l">${fmt(L.value, 4)}</span></b> · <b class="acc">the mixture 0.0000</b> (the roof).`;
+    const box = $("v-count"), W = box.clientWidth, H = box.clientHeight;
+    const ml = 44, mr = 10, mt = 70, mb = 34, pw = W - ml - mr, ph = H - mt - mb;
+    const bin = Array.from({ length: N + 1 }, (_, b) => binomP(N, b));
+    const bw = pw / (N + 1), X = (b) => ml + (b + 0.5) * bw, Y = (p) => mt + ph * (1 - p);
+    let s = "";
+    for (const p of [0, 0.5, 1]) {
+      s += `<line x1="${ml}" y1="${Y(p)}" x2="${ml + pw}" y2="${Y(p)}" stroke="var(--rule${p ? "-2" : ""})" stroke-width="0.8"/>`;
+      s += `<text class="num" x="${ml - 6}" y="${Y(p) + 4}" text-anchor="end" font-size="11">${p === 0.5 ? "½" : p}</text>`;
+    }
+    s += `<text x="${ml - 6}" y="${mt - 14}" font-size="11">probability</text>`;
+    for (const o of out) {
+      const x = X(o.b), y = Y(o.p);
+      s += `<rect x="${x - bw * 0.3}" y="${y}" width="${bw * 0.6}" height="${mt + ph - y}" fill="var(--ink)"/>`;
+      s += `<text class="ink num" x="${x}" y="${y - 6}" text-anchor="middle" font-size="12">${pFmt(o.p)}</text>`;
+    }
     let d = "";
     for (let b = 0; b <= N; b++) d += `${b ? "L" : "M"}${X(b).toFixed(2)},${Y(bin[b]).toFixed(2)}`;
     s += `<path d="${d}" fill="none" stroke="var(--accent)" stroke-width="1.3"/>`;
-    for (let b = 0; b <= N; b++) s += `<circle cx="${X(b)}" cy="${Y(bin[b])}" r="${Math.min(3, bw * 0.22)}" fill="var(--accent)"/>`;
-    for (const b of [...new Set([0, Math.floor(N / 2), N])]) s += `<text x="${X(b)}" y="${mt + ph + 15}" text-anchor="middle" font-size="11">${b}</text>`;
-    s += `<text x="${ml + pw / 2}" y="${H - 4}" text-anchor="middle" font-size="11">bosons that read 1 under <tspan class="serif" font-style="italic">Z</tspan></text>`;
-    const hb = Math.floor(N / 2), xl = X(N % 2 ? hb + 1 : hb) + bw * 0.32 + 6;
-    s += `<text x="${xl}" y="${mt + 14}" font-size="12" fill="var(--ink)">the bosons:</text>`;
-    s += `<text x="${xl}" y="${mt + 28}" font-size="12" fill="var(--ink)">${N % 2 ? "half, give or take one" : "exactly half"}</text>`;
-    s += `<text x="${ml}" y="${mt - 22}" font-size="12" fill="var(--accent)">the mixture of condensates:</text>`;
-    s += `<text x="${ml}" y="${mt - 8}" font-size="12" fill="var(--accent)">each boson reads 1 by a coin toss</text>`;
+    for (let b = 0; b <= N; b++) s += `<circle cx="${X(b)}" cy="${Y(bin[b])}" r="${Math.min(3.2, bw * 0.22)}" fill="var(--accent)" stroke="var(--paper)" stroke-width="1"/>`;
+    if (N <= 4) for (let b = 0; b <= N; b++) if (!out.some((o) => o.b === b)) s += `<text class="acc num" x="${X(b) + 7}" y="${Y(bin[b]) - 6}" font-size="11.5">${pFmt(bin[b])}</text>`;
+    const step = N <= 12 ? 1 : N <= 18 ? 2 : 4;
+    for (let b = 0; b <= N; b++) if (b % step === 0 || b === N) s += `<text class="num" x="${X(b)}" y="${mt + ph + 15}" text-anchor="middle" font-size="11">${b}</text>`;
+    s += `<text x="${ml + pw / 2}" y="${H - 4}" text-anchor="middle" font-size="11">how many of the ${N} read 1</text>`;
+    // the key, above the plot, so that no label meets a bar
+    s += `<rect x="${ml}" y="${10}" width="10" height="10" fill="var(--ink)"/><text class="ink" x="${ml + 16}" y="${19}" font-size="12">the bosons’ cheapest state</text>`;
+    s += `<circle cx="${ml + 5}" cy="${33}" r="3.2" fill="var(--accent)"/><line x1="${ml - 2}" y1="33" x2="${ml + 12}" y2="33" stroke="var(--accent)" stroke-width="1.3"/><text class="acc" x="${ml + 16}" y="${37}" font-size="12">a mixture of condensates: ${N} fair coins</text>`;
     const svg = box.querySelector("svg");
     svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
     svg.innerHTML = s;
   }
-  $("showchk").addEventListener("click", () => { if (S.key !== "sq") setExample("sq"); setM(0, 0); $("f-mat").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }); });
+  $("exp-minus").addEventListener("click", () => { S.expN = Math.max(2, S.expN - 1); request(); });
+  $("exp-plus").addEventListener("click", () => { S.expN = Math.min(NMAX, S.expN + 1); request(); });
+  $("showchk").addEventListener("click", () => {
+    if (S.key !== "sq") setExample("sq");
+    S.sel = { d: 0, t: 0 }; S.hov = null;
+    S.N = S.expN; $("nslider").value = S.N;
+    setM(0, 0);
+    $("f-mat").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+  });
 
   // ── the readout ─────────────────────────────────────────────────────────────────────────
   function drawReadout() {
-    const { x, y } = S.m, r = Math.hypot(x, y);
-    $("r-m").innerHTML = r > 1 - 5e-4 ? `on the rim, <i>θ</i> = ${piFmt(Math.atan2(y, x))}` : `<i>m</i> = ${cfmt(x, y, 3)}`;
+    const W = S.W;
+    $("r-m").innerHTML = W.state;
+    $("r-roof-l").textContent = W.roofLabel; $("r-lev-l").textContent = W.levelLabel;
     $("r-roof").textContent = fmt(S.roof.value, 4);
     $("r-lev").innerHTML = `${fmt(S.lev.value, 4)} <span style="font-size:14px;color:var(--ink-2)">at <i>N</i> = ${S.N}</span>`;
-    const gap = S.roof.value - S.lev.value;
-    $("r-save").innerHTML = gap < 5e-7 ? "The bosons can do no better than the condensates here."
-      : `The bosons pay ${fmt(gap, 4)} less than any mixture of condensates.`;
+    $("r-save").innerHTML = W.save;
     $("nval").innerHTML = `<i>N</i> = ${S.N}`;
     const e = Math.max(S.lev.err, S.roof.err || 0);
-    $("cert").innerHTML = S.lev.rim ? "on the rim the level is the condensate’s cost itself"
+    $("cert").innerHTML = S.lev.rim ? `on the rim the ${W.levelShort} is the condensate’s own`
       : `at this <i>m</i> and <i>N</i> they agree to within ${e < 1e-15 ? pow10(-15) : pow10(Math.ceil(Math.log10(e)))}`;
   }
 
   function drawAll() {
     if (!S.lev) return;
-    drawDisc(); drawMatrices(); drawLevels(); drawChecker(); drawReadout();
+    drawReadout(); drawMatrices(); drawLevels(); drawDisc(); drawExperiment();
   }
 
   // ── theme ────────────────────────────────────────────────────────────────────────────────
@@ -1624,16 +1871,21 @@ const OPERATORS = {
   new MutationObserver(syncTheme).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
 
   const sizer = new ResizeObserver(() => request());
-  for (const id of ["v-disc", "v-G", "v-T", "v-lev", "v-C", "v-count"]) sizer.observe($(id));
+  for (const id of ["v-disc", "v-G", "v-T", "v-lev", "v-zoom", "v-count"]) sizer.observe($(id));
 
-  // ── start: cos²θ, eight bosons, m = 1/2: a chord, and a real matrix ─────────────────────────────────
+  // ── start: the experiment's two bosons, cos²θ at m = 0 ─────────────────────────────────────────
   if (matchMedia("(min-width: 721px)").matches) $("coefbox").open = false;
   readColours();
   syncTheme();
   setExample("sq");
   if (document.fonts) document.fonts.ready.then(request);
   // for the page's own screenshots and tests
-  window.bosonsPage = { setM, setN, setExample, point: (j, l) => { S.hov = j == null ? null : { j, l }; request(); }, state: () => S };
+  window.bosonsPage = {
+    setM, setN, setExample,
+    point: (j, l) => { S.sel = j == null ? { d: 0, t: 0 } : cellOf(j, l); request(); },
+    setExpN: (n) => { S.expN = n; request(); },
+    state: () => S,
+  };
 }
 </script>
 </body>

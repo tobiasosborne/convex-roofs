@@ -1,11 +1,12 @@
-// build.mjs: writes the single-file pages print/out/artifacts/rebit-roof.html and rebit-bosons.html
-// from rebit/web/.
+// build.mjs: writes the single-file pages print/out/artifacts/rebit-roof.html, rebit-bosons.html and
+// rebit-cooling.html from rebit/web/.
 //
-// Question: one self-contained HTML file for each of "The roof on a circle" and "Bosons on a circle",
+// Question: one self-contained HTML file for each of "The roof on a circle", "Bosons on a circle" and
+// "Cooling",
 // to the contract of
 // waves/wave-04.md ("The single-file pages"): scripts inline, house fonts inline as subset WOFF2,
 // no other external resource.
-// Command (from the repo root):  node rebit/web/build.mjs [roof|bosons]   (no argument: both pages)
+// Command (from the repo root):  node rebit/web/build.mjs [roof|bosons|cooling]   (no argument: all three)
 //
 // What it does: (1) every url("…/design/fonts/web/X.woff2") in roof.html becomes a data: URI of X
 // subset by pyftsubset (.venv/bin/pyftsubset) to the characters the page can show; (2) the page's
@@ -13,8 +14,10 @@
 // except the word `export` at the start of a line, the page script without its import lines.
 //   roof.html   = js/roof.mjs + js/app.mjs
 //   bosons.html = js/roof.mjs + js/bosons.mjs + js/bosons-costs.mjs + js/bosons-app.mjs
-// The tests test/rebit/web/roof.test.mjs and bosons.test.mjs check that the inlined maths is the
-// modules they test.
+//   cooling.html = js/roof.mjs + js/cooling.mjs + js/cooling-app.mjs   (cooling.mjs imports from roof.mjs,
+//                  so its import line is dropped too: `bare`)
+// The tests test/rebit/web/roof.test.mjs, bosons.test.mjs and cooling.test.mjs check that the inlined
+// maths is the modules they test.
 import { readFileSync, writeFileSync, mkdirSync, mkdtempSync, rmSync, statSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { dirname, join, resolve } from "node:path";
@@ -25,7 +28,8 @@ const here = dirname(fileURLToPath(import.meta.url));
 const root = resolve(here, "../..");
 const PAGES = [
   { src: "roof.html", out: "rebit-roof.html", maths: ["js/roof.mjs"], app: "js/app.mjs" },
-  { src: "bosons.html", out: "rebit-bosons.html", maths: ["js/roof.mjs", "js/bosons.mjs", "js/bosons-costs.mjs"], app: "js/bosons-app.mjs" },
+  { src: "bosons.html", out: "rebit-bosons.html", maths: ["js/roof.mjs", "js/bosons.mjs", "js/bosons-costs.mjs", "js/bosons-view.mjs"], app: "js/bosons-app.mjs" },
+  { src: "cooling.html", out: "rebit-cooling.html", maths: ["js/roof.mjs", "js/cooling.mjs"], app: "js/cooling-app.mjs", bare: ["js/cooling.mjs"] },
 ];
 const UNICODES = [
   "U+0020-007E", "U+00A0-00FF", "U+0391-03C9", "U+2010-2027", "U+2032-2033", "U+2070-209F",
@@ -47,7 +51,10 @@ function build(page) {
   });
   rmSync(tmp, { recursive: true, force: true });
 
-  const maths = page.maths.map((f) => inlineMaths(readFileSync(join(here, f), "utf8")));
+  const maths = page.maths.map((f) => {
+    const m = inlineMaths(readFileSync(join(here, f), "utf8"));
+    return page.bare && page.bare.includes(f) ? inlineApp(m) : m;
+  });
   const app = inlineApp(readFileSync(join(here, page.app), "utf8"));
   const code = `${maths.join("\n")}\n${app}`;
   if (/<\/script/i.test(code)) throw new Error("build: a script contains </script");

@@ -4,13 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Bosons on a circle</title>
-<meta name="description" content="Choose a number of bosons, a cost and a rebit state: the cheapest state of the bosons as a matrix, against the cheapest mixture of condensates, whose matrix is constant along its diagonals; the bosons' level rising to the roof as their number grows; and the checkerboard state that beats every condensate.">
+<meta name="description" content="Two bosons, each a fair coin, that always disagree; then any number of bosons, a cost and a rebit state: the cheapest state of the bosons as a matrix, against the cheapest mixture of condensates, whose matrix is constant along its diagonals, and the bosons' level rising to the roof as their number grows.">
 <style>
 /* VOICE  work: the second plate of the series (direction `series`, no band), the family of "The roof on a circle"
    IDEA   a mixture of condensates is a matrix constant along its diagonals; the bosons do better because
           they may use matrices that are not
-   PICTURE two matrices side by side, the bosons' and the mixture's, as dots (area: size, hand: phase);
-          the level climbing to the roof against 1/N; the checkerboard of cos²θ at the centre
+   PICTURE the experiment first (two bosons, fair coins that always disagree); then two matrices side by
+          side, the bosons' and the mixture's, as dots (area: size, hand: phase), with one diagonal of
+          each as a strip of numbers; the level climbing to the roof against 1/N, with an enlargement
    COLOUR cream paper and ink; the vermilion accent is the roof and everything made of condensates
    TYPE   League Spartan for heads and labels, TeX Gyre Schola for text and numbers
    LAYOUT laptop: head, a rail (cost, the disc of states, N, the readout) beside the plates;
@@ -90,19 +91,18 @@ h1 { margin: 0; font: 700 clamp(34px, 4.4vw, 50px)/1.02 var(--sans); letter-spac
 /* ── the stage: a rail beside the plates ── */
 .stage { display: grid; grid-template-columns: 264px minmax(0, 1fr); grid-template-areas: "rail views"; gap: 0 40px; padding: 22px 0 28px; }
 .rail { grid-area: rail; }
-.views { grid-area: views; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "mat mat" "lev chk"; gap: 26px 36px; align-content: start; }
-#f-mat { grid-area: mat; } #f-lev { grid-area: lev; } #f-chk { grid-area: chk; }
+.views { grid-area: views; display: grid; grid-template-columns: minmax(0, 1fr); gap: 30px; align-content: start; }
 
 .label { margin: 0 0 8px; font: 500 12px/1.2 var(--sans); text-transform: uppercase; letter-spacing: var(--track-caps); color: var(--ink-2); }
 .examples { list-style: none; margin: 0; padding: 0; border-top: 0.6pt solid var(--rule); }
 .examples li { border-bottom: 0.6pt solid var(--rule); }
 .examples li[hidden] { display: none; }
-.examples button { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; width: 100%; background: none; border: 0; padding: 7px 0 5px; cursor: pointer; text-align: left; font: 500 15px/1.25 var(--sans); color: var(--ink-2); }
-.examples button .k { font: italic 13.5px/1 var(--serif); color: var(--ink-3); text-align: right; }
+.examples button { display: block; width: 100%; background: none; border: 0; padding: 7px 0 5px; cursor: pointer; text-align: left; font: 500 15px/1.25 var(--sans); color: var(--ink-2); }
 .examples button:hover { color: var(--ink); }
 .examples button[aria-pressed="true"] { color: var(--ink); font-weight: 700; box-shadow: inset 0 -2px 0 var(--ink); }
 .formula { margin: 10px 0 0; font-size: 14.5px; line-height: 1.45; color: var(--ink); }
 .opnote { margin: 4px 0 0; font-size: 13px; line-height: 1.4; color: var(--ink-2); }
+.opnote b { font: 500 11px/1 var(--sans); text-transform: uppercase; letter-spacing: var(--track-caps); color: var(--ink); margin-right: 0.4em; }
 
 .block { margin-top: 18px; padding-top: 10px; border-top: 0.6pt solid var(--ink); }
 .disc { position: relative; width: 100%; aspect-ratio: 1 / 1; max-width: 300px; touch-action: pan-y; -webkit-user-select: none; user-select: none; cursor: crosshair; }
@@ -162,24 +162,66 @@ figure h2 { margin: 0; font: 700 16px/1.2 var(--sans); letter-spacing: -0.005em;
 figure h2 .n { color: var(--accent); font-weight: 700; }
 figure h2 .textbtn { margin-left: auto; font-size: 11.5px; font-weight: 500; padding: 0; }
 figure > p { margin: 3px 0 6px; font-size: 13.5px; line-height: 1.45; color: var(--ink-2); max-width: 86ch; }
-.pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 36px; border-top: 0.6pt solid var(--rule); padding-top: 8px; }
+.pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 36px; padding-top: 6px; }
 .pair h3 { margin: 0 0 2px; font: 600 13.5px/1.25 var(--sans); color: var(--ink); }
 .pair h3.acc { color: var(--accent); }
 .pair .sub { margin: 0 0 4px; font-size: 13px; line-height: 1.4; color: var(--ink-2); min-height: 2.8em; }
-.mat { position: relative; width: 100%; aspect-ratio: 1 / 1; touch-action: pan-y; }
+.mat { position: relative; width: 100%; max-width: 420px; aspect-ratio: 1 / 1; touch-action: pan-y; cursor: pointer; }
+.mat:focus-visible { outline-offset: 0; }
 .mat > canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.matnote { margin: 8px 0 0; font-size: 13px; line-height: 1.45; color: var(--ink-2); min-height: 2.9em; }
-.key { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; margin-top: 6px; font: 500 11.5px/1 var(--sans); color: var(--ink-3); }
+.matnote { margin: 8px 0 0; font-size: 13.5px; line-height: 1.45; color: var(--ink-2); min-height: 2.9em; max-width: 92ch; }
+.key { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; margin-top: 6px; font: 500 11.5px/1 var(--sans); color: var(--ink-2); }
 .key svg { display: block; }
+details.more { margin: 0 0 8px; font-size: 13.5px; line-height: 1.45; color: var(--ink-2); max-width: 86ch; }
+details.more summary { cursor: pointer; font: 500 11.5px/1.4 var(--sans); text-transform: uppercase; letter-spacing: var(--track-caps); color: var(--ink-2); }
+details.more p { margin: 4px 0 0; }
+
+/* the paired strips: one diagonal of each matrix, as numbers, aligned */
+.strips { border-top: 0.6pt solid var(--rule); border-bottom: 0.6pt solid var(--rule); padding: 8px 0 10px; margin-bottom: 10px; }
+.strips .head { display: flex; flex-wrap: nowrap; align-items: baseline; gap: 10px; flex-wrap: wrap; font: 500 12px/1.3 var(--sans); color: var(--ink-2); }
+.strips .head .label { margin: 0; }
+.strips .head .dname { font: 400 15px/1.3 var(--serif); color: var(--ink); }
+.step { background: none; border: 0.6pt solid var(--rule); border-radius: 3px; min-width: 30px; height: 28px; padding: 0 8px; cursor: pointer; font: 500 14px/1 var(--sans); color: var(--ink); }
+.step:hover { background: var(--paper-2); }
+.step:disabled { color: var(--ink-3); cursor: default; background: none; }
+.scroller { margin-top: 6px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: thin; }
+.cells { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(3.4em, max-content); grid-template-rows: auto auto auto; gap: 2px 0; width: max-content; min-width: 100%; }
+.cells span { padding: 2px 6px; text-align: center; font: 400 15px/1.3 var(--serif); font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; border-left: 0.6pt solid var(--rule-2); }
+.cells span.ix { font: 500 10.5px/1.2 var(--sans); color: var(--ink-2); }
+.cells span.g { color: var(--ink); }
+.cells span.t { color: var(--accent); }
+.cells span.on { background: var(--paper-2); box-shadow: inset 0 -1.5px 0 currentColor; }
+.cells span.ix.on { box-shadow: none; color: var(--ink); }
+.cells span.lab { position: sticky; left: 0; z-index: 1; background: var(--paper); text-align: left; border-left: 0; padding: 2px 12px 2px 0; font: 600 12.5px/1.3 var(--sans); }
+.cells span.lab.g { color: var(--ink); } .cells span.lab.t { color: var(--accent); }
+.cells span.lab i { font: 400 15px/1 var(--serif); }
+
 .fig { position: relative; border-top: 0.6pt solid var(--rule); touch-action: pan-y; -webkit-user-select: none; user-select: none; }
 .fig > svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-#v-lev { height: 300px; margin-bottom: 8px; }
-.chk { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 20px; border-top: 0.6pt solid var(--rule); padding-top: 8px; }
-.chk .mat { max-width: 260px; }
-#v-count { position: relative; height: 100%; min-height: 200px; }
+.levs { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 0 28px; }
+#v-lev { height: 300px; }
+#v-zoom { height: 300px; }
+#v-zoom[hidden] { display: none; }
+.levs.one { grid-template-columns: minmax(0, 1fr); }
+
+/* the experiment */
+.exp { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 16px 40px; padding: 18px 0 20px; border-bottom: 0.6pt solid var(--ink); }
+.exp h2 { margin: 0 0 6px; font: 700 18px/1.2 var(--sans); display: flex; gap: 0.6em; align-items: baseline; }
+.exp h2 .n { color: var(--accent); }
+.exp p { margin: 0 0 8px; font-size: 15.5px; line-height: 1.5; max-width: 62ch; }
+.exp .tally { font-size: 14.5px; color: var(--ink-2); }
+.exp .tally b { font-weight: 400; color: var(--ink); }
+.exp .tally b.acc { color: var(--accent); }
+.erow { display: flex; align-items: center; gap: 10px; margin: 10px 0 6px; flex-wrap: wrap; }
+.erow .nv { font: 400 22px/1 var(--serif); min-width: 3.4em; text-align: center; }
+.erow .textbtn { margin-left: 8px; padding: 0; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; text-transform: none; letter-spacing: 0; font: 500 14px/1.3 var(--sans); }
+#v-count { position: relative; height: 270px; border-top: 0.6pt solid var(--rule); touch-action: pan-y; }
 #v-count > svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; overflow: visible; }
+
 svg text { font-family: var(--sans); font-weight: 500; fill: var(--ink-2); paint-order: stroke; stroke: var(--paper); stroke-width: 4px; stroke-linejoin: round; }
 svg text.serif { font-family: var(--serif); font-weight: 400; }
+svg text.ink { fill: var(--ink); }
+svg text.acc { fill: var(--accent); }
 .only-phone { display: none; }
 
 .foot { border-top: 0.6pt solid var(--ink); padding: 14px 0 32px; display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 12px 48px; font-size: 13.5px; line-height: 1.5; color: var(--ink-2); }
@@ -188,9 +230,10 @@ svg text.serif { font-family: var(--serif); font-weight: 400; }
 
 @media (max-width: 1080px) {
   .stage { grid-template-columns: 236px minmax(0, 1fr); gap: 0 28px; }
-  .views { grid-template-columns: minmax(0, 1fr); grid-template-areas: "mat" "lev" "chk"; }
   .titlerow { grid-template-columns: minmax(0, 1fr); }
   .lede { justify-self: start; }
+  .levs { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  #v-zoom { height: 220px; }
 }
 @media (max-width: 720px) {
   .stage { grid-template-columns: minmax(0, 1fr); grid-template-areas: "rail" "views"; gap: 0; padding-top: 16px; }
@@ -198,7 +241,6 @@ svg text.serif { font-family: var(--serif); font-weight: 400; }
   .examples { display: flex; flex-wrap: wrap; gap: 0 18px; border-top: 0; }
   .examples li { border: 0; }
   .examples button { padding: 8px 0 6px; }
-  .examples button .k { display: none; }
   .disc { max-width: 210px; margin: 0 auto; }
   .read { position: sticky; top: 0; z-index: 2; margin: 12px 0 0; padding: 8px 0 8px; order: 5; }
   .read dl { grid-template-columns: auto auto auto minmax(0, 1fr); gap: 2px 10px; }
@@ -208,12 +250,14 @@ svg text.serif { font-family: var(--serif); font-weight: 400; }
   .read dd.wide { grid-column: span 3; }
   .read .save { font-size: 13.5px; }
   .views { margin-top: 18px; }
-  .pair { grid-template-columns: minmax(0, 1fr); gap: 14px; }
-  .pair .sub { min-height: 0; }
-  .chk { grid-template-columns: minmax(0, 1fr); gap: 10px; }
-  .chk .mat { max-width: none; }
-  #v-count { min-height: 190px; }
-  #v-lev { height: 260px; }
+  .pair { gap: 0 12px; }
+  .pair .sub { display: none; }
+  .pair h3 { font-size: 12.5px; min-height: 2.5em; }
+  .exp { grid-template-columns: minmax(0, 1fr); }
+  .exp p { font-size: 15px; }
+  #v-count { height: 230px; }
+  #v-lev { height: 250px; }
+  .cells span.lab { font-size: 11.5px; padding-right: 8px; }
   h1 { white-space: normal; }
   .foot { grid-template-columns: minmax(0, 1fr); }
   .mast .date { display: none; }
@@ -235,13 +279,30 @@ svg text.serif { font-family: var(--serif); font-weight: 400; }
       <h1>Bosons on a circle</h1>
       <p class="lede">Put all <i>N</i> bosons into one real pure state, the rebit at angle <i>θ</i>: that is a
       <i>condensate</i>. Draw <i>θ</i> at random and you have a <i>mixture of condensates</i>, with one-particle
-      state <i>m</i>; the cheapest such mixture costs the roof of the first plate. Now write any state of the
+      state <i>m</i>; the cheapest such mixture costs the roof of the first page. Write any state of the
       <i>N</i> bosons as a matrix <i>G</i>, in a basis suited to the circle.
       <b class="idea">A mixture of condensates is a matrix that is constant along its diagonals; the bosons can do
-      better exactly because they are allowed matrices that are not.</b> The more bosons, the less that freedom
-      is worth: their least cost, the <i>level</i>, rises to the roof.</p>
+      better exactly because they are allowed matrices that are not.</b> That is the whole story for the
+      polynomial costs, which the bosons measure by one fixed rule; the entropy, measured by a rule that
+      changes with <i>N</i>, has its own note. The more bosons, the less the freedom is worth: their least
+      cost, the <i>level</i>, rises to the roof.</p>
     </div>
   </header>
+
+  <section class="exp" id="f-chk" aria-label="The experiment">
+    <div>
+      <h2><span class="n">1</span>Fair coins that always disagree</h2>
+      <p id="exp-text"></p>
+      <div class="erow">
+        <button class="step" id="exp-minus" type="button" aria-label="One boson fewer">−</button>
+        <span class="nv num" id="exp-n" aria-live="polite"></span>
+        <button class="step" id="exp-plus" type="button" aria-label="One boson more">+</button>
+        <button class="textbtn" id="showchk" type="button">See this state as a matrix, in plate 2 ↓</button>
+      </div>
+      <p class="tally num" id="exp-tally"></p>
+    </div>
+    <div id="v-count" role="img" aria-label="The probability of each count of bosons found in |1⟩, for the bosons' state and for the mixture of condensates"><svg></svg></div>
+  </section>
 
   <main class="stage">
     <div class="rail">
@@ -255,7 +316,9 @@ svg text.serif { font-family: var(--serif); font-weight: 400; }
       <section class="block" aria-label="The state">
         <h3 class="label">The state <i style="text-transform:none;letter-spacing:0">m</i></h3>
         <div class="disc" id="v-disc" tabindex="0" role="application" aria-label="The disc of rebit states; drag the ring or use the arrow keys to move m"><svg></svg><div class="handle" id="handle" aria-hidden="true"></div></div>
-        <p class="hint">Drag the ring. On the rim, in red: the cheapest mixture of condensates (dot area: probability).</p>
+        <p class="hint">In red on the rim, the cheapest mixture of condensates: its points, weighted by their
+        probabilities (dot area), average to <i>m</i>, and their average cost is the least possible, the roof.
+        Drag the ring, or tap inside the disc.</p>
       </section>
 
       <section class="block" aria-label="Number of bosons">
@@ -267,8 +330,8 @@ svg text.serif { font-family: var(--serif); font-weight: 400; }
       <section class="read" aria-live="polite">
         <dl>
           <dt>State</dt><dd class="num wide" id="r-m"></dd>
-          <dt>Roof</dt><dd class="num big roofv" id="r-roof"></dd>
-          <dt>Level</dt><dd class="num big" id="r-lev"></dd>
+          <dt id="r-roof-l">Roof</dt><dd class="num big roofv" id="r-roof"></dd>
+          <dt id="r-lev-l">Level</dt><dd class="num big" id="r-lev"></dd>
           <dd class="save num" id="r-save"></dd>
         </dl>
       </section>
@@ -285,21 +348,33 @@ svg text.serif { font-family: var(--serif); font-weight: 400; }
 
     <section class="views">
       <figure id="f-mat">
-        <h2><span class="n">1</span>Two matrices, one state <i style="font-weight:400" class="num" id="mat-n"></i></h2>
-        <p>Row <i>j</i> and column <i>l</i> count the bosons in the mode (|0⟩ + i|1⟩)/√2, from 0 to <i>N</i>. Each entry
-        is divided by the size a condensate gives it, so a condensate at angle <i>θ</i> becomes the matrix with
-        entries e<sup>i(<i>l</i>−<i>j</i>)<i>θ</i></sup>: it depends only on the diagonal <i>l</i> − <i>j</i>, and so does
-        every mixture. Point at an entry to read it and light its diagonal.</p>
+        <h2><span class="n">2</span><span>Two preparations, the same one-particle state <i style="font-weight:400;white-space:nowrap" class="num" id="mat-n"></i></span></h2>
+        <p>Each matrix describes one way to prepare <i>N</i> bosons with the one-particle state <i>m</i>.
+        A mixture of condensates repeats each number all along a diagonal; the bosons need not. Below,
+        one diagonal of each, as numbers: tap a dot, or use the arrow keys on a matrix, to choose another.</p>
+        <details class="more"><summary>How the matrix is made</summary>
+        <p>Row <i>j</i> and column <i>l</i> count the bosons in the mode (|0⟩ + i|1⟩)/√2, from 0 to <i>N</i>. Each
+        entry is divided by the size a condensate gives it, so a condensate at angle <i>θ</i> becomes the matrix
+        with entries e<sup>i(<i>l</i>−<i>j</i>)<i>θ</i></sup>: it depends only on the diagonal <i>l</i> − <i>j</i>,
+        and so does every mixture of condensates (whose entry on diagonal <i>d</i> is the average of e<sup>i<i>dθ</i></sup>).
+        A blank cell is an entry that is zero. A matrix constant along its diagonals is called Toeplitz.</p></details>
+        <div class="strips" id="strips" aria-live="polite">
+          <div class="head"><span class="label">One diagonal</span>
+            <button class="step" id="d-prev" type="button" aria-label="The diagonal to the left">‹</button>
+            <span class="dname num" id="d-name"></span>
+            <button class="step" id="d-next" type="button" aria-label="The diagonal to the right">›</button></div>
+          <div class="scroller" id="scroller"><div class="cells" id="cells"></div></div>
+        </div>
         <div class="pair">
           <div>
             <h3>The bosons’ cheapest state</h3>
-            <p class="sub">The least cost of <i>N</i> bosons with one-particle state <i>m</i>: the level.</p>
-            <div class="mat" id="v-G" role="img" aria-label="The matrix G of the bosons' cheapest state"><canvas></canvas></div>
+            <p class="sub" id="sub-g"></p>
+            <div class="mat" id="v-G" tabindex="0" role="img" aria-label="The matrix G of the bosons' cheapest state; arrow keys choose a diagonal and a place on it"><canvas></canvas></div>
           </div>
           <div>
             <h3 class="acc">The cheapest mixture of condensates</h3>
-            <p class="sub">The same <i>m</i>, the roof: constant along every diagonal.</p>
-            <div class="mat" id="v-T" role="img" aria-label="The Toeplitz matrix of the cheapest mixture of condensates"><canvas></canvas></div>
+            <p class="sub" id="sub-t"></p>
+            <div class="mat" id="v-T" tabindex="0" role="img" aria-label="The Toeplitz matrix of the cheapest mixture of condensates; arrow keys choose a diagonal and a place on it"><canvas></canvas></div>
           </div>
         </div>
         <p class="matnote num" id="matnote"></p>
@@ -307,20 +382,11 @@ svg text.serif { font-family: var(--serif); font-weight: 400; }
       </figure>
 
       <figure id="f-lev">
-        <h2><span class="n">2</span>The level rises to the roof</h2>
-        <p>The bosons’ least cost at <i>m</i> for every <i>N</i>, drawn against 1/<i>N</i>, so that infinitely many
-        bosons sit at the left edge. The red line is the roof. Point at a dot to choose its <i>N</i>.</p>
-        <div class="fig" id="v-lev" role="img" aria-label="The level against 1 over N, and the roof"><svg></svg></div>
-      </figure>
-
-      <figure id="f-chk">
-        <h2><span class="n">3</span>The checkerboard<button class="textbtn" id="showchk" type="button">Show in plate 1</button></h2>
-        <p>cos²<i>θ</i> at the centre, <i>m</i> = 0. A condensate pays cos²<i>θ</i> ≥ 0, the mean of <i>Z</i>⊗<i>Z</i> over
-        pairs of its bosons, so every mixture pays at least 0, the roof. The bosons’ cheapest state pays
-        <span class="num" id="chk-l"></span>: its <i>G</i> is a checkerboard of zeros.</p>
-        <div class="chk">
-          <div class="mat" id="v-C" role="img" aria-label="The matrix G of the checkerboard state"><canvas></canvas></div>
-          <div id="v-count" role="img" aria-label="How many bosons read 1 when Z is measured"><svg></svg></div>
+        <h2><span class="n">3</span><span id="lev-title">The level rises to the roof</span></h2>
+        <p id="lev-cap"></p>
+        <div class="levs">
+          <div class="fig" id="v-lev" role="img" aria-label="The level against 1 over N, and the roof"><svg></svg></div>
+          <div class="fig" id="v-zoom" role="img" aria-label="The approach to the roof, enlarged"><svg></svg></div>
         </div>
       </figure>
     </section>
@@ -330,18 +396,20 @@ svg text.serif { font-family: var(--serif); font-weight: 400; }
     <p>Everything is computed in this page. A level is a small semidefinite programme over the
     (<i>N</i>+1)×(<i>N</i>+1) state of the bosons, solved by an interior-point method; each answer carries its
     own check, a feasible state’s cost above and a bound from the dual fields below, and
-    <span id="cert">the two agree</span>. The roof and its mixture are those of the first plate. No closed
+    <span id="cert">the two agree</span>. The roof and its mixture are those of the first page. No closed
     formula is used; a test compares the page with the closed forms of the node <i>rb-bosons</i>
-    (−1/(<i>N</i>−1) or −1/<i>N</i> for the checkerboard) and with its data, computed independently.
-    The cost of <i>N</i> bosons is the average, over all pairs (for a cost of degree <i>k</i>: all sets of
-    <i>k</i>), of one operator whose value on a condensate at <i>θ</i> is <i>f</i>(<i>θ</i>). Many operators do that,
-    and the level depends on the choice: cos²<i>θ</i> uses <i>Z</i>⊗<i>Z</i>; the other polynomials use the one that
-    reads frequency <i>d</i> from diagonal <i>d</i> of <i>G</i> alone; the entropy uses the entanglement yield of the
-    node’s Statement 9.</p>
+    (−1/(<i>N</i>−1) or −1/<i>N</i> for the experiment of plate 1) and with its data, computed independently.
+    For a polynomial cost of degree <i>k</i>, the cost of <i>N</i> bosons is the average, over all sets of
+    <i>k</i> bosons, of one operator whose value on a condensate at <i>θ</i> is <i>f</i>(<i>θ</i>); a mixture of
+    condensates then pays exactly its average of <i>f</i>, never less than the roof, so only a state whose matrix is not constant along its diagonals can pay less.
+    Many operators do that, and the level depends on the choice: cos²<i>θ</i> uses <i>Z</i>⊗<i>Z</i>; the other
+    polynomials use the one that reads frequency <i>d</i> from diagonal <i>d</i> of <i>G</i> alone. The entropy is
+    different: its rule is the entanglement yield per pair of the node’s Statement 9, which changes with
+    <i>N</i> and gives a condensate less than its entanglement, and the page says only what that statement
+    and the node <i>rb-formation</i> prove about it.</p>
     <p>Convex roofs, wave 4: the rebit. Pure state at angle <i>θ</i>: cos(<i>θ</i>/2)|0⟩ + sin(<i>θ</i>/2)|1⟩;
-    <i>m</i> = <i>z</i> + i<i>x</i>; angles in multiples of π. The matrix constant along diagonals is called Toeplitz.
-    Statements: nodes <i>rb-bosons</i> (reviewed, round 1: accepted) and <i>bo-gap</i>. Set in TeX Gyre Schola and
-    League Spartan.</p>
+    <i>m</i> = <i>z</i> + i<i>x</i>; angles in multiples of π. Statements: nodes <i>rb-bosons</i> (reviewed,
+    round 1: accepted) and <i>bo-gap</i>. Set in TeX Gyre Schola and League Spartan.</p>
   </footer>
 </div>
 <script type="module" src="js/bosons-app.mjs"></script>
