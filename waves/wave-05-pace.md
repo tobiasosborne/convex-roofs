@@ -1,0 +1,6 @@
+# Pace readings, wave 5 (`bin/quota-pace`, at most every five minutes)
+
+| Time (UTC) | Claude | Codex | Gemini | Muse | Note |
+|---|---|---|---|---|---|
+| 13:23 | 9% / 12.7% (+3.7) go | 54% / 55.9% (+1.9) go | 49% / 46.3% (−2.4) hold (cache 11:49Z) | 37% / 36.5% (−0.5) go (cache 11:08Z; session 43%) | start of wave |
+| 13:25 | go | go | (not re-read) | (not re-read) | before the first three dispatches; read 2 min after the first (rule is 5 min: noted) |

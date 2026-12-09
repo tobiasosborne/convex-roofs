@@ -379,6 +379,34 @@ $a_\ell e^{-\ii\ell\theta}$ with $a_\ell=\langle\ell\vert0\dots0\rangle$, $\abs{
 $D_a=\operatorname{diag}(a_\ell)$.
 \end{description}
 
+\section{The qubit}\label{sec:qubit}
+Added in wave 5 (2026-12-09). The qubit is the second house example (\texttt{NORTHSTAR.md}); its nodes are
+\texttt{nodes/qb-*.md}. The notation is that of \texttt{nodes/rb-beyond.md}, and the rebit of
+Section~\ref{sec:rebit} is the great circle $n_y=0$ of the sphere below, with the same picture: $z$ to the
+right, $x$ up, $y$ out of the page.
+\begin{description}[leftmargin=1.2em]
+\item[Bloch vector, ball.] A qubit state is $\rho=\tfrac12(I+\mathbf r\cdot\boldsymbol\sigma)$ with
+$\boldsymbol\sigma=(X,Y,Z)$ and Bloch vector $\mathbf r=(r_x,r_y,r_z)$, $\abs{\mathbf r}\le1$: the Bloch ball.
+Bold $\mathbf r$ is a Bloch vector; the plain letter $r$ stays the rank of $\rho$ (Section~1). A rebit with
+Bloch number $m=z+\ii x$ has $\mathbf r=(x,0,z)$.
+\item[Pure qubits, the sphere.] $P(\mathbf n)=\tfrac12(I+\mathbf n\cdot\boldsymbol\sigma)$, $\abs{\mathbf n}=1$;
+in angles $\mathbf n=(\sin\vartheta\cos\varphi,\sin\vartheta\sin\varphi,\cos\vartheta)$ with vector
+$\psi(\mathbf n)=\cos(\vartheta/2)\ket0+e^{\ii\varphi}\sin(\vartheta/2)\ket1$. The rebit's $P(\theta)$ is
+$P(\mathbf n)$ with $\mathbf n=(\sin\theta,0,\cos\theta)$.
+\item[Preparations.] A preparation (ensemble measure) of $\rho$ is a probability measure $\mu$ on the
+sphere with mean $\int\mathbf n\,\dd\mu=\mathbf r$. The qubit roof is
+$\roof_f(\mathbf r)=\min\{\int f\,\dd\mu:\int\mathbf n\,\dd\mu=\mathbf r\}$, the convex roof of
+Section~2 written in the Bloch vector; its bold argument marks it. On the circle $n_y=0$ it is the roof over
+all rays, written $\roof_f$ in \texttt{rb-real}, not the rebit roof $\roof^{\R}_f(m)$.
+\item[Degree on the sphere.] Total degree in $(n_x,n_y,n_z)$, with polynomials identified when they agree
+on the sphere; equivalently the degree in the entries of $P$ (\texttt{rb-beyond}, ``Degree on the sphere'').
+\item[Spin coherent states.] $\ket{\mathbf n;N}=\psi(\mathbf n)^{\otimes N}\in\Sym^N\C^2$, the condensate of
+Section~3 for $V=\C^2$; $\Sym^N\C^2$ has dimension $N+1$ and the Dicke basis $\ket{N-j,j}$
+($N-j$ bosons in mode $0$, $j$ in mode $1$).
+\item[Sphere moment matrix.] Proposed by \texttt{qb-moments}, which fixes the symbol; until then
+\texttt{rb-beyond}, Statement~2.
+\end{description}
+
 \section{Session notation, changes, and what replaces them}\label{sec:clashes}
 \noindent The session's four projects were written separately and disagree. The right-hand column
 is binding. Changes made in version~1 are marked v1.

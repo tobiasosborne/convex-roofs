@@ -1,0 +1,73 @@
+# Wave 5 report — RUNNING
+
+Orchestrator: Claude Opus 5.5. Started 2026-12-09 13:20Z. Brief: `waves/wave-05.md` (cc0c53d).
+Dispatch log: `waves/wave-05-tasks/LOG.md`. Pace log: `waves/wave-05-pace.md`. This file is kept
+current after every result. Status lives in `dag.md`; nothing below is "proved" unless its row
+says accepted. Stop: tracks A and B have verdicts, or the user or advisor says stop, or
+2026-12-12 15:00Z.
+
+## Where things are (13:30Z)
+
+| Thing | Where | State |
+|---|---|---|
+| Track A: wave-3 drafts | `nodes/*.tex`, table below | 0 of 18 with a verdict; `an-equation`, `bo-limits` (vital) being finished by Opus |
+| Track B: qubit nodes | `nodes/qb-*.md` | `qb-moments` (vital) being written by Astra; others not started |
+| Dictionary | `dictionary.tex` § "The qubit" | added 13:24Z (orchestrator): Bloch vector `𝐫` (bold; plain `r` stays the rank), `P(𝐧)`, preparations, qubit roof `R_f(𝐫)`, degree on the sphere, spin coherent states; the rebit is `n_y = 0` |
+| Qubit summary | `qubit/summary.md` | not started |
+| Layout | `CLAUDE.md` | `qubit/` row added |
+
+**Verdicts:** none yet. **False claims found:** none yet. **Quota used:** see the end.
+
+## How to resume if stopped
+
+Read `waves/wave-05-tasks/LOG.md` (running jobs, their task files and task id suffixes). Every
+delegate saves an "Unfinished" first section if stopped. Then the queue below, in order.
+
+## Queue (the orchestrator's plan; changes are recorded under "Decisions")
+
+Track A, each: author's provider finishes (attack applied, "On the circle"), then one review by
+another provider, at most three rounds; `dag.md` and `summary/summary.tex` on each verdict.
+
+| # | Node | Author | State at start | Next |
+|---|---|---|---|---|
+| 1 | an-equation (vital) | Opus | attack applied; read-through missing | Opus finishing (13:26) → review (Astra or Muse) |
+| 2 | bo-limits (vital) | Opus | attack saved, not applied; Astra r1 stopped with no verdict | Opus revising (13:26) → review Astra |
+| 3 | bo-lastparticle-sharp | Astra | Opus r1 provisional ACCEPT, checks killed | Opus finishes r1 (another provider than Astra) |
+| 4 | bo-hbar | Opus | attack applied; one overfull line | Opus: On the circle → review |
+| 5 | rf-width | Opus | attack saved; fixes listed, not applied | Opus applies → review |
+| 6 | al-grid | Opus | attack cancelled (no file) | Opus: On the circle → review (Muse) |
+| 7 | bo-toeplitz | Opus | attack saved | Opus applies → review |
+| 8 | rf-fisher | Opus | attack stopped 'Unfinished' (nothing false) | Opus applies → review |
+| 9 | al-entropic | Opus | attack stopped 'Unfinished' (a remark false) | Opus applies → review |
+| 10 | al-flow | Opus | attack cancelled | Opus: On the circle → review |
+| 11 | sh-rates | Opus | attack cancelled | Opus: On the circle → review |
+| 12– | an-fieldfit/an-curvature, bo-locc, co-level, co-grid, co-interval, bo-rate (Astra), an-ldp, nv-novelty | various | stopped at the pause; read each file's "Unfinished" | finish → review |
+| — | nv-novelty's nine corrections to accepted nodes' prior-work remarks | Opus | — | one job |
+| — | Book changes to `rf-duality`, `bo-lift` (`waves/wave-03-tasks/book-pass-CHANGES.md`) | Opus | — | one job, then a check by another provider |
+| — | Astra referee of `explore/symplectic-2/` | Astra | — | feeds `qb-symplectic` |
+
+Track B: `qb-moments` (Astra, running) → `qb-hull` and `qb-formation` (Astra) with `qb-setup`,
+`qb-symmetry` (Opus) alongside; then `qb-bosons`, `qb-cooling` (Opus), `qb-symplectic` (Muse or
+Astra after the referee), `qb-table`; second implementation by Neon; figures and the summary
+(Opus), critiqued by Muse.
+
+## Verdicts
+
+| Node | Author | Reviewer | Rounds | Verdict |
+|---|---|---|---|---|
+
+## Claims that turned out false or were corrected
+
+## Decisions
+
+- 13:24Z: dictionary § "The qubit" written by the orchestrator (conventions only, from
+  `rb-beyond`'s notation), so that `qb-*` authors can start.
+- 13:26Z: Astra starts on `qb-moments` (track B, vital) rather than waiting to review; the first
+  track-A reviews go to Muse (on `go`) or to Astra when free.
+
+## Open
+
+## Quota
+
+Start, 13:23Z (`bin/quota-pace`): Claude weekly 9% (elapsed 12.7%, +3.7); Codex 54% (55.9%,
++1.9); Gemini 49% (46.3%, −2.4, hold; cache 11:49Z); Muse 37% (36.5%, −0.5, go; cache 11:08Z).
