@@ -8,6 +8,8 @@ one Neon, one Muse running at once.
 
 | Time (UTC) | Job | Task file | Target | Task id (suffix) | Outcome |
 |---|---|---|---|---|---|
-| 13:26 | finish an-equation (read-through, On the circle/sphere) | an-equation-fin.md | Opus | …9088efb3 | running |
+| 13:26 | finish an-equation (read-through, On the circle/sphere) | an-equation-fin.md | Opus | …9088efb3 | done 13:30; committed d1ab657; opening sentence was false ("bends up" → "bends down"), one gap in St. 3 ⟨1⟩2 closed; On the circle / On the sphere added; ready for review |
 | 13:26 | revise bo-limits after attack | bo-limits-rev.md | Opus | …44049078 | running |
 | 13:26 | author qb-moments (vital) | qb-moments.md | Astra | …09545d23 | running |
+| 13:32 | review an-equation r1 (vital) | review-an-equation-r1.md | Muse | …52b4a333 | running |
+| 13:32 | finish review bo-lastparticle-sharp r1 | review-bo-lastparticle-sharp-finish.md | Opus | …b854875b | running |

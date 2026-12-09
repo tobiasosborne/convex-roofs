@@ -30,9 +30,9 @@ another provider, at most three rounds; `dag.md` and `summary/summary.tex` on ea
 
 | # | Node | Author | State at start | Next |
 |---|---|---|---|---|
-| 1 | an-equation (vital) | Opus | attack applied; read-through missing | Opus finishing (13:26) → review (Astra or Muse) |
+| 1 | an-equation (vital) | Opus | attack applied; read-through missing | finished 13:30 (d1ab657): opening sentence false ("bends up" → "bends down"), a gap in St. 3 ⟨1⟩2 closed, On the circle/sphere added → **Muse review r1 running (13:32)** |
 | 2 | bo-limits (vital) | Opus | attack saved, not applied; Astra r1 stopped with no verdict | Opus revising (13:26) → review Astra |
-| 3 | bo-lastparticle-sharp | Astra | Opus r1 provisional ACCEPT, checks killed | Opus finishes r1 (another provider than Astra) |
+| 3 | bo-lastparticle-sharp | Astra | Opus r1 provisional ACCEPT, checks killed | **Opus finishing r1 (13:32)** |
 | 4 | bo-hbar | Opus | attack applied; one overfull line | Opus: On the circle → review |
 | 5 | rf-width | Opus | attack saved; fixes listed, not applied | Opus applies → review |
 | 6 | al-grid | Opus | attack cancelled (no file) | Opus: On the circle → review (Muse) |
@@ -57,6 +57,8 @@ Astra after the referee), `qb-table`; second implementation by Neon; figures and
 |---|---|---|---|---|
 
 ## Claims that turned out false or were corrected
+
+1. `an-equation` draft, opening paragraph: "the graph bends up in no direction" is false (its own trough example bends up vertically); it is "bends down in no direction" (author, 13:30Z). No numbered statement affected.
 
 ## Decisions
 
