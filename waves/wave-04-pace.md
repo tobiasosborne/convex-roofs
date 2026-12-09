@@ -10,3 +10,4 @@ A reading less than five minutes old counts as the check for a dispatch (the too
 | 09:14 | (09:10 reading) | | go | | Neon: review rb-toeplitz r1 |
 | ≈09:16 | (09:10 reading) | | | unknown (one job) | Muse: critic page 1 r1 |
 | 09:19:17 | go (2%/10.3%, +8.3) | go (40%/53.5%, +13.5) | go (weekly 37%/43.8%, +6.4; 5-h 12%) | go-ish: weekly 24%/34.1% (+10.1), session cap 2% | Opus: page 1 revision r1 |
+| 09:25 | (09:19 reading) | | go | | Neon: ideas |

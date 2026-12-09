@@ -18,3 +18,4 @@ Muse = `muse` `muse-wonder-full-1.0` high. At most one Neon and one Muse running
 | ≈09:16 | critic of page 1, round 1 | critic-web-roof-r1.md | Muse | …635385 | done ≈09:19; 7/10; top three: link atoms across views, open on cos²θ and a chord, merge disc+mixture and draw f(θ) |
 | 09:20 | page 1 revision after critique r1 | web-roof-r2.md | Opus | …6a8bc | running |
 | 09:25 | rb-toeplitz: apply r1 minors | rb-toeplitz-fix1.md | Astra | …c77c | running |
+| 09:25 | ideas: what the rebit list misses | ideas-neon.md | Neon | …b155 | running |
