@@ -1,9 +1,9 @@
 ---
 id: "rb-symplectic"
 title: "No phase space on a circle; the disc’s own symmetry"
-status: "draft"
-status_note: "Not yet reviewed."
-depends: "The rebit dictionary. [bo-hbar]{.node}, Statement 1 (sphere normalisation, rederived here). [fd-ensembles]{.node}, Statement 3. [rb-shape]{.node}, Statement 1. [rb-closed]{.node}, Statements 1–2. [rf-ratio]{.node}, Statement 1. [rb-toeplitz]{.node}, Statements 1–3."
+status: "accepted"
+status_note: "Round 1 accepted by Muse. Review responses below."
+depends: "The rebit dictionary. [bo-hbar]{.node}, Statement 1 (sphere normalisation, rederived here). Loustau, Hyperbolic Geometry, Theorems 8.28 and 8.34 and Proposition 8.31. [fd-ensembles]{.node}, Statement 3. [rb-setup]{.node}, Statement 1. [rb-shape]{.node}, Statement 1. [rb-closed]{.node}, Statements 1–3. [rf-ratio]{.node}, Statement 1. [rb-toeplitz]{.node}, Statements 1–3."
 source: "nodes/rb-symplectic.md"
 ---
 
@@ -40,7 +40,7 @@ Use the unit representative $v=(\cos(\theta/2),\sin(\theta/2))$. Its real perpen
 
 ::: pf
 
-Allow complex amplitudes and a second tangent $iu$ becomes available. The qubit form on vectors perpendicular to $v$ is $\varpi(u,u')=2\operatorname{Im}\langle u,u'\rangle$, so $\varpi(u,iu)=2\|u\|^2$. For $v=(\cos(\vartheta/2),e^{i\phi}\sin(\vartheta/2))$, its $\vartheta$ derivative is perpendicular to $v$ and its inner product with $\partial_\phi v$ is $i\sin\vartheta/4$. Thus $\varpi=\tfrac12\sin\vartheta\,d\vartheta\wedge d\phi$, of integral $2\pi$. Step 1 gives its real restriction. This is the phase space and normalisation of [bo-hbar]{.node}, Statement 1 (draft). There, pairing the velocity with $\varpi$ gives the derivative of the Hamiltonian. On the real circle the pairing can give only zero.
+Allow complex amplitudes and a second tangent $iu$ becomes available. The qubit form on vectors perpendicular to $v$ is $\varpi(u,u')=2\operatorname{Im}\langle u,u'\rangle$, so $\varpi(u,iu)=2\|u\|^2$. For $v=(\cos(\vartheta/2),e^{i\phi}\sin(\vartheta/2))$, the $\phi$ tangent of the ray is the projection $u_\phi=\partial_\phi v-v\langle v,\partial_\phi v\rangle$. Since $\partial_\vartheta v$ is perpendicular to $v$, we get $\langle\partial_\vartheta v,u_\phi\rangle=\langle\partial_\vartheta v,\partial_\phi v\rangle=i\sin\vartheta/4$. Thus $\varpi=\tfrac12\sin\vartheta\,d\vartheta\wedge d\phi$, of integral $2\pi$. Step 1 gives its real restriction. This is the phase space and normalisation of [bo-hbar]{.node}, Statement 1 (draft). There, pairing the velocity with $\varpi$ gives the derivative of the Hamiltonian. On the real circle the pairing can give only zero.
 
 :::
 :::
@@ -93,7 +93,7 @@ The determinant gives the distance.
 
 ::: pf
 
-Write an unnormalised matrix as $(sI+uZ+vX)/2$. Four times its determinant is $s^2-u^2-v^2$. The linear map $M\mapsto AMA^T/|\det A|$ preserves this quadratic form and its bilinear form, obtained by expanding the square of a sum. Lift $m$ to $(1,z,x)/\sqrt{1-|m|^2}$ on the sheet where the quadratic form is one and $s>0$. The bilinear form of two lifts is exactly the displayed $\cosh d$. The map carries lifts into lifts and gives $K_A$ on division by the first coordinate. This projection of the sheet is the Klein model. Its straight chords are hyperbolic lines. For example $m=\tanh u$ and $n=\tanh v$ on the real diameter have $d=|u-v|$. [Loustau, *Hyperbolic Geometry*, Theorems 8.28 and 8.34, Proposition 8.31](https://brice.loustau.eu/ressources/book.pdf#page=163)
+Write an unnormalised matrix as $(sI+uZ+vX)/2$. Four times its determinant is $s^2-u^2-v^2$. The linear map $M\mapsto AMA^T/|\det A|$ preserves this quadratic form and its bilinear form, obtained by expanding the square of a sum. Lift $m$ to $(1,z,x)/\sqrt{1-|m|^2}$ on the sheet where the quadratic form is one and $s>0$. The bilinear form of two lifts is exactly the displayed $\cosh d$. The map carries lifts into lifts and gives $K_A$ on division by the first coordinate. This projection of the sheet is the Klein model. Its straight chords are hyperbolic lines. For example $m=\tanh u$ and $n=\tanh v$ on the real diameter have $d=|u-v|$. [Loustau, *Hyperbolic Geometry*, Theorem 8.28 (projection), Proposition 8.31, Eq. (8.6) (distance), and Theorem 8.34 (chords)](https://brice.loustau.eu/ressources/book.pdf#page=162)
 
 :::
 :::
@@ -102,7 +102,7 @@ Write an unnormalised matrix as $(sI+uZ+vX)/2$. Four times its determinant is $s
 
 ::: pf
 
-Every interior $m$ is the image of the centre under $A=\sqrt{\rho(m)}$. An isometry fixing the centre preserves $|m|$ by the distance formula, then preserves all Euclidean dot products by the same formula. Its values on two perpendicular equal radii therefore determine one ordinary rotation or reflection on the whole disc. Real amplitude rotations through angle $\alpha$ rotate the Bloch disc through $2\alpha$, and $\operatorname{diag}(1,-1)$ reflects $m$ to $\bar m$. Thus every isometry occurs. Only scalars fix every real ray (test the two basis lines and their sum). Dividing matrices by nonzero scalars gives the effective group $\mathrm{PGL}(2,\mathbb R)$. The positive-determinant part is $\mathrm{PSL}(2,\mathbb R)$, obtained by choosing determinant one and identifying $A$ with $-A$. Reflections supply the other component.
+For any isometry $F$, put $A=\sqrt{\rho(F(0))}$. Since $K_A(0)=F(0)$, the isometry $G=K_{A^{-1}}\circ F$ fixes the centre. The distance from the centre determines $|m|$, so the distance formula for pairs shows that $G$ also preserves Euclidean dot products. Take the perpendicular radius vectors $r,ir$ with $0<r<1$. The images $G(r)/r,G(ir)/r$ form an orthonormal basis. The dot products of $G(m)$ with these two vectors are $z,x$, respectively, so $G$ is one rotation or reflection on the whole open disc. Real amplitude rotations through angle $\alpha$ rotate the Bloch disc through $2\alpha$, and $\operatorname{diag}(1,-1)$ reflects $m$ to $\bar m$. Thus $G$, and hence $F=K_A\circ G$, comes from a real filter. Only scalars fix every real ray (test the two basis lines and their sum). Dividing matrices by nonzero scalars gives the effective group $\mathrm{PGL}(2,\mathbb R)$. The positive-determinant part is $\mathrm{PSL}(2,\mathbb R)$, obtained by choosing determinant one and identifying $A$ with $-A$. Reflections supply the other component.
 
 :::
 :::
@@ -121,15 +121,26 @@ $$
 
 ::: proof
 
+::: {.step #p3-s1}
+
+Read the boost coefficients from the positive square root of $\rho=\rho(m)$.
+
+::: pf
+
+The identity $\rho^2-\rho+(\det\rho)I=0$ gives
+$$
+\sqrt{\rho}=\frac{\rho+\sqrt{\det\rho}\,I}{\sqrt{1+2\sqrt{\det\rho}}}.
+$$
+The numerator is positive and squaring verifies the formula. Reading off the entries gives $\alpha=\operatorname{Tr} A/2>0$ and $\beta=(A_{11}-A_{22}+2iA_{12})/2$ with $\beta/\alpha=m/(1+2\sqrt{\det\rho})=a$.
+
+:::
+:::
+
 ::: {.step .qed}
 
 ::: pf
 
-Represent a real unit amplitude by $u=e^{i\theta/2}$, so $w=u/\bar u$. A real symmetric $A$ sends $u$ to $\alpha u+\beta\bar u$, where $\alpha=\operatorname{Tr} A/2$ and $\beta=(A_{11}-A_{22}+2iA_{12})/2$. Here $\alpha>0$. The identity $\rho^2-\rho+(\det\rho)I=0$ gives
-$$
-\sqrt{\rho}=\frac{\rho+\sqrt{\det\rho}\,I}{\sqrt{1+2\sqrt{\det\rho}}}.
-$$
-The numerator is positive and squaring verifies the formula. Thus $\beta/\alpha=m/(1+2\sqrt{\det\rho})=a$. Dividing the transformed amplitude by its conjugate gives the claimed fractional linear (Möbius) map. This formula uses the rim coordinate $w$; interior mixtures follow Statement 2's weight rule.
+Represent a real unit amplitude by $u=e^{i\theta/2}$, so $w=u/\bar u$. The symmetric matrix $A$ sends $u$ to $\alpha u+\beta\bar u$. Dividing by its conjugate and using Step 1 gives $(\alpha w+\beta)/(\alpha+\bar\beta w)=(w+a)/(1+\bar a w)$, the fractional linear (Möbius) map on the rim. Interior mixtures follow Statement 2's weight rule.
 
 :::
 :::
@@ -176,7 +187,9 @@ Taking $h=f$ in Step 1 transports the entire objective.
 
 ::: pf
 
-Its factor $t_A(\rho)$ is fixed and strictly positive throughout the minimisation. The attainable pairs of mean and price form the compact convex hull of the continuous lifted rim, so each minimum exists. The feasible laws correspond in both directions. Hence the minima and every minimising law correspond, including the sole law at a pure state.
+The lifted rim consists of the points $(\cos\theta,\sin\theta,f(\theta))$ in $\mathbb R^3$. In a finite mixture with more than four positive weights these points are affinely dependent. Moving the weights along that dependence until one reaches zero preserves their sum and their mean. Repeating leaves at most four points (Carathéodory’s reduction). The hull is therefore compact, as the continuous image of four copies of the rim and the compact set of four probability weights. The mean and price of any law lie in this hull by approximation with finite mixtures.
+
+Every state has a rim ensemble by [rb-setup]{.node}, Statement 1, so the vertical slice above it is nonempty and compact and attains its lowest price. Step 1 identifies both minima and every minimising law because the factor $t_A(\rho)$ is fixed and strictly positive. This includes the sole law at a pure state.
 
 :::
 :::
@@ -185,7 +198,7 @@ Its factor $t_A(\rho)$ is fixed and strictly positive throughout the minimisatio
 
 ::: pf
 
-If $y_W(Q)=\operatorname{Tr}(WQ)$ is an affine lower plane for $f$, its pullback is $t_A(P)y_W(K_A(P))=y_{A^TWA}(P)$. The new gap is the old gap times the positive trace. Hence all contacts move back, and their convex hulls move back by Statement 2. Applying the inverse proves the converse. This transports the contact picture of [rb-shape]{.node}, Statement 1. The pullback reverses composition, $A\cdot(B\cdot f)=(BA)\cdot f$. Multiplying $A$ by a scalar $s\ne0$ multiplies the cost and roof by $s^2$, even though it induces the same disc map.
+If $y_W(Q)=\operatorname{Tr}(WQ)$ is an affine lower plane for $f$, its pullback is $t_A(P)y_W(K_A(P))=y_{A^TWA}(P)$. The new gap is the old gap times the positive trace, so the new contacts are precisely the inverse images of the old ones. Their hull consists of means of laws supported on the contacts. Step 1 carries all such laws in both directions, so $K_{A^{-1}}$ carries the whole old contact hull onto the new one. This transports the contact picture of [rb-shape]{.node}, Statement 1. The pullback reverses composition, $A\cdot(B\cdot f)=(BA)\cdot f$. Multiplying $A$ by a scalar $s\ne0$ multiplies the cost and roof by $s^2$, even though it induces the same disc map.
 
 :::
 :::
@@ -249,7 +262,7 @@ Adding an affine cost adds its value at the mean to every ensemble price. The ro
 
 ::: pf
 
-For $b>0$, equality in Jensen forces the prepared coordinate to be constant. The interior optimum is the uniquely weighted pair of rim endpoints. In the original disc the plus family has lines $y_D=h\,y_C$, and the minus family has lines $y_{S^TXS}=h\,y_C$ for varying $h$. Such a family is called a pencil. To locate its common point, write the two affine forms as linear forms on $(s,z,x)$, with $s=1$ the original disc plane. The common zero set of the two independent forms is a line through the origin, hence one point in projective coordinates. This point is outside the closed disc since $y_C>0$ there, or is a direction at infinity when the lines are parallel. At $b=0$, $D=aC$ and both costs are affine, so every law is optimal. A rim state always has its single point mass.
+For $b>0$, equality in Jensen forces the prepared coordinate to be constant. The interior optimum is the uniquely weighted pair of rim endpoints. In the original disc the plus family has lines $y_D=h\,y_C$, and the minus family has lines $y_{S^TXS}=h\,y_C$ for varying $h$. Such a family is called a pencil. Write its two affine forms as linear forms on $(s,z,x)$, with $s=1$ the original disc plane. The common point in projective coordinates is a nonzero common zero of the two forms, taken up to scaling, with $s=0$ allowed. It is unique because the independent forms have a one-dimensional common kernel. If $s\ne0$, scale to $s=1$. The point is outside the closed disc because $y_C>0$ there. If $s=0$, $(z,x)$ gives the common direction of parallel lines. At $b=0$, $D=aC$ and both costs are affine, so every law is optimal. A rim state always has its single point mass.
 
 :::
 :::
@@ -265,7 +278,7 @@ Under [H1]{.usehyp}, the logical two-qubit ray $\cos(\theta/2)|00\rangle+\sin(\t
 $$
 R_{A\cdot c}(m)=|y_{A^T X A}(\rho)|.
 $$
-The transformed cost is a scalar multiple of $c$ exactly for diagonal and antidiagonal $A$, with multiplier $|\det A|$. This includes the determinant-one boosts along the $z$ diameter, which fix the cost. The two half-discs are the maximal regions where the roof is affine.
+The transformed cost is a scalar multiple of $c$ exactly for diagonal and antidiagonal $A$, with multiplier $|\det A|$. Along the $z$ diameter the determinant-one boosts fix the cost. They come from rescaling the positive square root $A$ of Statement 3 to $A/\sqrt{\det A}$. The closed half-discs $x\ge0$ and $x\le0$ are the maximal convex regions where the roof is affine.
 
 :::
 
@@ -277,7 +290,7 @@ On a real amplitude $(r,s)$, $c=2|rs|=|\operatorname{Tr}(XP)|$.
 
 ::: pf
 
-The two-qubit coefficient matrix is $\operatorname{diag}(r,s)$, so this is the dictionary's twice-absolute-determinant formula. Averaging gives $\mathbb E|\sin\theta|\ge|\mathbb E\sin\theta|=|x|$. The two ends $w=\pm\sqrt{1-x^2}+ix$ attain equality, including their coincident limit. More generally every optimal law at $x>0$ has $\sin\theta\ge0$ almost surely, and conversely. Reverse the sign at $x<0$. At $x=0$ only the two $z$ poles can have mass. These are precisely the equality cases of the absolute-value bound. In particular there are many optimal chords inside either half-disc. The vertical diameter at the centre gives price one. The horizontal diameter gives zero. The seed’s entropy chords $x=\mathrm{constant}$ are horizontal in these same coordinates.
+The two-qubit coefficient matrix is $\operatorname{diag}(r,s)$, so this is the dictionary's twice-absolute-determinant formula. Averaging gives $\mathbb E|\sin\theta|\ge|\mathbb E\sin\theta|=|x|$. The two ends $w=\pm\sqrt{1-x^2}+ix$ attain equality, including their coincident limit. More generally every optimal law at $x>0$ has $\sin\theta\ge0$ almost surely, and conversely. Reverse the sign at $x<0$. At $x=0$ only the two $z$ poles can have mass. These are precisely the equality cases of the absolute-value bound. The roof $|x|$ equals $x$ on one closed half-disc and $-x$ on the other. On a segment joining points of opposite strict signs it vanishes at the crossing, strictly below the interpolation of the positive endpoint values. Thus any convex region of affinity lies in one closed half-disc. In particular there are many optimal chords inside either half-disc. The vertical diameter at the centre gives price one. The horizontal diameter gives zero. The entropy chords $x=\mathrm{constant}$ of [rb-closed]{.node}, Statement 3, are horizontal in these same coordinates.
 
 :::
 :::
@@ -320,9 +333,11 @@ Pull back the old polygon, its plane, and its supporting chords.
 $$
 y_{A^T(d_z Z+d_x X)A}=h\,t_A .
 $$
-For example a diagonal boost gives $n_z=(z+s)/(1+sz)$ and $n_x=sqrt{1-s^2},x/(1+sz)$, with $s=K_A(0)in(-1,1)$ for a positive diagonal $A$. This follows by multiplying the two diagonal entries and the off-diagonal entry of $
-ho$ by their respective factors. The new lines are $(d_z-hs)z+d_xsqrt{1-s^2},x=h-d_zs$. If $s d_x
-e0$, their direction varies with $h$. If $d_x=0$, they stay parallel. On a cap $cos(karccos h)$ is the degree-$k$ multiple-angle polynomial evaluated at an affine numerator divided by $t_A$, hence the roof there is rational.
+For a positive diagonal $A$, the boost gives $n_z=(z+s)/(1+sz)$ and $n_x=\sqrt{1-s^2}\,x/(1+sz)$, with $s=K_A(0)\in(-1,1)$. This follows by multiplying the two diagonal entries and the off-diagonal entry of $\rho$ by their respective factors. The new lines are
+$$
+(d_z-hs)z+d_x\sqrt{1-s^2}\,x=h-d_zs .
+$$
+If $s d_x\ne0$, their direction varies with $h$. If $d_x=0$, they stay parallel. On a cap $\cos(k\arccos h)$ is the degree-$k$ multiple-angle polynomial in $h$. Here $h$ is the ratio of an affine numerator to $t_A$, so the roof $t_A\cos(k\arccos h)$ is rational.
 
 :::
 :::
@@ -331,7 +346,7 @@ e0$, their direction varies with $h$. If $d_x=0$, they stay parallel. On a cap $
 
 ::: pf
 
-Take a positive boost as in Statement 3, with $a\ne0$, and retain its $\alpha>0$. On $|w|=1$ write $\phi=(w+a)/(1+\bar a w)$. The trace is $\alpha^2 |1+\bar a w|^2=\alpha^2(1+\bar a w)(w+a)/w$, so the new cost there is the rational function $t_A(w)(\phi^k+\phi^{-k})/2$. At the point $w=-a$ off the circle, $\phi$ has a simple zero, $t_A$ has a simple zero and $\phi^{-k}$ has a pole of order $k$. The product retains a pole of order $k-1$, because $0<|a|<1$. A trigonometric polynomial is a Laurent polynomial in $w$, with poles possible only at zero and infinity. Equality on the whole rim would give a rational identity by clearing denominators, which is impossible. The restriction of any polynomial in $z,x$ to the rim is a Laurent polynomial too, ruling out a global polynomial roof. A scalar multiple of a boost changes only the scale. An orthogonal factor acting after a boost changes the harmonic to $\cos(\pm k\theta+\delta)$, with nonzero coefficients of both powers, so the same pole persists. If $A^T A$ is scalar, the action is a rotation or reflection with a constant multiplier and preserves polynomiality.
+Take a positive boost as in Statement 3, with $a\ne0$, and retain its $\alpha>0$. On $|w|=1$ write $\phi=(w+a)/(1+\bar a w)$. The trace is $\alpha^2 |1+\bar a w|^2=\alpha^2(1+\bar a w)(w+a)/w$, so the new cost there is the rational function $t_A(w)(\phi^k+\phi^{-k})/2$. At $w=-a$ off the circle, $\phi^{-k}$ has a pole of order $k$, meaning that the power of $w+a$ left in the denominator after cancellation is $k$. Since $0<|a|<1$, both $\phi$ and $t_A$ have a simple zero there. Thus $t_A\phi^k$ vanishes there and $t_A\phi^{-k}$ retains a pole of order $k-1$. A trigonometric polynomial is a Laurent polynomial in $w$, a finite sum of integer powers of $w$, with poles possible only at zero and infinity. Equality on the whole rim would give a rational identity by clearing denominators, which is impossible. The restriction of any polynomial in $z,x$ to the rim is a Laurent polynomial too, ruling out a global polynomial roof. A scalar multiple of a boost changes only the scale. An orthogonal factor acting after a boost changes the harmonic to $\cos(\pm k\theta+\delta)$, with nonzero coefficients of both powers, so the same pole persists. If $A^T A$ is scalar, the action is a rotation or reflection with a constant multiplier and preserves polynomiality.
 
 :::
 :::
@@ -363,7 +378,7 @@ Absorb the denominator into the law.
 
 ::: pf
 
-Set $d\nu=d\mu/q$. This is a finite positive measure since $\min q>0$. Its mass $b_0$ is free. Its moments give exactly the three constraints by [rb-toeplitz]{.node}, Statement 2, and its integral of $p$ is the original price. Conversely that statement represents any feasible list by such a positive measure. Then $d\mu=q\,d\nu$ has mass one, mean $m$, and the stated price. These two constructions give equality including attainment. In plane language, a candidate affine $y$ lies below the cost exactly when $p-yq$ is nonnegative, so the square-factor test of [rb-toeplitz]{.node}, Statement 1, gives the same degree bound.
+Set $d\nu=d\mu/q$. This is a finite positive measure since $\min q>0$. Its mass $b_0$ is free. Its moments give exactly the three constraints by [rb-toeplitz]{.node}, Statement 2, and its integral of $p$ is the original price. Conversely that statement represents any feasible list by such a positive measure. Then $d\mu=q\,d\nu$ has mass one, mean $m$, and the stated price. The two problems therefore have the same attainable prices. Since $p/q$ is continuous, the compact hull in Step 2 of Statement 4 gives a minimising $\mu$ at every $m$. The moments of $d\mu/q$ attain the matrix minimum. In plane language, a candidate affine $y$ lies below the cost exactly when $p-yq$ is nonnegative, so the square-factor test of [rb-toeplitz]{.node}, Statement 1, gives the same degree bound.
 
 :::
 :::
@@ -397,7 +412,7 @@ The filtering law of [fd-ensembles]{.node}, Statement 3, already transports all 
 | Rational moment programme against the closed form, both polygons | $8.315\times10^{-9}$ |
 | General rational moment programme against atom LP | $7.795\times10^{-8}$ |
 
-The run also checks the sphere area coefficient, invariance of hyperbolic distance, the rim map, inverse weights, concurrence’s zero-ray counterexample, a proportional ratio numerator, and the polygon interior, side, cap and pure rim. For an off-grid pure input its exact atom was included in the LP. The rational moment constraints at a pure input were checked directly on its one-atom moments. The comparisons above are floating-point results. Separate exact polynomial cancellation for $A=\operatorname{diag}(2,1)$ leaves a pole at $w=-1/3$ of order 2 for the triangle and 3 for the square. Statements 1–8 have analytic arguments and await independent review.
+The run also checks the sphere area coefficient, invariance of hyperbolic distance, the rim map, inverse weights, concurrence’s zero-ray counterexample, a proportional ratio numerator, and the polygon interior, side, cap and pure rim. For an off-grid pure input its exact atom was included in the LP. The rational moment constraints at a pure input were checked directly on its one-atom moments. The comparisons above are floating-point results. Separate exact polynomial cancellation for $A=\operatorname{diag}(2,1)$ leaves a pole at $w=-1/3$ of order 2 for the triangle and 3 for the square.
 
 :::
 
@@ -408,3 +423,12 @@ $t_A$ and $K_A$ denote the trace and the normalised state for a real filter in t
 ## Is this the natural form?
 
 Keep the mass attached to the ray. An ensemble then consists of positive matrices that add to the state, and one linear operation sends every summand to $A(pP)A^T$. Reading off its trace gives the new mass. Reading off its ray gives the new endpoint. That single operation accounts for both the change of price and the motion of the drawing.
+
+## Review r1: responses
+
+1. Statement 7 restores the diagonal boost formulas and displays the equation of the transported line.
+2. Statement 2 cites the locally checked projection, distance and chord results of Loustau. Its last step composes an arbitrary isometry with the inverse boost and recovers both coordinates from dot products.
+3. Statement 5 defines the common projective point of a pencil, including parallel lines. Statement 7 defines Laurent polynomials and explains how to read the order of a pole after cancellation.
+4. Statement 4 reduces the lifted hull to mixtures of at most four points. Its law transport carries every contact hull, and its attainment argument supplies the minimiser in Statement 8.
+5. Statement 6 gives the determinant-one rescaling and shows why a convex region of affinity for concurrence lies in one closed half-disc.
+6. Statement 1 projects the phase derivative onto the perpendicular space. Statement 3 now computes the square root in a numbered step before taking the rim ratio.

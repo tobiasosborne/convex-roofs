@@ -3,7 +3,7 @@ id: "rb-real"
 title: "Rebit roof against qubit roof"
 status: "accepted"
 status_note: "Revised after round 1. Awaiting round 2."
-depends: "[rb-setup]{.node}, Statement 1. [rf-duality]{.node}, Statements 1 and 3. [rf-ratio]{.node}, Statements 1–2. [rf-flat]{.node}, Statements 1–2. Dictionary entries on the rebit and on witnesses."
+depends: "[rb-setup]{.node}, Statement 1. [rf-duality]{.node}, Statements 1 and 3. [rf-ratio]{.node}, Statements 1–2. [rf-flat]{.node}, Statements 1–2. [rb-formation]{.node}, Statement 1 (entropy chord weights). Dictionary entries on the rebit and on witnesses."
 source: "nodes/rb-real.md"
 ---
 

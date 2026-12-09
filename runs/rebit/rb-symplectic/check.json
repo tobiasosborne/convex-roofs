@@ -5,7 +5,7 @@
   "regular_rim_atoms": 8192,
   "lp_feasibility_tolerance": 1e-09,
   "sdp_tolerance": 1e-08,
-  "git_head": "b6cfa54",
+  "git_head": "f28597b",
   "checks": {
     "sphere_area_coefficient": {
       "trials": 1,
