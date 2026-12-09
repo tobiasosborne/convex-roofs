@@ -11,7 +11,7 @@ says accepted. Stop: tracks A and B have verdicts, or the user or advisor says s
 | Thing | Where | State |
 |---|---|---|
 | Track A: wave-3 drafts | `nodes/*.tex`, table below | 1 of 18 with a verdict: `an-equation` (vital) **accepted** (Muse r1); `bo-limits` (vital) being revised by Opus |
-| Track B: qubit nodes | `nodes/qb-*.md` | `qb-moments` (vital) being written by Astra; others not started |
+| Track B: qubit nodes | `nodes/qb-*.md` | `qb-moments` (vital) **draft** (Astra, e6f8a7f; review waits for a reviewer: Muse and Neon on hold, Opus slots full); `qb-formation` (vital) being written by Astra (13:46); others not started |
 | Dictionary | `dictionary.tex` § "The qubit" | added 13:24Z (orchestrator): Bloch vector `𝐫` (bold; plain `r` stays the rank), `P(𝐧)`, preparations, qubit roof `R_f(𝐫)`, degree on the sphere, spin coherent states; the rebit is `n_y = 0` |
 | Qubit summary | `qubit/summary.md` | not started |
 | Layout | `CLAUDE.md` | `qubit/` row added |
@@ -62,6 +62,8 @@ Astra after the referee), `qb-table`; second implementation by Neon; figures and
 1. `an-equation` draft, opening paragraph: "the graph bends up in no direction" is false (its own trough example bends up vertically); it is "bends down in no direction" (author, 13:30Z). No numbered statement affected.
 
 ## Decisions
+
+- 13:46Z: Astra goes to `qb-formation` (vital, the headline of track B) before `qb-hull`; `qb-moments`' review goes to the first free reviewer of another provider (Opus if Muse and Neon stay on hold).
 
 - 13:38Z: minors of a round-1 ACCEPT that are wording only are applied by the orchestrator (rule 9: fixed without another review), to keep Opus slots for authors.
 
