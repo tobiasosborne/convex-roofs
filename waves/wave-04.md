@@ -243,3 +243,47 @@ note it in the report and go on. Do not wait for an answer; the advisor steers y
 - Jargon. Toeplitz, Verblunsky, Fejér–Riesz, Monge–Ampère are names given once, in passing; the
   statement is made in elementary terms and proved on the page.
 - Breadth before the first showing exists.
+
+## Amendment, 10:20Z: what generalises (the user's question)
+
+The user, after reading the summary: "the circle case is so nice, and the solution is really
+elegant. I really wonder what generalises here. My intuition would suggest that a convex roof of
+any (semi)algebraic set ought to be solvable in a similar fashion... The sphere case (qubit) is
+presumably very close: what takes the role of the toeplitz matrix for the sphere".
+
+One more node, `rb-beyond`, author Astra, and from it the closing section of the paper, "What
+generalises". The advisor's answer to the user, all from memory or derived in one sitting, so
+every line is a lead to prove or to read locally, not a fact:
+
+1. The Toeplitz matrix is the matrix of second moments of the functions `1, w, …, w^k` under
+   the measure. On any compact set cut out by polynomials the same matrix exists (entries are
+   moments, linear relations come from the equations of the set), and its positivity describes
+   the measures exactly when every nonnegative polynomial of that degree on the set is a sum of
+   squares. On the circle that is the Fejér–Riesz lemma, at every degree.
+2. On the sphere the matrix of second moments of the Bloch-degree-`j` functions is, up to a
+   fixed change of basis, the partial transpose of the `2j`-boson state `∫ P^{⊗2j} dμ` across
+   `j | j`. So the sphere's Toeplitz condition is: positive, and positive after partial
+   transposition. Mixed monomials in `ψ` and `ψ̄` are the antiparticles of `fd-fock`.
+3. Degree 2, proved on the back of an envelope: for `f(n) = a + b·n + nᵀQn` on the Bloch sphere,
+   the second moment is `C = rrᵀ + (1 − |r|²)D` with `D ⪰ 0`, `Tr D = 1` (the twin of
+   `c₂ = m² + (1 − |m|²)γ₂`), so `R_f(r) = a + b·r + rᵀQr + (1 − |r|²) λ_min(Q)`, attained on
+   the chord through `r` along the lowest eigenvector of `Q`. Exactness is "positive partial
+   transpose implies separable" for two qubits, or the S-lemma. Prior work to read: Osborne,
+   "Entanglement measure for rank-2 mixed states", PRA 72, 022309 (2005), whose tangle formula
+   has this shape; `rf-ratio` for the variance.
+4. Degree 3 on the sphere should also be exact (symmetric three-qubit states with positive
+   partial transpose are separable: Eckert, Schliemann, Bruß, Lewenstein 2002), degree 4 not
+   (Tura et al. 2012, symmetric four-qubit entangled states with positive partial transposes).
+   Then the fix is more bosons: positive-partial-transpose symmetric extensions (Doherty,
+   Parrilo, Spedalieri; this is the relaxation of Tóth, Moroder and Gühne, and Lasserre's
+   hierarchy). Scheiderer (2006) is remembered as proving that on a smooth compact surface
+   every nonnegative polynomial is a sum of squares with no bound on the degrees, which would
+   give a finite exact level for every polynomial cost on a qubit; in dimension three and up
+   this fails (Scheiderer 2000), in line with the hardness of formation (Huang 2014).
+5. Hilbert 1888 is the boundary: nonnegative = sum of squares at the same degree only in one
+   variable, for quadratics, and for quartics in three variables. Laraki and Lasserre 2008
+   compute convex envelopes by moments.
+
+The node proves 3 in full, states 2 with proof, and for 4 and 5 says what the literature
+proves, read locally and cited by number, with the smallest counterexample where exactness
+stops. It makes no claim about `d ≥ 3` beyond what is read.
