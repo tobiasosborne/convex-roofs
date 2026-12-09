@@ -1,0 +1,65 @@
+WEBVTT
+
+1
+00:00:09.800 --> 00:00:15.600
+A rebit is a qubit with real amplitudes. Its states fill a disc; its pure states form the rim.
+
+2
+00:00:15.700 --> 00:00:22.100
+One state, mixed from pure states on the rim: from two, from three, from a spread over the whole circle.
+
+3
+00:00:24.000 --> 00:00:28.600
+Give each pure state a cost. Which way of mixing is cheapest?
+
+4
+00:00:31.600 --> 00:00:37.600
+Lift the rim to the height of the cost. A mixture is an average of points of this curve.
+
+5
+00:00:40.200 --> 00:00:49.200
+The cheapest mixture of each state lies on the lowest skin under the curve. That skin is the roof.
+
+6
+00:00:53.800 --> 00:01:00.200
+From above, the roof cuts the disc into chords and flat polygons with corners on the circle.
+
+7
+00:01:00.400 --> 00:01:09.400
+To mix a state most cheaply, find its piece, and mix the ends of its chord — or the corners of its polygon.
+
+8
+00:01:14.200 --> 00:01:21.400
+A plane held under the curve, touching it, proves no mixture of this state can cost less.
+
+9
+00:01:22.000 --> 00:01:33.000
+Subtract the plane: the gap between cost and plane is a square, |q|². It is zero exactly at the pure states to mix.
+
+10
+00:01:35.600 --> 00:01:42.000
+A mixture is more than the roof needs. For a cost of degree four, five numbers decide everything.
+
+11
+00:01:42.200 --> 00:01:49.200
+They fill a matrix that is constant along its diagonals. The roof is the cheapest such matrix.
+
+12
+00:01:51.000 --> 00:01:57.600
+For one cost — the entropy of a measurement — the roof is an old friend: the entanglement of formation.
+
+13
+00:01:57.800 --> 00:02:03.300
+It depends on the height x alone. Two states at one height share one roof.
+
+14
+00:02:06.000 --> 00:02:14.600
+Now prepare N bosons together, each pair feeling the same cost. If every particle sits in a state on the rim, their joint state is this same matrix.
+
+15
+00:02:14.800 --> 00:02:23.400
+But bosons need not share one rim state. Let the diagonals vary, and at the centre they do better than any mixture: a checkerboard no mixture can make.
+
+16
+00:02:23.800 --> 00:02:32.400
+The advantage is the level below the roof. As N grows it climbs back, step by step, and the roof is its limit.
