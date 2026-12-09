@@ -73,7 +73,7 @@ Muse = `muse` `muse-wonder-full-1.0` high. At most one Neon and one Muse running
 | 10:50 | page 2 round 3 (final): three changes | web-bosons-r3.md | Opus | …8325 | done: three changes, each with a test failing on r2; single file rules 1–9 |
 | 10:51 | film round 2: four blocking + others | film-r2.md | Opus | …a77 | done (e68ef52): four blocking fixed; frame-level check in make.py (4980 frames, 0 problems; it found five more faults); caption rule tightened |
 | 10:51 | review rb-schur r2 | review-rb-schur-r2.md | Muse | …d0 | done: ACCEPT r2 (major resolved; all minors and nits fixed; one new minor) |
-| ≈10:52 | paper v1 "Convex roofs on a circle" | paper-1.md | Opus | …a70e | running |
+| ≈10:52 | paper v1 "Convex roofs on a circle" | paper-1.md | Opus | …a70e | done (ebdea10): 35 pages, eight figures, 0 warnings, 839 formulas pass fidelity, single file rules 1–9; five pipeline faults reported |
 | ≈10:52 | critic of figures 4–6, round 1 | critic-fig4-r1.md | Astra | …9e13 | done: schur-discs 5/10, boson-matrix 7/10, cooling 7/10; labels too small at journal width; all numbers confirmed independently |
 | 10:54 | review rb-real r2 | review-rb-real-r2.md | Muse | …5776995 | done: ACCEPT r2 (all resolved; one new nit) |
 | 10:58 | review rb-beyond r2 (Neon: the tool says go) | review-rb-beyond-r2.md | Neon | …f8 | done: ACCEPT r2 (all resolved; own checks of Statements 1–3 incl. exact 16D arithmetic; Horodecki Thm 3 says what is used) |
@@ -85,3 +85,4 @@ Muse = `muse` `muse-wonder-full-1.0` high. At most one Neon and one Muse running
 | 11:08 | page 3 round 3 (final): three changes | web-cooling-r3.md | Opus | …8f68 | running |
 | 11:09 | rb-symplectic: apply r1 minors; rb-real depends nit | rb-symplectic-fix1.md | Astra | …85fd | running |
 | 11:10 | critic of film, round 2 (Astra: Muse on hold) | critic-film-r2.md | Astra | …299f | running |
+| 11:14 | independent reading of paper v1 (Astra: Muse on hold) | read-paper-1.md | Astra | …02e4 | running |
