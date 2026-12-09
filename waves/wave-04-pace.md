@@ -36,3 +36,4 @@ A reading less than five minutes old counts as the check for a dispatch (the too
 | 11:07:26 | go (7%/11.4%, **+4.4**, falling) | go (49%/54.5%, +5.5) | go (+0.2) | go (+0.2) | Opus: page 3 round 3. Claude falling ≈1 pt per 15 min: after the paper, film and figures, no new Opus job beyond fixes |
 | 11:09:16 | (11:07 reading) | go | go (+0.2) | **hold** (weekly −1.8; session 43%/38%) | Astra: film critique r2 (Muse on hold) |
 | 11:14:47 | go (7%/11.5%, +4.5) | go (50%/54.6%, +4.6) | go (+0.2) | hold (−1.7) | Opus: film round 3 |
+| 11:22:34 | go | go | go (T3 cache 10:24) | hold (T3 cache 11:08) | Astra: page 3 critique r3 (Opus work, Muse on hold). Paper v2 on Opus was dispatched at ≈11:20 on the 11:14 reading (within five minutes of none newer; noted) |

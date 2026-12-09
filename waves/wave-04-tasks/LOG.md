@@ -82,8 +82,10 @@ Muse = `muse` `muse-wonder-full-1.0` high. At most one Neon and one Muse running
 | 11:01 | critic of page 3, round 2 | critic-web-cooling-r2.md | Astra | …8d | done: 8/10 CHANGES (#4 partly: entropy width at π; new: corner highlight at the square centre; 360 px clipping of endpoint weights) |
 | 11:01 | page 2: fix clipping at 360 px (advisor's request) | web-bosons-clip.md | Opus | …a0 | done: readout two columns, strip wraps; browser check 2298 failures → 0 over 72 states; desktop byte-identical |
 | 11:01 | figures 4–6 round 2 | fig-5.md | Opus | …9f | done: all six findings; smallest text 7.0 pt at journal width; deterministic |
-| 11:08 | page 3 round 3 (final): three changes | web-cooling-r3.md | Opus | …8f68 | running |
+| 11:08 | page 3 round 3 (final): three changes | web-cooling-r3.md | Opus | …6f68 | done: blockers 4, 8, 9 fixed with tests that fail on r2 (well at π now tested as a parabola per contact; corner dots by column; two-line end labels); 16 probe checks fail on r2, pass now; 33/33 page tests; two small items left open in README |
 | 11:09 | rb-symplectic: apply r1 minors; rb-real depends nit | rb-symplectic-fix1.md | Astra | …85fd | done: six findings; Loustau read locally; 38 comparisons reproduce; rb-real depends fixed; node accepted |
 | 11:10 | critic of film, round 2 (Astra: Muse on hold) | critic-film-r2.md | Astra | …299f | done: 8/10 CHANGES; all round-1 blockers resolved; two new (visible weights sum to 2 in a blend at 0:18; a caption calls the roof a matrix at 1:42) |
-| 11:14 | independent reading of paper v1 (Astra: Muse on hold) | read-paper-1.md | Astra | …02e4 | running |
+| 11:14 | independent reading of paper v1 (Astra: Muse on hold) | read-paper-1.md | Astra | …02e4 | done: NOT READY (3 blockers: §9 real density matrices, §10 quadratic contacts, §13 compactness and convergence hypotheses; 6 majors; 4 minors); checker matched 41 table values, 2885 roof rows |
 | 11:15 | film round 3 (final): two changes | film-r3.md | Opus | …b2 | running |
+| ≈11:20 | paper v2 after the reading | paper-2.md | Opus | …a80e | running |
+| 11:23 | page 3 critique round 3 (last) | critic-web-cooling-r3.md | Astra | …7ebb | running |

@@ -413,6 +413,48 @@ solver against dual Newton 7.8·10⁻¹⁶); `node print/check/single.mjs`; `blo
 `cooling-cost-wells-off.png` (−0.35 + 0.6i, the upper corner in focus) and `cooling-cost-q4-edge.png`
 (the quartic at 0.6 − 0.1i, τ = 10⁻⁴); no console errors, no outside requests, no sideways scroll.
 
+## Cooling, critique r2: what changed
+
+Round 3 (the last, CLAUDE.md rule 9) against `reviews/critic-web-cooling-r2.md` (8/10, three blocking). Each
+change has a test that fails on the r2 page and passes now: the Node test is section 7 of
+`test/rebit/web/cooling.test.mjs` (run on the r2 maths by `scratch/rebit-web-cooling/r3/before-js/`, output
+`r3/block4-r2.txt`); the browser probe is `scratch/rebit-web-cooling/r3/probe.py` (r2 page `r3/before.html`:
+16 failures, `r3/probe-r2.txt`; this page: 0, `r3/probe-r3.txt`).
+
+1. **The width of a peak (r1 #4, blocking).** The page asked a floating-point g″ whether a well is a parabola,
+   and `tan(π/2)` is finite in floating point, so at *m* = −0.2 the entropy's peak at π was labelled
+   "√(τ/g″) = 0.001 wide". Now `cooling.mjs` decides per contact (`quadraticWell`, a field `quad` on each
+   contact): g″ must be finite and positive *and* the well's second differences at two step sizes must agree
+   with it. The label and the caption read that field. Where the well is not a parabola (the entropy at 0 and
+   π, its whole real axis) the label says "well not a parabola: the node does not say how wide", and the
+   caption no longer calls those peaks narrower (the node does not say so). Across all six costs on the
+   0.05 grid only those real-axis contacts change (`r3/quadwells.mjs`).
+2. **The square's four end dots (new #8, blocking).** Pointing at an end dot of plate 4 now finds the dot by
+   its column and its height (all four heights are equal at the centre); on the labels it still goes by
+   height. The probe points at each of the four dots and tabs to each point's button, and checks that point,
+   and only it, is lit in plates 1, 2 and 4 and the list.
+3. **End labels on a phone (new #9, blocking).** The end labels of plate 4 take two lines, number first
+   ("0.33 each" / "two corners", "0.42" / "at 0.31π"), at every width: on the desktop they also ran past the
+   plate ("four corners · ¼ ea…"). The probe measures every text of plates 2–4 against its plate and the
+   viewport at 320, 360, 390 and 1280 px, light and dark, for eleven states of all six costs at two
+   temperatures. It also found the width label of plate 2 running off the left edge at 320–360 px (as in r2);
+   that label is now placed on whichever side of its peak it fits.
+4. **One-line fixes of r2.** #5: on a chord the plate-3 caption now says the second term is numerical, as its
+   key does. #10: plate 1's caption says a dot is never drawn smaller than visible.
+
+Open (non-blocking, not one-line): on the quartic at the right edge, the "infinite-temperature limit" label
+of plate 2 can overlap "uniform"; hovering coincident *lines* in plate 4 (as opposed to their end dots) at the
+square's centre still lights the first of them, since the lines are one drawn curve there (the end dots and
+the buttons pick each point).
+
+**Checks (2026-12-09).** `node rebit/web/build.mjs cooling`; `node --test test/rebit/web/roof.test.mjs
+test/rebit/web/bosons.test.mjs test/rebit/web/cooling.test.mjs` (33/33; cooling 9/9); `node
+print/check/single.mjs` (all pages, rules 1–9); the critic's four round-2 probes copied to
+`scratch/rebit-web-cooling/r3/critic/` (paths only changed): `links.json` gives "well not a parabola" at ±0.2,
+each end dot lights its own angle, the phone labels end at 323 of 360 px, and the reference errors are
+unchanged; `shoot.py` retook `shots/cooling-*.png` (no console errors, no outside requests, no sideways
+scroll; the r2 shots are kept in `scratch/rebit-web-cooling/shots-r2/`).
+
 ## Page 2, critique r1: what changed
 
 The critique is `reviews/critic-web-bosons-r1.md` (Astra, 6/10). The three blocking findings are fixed, each

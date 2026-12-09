@@ -135,7 +135,8 @@ export function checkWeights(w, ts, mx, my, tol = 1e-9) {
 }
 
 // The contacts of the roof's plane at m, the width of each well, and the weights cooling selects.
-// Returns { roof, contacts: [{ t, g2, A, w, lo, hi }], tie, H, ok, certified, wOk }:
+// Returns { roof, contacts: [{ t, g2, quad, A, w, lo, hi }], tie, H, ok, certified, wOk }:
+//   quad = the well at t is a parabola at the bottom (quadraticWell);
 //   w = selected cold weight; [lo, hi] = the range of that weight over all optimal mixtures;
 //   tie = more than one optimal mixture; H = Σ w log(w/A) (the τ-coefficient of the price);
 //   certified = the roof's two bounds agree (else no contacts, and nothing of the cold limit is drawn);
@@ -152,9 +153,9 @@ export function coldLimit(cost, mx, my, hull = null) {
   ts = ts.map(wrap).sort((p, q) => p - q);
   const C = ts.map((t) => {
     const g2 = cost.d2(t) + P.b1 * Math.cos(t) + P.b2 * Math.sin(t);
-    return { t, g2, A: g2 > 0 ? 1 / Math.sqrt(TAU * g2) : Infinity, w: 0, lo: 0, hi: 0 };
+    return { t, g2, quad: quadraticWell(cost, P, t, g2), A: g2 > 0 ? 1 / Math.sqrt(TAU * g2) : Infinity, w: 0, lo: 0, hi: 0 };
   });
-  const quad = C.every((c) => c.g2 > 1e-6 && c.g2 < 1e6);  // quadratic wells only (the entropy at 0, π is not)
+  const quad = C.every((c) => c.quad);  // quadratic wells only (the entropy at 0, π is not)
   const used = (c) => roof.atoms.find((A) => Math.abs(Math.atan2(Math.sin(c.t - A.t), Math.cos(c.t - A.t))) < 1e-4);
   let tie = false, sel = null;
   if (C.length >= 4 && roof.atoms.length >= 2 && insideStrictly(C.map((c) => c.t), mx, my)) {
@@ -171,6 +172,18 @@ export function coldLimit(cost, mx, my, hull = null) {
   let H = 0;
   for (const c of C) if (c.w > 0) H += c.w * Math.log(c.w / c.A);
   return { roof, contacts: C, tie, H: wOk ? H : NaN, ok: quad && wOk, certified: true, wOk };
+}
+
+// Is the well of g = f − plane at its zero t a parabola at the bottom (g ≈ ½ g2 (θ − t)², g2 > 0 finite),
+// the hypothesis of the node's √τ width and of A = (2π g″)^{-1/2}? The derivative g2 alone cannot say: at
+// a zero where g″ is infinite (the entropy at 0 and π, where g ~ θ² log(1/θ)) a floating-point g″ can
+// come out finite (tan(π/2) is 1.6·10¹⁶ in floating point). So the well is also measured: its second
+// differences 2g(t ± h)/h² at h = 10⁻³ and 3·10⁻³ must both agree with g2 to 2 % (for a smooth cost
+// they differ from it by about h² g⁗/12; for θ² log(1/θ) by the change of log(1/h), about 15 %).
+export function quadraticWell(cost, P, t, g2) {
+  if (!(g2 > 1e-6 && g2 < 1e6)) return false;
+  const g = (u) => cost.f(u) - P.a - P.b1 * Math.cos(u) - P.b2 * Math.sin(u);
+  return [1e-3, 3e-3].every((h) => Math.abs((g(t + h) + g(t - h) - 2 * g(t)) / (h * h) / g2 - 1) < 0.02);
 }
 
 // Is m strictly inside the convex polygon with corners at these angles (sorted)?

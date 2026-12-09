@@ -29,13 +29,17 @@
 //    certified to 10⁻⁹ and every set of cold weights is a mixture with mean m; the unequal wells at
 //    m = −0.35 + 0.6i select weights with mean m, the largest at the upper corner (≈ 0.617); the four-corner
 //    solver agrees with Newton's method on the dual wherever both run (10⁻⁸).
+// 7. Critique r2 (reviews/critic-web-cooling-r2.md), finding 4 (failed on the r2 page: the contact objects had no
+//    per-well test, and the page's own test read the entropy's floating-point g″ at π as finite): the entropy at
+//    m = ±0.2 (and on its whole real axis) touches at 0 and π, and neither well counts as a parabola at the
+//    bottom, so the page states no √τ width there; every contact of the five trigonometric costs on the grid does.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, existsSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { EXAMPLES, trigCost, buildHull, specPoints } from "../../../rebit/web/js/roof.mjs";
-import { costGrid, fitGibbs, densityAt, coldLimit, arcMasses, leadingGap, vonMises, vonMisesK, WELLS, hullsOf, checkWeights, maxEntWeights, ROOF_TOL } from "../../../rebit/web/js/cooling.mjs";
+import { costGrid, fitGibbs, densityAt, coldLimit, arcMasses, leadingGap, vonMises, vonMisesK, WELLS, hullsOf, checkWeights, maxEntWeights, ROOF_TOL, quadraticWell } from "../../../rebit/web/js/cooling.mjs";
 import { inlineMaths, inlineApp } from "../../../rebit/web/build.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "../../..");
@@ -229,4 +233,36 @@ test("critique r1, findings 1 and 2: every roof certified, every set of cold wei
   }
   assert.ok(dual < 1e-8, `four corners vs dual Newton: ${dual}`);
   console.log(`  ${n} states, all certified; ${ties} ties; four-corner vs dual ${dual.toExponential(1)}`);
+});
+
+// 7 ─────────────────────────────────────────────────────────────────────────────────────────────
+test("critique r2, finding 4: a width only where the well is a parabola at the bottom", () => {
+  const { cost, hull } = get("ent"), H = hullsOf(cost, hull);
+  for (let x = -0.95; x <= 0.95 + 1e-9; x += 0.05) {
+    const C = coldLimit(cost, x, 0, H);
+    assert.ok(C.certified, `entropy at ${x}: roof`);
+    for (const c of C.contacts) {
+      const d = Math.min(Math.abs(Math.sin(c.t / 2)), Math.abs(Math.cos(c.t / 2)));
+      assert.ok(d < 1e-6, `entropy at ${x}: contact ${c.t} not at 0 or π`);
+      assert.equal(c.quad, false, `entropy at ${x}: the well at ${c.t} (g″ read as ${c.g2}) is not a parabola`);
+    }
+    assert.equal(C.ok, false, `entropy at ${x}: the node's quadratic-well rule does not apply`);
+  }
+  // off the real axis the entropy's contacts are smooth points, and their wells are parabolas
+  for (const [x, y] of [[-0.3, 0.5], [0.35, 0.2], [0, 0.6]]) {
+    const C = coldLimit(cost, x, y, H);
+    assert.ok(C.contacts.length && C.contacts.every((c) => c.quad === true), `entropy at ${x},${y}: ${C.contacts.map((c) => c.g2)}`);
+  }
+  for (const key of ["sq", "c3", "c4", "q4", "wells"]) {
+    const { cost: f, hull: h } = get(key), Hf = hullsOf(f, h);
+    for (let x = -0.9; x <= 0.9 + 1e-9; x += 0.15) for (let y = -0.9; y <= 0.9 + 1e-9; y += 0.15) {
+      if (Math.hypot(x, y) > 0.95) continue;
+      for (const c of coldLimit(f, x, y, Hf).contacts) assert.equal(c.quad, true, `${key} at ${x},${y}: well at ${c.t}, g″ ${c.g2}`);
+    }
+  }
+  // the test itself: a parabola passes, θ² log(1/θ) does not
+  const par = { f: (t) => 1 - Math.cos(t) }, flat = { a: 0, b1: 0, b2: 0 };
+  assert.ok(quadraticWell(par, flat, 0, 1));
+  const steep = { f: (t) => { const u = Math.abs(Math.sin(t / 2)); return u ? -u * u * Math.log(u) : 0; } };
+  assert.ok(!quadraticWell(steep, flat, 0, 52), "a well steeper than a parabola, read with a finite g″");
 });

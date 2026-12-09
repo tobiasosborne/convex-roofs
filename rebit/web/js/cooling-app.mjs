@@ -351,9 +351,11 @@ import { costGrid, fitGibbs, densityAt, coldLimit, hullsOf, nearest, arcMasses, 
       // the tallest peak: its width, with the hypothesis it needs
       const top = sm.reduce((p, q) => (q.p > p.p ? q : p));
       const c = C.contacts.reduce((p, q) => (Math.abs(Math.atan2(Math.sin(q.t - top.th), Math.cos(q.t - top.th))) < Math.abs(Math.atan2(Math.sin(p.t - top.th), Math.cos(p.t - top.th))) ? q : p));
-      const quad = c.g2 > 1e-6 && c.g2 < 1e6, x = X(c.t), right = x < ml + pw - 150;
-      const lab = quad ? `peak about √(τ/g″) = ${Math.sqrt(tau() / c.g2).toFixed(3)} wide` : "narrower than √τ: steeper than a parabola";
-      s += `<text x="${x + (right ? 8 : -8)}" y="${mt + 40}" text-anchor="${right ? "start" : "end"}" font-size="11">${lab}</text>`;
+      // beside the peak, on whichever side the label (at most about 165 px) fits; else flush with the right edge
+      const x = X(c.t), LW = 165, right = x + 8 + LW <= W - 2 || x - 8 - LW < 2, lx = x + 8 + LW <= W - 2 ? x + 8 : right ? W - 2 - LW : x - 8;
+      const lab = c.quad ? `peak about √(τ/g″) = ${Math.sqrt(tau() / c.g2).toFixed(3)} wide`
+        : `well not a parabola:<tspan x="${lx}" dy="13">the node does not say how wide</tspan>`;
+      s += `<text x="${lx}" y="${mt + 40}" text-anchor="${right ? "start" : "end"}" font-size="11">${lab}</text>`;
     }
     if (F != null && S.masses.length > 1) {
       const x = X(S.ts[F]), right = x < ml + pw - 120;
@@ -459,7 +461,8 @@ import { costGrid, fitGibbs, densityAt, coldLimit, hullsOf, nearest, arcMasses, 
     const box = $("v-wts"), W = box.clientWidth, H = box.clientHeight;
     const C = S.cold, sw = S.sweep, n = C.contacts.length;
     if (!C.certified) return message(box, "The roof is not resolved at this m: nothing is drawn.");
-    const ml = 40, mr = W < 500 ? 104 : 128, mt = 18, mb = 38, pw = W - ml - mr, ph = H - mt - mb, F = focusJ();
+    // the end labels take two lines, number first, so that they fit in the margin (at 320 px too)
+    const narrow = W < 500, ml = 40, mr = narrow ? 112 : 128, mt = 18, mb = 38, pw = W - ml - mr, ph = H - mt - mb, F = focusJ();
     Object.assign(wGeom, { ml, pw });
     const top = Math.min(1, Math.max(0.5, ...C.contacts.map((c) => c.hi), ...sw.flatMap((r) => r.masses)) * 1.05);
     const Y = (v) => mt + ph * (1 - v / top);
@@ -470,7 +473,7 @@ import { costGrid, fitGibbs, densityAt, coldLimit, hullsOf, nearest, arcMasses, 
     }
     s += `<line x1="${ml}" y1="${mt}" x2="${ml}" y2="${mt + ph}" stroke="var(--ink)" stroke-width="1"/>`;
     // the cold end, τ → 0: each contact's own column (its range over the tied mixtures, and the selected weight)
-    const xc0 = ml + pw + 14, step = 7, colX = (j) => xc0 + (C.tie ? j * step : 0), xLab = xc0 + (C.tie ? (n - 1) * step : 0) + 10;
+    const xc0 = ml + pw + 14, step = narrow ? 6 : 7, colX = (j) => xc0 + (C.tie ? j * step : 0), xLab = xc0 + (C.tie ? (n - 1) * step : 0) + (narrow ? 8 : 10);
     s += `<text x="${xc0 + (C.tie ? ((n - 1) * step) / 2 : 0)}" y="${mt + ph + 18}" text-anchor="middle" font-size="11">0</text>`;
     s += `<line x1="${ml + pw}" y1="${mt + ph}" x2="${xc0 + (C.tie ? (n - 1) * step : 0) + 3}" y2="${mt + ph}" stroke="var(--ink)" stroke-width="1" stroke-dasharray="2 3"/>`;
     if (C.tie) C.contacts.forEach((c, j) => {
@@ -490,11 +493,13 @@ import { costGrid, fitGibbs, densityAt, coldLimit, hullsOf, nearest, arcMasses, 
       C.contacts.forEach((c, j) => {
         s += `<circle cx="${colX(j)}" cy="${Y(c.w)}" r="${c.w > 0 ? 3.6 : 3}" fill="${c.w > 0 ? "var(--accent)" : "var(--paper)"}" stroke="${c.w > 0 ? "var(--paper)" : "var(--accent)"}" stroke-width="1.2"/>`;
       });
-      const labs = groups().map((G) => ({ G, y: Y(C.contacts[G[0]].w) })).sort((a, b) => a.y - b.y);
-      for (let k = 1; k < labs.length; k++) if (labs[k].y - labs[k - 1].y < 13) labs[k].y = labs[k - 1].y + 13;
+      const gap = 26, labs = groups().map((G) => ({ G, y: Y(C.contacts[G[0]].w) })).sort((a, b) => a.y - b.y);
+      for (let k = 1; k < labs.length; k++) if (labs[k].y - labs[k - 1].y < gap) labs[k].y = labs[k - 1].y + gap;
       for (const L of labs) {
-        const on = L.G.includes(F), c = C.contacts[L.G[0]];
-        const txt = L.G.length > 1 ? `${word(L.G.length)} ${C.tie ? "corners" : "points"} · ${c.w === 0.25 || Math.abs(c.w - 0.25) < 5e-5 ? "¼" : wFmt(c.w)} each` : `${piFmt(c.t)} · ${wFmt(c.w)}`;
+        const on = L.G.includes(F), c = C.contacts[L.G[0]], many = L.G.length > 1;
+        const num = many ? `${c.w === 0.25 || Math.abs(c.w - 0.25) < 5e-5 ? "¼" : wFmt(c.w)} each` : wFmt(c.w);
+        const what = many ? `${word(L.G.length)} ${C.tie ? "corners" : "points"}` : piFmt(c.t);
+        const txt = `${num}<tspan x="${xLab}" dy="13" font-size="10.5">${many ? what : "at " + what}</tspan>`;
         s += `<text x="${xLab}" y="${L.y + 4}" font-size="11"${on ? ' style="fill:var(--accent)"' : ""}>${txt}</text>`;
       }
     } else s += `<text x="${xLab}" y="${mt + 12}" font-size="11">not computed</text>`;
@@ -509,7 +514,7 @@ import { costGrid, fitGibbs, densityAt, coldLimit, hullsOf, nearest, arcMasses, 
     const svg = box.querySelector("svg");
     svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
     svg.innerHTML = s;
-    Object.assign(wGeom, { Y, xc0 });
+    Object.assign(wGeom, { Y, xc0, colX, xLab });
   }
   // pointing in plates 3-4: set τ by a press or drag (mouse), or a tap (touch), each through its own
   // scale; hovering a line in plate 4 lights its contact
@@ -526,7 +531,12 @@ import { costGrid, fitGibbs, densityAt, coldLimit, hullsOf, nearest, arcMasses, 
       if (id === "v-wts" && e.pointerType !== "touch" && S.cold.certified && wGeom.Y) {
         const b = el.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top, lt = ltAt(e);
         let best = null, bd = 10;
-        if (x > wGeom.ml + wGeom.pw + 4) S.cold.contacts.forEach((c, j) => { const d = Math.abs(wGeom.Y(c.w) - y) + 0.01 * j; if (d < bd) { bd = d; best = j; } });
+        // the cold end: each point's own dot, by its column and its height (at the square's centre all
+        // four heights coincide); on the labels, by height (a label names its whole group)
+        if (x > wGeom.ml + wGeom.pw + 4) S.cold.contacts.forEach((c, j) => {
+          const d = x < wGeom.xLab - 3 ? Math.hypot(wGeom.colX(j) - x, wGeom.Y(c.w) - y) : Math.abs(wGeom.Y(c.w) - y) + 0.01 * j;
+          if (d < bd) { bd = d; best = j; }
+        });
         else {
           const r = S.sweep.reduce((p, q) => (Math.abs(q.lt - lt) < Math.abs(p.lt - lt) ? q : p));
           r.masses.forEach((v, j) => { const d = Math.abs(wGeom.Y(v) - y); if (d < bd) { bd = d; best = j; } });
@@ -580,15 +590,15 @@ import { costGrid, fitGibbs, densityAt, coldLimit, hullsOf, nearest, arcMasses, 
         : `${cost} Cooled, it ends on the roof’s mixture, ${used.length === 1 ? "one pure state" : `${word(used.length)} pure states`}: ${list}.${hollow ? ` The hollow ${hollow === 1 ? "dot is a point" : "dots are points"} the plane touches that ${hollow === 1 ? "ends" : "end"} with no weight: <i>m</i> is on a side of the face.` : ""}`;
     }
     $("circ-cap").innerHTML = `The cheapest spread with average point <i>m</i> at this temperature, drawn outward from the circle:
-      the longer, the denser. Cooled, it gathers onto the red dots, the <i>atoms</i> of a cheapest mixture (dot area: weight;
+      the longer, the denser. Cooled, it gathers onto the red dots, the <i>atoms</i> of a cheapest mixture (dot area: weight, but never smaller than a visible dot;
       some cheapest mixture never needs more than three). In red, the piece of the roof that <i>m</i> is in. Drag the ring.`;
-    const quadAll = C.contacts.every((c) => c.g2 > 1e-6 && c.g2 < 1e6);
+    const quadAll = C.contacts.every((c) => c.quad);
     $("unr-cap").innerHTML = `Its density, 1 for the uniform spread. Cold, a peak at each atom, about √(<i>τ</i>/<i>g</i>″) wide if the
-      well is a parabola at the bottom${quadAll ? "" : " (the entropy’s wells at 0 and π are steeper: narrower peaks)"}.
+      well is a parabola at the bottom${quadAll ? "" : " (the entropy’s wells at 0 and π are not, and there the node gives no width)"}.
       <b class="idea">An atom’s weight is the area under its peak, not its height</b>: pick an atom to shade its share.`;
     $("price-cap").innerHTML = `Above the roof as the circle cools (hot left, cold right; both scales logarithmic): the price, which is
       the average cost plus <i>τ</i> times the spread’s distance from uniform, and the average cost alone. The price closes like
-      ½<i>τ</i> log(1/<i>τ</i>) (the node, Statement 3, for wells that are parabolas at the bottom)${C.ok ? "; dotted red, the node’s prediction with its second term" : ""}. Click, drag or tap to set <i>τ</i>.`;
+      ½<i>τ</i> log(1/<i>τ</i>) (the node, Statement 3, for wells that are parabolas at the bottom)${C.ok ? `; dotted red, the node’s prediction with its second term${C.roof.atoms.length === 2 && !C.tie ? " (on a chord that term is numerical)" : ""}` : ""}. Click, drag or tap to set <i>τ</i>.`;
     const back = S.back ? ` <button type="button" class="linkbtn" data-act="back">Back to <i>m</i> = ${cfmt(S.back.x, S.back.y, 2)}</button>` : "";
     const atCentre = Math.hypot(x, y) < 1e-9;
     const compare = S.key === "wells" && !atCentre ? ` <button type="button" class="linkbtn" data-act="centre">Compare at the centre</button>` : "";
@@ -639,5 +649,5 @@ import { costGrid, fitGibbs, densityAt, coldLimit, hullsOf, nearest, arcMasses, 
   syncTheme();
   if (document.fonts) document.fonts.ready.then(request);
   // for the page's own screenshots and tests
-  window.coolingPage = { setM, setLt, setExample, hover: setHov, pin: setPin, state: () => S, geom: () => ({ price: { ...pGeom }, wts: { ...wGeom, Y: undefined } }) };
+  window.coolingPage = { setM, setLt, setExample, hover: setHov, pin: setPin, state: () => S, geom: () => ({ price: { ...pGeom }, wts: { ...wGeom, Y: undefined, colX: undefined } }) };
 }
