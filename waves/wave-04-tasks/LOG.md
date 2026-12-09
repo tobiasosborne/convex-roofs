@@ -49,3 +49,6 @@ Muse = `muse` `muse-wonder-full-1.0` high. At most one Neon and one Muse running
 | 10:15 | page 1 round 3 (final): two blocking changes | web-roof-r3.md | Opus | …8e8 | done (aacf9b5): both blocking changes; tests 10/10, single-file rules 1–9, desk and phone probes clean |
 | 10:17 | rb-formation: apply r1 minors | rb-formation-fix1.md | Astra | …ad2 | done: nine findings applied; checks reproduce; node accepted |
 | 10:17 | review rb-closed r1 | review-rb-closed-r1.md | Muse | …a0d | running |
+| 10:22 | critic of page 2, round 1 | critic-web-bosons-r1.md | Astra | …a76429 | running |
+| 10:22 | node rb-beyond "What generalises" | rb-beyond.md | Astra | …8671a3 | running |
+| 10:22 | interactive page 3 "Cooling" | web-cooling.md | Opus | …032b | running |

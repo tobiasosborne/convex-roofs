@@ -25,3 +25,4 @@ A reading less than five minutes old counts as the check for a dispatch (the too
 | 10:05 | (10:02 reading) | | go | | Astra: rb-closed, rb-schur |
 | 10:06:16 | go (4%/10.8%, **+6.8**, falling ≈2 pts/h) | go (43%/53.9%, +10.9) | go (+2.4) | go (+8.6) | Neon: review rb-formation r1. Claude margin falling: fewer new Opus jobs; reviews to Neon/Muse where the rules allow |
 | 10:16:54 | go (4%/10.9%, +6.9) | go (43%/54.0%, +11.0) | go but **+0.7** (5-h 37%): Neon held | go (+7.7) | Astra: rb-formation minors; Muse: review rb-closed |
+| 10:19:28 | go (+6.9 at last reading) | go | go (tool says go; margin thin, Neon kept for rb-beyond review) | go | Astra: critic page 2, rb-beyond; Opus: page 3 (two Opus jobs had ended) |
