@@ -94,6 +94,12 @@ pipeline is robust we can move back to the general case." Until then the general
 where `waves/wave-03-report.md` left it. The brief is `waves/wave-04.md`; the rebit's home
 becomes `rebit/` and `nodes/rb-*.md`.
 
+*After wave 4 (2026-12-09):* the rebit is done: twelve accepted nodes, a paper, a summary, three
+interactive pages, a film and a front page, built by a pipeline that passes `bin/roofs-check`.
+The return to the general case (`waves/wave-05.md`) goes by way of the qubit, worked out as the
+rebit was (`qubit/`, `nodes/qb-*.md`), together with the verdicts still owed on the wave-3
+drafts. It runs slowly, at the rate the providers' weekly windows refill.
+
 ## The points of view
 
 The same objects, seen four ways. Each must end in theorems, and the theorems must connect.
