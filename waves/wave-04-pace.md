@@ -15,3 +15,4 @@ A reading less than five minutes old counts as the check for a dispatch (the too
 | 09:28 | (09:27 reading) | go | | | Opus: review rb-shape; Astra: rb-bosons |
 | 09:36:31 | go (2%/10.5%, +8.5) | go (41%/53.6%, +12.6) | go but **+3.1** weekly (5-h 26%) | go (weekly +10.3) | Opus: summary; Muse: critic figures |
 | 09:39 | (09:36 reading) | go | | | Opus: figures r2 |
+| 09:44 | (09:36 reading) | | go | | Astra: rb-shape revision |
