@@ -1,0 +1,1 @@
+{"name": "random-d3-r4", "d": 3, "U": 0.5184330921537598, "exact": null, "L": 0.5090227456012847, "gap": 0.00941034655247508, "gold": true, "silver": true, "time_limit": 1200.0, "rank": 4, "e_low": -0.00940200855127147, "e_up": -8.895459492341828e-07, "boxes": 1355776, "processed": 2711548, "time": 1200.472706528999, "violation": false}

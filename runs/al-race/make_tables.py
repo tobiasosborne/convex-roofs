@@ -1,0 +1,281 @@
+"""Tables for nodes/al-race.md from the run records (no computation beyond summaries).
+Command: .venv/bin/python runs/al-race/make_tables.py [TAG]   (TAG default -v1)
+Reads runs/al-race/race<TAG>-d<d>.jsonl, floors-d<d>.jsonl, growth.jsonl, upper.jsonl.
+Writes runs/al-race/tables.md.
+"""
+import json, os, sys
+from collections import defaultdict
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+TAG = sys.argv[1] if len(sys.argv) > 1 else "-v1"
+DS = (3, 5, 10, 20)
+
+
+def rows(path):
+    p = os.path.join(HERE, path)
+    return [json.loads(l) for l in open(p)] if os.path.exists(p) else []
+
+
+race = {d: rows(f"race{TAG}-d{d}.jsonl") for d in DS}
+# merge long ray-chart runs (a larger proved L replaces the raced one, and is marked)
+for c in rows("chart-long.jsonl"):
+    for r in race.get(c["d"], []):
+        if r["name"] == c["name"] and c["L"] > r.get("L", 0.0):
+            r["L"], r["by"], r["gap"] = c["L"], f"chart_bnb ({c['time']:.0f} s)", c["U"] - c["L"]
+            g = c["U"] - c["L"]
+            r["gold"] = g <= 0.05 or g <= 0.02 * c["U"]
+            r["silver"] = g <= 0.2 or g <= 0.1 * c["U"]
+            r.setdefault("members", {})["chart_bnb (long)"] = c["L"]
+            r.setdefault("times", {})["chart_bnb (long)"] = c["time"]
+flo = {d: {r["name"]: r for r in rows(f"floors-d{d}.jsonl")} for d in DS}
+# the optimised logarithmic product test, computed after the race (runs/al-race/logprod.jsonl)
+for c in rows("logprod.jsonl"):
+    for r in race.get(c["d"], []):
+        if r["name"] == c["name"] and "members" in r:
+            r["members"]["log_product"] = c["value"]
+            r.setdefault("times", {})["log_product"] = c["time"]
+            if c["value"] > r.get("L", 0.0):
+                r["L"], r["by"] = c["value"], "log_product"
+                if r.get("U") is not None:
+                    g = r["U"] - r["L"]; r["gap"] = g
+                    r["gold"] = g <= 0.05 or g <= 0.02 * r["U"]
+                    r["silver"] = g <= 0.2 or g <= 0.1 * r["U"]
+# the polynomial floor of al-lower Statement 16, run after the race (runs/al-race/moments.jsonl)
+for c in rows("moments.jsonl"):
+    if "L" not in c:
+        continue
+    for r in race.get(c["d"], []):
+        if r["name"] == c["name"] and "members" in r:
+            r["members"]["moment_floor"] = max(c["L"], r["members"].get("moment_floor", 0.0))
+            r.setdefault("times", {})["moment_floor"] = r["times"].get("moment_floor", 0.0) + c["time"]
+            if c["L"] > r.get("L", 0.0):
+                r["L"], r["by"] = c["L"], f"moment_floor (degree {c['degree']})"
+                if r.get("U") is not None:
+                    g = r["U"] - r["L"]; r["gap"] = g
+                    r["gold"] = g <= 0.05 or g <= 0.02 * r["U"]
+                    r["silver"] = g <= 0.2 or g <= 0.1 * r["U"]
+# reruns of the race with the polynomial floor per presolve block (race-v1b-d*.jsonl):
+# a rerun record replaces the first-pass record when its L is higher
+for d in DS:
+    for c in rows(f"race-v1b-d{d}.jsonl"):
+        if "L" not in c:
+            continue
+        for i, r in enumerate(race[d]):
+            if r["name"] == c["name"] and c["L"] > r.get("L", 0.0):
+                c["by"] = f"{c['by']} (rerun)"
+                race[d][i] = c
+# the lowest checked upper endpoint: larger al-fast runs (upper-rows.jsonl) replace the suite's U
+best_up = {}
+for r in rows("upper-rows.jsonl"):
+    if "U" in r and r["U"] < best_up.get(r["name"], (float("inf"),))[0]:
+        best_up[r["name"]] = (r["U"], f"al-fast m={r['m']}")
+for r in rows("transport.jsonl"):           # al-lower Statement 13, evaluated column by column
+    if r["U_transport"] < best_up.get(r["name"], (float("inf"),))[0]:
+        best_up[r["name"]] = (r["U_transport"], "transported preparation")
+for d in DS:
+    for r in race[d]:
+        if r["name"] in best_up and r.get("U") is not None and best_up[r["name"]][0] < r["U"]:
+            r["U_default"] = r["U"]
+            r["U"], r["U_from"] = best_up[r["name"]][0], best_up[r["name"]][1]
+            if "L" in r:
+                g = r["U"] - r["L"]
+                r["gap"] = g
+                r["gold"] = g <= 0.05 or g <= 0.02 * r["U"]
+                r["silver"] = g <= 0.2 or g <= 0.1 * r["U"]
+out = []
+P = out.append
+
+
+import math
+
+
+def f(x, n=4):
+    return "–" if x is None else f"{x:.{n}f}"
+
+
+def fL(x, n=4):          # lower endpoints rounded down for display
+    return "–" if x is None else f"{math.floor(x * 10**n) / 10**n:.{n}f}"
+
+
+def fU(x, n=4):          # upper endpoints rounded up for display
+    return "–" if x is None else f"{math.ceil(x * 10**n) / 10**n:.{n}f}"
+
+
+# 1. per instance
+P("## Raced interval per instance\n")
+P("`U*`: a lower checked upper endpoint than the suite's default al-fast run: a larger al-fast run "
+  "(runs/al-race/upper-rows.jsonl) or, for the perturbed symmetric states, the transported "
+  "preparation of al-lower Statement 13 (runs/al-race/transport.jsonl).\n")
+for d in DS:
+    if not race[d]:
+        continue
+    P(f"\n### d = {d}\n")
+    P("| Instance | Rank | L | U | Exact | Gap | Grade | L from | Best floor (family) |")
+    P("|---|---:|---:|---:|---:|---:|:-:|---|---|")
+    for r in race[d]:
+        if r.get("violations"):
+            raise SystemExit(f"violation in {r['name']}: {r['violations']}")
+        U, L = r.get("U"), r.get("L")
+        grade = "gold" if r.get("gold") else ("silver" if r.get("silver") else "–")
+        fl = flo[d].get(r["name"], {})
+        fams = {k: v for k, v in fl.items() if k in ("neglog_q", "smin_q", "line_q", "tau_quad",
+                                                     "topk_1", "topk_2", "topk_4")
+                or k.startswith("tau_quad[")}
+        bf = min(fams.items(), key=lambda kv: kv[1]) if fams else None
+        P(f"| {r['name']} | {r.get('rank')} | {fL(L)} | {fU(U)}{'*' if 'U_from' in r else ''} | {f(r.get('exact'))} | "
+          f"{f(r.get('gap'))} | {grade} | {r.get('by')} | "
+          + (f"{bf[1]:.4f} ({bf[0]})" if bf else "–") + " |")
+
+# 1b. the logarithmic product test against its ceiling
+caps = {r["name"]: r["cap"] for r in rows("caps.jsonl")}
+P("\n## Logarithmic product test against its ceiling (random, noise, thermal)\n")
+P("Ceiling: the prover's explicit D(rho || (1-p) rho + p I/n) >= the PPT relative entropy >= "
+  "every value of the family T = I - Y^Gamma (reviews/al-lower-F.md).\n")
+P("| Instance | log_product (ours, optimised Y) | prover_roof | Ceiling | U |")
+P("|---|---:|---:|---:|---:|")
+for d in DS:
+    for r in race[d]:
+        if r["cls"] in ("random", "noise", "thermal") and "members" in r:
+            m = r["members"]
+            P(f"| {r['name']} | {fL(m.get('log_product'))} | {fL(m.get('prover_roof'))} | "
+              f"{fU(caps.get(r['name']))} | {fU(r.get('U'))} |")
+
+# 2. gold / silver counts
+P("\n## Gold and silver counts\n")
+P("| d | Instances | Gold | Silver (incl. gold) | Violations |")
+P("|---:|---:|---:|---:|---:|")
+for d in DS:
+    rr = race[d]
+    if rr:
+        P(f"| {d} | {len(rr)} | {sum(bool(r.get('gold')) for r in rr)} | "
+          f"{sum(bool(r.get('silver')) for r in rr)} | {sum(len(r.get('violations', [])) for r in rr)} |")
+
+# 3. per class: Pareto frontier of members (time, value), averaged over the class instances
+P("\n## Pareto frontier per class and size\n")
+P("Each entry: member, mean value over the class instances, mean seconds. A member is listed "
+  "if no other member is both faster on average and higher on average.\n")
+P("| Class | d | Frontier (member: mean L / mean s) |")
+P("|---|---:|---|")
+for d in DS:
+    bycls = defaultdict(list)
+    for r in race[d]:
+        bycls[r["cls"]].append(r)
+    for cls, rr in sorted(bycls.items()):
+        names = set().union(*[r.get("members", {}).keys() for r in rr])
+        stats = []
+        for m in names:
+            vals = [r["members"].get(m, 0.0) for r in rr]
+            ts = [r.get("times", {}).get(m, 0.0) for r in rr]
+            stats.append((m, sum(vals) / len(vals), sum(ts) / len(ts)))
+        front = [s for s in stats if not any(o[1] > s[1] + 1e-9 and o[2] <= s[2] for o in stats)]
+        front.sort(key=lambda s: s[2])
+        P(f"| {cls} | {d} | " + "; ".join(f"{m}: {v:.3f} / {t:.2g}" for m, v, t in front) + " |")
+
+# 4. floors by class (mean over instances)
+P("\n## Loss at the atoms (floors), mean over each class\n")
+fams = ["neglog_q", "line_q", "smin_q", "tau_quad", "tau_quad[16]", "tau_quad[64]",
+        "topk_1", "topk_2", "topk_4"]
+P("| Class | d | " + " | ".join(fams) + " |")
+P("|---|---:|" + "---:|" * len(fams))
+for d in DS:
+    bycls = defaultdict(list)
+    for r in flo[d].values():
+        bycls[r["cls"]].append(r)
+    for cls, rr in sorted(bycls.items()):
+        cells = []
+        for k in fams:
+            v = [r[k] for r in rr if k in r]
+            cells.append(f"{sum(v)/len(v):.3f}" if v else "–")
+        P(f"| {cls} | {d} | " + " | ".join(cells) + " |")
+
+# 5. upper check
+P("\n## Upper endpoint check\n")
+up = rows("upper.jsonl")
+P("| d | Runs | Max trace distance of the rebuilt mean to the input | Max allowance added to U (bits) | Max U_recomputed - U_al-fast |")
+P("|---:|---:|---:|---:|---:|")
+for d in DS:
+    u = [r for r in up if r.get("d") == d and "U" in r]
+    if u:
+        P(f"| {d} | {len(u)} | {max(r['mean_trace_distance'] for r in u):.1e} | "
+          f"{max(r['winter_allowance'] for r in u):.1e} | "
+          f"{max(abs(r['U_recomputed'] - r['U_alfast']) for r in u):.1e} |")
+
+# 6. growth
+g = rows("growth.jsonl")
+if g:
+    P("\n## Ray-chart branch and bound: boxes to silver and gold (random rank r, d x d)\n")
+    P("| d | r | U | L at stop | Gap at stop | Boxes to silver | to gold | to gap 0.01 | to gap 0.001 | Seconds to gold | Seconds |")
+    P("|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|")
+    nr = lambda x: "not reached" if x is None else f"{x}"
+    for r in sorted(g, key=lambda r: (r["r"], r["d"], r["time_limit"])):
+        P(f"| {r['d']} | {r['r']} | {r['U']:.4f} | {r['L']:.4f} | {r['gap']:.4f} | "
+          f"{nr(r['silver_at'])} | {nr(r['gold_at'])} | {nr(r.get('gap01_at'))} | "
+          f"{nr(r.get('gap001_at'))} | {'–' if r['gold_t'] is None else format(r['gold_t'], '.1f')} | {r['time']:.0f} |")
+
+# 6b. long ray-chart runs on suite instances
+cl = rows("chart-long.jsonl")
+if cl:
+    P("\n## Long ray-chart runs on suite instances (final code)\n")
+    P("| Instance | Rank | L | U | Gap | Grade | Boxes processed | Seconds |")
+    P("|---|---:|---:|---:|---:|:-:|---:|---:|")
+    for c in cl:
+        P(f"| {c['name']} | {c['rank']} | {fL(c['L'])} | {fU(c['U'])} | {c['gap']:.4f} | "
+          f"{'gold' if c['gold'] else ('silver' if c['silver'] else '–')} | {c['processed']} | {c['time']:.0f} |")
+
+# 6c. the polynomial floor across the suite
+mo = rows("moments.jsonl")
+if mo:
+    P("\n## Polynomial floor (al-lower Statement 16) across the suite\n")
+    P("Per instance with numerical rank <= 32: every degree tried (highest first, stop at gold), "
+      "its loss at the atoms (a floor on its gap), the lifted side, the proved L.\n")
+    P("| Instance | Rank | Degree | Loss at atoms | Side | L | U | Gap | Grade | Seconds |")
+    P("|---|---:|---:|---:|---:|---:|---:|---:|:-:|---:|")
+    for c in mo:
+        if "L" not in c:
+            P(f"| {c['name']} | {c['rank']} | {c['degree']} | – | – | error | {fU(c['U'])} | – | – | {c['time']:.0f} |")
+            continue
+        grade = "gold" if c["gold"] else ("silver" if c["silver"] else "–")
+        if c.get("screened_out"):
+            grade = "screened out"
+        P(f"| {c['name']} | {c['rank']} | {c['degree']} | {c['atom_loss']:.4f} | {c.get('side') or '–'} | "
+          f"{fL(c['L'])} | {fU(c['U'])} | {c['gap']:.4f} | {grade} | {c['time']:.1f} |")
+
+# 7. tree on reduced matrices
+mt = rows("mtree.jsonl")
+if mt:
+    P("\n## Tree on reduced matrices (Statement 11 of al-lower): leaves to silver and gold\n")
+    P("| d | r | U | L at stop | Gap at stop | Leaves to silver | to gold | to gap 0.01 | Leaves processed | Seconds |")
+    P("|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|")
+    nr = lambda x: "not reached" if x is None else f"{x}"
+    for r in sorted(mt, key=lambda r: (r["d"], r["r"])):
+        P(f"| {r['d']} | {r['r']} | {r['U']:.4f} | {r['L']:.4f} | {r['gap']:.4f} | {nr(r['silver_at'])} | "
+          f"{nr(r['gold_at'])} | {nr(r['gap01_at'])} | {r['processed']} | {r['time']:.0f} |")
+
+# 8. upper endpoint against the number of starting atoms
+ur = rows("upper-rows.jsonl")
+if ur:
+    P("\n## Upper endpoint against the initial number of atoms (al-fast --m, 500 iterations)\n")
+    by = defaultdict(list)
+    for r in ur:
+        if "U" in r:
+            by[r["name"]].append(r)
+    P("| Instance | U at default (suite run) | U by initial atoms m (atoms returned) |")
+    P("|---|---:|---|")
+    base = {r["name"]: r["U"] for r in rows("upper.jsonl") if "U" in r}
+    for name, rr in by.items():
+        rr.sort(key=lambda r: r["m"])
+        P(f"| {name} | {f(base.get(name))} | " + "; ".join(
+            f"m={r['m']}: {r['U']:.4f} ({r['num_atoms']}, {r['wall_s']:.0f} s)" for r in rr) + " |")
+
+# 9. near-symmetric sweep
+sw = rows("sweep.jsonl")
+if sw:
+    P("\n## Near-symmetric states at d = 20: interval against the distance eps\n")
+    P("| Class | eps | L | U (transported, Statement 13) | U (al-fast) | Gap | Grade | L from |")
+    P("|---|---:|---:|---:|---:|---:|:-:|---|")
+    for r in sorted(sw, key=lambda r: (r["cls"], r["eps"])):
+        P(f"| {r['cls']} | {r['eps']} | {fL(r['L'])} | {fU(r.get('U_transport'))} | {fU(r.get('U_alfast'))} | {r['gap']:.4f} | "
+          f"{'gold' if r['gold'] else ('silver' if r['silver'] else '–')} | {r['by']} |")
+
+open(os.path.join(HERE, "tables.md"), "w").write("\n".join(out) + "\n")
+print("\n".join(out)[:3000])
