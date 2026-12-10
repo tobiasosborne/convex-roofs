@@ -292,3 +292,276 @@ truncation is fixed and as a float64 interval: low rank (`r ≤ 16`) up to `d = 
 interval is valid but 0.3–0.8 bits wide. A *tight* interval for a generic, non-planted,
 non-aligned state is obtained only at rank 2 up to `d ≈ 20`, with a gap of 0.02–0.14 bits. Beyond
 rank 32 the proved end is the conditional-entropy bound: honest, but usually far from `U`.
+
+---
+
+# Review of al-fast — round 2
+Reviewer: Claude Opus 5.5 (Reviewer E)
+Verdict: FIX NEEDED
+
+REVIEWER.md makes round 2 final for an ordinary node, with only ACCEPT or REJECT. The advisor's
+brief for this round lists FIX NEEDED, and I use it for three reasons:
+- no blocker remains;
+- no bound is wrong anywhere I looked;
+- both major issues are mechanical: a two-line change in the ensemble writer, and a short
+  glossary.
+
+If the round-2 rule is applied strictly, read this verdict as REJECT of the current text, not of
+the approach.
+
+The mathematics and the code are now sound on everything I could test:
+- **The blocker is gone.** I found no `L` above an exact value and no `U` below one, across
+  157 new edge-case inputs and the 284-state hunt (including rotated isotropic and Werner states at
+  `d = 20`).
+- **The ported bounds agree with `src/al-lower`.**
+- **The `d = 20` headline interval `[0.03890598, 0.55665095]` holds, and I verified it independently.**
+
+What remains is one silent cut that the revision missed, in the *output*, and the elementary
+standard.
+
+## Blockers
+
+None.
+
+## Major issues
+
+1. **The saved ensemble is not an ensemble of the input; atoms of weight `≤ 10⁻¹²` are dropped
+   without notice.**
+   - **Where.** `lib.rs:869` writes an atom only `if p > 1e-12`. `U` and
+     `mean_trace_distance_upper` are computed from the full in-memory ensemble, so the file and the
+     reported distance describe different objects.
+   - **On the headline.** `coder20-best-ensemble.json` carries total weight `1 − 4.70·10⁻¹⁰`. I
+     rebuilt it with my own code (below). Its mean differs from the input by
+     `4.696·10⁻¹⁰` in trace norm, while the run reports `mean_trace_distance_upper = 1.6·10⁻¹⁴`.
+   - **On a small case.** On the isotropic state with small eigenvalues `0.9·10⁻¹²` at `d = 20`,
+     the file misses the input by `3.3·10⁻¹²`, against a reported `4.3·10⁻¹⁴`. This happens with
+     dense input and with eigenvalue input alike (`recon_gap.json`). The atoms of weight about
+     `μ` are exactly the ones cut.
+   - **No reported number is wrong.** The remainder `ρ − mean(file)` is positive semidefinite
+     (least eigenvalue `+5·10⁻¹⁷`, trace `4.70·10⁻¹⁰`). Splitting it into pure states costs at
+     most `4.70·10⁻¹⁰·log₂20`. So the file alone certifies `U ≤ 0.5566509475`, which still
+     rounds to the quoted `0.55665095`.
+   - **Why it is still major.** The certificate handed to `al-race` and to the package silently
+     disagrees with its own reported distance. This is the round-1 blocker's failure mode, moved
+     from input to output.
+   - The node's "weight-sum error `4.70e-10`" is this cut, reported without saying so.
+   - The test "`‖ρ_out − ρ_in‖_F < 10⁻¹⁰`" is too loose to see it.
+   - **Fix.** Write every atom. If a cut is kept for size, store the dropped weight `δ` and the
+     file-level bound `U_file = cost(file) + δ·log₂ s`. Then tighten the reconstruction test to the
+     reported distance.
+
+2. **Elementary standard: notions used without definition (REVIEWER.md: each one is a major
+   issue).**
+   - The round-1 list is fixed: GUE, Ginibre and Wishart, Rényi-2, Hartree step, magic basis,
+     Polyak, Cholesky, curvature pairs and rank-k update are now defined.
+   - The revision introduces new undefined notions:
+     - the isotropic value function `G_s` (the bound itself cannot be evaluated without it);
+     - the realignment map `ℛ(ρ)` and the notation `ρ^Γ` for the partial transpose;
+     - the polar factor `polar(·)`;
+     - a "finite 2-design" (Statement 13 template);
+     - Carathéodory's theorem;
+     - the "divided-difference Fréchet derivative" of `log`.
+   - Also undefined, but unflagged in round 1 and so not counted against this revision: Bernstein
+     charts, de Casteljau subdivision and Bland's rule.
+   - **Fix.** One clause each; for example, `G_s(F)` is `E_F` of the isotropic state of fidelity
+     `F` (al-lower, Statement 2), and `ℛ(ρ)` maps `|ij⟩⟨kl|` to `|ik⟩⟨jl|`.
+
+## Minor issues and nits
+
+- **Charging below `10⁻¹⁴`, and the reconstruction error.**
+  - Several small differences are never charged (`state.rs`, `from_dense`, `from_support`,
+    `from_preparation`):
+    - the reconstruction error of the input's eigendecomposition or SVD;
+    - non-Hermiticity, trace error and negative eigenvalues below `10⁻¹⁴`;
+    - orthonormality defects below `10⁻¹⁴`.
+  - I measured these and they are covered in practice. On a random dense full-rank `d = 20`
+    state the reported distance is `1.9·10⁻¹⁴`, against a true distance between the input and
+    the ensemble's mean of `7.8·10⁻¹⁵`. The NumPy SVD of the headline factor reconstructs to
+    `3.4·10⁻¹⁵`.
+  - The reason is not in the node. Every proved method is Lipschitz in `ρ` with a modest constant
+    (the field bounds change by `‖W‖·t`, the trace norms by at most `s·t`). So the `10⁻¹²` margins
+    absorb these differences, but the `√t` route of Statement 7 would not.
+  - Say this in one sentence, or charge the measured `‖ρ_in − V₀ΛV₀†‖₁` as `interface.roof`
+    does.
+- **`U` has no upward rounding.** On 7 of 284 states `U` lies below my float64 exact value by
+  `≤ 2·10⁻¹⁵` (the solver reaches the optimum). This is float noise, but `U` should carry the
+  same small outward margin as `L`.
+- **Silent repairs in family inputs** (`refusal_attack.json`).
+  - `embedded-2x2` and `full-local-rank-logical-qubit` accept a `support_matrix` that is not a
+    state:
+    - `[[1,0],[0,−0.3]]` (trace 0.7, a negative eigenvalue) is answered as the product state with
+      `E_F = 0`;
+    - a non-symmetric matrix is read from its lower triangle only.
+  - Refuse unless the matrix is symmetric and PSD with trace 1 (`state.rs:828–905`).
+  - An input file with both `preparation` and `rho` silently uses the preparation.
+  - `--m 0` and `--threads 0` are accepted (harmless).
+  - Everything else I tried is refused:
+    - NaN and `inf` strings in every field;
+    - zero or negative eigenvalues;
+    - weights off by `2·10⁻¹²`;
+    - a negative eigenvalue of `−2·10⁻¹²`;
+    - non-Hermiticity of `1.8·10⁻¹¹`;
+    - orthonormality defects of `3·10⁻¹⁰`;
+    - wrong lengths;
+    - `--tol NaN` and `--tol inf`.
+
+    Inputs just inside the tolerances are accepted and charged.
+- **"Geometric decay" on the headline curve is not what the data show.**
+  - The drops are `0.358, 0.123, 0.042, 0.0091, 0.0065`, with successive ratios `0.34, 0.34, 0.22,
+    0.71`.
+  - Every stage stopped at its iteration cap (550 = 250 + 300 `c32`) with gradient norm
+    `6.5·10⁻⁴` to `1.1·10⁻³`, above `tol = 10⁻⁴`. So each `U` is a snapshot, and a drop mixes more
+    atoms with more iterations.
+  - "Settling near 0.55" is fair, as an estimate:
+    - with ratios 0.5–0.7, the next doubling plausibly gives `0.552`–`0.554`;
+    - a geometric tail at the last ratio would end near `0.541`;
+    - the search estimate `0.532` (a valid lower bound only if the pricing minimum is global)
+      brackets the same window.
+  - Replace "geometric decay" by the measured drops, and say the stages hit the iteration cap.
+- **The perturbation experiment.**
+  - It now measures `al-smoothed`'s quantities:
+    - merged least weight;
+    - `σ_min` of the bordered Jacobian, whose dimension `m(2(r−1)+1) + r²` matches `q_m` of
+      H2;
+    - chart curvature;
+    - a far margin.
+  - H2 also needs the least singular value of the projector columns (`a`) and the contact
+    separation. Record them, or say they are not measured.
+- **`ppt_log` searches differ from `al-lower`'s.**
+  - On the same states the Rust value is up to `0.025` lower (`wishart-d5-r3-2`: 0.769 against
+    0.794) and up to `0.005` higher.
+  - Both are valid bounds; the Rust search is just weaker on rank-3 states. Worth noting for
+    `al-race`.
+- **The rebit section is descriptive.** One worked number (the rebit row of the reference table,
+  with its ensemble and field) would make it the house example CLAUDE.md asks for.
+- **A smaller rounding of `U` would be safe.**
+  - The file-level bound is `0.5566509475`.
+  - Quoting `U = 0.556651` (6 digits, rounded up) costs nothing and is robust to the cut above.
+
+## Round-1 points
+
+| Round-1 point | Resolved? | What I checked myself |
+|---|---|---|
+| **Blocker**: eigenvalues `≤ 10⁻¹²` cut silently, `L > E_F` by `1.7·10⁻⁹` | **Yes** | See "Check A" below the table |
+| Major 1: domain not enforced | **Yes**, for formation inputs; two family builders still repair silently (minor) | See "Check B" below the table |
+| Major 2: blind twirls measure alignment | **Yes** | See "Check C" below the table |
+| Major 3: `purity_witness`, `chart_cover` without proofs; "certified" for float Cholesky | **Yes** | Both proofs read line by line and correct: the Rényi-2 tangent and the `Sym²V` eigenvalue bound; the chart cover and its `R = h/m` with the `2 sin` trace-distance bound. Wording is now "checked in float64" |
+| Major 4: tests do not test what they name | **Yes** | `--only-chart` disables every other oracle (`lower.rs:93`), and the test asserts `chart_cover`. Rotated isotropic, Werner, embedded and `ρ₂⊗Φ_k` tests compare with exact values. The near-pure counter-instances are tests. 63 pass (50 s, `bin/light`) |
+| Major 5: perturbation experiment | **Mostly** (minor above) | Read the merged-contact, Newton `σ_min`, curvature and far-margin definitions against `al-smoothed` H2. Spot-checked the `sym-werner-d3-w-1` and Tiles rows (realignment `L = 0.0117`) against `runs/al-fast/smoothed/*.json`. The conclusions now follow the tables |
+| Major 6: overstatements | **Mostly**; "geometric decay" is new (minor above) | Ladder rows `d = 20, r = 32`; `d = 100, r = 16, 64`; `d = 10` full rank, against `random_ladder.json`: all match. The `al-lower` comparison (`0.03890592`) and the width reductions are right |
+| Major 7: undefined notions; no rebit example | **Partly**: old list fixed; new notions undefined (major 2); rebit section added but descriptive | Read the node |
+| Minors (`witness_shift`, `α = 0`, σ = 0 label, src hash, rank-1 label) | **Yes** | Read the code and JSON metadata |
+
+**Check A (the blocker).** `hunt_preproc_r2.py` ran 157 inputs, 15 of them correctly refused:
+- **The round-1 counter-instances.** These now keep rank 100 and 400.
+  - `d = 10`: `L − E_F = −4.6·10⁻¹²`.
+  - `d = 20`: `−4.1·10⁻⁶`, because a trace error of `3·10⁻¹⁴` is charged through Statement 7.
+- **Isotropic states with `μ = 5·10⁻¹⁴`, `2·10⁻¹⁵` and `5·10⁻¹⁶`.** At `μ = 5·10⁻¹⁶` the
+  `d = 20` state is cut to rank 1, with `discarded_trace = 2.0·10⁻¹³`. The charged distance is
+  `4.09·10⁻¹³`, against a true distance of `3.99·10⁻¹³`, and `L` is widened by `1.5·10⁻⁵`.
+- **Two-qubit states with one eigenvalue `10⁻¹¹ … 10⁻¹⁶`.** Given as dense, eigenvalue and
+  preparation input, and compared with Wootters.
+- **Nearly rank-deficient marginals `η = 10⁻¹⁶ … 10⁻¹²`.** The exact value is
+  `(1 − η)·E_F(σ)` (a local measurement plus convexity). Compression is charged `2√η`.
+- **Non-Hermitian, off-trace and non-orthonormal inputs.** Non-Hermiticity up to `5·10⁻¹³`,
+  trace off by `10⁻¹³` and `9·10⁻¹³`, and orthonormality defects up to `5·10⁻¹¹`.
+
+**Result:** the largest `L − exact` is `0`, and the largest `exact − U` is `−2.7·10⁻¹⁶`.
+The allowance formulas in `state.rs` match Statement 7 (with `s = min(d_A, d_B)`, Winter's
+`δ = t/2`) and the one-error-charge lemma (`ε/(1+√(1−ε))`, `‖A‖_F ≤ √(1+ε)`). Both are added in
+the right direction.
+
+**Check B (input checks).** `refusal_attack.py` tried 32 attacks, listed under minor issues.
+
+**Check C (blind twirls).**
+- **The 284-state hunt.** No `L` above exact. The rotated isotropic and Werner states at
+  `d = 3, 5, 10, 20` are closed by `aligned_isotropic` or `aligned_werner` to 8 digits. At
+  `d = 20` `L_non_twirl` (partial transpose) is exact for isotropic states.
+- **The comparison with `src/al-lower`** (`compare_al_lower.py`, 39 states).
+  - Partial transpose and realignment agree to `2.4·10⁻¹⁰`.
+  - Aligned Werner agrees exactly.
+  - Aligned isotropic is equal or higher (polar search).
+  - `template_upper` lies `1.7–3.2·10⁻¹²` above exact on every rotated symmetric state.
+  - No `L` above exact.
+
+## The d = 20 headline, checked independently
+
+The script is `scratch/review-al-fast/d20_headline.py`. It ran alone under
+`systemd-run … MemoryMax=10G`, with 4 threads, in 6 s. I did not rerun the solve.
+
+- **The input, from my own generator.** I wrote xoshiro256++ with splitmix64 seeding myself and
+  filled `G` column-major. It is bit-identical to `al-lower`'s `benchmark.wishart` (max
+  difference 0), and gives `λ_min(ρ) = 3.7825·10⁻⁸` as the run reports.
+- **The ensemble.**
+  - 10 457 atoms; norms within `1.3·10⁻¹⁵` of 1.
+  - The stored entropies agree with my Schmidt-coefficient entropies to `4·10⁻¹⁵`.
+  - Weight sum `1 − 4.696·10⁻¹⁰`; least weight `1.03·10⁻¹²`.
+- **The mean against the input.**
+  - `‖ρ − mean‖₁ = 4.696·10⁻¹⁰`.
+  - The remainder is PSD (eigenvalues in `[5·10⁻¹⁷, 6·10⁻¹²]`), so it is exactly the dropped
+    weight (major 1).
+- **The cost.**
+  - The file's ensemble costs `0.5566509455`.
+  - With the remainder charged at `log₂ 20` per unit weight, the file certifies
+    **`E_F(ρ) ≤ 0.5566509475`**.
+  - The reported `U = 0.5566509470` is the in-memory value, which is consistent.
+- **Is U valid?** Yes, for the seed-20281610 input, to the quoted 8 digits.
+- **The lower end.** `L = 0.03890598` (`ppt_log`) agrees with `al-lower`'s validated
+  `0.03890592`. My comparison above shows that the two codes' `ppt_log` evaluations agree on
+  common fields. So `[0.03890598, 0.55665095]` stands, with the honest width `0.5177`.
+- **"Settling near 0.55"** is a reasonable estimate (minor issue above), not a measured plateau.
+
+## The two standards
+
+**Elementary.** See major issue 2.
+
+- Defined since round 1: GUE, Ginibre, Wishart, Rényi-2, Hartree, magic basis, Polyak, Cholesky,
+  Cholesky-QR, curvature pairs, rank-k update, Stiefel manifold, retraction, PPT, UPB.
+- Undefined: `G_s`, the realignment map, `ρ^Γ`, the polar factor, finite 2-design,
+  Carathéodory, the divided-difference Fréchet derivative (and, from before, Bernstein charts,
+  de Casteljau and Bland's rule).
+- The rebit section exists but contains no worked number.
+
+**From the Book.** Round 1's suggestion has largely happened. The aligned twirls are now
+searched minorants, and the trace-norm bounds are basis-free.
+
+- The proved side is still a list of separate oracles. Each is an affine minorant
+  `S(ψ) ≥ a + ⟨ψ|H|ψ⟩`: `ppt_log`, `purity_witness`, `chart_cover` and the twirls.
+- One checked routine `L(a, H)`, plus a list of generators of `(a, H)`, would shorten
+  `lower.rs`. It would also make the Lipschitz argument of the first minor issue a single sentence:
+  `|tr H(ρ − σ)| ≤ ‖H‖·‖ρ − σ‖₁`.
+- On the upper side the natural certificate is the ensemble file itself. It should carry every
+  atom, so that the reported `mean_trace_distance_upper` is a property of the file.
+
+## Checked (round 2)
+
+All scripts and outputs are in `scratch/review-al-fast/`. They are independent of the solver: only
+the CLI is called, apart from the cross-check imports of `src/al-lower` in `compare_al_lower.py`
+and `d20_headline.py`.
+
+- **Build and tests.** The build is up to date. `bin/light -- env PYTHONDONTWRITEBYTECODE=1
+  .venv/bin/pytest -p no:cacheprovider test/al-fast`: **63 passed in 50 s**.
+- **Code read.**
+  - `state.rs`: the tolerances, the `10⁻¹⁵` floor, the charged distances, compression and both
+    allowances.
+  - `lib.rs`: the directions of `L` and `U`, the general and rank-1 paths, and the ensemble
+    writer.
+  - `lower.rs`: partial transpose and realignment with spectral error, `ppt_log` with margins,
+    the aligned bounds, the template upper bound, and `only_chart`.
+  - All are compared with `nodes/al-lower.md`, Statements 2, 3, 7 and 13, and the
+    one-error-charge lemma.
+- **Preprocessing.**
+  - `hunt_preproc_r2.py` → `.json` / `.log` (157 inputs).
+  - `recon_gap.py` → `.json` / `.log` (identifies the writer's cut; dense `d = 20` reconstruction
+    `7.8·10⁻¹⁵` against a reported `1.9·10⁻¹⁴`).
+- **Refusals.** `refusal_attack.py` → `.json` (32 attacks).
+- **Lower bounds.** `hunt_lower_r2.py` → `.json` / `.log`: 284 states with exact values, 0
+  violations. The rotated `d = 20` states ran at `tol 10⁻³`, which does not affect the lower
+  bounds.
+- **Comparison with `al-lower`.** `compare_al_lower.py` → `.json` / `.log` (39 states).
+- **Headline.** `d20_headline.py` → `.json` / `.log`.
+- **Node numbers.**
+  - Five ladder rows and two smoothed rows against `runs/al-fast/*.json`.
+  - `coder20_u_curve.json` (`m_curve`, `search_estimate`, `independent_ensemble_check`) against
+    the node's table.
+  - The Tiles realignment `L = 0.0117` against `smoothed/ppt-tiles-upb-3x3.json`.
