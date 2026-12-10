@@ -1,0 +1,2913 @@
+{
+  "metadata": {
+    "command": "systemd-run --user --scope -q -p MemoryMax=12G -p MemorySwapMax=0 -- env PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -u runs/al-fast/run_ladder.py formula",
+    "commit": "2f0ae5aa154c563756682a353ece3f497eb303e0",
+    "threads": 8,
+    "machine": {
+      "cpu": "13th Gen Intel(R) Core(TM) i7-1365U",
+      "logical_cpus": 12,
+      "os": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+      "memory_cap": "12G (2-thread reference under 4G equivalent)"
+    },
+    "units": "bits for formation, seconds for time"
+  },
+  "cases": [
+    {
+      "label": "isotropic-d2-F=1/2",
+      "family": "isotropic",
+      "d": 2,
+      "rank": 4,
+      "effective_dims": [
+        2,
+        2
+      ],
+      "parameters": {
+        "fidelity": "1/2"
+      },
+      "exact": 0.0,
+      "U": 3.159882046333628e-13,
+      "U_err": 3.159882046333628e-13,
+      "L_proved": 0.0,
+      "lower_method": "conditional_B",
+      "lower_uses_twirling": false,
+      "L_non_twirl": 0.0,
+      "lower_non_twirl_method": "conditional_B",
+      "search_gap": 5.384726651669274e-08,
+      "lambda_min": 0.16666666666666669,
+      "num_atoms": 16,
+      "active_atoms": 16,
+      "iterations": 73,
+      "pricing_insertions": 0,
+      "time_s": 0.005882966,
+      "milestones": {
+        "t_1e3": 0.003891711,
+        "iter_1e3": 9,
+        "t_1e6": 0.004371267,
+        "iter_1e6": 26
+      },
+      "residuals": {
+        "isometry_frobenius": 5.834558660503463e-16,
+        "weight_sum_error": 1.1102230246251565e-16,
+        "stationarity_grad_norm": 7.591499325150615e-08,
+        "witness_trace_error": 9.682703418268506e-23
+      },
+      "profile": {
+        "gemm_s": 0.00010117699999999996,
+        "atom_evd_s": 0.0005929040000000001,
+        "retract_s": 0.000968699,
+        "lbfgs_ops_s": 0.00041943899999999975,
+        "warmstart_c32_s": 0.0,
+        "pricing_s": 0.00015703,
+        "lower_bounds_s": 7.7881e-05,
+        "total_evals": 74,
+        "total_iters": 73
+      }
+    },
+    {
+      "label": "isotropic-d2-F=3/4",
+      "family": "isotropic",
+      "d": 2,
+      "rank": 4,
+      "effective_dims": [
+        2,
+        2
+      ],
+      "parameters": {
+        "fidelity": "3/4"
+      },
+      "exact": 0.35457890266527003,
+      "U": 0.35457891404875475,
+      "U_err": 1.1383484710414393e-08,
+      "L_proved": 0.354578902662076,
+      "lower_method": "bell_tangent",
+      "lower_uses_twirling": false,
+      "L_non_twirl": 0.354578902662076,
+      "lower_non_twirl_method": "bell_tangent",
+      "search_gap": 6.085423333312967e-05,
+      "lambda_min": 0.08333333333333333,
+      "num_atoms": 16,
+      "active_atoms": 16,
+      "iterations": 16,
+      "pricing_insertions": 0,
+      "time_s": 0.004330614,
+      "milestones": {
+        "t_1e3": 0.003912464,
+        "iter_1e3": 8,
+        "t_1e6": 0.004049928,
+        "iter_1e6": 14
+      },
+      "residuals": {
+        "isometry_frobenius": 1.0195790429041384e-15,
+        "weight_sum_error": 4.440892098500626e-16,
+        "stationarity_grad_norm": 6.590988729006879e-05,
+        "witness_trace_error": 5.551115123125783e-17
+      },
+      "profile": {
+        "gemm_s": 2.0476e-05,
+        "atom_evd_s": 0.00011359799999999999,
+        "retract_s": 0.000214323,
+        "lbfgs_ops_s": 4.9973e-05,
+        "warmstart_c32_s": 0.0,
+        "pricing_s": 0.000210078,
+        "lower_bounds_s": 5.6294e-05,
+        "total_evals": 17,
+        "total_iters": 16
+      }
+    },
+    {
+      "label": "isotropic-d3-F=1/6",
+      "family": "isotropic",
+      "d": 3,
+      "rank": 9,
+      "effective_dims": [
+        3,
+        3
+      ],
+      "parameters": {
+        "fidelity": "1/6"
+      },
+      "exact": 0.0,
+      "U": 1.4754868864680098e-15,
+      "U_err": 1.4754868864680098e-15,
+      "L_proved": 0.0,
+      "lower_method": "conditional_B",
+      "lower_uses_twirling": false,
+      "L_non_twirl": 0.0,
+      "lower_non_twirl_method": "conditional_B",
+      "search_gap": 2.5382561730123337e-07,
+      "lambda_min": 0.10416666666666669,
+      "num_atoms": 18,
+      "active_atoms": 18,
+      "iterations": 47,
+      "pricing_insertions": 0,
+      "time_s": 0.005056208,
+      "milestones": {
+        "t_1e3": 0.002546363,
+        "iter_1e3": 13,
+        "t_1e6": 0.003095568,
+        "iter_1e6": 24
+      },
+      "residuals": {
+        "isometry_frobenius": 9.576621636474846e-16,
+        "weight_sum_error": 0.0,
+        "stationarity_grad_norm": 2.983004008198799e-08,
+        "witness_trace_error": 4.918435725804467e-24
+      },
+      "profile": {
+        "gemm_s": 0.00015568999999999986,
+        "atom_evd_s": 0.000999348,
+        "retract_s": 0.000960036,
+        "lbfgs_ops_s": 0.000553283,
+        "warmstart_c32_s": 0.0,
+        "pricing_s": 0.000433853,
+        "lower_bounds_s": 0.00010469400000000001,
+        "total_evals": 54,
+        "total_iters": 47
+      }
+    },
+    {
+      "label": "isotropic-d3-F=2/3",
+      "family": "isotropic",
+      "d": 3,
+      "rank": 9,
+      "effective_dims": [
+        3,
+        3
+      ],
+      "parameters": {
+        "fidelity": "2/3"
+      },
+      "exact": 0.614369445886757,
+      "U": 0.6143694757977897,
+      "U_err": 2.9911032650709046e-08,
+      "L_proved": 0.6143694458777577,
+      "lower_method": "isotropic_twirl",
+      "lower_uses_twirling": true,
+      "L_non_twirl": 0.0,
+      "lower_non_twirl_method": "conditional_B",
+      "search_gap": 7.906487117881333e-05,
+      "lambda_min": 0.041666666666666685,
+      "num_atoms": 18,
+      "active_atoms": 18,
+      "iterations": 22,
+      "pricing_insertions": 0,
+      "time_s": 0.011302317,
+      "milestones": {
+        "t_1e3": 0.002437354,
+        "iter_1e3": 11,
+        "t_1e6": 0.00273485,
+        "iter_1e6": 19
+      },
+      "residuals": {
+        "isometry_frobenius": 9.905354756238388e-16,
+        "weight_sum_error": 4.440892098500626e-16,
+        "stationarity_grad_norm": 8.188202972763026e-05,
+        "witness_trace_error": 1.1102230246251565e-16
+      },
+      "profile": {
+        "gemm_s": 5.0665000000000024e-05,
+        "atom_evd_s": 0.0005459770000000001,
+        "retract_s": 0.00035070999999999995,
+        "lbfgs_ops_s": 0.000173133,
+        "warmstart_c32_s": 0.0,
+        "pricing_s": 0.000875666,
+        "lower_bounds_s": 0.0074139589999999995,
+        "total_evals": 29,
+        "total_iters": 22
+      }
+    },
+    {
+      "label": "isotropic-d3-F=2/3",
+      "family": "isotropic",
+      "d": 3,
+      "rank": 9,
+      "effective_dims": [
+        3,
+        3
+      ],
+      "parameters": {
+        "fidelity": "2/3"
+      },
+      "exact": 0.614369445886757,
+      "U": 0.6143694757977897,
+      "U_err": 2.9911032650709046e-08,
+      "L_proved": 0.6143694458777577,
+      "lower_method": "isotropic_twirl",
+      "lower_uses_twirling": true,
+      "L_non_twirl": 0.0,
+      "lower_non_twirl_method": "conditional_B",
+      "search_gap": 7.906487117881333e-05,
+      "lambda_min": 0.041666666666666685,
+      "num_atoms": 18,
+      "active_atoms": 18,
+      "iterations": 22,
+      "pricing_insertions": 0,
+      "time_s": 0.013986684,
+      "milestones": {
+        "t_1e3": 0.004450178,
+        "iter_1e3": 11,
+        "t_1e6": 0.004904672,
+        "iter_1e6": 19
+      },
+      "residuals": {
+        "isometry_frobenius": 9.905354756238388e-16,
+        "weight_sum_error": 4.440892098500626e-16,
+        "stationarity_grad_norm": 8.188202972763026e-05,
+        "witness_trace_error": 1.1102230246251565e-16
+      },
+      "profile": {
+        "gemm_s": 0.00012270099999999996,
+        "atom_evd_s": 0.0005262470000000001,
+        "retract_s": 0.0005068539999999999,
+        "lbfgs_ops_s": 0.000339632,
+        "warmstart_c32_s": 0.0,
+        "pricing_s": 0.000915226,
+        "lower_bounds_s": 0.007749644,
+        "total_evals": 29,
+        "total_iters": 22
+      }
+    },
+    {
+      "label": "isotropic-d5-F=1/10",
+      "family": "isotropic",
+      "d": 5,
+      "rank": 25,
+      "effective_dims": [
+        5,
+        5
+      ],
+      "parameters": {
+        "fidelity": "1/10"
+      },
+      "exact": 0.0,
+      "U": 2.462953875520738e-13,
+      "U_err": 2.462953875520738e-13,
+      "L_proved": 0.0,
+      "lower_method": "conditional_B",
+      "lower_uses_twirling": false,
+      "L_non_twirl": 0.0,
+      "lower_non_twirl_method": "conditional_B",
+      "search_gap": 3.8754796337784094e-06,
+      "lambda_min": 0.03750000000000001,
+      "num_atoms": 50,
+      "active_atoms": 50,
+      "iterations": 111,
+      "pricing_insertions": 0,
+      "time_s": 0.032551736,
+      "milestones": {
+        "t_1e3": 0.008782833,
+        "iter_1e3": 25,
+        "t_1e6": 0.016774792,
+        "iter_1e6": 53
+      },
+      "residuals": {
+        "isometry_frobenius": 2.351984114772437e-15,
+        "weight_sum_error": 2.220446049250313e-16,
+        "stationarity_grad_norm": 2.40564349218055e-07,
+        "witness_trace_error": 3.2833728783393766e-23
+      },
+      "profile": {
+        "gemm_s": 0.0037416960000000005,
+        "atom_evd_s": 0.007799465999999998,
+        "retract_s": 0.0052888959999999995,
+        "lbfgs_ops_s": 0.009985054999999993,
+        "warmstart_c32_s": 0.0,
+        "pricing_s": 0.002940655,
+        "lower_bounds_s": 0.000162773,
+        "total_evals": 118,
+        "total_iters": 111
+      }
+    },
+    {
+      "label": "isotropic-d5-F=2/5",
+      "family": "isotropic",
+      "d": 5,
+      "rank": 25,
+      "effective_dims": [
+        5,
+        5
+      ],
+      "parameters": {
+        "fidelity": "2/5"
+      },
+      "exact": 0.37435461266778874,
+      "U": 0.37435464207204083,
+      "U_err": 2.9404252088749416e-08,
+      "L_proved": 0.3743546126530184,
+      "lower_method": "isotropic_twirl",
+      "lower_uses_twirling": true,
+      "L_non_twirl": 0.0,
+      "lower_non_twirl_method": "conditional_B",
+      "search_gap": 0.00034565349541709756,
+      "lambda_min": 0.024999999999999988,
+      "num_atoms": 50,
+      "active_atoms": 50,
+      "iterations": 33,
+      "pricing_insertions": 0,
+      "time_s": 0.016822169,
+      "milestones": {
+        "t_1e3": 0.007093789,
+        "iter_1e3": 16,
+        "t_1e6": 0.010346266,
+        "iter_1e6": 27
+      },
+      "residuals": {
+        "isometry_frobenius": 2.4889759203914103e-15,
+        "weight_sum_error": 7.771561172376096e-16,
+        "stationarity_grad_norm": 4.613434956859082e-05,
+        "witness_trace_error": 2.220446049250313e-16
+      },
+      "profile": {
+        "gemm_s": 0.0018767740000000003,
+        "atom_evd_s": 0.002111529,
+        "retract_s": 0.001951053,
+        "lbfgs_ops_s": 0.0044641700000000025,
+        "warmstart_c32_s": 0.0,
+        "pricing_s": 0.003779396,
+        "lower_bounds_s": 0.000266764,
+        "total_evals": 40,
+        "total_iters": 33
+      }
+    },
+    {
+      "label": "isotropic-d5-F=2/3",
+      "family": "isotropic",
+      "d": 5,
+      "rank": 25,
+      "effective_dims": [
+        5,
+        5
+      ],
+      "parameters": {
+        "fidelity": "2/3"
+      },
+      "exact": 1.2108169837762508,
+      "U": 1.2108169992651892,
+      "U_err": 1.548893835412457e-08,
+      "L_proved": 1.2108169837585872,
+      "lower_method": "isotropic_twirl",
+      "lower_uses_twirling": true,
+      "L_non_twirl": 0.0,
+      "lower_non_twirl_method": "conditional_B",
+      "search_gap": 3.5649484797062314e-05,
+      "lambda_min": 0.013888888888888907,
+      "num_atoms": 51,
+      "active_atoms": 51,
+      "iterations": 91,
+      "pricing_insertions": 1,
+      "time_s": 0.032633096,
+      "milestones": {
+        "t_1e3": 0.009903862,
+        "iter_1e3": 20,
+        "t_1e6": 0.028274329,
+        "iter_1e6": 89
+      },
+      "residuals": {
+        "isometry_frobenius": 2.5407075927160886e-15,
+        "weight_sum_error": 1.3322676295501878e-15,
+        "stationarity_grad_norm": 6.183041881647652e-05,
+        "witness_trace_error": 4.440892098500626e-16
+      },
+      "profile": {
+        "gemm_s": 0.0033590509999999996,
+        "atom_evd_s": 0.005712920000000002,
+        "retract_s": 0.0044620799999999985,
+        "lbfgs_ops_s": 0.008144226999999997,
+        "warmstart_c32_s": 0.0,
+        "pricing_s": 0.006194689,
+        "lower_bounds_s": 0.00016172799999999998,
+        "total_evals": 113,
+        "total_iters": 91
+      }
+    },
+    {
+      "label": "isotropic-d10-F=1/20",
+      "family": "isotropic",
+      "d": 10,
+      "rank": 100,
+      "effective_dims": [
+        10,
+        10
+      ],
+      "parameters": {
+        "fidelity": "1/20"
+      },
+      "exact": 0.0,
+      "U": 0.009618912934129678,
+      "U_err": 0.009618912934129678,
+      "L_proved": 0.0,
+      "lower_method": "conditional_B",
+      "lower_uses_twirling": false,
+      "L_non_twirl": 0.0,
+      "lower_non_twirl_method": "conditional_B",
+      "search_gap": 0.3680725778632294,
+      "lambda_min": 0.009595959595959592,
+      "num_atoms": 201,
+      "active_atoms": 201,
+      "iterations": 900,
+      "pricing_insertions": 1,
+      "time_s": 3.019630118,
+      "milestones": {
+        "t_1e3": null,
+        "iter_1e3": null,
+        "t_1e6": null,
+        "iter_1e6": null
+      },
+      "residuals": {
+        "isometry_frobenius": 1.0102202346687389e-14,
+        "weight_sum_error": 8.881784197001252e-16,
+        "stationarity_grad_norm": 0.00011434845560964474,
+        "witness_trace_error": 3.469446951953614e-18
+      },
+      "profile": {
+        "gemm_s": 0.3771963689999995,
+        "atom_evd_s": 0.3625026049999997,
+        "retract_s": 0.3090604770000001,
+        "lbfgs_ops_s": 1.9334467549999972,
+        "warmstart_c32_s": 0.0,
+        "pricing_s": 0.011584369,
+        "lower_bounds_s": 0.0031898459999999997,
+        "total_evals": 912,
+        "total_iters": 900
+      }
+    },
+    {
+      "label": "isotropic-d10-F=2/10",
+      "family": "isotropic",
+      "d": 10,
+      "rank": 100,
+      "effective_dims": [
+        10,
+        10
+      ],
+      "parameters": {
+        "fidelity": "2/10"
+      },
+      "exact": 0.20483904257066607,
+      "U": 0.2048390908802189,
+      "U_err": 4.830955283030569e-08,
+      "L_proved": 0.20483904253891902,
+      "lower_method": "isotropic_twirl",
+      "lower_uses_twirling": true,
+      "L_non_twirl": 0.0,
+      "lower_non_twirl_method": "conditional_B",
+      "search_gap": 0.000538556248124461,
+      "lambda_min": 0.008080808080808057,
+      "num_atoms": 200,
+      "active_atoms": 200,
+      "iterations": 126,
+      "pricing_insertions": 0,
+      "time_s": 0.447516495,
+      "milestones": {
+        "t_1e3": 0.157981605,
+        "iter_1e3": 46,
+        "t_1e6": 0.35730786,
+        "iter_1e6": 103
+      },
+      "residuals": {
+        "isometry_frobenius": 7.9944512861823e-15,
+        "weight_sum_error": 3.1086244689504383e-15,
+        "stationarity_grad_norm": 1.6442146909417617e-05,
+        "witness_trace_error": 1.6653345369377348e-16
+      },
+      "profile": {
+        "gemm_s": 0.053980161000000026,
+        "atom_evd_s": 0.05540977699999999,
+        "retract_s": 0.042764198,
+        "lbfgs_ops_s": 0.268844263,
+        "warmstart_c32_s": 0.0,
+        "pricing_s": 0.010205697,
+        "lower_bounds_s": 0.003480613,
+        "total_evals": 133,
+        "total_iters": 126
+      }
+    },
+    {
+      "label": "isotropic-d10-F=2/3",
+      "family": "isotropic",
+      "d": 10,
+      "rank": 100,
+      "effective_dims": [
+        10,
+        10
+      ],
+      "parameters": {
+        "fidelity": "2/3"
+      },
+      "exact": 2.0011260109530653,
+      "U": 2.0011260602298795,
+      "U_err": 4.927681418465113e-08,
+      "L_proved": 2.0011260109124462,
+      "lower_method": "isotropic_twirl",
+      "lower_uses_twirling": true,
+      "L_non_twirl": 0.1938467204303452,
+      "lower_non_twirl_method": "conditional_B",
+      "search_gap": 0.0,
+      "lambda_min": 0.0033670033670033725,
+      "num_atoms": 200,
+      "active_atoms": 200,
+      "iterations": 402,
+      "pricing_insertions": 0,
+      "time_s": 1.3081555489999999,
+      "milestones": {
+        "t_1e3": 0.313455228,
+        "iter_1e3": 99,
+        "t_1e6": 1.031820896,
+        "iter_1e6": 313
+      },
+      "residuals": {
+        "isometry_frobenius": 7.507811304385256e-15,
+        "weight_sum_error": 1.5543122344752192e-15,
+        "stationarity_grad_norm": 2.5797902706135506e-05,
+        "witness_trace_error": 0.0
+      },
+      "profile": {
+        "gemm_s": 0.16049428299999996,
+        "atom_evd_s": 0.16913977000000008,
+        "retract_s": 0.1305986360000001,
+        "lbfgs_ops_s": 0.8268236950000006,
+        "warmstart_c32_s": 0.0,
+        "pricing_s": 0.008658515,
+        "lower_bounds_s": 0.0016436929999999999,
+        "total_evals": 409,
+        "total_iters": 402
+      }
+    },
+    {
+      "label": "isotropic-d20-F=1/40",
+      "family": "isotropic",
+      "d": 20,
+      "rank": 400,
+      "effective_dims": [
+        20,
+        20
+      ],
+      "parameters": {
+        "fidelity": "1/40"
+      },
+      "exact": 0.0,
+      "U": 0.048036842390267454,
+      "U_err": 0.048036842390267454,
+      "L_proved": 0.0,
+      "lower_method": "conditional_B",
+      "lower_uses_twirling": false,
+      "L_non_twirl": 0.0,
+      "lower_non_twirl_method": "conditional_B",
+      "search_gap": 0.40217265944776615,
+      "lambda_min": 0.002443609022556402,
+      "num_atoms": 801,
+      "active_atoms": 801,
+      "iterations": 1000,
+      "pricing_insertions": 1,
+      "time_s": 84.47595314,
+      "milestones": {
+        "t_1e3": null,
+        "iter_1e3": null,
+        "t_1e6": null,
+        "iter_1e6": null
+      },
+      "residuals": {
+        "isometry_frobenius": 2.7012834127686286e-14,
+        "weight_sum_error": 4.440892098500626e-15,
+        "stationarity_grad_norm": 0.0004009497941483353,
+        "witness_trace_error": 1.3877787807814457e-17
+      },
+      "profile": {
+        "gemm_s": 21.65641490900007,
+        "atom_evd_s": 7.653080455000001,
+        "retract_s": 8.699477251,
+        "lbfgs_ops_s": 32.98249412999999,
+        "warmstart_c32_s": 12.791279162,
+        "pricing_s": 0.107277758,
+        "lower_bounds_s": 0.111193183,
+        "total_evals": 764,
+        "total_iters": 750
+      }
+    },
+    {
+      "label": "isotropic-d20-F=2/20",
+      "family": "isotropic",
+      "d": 20,
+      "rank": 400,
+      "effective_dims": [
+        20,
+        20
+      ],
+      "parameters": {
+        "fidelity": "2/20"
+      },
+      "exact": 0.11488588933326423,
+      "U": 0.1290489144819672,
+      "U_err": 0.014163025148702976,
+      "L_proved": 0.11488588926216937,
+      "lower_method": "isotropic_twirl",
+      "lower_uses_twirling": true,
+      "L_non_twirl": 0.0,
+      "lower_non_twirl_method": "conditional_B",
+      "search_gap": 0.33736173272480785,
+      "lambda_min": 0.0022556390977443446,
+      "num_atoms": 801,
+      "active_atoms": 801,
+      "iterations": 1000,
+      "pricing_insertions": 1,
+      "time_s": 108.160017271,
+      "milestones": {
+        "t_1e3": null,
+        "iter_1e3": null,
+        "t_1e6": null,
+        "iter_1e6": null
+      },
+      "residuals": {
+        "isometry_frobenius": 2.569350597733562e-14,
+        "weight_sum_error": 7.438494264988549e-15,
+        "stationarity_grad_norm": 0.00032235520872815116,
+        "witness_trace_error": 3.3306690738754696e-16
+      },
+      "profile": {
+        "gemm_s": 25.950127132000016,
+        "atom_evd_s": 9.591091199999994,
+        "retract_s": 10.720390523999995,
+        "lbfgs_ops_s": 38.66326496399988,
+        "warmstart_c32_s": 22.48490089,
+        "pricing_s": 0.133926474,
+        "lower_bounds_s": 0.065407291,
+        "total_evals": 770,
+        "total_iters": 750
+      }
+    },
+    {
+      "label": "isotropic-d20-F=2/3",
+      "family": "isotropic",
+      "d": 20,
+      "rank": 400,
+      "effective_dims": [
+        20,
+        20
+      ],
+      "parameters": {
+        "fidelity": "2/3"
+      },
+      "exact": 2.7486216084267756,
+      "U": 2.757928529162631,
+      "U_err": 0.009306920735855595,
+      "L_proved": 2.7486216083313106,
+      "lower_method": "isotropic_twirl",
+      "lower_uses_twirling": true,
+      "L_non_twirl": 0.5235506145115455,
+      "lower_non_twirl_method": "conditional_B",
+      "search_gap": 0.0,
+      "lambda_min": 0.0008354218880534487,
+      "num_atoms": 800,
+      "active_atoms": 800,
+      "iterations": 750,
+      "pricing_insertions": 0,
+      "time_s": 59.628342151,
+      "milestones": {
+        "t_1e3": null,
+        "iter_1e3": null,
+        "t_1e6": null,
+        "iter_1e6": null
+      },
+      "residuals": {
+        "isometry_frobenius": 2.700610788368357e-14,
+        "weight_sum_error": 2.220446049250313e-14,
+        "stationarity_grad_norm": 0.003640717683330703,
+        "witness_trace_error": 6.661338147750939e-15
+      },
+      "profile": {
+        "gemm_s": 12.669416082999994,
+        "atom_evd_s": 4.773349497000002,
+        "retract_s": 5.1296284820000055,
+        "lbfgs_ops_s": 19.546228765000016,
+        "warmstart_c32_s": 16.939305694,
+        "pricing_s": 0.185403505,
+        "lower_bounds_s": 0.112809801,
+        "total_evals": 512,
+        "total_iters": 500
+      }
+    },
+    {
+      "label": "isotropic-d20-F=1",
+      "family": "isotropic",
+      "d": 20,
+      "rank": 1,
+      "effective_dims": [
+        20,
+        20
+      ],
+      "parameters": {
+        "fidelity": "1"
+      },
+      "exact": 4.321928094887363,
+      "U": 4.321928094887362,
+      "U_err": -8.881784197001252e-16,
+      "L_proved": 4.321928094881647,
+      "lower_method": "isotropic_twirl",
+      "lower_uses_twirling": true,
+      "L_non_twirl": 4.321928094867419,
+      "lower_non_twirl_method": "pure",
+      "search_gap": 0.0,
+      "lambda_min": 1.0,
+      "num_atoms": 1,
+      "active_atoms": 1,
+      "iterations": 0,
+      "pricing_insertions": 0,
+      "time_s": 0.00320514,
+      "milestones": {
+        "t_1e3": 0.00320523,
+        "iter_1e3": 0,
+        "t_1e6": 0.00320523,
+        "iter_1e6": 0
+      },
+      "residuals": {
+        "isometry_frobenius": 0.0,
+        "weight_sum_error": 0.0,
+        "stationarity_grad_norm": 0.0,
+        "witness_trace_error": 0.0
+      },
+      "profile": {
+        "gemm_s": 0.0,
+        "atom_evd_s": 0.0,
+        "retract_s": 0.0,
+        "lbfgs_ops_s": 0.0,
+        "warmstart_c32_s": 0.0,
+        "pricing_s": 0.0,
+        "lower_bounds_s": 9.8872e-05,
+        "total_evals": 0,
+        "total_iters": 0
+      }
+    },
+    {
+      "label": "isotropic-d50-F=1",
+      "family": "isotropic",
+      "d": 50,
+      "rank": 1,
+      "effective_dims": [
+        50,
+        50
+      ],
+      "parameters": {
+        "fidelity": "1"
+      },
+      "exact": 5.643856189774724,
+      "U": 5.643856189774725,
+      "U_err": 8.881784197001252e-16,
+      "L_proved": 5.643856189767869,
+      "lower_method": "isotropic_twirl",
+      "lower_uses_twirling": true,
+      "L_non_twirl": 5.643856189734417,
+      "lower_non_twirl_method": "pure",
+      "search_gap": 0.0,
+      "lambda_min": 1.0,
+      "num_atoms": 1,
+      "active_atoms": 1,
+      "iterations": 0,
+      "pricing_insertions": 0,
+      "time_s": 0.010272586,
+      "milestones": {
+        "t_1e3": 0.010272938,
+        "iter_1e3": 0,
+        "t_1e6": 0.010272938,
+        "iter_1e6": 0
+      },
+      "residuals": {
+        "isometry_frobenius": 0.0,
+        "weight_sum_error": 0.0,
+        "stationarity_grad_norm": 0.0,
+        "witness_trace_error": 0.0
+      },
+      "profile": {
+        "gemm_s": 0.0,
+        "atom_evd_s": 0.0,
+        "retract_s": 0.0,
+        "lbfgs_ops_s": 0.0,
+        "warmstart_c32_s": 0.0,
+        "pricing_s": 0.0,
+        "lower_bounds_s": 0.001739347,
+        "total_evals": 0,
+        "total_iters": 0
+      }
+    },
+    {
+      "label": "isotropic-d100-F=1",
+      "family": "isotropic",
+      "d": 100,
+      "rank": 1,
+      "effective_dims": [
+        100,
+        100
+      ],
+      "parameters": {
+        "fidelity": "1"
+      },
+      "exact": 6.643856189774724,
+      "U": 6.643856189774735,
+      "U_err": 1.0658141036401503e-14,
+      "L_proved": 6.643856189766934,
+      "lower_method": "isotropic_twirl",
+      "lower_uses_twirling": true,
+      "L_non_twirl": 6.643856189708011,
+      "lower_non_twirl_method": "pure",
+      "search_gap": 0.0,
+      "lambda_min": 1.0,
+      "num_atoms": 1,
+      "active_atoms": 1,
+      "iterations": 0,
+      "pricing_insertions": 0,
+      "time_s": 0.018665806,
+      "milestones": {
+        "t_1e3": 0.018666163,
+        "iter_1e3": 0,
+        "t_1e6": 0.018666163,
+        "iter_1e6": 0
+      },
+      "residuals": {
+        "isometry_frobenius": 0.0,
+        "weight_sum_error": 0.0,
+        "stationarity_grad_norm": 0.0,
+        "witness_trace_error": 0.0
+      },
+      "profile": {
+        "gemm_s": 0.0,
+        "atom_evd_s": 0.0,
+        "retract_s": 0.0,
+        "lbfgs_ops_s": 0.0,
+        "warmstart_c32_s": 0.0,
+        "pricing_s": 0.0,
+        "lower_bounds_s": 0.004023384,
+        "total_evals": 0,
+        "total_iters": 0
+      }
+    },
+    {
+      "label": "Werner-d2-w=-1",
+      "family": "Werner",
+      "d": 2,
+      "rank": 1,
+      "effective_dims": [
+        2,
+        2
+      ],
+      "parameters": {
+        "swap_mean": "-1"
+      },
+      "exact": 1.0,
+      "U": 1.0,
+      "U_err": 0.0,
+      "L_proved": 0.9999999999975576,
+      "lower_method": "werner_twirl",
+      "lower_uses_twirling": true,
+      "L_non_twirl": 0.9999999999971716,
+      "lower_non_twirl_method": "pure",
+      "search_gap": 0.0,
+      "lambda_min": 1.0,
+      "num_atoms": 1,
+      "active_atoms": 1,
+      "iterations": 0,
+      "pricing_insertions": 0,
+      "time_s": 0.000218636,
+      "milestones": {
+        "t_1e3": 0.000218848,
+        "iter_1e3": 0,
+        "t_1e6": 0.000218848,
+        "iter_1e6": 0
+      },
+      "residuals": {
+        "isometry_frobenius": 0.0,
+        "weight_sum_error": 0.0,
+        "stationarity_grad_norm": 0.0,
+        "witness_trace_error": 0.0
+      },
+      "profile": {
+        "gemm_s": 0.0,
+        "atom_evd_s": 0.0,
+        "retract_s": 0.0,
+        "lbfgs_ops_s": 0.0,
+        "warmstart_c32_s": 0.0,
+        "pricing_s": 0.0,
+        "lower_bounds_s": 5.5306e-05,
+        "total_evals": 0,
+        "total_iters": 0
+      }
+    },
+    {
+      "label": "Werner-d2-w=-3/5",
+      "family": "Werner",
+      "d": 2,
+      "rank": 4,
+      "effective_dims": [
+        2,
+        2
+      ],
+      "parameters": {
+        "swap_mean": "-3/5"
+      },
+      "exact": 0.4689955935892811,
+      "U": 0.46899564354001755,
+      "U_err": 4.9950736435988574e-08,
+      "L_proved": 0.46899559358590465,
+      "lower_method": "bell_tangent",
+      "lower_uses_twirling": false,
+      "L_non_twirl": 0.46899559358590465,
+      "lower_non_twirl_method": "bell_tangent",
+      "search_gap": 4.4562380285773084e-05,
+      "lambda_min": 0.06666666666666667,
+      "num_atoms": 16,
+      "active_atoms": 16,
+      "iterations": 15,
+      "pricing_insertions": 0,
+      "time_s": 0.008087569,
+      "milestones": {
+        "t_1e3": 0.007282132,
+        "iter_1e3": 9,
+        "t_1e6": 0.007532093,
+        "iter_1e6": 14
+      },
+      "residuals": {
+        "isometry_frobenius": 3.7109582536391457e-16,
+        "weight_sum_error": 2.220446049250313e-16,
+        "stationarity_grad_norm": 0.00011469343860801533,
+        "witness_trace_error": 1.6653345369377348e-16
+      },
+      "profile": {
+        "gemm_s": 5.7209e-05,
+        "atom_evd_s": 0.00022919700000000002,
+        "retract_s": 0.00044898399999999993,
+        "lbfgs_ops_s": 0.000162529,
+        "warmstart_c32_s": 0.0,
+        "pricing_s": 0.000411892,
+        "lower_bounds_s": 0.000145852,
+        "total_evals": 16,
+        "total_iters": 15
+      }
+    },
+    {
+      "label": "Werner-d2-w=1/4",
+      "family": "Werner",
+      "d": 2,
+      "rank": 4,
+      "effective_dims": [
+        2,
+        2
+      ],
+      "parameters": {
+        "swap_mean": "1/4"
+      },
+      "exact": 0.0,
+      "U": 1.3426749724401584e-16,
+      "U_err": 1.3426749724401584e-16,
+      "L_proved": 0.0,
+      "lower_method": "conditional_B",
+      "lower_uses_twirling": false,
+      "L_non_twirl": 0.0,
+      "lower_non_twirl_method": "conditional_B",
+      "search_gap": 7.577878028393677e-10,
+      "lambda_min": 0.20833333333333334,
+      "num_atoms": 16,
+      "active_atoms": 16,
+      "iterations": 28,
+      "pricing_insertions": 0,
+      "time_s": 0.008574178,
+      "milestones": {
+        "t_1e3": 0.007056057,
+        "iter_1e3": 7,
+        "t_1e6": 0.007342275,
+        "iter_1e6": 11
+      },
+      "residuals": {
+        "isometry_frobenius": 4.1329039017697245e-16,
+        "weight_sum_error": 0.0,
+        "stationarity_grad_norm": 2.3346594743269286e-09,
+        "witness_trace_error": 5.411679487048636e-26
+      },
+      "profile": {
+        "gemm_s": 6.177800000000002e-05,
+        "atom_evd_s": 0.0006625700000000001,
+        "retract_s": 0.000761906,
+        "lbfgs_ops_s": 0.00024080100000000004,
+        "warmstart_c32_s": 0.0,
+        "pricing_s": 0.000283797,
+        "lower_bounds_s": 0.000142992,
+        "total_evals": 29,
+        "total_iters": 28
+      }
+    },
+    {
+      "label": "Werner-d3-w=-1",
+      "family": "Werner",
+      "d": 3,
+      "rank": 3,
+      "effective_dims": [
+        3,
+        3
+      ],
+      "parameters": {
+        "swap_mean": "-1"
+      },
+      "exact": 1.0,
+      "U": 0.9999999999999997,
+      "U_err": -3.3306690738754696e-16,
+      "L_proved": 0.9999999999965011,
+      "lower_method": "werner_twirl",
+      "lower_uses_twirling": true,
+      "L_non_twirl": 0.9999999999358069,
+      "lower_non_twirl_method": "purity",
+      "search_gap": 5.551115123125783e-16,
+      "lambda_min": 0.3333333333333333,
+      "num_atoms": 9,
+      "active_atoms": 9,
+      "iterations": 0,
+      "pricing_insertions": 0,
+      "time_s": 0.006455337,
+      "milestones": {
+        "t_1e3": 0.005937596,
+        "iter_1e3": 0,
+        "t_1e6": 0.005937596,
+        "iter_1e6": 0
+      },
+      "residuals": {
+        "isometry_frobenius": 5.227798652598268e-16,
+        "weight_sum_error": 3.3306690738754696e-16,
+        "stationarity_grad_norm": 1.9849476726374274e-16,
+        "witness_trace_error": 1.1102230246251565e-16
+      },
+      "profile": {
+        "gemm_s": 4.374e-06,
+        "atom_evd_s": 0.000190731,
+        "retract_s": 4.8791e-05,
+        "lbfgs_ops_s": 0.0,
+        "warmstart_c32_s": 0.0,
+        "pricing_s": 0.000220433,
+        "lower_bounds_s": 0.00042792300000000003,
+        "total_evals": 1,
+        "total_iters": 0
+      }
+    },
+    {
+      "label": "Werner-d3-w=-3/5",
+      "family": "Werner",
+      "d": 3,
+      "rank": 9,
+      "effective_dims": [
+        3,
+        3
+      ],
+      "parameters": {
+        "swap_mean": "-3/5"
+      },
+      "exact": 0.4689955935892811,
+      "U": 0.4689956337001103,
+      "U_err": 4.01108292136243e-08,
+      "L_proved": 0.46899559358471515,
+      "lower_method": "werner_twirl",
+      "lower_uses_twirling": true,
+      "L_non_twirl": 0.010344730190332862,
+      "lower_non_twirl_method": "purity_witness",
+      "search_gap": 0.00017262705437254278,
+      "lambda_min": 0.03333333333333333,
+      "num_atoms": 18,
+      "active_atoms": 18,
+      "iterations": 42,
+      "pricing_insertions": 0,
+      "time_s": 0.025083981,
+      "milestones": {
+        "t_1e3": 0.00412309,
+        "iter_1e3": 14,
+        "t_1e6": 0.005467319,
+        "iter_1e6": 33
+      },
+      "residuals": {
+        "isometry_frobenius": 1.1986706987749894e-15,
+        "weight_sum_error": 2.220446049250313e-16,
+        "stationarity_grad_norm": 9.633053825394606e-05,
+        "witness_trace_error": 5.551115123125783e-17
+      },
+      "profile": {
+        "gemm_s": 0.00017823,
+        "atom_evd_s": 0.0015790470000000003,
+        "retract_s": 0.0011411619999999998,
+        "lbfgs_ops_s": 0.0006517830000000001,
+        "warmstart_c32_s": 0.0,
+        "pricing_s": 0.001689249,
+        "lower_bounds_s": 0.016791135000000002,
+        "total_evals": 49,
+        "total_iters": 42
+      }
+    },
+    {
+      "label": "Werner-d3-w=1/4",
+      "family": "Werner",
+      "d": 3,
+      "rank": 9,
+      "effective_dims": [
+        3,
+        3
+      ],
+      "parameters": {
+        "swap_mean": "1/4"
+      },
+      "exact": 0.0,
+      "U": 2.3964942124136064e-15,
+      "U_err": 2.3964942124136064e-15,
+      "L_proved": 0.0,
+      "lower_method": "conditional_B",
+      "lower_uses_twirling": false,
+      "L_non_twirl": 0.0,
+      "lower_non_twirl_method": "conditional_B",
+      "search_gap": 4.406770483871723e-07,
+      "lambda_min": 0.10416666666666667,
+      "num_atoms": 18,
+      "active_atoms": 18,
+      "iterations": 49,
+      "pricing_insertions": 0,
+      "time_s": 0.009252102,
+      "milestones": {
+        "t_1e3": 0.004530536,
+        "iter_1e3": 11,
+        "t_1e6": 0.005363399,
+        "iter_1e6": 24
+      },
+      "residuals": {
+        "isometry_frobenius": 8.43095723409893e-16,
+        "weight_sum_error": 0.0,
+        "stationarity_grad_norm": 4.14546777470268e-08,
+        "witness_trace_error": 9.466117870207732e-24
+      },
+      "profile": {
+        "gemm_s": 0.000287122,
+        "atom_evd_s": 0.002105703000000001,
+        "retract_s": 0.001632211,
+        "lbfgs_ops_s": 0.0009088590000000004,
+        "warmstart_c32_s": 0.0,
+        "pricing_s": 0.000756028,
+        "lower_bounds_s": 0.00021073400000000002,
+        "total_evals": 56,
+        "total_iters": 49
+      }
+    },
+    {
+      "label": "Werner-d5-w=-1",
+      "family": "Werner",
+      "d": 5,
+      "rank": 10,
+      "effective_dims": [
+        5,
+        5
+      ],
+      "parameters": {
+        "swap_mean": "-1"
+      },
+      "exact": 1.0,
+      "U": 1.0000000165379845,
+      "U_err": 1.6537984537379202e-08,
+      "L_proved": 0.9999999999944384,
+      "lower_method": "werner_twirl",
+      "lower_uses_twirling": true,
+      "L_non_twirl": 0.9999999998504397,
+      "lower_non_twirl_method": "purity",
+      "search_gap": 0.000566357051150268,
+      "lambda_min": 0.10000000000000002,
+      "num_atoms": 20,
+      "active_atoms": 20,
+      "iterations": 17,
+      "pricing_insertions": 0,
+      "time_s": 0.042350532,
+      "milestones": {
+        "t_1e3": 0.008053095,
+        "iter_1e3": 9,
+        "t_1e6": 0.008732855,
+        "iter_1e6": 14
+      },
+      "residuals": {
+        "isometry_frobenius": 1.340536319188871e-15,
+        "weight_sum_error": 2.220446049250313e-16,
+        "stationarity_grad_norm": 0.00016351953224027154,
+        "witness_trace_error": 0.0
+      },
+      "profile": {
+        "gemm_s": 0.00029950500000000004,
+        "atom_evd_s": 0.0012387219999999998,
+        "retract_s": 0.00079546,
+        "lbfgs_ops_s": 0.0005824489999999999,
+        "warmstart_c32_s": 0.0,
+        "pricing_s": 0.002775486,
+        "lower_bounds_s": 0.03000995,
+        "total_evals": 26,
+        "total_iters": 17
+      }
+    },
+    {
+      "label": "Werner-d5-w=-3/5",
+      "family": "Werner",
+      "d": 5,
+      "rank": 25,
+      "effective_dims": [
+        5,
+        5
+      ],
+      "parameters": {
+        "swap_mean": "-3/5"
+      },
+      "exact": 0.4689955935892811,
+      "U": 0.46899564065780724,
+      "U_err": 4.7068526132232336e-08,
+      "L_proved": 0.46899559358233806,
+      "lower_method": "werner_twirl",
+      "lower_uses_twirling": true,
+      "L_non_twirl": 0.0,
+      "lower_non_twirl_method": "conditional_B",
+      "search_gap": 0.0004021801965303773,
+      "lambda_min": 0.013333333333333338,
+      "num_atoms": 50,
+      "active_atoms": 50,
+      "iterations": 168,
+      "pricing_insertions": 0,
+      "time_s": 0.069099234,
+      "milestones": {
+        "t_1e3": 0.016054316,
+        "iter_1e3": 39,
+        "t_1e6": 0.042482224,
+        "iter_1e6": 126
+      },
+      "residuals": {
+        "isometry_frobenius": 1.8908257915638643e-15,
+        "weight_sum_error": 2.220446049250313e-16,
+        "stationarity_grad_norm": 3.240220999390474e-05,
+        "witness_trace_error": 2.220446049250313e-16
+      },
+      "profile": {
+        "gemm_s": 0.007489738999999998,
+        "atom_evd_s": 0.016342809,
+        "retract_s": 0.013031783999999998,
+        "lbfgs_ops_s": 0.020231388999999992,
+        "warmstart_c32_s": 0.0,
+        "pricing_s": 0.00707061,
+        "lower_bounds_s": 0.000497684,
+        "total_evals": 177,
+        "total_iters": 168
+      }
+    },
+    {
+      "label": "Werner-d5-w=1/4",
+      "family": "Werner",
+      "d": 5,
+      "rank": 25,
+      "effective_dims": [
+        5,
+        5
+      ],
+      "parameters": {
+        "swap_mean": "1/4"
+      },
+      "exact": 0.0,
+      "U": 3.295806761120412e-12,
+      "U_err": 3.295806761120412e-12,
+      "L_proved": 0.0,
+      "lower_method": "conditional_B",
+      "lower_uses_twirling": false,
+      "L_non_twirl": 0.0,
+      "lower_non_twirl_method": "conditional_B",
+      "search_gap": 1.7169090348579178e-05,
+      "lambda_min": 0.03750000000000001,
+      "num_atoms": 50,
+      "active_atoms": 50,
+      "iterations": 227,
+      "pricing_insertions": 0,
+      "time_s": 0.08829412,
+      "milestones": {
+        "t_1e3": 0.011566079,
+        "iter_1e3": 27,
+        "t_1e6": 0.036414063,
+        "iter_1e6": 101
+      },
+      "residuals": {
+        "isometry_frobenius": 1.8722988408791033e-15,
+        "weight_sum_error": 2.220446049250313e-16,
+        "stationarity_grad_norm": 3.1118624188044246e-07,
+        "witness_trace_error": 1.5462542120416299e-22
+      },
+      "profile": {
+        "gemm_s": 0.009049770000000014,
+        "atom_evd_s": 0.025950495999999993,
+        "retract_s": 0.016608224,
+        "lbfgs_ops_s": 0.026036426999999966,
+        "warmstart_c32_s": 0.0,
+        "pricing_s": 0.006366158,
+        "lower_bounds_s": 0.000283691,
+        "total_evals": 234,
+        "total_iters": 227
+      }
+    },
+    {
+      "label": "Werner-d10-w=-1",
+      "family": "Werner",
+      "d": 10,
+      "rank": 45,
+      "effective_dims": [
+        10,
+        10
+      ],
+      "parameters": {
+        "swap_mean": "-1"
+      },
+      "exact": 1.0,
+      "U": 1.000000027297636,
+      "U_err": 2.7297635929457442e-08,
+      "L_proved": 0.9999999999893218,
+      "lower_method": "werner_twirl",
+      "lower_uses_twirling": true,
+      "L_non_twirl": 0.0,
+      "lower_non_twirl_method": "conditional_B",
+      "search_gap": 0.001018516790352031,
+      "lambda_min": 0.022222222222222213,
+      "num_atoms": 90,
+      "active_atoms": 90,
+      "iterations": 55,
+      "pricing_insertions": 0,
+      "time_s": 0.086798612,
+      "milestones": {
+        "t_1e3": 0.035656242,
+        "iter_1e3": 27,
+        "t_1e6": 0.060790959,
+        "iter_1e6": 46
+      },
+      "residuals": {
+        "isometry_frobenius": 3.800560615237571e-15,
+        "weight_sum_error": 2.220446049250313e-16,
+        "stationarity_grad_norm": 3.602578298112361e-05,
+        "witness_trace_error": 2.220446049250313e-16
+      },
+      "profile": {
+        "gemm_s": 0.012673302000000001,
+        "atom_evd_s": 0.021887477,
+        "retract_s": 0.008024287000000001,
+        "lbfgs_ops_s": 0.028309428999999994,
+        "warmstart_c32_s": 0.0,
+        "pricing_s": 0.009831701,
+        "lower_bounds_s": 0.0007086379999999999,
+        "total_evals": 64,
+        "total_iters": 55
+      }
+    },
+    {
+      "label": "Werner-d10-w=-3/5",
+      "family": "Werner",
+      "d": 10,
+      "rank": 100,
+      "effective_dims": [
+        10,
+        10
+      ],
+      "parameters": {
+        "swap_mean": "-3/5"
+      },
+      "exact": 0.4689955935892811,
+      "U": 0.47080229105547056,
+      "U_err": 0.0018066974661894442,
+      "L_proved": 0.4689955935763941,
+      "lower_method": "werner_twirl",
+      "lower_uses_twirling": true,
+      "L_non_twirl": 0.0,
+      "lower_non_twirl_method": "conditional_B",
+      "search_gap": 0.10380163817916144,
+      "lambda_min": 0.0036363636363636364,
+      "num_atoms": 201,
+      "active_atoms": 201,
+      "iterations": 900,
+      "pricing_insertions": 1,
+      "time_s": 4.399179793,
+      "milestones": {
+        "t_1e3": null,
+        "iter_1e3": null,
+        "t_1e6": null,
+        "iter_1e6": null
+      },
+      "residuals": {
+        "isometry_frobenius": 1.0064700253924807e-14,
+        "weight_sum_error": 0.0,
+        "stationarity_grad_norm": 0.00044783793049310794,
+        "witness_trace_error": 2.7755575615628914e-16
+      },
+      "profile": {
+        "gemm_s": 0.7058903529999991,
+        "atom_evd_s": 0.6506597339999991,
+        "retract_s": 0.58528456,
+        "lbfgs_ops_s": 2.3973006470000016,
+        "warmstart_c32_s": 0.0,
+        "pricing_s": 0.02224856,
+        "lower_bounds_s": 0.003040715,
+        "total_evals": 911,
+        "total_iters": 900
+      }
+    },
+    {
+      "label": "Werner-d10-w=1/4",
+      "family": "Werner",
+      "d": 10,
+      "rank": 100,
+      "effective_dims": [
+        10,
+        10
+      ],
+      "parameters": {
+        "swap_mean": "1/4"
+      },
+      "exact": 0.0,
+      "U": 0.00194644630268594,
+      "U_err": 0.00194644630268594,
+      "L_proved": 0.0,
+      "lower_method": "conditional_B",
+      "lower_uses_twirling": false,
+      "L_non_twirl": 0.0,
+      "lower_non_twirl_method": "conditional_B",
+      "search_gap": 0.18972927208417284,
+      "lambda_min": 0.008333333333333347,
+      "num_atoms": 201,
+      "active_atoms": 201,
+      "iterations": 900,
+      "pricing_insertions": 1,
+      "time_s": 4.844997592,
+      "milestones": {
+        "t_1e3": null,
+        "iter_1e3": null,
+        "t_1e6": null,
+        "iter_1e6": null
+      },
+      "residuals": {
+        "isometry_frobenius": 9.992067170106516e-15,
+        "weight_sum_error": 1.9984014443252818e-15,
+        "stationarity_grad_norm": 0.00039547562690338934,
+        "witness_trace_error": 1.5178830414797062e-18
+      },
+      "profile": {
+        "gemm_s": 0.7413743509999989,
+        "atom_evd_s": 0.6744580560000001,
+        "retract_s": 0.6389038210000002,
+        "lbfgs_ops_s": 2.718077659000004,
+        "warmstart_c32_s": 0.0,
+        "pricing_s": 0.019810667,
+        "lower_bounds_s": 0.005934885,
+        "total_evals": 912,
+        "total_iters": 900
+      }
+    },
+    {
+      "label": "Werner-d20-w=-1",
+      "family": "Werner",
+      "d": 20,
+      "rank": 190,
+      "effective_dims": [
+        20,
+        20
+      ],
+      "parameters": {
+        "swap_mean": "-1"
+      },
+      "exact": 1.0,
+      "U": 1.0085227521612388,
+      "U_err": 0.008522752161238767,
+      "L_proved": 0.9999999999791114,
+      "lower_method": "werner_twirl",
+      "lower_uses_twirling": true,
+      "L_non_twirl": 0.0,
+      "lower_non_twirl_method": "conditional_B",
+      "search_gap": 0.31049878111097184,
+      "lambda_min": 0.005263157894736832,
+      "num_atoms": 381,
+      "active_atoms": 381,
+      "iterations": 850,
+      "pricing_insertions": 1,
+      "time_s": 18.787491951,
+      "milestones": {
+        "t_1e3": null,
+        "iter_1e3": null,
+        "t_1e6": null,
+        "iter_1e6": null
+      },
+      "residuals": {
+        "isometry_frobenius": 1.733842382463668e-14,
+        "weight_sum_error": 1.7763568394002505e-15,
+        "stationarity_grad_norm": 0.00027117734039242957,
+        "witness_trace_error": 0.0
+      },
+      "profile": {
+        "gemm_s": 3.851470885000003,
+        "atom_evd_s": 3.395212782999999,
+        "retract_s": 1.6047745249999996,
+        "lbfgs_ops_s": 5.616916629000012,
+        "warmstart_c32_s": 4.074554567,
+        "pricing_s": 0.100094011,
+        "lower_bounds_s": 0.014894171,
+        "total_evals": 613,
+        "total_iters": 600
+      }
+    },
+    {
+      "label": "Werner-d20-w=-3/5",
+      "family": "Werner",
+      "d": 20,
+      "rank": 400,
+      "effective_dims": [
+        20,
+        20
+      ],
+      "parameters": {
+        "swap_mean": "-3/5"
+      },
+      "exact": 0.4689955935892811,
+      "U": 0.4698326096175126,
+      "U_err": 0.0008370160282314965,
+      "L_proved": 0.4689955935645084,
+      "lower_method": "werner_twirl",
+      "lower_uses_twirling": true,
+      "L_non_twirl": 0.0,
+      "lower_non_twirl_method": "conditional_B",
+      "search_gap": 0.03768897224222373,
+      "lambda_min": 0.0009523809523809542,
+      "num_atoms": 800,
+      "active_atoms": 800,
+      "iterations": 650,
+      "pricing_insertions": 0,
+      "time_s": 45.987745276,
+      "milestones": {
+        "t_1e3": 39.457467948,
+        "iter_1e3": 567,
+        "t_1e6": null,
+        "iter_1e6": null
+      },
+      "residuals": {
+        "isometry_frobenius": 2.7716520751638414e-14,
+        "weight_sum_error": 1.7763568394002505e-15,
+        "stationarity_grad_norm": 0.00024561178975782057,
+        "witness_trace_error": 7.216449660063518e-16
+      },
+      "profile": {
+        "gemm_s": 9.066184545999997,
+        "atom_evd_s": 3.232347154999999,
+        "retract_s": 3.557276320999998,
+        "lbfgs_ops_s": 13.884889444000004,
+        "warmstart_c32_s": 15.800489229,
+        "pricing_s": 0.10583805,
+        "lower_bounds_s": 0.047966225,
+        "total_evals": 409,
+        "total_iters": 400
+      }
+    },
+    {
+      "label": "Werner-d20-w=1/4",
+      "family": "Werner",
+      "d": 20,
+      "rank": 400,
+      "effective_dims": [
+        20,
+        20
+      ],
+      "parameters": {
+        "swap_mean": "1/4"
+      },
+      "exact": 0.0,
+      "U": 0.00485162988835422,
+      "U_err": 0.00485162988835422,
+      "L_proved": 0.0,
+      "lower_method": "conditional_B",
+      "lower_uses_twirling": false,
+      "L_non_twirl": 0.0,
+      "lower_non_twirl_method": "conditional_B",
+      "search_gap": 0.3215521615418997,
+      "lambda_min": 0.0019736842105263067,
+      "num_atoms": 801,
+      "active_atoms": 801,
+      "iterations": 850,
+      "pricing_insertions": 1,
+      "time_s": 79.534531416,
+      "milestones": {
+        "t_1e3": null,
+        "iter_1e3": null,
+        "t_1e6": null,
+        "iter_1e6": null
+      },
+      "residuals": {
+        "isometry_frobenius": 2.7221191852448474e-14,
+        "weight_sum_error": 4.440892098500626e-15,
+        "stationarity_grad_norm": 0.0002665268808971775,
+        "witness_trace_error": 8.673617379884035e-18
+      },
+      "profile": {
+        "gemm_s": 18.576351163999984,
+        "atom_evd_s": 6.382398478999998,
+        "retract_s": 7.236779817999998,
+        "lbfgs_ops_s": 27.415251932999976,
+        "warmstart_c32_s": 19.406633221,
+        "pricing_s": 0.093456617,
+        "lower_bounds_s": 0.035752865999999994,
+        "total_evals": 612,
+        "total_iters": 600
+      }
+    },
+    {
+      "label": "Werner-d50-w=-1",
+      "family": "Werner",
+      "d": 50,
+      "rank": 1225,
+      "effective_dims": [
+        50,
+        50
+      ],
+      "parameters": {
+        "swap_mean": "-1"
+      },
+      "exact": 1.0,
+      "U": 2.3590041769237846,
+      "U_err": 1.3590041769237846,
+      "L_proved": 0.9999999999484914,
+      "lower_method": "werner_twirl",
+      "lower_uses_twirling": true,
+      "L_non_twirl": 0.0,
+      "lower_non_twirl_method": "conditional_B",
+      "search_gap": null,
+      "lambda_min": 0.0008163265306122366,
+      "num_atoms": 1225,
+      "active_atoms": 1225,
+      "iterations": 20,
+      "pricing_insertions": 0,
+      "time_s": 34.201879203,
+      "milestones": {
+        "t_1e3": null,
+        "iter_1e3": null,
+        "t_1e6": null,
+        "iter_1e6": null
+      },
+      "residuals": {
+        "isometry_frobenius": 5.472024953685206e-14,
+        "weight_sum_error": 9.992007221626409e-15,
+        "stationarity_grad_norm": 0.01230606664116821,
+        "witness_trace_error": 1.3322676295501878e-15
+      },
+      "profile": {
+        "gemm_s": 15.474654179000002,
+        "atom_evd_s": 2.8141562840000005,
+        "retract_s": 3.6173458160000003,
+        "lbfgs_ops_s": 11.246602275999999,
+        "warmstart_c32_s": 0.0,
+        "pricing_s": 0.0,
+        "lower_bounds_s": 0.15647518900000001,
+        "total_evals": 21,
+        "total_iters": 20
+      }
+    },
+    {
+      "label": "embedded-2x2-d2",
+      "family": "embedded-2x2",
+      "d": 2,
+      "rank": 2,
+      "effective_dims": [
+        2,
+        2
+      ],
+      "parameters": {
+        "ordered_basis": [
+          "00",
+          "11"
+        ],
+        "support_matrix": [
+          [
+            "1/2",
+            "3/10"
+          ],
+          [
+            "3/10",
+            "1/2"
+          ]
+        ]
+      },
+      "exact": 0.4689955935892812,
+      "U": 0.4689956006055394,
+      "U_err": 7.016258185554847e-09,
+      "L_proved": 0.46899559358590465,
+      "lower_method": "bell_tangent",
+      "lower_uses_twirling": false,
+      "L_non_twirl": 0.46899559358590465,
+      "lower_non_twirl_method": "bell_tangent",
+      "search_gap": 1.3545259025526946e-08,
+      "lambda_min": 0.2,
+      "num_atoms": 4,
+      "active_atoms": 4,
+      "iterations": 9,
+      "pricing_insertions": 0,
+      "time_s": 0.015642868,
+      "milestones": {
+        "t_1e3": 0.015096483,
+        "iter_1e3": 5,
+        "t_1e6": 0.015244073,
+        "iter_1e6": 8
+      },
+      "residuals": {
+        "isometry_frobenius": 1.777068839991614e-16,
+        "weight_sum_error": 1.1102230246251565e-16,
+        "stationarity_grad_norm": 7.040304989117189e-05,
+        "witness_trace_error": 1.6653345369377348e-16
+      },
+      "profile": {
+        "gemm_s": 2.8677e-05,
+        "atom_evd_s": 0.000309571,
+        "retract_s": 0.000583229,
+        "lbfgs_ops_s": 5.1939e-05,
+        "warmstart_c32_s": 0.0,
+        "pricing_s": 0.000222861,
+        "lower_bounds_s": 0.000225933,
+        "total_evals": 10,
+        "total_iters": 9
+      }
+    },
+    {
+      "label": "embedded-2x2-d3",
+      "family": "embedded-2x2",
+      "d": 3,
+      "rank": 2,
+      "effective_dims": [
+        2,
+        2
+      ],
+      "parameters": {
+        "ordered_basis": [
+          "00",
+          "11"
+        ],
+        "support_matrix": [
+          [
+            "1/2",
+            "3/10"
+          ],
+          [
+            "3/10",
+            "1/2"
+          ]
+        ]
+      },
+      "exact": 0.4689955935892812,
+      "U": 0.4689956006055394,
+      "U_err": 7.016258185554847e-09,
+      "L_proved": 0.46899559358590465,
+      "lower_method": "bell_tangent",
+      "lower_uses_twirling": false,
+      "L_non_twirl": 0.46899559358590465,
+      "lower_non_twirl_method": "bell_tangent",
+      "search_gap": 1.3545259025526946e-08,
+      "lambda_min": 0.2,
+      "num_atoms": 4,
+      "active_atoms": 4,
+      "iterations": 9,
+      "pricing_insertions": 0,
+      "time_s": 0.009506187,
+      "milestones": {
+        "t_1e3": 0.008915135,
+        "iter_1e3": 5,
+        "t_1e6": 0.00909906,
+        "iter_1e6": 8
+      },
+      "residuals": {
+        "isometry_frobenius": 1.777068839991614e-16,
+        "weight_sum_error": 1.1102230246251565e-16,
+        "stationarity_grad_norm": 7.040304989117189e-05,
+        "witness_trace_error": 1.6653345369377348e-16
+      },
+      "profile": {
+        "gemm_s": 2.1043e-05,
+        "atom_evd_s": 0.000184029,
+        "retract_s": 0.00037987200000000007,
+        "lbfgs_ops_s": 4.2264e-05,
+        "warmstart_c32_s": 0.0,
+        "pricing_s": 0.000224458,
+        "lower_bounds_s": 0.000197461,
+        "total_evals": 10,
+        "total_iters": 9
+      }
+    },
+    {
+      "label": "embedded-2x2-d5",
+      "family": "embedded-2x2",
+      "d": 5,
+      "rank": 2,
+      "effective_dims": [
+        2,
+        2
+      ],
+      "parameters": {
+        "ordered_basis": [
+          "00",
+          "11"
+        ],
+        "support_matrix": [
+          [
+            "1/2",
+            "3/10"
+          ],
+          [
+            "3/10",
+            "1/2"
+          ]
+        ]
+      },
+      "exact": 0.4689955935892812,
+      "U": 0.4689956006055394,
+      "U_err": 7.016258185554847e-09,
+      "L_proved": 0.46899559358590465,
+      "lower_method": "bell_tangent",
+      "lower_uses_twirling": false,
+      "L_non_twirl": 0.46899559358590465,
+      "lower_non_twirl_method": "bell_tangent",
+      "search_gap": 1.3545259025526946e-08,
+      "lambda_min": 0.2,
+      "num_atoms": 4,
+      "active_atoms": 4,
+      "iterations": 9,
+      "pricing_insertions": 0,
+      "time_s": 0.009698003,
+      "milestones": {
+        "t_1e3": 0.009038913,
+        "iter_1e3": 5,
+        "t_1e6": 0.009228686,
+        "iter_1e6": 8
+      },
+      "residuals": {
+        "isometry_frobenius": 1.777068839991614e-16,
+        "weight_sum_error": 1.1102230246251565e-16,
+        "stationarity_grad_norm": 7.040304989117189e-05,
+        "witness_trace_error": 1.6653345369377348e-16
+      },
+      "profile": {
+        "gemm_s": 2.6236999999999993e-05,
+        "atom_evd_s": 0.00035406300000000006,
+        "retract_s": 0.000534947,
+        "lbfgs_ops_s": 4.4857e-05,
+        "warmstart_c32_s": 0.0,
+        "pricing_s": 0.000242804,
+        "lower_bounds_s": 0.000158052,
+        "total_evals": 10,
+        "total_iters": 9
+      }
+    },
+    {
+      "label": "embedded-2x2-d10",
+      "family": "embedded-2x2",
+      "d": 10,
+      "rank": 2,
+      "effective_dims": [
+        2,
+        2
+      ],
+      "parameters": {
+        "ordered_basis": [
+          "00",
+          "11"
+        ],
+        "support_matrix": [
+          [
+            "1/2",
+            "3/10"
+          ],
+          [
+            "3/10",
+            "1/2"
+          ]
+        ]
+      },
+      "exact": 0.4689955935892812,
+      "U": 0.46899560060553935,
+      "U_err": 7.0162581300436955e-09,
+      "L_proved": 0.46899559358590465,
+      "lower_method": "bell_tangent",
+      "lower_uses_twirling": false,
+      "L_non_twirl": 0.46899559358590465,
+      "lower_non_twirl_method": "bell_tangent",
+      "search_gap": 1.3545258581437736e-08,
+      "lambda_min": 0.2,
+      "num_atoms": 4,
+      "active_atoms": 4,
+      "iterations": 9,
+      "pricing_insertions": 0,
+      "time_s": 0.009638439,
+      "milestones": {
+        "t_1e3": 0.009143547,
+        "iter_1e3": 5,
+        "t_1e6": 0.009269051,
+        "iter_1e6": 8
+      },
+      "residuals": {
+        "isometry_frobenius": 1.7426510354677512e-16,
+        "weight_sum_error": 2.220446049250313e-16,
+        "stationarity_grad_norm": 7.040304989116987e-05,
+        "witness_trace_error": 2.7755575615628914e-16
+      },
+      "profile": {
+        "gemm_s": 1.6123999999999997e-05,
+        "atom_evd_s": 0.000170238,
+        "retract_s": 0.00031782699999999996,
+        "lbfgs_ops_s": 2.9789999999999994e-05,
+        "warmstart_c32_s": 0.0,
+        "pricing_s": 0.000235355,
+        "lower_bounds_s": 0.000150731,
+        "total_evals": 10,
+        "total_iters": 9
+      }
+    },
+    {
+      "label": "embedded-2x2-d20",
+      "family": "embedded-2x2",
+      "d": 20,
+      "rank": 2,
+      "effective_dims": [
+        2,
+        2
+      ],
+      "parameters": {
+        "ordered_basis": [
+          "00",
+          "11"
+        ],
+        "support_matrix": [
+          [
+            "1/2",
+            "3/10"
+          ],
+          [
+            "3/10",
+            "1/2"
+          ]
+        ]
+      },
+      "exact": 0.4689955935892812,
+      "U": 0.46899560060553935,
+      "U_err": 7.0162581300436955e-09,
+      "L_proved": 0.46899559358590465,
+      "lower_method": "bell_tangent",
+      "lower_uses_twirling": false,
+      "L_non_twirl": 0.46899559358590465,
+      "lower_non_twirl_method": "bell_tangent",
+      "search_gap": 1.3545258581437736e-08,
+      "lambda_min": 0.2,
+      "num_atoms": 4,
+      "active_atoms": 4,
+      "iterations": 9,
+      "pricing_insertions": 0,
+      "time_s": 0.010143907,
+      "milestones": {
+        "t_1e3": 0.009661392,
+        "iter_1e3": 5,
+        "t_1e6": 0.009795674,
+        "iter_1e6": 8
+      },
+      "residuals": {
+        "isometry_frobenius": 1.7426510354677512e-16,
+        "weight_sum_error": 2.220446049250313e-16,
+        "stationarity_grad_norm": 7.040304989116987e-05,
+        "witness_trace_error": 2.7755575615628914e-16
+      },
+      "profile": {
+        "gemm_s": 1.7216e-05,
+        "atom_evd_s": 0.00017764700000000002,
+        "retract_s": 0.000322177,
+        "lbfgs_ops_s": 3.0992000000000004e-05,
+        "warmstart_c32_s": 0.0,
+        "pricing_s": 0.000202422,
+        "lower_bounds_s": 0.000174946,
+        "total_evals": 10,
+        "total_iters": 9
+      }
+    },
+    {
+      "label": "embedded-2x2-d50",
+      "family": "embedded-2x2",
+      "d": 50,
+      "rank": 2,
+      "effective_dims": [
+        2,
+        2
+      ],
+      "parameters": {
+        "ordered_basis": [
+          "00",
+          "11"
+        ],
+        "support_matrix": [
+          [
+            "1/2",
+            "3/10"
+          ],
+          [
+            "3/10",
+            "1/2"
+          ]
+        ]
+      },
+      "exact": 0.4689955935892812,
+      "U": 0.46899560060553935,
+      "U_err": 7.0162581300436955e-09,
+      "L_proved": 0.46899559358590465,
+      "lower_method": "bell_tangent",
+      "lower_uses_twirling": false,
+      "L_non_twirl": 0.46899559358590465,
+      "lower_non_twirl_method": "bell_tangent",
+      "search_gap": 1.3545258581437736e-08,
+      "lambda_min": 0.2,
+      "num_atoms": 4,
+      "active_atoms": 4,
+      "iterations": 9,
+      "pricing_insertions": 0,
+      "time_s": 0.010863888,
+      "milestones": {
+        "t_1e3": 0.010381877,
+        "iter_1e3": 5,
+        "t_1e6": 0.010530511,
+        "iter_1e6": 8
+      },
+      "residuals": {
+        "isometry_frobenius": 1.7426510354677512e-16,
+        "weight_sum_error": 2.220446049250313e-16,
+        "stationarity_grad_norm": 7.040304989116987e-05,
+        "witness_trace_error": 2.7755575615628914e-16
+      },
+      "profile": {
+        "gemm_s": 1.5481e-05,
+        "atom_evd_s": 0.000238446,
+        "retract_s": 0.000463743,
+        "lbfgs_ops_s": 2.3001e-05,
+        "warmstart_c32_s": 0.0,
+        "pricing_s": 0.000201595,
+        "lower_bounds_s": 0.000247749,
+        "total_evals": 10,
+        "total_iters": 9
+      }
+    },
+    {
+      "label": "embedded-2x2-d100",
+      "family": "embedded-2x2",
+      "d": 100,
+      "rank": 2,
+      "effective_dims": [
+        2,
+        2
+      ],
+      "parameters": {
+        "ordered_basis": [
+          "00",
+          "11"
+        ],
+        "support_matrix": [
+          [
+            "1/2",
+            "3/10"
+          ],
+          [
+            "3/10",
+            "1/2"
+          ]
+        ]
+      },
+      "exact": 0.4689955935892812,
+      "U": 0.46899560060553935,
+      "U_err": 7.0162581300436955e-09,
+      "L_proved": 0.46899559358590465,
+      "lower_method": "bell_tangent",
+      "lower_uses_twirling": false,
+      "L_non_twirl": 0.46899559358590465,
+      "lower_non_twirl_method": "bell_tangent",
+      "search_gap": 1.3545258581437736e-08,
+      "lambda_min": 0.2,
+      "num_atoms": 4,
+      "active_atoms": 4,
+      "iterations": 9,
+      "pricing_insertions": 0,
+      "time_s": 0.017719344,
+      "milestones": {
+        "t_1e3": 0.017268252,
+        "iter_1e3": 5,
+        "t_1e6": 0.017387498,
+        "iter_1e6": 8
+      },
+      "residuals": {
+        "isometry_frobenius": 1.7426510354677512e-16,
+        "weight_sum_error": 2.220446049250313e-16,
+        "stationarity_grad_norm": 7.040304989116987e-05,
+        "witness_trace_error": 2.7755575615628914e-16
+      },
+      "profile": {
+        "gemm_s": 1.6902000000000002e-05,
+        "atom_evd_s": 0.00016642600000000004,
+        "retract_s": 0.00030888199999999996,
+        "lbfgs_ops_s": 3.2189000000000006e-05,
+        "warmstart_c32_s": 0.0,
+        "pricing_s": 0.000193646,
+        "lower_bounds_s": 0.00012272,
+        "total_evals": 10,
+        "total_iters": 9
+      }
+    },
+    {
+      "label": "full-local-rank-d2",
+      "family": "full-local-rank-logical-qubit",
+      "d": 2,
+      "rank": 2,
+      "effective_dims": [
+        2,
+        2
+      ],
+      "parameters": {
+        "ancilla": "maximally entangled of dimension d/2",
+        "logical_support": [
+          "00",
+          "11"
+        ],
+        "logical_matrix": [
+          [
+            "1/2",
+            "3/10"
+          ],
+          [
+            "3/10",
+            "1/2"
+          ]
+        ]
+      },
+      "exact": 0.4689955935892812,
+      "U": 0.4689956006055394,
+      "U_err": 7.016258185554847e-09,
+      "L_proved": 0.46899559358590465,
+      "lower_method": "bell_tangent",
+      "lower_uses_twirling": false,
+      "L_non_twirl": 0.46899559358590465,
+      "lower_non_twirl_method": "bell_tangent",
+      "search_gap": 1.3545259025526946e-08,
+      "lambda_min": 0.2,
+      "num_atoms": 4,
+      "active_atoms": 4,
+      "iterations": 9,
+      "pricing_insertions": 0,
+      "time_s": 0.008141094,
+      "milestones": {
+        "t_1e3": 0.007616303,
+        "iter_1e3": 5,
+        "t_1e6": 0.007753867,
+        "iter_1e6": 8
+      },
+      "residuals": {
+        "isometry_frobenius": 1.777068839991614e-16,
+        "weight_sum_error": 1.1102230246251565e-16,
+        "stationarity_grad_norm": 7.040304989117189e-05,
+        "witness_trace_error": 1.6653345369377348e-16
+      },
+      "profile": {
+        "gemm_s": 3.2131999999999997e-05,
+        "atom_evd_s": 0.00016006899999999996,
+        "retract_s": 0.000335032,
+        "lbfgs_ops_s": 3.580000000000001e-05,
+        "warmstart_c32_s": 0.0,
+        "pricing_s": 0.000217917,
+        "lower_bounds_s": 0.000142616,
+        "total_evals": 10,
+        "total_iters": 9
+      }
+    },
+    {
+      "label": "full-local-rank-d4",
+      "family": "full-local-rank-logical-qubit",
+      "d": 4,
+      "rank": 2,
+      "effective_dims": [
+        4,
+        4
+      ],
+      "parameters": {
+        "ancilla": "maximally entangled of dimension d/2",
+        "logical_support": [
+          "00",
+          "11"
+        ],
+        "logical_matrix": [
+          [
+            "1/2",
+            "3/10"
+          ],
+          [
+            "3/10",
+            "1/2"
+          ]
+        ]
+      },
+      "exact": 1.4689955935892813,
+      "U": 1.468995593589281,
+      "U_err": -4.440892098500626e-16,
+      "L_proved": 1.4639530060988635,
+      "lower_method": "chart_cover",
+      "lower_uses_twirling": false,
+      "L_non_twirl": 1.4639530060988635,
+      "lower_non_twirl_method": "chart_cover",
+      "search_gap": 6.661338147750939e-16,
+      "lambda_min": 0.2,
+      "num_atoms": 4,
+      "active_atoms": 4,
+      "iterations": 15,
+      "pricing_insertions": 0,
+      "time_s": 0.201620548,
+      "milestones": {
+        "t_1e3": 0.009481472,
+        "iter_1e3": 5,
+        "t_1e6": 0.009698349,
+        "iter_1e6": 8
+      },
+      "residuals": {
+        "isometry_frobenius": 2.3050879551447767e-16,
+        "weight_sum_error": 2.220446049250313e-16,
+        "stationarity_grad_norm": 5.565760491104782e-10,
+        "witness_trace_error": 0.0
+      },
+      "profile": {
+        "gemm_s": 6.064900000000001e-05,
+        "atom_evd_s": 0.0009467880000000001,
+        "retract_s": 0.0024081479999999997,
+        "lbfgs_ops_s": 9.899699999999999e-05,
+        "warmstart_c32_s": 0.0,
+        "pricing_s": 0.0004482,
+        "lower_bounds_s": 0.189336984,
+        "total_evals": 16,
+        "total_iters": 15
+      }
+    },
+    {
+      "label": "full-local-rank-d10",
+      "family": "full-local-rank-logical-qubit",
+      "d": 10,
+      "rank": 2,
+      "effective_dims": [
+        10,
+        10
+      ],
+      "parameters": {
+        "ancilla": "maximally entangled of dimension d/2",
+        "logical_support": [
+          "00",
+          "11"
+        ],
+        "logical_matrix": [
+          [
+            "1/2",
+            "3/10"
+          ],
+          [
+            "3/10",
+            "1/2"
+          ]
+        ]
+      },
+      "exact": 2.7909236884766435,
+      "U": 2.790923688476643,
+      "U_err": -4.440892098500626e-16,
+      "L_proved": 2.7799684493923955,
+      "lower_method": "chart_cover",
+      "lower_uses_twirling": false,
+      "L_non_twirl": 2.7799684493923955,
+      "lower_non_twirl_method": "chart_cover",
+      "search_gap": 1.3322676295501878e-15,
+      "lambda_min": 0.2,
+      "num_atoms": 4,
+      "active_atoms": 4,
+      "iterations": 15,
+      "pricing_insertions": 0,
+      "time_s": 0.495944656,
+      "milestones": {
+        "t_1e3": 0.009460417,
+        "iter_1e3": 5,
+        "t_1e6": 0.009711377,
+        "iter_1e6": 8
+      },
+      "residuals": {
+        "isometry_frobenius": 2.2928032352197077e-16,
+        "weight_sum_error": 0.0,
+        "stationarity_grad_norm": 5.565760822969659e-10,
+        "witness_trace_error": 0.0
+      },
+      "profile": {
+        "gemm_s": 5.5614e-05,
+        "atom_evd_s": 0.0012682129999999996,
+        "retract_s": 0.000560013,
+        "lbfgs_ops_s": 3.282099999999999e-05,
+        "warmstart_c32_s": 0.0,
+        "pricing_s": 0.001460598,
+        "lower_bounds_s": 0.48430531800000004,
+        "total_evals": 16,
+        "total_iters": 15
+      }
+    },
+    {
+      "label": "full-local-rank-d20",
+      "family": "full-local-rank-logical-qubit",
+      "d": 20,
+      "rank": 2,
+      "effective_dims": [
+        20,
+        20
+      ],
+      "parameters": {
+        "ancilla": "maximally entangled of dimension d/2",
+        "logical_support": [
+          "00",
+          "11"
+        ],
+        "logical_matrix": [
+          [
+            "1/2",
+            "3/10"
+          ],
+          [
+            "3/10",
+            "1/2"
+          ]
+        ]
+      },
+      "exact": 3.7909236884766435,
+      "U": 3.7909236884766426,
+      "U_err": -8.881784197001252e-16,
+      "L_proved": 3.7679785603717324,
+      "lower_method": "chart_cover",
+      "lower_uses_twirling": false,
+      "L_non_twirl": 3.7679785603717324,
+      "lower_non_twirl_method": "chart_cover",
+      "search_gap": 2.6645352591003757e-15,
+      "lambda_min": 0.2,
+      "num_atoms": 4,
+      "active_atoms": 4,
+      "iterations": 15,
+      "pricing_insertions": 0,
+      "time_s": 1.530519874,
+      "milestones": {
+        "t_1e3": 0.015715613,
+        "iter_1e3": 5,
+        "t_1e6": 0.01956915,
+        "iter_1e6": 8
+      },
+      "residuals": {
+        "isometry_frobenius": 3.5546710512264954e-16,
+        "weight_sum_error": 1.1102230246251565e-16,
+        "stationarity_grad_norm": 5.565759695982688e-10,
+        "witness_trace_error": 4.440892098500626e-16
+      },
+      "profile": {
+        "gemm_s": 0.0004095090000000001,
+        "atom_evd_s": 0.003345079,
+        "retract_s": 0.007706643999999999,
+        "lbfgs_ops_s": 0.00011541299999999999,
+        "warmstart_c32_s": 0.0,
+        "pricing_s": 0.008011617,
+        "lower_bounds_s": 1.501425963,
+        "total_evals": 16,
+        "total_iters": 15
+      }
+    },
+    {
+      "label": "full-local-rank-d50",
+      "family": "full-local-rank-logical-qubit",
+      "d": 50,
+      "rank": 2,
+      "effective_dims": [
+        50,
+        50
+      ],
+      "parameters": {
+        "ancilla": "maximally entangled of dimension d/2",
+        "logical_support": [
+          "00",
+          "11"
+        ],
+        "logical_matrix": [
+          [
+            "1/2",
+            "3/10"
+          ],
+          [
+            "3/10",
+            "1/2"
+          ]
+        ]
+      },
+      "exact": 5.112851783364006,
+      "U": 5.112851783364007,
+      "U_err": 8.881784197001252e-16,
+      "L_proved": 4.9219280944762955,
+      "lower_method": "conditional_B",
+      "lower_uses_twirling": false,
+      "L_non_twirl": 4.9219280944762955,
+      "lower_non_twirl_method": "conditional_B",
+      "search_gap": 7.105427357601002e-15,
+      "lambda_min": 0.2,
+      "num_atoms": 4,
+      "active_atoms": 4,
+      "iterations": 15,
+      "pricing_insertions": 0,
+      "time_s": 1.585055514,
+      "milestones": {
+        "t_1e3": 0.015653821,
+        "iter_1e3": 5,
+        "t_1e6": 0.019199918,
+        "iter_1e6": 8
+      },
+      "residuals": {
+        "isometry_frobenius": 2.359651063841987e-16,
+        "weight_sum_error": 0.0,
+        "stationarity_grad_norm": 5.565762033795367e-10,
+        "witness_trace_error": 8.881784197001252e-16
+      },
+      "profile": {
+        "gemm_s": 0.0012732289999999999,
+        "atom_evd_s": 0.018278914999999996,
+        "retract_s": 0.0013185669999999999,
+        "lbfgs_ops_s": 0.00010971899999999997,
+        "warmstart_c32_s": 0.0,
+        "pricing_s": 0.051616015,
+        "lower_bounds_s": 1.506007102,
+        "total_evals": 16,
+        "total_iters": 15
+      }
+    },
+    {
+      "label": "full-local-rank-d100",
+      "family": "full-local-rank-logical-qubit",
+      "d": 100,
+      "rank": 2,
+      "effective_dims": [
+        100,
+        100
+      ],
+      "parameters": {
+        "ancilla": "maximally entangled of dimension d/2",
+        "logical_support": [
+          "00",
+          "11"
+        ],
+        "logical_matrix": [
+          [
+            "1/2",
+            "3/10"
+          ],
+          [
+            "3/10",
+            "1/2"
+          ]
+        ]
+      },
+      "exact": 6.112851783364006,
+      "U": 6.112851783364003,
+      "U_err": -2.6645352591003757e-15,
+      "L_proved": 5.921928094213466,
+      "lower_method": "conditional_B",
+      "lower_uses_twirling": false,
+      "L_non_twirl": 5.921928094213466,
+      "lower_non_twirl_method": "conditional_B",
+      "search_gap": 2.1316282072803006e-14,
+      "lambda_min": 0.2,
+      "num_atoms": 4,
+      "active_atoms": 4,
+      "iterations": 15,
+      "pricing_insertions": 0,
+      "time_s": 2.028363928,
+      "milestones": {
+        "t_1e3": 0.074306752,
+        "iter_1e3": 5,
+        "t_1e6": 0.094364504,
+        "iter_1e6": 8
+      },
+      "residuals": {
+        "isometry_frobenius": 4.478744505938268e-16,
+        "weight_sum_error": 4.440892098500626e-16,
+        "stationarity_grad_norm": 5.565766460831602e-10,
+        "witness_trace_error": 2.6645352591003757e-15
+      },
+      "profile": {
+        "gemm_s": 0.006897007000000002,
+        "atom_evd_s": 0.098461599,
+        "retract_s": 0.0013494999999999998,
+        "lbfgs_ops_s": 0.000185598,
+        "warmstart_c32_s": 0.0,
+        "pricing_s": 0.318356372,
+        "lower_bounds_s": 1.5796617259999999,
+        "total_evals": 16,
+        "total_iters": 15
+      }
+    },
+    {
+      "label": "planted-local-flags-d10",
+      "family": "planted-local-flags",
+      "d": 10,
+      "rank": 4,
+      "effective_dims": [
+        10,
+        10
+      ],
+      "parameters": {
+        "block_sizes": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "weights": [
+          "1/10",
+          "2/10",
+          "3/10",
+          "4/10"
+        ],
+        "local_unitaries": [
+          "Fourier(d)",
+          "identity"
+        ]
+      },
+      "exact": 1.4754887502163467,
+      "U": 1.475488778651443,
+      "U_err": 2.8435096277590333e-08,
+      "L_proved": 1.4754887500822105,
+      "lower_method": "conditional_A",
+      "lower_uses_twirling": false,
+      "L_non_twirl": 1.4754887500822105,
+      "lower_non_twirl_method": "conditional_A",
+      "search_gap": 1.0619040247128453e-07,
+      "lambda_min": 0.1,
+      "num_atoms": 16,
+      "active_atoms": 16,
+      "iterations": 19,
+      "pricing_insertions": 0,
+      "time_s": 0.019592834,
+      "milestones": {
+        "t_1e3": 0.012665721,
+        "iter_1e3": 11,
+        "t_1e6": 0.015075156,
+        "iter_1e6": 16
+      },
+      "residuals": {
+        "isometry_frobenius": 7.109051232353487e-16,
+        "weight_sum_error": 2.220446049250313e-16,
+        "stationarity_grad_norm": 0.00040941841400616723,
+        "witness_trace_error": 4.440892098500626e-16
+      },
+      "profile": {
+        "gemm_s": 0.0003833690000000001,
+        "atom_evd_s": 0.003126451999999999,
+        "retract_s": 0.00244107,
+        "lbfgs_ops_s": 0.000265751,
+        "warmstart_c32_s": 0.0,
+        "pricing_s": 0.003538411,
+        "lower_bounds_s": 0.00031276100000000005,
+        "total_evals": 22,
+        "total_iters": 19
+      }
+    },
+    {
+      "label": "planted-local-flags-d20",
+      "family": "planted-local-flags",
+      "d": 20,
+      "rank": 8,
+      "effective_dims": [
+        20,
+        20
+      ],
+      "parameters": {
+        "block_sizes": [
+          1,
+          2,
+          3,
+          4,
+          1,
+          2,
+          3,
+          4
+        ],
+        "weights": [
+          "1/36",
+          "2/36",
+          "3/36",
+          "4/36",
+          "5/36",
+          "6/36",
+          "7/36",
+          "8/36"
+        ],
+        "local_unitaries": [
+          "Fourier(d)",
+          "identity"
+        ]
+      },
+      "exact": 1.3291562502003211,
+      "U": 1.329156255327524,
+      "U_err": 5.127202884480653e-09,
+      "L_proved": 1.3291562499643506,
+      "lower_method": "conditional_B",
+      "lower_uses_twirling": false,
+      "L_non_twirl": 1.3291562499643506,
+      "lower_non_twirl_method": "conditional_B",
+      "search_gap": 1.7109472505438816e-08,
+      "lambda_min": 0.027777777777777776,
+      "num_atoms": 33,
+      "active_atoms": 33,
+      "iterations": 49,
+      "pricing_insertions": 1,
+      "time_s": 0.1049675,
+      "milestones": {
+        "t_1e3": 0.042845922,
+        "iter_1e3": 31,
+        "t_1e6": 0.055293855,
+        "iter_1e6": 43
+      },
+      "residuals": {
+        "isometry_frobenius": 7.701175588674112e-16,
+        "weight_sum_error": 4.440892098500626e-16,
+        "stationarity_grad_norm": 0.00011226981928150901,
+        "witness_trace_error": 6.661338147750939e-16
+      },
+      "profile": {
+        "gemm_s": 0.009125311000000002,
+        "atom_evd_s": 0.046064731,
+        "retract_s": 0.0024060740000000002,
+        "lbfgs_ops_s": 0.0018313349999999988,
+        "warmstart_c32_s": 0.0,
+        "pricing_s": 0.031686236000000007,
+        "lower_bounds_s": 0.001275803,
+        "total_evals": 59,
+        "total_iters": 49
+      }
+    },
+    {
+      "label": "planted-local-flags-d50",
+      "family": "planted-local-flags",
+      "d": 50,
+      "rank": 20,
+      "effective_dims": [
+        50,
+        50
+      ],
+      "parameters": {
+        "block_sizes": [
+          1,
+          2,
+          3,
+          4,
+          1,
+          2,
+          3,
+          4,
+          1,
+          2,
+          3,
+          4,
+          1,
+          2,
+          3,
+          4,
+          1,
+          2,
+          3,
+          4
+        ],
+        "weights": [
+          "1/210",
+          "2/210",
+          "3/210",
+          "4/210",
+          "5/210",
+          "6/210",
+          "7/210",
+          "8/210",
+          "9/210",
+          "10/210",
+          "11/210",
+          "12/210",
+          "13/210",
+          "14/210",
+          "15/210",
+          "16/210",
+          "17/210",
+          "18/210",
+          "19/210",
+          "20/210"
+        ],
+        "local_unitaries": [
+          "Fourier(d)",
+          "identity"
+        ]
+      },
+      "exact": 1.2246330359031599,
+      "U": 1.2246330504496146,
+      "U_err": 1.4546454707442535e-08,
+      "L_proved": 1.2246330354262265,
+      "lower_method": "conditional_B",
+      "lower_uses_twirling": false,
+      "L_non_twirl": 1.2246330354262265,
+      "lower_non_twirl_method": "conditional_B",
+      "search_gap": 6.411342146073196e-08,
+      "lambda_min": 0.004761904761904762,
+      "num_atoms": 42,
+      "active_atoms": 42,
+      "iterations": 42,
+      "pricing_insertions": 2,
+      "time_s": 1.112139395,
+      "milestones": {
+        "t_1e3": 0.214321909,
+        "iter_1e3": 28,
+        "t_1e6": 0.307638846,
+        "iter_1e6": 39
+      },
+      "residuals": {
+        "isometry_frobenius": 1.105649573601907e-15,
+        "weight_sum_error": 1.3322676295501878e-15,
+        "stationarity_grad_norm": 0.00013428030251582974,
+        "witness_trace_error": 0.0
+      },
+      "profile": {
+        "gemm_s": 0.05511950899999998,
+        "atom_evd_s": 0.3591557019999999,
+        "retract_s": 0.005700904,
+        "lbfgs_ops_s": 0.004202591999999999,
+        "warmstart_c32_s": 0.0,
+        "pricing_s": 0.629399688,
+        "lower_bounds_s": 0.005087559,
+        "total_evals": 57,
+        "total_iters": 42
+      }
+    },
+    {
+      "label": "planted-local-flags-d100",
+      "family": "planted-local-flags",
+      "d": 100,
+      "rank": 40,
+      "effective_dims": [
+        100,
+        100
+      ],
+      "parameters": {
+        "block_sizes": [
+          1,
+          2,
+          3,
+          4,
+          1,
+          2,
+          3,
+          4,
+          1,
+          2,
+          3,
+          4,
+          1,
+          2,
+          3,
+          4,
+          1,
+          2,
+          3,
+          4,
+          1,
+          2,
+          3,
+          4,
+          1,
+          2,
+          3,
+          4,
+          1,
+          2,
+          3,
+          4,
+          1,
+          2,
+          3,
+          4,
+          1,
+          2,
+          3,
+          4
+        ],
+        "weights": [
+          "1/820",
+          "2/820",
+          "3/820",
+          "4/820",
+          "5/820",
+          "6/820",
+          "7/820",
+          "8/820",
+          "9/820",
+          "10/820",
+          "11/820",
+          "12/820",
+          "13/820",
+          "14/820",
+          "15/820",
+          "16/820",
+          "17/820",
+          "18/820",
+          "19/820",
+          "20/820",
+          "21/820",
+          "22/820",
+          "23/820",
+          "24/820",
+          "25/820",
+          "26/820",
+          "27/820",
+          "28/820",
+          "29/820",
+          "30/820",
+          "31/820",
+          "32/820",
+          "33/820",
+          "34/820",
+          "35/820",
+          "36/820",
+          "37/820",
+          "38/820",
+          "39/820",
+          "40/820"
+        ],
+        "local_unitaries": [
+          "Fourier(d)",
+          "identity"
+        ]
+      },
+      "exact": 1.18639283555054,
+      "U": 1.186392850585202,
+      "U_err": 1.5034661959845153e-08,
+      "L_proved": 1.1863928347610502,
+      "lower_method": "conditional_B",
+      "lower_uses_twirling": false,
+      "L_non_twirl": 1.1863928347610502,
+      "lower_non_twirl_method": "conditional_B",
+      "search_gap": 7.302808335829525e-08,
+      "lambda_min": 0.0012195121951219508,
+      "num_atoms": 82,
+      "active_atoms": 82,
+      "iterations": 58,
+      "pricing_insertions": 2,
+      "time_s": 12.648272986,
+      "milestones": {
+        "t_1e3": 3.100125012,
+        "iter_1e3": 40,
+        "t_1e6": 4.984949167,
+        "iter_1e6": 53
+      },
+      "residuals": {
+        "isometry_frobenius": 1.1831782084615169e-15,
+        "weight_sum_error": 3.885780586188048e-15,
+        "stationarity_grad_norm": 9.391263101226778e-05,
+        "witness_trace_error": 2.220446049250313e-16
+      },
+      "profile": {
+        "gemm_s": 0.6267287690000002,
+        "atom_evd_s": 6.016051361999999,
+        "retract_s": 0.013537241999999996,
+        "lbfgs_ops_s": 0.05501990700000001,
+        "warmstart_c32_s": 0.0,
+        "pricing_s": 5.527977753,
+        "lower_bounds_s": 0.069914947,
+        "total_evals": 73,
+        "total_iters": 58
+      }
+    }
+  ]
+}

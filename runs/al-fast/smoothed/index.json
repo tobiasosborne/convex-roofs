@@ -1,0 +1,146 @@
+{
+  "metadata": {
+    "command": "systemd-run --user --scope -q -p MemoryMax=12G -p MemorySwapMax=0 -- env PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -u runs/al-fast/smoothed/run_smoothed.py",
+    "commit": "656cd3a354f9ed0b3ce6da9a371d86595a74b3c4",
+    "threads": 8,
+    "machine": {
+      "cpu": "13th Gen Intel(R) Core(TM) i7-1365U",
+      "logical_cpus": 12,
+      "os": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39"
+    },
+    "perturbation": "rho -> exp(i sigma H) rho exp(-i sigma H), H random GUE Hermitian with ||H||_op = 1",
+    "sigmas": [
+      0.0,
+      0.001,
+      0.01,
+      0.1
+    ],
+    "tiles_upb_ppt_check": {
+      "min_eig_rho": -1.4056835519187344e-16,
+      "rank": 4,
+      "min_eig_partial_transpose": -1.4056835519187344e-16,
+      "pt_diff_fro": 0.0
+    }
+  },
+  "centres": [
+    {
+      "name": "sym-iso-d3-F23",
+      "group": "symmetric",
+      "file": "sym-iso-d3-F23.json",
+      "d": 3,
+      "rank": 9
+    },
+    {
+      "name": "sym-werner-d3-w-35",
+      "group": "symmetric",
+      "file": "sym-werner-d3-w-35.json",
+      "d": 3,
+      "rank": 9
+    },
+    {
+      "name": "sym-werner-d3-w-1",
+      "group": "symmetric",
+      "file": "sym-werner-d3-w-1.json",
+      "d": 3,
+      "rank": 3
+    },
+    {
+      "name": "bnd-iso-d3-in",
+      "group": "boundary",
+      "file": "bnd-iso-d3-in.json",
+      "d": 3,
+      "rank": 9
+    },
+    {
+      "name": "bnd-iso-d3-out",
+      "group": "boundary",
+      "file": "bnd-iso-d3-out.json",
+      "d": 3,
+      "rank": 9
+    },
+    {
+      "name": "bnd-werner-d3-in",
+      "group": "boundary",
+      "file": "bnd-werner-d3-in.json",
+      "d": 3,
+      "rank": 9
+    },
+    {
+      "name": "bnd-werner-d3-out",
+      "group": "boundary",
+      "file": "bnd-werner-d3-out.json",
+      "d": 3,
+      "rank": 9
+    },
+    {
+      "name": "ppt-tiles-upb-3x3",
+      "group": "ppt_bound",
+      "file": "ppt-tiles-upb-3x3.json",
+      "d": 3,
+      "rank": 4
+    },
+    {
+      "name": "rand-d3-r2",
+      "group": "random",
+      "file": "rand-d3-r2.json",
+      "d": 3,
+      "rank": 2
+    },
+    {
+      "name": "rand-d3-r4",
+      "group": "random",
+      "file": "rand-d3-r4.json",
+      "d": 3,
+      "rank": 4
+    },
+    {
+      "name": "rand-d3-r8",
+      "group": "random",
+      "file": "rand-d3-r8.json",
+      "d": 3,
+      "rank": 8
+    },
+    {
+      "name": "rand-d5-r2",
+      "group": "random",
+      "file": "rand-d5-r2.json",
+      "d": 5,
+      "rank": 2
+    },
+    {
+      "name": "rand-d5-r4",
+      "group": "random",
+      "file": "rand-d5-r4.json",
+      "d": 5,
+      "rank": 4
+    },
+    {
+      "name": "rand-d5-r8",
+      "group": "random",
+      "file": "rand-d5-r8.json",
+      "d": 5,
+      "rank": 8
+    },
+    {
+      "name": "rand-d10-r2",
+      "group": "random",
+      "file": "rand-d10-r2.json",
+      "d": 10,
+      "rank": 2
+    },
+    {
+      "name": "rand-d10-r4",
+      "group": "random",
+      "file": "rand-d10-r4.json",
+      "d": 10,
+      "rank": 4
+    },
+    {
+      "name": "rand-d10-r8",
+      "group": "random",
+      "file": "rand-d10-r8.json",
+      "d": 10,
+      "rank": 8
+    }
+  ]
+}

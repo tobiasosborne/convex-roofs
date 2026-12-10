@@ -39,3 +39,6 @@ runs/**/large/
 /print/node_modules/
 /print/build/
 /print/.work/
+
+# Rust build products of the fast solver
+/src/al-fast/target/

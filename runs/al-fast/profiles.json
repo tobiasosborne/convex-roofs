@@ -1,0 +1,267 @@
+{
+  "metadata": {
+    "command": "systemd-run --user --scope -q -p MemoryMax=12G -p MemorySwapMax=0 -- env PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -u runs/al-fast/run_ladder.py profile",
+    "commit": "656cd3a354f9ed0b3ce6da9a371d86595a74b3c4",
+    "threads": 8,
+    "machine": {
+      "cpu": "13th Gen Intel(R) Core(TM) i7-1365U",
+      "logical_cpus": 12,
+      "os": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+      "memory_cap": "12G (2-thread reference under 4G equivalent)"
+    },
+    "units": "bits for formation, seconds for time"
+  },
+  "large_profiles": [
+    {
+      "label": "random-d100-r64-m128",
+      "d": 100,
+      "rank": 64,
+      "num_atoms": 129,
+      "U": 5.796462186734663,
+      "L_proved": 0.6372976185687749,
+      "iterations": 140,
+      "time_s": 21.353664273,
+      "profile": {
+        "gemm_s": 2.8867319140000007,
+        "atom_evd_s": 15.660569908999998,
+        "retract_s": 0.07723215599999995,
+        "lbfgs_ops_s": 0.291069467,
+        "warmstart_c32_s": 0.0,
+        "pricing_s": 1.922496519,
+        "lower_bounds_s": 0.136326584,
+        "total_evals": 148,
+        "total_iters": 140
+      }
+    },
+    {
+      "label": "isotropic-d20-r400-m800-c64",
+      "d": 20,
+      "rank": 400,
+      "num_atoms": 801,
+      "U": 0.13882856609082644,
+      "L_proved": 0.11488588926216937,
+      "iterations": 180,
+      "time_s": 22.144540167,
+      "profile": {
+        "gemm_s": 6.727430835999999,
+        "atom_evd_s": 2.437127999000001,
+        "retract_s": 2.758811290999999,
+        "lbfgs_ops_s": 9.587644173000003,
+        "warmstart_c32_s": 0.0,
+        "pricing_s": 0.234762089,
+        "lower_bounds_s": 0.047951685,
+        "total_evals": 192,
+        "total_iters": 180
+      }
+    },
+    {
+      "label": "isotropic-d20-r400-m800-c32",
+      "d": 20,
+      "rank": 400,
+      "num_atoms": 801,
+      "U": 0.1315325620284695,
+      "L_proved": 0.11488588926216937,
+      "iterations": 430,
+      "time_s": 32.613750494,
+      "profile": {
+        "gemm_s": 5.801840996000003,
+        "atom_evd_s": 2.145044232,
+        "retract_s": 2.349517398,
+        "lbfgs_ops_s": 8.302613478,
+        "warmstart_c32_s": 13.552597345,
+        "pricing_s": 0.114934034,
+        "lower_bounds_s": 0.08677447,
+        "total_evals": 196,
+        "total_iters": 180
+      }
+    },
+    {
+      "label": "Werner-d50-r1225-m1225",
+      "d": 50,
+      "rank": 1225,
+      "num_atoms": 1225,
+      "U": 3.760366481638505,
+      "L_proved": 0.9999999999484915,
+      "iterations": 10,
+      "time_s": 25.939953189,
+      "profile": {
+        "gemm_s": 11.094290987999997,
+        "atom_evd_s": 2.0057867170000003,
+        "retract_s": 3.0880895570000004,
+        "lbfgs_ops_s": 7.978703994,
+        "warmstart_c32_s": 0.0,
+        "pricing_s": 0.0,
+        "lower_bounds_s": 0.328140768,
+        "total_evals": 11,
+        "total_iters": 10
+      }
+    },
+    {
+      "label": "random-d50-r2500-m2500",
+      "d": 50,
+      "rank": 2500,
+      "num_atoms": 2500,
+      "U": 4.657739343794917,
+      "L_proved": 0.0,
+      "iterations": 3,
+      "time_s": 37.088725298,
+      "profile": {
+        "gemm_s": 15.130067596000002,
+        "atom_evd_s": 1.06048516,
+        "retract_s": 4.950641471,
+        "lbfgs_ops_s": 10.09681431,
+        "warmstart_c32_s": 0.0,
+        "pricing_s": 0.0,
+        "lower_bounds_s": 0.257562733,
+        "total_evals": 4,
+        "total_iters": 3
+      }
+    }
+  ],
+  "thread_scaling": [
+    {
+      "label": "random-d100-r32-m64",
+      "threads": 1,
+      "time_s": 2.623527111,
+      "speedup_vs_1": 1.0,
+      "iterations": 30,
+      "profile": {
+        "gemm_s": 0.16718015200000008,
+        "atom_evd_s": 2.4051621690000005,
+        "retract_s": 0.00070127,
+        "lbfgs_ops_s": 0.0037729459999999992,
+        "warmstart_c32_s": 0.0,
+        "pricing_s": 0.0,
+        "lower_bounds_s": 0.021330850999999998,
+        "total_evals": 31,
+        "total_iters": 30
+      }
+    },
+    {
+      "label": "random-d100-r32-m64",
+      "threads": 2,
+      "time_s": 1.5078518079999998,
+      "speedup_vs_1": 1.7399104454965115,
+      "iterations": 30,
+      "profile": {
+        "gemm_s": 0.119874795,
+        "atom_evd_s": 1.3168788120000001,
+        "retract_s": 0.0017763840000000002,
+        "lbfgs_ops_s": 0.01172866,
+        "warmstart_c32_s": 0.0,
+        "pricing_s": 0.0,
+        "lower_bounds_s": 0.031454259,
+        "total_evals": 31,
+        "total_iters": 30
+      }
+    },
+    {
+      "label": "random-d100-r32-m64",
+      "threads": 4,
+      "time_s": 1.477658296,
+      "speedup_vs_1": 1.775462647962557,
+      "iterations": 30,
+      "profile": {
+        "gemm_s": 0.130650383,
+        "atom_evd_s": 1.2418979169999995,
+        "retract_s": 0.001990727,
+        "lbfgs_ops_s": 0.014113268999999998,
+        "warmstart_c32_s": 0.0,
+        "pricing_s": 0.0,
+        "lower_bounds_s": 0.042255970000000004,
+        "total_evals": 31,
+        "total_iters": 30
+      }
+    },
+    {
+      "label": "random-d100-r32-m64",
+      "threads": 8,
+      "time_s": 1.073453207,
+      "speedup_vs_1": 2.444006961730564,
+      "iterations": 30,
+      "profile": {
+        "gemm_s": 0.11701825699999995,
+        "atom_evd_s": 0.862204711,
+        "retract_s": 0.0025962090000000004,
+        "lbfgs_ops_s": 0.015060612000000001,
+        "warmstart_c32_s": 0.0,
+        "pricing_s": 0.0,
+        "lower_bounds_s": 0.031892014999999996,
+        "total_evals": 31,
+        "total_iters": 30
+      }
+    },
+    {
+      "label": "random-d20-r400-m400",
+      "threads": 1,
+      "time_s": 2.838350856,
+      "speedup_vs_1": 1.0,
+      "iterations": 25,
+      "profile": {
+        "gemm_s": 0.8628933920000004,
+        "atom_evd_s": 0.32600548299999993,
+        "retract_s": 0.296601383,
+        "lbfgs_ops_s": 1.258818778,
+        "warmstart_c32_s": 0.0,
+        "pricing_s": 0.0,
+        "lower_bounds_s": 0.033747851,
+        "total_evals": 26,
+        "total_iters": 25
+      }
+    },
+    {
+      "label": "random-d20-r400-m400",
+      "threads": 2,
+      "time_s": 1.658231758,
+      "speedup_vs_1": 1.711673197854651,
+      "iterations": 25,
+      "profile": {
+        "gemm_s": 0.4825858029999998,
+        "atom_evd_s": 0.19054445299999997,
+        "retract_s": 0.198271577,
+        "lbfgs_ops_s": 0.6920280689999999,
+        "warmstart_c32_s": 0.0,
+        "pricing_s": 0.0,
+        "lower_bounds_s": 0.039251275,
+        "total_evals": 26,
+        "total_iters": 25
+      }
+    },
+    {
+      "label": "random-d20-r400-m400",
+      "threads": 4,
+      "time_s": 1.340762538,
+      "speedup_vs_1": 2.116967602804547,
+      "iterations": 25,
+      "profile": {
+        "gemm_s": 0.3859680529999999,
+        "atom_evd_s": 0.140300735,
+        "retract_s": 0.16583377000000002,
+        "lbfgs_ops_s": 0.558758677,
+        "warmstart_c32_s": 0.0,
+        "pricing_s": 0.0,
+        "lower_bounds_s": 0.045768566,
+        "total_evals": 26,
+        "total_iters": 25
+      }
+    },
+    {
+      "label": "random-d20-r400-m400",
+      "threads": 8,
+      "time_s": 1.091681262,
+      "speedup_vs_1": 2.599981290143276,
+      "iterations": 25,
+      "profile": {
+        "gemm_s": 0.304128241,
+        "atom_evd_s": 0.10702648600000002,
+        "retract_s": 0.13891953899999998,
+        "lbfgs_ops_s": 0.46338486600000006,
+        "warmstart_c32_s": 0.0,
+        "pricing_s": 0.0,
+        "lower_bounds_s": 0.036729762,
+        "total_evals": 26,
+        "total_iters": 25
+      }
+    }
+  ]
+}
