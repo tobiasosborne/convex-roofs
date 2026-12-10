@@ -249,6 +249,7 @@ No `rb-*` node, `rebit/paper.md` or `rebit/summary.md` cites these; the folder i
 - `berman-2009-fekete-0907.2820`
 - `berman-2014-determinantal-0812.4224`
 - `berman-2014-permanents-1302.4045`
+- `berta-2017-variational-1512.02615`
 - `biliotti-2015-stability-measures-1512.04031`
 - `bleher-1999-universality-math-ph-9904020`
 - `bourguignon-1994-first-eigenvalue`
