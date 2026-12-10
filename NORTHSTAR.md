@@ -110,6 +110,14 @@ hull, bosons, cooling and symplectic nodes and its summary are not done. Resume 
 `waves/wave-05-report.md`, "Paused 2026-12-09". Two leads in the advisor's own brief were false
 and are listed there.
 
+**The algorithm** (the user, 2026-12-10): an algorithm for the entanglement of formation in the
+manner of the simplex method: provably correct and convergent, with a certificate (an interval
+`[L, U]`), bad in the worst case and fast on typical instances. Its north star: "d = 20 with good
+certificate intervals"; "definitely prioritise the lower bounds"; "use a suite/ensemble of bounds,
+pareto them, race them MIP-solver style, be creative!". The work is `waves/algorithm-01*.md`; the
+nodes are `al-simplex` (accepted), `al-smoothed`, `al-fast`, `al-lower`, `al-race`. "Good" is
+fixed in `waves/algorithm-01-lower.md`: gold, `U − L ≤ 0.05` bit or 2 %; silver, `≤ 0.2` bit or 10 %.
+
 ## The points of view
 
 The same objects, seen four ways. Each must end in theorems, and the theorems must connect.
