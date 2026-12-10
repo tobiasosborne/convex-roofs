@@ -1,0 +1,98 @@
+[
+  {
+    "d": 3,
+    "family": "isotropic",
+    "parameter": 0.6666666666666666,
+    "template_parameter": 0.6666666666666669,
+    "seed": 51226,
+    "axis": "isotropic-3",
+    "L": 0.6143694458844132,
+    "U": 0.61436944588948,
+    "root_distance_upper": 7.40425472817205e-13,
+    "ideal_value_upper": 0.6143694458867573
+  },
+  {
+    "d": 3,
+    "family": "Werner",
+    "parameter": -0.6,
+    "template_parameter": -0.6000000000000005,
+    "seed": 51226,
+    "axis": "Werner-3",
+    "L": 0.46899559358754894,
+    "U": 0.46899559359160364,
+    "root_distance_upper": 6.314030485233837e-13,
+    "ideal_value_upper": 0.4689955935892819
+  },
+  {
+    "d": 5,
+    "family": "isotropic",
+    "parameter": 0.6666666666666666,
+    "template_parameter": 0.6666666666666666,
+    "seed": 51228,
+    "axis": "isotropic-5",
+    "L": 1.2108169837647806,
+    "U": 1.210816983788518,
+    "root_distance_upper": 2.584091697565577e-12,
+    "ideal_value_upper": 1.2108169837762512
+  },
+  {
+    "d": 5,
+    "family": "Werner",
+    "parameter": -0.6,
+    "template_parameter": -0.5999999999999999,
+    "seed": 51228,
+    "axis": "Werner-5",
+    "L": 0.4689955935798534,
+    "U": 0.4689955935987971,
+    "root_distance_upper": 2.004602384538969e-12,
+    "ideal_value_upper": 0.4689955935892811
+  },
+  {
+    "d": 10,
+    "family": "isotropic",
+    "parameter": 0.6666666666666666,
+    "template_parameter": 0.6666666666666671,
+    "seed": 51233,
+    "axis": "isotropic-10",
+    "L": 2.0011260108110682,
+    "U": 2.001126011107757,
+    "root_distance_upper": 2.304203437729491e-11,
+    "ideal_value_upper": 2.0011260109530675
+  },
+  {
+    "d": 10,
+    "family": "Werner",
+    "parameter": -0.6,
+    "template_parameter": -0.5999999999999999,
+    "seed": 51233,
+    "axis": "Werner-10",
+    "L": 0.4689955934578159,
+    "U": 0.4689955937256962,
+    "root_distance_upper": 2.031993183864939e-11,
+    "ideal_value_upper": 0.4689955935892811
+  },
+  {
+    "d": 20,
+    "family": "isotropic",
+    "parameter": 0.6666666666666666,
+    "template_parameter": 0.6666666666666676,
+    "seed": 51243,
+    "axis": "isotropic-20",
+    "L": 2.7486216060846633,
+    "U": 2.748621611313451,
+    "root_distance_upper": 3.040480216306653e-10,
+    "ideal_value_upper": 2.74862160842678
+  },
+  {
+    "d": 20,
+    "family": "Werner",
+    "parameter": -0.6,
+    "template_parameter": -0.5999999999999995,
+    "seed": 51243,
+    "axis": "Werner-20",
+    "L": 0.4689955915455291,
+    "U": 0.46899559636918686,
+    "root_distance_upper": 2.928027108899622e-10,
+    "ideal_value_upper": 0.46899559358928067
+  }
+]

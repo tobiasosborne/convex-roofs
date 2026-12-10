@@ -1,0 +1,59 @@
+{
+  "examples": [
+    {
+      "case": "rebit quadratic",
+      "rank": 2,
+      "rays_dimension": 1,
+      "lambda_min": 0.38819660112501053,
+      "tolerance": 1e-06,
+      "one_time_distinct_entropies": 0,
+      "preparation_atoms": 2,
+      "analytic_lower_evaluations": 1,
+      "exact_interval": [
+        0.009999999999989998,
+        0.01000000000001
+      ],
+      "best_possible_xi_for_displayed_generic_bound": 1.2930500428758331e-06,
+      "generic_setup_basis_term_log10_at_least": 44.09937661085875,
+      "unconditional_basis_and_price_log10": 43.16230343869256,
+      "unconditional_price_net": 28741745904
+    },
+    {
+      "case": "rank-two maximally correlated two qubits",
+      "rank": 2,
+      "rays_dimension": 2,
+      "lambda_min": 0.2,
+      "tolerance": 1e-06,
+      "one_time_distinct_entropies": 1,
+      "preparation_atoms": 2,
+      "analytic_lower_evaluations": 1,
+      "exact_interval": [
+        0.4689955935892712,
+        0.46899559358929116
+      ],
+      "best_possible_xi_for_displayed_generic_bound": 1.3871626420454546e-06,
+      "generic_setup_basis_term_log10_at_least": 108.72533384167313,
+      "unconditional_basis_and_price_log10": 106.8285027875578,
+      "unconditional_price_net": 3328180585940303628488
+    },
+    {
+      "case": "rank-three maximally correlated two qutrits",
+      "rank": 3,
+      "rays_dimension": 4,
+      "lambda_min": 0.12121212121212122,
+      "tolerance": 1e-06,
+      "one_time_distinct_entropies": 1,
+      "preparation_atoms": 3,
+      "analytic_lower_evaluations": 1,
+      "exact_interval": [
+        0.8658566174572134,
+        0.8658566174572334
+      ],
+      "best_possible_xi_for_displayed_generic_bound": 9.178218984962406e-07,
+      "generic_setup_basis_term_log10_at_least": 418.45107948201525,
+      "unconditional_basis_and_price_log10": 403.57713105546674,
+      "unconditional_price_net": 675579275667867254253779045263802702126101875
+    }
+  ],
+  "asymptotic_rebit_cap_cost_coefficient": 2.377994974842648
+}

@@ -8,7 +8,7 @@ source: "nodes/al-smoothed.md"
 
 Exchange only has to resolve the neighbourhood of each contact once. The useful stopping scale for exchange can be far coarser than the requested final accuracy. It can also be extremely small even when there are just two qubits. The results below distinguish a uniform-in-accuracy statement for one draw, a high-probability statement over draws, and a restarted algorithm returning bounds on the **original** input.
 
-For a regular instance, Statements 2–3 give a finite cut budget followed by quadratically convergent, certified refinement. For polynomial costs, Statements 4–6 and 12–13 turn this into probability and expected-work bounds, including an internal perturbation whose output certifies the original input. For formation, Statement 7 gives a power tail on every rank-two two-qubit orbit, and Statement 8 bounds the probability of low positive formation under additive state noise in any finite dimension. Statement 10 counts actual pivots in a random qubit model.
+The reduced-matrix entropy certificates and the full-rank $d=20$ benchmark are in [al-lower]{.node}. For a regular instance, Statements 2–3 give a finite cut budget followed by quadratically convergent, certified refinement. For polynomial costs, Statements 4–6 and 12–13 turn this into probability and expected-work bounds, including an internal perturbation whose output certifies the original input. For formation, Statement 7 gives a power tail on every rank-two two-qubit orbit, and Statement 8 bounds the probability of low positive formation under additive state noise in any finite dimension. Statement 10 counts actual pivots in a random qubit model.
 
 ## What is counted
 
@@ -28,7 +28,7 @@ The following promise defines a condition number rather than requiring the solve
 
 ::: {.statement title="1. Finite and moving contacts"}
 
-For a Lipschitz cost with locally Lipschitz second derivatives near the zeros, finite $\kappa$ is equivalent to isolated nondegenerate exhaustive contacts with a positive basic law and nonsingular contact system under H1. The property is open under locally $C^{2,1}$ and globally uniform cost perturbations with bounded moduli and small perturbations of the interior mean. A symmetry quotient gives a separate version for families of contacts.
+For a Lipschitz cost with locally Lipschitz second derivatives near the zeros, finite $\kappa$ is equivalent to isolated nondegenerate exhaustive contacts with a positive basic law and nonsingular contact system under H1. The property is open under locally $C^{2,1}$ and globally uniform cost perturbations with bounded moduli and small perturbations of the interior mean. A symmetry quotient suffices in the special case below. Statements 14–15 give a transverse condition, a gauge-fixed Newton theorem and the two-qubit family itself.
 :::
 
 ::: proof
@@ -65,106 +65,96 @@ Suppose a known compact symmetry group preserves the cost, the target and the me
 :::
 
 
-::: {.statement title="2. A coarse gap recruits a Newton start"}
+::: {.statement title="2. The master's own price localises all active rays"}
 
-Let $K$ satisfy H2. Set $t=10^{-5}K^{-8}$ and $\xi_0=t^2/(100K^4)$. An optimal basic solution of a finite master with a certified gap at most $\xi_0$ contains one positive ray within $t$ of every contact. Enumerating its subsets includes a tuple from which least squares supplies a Newton start. The stronger assertion that every positive ray lies near the contacts is false.
+Use the projector sine distance. Choose $0<\mu\le1\le L$ with $\mu\,\mathrm{dist}(Q,S)^2\le g_*(Q)\le L\,\mathrm{dist}(Q,P_i)^2$ for every ray $Q$ and every true contact $P_i\in S$. These constants exist by Taylor expansion and compactness in H2. Write $a=\sigma_{\min}[P_i]$, $w=\min p_i$, and $\lambda=\lambda_{\min}\rho$. Let $b$ be a chart radius valid for curvature checks, $d_0=\min(\mathrm{sep}/5,b/4,1/8)$, and $R$ a Newton radius in charts centred at the chosen representatives, also at most $b/8,w/4$ and $1/(8\|J_*^{-1}\|\operatorname{Lip}J)$. Bounds uniform under these small chart displacements are used. Set
+$$V=(L+1)/\lambda+(16/w+2/a^2)/\mu,\quad s=\mu d_0/4,\qquad
+\xi_*=\min\{\mu d_0^2/2,\lambda s^2/(L+s),\mu w^2a^2/8,\lambda/(L+1),R^2/V\}.$$
+If the finite master has exact optimal multiplier $W$, upper priced column costs $b_j\ge f(Q_j)$, and a *global* proof $g_W\ge-\xi$ with $\xi<\xi_*$, **all** its positive rays cluster. One weighted representative per cluster, cluster masses, and $W-\xi I$ are in the Newton basin. A gap supplied by a different field gives only mass concentration. Worst case without a curvature or margin has no such stopping threshold.
 :::
 
 ::: proof
 
 ::: {.step #p2-s1}
 
-Bound outlier mass and detect missing contacts.
+Use the support mean to control the field, including its off-diagonal entries.
 
 ::: pf
 
-Within a $b$-cap the preceding Taylor inequality gives $g_*\ge\operatorname{dist}^2/(2K)$, while outside it $g_*\ge b^4$. The expectation of $g_*$ under the current law is its excess over the roof, at most $\xi_0$. Mass outside the $t$-caps is therefore at most $2K\xi_0/t^2=1/(50K^3)$. Let $q_i$ be the mass in each cap and $A_*=[P_i^*]$. Replacing those rays by their centres and dropping the rest changes the mean in Hilbert–Schmidt norm by at most $2t+1/(50K^3)$. Hence $\|q-p^*\|\le K(2t+1/(50K^3))<1/(2K)$. Each cap contains a positive representative. Conversely mix an optimal law with a small fraction of any other law at the same mean. At mean zero on the rebit with $f=\sin^2\theta$, mixing the optimal diameter with the orthogonal diameter leaves two distant rays with arbitrarily small positive weights. Even a basic law can do this: replace the positive horizontal endpoint by a slightly downward-tilted ray, retain the negative horizontal endpoint and add the north pole. The three barycentric weights are positive, the last tends to zero, and the cost tends to zero.
+Put $H=W-\xi I-W_*$. The pricing inequality and upper quadratic growth imply $H\preceq L(I-P_i)$ for every contact. Write $B_i=L(I-P_i)-H\succeq0$, $P_i=z_i z_i^\dagger$. Complementarity gives $\operatorname{tr}W\rho=U_{\rm master}\ge R_f$ and $\sum p_i z_i^\dagger B_i z_i=R_f-U_{\rm master}+\xi\le\xi$. Since $Hz_i=-B_i z_i$,
+$$\lambda\|H\|_F^2\le\sum_i p_i\|Hz_i\|^2\le(L+\|H\|_F)\xi.$$
+Let $v$ be the positive root of $\lambda v^2=(L+v)\xi$. At every active column $g_W=f-b_j\le0$. For its nearest contact with distance $x$, $y_H(P_i)\le0$ and $y_H(Q)-y_H(P_i)\le2vx$ by trace norm. Hence $\mu x^2\le\xi+2vx$. At our threshold $v<s$; the right side is strictly smaller than $\mu x^2$ for $x\ge d_0$. An unrelated lower field cannot replace this use of complementarity: mixing an arbitrarily small amount of another preparation into an optimal law keeps its far rays positive.
 :::
 :::
 
 ::: {.step #p2-s2}
 
-Recover weights and the field from a tuple without trusting the finite multiplier.
+Cluster without guessing subsets.
 
 ::: pf
 
-In charts centred on the correct representatives $Q_i$, start at coordinate zero and solve least squares for $[Q_i]p=\rho$. The column error has norm at most $2\sqrt m\,t$. Thus the left inverse has norm at most $2K$, and $\|p-p^*\|\le4Kt$ since the true weights sum to one. For the field fit the value and gradient jets of $y_W$ to those of $f$. At chart centre $z$ these evaluation rows are $\langle z,Wz\rangle$ and the real and imaginary horizontal components of $2Wz$. Their squared norm is at least $\|Wz\|^2$. Since $\sum p_i^* Q_i\succeq(\lambda-2t)I$, the stacked map has smallest singular value at least $\sqrt{\lambda-2t}$. The true field's value and gradient residual at each centre have norm at most $4Kt$ (the centre-to-root distance in coordinates is at most $2t$, and the Jacobian bound applies). Least squares therefore gives field error at most $8K^2\sqrt m\,t$. The joint initial error is at most $16K^2\sqrt m\,t$.
+Join rays at distance below half the true separation. Intracluster distances are at most $2d_0$ and intercluster distances at least $\mathrm{sep}-2d_0$. With unknown separation try the distinct partitions of single-linkage clustering; at most $D$ occur on a positive basic law. The empirical second moment of distances to the true contacts is at most $\xi/\mu$: the law's true upper cost is at most $U_{\rm master}$ and $U_{\rm master}-R_f\le\xi$. Move every ray to its nearest contact. The mean shifts by at most $\sqrt{2\xi/\mu}$ in Hilbert–Schmidt norm. Thus the cluster masses satisfy $\|q-p\|\le\sqrt{2\xi/\mu}/a$, all at least $w/2$. Within each cluster choose its weighted medoid for **squared** distances (a sample closest to its weighted projector mean). Its squared distance to the true contact is at most twice the cluster mean of squared distances to that contact: the squared distance to the barycentre of the closest sample is bounded by the variance and use Cauchy–Schwarz. Therefore the sum of squared representative distances is at most $4\xi/(\mu w)$. Chart coordinates to the roots have norm at most twice the projector distance. Since $\xi<\lambda/(L+1)$ gives $v<1$, the squared joint error of field, weights and chart coordinates is bounded by $V\xi<R^2$.
 :::
 :::
 
 ::: {.step .qed}
 
-Bound exchange independently of the final tolerance.
+Account for additions before refinement.
 
 ::: pf
 
-Use [al-simplex]{.node}, Statement 4, with fixed threshold $\xi_0$ and upper cost error at most $\xi_0/16$. The seed there bounds finite field spread by $B=4\sqrt D(1+\xi_0/16)/\lambda$. Set $h=\xi_0/[8(K+B)]$. Each added column is separated from all earlier columns by at least $h$. Disjoint $h/2$-caps give at most $A=(2/h)^n$ additions, or $\pi/h$ on the circle. A coarse master closed with verified endpoints at this scale gives the law needed in step 1. Plain exchange need not hit the exact contacts in any finite number of pivots. The bound counts added columns, not internal simplex basis changes.
+Use the threshold exchange of [al-simplex]{.node}, Statement 4, with fixed threshold $\xi_*/2$, upper enclosure error $\xi_*/32$, field spread $B=4\sqrt D(1+\xi_*/32)/\lambda$ (the traceless dimension there is $D-1$), and $h=\xi_*/[16(\operatorname{Lip} f+B)]$. A new column is at least $h$ from every archived one. Disjoint caps give $A\le(2/h)^n$ additions (or $\pi/h$ on the circle) independent of the final tolerance. A separate price of $W$ must actually certify the coarse gap used above.
 :::
 :::
 :::
 
+::: {.statement title="3. Reuse the far certificate after Newton has settled"}
 
-::: {.statement title="3. One reusable certificate and a double logarithm of steps"}
-
-In the real-arithmetic oracle model of H1–H2 there is an algorithm of cost $T_0(r,K)+O(\operatorname{poly}(q_D)\log\log(e^e/\varepsilon))$ for every $0<\varepsilon<1$ on the same instance. Each upper endpoint has a preparation of the original mean. The far-region proof, including its mesh spacing, is independent of $\varepsilon$.
+For regular finite contacts the real-arithmetic work is $T_0+\operatorname{poly}(q_D)\,O(\log\log(e^e/\varepsilon))$. Exact mean preparation and a verified lower field are returned. The following explicit bound distinguishes the expensive first price from all subsequent refinements. A uniform worst-case chart cover instead needs $N(\Theta(\varepsilon/(\operatorname{Lip}f+B)))$ price evaluations per global price.
 :::
 
 ::: proof
 
 ::: {.step #p3-s1}
 
-Validate one candidate and retain its margin.
+Polish before paying for the far test.
 
 ::: pf
 
-Use Statement 2. Try all nonempty subsets of the positive columns, at most $2^D$. In charts centred on each trial tuple, take balls $|u|\le 2b$ for the near test. Check a lower bound $I/(2K)$ on the Hessian of its initial slack there, and a lower bound $b^4/2$ outside their interiors. Check invertibility and a bound $2K$ on the initial inverse Jacobian. With $\beta=\|J_0^{-1}F_0\|$, require $4\beta<b^4/16$, $8K^2\beta<1/2$, and a Lipschitz bound $2K$ on $J$ in the $2\beta$-ball. Require initial weights above $1/(2K)$. Allow a certified modulus oracle to reject a candidate whose neighbourhood contains nonsmooth points. For the true tuple the initial error $E_0$ in Statement 2 obeys $\beta\le E_0+2K^2E_0^2$ by the integrated Jacobian bound. The complementary region lies outside the true $b$-caps. The errors in field and Hessian there or on the near balls respectively are at most $E_0$ and $K E_0$. The stated tests pass with strict slack.
+For the true cluster tuple the Newton error obeys $E_{j+1}\le\|J_*^{-1}\|\operatorname{Lip}(J)E_j^2$: integrate the Jacobian on the segment to the root and bound the iterate's inverse by $2\|J_*^{-1}\|$. Stay inside the promised charts. Try all candidate partitions with fair bounded attempts; certify an inverse bound $M$, a Jacobian Lipschitz bound $H$, and a step length $\beta=\|J^{-1}F\|$ with $4MH\beta<1/2$ on the $2\beta$ ball. Taylor's integral bound and inverse perturbation then put every future iterate within $2\beta$ of this one and give $\delta_{j+1}\le MH\delta_j^2$ for step lengths. Positive weights can now be checked directly. Delay the far test until $2\beta$ is smaller than the available margin and curvature buffers. Quadratic convergence on the correct tuple reaches these *fixed* buffers. The starting radius consequently need not be multiplied by the far margin.
 :::
 :::
 
 ::: {.step #p3-s2}
 
-Make the coarse work explicit.
+Check the domain once.
 
 ::: pf
 
-For the complement, take a ray $u_0$-net, $u_0=1/(10^3K^6)$, and discard mesh caps wholly inside the near balls. Centres of the remaining caps of the good tuple are outside the true $b$-caps, by the triangle inequality and the buffers $2b$ and $t$. Subtract the Lipschitz error on each cap. A bound $4K$ suffices for the initial slack since $|y_W(P)-y_W(Q)|\le2\|W\|_{\rm op}\operatorname{dist}(P,Q)$. Cover each near ball by a chart mesh with spacings $u_0/\sqrt n$ and subtract the Hessian Lipschitz error on each cell intersecting it. Use the slightly enlarged chart domain from H2. Known local derivative enclosures for $f$ and explicit projector derivatives give these tests and the local system Lipschitz check. If bounds are supplied separately rather than sharply for $J$, increase $K$ to cover the bounds actually used. This is a promise on available jet bounds, essential for arbitrary function oracles.
-
-For explicit accounting let $N(s)=r(1+\lceil16\sqrt{n+1}/s\rceil)^n$, a chart-mesh upper bound from [al-simplex]{.node}, Statement 5 (on the circle a uniform angular net is enough). Put $a_0=2r(D-1)+\lceil A\rceil$, including the seed. One coarse real-operation bound, up to a universal constant, is
-$$
- T_0=(a_0+1)\left[\binom{a_0}{D}(a_0+1)D^3+N(h/4)\right]
-       +2^D(q_D+1)^3(D+1)N(u_0).
-$$
-The explicit $T_0$ is in units of scalar arithmetic for dense LP work and oracle calls for each price, chart or jet check. A basis enumeration solves each spanning finite LP by solving both square systems and testing all inequalities and weights (a primal and dual optimal basis exists). A uniform coarse price net either finds a centre below $-\xi_0/2$ or gives a floor above $-\xi_0$, allowing the stated enclosure budget. Charge separately the price/jet oracle cost, including verification of derivative bounds, and the support representation. The count assumes a constant-cost scalar arithmetic model for chart coordinates, with polynomial matrix factors on price evaluations if these are expanded. In particular a matrix-valued or entropy oracle carries its own dimension and precision costs. Numerical precedent is sobering: Review A of [al-simplex]{.node} reports a first entropy price that exceeded 500 seconds on two qubits already at tolerance $1/4$. That observation measures the reference cover, not this bound or a speedup.
-:::
-:::
-
-::: {.step #p3-s3}
-
-Confine all subsequent steps and compute an interval.
-
-::: pf
-
-Write $\delta_j$ for the Newton step norm. Within $2\beta$ the inverse is bounded by $4K$ by the inverse perturbation inequality. Taylor's integral remainder gives $\delta_{j+1}\le4K^2\delta_j^2$. Starting with $\delta_0=\beta$ these steps sum to less than $2\beta$; induction justifies both bounds. They converge to a zero, with error at iterate $j$ at most $2\delta_j$. The field moves by at most $2\beta$, hence the stored far lower bound survives with at least $b^4/4$. On the near balls the Hessian is still at least $I/(4K)$, by the projector derivative bound. For current positions $u_i$ compute
-$$
- \ell=\min\{b^4/4,\ \min_i[g_W(u_i)-2K\|\nabla g_W(u_i)\|^2]\}.
-$$
-Completing the square in the Taylor inequality on each convex ball proves $\ell\le\min g_W$. The lower value is $\operatorname{tr}W\rho+\ell$. The limit positions in these same balls have zero slack and zero gradient, and positive weights preparing $\rho$, so the limit attains the roof. This argument also validates a passing tuple without knowing the optimal contacts.
+Use balls of chart radius $2b$ centred on the correct representatives (decrease $b$ initially to stay within the valid curvature patches). Outside these balls the distance from true contacts exceeds $b/2$; a mesh of radius $b/8$ still leaves a buffer. Put $\gamma=\mu b^2/16$ and let $c$ be the true near Hessian lower bound on enlarged near patches. For a late enough iterate, the near Hessian exceeds $3c/4$ and the remaining far centres have slack at least $2\gamma$. Check these directly, with a far mesh of radius $u=\min(b/8,\gamma/(4L_g),c/(8L_2))$ where $L_g$ bounds the slack Lipschitz constant and $L_2$ its near Hessian Lipschitz constant. A chart grid of spacing $u/\sqrt n$ suffices up to absolute chart factors. The rational projector chart has bounded third derivatives on $\|u\|\le1/4$ by differentiating its displayed formula; include this multiple of the field norm in $L_2$. Verify future field motion $2\beta$ times the respective projector value or second-derivative bounds fits inside half the verified margin and Hessian. Thus on all subsequent iterates the far slack is positive and the Hessian on near balls is at least $c/4$. The same explicit checks reject wrong partitions or certify them in their own right.
 :::
 :::
 
 ::: {.step .qed}
 
-Repair the mean, then stop on the actual width.
+Close both endpoints and count the work.
 
 ::: pf
 
-Normalise the positive trial weights to sum to one, obtaining mean $M$. Set $\Delta=\|\rho-M\|_{\rm op}$ and $\alpha=\Delta/(\lambda+\Delta)$. Retain the fraction $1-\alpha$ of the trial law and decompose $\rho-(1-\alpha)M=\alpha\rho+(1-\alpha)(\rho-M)\succeq0$ spectrally; its trace is $\alpha$. For $\Delta=0$ no repair is needed. Near the limit $\Delta$, the weight change, the position change and the field error are each $O(\operatorname{poly}(K,q_D)\delta_j)$ by the preceding step, normalisation and the derivative bounds. The extra cost is at most $\alpha\le\Delta/\lambda$. The near floor differs below zero by at most the value residual plus $2K$ times the squared gradient residual, and the field expectation differs from its limit by at most $2\delta_j$. Thus the verified width is $O(\operatorname{poly}(K,q_D)\delta_j)$; the displayed recurrence gives the claimed step count, absorbing the $K$-dependent start into $T_0$. For a two-qudit input of local dimension $d$ the dense local solve costs $O(q_m^3+m C_{\rm jet}(r,d)+r^3+rC_f(r,d))$ per refinement, if a full fixed-order jet costs $C_{\rm jet}$ and a value costs $C_f$. The last two terms are the spectral repair and the costs of its at most $r$ new rays. Global coarse mesh evaluations also carry $C_f$, and local Hessian enclosures carry their own cost. For formation $C_f=O(d^2r+d^3)$ with a supplied support embedding, by [al-simplex]{.node}, Statement 14. Exact dyadic guesses for $K$ can be tried successively with the bounded tests; a failed guess returns to exchange. At a successful guess the result is validated by the inequalities above. Alternatively use the deterministic global algorithm in parallel with finite budgets. Charging increasing precision destroys a constant cost per Newton step: even writing $\log_2(1/\varepsilon)$ accurate binary digits can cost that many bit operations. The ordinary uniform price cover at tolerance $\varepsilon$ uses $N(\Theta(\varepsilon/(K+B)))$ evaluations afresh.
+At iterate $j$ the least of the surviving far floor and $g_W(u_i)-2\|\nabla g_W(u_i)\|^2/c$ is a global price floor by integrating the near Hessian along each segment. For the upper law normalise weights, call its mean $M_0$, take $\Delta\ge\|\rho-M_0\|_{\rm op}$ and $\alpha=\Delta/(\lambda+\Delta)$. The positive remainder $\rho-(1-\alpha)M_0$ of trace $\alpha$ has a finite rank-one law by pivoted $LDL^\dagger$ (a zero diagonal of a positive matrix forces its row zero). A Frobenius upper bound for $\Delta$ and a lower bound for $\lambda$ suffice. This repair costs at most $\alpha$ on the normalised scale. Value and gradient residuals, mean correction, and thus the width are $O(\operatorname{poly}(K,q_D)\delta_j)$. One full local iteration uses $O(q_m^3+m C_{\rm jet}+r^3+rC_f)$ operations with supplied support. For formation $C_f=O(d^2r+d^3)$; verified entropy jets cost extra.
+
+For explicit accounting set $K$ to an upper bound on $1/\mu,L,1/\lambda,1/w,1/a,1/d_0,1/R,1/c,L_g,L_2,\operatorname{Lip}f,1/b,\|J_*^{-1}\|,\operatorname{Lip}J$, the chart bounds above, and $2$. This geometric index and H2 are finite on the same instances; the algebraic envelope arguments below may bound either by changing the power $q$. Write each term before replacing it by $K$: $\lambda s^2/(L+s)\ge1/(32K^6)$, $V\le20K^3$ and the other terms are at least $1/(32K^6)$. Thus $\xi_*\ge1/(32K^6)$; $h^{-1}=O_r(K^7)$ and $u^{-1}=O_r(K^4)$. If one counts inverse Jacobian and its Lipschitz constant separately instead of supplying $R^{-1}$, the quadratic-basin term costs at most one extra power here ($R^{-1}=O(K^2)$). Put $N(s)=r(1+\lceil16\sqrt{n+1}/s\rceil)^n$ and $a_0=2r(D-1)+\lceil A\rceil$. A one-time bound, up to fixed dimension factors, is
+$$ (a_0+1)[\tbinom{a_0}{D}(a_0+1)D^3+N(h/4)]
+   +D(q_D+1)^3[N(u/C_n)+O(\log(2+K))]. $$
+Here $C_n$ covers coordinate grid distortion. The last term covers polishing to the fixed margins with bounded attempts per partition; stop a failed trial after the budget guaranteed by the stated regularity constants. Dyadic guesses and fallback uniform exchange suffice if the bounds are unknown. This is a proof using LP basis enumeration and derivative enclosures. It counts arithmetic operations with unit-cost real scalar operations and separately priced oracles. The old entropy cover already exceeded 500 seconds on two qubits at tolerance $1/4$ in Review A of al-simplex; that experiment measures an actual global pricing call. Bit complexity still includes writing the answer's digits.
 :::
 :::
 :::
 
 
 ## Perturbing polynomial costs
+
+**Terms used in the probability estimates.** An algebraic cone is the zero set of homogeneous polynomials; proper means it omits some directions. A semialgebraic set is given by finite combinations of polynomial equalities and inequalities. Quantifier elimination rewrites a projection or a universal condition on such a set in the same form. For instance the Bloch sphere has $n\cdot n=1$. At a regular level the constraint derivative has full rank; a stratum is a smooth piece on which such ranks are fixed. The power bound for a positive one-variable semialgebraic function near a zero is the elementary Łojasiewicz growth estimate used below. Projective sine distance between nonzero vectors is $\sqrt{1-|\langle a,b\rangle|^2/(\|a\|^2\|b\|^2)}$. Haar probability is invariant volume on a compact group; the Cayley coordinates identify nearby unitaries with Hermitian generators. Weyl's eigenvalue density is the eigenvalue/frame change of variables derived in Statement 7. A real analytic function equals its convergent Taylor series locally; on a connected analytic manifold a nonidentically-zero analytic function has null zero set, by slicing at the first nonvanishing derivative. A sum of squares is an identity $p=\sum|q_i|^2$, equivalently a positive semidefinite coefficient Gram matrix in a chosen monomial basis. The lower convex hull consists of faces visible from below; simplicial faces project to a triangulation. Following successive optimal dual vertices along a line of objectives is the shadow-vertex or parametric simplex method; a pivot crosses a common facet. The Rayleigh law is the length of two independent equal-variance centred real Gaussians.
 
 ::: {.hyp #H3}
 
@@ -239,7 +229,7 @@ Transfer a spherical-cap theorem to a shifted Gaussian.
 
 ::: pf
 
-Bürgisser–Cucker–Lotz, Theorem 1.1, bounds the uniform probability of $d_Z\le u$ in a spherical cap of angular radius $\theta\le\pi/2$ by $\min(1,C_{p,\deg Z}u/\sin\theta)$. Indeed their polynomial in $u/\sin\theta$ has no constant term; when that ratio exceeds one use the trivial bound. A cap larger than a hemisphere costs at most twice the full-sphere probability. Conditional on $R=\|a+\sigma G\|$, the direction density relative to uniform is proportional to $\exp(R\|a\|\cos\phi/\sigma^2)$, where $\phi$ is angle to $a$. By integrating its superlevel indicators it is a probability mixture of uniform centred caps. For a component of radius $\theta\le\pi/2$, $\csc\theta\le\csc\phi$ throughout that cap. Averaging the cap bounds consequently costs at most $C u(2+\mathbb E\csc\phi)$. Resolve the Gaussian into its parallel and independent perpendicular components. The latter has length $\sigma\chi_{p-1}$, so $\mathbb E\csc\phi\le1+(\|a\|/\sigma+\mathbb E|G_1|)\mathbb E(1/\chi_{p-1})$. This is finite for $p\ge3$ by the radial Gaussian density. At $a=0$ use the uniform direction directly. Statement 4 and integrating $\Pr(\log\kappa>v)$ now give both inequalities.
+Bürgisser–Cucker–Lotz, Theorem 1.2, bounds the uniform probability of $d_Z\le u$ in a spherical cap of angular radius $\theta\le\pi/2$ by $\min(1,C_{p,\deg Z}u/\sin\theta)$. Indeed their polynomial in $u/\sin\theta$ has no constant term; when that ratio exceeds one use the trivial bound. A cap larger than a hemisphere costs at most twice the full-sphere probability. Conditional on $R=\|a+\sigma G\|$, the direction density relative to uniform is proportional to $\exp(R\|a\|\cos\phi/\sigma^2)$, where $\phi$ is angle to $a$. By integrating its superlevel indicators it is a probability mixture of uniform centred caps. For a component of radius $\theta\le\pi/2$, $\csc\theta\le\csc\phi$ throughout that cap. Averaging the cap bounds consequently costs at most $C u(2+\mathbb E\csc\phi)$. Resolve the Gaussian into its parallel and independent perpendicular components. The latter has length $\sigma\chi_{p-1}$, so $\mathbb E\csc\phi\le1+(\|a\|/\sigma+\mathbb E|G_1|)\mathbb E(1/\chi_{p-1})$. This is finite for $p\ge3$ by the radial Gaussian density. At $a=0$ use the uniform direction directly. Statement 4 and integrating $\Pr(\log\kappa>v)$ now give both inequalities.
 :::
 :::
 
@@ -249,7 +239,7 @@ Separate perturbations of the mean.
 
 ::: pf
 
-Run the incidence argument also allowing $\rho$ to vary. For each interior $\rho$ the bad coefficient fiber has measure zero, so Fubini gives a null bad-state fiber for almost every fixed cost. Quantifier elimination at that fixed cost gives a proper polynomial zero set in trace-one coordinates exactly as in Statement 4; adjoin $\det\rho=0$. On compact physical sets away from this set the same power-distance argument applies. For an additive Gaussian in trace-one coordinates centred at a physical state, condition on remaining physical (divide bounds by this event's probability). Here is a direct, weaker-exponent tube estimate avoiding a spherical assumption on the affine slice. Physical coordinates are bounded. For a nonzero polynomial $H$ of total degree $e$ choose a unit direction where its leading homogeneous part is nonzero. On the unit-width neighbourhood of the physical set the derivative is bounded, so distance at most $u$ implies $|H|\le L u$. Conditional on perpendicular coordinates the remaining Gaussian is scalar, variance $\sigma^2$. Its degree-$e$ polynomial has fixed nonzero leading coefficient $c$. If its modulus is at most $Lu$, the real argument is within $(Lu/|c|)^{1/e}$ of one of its complex roots. The union of the resulting real intervals has probability at most $2e(Lu/|c|)^{1/e}/(\sqrt{2\pi}\sigma)$. Combining with the condition exponent gives the stated type of tail. An affine cost on an interior state has all rays as contacts for every state draw. Perturbing only its affine coefficients has the same obstruction. Special lower-degree models can nevertheless have better bounds, as below.
+Run the incidence argument also allowing $\rho$ to vary. For each interior $\rho$ the bad coefficient fiber has measure zero, so Fubini gives a null bad-state fiber for almost every fixed cost. Quantifier elimination at that fixed cost gives a proper polynomial zero set in trace-one coordinates exactly as in Statement 4; adjoin $\det\rho=0$. On compact physical sets away from this set the same power-distance argument applies. For an additive Gaussian in trace-one coordinates centred at a physical state, condition on remaining physical (divide bounds by this event's probability). Here is a direct, weaker-exponent tube estimate avoiding a spherical assumption on the affine slice. Physical coordinates are bounded. For a nonzero polynomial $H$ of total degree $e$ choose a unit direction where its leading homogeneous part is nonzero. On the unit-width neighbourhood of the physical set the derivative is bounded, so distance at most $u$ implies $|H|\le L u$. Conditional on perpendicular coordinates the remaining Gaussian is scalar, variance $\sigma^2$. Its degree-$e$ polynomial has fixed nonzero leading coefficient $c$. If its modulus is at most $Lu$, the real argument is within $(Lu/|c|)^{1/e}$ of one of its complex roots. The union of the resulting real intervals has probability at most $2e(Lu/|c|)^{1/e}/(\sqrt{2\pi}\sigma)$. Combining with the condition exponent gives $C/(\sigma t^{1/(eq)})$ before dividing by the physical probability. An affine cost on an interior state has all rays as contacts for every state draw. Perturbing only its affine coefficients has the same obstruction. Special lower-degree models can nevertheless have better bounds, as below.
 :::
 :::
 :::
@@ -257,7 +247,7 @@ Run the incidence argument also allowing $\rho$ to vary. For each interior $\rho
 
 ::: {.statement title="6. Uniform accuracy after one draw; restarting on the original instance"}
 
-Suppose $\Pr(\kappa>t)\le C/(\sigma t^{1/q})$. With probability at least $1-\delta$, one draw is solved simultaneously to every positive tolerance with the coarse budget of Statement 3 at $K\asymp\max(100(D+1),(C/(\sigma\delta))^q)$ and its double-logarithmic refinement. For H3 a bounded random polynomial perturbation and a capped restart give a finite expected work bound for every original coefficient in the specified unit ball. A general equality with a worst-case running time at tolerance $\sigma$ is false.
+Suppose $\Pr(\kappa>t)\le C/(\sigma t^{1/q})$. With probability at least $1-\delta$, one draw is solved simultaneously to every positive tolerance with the coarse budget of Statement 3 at $K\asymp\max(100(D+1),(C/(\sigma\delta))^q)$ and its double-logarithmic refinement. For H3 a bounded random polynomial perturbation and a capped restart give a finite expected work bound for every original coefficient in the specified unit ball. Equality with worst-case work at tolerance $\sigma$ is not established.
 :::
 
 ::: proof
@@ -268,7 +258,7 @@ Compare the scales actually used.
 
 ::: pf
 
-The single event $\kappa\le K$ is independent of the requested tolerance. Use a constant factor of headroom to choose an admissible dyadic bound. In Statement 2 the master tolerance is exactly $\xi_0=10^{-12}K^{-20}$, and the archive mesh has the additional factor $(K+B)^{-1}$. The one-time local validation uses spacing $10^{-3}K^{-6}$. Thus the coarse master accuracy is of order $(\sigma\delta)^{20q}$ at fixed dimension and constants. It is the *cost bound of the specified coarse algorithm and validation* that transfers. The statement does not identify this budget with an optimal worst-case complexity. A finite mean of $\log\kappa$ alone says nothing about a finite mean of $T_0(\kappa)$.
+The event $\kappa\le K$ is independent of the requested tolerance. Use the geometric index of Statement 3, bounded by a power of inverse distance to the same exceptional set: for polynomial costs the growth ratios in Statement 2 are semialgebraic extrema on compact sets, and a fixed-dimensional system norm, Hessian bound and separated roots admit the same elimination as Statement 4. Enlarge $q$ if necessary. The sufficient coarse tolerance is $1/(64K^6)$ and the separation mesh scales as $K^{-7}$ at fixed rank. This is a one-sided transfer at scale $(\sigma\delta/C)^{6q}$ up to fixed constants. It gives no matching lower bound or typical pivot count.
 :::
 :::
 
@@ -290,7 +280,7 @@ Identify the valid lower-side reduction.
 
 ::: pf
 
-A uniform perturbed solver with a known bounded perturbation and inner width $u$ gives a randomised worst-case solver at width $u+2a$ with the same success probability and the cost of generating and evaluating the perturbation. Thus a lower bound for that randomised worst-case model transfers in the reverse direction, at the enlarged tolerance. Stability alone proves no such computational lower bound. If only a noisy cost is observed, two constant costs differing by $2a$ may produce the same observation, so $2a$ is sharp for interval transport in that information model. An algorithm that knows its original constant cost evaluates its roof exactly in one call. For state perturbations, [rf-continuity]{.node}, Statements 1–2, instead supplies a square-root modulus in trace norm; for a specified unitary one can transport each atom back and pay the pure-cost modulus once on each side. For two targets on the same support with both least eigenvalues at least $\lambda_0>0$, there is a stronger linear transport. With $\Delta=\|\rho-\rho'\|_{\rm op}$ the mean repair in Statement 3 converts any law of either state into one of the other at extra cost at most $\operatorname{osc}(f)\Delta/(\lambda_0+\Delta)$. Exchange the states to bound the absolute roof difference by this quantity. A feasible lower field on their common support can moreover be evaluated directly at the original mean. The two coarse exponents furnished here are $20q$ above and one for bounded cost transport below. Equal exponents or a universal lower bound on pivots do not follow.
+A uniform perturbed solver with a known bounded perturbation and inner width $u$ gives a randomised worst-case solver at width $u+2a$ with the same success probability and the cost of generating and evaluating the perturbation. Thus a lower bound for that randomised worst-case model transfers in the reverse direction, at the enlarged tolerance. Stability alone proves no such computational lower bound. If only a noisy cost is observed, two constant costs differing by $2a$ may produce the same observation, so $2a$ is sharp for interval transport in that information model. An algorithm that knows its original constant cost evaluates its roof exactly in one call. For state perturbations, [rf-continuity]{.node}, Statements 1–2, instead supplies a square-root modulus in trace norm; for a specified unitary one can transport each atom back and pay the pure-cost modulus once on each side. For two targets on the same support with both least eigenvalues at least $\lambda_0>0$, there is a stronger linear transport. With $\Delta=\|\rho-\rho'\|_{\rm op}$ the mean repair in Statement 3 converts any law of either state into one of the other at extra cost at most $\operatorname{osc}(f)\Delta/(\lambda_0+\Delta)$. Exchange the states to bound the absolute roof difference by this quantity. A feasible lower field on their common support can moreover be evaluated directly at the original mean. The two coarse exponents furnished here are $6q$ above and one for bounded cost transport below. Equal exponents or a universal lower bound on pivots do not follow.
 :::
 :::
 :::
@@ -300,7 +290,7 @@ A uniform perturbed solver with a known bounded perturbation and inner width $u$
 
 ::: {.statement title="7. The rank-two cut has a regular open set of full orbit measure"}
 
-For two complex qubits of fixed rank two and fixed positive eigenvalues, an absolutely continuously random global unitary has finite $\kappa$ almost surely for formation, using local entropy jets and a global Lipschitz bound as in [al-simplex]{.node}, Statement 2. This includes $U=\exp(i\sigma H)$ for a nondegenerate Gaussian on Hermitian $4\times4$ matrices and $\sigma>0$. There is an explicit transverse small-ball bound for noise within a fixed good support. A claim covering every rank and every unitary orbit would be false for the finite-contact condition.
+For two complex qubits of fixed rank two and fixed positive eigenvalues, an absolutely continuously random global unitary has finite $\kappa$ almost surely for formation, using local entropy jets and a global Lipschitz bound as in [al-simplex]{.node}, Statement 2. This includes $U=\exp(i\sigma H)$ for a nondegenerate Gaussian on Hermitian $4\times4$ matrices and $\sigma>0$. There is an explicit transverse small-ball bound for noise within a fixed good support. At ranks three and four the finite-contact condition fails on entire open entangled strata; Statement 15 treats the contact families.
 :::
 
 ::: proof
@@ -336,9 +326,9 @@ One can also control the **entire** Gaussian rotation. For $0<\sigma\le1$ any ce
 $$
  \sigma^{-16}e^{-\sum\ell_j^2/(2c^2\sigma^2)}\prod_{i<j}|\ell_i-\ell_j|^2 .
 $$
-Indeed differentiating $V\operatorname{diag}(\ell)V^\dagger$ in two real off-diagonal frame directions multiplies area by $|\ell_i-\ell_j|^2$ per pair, with the diagonal directions supplying $d\ell$. Repeated eigenvalues are null by the discriminant. For invariant volume on the unitary group the same differentiation with diagonal entries $e^{i\theta_j}$ gives angle density proportional to $\prod_{i<j}|e^{i\theta_i}-e^{i\theta_j}|^2$ and the same invariant frame law, since diagonal phase directions have unit length. Normalise both densities; one may randomly order eigenvalues to use the whole torus. Wrapping the Gaussian eigenvalues modulo $2\pi$ gives torus density at most $C\sigma^{-16}$: sum the polynomial times the Gaussian envelope at $\sigma=1$ over lattice translates of a bounded angle cube. The sum converges uniformly.
+Indeed differentiating $V\operatorname{diag}(\ell)V^\dagger$ in two real off-diagonal frame directions multiplies area by $|\ell_i-\ell_j|^2$ per pair, with the diagonal directions supplying $d\ell$. Repeated eigenvalues are null by the discriminant. For invariant volume on the unitary group the same differentiation with diagonal entries $e^{i\theta_j}$ gives angle density proportional to $\prod_{i<j}|e^{i\theta_i}-e^{i\theta_j}|^2$ and the same invariant frame law, since diagonal phase directions have unit length. Normalise both densities; one may randomly order eigenvalues to use the whole torus. Wrapping the Gaussian eigenvalues modulo $2\pi$ gives torus density at most $C\sigma^{-4}$: the degree-twelve squared Vandermonde times half the Gaussian is at most $C\sigma^{12}$ by rescaling $\ell=\sigma u$. Sum the remaining Gaussian at $\sigma\le1$ over lattice translates of a bounded angle cube. The sum converges uniformly.
 
-Remove configurations where two unit eigenvalues are within chordal distance $\eta$. Their flat torus volume is $O(\eta)$ by integrating one angle and summing the six pairs. Off that set the Haar angle density is at least $c'\eta^{12}$. For any measurable event of Haar probability $p$, its full Gaussian-rotation probability is consequently at most $C\sigma^{-16}(\eta+\eta^{-12}p)$, also after a fixed translation of the event. Take $\eta=p^{1/13}$, and then $p=p_t$. This gives the unconditional bound $\Pr(\kappa>t)\le\min(1,C'\sigma^{-16}t^{-\beta/13})$. In particular $\mathbb E\log^+\kappa=O_\rho(1+\log(1/\sigma))$ for the actual exponential cut. Constants include the covariance and the fixed spectrum. This coarser exponent pays for all wraps of the exponential.
+Remove configurations where two unit eigenvalues are within chordal distance $\eta$. Their flat torus volume is $O(\eta)$ by integrating one angle and summing the six pairs. Off that set the Haar angle density is at least $c'\eta^{12}$. For any measurable event of Haar probability $p$, its full Gaussian-rotation probability is consequently at most $C\sigma^{-4}(\eta+\eta^{-12}p)$, also after a fixed translation of the event. Take $\eta=p^{1/13}$, and then $p=p_t$. This gives the unconditional bound $\Pr(\kappa>t)\le\min(1,C'\sigma^{-4}t^{-\beta/13})$. In particular $\mathbb E\log^+\kappa=O_\rho(1+\log(1/\sigma))$ for the actual exponential cut. Constants include the covariance and the fixed spectrum. This coarser exponent pays for all wraps of the exponential.
 :::
 :::
 
@@ -367,13 +357,13 @@ Compare a preparation to a separable state.
 
 ::: pf
 
-For each pure atom, dephase its projector in its Schmidt product basis to obtain a separable $\eta_i$. The base-two relative entropy from the pure atom to $\eta_i$ equals its entropy of entanglement by direct substitution. Ruskai, Theorems 6–7, gives joint convexity and monotonicity under partial trace, hence under measuring a projection (record the outcome by an isometry and discard the input). For $\eta=\sum p_i\eta_i$, the prepared cost is at least $D_2(\rho\|\eta)$. Measure the positive spectral subspace of $\rho-\eta$. The two outcome probabilities differ by $\|\rho-\eta\|_1/2$. For fixed reference probability $q$, the binary relative entropy in natural logs as a function of $p$ has zero value and slope at $q$ and second derivative $1/[p(1-p)]\ge4$. Thus $D_2(\rho\|\eta)\ge\|\rho-\eta\|_1^2/(2\ln2)$, with endpoints by limits. Infimise over preparations.
+For each pure atom, dephase its projector in its Schmidt product basis to obtain a separable $\eta_i$. The base-two relative entropy from the pure atom to $\eta_i$ equals its entropy of entanglement by direct substitution. Write $D_2(X\Vert Y)=\operatorname{tr}X(\log_2 X-\log_2Y)$ on compatible supports, with value $+\infty$ otherwise. Joint convexity means that mixing both arguments with the same weights cannot exceed the average divergence. Ruskai, Theorems 6–7, gives joint convexity and monotonicity under partial trace, hence under measuring a projection (record the outcome by an isometry and discard the input). The positive-definite inequalities extend here by mixing the inputs with $\delta I/N$, applying joint convexity and taking $\delta\downarrow0$ using lower semicontinuity and the support-compatible finite divergences. For $\eta=\sum p_i\eta_i$, the prepared cost is at least $D_2(\rho\|\eta)$. Measure the positive spectral subspace of $\rho-\eta$. The two outcome probabilities differ by $\|\rho-\eta\|_1/2$. For fixed reference probability $q$, the binary relative entropy in natural logs as a function of $p$ has zero value and slope at $q$ and second derivative $1/[p(1-p)]\ge4$. Thus $D_2(\rho\|\eta)\ge\|\rho-\eta\|_1^2/(2\ln2)$, with endpoints by limits. Infimise over preparations.
 :::
 :::
 
 ::: {.step .qed}
 
-Bound the shell under additive state noise.
+Bound the inner and outer shells under additive state noise.
 
 ::: pf
 
@@ -386,6 +376,8 @@ $$
 The mean of the Gaussian is arbitrary. One may replace $L$ by the affine dimension of a model when the distance to its own separable subset satisfies step 1 there. Intersecting a support subspace after taking a distance does not automatically have this property. The estimate can be weak in large dimension or near positivity loss.
 
 On the isotropic line $\Delta=2(F-1/d)_+$. The overlap measurement separates a point above $1/d$ from any separable state by at least this much, since a product overlap is at most $1/d$. The boundary isotropic state attains the distance by its two orthogonal blocks and is separable by [al-simplex]{.node}, Statement 16. For scalar parameter noise of density at most $B/\sigma$ on $[0,1]$, the event $0<E_F\le\varepsilon$ has probability at most $(B/\sigma)\sqrt{\varepsilon\ln2/2}$. Known product preparations close the zero side at once. A verifiable separating field gives a positive lower bound on the other side, but its existence alone neither supplies an approximately optimal field nor an upper preparation. Beyond the specified noise models a uniform shell estimate is impossible: a unitary orbit of a separable maximally mixed state is a point, and a noise law may lie entirely along a level surface. Hardness conditional on $E_F\gg\varepsilon$ or on $E_F\asymp\varepsilon$ remains a separate algorithmic question.
+
+For the inner shell, erode successively by the same axis segments (erosion retains points whose translates by the segment stay in the set). On each parallel line the surviving interval loses at most $2t$ at one step, so the Gaussian probability loss is at most $2t/(\sigma\sqrt{2\pi})$ per step. Erosion by the resulting cube is contained in erosion by the Euclidean $t$-ball. The inner $t$-shell therefore has the same upper bound $2Lt/(\sigma\sqrt{2\pi})$ before physical conditioning, with the two shells costing at most twice that. This is a geometric probability estimate. A supplied product law proves the zero side immediately; finding one is a different computational task. Gharibian, Theorem 1 (weak membership for separability at inverse-polynomial precision), excludes a general polynomial worst-case conclusion unless P=NP: a solver to width smaller than the squared promised exterior distance divided by $2\ln2$ distinguishes the separated cases. The theorem does not localise all difficult inputs exactly at the boundary, or prove that either side of the shell has large average running time.
 :::
 :::
 :::
@@ -422,7 +414,7 @@ Take $V=\mathbb C^s\otimes\mathbb C^s$, $r=s^2$. The two-copy observable $G=\mat
 
 ::: {.statement title="10. A literal random-column pivot count"}
 
-On the rebit draw $M$ independent uniform rays and set $f(n)=n_x^2$. Move the mean along $(x,0)$ for $-1/2<x<1/2$, solving the finite preparation LP by continuing its optimal basis. The expected number of basis changes on the feasible part of this segment is $\Theta(M)$. On the complex qubit with Haar rays, the same cost and the diameter $(x,0,0)$ also give $\Theta(M)$ expected basis changes. These are right-hand-side pivots, equivalently changes of optimal dual vertex along a specified objective line. They disprove the proposed sublinear bound for general roof shadows of this kind.
+On the rebit draw $M$ independent uniform rays and set $f(n)=n_x^2$. Move the mean along $(x,0)$ for $-1/2<x<1/2$, solving the finite preparation LP by continuing its optimal basis. The expected number of basis changes on the feasible part of this segment is $\Theta(M)$. On the complex qubit with Haar rays, the same cost and the diameter $(x,0,0)$ also give $\Theta(M)$ expected basis changes. For a simple lowest quadratic eigenvalue the moving-contact exponent on the qubit is instead $1/2$, proved immediately after this statement. These are right-hand-side pivots, equivalently changes of optimal dual vertex along a specified objective line. They disprove the proposed exponent $1/(D-1)$ for these shadows. On the sphere this example has a contact circle and infinite finite-contact condition. This count excludes a cold start and exchange pricing.
 :::
 
 ::: proof
@@ -469,6 +461,55 @@ Take the first occupied $k$. For $k>2$ the probability of first success there is
 
 
 
+::: {.statement title="10b. Moving isolated contacts"}
+
+For any real qubit quadratic with a *simple* least eigenvalue, and a compact nonconstant line segment of interior Bloch means, let $v$ be the least eigenvector. The expected number of finite-master right-hand-side basis changes under $M$ independent Haar rays is $\Theta(\sqrt M)$ if the orthogonal projection of the segment onto $v^\perp$ has positive length, and $O(1)$ if it is constant. Constants may depend on the quadratic and on the segment's distance from the state-space boundary. An affine part of the cost has no effect. This is a count of the visited bases; it gives no cold-start exchange bound.
+:::
+
+::: proof
+
+::: {.step #p10b-s1}
+
+Remove the affine part.
+
+::: pf
+
+Write the transverse projection as $u\in\mathbb R^2$. After an affine shift the cost is $u^TSu$, $S>0$, because the Bloch sphere has unit radius. The two continuous contacts lie above and below $u$ at heights $\pm\sqrt{1-|u|^2}$. Positive distance from the state-space boundary gives uniform positive gaps from the target heights to each cap. In transverse coordinates the two surface sheets have bounded positive densities on a fixed neighbourhood of the projected segment.
+:::
+:::
+
+::: {.step #p10b-s2}
+
+Enclose the target by occupied patches.
+
+::: pf
+
+Partition a moving segment into blocks of projected length $\le M^{-1/2}$. At a block centre $u_0$ and scale $s=k/\sqrt M$, $k\ge2$, take three disjoint transverse discs of radius $s/10$ with centres spaced at angles $2\pi/3$ on the circle of radius $2s$ about $u_0$, on *each* sheet. For $s$ below a fixed $s_0$ a choice in each disc spans a triangle enclosing a disc of radius $s/2$ about the entire projected block (increase the initial $k$ by a fixed constant if needed). The two triangles are graphs of affine heights over this disc, uniformly above and below the whole target by a constant. Their convex hull contains the intervening cylinder. Each of the six patches has probability at least $cs^2$; nonoccupation has probability at most $6e^{-ck^2}$.
+:::
+:::
+
+::: {.step #p10b-s3}
+
+Count candidate bases.
+
+::: pf
+
+For any finite optimal multiplier at a point in the block, subtract the continuous optimal tangent there. The resulting affine function of transverse position and height has central value $e\ge0$. At the six points its value is bounded by the quadratic slack, at most $Cs^2$. On the enclosed cylinder it therefore has upper bound $Cs^2$. Testing opposite transverse displacements of length $cs$ and opposite height displacements of fixed length gives $e\le Cs^2$, transverse slope $O(s)$ and height slope $O(s^2)$. At every active column with transverse distance $x$ from the target, $\lambda_{\min}(S)x^2\le C(s^2+sx)$, so $x\le C's$. The number of candidate bases in the whole block is bounded by $N_k^4$ where $N_k$ counts samples in both such discs of radius $C''s$; its binomial mean is $O(k^2)$ and eighth moment $O((1+k)^{16})$. Sum the expected contribution at the first occupied integer $k$ using Cauchy–Schwarz and the preceding failure probability at $k-1$. There is an absolute summable series in $k$; failure through $s_0$ costs at most $M^4e^{-c'M}$. This proves $O(1)$ per block. For a fixed projection the same cylinder covers the whole compact target-height interval, so one block suffices.
+:::
+:::
+
+::: {.step .qed}
+
+Force an interior breakpoint.
+
+::: pf
+
+For a matching lower bound use blocks of projected length $H=C/\sqrt M$. Around the midpoint take the same six patches with scale $\eta H$, with fixed $\eta$ so small that every selected point has quadratic slack less than $\lambda_{\min}(S)H^2/8$ at the midpoint. Their hull contains the midpoint. Independently of these events, global segment feasibility has probability $1-O(e^{-cM})$ by using two fixed endpoint neighbourhoods with enclosing cylinders (a union bound suffices). Occupation at a midpoint has probability bounded below away from zero by choosing $C$ large. If the finite value were affine across the block, it would exceed the continuous midpoint tangent there by at least $\lambda_{\min}(S)H^2/4$, by evaluating the continuous quadratic at the endpoints. Hence a pivot occurs inside every successful block. Linearity of expectation gives $\Omega(\sqrt M)$. Generic facets are simplicial and a line hits their ridges with probability zero as in Statement 10. In higher ray dimension $n$ an $M^{1/n}$ law per unit contact-path length under comparable moving-contact geometry remains a conjecture; path motion within a fixed face alone cannot imply it.
+:::
+:::
+
+:::
+
 ::: {.statement title="11. A solvable low-degree perturbation"}
 
 On the Bloch circle or sphere take $f(n)=c+l\cdot n+n^\mathsf TQ n$. If the lowest eigenvalue has separation $\Delta>0$ from the next and the mean $m$ is interior, its two contacts and field follow from one symmetric eigensolve. On the real circle write the trace-free part as $\left(\begin{smallmatrix}a&b\\b&-a\end{smallmatrix}\right)$. Independent coordinate noise of variance $\sigma^2$ gives $\Pr(\Delta\le u)\le u^2/(8\sigma^2)$ at every centre. At the repeated-eigenvalue centre the exact probability is $1-e^{-u^2/(8\sigma^2)}$.
@@ -500,11 +541,13 @@ Here $\Delta=2\sqrt{a^2+b^2}$. Integrate the maximum two-dimensional Gaussian de
 
 ## Average work and five-degree internal noise
 
+Statements 12–13 are accounting corollaries. For fixed noise the gain in the exponent of an inverse-tolerance bound is only $1/(7q)$, where the elimination exponent $q$ is unknown and may be large. At internal noise of order the requested tolerance the displayed bound supplies no improvement over the deterministic fallback. These are quantitative limits on this proof of speed, not evidence for a fast typical solver.
+
 ::: {.statement title="12. Expected work to a fixed tolerance"}
 
-In the H3 polynomial model at fixed rank, coefficient basis and interior state, let $W_\varepsilon$ be the deterministic threshold-exchange work bound at normalised tolerance $\varepsilon$. Set $A=21n(D+2)$ and $\alpha=1/(Aq)$ with $q\ge1$ from Statement 5. There is a solver for the perturbed input with expected work
+In the H3 polynomial model at fixed rank, coefficient basis and interior state, let $W_\varepsilon$ be the deterministic threshold-exchange work bound at normalised tolerance $\varepsilon$. Set $A=7n(D+2)$ and $\alpha=1/(Aq)$ with $q\ge1$ from Statement 5. There is a solver for the perturbed input with expected work
 $$
- O\!\left(\log\log(e^e/\varepsilon)+
+ O\!\left(\operatorname{poly}(q_D)\log\log(e^e/\varepsilon)+
        \min\{W_\varepsilon,(1+C/\sigma) W_\varepsilon^{1-\alpha}\}\right)
 $$
 in the real-oracle model. Constants can be very large. An unknown input has no part in choosing the successful threshold.
@@ -518,7 +561,7 @@ Race a coarse-to-local solver against a deterministic certificate.
 
 ::: pf
 
-On a fixed finite polynomial space, modulo constants, oscillation is a norm. Its unit sphere is compact, so the global derivative bounds of the normalised costs are bounded uniformly. The fixed $\lambda$ bounds all seed multipliers. Using the explicit unconditional cover and LP enumeration at tolerance $\varepsilon$ gives $W_\varepsilon=O_{r,k,\rho}((1+1/\varepsilon)^{n(D+2)})$. Statements 2–3 give $T_0=O_{r,k}((1+K)^A)$ since $h^{-1}=O_r(K^{21})$, the archive size is $O(K^{21n})$, and $N(u_0)=O_r(K^{6n})$. Candidate tests that use generic quantifier elimination for a variable-size formula would require extra work; here the dimensions and degree are fixed, and jet bounds on compact polynomial charts can instead be evaluated from the coefficients. Guesses $K=2^j$ through a valid guess cost a geometric sum of these budgets. Stop each failed check at its budget; the only branch doing arbitrarily fine local refinement has already established the validation inequalities. Interleave this solver with the unconditional one, alternating units of work. Its running time is bounded by a constant times $\log\log(e^e/\varepsilon)+\min(W_\varepsilon,C_0(1+\kappa)^A)$.
+On a fixed finite polynomial space, modulo constants, oscillation is a norm. Its unit sphere is compact, so the global derivative bounds of the normalised costs are bounded uniformly. The fixed $\lambda$ bounds all seed multipliers. Using the explicit unconditional cover and LP enumeration at tolerance $\varepsilon$ gives $W_\varepsilon=O_{r,k,\rho}((1+1/\varepsilon)^{n(D+2)})$. Statements 2–3 give $T_0=O_{r,k}((1+K)^A)$ since $h^{-1}=O_r(K^7)$, the archive size is $O(K^{7n})$, and $N(u/C_n)=O_r(K^{4n})$. Candidate tests that use generic quantifier elimination for a variable-size formula would require extra work; here the dimensions and degree are fixed, and jet bounds on compact polynomial charts can instead be evaluated from the coefficients. Guesses $K=2^j$ through a valid guess cost a geometric sum of these budgets. Stop each failed check at its budget; the only branch doing arbitrarily fine local refinement has already established the validation inequalities. Interleave this solver with the unconditional one, alternating units of work. Its running time is bounded by a constant times $\log\log(e^e/\varepsilon)+\min(W_\varepsilon,C_0(1+\kappa)^A)$.
 :::
 :::
 
@@ -578,6 +621,93 @@ Take $\sigma=\min(1,\varepsilon/(4B_5\sqrt{p_5}))$ with $B_5$ the sup norm of th
 :::
 
 
+## Families of contacts
+
+::: {.statement title="14. A tube, a frame and a local refinement theorem"}
+
+Let $M$ be the entire zero set of an optimal field, a compact embedded $C^3$ manifold (or disjoint such components), with a normal tubular radius $b>0$. Tubular coordinates identify points uniquely with a point of $M$ and a short normal vector. Assume $C^{2,1}$ slack near $M$, normal Hessian at least $c>0$, and far margin $\gamma>0$ outside a smaller tube. Let $\rho$ be full rank on its support and relatively interior to $\operatorname{conv}P(M)$. A family index charges the reciprocals of $b,c,\gamma,\lambda$, the radius of a relative ball about $\rho$ in the contact face, the least weight and least nonzero frame and sliced Jacobian singular values below, together with the local derivative and chart bounds. For an executable tolerance-independent near certificate include a certified description of the family and its contact identities, or an oracle for its tangential price. The following conclusions explain exactly where that extra information enters.
+:::
+
+::: proof
+
+::: {.step #p14-s1}
+
+Condition and field.
+
+::: pf
+
+Integrating in normal coordinates gives quadratic growth in the tube; compactness away from the tube gives a global lower growth coefficient $\mu>0$. A local Taylor upper bound and compactness give $g_*(Q)\le L\,\mathrm{dist}(Q,P)^2$ for every $P\in M$. Choose finitely many points of $M$ whose projectors span the affine hull. Reserve small positive mass on each: after renormalising the remainder its mean is in the relative ball, so it admits a finite law in the face. The resulting finite law with all weights positive has a finite frame condition (least *nonzero* singular value). Every other optimal field agrees in value and derivative at these rays. Their span is the support of $\rho$; the difference field annihilates each ray, and hence is zero. Statement 2's bound on $\|H\|_F$ and $\mu x^2\le\xi+2vx$ now prove that **all** positive master rays enter the tube at order $\sqrt{\xi}$. The finite weight-vector bound does not carry over. A perfectly optimal law need not visit every part of $M$.
+:::
+:::
+
+::: {.step #p14-s2}
+
+One preparation suffices.
+
+::: pf
+
+Fix the spanning positive law just constructed. Let $B$ be the derivative of the mean in all weights and angular variables, and let $H$ here denote the primal Hessian of its constrained Lagrangian. Including unrestricted trace in the weights, $B$ is onto the support Hermitians: a vector in its left nullspace is a field with zero first jets on the spanning rays. $H$ is semidefinite and has kernel exactly the weights and the individual tangent directions to $M$. The mean derivative restricted to that kernel maps onto the linear **span** of the contact projectors: weights already span it, and differentiating curves in the face stays in it. The mean map for positions restricted to $M$ and free weights is thus a submersion onto that span locally. Its level set is a smooth manifold with tangent $\ker B\cap\ker H$. The stationarity Jacobian, after nonsingular rescaling of its rows by positive weights, is the saddle matrix with blocks $H,B^\dagger;B,0$. Its kernel consists precisely of $(v,0)$ for $v\in\ker B\cap\ker H$ (take the inner product with $v$ and use surjectivity). Select independent equations and complementary coordinates. The implicit function theorem gives a smooth zero manifold of the selected equations. It already contains the full true solution manifold of the same dimension constructed above, hence agrees with it locally. Fix the unused coordinates near the regular frame: Newton on this square slice is quadratic by the same integrated Jacobian bound as Statement 3. Equivalently a transversal affine slice intersects each nearby solution fibre locally. This gives one upper law; mean repair remains available. A badly chosen nonspanning contact tuple may fail this test.
+:::
+:::
+
+::: {.step .qed}
+
+Certificate.
+
+::: pf
+
+In a smaller normal fibre with Hessian $\ge c/2$, the price at any point is at least $g_W(P)-\|\nabla_\perp g_W(P)\|^2/c$ at its footpoint $P\in M$. Check the complement once with the buffered margin and retain it while the field moves by less than half that margin. On a certified known contact manifold, recover $W_*$ from first jets on the finite spanning frame; the identities on all of $M$ determine its tangential price exactly. For instance $g_W(P)\ge-\|W-W_*\|_{\rm op}$ and the normal gradient is bounded by the projector derivative times that norm there. There is also the direct global floor $-\|W-W_*\|_{\rm op}$ from feasibility of $W_*$. With certified identities and this frame the sliced Newton costs a fixed setup plus $O(\log\log(1/\epsilon))$ refinements. If only a tangential minimum oracle is available, add its cost at the requested precision. The geometric assumptions alone give no algorithm for discovering an unknown contact manifold or representing its identities. This is the remaining worst-case tangential pricing problem.
+:::
+:::
+
+:::
+
+::: {.statement title="15. Full-rank entangled two qubits"}
+
+Let $J=\sigma_y\otimes\sigma_y$ and write $BB^\dagger=\rho$ with the spin-flip pairing $B^TJB=D=\operatorname{diag}(s_1,-s_2,\ldots,-s_r)$. Such a factor is obtained by a Takagi congruence (unitary diagonalisation of a complex symmetric bilinear form) and multiplying the last $r-1$ columns by $i$. Use the Wootters ordering, $C=\operatorname{tr}D>0$, $G=B^\dagger B$. Suppose $s_r>0$, automatically true at full rank. Set $F(x)=h_2((1+\sqrt{1-x^2})/2)$ and define $H$ on the support by $B^\dagger H B=D$. The optimal field is
+$$ W_*=F(C)I+F'(C)(H-CI). $$
+Its contact manifold is a real ellipsoid of dimension $r-2$ in projective coordinates, with a positive normal curvature and computable far margin. This covers **all** entangled full-rank two-qubit states, and the relatively open entangled rank-three stratum with nondegenerate pairing. The finite-contact condition fails throughout these strata at ranks three and four.
+:::
+
+::: proof
+
+::: {.step #p15-s1}
+
+Identify all contacts.
+
+::: pf
+
+Normalize $t^\dagger t=1$, take $t=x+iy$ with $t_1$ real, and set $n=t^\dagger Gt$. For the ray of $Bt$, concurrence is $u=|t^TDt|/n$, with $h=t^\dagger Dt/n$. The inequality $u-h\ge2s_r\|y\|^2/n$ follows by taking the real part before the absolute value. Convexity yields $F(u)-F(C)-F'(C)(h-C)\ge a(u-C)^2+b_1(u-h)$ with $a=1/(6\ln2)$ and $b_1=F'(C)>0$: explicitly $F''(u)=(\operatorname{atanh}v-v)/(v^3\ln2)\ge1/(3\ln2)$, $v=\sqrt{1-u^2}$. The field's expectation at $\rho$ is $F(C)$ by $\operatorname{tr}G=1$ and $\operatorname{tr}D=C$. Equality on a ray requires $y=0$ and $t^TAt=0$, $A=D-C\operatorname{Re}G$. Conversely these equations give equality because $t^TDt=Cn>0$. The trace-zero form $A$ is strictly negative on $t_1=0$ and has exactly one positive eigenvalue. In the affine chart $t_1=1$ its null quadric is a compact smooth ellipsoid. There is no contact on the excluded hyperplane.
+:::
+:::
+
+::: {.step #p15-s2}
+
+The mean is relatively interior.
+
+::: pf
+
+Every real positive matrix $X$ with $\operatorname{tr}AX=0$ is a sum of real outer products on the null cone of $A$: rotate a unit direction of $X^{1/2}AX^{1/2}$ to have zero diagonal value by interpolating between opposite eigenvalues, then induct on the trace-zero orthogonal complement. Multiplying the resulting orthonormal basis by $X^{1/2}$ gives the law. Consequently the normalized contact face is exactly $BXB^\dagger$ with $X$ real positive, $\operatorname{tr}AX=0$, $\operatorname{tr}GX=1$. The point $X=I$ is interior relative to these linear constraints; any real perturbation in their kernel of Frobenius norm below one preserves positivity. In physical coordinates this gives relative inradius at least $\lambda_{\min}(G)$ since $B^{-1}$ on the range has norm $1/\sqrt{\lambda_{\min}G}$. It also constructs a finite optimal preparation without minimising an entropy. This proves attainment independently once the pure concurrence formula is given.
+:::
+:::
+
+::: {.step .qed}
+
+Compute a global growth coefficient.
+
+::: pf
+
+Write $\ell=\lambda_{\min}G$, $v=\lambda_{\max}G$, $T=1+\|D\|/\ell$, $Y=\sqrt{v/(2s_r b_1)}$ and $Z=v(1/\sqrt a+\sqrt{T/b_1})+3\|D-CG\|Y$, using operator norms. For slack $g$ on a ray, $\|y\|\le Y\sqrt g$ and $|x^TAx|\le Z\sqrt g$: replace $x$ by $t$ in the quadratic form, paying $3\|D-CG\|\|y\|$, and use $|h-C|\le|u-C|+u-h$, $0\le u-h\le T$. If $\|y\|\ge1/2$ then $g\ge1/(4Y^2)$. Otherwise $\|x\|\ge1/2$. In an orthogonal eigenbasis of $A$ let $p=\sqrt{\lambda_+(A)}|x_+|$ and $q=\|(-A_-)^{1/2}x_-\|$. Then $p+q\ge\sqrt{\lambda_{\rm abs}(A)}/2$, where $\lambda_{\rm abs}$ is the least absolute eigenvalue. Adjusting the positive coordinate to equal $q$ in these units reaches the real null cone at Euclidean cost at most $2|x^TAx|/\sqrt{\lambda_+(A)\lambda_{\rm abs}(A)}$. Projective distance after applying $B$ is at most $\sqrt{v/\ell}$ times the distance to that vector before applying $B$, including the trivial estimate if it was zero. Hence $g\ge\mu\,\mathrm{dist}(P,M)^2$ with the directly computable
+$$\mu=\min\{1/(4Y^2),\,(\ell/v)[Y+2Z/\sqrt{\lambda_+(A)\lambda_{\rm abs}(A)}]^{-2}\}.$$
+This gives far margin $\mu h^2$ outside every radius-$h$ tube and normal Hessian at least $2\mu$ in unit-speed projective normal coordinates. Smoothness near the compact ellipsoid follows from $0<C<1$. A tubular radius and bounds on chart derivatives can be computed by enclosing the rational ellipsoid parametrisations on finitely many buffered charts and checking normal projection uniqueness (or by real polynomial elimination on the embedded projectors). The reciprocal frame and sliced singular values depend on the chosen finite law, which the face construction permits one to improve; a single universal scalar for every frame would be inappropriate. The explicit $\mu$, inradius, pairing and condition of $B$ are input-dependent conditioning information before selecting a frame.
+:::
+:::
+
+:::
+
+There is **no** open dense such smooth stratum in all full-rank two-qubit states: the interior of the separable set is open and nonempty. For instance the products of the six Pauli eigenstates on each side span the trace-one affine space and their positive uniform mixture is $I/4$, giving it an interior neighbourhood. At a product contact entropy grows as $-x^2\log x^2$ in an entangling transverse amplitude and has no finite normal second derivative. Formula evaluation handles this stratum by a different certificate. For two qutrits the tube lemma still applies, but a description of the optimal face, an identity pricing its tangent directions and quantitative normal curvature on a generic full-rank input are open.
+
+
 ## On the circle
 
 The mean is a point in the disc. Use the Bloch angle, projector column $(1,\cos\theta,\sin\theta)$ and at most three positive columns. For Statements 1–3 the unknowns are the angles, weights and three plane coefficients. Distinct simple quadratic wells have one positive second derivative each. A contour outside their arcs costs $O(h^{-1})$ values, with the packing count $\lfloor\pi/(2\arcsin(h/2))\rfloor$. For a trigonometric cost a Fejér–Riesz square for the final slack provides an exact alternative to this contour ([rb-toeplitz]{.node}, Statements 1, 3–4). Statements 4–6, 12–13 use $D=3,n=1$ and the real trigonometric coefficient family through harmonic five. The explicit two-coordinate perturbation in Statement 11 already has a quadratic small-ball exponent for the simple quadratic chord of [rb-closed]{.node}, Statement 1. In Statement 7 the real subcircle can cut a contact chord in a different plane; for the real canonical two-qubit subspace the appropriate cost and chords are those of [rb-formation]{.node}, Statement 1. A fixed real root line intersected by planar disc noise has a strip probability of order $s/\sigma$, since the area of its intersection with a radius-$\sigma$ disc is at most $4s\sigma$. Statement 8 still applies to allowed separable laws with the Schmidt dephasing in a real Schmidt basis. Statement 9's black-box obstruction costs order $1/h$ on the rim; the antisymmetric tensor example needs increasing rank. In Statement 10 a random inscribed polygon with the smooth price $n_x^2$ has linearly many expected optimal-basis changes along its horizontal diameter.
@@ -585,6 +715,31 @@ The mean is a point in the disc. Use the Bloch angle, projector column $(1,\cos\
 ## On the sphere
 
 The mean is a point in the ball, the column is $(1,n_x,n_y,n_z)$, $D=4,n=2$, and each contact has two angular coordinates. Statements 1–3 replace arc exclusions by cap exclusions at spacing fixed by the margin ($O(h^{-2})$). Axial symmetry can leave a latitude of contacts or reduce it to one orbit. For Statements 4–6, 12–13 degree-five functions of the three Bloch coordinates are sufficient for the complete jet argument. These rows come from one sphere rather than a rotationally invariant distribution in the space of lifted columns. Statement 10 gives a matching linear expected basis count even here. Statement 11 reduces a quadratic to a lowest-eigenvalue chord ([rb-beyond]{.node}, Statement 1). The sphere is also exactly a rank-two quantum support: Statement 7 gives the rank-two formation interpretation, the two distinct product marks and the codimension-two cylinder, as in [qb-formation]{.node}, Statements 1–2. The separable part of such a support is the product chord segment if the two marks are distinct, because all product vectors in the support must be one of its roots. The distance in Statement 8 is to the full separable set and may also use states outside this support. For fixed two modes the boson dimension is $N+1$; Statement 9 makes a rank-growing obstruction only when the number of modes grows.
+
+## How large is the setup in three cases?
+
+On the rebit take $f=\sin^2\theta$, mean $(0.2,0.1)$ and the contact with positive cosine. If its open projector cap of radius $t$ is forbidden, the least possible excess cost satisfies
+$$\lim_{t\downarrow0}\xi_{\rm miss}(t)/t^2=4p_+(1-0.1^2)=2.37799497\ldots,\qquad
+p_+=(1+0.2/\sqrt{0.99})/2.$$
+Indeed replace that contact by the two points at angular displacements $\pm2\arcsin t$, keeping the other contact. Solving the two mean coordinates and mass gives positive weights tending to $p_+/2,p_+/2,1-p_+$: the first-order transverse tangent and the chord are independent and the remaining centroid error is $O(t^2)$. The exact slack is $(\sin\theta-0.1)^2$, yielding the upper asymptotic. Conversely any sequence of laws with $O(t^2)$ excess converges weakly to the unique zero-variance law. In a fixed small angular neighbourhood of the positive contact its mass tends to $p_+$ and the mean-value theorem bounds the slack there below by $(\sqrt{0.99}-o(1))^2(2\arcsin t)^2$, taking the neighbourhood radius to zero last. This is a missing-contact threshold; by itself it cannot supply a Newton radius or bound every active ray.
+
+The following numbers compare the *published uniform operation expressions*, in log base ten, at $\varepsilon=10^{-6}$ of the normalized cost. The first is a **lower bound on the size of that upper-bound expression itself**, obtained by optimistically relaxing unknown constants; it is not a complexity lower bound. We use $4b\le1/4$, $R\le1/128$, $d_0\le1/64$, $\mu,a\le1$, $L\ge1$, the actual minimum weight and eigenvalue, and supplied Lipschitz bounds $2,6,8$. The second is the unconditional LP-basis-plus-price enumeration with the same seed convention. In this conservative comparison none of the generic setup estimates improves the worst-case enumeration at an accuracy a person would use.
+
+| Input | Optimistic generic setup, at least | Unconditional enumeration | Unconditional first price net |
+|---|---:|---:|---:|
+| Quadratic rebit above | $10^{44.09}$ | $10^{43.17}$ | $2.88\,10^{10}$ |
+| Rank-two two-qubit maximally correlated | $10^{108.72}$ | $10^{106.83}$ | $3.33\,10^{21}$ |
+| Rank-three two-qutrit maximally correlated | $10^{418.45}$ | $10^{403.58}$ | $6.76\,10^{44}$ |
+
+The specialized gains are real. In the first row the analytic chord uses two atoms and a single square for the global proof. In a separate warm-start run on this cost, 15,030 far mesh evaluations were reused across four Newton iterates instead of re-covering at the final $10^{-12}$ width. In the second row use the equal law on permutations of $(\sqrt{0.9},\sqrt{0.1})$ in the maximally correlated basis. Wootters gives $C=0.6$ and the cost of either atom is $h_2(0.1)$. In the third use all three permutations of $(3,1,1)/\sqrt{11}$ in that basis. Each has fidelity $25/33$ with the standard maximally entangled vector and Schmidt weights $(9,1,1)/11$. The isotropic twirl lower bound at $25/33<8/9$ equals the preparation cost by substitution (al-simplex, Statement 16). Thus each of those two formation checks uses **one scalar lower formula, one distinct entropy evaluation and two or three explicitly known atoms**. Those operation counts use the special proof and do not measure an exchange speedup on unknown qutrits. [Reproducible counts](../runs/al-smoothed/counts-round2.json) · [Local Newton run](../runs/al-smoothed/newton.json)
+
+The qutrit row also has isolated nondegenerate contacts on its rank-three support. In nats, discard a scalar and write the slack as $H(p)-\alpha|\sum z_i|^2$, $\alpha=3\ln9/10$, $p_i=|z_i|^2$. The value of $\alpha$ follows from the value-gradient equations at $(3,1,1)/\sqrt{11}$, or by differentiating the isotropic curve. A minimizer aligns all phases and has strictly positive coordinates: adding a missing positive amplitude gains a linear field term against an $O(-t^2\ln t)$ entropy change. At a positive constrained stationary point the scalar $(-2\ln x-c)x$ is constant for all amplitudes $x$. It is strictly concave, with at most two roots at a positive level; two copies of its larger root would have a negative second variation along their difference. At the planted contact the constrained real half-Hessian is $\operatorname{diag}(5\alpha/3-2,5\alpha-2,5\alpha-2)-\alpha\mathbf1\mathbf1^T$. On the two mutually decoupled tangent directions $(0,1,-1)$ and $(-2,3,3)$ the forms are $2(5\alpha-2)>0$ and $(242/3)\alpha-44>0$. The imaginary half-Hessian adds $2I$ to this matrix and has only the phase kernel by weighted Cauchy–Schwarz. Along the one-large-coordinate branch fidelity has nonzero derivative at this contact, so the scalar curve is strictly curved there; its supporting tangent can touch the convex formula only at $F=25/33$. Thus every minimizer has these same ordered amplitudes (the uniform point has $F=1$). The three permutation projectors are independent, their weights positive, so al-simplex Statement 3 gives the nonsingular contact system. This supplies a regular formation fixture without using a putative generic qutrit formula.
+
+An end-to-end rebit run starts from the four axis rays, verifies each finite master with rational arithmetic and isolates the roots of the rational angular price by Sturm intervals. It takes 4, 8, 14, 19 and 24 added rays to price the master's own field to $10^{-2},10^{-4},10^{-6},10^{-8},10^{-10}$. A posteriori Newton validation succeeds after **21 additions** at own gap $1.72\,10^{-9}$. The exact inverse bound is below 8.462 and the first-step bound below $3.80\,10^{-5}$. In the local real ray coordinate $u$ the Bloch point rotates by $2\arctan u$; derivatives of order $k=1,2,3$ have norm at most $2k!$ from $(1+iu)/(1-iu)=-1+2/(1-iu)$. Thus for the seven equations a Jacobian Lipschitz bound of 300 suffices on the tested ball: the largest second partial of a gradient equation is at most $72+2\cdot12=96$ in its position variable, the two position-field entries at most four, and mean and value second partials at most 24. Summing the squares of all those entries gives a norm below 300. The code checks $8M(300)\beta<1$ in rational arithmetic and positive weights throughout the ball. Two Newton updates with 80-bit dyadic proposals and an exact positive mean repair reduce the verified width to $2.63\,10^{-20}$. The global square supplies the lower side throughout. This is an observed efficient switch with a special global price proof, and a distinct test from the conservative uniform setup count. [Verified exchange record](../runs/al-smoothed/rebit-exchange.json)
+
+For the generic qubit quadratic, 24 independent draws at each size give 10.875 basis changes at $M=64$ and 41.625 at $M=1024$ along the moving-contact segment. On the fixed-contact path the corresponding averages are 1.917 and 1.542. These observations check the two regimes in Statement 10. [Sphere pivot counts and standard errors](../runs/al-smoothed/pivot-sphere.json)
+
+Six numerical checks of Statement 15, three each at ranks three and four, reconstruct the means and make the predicted contact slack zero to roundoff. The spanning frames have linear dimensions five and nine. Sampled minimum normal Hessians range from 0.825 to 2.438; the rigorous-formula coefficient $\mu$ evaluated numerically ranges from $1.14\,10^{-9}$ to $7.02\,10^{-5}$. Small lower estimates for transverse curvature need not match the observed conditioning. The output includes least weights, nonzero frame and sliced Jacobian singular values, and tangent Hessian residuals. [Family checks](../runs/al-smoothed/wootters-families.json)
 
 ## What was measured
 
@@ -623,11 +778,36 @@ For the local run the one-time far check evaluated 15,030 mesh centres. The 3 Ne
 bin/light -- env PYTHONDONTWRITEBYTECODE=1 .venv/bin/pytest -p no:cacheprovider test/al-smoothed
 ~~~
 
+## Comparison with worst-case work
+
+| Statement | Meaning for worst-case work |
+|---|---|
+| 1 | At a singular contact the finite Newton condition can be infinite. |
+| 2 | The packing cost stops at a geometry-dependent accuracy; uniform exchange must continue to its requested tolerance. |
+| 3 | Only refinement is double logarithmic; the explicit generic setup is already prohibitive on the three examples above. |
+| 4 | Removing a null algebraic exceptional set leaves the worst-case input untouched. Properness follows from the dimension count. A concrete good cost at every rank is $-\sum_jP_{jj}^2$ in a mean eigenbasis: the slack $1-\sum_j|z_j|^4$ has exactly the basis rays as zeros with Hessian $4I$, independent projectors and positive weights. |
+| 5 | The logarithm of the condition has controlled average under full coefficient noise; a fixed worst case or noise confined to affine costs need not improve. |
+| 6 | Uniform tolerance after one favourable draw does not establish a matching worst-case transfer equality. |
+| 7 | The two-qubit rank-two formula avoids generic exchange even on highly conditioned examples; finite-contact regularity fails on open higher-rank strata. |
+| 8 | Small shell probability controls volume, not the complexity of finding a preparation on either side. |
+| 9 | A margin alone permits exponentially many oracle calls and increasing boson rank. |
+| 10 | Moving-contact right-hand-side pivots scale differently from fixed-contact pivots; neither law bounds worst-case cold starts. |
+| 11 | A fixed-size eigensolve handles these quadratics even when an isolated-contact condition diverges. |
+| 12 | Truncation yields a small power saving at fixed noise for sufficiently fine accuracy, without a finite untruncated expected setup theorem. |
+| 13 | Internal randomization gives a uniform original-input guarantee but no lower exponent than fallback at noise of order tolerance. |
+| 14–15 | Explicit two-qubit contact geometry makes tangential certification finite; general unknown contact families leave a lower-dimensional global price. |
+
+## What to measure as the margin
+
+For a specified certified field fix a radius in projector distance and exclude **all** its contact balls (or a tube about the full manifold). The margin is the infimum of the slack on the closed complement. Record the cheapest non-contact local minimum, its residual and distance from the contact set, and the lowest boundary price on the excluded balls. A small value at a second contact measures degeneracy of the law, not the far margin. A multistart minimum is an upper estimate of this infimum; a validated cover or analytic bound supplies the lower estimate consumed by Statement 3. Record $\lambda_{\min}\rho$ separately for the sensitivity of the extracted field.
+
 ## Prior work
+
+Hauenstein and Sottile, §1, Theorem 2, describe a certified Newton basin for square polynomial systems in Smale's $\alpha$-theory. Here the local Newton estimate uses an inverse and Lipschitz Jacobian bound. The spatial far certificate makes that local information applicable to an original global roof.
 
 The gap, bordered system, packing bound and deterministic global pricing are [al-simplex]{.node}, Statements 1, 3–5. Flinth, de Gournay and Weiss, Theorem 3.11, give local exchange-rate results under nondegeneracy for their total-variation problem. Jongen, Twilt and Weber, Theorems 2.3–2.4 and the reduction principle after Definition 2.5, address stability of semi-infinite feasible sets; their genericity varies constraint functions in an ambient function space. Here the exact barycentre, finite degree-five jet family and the continued global pricing proof need separate arguments. The quantitative recruiting, cap reuse and smoothed bounds above are those arguments.
 
-The spherical tube input is Bürgisser, Cucker and Lotz, Theorem 1.1. The transfer to an offset Gaussian uses the cap mixture in Statement 5. The elimination input is Basu, Theorem 2.27. Nie and Ranestad, Proposition 2.1 and Theorem 2.2, count critical solutions of generic polynomial optimisation systems. The Hermitian field appears at many linked constraints here, and a degree for a generic KKT solution is not the degree of the exceptional-input hypersurface. Bonnet, Dadush, Grupel, Huiberts and Livshyts, §1 before Theorem 1, describe Borgwardt's bound for rotationally symmetric random halfspace normals; their Theorem 1 concerns the resulting polytope diameter. Statement 10 deals instead with the specified right-hand-side path of the finite roof master. The local copies and the passages read are indexed in [the algorithm bibliography](../refs/NEW-algorithm.md).
+The spherical tube input is Bürgisser, Cucker and Lotz, Theorem 1.2. The transfer to an offset Gaussian uses the cap mixture in Statement 5. The elimination input is Basu, Theorem 2.27. Nie and Ranestad, Proposition 2.1 and Theorem 2.2, count critical solutions of generic polynomial optimisation systems. The Hermitian field appears at many linked constraints here, and a degree for a generic KKT solution is not the degree of the exceptional-input hypersurface. Bonnet, Dadush, Grupel, Huiberts and Livshyts, §1 before Theorem 1, describe Borgwardt's bound for rotationally symmetric random halfspace normals; their Theorem 1 concerns the resulting polytope diameter. Statement 10 deals instead with the specified right-hand-side path of the finite roof master. The local copies and the passages read are indexed in [the algorithm bibliography](../refs/NEW-algorithm.md).
 
 ## Open questions
 

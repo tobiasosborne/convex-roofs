@@ -1,0 +1,74 @@
+[
+  {
+    "d": 20,
+    "family": "Werner",
+    "target_half_trace_distance": 0.001,
+    "mixture_fraction": 0.0020143582637058353,
+    "template_parameter": -0.5986942453435085,
+    "width": 0.022535596890483955,
+    "L": 0.467444130247134,
+    "U": 0.48997972713761795,
+    "root_distance_upper": 0.0023736352339218877,
+    "ideal_value_upper": 0.467444132289012
+  },
+  {
+    "d": 20,
+    "family": "Werner",
+    "target_half_trace_distance": 0.01,
+    "mixture_fraction": 0.02014358263705835,
+    "template_parameter": -0.5869431786039454,
+    "width": 0.22217829822011032,
+    "L": 0.45354690551913474,
+    "U": 0.675725203739245,
+    "root_distance_upper": 0.023401655718657578,
+    "ideal_value_upper": 0.4535469075438053
+  },
+  {
+    "d": 20,
+    "family": "Werner",
+    "target_half_trace_distance": 0.1,
+    "mixture_fraction": 0.20143582637058352,
+    "template_parameter": -0.46952239132405815,
+    "width": 2.021275901106904,
+    "L": 0.3216206583911575,
+    "U": 2.3428965594980613,
+    "root_distance_upper": 0.21289749501743854,
+    "ideal_value_upper": 0.321620660223143
+  },
+  {
+    "d": 20,
+    "family": "isotropic",
+    "target_half_trace_distance": 0.001,
+    "mixture_fraction": 0.0013417133518640117,
+    "template_parameter": 0.6657754199203467,
+    "width": 0.021900503396037774,
+    "L": 2.7444149932250808,
+    "U": 2.7663154966211185,
+    "root_distance_upper": 0.0023067419029712375,
+    "ideal_value_upper": 2.7444149955657093
+  },
+  {
+    "d": 20,
+    "family": "isotropic",
+    "target_half_trace_distance": 0.01,
+    "mixture_fraction": 0.013417133518640116,
+    "template_parameter": 0.6577541999830695,
+    "width": 0.21468423295125172,
+    "L": 2.7065554811693073,
+    "U": 2.921239714120559,
+    "root_distance_upper": 0.022612318751813465,
+    "ideal_value_upper": 2.7065554834957735
+  },
+  {
+    "d": 20,
+    "family": "isotropic",
+    "target_half_trace_distance": 0.1,
+    "mixture_fraction": 0.13417133518640117,
+    "template_parameter": 0.5775420897828074,
+    "width": 1.8612813437434248,
+    "L": 2.3279607815037364,
+    "U": 4.189242125247161,
+    "root_distance_upper": 0.1960455449371131,
+    "ideal_value_upper": 2.327960783683482
+  }
+]

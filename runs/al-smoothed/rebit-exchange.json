@@ -1,0 +1,204 @@
+{
+  "mean": [
+    0.2,
+    0.1
+  ],
+  "price": "rational Sturm isolation and Lipschitz correction",
+  "history": [
+    {
+      "additions": 0,
+      "own_gap": 0.25000000000113715,
+      "positive": 3,
+      "furthest_active": 0.6708203932499369,
+      "missing_contact": 0.050062775059818876
+    },
+    {
+      "additions": 1,
+      "own_gap": 0.06250000000112904,
+      "positive": 3,
+      "furthest_active": 0.210137577576317,
+      "missing_contact": 0.050062775059818876
+    },
+    {
+      "additions": 2,
+      "own_gap": 0.015625000001529162,
+      "positive": 3,
+      "furthest_active": 0.07618253277528482,
+      "missing_contact": 0.050062775059818876
+    },
+    {
+      "additions": 3,
+      "own_gap": 0.03433409940244029,
+      "positive": 3,
+      "furthest_active": 0.07618253277528482,
+      "missing_contact": 0.050062775059818876
+    },
+    {
+      "additions": 4,
+      "own_gap": 0.008532039619276502,
+      "positive": 3,
+      "furthest_active": 0.050062775059818876,
+      "missing_contact": 0.04271642079971848
+    },
+    {
+      "additions": 5,
+      "own_gap": 0.00390923386862832,
+      "positive": 3,
+      "furthest_active": 0.050062775059818876,
+      "missing_contact": 0.012579873178735749
+    },
+    {
+      "additions": 6,
+      "own_gap": 0.0009768017893238903,
+      "positive": 3,
+      "furthest_active": 0.01881217295365756,
+      "missing_contact": 0.012579873178735749
+    },
+    {
+      "additions": 7,
+      "own_gap": 0.00029209145149440465,
+      "positive": 3,
+      "furthest_active": 0.012579873178735749,
+      "missing_contact": 0.0038770616843113834
+    },
+    {
+      "additions": 8,
+      "own_gap": 7.302239664711033e-05,
+      "positive": 3,
+      "furthest_active": 0.004712079388700477,
+      "missing_contact": 0.0038770616843113834
+    },
+    {
+      "additions": 9,
+      "own_gap": 0.00012868551978341013,
+      "positive": 3,
+      "furthest_active": 0.004712079388700477,
+      "missing_contact": 0.0031397385794980806
+    },
+    {
+      "additions": 10,
+      "own_gap": 3.217072066678613e-05,
+      "positive": 3,
+      "furthest_active": 0.0031397385794980806,
+      "missing_contact": 0.002560429427707107
+    },
+    {
+      "additions": 11,
+      "own_gap": 1.7990887697704754e-05,
+      "positive": 3,
+      "furthest_active": 0.0031397385794980806,
+      "missing_contact": 0.00041564353053123
+    },
+    {
+      "additions": 12,
+      "own_gap": 4.497714933535684e-06,
+      "positive": 3,
+      "furthest_active": 0.0017155452905190077,
+      "missing_contact": 0.00041564353053123
+    },
+    {
+      "additions": 13,
+      "own_gap": 1.1244283956118343e-06,
+      "positive": 3,
+      "furthest_active": 0.0006500638793626581,
+      "missing_contact": 0.00041564353053123
+    },
+    {
+      "additions": 14,
+      "own_gap": 7.654605773130379e-07,
+      "positive": 3,
+      "furthest_active": 0.00041564353053123,
+      "missing_contact": 0.00029046738314658345
+    },
+    {
+      "additions": 15,
+      "own_gap": 2.8110719392956386e-07,
+      "positive": 3,
+      "furthest_active": 0.00041564353053123,
+      "missing_contact": 0.00014918295381172395
+    },
+    {
+      "additions": 16,
+      "own_gap": 7.027859775757025e-08,
+      "positive": 3,
+      "furthest_active": 0.00014919528410761165,
+      "missing_contact": 0.00014918295381172395
+    },
+    {
+      "additions": 17,
+      "own_gap": 1.5810882186802694e-07,
+      "positive": 3,
+      "furthest_active": 0.00014918295381172395,
+      "missing_contact": 0.00014918295381172395
+    },
+    {
+      "additions": 18,
+      "own_gap": 3.9528993395522105e-08,
+      "positive": 3,
+      "furthest_active": 0.00014918295381172395,
+      "missing_contact": 5.063507513014774e-05
+    },
+    {
+      "additions": 19,
+      "own_gap": 9.882743129142664e-09,
+      "positive": 3,
+      "furthest_active": 5.063507513014774e-05,
+      "missing_contact": 4.927293538228775e-05
+    },
+    {
+      "additions": 20,
+      "own_gap": 6.865335178031154e-09,
+      "positive": 3,
+      "furthest_active": 5.063507513014774e-05,
+      "missing_contact": 1.5976527438350954e-05
+    },
+    {
+      "additions": 21,
+      "own_gap": 1.7179219390412536e-09,
+      "positive": 3,
+      "furthest_active": 2.5658372217247225e-05,
+      "missing_contact": 1.5976527438350954e-05
+    },
+    {
+      "additions": 22,
+      "own_gap": 4.309965679876579e-10,
+      "positive": 3,
+      "furthest_active": 1.5976527438350954e-05,
+      "missing_contact": 4.8409655357659625e-06
+    },
+    {
+      "additions": 23,
+      "own_gap": 1.0924789011840658e-10,
+      "positive": 3,
+      "furthest_active": 5.567770506653644e-06,
+      "missing_contact": 4.8409655357659625e-06
+    },
+    {
+      "additions": 24,
+      "own_gap": 5.3686912743500784e-11,
+      "positive": 3,
+      "furthest_active": 5.567770506653644e-06,
+      "missing_contact": 6.813206682187233e-07
+    }
+  ],
+  "validated_switch": {
+    "additions": 21,
+    "own_gap": 1.7179219390412536e-09,
+    "inverse_bound": 8.461679973672354,
+    "first_step_bound": 3.7964940769475015e-05,
+    "jacobian_lipschitz": 300,
+    "repaired_widths": [
+      3.057148021190371e-05,
+      4.332931117786839e-10,
+      2.6257131703997056e-20
+    ],
+    "lower": "global square (sin(theta)-1/10)^2"
+  },
+  "first_at": {
+    "0.01": 4,
+    "0.0001": 8,
+    "1e-06": 14,
+    "1e-08": 19,
+    "1e-10": 24
+  }
+}

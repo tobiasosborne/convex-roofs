@@ -1,0 +1,22 @@
+{
+  "field_norm": 82.85413200574156,
+  "unshifted": 1.125141250700859,
+  "smallest_input_eigenvalue": 3.782534419360737e-08,
+  "rows": [
+    {
+      "splits": 0,
+      "seconds": 0.15750877200480318,
+      "price_floor": -25.99977557070253,
+      "candidate": -24.874634320001668,
+      "live": 1
+    },
+    {
+      "splits": 7,
+      "seconds": 2.3741496579968953,
+      "price_floor": -25.99977557070253,
+      "candidate": -24.874634320001668,
+      "live": 8
+    }
+  ],
+  "note": "field and trace expectation are numerical proposals; tree price has spectral error allowance"
+}

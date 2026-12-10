@@ -1,0 +1,12 @@
+{
+  "d": 20,
+  "rank": 400,
+  "seed": 20281610,
+  "U": 1.1251412896484934,
+  "L": 0.038905926536605906,
+  "purity_only_loss_lower": 0.4568252446204731,
+  "input": "wishart binary factor, normalized exactly",
+  "factor_sha256": "e902fe7ac1816cc581c9b8055c7f47cdc176f9c8d0ac7db3f9916b1895ff1fad",
+  "upper_record": "coder20-frame.npz",
+  "lower_record": "coder20-field.npz"
+}
