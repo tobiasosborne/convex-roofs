@@ -1,0 +1,49 @@
+{
+  "rank": 3,
+  "steps": 75,
+  "rows": [
+    {
+      "noise": 0.01,
+      "local": false,
+      "U": 3.531214153783251,
+      "frame": "orbit-k3-white-0.01.npz",
+      "seconds": 3.3505930440005613
+    },
+    {
+      "noise": 0.05,
+      "local": false,
+      "U": 3.37972782727865,
+      "frame": "orbit-k3-white-0.05.npz",
+      "seconds": 5.8110056610021275
+    },
+    {
+      "noise": 0.2,
+      "local": false,
+      "U": 2.8113904278418316,
+      "frame": "orbit-k3-white-0.2.npz",
+      "seconds": 7.486877286006347
+    },
+    {
+      "noise": 0.01,
+      "local": true,
+      "U": 3.491138210804821,
+      "frame": "orbit-k3-local-0.01.npz",
+      "seconds": 9.322213428000396
+    },
+    {
+      "noise": 0.05,
+      "local": true,
+      "U": 3.1873721775991455,
+      "frame": "orbit-k3-local-0.05.npz",
+      "seconds": 11.214922901002865
+    },
+    {
+      "noise": 0.2,
+      "local": true,
+      "U": 2.1612674183070424,
+      "frame": "orbit-k3-local-0.2.npz",
+      "seconds": 13.139235749004001
+    }
+  ],
+  "seconds": 13.139263430006395
+}

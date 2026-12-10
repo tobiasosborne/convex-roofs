@@ -10,20 +10,20 @@
   },
   {
     "noise": 0.05,
-    "L": 3.32099412969988,
+    "L": 3.325896982338184,
     "U": 3.3442748755911325,
-    "width": 0.023280745891252508,
-    "lower_record": "noise-fit.json",
-    "lower_index": 1,
+    "width": 0.018377893252948585,
+    "lower_record": "noise-refined.json",
+    "lower_index": 0,
     "upper_record": "mixed-upper.json"
   },
   {
     "noise": 0.2,
-    "L": 2.7398448052603195,
+    "L": 2.7447476578986234,
     "U": 2.788837255181087,
-    "width": 0.048992449920767456,
-    "lower_record": "noise-fit.json",
-    "lower_index": 1,
+    "width": 0.04408959728246353,
+    "lower_record": "noise-refined.json",
+    "lower_index": 0,
     "upper_record": "white-noise.json"
   }
 ]

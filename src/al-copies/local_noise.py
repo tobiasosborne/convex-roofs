@@ -42,6 +42,9 @@ def ceiling(b,c,nu=49,nt=36):
             def endpoint(x):return u*b[j]*(x+mid)/np.sqrt(mid)+x*log2_enclosed(x)-(mu+c[j])*x
             v=mu+rest+np.maximum(endpoint(lo),endpoint(hi))-u*u
             guard=(5e-10+gamma(16*d+64))*(1+d)*(1+upper**2+max(abs(mu))+max(abs(c)))
+            term_scale=1+upper**2+max(abs(mu))+max(abs(c))+np.max(abs(der)*qmax)+np.max(abs(u*br*np.sqrt(s)))
+            if gamma(32*d+128)*d*term_scale>guard/4:
+                raise ArithmeticError("scalar summation scale exceeds guard")
             best=max(best,float(np.max(v)+guard))
     spacing=max(np.diff(us))*(1+gamma(8))
     return float(best+spacing**2/4+gamma(64)*(1+abs(best)+upper**2))

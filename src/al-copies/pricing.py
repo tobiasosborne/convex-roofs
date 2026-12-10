@@ -8,14 +8,29 @@ from moment_caps import entropy_coeff
 from moment_benchmark import propose
 from bounds import gamma,norm
 
-def run(r,degree,orders):
+def run(r,degree,orders,width=.2):
     start=time.perf_counter()
     g,w,z,masses,spec=law(r);sp=Support(g,w)
     if degree==2:
         nodes=[float(np.sum(masses[:,None]*spec**2)/masses.sum())]
     else:
         nodes=propose(sp,degree//2,z,20281210+r).tolist()
-    co=entropy_coeff(nodes);k=degree
+    selection=None
+    if width is not None:
+        from safeguard import select,forecast,stress
+        from cubic import ceiling
+        from portfolio import subspace
+        samples=trial_rays(r,128,92583)
+        trial=np.linalg.svd((samples@sp.v.T).reshape(-1,20,20),compute_uv=False)**2
+        scores=-(trial*np.log2(np.maximum(trial,1e-300))).sum(axis=1)-np.sum(samples.conj()*(samples@w.T),axis=1).real
+        cap=min(1.,ceiling(sp.v,20)+4*sp.qerr)
+        pool=stress(20);pool=pool[pool.max(axis=1)<=cap]
+        extra=np.stack([np.r_[p,np.full(19,(1-p)/19)] for p in np.linspace(.05,max(.05,cap),5)])
+        selection=select(spec,masses,trial[np.argsort(scores)[:16]],nodes,width,forecast(20,r,degree,max(orders)),np.vstack([pool,extra]))
+        if selection["nodes"] is None:
+            return dict(rank=r,degree=degree,screen=selection,L=subspace(g),levels=[],seconds=time.perf_counter()-start)
+        nodes=selection["nodes"]
+    co=entropy_coeff(nodes);k=len(co)
     atom_pol=np.sum(np.polynomial.polynomial.polyval(spec,np.r_[0,co]),axis=1)
     atom_ent=-np.sum(spec*np.log2(np.maximum(spec,1e-300)),axis=1)
     loss=float((atom_ent-atom_pol)@masses/masses.sum())
@@ -37,7 +52,7 @@ def run(r,degree,orders):
             L=sp.mean-sp.mean_error+floor["lo"]-sp.qerr*(10*np.sqrt(20)+10)-2*sp.pad
             ans.append(dict(level=n,side=len(op),L=max(0.,float(L)),**floor))
         if n<max(orders):op,er,occ=lift(op,er,occ)
-    return dict(rank=r,degree=k,nodes=nodes,loss=loss,trial_pol=trial_pol,trial_entropy=trial_ent,
+    return dict(rank=r,degree=k,screen=selection,nodes=nodes,loss=loss,trial_pol=trial_pol,trial_entropy=trial_ent,
                 trace=sp.mean,levels=ans,seconds=time.perf_counter()-start)
 
 def trial_rays(r,n,seed):
@@ -47,10 +62,10 @@ def trial_rays(r,n,seed):
 if __name__=="__main__":
     p=argparse.ArgumentParser()
     p.add_argument("--cases",nargs="+",default=["5:6:6,10","6:6:6,9","8:4:4,6","12:4:4","16:4:4","32:2:2","64:2:2"])
-    args=p.parse_args()
-    file=OUT/"levels.json";out=json.loads(file.read_text()) if file.exists() else []
+    p.add_argument("--archived",action="store_true",help="replay the fixed historical proposal");p.add_argument("--width",type=float,default=.2);args=p.parse_args()
+    file=OUT/("levels.json" if args.archived else "screened.json");out=json.loads(file.read_text()) if file.exists() else []
     for case in args.cases:
-        r,k,ns=case.split(":");row=run(int(r),int(k),list(map(int,ns.split(","))))
+        r,k,ns=case.split(":");row=run(int(r),int(k),list(map(int,ns.split(","))),None if args.archived else args.width)
         out=[o for o in out if (o["rank"],o["degree"],[a["level"] for a in o["levels"]])!=(int(r),int(k),[a["level"] for a in row["levels"]])]+[row]
         file.write_text(json.dumps(out,indent=2,allow_nan=False)+"\n")
         print(case,[x["L"] for x in row["levels"]],row["seconds"],flush=True)

@@ -1,0 +1,1006 @@
+{
+  "reference_commit": "de75c4f",
+  "dimension": 20,
+  "noise": [
+    {
+      "rank": 1,
+      "noise": 0.01,
+      "channel": "white",
+      "L": 3.485789136649279,
+      "U": 3.4920086734965956,
+      "width": 0.006219536847316576,
+      "grade": "gold",
+      "lower_record": "../al-copies/fullrank.json",
+      "upper_record": "orbit-1.json"
+    },
+    {
+      "rank": 1,
+      "noise": 0.05,
+      "channel": "white",
+      "L": 3.325896982338184,
+      "U": 3.34221460503773,
+      "width": 0.016317622699546064,
+      "grade": "gold",
+      "lower_record": "../al-copies/fullrank.json",
+      "upper_record": "orbit-1.json"
+    },
+    {
+      "rank": 1,
+      "noise": 0.2,
+      "channel": "white",
+      "L": 2.7447476578986234,
+      "U": 2.7799806256698734,
+      "width": 0.03523296777124996,
+      "grade": "gold",
+      "lower_record": "../al-copies/fullrank.json",
+      "upper_record": "orbit-1.json"
+    },
+    {
+      "rank": 1,
+      "noise": 0.01,
+      "channel": "local",
+      "L": 3.4429318846547674,
+      "U": 3.4523010151197884,
+      "width": 0.00936913046502097,
+      "grade": "gold",
+      "lower_record": "remainders.json",
+      "upper_record": "orbit-1.json"
+    },
+    {
+      "rank": 1,
+      "noise": 0.05,
+      "channel": "local",
+      "L": 3.1304727262287173,
+      "U": 3.1515001254913404,
+      "width": 0.021027399262623092,
+      "grade": "gold",
+      "lower_record": "trained-local.json",
+      "upper_record": "orbit-1.json"
+    },
+    {
+      "rank": 1,
+      "noise": 0.2,
+      "channel": "local",
+      "L": 2.086808276397924,
+      "U": 2.1342150405995604,
+      "width": 0.04740676420163625,
+      "grade": "gold",
+      "lower_record": "trained-local.json",
+      "upper_record": "orbit-1.json"
+    },
+    {
+      "rank": 2,
+      "noise": 0.01,
+      "channel": "white",
+      "L": 3.5066307626871747,
+      "U": 3.5560697461394613,
+      "width": 0.04943898345228659,
+      "grade": "gold",
+      "lower_record": "atlas-2-1.55-65.json",
+      "upper_record": "orbit-2.json"
+    },
+    {
+      "rank": 2,
+      "noise": 0.05,
+      "channel": "white",
+      "L": 3.27174966657433,
+      "U": 3.403390285632016,
+      "width": 0.13164061905768598,
+      "grade": "silver",
+      "lower_record": "atlas-2-1.55-65.json",
+      "upper_record": "orbit-2.json"
+    },
+    {
+      "rank": 2,
+      "noise": 0.2,
+      "channel": "white",
+      "L": 2.4606429290346754,
+      "U": 2.830558202313322,
+      "width": 0.3699152732786466,
+      "grade": "wide",
+      "lower_record": "coherent-k2-s2-j6-n16.json",
+      "upper_record": "orbit-2.json"
+    },
+    {
+      "rank": 2,
+      "noise": 0.01,
+      "channel": "local",
+      "L": 3.4473495531595666,
+      "U": 3.515781510171944,
+      "width": 0.06843195701237725,
+      "grade": "gold",
+      "lower_record": "atlas-2-1.55-65.json",
+      "upper_record": "orbit-2.json"
+    },
+    {
+      "rank": 2,
+      "noise": 0.05,
+      "channel": "local",
+      "L": 3.0083616216577775,
+      "U": 3.209965308916042,
+      "width": 0.2016036872582645,
+      "grade": "silver",
+      "lower_record": "atlas-2-1.55-65.json",
+      "upper_record": "orbit-2.json"
+    },
+    {
+      "rank": 2,
+      "noise": 0.2,
+      "channel": "local",
+      "L": 1.7113936277088893,
+      "U": 2.17678150044616,
+      "width": 0.4653878727372709,
+      "grade": "wide",
+      "lower_record": "cover-2-.9-1-.9-22.json",
+      "upper_record": "orbit-2.json"
+    },
+    {
+      "rank": 3,
+      "noise": 0.01,
+      "channel": "white",
+      "L": 3.4308365252570088,
+      "U": 3.531214153783251,
+      "width": 0.1003776285262421,
+      "grade": "silver",
+      "lower_record": "refit-coherent-k3-s2-j7-n12.json",
+      "upper_record": "orbit-3.json"
+    },
+    {
+      "rank": 3,
+      "noise": 0.05,
+      "channel": "white",
+      "L": 3.162651169143195,
+      "U": 3.37972782727865,
+      "width": 0.21707665813545507,
+      "grade": "silver",
+      "lower_record": "refit-coherent-k3-s2-j7-n12.json",
+      "upper_record": "orbit-3.json"
+    },
+    {
+      "rank": 3,
+      "noise": 0.2,
+      "channel": "white",
+      "L": 2.341276372833546,
+      "U": 2.8113904278418316,
+      "width": 0.4701140550082856,
+      "grade": "wide",
+      "lower_record": "coherent-k3-s1-j6-n10.json",
+      "upper_record": "orbit-3.json"
+    },
+    {
+      "rank": 3,
+      "noise": 0.01,
+      "channel": "local",
+      "L": 3.3564295367367025,
+      "U": 3.491138210804821,
+      "width": 0.13470867406811848,
+      "grade": "silver",
+      "lower_record": "refit-coherent-k3-s2-j7-n12.json",
+      "upper_record": "orbit-3.json"
+    },
+    {
+      "rank": 3,
+      "noise": 0.05,
+      "channel": "local",
+      "L": 2.8707359727650728,
+      "U": 3.1873721775991455,
+      "width": 0.31663620483407273,
+      "grade": "silver",
+      "lower_record": "coherent-k3-s1-j6-n10.json",
+      "upper_record": "orbit-3.json"
+    },
+    {
+      "rank": 3,
+      "noise": 0.2,
+      "channel": "local",
+      "L": 1.5043465786461883,
+      "U": 2.1612674183070424,
+      "width": 0.6569208396608541,
+      "grade": "wide",
+      "lower_record": "coherent-k3-s1-j6-n10.json",
+      "upper_record": "orbit-3.json"
+    },
+    {
+      "rank": 4,
+      "noise": 0.01,
+      "channel": "white",
+      "L": 3.3659520837260586,
+      "U": 3.5047897805477706,
+      "width": 0.138837696821712,
+      "grade": "silver",
+      "lower_record": "refit-coherent-k4-s2-j7-n9.json",
+      "upper_record": "orbit-4.json"
+    },
+    {
+      "rank": 4,
+      "noise": 0.05,
+      "channel": "white",
+      "L": 3.0989162315972076,
+      "U": 3.354604178784948,
+      "width": 0.25568794718774024,
+      "grade": "silver",
+      "lower_record": "coherent-k4-s1-j6-n8.json",
+      "upper_record": "orbit-4.json"
+    },
+    {
+      "rank": 4,
+      "noise": 0.2,
+      "channel": "white",
+      "L": 2.2745728761708404,
+      "U": 2.7912237364957626,
+      "width": 0.5166508603249222,
+      "grade": "wide",
+      "lower_record": "coherent-k4-s1-j6-n8.json",
+      "upper_record": "orbit-4.json"
+    },
+    {
+      "rank": 4,
+      "noise": 0.01,
+      "channel": "local",
+      "L": 3.277890641956191,
+      "U": 3.465000286702112,
+      "width": 0.18710964474592107,
+      "grade": "silver",
+      "lower_record": "refit-coherent-k4-s2-j7-n9.json",
+      "upper_record": "orbit-4.json"
+    },
+    {
+      "rank": 4,
+      "noise": 0.05,
+      "channel": "local",
+      "L": 2.8166731256624122,
+      "U": 3.163504963289305,
+      "width": 0.3468318376268926,
+      "grade": "wide",
+      "lower_record": "coherent-k4-s1-j6-n8.json",
+      "upper_record": "orbit-4.json"
+    },
+    {
+      "rank": 4,
+      "noise": 0.2,
+      "channel": "local",
+      "L": 1.515271780415653,
+      "U": 2.145107894754011,
+      "width": 0.6298361143383582,
+      "grade": "wide",
+      "lower_record": "field-k4-c2.0-t1.0-j6-n8.json",
+      "upper_record": "orbit-4.json"
+    },
+    {
+      "rank": 8,
+      "noise": 0.01,
+      "channel": "white",
+      "L": 3.1541850177017636,
+      "U": 3.396249029002082,
+      "width": 0.24206401130031852,
+      "grade": "silver",
+      "lower_record": "refit-coherent-k8-s1-j5-n6-scale0.35.json",
+      "upper_record": "orbit-8.json"
+    },
+    {
+      "rank": 8,
+      "noise": 0.05,
+      "channel": "white",
+      "L": 2.84475516212812,
+      "U": 3.2514656068114145,
+      "width": 0.40671044468329454,
+      "grade": "wide",
+      "lower_record": "coherent-k8-s1-j5-n6-scale0.35.json",
+      "upper_record": "orbit-8.json"
+    },
+    {
+      "rank": 8,
+      "noise": 0.2,
+      "channel": "white",
+      "L": 1.9439004850998056,
+      "U": 2.708173640046486,
+      "width": 0.7642731549466804,
+      "grade": "wide",
+      "lower_record": "fit-8-2.0-4-5.json",
+      "upper_record": "orbit-8.json"
+    },
+    {
+      "rank": 8,
+      "noise": 0.01,
+      "channel": "local",
+      "L": 3.0529935223842006,
+      "U": 3.3574611560801593,
+      "width": 0.30446763369595864,
+      "grade": "silver",
+      "lower_record": "refit-coherent-k8-s1-j5-n6-scale0.35.json",
+      "upper_record": "orbit-8.json"
+    },
+    {
+      "rank": 8,
+      "noise": 0.05,
+      "channel": "local",
+      "L": 2.5277465242404658,
+      "U": 3.0651507695561833,
+      "width": 0.5374042453157175,
+      "grade": "wide",
+      "lower_record": "coherent-k8-s1-j5-n6-scale0.35.json",
+      "upper_record": "orbit-8.json"
+    },
+    {
+      "rank": 8,
+      "noise": 0.2,
+      "channel": "local",
+      "L": 1.1792099879996274,
+      "U": 2.0784816371496992,
+      "width": 0.8992716491500719,
+      "grade": "wide",
+      "lower_record": "field-k8-c2.0-t1.0-j4-n5.json",
+      "upper_record": "orbit-8.json"
+    }
+  ],
+  "thermal": [
+    {
+      "target": 0.99,
+      "beta": 73.12948729122638,
+      "ground": 0.9899999999999999,
+      "L": 3.5351617437175533,
+      "U": 3.5838472803967223,
+      "width": 0.04868553667916897,
+      "grade": "gold",
+      "lower_record": "thermal-truncation.json",
+      "upper_record": "thermal-preparations.json"
+    },
+    {
+      "target": 0.9,
+      "beta": 38.25979451439507,
+      "ground": 0.9,
+      "L": 3.5111773922730336,
+      "U": 3.5788305847900914,
+      "width": 0.06765319251705781,
+      "grade": "gold",
+      "lower_record": "refit-thermal-0.9-coherent-k4-s2-j7-n10.json",
+      "upper_record": "thermal-preparations.json"
+    },
+    {
+      "target": 0.5,
+      "beta": 14.53218536350738,
+      "ground": 0.5,
+      "L": 3.095544818639621,
+      "U": 3.471870259909278,
+      "width": 0.3763254412696573,
+      "grade": "wide",
+      "lower_record": "refit-thermal-0.5-coherent-k8-s1-j5-n6.json",
+      "upper_record": "thermal-preparations.json"
+    },
+    {
+      "target": 0.1,
+      "beta": 3.7284309136381806,
+      "ground": 0.09999999999999998,
+      "L": 0.39470884377691323,
+      "U": 2.919366931817365,
+      "width": 2.524658088040452,
+      "grade": "wide",
+      "lower_record": "thermal.json",
+      "upper_record": "thermal-preparations.json"
+    },
+    {
+      "target": "hot",
+      "beta": 0.014,
+      "ground": 0.002599465728201445,
+      "L": 0.0,
+      "U": 0.0,
+      "width": 0.0,
+      "grade": "gold",
+      "lower_record": "thermal.json",
+      "upper_record": "thermal.json"
+    },
+    {
+      "target": "infinite",
+      "beta": 0.0,
+      "ground": 0.0024999999999999996,
+      "L": 0.0,
+      "U": 0.0,
+      "width": 0.0,
+      "grade": "gold",
+      "lower_record": "thermal.json",
+      "upper_record": "thermal.json"
+    }
+  ],
+  "thermal_ball_interpolation": [
+    {
+      "beta": 0.014,
+      "ground": 0.002599465728201445,
+      "ball": true,
+      "residual_weight": 0.0,
+      "U": 0.0
+    },
+    {
+      "beta": 0.035,
+      "ground": 0.0027541122316565004,
+      "ball": true,
+      "residual_weight": 0.0,
+      "U": 0.0
+    },
+    {
+      "beta": 0.035431165747153597,
+      "ground": 0.0027573565374611553,
+      "ball": true,
+      "residual_weight": 0.0,
+      "U": 0.0
+    },
+    {
+      "beta": 0.035431167747153686,
+      "ground": 0.0027573565525166412,
+      "ball": false,
+      "residual_weight": 2.983343582988776e-09,
+      "U": 1.289379644802112e-08
+    },
+    {
+      "beta": 0.036,
+      "ground": 0.0027616410108645202,
+      "ball": false,
+      "residual_weight": 0.0016958938724266686,
+      "U": 0.007329531373188144
+    },
+    {
+      "beta": 0.04,
+      "ground": 0.0027919068266785176,
+      "ball": false,
+      "residual_weight": 0.013557424331214735,
+      "U": 0.058594213111386476
+    },
+    {
+      "beta": 0.055,
+      "ground": 0.0029075617099211756,
+      "ball": false,
+      "residual_weight": 0.05705062828968773,
+      "U": 0.24656871323617716
+    },
+    {
+      "beta": 0.08,
+      "ground": 0.0031079701793356894,
+      "ball": false,
+      "residual_weight": 0.12614450151097584,
+      "U": 0.5451874650958478
+    },
+    {
+      "beta": 0.15,
+      "ground": 0.0037211230209564035,
+      "ball": false,
+      "residual_weight": 0.2982253544064904,
+      "U": 1.2889085378171516
+    },
+    {
+      "beta": 0.4,
+      "ground": 0.0065591596218639294,
+      "ball": false,
+      "residual_weight": 0.7016078620178712,
+      "U": 3.0322987304488938
+    },
+    {
+      "beta": 1.0,
+      "ground": 0.017191993727769875,
+      "ball": false,
+      "residual_weight": 0.9736467346531852,
+      "U": 4.208031176992942
+    }
+  ],
+  "remainders": [
+    {
+      "kind": "white",
+      "noise": 0.01,
+      "L": 3.485789136649279,
+      "U": 3.4920086734965956,
+      "width": 0.006219536847316576,
+      "grade": "gold",
+      "lower_record": "../al-copies/fullrank.json",
+      "upper_record": "orbit-1.json"
+    },
+    {
+      "kind": "local",
+      "noise": 0.01,
+      "L": 3.4429318846547674,
+      "U": 3.4523010151197884,
+      "width": 0.00936913046502097,
+      "grade": "gold",
+      "lower_record": "remainders.json",
+      "upper_record": "orbit-1.json"
+    },
+    {
+      "kind": "dephasing",
+      "noise": 0.01,
+      "L": 3.4470540185706575,
+      "U": 3.4591852737007383,
+      "width": 0.012131255130080731,
+      "grade": "gold",
+      "lower_record": "remainders.json",
+      "upper_record": "remainders.json"
+    },
+    {
+      "kind": "product",
+      "noise": 0.01,
+      "L": 3.485786919131461,
+      "U": 3.4941265390916545,
+      "width": 0.008339619960193279,
+      "grade": "gold",
+      "lower_record": "remainders.json",
+      "upper_record": "remainders.json"
+    },
+    {
+      "kind": "wishart",
+      "noise": 0.01,
+      "L": 3.4857925480733916,
+      "U": 3.4996426078392573,
+      "width": 0.01385005976586573,
+      "grade": "gold",
+      "lower_record": "remainders.json",
+      "upper_record": "remainders.json"
+    },
+    {
+      "kind": "white",
+      "noise": 0.05,
+      "L": 3.325896982338184,
+      "U": 3.34221460503773,
+      "width": 0.016317622699546064,
+      "grade": "gold",
+      "lower_record": "../al-copies/fullrank.json",
+      "upper_record": "orbit-1.json"
+    },
+    {
+      "kind": "local",
+      "noise": 0.05,
+      "L": 3.1304727262287173,
+      "U": 3.1515001254913404,
+      "width": 0.021027399262623092,
+      "grade": "gold",
+      "lower_record": "trained-local.json",
+      "upper_record": "orbit-1.json"
+    },
+    {
+      "kind": "dephasing",
+      "noise": 0.05,
+      "L": 3.148573073796407,
+      "U": 3.185302223767897,
+      "width": 0.03672914997149013,
+      "grade": "gold",
+      "lower_record": "trained-dephasing.json",
+      "upper_record": "remainders.json"
+    },
+    {
+      "kind": "product",
+      "noise": 0.05,
+      "L": 3.3259527306433325,
+      "U": 3.3529497092293656,
+      "width": 0.026996978586033116,
+      "grade": "gold",
+      "lower_record": "remainders.json",
+      "upper_record": "remainders.json"
+    },
+    {
+      "kind": "wishart",
+      "noise": 0.05,
+      "L": 3.3258919819611976,
+      "U": 3.380530052967379,
+      "width": 0.054638071006181566,
+      "grade": "gold",
+      "lower_record": "remainders.json",
+      "upper_record": "remainders.json"
+    },
+    {
+      "kind": "white",
+      "noise": 0.2,
+      "L": 2.7447476578986234,
+      "U": 2.7799806256698734,
+      "width": 0.03523296777124996,
+      "grade": "gold",
+      "lower_record": "../al-copies/fullrank.json",
+      "upper_record": "orbit-1.json"
+    },
+    {
+      "kind": "local",
+      "noise": 0.2,
+      "L": 2.086808276397924,
+      "U": 2.1342150405995604,
+      "width": 0.04740676420163625,
+      "grade": "gold",
+      "lower_record": "trained-local.json",
+      "upper_record": "orbit-1.json"
+    },
+    {
+      "kind": "dephasing",
+      "noise": 0.2,
+      "L": 2.1474564632308026,
+      "U": 2.2588292777966252,
+      "width": 0.1113728145658226,
+      "grade": "silver",
+      "lower_record": "trained-dephasing.json",
+      "upper_record": "remainders.json"
+    },
+    {
+      "kind": "product",
+      "noise": 0.2,
+      "L": 2.7449706776874763,
+      "U": 2.8235365972457815,
+      "width": 0.07856591955830527,
+      "grade": "silver",
+      "lower_record": "remainders.json",
+      "upper_record": "remainders.json"
+    },
+    {
+      "kind": "wishart",
+      "noise": 0.2,
+      "L": 2.744727682958937,
+      "U": 2.9338579721978366,
+      "width": 0.18913028923889952,
+      "grade": "silver",
+      "lower_record": "remainders.json",
+      "upper_record": "remainders.json"
+    }
+  ],
+  "mixed_remainders": [
+    {
+      "rank": 2,
+      "kind": "dephasing",
+      "t": 0.01,
+      "L": 3.330883855089559,
+      "U": 3.5226652692502882,
+      "field": "field-k2-c2.0-t1.0-j6-n18.npz",
+      "shift": 2.0,
+      "cap": 0.17754298379306382
+    },
+    {
+      "rank": 2,
+      "kind": "product",
+      "t": 0.01,
+      "L": 3.379665336834905,
+      "U": 3.5582477467174627,
+      "field": "field-k2-c2.0-t1.0-j6-n18.npz",
+      "shift": 3.0,
+      "cap": 0.14969955270282764
+    },
+    {
+      "rank": 2,
+      "kind": "wishart",
+      "t": 0.01,
+      "L": 3.3796599132952676,
+      "U": 3.5637638154650655,
+      "field": "field-k2-c2.0-t1.0-j6-n18.npz",
+      "shift": 3.0,
+      "cap": 0.14969955270282764
+    },
+    {
+      "rank": 2,
+      "kind": "dephasing",
+      "t": 0.05,
+      "L": 2.946204277711894,
+      "U": 3.243756152941929,
+      "field": "field-k2-c2.0-t1.0-j6-n18.npz",
+      "shift": 1.3,
+      "cap": 0.20619002700841113
+    },
+    {
+      "rank": 2,
+      "kind": "product",
+      "t": 0.05,
+      "L": 3.162965907282207,
+      "U": 3.4144801609915048,
+      "field": "field-k2-c2.0-t1.0-j6-n18.npz",
+      "shift": 2.0,
+      "cap": 0.17754298379306382
+    },
+    {
+      "rank": 2,
+      "kind": "wishart",
+      "t": 0.05,
+      "L": 3.162943042355628,
+      "U": 3.4420605047295183,
+      "field": "field-k2-c2.0-t1.0-j6-n18.npz",
+      "shift": 2.0,
+      "cap": 0.17754298379306382
+    },
+    {
+      "rank": 2,
+      "kind": "dephasing",
+      "t": 0.2,
+      "L": 1.7761085349337957,
+      "U": 2.3002813716153296,
+      "field": "field-k2-c2.0-t1.0-j6-n18.npz",
+      "shift": 1.3,
+      "cap": 0.20619002700841113
+    },
+    {
+      "rank": 2,
+      "kind": "product",
+      "t": 0.2,
+      "L": 2.4475422680352237,
+      "U": 2.875351714519162,
+      "field": "field-k2-c2.0-t1.0-j6-n18.npz",
+      "shift": 1.3,
+      "cap": 0.20619002700841113
+    },
+    {
+      "rank": 2,
+      "kind": "wishart",
+      "t": 0.2,
+      "L": 2.4474635152973168,
+      "U": 2.9856730894712165,
+      "field": "field-k2-c2.0-t1.0-j6-n18.npz",
+      "shift": 1.3,
+      "cap": 0.20619002700841113
+    },
+    {
+      "rank": 3,
+      "kind": "dephasing",
+      "t": 0.01,
+      "L": 3.064854805012172,
+      "U": 3.497991066186684,
+      "field": "field-k3-c2.0-t1.0-j6-n10.npz",
+      "shift": 2.0,
+      "cap": 0.184112259947241
+    },
+    {
+      "rank": 3,
+      "kind": "product",
+      "t": 0.01,
+      "L": 3.117235038255673,
+      "U": 3.533324309279479,
+      "field": "field-k3-c2.0-t1.0-j6-n10.npz",
+      "shift": 3.0,
+      "cap": 0.1538134435807993
+    },
+    {
+      "rank": 3,
+      "kind": "wishart",
+      "t": 0.01,
+      "L": 3.117233168441726,
+      "U": 3.5388403780270816,
+      "field": "field-k3-c2.0-t1.0-j6-n10.npz",
+      "shift": 3.0,
+      "cap": 0.1538134435807993
+    },
+    {
+      "rank": 3,
+      "kind": "dephasing",
+      "t": 0.05,
+      "L": 2.68648734855673,
+      "U": 3.221035544570434,
+      "field": "field-k3-c2.0-t1.0-j6-n10.npz",
+      "shift": 2.0,
+      "cap": 0.184112259947241
+    },
+    {
+      "rank": 3,
+      "kind": "product",
+      "t": 0.05,
+      "L": 2.905650746092988,
+      "U": 3.3905637311267727,
+      "field": "field-k3-c2.0-t1.0-j6-n10.npz",
+      "shift": 2.0,
+      "cap": 0.184112259947241
+    },
+    {
+      "rank": 3,
+      "kind": "wishart",
+      "t": 0.05,
+      "L": 2.905642935572329,
+      "U": 3.418144074864786,
+      "field": "field-k3-c2.0-t1.0-j6-n10.npz",
+      "shift": 2.0,
+      "cap": 0.184112259947241
+    },
+    {
+      "rank": 3,
+      "kind": "dephasing",
+      "t": 0.2,
+      "L": 1.5672611688138731,
+      "U": 2.2841692504432993,
+      "field": "field-k3-c2.0-t1.0-j6-n10.npz",
+      "shift": 1.3,
+      "cap": 0.21829276870481432
+    },
+    {
+      "rank": 3,
+      "kind": "product",
+      "t": 0.2,
+      "L": 2.189492212448997,
+      "U": 2.8552115630541244,
+      "field": "field-k3-c2.0-t1.0-j6-n10.npz",
+      "shift": 1.3,
+      "cap": 0.21829276870481432
+    },
+    {
+      "rank": 3,
+      "kind": "wishart",
+      "t": 0.2,
+      "L": 2.1894658622841527,
+      "U": 2.965532938006179,
+      "field": "field-k3-c2.0-t1.0-j6-n10.npz",
+      "shift": 1.3,
+      "cap": 0.21829276870481432
+    },
+    {
+      "rank": 4,
+      "kind": "dephasing",
+      "t": 0.01,
+      "L": 3.126762258963984,
+      "U": 3.471788049473821,
+      "field": "field-k4-c2.0-t1.0-j6-n8.npz",
+      "shift": 3.0,
+      "cap": 0.15354810372198557
+    },
+    {
+      "rank": 4,
+      "kind": "product",
+      "t": 0.01,
+      "L": 3.181864357502603,
+      "U": 3.5068566156301224,
+      "field": "field-k4-c2.0-t1.0-j6-n8.npz",
+      "shift": 3.0,
+      "cap": 0.15354810372198557
+    },
+    {
+      "rank": 4,
+      "kind": "wishart",
+      "t": 0.01,
+      "L": 3.181900701207567,
+      "U": 3.512372684377725,
+      "field": "field-k4-c2.0-t1.0-j6-n8.npz",
+      "shift": 3.0,
+      "cap": 0.15354810372198557
+    },
+    {
+      "rank": 4,
+      "kind": "dephasing",
+      "t": 0.05,
+      "L": 2.7417457898674873,
+      "U": 3.1969071672789755,
+      "field": "field-k4-c2.0-t1.0-j6-n8.npz",
+      "shift": 2.0,
+      "cap": 0.18361601863303173
+    },
+    {
+      "rank": 4,
+      "kind": "product",
+      "t": 0.05,
+      "L": 2.9627994003980898,
+      "U": 3.3651654392410264,
+      "field": "field-k4-c2.0-t1.0-j6-n8.npz",
+      "shift": 2.0,
+      "cap": 0.18361601863303173
+    },
+    {
+      "rank": 4,
+      "kind": "wishart",
+      "t": 0.05,
+      "L": 2.962951361730792,
+      "U": 3.3927457829790404,
+      "field": "field-k4-c2.0-t1.0-j6-n8.npz",
+      "shift": 2.0,
+      "cap": 0.18361601863303173
+    },
+    {
+      "rank": 4,
+      "kind": "dephasing",
+      "t": 0.2,
+      "L": 1.582168674741427,
+      "U": 2.267058822225534,
+      "field": "field-k4-c2.0-t1.0-j6-n8.npz",
+      "shift": 1.3,
+      "cap": 0.21936786583150317
+    },
+    {
+      "rank": 4,
+      "kind": "product",
+      "t": 0.2,
+      "L": 2.204999035821509,
+      "U": 2.833823527781917,
+      "field": "field-k4-c2.0-t1.0-j6-n8.npz",
+      "shift": 1.3,
+      "cap": 0.21936786583150317
+    },
+    {
+      "rank": 4,
+      "kind": "wishart",
+      "t": 0.2,
+      "L": 2.205507816536335,
+      "U": 2.944144902733972,
+      "field": "field-k4-c2.0-t1.0-j6-n8.npz",
+      "shift": 1.3,
+      "cap": 0.21936786583150317
+    },
+    {
+      "rank": 8,
+      "kind": "dephasing",
+      "t": 0.01,
+      "L": 2.8931335820691504,
+      "U": 3.3640404088039046,
+      "field": "field-k8-c2.0-t1.0-j4-n5.npz",
+      "shift": 3.0,
+      "cap": 0.1584560929637223
+    },
+    {
+      "rank": 8,
+      "kind": "product",
+      "t": 0.01,
+      "L": 2.94560395509302,
+      "U": 3.398020614953439,
+      "field": "field-k8-c2.0-t1.0-j4-n5.npz",
+      "shift": 3.0,
+      "cap": 0.1584560929637223
+    },
+    {
+      "rank": 8,
+      "kind": "wishart",
+      "t": 0.01,
+      "L": 2.9455584111194644,
+      "U": 3.403536683701042,
+      "field": "field-k8-c2.0-t1.0-j4-n5.npz",
+      "shift": 3.0,
+      "cap": 0.1584560929637223
+    },
+    {
+      "rank": 8,
+      "kind": "dephasing",
+      "t": 0.05,
+      "L": 2.458744809559828,
+      "U": 3.0976905100964434,
+      "field": "field-k8-c2.0-t1.0-j4-n5.npz",
+      "shift": 3.0,
+      "cap": 0.1584560929637223
+    },
+    {
+      "rank": 8,
+      "kind": "product",
+      "t": 0.05,
+      "L": 2.7104744379328056,
+      "U": 3.260726852733098,
+      "field": "field-k8-c2.0-t1.0-j4-n5.npz",
+      "shift": 3.0,
+      "cap": 0.1584560929637223
+    },
+    {
+      "rank": 8,
+      "kind": "wishart",
+      "t": 0.05,
+      "L": 2.710246718065029,
+      "U": 3.288307196471112,
+      "field": "field-k8-c2.0-t1.0-j4-n5.npz",
+      "shift": 3.0,
+      "cap": 0.1584560929637223
+    },
+    {
+      "rank": 8,
+      "kind": "dephasing",
+      "t": 0.2,
+      "L": 1.2453485704569298,
+      "U": 2.1967001955254557,
+      "field": "field-k8-c2.0-t1.0-j4-n5.npz",
+      "shift": 2.0,
+      "cap": 0.19438223999790466
+    },
+    {
+      "rank": 8,
+      "kind": "product",
+      "t": 0.2,
+      "L": 1.9362807839393434,
+      "U": 2.7458752444068195,
+      "field": "field-k8-c2.0-t1.0-j4-n5.npz",
+      "shift": 2.0,
+      "cap": 0.19438223999790466
+    },
+    {
+      "rank": 8,
+      "kind": "wishart",
+      "t": 0.2,
+      "L": 1.9355382551869538,
+      "U": 2.856196619358874,
+      "field": "field-k8-c2.0-t1.0-j4-n5.npz",
+      "shift": 2.0,
+      "cap": 0.19438223999790466
+    }
+  ],
+  "generic": {
+    "seed": 20281610,
+    "lower_record": "../al-fast/coder20_u_curve.json",
+    "upper_record": "generic-packed.json",
+    "L": 0.038905979681920916,
+    "U": 0.5516090943674155,
+    "width": 0.5127031146854946,
+    "grade": "wide"
+  }
+}

@@ -79,13 +79,13 @@
   },
   {
     "rank": 64,
-    "L": 1.3518547859281216,
+    "L": 1.3797996786853306,
     "method": "retuned ppt-bands-hartree_L",
     "degree": 2,
     "N": 2,
     "U": 2.8321669965558702,
-    "width": 1.4803122106277486,
-    "relative": 0.5226782927800234,
+    "width": 1.4523673178705396,
+    "relative": 0.5128113277348152,
     "seed": 20281274,
     "frame": "r64-law.npz",
     "classification": "wider"

@@ -1,0 +1,91 @@
+{
+  "seed": 20281231,
+  "dimension": 20,
+  "rows": [
+    {
+      "target": 0.99,
+      "beta": 73.12948729122638,
+      "ground": 0.9899999999999999,
+      "purity_upper": 0.9801939163400907,
+      "conditional": 3.522410448936601,
+      "schmidt_field": 3.529257716435622,
+      "CAF": 2.9114589108130686,
+      "L": 3.529257716435622,
+      "U": 3.5839880446105905,
+      "mixed_modes": 4,
+      "separable_ball": false,
+      "seconds": 0.33825719799642684
+    },
+    {
+      "target": 0.9,
+      "beta": 38.25979451439507,
+      "ground": 0.9,
+      "purity_upper": 0.8165663189632048,
+      "conditional": 3.1783653913036556,
+      "schmidt_field": 3.1299179780612505,
+      "CAF": 2.6397217024512125,
+      "L": 3.1783653913036556,
+      "U": 3.5826433137547005,
+      "mixed_modes": 10,
+      "separable_ball": false,
+      "seconds": 0.37650120699981926
+    },
+    {
+      "target": 0.5,
+      "beta": 14.53218536350738,
+      "ground": 0.5,
+      "purity_upper": 0.3079237827062756,
+      "conditional": 1.7844205685543932,
+      "schmidt_field": 1.3613889316085706,
+      "CAF": 1.5931018547483677,
+      "L": 1.7844205685543932,
+      "U": 3.5561729807098037,
+      "mixed_modes": 24,
+      "separable_ball": false,
+      "seconds": 0.5233399459975772
+    },
+    {
+      "target": 0.1,
+      "beta": 3.7284309136381806,
+      "ground": 0.09999999999999998,
+      "purity_upper": 0.0410562965951768,
+      "conditional": 0.0,
+      "schmidt_field": -0.4072158970384235,
+      "CAF": 0.39470884377691323,
+      "L": 0.39470884377691323,
+      "U": 3.5255359598631233,
+      "mixed_modes": 24,
+      "separable_ball": false,
+      "seconds": 0.5225446949989418
+    },
+    {
+      "target": "hot",
+      "beta": 0.014,
+      "ground": 0.002599465728201445,
+      "purity_upper": 0.002500978391749027,
+      "conditional": 0.0,
+      "schmidt_field": -0.837729954463705,
+      "CAF": 0.0,
+      "L": 0.0,
+      "U": 0.0,
+      "mixed_modes": 24,
+      "separable_ball": true,
+      "seconds": 0.24359767999703763
+    },
+    {
+      "target": "infinite",
+      "beta": 0.0,
+      "ground": 0.0024999999999999996,
+      "purity_upper": 0.0025,
+      "conditional": 0.0,
+      "schmidt_field": -0.8381515120060167,
+      "CAF": 0.0,
+      "L": 0.0,
+      "U": 0.0,
+      "mixed_modes": 24,
+      "separable_ball": true,
+      "seconds": 0.22446869499981403
+    }
+  ],
+  "seconds": 10.955849524005316
+}

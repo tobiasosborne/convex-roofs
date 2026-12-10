@@ -57,6 +57,9 @@ def conjugate(b,nu=121,nt=96):
         # Overestimates elementary dot and scalar-series errors, including the
         # near-cutoff tangent and the eligibility calculation (nu,nt <= 10000).
         guard=(5e-10+gamma(16*d+64))*(1+d)*(1+upper**2+float(np.max(abs(mu))))
+        term_scale=1+upper**2+max(abs(mu))+np.max(abs(deriv-mu[:,None])*qmax)+np.max(abs(u*b1*np.sqrt(s)))
+        if gamma(32*d+128)*d*term_scale>guard/4:
+            raise ArithmeticError("scalar summation scale exceeds guard")
         best=max(best,float(candidate+guard))
     spacing=max(np.diff(us))*(1+gamma(8))
     return float(best+spacing**2/4+gamma(64)*(1+best+upper**2))

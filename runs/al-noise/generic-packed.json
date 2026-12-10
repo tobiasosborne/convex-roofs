@@ -1,0 +1,11 @@
+{
+  "input_seed": 20281610,
+  "frame": "generic-9600-law.npz",
+  "U": 0.5516090943674155,
+  "atoms": 9600,
+  "initial_gram_error": 0.0028348192444019597,
+  "frame_error": 2.6207932603663107e-07,
+  "factor_error": 2.6244910029229073e-07,
+  "seconds": 2.721612195004127,
+  "sha256": "88791658a7337e4add640034bf556ba80e15b2354b93dd73ad6d756ce9995c58"
+}

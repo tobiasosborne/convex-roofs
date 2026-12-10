@@ -232,7 +232,45 @@ def test_exact_copy_budget_and_fitted_noise_replay():
     assert budget(Fraction(1,100),Fraction(1,100))["minimum"]==84
     row=json.loads((OUT/"fullrank.json").read_text())[-1]
     proposal=json.loads((OUT/row["lower_record"]).read_text())[row["lower_index"]]
-    penalty=shifted(proposal["b"],proposal["local"],181,160)
+    penalty=shifted(proposal["b"],proposal["local"],*proposal.get("grid",[181,160]))
     assert abs(penalty-proposal["penalty"])<1e-10
     assert 0<row["U"]-row["L"]<.05
 
+
+def test_preflight_routes_ill_conditioned_and_off_law_candidates():
+    from safeguard import check,select,forecast
+    from nodes import radau
+    tiny=np.array([np.r_[.99,.01*np.arange(1,20)/190]])
+    off=np.array([np.r_[.4,np.full(19,.6/19)]])
+    nodes=radau(tiny,np.ones(1),4)
+    raw=check(nodes,tiny,np.ones(1),tiny,.05,forecast(20,2,8,8),off)
+    assert not raw['ok']
+    guarded=check(radau(tiny,np.ones(1),4,.001),tiny,np.ones(1),tiny,.05,np.zeros(8),off)
+    assert not guarded['ok'] and guarded['largest_test_loss']>12
+    route=select(tiny,np.ones(1),tiny,nodes,.05,forecast(20,2,8,8),off)
+    assert route['method']=='top Schmidt weight and tail'
+    uniform=np.full((1,3),1/3)
+    assert check([1/3],uniform,np.ones(1),uniform,.05,[0,0],uniform)['ok']
+
+def test_purity_chords_and_noisy_isotropic_branches():
+    from purity import chord
+    from bounds import iso
+    from noise import conjugate
+    from noise_upper import proposals
+    d=3;s=np.full(d,1/np.sqrt(d));b=s*np.sqrt(np.log2(d)+1.4)
+    pen=conjugate(b,61,40);profiles=proposals(s,1e-14)
+    for t in (.04,.35):
+        F=1-t+t/d**2;truth=iso(d,F)
+        gamma=(np.sqrt(F)+np.sqrt((d-1)*(1-F)))**2/d
+        curved=-gamma*np.log2(gamma)-(1-gamma)*np.log2((1-gamma)/(d-1))
+        linear=np.log2(d)+d*np.log2(d-1)/(d-2)*(F-1)
+        assert abs(truth-(linear if F>4*(d-1)/d**2 else curved))<1e-11
+        L=(1-t)*(b@s)**2+t*(b@b)/d**2-pen
+        U=(1-t)*np.log2(d)
+        for x,cost in profiles:
+            a=min(1-t,t/(d*d*max(x)**2))
+            U=min(U,(1-t-a)*np.log2(d)+a*cost)
+        assert L<=truth<=U+1e-12
+    for p in (np.array([.88,.12,0]),np.array([.42,.4,.18]),np.full(3,1/3)):
+        assert chord(p@p,3)<=-sum(x*np.log2(x) for x in p if x)+1e-12
+    assert 1.37979<chord(.39178802680596203,20)<1.37980

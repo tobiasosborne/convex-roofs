@@ -41,7 +41,7 @@ def plot(rows):
     U=np.array([v["U"] for v in rows]);q=read("quadrature")["frontier"]
     fig,ax=plt.subplots(figsize=(7.1,3.8),layout="constrained")
     off=np.arange(len(rank))
-    ax.plot(off,width,"o-",color="#26252d",label="Certified width",linewidth=2,zorder=4)
+    ax.plot(off,width,"o-",color="#26252d",label="Validated width",linewidth=2,zorder=4)
     for k,color in zip((2,4,6,8),("#ae5733","#99742c","#3a8292","#51669b")):
         loss=[next(t["atom_loss"] for t in q if t["rank"]==r and t["degree"]==k) for r in rank]
         ax.plot(off,loss,".-",color=color,label=f"Atom loss, degree {k}",linewidth=1)
@@ -62,6 +62,8 @@ if __name__=="__main__":
         for i,x in enumerate(fitted):
             if x["noises"][j]!=p["noise"]:raise ValueError("field evaluated on the wrong noise level")
             candidates.append((x["L"][j],"noise-fit.json",i))
+        for i,x in enumerate(read("noise-refined")):
+            candidates.append((x["L"][j],"noise-refined.json",i))
         lower,winner,index=max(candidates)
         upper,upperfile=min((p["U"],"white-noise.json"),(m["U"],"mixed-upper.json"))
         combined.append(dict(noise=p["noise"],L=lower,U=upper,width=upper-lower,
