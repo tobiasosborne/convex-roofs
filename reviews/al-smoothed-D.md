@@ -310,3 +310,194 @@ root. The code is my own and imports nothing from `src/al-smoothed`. Outputs are
   - Statements 1–3, 6, 12, 13 (other reviewers' parts).
   - The numerical tail table of "What was measured". Its rotated-cut medians depend on the
     covariance convention for `H`, which I did not match.
+
+---
+
+# Round 2
+Reviewer: Claude Opus 5.5 (reviewer D). Revision read: commit 7a928e5 (`nodes/al-smoothed.md`,
+822 lines), response `reviews/al-smoothed-D-response.md`, new code `src/al-smoothed/{pivot_sphere,
+families,operation_counts}.py`, data `runs/al-smoothed/{pivot-sphere,wootters-families,
+counts-round2}.json`, tests `test/al-smoothed/test_round2.py`.
+Verdict: ACCEPT
+
+Nothing false was found in the revised or added text within my part (Statements 4, 5, 7–11, the
+new 10b, 14–15 and the counts section). All round-1 majors are resolved. What remains is minor and
+can be fixed without another review.
+
+## Round-1 points
+
+| Round-1 point | Resolved? | What I checked |
+|---|---|---|
+| Major 1: Statement 10's qubit `Θ(M)` comes from a degenerate cost | **Yes** | Statement 10 now says the sphere example has a contact circle and infinite finite-contact condition, and refutes only the exponent `1/(D−1)`. The new Statement 10b *proves* `Θ(√M)` for every qubit quadratic with a simple least eigenvalue on a segment whose projection onto `v^⊥` moves, and `O(1)` when the projection is fixed. I checked every step of the proof (below). `M^{1/n}` in higher ray dimension is kept as a conjecture. The `dag.md` row is corrected. |
+| Major 2: finite contacts fail on an open set at ranks 3–4 | **Yes** | Statement 7 now says so. The new Statements 14–15 give the contact-family condition. I verified Statement 15 independently (below). The remark after Statement 15 correctly rules out an open *dense* smooth stratum on all full-rank states, since the separable interior is open. |
+| Major 3: Statement 8, inner shell and the cost of finding a product law | **Yes** | The inner shell is bounded by axis erosions. I re-derived it: each section of a convex set loses at most `2t` per erosion step, and erosion by the cube is contained in erosion by the ball. Gharibian, Theorem 1, is used correctly: a solver of width below `β²/(2 ln 2)` separates the two promise cases, since `E_F = 0` inside and `E_F ≥ Δ²/(2ln2) ≥ β²/(2ln2)` outside, with `‖·‖₁ ≥ ‖·‖₂`. The regularisation for Ruskai's positive-definite hypothesis is added. |
+| Major 4: the Elementary standard | **Yes, essentially** | The new "Terms used" paragraph (line 157) defines the algebraic, Haar, Weyl, analytic, sum-of-squares and shadow-vertex notions. Relative entropy and erosion are defined on the spot. Residue in the minor list. |
+| Minor: BCL Theorem 1.2, not 1.1 | Yes | Statement 5 and the Prior-work section now cite 1.2. |
+| Minor: state-only exponent | Yes | `C/(σ t^{1/(eq)})`. |
+| Minor: explicit well-posed example at every rank | Yes | `−Σ_j P_jj²` in a mean eigenbasis, in the comparison table, row 4. |
+| Minor: wrapped eigenphase density `σ^{−4}` | Yes | Statement 7. The tail is now `C'σ^{−4}t^{−β/13}`. |
+| Minor: notation clashes in Statement 7 (`v`, `C`, `k`) | No | Still present. Nit. |
+| Minor: Statement 11 on the sphere | Answered | The sphere claim is only the eigensolve. The response argues that a sphere gap law needs a covariance model. Acceptable. |
+| Minor: Gaussian surface area | Declined | Optional; the elementary factor `L` is kept. Acceptable. |
+
+## The advisor's three questions
+
+**(1) The pivot count.**
+- *What the node claims.*
+  - Statement 10: `Θ(M)` for `n_x²` on the circle and on the sphere, the latter labelled as a
+    contact-circle (ill-posed) instance.
+  - Statement 10b: `Θ(√M)` expected right-hand-side basis changes for any qubit quadratic with a
+    simple least eigenvalue along a compact interior segment whose projection onto `v^⊥` has
+    positive length, and `O(1)` if that projection is constant.
+  - Conjecture: `M^{1/n}` per unit contact-path length for larger `n`.
+- *Is it proved?* Yes. I checked the proof of 10b step by step:
+  - The six patches on the two sheets enclose the block's cylinder.
+  - The difference between the finite multiplier and the continuous tangent is affine and at
+    most `Cs²` on the hull. Opposite test displacements then give `e ≤ Cs²`, transverse slope
+    `O(s)` and height slope `O(s²)`.
+  - Active columns therefore lie within `C's` transverse distance.
+  - The candidate count is at most `N_k⁴`, with the Cauchy–Schwarz sum over the first occupied
+    scale.
+  - Lower bound: an affine value across a block of projected length `H` would exceed the
+    midpoint tangent by `λ_min H²/4`, while the six-point law costs less than `λ_min H²/8` above
+    it.
+- *Do the code and data support it?* Yes, as a measurement:
+  - `pivot_sphere.py` counts lower-facet crossings exactly, on the same two costs I used in
+    round 1. Its record gives 10.9, 14.7, 20.9, 28.3, 41.6 for M = 64 … 1024 on the moving path
+    (log-log slope 0.48) and 1.5–1.9 on the fixed path.
+  - My independent round-1 counts (`scratch/review-al-smoothed-D/pivots.py`) agree within one
+    standard error: 11.1, 14.3, 21.1, 29.3, 41.3.
+  - The node's text quotes these numbers correctly and labels them as observations.
+
+**(2) Contact families at full rank (Statements 14–15).**
+
+*Is Statement 15 proved?* Yes. Checked by hand:
+- The Takagi pairing `BᵀJB = diag(s₁,−s₂,…)`.
+- `u − h ≥ 2s_r‖y‖²/n` once `t₁` is made real.
+- The convexity inequality `F(u) − F(C) − F'(C)(h−C) ≥ a(u−C)² + F'(C)(u−h)`.
+- `tr W*ρ = F(C)` from `tr(B†HB) = tr D = C`.
+- Equality holds iff `y = 0` and `tᵀAt = 0`, with `A = D − C Re G`. `A` has trace zero, is
+  negative definite on `t₁ = 0` and has exactly one positive eigenvalue, so its null set is a
+  compact ellipsoid of dimension `r − 2`.
+- The face is `{BXB† : X real ⪰ 0, tr AX = 0, tr GX = 1}`, with `X = I` relatively interior. That
+  is a short constructive proof of Wootters' attainment.
+- The growth bound `g ≥ μ dist²`: I followed each inequality.
+  - One nit: when the negative part `x₋ = 0` the adjusted vector is zero. The "trivial estimate"
+    then costs a constant factor of at most 4/3, which `μ` should absorb explicitly.
+
+*Independent check* (`scratch/review-al-smoothed-D/r2_families.py`, `.out`, `.json`; own Takagi;
+entropy of each ray from its Schmidt coefficients, not from the `D`-form). Five random entangled
+states of ranks 3, 3, 4, 4, 4:
+- `tr W*ρ` equals Wootters' `F(C)` to ≤ 7e-16.
+- Multistart BFGS over all of `CP^{r−1}` (40–60 starts) never goes below −4e-15. Every start
+  converges to a zero.
+- Every zero is real up to phase (imaginary part ≤ 1e-5, the optimiser tolerance) and lies on the
+  quadric (residual ≤ 2e-6).
+- 300 sampled points of the quadric have slack zero to roundoff.
+
+*Is the condition number finite and computable?*
+- **Finite: yes.** Every ingredient is positive whenever `C > 0` and `s_r > 0`, which always holds
+  at full rank.
+- **Computable: partly.**
+  - `μ`, the face inradius `λ_min(G)` and a spanning law are closed-form. The formula `μ` is a
+    valid lower bound but very loose: the empirical infimum of slack/dist² over 1500 near and
+    1500 far rays is 0.036–0.31, against formula values 9e-8 to 3e-6, i.e. 2.5·10⁴ to 10⁶ times
+    smaller. The author's own record shows the same (normal Hessians 0.8–2.4, `μ` 1e-9 to 7e-5).
+  - The tubular radius and chart derivative bounds are *asserted* computable (enclosures on
+    buffered charts). They are not computed in `families.py`.
+  - The frame and sliced singular values there are floating-point and numerical.
+- So the index is finite and has an explicit, valid, conservative formula for its curvature part.
+  It is not yet a computed certificate.
+
+*Does the complexity statement follow?*
+- Statement 14's conclusion is conditional: "with certified identities and this frame, a fixed
+  setup plus `O(log log(1/ε))` refinements". That follows from Statement 3's Newton argument on
+  the square slice, given its hypotheses. The saddle-matrix kernel argument is correct: pairing
+  with `v` and surjectivity of `B`.
+- For two qubits the identities are explicit (`W*` in closed form), so the hypotheses hold.
+- But the node rightly notes that formula evaluation already solves these instances. The value of
+  Statements 14–15 is as an exactly solvable test bed for the manifold condition, not as a
+  speed-up for two qubits.
+- No complexity claim beyond that is made, and none is needed.
+
+**(3) Operation counts.**
+- `scratch/review-al-smoothed-D/r2_counts.py` recomputes the rebit and rank-two rows from the
+  displayed formulas, with exact binomials:
+  - `ξ_*` matches.
+  - Generic setup ≥ 10^44.109 and 10^108.735 match the record's 44.099 and 108.725; the script
+    subtracts 0.01 on purpose.
+  - Unconditional 10^43.162 and 10^106.829 match.
+  - The price nets 28 741 745 904 and 3 328 180 585 940 303 628 488 match exactly.
+- The "optimistic" substitutions are legitimate lower bounds on the published expression:
+  - every term of `ξ_*` is increasing in `μ, a, d₀, R` and decreasing in `L`;
+  - `μ ≤ 1 ≤ L` by hypothesis;
+  - `a ≤ 1`, since a projector column has unit norm;
+  - `d₀ ≤ b/4 ≤ 1/64` and `R ≤ b/8 ≤ 1/128`.
+- The exponents agree with the revised Statements 2–3: `ξ_* ≥ 1/(32K⁶)`, hence `h⁻¹ = O(K⁷)`,
+  archive `O(K^{7n})`, far mesh `u⁻¹ = O(K⁴)`, `A = 7n(D+2)`, Statement 6's coarse tolerance
+  `1/(64K⁶)` and transfer scale `(σδ/C)^{6q}`, and the stated exponent gain `n(D+2)·α = 1/(7q)`.
+- The exact values in the table also check by hand:
+  - Rank-two: `C = 2·0.3 = 0.6`, `E_F = h₂(0.1)`, `λ_min = 0.2`.
+  - Qutrit: fidelity 25/33, `γ = 9/11`, eigenvalues 25/33, 4/33, 4/33.
+- The table's conclusion holds: on these examples even the optimistic `ξ_*` is about 1e-6, so the
+  generic bound cannot beat enumeration at `ε = 1e-6`.
+
+## New minor issues and nits
+
+- Line 378 still says "Known product preparations close the zero side at once", while line 380
+  qualifies it correctly. Delete or align the first.
+- "On the sphere" (line 717) still says "Statement 10 gives a matching linear expected basis count
+  even here". Add "for the degenerate `n_x²`; generic quadratics give `√M` (Statement 10b)".
+- Statement 15, growth step: make the constant for the `x₋ = 0` case explicit (see above). Also
+  say plainly that `μ` is conservative by several orders on random states, with the numbers.
+- Statement 14 uses `C^{2,1}`, "embedded", "submersion" and "tubular radius" with only a gloss.
+  Add one line each (for example, `C^{2,1}`: second derivatives Lipschitz).
+- `test_round2.py` is thin.
+  - Its pivot test compares the two costs on one draw and does not test the exponent.
+  - Its family test checks `0 < 2μ <` the sampled normal Hessian, which is weak.
+  - A cheap addition: assert `tr W*ρ = F(C)` against an independent `eig(ρρ̃)` concurrence, and
+    nonnegative slack at a few hundred random rays.
+- The notation clashes in Statement 7 remain (`v`, `C` as concurrence and as a constant, `k`).
+
+## The two standards
+
+**Elementary.** Now met for my part, up to the Statement 14 glosses above. The new terms
+paragraph is the right device. The qubit appears as the example in 10b and 15.
+
+**From the Book.**
+- Statement 15 is the best new piece. "An entangled two-qubit state's optimal preparations are
+  exactly `BXB†` with `X` real, positive and `A`-traceless" is a natural, inevitable-feeling
+  statement, and its decomposition proof of Wootters' attainment is shorter than Wootters' own.
+  I would lead the formation section with it and present rank two (Statement 7) as the case
+  `r = 2`, where the quadric is two points.
+- Statement 10b is the natural pivot statement. The count is the number of sample patches the
+  moving contacts cross. Its `√M` is `1/h` at mesh `h`, which is the dimension-free reading
+  suggested in round 1.
+- The comparison table ("Meaning for worst-case work") is honest and useful.
+
+## How far the node now supports the user's belief
+
+The node now says it clearly.
+- At rank two the hard set is the separable part of the support, and a small rotation of the cut
+  removes it.
+- At ranks three and four the isolated-contact notion is the wrong one: contact families are
+  generic. But a family condition exists, is finite on every entangled state, and is explicit.
+  "Thin bad set" survives in the manifold sense: what fails is now only `C = 0` (separable) or
+  `s_r = 0`.
+- Smoothing still buys accuracy, not dimension (Statement 9 and the counts table).
+- Near the separable boundary the worst case is NP-hard at inverse-polynomial width (Statement 8,
+  via Gharibian).
+- Typical cost for large qudits remains open.
+
+## Checked in round 2 (commands, from the repo root)
+
+- `bin/light -- env OPENBLAS_NUM_THREADS=1 .venv/bin/python scratch/review-al-smoothed-D/r2_families.py`
+  (Statement 15 verification; about 30 s).
+- `bin/light -- env OPENBLAS_NUM_THREADS=1 .venv/bin/python scratch/review-al-smoothed-D/r2_counts.py`
+  (count rows).
+- `bin/light -- env OPENBLAS_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 .venv/bin/pytest -q -p no:cacheprovider test/al-smoothed/test_round2.py`:
+  2 passed.
+- Read `pivot_sphere.py`, `families.py` and `operation_counts.py` and their records. I did not
+  rerun the author's generators, since they write into `runs/`.
+- Proofs read line by line: 10b, 14 (the saddle-kernel and field-uniqueness steps), 15, the
+  Statement 8 inner shell and Gharibian step, and the revised exponents of 6 and 12 against 2–3.
