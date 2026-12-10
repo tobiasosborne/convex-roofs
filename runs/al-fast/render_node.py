@@ -126,7 +126,7 @@ table and quoted number below is generated programmatically from JSON records in
 **Terms used below.**
 
 - *Partial transpose* `ρ^Γ`: the matrix with entries `⟨ij|ρ^Γ|kl⟩ = ⟨il|ρ|kj⟩` (a transpose on the
-  second system only). *Realignment* `R(ρ)`: the matrix with entries `⟨ij|R(ρ)|kl⟩ = ⟨ik|ρ|jl⟩`.
+  second system only). *Realignment* `𝓡(ρ)`: the matrix with entries `⟨ij|𝓡(ρ)|kl⟩ = ⟨ik|ρ|jl⟩`.
   `‖·‖₁` is the trace norm, the sum of the singular values.
 - `G_s(F)`: the entanglement of formation of the isotropic state of local dimension `s` and
   fidelity `F` with a maximally entangled state (the formula of Terhal and Vollbrecht; al-simplex,
@@ -357,6 +357,9 @@ from $m = {uc_first['m']}$ up to $m = {uc_last['m']}$ traces the full convergenc
   (`scratch/al-fast/coder20-best-ensemble.json`) confirms `recomputed_U = {uc_ver['recomputed_U']:.8f}`
   bits, weight-sum error `{uc_ver['weight_sum_err']:.2e}`, max atom norm error `{uc_ver['max_atom_norm_err']:.2e}`,
   and Stiefel isometry residual $\|X X^\dagger - I_r\|_F = {uc_last['iso_residual']:.2e}$.
+  That file was written before the writer kept atoms of weight below $10^{{-12}}$: it omits atoms of
+  total weight `4.70e-10`; the remainder of the input is positive semidefinite, so the file alone
+  shows $U \le 0.5566509475$ (Reviewer E, round 2), and the quoted `0.55665095` is unaffected.
 - Combining this explicit ensemble with the Statement 3 logarithmic PPT lower bound (`ppt_log`,
   $L = {uc_res['L']:.8f}$ bits, matching `src/al-lower`'s $0.03890592$ to seven digits) yields the
   **new proved interval $[{uc_res['L']:.8f}, {uc_res['U']:.8f}]$ bits** (width **{uc_res['proved_gap']:.5f}**
@@ -364,7 +367,7 @@ from $m = {uc_first['m']}$ up to $m = {uc_last['m']}$ traces the full convergenc
 - Equally striking, the multi-start pricing **search estimate** (`"lower": "search"`, NOT a proved
   lower bound) collapses from a $27.7$-bit search gap at $m = 400$ down to **{uc_se['value']:.6f}**
   bits (`search_gap = {uc_se['search_gap']:.6f}` bits) at $m = 12800$. While this is a heuristic
-  pricing search rather than a proof, the combination of (i) geometric decay of $\Delta U$ per doubling,
+  pricing search rather than a proof, the combination of (i) drops of $U$ per doubling that shrink (0.358, 0.123, 0.042, 0.009, 0.006 bit; the last ratio is 0.71, so the decay is not geometric, and every stage stopped at its iteration cap),
   (ii) active atoms saturating below $m$, and (iii) a $0.025$-bit pricing search gap indicates that
   $U$ is settling near **$0.55$ bits** (within roughly $0.01\text{{–}}0.025$ bits of the plateau), and
   the remaining $0.518$-bit proved gap sits almost entirely on the lower-bound side.

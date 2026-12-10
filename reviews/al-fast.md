@@ -565,3 +565,91 @@ and `d20_headline.py`.
   - `coder20_u_curve.json` (`m_curve`, `search_estimate`, `independent_ensemble_check`) against
     the node's table.
   - The Tiles realignment `L = 0.0117` against `smoothed/ppt-tiles-upb-3x3.json`.
+
+---
+
+# Review of al-fast — round 3
+Reviewer: Claude Opus 5.5 (Reviewer E)
+Verdict: ACCEPT
+
+Both round-2 majors are fixed (commit 38ced17). No blocker or major issue remains.
+
+## Blockers
+
+None.
+
+## Major issues
+
+None.
+
+1. **The ensemble writer: fixed.**
+   - **The code.** `lib.rs:868–875` now writes every atom with `p > 0`, and `1e-12` only counts
+     active atoms. The source diff against round 2 is these four lines. No run file changed, and
+     `U`, `L` and `active_atoms` are computed as before.
+   - **Tests.** `bin/light … pytest test/al-fast`: 63 passed (70 s).
+   - **My check** (`scratch/review-al-fast/r3_writer.py`, `.json`). I used instances where atoms
+     below `10⁻¹²` actually occur:
+
+     | Instance | Atoms written below `10⁻¹²` | Least weight |
+     |---|---:|---:|
+     | Isotropic `d = 10`, `μ = 5·10⁻¹³`, dense input | 4 | `4.8·10⁻¹³` |
+     | Same state, eigenvalue input | 4 | `4.8·10⁻¹³` |
+     | Random pure state plus `10⁻¹⁰` of a full-rank admixture, `d = 5` | 4 | `2.7·10⁻¹³` |
+
+   - **Results in those three cases.**
+     - Weight sums are within `4·10⁻¹⁵` of 1.
+     - The saved mean is within `5·10⁻¹⁵` of the input in trace norm. In round 2 the gap was the
+       dropped weight.
+     - The recomputed cost equals `U − continuity_allowance_upper` to `10⁻¹⁵`.
+
+     An adaptive run (`d = 6`, 576 rows) and the `μ = 9·10⁻¹³` cases behave the same, with no
+     atoms below the threshold.
+   - **The headline file.** The 320 MB `d = 20` file predates the fix. The node should say so
+     where it cites the file: one sentence in the bullet "Independent NumPy verification of the
+     saved 10457-atom ensemble …" (section "Adaptive atom growth", "Where `U` settles"). Suggested
+     wording: "written by the binary before the writer fix, it omits atoms of total weight
+     `4.70·10⁻¹⁰`; the remainder is positive semidefinite, so the file alone certifies
+     `U ≤ 0.5566509475`". Without it, a reader would take the "weight-sum error `4.70e-10`" for
+     rounding. This is a minor issue: the quoted `0.55665095` is unaffected.
+
+2. **Terms: fixed.** "Terms used below" (`nodes/al-fast.md:28`) covers every notion I listed:
+   `ρ^Γ`, realignment, trace norm, `G_s`, polar factor, finite 2-design, Carathéodory, and the
+   divided-difference derivative. The definitions are right:
+   - **Partial transpose.** `⟨ij|ρ^Γ|kl⟩ = ⟨il|ρ|kj⟩` is the transpose on the second factor.
+   - **Realignment.** `⟨ij|R(ρ)|kl⟩ = ⟨ik|ρ|jl⟩` is the standard map.
+   - **`G_s`.** It is zero for `F ≤ 1/s`, then convex and increasing.
+   - **Polar factor.** `(MM†)^{−1/2}M` is the nearest matrix with orthonormal rows.
+   - **2-design.** It is the second-moment condition.
+   - **Carathéodory.** It gives `n + 1` points. The real dimension of trace-one Hermitian `r×r`
+     matrices is `r² − 1`, hence `r²` atoms.
+   - **The logarithm's derivative.** It is the Daleckii–Krein divided difference, with `1/x_i` on
+     the diagonal.
+
+   Nit: the node writes `𝓡(ρ)` in Section 5 and `R(ρ)` in the glossary.
+
+## Minor issues and nits
+
+3. **The round-2 minors.** None should hold up acceptance of the node as a record of what the code
+   does today. Fix them in the next revision:
+   - **The two family builders** (`embedded-2x2`, `full-local-rank-logical-qubit`). They accept
+     non-states, but they are fixture generators; every run file uses them with valid matrices.
+     It is an input-check gap, not a wrong result.
+   - **"Geometric decay".** It is wrong as a description, but the table beside it shows the actual
+     drops. Replace the phrase with the measured ratios.
+   - **The iteration caps.** Disclose them in the same sentence. This is a disclosure fix, not a
+     correctness one.
+
+## The two standards
+
+**Elementary.** Met, given the glossary.
+
+**From the Book.** Unchanged from round 2.
+
+## Checked (round 3)
+
+- `git show 38ced17`.
+- The binary was rebuilt after `lib.rs` (12:50 against 12:48).
+- 63 tests pass.
+- `r3_writer.py` → `r3_writer.json` (6 instances, 2 threads, `bin/light`).
+- The glossary was checked against the standard definitions and against al-lower, Statements 2
+  and 13.
