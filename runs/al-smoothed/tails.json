@@ -1,0 +1,615 @@
+{
+  "seed": 392043,
+  "draws_per_model_and_scale": 768,
+  "thresholds": [
+    10,
+    30,
+    100,
+    300,
+    1000,
+    3000
+  ],
+  "base_revision": "2f0ae5aa154c563756682a353ece3f497eb303e0",
+  "command": "bin/light -- .venv/bin/python -B src/al-smoothed/study.py",
+  "dtype": "float64 / complex128",
+  "models": {
+    "0.02": {
+      "rebit": {
+        "draws": 768,
+        "inverse_component_max_quantiles": {
+          "p50": 459.4220113554708,
+          "p90": 1199.8692890109446,
+          "p99": 3410.7768637206027
+        },
+        "exceedances": [
+          768,
+          768,
+          768,
+          610,
+          117,
+          12
+        ],
+        "geometry_quantiles": {
+          "p50": 86.8464324652669,
+          "p90": 234.03209276132944,
+          "p99": 677.5330965572491
+        },
+        "geometry_exceedances": [
+          768,
+          767,
+          315,
+          44,
+          4,
+          0
+        ],
+        "component_minima": {
+          "weight": 0.3197225550591132,
+          "curvature": 0.001015076443228149,
+          "singular": 0.0009535418858135209,
+          "state_min": 0.3197224362268005,
+          "margin_per_radius_squared": 0.00010165343577605975
+        }
+      },
+      "cut": {
+        "draws": 768,
+        "inverse_component_max_quantiles": {
+          "p50": 101.48211387420854,
+          "p90": 265.2263858669632,
+          "p99": 718.7691558918989
+        },
+        "exceedances": [
+          768,
+          767,
+          393,
+          62,
+          5,
+          0
+        ],
+        "geometry_quantiles": {
+          "p50": 101.48211387420854,
+          "p90": 265.2263858669632,
+          "p99": 718.7691558918989
+        },
+        "geometry_exceedances": [
+          768,
+          767,
+          393,
+          62,
+          5,
+          0
+        ],
+        "component_minima": {
+          "weight": 0.35000015944840585,
+          "curvature": 4.3895055268062215,
+          "singular": 0.042300394257326276,
+          "state_min": 0.35,
+          "margin_per_radius_squared": 0.04773475870093626,
+          "concurrence": 0.0005712488442095452
+        }
+      },
+      "within_support": {
+        "draws": 768,
+        "inverse_component_max_quantiles": {
+          "p50": 81.16498016431508,
+          "p90": 194.33778162812564,
+          "p99": 546.7086986252006
+        },
+        "exceedances": [
+          768,
+          768,
+          274,
+          31,
+          2,
+          0
+        ],
+        "geometry_quantiles": {
+          "p50": 81.16498016431508,
+          "p90": 194.33778162812564,
+          "p99": 546.7086986252006
+        },
+        "geometry_exceedances": [
+          768,
+          768,
+          274,
+          31,
+          2,
+          0
+        ],
+        "component_minima": {
+          "weight": 0.34014900275105275,
+          "curvature": 5.203413058290262,
+          "singular": 0.042348132576397295,
+          "state_min": 0.34014799758772707,
+          "margin_per_radius_squared": 0.04807446750157149,
+          "concurrence": 0.0005795248409544516
+        }
+      },
+      "gap_hits_at_sigma": 103,
+      "gap_probability_exact": 0.1175030974154046,
+      "cylinder_hits_at_sigma_over_three": 122,
+      "cylinder_probability_bound": 0.16666666666666666
+    },
+    "0.08": {
+      "rebit": {
+        "draws": 768,
+        "inverse_component_max_quantiles": {
+          "p50": 119.4116620183715,
+          "p90": 306.93104248198654,
+          "p99": 777.1011350209519
+        },
+        "exceedances": [
+          768,
+          768,
+          486,
+          79,
+          2,
+          0
+        ],
+        "geometry_quantiles": {
+          "p50": 22.767176605889674,
+          "p90": 56.93138468730965,
+          "p99": 147.62681808868436
+        },
+        "geometry_exceedances": [
+          758,
+          238,
+          27,
+          0,
+          0,
+          0
+        ],
+        "component_minima": {
+          "weight": 0.31972474920075,
+          "curvature": 0.008632604179405892,
+          "singular": 0.008087553943941854,
+          "state_min": 0.3197224362268005,
+          "margin_per_radius_squared": 0.0008668193689722473
+        }
+      },
+      "cut": {
+        "draws": 768,
+        "inverse_component_max_quantiles": {
+          "p50": 24.258736198973338,
+          "p90": 60.21772555160701,
+          "p99": 288.87857754038777
+        },
+        "exceedances": [
+          768,
+          277,
+          39,
+          8,
+          0,
+          0
+        ],
+        "geometry_quantiles": {
+          "p50": 24.19420577189405,
+          "p90": 60.21772555160701,
+          "p99": 288.87857754038777
+        },
+        "geometry_exceedances": [
+          761,
+          277,
+          39,
+          8,
+          0,
+          0
+        ],
+        "component_minima": {
+          "weight": 0.35000381941368075,
+          "curvature": 2.5603898770091047,
+          "singular": 0.046111832294887134,
+          "state_min": 0.35,
+          "margin_per_radius_squared": 0.040959750284122326,
+          "concurrence": 0.0010133776949421088
+        }
+      },
+      "within_support": {
+        "draws": 768,
+        "inverse_component_max_quantiles": {
+          "p50": 20.889707798755538,
+          "p90": 45.54498297740017,
+          "p99": 129.86214810133788
+        },
+        "exceedances": [
+          768,
+          175,
+          17,
+          0,
+          0,
+          0
+        ],
+        "geometry_quantiles": {
+          "p50": 19.93638959728211,
+          "p90": 45.54498297740017,
+          "p99": 129.86214810133788
+        },
+        "geometry_exceedances": [
+          768,
+          175,
+          17,
+          0,
+          0,
+          0
+        ],
+        "component_minima": {
+          "weight": 0.31126922666828083,
+          "curvature": 3.2151637369555934,
+          "singular": 0.05662701401847277,
+          "state_min": 0.3111190844512921,
+          "margin_per_radius_squared": 0.04784378193432392,
+          "concurrence": 0.004623595565244224
+        }
+      },
+      "gap_hits_at_sigma": 94,
+      "gap_probability_exact": 0.1175030974154046,
+      "cylinder_hits_at_sigma_over_three": 103,
+      "cylinder_probability_bound": 0.16666666666666666
+    },
+    "0.2": {
+      "rebit": {
+        "draws": 768,
+        "inverse_component_max_quantiles": {
+          "p50": 50.212973794565606,
+          "p90": 121.68264289591838,
+          "p99": 375.0098473347747
+        },
+        "exceedances": [
+          768,
+          701,
+          109,
+          14,
+          0,
+          0
+        ],
+        "geometry_quantiles": {
+          "p50": 9.453713101874367,
+          "p90": 23.04404106895189,
+          "p99": 71.65526745811854
+        },
+        "geometry_exceedances": [
+          350,
+          56,
+          2,
+          0,
+          0,
+          0
+        ],
+        "component_minima": {
+          "weight": 0.3197257893366219,
+          "curvature": 0.01136899774005692,
+          "singular": 0.010587663539805954,
+          "state_min": 0.3197224362268005,
+          "margin_per_radius_squared": 0.0011484259562001187
+        }
+      },
+      "cut": {
+        "draws": 768,
+        "inverse_component_max_quantiles": {
+          "p50": 24.42828622801195,
+          "p90": 32.20655996628366,
+          "p99": 68.08791639315788
+        },
+        "exceedances": [
+          768,
+          110,
+          2,
+          0,
+          0,
+          0
+        ],
+        "geometry_quantiles": {
+          "p50": 9.523201188068779,
+          "p90": 24.240485610856773,
+          "p99": 68.08791639315788
+        },
+        "geometry_exceedances": [
+          355,
+          50,
+          2,
+          0,
+          0,
+          0
+        ],
+        "component_minima": {
+          "weight": 0.35001929522824876,
+          "curvature": 0.6385150536403764,
+          "singular": 0.0668060115392511,
+          "state_min": 0.35,
+          "margin_per_radius_squared": 0.01878735289746467,
+          "concurrence": 0.0075381749140769035
+        }
+      },
+      "within_support": {
+        "draws": 768,
+        "inverse_component_max_quantiles": {
+          "p50": 21.09912192179242,
+          "p90": 21.416392764532695,
+          "p99": 62.69587368745217
+        },
+        "exceedances": [
+          768,
+          28,
+          1,
+          1,
+          0,
+          0
+        ],
+        "geometry_quantiles": {
+          "p50": 8.001147790675141,
+          "p90": 18.715076450664295,
+          "p99": 62.69587368745217
+        },
+        "geometry_exceedances": [
+          250,
+          28,
+          1,
+          1,
+          0,
+          0
+        ],
+        "component_minima": {
+          "weight": 0.25441140000869056,
+          "curvature": 1.9396844239152204,
+          "singular": 0.05231563134265698,
+          "state_min": 0.25391852956775474,
+          "margin_per_radius_squared": 0.046554310566490786,
+          "concurrence": 0.002779425354988004
+        }
+      },
+      "gap_hits_at_sigma": 92,
+      "gap_probability_exact": 0.1175030974154046,
+      "cylinder_hits_at_sigma_over_three": 119,
+      "cylinder_probability_bound": 0.16666666666666666
+    }
+  },
+  "pivots": [
+    {
+      "bloch_dimension": 2,
+      "columns": 32,
+      "counts": [
+        7,
+        9,
+        7,
+        11,
+        10,
+        14,
+        10,
+        11,
+        10,
+        7,
+        10,
+        14,
+        10,
+        9,
+        13,
+        8,
+        13,
+        11,
+        12,
+        9,
+        8,
+        8,
+        10,
+        10
+      ],
+      "mean": 10.041666666666666
+    },
+    {
+      "bloch_dimension": 2,
+      "columns": 64,
+      "counts": [
+        21,
+        23,
+        20,
+        24,
+        21,
+        24,
+        21,
+        22,
+        21,
+        18,
+        21,
+        20,
+        22,
+        23,
+        19,
+        23,
+        27,
+        18,
+        18,
+        17,
+        21,
+        22,
+        19,
+        19
+      ],
+      "mean": 21.0
+    },
+    {
+      "bloch_dimension": 2,
+      "columns": 128,
+      "counts": [
+        49,
+        44,
+        44,
+        39,
+        46,
+        56,
+        46,
+        49,
+        38,
+        44,
+        45,
+        47,
+        53,
+        43,
+        45,
+        44,
+        34,
+        51,
+        39,
+        36,
+        42,
+        33,
+        44,
+        37
+      ],
+      "mean": 43.666666666666664
+    },
+    {
+      "bloch_dimension": 2,
+      "columns": 256,
+      "counts": [
+        74,
+        88,
+        83,
+        92,
+        85,
+        91,
+        89,
+        74,
+        86,
+        84,
+        68,
+        84,
+        101,
+        90,
+        81,
+        83,
+        98,
+        77,
+        79,
+        95,
+        70,
+        91,
+        80,
+        81
+      ],
+      "mean": 84.33333333333333
+    },
+    {
+      "bloch_dimension": 3,
+      "columns": 32,
+      "counts": [
+        17,
+        16,
+        15,
+        18,
+        19,
+        13,
+        14,
+        13,
+        16,
+        20,
+        25,
+        18,
+        19,
+        15,
+        11,
+        27,
+        18,
+        13,
+        16,
+        10,
+        12,
+        13,
+        18,
+        21
+      ],
+      "mean": 16.541666666666668
+    },
+    {
+      "bloch_dimension": 3,
+      "columns": 64,
+      "counts": [
+        35,
+        26,
+        35,
+        29,
+        49,
+        33,
+        39,
+        34,
+        33,
+        36,
+        30,
+        32,
+        39,
+        30,
+        31,
+        30,
+        30,
+        46,
+        40,
+        39,
+        30,
+        30,
+        35,
+        34
+      ],
+      "mean": 34.375
+    },
+    {
+      "bloch_dimension": 3,
+      "columns": 128,
+      "counts": [
+        77,
+        62,
+        55,
+        69,
+        64,
+        56,
+        66,
+        68,
+        77,
+        64,
+        60,
+        61,
+        68,
+        66,
+        57,
+        78,
+        61,
+        55,
+        64,
+        62,
+        50,
+        75,
+        74,
+        70
+      ],
+      "mean": 64.95833333333333
+    },
+    {
+      "bloch_dimension": 3,
+      "columns": 256,
+      "counts": [
+        116,
+        128,
+        119,
+        118,
+        134,
+        118,
+        131,
+        118,
+        137,
+        126,
+        136,
+        137,
+        112,
+        154,
+        139,
+        115,
+        147,
+        143,
+        119,
+        134,
+        133,
+        107,
+        114,
+        107
+      ],
+      "mean": 126.75
+    }
+  ]
+}
