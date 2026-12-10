@@ -406,3 +406,251 @@ What I would put in a solver today, from Statements 9–13:
 8. **Labels.** Report the d = 20 numbers as "validated (binary64, replayed)" until a ball-arithmetic
    checker that shares no code exists. For the lower end it is a one-afternoon job with
    python-flint (M2).
+
+---
+
+# Round 2 (revision 6f97590; response `reviews/al-lower-G-response.md`)
+Reviewer: Claude Opus 5.5
+Verdict: **ACCEPT** (minor issues only; they can be fixed without another review)
+
+Scope:
+- my round-1 points;
+- the new Statements 14 and 15;
+- the paragraph "Implementation and field improvement";
+- the "Cap L" column of "Nine matched draws" (reproduced at d = 5).
+
+Statement 16 and the high-rank section are Reviewer F's. I did not edit the node or its code and
+committed nothing. My scripts are in `scratch/review-al-lower-G/`, run with one BLAS thread under
+`bin/light`.
+
+## Round-1 points
+
+| Point | Resolved? | What I checked |
+|---|---|---|
+| M1 (self-contained) | **Yes**, with two leftovers (minor R2-1) | The new opening paragraphs define field, price, preparation, minorant, cover, leaf, condensate, symbol, lift, contact square, Ritz value, coisometry, receipt, replay, gold and silver. Statement 12's statement now reads in plain terms: the two minimising rays and the overlap ½ of the lowest two-copy eigenvector with each ray squared. Relative entropy is `D(·‖·)` everywhere except one stray clause. |
+| M2 (labels) | **Yes**, one leftover title (R2-1) | The opening and every interval now say "validated in binary64 under the stated dot-product error model, with shared code between search and replay". The 0.45920-bit ceiling and the 0.216584 comparison are labelled the same way. No independent exact or ball checker exists; that is now stated, not implied. |
+| M3 (tree) | **Yes** | My counts are recorded next to Statement 11: 0.14, 0.18, 0.18 bit at 4095 splits for d = 2; no movement at d = 3 with or without cuts; none at d = 20. The tree is withdrawn as the general loop, and its first-in-first-out ties, ambient pricing and coordinate system are stated. "For the coder" item 3 now limits it to qubits or confined regions. |
+| M4 (near-symmetry widths) | **Yes**, the numbers match mine | `runs/al-lower/design-noise.json` now holds the streamed direct evaluation; see the table below. The gram defects (≈1.1·10⁻⁹ Werner, 9.2·10⁻¹⁰ isotropic) and amplitude errors (≈1.5·10⁻⁹, 1.3·10⁻⁹) are charged once through the modulus. I read `direct.direct_upper`: it accumulates the Gram matrix with its error, encloses the batched entropies with the series `log2_enclosed`, and adds the single modulus charge. |
+| minor 1 (Statement 9's form) | Yes | `L ≤ R_{m̃}(ρ) ≤ Σ p_i m̃(z_i)` is in the statement. The 0.45920-bit preparation-independent ceiling is stated with the caveat about the unknown E_F. |
+| minor 2 (monotonicity) | Yes | The largest-coordinate vertex is used. I checked the purity slope `2[p₁(s) − q(s)]/(1−s)`; it equals my `2Σ p_i(s)(e₁ − p)_i`. |
+| minor 3 | Yes | — |
+| minor 4 (2-designs, prior work) | Yes | The text names the construction a weighted complex projective 2-design and cites Klappenecker–Rötteler, Construction I and Theorem 3. I did not reread the reference. |
+| minor 5 | Yes | "(draft al-smoothed, Statement 9)". |
+| minor 6 | Yes | 750 iterations, reduced cost −0.479 and stationarity residual 1.2·10⁻³ are now reported. |
+| minor 7 | Yes | — |
+| minor 8 (Hermitian part) | Yes | `options={"hermitian_part": True}` accepts a locally rotated d = 3 isotropic density that is not bitwise Hermitian. It returned [0.988236, 0.988296] around the formula value 0.988261, and reported the skew distance 5.1·10⁻¹⁶. |
+| minor 9 | Yes | — |
+
+Streamed direct evaluation of the near-symmetry inputs (M4):
+
+| Half trace distance | Isotropic: node (validated, upward) | Isotropic: mine (numerical) | Werner: node | Werner: mine |
+|---:|---:|---:|---:|---:|
+| 0.001 | 0.0000091 | 0.000009 | 0.0000297 | 0.000030 |
+| 0.01 | 0.0008716 | 0.000872 | 0.0021467 | 0.002147 |
+| 0.1 | 0.0641763 | 0.064176 | 0.1167909 | 0.116791 |
+
+The stored upper ends also match my direct costs to six digits.
+
+## Statements 14 and 15: line-by-line check
+
+No error found. All steps are filled below.
+
+**Statement 14, part 1 (spectral floor).**
+- `½‖P_z − P_c‖₁ = sin∠(c,z)`. Partial trace does not increase the trace norm. A traceless
+  Hermitian matrix has operator norm at most half its trace norm. Together these give
+  `σ_z ⪯ σ_c + δI`. Operator monotonicity of the logarithm then gives `S(σ_z) ≥ ⟨z,Hz⟩`.
+- The multiplier bound uses `⟨z,P_c z⟩ ≥ 1 − δ²` with `μ ≥ 0`. Correct.
+- **The supremum over μ is the exact constrained Rayleigh minimum.** The dual of
+  "minimise `tr HX` over density matrices with `tr P_c X ≥ 1 − δ²`" is exactly
+  `sup_μ [λ_min(H − μP_c) + μ(1 − δ²)]`. Strict feasibility holds for 0 < δ < 1, for example
+  `(1−ε)P_c + εI/r`. The extreme-point argument is right: on the range of a rank-k extreme point
+  the Hermitian perturbations form a space of dimension k² ≥ 4 > 2, so some perturbation keeps
+  both linear equalities and the point is not extreme. Hence the optimum is attained at a pure X.
+  The endpoints δ = 0 (μ → ∞) and δ = 1 (μ = 0) are as stated.
+- Quadratic variant: `‖X‖_F² ≤ ‖X‖_op‖X‖₁ ≤ 2δ²` for `X = σ_z − σ_c`. Then Statement 10 gives
+  `D ≤ g ≤ 2δ²/a` in nats. Correct.
+
+**Statement 14, part 2 (amplitude floor).** I rederived it.
+- With `ψ(s) = −s²ln s² + ks²`: `ψ'' = 2(k − 3 − ln s²)` and `ψ' = 2s(k − 1 − ln s²)`.
+  So `k = 3 + ln B²` is exactly the value that makes ψ convex and nondecreasing on [0, B].
+  The linear extension beyond B keeps `Σψ(s_i(A))` convex in A.
+- `s₁(A_z) ≤ s₁ + ‖z − c‖ ≤ s₁ + D`, after aligning the phase so that ⟨c,z⟩ > 0. Here
+  `‖z−c‖² = 2 − 2cos θ ≤ 2δ²/(1 + √(1−δ²)) = D²`. So the cap lies in the convex region.
+- The gradient of `Σψ(s_i)` is `2·U diag(−s ln s²)R† + 2(k−1)A_c`. The term
+  `2(k−1)Re⟨c, z−c⟩ = −(k−1)‖z−c‖²` gives the "−1".
+- The radial component of `b − Wc` is `⟨c, b − Wc⟩ = S(σ_c) − y_W(c) = g(c)`; I checked this
+  numerically to 7·10⁻¹⁵. The field's quadratic term is at most `λ_max(W)‖z−c‖²`.
+- The final formula, including the `max{0, ·}`, follows. The code in `Support.floors` uses
+  `(k−1)/ln 2 = 2/ln 2 + 2 log₂ B`. Same thing.
+
+**Statement 15, step 1 (atlas).**
+- The pivot is the largest coordinate, so `|u_k| ≤ 1`.
+- `(I − P_c)(1,u) = (I − P_c)(0, u − u₀)`, so its norm is at most `‖u − u₀‖ ≤ ‖h_C‖`.
+- The denominator is at least `√(1 + Σ min_C|u_k|²)`. The code's `nearest` is that minimum over a
+  product of real intervals.
+- Discarding boxes disjoint from a unit disk is safe, because those boxes contain no chart point.
+
+**Statement 15, step 2 (count and margin).**
+- `2v ≤ J` because `‖b‖² = Σ p log₂²p ≤ 4d/(e ln 2)²`.
+- The coefficient is at most `log₂ d + 2‖W‖ + 2/ln 2 = C`, because `k − 1 ≤ 2`.
+- `D² ≤ 2δ²` gives a loss of at most `Jδ + 2Cδ² ≤ t` when δ ≤ a(t).
+- `N(t)` counts r charts, each refined uniformly until `√n·2^{−L} ≤ a`.
+- Lowest-first expansion terminates below any level ℓ < e(W): any box it expands has a floor below
+  ℓ, so its depth is bounded, so only finitely many boxes can be expanded. This proves
+  convergence. The pruning radii `a(m)` and `a(m − ξ)` are correct.
+
+**Statement 15, step 3 (the constant K).**
+- The modified even function has the right properties:
+  - `∫₀^α φ̃'' = α φ''(α) + 4α/ln 2 = φ'(α)`; I checked this by hand, and numerically the
+    junction mismatch is ≤ 6·10⁻¹² for α from 10⁻⁶ to 0.5;
+  - `φ̃'''` agrees at the junction (−4/(α ln 2)).
+- Measured suprema on [−2, 2] are at most 0.53 M₁, 0.66 M₂ and 0.41 M₃. The inner `|φ̃'''|` peaks
+  at 10.1/(α ln 2), below 25/(α ln 2).
+- The derivative formulas are correct:
+  - the trace derivatives `φ'^{[1]}` and `2φ'^{[2]}`;
+  - `|φ'^{[2]}| ≤ M₃/2`;
+  - `Σ|Y_ij||Y_jk||Y_ki| ≤ ‖Y‖_F³`;
+  - `‖X'‖ = ‖X''‖ = ‖X'''‖ = √2`;
+  - `‖φ'(X)‖_F ≤ √(2d)·M₁`;
+  - the field's frequency-two bound 8‖W‖.
+
+  Together they give `K = √2M₃ + 3M₂ + √d M₁ + 8‖W‖` exactly.
+- The eigenvalues of X stay outside (−α, α) for t ≤ s_min/4, because
+  `2 sin(t/2) ≤ t ≤ s_min/4`. So the trace functional is unchanged along the arc.
+
+**Statement 15, QED (closure and Hessian).**
+- The Taylor bound with `(h − Kt)t²/2` is weaker than the true `−Kt³/6` remainder, so it is safe.
+  On t ≤ h/(2K) it gives `g ≥ g(c) − b₀t + ht²/4 ≥ g(c) − b₀²/h`.
+- The Hessian formula follows from `σ' = J_v`, `σ'' = 2(A_vA_v† − σ_c)`, `y'' = 2⟨v,Wv⟩ − 2y(c)`,
+  and the divided-difference derivative of the logarithm. I rederived it.
+- The count with anchors and the angular triangle inequality are fine as a conditional
+  statement.
+
+**Implementation paragraph.** Interpreting the binary support basis as `polar(G R⁻¹)`, with the
+charge `4(defect + ‖G − QR‖/σ_min(R))` in `Support.__init__`, keeps the exact range. Using the
+supporting plane at the polar-frame model of each centre, rather than differentiating the
+logarithm at 0, is the right way to handle singular centres. Correct as stated.
+
+## Statements 14 and 15: numerical tests
+
+**Floors on random caps** (`check_s14_s15.py`).
+- 400 random caps: d = 2–4, r = 2–5, field norms 0.3, 2 and 15, and
+  δ ∈ {10⁻³, 0.03, 0.2, 0.6, 0.95}. A third of the caps are centred at a vector of deficient
+  Schmidt rank, so the centre's marginal is singular.
+- In each cap I compared the floors with g at 300 sampled rays (30 % on the boundary) and at six
+  local minimisations inside the cap. No floor was ever above g. The smallest margins
+  `min g − floor` were:
+
+  | Floor | Smallest margin |
+  |---|---|
+  | spectral, multiplier form | 1.4·10⁻³ |
+  | quadratic variant | 2.2·10⁻⁵ |
+  | amplitude | 3.2·10⁻⁶ |
+
+**Exactness of the supremum over μ** (`check_s14_recheck.py`). On 300 instances, `sup_μ` equals
+the exact constrained minimum to 2.7·10⁻¹³. I computed the exact minimum from the interior
+eigenvector plus a trust-region solve on 400 sine values. My first, penalty-based primal in
+`check_s14_s15.py` simply failed to find the minimum; weak duality was never violated.
+
+**Sine radius** (same script). 0 violations in 20 000 random boxes, with half-widths down to
+10⁻⁸, once the sine is computed stably as `‖z − ⟨a,z⟩a‖`. The 7 "violations" in my first script
+came from the cancellation in `√(1−cos²)`.
+
+**K, the Hessian and the closure** (`check_s14_s15.py`). 150 random centres at d = 2–3, r = 2–4,
+including centres with small s_min.
+- `max |g'''|/K` = 0.068, by finite differences on the whole arc t ≤ s_min/4.
+- The Hessian formula agrees with second differences to a relative error of 1.2·10⁻⁶.
+- 79 closure tests with a positive tangent Hessian, at centres 10⁻³ away from local minima:
+  `g ≥ g(c) − b₀²/h` held on 300 sampled rays each, with 0 violations.
+
+**The code on states with known values** (`caps_known.py`). Field and frame from
+`cap_benchmark.fit`; nothing written to `runs/`.
+- **Two-qubit rank 2 (6 states).** `L ≤ E_F` (Wootters) at every leaf budget 2, 8, 40, 300 and
+  3000, and the price floor is below the brute-force price. At 3000 leaves L is within 10⁻⁵ of
+  E_F; for example 0.17029 against 0.17030, and 0.43636 against 0.43636.
+- **d = 3, rank 2 (4 states) and rank 3 (4 states).** At budgets r, 10r, 300, 3000 and 30 000 the
+  price floor never exceeds the brute-force minimum of g over the support rays (20 000 samples
+  plus 60 Nelder–Mead runs), and L ≤ U.
+  - Rank 2 converges to the brute-force value by 3000 splits, for example −0.00000544 against
+    −0.00000544.
+  - Rank 3 is at −0.014 to −0.056 after 30 000 splits, against brute-force values −0.0016 to
+    −0.0129.
+
+**Reproduction of "Nine matched draws", d = 5** (`repro_caps_d5.py`, `cap_benchmark.run` with the
+saved fields and frames). Exactly as stored:
+
+| r | Cap L | Splits | Live leaves | My time |
+|---|---:|---:|---:|---:|
+| 2 | 1.63613 | 254 | 246 | 0.07 s |
+| 3 | 1.32203 | 29 597 | 28 322 | 4.1 s |
+| 4 | 0.25056 | 34 996 (stopped) | 35 000 | 5.1 s |
+
+U also matches (1.68146, 1.37201, 1.36374). The stored seconds (0.05, 2.14, 4.43) are of the same
+order on a loaded machine.
+
+**Tests.** `pytest test/al-lower`: 30 passed in 2.8 s.
+
+## Minor issues (round 2)
+
+- **R2-1. Leftover wording.**
+  - Statement 11's title still says "A certified tree"; make it "validated", or drop the word.
+  - Its step 1 still says "where `D_2` here denotes relative entropy in bits" after the formula
+    already writes `D(·‖·)`; delete the clause.
+  - Its QED step still describes the interleaved uniform refinement and an "r-dimensional
+    Hermitian price". The algorithm paragraph corrects both, but the proof should say "the proof
+    assumes …; the reference does …".
+  - "The lab" (twice in "Implementation and replay") and "the solver's ladder generator" are
+    still names of roles.
+- **R2-2. The support-cap tree can raise instead of returning its valid floor.**
+  `support_caps.price` with `target=None` and a large budget raised
+  `ArithmeticError("dyadic chart precision exhausted")`. This happened on one of four d = 3, rank-2
+  draws at 30 000 splits. Once the floor has converged to the minimum, lowest-first refinement
+  keeps bisecting the same boxes, until a bisection leaves them unchanged in double precision.
+  This is not a soundness problem; nothing wrong is returned. But it breaks the promise that every
+  stop gives a valid price, and it would end an `options["support_caps"]` call made through the
+  front end without a target. *Fix:* on exhaustion, stop splitting that box and return
+  `min live floor`; or stop when `incumbent − floor` is below the arithmetic pad.
+- **R2-3. Statement 15 says the tree "converges to e(W)"; this holds in exact arithmetic.** In
+  binary64 the dyadic depth is limited to about 50 bisections per coordinate (R2-2). Add one
+  sentence.
+- **R2-4. "Positive-Hessian anchors" and "anchors"** (Statement 15's QED and the table text) are
+  not defined. One clause would do: "a stationary candidate ray at which the tangent Hessian is
+  verified positive".
+
+## The two standards (round 2)
+
+**Elementary and self-contained.** Much improved. Statements 14 and 15 define every object in
+their own words: cap, sine radius, pivot chart, dilation, divided differences, tangent Hessian.
+Their proofs are dense but each step is a named elementary fact:
+- the singular-value trace inequality;
+- Weyl's inequality;
+- Taylor's theorem;
+- duality for the one-constraint problem, made elementary by the extreme-point argument.
+
+The leftovers are R2-1 and R2-4. The circle and qubit section now covers Statements 9, 10 and 13.
+For the support caps a qubit sentence would help the reader: at r = 2 the caps are discs on the
+Bloch sphere of the support.
+
+**Measured, proved and cited claims** are now kept apart throughout my part.
+
+**From the Book.** Statement 14 is the natural local object:
+- one inequality from operator monotonicity, tight to first order in δ;
+- one from a convex function of the singular values, tight to second order at stationary
+  centres, with no `log 0` anywhere.
+
+The exact-duality remark (one constraint implies a rank-one optimum) is the kind of fact that
+should stay. Statement 15's constant K is honest but heavy. Its role is only the closure, which
+improved no leaf in the reported runs. A remark that the amplitude floor already gives the δ²
+rate, and that the closure matters only below the floor's mesh, would put it in proportion.
+
+## For the coder, now (round 2 additions)
+
+1. **Support caps at rank 2 and 3.** Use the amplitude floor at every node and the spectral
+   multiplier floor at the root. The pair is valid at singular centres. At d = 5, rank 2 reached
+   gold in 254 splits.
+   - *Guards:* catch chart-precision exhaustion and return the live minimum (R2-2); keep the
+     `qerr` charge for the support basis; keep the field exactly Hermitian, as the code requires.
+2. **Do not budget for curvature closure.** Anchors improved zero leaves in all reported runs. It
+   is a correct but optional floor.
+3. **Near-symmetric full-rank inputs.** Always stream the transported design. 550 isotropic
+   columns take 0.2 s; 201 400 Werner columns take about 70 s.
