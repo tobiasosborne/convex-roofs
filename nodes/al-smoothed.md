@@ -1,7 +1,7 @@
 ---
 id: "al-smoothed"
 title: "How many cuts before the contacts can be refined?"
-status: "draft"
+status: "accepted"
 depends: "[al-simplex]{.node}, [qb-formation]{.node}, [rf-continuity]{.node}, [rb-toeplitz]{.node}, [rf-flat]{.node}"
 source: "nodes/al-smoothed.md"
 ---

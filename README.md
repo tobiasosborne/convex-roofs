@@ -26,8 +26,9 @@ Nothing here has been refereed by a person.
 |---|---|
 | [`NORTHSTAR.md`](NORTHSTAR.md) | The thesis, the points of view and what done means |
 | [`print/out/rebit-summary.pdf`](print/out/rebit-summary.pdf) | The rebit in four pages: the best first thing to read |
+| [`print/out/algorithm-summary.pdf`](print/out/algorithm-summary.pdf) | The algorithm in six pages: certified intervals for the entanglement of formation, and where they stand at local dimension 20 |
 | [`print/out/rebit-paper.pdf`](print/out/rebit-paper.pdf) | The rebit in full (35 pages), every statement tied to its node |
-| [`print/out/artifacts/`](print/out/artifacts/) | Single-file HTML to open in a browser: `rebit-site.html` (front page, with the film), `rebit-roof.html`, `rebit-bosons.html`, `rebit-cooling.html` (interactive), `rebit-summary.html`, `rebit-paper.html` |
+| [`print/out/artifacts/`](print/out/artifacts/) | Single-file HTML to open in a browser: `rebit-site.html` (front page, with the film), `rebit-roof.html`, `rebit-bosons.html`, `rebit-cooling.html` (interactive), `rebit-summary.html`, `rebit-paper.html`, `algorithm-summary.html` |
 | [`print/out/rebit-film.mp4`](print/out/rebit-film.mp4) | The film |
 | [`summary/summary.pdf`](summary/summary.pdf) | The state of the general case in plain language |
 | [`dag.md`](dag.md) | The statements to prove, check or refute, with their status |

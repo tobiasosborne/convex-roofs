@@ -92,6 +92,19 @@ def thermal(d, beta, rng, terms=3):
     return (V * p) @ V.conj().T
 
 
+def shared_draw(d, r, seed):
+    """The Wishart draw of the Rust fixture (al-fast `random --d d --rank r --seed seed`),
+    reproduced by the prover's port `benchmark.wishart` (src/al-lower, imported, not edited)."""
+    import os
+    import sys
+    here = os.path.join(os.path.dirname(__file__), "..", "..", "al-lower")
+    if here not in sys.path:
+        sys.path.insert(0, here)
+    from benchmark import wishart
+    a = np.asarray(wishart(d, r, seed), complex).reshape(d * d, r)
+    return a @ a.conj().T
+
+
 def instances(d):
     out = []
     for t in (0.1, 0.5, 0.9):
@@ -114,6 +127,9 @@ def instances(d):
         out.append(("noise", f"noise-d{d}-p{p}", dict(p=p)))
     for beta in (0.5, 2.0, 8.0):
         out.append(("thermal", f"thermal-d{d}-b{beta}", dict(beta=beta)))
+    if d == 20:
+        # the shared full-rank draw of al-lower, al-fast round 2 and al-copies (seed 20281610)
+        out.append(("shared", "shared-d20-r400", dict(seed=20281610, r=400)))
     return [dict(cls=c, name=n, d=d, **p) for c, n, p in out]
 
 
@@ -186,6 +202,8 @@ def build(spec):
         rho = spec["p"] * np.outer(psi, psi.conj()) + (1 - spec["p"]) * np.eye(N) / N
     elif cls == "thermal":
         rho = thermal(d, spec["beta"], rng)
+    elif cls == "shared":
+        rho = shared_draw(d, spec["r"], spec["seed"])
     else:
         raise ValueError(cls)
     rho = 0.5 * (rho + rho.conj().T)

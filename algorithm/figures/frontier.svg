@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="357.17pt" height="158pt" viewBox="0 0 357.17 158">
+<title>How far the intervals reach</title>
+<desc>Two panels at local dimension 20; the vertical axis is the width of the interval as a percentage of its upper end, logarithmic, with the gold line at 2 % and the silver line at 10 %. Left: random states of rank 2 to 64; the width passes gold between ranks 8 and 12 and silver between 16 and 32. Right: 1, 2, 3, 4 and 8 pure states with 1, 5 and 20 % white noise; only one pure state stays gold to 20 %.</desc>
+<text x="30" y="12" font-size="7.5" fill="#161514" text-anchor="start" font-weight="600"><tspan font-family="League Spartan">width, as a share of the upper end</tspan></text>
+<path d="M30,128L168,128" fill="none" stroke="#7a756c" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M30,128L30,24" fill="none" stroke="#7a756c" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M27.5,128L30,128" fill="none" stroke="#7a756c" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="25.5" y="130.5" font-size="7" fill="#45423d" text-anchor="end"><tspan font-family="TeX Gyre Schola">0.1 %</tspan></text>
+<path d="M27.5,93.33L30,93.33" fill="none" stroke="#7a756c" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="25.5" y="95.83" font-size="7" fill="#45423d" text-anchor="end"><tspan font-family="TeX Gyre Schola">1 %</tspan></text>
+<path d="M27.5,58.67L30,58.67" fill="none" stroke="#7a756c" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="25.5" y="61.17" font-size="7" fill="#45423d" text-anchor="end"><tspan font-family="TeX Gyre Schola">10 %</tspan></text>
+<path d="M27.5,24L30,24" fill="none" stroke="#7a756c" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="25.5" y="26.5" font-size="7" fill="#45423d" text-anchor="end"><tspan font-family="TeX Gyre Schola">100 %</tspan></text>
+<path d="M30,82.9L168,82.9" fill="none" stroke="#a67a00" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2.5 2"/>
+<text x="167" y="79.9" font-size="7" fill="#a67a00" text-anchor="end"><tspan font-family="League Spartan">gold: 2 %</tspan></text>
+<path d="M30,58.67L168,58.67" fill="none" stroke="#7a756c" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2.5 2"/>
+<text x="167" y="55.67" font-size="7" fill="#7a756c" text-anchor="end"><tspan font-family="League Spartan">silver: 10 %</tspan></text>
+<path d="M37.87,128L37.87,130.5" fill="none" stroke="#7a756c" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="37.87" y="139" font-size="7" fill="#45423d" text-anchor="middle"><tspan font-family="TeX Gyre Schola">2</tspan></text>
+<path d="M62.32,128L62.32,130.5" fill="none" stroke="#7a756c" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="62.32" y="139" font-size="7" fill="#45423d" text-anchor="middle"><tspan font-family="TeX Gyre Schola">4</tspan></text>
+<path d="M86.77,128L86.77,130.5" fill="none" stroke="#7a756c" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="86.77" y="139" font-size="7" fill="#45423d" text-anchor="middle"><tspan font-family="TeX Gyre Schola">8</tspan></text>
+<path d="M111.23,128L111.23,130.5" fill="none" stroke="#7a756c" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="111.23" y="139" font-size="7" fill="#45423d" text-anchor="middle"><tspan font-family="TeX Gyre Schola">16</tspan></text>
+<path d="M135.68,128L135.68,130.5" fill="none" stroke="#7a756c" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="135.68" y="139" font-size="7" fill="#45423d" text-anchor="middle"><tspan font-family="TeX Gyre Schola">32</tspan></text>
+<path d="M160.13,128L160.13,130.5" fill="none" stroke="#7a756c" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="160.13" y="139" font-size="7" fill="#45423d" text-anchor="middle"><tspan font-family="TeX Gyre Schola">64</tspan></text>
+<text x="99" y="151" font-size="7" fill="#45423d" text-anchor="middle"><tspan font-family="League Spartan">rank of a random state</tspan></text>
+<path d="M37.87,106.66L52.17,102.57L62.32,99.89L70.19,93.08L76.63,89.23L86.77,84.02L101.08,66.23L111.23,62.56L135.68,45.23L160.13,34.05" fill="none" stroke="#b7401c" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.55"/>
+<circle cx="37.87" cy="106.66" r="2.3" fill="#b7401c"/>
+<circle cx="52.17" cy="102.57" r="2.3" fill="#b7401c"/>
+<circle cx="62.32" cy="99.89" r="2.3" fill="#b7401c"/>
+<circle cx="70.19" cy="93.08" r="2.1" fill="#fbf5eb" stroke="#b7401c" stroke-width="1"/>
+<circle cx="76.63" cy="89.23" r="2.1" fill="#fbf5eb" stroke="#b7401c" stroke-width="1"/>
+<circle cx="86.77" cy="84.02" r="2.1" fill="#fbf5eb" stroke="#b7401c" stroke-width="1"/>
+<circle cx="101.08" cy="66.23" r="2.1" fill="#fbf5eb" stroke="#b7401c" stroke-width="1"/>
+<circle cx="111.23" cy="62.56" r="2.1" fill="#fbf5eb" stroke="#b7401c" stroke-width="1"/>
+<circle cx="135.68" cy="45.23" r="2.1" fill="#fbf5eb" stroke="#b7401c" stroke-width="1"/>
+<circle cx="160.13" cy="34.05" r="2.1" fill="#fbf5eb" stroke="#b7401c" stroke-width="1"/>
+<text x="214" y="12" font-size="7.5" fill="#161514" text-anchor="start" font-weight="600"><tspan font-family="League Spartan">the same, for pure states plus white noise</tspan></text>
+<path d="M214,128L352,128" fill="none" stroke="#7a756c" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M214,128L214,24" fill="none" stroke="#7a756c" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M211.5,128L214,128" fill="none" stroke="#7a756c" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="209.5" y="130.5" font-size="7" fill="#45423d" text-anchor="end"><tspan font-family="TeX Gyre Schola">0.1 %</tspan></text>
+<path d="M211.5,93.33L214,93.33" fill="none" stroke="#7a756c" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="209.5" y="95.83" font-size="7" fill="#45423d" text-anchor="end"><tspan font-family="TeX Gyre Schola">1 %</tspan></text>
+<path d="M211.5,58.67L214,58.67" fill="none" stroke="#7a756c" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="209.5" y="61.17" font-size="7" fill="#45423d" text-anchor="end"><tspan font-family="TeX Gyre Schola">10 %</tspan></text>
+<path d="M211.5,24L214,24" fill="none" stroke="#7a756c" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="209.5" y="26.5" font-size="7" fill="#45423d" text-anchor="end"><tspan font-family="TeX Gyre Schola">100 %</tspan></text>
+<path d="M214,82.9L352,82.9" fill="none" stroke="#a67a00" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2.5 2"/>
+<path d="M214,58.67L352,58.67" fill="none" stroke="#7a756c" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2.5 2"/>
+<path d="M227.1,128L227.1,130.5" fill="none" stroke="#7a756c" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="227.1" y="139" font-size="7" fill="#45423d" text-anchor="middle"><tspan font-family="TeX Gyre Schola">1 %</tspan></text>
+<path d="M286.2,128L286.2,130.5" fill="none" stroke="#7a756c" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="286.2" y="139" font-size="7" fill="#45423d" text-anchor="middle"><tspan font-family="TeX Gyre Schola">5 %</tspan></text>
+<path d="M337.11,128L337.11,130.5" fill="none" stroke="#7a756c" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="337.11" y="139" font-size="7" fill="#45423d" text-anchor="middle"><tspan font-family="TeX Gyre Schola">20 %</tspan></text>
+<text x="283" y="151" font-size="7" fill="#45423d" text-anchor="middle"><tspan font-family="League Spartan">share of noise</tspan></text>
+<path d="M227.1,119.31L286.2,104.13L337.11,89.77" fill="none" stroke="#b7401c" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.55"/>
+<circle cx="227.1" cy="119.31" r="2.1" fill="#fbf5eb" stroke="#b7401c" stroke-width="1"/>
+<circle cx="286.2" cy="104.13" r="2.1" fill="#fbf5eb" stroke="#b7401c" stroke-width="1"/>
+<circle cx="337.11" cy="89.77" r="2.1" fill="#fbf5eb" stroke="#b7401c" stroke-width="1"/>
+<text x="222.1" y="121.81" font-size="7" fill="#b7401c" text-anchor="end"><tspan font-family="TeX Gyre Schola">1</tspan></text>
+<path d="M227.1,88.37L286.2,72.97L337.11,54.64" fill="none" stroke="#b7401c" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.55"/>
+<circle cx="227.1" cy="88.37" r="2.1" fill="#fbf5eb" stroke="#b7401c" stroke-width="1"/>
+<circle cx="286.2" cy="72.97" r="2.1" fill="#fbf5eb" stroke="#b7401c" stroke-width="1"/>
+<circle cx="337.11" cy="54.64" r="2.1" fill="#fbf5eb" stroke="#b7401c" stroke-width="1"/>
+<text x="222.1" y="90.87" font-size="7" fill="#b7401c" text-anchor="end"><tspan font-family="TeX Gyre Schola">2</tspan></text>
+<path d="M227.1,77.6L286.2,65.33L337.11,50.93" fill="none" stroke="#b7401c" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.55"/>
+<circle cx="227.1" cy="77.6" r="2.1" fill="#fbf5eb" stroke="#b7401c" stroke-width="1"/>
+<circle cx="286.2" cy="65.33" r="2.1" fill="#fbf5eb" stroke="#b7401c" stroke-width="1"/>
+<circle cx="337.11" cy="50.93" r="2.1" fill="#fbf5eb" stroke="#b7401c" stroke-width="1"/>
+<text x="222.1" y="80.1" font-size="7" fill="#b7401c" text-anchor="end"><tspan font-family="TeX Gyre Schola">3</tspan></text>
+<path d="M227.1,72.61L286.2,62.75L337.11,49.4" fill="none" stroke="#b7401c" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.55"/>
+<circle cx="227.1" cy="72.61" r="2.1" fill="#fbf5eb" stroke="#b7401c" stroke-width="1"/>
+<circle cx="286.2" cy="62.75" r="2.1" fill="#fbf5eb" stroke="#b7401c" stroke-width="1"/>
+<circle cx="337.11" cy="49.4" r="2.1" fill="#fbf5eb" stroke="#b7401c" stroke-width="1"/>
+<text x="222.1" y="75.11" font-size="7" fill="#b7401c" text-anchor="end"><tspan font-family="TeX Gyre Schola">4</tspan></text>
+<path d="M227.1,63.77L286.2,55.3L337.11,43.05" fill="none" stroke="#b7401c" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.55"/>
+<circle cx="227.1" cy="63.77" r="2.1" fill="#fbf5eb" stroke="#b7401c" stroke-width="1"/>
+<circle cx="286.2" cy="55.3" r="2.1" fill="#fbf5eb" stroke="#b7401c" stroke-width="1"/>
+<circle cx="337.11" cy="43.05" r="2.1" fill="#fbf5eb" stroke="#b7401c" stroke-width="1"/>
+<text x="222.1" y="66.27" font-size="7" fill="#b7401c" text-anchor="end"><tspan font-family="TeX Gyre Schola">8</tspan></text>
+<text x="217" y="33.69" font-size="7" fill="#b7401c" text-anchor="start"><tspan font-family="League Spartan">pure states in the signal:</tspan></text>
+</svg>

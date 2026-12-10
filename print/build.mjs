@@ -40,8 +40,8 @@ const OUTDIR = path.resolve(opt('out', path.join(HERE, 'out')));
 const WORKDIR = path.resolve(opt('work', path.join(HERE, '.work')));
 const STRICT = flag('strict');
 const TOLERANT = flag('tolerant'); // proofs while sources are in flux: unresolved references and Temml errors become warnings
-const DOCS = ['dictionary', 'nodes', 'summary', 'plan', 'overview', 'rebit-paper', 'rebit-summary'];
-const OPTIONAL = new Set(['overview', 'rebit-paper', 'rebit-summary']); // built by --all only if their HTML exists
+const DOCS = ['dictionary', 'nodes', 'summary', 'plan', 'overview', 'rebit-paper', 'rebit-summary', 'algorithm-summary'];
+const OPTIONAL = new Set(['overview', 'rebit-paper', 'rebit-summary', 'algorithm-summary']); // built by --all only if their HTML exists
 const PROJECT = 'Convex roofs';
 
 const t0 = Date.now();

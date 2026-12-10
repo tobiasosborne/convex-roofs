@@ -1,6 +1,6 @@
 ## Raced interval per instance
 
-`U*`: a lower checked upper endpoint than the suite's default al-fast run: a larger al-fast run (runs/al-race/upper-rows.jsonl) or, for the perturbed symmetric states, the transported preparation of al-lower Statement 13 (runs/al-race/transport.jsonl).
+`U*`: a lower checked upper endpoint than the suite's default al-fast run: a larger al-fast run (runs/al-race/upper-rows.jsonl) or, for the perturbed symmetric states, the transported preparation of al-lower Statement 13 (runs/al-race/transport.jsonl). `U†`: from al-fast round 2 with the adaptive number of atoms, capped at 10 minutes (runs/al-race/upper-adaptive.jsonl). `U‡`: the prover's twirled preparation for a pure state with white noise (nodes/al-copies.md, after Statement 9). shared-d20-r400 takes U from the coder's stored 59-minute run, checked here (runs/al-race/check_shared.py).
 
 
 ### d = 3
@@ -19,19 +19,19 @@
 | werner_pert-d3-e0.01 | 9 | 0.4483 | 0.4485 | – | 0.0000 | gold | frame_werner | 0.0000 (topk_2) |
 | iso_pert-d3-e0.1 | 9 | 0.3924 | 0.3994 | – | 0.0069 | gold | caf | 0.0000 (topk_2) |
 | werner_pert-d3-e0.1 | 9 | 0.2988 | 0.3025 | – | 0.0036 | gold | frame_werner | 0.0000 (topk_2) |
-| random-d3-r2 | 2 | 0.8404 | 0.8405 | – | 0.0000 | gold | chart_bnb | 0.0000 (topk_2) |
+| random-d3-r2 | 2 | 0.8403 | 0.8405 | – | 0.0001 | gold | chart_bnb | 0.0000 (topk_2) |
 | random-d3-r4 | 4 | 0.5090 | 0.5185 | – | 0.0094 | gold | chart_bnb (1200 s) | 0.0000 (topk_2) |
-| random-d3-r8 | 8 | 0.0467 | 0.1373 | – | 0.0906 | silver | frame_werner+ | 0.0000 (topk_2) |
+| random-d3-r8 | 8 | 0.0467 | 0.1373 | – | 0.0906 | silver | frame_werner | 0.0000 (topk_2) |
 | random-d3-r9 | 9 | 0.0142 | 0.0477 | – | 0.0335 | gold | log_product | 0.0000 (topk_2) |
 | blocks-d3-a | 5 | 0.2344 | 0.2345 | 0.2345 | 0.0000 | gold | locc_blocks | 0.0000 (topk_2) |
 | filtered-d3-s0.3 | 9 | 0.5024 | 0.5448 | – | 0.0423 | gold | caf | -0.0000 (topk_2) |
 | filtered-d3-s1.0 | 9 | 0.1081 | 0.1578 | – | 0.0496 | gold | caf | 0.0000 (topk_2) |
-| ppt-d3 | 4 | 0.2068 | 0.2138 | – | 0.0068 | gold | moment_floor (degree 6) | 0.0000 (topk_2) |
-| noise-d3-p0.2 | 9 | 0.0000 | 0.0001 | – | 0.0000 | gold | zero | -0.0000 (topk_2) |
+| ppt-d3 | 4 | 0.2068 | 0.2138 | – | 0.0068 | gold | moment_floor | 0.0000 (topk_2) |
+| noise-d3-p0.2 | 9 | 0.0000 | 0.0001‡ | – | 0.0000 | gold | zero | -0.0000 (topk_2) |
 | noise-d3-p0.5 | 9 | 0.1200 | 0.2070 | – | 0.0869 | silver | frame_werner | 0.0000 (topk_2) |
-| noise-d3-p0.9 | 9 | 0.6254 | 0.7515 | – | 0.1260 | silver | frame_iso | -0.0000 (topk_2) |
+| noise-d3-p0.9 | 9 | 0.7218 | 0.7515 | – | 0.0296 | gold | rankone | -0.0000 (topk_2) |
 | thermal-d3-b0.5 | 9 | 0.0015 | 0.0062 | – | 0.0046 | gold | filter_caf | 0.0000 (topk_2) |
-| thermal-d3-b2.0 | 9 | 0.2531 | 0.2613 | – | 0.0081 | gold | frame_werner | 0.0000 (topk_2) |
+| thermal-d3-b2.0 | 9 | 0.2531 | 0.2613 | – | 0.0081 | gold | frame_werner+ | 0.0000 (topk_2) |
 | thermal-d3-b8.0 | 5 | 0.9542 | 0.9582 | – | 0.0039 | gold | cond | 0.0000 (topk_2) |
 
 ### d = 5
@@ -50,22 +50,22 @@
 | werner_pert-d5-e0.01 | 25 | 0.4524 | 0.4525 | – | 0.0000 | gold | frame_werner | 0.0000 (topk_4) |
 | iso_pert-d5-e0.1 | 25 | 0.7193 | 0.7337 | – | 0.0143 | gold | caf | 0.0000 (topk_4) |
 | werner_pert-d5-e0.1 | 25 | 0.3064 | 0.3088 | – | 0.0023 | gold | frame_werner+ | 0.0000 (topk_4) |
-| random-d5-r2 | 2 | 1.4436 | 1.4438 | – | 0.0000 | gold | chart_bnb | 0.0000 (topk_4) |
-| random-d5-r4 | 4 | 1.3344 | 1.3595 | – | 0.0250 | gold | moment_floor (degree 8) | 0.0000 (topk_4) |
-| random-d5-r8 | 8 | 0.8348 | 0.9626* | – | 0.1277 | silver | moment_floor (degree 6) | 0.0000 (topk_4) |
+| random-d5-r2 | 2 | 1.4436 | 1.4438 | – | 0.0001 | gold | chart_bnb | 0.0000 (topk_4) |
+| random-d5-r4 | 4 | 1.3344 | 1.3595 | – | 0.0250 | gold | moment_floor | 0.0000 (topk_4) |
+| random-d5-r8 | 8 | 0.8752 | 0.9626* | – | 0.0873 | silver | copies_floor | 0.0000 (topk_4) |
 | random-d5-r16 | 16 | 0.1201 | 0.4793* | – | 0.3590 | – | log_product | 0.0000 (topk_4) |
 | random-d5-r25 | 25 | 0.0295 | 0.1256* | – | 0.0960 | silver | log_product | 0.0000 (topk_4) |
 | blocks-d5-a | 13 | 0.5954 | 0.5955 | 0.5955 | 0.0000 | gold | locc_blocks | 0.0000 (topk_4) |
 | blocks-d5-b | 9 | 0.5326 | 0.5327 | 0.5326 | 0.0000 | gold | locc_blocks | 0.0000 (topk_4) |
-| filtered-d5-s0.3 | 25 | 0.8294 | 0.8833 | – | 0.0538 | silver | caf | 0.0000 (topk_4) |
+| filtered-d5-s0.3 | 25 | 0.8314 | 0.8833 | – | 0.0518 | silver | rankone | 0.0000 (topk_4) |
 | filtered-d5-s1.0 | 25 | 0.3189 | 0.4826 | – | 0.1636 | silver | caf | 0.0000 (topk_4) |
-| ppt-d5 | 4 | 0.2085 | 0.2138 | – | 0.0052 | gold | moment_floor (degree 8) | 0.0000 (topk_4) |
+| ppt-d5 | 4 | 0.2085 | 0.2138 | – | 0.0052 | gold | moment_floor | 0.0000 (topk_4) |
 | noise-d5-p0.2 | 25 | 0.0252 | 0.0663 | – | 0.0411 | gold | log_product | 0.0000 (topk_4) |
-| noise-d5-p0.5 | 25 | 0.4082 | 0.5859 | – | 0.1775 | silver | caf | 0.0000 (topk_4) |
-| noise-d5-p0.9 | 25 | 1.1798 | 1.3978 | – | 0.2179 | – | frame_iso | 0.0000 (topk_4) |
+| noise-d5-p0.5 | 25 | 0.4906 | 0.5859 | – | 0.0951 | silver | rankone | 0.0000 (topk_4) |
+| noise-d5-p0.9 | 25 | 1.2896 | 1.3978 | – | 0.1081 | silver | rankone | 0.0000 (topk_4) |
 | thermal-d5-b0.5 | 25 | 0.0077 | 0.0236 | – | 0.0158 | gold | log_product | 0.0000 (topk_4) |
-| thermal-d5-b2.0 | 25 | 0.2807 | 0.5109 | – | 0.2301 | – | frame_werner+ | 0.0000 (topk_4) |
-| thermal-d5-b8.0 | 17 | 0.5352 | 0.7188 | – | 0.1835 | silver | cond | 0.0000 (topk_4) |
+| thermal-d5-b2.0 | 25 | 0.2827 | 0.5109 | – | 0.2282 | – | rankone | 0.0000 (topk_4) |
+| thermal-d5-b8.0 | 17 | 0.5820 | 0.7188 | – | 0.1366 | silver | rankone | 0.0000 (topk_4) |
 
 ### d = 10
 
@@ -83,24 +83,24 @@
 | werner_pert-d10-e0.01 | 100 | 0.4529 | 0.4548 | – | 0.0018 | gold | frame_werner | 0.0000 (topk_4) |
 | iso_pert-d10-e0.1 | 100 | 1.2187 | 1.2424 | – | 0.0236 | gold | caf | 0.0014 (topk_4) |
 | werner_pert-d10-e0.1 | 100 | 0.3133 | 0.3204 | – | 0.0069 | gold | frame_werner | 0.0000 (topk_4) |
-| random-d10-r2 | 2 | 2.4925 | 2.4927 | – | 0.0001 | gold | chart_bnb | 0.0013 (tau_quad[4]) |
-| random-d10-r4 | 4 | 2.3736 | 2.4019 | – | 0.0282 | gold | moment_floor (degree 8) | 0.0012 (tau_quad[16]) |
-| random-d10-r8 | 8 | 2.1524 | 2.2853 | – | 0.1328 | silver | moment_floor (degree 6) | 0.0273 (topk_4) |
+| random-d10-r2 | 2 | 2.4922 | 2.4927 | – | 0.0003 | gold | chart_bnb | 0.0013 (tau_quad[4]) |
+| random-d10-r4 | 4 | 2.3736 | 2.4019 | – | 0.0282 | gold | moment_floor | 0.0012 (tau_quad[16]) |
+| random-d10-r8 | 8 | 2.2046 | 2.2853 | – | 0.0805 | silver | copies_floor | 0.0273 (topk_4) |
 | random-d10-r16 | 16 | 1.5522 | 2.0019* | – | 0.4496 | – | moment_floor (degree 4) | 0.0208 (topk_4) |
-| random-d10-r32 | 32 | 0.4045 | 1.5478* | – | 1.1432 | – | log_product | 0.0110 (topk_4) |
+| random-d10-r32 | 32 | 0.6970 | 1.5478* | – | 0.8507 | – | copies_floor | 0.0110 (topk_4) |
 | random-d10-r64 | 64 | 0.1236 | 0.8298* | – | 0.7061 | – | log_product | 0.0050 (topk_4) |
 | random-d10-r100 | 100 | 0.0364 | 0.2907* | – | 0.2542 | – | log_product | 0.0018 (topk_4) |
 | blocks-d10-a | 50 | 0.9885 | 0.9886 | 0.9886 | 0.0000 | gold | locc_blocks | 0.0000 (topk_4) |
 | blocks-d10-b | 38 | 1.2776 | 1.2777 | 1.2777 | 0.0000 | gold | locc_blocks | 0.0000 (topk_4) |
-| filtered-d10-s0.3 | 100 | 1.3716 | 1.4379 | – | 0.0662 | silver | caf | 0.0141 (topk_4) |
-| filtered-d10-s1.0 | 100 | 0.8260 | 1.1158 | – | 0.2897 | – | caf | 0.0126 (topk_4) |
-| ppt-d10 | 12 | 0.2068 | 0.2138 | – | 0.0068 | gold | locc_blocks (rerun) | 0.0000 (topk_4) |
-| noise-d10-p0.2 | 100 | 0.1203 | 0.2716 | – | 0.1512 | silver | log_product | 0.0009 (topk_4) |
-| noise-d10-p0.5 | 100 | 0.7965 | 1.1219 | – | 0.3253 | – | caf | 0.0119 (topk_4) |
-| noise-d10-p0.9 | 100 | 1.9488 | 2.3159 | – | 0.3670 | – | frame_iso | 0.0381 (topk_4) |
+| filtered-d10-s0.3 | 100 | 1.3947 | 1.4379 | – | 0.0431 | gold | rankone | 0.0141 (topk_4) |
+| filtered-d10-s1.0 | 100 | 0.9996 | 1.1158 | – | 0.1160 | silver | rankone | 0.0126 (topk_4) |
+| ppt-d10 | 12 | 0.2068 | 0.2138 | – | 0.0068 | gold | locc_blocks | 0.0000 (topk_4) |
+| noise-d10-p0.2 | 100 | 0.1427 | 0.2716 | – | 0.1288 | silver | rankone | 0.0009 (topk_4) |
+| noise-d10-p0.5 | 100 | 1.0128 | 1.1219 | – | 0.1090 | silver | rankone | 0.0119 (topk_4) |
+| noise-d10-p0.9 | 100 | 2.2790 | 2.3159 | – | 0.0367 | gold | rankone | 0.0381 (topk_4) |
 | thermal-d10-b0.5 | 100 | 0.0122 | 0.0438 | – | 0.0316 | gold | log_product | 0.0000 (topk_4) |
 | thermal-d10-b2.0 | 100 | 0.3580 | 0.6979 | – | 0.3398 | – | log_product | 0.0006 (topk_4) |
-| thermal-d10-b8.0 | 37 | 0.8241 | 0.9332 | – | 0.1090 | silver | cond | 0.0021 (topk_4) |
+| thermal-d10-b8.0 | 37 | 0.8860 | 0.9332 | – | 0.0471 | gold | rankone | 0.0021 (topk_4) |
 
 ### d = 20
 
@@ -113,29 +113,90 @@
 | werner_rot-d20-f-0.6 | 400 | 0.4689 | 0.4690* | 0.4690 | 0.0000 | gold | frame_werner+ | 0.0000 (topk_4) |
 | werner_rot-d20-f-1.0 | 190 | 0.9999 | 1.0077 | 1.0000 | 0.0076 | gold | frame_werner | 0.0001 (topk_4) |
 | iso_pert-d20-e0.001 | 400 | 2.0762 | 2.0763* | – | 0.0000 | gold | caf | 0.0026 (topk_4) |
-| werner_pert-d20-e0.001 | 400 | 0.4674 | 0.4675* | – | 0.0000 | gold | frame_werner+ | 0.0000 (topk_4) |
+| werner_pert-d20-e0.001 | 400 | 0.4674 | 0.4675* | – | 0.0000 | gold | frame_werner | 0.0000 (topk_4) |
 | iso_pert-d20-e0.01 | 400 | 2.0425 | 2.0434* | – | 0.0008 | gold | caf | 0.0027 (topk_4) |
 | werner_pert-d20-e0.01 | 400 | 0.4535 | 0.4554 | – | 0.0018 | gold | frame_werner | 0.0000 (topk_4) |
 | iso_pert-d20-e0.1 | 400 | 1.7062 | 1.7608 | – | 0.0545 | silver | caf | 0.0048 (topk_4) |
-| werner_pert-d20-e0.1 | 400 | 0.3215 | 0.3772 | – | 0.0556 | silver | frame_werner+ | 0.0006 (topk_4) |
+| werner_pert-d20-e0.1 | 400 | 0.3215 | 0.3772 | – | 0.0556 | silver | frame_werner | 0.0006 (topk_4) |
 | random-d20-r2 | 2 | 3.6045 | 3.6051 | – | 0.0006 | gold | chart_bnb | 0.0011 (tau_quad[4]) |
-| random-d20-r4 | 4 | 3.4807 | 3.5029 | – | 0.0220 | gold | moment_floor (degree 8) | 0.0012 (tau_quad[16]) |
-| random-d20-r8 | 8 | 3.3291 | 3.4316 | – | 0.1024 | silver | moment_floor (degree 6) | 0.0402 (tau_quad[16]) |
-| random-d20-r16 | 16 | 2.9657 | 3.3211 | – | 0.3553 | – | moment_floor (degree 4) | 0.1096 (topk_4) |
-| random-d20-r32 | 32 | 1.9554 | 3.1341 | – | 1.1787 | – | purity2 | 0.0344 (tau_quad[64]) |
-| random-d20-r64 | 64 | 1.2775 | 2.8257 | – | 1.5481 | – | purity2 | 0.0786 (topk_4) |
+| random-d20-r4 | 4 | 3.4807 | 3.5029 | – | 0.0220 | gold | moment_floor | 0.0012 (tau_quad[16]) |
+| random-d20-r8 | 8 | 3.3690 | 3.4316 | – | 0.0625 | gold | copies_floor | 0.0402 (tau_quad[16]) |
+| random-d20-r16 | 16 | 3.0765 | 3.3211 | – | 0.2445 | silver | copies_floor | 0.1096 (topk_4) |
+| random-d20-r32 | 32 | 2.3808 | 3.1178† | – | 0.7369 | – | cubic_floor | 0.0344 (tau_quad[64]) |
+| random-d20-r64 | 64 | 1.3168 | 2.7851† | – | 1.4682 | – | copies_floor | 0.0786 (topk_4) |
 | random-d20-r400 | 400 | 0.0381 | 0.5616* | – | 0.5234 | – | log_product | 0.0120 (topk_4) |
 | blocks-d20-a | 200 | 1.3086 | 1.3098 | 1.3087 | 0.0011 | gold | locc_blocks | 0.0001 (topk_4) |
 | blocks-d20-b | 150 | 2.0122 | 2.0136 | 2.0122 | 0.0014 | gold | locc_blocks | 0.0002 (topk_4) |
-| filtered-d20-s0.3 | 400 | 1.8680 | 1.9844 | – | 0.1162 | silver | caf | 0.0381 (topk_4) |
-| filtered-d20-s1.0 | 400 | 1.2070 | 1.6039 | – | 0.3969 | – | caf | 0.0402 (topk_4) |
-| ppt-d20 | 24 | 0.2068 | 0.2138 | – | 0.0068 | gold | locc_blocks (rerun) | 0.0000 (topk_4) |
-| noise-d20-p0.2 | 400 | 0.3243 | 0.5517 | – | 0.2273 | – | caf | 0.0128 (topk_4) |
-| noise-d20-p0.5 | 400 | 1.3208 | 1.7026 | – | 0.3817 | – | caf | 0.0492 (topk_4) |
-| noise-d20-p0.9 | 400 | 2.7064 | 3.1936 | – | 0.4871 | – | log_product | 0.0921 (topk_4) |
+| filtered-d20-s0.3 | 400 | 1.9306 | 1.9764† | – | 0.0457 | gold | rankone | 0.0381 (topk_4) |
+| filtered-d20-s1.0 | 400 | 1.4977 | 1.6039 | – | 0.1061 | silver | rankone | 0.0402 (topk_4) |
+| ppt-d20 | 24 | 0.2068 | 0.2138 | – | 0.0068 | gold | locc_blocks | 0.0000 (topk_4) |
+| noise-d20-p0.2 | 400 | 0.4339 | 0.5517 | – | 0.1177 | silver | rankone | 0.0128 (topk_4) |
+| noise-d20-p0.5 | 400 | 1.6113 | 1.6931† | – | 0.0817 | silver | rankone | 0.0492 (topk_4) |
+| noise-d20-p0.9 | 400 | 3.1559 | 3.1927† | – | 0.0367 | gold | rankone | 0.0921 (topk_4) |
 | thermal-d20-b0.5 | 400 | 0.0071 | 0.0493 | – | 0.0422 | gold | log_product | 0.0001 (topk_4) |
 | thermal-d20-b2.0 | 400 | 0.3888 | 0.7973 | – | 0.4084 | – | log_product | 0.0026 (topk_4) |
-| thermal-d20-b8.0 | 124 | 0.8921 | 1.4300 | – | 0.5378 | – | log_product | 0.0122 (tau_quad[64]) |
+| thermal-d20-b8.0 | 124 | 0.9507 | 1.4299† | – | 0.4791 | – | rankone | 0.0122 (tau_quad[64]) |
+| shared-d20-r400 | 400 | 0.0368 | 0.5575 | – | 0.5205 | – | log_product | – |
+
+## The al-copies members in the race (validated in double precision, under review)
+
+Per instance where a member ran: its proved value and seconds; the copies floor's degree, copies, node rule and loss at the atoms. Members stop once the instance is gold.
+
+| Instance | Rank | U | copies_floor | degree / N / nodes | atom loss | s | cubic_floor | s | rankone | s |
+|---|---:|---:|---:|---|---:|---:|---:|---:|---:|---:|
+| random-d3-r8 | 8 | 0.1373 | 0.0000 | 6 / 8 / propose | 0.0168 | 47 | – | 0 | 0.0000 | 1 |
+| noise-d3-p0.5 | 9 | 0.2070 | 0.0000 | 6 / 7 / propose | 0.0055 | 96 | – | 0 | 0.0000 | 1 |
+| noise-d3-p0.9 | 9 | 0.7515 | 0.0000 | 6 / 7 / propose | 0.0304 | 104 | – | 0 | 0.7218 | 10 |
+| random-d5-r8 | 8 | 0.9626 | 0.8752 | 6 / 8 / propose | 0.0395 | 65 | – | 0 | 0.0000 | 1 |
+| random-d5-r16 | 16 | 0.4793 | – | – | – | 0 | – | 0 | 0.0000 | 1 |
+| random-d5-r25 | 25 | 0.1256 | 0.0000 | 2 / 3 / quadrature | 0.0821 | 4 | 0.0000 | 0 | 0.0000 | 1 |
+| filtered-d5-s0.3 | 25 | 0.8833 | 0.0000 | 2 / None / quadrature | 0.4321 | 0 | 0.0000 | 0 | 0.8314 | 9 |
+| filtered-d5-s1.0 | 25 | 0.4826 | 0.0000 | 2 / None / quadrature | 0.2621 | 0 | 0.0000 | 0 | 0.3186 | 9 |
+| noise-d5-p0.5 | 25 | 0.5859 | 0.0000 | 2 / None / quadrature | 0.2693 | 0 | 0.0000 | 0 | 0.4906 | 14 |
+| noise-d5-p0.9 | 25 | 1.3978 | 0.0000 | 2 / None / quadrature | 0.3138 | 0 | 0.0000 | 0 | 1.2896 | 9 |
+| thermal-d5-b2.0 | 25 | 0.5109 | 0.0000 | 2 / None / quadrature | 0.2329 | 0 | 0.0000 | 0 | 0.2827 | 11 |
+| thermal-d5-b8.0 | 17 | 0.7188 | 0.0000 | 2 / None / quadrature | 0.3108 | 0 | 0.0000 | 0 | 0.5820 | 17 |
+| random-d10-r8 | 8 | 2.2853 | 2.2046 | 6 / 8 / propose | 0.0381 | 90 | – | 0 | 0.0000 | 8 |
+| random-d10-r16 | 16 | 2.0019 | – | – | – | 0 | – | 0 | 0.0000 | 5 |
+| random-d10-r32 | 32 | 1.5478 | 0.6970 | 2 / 3 / quadrature | 0.4789 | 29 | 0.0000 | 0 | 0.0000 | 2 |
+| random-d10-r64 | 64 | 0.8298 | 0.0000 | 2 / 2 / quadrature | 0.4311 | 21 | – | 0 | 0.0000 | 5 |
+| random-d10-r100 | 100 | 0.2907 | – | – | – | 0 | – | 0 | 0.0000 | 6 |
+| filtered-d10-s0.3 | 100 | 1.4379 | – | – | – | 0 | – | 0 | 1.3947 | 23 |
+| filtered-d10-s1.0 | 100 | 1.1158 | – | – | – | 0 | – | 0 | 0.9996 | 39 |
+| noise-d10-p0.2 | 100 | 0.2716 | – | – | – | 0 | – | 0 | 0.1427 | 22 |
+| noise-d10-p0.5 | 100 | 1.1219 | – | – | – | 0 | – | 0 | 1.0128 | 22 |
+| noise-d10-p0.9 | 100 | 2.3159 | – | – | – | 0 | – | 0 | 2.2790 | 21 |
+| thermal-d10-b2.0 | 100 | 0.6979 | – | – | – | 0 | – | 0 | 0.0000 | 3 |
+| thermal-d10-b8.0 | 37 | 0.9332 | 0.0000 | 2 / None / quadrature | 0.4186 | 0 | 0.0000 | 0 | 0.8860 | 33 |
+| iso_pert-d20-e0.1 | 400 | 1.7608 | – | – | – | 0 | – | 0 | 1.7043 | 67 |
+| werner_pert-d20-e0.1 | 400 | 0.3772 | – | – | – | 0 | – | 0 | 0.0000 | 11 |
+| random-d20-r8 | 8 | 3.4316 | 3.3690 | 6 / 8 / propose | 0.0364 | 92 | – | 0 | – | 0 |
+| random-d20-r16 | 16 | 3.3211 | 3.0765 | 4 / 5 / propose | 0.1081 | 269 | – | 0 | 0.0000 | 9 |
+| random-d20-r32 | 32 | 3.1178 | 2.2839 | – | – | 43 | 2.3808 | 77 | 0.0000 | 8 |
+| random-d20-r64 | 64 | 2.7851 | 1.3168 | 2 / 2 / quadrature | 0.5289 | 9 | – | 0 | 0.0000 | 6 |
+| random-d20-r400 | 400 | 0.5616 | – | – | – | 0 | – | 0 | 0.0000 | 10 |
+| filtered-d20-s0.3 | 400 | 1.9764 | – | – | – | 0 | – | 0 | 1.9306 | 82 |
+| filtered-d20-s1.0 | 400 | 1.6039 | – | – | – | 0 | – | 0 | 1.4977 | 72 |
+| noise-d20-p0.2 | 400 | 0.5517 | – | – | – | 0 | – | 0 | 0.4339 | 82 |
+| noise-d20-p0.5 | 400 | 1.6931 | – | – | – | 0 | – | 0 | 1.6113 | 89 |
+| noise-d20-p0.9 | 400 | 3.1927 | – | – | – | 0 | – | 0 | 3.1559 | 77 |
+| thermal-d20-b2.0 | 400 | 0.7973 | – | – | – | 0 | – | 0 | 0.0000 | 9 |
+| thermal-d20-b8.0 | 124 | 1.4299 | – | – | – | 0 | – | 0 | 0.9507 | 42 |
+| shared-d20-r400 | 400 | 0.5575 | – | – | – | 0 | – | 0 | 0.0000 | 6 |
+
+## Upper endpoints recomputed with al-fast round 2 (adaptive atoms, 10-minute cap)
+
+| Instance | Rank | U before | U adaptive (checked) | Atoms | Seconds | Used |
+|---|---:|---:|---:|---:|---:|:-:|
+| random-d20-r32 | 32 | 3.1341 | 3.1178 | 480 | 22 | yes |
+| random-d20-r64 | 64 | 2.8257 | 2.7851 | 988 | 46 | yes |
+| noise-d20-p0.9 | 400 | 3.1936 | 3.1927 | 801 | 214 | yes |
+| noise-d20-p0.5 | 400 | 1.7026 | 1.6931 | 801 | 220 | yes |
+| noise-d20-p0.2 | 400 | 0.5517 | 0.5520 | 800 | 192 | no |
+| thermal-d20-b2.0 | 400 | 0.7973 | 0.8007 | 801 | 240 | no |
+| thermal-d20-b8.0 | 120 | 1.4300 | 1.4299 | 481 | 43 | yes |
+| filtered-d20-s0.3 | 400 | 1.9844 | 1.9764 | 800 | 186 | yes |
+| filtered-d20-s1.0 | 400 | 1.6039 | 1.6179 | 801 | 212 | no |
 
 ## Logarithmic product test against its ceiling (random, noise, thermal)
 
@@ -154,9 +215,9 @@ Ceiling: the prover's explicit D(rho || (1-p) rho + p I/n) >= the PPT relative e
 | thermal-d3-b2.0 | 0.2432 | 0.2531 | 1.2042 | 0.2613 |
 | thermal-d3-b8.0 | 0.9542 | 0.9542 | 1.6951 | 0.9582 |
 | random-d5-r2 | 1.1006 | 1.1006 | 2.2035 | 1.4438 |
-| random-d5-r4 | 0.7664 | 0.7014 | 1.5738 | 1.3595 |
-| random-d5-r8 | 0.3536 | 0.3317 | 0.9704 | 0.9626 |
-| random-d5-r16 | 0.1201 | 0.1201 | 0.4066 | 0.4793 |
+| random-d5-r4 | 0.7664 | 0.7068 | 1.5738 | 1.3595 |
+| random-d5-r8 | 0.3536 | 0.3329 | 0.9704 | 0.9626 |
+| random-d5-r16 | 0.1201 | 0.1200 | 0.4066 | 0.4793 |
 | random-d5-r25 | 0.0295 | 0.0295 | 0.1580 | 0.1256 |
 | noise-d5-p0.2 | 0.0252 | 0.0252 | 0.0596 | 0.0663 |
 | noise-d5-p0.5 | 0.3227 | 0.4082 | 0.6188 | 0.5859 |
@@ -165,40 +226,40 @@ Ceiling: the prover's explicit D(rho || (1-p) rho + p I/n) >= the PPT relative e
 | thermal-d5-b2.0 | 0.2566 | 0.2540 | 1.6848 | 0.5109 |
 | thermal-d5-b8.0 | 0.5351 | 0.5351 | 2.3639 | 0.7188 |
 | random-d10-r2 | 1.9165 | 1.9165 | 3.8649 | 2.4927 |
-| random-d10-r4 | 1.4627 | 1.3222 | 2.9653 | 2.4019 |
-| random-d10-r8 | 1.1185 | 1.0409 | 2.2716 | 2.2853 |
-| random-d10-r16 | 0.7629 | 0.6965 | 1.6388 | 2.0019 |
-| random-d10-r32 | 0.4045 | 0.3722 | 0.9748 | 1.5478 |
-| random-d10-r64 | 0.1236 | 0.1235 | 0.4593 | 0.8298 |
+| random-d10-r4 | 1.4627 | 1.3128 | 2.9653 | 2.4019 |
+| random-d10-r8 | 1.1185 | 0.9940 | 2.2716 | 2.2853 |
+| random-d10-r16 | 0.7629 | 0.6982 | 1.6388 | 2.0019 |
+| random-d10-r32 | 0.4045 | 0.3793 | 0.9748 | 1.5478 |
+| random-d10-r64 | 0.1236 | 0.1236 | 0.4593 | 0.8298 |
 | random-d10-r100 | 0.0364 | 0.0364 | 0.2158 | 0.2907 |
 | noise-d10-p0.2 | 0.1203 | 0.1203 | 0.2484 | 0.2716 |
 | noise-d10-p0.5 | 0.7219 | 0.7962 | 1.2614 | 1.1219 |
 | noise-d10-p0.9 | 1.9122 | 1.9484 | 3.4863 | 2.3159 |
 | thermal-d10-b0.5 | 0.0122 | 0.0122 | 0.1332 | 0.0438 |
-| thermal-d10-b2.0 | 0.3580 | 0.3283 | 2.4183 | 0.6979 |
+| thermal-d10-b2.0 | 0.3580 | 0.3288 | 2.4183 | 0.6979 |
 | thermal-d10-b8.0 | 0.8237 | 0.8237 | 4.3557 | 0.9332 |
 | random-d20-r2 | 2.9985 | 2.9985 | 4.9194 | 3.6051 |
 | random-d20-r4 | 2.1594 | 2.1291 | 4.3011 | 3.5029 |
-| random-d20-r8 | 1.2398 | 1.7744 | 3.5736 | 3.4316 |
-| random-d20-r16 | 1.4745 | 1.4337 | 2.9011 | 3.3211 |
-| random-d20-r32 | 1.0968 | 1.0600 | 2.2635 | 3.1341 |
-| random-d20-r64 | 0.7466 | 0.6964 | 1.6231 | 2.8257 |
+| random-d20-r8 | 1.2398 | 1.7964 | 3.5736 | 3.4316 |
+| random-d20-r16 | 1.4745 | 1.4318 | 2.9011 | 3.3211 |
+| random-d20-r32 | 1.0968 | 1.0511 | 2.2635 | 3.1178 |
+| random-d20-r64 | 0.7466 | 0.6974 | 1.6231 | 2.7851 |
 | random-d20-r400 | 0.0381 | 0.0381 | 0.2193 | 0.5616 |
 | noise-d20-p0.2 | 0.2641 | 0.3223 | 0.4666 | 0.5517 |
-| noise-d20-p0.5 | 1.1563 | 1.3188 | 1.9114 | 1.7026 |
-| noise-d20-p0.9 | 2.7064 | 2.5854 | 4.7282 | 3.1936 |
+| noise-d20-p0.5 | 1.1563 | 1.3188 | 1.9114 | 1.6931 |
+| noise-d20-p0.9 | 2.7064 | 2.5854 | 4.7282 | 3.1927 |
 | thermal-d20-b0.5 | 0.0071 | 0.0071 | 0.1622 | 0.0493 |
-| thermal-d20-b2.0 | 0.3888 | 0.3214 | 2.8425 | 0.7973 |
-| thermal-d20-b8.0 | 0.8921 | 0.8215 | 5.7580 | 1.4300 |
+| thermal-d20-b2.0 | 0.3888 | 0.3236 | 2.8425 | 0.7973 |
+| thermal-d20-b8.0 | 0.8921 | 0.8215 | 5.7580 | 1.4299 |
 
 ## Gold and silver counts
 
 | d | Instances | Gold | Silver (incl. gold) | Violations |
 |---:|---:|---:|---:|---:|
-| 3 | 26 | 23 | 26 | 0 |
-| 5 | 28 | 19 | 25 | 0 |
-| 10 | 30 | 18 | 22 | 0 |
-| 20 | 30 | 16 | 20 | 0 |
+| 3 | 26 | 24 | 26 | 0 |
+| 5 | 28 | 19 | 26 | 0 |
+| 10 | 30 | 21 | 25 | 0 |
+| 20 | 31 | 19 | 25 | 0 |
 
 ## Pareto frontier per class and size
 
@@ -206,46 +267,47 @@ Each entry: member, mean value over the class instances, mean seconds. A member 
 
 | Class | d | Frontier (member: mean L / mean s) |
 |---|---:|---|
-| blocks | 3 | locc_blocks: 0.234 / 5 |
-| filtered | 3 | caf: 0.305 / 0.00016 |
-| iso_pert | 3 | caf: 0.532 / 0.00032 |
-| iso_rot | 3 | cond: 0.344 / 0.0005; caf: 0.683 / 0.14 |
-| noise | 3 | caf: 0.242 / 0.00011; prover_roof: 0.248 / 0.014 |
-| ppt | 3 | caf: 0.012 / 0.00025; moment_floor: 0.207 / 7 |
-| random | 3 | caf: 0.214 / 0.00022; prover_roof: 0.229 / 0.024; moment_floor: 0.328 / 42 |
-| thermal | 3 | subspace_overlap: 0.000 / 9.8e-05; purity2: 0.000 / 0.00014; caf: 0.365 / 0.00021; cond: 0.399 / 0.00034; prover_roof: 0.403 / 0.019 |
-| werner_pert | 3 | caf: 0.130 / 0.00018; frame_werner: 0.405 / 0.0023 |
-| werner_rot | 3 | caf: 0.171 / 0.00027; frame_werner: 0.517 / 0.0019 |
-| blocks | 5 | locc_blocks: 0.564 / 8.5 |
-| filtered | 5 | caf: 0.574 / 0.00061 |
-| iso_pert | 5 | caf: 0.889 / 0.00037 |
-| iso_rot | 5 | cond: 0.518 / 0.00048; caf: 1.045 / 0.17 |
-| noise | 5 | caf: 0.535 / 0.00057; prover_roof: 0.538 / 0.09 |
-| ppt | 5 | caf: 0.007 / 0.00076; moment_floor: 0.209 / 5.9 |
-| random | 5 | caf: 0.301 / 0.00061; subspace_overlap: 0.327 / 0.00069; purity2: 0.432 / 0.0014; prover_roof: 0.457 / 0.064; log_product: 0.474 / 0.25; moment_floor: 0.720 / 74 |
-| thermal | 5 | subspace_overlap: 0.000 / 0.00021; caf: 0.235 / 0.00054; prover_roof: 0.266 / 0.1; log_product: 0.267 / 0.28 |
-| werner_pert | 5 | caf: 0.033 / 0.00051; frame_werner: 0.409 / 0.0053 |
-| werner_rot | 5 | caf: 0.045 / 0.00034; frame_werner: 0.517 / 0.0018 |
-| blocks | 10 | locc_blocks: 1.133 / 10 |
-| filtered | 10 | cond: 0.000 / 0.0028; wootters_pairs: 0.224 / 0.003; caf: 1.099 / 0.0051 |
-| iso_pert | 10 | wootters_pairs: 0.032 / 0.0025; continuity: 0.206 / 0.0069; caf: 1.420 / 0.0074 |
-| iso_rot | 10 | cond: 0.763 / 0.002; caf: 1.560 / 0.53 |
-| noise | 10 | cond: 0.552 / 0.003; caf: 0.953 / 0.0071; prover_roof: 0.955 / 0.71 |
-| ppt | 10 | locc_blocks: 0.207 / 45 |
-| random | 10 | cond: 0.480 / 0.0027; caf: 0.487 / 0.0055; subspace_overlap: 0.571 / 0.0057; prover_roof: 0.787 / 0.47; purity2: 0.960 / 0.6; moment_floor: 1.222 / 38 |
-| thermal | 10 | subspace_overlap: 0.000 / 0.0011; cond: 0.275 / 0.0033; prover_roof: 0.388 / 0.68; log_product: 0.398 / 6.2 |
-| werner_pert | 10 | wootters_bases: 0.000 / 0.0027; cond: 0.000 / 0.0029; wootters_pairs: 0.000 / 0.0034; caf: 0.005 / 0.0063; continuity: 0.030 / 0.0067; frame_werner: 0.411 / 0.012; frame_werner+: 0.411 / 3.4 |
-| werner_rot | 10 | wootters_bases: 0.000 / 0.0022; wootters_pairs: 0.000 / 0.0023; cond: 0.000 / 0.003; continuity: 0.183 / 0.0051; frame_werner: 0.517 / 0.0094 |
-| blocks | 20 | cond: 0.445 / 0.054; caf: 0.747 / 0.13; locc_blocks: 1.660 / 10 |
-| filtered | 20 | cond: 0.000 / 0.067; wootters_pairs: 0.249 / 0.072; caf: 1.538 / 0.17 |
-| iso_pert | 20 | cond: 0.000 / 0.039; wootters_pairs: 0.049 / 0.05; frame_iso: 1.942 / 0.091; caf: 1.942 / 0.098 |
-| iso_rot | 20 | cond: 1.016 / 0.033; frame_iso: 2.082 / 0.066; caf: 2.082 / 1.1; filter_caf: 2.082 / 10 |
-| noise | 20 | cond: 0.804 / 0.053; frame_iso: 1.402 / 0.13; caf: 1.411 / 0.13 |
-| ppt | 20 | locc_blocks: 0.207 / 90 |
-| random | 20 | cond: 0.955 / 0.059; subspace_overlap: 1.273 / 0.17; purity2: 2.129 / 1.6 |
-| thermal | 20 | cond: 0.275 / 0.041; prover_roof: 0.383 / 8; log_product: 0.429 / 93 |
-| werner_pert | 20 | cond: 0.000 / 0.048; wootters_bases: 0.000 / 0.049; wootters_pairs: 0.000 / 0.056; caf: 0.001 / 0.12; frame_werner: 0.414 / 0.12; frame_werner+: 0.414 / 1.2 |
-| werner_rot | 20 | subspace_overlap: 0.333 / 0.031; frame_werner: 0.517 / 0.063; frame_werner+: 0.517 / 1.4 |
+| blocks | 3 | locc_blocks: 0.234 / 15 |
+| filtered | 3 | caf: 0.305 / 0.00023 |
+| iso_pert | 3 | caf: 0.532 / 0.00014 |
+| iso_rot | 3 | caf: 0.683 / 0.00015 |
+| noise | 3 | caf: 0.242 / 0.00012; prover_roof: 0.248 / 0.018 |
+| ppt | 3 | caf: 0.012 / 0.00017; filter_caf: 0.012 / 12; moment_floor: 0.207 / 13 |
+| random | 3 | caf: 0.214 / 0.00011; prover_roof: 0.229 / 0.014; moment_floor: 0.328 / 59 |
+| thermal | 3 | subspace_overlap: 0.000 / 5e-05; purity2: 0.000 / 7e-05; caf: 0.365 / 0.00012; cond: 0.399 / 0.00017; prover_roof: 0.403 / 0.014 |
+| werner_pert | 3 | wootters_pairs: 0.000 / 7.5e-05; continuity: 0.000 / 8.8e-05; caf: 0.130 / 0.00016; frame_werner: 0.405 / 0.0012 |
+| werner_rot | 3 | caf: 0.171 / 0.00014; frame_werner: 0.517 / 0.00079 |
+| blocks | 5 | locc_blocks: 0.564 / 30 |
+| filtered | 5 | caf: 0.574 / 0.00019; rankone: 0.575 / 9 |
+| iso_pert | 5 | caf: 0.889 / 0.0002 |
+| iso_rot | 5 | caf: 1.045 / 0.0002 |
+| noise | 5 | caf: 0.535 / 0.00018; prover_roof: 0.538 / 0.041; rankone: 0.593 / 7.9 |
+| ppt | 5 | caf: 0.007 / 0.00013; filter_caf: 0.007 / 2.7; moment_floor: 0.209 / 8 |
+| random | 5 | caf: 0.301 / 0.00016; subspace_overlap: 0.327 / 0.00019; purity2: 0.432 / 0.00058; prover_roof: 0.458 / 0.039; log_product: 0.474 / 0.25; moment_floor: 0.720 / 81 |
+| thermal | 5 | subspace_overlap: 0.000 / 0.00012; caf: 0.235 / 0.00018; prover_roof: 0.266 / 0.041; log_product: 0.267 / 0.28; rankone: 0.288 / 9.4 |
+| werner_pert | 5 | wootters_bases: 0.000 / 9e-05; wootters_pairs: 0.000 / 0.0001; continuity: 0.000 / 0.00013; caf: 0.033 / 0.00017; frame_werner: 0.409 / 0.0012 |
+| werner_rot | 5 | caf: 0.045 / 0.0002; frame_werner: 0.517 / 0.00077 |
+| blocks | 10 | locc_blocks: 1.133 / 52 |
+| filtered | 10 | cond: 0.000 / 0.00095; wootters_pairs: 0.224 / 0.0013; caf: 1.099 / 0.0023; rankone: 1.197 / 31 |
+| iso_pert | 10 | wootters_pairs: 0.032 / 0.0018; continuity: 0.206 / 0.0045; caf: 1.420 / 0.0048 |
+| iso_rot | 10 | cond: 0.763 / 0.0016; caf: 1.560 / 0.34 |
+| noise | 10 | cond: 0.552 / 0.00058; caf: 0.953 / 0.0018; prover_roof: 0.955 / 0.16; rankone: 1.145 / 22 |
+| ppt | 10 | log_product: 0.000 / 1.9; moment_floor: 0.035 / 19; locc_blocks: 0.207 / 59 |
+| random | 10 | cubic_floor: 0.000 / 0.00043; cond: 0.480 / 0.0014; subspace_overlap: 0.571 / 0.0029; purity2: 0.960 / 0.34; moment_floor: 1.274 / 45 |
+| thermal | 10 | cond: 0.275 / 0.00071; prover_roof: 0.388 / 0.21; log_product: 0.398 / 6.2 |
+| werner_pert | 10 | cond: 0.000 / 0.0022; wootters_pairs: 0.000 / 0.0025; wootters_bases: 0.000 / 0.0025; caf: 0.005 / 0.0046; continuity: 0.030 / 0.006; frame_werner: 0.411 / 0.009; frame_werner+: 0.411 / 2.8 |
+| werner_rot | 10 | wootters_bases: 0.000 / 0.0013; wootters_pairs: 0.000 / 0.0015; cond: 0.000 / 0.002; continuity: 0.183 / 0.0036; frame_werner: 0.517 / 0.0058 |
+| blocks | 20 | locc_blocks: 1.660 / 61 |
+| filtered | 20 | cond: 0.000 / 0.024; wootters_pairs: 0.249 / 0.038; frame_iso: 1.536 / 0.063; caf: 1.538 / 0.065; rankone: 1.714 / 77 |
+| iso_pert | 20 | cond: 0.000 / 0.042; wootters_pairs: 0.049 / 0.042; caf: 1.942 / 0.094 |
+| iso_rot | 20 | cond: 1.016 / 0.032; frame_iso: 2.082 / 0.072; caf: 2.082 / 2.2 |
+| noise | 20 | cond: 0.804 / 0.027; frame_iso: 1.402 / 0.063; caf: 1.411 / 0.077; rankone: 1.734 / 83 |
+| ppt | 20 | moment_floor: 0.000 / 0.44; log_product: 0.000 / 59; locc_blocks: 0.207 / 1.1e+02 |
+| random | 20 | cond: 0.955 / 0.027; subspace_overlap: 1.273 / 0.069; purity2: 2.129 / 0.53; moment_floor: 2.160 / 63 |
+| shared | 20 | wootters_pairs: 0.000 / 0.011; cond: 0.000 / 0.016; wootters_bases: 0.000 / 0.018; caf: 0.005 / 0.037; prover_roof: 0.037 / 2.4; log_product: 0.037 / 6.6 |
+| thermal | 20 | cond: 0.275 / 0.023; prover_roof: 0.384 / 4.7; log_product: 0.429 / 93 |
+| werner_pert | 20 | wootters_bases: 0.000 / 0.024; cond: 0.000 / 0.037; wootters_pairs: 0.000 / 0.039; frame_werner+: 0.307 / 0.066; frame_werner: 0.414 / 0.084 |
+| werner_rot | 20 | subspace_overlap: 0.333 / 0.029; frame_werner+: 0.517 / 0.076; frame_werner: 0.517 / 0.097 |
 
 ## Loss at the atoms (floors), mean over each class
 

@@ -1167,7 +1167,7 @@ def documents() -> list[tuple[str, Path, str]]:
 
 
 # the native documents of print/render/render.mjs (DOCS[name].src)
-NATIVE = {"rebit-paper": "rebit/paper.md", "rebit-summary": "rebit/summary.md",
+NATIVE = {"rebit-paper": "rebit/paper.md", "rebit-summary": "rebit/summary.md", "algorithm-summary": "algorithm/summary.md",
           "native-fixture": "print/test/fixtures/native/fixture.md",
           "layout-fixture": "print/test/fixtures/layout/layout.md"}
 TEST_DOCS = ("native-fixture", "layout-fixture")   # checked only when their HTML has been built

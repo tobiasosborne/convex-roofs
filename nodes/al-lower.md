@@ -1,7 +1,7 @@
 ---
 id: "al-lower"
 title: "Lower certificates from local information"
-status: "draft"
+status: "accepted"
 depends: "[al-simplex]{.node}, [rf-duality]{.node}, [rf-continuity]{.node}, [bo-lift]{.node}, [bo-twobody]{.node}, [bo-gap]{.node}, [bo-lastparticle]{.node}"
 source: "nodes/al-lower.md"
 ---

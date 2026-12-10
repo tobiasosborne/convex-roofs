@@ -1,7 +1,7 @@
 ---
 id: "al-fast"
 title: "A fast solver for the entanglement of formation at large dimension"
-status: "draft"
+status: "accepted"
 depends: "[al-simplex]{.node}, [al-lower]{.node}, [al-smoothed]{.node}, [rf-duality]{.node}, [qb-formation]{.node}, [rb-closed]{.node}, [rb-toeplitz]{.node}, [rb-beyond]{.node}"
 source: "nodes/al-fast.md"
 ---

@@ -4,7 +4,7 @@
 #   bin/roofs-pdf <doc>… | --all [--single] [--proof] [--strict] [--tolerant] [--skip-md] [--skip-html]
 #
 #   <doc>        dictionary | nodes | summary | plan | overview      (nodes writes nodes-<family>.pdf for each family)
-#                rebit-paper | rebit-summary                          (native house Markdown)
+#                rebit-paper | rebit-summary | algorithm-summary      (native house Markdown)
 #                native-fixture | layout-fixture                     (the test documents; never in --all)
 #   --single     also the single-file page print/out/artifacts/<doc>.html (print/single.mjs), checked
 #                against its contract (print/check/single.mjs)
@@ -37,8 +37,8 @@ for a in "$@"; do
     --skip-html) skiphtml=1 ;;
     -h|--help) sed -n '2,27p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
     --*) echo "roofs-pdf: unknown flag $a" >&2; exit 2 ;;
-    dictionary|nodes|summary|plan|overview|rebit-paper|rebit-summary|native-fixture|layout-fixture) docs+=("$a") ;;
-    *) echo "roofs-pdf: unknown document '$a' (dictionary, nodes, summary, plan, overview, rebit-paper, rebit-summary, native-fixture, layout-fixture)" >&2; exit 2 ;;
+    dictionary|nodes|summary|plan|overview|rebit-paper|rebit-summary|algorithm-summary|native-fixture|layout-fixture) docs+=("$a") ;;
+    *) echo "roofs-pdf: unknown document '$a' (dictionary, nodes, summary, plan, overview, rebit-paper, rebit-summary, algorithm-summary, native-fixture, layout-fixture)" >&2; exit 2 ;;
   esac
 done
 if (( ! all )) && (( ${#docs[@]} == 0 )); then
@@ -123,7 +123,7 @@ done < <(node print/build.mjs "${args[@]}" --list)
 # the single-file pages, and their contract
 if (( single )); then
   sdocs=("${docs[@]-}")
-  (( all )) && sdocs=($(for d in rebit-paper rebit-summary; do [[ -f print/build/print/$d.html ]] && echo $d; done))
+  (( all )) && sdocs=($(for d in rebit-paper rebit-summary algorithm-summary; do [[ -f print/build/print/$d.html ]] && echo $d; done))
   files=()
   for d in "${sdocs[@]}"; do
     [[ -n "$d" ]] || continue

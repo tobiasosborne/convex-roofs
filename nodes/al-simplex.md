@@ -1,7 +1,7 @@
 ---
 id: "al-simplex"
 title: "Pricing a pure state"
-status: "draft"
+status: "accepted"
 depends: "[rf-duality]{.node}, [rf-continuity]{.node}, [bo-lift]{.node}, [rf-flat]{.node}, [rb-toeplitz]{.node}, [rb-analysis]{.node}, [rb-beyond]{.node}, [qb-formation]{.node}"
 source: "nodes/al-simplex.md"
 ---

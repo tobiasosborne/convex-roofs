@@ -252,3 +252,121 @@ I did not regenerate the preparations with `frontier.py`, or run any script that
    13 bits off-law at t = 10⁻². On weak supports, use geometric bins or al-lower Statement 9.
 4. **Do not use ε_{k,N} to choose N at these sizes.** It is 2 (vacuous) until N > 1.7(r−1)k. Use
    the measured elevation gains and a validated ray replay instead.
+
+---
+
+# Round 2 (whole node, commit a0a96c8; responses `al-copies-F-response.md`, `al-copies-G-response.md`)
+Reviewer: Claude Opus 5.5
+Verdict: **FIX NEEDED**: one major (the new preflight, as implemented, rejects the node's own
+winning designs). Everything else from both round-1 reviews is resolved.
+
+**In one paragraph.**
+- *Labels:* "validated" now covers every binary64 number; "proved" appears only for a statement.
+  Lower ends are rounded down everywhere I looked, including the three corrected values.
+- *The chord bound* is now proved in the node, correctly, and the rank-64 number replays.
+- *G's refined 20% noise ceiling* is still a proved bound, and a 641-start search stays below it.
+- *The preflight* is stated as part of the method and is tested. But its arithmetic forecast
+  overestimates the real allowance by a factor of 10⁴ to 10⁸. With the default settings it rejects
+  every polynomial that won a gold or silver row at ranks 5, 6, 8 and 16. Those rows replay only
+  with `--archived`.
+
+## Major
+
+**R2-M1. The preflight's arithmetic forecast is so conservative that it switches the method off.**
+I compared `forecast(20, r, k, N)` against the arithmetic allowances actually recorded by the same
+runs (`levels.json`, `stream.json`; `r2/gate_frontier.log`):
+
+| rank, degree, N | forecast Σ\|c_j\|e_j | actual allowance | passes width .2 (≤ .05) |
+|---|---:|---:|:---:|
+| 5, 8, 12 | 4.6e4 | 6.7e-4 | no |
+| 6, 8, 10 | 1.1e5 | 1.2e-3 | no |
+| 8, 6, 8 | 50 | 2.7e-5 | no |
+| 16, 4, 5 | 0.085 | 4.8e-6 | no |
+| 12, 4, 5 | 0.028 | 4.5e-7 | yes (fails a gold budget) |
+| 32 and 64, 2 | ≤ 1.5e-4 | ≤ 6e-8 | yes |
+
+The gate is on by default (`pricing.py`, `width=.2`). Off the archived path it would therefore:
+- route ranks 5, 6 and 8 to a lower degree or to the top-weight-and-tail fallback;
+- never reproduce the gold rows.
+
+No screened run exists (`runs/al-copies/screened.json` is absent). The text says "The preflight
+can reject a useful design"; in fact it rejects every useful design above degree four.
+
+*Fix (cheap):* gate on the **actual** coefficient error of the native operator, which the code
+computes before any elevation (`ve` and `er` in `pricing.run`). Alternatively, calibrate `e_j` on
+one built native moment. Keep the loss tests as they are: they work. Then run the screened path
+once on the frontier and report that it reproduces the table.
+
+## What is resolved
+
+- **Labels (F-M1, G-M1).**
+  - The heading, table headers, figure legend, loss column and noisy-state table all say
+    "validated".
+  - "Proved" survives only as "(proved)" on the chord statement.
+  - "Certificate" remains as the name of a construction, which is fine.
+  - Displayed lower ends are rounded down: 1.37979, 3.32589, 2.74474, 1.79475, 1.88240, .90571.
+  - Widths are from unrounded endpoints, rounded up.
+  - Nit: the rank-64 relative width is shown as 51.29% for 51.281%. That is conservative, but the
+    other rows use nearest rounding.
+- **F-M2 (weak spectra), text.**
+  - The stress paragraph now reports the guarded off-law losses at all three tails: 13.0, .0506
+    and .0217 bits.
+  - It also reports the coefficient sizes with exact nodes (1.65e16, 1.63e26, 1.63e36).
+  - The preflight paragraph and coder item 1 make the gate part of the method.
+  - Tested: `test_preflight_routes_ill_conditioned_and_off_law_candidates` covers coefficient
+    growth, a guarded design losing more than 12 bits off-law, and the fallback route.
+  - My own stress laws all reach the fallback: one dominant weight with a ramp or a two-level tail,
+    t from 10⁻¹ to 10⁻⁶, two atoms each. That is correct, though given R2-M1 it is not informative.
+- **Chord bound (my round-1 minor 2).**
+  - The node now proves it directly (no citation needed). The minimisers of H + bP are uniform on
+    their support. The proof gives at most two distinct positive values by the shape of the
+    derivative, and a repeated small value fails the exchange second derivative. Along the
+    m-large-plus-one-small curve the second derivative increases and the first derivative vanishes
+    at the right end, so the minimum is at an end.
+  - I checked each step. `purity.chord` takes the maximum of the outward-rounded segment lines.
+  - Replay: cap 0.391788026806 gives 1.3797996787, which equals the stored and frontier value.
+    Displayed 1.37979.
+- **G's free improvement (20% noise).** The refined ceiling 0.0097093 is the same `ceiling`
+  enclosure at grid 181 × 640, inside its supported range (nt ≤ 2000). Its validity does not
+  depend on the grid:
+  - concave tangent bounds for the ordinary coordinates;
+  - √x ≤ (x + m)/(2√m) and a convex endpoint maximum for the exceptional one;
+  - spacing²/4 for the u grid;
+  - the new runtime check on the summation scale.
+
+  So it is a proved bound, not just a finer evaluation. A 641-start search over labelled Schmidt
+  probabilities reaches 0.0094674, below the ceiling (slack 2.4e-4; top probability 0.837). The
+  lower-end update is valid: the archived outward L plus the old penalty minus the new ceiling,
+  rounded down. It gives 2.744747658 (shown 2.74474) and 3.325896982 (3.32589).
+- **Minors.**
+  - Mine, 1–9: all done. These cover the Gauss–Radau name and the restricted optimality claim, the
+    trivial a priori bound at the frontier levels, vocabulary, roundings, 2r + 1 columns, the
+    degree-eight allowances (.000665, .001164), the split-Gram constant, and the columns summing to
+    the width.
+  - G's, 1–11: all done except one small leftover. The noisy-state table does not repeat that its
+    widths come from unrounded endpoints. The frontier section says it; add one clause there.
+- **Diff against de75c4f.** Every changed number is announced in the text or the responses:
+  - r64 L, width and %;
+  - 5% and 20% L and width;
+  - three roundings;
+  - column counts.
+
+  `frontier.json` and `fullrank.json` change exactly those fields. No statement changed silently.
+  The statements gained hypotheses and definitions (Statement 8's feasibility and transverse
+  hypothesis; the code note) but no new claims.
+- **Tests.** `pytest test/al-copies test/al-noise`: **27 passed**.
+
+## Not checked
+
+- The new `al-noise` node and `src/al-noise/` (outside this review).
+- Statement 8's new wording, beyond reading it.
+- G's rounding-allowance paragraph (G round 1, minor 2), beyond reading that the runtime scale check
+  exists.
+- Whether, after an R2-M1 fix, the screened path reproduces the frontier. That is the run to ask
+  for.
+
+## For the coder, now
+
+1. Replace the forecast in the gate with the native operator's computed error, or calibrate it.
+   Then run `pricing.py` without `--archived` on the frontier cases and store `screened.json`.
+2. Nothing else blocks acceptance.

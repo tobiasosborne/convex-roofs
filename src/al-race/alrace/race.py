@@ -136,7 +136,7 @@ def gen_filter_caf(state, rng):
 
 def race(state, U=None, time_limit=30.0, tol=1e-4, recurse=True, ensemble=None,
          use_optimised=True, verbose=False, depth=0, max_chart_rank=3, chart_time=60.0,
-         moment_side=2000):
+         moment_side=2000, heavy_time=0.0):
     t_start = time.perf_counter()
     rng = np.random.default_rng(2026)
     hist, times, results = [], {}, {}
@@ -192,7 +192,8 @@ def race(state, U=None, time_limit=30.0, tol=1e-4, recurse=True, ensemble=None,
                 sub_ens = (wb / wb.sum(), Vb)
             rr = race(sub, U=None, time_limit=max(15.0 if sub_ens is not None else 2.0, time_limit * p / 2), tol=tol,
                       recurse=False, depth=depth + 1, use_optimised=use_optimised,
-                      ensemble=sub_ens, moment_side=moment_side)
+                      ensemble=sub_ens, moment_side=moment_side,
+                      heavy_time=max(60.0, heavy_time * p) if heavy_time > 0 else 0.0)
             tot += p * rr["L"]
             parts.append((p, (dk, dl), rr["L"], rr["by"]))
         r = B.Result("locc_blocks", tot * (1 - 1e-12), time=time.perf_counter() - t0, record=dict(
@@ -242,6 +243,51 @@ def race(state, U=None, time_limit=30.0, tol=1e-4, recurse=True, ensemble=None,
         except Exception:
             pass
 
+    # nodes/al-copies.md, with their own budget `heavy_time` (seconds, on top of time_limit):
+    # (i) the copies floor (quadrature or al-lower nodes, refitted field, copies above the degree,
+    # packed last copy; purity retune at degree 2), screened by the loss at the atoms;
+    # (ii) the cubic with a spectral ceiling (rank 17-40); (iii) the rank-one full-space
+    # certificate (any rank). Each runs only while the gap is open and the budget lasts.
+    if heavy_time > 0 and dA == dB:
+        t_h = time.perf_counter()
+
+        def heavy_left():
+            return heavy_time - (time.perf_counter() - t_h)
+
+        def solved():          # the heavy members stop at gold (they are for open instances)
+            return U is not None and gold(best.value, U)
+        if ensemble is not None and 2 <= rank <= 64:
+            from . import copies, moments
+            try:
+                S = moments.setup(state, ensemble, rank)
+            except Exception:
+                S = None
+            if S is not None:
+                for cfg in copies.race_plan(rank):
+                    if solved() or heavy_left() < cfg["est"]:
+                        continue
+                    try:
+                        r = copies.copies_floor(state, ensemble, cfg["degree"], cfg["N"],
+                                                refit_iters=cfg["refit"], packed_last=cfg["packed"], S=S,
+                                                screen_tol=None if U is None else U - best.value,
+                                                node_rule=cfg["nodes"])
+                    except Exception as e:
+                        r = B.Result("copies_floor", 0.0, record=dict(error=str(e)[:300], **cfg))
+                    r.record["config"] = cfg
+                    offer("copies_floor", r)
+                if 17 <= rank <= 40 and not solved() and heavy_left() > 200:
+                    try:
+                        offer("cubic_floor", copies.cubic_floor(state, ensemble, S=S))
+                    except Exception:
+                        pass
+        if not solved() and heavy_left() > 30:
+            from .rankone import rankone_lower
+            try:
+                offer("rankone", rankone_lower(state, ensemble, fit_iters=12,
+                                               time_limit=min(heavy_left(), 300.0), beat=best.value))
+            except Exception:
+                pass
+
     # small rank: exact branch and bound on the rays of the support (needs the upper witness)
     if ensemble is not None and 2 <= rank <= max_chart_rank and not done():
         from .chart import chart_bnb
@@ -284,7 +330,10 @@ def race(state, U=None, time_limit=30.0, tol=1e-4, recurse=True, ensemble=None,
             # improvement per second, with decay so that stalled members lose their turn
             rate[k] = 0.5 * (rate[k] if np.isfinite(rate[k]) else 0.0) + gain / max(r.time, 1e-4) \
                 + 1e-9 * (r.value >= best.value)
-    return dict(L=best.value, by=best.name, record=best.record, times=times, history=hist,
+    heavy = {k: {kk: vv for kk, vv in results[k].record.items() if kk in
+                 ("config", "atom_loss", "best_level", "side", "degree", "node_rule", "B", "best", "levels")}
+             for k in ("copies_floor", "cubic_floor", "rankone") if k in results}
+    return dict(L=best.value, by=best.name, record=best.record, times=times, history=hist, heavy=heavy,
                 members={k: v.value for k, v in results.items()}, presolve=dict(
                     secA=[len(s) for s in pre["secA"]], secB=[len(s) for s in pre["secB"]],
                     local_ranks=pre["local_ranks"], n_blocks=pre["n_blocks"]),

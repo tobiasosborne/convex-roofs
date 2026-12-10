@@ -61,7 +61,7 @@ Values are JSON-style double-quoted strings (valid YAML). Shared macros live in
 **Document numbers** (the identifier box; `DOCS` in `print/render/render.mjs` is the one table,
 and a front-matter `docnumber` that differs is overruled with a warning): dictionary CR 1,
 summary CR 2, node collection CR 3, (CR 4 the survey report, not printed), plan CR 5, overview
-CR 6, the rebit paper CR 7, the rebit summary CR 8. The fixture of the native format is CR 0.
+CR 6, the rebit paper CR 7, the rebit summary CR 8, the algorithm summary CR 9 (`algorithm/summary.md`, document `algorithm-summary`, shape `working`). The fixture of the native format is CR 0.
 
 ## Native documents
 

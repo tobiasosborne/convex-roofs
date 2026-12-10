@@ -7,7 +7,7 @@ import json, os, sys
 from collections import defaultdict
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-TAG = sys.argv[1] if len(sys.argv) > 1 else "-v1"
+TAG = sys.argv[1] if len(sys.argv) > 1 else "-v2"
 DS = (3, 5, 10, 20)
 
 
@@ -69,6 +69,9 @@ best_up = {}
 for r in rows("upper-rows.jsonl"):
     if "U" in r and r["U"] < best_up.get(r["name"], (float("inf"),))[0]:
         best_up[r["name"]] = (r["U"], f"al-fast m={r['m']}")
+for r in rows("upper-adaptive.jsonl"):      # al-fast round 2, adaptive atoms, checked here
+    if r.get("U") is not None and r["U"] < best_up.get(r["name"], (float("inf"),))[0]:
+        best_up[r["name"]] = (r["U"], "al-fast round 2 (adaptive)")
 for r in rows("transport.jsonl"):           # al-lower Statement 13, evaluated column by column
     if r["U_transport"] < best_up.get(r["name"], (float("inf"),))[0]:
         best_up[r["name"]] = (r["U_transport"], "transported preparation")
@@ -82,6 +85,13 @@ for d in DS:
                 r["gap"] = g
                 r["gold"] = g <= 0.05 or g <= 0.02 * r["U"]
                 r["silver"] = g <= 0.2 or g <= 0.1 * r["U"]
+# validation after every merge: L never above the (lowest checked) U nor above a known exact value
+for d in DS:
+    for r in race[d]:
+        if "L" in r and r.get("U") is not None and r["L"] > r["U"] + 1e-9:
+            raise SystemExit(f"violation after merge: {r['name']} L {r['L']} > U {r['U']}")
+        if "L" in r and r.get("exact") is not None and r["L"] > r["exact"] + 1e-9:
+            raise SystemExit(f"violation after merge: {r['name']} L {r['L']} > exact {r['exact']}")
 out = []
 P = out.append
 
@@ -105,7 +115,11 @@ def fU(x, n=4):          # upper endpoints rounded up for display
 P("## Raced interval per instance\n")
 P("`U*`: a lower checked upper endpoint than the suite's default al-fast run: a larger al-fast run "
   "(runs/al-race/upper-rows.jsonl) or, for the perturbed symmetric states, the transported "
-  "preparation of al-lower Statement 13 (runs/al-race/transport.jsonl).\n")
+  "preparation of al-lower Statement 13 (runs/al-race/transport.jsonl). "
+  "`U†`: from al-fast round 2 with the adaptive number of atoms, capped at 10 minutes "
+  "(runs/al-race/upper-adaptive.jsonl). `U‡`: the prover's twirled preparation for a pure state "
+  "with white noise (nodes/al-copies.md, after Statement 9). shared-d20-r400 takes U from the "
+  "coder's stored 59-minute run, checked here (runs/al-race/check_shared.py).\n")
 for d in DS:
     if not race[d]:
         continue
@@ -122,9 +136,46 @@ for d in DS:
                                                      "topk_1", "topk_2", "topk_4")
                 or k.startswith("tau_quad[")}
         bf = min(fams.items(), key=lambda kv: kv[1]) if fams else None
-        P(f"| {r['name']} | {r.get('rank')} | {fL(L)} | {fU(U)}{'*' if 'U_from' in r else ''} | {f(r.get('exact'))} | "
+        src = r.get("U_source") or "upper"
+        uf = r.get("U_from", "")
+        mark = ("†" if uf.startswith("al-fast round 2") else "*") if uf else ("‡" if src.startswith("twirled") else "")
+        P(f"| {r['name']} | {r.get('rank')} | {fL(L)} | {fU(U)}{mark} | {f(r.get('exact'))} | "
           f"{f(r.get('gap'))} | {grade} | {r.get('by')} | "
           + (f"{bf[1]:.4f} ({bf[0]})" if bf else "–") + " |")
+
+# 1a. the al-copies members inside the race
+P("\n## The al-copies members in the race (validated in double precision, under review)\n")
+P("Per instance where a member ran: its proved value and seconds; the copies floor's degree, copies, "
+  "node rule and loss at the atoms. Members stop once the instance is gold.\n")
+P("| Instance | Rank | U | copies_floor | degree / N / nodes | atom loss | s | cubic_floor | s | rankone | s |")
+P("|---|---:|---:|---:|---|---:|---:|---:|---:|---:|---:|")
+for d in DS:
+    for r in race[d]:
+        m, t = r.get("members", {}), r.get("times", {})
+        if not any(k in m for k in ("copies_floor", "cubic_floor", "rankone")):
+            continue
+        cf = (r.get("heavy") or {}).get("copies_floor") or \
+            ((r.get("record") or {}) if r.get("by") == "copies_floor" else {})
+        cfg = cf.get("config") or {}
+        cell = (f"{cfg.get('degree')} / {cf.get('best_level')} / {cfg.get('nodes')}" if cfg else "–")
+        P(f"| {r['name']} | {r.get('rank')} | {fU(r.get('U'))} | {fL(m.get('copies_floor'))} | {cell} | "
+          f"{f(cf.get('atom_loss'))} | {t.get('copies_floor', 0):.0f} | {fL(m.get('cubic_floor'))} | "
+          f"{t.get('cubic_floor', 0):.0f} | {fL(m.get('rankone'))} | {t.get('rankone', 0):.0f} |")
+
+# 1a'. upper endpoints recomputed with al-fast round 2
+ua = rows("upper-adaptive.jsonl")
+if ua:
+    P("\n## Upper endpoints recomputed with al-fast round 2 (adaptive atoms, 10-minute cap)\n")
+    P("| Instance | Rank | U before | U adaptive (checked) | Atoms | Seconds | Used |")
+    P("|---|---:|---:|---:|---:|---:|:-:|")
+    first = {}
+    for r in rows("upper.jsonl"):
+        if "U" in r:
+            first[r["name"]] = r["U"]
+    for r in ua:
+        b0 = first.get(r["name"])
+        P(f"| {r['name']} | {r.get('rank')} | {fU(b0)} | {fU(r.get('U'))} | {r.get('num_atoms', '–')} | "
+          f"{r['wall_s']:.0f} | {'yes' if r.get('U') is not None and (b0 is None or r['U'] < b0) else 'no'} |")
 
 # 1b. the logarithmic product test against its ceiling
 caps = {r["name"]: r["cap"] for r in rows("caps.jsonl")}

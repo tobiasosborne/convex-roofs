@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="357.17pt" height="156pt" viewBox="0 0 357.17 156">
+<title>The open problem: a generic state of full rank</title>
+<desc>The generic full-rank state at local dimension 20. Black: the cost of the best preparation found falls from 1.10 bits with 400 pure states to 0.557 with 12 800 and levels off; the ring is a preparation of 9 600 pure states at 0.5516. Blue: the proved lower end 0.0389, and dashed the ceiling 0.217 that no field of the present family can pass on this state. The stretch between 0.217 and 0.552 is open.</desc>
+<rect x="30" y="105.78" width="231.17" height="16.58" fill="#f2e9da"/>
+<path d="M30,126L261.17,126" fill="none" stroke="#7a756c" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M30,126L30,14" fill="none" stroke="#7a756c" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M27.5,126L30,126" fill="none" stroke="#7a756c" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="25.5" y="128.5" font-size="7" fill="#45423d" text-anchor="end"><tspan font-family="TeX Gyre Schola">0</tspan></text>
+<path d="M27.5,79.33L30,79.33" fill="none" stroke="#7a756c" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="25.5" y="81.83" font-size="7" fill="#45423d" text-anchor="end"><tspan font-family="TeX Gyre Schola">0.5</tspan></text>
+<path d="M27.5,32.67L30,32.67" fill="none" stroke="#7a756c" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="25.5" y="35.17" font-size="7" fill="#45423d" text-anchor="end"><tspan font-family="TeX Gyre Schola">1</tspan></text>
+<path d="M46.47,126L46.47,128.5" fill="none" stroke="#7a756c" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="46.47" y="137" font-size="7" fill="#45423d" text-anchor="middle"><tspan font-family="TeX Gyre Schola">400</tspan></text>
+<path d="M86.16,126L86.16,128.5" fill="none" stroke="#7a756c" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="86.16" y="137" font-size="7" fill="#45423d" text-anchor="middle"><tspan font-family="TeX Gyre Schola">800</tspan></text>
+<path d="M125.85,126L125.85,128.5" fill="none" stroke="#7a756c" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="125.85" y="137" font-size="7" fill="#45423d" text-anchor="middle"><tspan font-family="TeX Gyre Schola">1 600</tspan></text>
+<path d="M165.54,126L165.54,128.5" fill="none" stroke="#7a756c" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="165.54" y="137" font-size="7" fill="#45423d" text-anchor="middle"><tspan font-family="TeX Gyre Schola">3 200</tspan></text>
+<path d="M205.23,126L205.23,128.5" fill="none" stroke="#7a756c" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="205.23" y="137" font-size="7" fill="#45423d" text-anchor="middle"><tspan font-family="TeX Gyre Schola">6 400</tspan></text>
+<path d="M244.92,126L244.92,128.5" fill="none" stroke="#7a756c" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="244.92" y="137" font-size="7" fill="#45423d" text-anchor="middle"><tspan font-family="TeX Gyre Schola">12 800</tspan></text>
+<text x="145.58" y="149" font-size="7" fill="#45423d" text-anchor="middle"><tspan font-family="League Spartan">pure states in the preparation</tspan></text>
+<text x="8" y="10" font-size="7" fill="#45423d" text-anchor="start"><tspan font-family="League Spartan">bits</tspan></text>
+<path d="M46.47,23.74L86.16,57.18L125.85,68.68L165.54,72.59L205.23,73.44L244.92,74.05" fill="none" stroke="#161514" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="46.47" cy="23.74" r="2.1" fill="#161514"/>
+<circle cx="86.16" cy="57.18" r="2.1" fill="#161514"/>
+<circle cx="125.85" cy="68.68" r="2.1" fill="#161514"/>
+<circle cx="165.54" cy="72.59" r="2.1" fill="#161514"/>
+<circle cx="205.23" cy="73.44" r="2.1" fill="#161514"/>
+<circle cx="244.92" cy="74.05" r="2.1" fill="#161514"/>
+<circle cx="228.44" cy="74.52" r="2.6" fill="#fbf5eb" stroke="#161514" stroke-width="1"/>
+<path d="M30,105.78L261.17,105.78" fill="none" stroke="#2f62b3" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2.5 2"/>
+<path d="M30,122.37L261.17,122.37" fill="none" stroke="#2f62b3" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="65.74" y="30.8" font-size="7" fill="#161514" text-anchor="start"><tspan font-family="League Spartan">upper end: the cost of the best preparation found</tspan></text>
+<text x="267.17" y="77.02" font-size="7" fill="#161514" text-anchor="start" font-weight="600"><tspan font-family="TeX Gyre Schola" font-style="italic">U</tspan><tspan font-family="TeX Gyre Schola"> = 0.55161</tspan></text>
+<text x="267.17" y="86.02" font-size="7" fill="#45423d" text-anchor="start"><tspan font-family="League Spartan">9 600 pure states</tspan></text>
+<text x="267.17" y="108.28" font-size="7" fill="#2f62b3" text-anchor="start"><tspan font-family="TeX Gyre Schola">0.217</tspan></text>
+<text x="289.17" y="108.28" font-size="7" fill="#2f62b3" text-anchor="start"><tspan font-family="League Spartan">ceiling of this</tspan></text>
+<text x="289.17" y="116.78" font-size="7" fill="#2f62b3" text-anchor="start"><tspan font-family="League Spartan">family of fields</tspan></text>
+<text x="267.17" y="124.87" font-size="7" fill="#2f62b3" text-anchor="start" font-weight="600"><tspan font-family="TeX Gyre Schola" font-style="italic">L</tspan><tspan font-family="TeX Gyre Schola"> = 0.03890</tspan></text>
+<path d="M146.63,78.52L146.63,102.78" fill="none" stroke="#b7401c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="151.63" y="92.65" font-size="7" fill="#b7401c" text-anchor="start"><tspan font-family="League Spartan">open: no field we know reaches here</tspan></text>
+</svg>

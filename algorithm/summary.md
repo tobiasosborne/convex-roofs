@@ -1,0 +1,169 @@
+---
+title: "Certified intervals for convex roofs"
+subtitle: "The entanglement of formation at local dimension 20, in five pictures"
+pagetitle: "Certified roofs"
+docnumber: "CR 9"
+version: "1.0"
+date: "2026-12-10 (the algorithm strand, at its first stop)"
+---
+
+Two systems of twenty levels each share a mixed state $\rho$, a $400\times400$ matrix. Its
+*entanglement of formation* is the cost of the cheapest way to prepare it from pure states; no
+formula is known beyond two qubits. The algorithm described here returns two numbers,
+$L\le E_F(\rho)\le U$, each with a reason that can be checked without trusting the search that
+found it. Every picture is drawn from stored runs in `runs/`, and every statement says whether its
+node is **accepted** or still **under review**.
+
+![The smallest example, a real qubit, whose pure states form a circle. Black: the cost of each pure state. Blue: a field that stays under the cost. Dots: the two pure states of a preparation of the mixed state $m=0.2+0.6i$. Left: the weights are 0.438 and 0.562; the field misses the cost at the atoms, and the weighted gaps (vermilion) add up to the width. Right: the weights are 0.625 and 0.375; the field touches the cost at both atoms, and the interval closes on the roof, 0.469.](figures/certificate.svg){#fig-certificate}
+
+## The question {.unnumbered #sec-question}
+
+A *preparation* of $\rho$ is a list of pure states $\psi_i$ with probabilities $p_i$ whose mixture
+is $\rho$. A pure state costs its entanglement: the entropy $S(\psi)$, in bits, of what one party
+sees. It is 0 for a product state and $\log_2 20\approx4.32$ at most. The entanglement of
+formation is the cheapest preparation,
+$$
+E_F(\rho)=\min\Bigl\{\textstyle\sum_i p_i\,S(\psi_i)\;:\;\sum_i p_i\,|\psi_i\rangle\langle\psi_i|=\rho\Bigr\},
+$$
+a *convex roof* ([rf-duality]{.node}, **accepted**). The minimum runs over all preparations, of
+any length, and that is what makes it hard.
+
+## A certificate: a preparation above, a field below {.unnumbered #sec-certificate}
+
+**Above.** Any preparation at all gives an upper end $U$, its average cost. Anyone can check it:
+rebuild the mixture, compare it with $\rho$, add up the costs.
+
+**Below.** A *field* is a Hermitian matrix $W$ and a number $e$ with
+$\langle\psi|W|\psi\rangle+e\le S(\psi)$ for every pure state: a linear function that stays under
+the cost (@fig-certificate, blue under black). Average this inequality over any preparation of
+$\rho$. The left side becomes $\operatorname{tr}(W\rho)+e$, whatever the preparation, so
+$$
+L=\operatorname{tr}(W\rho)+e\;\le\;E_F(\rho).
+$$
+The best $e$ for a given $W$ is its *price*, the least of $S(\psi)-\langle\psi|W|\psi\rangle$ over
+all pure states.
+
+**The width is the gap at the atoms.** Subtract: $U-L$ is the average, over the preparation, of
+the gap between the cost and the field at its pure states. The interval closes exactly when the
+field touches the cost at every atom (@fig-certificate, right). The method alternates as the
+simplex method does: fit the field to the current atoms, look for the pure state that undercuts
+it most, add it, repeat. It is proved correct and convergent, and it stops with an interval
+([al-simplex]{.node}, **accepted**).
+
+## The upper end is a search, the lower end needs a proof {.unnumbered #sec-proof}
+
+A search that finds a good preparation has done its job: the preparation speaks for itself. The
+solver is a descent over all preparations with a given number of atoms, adding atoms while that
+helps ([al-fast]{.node}, **accepted**).
+
+The lower end is different. The price of a field is a minimum over *all* pure states, here 400
+complex amplitudes, of a function with many valleys. A search can miss the lowest valley, and then
+$L$ is wrong without any sign of it. So the price must be bounded from below by an argument. That
+is where the work went.
+
+![Left: the entropy term $-x\log_2x$ (black) and polynomials under it that vanish at 0 and touch it at chosen points: degree 2 touching once, degree 4 twice (dots). Right: what each polynomial gives away, on a logarithmic scale, for degrees 2, 4 and 8; the worst loss on $[0,1]$ is 0.154, 0.041 and 0.011 bit. The touching points here were chosen to make that worst loss small; the algorithm fits them to the atoms.](figures/polynomial.svg){#fig-polynomial}
+
+## A polynomial under the entropy makes the price one eigenvalue {.unnumbered #sec-polynomial}
+
+The cost is a sum of one term per Schmidt probability, $S(\psi)=\sum_k g(\lambda_k)$ with
+$g(x)=-x\log_2x$. Put a polynomial $p\le g$ under that term, touching it at a few chosen points
+(@fig-polynomial). Then $\sum_kp(\lambda_k)$ is a polynomial in the amplitudes of $\psi$, and every
+such polynomial is the expectation of one fixed Hermitian matrix $M$ in several identical copies of
+$\psi$:
+$$
+S(\psi)-\langle\psi|W|\psi\rangle\;\ge\;\langle\psi^{\otimes N}|M|\psi^{\otimes N}\rangle\;\ge\;\lambda_{\min}(M).
+$$
+Identical copies live in the symmetric subspace: they are $N$ bosons, with one mode for each
+dimension of the support of $\rho$. **The floor of the price is the lowest energy of $N$ bosons**,
+one eigenvalue problem, and an eigenvalue bound is a proof. This is the Fock space of the thesis
+turned into an algorithm ([al-lower]{.node}, Statement 16, **accepted**).
+
+The matrix has side $\binom{r+N-1}{N}$ for a state of rank $r$. At rank 4 with a polynomial of
+degree 8 and 14 copies that is 680, and the floor takes three seconds. At rank 400 it is out of
+reach, which is why rank is the measure of difficulty below.
+
+What a polynomial gives away at the atoms can be read off before anything expensive is built: no
+field and no number of copies can win it back ([al-lower]{.node}, Statement 9, **accepted**). The
+race uses this as a screen.
+
+## A race of bounds {.unnumbered #sec-race}
+
+No single lower bound wins everywhere, so several run side by side, as in a mixed-integer solver:
+cheap ones first, then time to whichever is improving fastest. Each is valid alone, so the best is
+kept.
+
+- **Symmetry.** For the isotropic and Werner families, rotated locally in any way, explicit finite
+  preparations and matching fields: both ends meet.
+- **Rearranged matrices.** Trace norms of the partial transpose and the realignment bound the
+  formation from below (Chen, Albeverio and Fei): fast, and exact on isotropic states.
+- **The logarithm of a product test.** A positive matrix $T$ with expectation at most 1 on every
+  product state gives the field $\log_2T$; it is positive whenever the partial transpose has a
+  negative eigenvalue.
+- **Blocks.** If local measurements split the state into blocks, each block is bounded alone.
+- **The polynomial floor** above, for states of low rank.
+- **Pure states plus noise.** A field of low rank, priced on the whole space; for a single pure
+  state the price reduces to a problem in the Schmidt probabilities alone.
+
+The first five are in [al-lower]{.node}, **accepted**; the last is [al-copies]{.node} and
+[al-noise]{.node}, **under review**.
+
+![Twenty-five intervals at local dimension 20, each from one input. The bar is the interval on the axis of bits; its width is printed. Ochre: gold. Grey: silver. Open: wide. Rows without a dagger come from accepted nodes.](figures/board.svg){#fig-board}
+
+## Where it stands at local dimension 20 {.unnumbered #sec-board}
+
+@fig-board is the scoreboard: 16 gold, 3 silver, 6 wide. Gold means a width of at most 0.05 bit or
+2 % of the upper end; silver, 0.2 bit or 10 %.
+
+- **Symmetric states** close to within $10^{-8}$ bit.
+- **Random states of rank up to 8** are gold; rank 4 gives $[3.51936,\,3.54228]$ with no
+  branching at all.
+- **One pure state with up to 20 % noise** is gold, for white noise and for noise acting on each
+  party separately.
+- **Cold thermal states** are gold.
+
+The lab's own suite of 31 inputs at this size, raced with every bound on a fixed time budget, has
+19 gold, 6 silver and 6 wide, and no bound of any member above an upper end or on the wrong side
+of a known value ([al-race]{.node}, not yet reviewed).
+
+![How far the intervals reach at local dimension 20: the width as a share of the upper end, with the gold line at 2 % and the silver line at 10 %. Left: random states by rank; filled points are from an accepted node. Right: 1, 2, 3, 4 and 8 pure states with white noise.](figures/frontier.svg){#fig-frontier}
+
+**Rank and noise set the limit** (@fig-frontier). Past rank 8 the boson matrix for a good
+polynomial no longer fits, the degree has to drop from 8 to 6, 4, 3 and 2, and the polynomial gives
+away more (@fig-polynomial). One pure state survives a fifth of noise; two survive 1 %; eight are
+silver at 1 % and wide beyond.
+
+## What is open {.unnumbered #sec-open}
+
+![A generic state of full rank at local dimension 20. Black: the cost of the best preparation found against its number of pure states; the ring is a preparation of 9 600 pure states. Blue: the lower end, and dashed the ceiling of the family of fields it comes from. Nothing we know reaches the stretch between.](figures/open-gap.svg){#fig-open}
+
+A generic state of full rank is the hard case, and it is not solved (@fig-open). The upper end
+falls as atoms are added and levels off near 0.55 bit. The lower end, 0.0389, comes from the
+logarithm of a product test, and that whole family is bounded by a relative entropy which is at
+most 0.217 on this state. The interval is $[0.03890,\,0.55161]$.
+
+The best preparation is made of thousands of nearly product states. What is missing is a theorem
+that bounds how far a field fitted at those atoms can dip below the cost elsewhere. Such a theorem
+would let the lower end rise towards the upper end.
+
+## What is proved, what is checked, what is not {.unnumbered #sec-checked}
+
+**Accepted**, each after independent review: the method and its convergence
+([al-simplex]{.node}); the catalogue of lower bounds, sixteen statements, with the polynomial
+floor ([al-lower]{.node}); the solver ([al-fast]{.node}); and the analysis of typical cost
+([al-smoothed]{.node}), which proves that a narrow enough interval lets Newton's method finish at
+a cost almost independent of the tolerance, and does not yet prove a bound for typical inputs.
+
+**Under review.** [al-copies]{.node}, two rounds: no wrong number found, the lower ends at ranks
+5, 6 and 8 rebuilt independently; one fix is owed, because a new safety check is too cautious and
+the rows of @fig-board replay only from their stored settings. [al-noise]{.node}, one round:
+eleven preparations rebuilt, four fields attacked without a break, the preparation of @fig-open
+confirmed; two arguments have to be written into the node, and without one of them the thermal
+row at 0.90 is silver, not gold. [al-race]{.node}: not yet reviewed.
+
+**Arithmetic.** Interval ends are validated in double precision, rounded outward under a stated
+model of rounding error. That is not interval arithmetic throughout.
+
+**One input per row.** Nothing here is a statement about typical states.
+
+**Not built yet:** the package. The plan is a core in Rust, a front end in Python, and the heavy
+kernels, the boson matrices and the descent, on CPU threads or a GPU.

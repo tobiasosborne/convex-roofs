@@ -20,8 +20,24 @@ Built and validated:
 - the measurements asked for after `nodes/al-lower.md` (reduced-matrix tree, upper endpoint
   against atoms, log product test against its ceiling, near-symmetric sweep).
 
-Numbers are *validated in double precision* (see "The rounding rule"), not certified. Lower
-endpoints are displayed rounded down, upper endpoints rounded up.
+**Round 2 (2026-12-10, partial).** The prover's `nodes/al-copies.md` (under review) is in the
+race as three members: `copies_floor`, `cubic_floor` and `rankone` (bounds 11 and 12). The suite
+was raced again at all four sizes (`race-v2-d<d>.jsonl`), with these members inside the race on a
+separate budget (900 s per instance at `d = 20`, 600 s below). The race stops spending that budget
+at gold.
+
+What is in:
+
+- al-fast round 2 (adaptive atoms, 10-minute cap) for the flagged classes at `d = 20` only;
+- the coder's stored full-rank run, checked here, for the shared draw `shared-d20-r400`, which
+  is new in the suite;
+- the prover's twirled preparation as an upper end for the noise class.
+
+What is not in: see "Round 2: not done" under "For the advisor".
+
+Numbers are *validated in double precision* (see "The rounding rule"), not certified. Numbers
+that rest on `nodes/al-copies.md` are also *under review*. Lower endpoints are displayed rounded
+down, upper endpoints rounded up.
 
 ## Statement
 
@@ -322,6 +338,62 @@ eigenvalue, of a matrix of side `C(r + N − 1, N)`. There is no branching.
 stays useful as an independent certificate of the same quantity, `tr(Wρ) + e(W)`, by a
 different method, and as the exact limit when a polynomial's screen fails.
 
+### 11. More copies, better nodes, a refitted field (`copies_floor`, `cubic_floor`; nodes/al-copies.md)
+
+The same bound as 10, `E_F ≥ tr(Wρ) + λ_min(lift_N(Σ c_n M_n) − W)`, with the prover's four
+improvements (`nodes/al-copies.md`, under review; we import `src/al-copies/` and edit nothing):
+
+- *Nodes* (Statement 3). On a given preparation, the best polynomial of degree `2j` below
+  `−x log₂ x` interpolates at the `j` Gaussian quadrature nodes of `x dμ`, where `μ` collects the
+  atoms' Schmidt probabilities. This minimises the loss at the atoms. It does not always win
+  after the eigenvalue step. On `random-d20-r4` at 16 copies, the quadrature nodes give 3.4036
+  and al-lower's fitted nodes 3.4810, with the same field. The race tries both.
+- *Field* (Statement 4). For a fixed polynomial and copy number, the best field solves a concave
+  problem. The prover's proximal cutting planes propose fields; only a fresh shifted Cholesky
+  accepts one. Example: rank 8 at `d = 20` rises from 3.3548 to 3.3618 at 7 copies.
+- *Copies above the degree.* Raising `N` is monotone (compression to the symmetric space). The
+  last copy can be priced without storing the lift: the packed block-column Cholesky (at rank
+  16, side 15 504, 1 GB).
+- *Cubic and retuned quadratic.* At rank 17–40 the cubic interpolates at 0, a certified ceiling
+  `B` on the Schmidt probabilities in the support, and one double node. At degree 2, the price
+  implies a cap on the average purity of every preparation, hence `E_F ≥ −log₂(cap)`.
+
+Ours: the support, the starting field (the upper witness), the atoms, the plan of degree and copy
+number by rank under a budget, and the screen. The two implementations of the same eigenvalue
+problem (ours of bound 10 through al-lower, this one through al-copies) agree to `7·10⁻⁶` on
+`random-d3-r4` at 12 copies. The difference is in the error terms each charges (test
+`test_copies_floor_rank4_matches_moment_floor_and_below_U`).
+
+### 12. A dominant pure component, priced over all pure states (`rankone`; nodes/al-copies.md Statement 9)
+
+Pick local bases `u_i`, `v_i`, a positive vector `b` and a real vector `c`. Put
+`ξ = Σ b_i |u_i v_i⟩` and the two local penalties `C_A = Σ c_i |u_i⟩⟨u_i|`,
+`C_B = Σ c_i |v_i⟩⟨v_i|`. For every pure `φ`,
+
+`⟨φ|ξ⟩⟨ξ|φ⟩ − ½⟨φ|C_A ⊗ I + I ⊗ C_B|φ⟩ − S(φ) ≤ max over Schmidt probability vectors q of [(b·√q)² − c·q − H(q)]`.
+
+That is the prover's reduction (two linear assignment problems). The prover's `ceiling` bounds
+the right side from above by two scalar grids. Averaging over any preparation:
+
+`E_F(ρ) ≥ ⟨ξ|ρ|ξ⟩ − ½ tr(ρ_A C_A) − ½ tr(ρ_B C_B) − K`.
+
+It needs only matrix elements of `ρ`: no support, no rank, no symmetry. So it applies to every
+full-rank class.
+
+- *Ours.* The trial axes are the Schmidt axes of the top eigenvector of `ρ` and of the three
+  heaviest atoms. The trial fields are the prover's two families, built from that vector's own
+  Schmidt spectrum. The fit of `(b, c)` is the prover's exchange (`noise_fit.py`) with this
+  state's objective in place of its white-noise formula. Ours too is the allowance for computed
+  axes that are not exactly orthonormal (polar factors; at `d = 20` about `10⁻¹³`).
+- *A cheap screen.* The coarse ceiling (15 × 12 grid) is itself valid. If even its best value is
+  0.25 bit below the incumbent, the member stops.
+
+**Upper end for a pure state with white noise.** If `ρ = (1−e)|ψ⟩⟨ψ| + e I/d²`, detected from the
+spectrum, the prover's twirled preparation gives `U = (1 − e − a) S(ψ) + a Φ(X)`. Here `a` is the
+signal mass that the noise lets one replace by phase-twirled products or completed diagonals. We
+add Winter's modulus for the distance between `ρ` and that form built from the computed top
+eigenvector (`≤ 10⁻¹⁴`). It improves `U` only at weak noise. At `e = 0.5, 0.8` al-fast is lower.
+
 ### Agreement with the prover's implementation
 
 On all 84 instances at `d = 3, 5, 10`, the prover's reference (`src/al-lower/interface.py`)
@@ -438,6 +510,9 @@ for (below). Its limit is the dimension `2r − 2` of the space of rays.
 | `prover_roof` | `nodes/al-lower.md` Statements 2, 3 (bound 8) | `d_A = d_B`, `d² ≤ 500` | a few seconds | entropy |
 | `log_product` | `nodes/al-lower.md` Statement 3, optimised `Y` (bound 9) | `d_A = d_B` | 400×400 eigensolves per step; 10–60 s | entropy |
 | `moment_floor` | `nodes/al-lower.md` Statement 16 (bound 10) | rank `r`, side `C(r+N−1, N)` with `N ≥` degree; `d_A = d_B` | one eigensolve of that side: rank 4 at degree 8, side 969, seconds | entropy (any `f` with a polynomial minorant) |
+| `copies_floor` | `nodes/al-copies.md` Statements 1, 3, 4 (bound 11; under review) | as bound 10; plan by rank | rank 4: 5–10 s; rank 8 (degree 6, 8 copies, refit, packed): about 240 s; rank 16 (degree 4, 5 copies, side 15 504): about 490 s, 1 GB | entropy (any `f` with a verified polynomial minorant) |
+| `cubic_floor` | `nodes/al-copies.md`, "An odd degree" (bound 11) | rank 17–40; ceiling `B < 1` | rank 32: side 5 984 | entropy |
+| `rankone` | `nodes/al-copies.md` Statement 9, two local penalties (bound 12; under review) | `d_A = d_B ≤ 100`; any rank | `d = 20`: 2–3 minutes with the fit; `d = 5`: 20 s | entropy |
 
 Measured but not raced:
 
@@ -460,7 +535,11 @@ The per-instance tables for all four sizes and the Pareto frontiers are in
 
 How the numbers were put together:
 
-- The race ran with a 20-second budget per instance at `d = 3, 5, 10, 20`.
+- Round 2: the race ran with a 20-second budget for the cheap members plus a separate budget for
+  the al-copies members, at `d = 3, 5, 10, 20` (`race-v2-d<d>.jsonl`). The round-1 records are
+  `race-v1-d<d>.jsonl`. Later proved values on the same states are merged as before.
+- The adaptive al-fast `U` (marked `†`) was merged after the race. Inside the race the
+  heavy members used the earlier `U` only to decide when to stop, so no lower end depends on it.
 - The two members added after it (`log_product`, `moment_floor`) were run separately on the same
   states and merged. A larger proved value replaces the raced `L`, and the "L from" column says so.
 - The bound-entangled class was raced again (`race-v1b-d<d>.jsonl`) once the polynomial floor
@@ -480,10 +559,10 @@ violations.
 
 | d | Instances | Gold | Silver (incl. gold) | Violations |
 |---:|---:|---:|---:|---:|
-| 3 | 26 | 23 | 26 | 0 |
-| 5 | 28 | 19 | 25 | 0 |
-| 10 | 30 | 18 | 22 | 0 |
-| 20 | 30 | 16 | 20 | 0 |
+| 3 | 26 | 24 | 26 | 0 |
+| 5 | 28 | 19 | 26 | 0 |
+| 10 | 30 | 21 | 25 | 0 |
+| 20 | 31 | 19 | 25 | 0 |
 
 <!-- /TABLES:counts -->
 
@@ -500,47 +579,53 @@ violations.
 | werner_rot-d20-f-0.6 | 400 | 0.4689 | 0.4690* | 0.4690 | 0.0000 | gold | frame_werner+ | 0.0000 (topk_4) |
 | werner_rot-d20-f-1.0 | 190 | 0.9999 | 1.0077 | 1.0000 | 0.0076 | gold | frame_werner | 0.0001 (topk_4) |
 | iso_pert-d20-e0.001 | 400 | 2.0762 | 2.0763* | – | 0.0000 | gold | caf | 0.0026 (topk_4) |
-| werner_pert-d20-e0.001 | 400 | 0.4674 | 0.4675* | – | 0.0000 | gold | frame_werner+ | 0.0000 (topk_4) |
+| werner_pert-d20-e0.001 | 400 | 0.4674 | 0.4675* | – | 0.0000 | gold | frame_werner | 0.0000 (topk_4) |
 | iso_pert-d20-e0.01 | 400 | 2.0425 | 2.0434* | – | 0.0008 | gold | caf | 0.0027 (topk_4) |
 | werner_pert-d20-e0.01 | 400 | 0.4535 | 0.4554 | – | 0.0018 | gold | frame_werner | 0.0000 (topk_4) |
 | iso_pert-d20-e0.1 | 400 | 1.7062 | 1.7608 | – | 0.0545 | silver | caf | 0.0048 (topk_4) |
-| werner_pert-d20-e0.1 | 400 | 0.3215 | 0.3772 | – | 0.0556 | silver | frame_werner+ | 0.0006 (topk_4) |
+| werner_pert-d20-e0.1 | 400 | 0.3215 | 0.3772 | – | 0.0556 | silver | frame_werner | 0.0006 (topk_4) |
 | random-d20-r2 | 2 | 3.6045 | 3.6051 | – | 0.0006 | gold | chart_bnb | 0.0011 (tau_quad[4]) |
-| random-d20-r4 | 4 | 3.4807 | 3.5029 | – | 0.0220 | gold | moment_floor (degree 8) | 0.0012 (tau_quad[16]) |
-| random-d20-r8 | 8 | 3.3291 | 3.4316 | – | 0.1024 | silver | moment_floor (degree 6) | 0.0402 (tau_quad[16]) |
-| random-d20-r16 | 16 | 2.9657 | 3.3211 | – | 0.3553 | – | moment_floor (degree 4) | 0.1096 (topk_4) |
-| random-d20-r32 | 32 | 1.9554 | 3.1341 | – | 1.1787 | – | purity2 | 0.0344 (tau_quad[64]) |
-| random-d20-r64 | 64 | 1.2775 | 2.8257 | – | 1.5481 | – | purity2 | 0.0786 (topk_4) |
+| random-d20-r4 | 4 | 3.4807 | 3.5029 | – | 0.0220 | gold | moment_floor | 0.0012 (tau_quad[16]) |
+| random-d20-r8 | 8 | 3.3690 | 3.4316 | – | 0.0625 | gold | copies_floor | 0.0402 (tau_quad[16]) |
+| random-d20-r16 | 16 | 3.0765 | 3.3211 | – | 0.2445 | silver | copies_floor | 0.1096 (topk_4) |
+| random-d20-r32 | 32 | 2.3808 | 3.1178† | – | 0.7369 | – | cubic_floor | 0.0344 (tau_quad[64]) |
+| random-d20-r64 | 64 | 1.3168 | 2.7851† | – | 1.4682 | – | copies_floor | 0.0786 (topk_4) |
 | random-d20-r400 | 400 | 0.0381 | 0.5616* | – | 0.5234 | – | log_product | 0.0120 (topk_4) |
 | blocks-d20-a | 200 | 1.3086 | 1.3098 | 1.3087 | 0.0011 | gold | locc_blocks | 0.0001 (topk_4) |
 | blocks-d20-b | 150 | 2.0122 | 2.0136 | 2.0122 | 0.0014 | gold | locc_blocks | 0.0002 (topk_4) |
-| filtered-d20-s0.3 | 400 | 1.8680 | 1.9844 | – | 0.1162 | silver | caf | 0.0381 (topk_4) |
-| filtered-d20-s1.0 | 400 | 1.2070 | 1.6039 | – | 0.3969 | – | caf | 0.0402 (topk_4) |
-| ppt-d20 | 24 | 0.2068 | 0.2138 | – | 0.0068 | gold | locc_blocks (rerun) | 0.0000 (topk_4) |
-| noise-d20-p0.2 | 400 | 0.3243 | 0.5517 | – | 0.2273 | – | caf | 0.0128 (topk_4) |
-| noise-d20-p0.5 | 400 | 1.3208 | 1.7026 | – | 0.3817 | – | caf | 0.0492 (topk_4) |
-| noise-d20-p0.9 | 400 | 2.7064 | 3.1936 | – | 0.4871 | – | log_product | 0.0921 (topk_4) |
+| filtered-d20-s0.3 | 400 | 1.9306 | 1.9764† | – | 0.0457 | gold | rankone | 0.0381 (topk_4) |
+| filtered-d20-s1.0 | 400 | 1.4977 | 1.6039 | – | 0.1061 | silver | rankone | 0.0402 (topk_4) |
+| ppt-d20 | 24 | 0.2068 | 0.2138 | – | 0.0068 | gold | locc_blocks | 0.0000 (topk_4) |
+| noise-d20-p0.2 | 400 | 0.4339 | 0.5517 | – | 0.1177 | silver | rankone | 0.0128 (topk_4) |
+| noise-d20-p0.5 | 400 | 1.6113 | 1.6931† | – | 0.0817 | silver | rankone | 0.0492 (topk_4) |
+| noise-d20-p0.9 | 400 | 3.1559 | 3.1927† | – | 0.0367 | gold | rankone | 0.0921 (topk_4) |
 | thermal-d20-b0.5 | 400 | 0.0071 | 0.0493 | – | 0.0422 | gold | log_product | 0.0001 (topk_4) |
 | thermal-d20-b2.0 | 400 | 0.3888 | 0.7973 | – | 0.4084 | – | log_product | 0.0026 (topk_4) |
-| thermal-d20-b8.0 | 124 | 0.8921 | 1.4300 | – | 0.5378 | – | log_product | 0.0122 (tau_quad[64]) |
+| thermal-d20-b8.0 | 124 | 0.9507 | 1.4299† | – | 0.4791 | – | rankone | 0.0122 (tau_quad[64]) |
+| shared-d20-r400 | 400 | 0.0368 | 0.5575 | – | 0.5205 | – | log_product | – |
 
 <!-- /TABLES:d20 -->
 
+Round 2: 31 instances at `d = 20`, of which 19 are gold, 6 more are silver and 6 are wider; no violations.
+Round 1: 16 gold and 20 silver or better of 30.
+
 | Class at `d = 20` | Verdict | Open on which side |
 |---|---|---|
-| rotated isotropic, rotated Werner | gold (all six) | – (`L` is the exact value to `10⁻⁴`; `U` from `al-fast` is up to 0.013 above it) |
-| near-symmetric, distance `ε` | gold for `ε ≤ 0.05` (both classes), silver at `ε = 0.1`, open at `ε = 0.2` | at `0.1`: the gap is 0.055, side not separated; at `0.2`: likely the upper side for Werner (only the transported `U`) |
+| rotated isotropic, rotated Werner | gold (all six) | – |
+| near-symmetric, distance `ε` | gold for `ε ≤ 0.05`, silver at `ε = 0.1` (gaps 0.055, 0.056), open at `ε = 0.2` | at `0.1`, not separated; `rankone` gives 1.7043 against CAF's 1.7062 on the isotropic one |
 | hidden blocks | gold | – |
-| random, rank 2 | gold (`chart_bnb`) | – |
-| random, rank 4 | gold (`moment_floor`, degree 8: gap 0.022) | – |
-| random, rank 8 | silver (`moment_floor`, degree 6: gap 0.10) | lower: degree 6 leaves 0.036 at the atoms; degree 8 at rank 8 is beyond the symbol's cost here |
-| random, rank 16 | open (`[2.9657, 3.3211]`, `moment_floor` degree 4) | lower: degree 4 already loses 0.11 at the atoms; higher degrees at rank 16 are beyond reach |
-| random, rank 32–64 | open | lower: degree 2 loses 0.40 at the atoms and is screened out; the upper side is not settled either (below) |
-| random, full rank | open | both: the lower side is capped (log test), the upper side falls with more atoms |
-| local filter of an isotropic state | silver (`s = 0.3`), open (`s = 1`) | lower |
-| bound entangled (PPT tiles) | gold (`[0.2068, 0.2138]`) | – (the state is a direct sum of rank-4 tiles blocks; LOCC monotonicity over the blocks plus `moment_floor` on each) |
-| isotropic plus noise | open | lower mainly; upper not rechecked with more atoms |
-| thermal | gold at `β = 0.5`; open at `β = 2, 8` | lower mainly |
+| random, rank 2, 4, 8 | gold (`chart_bnb`; `moment_floor`; `copies_floor`, rank 8: [3.3690, 3.4316], 1.8 % of `U`) | – |
+| random, rank 16 | silver (`copies_floor`, degree 4, 5 copies: [3.0765, 3.3211], 7.4 %) | lower: degree 4 loses 0.108 at the atoms |
+| random, rank 32 | wide ([2.3808, 3.1178†], `cubic_floor`) | lower mainly: the cubic loses 0.3 at the atoms; the prover's PPT band test is not imported |
+| random, rank 64 | wide ([1.3168, 2.7851†], degree 2 retuned) | lower: degree 2 loses 0.53 at the atoms |
+| random, full rank (ours and the shared draw) | wide ([0.0381, 0.5616], [0.0368, 0.5575]) | both: the lower side is capped by the PPT relative entropy; the shared draw's `U` is the coder's settled value |
+| local filter of an isotropic state | gold at `s = 0.3` ([1.9306, 1.9764†], `rankone`), silver at `s = 1` ([1.4977, 1.6039]) | lower at `s = 1` |
+| bound entangled (PPT tiles) | gold (`[0.2068, 0.2138]`) | – |
+| pure state plus white noise, signal weight `0.9, 0.5, 0.2` | gold ([3.1559, 3.1927†]), silver ([1.61138, 1.6931†], 4.8 %), silver ([0.4339, 0.5517], 0.118 bit) | lower at weight 0.5 and 0.2 |
+| thermal | gold at `β = 0.5`; wide at `β = 2` ([0.3888, 0.7973]) and `β = 8` ([0.9507, 1.4299†], `rankone`) | lower mainly |
+
+The noise row at signal weight 0.5 has `L = 1.61138` (1.6113 rounded down). An earlier message
+gave it as 1.6114.
 
 ### Pareto frontier at d = 20 (all sizes in `runs/al-race/tables.md`)
 
@@ -550,16 +635,17 @@ Each entry: member, mean value over the class instances, mean seconds. A member 
 
 | Class | d | Frontier (member: mean L / mean s) |
 |---|---:|---|
-| blocks | 20 | cond: 0.445 / 0.054; caf: 0.747 / 0.13; locc_blocks: 1.660 / 10 |
-| filtered | 20 | cond: 0.000 / 0.067; wootters_pairs: 0.249 / 0.072; caf: 1.538 / 0.17 |
-| iso_pert | 20 | cond: 0.000 / 0.039; wootters_pairs: 0.049 / 0.05; frame_iso: 1.942 / 0.091; caf: 1.942 / 0.098 |
-| iso_rot | 20 | cond: 1.016 / 0.033; frame_iso: 2.082 / 0.066; caf: 2.082 / 1.1; filter_caf: 2.082 / 10 |
-| noise | 20 | cond: 0.804 / 0.053; frame_iso: 1.402 / 0.13; caf: 1.411 / 0.13 |
-| ppt | 20 | locc_blocks: 0.207 / 90 |
-| random | 20 | cond: 0.955 / 0.059; subspace_overlap: 1.273 / 0.17; purity2: 2.129 / 1.6 |
-| thermal | 20 | cond: 0.275 / 0.041; prover_roof: 0.383 / 8; log_product: 0.429 / 93 |
-| werner_pert | 20 | cond: 0.000 / 0.048; wootters_bases: 0.000 / 0.049; wootters_pairs: 0.000 / 0.056; caf: 0.001 / 0.12; frame_werner: 0.414 / 0.12; frame_werner+: 0.414 / 1.2 |
-| werner_rot | 20 | subspace_overlap: 0.333 / 0.031; frame_werner: 0.517 / 0.063; frame_werner+: 0.517 / 1.4 |
+| blocks | 20 | locc_blocks: 1.660 / 61 |
+| filtered | 20 | cond: 0.000 / 0.024; wootters_pairs: 0.249 / 0.038; frame_iso: 1.536 / 0.063; caf: 1.538 / 0.065; rankone: 1.714 / 77 |
+| iso_pert | 20 | cond: 0.000 / 0.042; wootters_pairs: 0.049 / 0.042; caf: 1.942 / 0.094 |
+| iso_rot | 20 | cond: 1.016 / 0.032; frame_iso: 2.082 / 0.072; caf: 2.082 / 2.2 |
+| noise | 20 | cond: 0.804 / 0.027; frame_iso: 1.402 / 0.063; caf: 1.411 / 0.077; rankone: 1.734 / 83 |
+| ppt | 20 | moment_floor: 0.000 / 0.44; log_product: 0.000 / 59; locc_blocks: 0.207 / 1.1e+02 |
+| random | 20 | cond: 0.955 / 0.027; subspace_overlap: 1.273 / 0.069; purity2: 2.129 / 0.53; moment_floor: 2.160 / 63 |
+| shared | 20 | wootters_pairs: 0.000 / 0.011; cond: 0.000 / 0.016; wootters_bases: 0.000 / 0.018; caf: 0.005 / 0.037; prover_roof: 0.037 / 2.4; log_product: 0.037 / 6.6 |
+| thermal | 20 | cond: 0.275 / 0.023; prover_roof: 0.384 / 4.7; log_product: 0.429 / 93 |
+| werner_pert | 20 | wootters_bases: 0.000 / 0.024; cond: 0.000 / 0.037; wootters_pairs: 0.000 / 0.039; frame_werner+: 0.307 / 0.066; frame_werner: 0.414 / 0.084 |
+| werner_rot | 20 | subspace_overlap: 0.333 / 0.029; frame_werner+: 0.517 / 0.076; frame_werner: 0.517 / 0.097 |
 
 <!-- /TABLES:pareto20 -->
 
@@ -740,7 +826,8 @@ Per instance with numerical rank <= 32: every degree tried (highest first, stop 
 
 <!-- /TABLES:moments -->
 
-**Where gold and silver end.**
+**Where gold and silver end (bound 10 alone; round 2 moves rank 8 to gold and rank 16 to silver
+with bound 11, see the class table).**
 
 - *Gold:* rank `≤ 4` at every size. This covers random states of rank 2 and 4 at `d = 3, 5, 10,
   20` (gaps 0.012–0.031), the rank-4 bound-entangled tiles at `d = 3, 5`, and the antisymmetric
@@ -850,9 +937,9 @@ Ceiling: the prover's explicit D(rho || (1-p) rho + p I/n) >= the PPT relative e
 | thermal-d3-b2.0 | 0.2432 | 0.2531 | 1.2042 | 0.2613 |
 | thermal-d3-b8.0 | 0.9542 | 0.9542 | 1.6951 | 0.9582 |
 | random-d5-r2 | 1.1006 | 1.1006 | 2.2035 | 1.4438 |
-| random-d5-r4 | 0.7664 | 0.7014 | 1.5738 | 1.3595 |
-| random-d5-r8 | 0.3536 | 0.3317 | 0.9704 | 0.9626 |
-| random-d5-r16 | 0.1201 | 0.1201 | 0.4066 | 0.4793 |
+| random-d5-r4 | 0.7664 | 0.7068 | 1.5738 | 1.3595 |
+| random-d5-r8 | 0.3536 | 0.3329 | 0.9704 | 0.9626 |
+| random-d5-r16 | 0.1201 | 0.1200 | 0.4066 | 0.4793 |
 | random-d5-r25 | 0.0295 | 0.0295 | 0.1580 | 0.1256 |
 | noise-d5-p0.2 | 0.0252 | 0.0252 | 0.0596 | 0.0663 |
 | noise-d5-p0.5 | 0.3227 | 0.4082 | 0.6188 | 0.5859 |
@@ -861,31 +948,31 @@ Ceiling: the prover's explicit D(rho || (1-p) rho + p I/n) >= the PPT relative e
 | thermal-d5-b2.0 | 0.2566 | 0.2540 | 1.6848 | 0.5109 |
 | thermal-d5-b8.0 | 0.5351 | 0.5351 | 2.3639 | 0.7188 |
 | random-d10-r2 | 1.9165 | 1.9165 | 3.8649 | 2.4927 |
-| random-d10-r4 | 1.4627 | 1.3222 | 2.9653 | 2.4019 |
-| random-d10-r8 | 1.1185 | 1.0409 | 2.2716 | 2.2853 |
-| random-d10-r16 | 0.7629 | 0.6965 | 1.6388 | 2.0019 |
-| random-d10-r32 | 0.4045 | 0.3722 | 0.9748 | 1.5478 |
-| random-d10-r64 | 0.1236 | 0.1235 | 0.4593 | 0.8298 |
+| random-d10-r4 | 1.4627 | 1.3128 | 2.9653 | 2.4019 |
+| random-d10-r8 | 1.1185 | 0.9940 | 2.2716 | 2.2853 |
+| random-d10-r16 | 0.7629 | 0.6982 | 1.6388 | 2.0019 |
+| random-d10-r32 | 0.4045 | 0.3793 | 0.9748 | 1.5478 |
+| random-d10-r64 | 0.1236 | 0.1236 | 0.4593 | 0.8298 |
 | random-d10-r100 | 0.0364 | 0.0364 | 0.2158 | 0.2907 |
 | noise-d10-p0.2 | 0.1203 | 0.1203 | 0.2484 | 0.2716 |
 | noise-d10-p0.5 | 0.7219 | 0.7962 | 1.2614 | 1.1219 |
 | noise-d10-p0.9 | 1.9122 | 1.9484 | 3.4863 | 2.3159 |
 | thermal-d10-b0.5 | 0.0122 | 0.0122 | 0.1332 | 0.0438 |
-| thermal-d10-b2.0 | 0.3580 | 0.3283 | 2.4183 | 0.6979 |
+| thermal-d10-b2.0 | 0.3580 | 0.3288 | 2.4183 | 0.6979 |
 | thermal-d10-b8.0 | 0.8237 | 0.8237 | 4.3557 | 0.9332 |
 | random-d20-r2 | 2.9985 | 2.9985 | 4.9194 | 3.6051 |
 | random-d20-r4 | 2.1594 | 2.1291 | 4.3011 | 3.5029 |
-| random-d20-r8 | 1.2398 | 1.7744 | 3.5736 | 3.4316 |
-| random-d20-r16 | 1.4745 | 1.4337 | 2.9011 | 3.3211 |
-| random-d20-r32 | 1.0968 | 1.0600 | 2.2635 | 3.1341 |
-| random-d20-r64 | 0.7466 | 0.6964 | 1.6231 | 2.8257 |
+| random-d20-r8 | 1.2398 | 1.7964 | 3.5736 | 3.4316 |
+| random-d20-r16 | 1.4745 | 1.4318 | 2.9011 | 3.3211 |
+| random-d20-r32 | 1.0968 | 1.0511 | 2.2635 | 3.1178 |
+| random-d20-r64 | 0.7466 | 0.6974 | 1.6231 | 2.7851 |
 | random-d20-r400 | 0.0381 | 0.0381 | 0.2193 | 0.5616 |
 | noise-d20-p0.2 | 0.2641 | 0.3223 | 0.4666 | 0.5517 |
-| noise-d20-p0.5 | 1.1563 | 1.3188 | 1.9114 | 1.7026 |
-| noise-d20-p0.9 | 2.7064 | 2.5854 | 4.7282 | 3.1936 |
+| noise-d20-p0.5 | 1.1563 | 1.3188 | 1.9114 | 1.6931 |
+| noise-d20-p0.9 | 2.7064 | 2.5854 | 4.7282 | 3.1927 |
 | thermal-d20-b0.5 | 0.0071 | 0.0071 | 0.1622 | 0.0493 |
-| thermal-d20-b2.0 | 0.3888 | 0.3214 | 2.8425 | 0.7973 |
-| thermal-d20-b8.0 | 0.8921 | 0.8215 | 5.7580 | 1.4300 |
+| thermal-d20-b2.0 | 0.3888 | 0.3236 | 2.8425 | 0.7973 |
+| thermal-d20-b8.0 | 0.8921 | 0.8215 | 5.7580 | 1.4299 |
 
 <!-- /TABLES:logcap -->
 
@@ -978,15 +1065,18 @@ rotated isotropic state (`t = 0.5`, `F ≈ 0.525`) or a rotated Werner state (`�
 
 ## Unresolved / failed
 
-1. **Generic states of rank 9 to 64 at `d = 20` are open on the lower side; rank 8 is silver.**
-   - The polynomial floor (bound 10) closes rank `≤ 4` and gives silver at rank 8. Beyond, the
-     degree it needs costs too much: the lifted side is `C(r + N − 1, N)` with `N ≥` degree.
+1. **Generic states of rank 32 and 64 at `d = 20` are wide on the lower side; rank 16 is
+   silver, rank 8 gold (round 2).**
+   - With al-copies (bound 11) the copies floor gives gold at rank 8 and silver at rank 16.
+     Beyond that, the degree it needs costs too much: the lifted side is `C(r + N − 1, N)` with
+     `N ≥` degree.
    - The tree on rays (bound 7) scales with the rank as measured.
    - The relaxations (two-copy purity, log test) have floors or ceilings well above the
      tolerance.
 2. **Generic full-rank states are open on both sides.**
    - The lower side is capped by the PPT relative entropy.
-   - The upper side is still falling with more atoms.
+   - On our draw the upper side fell with more atoms. On the shared draw it has settled near
+     0.557: the coder's 12 800-atom run, checked here.
 3. **Branching on reduced-state regions failed, inside a two-copy relaxation and as a one-copy
    tree** (sections above).
 4. **The bound-entangled class (`ppt`) is closed, but only because it has rank 4 per block.**
@@ -1003,59 +1093,71 @@ rotated isotropic state (`t = 0.5`, `F ≈ 0.525`) or a rotated Werner state (`�
 6. **The member `chart_bnb` runs in NumPy** at about 4·10³ boxes per second at rank 4. A
    compiled kernel would gain perhaps ten times. That would move the rank-4 boundary, not the
    rank-5 one.
-7. **The race records predate the polynomial floor as a member.** Its values were computed
-   by `runs/al-race/run_moments.py` with the same code and merged; only the `ppt` class was
-   raced again with it in the race.
-8. **Statements 14–16 of `nodes/al-lower.md` are under review.** The numbers from bound 10
-   rest on them and are validated in double precision only.
+7. **Round 2 raced every member inside the race** (`race-v2`), except two sets of values
+   merged afterwards: the earlier separate runs (`moments.jsonl`, `logprod.jsonl`,
+   `chart-long.jsonl`), and the adaptive `U`.
+8. **`nodes/al-lower.md` is accepted, so bound 10 rests on reviewed statements.**
+   `nodes/al-copies.md` (bounds 11 and 12, the twirled upper preparation) is under review.
 
 ## For the advisor
 
-**What reached gold at `d = 20`** (16 of 30 instances; 20 at silver or better; no violation):
+### Round 2 (partial): the scoreboard at `d = 20`
 
-- rotated isotropic and Werner states (the aligned twirls are exact);
-- the same states perturbed to half trace distance `0.01` (the sweep takes gold to `ε = 0.05`);
-- hidden blocks (presolve plus LOCC monotonicity);
-- random states of rank 2 (`chart_bnb`, gap `6·10⁻⁴`) and rank 4 (`moment_floor`, gap 0.022);
-- the bound-entangled tiles (`moment_floor` per presolve block, gap 0.007);
-- the warmest thermal state.
+31 instances: 30 from the suite plus the shared full-rank draw. **19 gold, 6 more silver, 6
+wide, no violation.** Round 1 had 16 gold and 20 silver or better of 30. Validated in double
+precision. The values from bounds 11 and 12 are also under review.
 
-Silver at `d = 20`: random rank 8 (gap 0.10), the near-symmetric states at `ε = 0.1`, the
-mildly filtered isotropic state.
+- *New gold:*
+  - random rank 8: `copies_floor`, degree 6, 8 copies, refitted field, [3.3690, 3.4316];
+  - filtered `s = 0.3`: `rankone`, [1.9306, 1.9764†];
+  - noise at signal weight 0.9: `rankone`, [3.1559, 3.1927†].
+- *New silver:*
+  - random rank 16: [3.0765, 3.3211];
+  - filtered `s = 1`: [1.4977, 1.6039];
+  - noise at signal weight 0.5: [1.61138, 1.6931†];
+  - noise at signal weight 0.2: [0.4339, 0.5517].
+- *Wide:*
+  - random rank 32 and 64, lower side; the cubic and the retuned quadratic lose 0.3 and 0.5 at
+    the atoms;
+  - both full-rank random draws, both sides as before;
+  - thermal at `β = 2, 8`, lower side. At `β = 2` `rankone` gives nothing; at `β = 8` it gives
+    0.9507 against `U = 1.4299`.
+- *Other sizes* (same race): `d = 10` 21 gold, 25 silver or better of 30; `d = 5` 19 and 26 of
+  28; `d = 3` 24 and 26 of 26.
+- *Where `rankone` stops working:* heavy noise at small `d`. At `d = 3`, signal weight 0.5, it
+  gives 0.096 against CAF's 0.120. At `d = 10`, weight 0.2, it gives 0.1427 against
+  `U = 0.2716`. It does not help on generic or thermal states with a flat spectrum.
 
-**What did not, and why.**
+### Round 2: not done
 
-- *Generic rank 9 to 64, lower side.* The polynomial floor needs a degree whose lift is too
-  large: at rank 16 degree 4 is the most we can afford, and it already loses 0.11 at the atoms
-  (measured, before any pricing). The tree on rays grows by a factor of about 45 per unit of
-  rank. Everything else relaxes, and the relaxations have measured floors.
-- *Generic full rank, both sides.* The best lower bound is the log product test (0.038), capped
-  by the PPT relative entropy (ceiling 0.219). The upper side fell from 0.727 to 0.562 with
-  more atoms and has not settled.
-- *Noise, filtered and thermal states at `β ≥ 2`, lower side.* Full rank with moderate
-  entanglement: CAF and the log test see part of it, nothing sees the rest.
+- *Upper ends.*
+  - The adaptive al-fast `U` was computed only at `d = 20`, for random rank 32 and 64, noise,
+    thermal at `β = 2, 8`, and filtered.
+  - It was merged after the race instead of being fed to it, because its runs did not write the
+    file the race loads.
+  - Thermal at `β = 2` and filtered at `s = 1` came out higher than before, so their earlier `U`
+    stays.
+- *Imports and budget.*
+  - The prover's PPT band, star test and compressed corrections (`ppt.py`, `cuts.py`,
+    `compress.py`) are not imported. These give their rank-64 value.
+  - Neither is the matrix-free application for sides beyond 15 504.
+  - At `d = 5, 10` the rank-16 copies plan (estimated 700 s) did not fit the 600 s budget.
+- *Nodes.* The prover's quadrature nodes lost to al-lower's fitted nodes after the eigenvalue step
+  on our rank-4 draw (rank 8 was run with the fitted nodes only). The race tries both at rank `≤ 6` and only the fitted nodes
+  above; this was not studied further.
 
-**The three most promising next bounds.**
+### The three most promising next bounds
 
-1. **The polynomial floor at rank 8–16, made cheaper.** Gold at rank 8 needs degree 8; the
-   atom loss at degree 6 (0.036) is already near the tolerance. The cost now sits in the
-   symbol (`C(r + k − 1, k)²` coefficient matrices, `k` half the degree) and in one dense
-   eigenvalue problem of side `C(r + N − 1, N)`. Two changes: build the symbol by the
-   Schur–Weyl structure instead of entrywise, and replace the dense smallest eigenvalue by a
-   Lanczos solve with a proved residual bound. With both, we estimate (not measured) that rank
-   8 at degree 8 (side 6435) takes minutes rather than hours. Whether branching on a few regions
-   of the rays then carries the floor to rank 12–16 is open.
-2. **A lower method beyond PPT for full rank.** Every method that works on generic full-rank
-   states is a function of the partial transpose and the realignment, and is capped at 0.22
-   bit at `d = 20`. The truth lies somewhere below 0.56. This needs a field that sees the
-   separable set beyond PPT (two-copy symmetric extension, or fields fitted on separable
-   states). The upper side must settle first; the coder's adaptive atom count is the
-   measurement to wait for.
-3. **The tail minorant `topk`, priced.** It is the only minorant family whose screen passes
-   gold on the full-rank draw at `d = 20` (`topk_4` floor 0.012). Its pricing over all pure
-   states is not built (Ky Fan multipliers plus tail purity on two copies).
+1. **The prover's PPT band and star tests at rank 32–64** (`src/al-copies/ppt.py`), with the
+   retuned quadratic. These are the measured route at those ranks; the cubic and plain
+   quadratic leave 0.3–0.5 bit at the atoms.
+2. **`rankone` with several dominant components, and for non-white noise** (the prover's round
+   5, `waves/algorithm-01-round5.md`). This is the natural next step for the filtered, thermal
+   and heavy-noise states, where one rank-one field is not enough.
+3. **A lower method beyond PPT for full rank.** The upper side of the shared draw has settled near
+   0.557 (the coder's run). The lower side is capped at about 0.22 by every partial-transpose
+   method, so the gap is now on the lower side.
 
-**Superseded:** the long ray-chart runs (bound 10 closes rank 4 in seconds).
 **Not recommended:** more two-copy region branching, the reduced-matrix tree at `d ≥ 3`, or
 optimising the log test further (all measured above).
 

@@ -302,3 +302,62 @@ def test_moment_atom_loss_zero_for_exact_entropy_like_minorant():
     with np.errstate(divide='ignore', invalid='ignore'):
         f = -np.where(x > 0, x * np.log2(np.where(x > 0, x, 1)), 0)
     assert (p <= f + 1e-12).all()
+
+
+def test_rankone_below_wootters_on_two_qubits():
+    """al-copies Statement 9 with two local penalties, through alrace.rankone: never above the
+    exact value on random two-qubit states of full rank (Wootters), and positive on a noisy
+    Bell state."""
+    from alrace import rankone
+    rng = np.random.default_rng(7)
+    for k in range(4):
+        G = rng.standard_normal((4, 4)) + 1j * rng.standard_normal((4, 4))
+        psi = np.array([1, 0, 0, 1]) / np.sqrt(2) if k == 0 else None
+        rho = G @ G.conj().T
+        rho /= np.trace(rho).real
+        if psi is not None:
+            rho = 0.8 * np.outer(psi, psi) + 0.2 * np.eye(4) / 4
+        st = C.State(rho, (2, 2))
+        ex = float(S.wootters_E(S.concurrence(rho)[0]))
+        r = rankone.rankone_lower(st, None, fit_iters=4)
+        assert r.value <= ex + 1e-9
+        if k == 0:
+            assert r.value > 0.3
+
+
+def test_white_noise_upper_above_rankone_lower():
+    """On a pure state with white noise the prover's twirled preparation (upper) is above the
+    rank-one certificate (lower), and the form is detected only for that class."""
+    from alrace import rankone
+    for name in ("noise-d3-p0.9", "random-d3-r4"):
+        spec = [s for s in suite.instances(3) if s["name"] == name][0]
+        st, _ = suite.build(spec)
+        up = rankone.white_noise_upper(st)
+        if name.startswith("random"):
+            assert up is None
+            continue
+        lo = rankone.rankone_lower(st, None, fit_iters=4)
+        assert lo.value <= up["U"]
+        assert up["U"] - lo.value < 0.2
+
+
+def test_copies_floor_rank4_matches_moment_floor_and_below_U():
+    """al-copies through alrace.copies on random-d3-r4: below U, and with al-lower's nodes and
+    the witness at the same copy number equal to bound 10 (two implementations of one bound)."""
+    from alrace import copies, moments, upper
+    wd = os.path.join(upper.ROOT, "scratch", "al-race", "upper", "random-d3-r4")
+    up = upper.load(wd) if os.path.exists(wd) else None
+    if up is None:
+        pytest.skip("no upper run for random-d3-r4")
+    spec = [s for s in suite.instances(3) if s["name"] == "random-d3-r4"][0]
+    st, _ = suite.build(spec)
+    ens = (up[1], up[2])
+    S = moments.setup(st, ens)
+    a = copies.copies_floor(st, ens, 8, 12, S=S, node_rule="propose")
+    b = moments.moment_floor(st, ens, degree=8, orders=[12], S=S)
+    # same eigenvalue problem; the two codes charge different (both valid) error terms, of the
+    # size of al-lower's symbol error (about 8e-6 here)
+    assert abs(a.record["levels"][0]["L"] - S["allowance"] - b.value) < 2e-5
+    c = copies.copies_floor(st, ens, 8, 12, refit_iters=8, S=S, node_rule="quadrature")
+    for r in (a, c):
+        assert r.value <= up[0]["U"] + 1e-9
