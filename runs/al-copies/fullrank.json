@@ -1,0 +1,29 @@
+[
+  {
+    "noise": 0.01,
+    "L": 3.485789136649279,
+    "U": 3.4923915743671445,
+    "width": 0.006602437717865506,
+    "lower_record": "white-noise.json",
+    "lower_index": 0,
+    "upper_record": "mixed-upper.json"
+  },
+  {
+    "noise": 0.05,
+    "L": 3.32099412969988,
+    "U": 3.3442748755911325,
+    "width": 0.023280745891252508,
+    "lower_record": "noise-fit.json",
+    "lower_index": 1,
+    "upper_record": "mixed-upper.json"
+  },
+  {
+    "noise": 0.2,
+    "L": 2.7398448052603195,
+    "U": 2.788837255181087,
+    "width": 0.048992449920767456,
+    "lower_record": "noise-fit.json",
+    "lower_index": 1,
+    "upper_record": "white-noise.json"
+  }
+]

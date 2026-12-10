@@ -1,0 +1,29 @@
+[
+  {
+    "noise": 0.01,
+    "U": 3.4923915743671445,
+    "single_U": 3.4923915743671445,
+    "record": "noise-mixture-1.npz",
+    "columns": 1,
+    "profiles": 94,
+    "iterations": 90
+  },
+  {
+    "noise": 0.05,
+    "U": 3.3442748755911325,
+    "single_U": 3.3442748755911325,
+    "record": "noise-mixture-5.npz",
+    "columns": 1,
+    "profiles": 94,
+    "iterations": 90
+  },
+  {
+    "noise": 0.2,
+    "U": 2.788837255181088,
+    "single_U": 2.788837255181087,
+    "record": "noise-mixture-20.npz",
+    "columns": 1,
+    "profiles": 94,
+    "iterations": 90
+  }
+]

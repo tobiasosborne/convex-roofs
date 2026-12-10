@@ -1,0 +1,10 @@
+{
+  "cost": "Tsallis alpha=2 (unscaled)",
+  "d": 20,
+  "rank": 5,
+  "N": 6,
+  "L": 0.886620680550892,
+  "U": 0.8908365938451934,
+  "frame": "r5-law.npz",
+  "field": "tsallis-field.npz"
+}

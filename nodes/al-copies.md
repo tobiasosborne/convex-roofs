@@ -1,0 +1,345 @@
+---
+id: "al-copies"
+title: "How far do symmetric copies price a convex roof?"
+status: "draft"
+depends: "[al-lower]{.node}, [bo-lift]{.node}, [bo-twobody]{.node}, [bo-lastparticle]{.node}, [bo-gap]{.node}"
+source: "nodes/al-copies.md"
+---
+
+A preparation of $\rho$ is a probability law on unit rays with mean projector $\rho$. Its average pure cost is an upper bound $U$ on the roof. Every atom belongs to the support $V$ of $\rho$, of dimension $r$. For a Hermitian field $W$ on that support, its expectation on a ray is $y_W(z)=z^\dagger Wz$. Every pure price floor $b\le\inf_z[f(z)-y_W(z)]$ gives the lower bound $\operatorname{tr}W\rho+b$ by averaging. Local dimensions are $d\times d$, logs are base two unless written $\ln$, and for formation $f(z)=S(A_z A_z^\dagger)$ with $A_z$ the normalized bipartite amplitude matrix. “Gold” means width at most 0.05 bit or 2% of $U$. “Silver” means 0.2 bit or 10% of $U$.
+
+
+## Certified intervals at local dimension 20
+
+On the seven matched draws, absolute gold extends through rank 6, relative gold through rank 8 and relative silver through rank 16. The two higher-rank intervals remain wide. Each row is one named input, not a population estimate or a universal rank cutoff. Endpoints are rounded outward to five decimals; percentages use unrounded endpoints. The side is the largest symmetric space in the winning certificate, before any partial-transpose tightening. [All endpoints and winning methods](../runs/al-copies/frontier.json)
+
+| Support rank | Lower | Upper | Width, bits | Relative width | Winning polynomial / copies | Side |
+|---:|---:|---:|---:|---:|:---|---:|
+| 5 | 3.46319 | 3.49877 | .03558 | 1.02% | degree 8 / 12 | 1,820 |
+| 6 | 3.42789 | 3.47352 | .04562 | 1.31% | degree 8 / 10 | 3,003 |
+| 8 | 3.36864 | 3.43235 | .06370 | 1.86% | degree 6 / 8, refitted field | 6,435 |
+| 12 | 3.17775 | 3.38242 | .20467 | 6.05% | degree 4 / 5 | 4,368 |
+| 16 | 3.06692 | 3.32354 | .25661 | 7.72% | degree 4 / 5, refitted field | 15,504 |
+| 32 | 2.37502 | 3.14175 | .76672 | 24.40% | cubic / 3, support ceiling | 5,984 |
+| 64 | 1.35185 | 2.83217 | 1.48032 | 52.27% | retuned quadratic / 2, PPT band | 2,080 |
+
+![Certificate widths, optimal atom losses by polynomial degree, and the gold threshold across the seven ranks](../runs/al-copies/frontier.png)
+
+The degree-eight calculations at ranks 5 and 6 took 18 and 87 seconds. The packed runs at ranks 8 and 16 took 144 and 641 seconds, respectively, starting with the previously fitted native fields. At rank 12 the degree-four calculation at five copies took 56 seconds. At rank 32 the certified maximum Schmidt probability was .61767 (rounded up). The cubic with its interior node at .13314 had atom loss .30782 and took 128 seconds to price. Its lower endpoint beats the retuned two-copy-polynomial bound of 2.28350 using three copies. At rank 64 retuning the collective PPT result raised .95630 to 1.35185 and exceeded the earlier 1.27737 support-purity result. [Direct levels](../runs/al-copies/levels.json) · [Packed levels](../runs/al-copies/stream.json) · [Cubic](../runs/al-copies/cubic.json) · [Retuned quadratics](../runs/al-copies/retuned.json)
+
+**Where the width is lost.** With the actual polynomials, fields and finite levels at ranks 5–32, the measured atom losses / lower estimates of field mismatch / certified upper bounds on remaining copy-and-arithmetic loss are, respectively, in bits:
+
+| Rank | Atom loss | Field mismatch, at least (numerical mean) | Copy loss, at most (ray replay, rounded up) |
+|---:|---:|---:|---:|
+| 5 | .01765 | .00488 | .01305 |
+| 6 | .01990 | .01112 | .01460 |
+| 8 | .03674 | .01019 | .01676 |
+| 12 | .09424 | .02824 | .08219 |
+| 16 | .10059 | .06082 | .09520 |
+| 32 | .30782 | .16027 | .29863 |
+
+The middle and right columns trade off: a better minimizing ray raises the lower estimate of the field mismatch and lowers the upper bound on the relaxation error. They are **not** two independent measurements of the exact loss. For rank 16 the same fitted field and polynomial at native order four give 2.94501; at order five they give 3.06692. This demonstrates about .122 bit of actual copy-order gain before charging the tiny check allowances. At ranks 12 and 16 the fourth-degree atom loss already exceeds the gold budget. Degree six fits better, but its native sides are 12,376 and 54,264. At rank 32 the cubic barely fits the silver budget at the atoms. The measured field mismatch alone prevents that particular polynomial and field from reaching silver even with exact pure pricing. The native quartic side is 52,360. At rank 64 the *optimal* quadratic atom loss .52909 exceeds silver; the cubic native side is 45,760 and quartic side 766,480. The certificate for the elevated quadratic at that last side does not build the native quartic cost. These are simultaneous polynomial, relaxation and storage limitations; their relative contributions vary with the field. [Trial rays and loss diagnostics](../runs/al-copies/probes.json) · [Atom losses](../runs/al-copies/quadrature.json)
+
+## What raising the copy number changes
+
+::: {.statement title="1. Three separate losses and an instance-dependent finite-copy estimate"}
+
+Fix a pure minorant $p\le f$ which is the expectation of a Hermitian operator $K_k$ on $z^{\otimes k}$, and a field $W$. Write $A_k=K_k-W^{(k)}$ for subtraction of the mean one-body field, $A_N$ for its lift to $\operatorname{Sym}^N V$, $\lambda_N=\lambda_{\min}A_N$ and $e_p=\min_z[p(z)-y_W(z)]$. Then $\lambda_N\uparrow e_p$ and, for $N>k$, the following decomposition is exact for any input preparation:
+$$U-\operatorname{tr}W\rho-\lambda_N
+=\mathbb E(f-p)+\mathbb E[p-y_W-e_p]+(e_p-\lambda_N).$$
+The second term measures the mismatch between the law and the global minimizing rays of the chosen field. A poor field can dominate even when the polynomial is accurate and the copy order is large.
+
+If $A_k=R_k+B^{(k)}+aI$, with $R_k$ Hermitian, then
+$$0\le e_p-\lambda_N\le \tfrac12\operatorname{osc}(R_k)\,\varepsilon_{k,N},\quad
+\varepsilon_{k,N}=\min\{2,\ 2k(k-1)(r-1)/(N+r-1)+4rk(k-1)/(N-1)\}.$$
+The reviewed sharper last-particle estimate also permits taking the minimum with $(2+\sqrt2)(r-1)k/N$ for every $k\le N$. For $k=2$ also take $\varepsilon_{2,N}\le\sqrt{r-1}/(N-1)$. Here $\operatorname{osc}$ is largest minus smallest eigenvalue. One may minimize the right side over the one-body part $B$ of the actual instance.
+:::
+
+::: proof
+
+::: {.step #ac1a}
+Compress $K_k\otimes I$ to the symmetric $N$-particle subspace. This preserves condensate expectations, positive semidefiniteness and constants. Consequently every increment of $N$ increases the spectral floor and every pure ray gives an upper bound on it. Adding and subtracting the mean polynomial and its pure price gives the identity.
+:::
+
+::: {.step .qed}
+For a normalized lowest eigenstate use the law of [bo-lastparticle]{.node}, Statement 1. Its one-body density is exactly that of this eigenstate and its $k$th moment differs from the $k$-body marginal by at most $\varepsilon_{k,N}$ in full trace norm. For the linear-in-$k$ refinement apply [the sharper last-particle statement](bo-lastparticle-sharp.tex), Statement 4, to the same law. For $k=2$ one may instead choose the fixed-mean law supplied by [bo-twobody]{.node}, Statement 1. The scalar and one-body terms therefore cancel, and the difference of the mean slack and $\lambda_N$ is bounded by the trace norm times the operator norm of $R_k$ minus its spectral midpoint. The true minimum is at most that mean. This gives convergence, including for polynomial costs of either sign.
+:::
+:::
+
+**How contacts enter.** If the polynomial slack rises by at least $m>0$ outside a set $C$ of contact neighborhoods, the very same law puts mass at most $\operatorname{osc}(R_k)\varepsilon_{k,N}/(2m)$ outside $C$. If on $C$ the rise is at least $h\,\operatorname{dist}(z,\mathcal Z)^2/2$ from the minimizing set $\mathcal Z$, the contribution to its mean squared distance on $C$ is at most $\operatorname{osc}(R_k)\varepsilon_{k,N}/h$. Both follow by integrating the nonnegative excess. These are concentration statements for the rounded law. They do not identify the ground vector with an atom's square. Use the slack of the actual polynomial and field, not the Hessian of a different pure cost.
+
+::: {.statement title="2. Positive curvature and a separated contact set still permit an inverse-copy gap"}
+
+On a qubit let $W=0$ and $p(z)=y_X(z)^2+a y_Y(z)^2$, $0<a<1$, using Pauli matrices. The two poles minimize the cost, the Hessian is positive there, and every closed set excluding their neighborhoods has a positive margin. Nevertheless $e_p-\lambda_N\ge 2(1-a)^2/[(6+2a)N]$ for every $N\ge2$.
+:::
+
+::: proof
+
+The Bloch-sphere formula gives the contacts and the quadratic growth directly. In the occupation basis compress the lift to the rays with zero and two ones. The diagonal is $0,b$, $b=4(1+a)(N-2)/[N(N-1)]$, and the off-diagonal entry is $v=(1-a)\sqrt{2/[N(N-1)]}$. These follow by flipping a pair; opposite bits contribute the diagonal term and two identical bits the off-diagonal term. The negative eigenvalue has magnitude $v^2/(\sqrt{b^2/4+v^2}+b/2)\ge v^2/(b+|v|)$. Use $b\le4(1+a)/N$ and $|v|\le2(1-a)/N$. This refines the inverse-order obstruction of [bo-gap]{.node} to two isolated nondegenerate contacts.
+:::
+
+
+## Choosing the polynomial and its field
+
+::: {.statement title="3. The best even-degree minorant on a supplied ensemble is a quadrature rule"}
+
+Let $\mu=\sum_i p_i\sum_a\delta_{s_{ia}}$ be the count measure of Schmidt **probabilities** of an ensemble, weighted by its atom probabilities. The measure $x\,d\mu$ has mass one. Suppose there are at least $j$ distinct positive spectral values. Take the $j$ Gaussian quadrature nodes for $x\,d\mu$ and interpolate $\phi(x)=-x\log_2x$ in value and derivative at them and in value at zero. Among **all** degree-at-most-$2j$ polynomials below $\phi$ on $[0,1]$, this polynomial has smallest integrated loss. With at most $j$ positive values, interpolate at the distinct values themselves and the loss is zero. This statement concerns the specified ensemble. The least eigenvalue after lifting also depends on off-ensemble rays.
+:::
+
+::: proof
+
+1. On the polynomials of degree less than $j$ use the inner product of $x\,d\mu$. The monic orthogonal polynomial of degree $j$ has $j$ distinct roots in the positive spectral interval (including its endpoints in the discrete exact-support case): if it changed sign fewer times, multiplying by its lower-degree sign-change polynomial would give a nonzero integral with fixed sign. For exactly $j$ support points use the product over them. Dividing by the monic polynomial shows that integration against $x\,d\mu$ equals interpolation at those roots for every polynomial through degree $2j-1$. The weights are positive: integrate the squares of the cardinal Lagrange polynomials. Multiplication by $x$ compressed to degrees below $j$ has these roots as eigenvalues, by the orthogonal polynomial recurrence or by evaluation in the quadrature inner product. The implementation uses reorthogonalized multiplication by the diagonal of spectral values.
+2. For any polynomial $q$ of degree at most $2j$, apply that rule to $(q(x)-q(0))/x$. This gives a rule for $\mu$ with the same positive nodes, weights divided by their nodes, and an additional weight at zero. The zero weight is nonnegative: it is the integral of the square of the cardinal polynomial equal to one at zero and zero at all positive nodes. Every minorant has quadrature value at most the quadrature sum of $\phi$. Our interpolant attains it. It is a global minorant by the repeated-root remainder $x\prod_i(x-t_i)^2\phi^{(2j+1)}(\xi)/(2j+1)!\ge0$, with a positive shift of the logarithm and a limit at zero.
+:::
+
+**Weak entanglement and safeguards.** For $x>0$ the pointwise loss has the exact representation
+$$\phi(x)-p(x)=\frac{x}{\ln2}\prod_i(x-t_i)^2
+ \int_0^\infty\frac{ds}{(x+s)\prod_i(t_i+s)^2}.$$
+Interpolate $1/(s+x)$ at the doubled nodes: multiplying the error by $s+x$ gives a polynomial proportional to $\prod(x-t_i)^2$, with proportionality determined at $x=-s$. Integrate the resolvent identity for $-\ln x$ and multiply by $x$. This explains both the small error *at* clustered probabilities and the very large loss at an unrepresented spectral scale. Infinite slope at zero does not prevent zero loss on a spectrum with few distinct positive weights.
+
+Mix the spectral design with a guard measure containing other relevant scales, for instance the measured spectra of low-price trial rays. Both measures here can be normalized by their total count before mixing. If $p_\alpha$ minimizes $(1-\alpha)\ell_\mu+\alpha\ell_\nu$, positivity gives $\ell_\mu(p_\alpha)\le\ell_\mu(p_0)+\alpha\ell_\nu(p_0)/(1-\alpha)$. For a Gaussian rule implemented on the mass-weighted distributions $x\,d\mu$, the analogous statement uses the loss for $-\log_2x$ there. Every choice still requires global pricing. On a certified small spectral interval $[0,b]$, the chord $-x\log_2b$ has loss at most $b/(e\ln2)$. Chords on $[a,b]$, $a>0$, lose at most $(b-a)^2/(8a\ln2)$ by the second derivative. Geometric bins can therefore handle a diffuse tail without fitting a high monomial degree over $[0,1]$; the bin memberships themselves must be enforced during pricing. Retaining the largest weight and applying an entropy minorant after normalizing the tail is another option (al-lower, Statement 9 and its tail example). Neither piecewise construction automatically gives a low-order global lift. [Quadrature and stress tests](../src/al-copies/nodes.py)
+
+::: {.statement title="4. Refit the multiplier against the lifted cost"}
+
+At a fixed order $N$ and fixed Hermitian cost operator $K$, the best field lower bound equals the finite semidefinite program
+$$\sup_{W=W^\dagger}\{\operatorname{tr}W\rho+\lambda_{\min}(K-W^{(N)})\}
+=\min_{\Gamma\succeq0,\ \operatorname{tr}\Gamma=1,\ \Gamma^{(1)}=\rho}\operatorname{tr}K\Gamma.$$
+For a full-rank input on its support this supremum is attained, up to a scalar gauge. Every unit ground vector $u$ gives a supergradient $\rho-\gamma_u^{(1)}$. This is the dual master with columns supplied by *bosonic states*; the original ensemble field need not solve it.
+:::
+
+::: proof
+
+For each unit vector $u$, its objective is an affine function with that slope. Taking their pointwise minimum gives concavity and the supergradient at any active vector. Eliminating the trace multiplier in the semidefinite dual gives the stated eigenvalue. For strict feasibility, choose sufficiently small $\delta>0$ so that $\rho-\delta I/r\succeq0$. The normalized symmetric identity has first marginal $I/r$ by unitary invariance. Mix it with condensates of an eigenensemble of the normalized remainder. The result is strictly positive on the symmetric space with exactly the required marginal, so finite-dimensional SDP duality gives equality and a multiplier. Adding a scalar identity to $W$ cancels between the two terms.
+:::
+
+The reference stores trial affine cuts and maximizes their lower envelope with a quadratic penalty on the change of field. Explicitly, with intercepts $a_i$, slopes $G_i$ and proximal center $B$, the trial step is $B+s\sum_i v_iG_i$, where the simplex weights minimize $\sum v_i(a_i+\langle G_i,B\rangle)+s\|\sum v_iG_i\|_F^2/2$. This follows by eliminating the field from the finite quadratic problem. A trial Rayleigh cut always gives an **upper** model for the concave dual. Only a fresh spectral lower check accepts a field. In the occupation basis the marginal is computed by deleting one particle, with coefficients $\sqrt{(\beta_i+1)/N}$. The change across the nearly isometric input basis need only cost $3\sqrt d\,\|\Delta V\|$ for the ambient entropy on $\|A\|_F\le1.01$: its gradient singular values are $-2s(\ln s^2+1)/\ln2$, whose absolute values on that interval are below three by differentiation. Both this and the earlier larger allowance are negligible on the reported well-conditioned supports. [Field optimization](../src/al-copies/refit.py)
+
+
+## Certifying large operators without storing them
+
+::: {.statement title="5. A checked complement plus the image of a low-rank correction"}
+
+Let $J:\operatorname{Sym}^N V\to\operatorname{Sym}^k V\otimes\operatorname{Sym}^{N-k}V$ be the isometric split, and suppose the native operator satisfies $A_k+ZZ^\dagger\succeq tI$. For any number of columns of $Z$,
+$$A_N\succeq(t-c_N)I,\qquad
+c_N=\|(Z^\dagger\otimes I)JJ^\dagger(Z\otimes I)\|.$$
+The correction Gram matrix has side $\operatorname{cols}(Z)\binom{r+N-k-1}{N-k}$. Independently, $t-\sup_z\|Z^\dagger z^{\otimes k}\|^2$ is a pure price floor. A pure floor need not bound the finite-copy spectrum. Either suffices to bound the roof.
+:::
+
+::: proof
+
+1. Compression by $J$ is positive and unital, so $A_N\succeq tI-TT^\dagger$ where $T=J^\dagger(Z\otimes I)$. The nonzero spectra of $TT^\dagger$ and $T^\dagger T$ coincide by singular-value decomposition. Taking condensate expectations gives the second claim. The first premise verifies **all** directions outside the proposed correction; even an inaccurate trial low eigenspace is safe.
+2. With occupation weight $w_\alpha=\sqrt{|\alpha|!/\prod_i\alpha_i!}$ the split coefficient at $\alpha=\beta+\gamma$, $|\beta|=k$, equals $w_\beta w_\gamma/w_\alpha$ by counting strings. Hence $T_{\alpha,(\gamma,a)}=(w_\beta w_\gamma/w_\alpha)Z_{\beta a}$ for this unique $\beta$, otherwise zero. This builds a sparse rectangular matrix. The same split applies $A_N$ to a vector by gathering each spectator $\gamma$, multiplying by $A_k$, and scattering back. It costs $O(D_{N-k}D_k^2)$ arithmetic with $D_j=\binom{r+j-1}{j}$, plus indexing, and avoids a $D_N^2$ matrix. For the Gram replay the computed weights and Gram receive a Frobenius allowance proportional to $\gamma_{16D_N+128N}\|T\|_F^2$ with the inflated norm convention below; for one native multiplication the dot length is $D_k$ and each final sum has at most $\binom Nk$ terms.
+:::
+
+**How the spectral check works.** The approximate low eigenvectors suggest the columns of $Z$, with weights from clipping low native eigenvalues at a trial threshold. To check a claimed small-matrix floor, propose $s$ just below a trial Ritz minimum and factor the shifted matrix. For any proposed triangular $L$, including one returned by a floating-point Cholesky routine,
+$$\lambda_{\min}(A)\ge s-\|A-sI-LL^\dagger\|_{\rm op}.$$
+Compute the residual in row strips and bound its Frobenius norm plus arithmetic and operator-construction errors. Back off the shift if factorization fails. A Ritz value or a small Ritz residual alone does not enclose the lowest eigenvalue. The native powers are collected from the coefficients of the alternating product of the support amplitude and its adjoint as in al-lower, Statement 16. In one output Gram entry at order $k$, each bra and ket occupation is partitioned into two prescribed sizes in at most $\binom{k}{\lfloor k/2\rfloor}$ ways each. Thus the accumulation length is bounded by the **square of this binomial**, independent of $r$. The code precomputes the occupation-sum index using two short tables and accumulates complex products in blocks. [Native contractions and residual check](../src/al-copies/operators.py) · [Compressed correction](../src/al-copies/compress.py) · [Large matrix–vector application](../src/al-copies/matrix_free.py)
+
+::: {.statement title="6. Positive tests on copies, with a cheap partial-transpose norm"}
+
+For even $k$, split its symmetric slots equally and reshape each column of $Z$ into a symmetric matrix $C_j$ of side $D_{k/2}$. Put $Q=ZZ^\dagger$ in this split and transpose its second block of slots, denoting the result by $Q^\Gamma$. Any $c\ge\lambda_{\max}(Q^\Gamma)$ bounds the overlap of $Q$ with every condensate. It suffices to find *one* positive definite matrix $X$ such that
+$$\Psi(X)=\sum_j C_j X^T C_j^\dagger\preceq cX.$$
+The smallest such bound in the limiting sense is $\lambda_{\max}(Q^\Gamma)$. Thus a $D_{k/2}^2$-dimensional partial-transpose spectral check can use matrices of side $D_{k/2}$. At $k=2$ there is a separate finite-$N$ star bound. Define $B_{(a,u),(b,v)}=\sum_i\overline{C_{a,iv}}\,C_{b,iu}$. Then
+$$\|Q_N\|\le\frac{\|Q\|+(N-2)\|B\|}{N-1}.$$
+:::
+
+::: proof
+
+1. A pure tensor across the split remains a positive projector when one half is transposed, so its overlap with $Q$ is at most the top eigenvalue of $Q^\Gamma$. Subtracting $cI-Q$ from a native price operator is consequently valid for the pure price (the subtracted form is nonnegative on condensates). The vectorization of $Q^\Gamma$ acts on a matrix $Y$ as $\sum C_jY^T\bar C_j=\Psi(Y)$ since the $C_j$ are symmetric. This is a Hermiticity-preserving positive linear map and its matrix is Hermitian. If $-X\preceq Y\preceq X$, positivity puts $\Psi(Y)$ between $-cX$ and $cX$. Every Hermitian eigenmatrix, after rescaling, belongs to this order interval. Real and imaginary Hermitian parts supply eigenmatrices for any eigenvalue. Thus the order test bounds the spectral radius. The spectral radius equals the largest eigenvalue: decompose a Hermitian eigenmatrix for an extreme negative eigenvalue as $Y=P-M$, $P,M\succeq0$, $PM=0$. Positivity gives $|\langle Y,\Psi(Y)\rangle|\le\langle P+M,\Psi(P+M)\rangle$ with the same Frobenius norm. Conversely for $b$ above the radius, $X=\sum_{n\ge0}b^{-n}\Psi^n(I)\succeq I$ converges and satisfies $\Psi(X)\preceq bX$. Only the one-sided test is needed in code.
+2. On distinguishable particles consider the star of pairs $(1,j)$ for $j=2,\ldots,N$. Write the operator on each pair as $T_jT_j^\dagger$ by inserting $Z$ there with identities on the other slots. The Gram of the concatenated maps has diagonal block norm $\|Q\|$ and off-diagonal block norm $\|B\|$: contracting the shared index gives exactly the matrix in the statement, tensored with a spectator identity up to permutations. Cauchy–Schwarz on the list of block norms bounds its largest eigenvalue by $\|Q\|+(N-2)\|B\|$. On symmetric vectors every pair has the same expectation. Divide by $N-1$. Alternative finite bounds are $\|Q\|$ and $c+\operatorname{osc}(Q)\varepsilon_{k,N}/2$ by Statement 1. Take the smallest valid bound.
+:::
+
+For a single correction the largest squared Schmidt coefficient across any copy split bounds its condensate overlap. For a symmetric pair with Takagi singular amplitudes bounded by $s$, a finite-$N$ improvement is $\|Q_N\|\le s^2(N-\ell)(N+\ell+r-2)/[N(N-1)]$, $\ell=N\bmod2$. In the Takagi basis the pair annihilator is $\sum_i s_i a_i^2$; entrywise comparison with $sB$, $B=\sum a_i^2$, bounds its norm. On number $n$ the commutator $[B,B^\dagger]=4n+2r$ gives the top eigenvalue of $B^\dagger B$ recursively from number $n-2$, starting at zero for $n=0,1$. Summation gives $(n-\ell)(n+\ell+r-2)$. The copy normalization is $N(N-1)$. For a general spectral band the collective positive-map check can be considerably sharper than summing its individual product maxima. The reference measures both. [Single-vector and band cuts](../src/al-copies/cuts.py) · [Positive-map and star replay](../src/al-copies/ppt.py)
+
+**Exact structure that can reduce the work.** If the state and the priced symbol are invariant under a compact unitary group on the support, average any field under the group. For an invariant pure cost one can first average its polynomial minorant to obtain an invariant minorant. Concavity and invariance of the objective preserve or improve its value. The lifted operator then splits as $\bigoplus_\nu I_{d_\nu}\otimes H_\nu$ on irreducible representations with multiplicities; its least eigenvalue is the least across *all* multiplicity blocks. This follows by commuting with the representation and Schur's lemma. For occupation-diagonal costs and fields, all occupations can be priced by their scalar diagonal entries. Conversely any exact preparation of a rank-$r$ state spans all $r$ one-body modes: a vector orthogonal to its atoms has zero density expectation. The span of proposed atoms' powers may omit low many-body eigenvectors (the two-pole example above already does). Neither discarding that complement nor keeping only the invariant irreducible sector is generally valid. Factored low-Schmidt-rank support matrices accelerate the alternating matrix products; if their local row and column spaces also have small common dimensions, local isometries compress them exactly. Individual low Schmidt ranks alone impose no such bound on a superposition, as the span of $|ii\rangle$ shows.
+
+
+## Beyond formation
+
+::: {.statement title="7. Any verified symbol minorant works; trace functions admit a sign test"}
+
+On unit rays of a fixed support, any polynomial in $z,\bar z$ invariant under a common phase can be homogenized using $\|z\|^2=1$ and represented on a symmetric power. For a cost $f$ with a verified minorant given by such a symbol, Statements 1, 4 and 5 give lower fields for $R_f$. For $f=\sum_a h(s_a)$ with Schmidt probabilities $s_a$, $h(0)=0$, use the degree-$2j$ Hermite interpolant with a zero at zero and interior double nodes when $h^{(2j+1)}\ge0$. This sign is sufficient. The opposite sign gives a majorant. It suffices that $h$ is continuous at zero and smooth inside, with the sign holding there.
+:::
+
+::: proof
+
+Average monomials over the common phase; only equal degrees in $z$ and $\bar z$ survive. Multiply lower degrees by powers of $\|z\|^2$ to obtain a common bidegree $(k,k)$. Their coefficients give the occupation-basis operator, Hermitian for a real symbol. Its condensate values are the desired polynomial; averaging the minorant proves the dual inequality for any cost. The confluent interpolation remainder argument of Statement 3 applies verbatim to $h$, first interpolating at a small positive left endpoint and then passing to zero. For a polynomial trace cost at or below the chosen degree the representation is exact and one may use its coefficients directly, independent of derivative signs. The copy relaxation may still have error.
+:::
+
+| Pure cost | Valid scalar comparison |
+|---|---|
+| Formation | $h(x)=-x\log_2x$ satisfies the odd-derivative test at all orders. |
+| Tsallis $T_\alpha=(1-\sum p^\alpha)/(\alpha-1)$, $\alpha>0,\alpha\ne1$ | Take $h(x)=(x-x^\alpha)/(\alpha-1)$. For $m=2j+1$, $h^{(m)}=-\alpha(\alpha-2)\cdots(\alpha-m+1)x^{\alpha-m}$. It is nonnegative for $0<\alpha<2$. Beyond two use the sign at the actual degree, or represent integer orders exactly. $T_2=1-\operatorname{tr}\sigma^2$ is exact on two copies. |
+| Rényi $H_\alpha=(1-\alpha)^{-1}\log_2 M$, $M=\sum p^\alpha$ | For $\alpha>1$ the outer function is convex decreasing. An affine tangent at $M_0>0$ evaluated at a polynomial **upper** bound on $M$ is a lower bound. For $0<\alpha<1$ the outer function is increasing concave; its chord on $[1,d^{1-\alpha}]$ evaluated at a polynomial **lower** bound is valid. Interpolation of $x^\alpha$ supplies the appropriate sign when its derivative test holds. Simply interpolating the logarithm of the sum term by term would change the cost. |
+| Powers of I-concurrence $C^b=[2(1-\operatorname{tr}\sigma^2)]^{b/2}$, $b>0$ | Use an affine tangent of the increasing convex outer function for $b\ge2$ or a lower chord on $[0,2(1-1/d)]$ for $0<b<2$. Even integer $b$ gives an exact polynomial of degree $b$ in the probabilities after homogenization. For example $C^2=2T_2$. |
+
+More generally for continuous phase-invariant $f$ there is an existence construction. Let $D_k=\dim\operatorname{Sym}^k V$ and take $T_k=D_k\int f(w)P_w^{\otimes k}\,d\nu(w)$ for uniform projective measure. At $z$ its symbol averages $f(w)$ with density $D_k|\langle w,z\rangle|^{2k}$. The first two beta integrals of $|\langle w,z\rangle|^2$ give mean squared sine distance $(r-1)/(k+r)$ (the uniform law has density $(r-1)(1-t)^{r-2}$ for $r>1$). Thus for a nondecreasing concave distance modulus $\omega$, subtract $\omega(\sqrt{(r-1)/(k+r)})I$ to obtain a uniform minorant with loss at most twice that number by Jensen. The rank-one support case is immediate. One must still compute or enclose the integral, then increase $N$ for its spectral relaxation. There is also a single-order uniform roof estimate, [bo-toeplitz]{.node}, Statements 1–2. Let $\theta=(r-1)/(N+r-1)$ and $a=\omega(\sqrt{(r-1)/(N+r)})$. Minimize the expectation of $T_N-aI$ over symmetric states of marginal $\rho$. Its shortfall below the roof is at most $a+\omega(\sqrt\theta)+\theta\operatorname{osc}f$. Indeed the last-particle construction produces an exact-mean output ray $w$ coupled to a measured ray $z$ with mean squared sine distance $\theta$. The $N$-particle Husimi law is obtained from their joint law by weighting by $|\langle w,z\rangle|^2/(1-\theta)$ and keeping $z$, by contraction of the last slot. Thus the original $z$ law is a mixture of this Husimi law with weight $1-\theta$ and a remainder of weight $\theta$. Jensen controls the $w$-to-$z$ change by $\omega(\sqrt\theta)$ and replacing the law costs at most $\theta\operatorname{osc}f$. Adding the shift $a$ proves the bound. Existence of this universal comparison does not price the high-dimensional integral cheaply.
+
+On the same $d=20,r=5$ input as the entropy benchmark, the unscaled Tsallis-2 roof has validated interval **$[0.88662,0.89084]$**. Its scalar approximation loss is identically zero. We fitted its own field, used six copies, and evaluated its homogeneous cost on the saved coisometry. [Cost-parameterized reference](../src/al-copies/general_costs.py) · [Run record](../runs/al-copies/other-cost.json)
+
+## Dominant support and full-rank noise
+
+::: {.statement title="8. What a low-rank piece certifies on the original input"}
+
+Let $P$ be any projector with input mass $1-t>0$, and let $L$ be a lower bound on the roof of the normalized compression $P\rho P/(1-t)$. If the homogeneous pure cost $\Phi(v)=\|v\|^2 f(v/\|v\|)$ has a joint modulus $|\sum\Phi(x_i)-\sum\Phi(y_i)|\le C\|X-Y\|_F$ for coefficient matrices of Frobenius norm at most one, then $R_f(\rho)\ge(1-t)L-C\sqrt t$. For entropy use $C=4\sqrt d/(e\ln2)$. There is also a linear-in-$t$ extension when a common transverse gradient fits: suppose a field $W_P$ is feasible on $P$ and $(I-P)b_x=C_0 x$ for every unit $x$ in $P$, where $b_x$ is the entropy amplitude gradient of al-lower, Statement 14 (the radial normalization term lies in $P$). Then a feasible full-space field has diagonal blocks $W_P,-MI$ and off-diagonal block $C_0$, with $M=\log_2d+4/\ln2+2\|C_0\|$. If $P$ is spectral for $\rho$, the cross term has zero trace. The transverse hypothesis always holds on a single ray by phase covariance.
+:::
+
+::: proof
+
+Project each weighted column of any preparation by $P$. The squared Frobenius displacement is exactly $t$, and the projected columns give a preparation of the compressed state after common normalization. This proves the first assertion without assuming a nonlocal projection is an allowed local operation. For the second, write $z=s x+\sqrt u\,y$ with $y\perp P$, $s=\sqrt{1-u}$. The amplitude supporting plane of al-lower, Statement 14, with global spectral radius one gives $f(z)\ge(2s-1)f(x)+2\sqrt u\,\operatorname{Re}\langle b_x,y\rangle-4(1-s)/\ln2$. Subtract the proposed field expectation. The on-support term is nonnegative except for $-(1-s)^2 f(x)$; the remaining cross term is at worst $-2(1-s)\sqrt u\|C_0\|$. Each of $(1-s)^2,1-s,(1-s)\sqrt u$ is at most $u$, proving feasibility. For $s=0$ use nonnegativity. A decomposition of $\rho$ into a dominant piece plus a tail alone gives an **upper** bound by convexity. A local projection with several outcomes instead supplies the probability-weighted lower bounds by monotonicity on average; on an invertible full-rank input a local projection to dimensions $a,b$ gives rank $ab$, so low-rank branches must really reduce local dimension.
+:::
+
+::: {.statement title="9. Sharp one-ray extension through a sorted Schmidt problem"}
+
+Let $\rho_\epsilon=(1-\epsilon)|\psi\rangle\langle\psi|+\epsilon I/d^2$, and write $s_1\ge\cdots\ge s_d$ for the Schmidt *amplitudes* of $\psi$. For any descending $b_i>0$ put $\xi=\sum_i b_i|ii\rangle$ in its Schmidt axes. If
+$$c\ge\max_{q\in\Delta_d}\left\{\left(\sum_i b_i\sqrt{q_i}\right)^2-H(q)\right\},$$
+then $(1-\epsilon)(b\cdot s)^2+\epsilon\|b\|^2/d^2-c$ is a lower endpoint on the **full** state. Its dimension as a pricing calculation depends on $d$ and is independent of the ambient support rank. The conjugate can be upper bounded by a grid in only two scalar variables and coordinatewise concave tangents.
+:::
+
+::: proof
+
+1. The singular-value trace inequality bounds the expectation of $|\xi\rangle\langle\xi|$ on a pure ray by $(\sum b_i\sqrt{q_i})^2$; alignment attains it. Thus the globally shifted rank-one field is feasible. Introduce $u\in[0,\|b\|]$ using $v^2=\max_u(2uv-u^2)$. For fixed $u>0$ maximize $\sum_i F_i(q_i)-u^2$ with $F_i(x)=2u b_i\sqrt x+x\log_2x$. A maximizing vector can be sorted in the order of $b$. Every component is positive: moving mass into a zero increases the square-root term to first order in the square root of the displacement. At an interior maximum $F'_i(q_i)$ is common. The second derivative switches from negative to positive at $q_i=(u b_i\ln2/2)^2$. Two strictly convex components would allow a mass exchange with positive second derivative. Moreover $u b_i/\sqrt{q_i}=\mu-\log_2q_i-1/\ln2$ is smallest at the largest $q_i$. Hence all coordinates except possibly the first lie on their concave branches.
+2. Partition $q_1\in[1/d,1]$ into intervals. On each, majorize its square root by a tangent and $x\log_2x$ by a chord. For the other coordinates take any positive tangent point $a_i$ on the concave range $q_i\le h_i=\min(1,(ub_i\ln2/2)^2)$. For any multiplier $\lambda$ their upper contribution is
+$$\lambda(1-q_1)+\sum_{i>1}\big[ub_i\sqrt{a_i}-a_i/\ln2+h_i(F'_i(a_i)-\lambda)_+\big].$$
+The exceptional-coordinate bound is now affine and its maximum is at an endpoint. Slope matching is a proposal only. Between two $u$-grid points the objective for each fixed $q$ is a line minus $u^2$, so its excess over the interpolation of its endpoints is at most the squared spacing divided by four. Taking the maximum over $q$ preserves the bound. At $u=0$ the maximum is zero. This supplies a full-space price check; evaluating just the proposed Schmidt distribution would give the wrong side.
+3. For the trial fields we chose $b_i\propto s_i(c_0-\log_2s_i^2)$ and sorted the entries, then compared several $c_0$. With normalization $\sqrt{H(s^2)+c_0}$ in the denominator the field has the correct tangent at the target when the entries are aligned in their original order. This proposes a field and asserts no global optimality.
+:::
+
+For an upper law, in Schmidt axes take the product with local entries $\sqrt{s_i}$ on both parties (unnormalized) and average under opposite diagonal phases. Its mean has the maximally correlated block $|s\rangle\langle s|$ and diagonal masses $s_i s_j$ at $|ij\rangle$, $i\ne j$. Thus up to $a=\min(1-\epsilon,\epsilon/(d^2s_1s_2))$ of the signal can be replaced by product preparations using only the available noise. The residual signal is pure and unused diagonal noise is product. More generally complete the diagonal $(s_i)$ by any off-diagonal entries $X_{ij}$. The same twirl gives masses $|X_{ij}|^2$ there. Use $a\le\epsilon/(d^2\max|X_{ij}|^2)$ and upper cost $(1-\epsilon-a)H(s^2)+a\Phi(X)$. Independent third-root phases per local coordinate suffice for both twirls: every exponent that occurs is between $-2$ and $2$, and equality modulo three is equality to zero for these exponents. The formulas use the actual Schmidt axes, which exist algebraically even when the binary factor was supplied in unrelated local bases. [Lower and product upper](../src/al-copies/noise.py) · [Completed-diagonal preparations](../src/al-copies/noise_upper.py)
+
+
+## Cost of a good polynomial, before constructing its operator
+
+All seven draws are $20\times20$. For rank $r$ the factor is the repository's complex Gaussian Wishart draw with seed $20281210+r$, normalized by its Frobenius norm. Each archived preparation uses $2r$ columns. The polar of the stored row frame gives an exact decomposition of the normalized binary input. The table gives measured losses in bits on that law, rounded to the nearest $0.0001$. Statement 3 identifies the best possible loss among scalar trace-polynomial minorants of the specified degree in exact arithmetic. A different preparation can have a different obstruction. [Preparations](../runs/al-copies/atoms.json) · [Quadrature nodes and losses](../runs/al-copies/quadrature.json)
+
+| Support rank | Degree 2 | Degree 4 | Degree 6 | Degree 8 |
+|---:|---:|---:|---:|---:|
+| 5 | .3033 | .0813 | .0330 | .0172 |
+| 6 | .2980 | .0815 | .0344 | .0179 |
+| 8 | .3133 | .0848 | .0356 | .0181 |
+| 12 | .3197 | .0878 | .0368 | .0192 |
+| 16 | .3360 | .0948 | .0404 | .0214 |
+| 32 | .4006 | .1184 | .0530 | .0296 |
+| 64 | .5291 | .1531 | .0699 | .0415 |
+
+Degree four misses even relative gold on **every** law in this table. At rank 32 degree two misses relative silver before the field or the eigenvalue is computed. At rank 64 even degree six misses relative gold; its native side would already exceed a hundred million. Degree eight would pass the atom test there. For rank 5 the degree-eight nodes actually priced have measured loss .01765 against the optimum .0172; rank 6 gives .01990 against .0179. Different nodes can win at the spectral step.
+
+**Weakly entangled stress test (numerical).** Give one Schmidt probability the value $1-t$ and the remaining 19 the values $it/190$, $1\le i\le19$. For degree eight a high-precision construction gives on-law losses $5.78\,10^{-5}$, $5.78\,10^{-7}$, $5.78\,10^{-9}$ at $t=.01,10^{-4},10^{-6}$. At $10^{-6}$ binary64 quadrature places the largest node a few ulps from the atom; even evaluating the resulting exact interpolant at 145-digit precision gives **10,035 bits** of loss. Snapping the node to the observed dominant probability restores the small on-law loss. The off-law test spectrum $(.4,.6/19,\ldots,.6/19)$ loses about $1.2\,10^{33}$ bits. With .001 mass on a 64-point Chebyshev grid in the $x\,d\mu$ design, the binary nodes at $t=10^{-6}$ give $1.74\,10^{-5}$ bits on the atom and .0217 bits on that other spectrum. This specific guard is an empirical tradeoff. Replay the loss with higher precision before fitting the field, then try global and guarded node sets on trial pricing rays. A small on-law loss alone supplies no bound on the worst ray. [Stress test and implementation](../src/al-copies/nodes.py)
+
+**An odd degree on a support with a spectral ceiling.** Suppose every Schmidt probability of $Vz$ is at most $B$. For a cubic, use simple nodes $0,B$ and an interior double node $u$. The fourth derivative of $-x\log_2x$ is negative and $x(x-B)(x-u)^2\le0$, so the interpolant is a global lower bound on this support. On an ensemble with a nonzero interior mass the best such node is $u=\int x^2(B-x)d\mu/\int x(B-x)d\mu$. Indeed, division by $x(x-B)(x-u)$ gives an exact three-node rule through degree three by the defining orthogonality. Its weights are nonnegative: integrate $(B-x)(x-u)^2$, $x(B-x)$ and $x(x-u)^2$ to isolate the three nodes. Equality at the nodes proves optimality among cubic minorants on $[0,B]$. One admissible ceiling is $\lambda_{\max}[(VV^\dagger)^{\Gamma_B}]$: the supremum of a squared Schmidt amplitude equals the supremum of $\langle ab|VV^\dagger|ab\rangle$ over local product rays, and partial transpose only conjugates the second factor in that expectation. This works also for the near-isometry used for the numerical polynomial. [Cubic pricing](../src/al-copies/cubic.py)
+
+**A split into two support caps.** For a cap projector $P=|c\rangle\langle c|$, use the two closed regions $s(y_P-t)\le0$, $s=\pm1$. In each region price a separately fitted polynomial $p_s$ after **adding** $\mu_s s(y_P-t)$, $\mu_s\ge0$. This term is nonpositive on that region, so the resulting spectral floor is a valid child price there. Take the larger of that price and its inherited global floor, then the smaller across the two children. This proves validity even when the axis, split, nodes, multipliers and copy orders are chosen by a search. On the rank-8 and rank-12 laws, a degree-four split selected by its atom fit reduced the optimal measured atom loss from .0848 to .0837 and from .0878 to .0869. The accepted lower endpoints at $N=4$ stayed at 3.22915 and 3.09129. One child improved and the other retained the parent in each case. This small experiment supplies no evidence that one split extends the rank frontier. [Cap tests](../runs/al-copies/caps.json) · [Reproduction](../src/al-copies/caps.py)
+
+## What the smaller calculations bought
+
+At fixed polynomial and field, the gain from raising $N$ is attributable to the relaxation. This table gives the increase in checked lower endpoints from $N=8$ to 14 on all nine original degree-eight draws, in bits. On rank four the corresponding degree-four gains, from 4 to 14, were .09713, .04660, .03054 as $d$ increases; the degree-six gains were .04149, .02577, .01742. [Original records](../runs/al-lower/caps-moments.json)
+
+| Local dimension | Rank 2 | Rank 3 | Rank 4 |
+|---:|---:|---:|---:|
+| 5 | .00584 | .01537 | .02058 |
+| 10 | .01029 | .01221 | .01507 |
+| 20 | .00231 | .00870 | .01298 |
+
+The field can be refitted at the same $N$. On the original $d=10,r=4$ draw, at degree eight and $N=14$, the lower endpoint rose from 2.37704 to 2.39329 against $U=2.42409$ (rounded). The gain .01625 is about 35% of the original width and slightly exceeds the gain from raising $N$ from 8 to 14. At $d=20$ the fixed-level gains were .00536 at $(r,k,N)=(5,6,10)$, .01357 at $(8,4,6)$, .01912 at $(12,4,4)$ and .08940 at $(32,2,2)$. These are attained improvements; no run asserts convergence to the optimum over fields. [Checked before and after values](../runs/al-copies/refit.json)
+
+At $(r,k)=(32,2)$ the uncorrected native lower endpoint was 1.73359. Summing individual Schmidt bounds for a low band raised the pure-price endpoint to 1.79476 and the collective partial-transpose test to 1.88241. The finite-$N=5$ star bound gave 1.87724 on a space of side 376,992. Direct order three gave 2.20258. At $(64,2)$ the corresponding numbers were .86005 native, .90572 individual, .95630 collective, and .93149 for the finite-$N=4$ star bound on side 766,480. The exact compressed Gram with one column at the latter size had side 2,080 and yielded .86151. Thus a real spectral certificate at these sides is affordable, but its strength depends on how much of the low band the small check can control. Keeping a previously certified smaller-order price costs nothing. Random-vector applications of the actual lifted operators at the two large sides took 4.23 and 13.05 seconds including setup; neither Rayleigh quotient was used as a lower endpoint. [Single-vector cuts](../runs/al-copies/cuts.json) · [Collective cuts](../runs/al-copies/ppt-bands.json) · [Compressed checks](../runs/al-copies/compressed.json) · [Matrix-free trials](../runs/al-copies/large-apply.json)
+
+For closely spaced low eigenvalues, a second option is to factor the **entire lower triangle**, computing it a block column at a time from the previous order. For an occupation $\alpha$, deleting mode $i$ has coefficient $\sqrt{\alpha_i/N}$; this gives each requested block directly. Given a trial shift $t$, assemble its next block column, subtract previously factored column products, factor the diagonal tile, and solve triangular systems for the rest. The result is a literal binary matrix $L$. The code replays each tile column's final product against its computed Schur complement. Adding these residuals and the errors of the earlier dense products bounds $\|A_N-tI-LL^\dagger\|_F$. In the usual bounded-dot model the earlier products and their sums have entrywise errors bounded by $\gamma_{32D_N+256}(|L||L|^T+|A_N|+|t|I)$, where $\gamma_m=2m\,2^{-53}$; products of complex numbers, partial sums and the diagonal shift fit this count. Thus their joint Frobenius charge is bounded by the same factor times $\|L\|_F^2+\sqrt{D_N}(\|A_{N-1}\|_F+|t|+1)$. Assembly and the input operator error are charged separately. Subtract the total from $t$. The matrix–vector iteration only proposes $t$; an incorrect high proposal fails factorization or is covered by the residual. This reduces storage to roughly $8D_N^2$ bytes plus the native matrix and work strips, still cubic time. [Packed factor and replay](../src/al-copies/stream.py)
+
+## Full-rank noisy pure draws
+
+At $d=20$, seed 20281211, the pure signal has entropy about 3.52942 bits. The state supplied to each bound has **rank 400**. A sequential replay of all three noise levels, including the optional mixture search, took 41.6 seconds with one BLAS thread; collecting results and rendering the figure added 3.2 seconds. [Stage timings](../runs/al-copies/fullrank-timing.json) These intervals use Statement 9, its two-local-penalty extension below, and the completed-diagonal preparations. Endpoints in this table are rounded outward. Search selects a rank-one field and a finite twirled upper preparation. The lower check covers every Schmidt distribution, including arbitrary full-space deviations from the signal.
+
+| White-noise weight | Proved lower | Prepared upper | Width at most | Class |
+|---:|---:|---:|---:|:---|
+| 1% | 3.48578 | 3.49240 | .00661 | absolute gold |
+| 5% | 3.32099 | 3.34428 | .02329 | absolute gold |
+| 20% | 2.73984 | 2.78884 | .04900 | absolute gold |
+
+Keeping only the uncompleted product construction gave uppers 3.49363, 3.35046 and 2.81358. The completed law replaces more of the signal with moderately entangled preparations. A linear program also combined 94 proposed completions under the individual off-diagonal noise budgets; it retained a single profile at each noise level and did not improve the endpoint. For multiple completions $X_j$ the proof is the same: their nonnegative weights must sum to at most $1-\epsilon$ and each $\sum a_j|(X_j)_{uv}|^2$ to at most $\epsilon/d^2$ for $u\ne v$. The numerical optimizer proposes weights and the reference scales them downward before evaluating the upper cost. The general full-space bound also applies to a thermal or unstructured state: substitute the actual $\langle\xi|\rho|\xi\rangle$ for the white-noise expression and certify the same conjugate. These data cover one planted pure signal at three noise levels. They provide no close interval on the generic Wishart state of rank 400, for which [al-lower]{.node} reports $[0.03890592,0.73443095]$ bits after improving the original 1.12515-bit preparation. [Winning intervals and replay indices](../runs/al-copies/fullrank.json) · [Preparations](../runs/al-copies/white-noise.json) · [Mixture test](../runs/al-copies/mixed-upper.json)
+
+
+## A local finite-copy bound from transverse matrix elements
+
+::: {.statement title="10. A margin localizes the finite-copy error; vanishing pair coupling improves its order"}
+
+For a unit ray $u$ let $J_{u,j}$ isometrically put $j$ particles from $u^\perp$ and $k-j$ particles from $u$ in the symmetric $k$-particle space (the normalized sum over placements). Put
+$$B_j(u)=J_{u,j}^\dagger A_k u^{\otimes k},\qquad h(u)=p(u)-y_W(u)-e_p.$$
+For a symmetric tensor $v$, let $\|v\|_*=\inf\sum|a_i|$ over $v=\sum a_i w_i^{\otimes j}$ with unit $w_i$. At $j=2$ this is the sum of Takagi singular values. Let $b_{N,2}=1/(N-1)$ and for $3\le j\le k$ put
+$$b_{N,j}=\binom Nj^{-1}\inf_{s>0}(1+s^2)^{N/2}s^{-j},\qquad
+D(u)=\sum_{j=2}^k\sqrt{\binom kj}\,b_{N,j}\|B_j(u)\|_*.$$
+Then
+$$0\le e_p-\lambda_N\le\max_u\{D(u)-h(u)\}.$$
+If $\sup D<m$ and the slack has margin $m$ outside neighborhoods of its contacts, only the neighborhoods are needed in this maximum. Suppose there $h(u)\ge H\,\operatorname{dist}(u,\mathcal Z)^2/2$ and $\|B_2(u)\|_*\le L\,\operatorname{dist}(u,\mathcal Z)$. Then
+$$e_p-\lambda_N\le \frac{\binom k2 L^2}{2H(N-1)^2}
+ +\sum_{j=3}^k\sqrt{\binom kj}\,b_{N,j}\sup_{\mathrm{near}}\|B_j\|_*.$$
+For fixed support and degree this is $O(N^{-3/2})$, and $O(N^{-2})$ for degree two. Positive curvature alone does not force the pair coupling to vanish, as Statement 2 shows. A scalar or a mean one-body term contributes nothing to $B_j$ for $j\ge2$.
+:::
+
+::: proof
+
+Choose a normalized ground vector $\Psi$ and a ray $u$ maximizing $|\langle u^{\otimes N},\Psi\rangle|=c$. Condensates span the symmetric space by polarization, so $c>0$; choose the phase to make this overlap positive. Contract $\Psi/c$ with $N-j$ copies of $u$ and project the remaining slots onto $(u^\perp)^{\otimes j}$ to get $v_j$. For unit $w\perp u$, the coefficient of degree $j$ in the complex line restriction $\langle(u+\bar t w)^{\otimes N},\Psi/c\rangle$ is $\binom Nj\langle w^{\otimes j},v_j\rangle$. The polynomial has modulus on the circle $|t|=s$ bounded by $(1+s^2)^{N/2}$. Fourier coefficient extraction gives the stated $b_{N,j}$ for $j\ge3$. At small $s$, choosing phases to maximize the linear and then the quadratic real coefficients gives $v_1=0$ and $|\langle w^{\otimes2},v_2\rangle|\le 1/(N-1)$. This last argument is the two-particle maximum-overlap estimate of [bo-twobody]{.node}, Statement 2. At $j<N$ the infimum is attained at $s^2=j/(N-j)$, so $b_{N,j}=O_j(N^{-j/2})$. At $j=N$ take the limit $s\to\infty$.
+
+Evaluate the eigenvector equation against $u^{\otimes N}/c$. By symmetry the mean of all placements of $A_k$ equals the contribution of the first $k$ slots. The contraction onto those slots has $j$-excitation block $\sqrt{\binom kj}\,v_j$, because each choice of transverse slots has the same contraction. The zero block contributes $p(u)-y_W(u)$ and the first block vanishes. Each remaining inner product satisfies $|\langle B_j,v_j\rangle|\le b_{N,j}\|B_j\|_*$ by expansion into powers. This gives the first inequality and localizes the maximizing-overlap ray since $h(u)\le D(u)$. For the last bound maximize $\sqrt{\binom k2}Lx/(N-1)-Hx^2/2$ over $x\ge0$. This proof applies also to contact manifolds with transverse growth. To obtain a finite global upper estimate, the coherent resolution on $\operatorname{Sym}^j(u^\perp)$ and Cauchy–Schwarz give $\|B_j\|_*\le\sqrt{\dim\operatorname{Sym}^j(u^\perp)}\|B_j\|_2$. Computing sharp uniform coupling constants near contacts is a separate task; none were fitted and declared certified in the random benchmark.
+:::
+
+
+**A copy budget that can be used before running the eigensolver.** For the isolated-contact cost of Statement 2 write $n_i=\langle u,\sigma_i u\rangle$ and $t_i=\langle v,\sigma_i u\rangle$, $v\perp u$. In the spin frame with polar axis $n$, $t$ is a rotation of $(1,i,0)$ up to phase, so $\sum t_i^2=0$ and $|t_i|^2=1-n_i^2$. The pair coupling is $|t_X^2+a t_Y^2|=|(1-a)t_X^2-a t_Z^2|\le (1-a)+(2a-1)n_X^2+a n_Y^2\le (1-a)+h(u)$ for $0<a<1$, where $h=n_X^2+a n_Y^2$. Statement 10 therefore gives **$e_p-\lambda_N\le (1-a)/(N-1)$**. In particular $N=1+\lceil(1-a)/\epsilon\rceil$ suffices. For $a=1/100$ the comparison with the *exact first sufficient order* is:
+
+| Tolerance | Planned copies | Exact minimum |
+|---:|---:|---:|
+| .05 | 21 | 19 |
+| .01 | 100 | 84 |
+| .001 | 991 | 813 |
+
+To verify the minimum in integers, split by parity of the number $j$ of down spins. The tridiagonal blocks have diagonal $2(1+a)j(N-j)/[N(N-1)]$ and squared coupling from $j$ to $j+2$ equal to $(1-a)^2(j+1)(j+2)(N-j)(N-j-1)/[N(N-1)]^2$, by pair flips. Shift by $\epsilon I$, clear denominators and use the exact leading-minor recurrence $D_i=d_iD_{i-1}-b_i^2D_{i-2}$. Positive earlier minors and nonnegative last minor characterize positivity in each irreducible block by elimination; an earlier zero forces the next minor negative. Monotonicity in $N$ makes bisection exact. The three a-priori predictions are within 22% of the actual required count. This example has unit sphere dimension two and nonzero transverse curvature. For the random formation draws we have a-posteriori budgets in the loss table, and no equally sharp a-priori bound on the required order. [Exact count and previous-order failures](../runs/al-copies/copy-budget.json) · [Integer check](../src/al-copies/copy_budget.py)
+
+**Retune a quadratic after the spectral check.** With one node $t$, the exact trace minorant on normalized states is $(1-\ln t)/\ln2-\operatorname{tr}(\sigma^2)/(t\ln2)$. Whatever finite-copy, product-overlap or field argument established a floor $l$ for its average, it established an upper bound $v=t(1-\ln t-l\ln2)$ on the average purity of **every** preparation of the same input. For each pure atom $S(\sigma)\ge-\log_2\operatorname{tr}\sigma^2$ by Jensen with weights its eigenvalues. Jensen again over the law gives $E_F\ge-\log_2\min(1,v)$. Equivalently, reuse the same purity proof and maximize $(1-\ln t')/\ln2-v/(t'\ln2)$ over $t'>0$: differentiation selects $t'=v$. Thus the node optimal at the atoms generally differs from the node optimal after a relaxation. The replay uses the actual rounded-down linear and quadratic coefficients and transfers the polynomial itself across the basis error, paying $(2.02|a|+4(1.01)^3|b|)\|\Delta V\|$ for $ax+bx^2$. This extra correction is needed because an entropy endpoint alone would not imply a purity bound. [Quadratic retuning](../src/al-copies/purity.py)
+
+
+**Two local penalties can also be priced.** In Schmidt axes put $C=\operatorname{diag}(c_i)$ and try $|\xi\rangle\langle\xi|-(C\otimes I+I\otimes C)/2$. Its excess over entropy has supremum
+$$\max_{q\in\Delta_d}(b\cdot\sqrt q)^2-c\cdot q-H(q),$$
+where the axis labels of $q$ now matter. To see equality, write an amplitude as $U\operatorname{diag}(\sqrt q)V^\dagger$, linearize the overlap square with $u\ge0$, and choose the global phase to maximize its real part. Apply $2\operatorname{Re}(U_{ij}\bar V_{ij})\le |U_{ij}|^2+|V_{ij}|^2$. The remaining expression, including the two local penalties, is an average of two linear assignment objectives with coefficients $2u b_i\sqrt{q_j}-c_i q_j$. The squared-modulus matrices are doubly stochastic, so a permutation attains their upper bound. Choosing both unitaries equal to this permutation realizes equality. The entropy is invariant under it. At a maximizer for fixed $u>0$ the derivatives of $F_i(x)-c_i x$ coincide. The possibly convex coordinate has largest $q_i2^{-c_i}$, since $ub_i/\sqrt{q_i}=\mu+c_i-\log_2q_i-1/\ln2$. If every coordinate is concave, choose any maximizing this same quantity. Its mass is at least $2^{c_i}/\sum_j2^{c_j}$. Thus one can enumerate the exceptional label and reuse exactly the two scalar grids of Statement 9 with the modified slopes. At $u=0$ the pure maximizer is a basis ray of minimum local penalty. This gives another globally checked full-space witness even when the candidate local shifts are obtained by fitting. For the 20% draw the scalar-shift field alone gave 2.66066. Trying a few local penalties gave 2.71062. To fit all entries, impose $(b\cdot\sqrt q)^2\le H(q)+c\cdot q$ on a growing finite trial set, linearize the positive quadratic reward in $b$, and penalize the field step. Local optimization proposes more trial Schmidt lists. Finally reprice the selected field over the full simplex with the scalar enclosure, subtracting its checked excess. This raised the lower endpoint to 2.73984. Fitting used the 20% instance; the same field improves the 5% draw. The result requires neither an assumption that all violating spectra were found nor an exact solution of the field fit. [Local-penalty replay](../src/al-copies/local_noise.py) · [Field exchange](../src/al-copies/noise_fit.py) · [Replayed witnesses](../runs/al-copies/noise-fit.json)
+
+
+## Reproduction and numerical contract
+
+The factor, field and row frame in a record denote their literal binary values. The physical density is normalized exactly, and the exact support basis and row coisometry are defined by polar decomposition as in [al-lower]{.node}, Statements 13–16. Verifying a proposed frame bounds the homogeneous cost of a genuine preparation. A stored lower field is Hermitian by construction. The price includes the support-frame displacement, coefficient rounding, operator accumulation and final matrix inequality. Reported enclosures use the repository's binary64 bounded-dot-product model, finite nonoverflowing normal-scale inputs, and outward scalar intervals for the interpolation coefficients. Library eigensolves, SVDs, numerical node selection and field searches are proposals. Matrix assembly and factor residuals are checked independently of their stopping flags. Atom losses are numerical diagnostics. A value from local minimization can upper-bound the true pure price after a ray replay; it cannot replace the lower check. [Data inputs](../src/al-copies/frontier.py) · [Native pricing](../src/al-copies/pricing.py) · [Ray replay](../src/al-copies/probes.py)
+
+Run one command at a time from the repository root with the prefix
+`bin/light -- env PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 .venv/bin/python`.
+The stored preparations remove the need to rerun the primal search. To regenerate them, pass `src/al-copies/frontier.py` first. The exact stages used are:
+
+| Output | Arguments following the prefix |
+|---|---|
+| Optimal atom losses and stress tests | `src/al-copies/nodes.py` |
+| Degrees four through eight at small and intermediate sides | `src/al-copies/pricing.py --cases 5:6:6,10 5:8:8,12 6:6:6,9 6:8:8,10 8:4:4,6 8:6:6,7 12:4:4 12:4:5 16:4:4` |
+| Rank 32 and 64 quadratics | `src/al-copies/pricing.py --cases 32:2:2 32:2:3 64:2:2` |
+| Fixed-order field fit | `src/al-copies/refit.py d:r:k:N:iterations`, with inputs and iteration counts in [the refit record](../runs/al-copies/refit.json) |
+| Partial transpose and star | `src/al-copies/ppt.py r:k:N:band`; all trial vectors are generated with fixed seeds. Individual cuts use `src/al-copies/cuts.py r:k:N`. |
+| Compressed Gram and fields for the packed run | `src/al-copies/compress.py 64:2:4:1:0 12:4:6:24:18 8:6:9:24:22 16:4:5:64:24` |
+| Packed full-order checks | `src/al-copies/stream.py 8:6:7:14 16:4:4:0` |
+| Large-side applications, then support caps | `src/al-copies/matrix_free.py`, then `src/al-copies/caps.py 8:4:4 12:4:4` |
+| Cubic, quadratic retuning, pure price diagnostics | `src/al-copies/cubic.py 32`, then `src/al-copies/purity.py` and `src/al-copies/probes.py` |
+| Other pure cost | `src/al-copies/general_costs.py` |
+| White-noise interval | `src/al-copies/noise.py`, then `src/al-copies/noise_upper.py`, `src/al-copies/local_noise.py`, `src/al-copies/noise_fit.py` and `src/al-copies/mixed_upper.py` |
+| Collect intervals and run checks | `src/al-copies/report.py`, then `-m pytest -q -p no:cacheprovider test/al-copies test/al-lower test/al-smoothed` |
+
+A degree is the power in the Schmidt **probabilities**; a copy count may exceed the degree. Times are wall times on a shared machine and include the implementation's setup. The temporary native contraction kernel uses a C99 compiler. The integer copy-budget example uses `src/al-copies/copy_budget.py`. The heavy stages use one BLAS thread; the packed rank-16 calculation runs under the regular 4 GiB light-job cap.
+
+
+## Is this the natural form?
+
+For a trace-polynomial cost the native symmetric operator is unique, and its one-body constraint has exactly the field multiplier used by exchange. This explains why fitting the field *after* choosing a polynomial pays: changing the minorant changes the optimization problem. The physically meaningful size is the number of support modes and copies, with two distinct opportunities to save space: represent spectral corrections on their images, or price a structured full-space field whose exact conjugate has fewer variables. The first helped on the Wishart ladder. The second reached all three absolute-gold noisy-state intervals using only Schmidt probabilities and two scalar grids. Neither observation establishes a generic full-rank complexity bound.
+
+## For the coder, now
+
+1. Replay a primal preparation and compute its marginal spectra. Run Gaussian quadrature for $x\,d\mu$ before allocating a copy matrix. If the measured optimal atom loss alone already exceeds the target width, move to a higher degree or another minorant. At tiny tail scales evaluate against a high-precision reference and include guard spectra from competing pricing rays. A close node in binary64 can still give a very poor polynomial.
+2. Fit $W$ against the **same polynomial and copy order** used for the price. Use the one-body marginal to generate trial supergradients, retain the best checked field, and elevate it by one copy. With a fixed polynomial and field, certified improvements on elevation identify a genuine loss at the earlier order. Local pure minimization supplies upper prices and distinguishes a poor field from ample room in the relaxation.
+3. Estimate $D_N$ and the sizes of both the native and correction matrices before choosing a backend. Use full shifted Cholesky when it fits, packed block columns for the next order, and a checked correction band, PPT or star test at much larger sides. Retain every earlier endpoint. For a degree-two price, recover the implied purity cap and retune the scalar tangent essentially for free. A binary split on the support is an optional additional competitor; it gave zero increase on both tested rank-8 and rank-12 root floors.
+4. For a dominant pure component, extract Schmidt axes for a trial field, evaluate its mean on the **full input**, and validate its Schmidt-distribution conjugate. On the white-noise family also build the finite diagonal-phase preparation. For other pure costs, supply a verified polynomial comparison, its amplitude modulus for the basis allowance and a primal cost evaluator; for a trace polynomial the reference can compute its own conservative modulus. The homogeneous Tsallis-2 example exercises both endpoints.
+
+**Wording changes to the accepted al-lower node.** Statement 16 now distinguishes validity from node-dependent tightness, introduces its symmetric-symbol argument before the occupation indices, names the tensor powers explicitly and uses continuity at zero in the Rolle argument. The high-rank discussion explains cut validity, vertex minima, the Bernstein/Handelman-type localizing hierarchy and its optional positive semidefinite block. It distinguishes Lancien's exact center from asymptotic concentration and states the high-probability separation. Statement 11 uses “validated”, drops a stray relative-entropy symbol, and identifies the theoretical refinement and pricing dimension alongside the actual reference choices. Repository names replace role names. The support-cap text defines an anchor, describes qubit caps, and qualifies convergence with the binary64 depth limit. The current reference may raise on an exhausted midpoint; retaining the live minimum is the implementation remedy. Only wording was authorized in that node.
+
+
+**Wording changes to the accepted al-smoothed node.** H2 is broken into its geometric and derivative promises. Statements 6 and 12 distinguish the sixth-power switch gap from the seventh-power work mesh, using the enlarged geometric-index exponent. Statement 13 states its fallback comparison in its own box. The rebit record identifies the analytic lower side, exact Sturm pricing, the a-posteriori switch, the unreached uniform threshold and the size of the enumeration estimate. The sphere and separability discussion distinguishes degenerate from generic pivots and qualifies the availability of product preparations. The family proof defines its differential-geometric terms, separates rank-two notation, explains the zero-adjustment constant and reports the measured conservatism of the growth coefficient. The new copy tests also cross-check the full-rank Wootters field against an independent concurrence calculation and 400 sampled pure rays.

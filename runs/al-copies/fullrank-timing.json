@@ -1,0 +1,26 @@
+[
+  {
+    "stage": "noise.py",
+    "seconds": 2.87286146000406
+  },
+  {
+    "stage": "noise_upper.py",
+    "seconds": 0.4421170269997674
+  },
+  {
+    "stage": "local_noise.py",
+    "seconds": 16.602402450000227
+  },
+  {
+    "stage": "noise_fit.py",
+    "seconds": 12.099372192002193
+  },
+  {
+    "stage": "mixed_upper.py",
+    "seconds": 9.535510657005943
+  },
+  {
+    "stage": "report.py",
+    "seconds": 3.185709298995789
+  }
+]

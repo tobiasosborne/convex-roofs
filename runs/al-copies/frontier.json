@@ -1,0 +1,93 @@
+[
+  {
+    "rank": 5,
+    "L": 3.4631936501785865,
+    "method": "dense",
+    "degree": 8,
+    "N": 12,
+    "U": 3.4987699113015354,
+    "width": 0.03557626112294887,
+    "relative": 0.010168219695737172,
+    "seed": 20281215,
+    "frame": "r5-law.npz",
+    "classification": "gold"
+  },
+  {
+    "rank": 6,
+    "L": 3.427898453933628,
+    "method": "dense",
+    "degree": 8,
+    "N": 10,
+    "U": 3.473514009377202,
+    "width": 0.045615555443573985,
+    "relative": 0.013132394261381665,
+    "seed": 20281216,
+    "frame": "r6-law.npz",
+    "classification": "gold"
+  },
+  {
+    "rank": 8,
+    "L": 3.3686472499726277,
+    "method": "packed",
+    "degree": 6,
+    "N": 8,
+    "U": 3.432344058948009,
+    "width": 0.06369680897538155,
+    "relative": 0.01855781584871308,
+    "seed": 20281218,
+    "frame": "r8-law.npz",
+    "classification": "gold"
+  },
+  {
+    "rank": 12,
+    "L": 3.1777504189936088,
+    "method": "dense",
+    "degree": 4,
+    "N": 5,
+    "U": 3.3824151660386303,
+    "width": 0.20466474704502158,
+    "relative": 0.06050846421810424,
+    "seed": 20281222,
+    "frame": "r12-law.npz",
+    "classification": "silver"
+  },
+  {
+    "rank": 16,
+    "L": 3.0669246542267192,
+    "method": "packed",
+    "degree": 4,
+    "N": 5,
+    "U": 3.3235323106271877,
+    "width": 0.25660765640046845,
+    "relative": 0.07720931599790698,
+    "seed": 20281226,
+    "frame": "r16-law.npz",
+    "classification": "silver"
+  },
+  {
+    "rank": 32,
+    "L": 2.3750294094477864,
+    "method": "cubic",
+    "degree": 3,
+    "N": 3,
+    "U": 3.14174848445039,
+    "width": 0.7667190750026034,
+    "relative": 0.24404215639710303,
+    "seed": 20281242,
+    "frame": "r32-law.npz",
+    "classification": "wider"
+  },
+  {
+    "rank": 64,
+    "L": 1.3518547859281216,
+    "method": "retuned ppt-bands-hartree_L",
+    "degree": 2,
+    "N": 2,
+    "U": 2.8321669965558702,
+    "width": 1.4803122106277486,
+    "relative": 0.5226782927800234,
+    "seed": 20281274,
+    "frame": "r64-law.npz",
+    "classification": "wider"
+  }
+]

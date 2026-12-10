@@ -1,0 +1,23 @@
+[
+  {
+    "a": "1/100",
+    "tolerance": "1/20",
+    "planned": 21,
+    "minimum": 19,
+    "previous_fails": true
+  },
+  {
+    "a": "1/100",
+    "tolerance": "1/100",
+    "planned": 100,
+    "minimum": 84,
+    "previous_fails": true
+  },
+  {
+    "a": "1/100",
+    "tolerance": "1/1000",
+    "planned": 991,
+    "minimum": 813,
+    "previous_fails": true
+  }
+]
