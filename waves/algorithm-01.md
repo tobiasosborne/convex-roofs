@@ -1,0 +1,143 @@
+# Algorithm 1: a simplex method for convex roofs, proved, then built for speed
+
+Advisor's brief (Claude Fable 5.2), 2026-12-10, on the user's instruction. Two jobs in sequence:
+a prover (GPT-6.2 Astra, effort `xhigh`), then a coder (Gemini 4 Neon). This file is the prover's
+task. The coder's task is written when the prover has delivered. Wave 5 stays paused; this job
+is separate from it and touches none of its drafts.
+
+## What the user asked for
+
+An algorithm that computes a convex roof `R_f(ρ)` (the entanglement of formation first) and that
+is, in the user's words, like the simplex method: no polynomial-time algorithm can exist for
+mixed-state entanglement, so the interest is in "algorithms which are guaranteed to converge,
+with a certificate of optimality, but whose performance is often good in practice yet whose
+complexity is potentially exponential". The user's idea: "use the density-functional type
+formulation via hartree equation as a (nonlinear) primal, and work out a dual then look at
+primal-dual algorithms. Maybe IPM?"
+
+**The binding specification.**
+
+- (a) The algorithm is provably correct and provably convergent.
+- (b) It returns a certificate, most likely a duality gap: an interval `[L, U]` that provably
+  contains `R_f(ρ)`, with `U − L` below a requested tolerance.
+- (c) Bad worst-case behaviour is allowed. Exponential cost in the rank `r` is allowed.
+- (d) It should be fast on typical instances.
+- (e) Bonus: a proof of good typical behaviour, for instance by smoothed analysis (a bound on the
+  expected work when the instance is perturbed by small random noise), or by a genericity
+  theorem with explicit consequences for the iteration count.
+
+**You are also asked to propose a better algorithm if you can think of one.** The sketch below is
+the advisor's, written in conversation and reviewed by nobody. If a different method meets (a)–(e)
+better, say so, prove what you can about it, and say plainly why it is better. If the sketch is
+wrong somewhere, say where, with the counterexample, and give the strongest true statement.
+
+## Read first
+
+1. `CLAUDE.md` (binding rules), `NORTHSTAR.md`, `nodes/WORKER.md`.
+2. `waves/wave-05-tasks/_common.md`: its rules bind you too, with two changes: the brief you read
+   first is this file, not `waves/wave-05.md`; and there is no orchestrator, the advisor commits.
+3. `dictionary.tex`: the entries Witness, contact set, laws, and the sections "The rebit" and
+   "The qubit". Use its letters: witness `W`, symbol `y_W`, adjusted cost `g_W = f − y_W`,
+   `e(W) = min g_W`, contact set `C(W)`.
+4. Accepted nodes you build on: `nodes/rf-duality.tex` (the dual, the `r²` atoms, extreme laws
+   have linearly independent projectors), `nodes/rf-continuity.tex`, `nodes/bo-lift.tex` and
+   `nodes/bo-hbar.tex` (bo-hbar is a draft under review: check what you use), `nodes/rf-flat.tex`,
+   `nodes/rb-toeplitz.md`, `nodes/rb-closed.md`, `nodes/rb-cooling.md`, `nodes/rb-beyond.md`,
+   `nodes/qb-formation.md`, `nodes/qb-moments.md`, `nodes/an-equation.tex`.
+5. Drafts, not accepted, to be used only after your own check: `nodes/al-grid.tex` (a grid bound
+   with an explicit error), `nodes/al-entropic.tex` and `nodes/al-flow.tex` (cooling in general).
+6. `print/FORMAT.md` (the house Markdown your node is written in; model: `nodes/qb-formation.md`).
+
+## The advisor's sketch (unreviewed; every line is a claim to prove, sharpen or refute)
+
+Setting: `ρ` has rank `r` and support `V`; pure states are the rays of `V`, a manifold of real
+dimension `2(r−1)`; `f` is a continuous cost on them, differentiable where the statement needs it.
+Flagship costs: a polynomial cost `f(ψ) = ⟨ψ^{⊗k}|F|ψ^{⊗k}⟩`, and the entropy of entanglement
+`f(ψ) = S(tr_B |ψ⟩⟨ψ|)`.
+
+1. **The finite problem and its dual.** Minimise `Σ p_i f(ψ_i)` over `m` atoms with
+   `Σ p_i |ψ_i⟩⟨ψ_i| = ρ`. The multiplier of the constraint is a witness `W`. The Lagrangian dual
+   of this non-convex problem is the concave problem `max_W [tr(Wρ) + e(W)]`, and there is no gap
+   once `m ≥ r²` (this should be `rf-duality` restated).
+2. **Stationarity: a Hartree equation with one shared multiplier.** At an optimal pair, every atom
+   has `g_W(ψ_i) = e(W)` and `∇g_W(ψ_i) = 0`, with non-negative second derivative. For a
+   polynomial cost the gradient condition reads `H(ψ_i)ψ_i = (W + e)ψ_i` on `V`, where `H(ψ)` is
+   `F` contracted with `k − 1` copies of `ψ`. For the entropy it should read
+   `(K_A(ψ_i) ⊗ 1 − W − e)|ψ_i⟩ = 0` on `V`, with `K_A(ψ) = −log tr_B|ψ⟩⟨ψ|` the atom's own
+   entanglement Hamiltonian. State exactly what happens at an atom whose reduced state is not of
+   full rank, where the entropy is not differentiable.
+3. **The system is square.** Unknowns: `W` (`r²` real numbers), `m` positions (`2(r−1)` each), `m`
+   weights. Equations: value and gradient at each atom (`2r − 1` each) and the average (`r²`).
+   Give the exact condition under which the Jacobian is invertible at a solution, and the local
+   convergence of Newton's method under it.
+4. **A certified gap at every step.** For every `W` and every ensemble of `ρ`:
+   `tr(Wρ) + e(W) ≤ R_f(ρ) ≤ Σ p_i f(ψ_i)`. When `W` is the multiplier of the ensemble the gap is
+   `−e(W)` after normalisation, the most negative "reduced cost".
+5. **The simplex dictionary.** Column = pure state. Basic feasible solution = an ensemble with
+   linearly independent projectors. Simplex multipliers = `W`. Reduced cost of a column =
+   `g_W(ψ)`. Pricing = the global minimum of `g_W`, a Hartree ground-state problem. Pivot = add
+   the minimiser, solve the weights again (a finite linear programme), drop atoms of weight zero.
+   Extra step because the columns form a manifold: slide the atoms by Newton on the square system
+   of item 3. Note that at the optimum fewer than `r²` atoms usually carry weight, so the value
+   conditions alone do not fix `W`; the gradient conditions must. Make the notion of "basis"
+   precise for this degenerate, typical case (on the circle it is the double zeros of
+   `f − y = abs(q)²` in `rb-toeplitz`).
+6. **Convergence.** With a pricing oracle that returns a point within `δ` of the global minimum of
+   `g_W`, the gap falls below any `ε > δ` in finitely many steps, and every limit of the ensembles
+   is optimal. Give a rate. Say what stabilisation the dual iterates need (a bound on `W` in terms
+   of the oscillation of `f` and `λ_min(ρ)` is the natural one) and whether the plain exchange
+   method can cycle or stall.
+7. **A certified pricing oracle.** Three candidates, each to be made a theorem with an explicit
+   error: (i) for a polynomial cost, the lowest eigenvalue of the `N`-boson operator of `g_W` on
+   the symmetric subspace is a lower bound on `e(W)` and the Hartree minimum an upper bound, with
+   a gap of order `1/N` and an explicit constant (`bo-lift`, `bo-hbar`); (ii) for a cost with a
+   known modulus of continuity, a covering of the rays (`al-grid`); (iii) near a contact with
+   positive-definite second derivative, a curvature bound that certifies a whole neighbourhood, so
+   that covering is needed only away from the atoms. The entropy is not Lipschitz: say what
+   modulus you use.
+8. **The interior-point reading.** Replace `e(W)` by the soft minimum
+   `e_τ(W) = −τ log ∫ exp(−g_W/τ) dν` (`ν` the uniform measure on rays). Then
+   `tr(Wρ) + e_τ(W)` is smooth and strictly concave in `W`, its gradient is `ρ` minus the average
+   of the Gibbs ensemble, its second derivative is minus the covariance over `τ`. The path
+   `τ → 0` plays the part of a central path; the limit selects one optimal ensemble (on the
+   circle, `rb-cooling`). Prove what is true of this, including a bound on the gap along the
+   path, and say whether a path-following method with a proved step rule exists or why not. The
+   advisor's guess at the best practical method: cool to moderate `τ` to find the right atoms
+   without local traps, then switch to items 5–7 to finish with a certificate.
+9. **Typical behaviour (bonus).** For generic `(f, ρ)`, or after a small random perturbation: the
+   optimal ensemble is unique, its atoms are finitely many, the second derivative at each is
+   positive definite, and strict complementarity holds. Then the exchange method identifies the
+   atoms after finitely many pivots and Newton finishes quadratically. Prove as much of this as is
+   true, with any bound on the expected number of pivots you can get; label the rest conjecture.
+
+## What you deliver
+
+1. **`nodes/al-simplex.md`**: the node. It opens with the algorithm in plain words and as
+   numbered pseudocode precise enough that a programmer who has not read the proofs can implement
+   it; then the statements, each with a structured proof (CLAUDE.md rule 5) or the label open,
+   sketch or false; then "On the circle" and "On the sphere" (what the algorithm does there, tied
+   to `rb-toeplitz` and `qb-formation`); then "Prior work", read locally (fetch what is missing
+   into `refs/` and list it in `refs/NEW-algorithm.md`: exchange methods for semi-infinite
+   programmes, column generation, Frank–Wolfe and Gilbert methods for separability, sliding
+   Frank–Wolfe for measures, the variational formula of Audenaert, Verstraete and De Moor, and
+   whatever you find closer); then "Is this the natural form?".
+2. **If you propose a better algorithm**, the same node carries it as a second part, with the same
+   standard, and a first paragraph saying which of the two the coder should build and why.
+3. **A reference implementation**, small, slow and obviously correct: `src/al-simplex/` with tests
+   in `test/al-simplex/` (Python, the repo's `.venv`; under two minutes on two threads). It
+   returns `[L, U]`, the ensemble and the witness.
+4. **A test bed with exact answers**, as plain data in `runs/al-simplex/` (JSON, with the script
+   and command that wrote it), for the coder to be measured against:
+   - rebit closed forms (`rb-closed`, `rb-toeplitz`);
+   - quadratic costs on the Bloch ball (`rb-beyond`, Statement 1);
+   - two-qubit entanglement of formation at ranks 2, 3 and 4 against Wootters' formula
+     (`qb-formation`, `rf-flat`);
+   - a set of harder instances without closed form (two qutrits, `2×4`, ranks up to the largest
+     your reference implementation certifies), each with the certified interval it found, the
+     tolerance and the time taken.
+5. **Your closing reply** (5–15 lines): which algorithm, which statements are proved, which are
+   open, anything in the sketch that was false, the files written.
+
+Write only: `nodes/al-simplex.md`, `src/al-simplex/`, `test/al-simplex/`, `runs/al-simplex/`,
+`scratch/al-simplex/`, new folders under `refs/`, `refs/NEW-algorithm.md`. No commits. Nothing is
+"proved" because you wrote it: another provider reviews the node afterwards.
