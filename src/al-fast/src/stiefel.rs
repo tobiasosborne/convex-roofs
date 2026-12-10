@@ -109,6 +109,51 @@ pub fn random_isometry(r: usize, m: usize, seed: u64, par: Par) -> Mat<C64> {
     x
 }
 
+/// Warm-start expansion of an isometry X (r x m, X X^H = I_r) to (r x new_m) with X_new X_new^H = I_r.
+/// When new_m - m >= r, sets X_new = [sqrt(1 - eps) X, sqrt(eps) Y] with Y Haar-random (Y Y^H = I_r),
+/// preserving ~95% of the incumbent ensemble while injecting (new_m - m) fresh exploratory rays.
+pub fn expand_isometry(x: &Mat<C64>, new_m: usize, seed: u64, par: Par) -> Mat<C64> {
+    let r = x.nrows();
+    let m = x.ncols();
+    assert!(new_m > m && m >= r);
+    let extra = new_m - m;
+    let mut out = Mat::<C64>::zeros(r, new_m);
+    if extra >= r {
+        let eps = 0.05f64;
+        let c_old = (1.0 - eps).sqrt();
+        let c_new = eps.sqrt();
+        let y = random_isometry(r, extra, seed, par);
+        for j in 0..m {
+            for i in 0..r {
+                let v = x[(i, j)];
+                out[(i, j)] = c64_new(c_old * v.re, c_old * v.im);
+            }
+        }
+        for j in 0..extra {
+            for i in 0..r {
+                let v = y[(i, j)];
+                out[(i, m + j)] = c64_new(c_new * v.re, c_new * v.im);
+            }
+        }
+    } else {
+        let mut rng = Rng::from_seed(seed);
+        let scale = 1e-2 / (r as f64).sqrt();
+        for j in 0..m {
+            for i in 0..r {
+                out[(i, j)] = x[(i, j)];
+            }
+        }
+        for j in 0..extra {
+            for i in 0..r {
+                let z = rng.complex_normal();
+                out[(i, m + j)] = c64_new(scale * z.re, scale * z.im);
+            }
+        }
+    }
+    retract_cholesky_qr_c64(&mut out, par);
+    out
+}
+
 /// Retract Y (r x m) to X X^H = I_r via Cholesky-QR (with automatic 2nd pass if kappa > 20,
 /// and thin-SVD polar fallback if ill-conditioned). Reuses `gram` and `mem` scratch!
 pub fn retract_cholesky_qr_c64_scratch(

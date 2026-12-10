@@ -1,7 +1,8 @@
 {
   "metadata": {
     "command": "systemd-run --user --scope -q -p MemoryMax=12G -p MemorySwapMax=0 -- env PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -u runs/al-fast/smoothed/run_smoothed.py",
-    "commit": "656cd3a354f9ed0b3ce6da9a371d86595a74b3c4",
+    "commit": "3c04a6c7f969c96abc619ce7606fb2104d4cf030",
+    "src_sha256": "c191cd59cb05e8d402003b68b98dc898b5142eff424d13202c3ed5ce366975db",
     "threads": 8,
     "machine": {
       "cpu": "13th Gen Intel(R) Core(TM) i7-1365U",
@@ -20,7 +21,8 @@
       "rank": 4,
       "min_eig_partial_transpose": -1.4056835519187344e-16,
       "pt_diff_fro": 0.0
-    }
+    },
+    "notes": "sigma=0 runs 5 distinct solver random starts on the identical unperturbed state (measuring solver-seed variance, not state variance); sigma>0 draws 50 independent unitary perturbations per sigma."
   },
   "centres": [
     {

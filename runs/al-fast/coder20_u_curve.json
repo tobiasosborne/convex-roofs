@@ -1,0 +1,217 @@
+{
+  "metadata": {
+    "command": "systemd-run --user --scope -q -p MemoryMax=12G -p MemorySwapMax=0 -- env PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -u runs/al-fast/run_u_curve.py",
+    "cli": "/home/tobias/Projects/convex-roofs/src/al-fast/target/release/al-fast random --d 20 --rank 400 --seed 20281610 --m 400 --adaptive-m --max-m 12800 --c32 --c32-iters 300 --max-iters 250 --starts 1 --tol 1e-4 --pricing-rounds 1 --pricing-starts 6 --threads 8 --ensemble-out /home/tobias/Projects/convex-roofs/scratch/al-fast/coder20-best-ensemble.json",
+    "commit": "06f384b5f16b12c20d0abea33fe2d5331698ab95",
+    "src_sha256": "c191cd59cb05e8d402003b68b98dc898b5142eff424d13202c3ed5ce366975db",
+    "threads": 8,
+    "machine": {
+      "cpu": "13th Gen Intel(R) Core(TM) i7-1365U",
+      "logical_cpus": 12,
+      "os": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+      "memory_cap": "12G (MemorySwapMax=0)"
+    },
+    "units": "bits for formation, seconds for time"
+  },
+  "state": {
+    "family": "random",
+    "d": 20,
+    "rank": 400,
+    "seed": 20281610
+  },
+  "result": {
+    "kind": "formation",
+    "dims": [
+      20,
+      20
+    ],
+    "effective_dims": [
+      20,
+      20
+    ],
+    "rank": 400,
+    "lambda_min": 3.782534419360457e-08,
+    "discarded_trace": 0.0,
+    "input_trace_distance": 0.0,
+    "mean_trace_distance_upper": 1.5965924879174232e-14,
+    "continuity_allowance_lower": 0.0,
+    "continuity_allowance_upper": 7.579126087243432e-14,
+    "ortho_defect": 0.0,
+    "U": 0.5566509470409898,
+    "L": 0.038905979681920916,
+    "lower": "proved",
+    "lower_method": "ppt_log",
+    "lower_statement": "nodes/al-lower.md Statement 3 (logarithmic PPT product-test field W = log2(I - Y^Gamma))",
+    "lower_uses_twirling": false,
+    "proved_gap": 0.5177449673590689,
+    "L_non_twirl": 0.038905979681920916,
+    "lower_non_twirl_method": "ppt_log",
+    "proved_non_twirl_gap": 0.5177449673590689,
+    "proved_bounds": {
+      "best_proved": {
+        "value": 0.038905979681920916,
+        "method": "ppt_log",
+        "statement": "nodes/al-lower.md Statement 3 (logarithmic PPT product-test field W = log2(I - Y^Gamma))",
+        "uses_twirling": false,
+        "details": "N=400, neg_pt_eigs=78, lambda_min_pt=-2.335084e-3"
+      },
+      "best_proved_non_twirl": {
+        "value": 0.038905979681920916,
+        "method": "ppt_log",
+        "statement": "nodes/al-lower.md Statement 3 (logarithmic PPT product-test field W = log2(I - Y^Gamma))",
+        "uses_twirling": false,
+        "details": "N=400, neg_pt_eigs=78, lambda_min_pt=-2.335084e-3"
+      },
+      "all_proved": [
+        {
+          "value": 0.0,
+          "method": "nonnegative",
+          "statement": "nodes/al-simplex.md Statement 14 (Part two, step 3: S >= 0)",
+          "uses_twirling": false,
+          "details": "trivial S(sigma_A) >= 0"
+        },
+        {
+          "value": 0.0,
+          "method": "conditional_A",
+          "statement": "nodes/al-simplex.md Statement 15, Step p15-s3 (S(rho_A) - S(rho))",
+          "uses_twirling": false,
+          "details": "S(rho_A)=4.320134728, S(rho)=7.922581663, margin=9.14e-10"
+        },
+        {
+          "value": 0.0,
+          "method": "conditional_B",
+          "statement": "nodes/al-simplex.md Statement 15, Step p15-s3 (S(rho_B) - S(rho))",
+          "uses_twirling": false,
+          "details": "S(rho_B)=4.319879971, S(rho)=7.922581663, margin=9.14e-10"
+        },
+        {
+          "value": 0.005346428364495734,
+          "method": "partial_transpose",
+          "statement": "nodes/al-lower.md Statement 2 (G_d(||rho^Gamma||_1 / d))",
+          "uses_twirling": false,
+          "details": "s=20, ||rho^Gamma||_1_lo=1.1585344394, err=3.69e-10"
+        },
+        {
+          "value": 0.038905979681920916,
+          "method": "ppt_log",
+          "statement": "nodes/al-lower.md Statement 3 (logarithmic PPT product-test field W = log2(I - Y^Gamma))",
+          "uses_twirling": false,
+          "details": "N=400, neg_pt_eigs=78, lambda_min_pt=-2.335084e-3"
+        },
+        {
+          "value": 0.0013427091781414964,
+          "method": "aligned_werner",
+          "statement": "nodes/al-lower.md Statement 2 (aligned U x U Werner twirl)",
+          "uses_twirling": true,
+          "details": "d=20, swap_mean_hi=-0.018998662246 (aligned polar(min-eigvec(rho^Gamma)))"
+        }
+      ]
+    },
+    "search_estimate": {
+      "lower": "search",
+      "value": 0.5317585374894577,
+      "min_reduced_cost": -0.02489240955145633,
+      "search_gap": 0.024892409551532158,
+      "starts_tried": 6,
+      "matvecs": 1949
+    },
+    "arithmetic": "float64",
+    "residuals": {
+      "isometry_frobenius": 1.5965924879174232e-14,
+      "weight_sum_error": 1.1102230246251565e-15,
+      "stationarity_grad_norm": 0.000675318138466567,
+      "witness_trace_error": 6.661338147750939e-16,
+      "mean_trace_distance_upper": 1.5965924879174232e-14
+    },
+    "num_atoms": 12800,
+    "active_atoms": 10457,
+    "iterations": 3300,
+    "pricing_insertions": 0,
+    "time_s": 3556.647904097,
+    "threads": 8,
+    "profile": {
+      "gemm_s": 538.2386985889993,
+      "atom_evd_s": 152.823707985,
+      "retract_s": 269.1457576519997,
+      "lbfgs_ops_s": 695.2426444569992,
+      "warmstart_c32_s": 1886.382506031,
+      "pricing_s": 0.182283969,
+      "lower_bounds_s": 3.4881172749999996,
+      "total_evals": 1529,
+      "total_iters": 1500
+    },
+    "m_curve": [
+      {
+        "m": 400,
+        "U": 1.0956842490521632,
+        "active_atoms": 400,
+        "grad_norm": 0.001114678350965516,
+        "iso_residual": 2.7386776624930384e-14,
+        "stage_iters": 550,
+        "stage_time_s": 112.507549697,
+        "elapsed_s": 113.338018817
+      },
+      {
+        "m": 800,
+        "U": 0.7373474667775792,
+        "active_atoms": 800,
+        "grad_norm": 0.0012028820803232174,
+        "iso_residual": 2.5581924518728158e-14,
+        "stage_iters": 550,
+        "stage_time_s": 181.907410703,
+        "elapsed_s": 295.265820613
+      },
+      {
+        "m": 1600,
+        "U": 0.6141838336227738,
+        "active_atoms": 1600,
+        "grad_norm": 0.0011204313530559778,
+        "iso_residual": 2.303459908840256e-14,
+        "stage_iters": 550,
+        "stage_time_s": 346.857696302,
+        "elapsed_s": 642.161103103
+      },
+      {
+        "m": 3200,
+        "U": 0.57224109536397,
+        "active_atoms": 3200,
+        "grad_norm": 0.000835569345745081,
+        "iso_residual": 1.8405712358416238e-14,
+        "stage_iters": 550,
+        "stage_time_s": 541.875842788,
+        "elapsed_s": 1184.13145209
+      },
+      {
+        "m": 6400,
+        "U": 0.5631451086159882,
+        "active_atoms": 6204,
+        "grad_norm": 0.0006470232727739951,
+        "iso_residual": 1.758816193994314e-14,
+        "stage_iters": 550,
+        "stage_time_s": 1206.683285938,
+        "elapsed_s": 2391.339858311
+      },
+      {
+        "m": 12800,
+        "U": 0.556650947040914,
+        "active_atoms": 10457,
+        "grad_norm": 0.000675318138466567,
+        "iso_residual": 1.5965924879174232e-14,
+        "stage_iters": 550,
+        "stage_time_s": 1158.678808314,
+        "elapsed_s": 3550.147824788
+      }
+    ]
+  },
+  "independent_ensemble_check": {
+    "num_active_atoms": 10457,
+    "weight_sum": 0.999999999530368,
+    "weight_sum_err": 4.696319999553111e-10,
+    "max_atom_norm_err": 1.2212453270876722e-15,
+    "recomputed_U": 0.5566509455121607,
+    "min_atom_weight": 1.0327439609792476e-12,
+    "max_atom_weight": 0.0005217084591930194,
+    "mean_top_schmidt_prob": 0.9340162434234062
+  },
+  "ensemble_file": "scratch/al-fast/coder20-best-ensemble.json"
+}

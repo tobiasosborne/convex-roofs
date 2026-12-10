@@ -29,13 +29,21 @@ fn print_usage() {
            --max-iters <N>      Max Stiefel R-LBFGS iterations per start (default: 400)\n\
            --starts <N>         Number of Haar-random Stiefel starts (default: 2)\n\
            --m <N>              Initial number of ensemble atoms (default: auto)\n\
+           --adaptive-m         Enable adaptive atom doubling until U settles (default: on)\n\
+           --no-adaptive-m      Disable adaptive atom doubling (keep fixed --m)\n\
+           --max-m <N>          Maximum atoms during adaptive growth (default: auto)\n\
            --pricing-rounds <N> Max pricing+insertion rounds (default: 4)\n\
            --pricing-starts <N> Multi-start pricing probes per round (default: 16)\n\
            --seed <u64>         PRNG seed (default: 20261210)\n\
            --no-twirl           Disable isotropic/Werner twirling lower bounds\n\
+           --no-pt              Disable partial-transpose & realignment trace-norm bounds\n\
+           --no-ppt-log         Disable logarithmic PPT product-test lower bound\n\
            --no-purity          Disable Sym^2 V purity bounds\n\
            --no-chart           Disable adaptive CP^(r-1) chart covering\n\
+           --no-template        Disable Statement 13 finite-template upper bound\n\
+           --only-chart         Run ONLY adaptive CP^(r-1) chart cover for L\n\
            --c32                Enable c32 mixed-precision warm-start\n\
+           --c32-iters <N>      Max c32 warm-start iterations (default: 250)\n\
            --no-compress        Disable blind local support compression\n\
            --ensemble           Include explicit ensemble in JSON output\n\
            --ensemble-out <P>   Write ensemble JSON to file P\n\
@@ -69,6 +77,10 @@ fn parse_opts(args: &[String]) -> Result<(SolveOptions, Option<String>, Option<u
             "--max-iters" => opts.max_iters = next(&mut i)?.parse().map_err(|e| format!("{e}"))?,
             "--starts" => opts.num_starts = next(&mut i)?.parse().map_err(|e| format!("{e}"))?,
             "--m" => opts.m_atoms = Some(next(&mut i)?.parse().map_err(|e| format!("{e}"))?),
+            "--adaptive-m" => opts.adaptive_m = true,
+            "--no-adaptive-m" => opts.adaptive_m = false,
+            "--max-m" => opts.max_m = Some(next(&mut i)?.parse().map_err(|e| format!("{e}"))?),
+            "--c32-iters" => opts.c32_max_iters = next(&mut i)?.parse().map_err(|e| format!("{e}"))?,
             "--pricing-rounds" => {
                 opts.pricing_rounds = next(&mut i)?.parse().map_err(|e| format!("{e}"))?
             }
@@ -85,8 +97,12 @@ fn parse_opts(args: &[String]) -> Result<(SolveOptions, Option<String>, Option<u
                 opts.include_ensemble = true;
             }
             "--no-twirl" => opts.allow_twirling = false,
+            "--no-pt" => opts.enable_pt_realign = false,
+            "--no-ppt-log" => opts.enable_ppt_log = false,
             "--no-purity" => opts.enable_purity = false,
             "--no-chart" => opts.enable_chart_cover = false,
+            "--no-template" => opts.enable_template = false,
+            "--only-chart" => opts.only_chart = true,
             "--c32" => opts.use_c32_warmstart = true,
             "--no-compress" => opts.compress_local = false,
             "--ensemble" => opts.include_ensemble = true,
@@ -282,7 +298,7 @@ fn main() {
             Ok(())
         }
         "random" => {
-            let (opts, _, _, _, d, r) = match parse_opts(&args[1..]) {
+            let (mut opts, ens_out, _, _, d, r) = match parse_opts(&args[1..]) {
                 Ok(x) => x,
                 Err(e) => {
                     eprintln!("error: {e}");
@@ -290,6 +306,9 @@ fn main() {
                 }
             };
             configure_rayon(opts.threads);
+            if ens_out.is_some() {
+                opts.include_ensemble = true;
+            }
             let state = match SupportState::build_random_wishart(d, r, opts.seed) {
                 Ok(s) => s,
                 Err(e) => {
@@ -298,7 +317,15 @@ fn main() {
                 }
             };
             match solve_formation(&state, &opts) {
-                Ok(out) => {
+                Ok(mut out) => {
+                    if let Some(p) = ens_out {
+                        if let Some(ens) = out.ensemble.take() {
+                            if let Err(e) = fs::write(&p, serde_json::to_string_pretty(&ens).unwrap()) {
+                                eprintln!("error writing ensemble to {p}: {e}");
+                                process::exit(1);
+                            }
+                        }
+                    }
                     println!("{}", serde_json::to_string_pretty(&out).unwrap());
                     Ok(())
                 }

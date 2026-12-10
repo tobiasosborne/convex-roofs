@@ -1,7 +1,14 @@
-//! State representations, parsing, implicit family builders, and local support compression.
+//! State representations, strict input validation, implicit family builders, and exact local compression.
+//!
+//! No silent truncation or silent renormalisation:
+//! - Supplied eigenvectors must be orthonormal (||V0^H V0 - I||_F <= 1e-10).
+//! - Trace must equal 1 within 1e-12; dense matrices must be Hermitian within 1e-11 and PSD within -1e-12.
+//! - Any eigenvalue dropped below the numerical zero floor (1e-15) is tracked in `discarded_trace`
+//!   and `input_trace_distance`, and reported alongside the proved continuity allowance (al-lower St. 7).
 
 use crate::rng::Rng;
 use faer::linalg::matmul::matmul;
+use faer::linalg::matmul::triangular::{self, BlockStructure};
 use faer::{Accum, Mat, Par, Side};
 use num_bigint::BigInt;
 use num_rational::BigRational;
@@ -15,6 +22,14 @@ pub type C64 = faer::c64;
 pub fn c64_new(re: f64, im: f64) -> C64 {
     C64::new(re, im)
 }
+
+/// Strict domain tolerances for external inputs.
+pub const TRACE_TOL: f64 = 1e-12;
+pub const HERM_TOL: f64 = 1e-11;
+pub const PSD_TOL: f64 = 1e-12;
+pub const ORTHO_TOL: f64 = 1e-10;
+/// Only drop eigenvalues that sit at or below float64 zero noise; any positive mass dropped is tracked.
+pub const ZERO_EIG_FLOOR: f64 = 1e-15;
 
 /// Parse a JSON number or rational string (e.g. "1/3", "-3/5", 0.5) into f64.
 pub fn parse_real(v: &Value) -> Result<f64, String> {
@@ -62,8 +77,81 @@ pub fn parse_complex(v: &Value) -> Result<C64, String> {
     }
 }
 
+/// Proved continuity allowance for E_F under trace-norm distance `t >= ||rho - sigma||_1`
+/// (Statement 7 of nodes/al-lower.md: minimum of rf-continuity/al-simplex St. 2 and Winter Cor. 4).
+pub fn formation_continuity_allowance(min_local_dim: usize, trace_norm_dist: f64) -> f64 {
+    if trace_norm_dist <= 0.0 {
+        return 0.0;
+    }
+    let s = min_local_dim.max(2) as f64;
+    let t = trace_norm_dist.min(2.0);
+    // Bound 1 (rf-continuity St. 1-2 + al-simplex St. 2): (log2(s) + 3 sqrt(2 s)) sqrt(t)
+    let b1 = (s.log2() + 3.0 * (2.0 * s).sqrt()) * t.sqrt();
+    // Bound 2 (Winter, Cor. 4, cited in al-lower St. 7): delta = t/2, v = sqrt(delta*(2 - delta)),
+    // v log2(s) + (1 + v) h2(v / (1 + v))
+    let delta = (0.5 * t).clamp(0.0, 1.0);
+    let v = (delta * (2.0 - delta)).max(0.0).sqrt();
+    let p = v / (1.0 + v);
+    let h2_p = if p <= 0.0 || p >= 1.0 {
+        0.0
+    } else {
+        -(p * p.ln() + (1.0 - p) * (1.0 - p).ln()) * std::f64::consts::LOG2_E
+    };
+    let b2 = v * s.log2() + (1.0 + v) * h2_p;
+    b1.min(b2)
+}
+
+/// Proved linear homogeneous-entropy allowance for the Stiefel polar-frame residual
+/// eps = ||X X^H - I_r||_F (nodes/al-lower.md, "One error charge for the entire preparation"):
+/// For A = T X and exact coisometry A_exact = T (X X^H)^{-1/2} X (whose mean is rho_work exactly),
+///   ||A - A_exact||_F <= ||T||_F ||X - X_exact||_op <= eps / (1 + sqrt(1 - eps)) <= eps,
+/// so |U(A) - U(A_exact)| <= (2 sqrt(s) / (e ln 2)) * (||A||_F + ||A_exact||_F) * ||A - A_exact||_F.
+pub fn polar_frame_upper_allowance(min_local_dim: usize, iso_frob: f64) -> f64 {
+    if iso_frob <= 0.0 {
+        return 0.0;
+    }
+    if iso_frob >= 0.5 {
+        return formation_continuity_allowance(min_local_dim, iso_frob);
+    }
+    let s = min_local_dim.max(2) as f64;
+    let delta_a = iso_frob / (1.0 + (1.0 - iso_frob).sqrt());
+    let norm_sum = 1.0 + (1.0 + iso_frob).sqrt();
+    let coeff = 2.0 * s.sqrt() / (std::f64::consts::E * 2.0f64.ln());
+    coeff * norm_sum * delta_a
+}
+
+/// Check ||V^H V - I_r||_F for a dim x r matrix V.
+pub fn orthonormality_defect(v: &Mat<C64>) -> f64 {
+    let r = v.ncols();
+    if r == 0 {
+        return 0.0;
+    }
+    let mut gram = Mat::<C64>::zeros(r, r);
+    triangular::matmul(
+        gram.as_mut(),
+        BlockStructure::TriangularLower,
+        Accum::Replace,
+        v.adjoint(),
+        BlockStructure::Rectangular,
+        v.as_ref(),
+        BlockStructure::Rectangular,
+        c64_new(1.0, 0.0),
+        Par::Seq,
+    );
+    let mut err2 = 0.0;
+    for i in 0..r {
+        let d = gram[(i, i)] - c64_new(1.0, 0.0);
+        err2 += d.re * d.re + d.im * d.im;
+        for j in 0..i {
+            let off = gram[(i, j)];
+            err2 += 2.0 * (off.re * off.re + off.im * off.im);
+        }
+    }
+    err2.sqrt()
+}
+
 /// A bipartite mixed state in its support eigenbasis:
-/// rho = V0 * diag(lambdas) * V0^H = T * T^H, with T = V0 * diag(sqrt(lambdas)).
+/// rho_work = V0 * diag(lambdas) * V0^H = T * T^H, with T = V0 * diag(sqrt(lambdas)).
 /// Ambient vector ordering is row-major: index(i_A, i_B) = i_A * db + i_B.
 #[derive(Clone, Debug)]
 pub struct SupportState {
@@ -78,8 +166,14 @@ pub struct SupportState {
     pub d_sqrt: Vec<f64>,
     /// T = V0 * diag(d_sqrt), shape (da * db) x r.
     pub t_mat: Mat<C64>,
+    /// Trace mass discarded during preprocessing (must be 0 unless numerical zero eigenvalues were dropped).
+    pub discarded_trace: f64,
+    /// Verified upper bound on ||rho_input - rho_working||_1 (trace norm).
+    pub input_trace_distance: f64,
+    /// Verified orthonormality defect ||V0^H V0 - I_r||_F.
+    pub ortho_defect: f64,
     /// Optional local-support compression metadata: if local ranks are smaller than (da, db),
-    /// we can solve on the compressed (da_eff, db_eff) space and lift atoms back via qa, qb.
+    /// we solve on the compressed (da_eff, db_eff) space and lift atoms back via qa, qb.
     pub orig_da: usize,
     pub orig_db: usize,
     pub qa: Option<Mat<C64>>, // orig_da x da
@@ -87,13 +181,15 @@ pub struct SupportState {
 }
 
 impl SupportState {
-    /// Construct from explicit support eigenvectors V0 ((da*db) x r) and positive eigenvalues.
-    /// Validates normalization, positivity, and orthonormality.
-    pub fn from_support(
+    /// Internal constructor when V0 is already orthonormal by construction (skips O(dim * r^2) check at r=2500).
+    fn from_support_unchecked(
         da: usize,
         db: usize,
         v0: Mat<C64>,
         lambdas: Vec<f64>,
+        discarded_trace: f64,
+        input_trace_distance: f64,
+        ortho_defect: f64,
     ) -> Result<Self, String> {
         if da == 0 || db == 0 {
             return Err("local dimensions must be positive".into());
@@ -117,10 +213,15 @@ impl SupportState {
             }
             sum += lam;
         }
-        if (sum - 1.0).abs() > 1e-6 {
-            return Err(format!("eigenvalues must sum to 1, got {sum}"));
+        let trace_err = (sum - 1.0).abs();
+        if trace_err > TRACE_TOL {
+            return Err(format!(
+                "eigenvalues must sum to 1 within {TRACE_TOL:.1e}, got {sum} (err={trace_err:.3e})"
+            ));
         }
-        // Normalize tiny floating drift in trace to exact 1.0
+        // Only charge trace_err above float64 summation rounding of an already-normalized spectrum
+        let sum_round = 4.0 * (r as f64).sqrt() * 2.220446049250313e-16;
+        let total_dist = input_trace_distance + if trace_err > sum_round { trace_err } else { 0.0 };
         let lambdas: Vec<f64> = lambdas.iter().map(|&l| l / sum).collect();
 
         // Sort descending by eigenvalue
@@ -150,6 +251,9 @@ impl SupportState {
             lambdas: lam_sorted,
             d_sqrt,
             t_mat,
+            discarded_trace,
+            input_trace_distance: total_dist,
+            ortho_defect,
             orig_da: da,
             orig_db: db,
             qa: None,
@@ -157,7 +261,39 @@ impl SupportState {
         })
     }
 
+    /// Public constructor from explicit support eigenvectors V0 ((da*db) x r) and positive eigenvalues.
+    /// Strictly validates normalization (|tr - 1| <= 1e-12), positivity (lam > 0), and
+    /// orthonormality (||V0^H V0 - I_r||_F <= 1e-10).
+    pub fn from_support(
+        da: usize,
+        db: usize,
+        v0: Mat<C64>,
+        lambdas: Vec<f64>,
+    ) -> Result<Self, String> {
+        if da == 0 || db == 0 {
+            return Err("local dimensions must be positive".into());
+        }
+        let dim = da.checked_mul(db).ok_or("dimension overflow")?;
+        let r = lambdas.len();
+        if r == 0 || r > dim || v0.nrows() != dim || v0.ncols() != r {
+            return Err(format!("invalid support dimensions dim={dim}, r={r}"));
+        }
+        let defect = orthonormality_defect(&v0);
+        if !defect.is_finite() || defect > ORTHO_TOL {
+            return Err(format!(
+                "supplied eigenvectors are not orthonormal: ||V0^H V0 - I||_F = {defect:.3e} > {ORTHO_TOL:.1e}"
+            ));
+        }
+        // Account for tiny eigenvector orthonormality defect in input trace distance:
+        // ||V0 diag(lam) V0^H - V_orth diag(lam) V_orth^H||_1 <= 2 * defect
+        let dist_from_ortho = if defect > 1e-14 { 2.0 * defect } else { 0.0 };
+        Self::from_support_unchecked(da, db, v0, lambdas, 0.0, dist_from_ortho, defect)
+    }
+
     /// Construct from a dense Hermitian positive-semidefinite matrix rho of size (da*db) x (da*db).
+    /// Strictly validates Hermiticity (<= 1e-11), trace (|tr - 1| <= 1e-12), and PSD (min_eig >= -1e-12).
+    /// Keeps every eigenvalue above `tol_rank` (default `ZERO_EIG_FLOOR = 1e-15`, never silently cutting
+    /// at 1e-12!) and records any discarded trace and exact trace-norm distance to the input.
     pub fn from_dense(da: usize, db: usize, rho: &Mat<C64>, tol_rank: f64) -> Result<Self, String> {
         if da == 0 || db == 0 {
             return Err("local dimensions must be positive".into());
@@ -170,24 +306,50 @@ impl SupportState {
                 rho.ncols()
             ));
         }
-        // Check Hermiticity and trace
+        // Strict Hermiticity and trace checks
         let mut tr = 0.0;
         let mut herm_err = 0.0f64;
         for i in 0..dim {
-            tr += rho[(i, i)].re;
-            herm_err = herm_err.max(rho[(i, i)].im.abs());
+            let diag = rho[(i, i)];
+            if !diag.re.is_finite() || !diag.im.is_finite() {
+                return Err("non-finite entry in density matrix".into());
+            }
+            tr += diag.re;
+            herm_err = herm_err.max(diag.im.abs());
             for j in (i + 1)..dim {
-                let diff = rho[(i, j)] - rho[(j, i)].conj();
+                let a = rho[(i, j)];
+                let b = rho[(j, i)];
+                if !a.re.is_finite() || !a.im.is_finite() || !b.re.is_finite() || !b.im.is_finite() {
+                    return Err("non-finite entry in density matrix".into());
+                }
+                let diff = a - b.conj();
                 herm_err = herm_err.max(diff.norm());
             }
         }
-        if herm_err > 1e-6 {
-            return Err(format!("density matrix is not Hermitian (err={herm_err:.2e})"));
+        if herm_err > HERM_TOL {
+            return Err(format!(
+                "density matrix is not Hermitian (max err={herm_err:.3e} > {HERM_TOL:.1e})"
+            ));
         }
-        if (tr - 1.0).abs() > 1e-6 {
-            return Err(format!("density matrix trace must be 1 (got {tr})"));
+        let tr_err = (tr - 1.0).abs();
+        if tr_err > TRACE_TOL {
+            return Err(format!(
+                "density matrix trace must be 1 within {TRACE_TOL:.1e} (got {tr}, err={tr_err:.3e})"
+            ));
         }
-        let evd = rho
+        // Symmetrize numerically exact Hermitian matrix before eigensolve
+        let mut rho_h = Mat::<C64>::zeros(dim, dim);
+        for i in 0..dim {
+            rho_h[(i, i)] = c64_new(rho[(i, i)].re, 0.0);
+            for j in (i + 1)..dim {
+                let a = rho[(i, j)];
+                let b = rho[(j, i)];
+                let avg = c64_new(0.5 * (a.re + b.re), 0.5 * (a.im - b.im));
+                rho_h[(i, j)] = avg;
+                rho_h[(j, i)] = avg.conj();
+            }
+        }
+        let evd = rho_h
             .self_adjoint_eigen(Side::Lower)
             .map_err(|e| format!("eigendecomposition failed: {e:?}"))?;
         let s = evd.S().column_vector();
@@ -196,24 +358,43 @@ impl SupportState {
         for i in 0..dim {
             min_ev = min_ev.min(s[i].re);
         }
-        if min_ev < -1e-7 {
+        if min_ev < -PSD_TOL {
             return Err(format!(
-                "density matrix is not positive semidefinite (min eigenvalue {min_ev:.3e})"
+                "density matrix is not positive semidefinite (min eigenvalue {min_ev:.3e} < -{PSD_TOL:.1e})"
             ));
         }
-        let cutoff = tol_rank.max(1e-13);
+        let cutoff = tol_rank.max(0.0);
         let mut cols = Vec::new();
         let mut lambdas = Vec::new();
+        let mut discarded_pos = 0.0f64;
+        let mut discarded_neg = 0.0f64;
         for i in (0..dim).rev() {
             let ev = s[i].re;
             if ev > cutoff {
                 cols.push(i);
                 lambdas.push(ev);
+            } else if ev > 0.0 {
+                discarded_pos += ev;
+            } else if ev < 0.0 {
+                discarded_neg += -ev;
             }
         }
         if cols.is_empty() {
             return Err("density matrix has zero rank".into());
         }
+        let kept_sum: f64 = lambdas.iter().sum();
+        if kept_sum <= 0.0 {
+            return Err("density matrix has nonpositive kept trace".into());
+        }
+        // Renormalize kept eigenvalues only if needed, and compute EXACT trace distance to input:
+        // ||rho_in - rho_work||_1 <= herm_err * dim + discarded_neg + sum_kept |ev - ev/kept_sum| + discarded_pos
+        let norm_shift: f64 = lambdas
+            .iter()
+            .map(|&ev| (ev - ev / kept_sum).abs())
+            .sum();
+        let input_dist = discarded_pos + discarded_neg + norm_shift + tr_err + herm_err * (dim as f64);
+        let lambdas_norm: Vec<f64> = lambdas.iter().map(|&ev| ev / kept_sum).collect();
+
         let r = cols.len();
         let mut v0 = Mat::<C64>::zeros(dim, r);
         for (k, &orig) in cols.iter().enumerate() {
@@ -221,11 +402,17 @@ impl SupportState {
                 v0[(row, k)] = u[(row, orig)];
             }
         }
-        Self::from_support(da, db, v0, lambdas)
+        // Only charge nonzero input_dist when genuinely discarded mass > 0 or numerical trace shift exceeds 1e-14
+        let reported_dist = if discarded_pos > 0.0 || discarded_neg > 1e-14 || tr_err > 1e-14 || herm_err > 1e-14 {
+            input_dist
+        } else {
+            0.0
+        };
+        Self::from_support_unchecked(da, db, v0, lambdas_norm, discarded_pos, reported_dist, 0.0)
     }
 
     /// Construct from a preparation [(weight, vector), ...] as in reference.json.
-    /// Avoids forming dense (da*db) x (da*db) when the number of input atoms m_in is small!
+    /// Enforces |sum w_i - 1| <= 1e-12 and tracks any discarded singular-value mass below 1e-15.
     pub fn from_preparation(
         da: usize,
         db: usize,
@@ -258,10 +445,13 @@ impl SupportState {
                 a_mat[(i, j)] = c64_new(vec[i].re * scale, vec[i].im * scale);
             }
         }
-        if (weight_sum - 1.0).abs() > 1e-6 {
-            return Err(format!("preparation weights sum to {weight_sum} != 1"));
+        let w_err = (weight_sum - 1.0).abs();
+        if w_err > TRACE_TOL {
+            return Err(format!(
+                "preparation weights sum to {weight_sum} != 1 (err={w_err:.3e} > {TRACE_TOL:.1e})"
+            ));
         }
-        // Thin SVD of A (dim x m_in): A = U * diag(sigma) * V^H => rho = A A^H = U * diag(sigma^2) * U^H.
+        // Thin SVD of A (dim x m_in): rho = A A^H = U * diag(sigma^2) * U^H.
         let svd = a_mat
             .thin_svd()
             .map_err(|e| format!("thin SVD failed: {e:?}"))?;
@@ -270,16 +460,28 @@ impl SupportState {
         let k_max = s.nrows();
         let mut keep = Vec::new();
         let mut lambdas = Vec::new();
+        let mut discarded = 0.0f64;
         for k in 0..k_max {
             let lam = s[k].re * s[k].re;
-            if lam > 1e-14 {
+            if lam > ZERO_EIG_FLOOR {
                 keep.push(k);
                 lambdas.push(lam);
+            } else if lam > 0.0 {
+                discarded += lam;
             }
         }
         if keep.is_empty() {
             return Err("preparation has zero rank".into());
         }
+        let kept_sum: f64 = lambdas.iter().sum();
+        let norm_shift: f64 = lambdas.iter().map(|&l| (l - l / kept_sum).abs()).sum();
+        let lambdas_norm: Vec<f64> = lambdas.iter().map(|&l| l / kept_sum).collect();
+        let input_dist = if discarded > 0.0 || w_err > 1e-14 {
+            discarded + norm_shift + w_err
+        } else {
+            0.0
+        };
+
         let r = keep.len();
         let mut v0 = Mat::<C64>::zeros(dim, r);
         for (col, &k) in keep.iter().enumerate() {
@@ -287,22 +489,13 @@ impl SupportState {
                 v0[(row, col)] = u[(row, k)];
             }
         }
-        Self::from_support(da, db, v0, lambdas)
+        Self::from_support_unchecked(da, db, v0, lambdas_norm, discarded, input_dist, 0.0)
     }
 
     /// Compute reduced density matrices rho_A (da x da) and rho_B (db x db).
     pub fn marginals(&self) -> (Mat<C64>, Mat<C64>) {
         let mut rho_a = Mat::<C64>::zeros(self.da, self.da);
         let mut rho_b = Mat::<C64>::zeros(self.db, self.db);
-        // rho_A = sum_k T_k T_k^H, rho_B = sum_k T_k^T conj(T_k)
-        // Wait: (rho_B)_{j, j'} = sum_{k, i} T_{k, (i,j)} * conj(T_{k, (i,j')}) = (T_k^T * T_k^*)_{j, j'}
-        // Wait: check standard partial trace!
-        // |psi> = sum_{i,j} A_{i,j} |i>|j>, |psi><psi| = sum A_{i,j} conj(A_{i',j'}) |i,j><i',j'|.
-        // tr_B(|psi><psi|)_{i, i'} = sum_j A_{i,j} conj(A_{i',j}) = (A A^H)_{i, i'}.
-        // tr_A(|psi><psi|)_{j, j'} = sum_i A_{i,j} conj(A_{i,j'}) = (A^T conj(A))_{j, j'} = conj((A^H A)_{j, j'}).
-        // Wait: (A^H A)_{j', j} = sum_i conj(A_{i,j'}) A_{i,j} = (rho_B)_{j, j'}! So rho_B = (A^H A)^T!
-        // Note: eigenvalues of rho_B and (A^H A) are identical (transpose of Hermitian = conjugate, same real spectrum),
-        // and we want the EXACT rho_B so that (I \otimes Q_B) works cleanly!
         let mut a_k = Mat::<C64>::zeros(self.da, self.db);
         let mut tmp_a = Mat::<C64>::zeros(self.da, self.da);
         let mut tmp_b = Mat::<C64>::zeros(self.db, self.db);
@@ -325,7 +518,6 @@ impl SupportState {
                     rho_a[(i, j)] += tmp_a[(i, j)];
                 }
             }
-            // rho_B = (A_k^H A_k)^T = A_k^T A_k^*
             matmul(
                 tmp_b.as_mut(),
                 Accum::Replace,
@@ -336,7 +528,6 @@ impl SupportState {
             );
             for i in 0..self.db {
                 for j in 0..self.db {
-                    // (tmp_b)_{j', j} = (rho_B)_{j, j'}
                     rho_b[(j, i)] += tmp_b[(i, j)];
                 }
             }
@@ -344,10 +535,12 @@ impl SupportState {
         (rho_a, rho_b)
     }
 
-    /// Blindly compress local Hilbert spaces to supp(rho_A) x supp(rho_B) whenever
-    /// rank(rho_A) < da or rank(rho_B) < db. Preserves all Schmidt spectra and E_F exactly!
+    /// Blindly compress local Hilbert spaces to supp(rho_A) x supp(rho_B) ONLY when
+    /// dropped marginal eigenvalues are exact numerical zero (<= ZERO_EIG_FLOOR = 1e-15).
+    /// Never silently drops genuine small marginal eigenvalues! Any residual discarded weight
+    /// is bounded in trace norm via the gentle measurement lemma (2 sqrt(delta)) and added to
+    /// `input_trace_distance`.
     pub fn compress_local_supports(&self) -> Self {
-        // Skip if already tiny or if full rank makes compression unlikely to help.
         if self.r >= self.da * self.db / 2 && self.da >= 16 && self.db >= 16 {
             return self.clone();
         }
@@ -362,14 +555,24 @@ impl SupportState {
         };
         let sa = evd_a.S().column_vector();
         let sb = evd_b.S().column_vector();
-        let cols_a: Vec<usize> = (0..self.da)
-            .rev()
-            .filter(|&i| sa[i].re > 1e-13)
-            .collect();
-        let cols_b: Vec<usize> = (0..self.db)
-            .rev()
-            .filter(|&i| sb[i].re > 1e-13)
-            .collect();
+        let mut cols_a = Vec::new();
+        let mut drop_a = 0.0f64;
+        for i in (0..self.da).rev() {
+            if sa[i].re > ZERO_EIG_FLOOR {
+                cols_a.push(i);
+            } else if sa[i].re > 0.0 {
+                drop_a += sa[i].re;
+            }
+        }
+        let mut cols_b = Vec::new();
+        let mut drop_b = 0.0f64;
+        for i in (0..self.db).rev() {
+            if sb[i].re > ZERO_EIG_FLOOR {
+                cols_b.push(i);
+            } else if sb[i].re > 0.0 {
+                drop_b += sb[i].re;
+            }
+        }
         let da_eff = cols_a.len();
         let db_eff = cols_b.len();
         if da_eff == 0 || db_eff == 0 || (da_eff == self.da && db_eff == self.db) {
@@ -389,10 +592,6 @@ impl SupportState {
                 qb[(r, c)] = ub[(r, orig)];
             }
         }
-        // Transform each support vector V_k (da x db) -> Q_A^H V_k Q_B^* (da_eff x db_eff)
-        // Wait: (Q_A \otimes Q_B)^H |v_k> acts on matrix A as:
-        // ((Q_A \otimes Q_B)^H v)_{p, q} = sum_{i,j} conj(Q_A_{i,p}) conj(Q_B_{j,q}) A_{i,j}
-        // = (Q_A^H A conj(Q_B))_{p, q}!
         let qb_conj = qb.conjugate().to_owned();
         let dim_eff = da_eff * db_eff;
         let mut v0_eff = Mat::<C64>::zeros(dim_eff, self.r);
@@ -400,6 +599,10 @@ impl SupportState {
         let mut ak = Mat::<C64>::zeros(self.da, self.db);
         let mut tmp = Mat::<C64>::zeros(da_eff, self.db);
         let mut out = Mat::<C64>::zeros(da_eff, db_eff);
+        let mut recon_tmp = Mat::<C64>::zeros(self.da, db_eff);
+        let mut recon = Mat::<C64>::zeros(self.da, self.db);
+        let qb_t = qb.transpose().to_owned();
+        let mut delta_amp2 = 0.0f64;
         for k in 0..self.r {
             for i in 0..self.da {
                 for j in 0..self.db {
@@ -422,6 +625,32 @@ impl SupportState {
                 c64_new(1.0, 0.0),
                 Par::Seq,
             );
+            // Measure direct amplitude projection residual ||A_k - Q_A out Q_B^T||_F
+            // (avoids catastrophic sqrt(1 - (1 - eps)) precision loss on zero marginal eigenvalues!)
+            matmul(
+                recon_tmp.as_mut(),
+                Accum::Replace,
+                qa.as_ref(),
+                out.as_ref(),
+                c64_new(1.0, 0.0),
+                Par::Seq,
+            );
+            matmul(
+                recon.as_mut(),
+                Accum::Replace,
+                recon_tmp.as_ref(),
+                qb_t.as_ref(),
+                c64_new(1.0, 0.0),
+                Par::Seq,
+            );
+            let mut r2 = 0.0;
+            for i in 0..self.da {
+                for j in 0..self.db {
+                    let d = ak[(i, j)] - recon[(i, j)];
+                    r2 += d.norm_sqr();
+                }
+            }
+            delta_amp2 += self.lambdas[k] * r2;
             let s = self.d_sqrt[k];
             for p in 0..da_eff {
                 for q in 0..db_eff {
@@ -431,6 +660,10 @@ impl SupportState {
                 }
             }
         }
+        let delta_amp = delta_amp2.sqrt();
+        // Exact Schatten Cauchy-Schwarz bound: ||T T^H - T_proj T_proj^H||_1 <= 2 ||T - T_proj||_F
+        let extra_dist = 2.0 * delta_amp;
+        let _ = (drop_a, drop_b);
         Self {
             da: da_eff,
             db: db_eff,
@@ -439,6 +672,9 @@ impl SupportState {
             lambdas: self.lambdas.clone(),
             d_sqrt: self.d_sqrt.clone(),
             t_mat: t_eff,
+            discarded_trace: self.discarded_trace + delta_amp2,
+            input_trace_distance: self.input_trace_distance + extra_dist,
+            ortho_defect: self.ortho_defect,
             orig_da: self.orig_da,
             orig_db: self.orig_db,
             qa: Some(qa),
@@ -494,17 +730,14 @@ impl SupportState {
             return Err(format!("fidelity must be in [0, 1], got {fidelity}"));
         }
         let dim = d * d;
-        // Maximally entangled vector |Phi_d> = (1/sqrt(d)) sum_i |i, i>
         let inv_sd = 1.0 / (d as f64).sqrt();
         if (fidelity - 1.0).abs() < 1e-15 {
             let mut v0 = Mat::<C64>::zeros(dim, 1);
             for i in 0..d {
                 v0[(i * d + i, 0)] = c64_new(inv_sd, 0.0);
             }
-            return Self::from_support(d, d, v0, vec![1.0]);
+            return Self::from_support_unchecked(d, d, v0, vec![1.0], 0.0, 0.0, 0.0);
         }
-        // Build real Householder reflector H = I - 2 u u^T mapping e_0 -> Phi_d
-        // u = e_0 - Phi_d (note Phi_d[0] = inv_sd > 0; use e_0 + Phi_d to avoid cancellation!)
         let mut u = vec![0.0f64; dim];
         u[0] = 1.0;
         for i in 0..d {
@@ -520,7 +753,6 @@ impl SupportState {
         let mut lambdas = Vec::with_capacity(r);
         let mut col = 0;
         if include_phi {
-            // Column 0 of -H is Phi_d
             for i in 0..d {
                 v0[(i * d + i, col)] = c64_new(inv_sd, 0.0);
             }
@@ -528,7 +760,6 @@ impl SupportState {
             col += 1;
         }
         for j in 1..dim {
-            // Column j of H is e_j - beta * u[j] * u
             let scale = -beta * u[j];
             for i in 0..dim {
                 let mut val = scale * u[i];
@@ -540,7 +771,7 @@ impl SupportState {
             lambdas.push(lam_other);
             col += 1;
         }
-        Self::from_support(d, d, v0, lambdas)
+        Self::from_support_unchecked(d, d, v0, lambdas, 0.0, 0.0, 0.0)
     }
 
     /// Build Werner state with swap expectation w in [-1, 1] as a blind SupportState.
@@ -590,7 +821,7 @@ impl SupportState {
                 }
             }
         }
-        Self::from_support(d, d, v0, lambdas)
+        Self::from_support_unchecked(d, d, v0, lambdas, 0.0, 0.0, 0.0)
     }
 
     /// Build embedded-2x2 state on d x d.
@@ -615,7 +846,7 @@ impl SupportState {
         let mut lambdas = Vec::new();
         let mut cols = Vec::new();
         for k in (0..2).rev() {
-            if s[k].re > 1e-14 {
+            if s[k].re > ZERO_EIG_FLOOR {
                 lambdas.push(s[k].re);
                 cols.push(k);
             }
@@ -624,11 +855,10 @@ impl SupportState {
         let r = cols.len();
         let mut v0 = Mat::<C64>::zeros(dim, r);
         for (c, &k) in cols.iter().enumerate() {
-            // |00> is index 0, |11> is index d + 1
             v0[(0, c)] = u[(0, k)];
             v0[(d + 1, c)] = u[(1, k)];
         }
-        Self::from_support(d, d, v0, lambdas)
+        Self::from_support_unchecked(d, d, v0, lambdas, 0.0, 0.0, 0.0)
     }
 
     /// Build full-local-rank-logical-qubit on d x d (d even): logical 2x2 tensored with Phi_{d/2}.
@@ -655,7 +885,7 @@ impl SupportState {
         let mut lambdas = Vec::new();
         let mut cols = Vec::new();
         for k in (0..2).rev() {
-            if s[k].re > 1e-14 {
+            if s[k].re > ZERO_EIG_FLOOR {
                 lambdas.push(s[k].re);
                 cols.push(k);
             }
@@ -667,13 +897,11 @@ impl SupportState {
             let c0 = u[(0, k)] * c64_new(inv_sh, 0.0);
             let c1 = u[(1, k)] * c64_new(inv_sh, 0.0);
             for j in 0..half {
-                // |0, j>_A |0, j>_B -> i_A = j, i_B = j
                 v0[(j * d + j, c)] = c0;
-                // |1, j>_A |1, j>_B -> i_A = half + j, i_B = half + j
                 v0[((half + j) * d + (half + j), c)] = c1;
             }
         }
-        Self::from_support(d, d, v0, lambdas)
+        Self::from_support_unchecked(d, d, v0, lambdas, 0.0, 0.0, 0.0)
     }
 
     /// Build planted-local-flags state on d x d with optional Fourier(d) local unitary on A.
@@ -706,14 +934,12 @@ impl SupportState {
                     v0[(idx * d + idx, k)] = c64_new(inv_ss, 0.0);
                 }
             } else {
-                // Apply Fourier(d) on A: (F |idx>)_a = (1/sqrt(d)) exp(2 pi i a idx / d)
                 let scale = inv_sd * inv_ss;
                 for j in 0..sz {
                     let idx = offset + j;
                     let b = idx;
                     for a in 0..d {
-                        let angle =
-                            std::f64::consts::TAU * ((a * idx) as f64) / (d as f64);
+                        let angle = std::f64::consts::TAU * ((a * idx) as f64) / (d as f64);
                         let (sn, cs) = angle.sin_cos();
                         v0[(a * d + b, k)] = c64_new(scale * cs, scale * sn);
                     }
@@ -721,7 +947,7 @@ impl SupportState {
             }
             offset += sz;
         }
-        Self::from_support(d, d, v0, weights.to_vec())
+        Self::from_support_unchecked(d, d, v0, weights.to_vec(), 0.0, 0.0, 0.0)
     }
 
     /// Build a Haar-random support state of local dimension d x d and rank r,
@@ -740,8 +966,6 @@ impl SupportState {
                 g[(i, j)] = c64_new(z.re, z.im);
             }
         }
-        // Thin SVD of G gives orthonormal columns U (dim x r) and singular values s_k;
-        // eigenvalues of rho are s_k^2 / sum(s_k^2).
         let svd = g
             .thin_svd()
             .map_err(|e| format!("random state thin SVD failed: {e:?}"))?;
@@ -758,6 +982,6 @@ impl SupportState {
             *l /= sum;
         }
         let v0 = u.to_owned();
-        Self::from_support(d, d, v0, lambdas)
+        Self::from_support_unchecked(d, d, v0, lambdas, 0.0, 0.0, 0.0)
     }
 }

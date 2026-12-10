@@ -1,9 +1,10 @@
 """Run the full al-fast benchmark ladder and write JSON data files into runs/al-fast/.
 
 Question: What are the wall times, accuracy (time to 1e-3 and 1e-6 bits of exact),
-proved lower bounds, search gaps, and kernel profiles of `al-fast` across:
+proved lower bounds (including Statement 2 partial_transpose/aligned twirls, Statement 3
+ppt_log, Statement 13 finite templates), search gaps, and kernel profiles of `al-fast` across:
   (1) all 30 small reference instances vs `src/al-simplex/` (2 threads),
-  (2) blind formula targets across d = 2, 3, 5, 10, 20, 50, 100 (8 threads),
+  (2) blind formula targets across d = 2..100 including locally rotated isotropic & Werner (8 threads),
   (3) random Wishart states at d = 20, 50, 100 (r = 2..64) and full rank up to d = 50 (8 threads),
   (4) kernel profiles, thread scaling (1, 2, 4, 8), and c32 vs c64 warm-start (up to 8 threads)?
 
@@ -11,6 +12,7 @@ Command (from repository root):
   systemd-run --user --scope -q -p MemoryMax=12G -p MemorySwapMax=0 -- \
     env PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -u runs/al-fast/run_ladder.py all
 """
+import hashlib
 import json
 import math
 import os
@@ -18,9 +20,10 @@ import platform
 import subprocess
 import sys
 import tempfile
-import time
 from fractions import Fraction
 from pathlib import Path
+
+import numpy as np
 
 ROOT = Path(__file__).resolve().parents[2]
 HERE = Path(__file__).resolve().parent
@@ -32,6 +35,18 @@ def git_commit():
     return subprocess.check_output(
         ["git", "-C", str(ROOT), "rev-parse", "HEAD"], text=True
     ).strip()
+
+
+def src_sha256():
+    h = hashlib.sha256()
+    src_dir = ROOT / "src/al-fast"
+    files = sorted((src_dir / "src").glob("*.rs")) + [src_dir / "Cargo.toml"]
+    for p in files:
+        h.update(str(p.relative_to(ROOT)).encode())
+        h.update(b"\0")
+        h.update(p.read_bytes())
+        h.update(b"\0")
+    return h.hexdigest()
 
 
 def machine_info():
@@ -55,6 +70,7 @@ def metadata(command, threads):
     return {
         "command": command,
         "commit": git_commit(),
+        "src_sha256": src_sha256(),
         "threads": threads,
         "machine": machine_info(),
         "units": "bits for formation, seconds for time",
@@ -86,6 +102,47 @@ def exact_isotropic(d, f):
 
 def exact_werner(w):
     return 0.0 if w >= 0.0 else wootters_f(-w)
+
+
+def random_unitary(d, rng):
+    z = rng.normal(size=(d, d)) + 1j * rng.normal(size=(d, d))
+    q, r = np.linalg.qr(z)
+    diag = np.diag(r)
+    ph = diag / np.where(np.abs(diag) > 0, np.abs(diag), 1.0)
+    return q * ph
+
+
+def build_rotated_dense_instance(family, d, param, seed):
+    rng = np.random.default_rng(seed)
+    ua = random_unitary(d, rng)
+    ub = random_unitary(d, rng)
+    u_loc = np.kron(ua, ub)
+    n = d * d
+    if family == "isotropic":
+        phi = np.zeros(n, dtype=np.complex128)
+        for i in range(d):
+            phi[i * d + i] = 1.0 / math.sqrt(d)
+        p_phi = np.outer(phi, phi.conj())
+        rho = param * p_phi + (1.0 - param) / (n - 1) * (np.eye(n, dtype=np.complex128) - p_phi)
+    else:
+        swap = np.zeros((n, n), dtype=np.complex128)
+        for i in range(d):
+            for j in range(d):
+                swap[i * d + j, j * d + i] = 1.0
+        p_sym = 0.5 * (np.eye(n) + swap)
+        p_anti = 0.5 * (np.eye(n) - swap)
+        rho = (1.0 + param) / (d * (d + 1)) * p_sym + (1.0 - param) / (d * (d - 1)) * p_anti
+    rho_rot = u_loc @ rho @ u_loc.conj().T
+    rho_rot = 0.5 * (rho_rot + rho_rot.conj().T)
+    rho_rot /= np.trace(rho_rot).real
+    return {
+        "kind": "formation",
+        "dims": [d, d],
+        "rho": [
+            [[float(rho_rot[i, j].real), float(rho_rot[i, j].imag)] for j in range(n)]
+            for i in range(n)
+        ],
+    }
 
 
 def solve_one(inst, args):
@@ -161,11 +218,12 @@ def run_reference():
 
 
 def run_formula_ladder():
-    print("=== [2/4] Formula ladder (blind, 8 threads) ===", flush=True)
+    print("=== [2/4] Formula ladder (blind + locally rotated, 8 threads) ===", flush=True)
     cmd = (
         "systemd-run --user --scope -q -p MemoryMax=12G -p MemorySwapMax=0 -- "
         "env PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -u runs/al-fast/run_ladder.py formula"
     )
+    # (label, fam, d, params, exact, extra, custom_inst_or_None)
     cases_spec = []
 
     # 1. Isotropic across d = 2, 3, 5, 10, 20 (full rank, blind) and F=1 at d=20, 50, 100
@@ -177,7 +235,7 @@ def run_formula_ladder():
         ]
         for f_str, f_val in f_list:
             max_it = 400 if d <= 5 else (600 if d == 10 else 500)
-            extra = ["--threads", "8", "--tol", "1e-7", "--starts", "1", "--max-iters", str(max_it), "--trace"]
+            extra = ["--threads", "8", "--tol", "1e-7", "--starts", "1", "--max-iters", str(max_it), "--no-adaptive-m", "--trace"]
             if d == 20:
                 extra += ["--c32", "--pricing-rounds", "1", "--pricing-starts", "4"]
             elif d == 10:
@@ -185,21 +243,20 @@ def run_formula_ladder():
             else:
                 extra += ["--pricing-rounds", "2", "--pricing-starts", "12"]
             cases_spec.append(
-                (f"isotropic-d{d}-F={f_str}", "isotropic", d, d * d, {"fidelity": f_str}, exact_isotropic(d, f_val), extra)
+                (f"isotropic-d{d}-F={f_str}", "isotropic", d, {"fidelity": f_str}, exact_isotropic(d, f_val), extra, None)
             )
     for d in (20, 50, 100):
         cases_spec.append(
-            (f"isotropic-d{d}-F=1", "isotropic", d, 1, {"fidelity": "1"}, math.log2(d),
-             ["--threads", "8", "--tol", "1e-7", "--starts", "1", "--pricing-rounds", "0", "--trace"])
+            (f"isotropic-d{d}-F=1", "isotropic", d, {"fidelity": "1"}, math.log2(d),
+             ["--threads", "8", "--tol", "1e-7", "--starts", "1", "--pricing-rounds", "0", "--trace"], None)
         )
 
     # 2. Werner across d = 2, 3, 5, 10, 20 (blind) + d=50 antisymmetric w=-1
     for d in (2, 3, 5, 10, 20):
         w_list = [("-1", -1.0), ("-3/5", -0.6), ("1/4", 0.25)]
         for w_str, w_val in w_list:
-            r = d * (d - 1) // 2 if w_str == "-1" else d * d
             max_it = 400 if d <= 5 else (600 if d == 10 else 400)
-            extra = ["--threads", "8", "--tol", "1e-7", "--starts", "1", "--max-iters", str(max_it), "--trace"]
+            extra = ["--threads", "8", "--tol", "1e-7", "--starts", "1", "--max-iters", str(max_it), "--no-adaptive-m", "--trace"]
             if d == 20:
                 extra += ["--c32", "--pricing-rounds", "1", "--pricing-starts", "4"]
             elif d == 10:
@@ -207,31 +264,50 @@ def run_formula_ladder():
             else:
                 extra += ["--pricing-rounds", "2", "--pricing-starts", "12"]
             cases_spec.append(
-                (f"Werner-d{d}-w={w_str}", "Werner", d, r, {"swap_mean": w_str}, exact_werner(w_val), extra)
+                (f"Werner-d{d}-w={w_str}", "Werner", d, {"swap_mean": w_str}, exact_werner(w_val), extra, None)
             )
-    # Also test d=50 antisymmetric Werner (r=1225, budgeted blind run)
     cases_spec.append(
-        ("Werner-d50-w=-1", "Werner", 50, 1225, {"swap_mean": "-1"}, 1.0,
-         ["--threads", "8", "--tol", "1e-6", "--starts", "1", "--m", "1225", "--max-iters", "20", "--pricing-rounds", "0", "--trace"])
+        ("Werner-d50-w=-1", "Werner", 50, {"swap_mean": "-1"}, 1.0,
+         ["--threads", "8", "--tol", "1e-6", "--starts", "1", "--m", "1225", "--no-adaptive-m", "--max-iters", "20", "--pricing-rounds", "0", "--trace"],
+         None)
     )
+
+    # 2b. Locally rotated isotropic (F=2/3) and Werner (w=-3/5) across d = 3, 5, 10, 20!
+    for d in (3, 5, 10, 20):
+        max_it = 400 if d <= 5 else (500 if d == 10 else 300)
+        extra = ["--threads", "8", "--tol", "1e-7", "--starts", "1", "--max-iters", str(max_it), "--no-adaptive-m", "--trace"]
+        if d == 20:
+            extra += ["--c32", "--pricing-rounds", "0"]
+        else:
+            extra += ["--pricing-rounds", "1", "--pricing-starts", "6"]
+        cases_spec.append(
+            (f"rot-isotropic-d{d}-F=2/3", "rotated-isotropic", d, {"fidelity": "2/3", "seed": 51223 + d},
+             exact_isotropic(d, 2.0 / 3.0), extra,
+             build_rotated_dense_instance("isotropic", d, 2.0 / 3.0, 51223 + d))
+        )
+        cases_spec.append(
+            (f"rot-Werner-d{d}-w=-3/5", "rotated-Werner", d, {"swap_mean": "-3/5", "seed": 61223 + d},
+             exact_werner(-0.6), extra,
+             build_rotated_dense_instance("Werner", d, -0.6, 61223 + d))
+        )
 
     # 3. Embedded 2x2 across d = 2, 3, 5, 10, 20, 50, 100
     ex_emb = h2(0.1)
     for d in (2, 3, 5, 10, 20, 50, 100):
         cases_spec.append(
-            (f"embedded-2x2-d{d}", "embedded-2x2", d, 2,
+            (f"embedded-2x2-d{d}", "embedded-2x2", d,
              {"ordered_basis": ["00", "11"], "support_matrix": [["1/2", "3/10"], ["3/10", "1/2"]]},
-             ex_emb, ["--threads", "8", "--tol", "1e-7", "--starts", "1", "--max-iters", "200", "--trace"])
+             ex_emb, ["--threads", "8", "--tol", "1e-7", "--starts", "1", "--max-iters", "200", "--trace"], None)
         )
 
     # 4. Full-local-rank logical qubit across even d = 2, 4, 10, 20, 50, 100
     for d in (2, 4, 10, 20, 50, 100):
         cases_spec.append(
-            (f"full-local-rank-d{d}", "full-local-rank-logical-qubit", d, 2,
+            (f"full-local-rank-d{d}", "full-local-rank-logical-qubit", d,
              {"ancilla": "maximally entangled of dimension d/2", "logical_support": ["00", "11"],
               "logical_matrix": [["1/2", "3/10"], ["3/10", "1/2"]]},
              math.log2(d // 2) + ex_emb,
-             ["--threads", "8", "--tol", "1e-7", "--starts", "1", "--max-iters", "200", "--trace"])
+             ["--threads", "8", "--tol", "1e-7", "--starts", "1", "--max-iters", "200", "--trace"], None)
         )
 
     # 5. Planted local flags (hidden by local Fourier(d) unitary!) at d = 10, 20, 50, 100
@@ -242,16 +318,17 @@ def run_formula_ladder():
         weights_str = [f"{i+1}/{denom}" for i in range(n)]
         ex_pf = sum(((i + 1) / denom) * math.log2(sz) for i, sz in enumerate(sizes))
         cases_spec.append(
-            (f"planted-local-flags-d{d}", "planted-local-flags", d, n,
+            (f"planted-local-flags-d{d}", "planted-local-flags", d,
              {"block_sizes": sizes, "weights": weights_str, "local_unitaries": ["Fourier(d)", "identity"]},
-             ex_pf, ["--threads", "8", "--tol", "1e-7", "--starts", "1", "--max-iters", "250", "--trace"])
+             ex_pf, ["--threads", "8", "--tol", "1e-7", "--starts", "1", "--max-iters", "250", "--trace"], None)
         )
 
     results = []
-    for label, fam, d, r_exp, params, exact, extra in cases_spec:
-        inst = {"family": fam, "d": d, "parameters": params}
+    for label, fam, d, params, exact, extra, custom_inst in cases_spec:
+        inst = custom_inst if custom_inst is not None else {"family": fam, "d": d, "parameters": params}
         res = solve_one(inst, extra)
         ms = milestones(res.get("trace", []), exact)
+        tu = res.get("template_upper")
         row = {
             "label": label,
             "family": fam,
@@ -262,6 +339,8 @@ def run_formula_ladder():
             "exact": exact,
             "U": res["U"],
             "U_err": res["U"] - exact,
+            "template_upper": tu["value"] if tu else None,
+            "template_family": tu["family"] if tu else None,
             "L_proved": res["L"],
             "lower_method": res["lower_method"],
             "lower_uses_twirling": res["lower_uses_twirling"],
@@ -269,6 +348,8 @@ def run_formula_ladder():
             "lower_non_twirl_method": res["lower_non_twirl_method"],
             "search_gap": res["search_estimate"]["search_gap"] if res.get("search_estimate") else None,
             "lambda_min": res["lambda_min"],
+            "discarded_trace": res["discarded_trace"],
+            "mean_trace_distance_upper": res["mean_trace_distance_upper"],
             "num_atoms": res["num_atoms"],
             "active_atoms": res["active_atoms"],
             "iterations": res["iterations"],
@@ -281,8 +362,9 @@ def run_formula_ladder():
         results.append(row)
         s3 = f"{ms['t_1e3']:.2f}s" if ms["t_1e3"] is not None else "None"
         s6 = f"{ms['t_1e6']:.2f}s" if ms["t_1e6"] is not None else "None"
+        tpl = f" tpl={row['template_upper']:.5f}" if row["template_upper"] is not None else ""
         print(
-            f"  {label:28s} r={row['rank']:4d} U-ex={row['U_err']:+.2e} "
+            f"  {label:28s} r={row['rank']:4d} U-ex={row['U_err']:+.2e}{tpl} "
             f"L={row['L_proved']:.5f}({row['lower_method'][:10]:10s}) Lnt={row['L_non_twirl']:.5f} "
             f"t={row['time_s']:6.2f}s @1e-3={s3} @1e-6={s6}",
             flush=True,
@@ -306,7 +388,6 @@ def run_random_ladder():
             max_it = 250 if r <= 32 else 150
             p_starts = 8 if r <= 32 else 6
             specs.append((d, r, max_it, 1, p_starts, False))
-    # Full rank at d = 2, 3, 5, 10, 20, plus large full-rank budget probes at d = 30 (r=900) and d = 50 (r=2500)
     specs.extend([
         (2, 4, 300, 1, 12, False),
         (3, 9, 300, 1, 12, False),
@@ -325,6 +406,7 @@ def run_random_ladder():
             "--tol", "1e-6",
             "--starts", "1",
             "--max-iters", str(max_it),
+            "--no-adaptive-m",
             "--pricing-rounds", str(p_rounds),
             "--pricing-starts", str(p_starts),
         ]
@@ -347,10 +429,13 @@ def run_random_ladder():
             "U": res["U"],
             "L_proved": res["L"],
             "lower_method": res["lower_method"],
+            "L_non_twirl": res["L_non_twirl"],
+            "lower_non_twirl_method": res["lower_non_twirl_method"],
             "proved_gap": res["proved_gap"],
             "search_value": se["value"] if se else None,
             "search_gap": se["search_gap"] if se else None,
             "grad_norm": res["residuals"]["stationarity_grad_norm"],
+            "mean_trace_distance_upper": res["mean_trace_distance_upper"],
             "iterations": res["iterations"],
             "time_s": res["time_s"],
             "ms_per_iter": ms_per_iter,
@@ -378,15 +463,15 @@ def run_profiles():
     large_profiles = []
     for label, inst, extra in [
         ("random-d100-r64-m128", {"family": "random", "d": 100, "rank": 64, "parameters": {"seed": 42}},
-         ["--m", "128", "--max-iters", "60", "--starts", "1", "--pricing-rounds", "1", "--pricing-starts", "6", "--threads", "8"]),
+         ["--m", "128", "--no-adaptive-m", "--max-iters", "60", "--starts", "1", "--pricing-rounds", "1", "--pricing-starts", "6", "--threads", "8"]),
         ("isotropic-d20-r400-m800-c64", {"family": "isotropic", "d": 20, "parameters": {"fidelity": "1/10"}},
-         ["--m", "800", "--max-iters", "100", "--starts", "1", "--pricing-rounds", "1", "--pricing-starts", "4", "--threads", "8"]),
+         ["--m", "800", "--no-adaptive-m", "--max-iters", "100", "--starts", "1", "--pricing-rounds", "1", "--pricing-starts", "4", "--threads", "8"]),
         ("isotropic-d20-r400-m800-c32", {"family": "isotropic", "d": 20, "parameters": {"fidelity": "1/10"}},
-         ["--m", "800", "--c32", "--max-iters", "100", "--starts", "1", "--pricing-rounds", "1", "--pricing-starts", "4", "--threads", "8"]),
+         ["--m", "800", "--no-adaptive-m", "--c32", "--max-iters", "100", "--starts", "1", "--pricing-rounds", "1", "--pricing-starts", "4", "--threads", "8"]),
         ("Werner-d50-r1225-m1225", {"family": "Werner", "d": 50, "parameters": {"swap_mean": "-1"}},
-         ["--m", "1225", "--max-iters", "10", "--starts", "1", "--pricing-rounds", "0", "--threads", "8"]),
+         ["--m", "1225", "--no-adaptive-m", "--max-iters", "10", "--starts", "1", "--pricing-rounds", "0", "--threads", "8"]),
         ("random-d50-r2500-m2500", {"family": "random", "d": 50, "rank": 2500, "parameters": {"seed": 42}},
-         ["--m", "2500", "--max-iters", "3", "--starts", "1", "--pricing-rounds", "0", "--threads", "8", "--no-twirl", "--no-purity", "--no-chart"]),
+         ["--m", "2500", "--no-adaptive-m", "--max-iters", "3", "--starts", "1", "--pricing-rounds", "0", "--threads", "8", "--no-twirl", "--no-pt", "--no-ppt-log", "--no-purity", "--no-chart", "--no-template"]),
     ]:
         res = solve_one(inst, extra)
         large_profiles.append({
@@ -406,9 +491,9 @@ def run_profiles():
     scaling = []
     for label, inst, extra_base in [
         ("random-d100-r32-m64", {"family": "random", "d": 100, "rank": 32, "parameters": {"seed": 7}},
-         ["--m", "64", "--max-iters", "30", "--starts", "1", "--pricing-rounds", "0", "--no-purity", "--no-chart"]),
+         ["--m", "64", "--no-adaptive-m", "--max-iters", "30", "--starts", "1", "--pricing-rounds", "0", "--no-purity", "--no-chart", "--no-pt", "--no-ppt-log", "--no-template"]),
         ("random-d20-r400-m400", {"family": "random", "d": 20, "rank": 400, "parameters": {"seed": 7}},
-         ["--m", "400", "--max-iters", "25", "--starts", "1", "--pricing-rounds", "0", "--no-twirl", "--no-purity", "--no-chart"]),
+         ["--m", "400", "--no-adaptive-m", "--max-iters", "25", "--starts", "1", "--pricing-rounds", "0", "--no-twirl", "--no-purity", "--no-chart", "--no-pt", "--no-ppt-log", "--no-template"]),
     ]:
         t1 = None
         for th in (1, 2, 4, 8):

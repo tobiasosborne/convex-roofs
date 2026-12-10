@@ -1,20 +1,24 @@
 //! Smoothed-analysis / typical-case difficulty experiment under unitary basis perturbations:
 //!   rho -> exp(i sigma H) rho exp(-i sigma H),  H Hermitian with ||H||_op = 1.
 //!
-//! For each sample, solves to stationarity and measures:
-//! - time_s, iterations, active_atoms (weight > 1e-8), least_weight
-//! - at every active atom: least eigenvalue of the 2(r-1) x 2(r-1) tangent Hessian of
+//! For each sample, solves to stationarity (with pricing column insertion if needed), merges
+//! duplicate rays at the same projective contact, and measures:
+//! - time_s, iterations, raw_active_atoms, active_atoms (merged distinct contacts), least_weight
+//! - at every merged contact: least eigenvalue of the 2(r-1) x 2(r-1) tangent Hessian of
 //!   g_W(psi) = S(sigma_A(psi)) - <psi|W|psi>, and least Schmidt coefficient
-//! - pricing from many starts: search_gap, number of distinct local minima found,
-//!   and the margin (g_2 - g_1) between the best and second-best distinct local minima
-//! - proved_gap (if any proved lower bound closes or narrows it).
+//! - newton_sigma_min: least singular value of the square contact Newton Jacobian
+//!   J = [H, -B^T; B, 0] (nodes/al-simplex.md Statement 3 / nodes/al-smoothed.md H2)
+//! - multi-start pricing: search_gap, distinct_local_minima, non_contact_minima,
+//!   far_margin (gap from best minimum to cheapest local minimum at distance >= 0.05 from all contacts),
+//!   and tie_margin (gap between 1st and 2nd distinct local minimum, including tied contacts)
+//! - proved_gap (from fast proved lower bounds including partial_transpose and ppt_log).
 
 use crate::atom::AtomWorkspace64;
-use crate::pricing::PricingConfig;
-use crate::rng::Rng;
-use crate::state::{c64_new, SupportState, C64};
-use crate::stiefel::{optimize_stiefel, random_isometry, ProfileStats, StiefelConfig};
 use crate::lower::{compute_proved_lower_bounds, LowerConfig};
+use crate::pricing::{insert_priced_column, search_pricing, PricingConfig};
+use crate::rng::Rng;
+use crate::state::{c64_new, SupportState, C64, ZERO_EIG_FLOOR};
+use crate::stiefel::{optimize_stiefel, random_isometry, ProfileStats, StiefelConfig};
 use faer::linalg::matmul::matmul;
 use faer::mat::{MatMut, MatRef};
 use faer::{Accum, Mat, Par, Side};
@@ -36,20 +40,29 @@ pub struct SmoothedSample {
     pub lower_method: String,
     pub proved_gap: f64,
     pub grad_norm: f64,
+    pub raw_active_atoms: usize,
     pub active_atoms: usize,
     pub least_weight: f64,
     pub least_curvature: f64,
     pub median_curvature: f64,
     pub least_schmidt: f64,
+    /// Least singular value of the square contact Newton Jacobian J = [H, -B^T; B, 0] (Statement 3).
+    pub newton_sigma_min: Option<f64>,
+    pub newton_dim: usize,
     pub search_gap: f64,
     pub distinct_local_minima: usize,
-    pub margin: Option<f64>,
+    pub non_contact_minima: usize,
+    /// Gap from best local minimum to cheapest non-contact local minimum (distance >= 0.05 from all contacts).
+    pub far_margin: Option<f64>,
+    /// Raw gap between best and second-best distinct local minimum (0 when >= 2 tied contacts).
+    pub tie_margin: Option<f64>,
     pub best_local_min_g: f64,
     pub second_local_min_g: Option<f64>,
+    pub cheapest_far_min_g: Option<f64>,
 }
 
 /// Build the 3x3 Tiles UPB PPT bound-entangled state (rank 4, exact PPT).
-/// Five orthonormal real product states:
+/// Bennett et al., Phys. Rev. Lett. 82, 5385 (1999):
 ///   u0 = |0> (|0>-|1>)/sqrt(2), u1 = |2> (|1>-|2>)/sqrt(2),
 ///   u2 = (|0>-|1>)/sqrt(2) |2>, u3 = (|1>-|2>)/sqrt(2) |0>,
 ///   u4 = (|0>+|1>+|2>)/sqrt(3) x (|0>+|1>+|2>)/sqrt(3).
@@ -58,7 +71,6 @@ pub fn build_tiles_upb_3x3() -> SupportState {
     let s2 = std::f64::consts::FRAC_1_SQRT_2;
     let s3 = 1.0 / 3.0f64.sqrt();
     let mut u = vec![[0.0f64; 9]; 5];
-    // index(a, b) = 3*a + b
     u[0][0] = s2;
     u[0][1] = -s2;
     u[1][7] = s2;
@@ -81,7 +93,7 @@ pub fn build_tiles_upb_3x3() -> SupportState {
             rho[(i, j)].re -= 0.25 * proj;
         }
     }
-    SupportState::from_dense(3, 3, &rho, 1e-10).expect("Tiles UPB 3x3 construction failed")
+    SupportState::from_dense(3, 3, &rho, ZERO_EIG_FLOOR).expect("Tiles UPB 3x3 construction failed")
 }
 
 /// Apply rho -> exp(i sigma H) rho exp(-i sigma H) with random Hermitian H (||H||_op = 1)
@@ -106,8 +118,6 @@ pub fn perturb_state_unitary(base: &SupportState, sigma: f64, seed: u64) -> Supp
     let evs = evd.S().column_vector();
     let u = evd.U();
     let op_norm = evs[0].re.abs().max(evs[dim - 1].re.abs()).max(1e-30);
-    // U_rot = Q * diag(exp(i * sigma * ev / op_norm)) * Q^H
-    // Apply to V0: V_new = Q * diag(exp(...)) * (Q^H V0)
     let r = base.r;
     let mut qh_v = Mat::<C64>::zeros(dim, r);
     matmul(
@@ -139,8 +149,21 @@ pub fn perturb_state_unitary(base: &SupportState, sigma: f64, seed: u64) -> Supp
         .expect("perturbed state invalid")
 }
 
+/// Projective ray distance d(P_a, P_b) = sqrt(1 - |<a, b>|^2) for unit vectors a, b in C^r.
+#[inline]
+fn ray_distance(a: &[C64], b: &[C64]) -> f64 {
+    let mut re = 0.0;
+    let mut im = 0.0;
+    for (x, y) in a.iter().zip(b.iter()) {
+        re += x.re * y.re + x.im * y.im;
+        im += x.re * y.im - x.im * y.re;
+    }
+    let ov2 = (re * re + im * im).min(1.0);
+    (1.0 - ov2).max(0.0).sqrt()
+}
+
 /// Evaluate exact Riemannian gradient of g_W(c) = S(sigma_A(V0 c)) - c^H W c on CP^{r-1}
-/// (horizontal tangent space {u in C^r : <c, u>_C = 0}, with factor 2 for real directional derivative).
+/// (horizontal tangent space {u in C^r : <c, u>_C = 0}, factor 2 for real directional derivative).
 fn ray_riem_grad(
     state: &SupportState,
     w: &Mat<C64>,
@@ -194,11 +217,9 @@ fn ray_riem_grad(
             Par::Seq,
         );
     }
-    // Project out complex longitudinal component <c, grad> * c (eliminates phase gauge direction i*c too!)
     let mut dot_re = 0.0;
     let mut dot_im = 0.0;
     for i in 0..r {
-        // conj(c[i]) * grad_out[i]
         dot_re += c[i].re * grad_out[i].re + c[i].im * grad_out[i].im;
         dot_im += c[i].re * grad_out[i].im - c[i].im * grad_out[i].re;
     }
@@ -210,22 +231,16 @@ fn ray_riem_grad(
     ent - y_w
 }
 
-/// Compute least eigenvalue of the 2(r-1) x 2(r-1) tangent Hessian D^2 g_W(c) on T_{[c]} CP^{r-1}
-/// by central differences of the analytic horizontal Riemannian gradient (h = 1e-6).
-fn atom_least_curvature(state: &SupportState, w: &Mat<C64>, c: &[C64]) -> f64 {
-    let r = state.r;
-    if r <= 1 {
-        return 0.0;
-    }
-    // Build orthonormal complex basis u_0, ..., u_{r-2} of c^perp via Gram-Schmidt on standard basis
-    let mut c_orth: Vec<Vec<C64>> = Vec::with_capacity(r - 1);
+/// Build real orthonormal horizontal tangent basis {u_0, i u_0, ..., u_{r-2}, i u_{r-2}} for c^perp.
+fn build_tangent_basis(c: &[C64]) -> Vec<Vec<C64>> {
+    let r = c.len();
+    let mut c_orth: Vec<Vec<C64>> = Vec::with_capacity(r.saturating_sub(1));
     for e_idx in 0..r {
         if c_orth.len() == r - 1 {
             break;
         }
         let mut v = vec![c64_new(0.0, 0.0); r];
         v[e_idx] = c64_new(1.0, 0.0);
-        // Project out c
         let mut d_re = 0.0;
         let mut d_im = 0.0;
         for i in 0..r {
@@ -258,13 +273,28 @@ fn atom_least_curvature(state: &SupportState, w: &Mat<C64>, c: &[C64]) -> f64 {
             c_orth.push(v);
         }
     }
-    // Real tangent basis: {u_k, i * u_k} of dimension n_tan = 2*(r-1)
-    let n_tan = 2 * c_orth.len();
-    let mut basis: Vec<Vec<C64>> = Vec::with_capacity(n_tan);
+    let mut basis = Vec::with_capacity(2 * c_orth.len());
     for u in &c_orth {
         basis.push(u.clone());
         basis.push(u.iter().map(|z| c64_new(-z.im, z.re)).collect());
     }
+    basis
+}
+
+/// Compute the full 2(r-1) x 2(r-1) tangent Hessian D^2 g_W(c) on T_{[c]} CP^{r-1}
+/// by central differences of the analytic horizontal Riemannian gradient (h = 1e-6),
+/// returning (basis, hessian, least_eigenvalue).
+fn atom_tangent_hessian(
+    state: &SupportState,
+    w: &Mat<C64>,
+    c: &[C64],
+) -> (Vec<Vec<C64>>, Mat<f64>, f64) {
+    let r = state.r;
+    if r <= 1 {
+        return (Vec::new(), Mat::zeros(0, 0), 0.0);
+    }
+    let basis = build_tangent_basis(c);
+    let n_tan = basis.len();
 
     let dim = state.da * state.db;
     let mut ws = AtomWorkspace64::new(state.da, state.db);
@@ -300,7 +330,6 @@ fn atom_least_curvature(state: &SupportState, w: &Mat<C64>, c: &[C64]) -> f64 {
             hess[(a, b)] = acc;
         }
     }
-    // Symmetrize
     for a in 0..n_tan {
         for b in (a + 1)..n_tan {
             let avg = 0.5 * (hess[(a, b)] + hess[(b, a)]);
@@ -308,8 +337,117 @@ fn atom_least_curvature(state: &SupportState, w: &Mat<C64>, c: &[C64]) -> f64 {
             hess[(b, a)] = avg;
         }
     }
-    let evd = hess.self_adjoint_eigen(Side::Lower).ok();
-    evd.map(|e| e.S().column_vector()[0]).unwrap_or(f64::NAN)
+    let min_ev = hess
+        .self_adjoint_eigen(Side::Lower)
+        .ok()
+        .map(|e| e.S().column_vector()[0])
+        .unwrap_or(f64::NAN);
+    (basis, hess, min_ev)
+}
+
+/// Convert an r x r Hermitian matrix M into its r^2 real coordinates in the standard
+/// orthonormal Hilbert-Schmidt basis of Herm(r):
+///   diagonal: E_{ii} = |i><i|
+///   off-diag (a < b): (|a><b| + |b><a|)/sqrt(2),  i(|a><b| - |b><a|)/sqrt(2).
+fn herm_to_hs_coords(m: &[C64], r: usize, out: &mut [f64]) {
+    let s2 = std::f64::consts::SQRT_2;
+    let mut idx = 0;
+    for a in 0..r {
+        out[idx] = m[a * r + a].re;
+        idx += 1;
+    }
+    for a in 0..r {
+        for b in (a + 1)..r {
+            let v = m[a * r + b];
+            // tr(E_re * M) = sqrt(2) Re(M[a,b]); tr(E_im * M) = -sqrt(2) Im(M[a,b])
+            // Wait: for E_im = i(|a><b| - |b><a|)/sqrt(2), tr(E_im M) = i(M[b,a] - M[a,b])/sqrt(2) = sqrt(2) Im(M[a,b])
+            out[idx] = s2 * v.re;
+            idx += 1;
+            out[idx] = s2 * v.im;
+            idx += 1;
+        }
+    }
+}
+
+/// Compute the least singular value of the square contact Newton Jacobian (nodes/al-simplex.md Statement 3)
+/// J = [H, -B^T; B, 0] of size Q x Q, where Q = m*(2*(r-1) + 1) + r^2.
+/// Because multiplying the bottom r^2 rows by -1 is orthogonal, J has identical singular values
+/// to the real symmetric matrix J_sym = [H, -B^T; -B, 0], so sigma_min(J) = min_k |lambda_k(J_sym)|!
+fn contact_newton_sigma_min(
+    r: usize,
+    contacts: &[(f64, Vec<C64>, Vec<Vec<C64>>, Mat<f64>)],
+) -> (Option<f64>, usize) {
+    let m = contacts.len();
+    let n_tan = 2 * r.saturating_sub(1);
+    let n_primal = m * (n_tan + 1);
+    let n_dual = r * r;
+    let q_dim = n_primal + n_dual;
+    if m == 0 || r <= 1 || q_dim > 450 {
+        return (None, q_dim);
+    }
+
+    let mut j_sym = Mat::<f64>::zeros(q_dim, q_dim);
+    let mut mat_buf = vec![c64_new(0.0, 0.0); r * r];
+    let mut hs_buf = vec![0.0f64; n_dual];
+
+    for (ci, (p_i, c_i, basis_i, hess_i)) in contacts.iter().enumerate() {
+        let base_u = ci * n_tan;
+        let col_v = m * n_tan + ci;
+
+        // Top-left block H: diag(p_i D^2 g_W(c_i), 0_weights)
+        for a in 0..n_tan {
+            for b in 0..n_tan {
+                j_sym[(base_u + a, base_u + b)] = (*p_i) * hess_i[(a, b)];
+            }
+        }
+
+        // B block for tangent coordinates u_{i, a}: p_i * dP_i(e_a) = p_i * (|e_a><c_i| + |c_i><e_a|)
+        for a in 0..n_tan {
+            let ea = &basis_i[a];
+            for row in 0..r {
+                for col in 0..r {
+                    let v1 = ea[row] * c_i[col].conj();
+                    let v2 = c_i[row] * ea[col].conj();
+                    mat_buf[row * r + col] = c64_new(
+                        (*p_i) * (v1.re + v2.re),
+                        (*p_i) * (v1.im + v2.im),
+                    );
+                }
+            }
+            herm_to_hs_coords(&mat_buf, r, &mut hs_buf);
+            for k in 0..n_dual {
+                let val = -hs_buf[k];
+                j_sym[(base_u + a, n_primal + k)] = val;
+                j_sym[(n_primal + k, base_u + a)] = val;
+            }
+        }
+
+        // B block for weight coordinate v_i: P_i = |c_i><c_i|
+        for row in 0..r {
+            for col in 0..r {
+                mat_buf[row * r + col] = c_i[row] * c_i[col].conj();
+            }
+        }
+        herm_to_hs_coords(&mat_buf, r, &mut hs_buf);
+        for k in 0..n_dual {
+            let val = -hs_buf[k];
+            j_sym[(col_v, n_primal + k)] = val;
+            j_sym[(n_primal + k, col_v)] = val;
+        }
+    }
+
+    let sigma_min = j_sym
+        .self_adjoint_eigen(Side::Lower)
+        .ok()
+        .map(|evd| {
+            let s = evd.S().column_vector();
+            let mut mval = f64::INFINITY;
+            for i in 0..q_dim {
+                mval = mval.min(s[i].abs());
+            }
+            mval
+        });
+    (sigma_min, q_dim)
 }
 
 /// Minimum Schmidt coefficient of normalized vector a (length da*db).
@@ -339,14 +477,26 @@ fn min_schmidt_coeff(a: &[C64], da: usize, db: usize) -> f64 {
     }
 }
 
+struct PricingClusterStats {
+    search_gap: f64,
+    distinct_min: usize,
+    non_contact_min: usize,
+    far_margin: Option<f64>,
+    tie_margin: Option<f64>,
+    best_g: f64,
+    second_g: Option<f64>,
+    cheapest_far_g: Option<f64>,
+}
+
 /// Run multi-start sphere R-LBFGS pricing, cluster converged local minima by projective ray distance,
-/// and return (search_gap, distinct_local_minima, margin, best_g, second_g).
+/// and separate active contacts from non-contact local minima (distance >= 0.05 from all merged contacts).
 fn cluster_pricing_minima(
     state: &SupportState,
     w: &Mat<C64>,
+    contacts: &[Vec<C64>],
     num_starts: usize,
     seed: u64,
-) -> (f64, usize, Option<f64>, f64, Option<f64>) {
+) -> PricingClusterStats {
     let r = state.r;
     let dim = state.da * state.db;
     let mut rng = Rng::from_seed(seed);
@@ -367,7 +517,6 @@ fn cluster_pricing_minima(
         starts.push(c);
     }
 
-    // Optimize each start to a tight local minimum of g_W(c) on CP^{r-1}
     let mut minima: Vec<(f64, Vec<C64>)> = Vec::with_capacity(num_starts);
     let mut ws = AtomWorkspace64::new(state.da, state.db);
     let mut v_buf = vec![c64_new(0.0, 0.0); dim];
@@ -422,7 +571,6 @@ fn cluster_pricing_minima(
                     dir[i].im += d * s_hist[idx][i].im;
                 }
             }
-            // Negate and project horizontally
             let mut d_re = 0.0;
             let mut d_im = 0.0;
             for i in 0..r {
@@ -500,21 +648,12 @@ fn cluster_pricing_minima(
         minima.push((f_val, c));
     }
 
-    // Sort by reduced cost ascending and cluster by projective distance d(P_a, P_b) < 2e-3
     minima.sort_by(|a, b| a.0.total_cmp(&b.0));
     let mut clusters: Vec<(f64, Vec<C64>)> = Vec::new();
     for (g, c) in minima {
         let mut merged = false;
         for (_cg, cc) in &clusters {
-            let mut ov_re = 0.0;
-            let mut ov_im = 0.0;
-            for i in 0..r {
-                ov_re += cc[i].re * c[i].re + cc[i].im * c[i].im;
-                ov_im += cc[i].re * c[i].im - cc[i].im * c[i].re;
-            }
-            let ov2 = (ov_re * ov_re + ov_im * ov_im).min(1.0);
-            let dist = (1.0 - ov2).max(0.0).sqrt();
-            if dist < 2e-3 {
+            if ray_distance(cc, &c) < 2e-3 {
                 merged = true;
                 break;
             }
@@ -523,15 +662,89 @@ fn cluster_pricing_minima(
             clusters.push((g, c));
         }
     }
+
     let best_g = clusters[0].0;
     let second_g = clusters.get(1).map(|x| x.0);
-    let margin = second_g.map(|g2| g2 - best_g);
+    let tie_margin = second_g.map(|g2| g2 - best_g);
     let search_gap = (-best_g).max(0.0);
-    (search_gap, clusters.len(), margin, best_g, second_g)
+
+    // Filter clusters outside projective radius 0.05 of EVERY merged active contact
+    let far_clusters: Vec<f64> = clusters
+        .iter()
+        .filter(|(_, c)| contacts.iter().all(|cc| ray_distance(cc, c) >= 0.05))
+        .map(|(g, _)| *g)
+        .collect();
+    let cheapest_far_g = far_clusters.first().copied();
+    let far_margin = cheapest_far_g.map(|gf| gf - best_g);
+
+    PricingClusterStats {
+        search_gap,
+        distinct_min: clusters.len(),
+        non_contact_min: far_clusters.len(),
+        far_margin,
+        tie_margin,
+        best_g,
+        second_g,
+        cheapest_far_g,
+    }
+}
+
+/// Merge duplicate ensemble columns within projective ray distance < 1e-3, summing their weights.
+fn merge_duplicate_contacts(
+    state: &SupportState,
+    x: &Mat<C64>,
+    a_mat: &Mat<C64>,
+) -> (usize, Vec<(f64, Vec<C64>, Vec<C64>)>) {
+    let r = state.r;
+    let dim = state.da * state.db;
+    let m = x.ncols();
+
+    let mut raw_atoms: Vec<(f64, Vec<C64>, Vec<C64>)> = Vec::new();
+    for j in 0..m {
+        let col = a_mat.col_as_slice(j);
+        let p: f64 = col.iter().map(|z| z.norm_sqr()).sum();
+        if p > 1e-8 {
+            let inv_sp = 1.0 / p.sqrt();
+            let c_vec: Vec<C64> = (0..r)
+                .map(|i| {
+                    let xij = x[(i, j)];
+                    let scale = state.d_sqrt[i] * inv_sp;
+                    c64_new(xij.re * scale, xij.im * scale)
+                })
+                .collect();
+            let a_unit: Vec<C64> = col
+                .iter()
+                .map(|v| c64_new(v.re * inv_sp, v.im * inv_sp))
+                .collect();
+            raw_atoms.push((p, c_vec, a_unit));
+        }
+    }
+    let raw_count = raw_atoms.len();
+    // Sort descending by weight so dominant representative anchors each cluster
+    raw_atoms.sort_by(|a, b| b.0.total_cmp(&a.0));
+
+    let mut merged: Vec<(f64, Vec<C64>, Vec<C64>)> = Vec::new();
+    for (p, c_vec, a_unit) in raw_atoms {
+        let mut found = false;
+        for (mp, mc, _ma) in &mut merged {
+            if ray_distance(mc, &c_vec) < 1e-3 {
+                *mp += p;
+                found = true;
+                break;
+            }
+        }
+        if !found {
+            merged.push((p, c_vec, a_unit));
+        }
+    }
+    // Re-filter to merged weight > 1e-6 (discard tiny numerical ghosts)
+    merged.retain(|(p, _, _)| *p > 1e-6);
+    let _ = dim;
+    (raw_count, merged)
 }
 
 /// Run a full smoothed batch for one base state across a list of noise levels `sigmas`.
-/// Parallelizes samples across rayon threads!
+/// Parallelizes samples across rayon threads.
 pub fn run_smoothed_experiment(
     base: &SupportState,
     sigmas: &[f64],
@@ -572,14 +785,45 @@ pub fn run_smoothed_experiment(
                 use_c32_warmstart: false,
                 c32_max_iters: 0,
                 target_stop: None,
-                par: Par::Seq, // parallelizing across samples!
+                par: Par::Seq,
             };
             let x0 = random_isometry(r, m, seed ^ 0x5555_aaaa, Par::Seq);
-            let res = optimize_stiefel(&state, x0, &cfg, &mut prof, t0);
+            let mut res = optimize_stiefel(&state, x0, &cfg, &mut prof, t0);
+
+            // Up to 2 pricing insertions so larger-rank centres (e.g. r = 8) reach a tight stationary ensemble
+            for pr_round in 0..2 {
+                let pcfg = PricingConfig {
+                    num_starts: 8,
+                    hartree_iters: 8,
+                    sphere_lbfgs_iters: 25,
+                    lanczos_steps: 16,
+                    seed: seed.wrapping_add(0x7777 + pr_round * 997),
+                };
+                let pr = search_pricing(&state, &res.w_witness, &pcfg, &mut prof);
+                if pr.min_reduced_cost >= -1e-5 || res.x.ncols() >= r * r {
+                    break;
+                }
+                if let Some((x_ins, _)) =
+                    insert_priced_column(&state, &res.x, res.upper, &pr.best_c, Par::Seq, &mut prof)
+                {
+                    let mut pol_cfg = cfg.clone();
+                    pol_cfg.max_iters = (max_iters / 2).max(120);
+                    let next = optimize_stiefel(&state, x_ins, &pol_cfg, &mut prof, t0);
+                    if next.upper <= res.upper + 1e-12 {
+                        let prev_it = res.iters;
+                        res = next;
+                        res.iters += prev_it;
+                    } else {
+                        break;
+                    }
+                } else {
+                    break;
+                }
+            }
             let solve_time = t0.elapsed().as_secs_f64();
 
-            // Extract active atoms (weight > 1e-8), their weights, Schmidt coeffs, and curvatures
-            let mut a_mat = Mat::<C64>::zeros(dim, m);
+            let m_final = res.x.ncols();
+            let mut a_mat = Mat::<C64>::zeros(dim, m_final);
             matmul(
                 a_mat.as_mut(),
                 Accum::Replace,
@@ -589,26 +833,21 @@ pub fn run_smoothed_experiment(
                 Par::Seq,
             );
 
-            let mut weights = Vec::new();
-            let mut curvatures = Vec::new();
-            let mut schmidts = Vec::new();
-            for j in 0..m {
-                let col = a_mat.col_as_slice(j);
-                let p: f64 = col.iter().map(|z| z.norm_sqr()).sum();
-                if p > 1e-8 {
-                    weights.push(p);
-                    schmidts.push(min_schmidt_coeff(col, state.da, state.db));
-                    // Support coordinate unit vector c = D * x_j / sqrt(p)
-                    let inv_sp = 1.0 / p.sqrt();
-                    let c_vec: Vec<C64> = (0..r)
-                        .map(|i| {
-                            let xij = res.x[(i, j)];
-                            let scale = state.d_sqrt[i] * inv_sp;
-                            c64_new(xij.re * scale, xij.im * scale)
-                        })
-                        .collect();
-                    curvatures.push(atom_least_curvature(&state, &res.w_witness, &c_vec));
-                }
+            let (raw_active_atoms, merged_atoms) = merge_duplicate_contacts(&state, &res.x, &a_mat);
+
+            let mut weights = Vec::with_capacity(merged_atoms.len());
+            let mut curvatures = Vec::with_capacity(merged_atoms.len());
+            let mut schmidts = Vec::with_capacity(merged_atoms.len());
+            let mut contact_rays = Vec::with_capacity(merged_atoms.len());
+            let mut newton_contacts = Vec::with_capacity(merged_atoms.len());
+
+            for (p, c_vec, a_unit) in merged_atoms {
+                weights.push(p);
+                schmidts.push(min_schmidt_coeff(&a_unit, state.da, state.db));
+                let (basis, hess, min_curv) = atom_tangent_hessian(&state, &res.w_witness, &c_vec);
+                curvatures.push(min_curv);
+                contact_rays.push(c_vec.clone());
+                newton_contacts.push((p, c_vec, basis, hess));
             }
             weights.sort_by(|a, b| a.total_cmp(b));
             curvatures.sort_by(|a, b| a.total_cmp(b));
@@ -623,13 +862,23 @@ pub fn run_smoothed_experiment(
             };
             let least_schmidt = schmidts.first().copied().unwrap_or(0.0);
 
-            // Cluster multi-start pricing local minima
-            let (search_gap, distinct_min, margin, best_g, second_g) =
-                cluster_pricing_minima(&state, &res.w_witness, pricing_starts, seed ^ 0xbeef_cafe);
+            // Square contact Newton Jacobian singular value (nodes/al-simplex.md Statement 3)
+            let (newton_sigma_min, newton_dim) = contact_newton_sigma_min(r, &newton_contacts);
 
-            // Fast proved lower bounds (non-chart so 2000 samples stay fast; includes purity, conditional, twirling, bell_tangent)
+            // Multi-start pricing local minima & far margin to non-contact minima
+            let pstats = cluster_pricing_minima(
+                &state,
+                &res.w_witness,
+                &contact_rays,
+                pricing_starts,
+                seed ^ 0xbeef_cafe,
+            );
+
+            // Fast proved lower bounds (includes partial_transpose, realignment, aligned twirls, purity)
             let lcfg = LowerConfig {
                 allow_twirling: true,
+                enable_pt_realign: true,
+                enable_ppt_log: dim <= 100, // fast for d <= 10
                 enable_purity: r <= 12,
                 enable_chart_cover: false,
                 ..Default::default()
@@ -647,16 +896,22 @@ pub fn run_smoothed_experiment(
                 lower_method: lbs.best_proved.method,
                 proved_gap: (res.upper - lbs.best_proved.value).max(0.0),
                 grad_norm: res.grad_norm,
+                raw_active_atoms,
                 active_atoms: weights.len(),
                 least_weight,
                 least_curvature,
                 median_curvature,
                 least_schmidt,
-                search_gap,
-                distinct_local_minima: distinct_min,
-                margin,
-                best_local_min_g: best_g,
-                second_local_min_g: second_g,
+                newton_sigma_min,
+                newton_dim,
+                search_gap: pstats.search_gap,
+                distinct_local_minima: pstats.distinct_min,
+                non_contact_minima: pstats.non_contact_min,
+                far_margin: pstats.far_margin,
+                tie_margin: pstats.tie_margin,
+                best_local_min_g: pstats.best_g,
+                second_local_min_g: pstats.second_g,
+                cheapest_far_min_g: pstats.cheapest_far_g,
             }
         })
         .collect()
