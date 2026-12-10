@@ -326,3 +326,255 @@ marked "node code". Everything ran under `bin/light` (2 threads, 4 GB).
 
 **Do not** report a table value above its certificate (minor 3). Keep the stored
 `bench.json`/record value as the reported L, and round it down for display.
+
+---
+
+# Round 2 (node at commit 6f97590, response `reviews/al-lower-F-response.md`)
+Reviewer: Claude Opus 5.5
+Verdict: **ACCEPT** (no blockers, no majors; seven minors, none about correctness)
+
+**In one paragraph.** Every round-1 point is resolved. Statement 3 now states and proves the
+identification with the Berta–Fawzi–Tomamichel (BFT) dual of the measured relative entropy, and
+the minimax step is right. The 0.2166-bit ceiling is now tied to the PPT family. Lower bounds are
+rounded down and upper bounds up throughout "First numbers"; I checked every entry against
+`bench.json`. Statement 16 is correct. I checked each step myself:
+- the scalar inequality p ≤ −x log₂x;
+- downward rounding of the coefficients;
+- the occupation-basis lift;
+- the copy-raising map;
+- the error allowance;
+- eight of the nine stored rows, recomputed independently.
+
+The stored lower ends match my own computation, each lying slightly below my unvalidated
+eigenvalue value, as it should. No small instance produced a violation. The high-rank section's
+mathematics is right, and its two citations of Lancien et al. match the source. What remains is
+one point of scope: the polynomial floor is always valid, but it can be extremely loose when the
+Schmidt spectra at contact have small entries. Other remaining points are wording.
+
+## Round-1 items
+
+| Item | Status | What I checked |
+|---|---|---|
+| M1 (Statement 3 is the BFT dual; ceiling; prior work; natural form) | **Resolved** | Proof at line 113, step by step: the finite cover, separation with weights ≥ 0 summing to one, and concavity of F in T. The scaling gives tr ρ log₂T − log₂ max_C tr σT. For the PPT dual, I/N is a strictly feasible primal point, so the gap is zero and the dual is attained. Raising T to I − B^Γ is allowed by operator monotonicity of log, and every I − B^Γ is PPT-normalised. Division by λ_max(T^Γ) is a valid, not necessarily optimal, normalisation, and the text claims no more. D_M ≤ D follows by pinching. E_R ≤ E_F follows from joint convexity over Schmidt-dephased atoms. "Is this the natural form?" now exists (line 728). |
+| Ceiling for the right family | **Resolved** | Lines 90 and 706 say that 0.216584 bit is the measured minimum over PPT comparisons. The unrestricted product-test family is bounded by the measured separable minimum ≤ E_R, and E_R ≤ log₂400 − S(ρ) ≈ 0.7213 by the comparator I/400. I did not regenerate the d = 20 factor to recompute S(ρ). The value agrees with the typical log₂d² − S ≈ 1/(2 ln 2) for a square Wishart draw. |
+| M2 (elementary standard) | **Resolved** | The opening paragraphs define field, price, dual inequality, product test, twirl, cover, leaf, condensate, symbol, lift, Ritz value and replay. One leftover: line 386 still says "where $D_2$ here denotes relative entropy in bits", but no D_2 appears in that formula. Delete the clause. That line is in Reviewer G's range, so I only flag it. |
+| 1 (data processing, singular states) | Resolved | Pinching plus mixing with the identity, now in the proof. |
+| 2 (positivity is about the family) | Resolved | The text and the response say that the replay may return zero below its allowance. |
+| 3 (display rounding) | **Resolved** | Every lower entry is rounded down and every upper entry up, checked entry by entry against `bench.json`. The rank-64 row names `extra.json`. |
+| 4 (Wootters) | Resolved | Eqs. (8)–(10). |
+| 5 (cost remarks in proofs) | Resolved | Moved to the cost section. |
+| 6 (isotropic norm lines) | Resolved | Swap-sector derivation shown. |
+| 7 (concave majorant) | Resolved | "One admissible choice". |
+| 8 (two-copy sentence) | Resolved | f ≥ a − bq, b ≥ 0 ⇒ R_f ≥ a − b q_H. |
+| 9 (resolvent zero inside a proof) | Resolved | Now in results (line 296). |
+| 10 (tests) | Resolved | The unequal-dimension refusal (`test_support_caps.py:32`) and the embedded two-qubit, weakly entangled and tiny-eigenvalue cases are present. **30 passed** under `bin/light`. |
+| 11 (Werner variants) | Resolved | `bounds.py:251` tries axis, conjugate, transpose, adjoint and identity. `interface.py:85` tries the four variants. |
+| 12 (nits) | Resolved | Amplitude-factor wording; G_d branches shown. |
+
+## Statement 16 and the nine matched draws
+
+**(a) Scalar minorant: correct.** For n ≥ 2, φ^{(n)}(x) = (−1)^{n+1}(n−2)!/(x^{n−1} ln 2), so every
+odd derivative of order ≥ 3 is positive on (0, ∞). The remainder φ^{(2j+1)}(ξ)·x·∏(x − t_i)²/(2j+1)!
+is therefore ≥ 0 for every x ≥ 0, including x > 1.
+
+I tested 119 random node sets (j = 1–4, nodes in [1e-5, 3]) through the node's own
+`entropy_coeff`. For each set I compared against my own 60-digit Hermite coefficients, at
+242,791 points from 0 through 1e-29 to 1e3, with points clustered at the nodes. The largest
+value of p − φ was exactly 0, attained only at x = 0. Every rounded coefficient was ≤ the exact
+one. Rounding down is safe for any sign pattern because x^k ≥ 0 and tr σ^k ≥ 0.
+
+The η-regularisation at 0 is harmless but unnecessary. Rolle's theorem needs only continuity on
+the closed interval and differentiability inside, and φ is continuous at 0.
+
+**(b) Lift in the occupation basis: correct.** I rebuilt the lift as the explicit compression
+P_N (X_k ⊗ I) P_N, where X_k is the k-copy operator with entries tr(V_{i1}V_{j1}^†···). I did this
+at (r, k, N) = (2,3,6), (3,2,4), (2,4,7) and (4,2,3). The node's `symbol` + `lift` agreed to
+6.7e-16. For r = 3, degree 8 and N = 14, ⟨z^{⊗N}, M z^{⊗N}⟩ agreed with tr p(σ_z) − y_W(z) at 200
+random z to within 3.2e-12.
+
+Separately, `s16_rows.py` builds the Sym^14 matrix from scratch: coefficient arrays, multiplied by
+|z|² in coefficient space, divided by the √multinomial weights. It matches the node's matrices to
+1.1e-14 – 6.3e-14 on all nine draws.
+
+**(c) Raising the copy order: correct.** The map takes M to P_{n+1}(M ⊗ I)P_{n+1}. It is positive
+and unital, and since (z^{⊗n}) ⊗ z = z^{⊗(n+1)} it preserves expectations on z^{⊗n}. Checked
+numerically:
+- lift(I) = I;
+- PSD stays PSD;
+- the spectrum stays within the old [λ_min, λ_max];
+- expectations are preserved to 1.8e-15.
+
+**(d) Arithmetic: correct, with room to spare.** The error matrices are Frobenius bounds of
+entrywise errors, so they bound the operator norm. The lift contracts the operator norm, and Weyl
+plus the `spec_error` residual encloses λ_min.
+
+The allowance qerr·(10√d + 10) is a Lipschitz bound for f(A) = −Σ s_i² log₂ s_i² on ‖A‖_F ≤ 1.01.
+The singular values of the gradient are |2s(ln s² + 1)|/ln 2 ≤ 2.97 there, so the true constant
+is ≤ 2.97√d. The near-isometry Q gives slightly unnormalised spectra, and p ≤ φ on all of [0, ∞)
+covers them, as the text says.
+
+On my rows the validated floor lies below my float λ_min by 2e-10 to 3.8e-4. The largest gap is
+at d = 20, r = 4, and it is the qerr allowance.
+
+**(e) Stored records: eight of nine rows reproduced independently.** I replicated the replay loop in
+scratch; I did not run `--root-replay`, which overwrites the record. I used:
+- my own SVD support basis, with W transformed into it;
+- unrounded Hermite coefficients from the stored nodes;
+- my own Sym^14 matrix;
+- U recomputed as the cost of the stored frame.
+
+| d, r | node L | my L (float λ_min) | U (mine = node) | min of symbol over z | min of S − y_W over z |
+|---|---|---|---|---|---|
+| 5, 2 | 1.668901899 | 1.668902061 | 1.681457134 | −0.00938 | −4e-7 |
+| 5, 3 | 1.340579983 | 1.340580444 | 1.372011955 | −0.02080 | −0.00161 |
+| 5, 4 | 1.332662980 | 1.332667790 | 1.363744643 | −0.02269 | −0.00621 |
+| 10, 2 | 2.528524240 | 2.528524998 | 2.548936236 | −0.01608 | −2e-9 |
+| 10, 3 | 2.465619764 | 2.465625041 | 2.491285728 | −0.01718 | −0.00039 |
+| 10, 4 | 2.377041049 | 2.377066596 | 2.424085244 | −0.04204 | −0.01923 |
+| 20, 2 | 3.579367122 | 3.579378866 | 3.594189643 | −0.01434 | ≈ 0 |
+| 20, 3 | 3.549698 (record) | — | 3.569014 | — | — |
+| 20, 4 | 3.519362152 | 3.519739655 | 3.542279409 | −0.01864 | −0.00329 |
+
+(The d = 20, r = 3 row was not recomputed; it lies between rows that were.)
+
+In every recomputed row, node L ≤ my L ≤ U, and my floor ≤ the minimum of the symbol found by a
+40-start search. The relaxation gap, min symbol − floor, is 4.7e-4 to 1.1e-2. The node's table
+matches the record with outward rounding.
+
+**Where the width comes from.** At rank 2 the fitted field is essentially optimal: the true price
+is ≥ −4e-7. The whole width is the polynomial's loss plus the relaxation gap. At rank 3–4 the
+field itself loses up to 0.019 bit (d = 10, r = 4: about 40% of the 0.047 width). This is useful
+for the coder, not a defect.
+
+**Violation hunt on small instances: none found.**
+- *Two-qubit states* of rank 2–4, some embedded in d = 3 by local isometries, with E_F by
+  Wootters. Fields came from the node's own `fit`. Nodes came from `propose`, random choice, or
+  quantiles of the atom spectra. Over 14 states and 84 floors, max(L − E_F) = −0.019.
+- *Rank 2 in d = 3*, with e(W) found by brute force on a 181 × 361 Bloch-sphere grid of the
+  support plus Nelder–Mead polishing. I used the fitted field and the fitted field plus a random
+  Hermitian perturbation, with nodes at the Schmidt spectrum of the minimising ray
+  (half the time with one extra node). Over 25 supports and 100 floors, max(floor − e(W)) =
+  −5.6e-3.
+
+**The finding of this round: validity holds, tightness is fragile.** On those 84 two-qubit
+floors, every lower end L was 0. On one rank-2 two-qubit state (E_F = 0.0738, grid price e(W) ≈
+−2e-4, contact Schmidt spectrum ≈ (0.990, 0.010)), the floor depends heavily on the nodes:
+
+| nodes | floor (order 8) |
+|---|---|
+| [.1, .3, .6, .9] | −0.12 |
+| exactly at [0.0102, 0.9898] | −4.98 |
+| [.05, .2, .5, .8] | −11.7 |
+| [.02, .1, .4, .7] | −1235 |
+| [.005, .0102, .02, .9898] | −2.2e7 |
+
+In d = 3 with nodes at the minimiser's spectrum, the median of e(W) − floor was 14, the largest
+2.6e4, and the smallest 5.6e-3.
+
+The cause is that a degree-2j interpolant with a node near a small Schmidt probability falls
+steeply off its nodes. Other rays reach those eigenvalues, so the floor can be very far below the
+price. The statement says "can close the root", and it is honest about the nine draws. But the
+sentence "depends on no lower bound for the smallest one" reads as if small Schmidt
+probabilities were harmless. They are harmless for validity, not for tightness.
+
+## High rank and the full-rank Ginibre draw
+
+- **Concave minimisation: correct.** ⟨z, H(K) z⟩ is the cross entropy −tr σ_z log₂τ minus y_W(z).
+  It is ≥ S(σ_z) − y_W(z) whenever tr τ ≤ 1, with equality at τ = σ_z. So every feasible K has
+  λ_min H(K) ≥ e(W), and the infimum over K equals e(W). The feasible set is convex because the
+  trace of a convex function is convex. λ_min of an affine family is concave.
+- **Outer approximation: correct.** The smoothed K satisfies 0 ⪯ K ⪯ log₂(d/η) I. Since
+  log(1 − η)σ ⪯ log((1 − η)σ + ηI/d) on the support, the extra cross entropy is ≤ −log₂(1 − η).
+  Tangent cuts are valid because tr 2^{−K} is convex. So min over vertices − c_η ≤ e(W), and
+  convergence follows by compactness and then η → 0.
+- **The polynomials x Σ_{j≤k}(1 − x)^j/(j ln 2): correct.** They are partial sums of −x ln x/ln 2
+  with nonnegative terms. The tail is ≤ (1 − x)^{k+1}/((k+1) ln 2), hence ≤ d/((k+1) ln 2) after
+  summing.
+- **Moment construction: correct.**
+  - Box-Bernstein positivity in the limit makes the functional nonnegative on every polynomial
+    that is positive on the cube. The Bernstein coefficients of a fixed polynomial converge to
+    its grid values.
+  - Riesz then gives a probability measure.
+  - Multiplying the graph inequalities by Bernstein monomials puts that measure on the graph.
+  - For the equalities, testing h·q for all q gives ∫h² dμ = 0.
+  - The PSD moment matrix is not used in the proof. That is fine, but say so.
+- **Sizes: correct.** C(401,2) = 80,200; C(402,3) = 10,746,800; C(403,4) = 1.08e9;
+  80,200² × 16 B = 103 GB; 2·400 + 2·400 + 20 = 1620 coordinates and C(1622,2) = 1,314,631.
+- **Lancien et al.: correct.** Checked against `refs/lancien-2016-monogamy-1604.02189/paper.txt`,
+  lines 442–460.
+  - Theorem 1: s ≤ C d² t²/log² d, centre log d − 1/(2 ln 2).
+  - Theorem 2: C d log(1/t)/t² ≤ s ≤ d², centre 2 log d − log s + s/(2 d² ln 2).
+  - Both are stated as the node says. I checked the + sign in A2 against the Page entropy of a
+    rank-s state.
+  - The point that Theorem 1 gives no small tolerance at s = d² is right: it needs t ≳ log d.
+  - The full-rank interval [0.03890592, 0.73443095] matches `coder20-expanded-interval.json`.
+
+## Minors for round 2
+
+1. **Scope of Statement 16 (tightness, not validity).** Add one sentence after the statement or
+   in the coder section, for example:
+
+   > "Validity needs no lower bound on Schmidt probabilities, but tightness does: nodes must sit
+   > at the contact spectra, and a node near a small Schmidt probability makes the interpolant
+   > fall steeply elsewhere, so on weakly entangled or small-d inputs the floor is often
+   > vacuous."
+
+   My two-qubit and d = 3 numbers above are the evidence. One seed per size is already
+   disclosed.
+2. **Proof step 2: give the idea before the indices.** Every polynomial in z, z̄ of bidegree
+   (k, k) equals ⟨z^{⊗k}, M z^{⊗k}⟩ for exactly one Hermitian M on Sym^k, so λ_min M is at most its
+   minimum on the sphere. Say this first. Then the rule "row a + v, column b + u" and the weights
+   are bookkeeping. "Pure squares" is undefined; write "on z^{⊗n}".
+3. **Proof step 1.** The η-regularisation can go (Rolle needs only continuity at 0). Optional.
+4. **High rank, wording.**
+   - "Each cut is necessary" should be "each cut is valid (satisfied by every smoothed feasible
+     K)".
+   - "by Jensen" should be "a concave function on a polytope attains its minimum at a vertex".
+5. **Moment construction, prior work.** This is the Bernstein/Handelman-type LP hierarchy on the
+   cube with localising products, plus an unused PSD block. Name the prior work (the author
+   should find and fetch the right reference; I have not verified one) or say why none is
+   needed. Also say that the PSD block is not needed for convergence.
+6. **Lancien wording.**
+   - "These results even allow a growing separation" should be "imply, with high probability, a
+     growing separation". At s ~ d²/log³d, E_F ≈ log d − 0.72 while E_R ≈ 3 log log d.
+   - "About 0.721 bit asymptotically" should be "exactly 1/(2 ln 2) ≈ 0.7213 at s = d²; the
+     concentration is asymptotic".
+7. **M2 leftover** at line 386 (in Reviewer G's range): delete "where $D_2$ here denotes relative
+   entropy in bits".
+
+## Standards on the new text
+
+- *Elementary.* The definitions paragraph fixes round 1. Statement 16's statement reads well.
+  Its proof step 2 is written at the level of the code (minor 2). The high-rank section is dense
+  but every term is defined or standard.
+- *Elegant.* Statement 16 is the best idea in the node: one Hermite polynomial of the whole
+  spectrum, priced once by a symmetric lift, replaces tens of thousands of cap splits. The
+  high-rank section is honest that neither hierarchy is demonstrated, and it says so in one
+  place.
+
+## Checked (round 2)
+
+All runs used `bin/light -- env OPENBLAS_NUM_THREADS=1`. The scripts are in
+`scratch/review-al-lower-F/`.
+- `s16_scalar_lift.py` covers (a)–(c) above.
+- `s16_rows.py` plus `s16_rows.log` and `s16_rows_b.log`: eight of nine rows recomputed
+  independently.
+- `s16_hunt1.py` and `s16_hunt1.log`: two-qubit known-E_F hunt.
+- `s16_hunt2.py` and `s16_hunt2.log`: rank-2 d = 3 brute-force hunt with nodes at the minimiser
+  spectrum.
+- `s16_debug.py`: the node-placement table.
+- `pytest test/al-lower`: 30 passed.
+
+I did not run `moment_benchmark.py --root-replay` (it overwrites the record). I edited nothing
+outside my paths and made no commit. `refs/berta-2017-variational-1512.02615/` was fetched by me
+in round 1 and is still missing from `refs/README.md`.
+
+## For the coder, now
+
+1. Use the whole-spectrum floor as the default root floor at low rank. It is valid with any
+   nodes, so a bad node set costs only tightness.
+2. Always try several node sets, including the proposal and quantiles of the contact spectra,
+   and keep the maximum. Expect zero on weakly entangled small inputs and fall back to the tree
+   there.
+3. At rank 3–4 the field, not the polynomial, now limits the width (d = 10, r = 4: 0.019 of
+   0.047 bit). Refitting the field against the polynomial floor is the cheaper next gain.
