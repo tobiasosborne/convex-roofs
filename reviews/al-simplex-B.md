@@ -222,3 +222,92 @@ header, and share no code with `src/al-simplex/`. Run under `bin/light`.
 **Not checked:** Statements 1, 2 and 12–16 (Reviewer A); the reference solver and `verify.py`;
 the Bubeck–Eldan theorem beyond its statement; the alternating-wells construction of p7-QED
 numerically; Statement 6's claims numerically.
+
+---
+
+# Round 2
+Reviewer: Claude Opus 5.5 (Reviewer B)
+Verdict: ACCEPT
+
+Scope as asked: the two majors, the new analytic three-well example, everything that changed in
+Statements 3–11 (`git diff ef81c7d -- nodes/al-simplex.md`), and the test suite.
+
+## The two majors
+
+**Major 1 (definitions): repaired.** The new paragraph before Statement 8 defines
+self-concordance, the barrier and its parameter ϑ, and the Newton decrement. It checks −ln x
+(both inequalities hold with equality, ϑ = 1), and it states the test for cooling: every linear
+statistic of every Gibbs tilt must have |skewness| ≤ 2. All correct.
+
+**Major 2 (strength of the cooling claims): repaired.** Statement 8 now separates three claims,
+each at its true strength:
+1. The two-well example rules out a fixed multiple across means.
+2. On that example each fixed-mean path has bounded skewness in every direction. The proof
+   rescales to (S, Y, Y²) with S = ±1 and Y Gaussian of variance 1/2. I checked the limit and the
+   covariance: Var S = 4p(1−p), Var Y = Var Y² = 1/2, Cov(Y, Y²) = 0, so it is positive
+   definite. This agrees with my round-1 numbers (largest skewness about 2.83 at small τ).
+3. The cost direction at equal weights has skewness √8.
+
+Statement 10 now ends with "For cooling, a uniform short-step bound does not follow from
+self-concordance", which is what is shown. The author also says plainly that the
+counterexample tests the full regulariser in all directions. The one-dimensional slice at fixed
+mean, and path algorithms other than self-concordant path-following, are left open, and that is
+honest.
+
+## The new analytic three-well example (f = y²(1 − y), y = sin θ, mean at the origin)
+
+**Correct.** I checked each step by hand:
+- the arcsine law of y;
+- near y = 0, the mass √(τ/π) and the conditional mean τ(b/2 + 3/4), using Gaussian moments
+  1/2 and 3/4 of e^{−u²};
+- near y = 1, the substitution 1 − y = τv, giving mass ∝ e^b √τ;
+- the monotone bracketing that gives b/ln τ → 1;
+- the balance of the two conditional means, giving p_τ ∼ τ|ln τ|/2;
+- E y² ∼ p_τ, because p_τ/τ ∼ |ln τ|/2 → ∞, so the Bernoulli part dominates the O(τ) spread
+  of the southern wells;
+- E y³ ∼ p_τ, so the skewness is of order p_τ^{−1/2}.
+
+My own numerical run (`scratch/review-al-simplex-B/r2_threewell_analytic.py`, with output) fits
+the law directly in θ, on a grid refined at all three wells. The mean is fitted to 1e-18, and the
+horizontal tilt vanishes, as the symmetry argument says. For τ = 10⁻², …, 10⁻⁷:
+
+| τ | 10⁻² | 10⁻³ | 10⁻⁴ | 10⁻⁵ | 10⁻⁶ | 10⁻⁷ |
+|---|---:|---:|---:|---:|---:|---:|
+| skewness of y | 5.3 | 15.7 | 45.3 | 131 | 383 | 1129 |
+| p_τ^{−1/2} | 8.9 | 21.6 | 56.7 | 156 | 440 | 1268 |
+
+The largest |skewness| over all linear statistics of (cos θ, sin θ, f) equals that of y. The
+example is cleaner than my numerical three-well, and it settles the single-path question
+analytically.
+
+## Anything new that is false in Statements 3–11
+
+Nothing found. The changes in my part:
+- Statement 3: phase removal by the charts; B is onto because the atoms span the support.
+- Statement 4: the rebit count ⌊π/(2 arcsin(h/2))⌋ ≤ π/h.
+- Statement 6: densities supported in [−1, 1].
+- Statement 9: r ≥ 3 in the example.
+- Statement 10: the title says "at a fixed level", and the outer-centre condition is now in the
+  proof. At λ > 1/(N+r) the centre exists. At equality there is a feasible condensate mixture
+  but no strict centre. Below equality there is a recession direction X = I − (N+r)P_min with
+  T_N(y_X) = −dΓ(P_min) ⪯ 0, which I re-derived; it matches my round-1 direction for r = 2.
+- "On the circle": the Bloch-angle convention.
+
+All are correct.
+
+## Tests
+
+`bin/light -- env PYTHONDONTWRITEBYTECODE=1 .venv/bin/pytest -p no:cacheprovider -q test/al-simplex`:
+**49 passed in 52 s** (output in `scratch/review-al-simplex-B/round2_pytest.out`).
+
+## Minors remaining (to be fixed without another review)
+
+1. **Statement 8, the three-well example.** The asymptotic p_τ ∼ τ|ln τ|/2 is true, but it is
+   approached very slowly: the ratio is 0.54, 0.62, 0.68, 0.72, 0.75, 0.77 for τ = 10⁻², …, 10⁻⁷.
+   The intermediate form p_τ = τ(|b_τ|/2 − 3/4)(1 + o(1)), which the proof already contains,
+   matches my numbers to three digits (for example 6.22e-7 at τ = 10⁻⁷). Displaying it would stop
+   a reader who checks numerically from suspecting an error.
+2. **Elementary standard.** These are still used without a one-line definition: Legendre
+   transform (p8-s2, p8-QED), relative entropy D(μ‖ν) and its reverse (Statements 7–9), weak
+   convergence of laws (Statements 4, 6, 7), and the "Husimi versus marginal pairing" (p10-s3).
+3. **Step p7-s2.** "Primal repair" should point to the insertion rule of Part two, step 2.
