@@ -150,6 +150,37 @@ each a claim to prove or refute:
 5. **Verdict wanted.** Which barrier, if any, gives a path-following method with a proved iteration
    bound and a certified gap, and how it should be combined with the exchange method of items 5–7.
 
+## Addendum 2, 2026-12-10: the scale that decides (the user: "we will know if we have a good algorithm if we can solve entanglent of formation for largish systems, e.g., qudits with d=20-100")
+
+The target is the entanglement of formation of two qudits of local dimension `d = 20` to `100`. The
+design is judged at that scale. Settle the following, with proofs where a statement is made:
+
+1. **A cost model.** For each step of the algorithm, its cost in `d`, the rank `r`, the number of
+   atoms `m` and the tolerance. Say which steps depend on `d` only through one singular value
+   decomposition of a `d × d` matrix per atom, and which depend on `r`. Nothing in the method meant
+   for this scale may need an object of size `r⁴`, or a symmetric power of `C^r`, when `r` is in the
+   hundreds.
+2. **The primal at scale.** Ensembles of `m` atoms are the `m × r` matrices `U` with `U†U = 1`
+   (atom `i` is `Σ_k U_ik √λ_k v_k`), so the average constraint holds automatically. The multiplier
+   of `U†U = 1` at a stationary point is a Hermitian `r × r` matrix. Prove that it is the witness
+   `W` in the frame of `√ρ`, so that a first-order method on `U` hands back the witness for free,
+   and relate this to the square system of item 3 of the sketch.
+3. **Pricing at scale.** By the Gibbs variational principle,
+   `e(W) = min_σ λ_min(Π(−log σ ⊗ 1)Π − W)` over states `σ` of one party (`Π` the projector on the
+   support). Alternating the two minimisations is the Hartree iteration and decreases monotonically.
+   Prove, including the full dual `R(ρ) = max_W min_σ [tr(Wρ) + λ_min(…)]`.
+4. **The certificate at scale: be exact about what is rigorous.** A covering of the rays has `2(r−1)`
+   dimensions and is out of reach when `r` is in the hundreds. Say which lower bounds on `e(W)` are
+   computable at that size, and for which classes of states they close the gap (low rank at any
+   `d`; symmetric states; states near a family with known answer; generic states?). The output must
+   distinguish a **proved** interval from an interval that is proved only on the upper side, with
+   the lower side resting on a search that found no better column. State the largest `(d, r)` at
+   which you expect a proved gap, and why.
+5. **A ladder of tests with exact answers at large `d`**, for the coder: isotropic states and Werner
+   states at `d` up to 100 (closed formulas; read the sources locally), low-rank states at large
+   `d`, and instances planted with an ensemble that is optimal by construction (give the
+   construction and its proof). Formula values go into `runs/al-simplex/` like the rest.
+
 ## What you deliver
 
 1. **`nodes/al-simplex.md`**: the node. It opens with the algorithm in plain words and as
