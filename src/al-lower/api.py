@@ -41,6 +41,13 @@ def evaluate(factor,dims,kind,options=None,*,f="entropy"):
         value=continuity(options["reference_lower"],t,modulus)
     elif f!="entropy":
         raise ValueError("this candidate requires pure marginal entropy")
+    elif kind=="support_caps":
+        from support_caps import price
+        cfg=dict(options)
+        field=unpack(cfg.pop("field"))
+        cfg["anchors"]=[unpack(z) for z in cfg.get("anchors",())]
+        result=price(factor,field,**cfg)
+        value=result["L"]
     elif kind=="marginal_tree":
         from marginals import marginal_price
         from bounds import norm,gamma
@@ -74,9 +81,13 @@ def evaluate(factor,dims,kind,options=None,*,f="entropy"):
         value=_log_score(g,ge,unpack(options["factor_y"]),[options["step"]])
     else:
         raise ValueError("unknown lower method")
-    return float(value),{"kind":kind,"dims":list(dims),"cost":f,"options":options,
+    record={"kind":kind,"dims":list(dims),"cost":f,"options":options,
                          "factor_sha256":sha256(factor.tobytes()).hexdigest(),
                          "arithmetic":"binary64 kernels, validated residuals and interval scalar bounds"}
+    if kind=="support_caps":
+        record.update(price_lower=result["price_lower"],splits=result["splits"],
+                      frame_basis="polar(G inverse(R))")
+    return float(value),record
 
 
 def replay(factor,record):

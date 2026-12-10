@@ -136,9 +136,14 @@ def ppt_log(factor,steps=6,*,record=False):
         x=pt(z@z.conj().T,d)
         ev,u=np.linalg.eigh(x)
         wt=np.real(np.diag(u.conj().T@rho@u))
-        grid=np.linspace(.03,.94,16)/max(ev[-1],1e-9)
-        scores=np.log2(1-grid[:,None]*ev)@wt
-        t=grid[np.argmax(scores)]
+        # The line objective is concave. Include the arbitrarily short steps
+        # required near the PPT boundary. Only _log_score accepts a proposal.
+        lo,hi=0.,.999/max(ev[-1],1e-12)
+        for _ in range(52):
+            mid=(lo+hi)/2
+            if np.sum(-wt*ev/(1-mid*ev))>0:lo=mid
+            else:hi=mid
+        t=(lo+hi)/2
         val=_log_score(g,ge,z,[t])
         if val>best:
             best=val;best_y=t*(z@z.conj().T);direction=z;step=t

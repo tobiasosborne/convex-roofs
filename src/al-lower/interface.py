@@ -22,8 +22,15 @@ def roof(rho,dims,f="entropy",options=None):
     if d!=b or d<2 or not np.isfinite(a).all():
         raise ValueError("equal local dimensions >=2 and finite data required")
     allowance=0.; factor_error=0.;record={}
+    skew_distance=0.
     if a.ndim==2:
-        if a.shape!=(d*d,d*d) or not np.array_equal(a,a.conj().T):
+        if a.shape!=(d*d,d*d):
+            raise ValueError("matrix dimensions disagree with dims")
+        if opt.get("hermitian_part",False) and not np.array_equal(a,a.conj().T):
+            supplied=a
+            a=(a+a.conj().T)/2
+            skew_distance=norm(supplied-a)*np.sqrt(d*d)*(1+gamma(8))
+        if not np.array_equal(a,a.conj().T):
             raise ValueError("Hermitian physical input required")
         trace=float(np.trace(a).real)
         if trace<=0 or np.max(np.abs(a))>1e60 or trace<1e-60:
@@ -66,7 +73,7 @@ def roof(rho,dims,f="entropy",options=None):
             if not np.isfinite(v) or v>upper:raise ValueError("contradictory custom-cost endpoints")
             if v>lower:lower=float(v);proof=rec
         record["frame"]=pack(frame)
-        return dict(interval=[lower,upper],preparation=record,lower_proof=proof,cost=f.name,
+        return dict(interval=[lower,upper],preparation=record,lower_proof=proof,cost=f.name,input_hermitian_part_distance=skew_distance,
                     input_sha256=sha256(np.ascontiguousarray(a).tobytes()).hexdigest(),seconds=perf_counter()-start)
     upper=primal_upper(factor,frame,external_error=factor_error)
     candidates=[("conditional",{})]
@@ -74,7 +81,8 @@ def roof(rho,dims,f="entropy",options=None):
         candidates.extend([("partial_transpose",{}),("realignment",{})])
         density0,_=density(g,ge)
         _,u=np.linalg.eigh(pt(density0,d))
-        candidates.append(("werner",{"axis":pack(polar(u[:,0].reshape(d,d)))}))
+        axis=polar(u[:,0].reshape(d,d))
+        candidates.extend(("werner",{"axis":pack(u0)}) for u0 in (axis,axis.conj(),axis.T,axis.conj().T))
         if opt.get("log_steps",0)>0:
             _,z,t=ppt_log(factor,opt["log_steps"],record=True)
             candidates.append(("ppt_log",{"factor_y":pack(z),"step":t}))
@@ -85,20 +93,40 @@ def roof(rho,dims,f="entropy",options=None):
         adjusted=low(iv.mpf(value)-allowance)
         if adjusted>best:
             best=adjusted;proof=rec
+    if opt.get("support_caps") is not None:
+        if a.ndim!=3:
+            raise ValueError("support caps require an explicit full-column-rank amplitude factor")
+        cfg=dict(opt["support_caps"])
+        cfg["field"]=pack(cfg["field"])
+        cfg["anchors"]=[pack(z) for z in cfg.get("anchors",())]
+        if cfg.get("polynomial") is not None:
+            cfg["polynomial"]={"nodes":[float(x) for x in cfg["polynomial"]["nodes"]],
+                               "orders":[int(x) for x in cfg["polynomial"]["orders"]]}
+        value,receipt=evaluate(factor,(d,b),"support_caps",cfg)
+        if value>best:
+            best=value;proof=receipt
     record["frame"]=pack(frame)
     templates=opt.get("templates", ("isotropic","Werner") if d*d<=opt.get("dense_limit",500) else ())
     if templates and r==d*d:
-        from design import certificate,fit
+        from design import certificate,fit,design_size
         from_form=record["form"]
         right=polar(g.reshape(r,r)).conj().T
         for family in templates:
             param,axes=fit(factor,family)
             score=certificate(factor,family,param,axes,right=right)
+            direct=False
+            if opt.get("direct_templates",design_size(d,family,param)<=opt.get("template_column_budget",4096)) and score["U"]-score["L"]>1e-8:
+                from direct import direct_upper
+                streamed=direct_upper(factor,family,param,axes,right=right)
+                if streamed["U"]<score["U"]:
+                    score["U"]=streamed["U"];direct=True
             top=high(iv.mpf(score["U"])+4*iv.sqrt(d)/(iv.exp(1)*iv.ln(2))*factor_error)
             if top<upper:
                 upper=top
                 record={"form":from_form.replace("polar(frame)", "polar(right) @ template_coisometry"),
                         "family":family,"parameter":param,"local_axes":pack(axes),"right":pack(right)}
+                if direct:
+                    record.update(form=from_form.replace("polar(frame)", "polar(streamed_binary_frame)"),batch_size=streamed["batch_size"])
                 if a.ndim==2:
                     record["axes"]=pack(v)
             trial=low(iv.mpf(score["L"])-allowance)
@@ -108,4 +136,4 @@ def roof(rho,dims,f="entropy",options=None):
 
     return dict(interval=[best,upper],preparation=record,lower_proof=proof,
                 input_sha256=sha256(np.ascontiguousarray(a).tobytes()).hexdigest(),
-                lower_continuity_allowance=allowance,seconds=perf_counter()-start)
+                input_hermitian_part_distance=skew_distance,lower_continuity_allowance=allowance,seconds=perf_counter()-start)

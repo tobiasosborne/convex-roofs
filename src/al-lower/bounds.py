@@ -247,8 +247,9 @@ def search(factor, dense_limit=500, tries=3):
         seeds.append(negative)
         # Partial transpose on B gives a rotated |Phi> with amplitude A B* in
         # tensor coordinates; the Werner alignment is its polar matrix.
-        result["aligned_werner"]=max(aligned(g,ge,polar(negative),True),
-                                     aligned(g,ge,eye,True))
+        axis=polar(negative)
+        result["aligned_werner"]=max(aligned(g,ge,u,True) for u in
+                                     (axis,axis.conj(),axis.T,axis.conj().T,eye))
     result["aligned_iso"]=max(aligned(g,ge,polar(s)) for s in seeds)
     result["blocks"]=blocks(g,ge,eye,eye)
     result["filtered_blocks"]=0.

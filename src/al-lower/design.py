@@ -71,6 +71,18 @@ def ensemble(d,family,param):
                     yield mass*w/(d*(d-1)),a*z+b*z.T
 
 
+def design_size(d,family,p):
+    """Upper bound on streamed columns, including any zero-weight columns."""
+    q=prime(d)
+    if family=="Werner":
+        return (q*q+1)*d*(d-1)+(q*q+d if p>=0 else 0)
+    if family=="isotropic":
+        if Fraction.from_float(float(p))<Fraction(1,d):
+            return q*q+d+(q*q+1)*d*(d-1)
+        return q*q+d+int(d>2 and p>4*(d-1)/d**2)
+    raise ValueError("unknown template")
+
+
 def ideal_upper(d,family,parameter):
     p=iv.mpf(float(parameter))
     if family=="Werner":
