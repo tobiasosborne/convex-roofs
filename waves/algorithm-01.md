@@ -110,6 +110,46 @@ Flagship costs: a polynomial cost `f(ψ) = ⟨ψ^{⊗k}|F|ψ^{⊗k}⟩`, and the
    atoms after finitely many pivots and Newton finishes quadratically. Prove as much of this as is
    true, with any bound on the expected number of pivots you can get; label the rest conjecture.
 
+## Addendum, 2026-12-10: which barrier? (the user: "i am not sure the cooling alg is the best barrier function, we should contemplate other ones, self concordance")
+
+Item 8 is widened. Treat the choice of barrier as a question to settle, with self-concordance as the
+test: a barrier `B` with `abs(D³B[h,h,h]) ≤ 2 (D²B[h,h])^{3/2}` and parameter `ϑ` gives a path-following
+method with a proved step rule and about `√ϑ log(1/ε)` Newton steps. The advisor's unreviewed notes,
+each a claim to prove or refute:
+
+1. **Existence.** The feasible witnesses form a convex set in `r²` real dimensions, so a
+   self-concordant barrier with `ϑ = O(r²)` exists (the universal barrier; the entropic barrier of
+   Bubeck and Eldan). Evaluating either needs volumes of, or samples from, the convex hull of the
+   graph of `f`, which is the roof itself. Say whether this is circular in a useful or a useless way.
+2. **Cooling is a barrier method, but not a self-concordant one.** In the primal, cooling minimises
+   `c + τ I(ρ, c)` over the hull of the graph of `f`, where `I` is the least relative entropy to the
+   uniform measure among ensembles with average `ρ` and cost `c` (the large-deviation rate function).
+   `I` blows up at the boundary of the hull. Its conjugate is the log-partition function, whose
+   self-concordance is a bound on the skewness of every Gibbs ensemble. That bound fails at low
+   temperature when the ensemble sits in two wells of unequal weight. Prove or refute; if true it
+   explains the gap `τ log(1/τ)` in place of `ϑτ`.
+3. **The log barrier and the other entropy.** `−∫ log(g_W − e) dν` is dual to regularising with
+   `−∫ log(dμ/dν) dν` (Burg's entropy) in place of the relative entropy; the ensemble on its path
+   has density `τ/(g_W − e)` in place of `exp(−g_W/τ)`. On the circle, for a trigonometric
+   polynomial cost, this density is `τ/abs(q_τ)²` with `q_τ` the Fejér–Riesz factor (Burg's
+   maximum-entropy spectrum), and the atoms are where the zeros of `q_τ` reach the circle as
+   `τ → 0`. But the integral is finite at the boundary (a quadratic zero has an integrable
+   logarithm), so by itself it is not a barrier.
+4. **Log-determinants of boson operators are self-concordant by construction.** Two candidates, both
+   `−log det` of a matrix affine in `(W, e)`, parameter `ϑ = dim Sym^N(C^r)`:
+   (i) the `N`-boson operator whose expectation in `ψ^{⊗N}` is `g_W − e` (polynomial costs; its
+   domain lies inside the feasible set, so its path gives certified lower bounds; this is the
+   barrier of the `bo-lift` programme);
+   (ii) the Toeplitz operator `T_N(g) = ∫ g(ψ) (|ψ⟩⟨ψ|)^{⊗N} dν` of `g = g_W − e` (any continuous
+   cost, the entropy included, by quadrature; its domain contains the feasible set). The two differ
+   by order `1/N` (`bo-toeplitz`). By a Szegő-type limit `(1/dim) log det T_N(g) → ∫ log g dν`, so
+   item 3 is the limit of (ii) and finite `N` is what makes it a barrier. On the circle `T_N(g)` is
+   the Toeplitz matrix of `g`.
+   State and prove what is true, with the parameter, the gap along the path as a function of `τ`
+   and `N`, and how `N` should grow as `τ` falls.
+5. **Verdict wanted.** Which barrier, if any, gives a path-following method with a proved iteration
+   bound and a certified gap, and how it should be combined with the exchange method of items 5–7.
+
 ## What you deliver
 
 1. **`nodes/al-simplex.md`**: the node. It opens with the algorithm in plain words and as
