@@ -117,6 +117,9 @@ certificate intervals"; "definitely prioritise the lower bounds"; "use a suite/e
 pareto them, race them MIP-solver style, be creative!". The work is `waves/algorithm-01*.md`; the
 nodes are `al-simplex` (accepted), `al-smoothed`, `al-fast`, `al-lower`, `al-race`. "Good" is
 fixed in `waves/algorithm-01-lower.md`: gold, `U − L ≤ 0.05` bit or 2 %; silver, `≤ 0.2` bit or 10 %.
+Where it ends (the user, 2026-12-10): "Ultimately I want a package people can download, which is
+super user friendly, parallelisable (GPU and CPU alike), which can calculate roofs screamingly
+fast." Roofs in general, with the formation as the first cost function.
 
 ## The points of view
 

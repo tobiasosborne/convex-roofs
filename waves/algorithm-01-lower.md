@@ -96,6 +96,32 @@ Medium (optimisation, each step a proof):
 
 Expensive, small sizes only: the chart cover (rank two and three); symmetric extensions.
 
+## What this becomes: a package
+
+The user, 2026-12-10: "Ultimately I want a package people can download, which is super user
+friendly, parallelisable (GPU and CPU alike), which can calculate roofs screamingly fast."
+
+Nobody builds the package in this round, but everything written now must be able to move into it
+without being rewritten. So:
+
+- **One call.** The shape of the interface is `roof(ρ, dims, f = entropy)` returning the interval
+  `[L, U]`, the ensemble that gives `U`, the name of the bound that gives `L` with what is needed
+  to check it again, and the time. A user who knows nothing of the method gets a correct interval;
+  options (tolerance, time limit, threads, device) are optional.
+- **Every bound is a pure function** `(ρ, dims, options) → (value, proof record)`, with no global
+  state, so that the race can run bounds in parallel on processor cores and so that many states
+  can be handled in a batch.
+- **Kernels are batched dense linear algebra**: eigenvalues of many small Hermitian matrices
+  (one `d × d` reduced state per atom), products of `m × r` matrices, trace norms, a matrix-free
+  Lanczos. These are exactly the operations a graphics processor does well. Write them through a
+  thin layer over the array library (NumPy now), so that a graphics-processor array library can be
+  put underneath later; do not scatter Python loops over atoms through the code.
+- **Roofs, not only the formation.** The cost function `f` is a parameter wherever the argument
+  allows it (the isometry descent and the pricing need only `f` and its gradient; say for each
+  bound which costs `f` it holds for).
+- **Record where a proved number rests on floating point** (an eigenvalue from an iterative
+  method, a trace norm): a package that promises intervals must say how each is rounded outward.
+
 ## The benchmark suite (fixed, so that results can be compared)
 
 At `d = 3, 5, 10, 20`, each with the coder's `U` (run `src/al-fast/target/release/al-fast`, one
