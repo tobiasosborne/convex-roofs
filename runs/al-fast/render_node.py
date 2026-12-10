@@ -123,6 +123,26 @@ large-scale ladder, adaptive $U$-vs-atoms curve, profile, and smoothed perturbat
 table and quoted number below is generated programmatically from JSON records in
 [runs/al-fast/](../runs/al-fast/make_tables.py).
 
+**Terms used below.**
+
+- *Partial transpose* `ρ^Γ`: the matrix with entries `⟨ij|ρ^Γ|kl⟩ = ⟨il|ρ|kj⟩` (a transpose on the
+  second system only). *Realignment* `R(ρ)`: the matrix with entries `⟨ij|R(ρ)|kl⟩ = ⟨ik|ρ|jl⟩`.
+  `‖·‖₁` is the trace norm, the sum of the singular values.
+- `G_s(F)`: the entanglement of formation of the isotropic state of local dimension `s` and
+  fidelity `F` with a maximally entangled state (the formula of Terhal and Vollbrecht; al-simplex,
+  Statement 16). It is convex and increasing in `F`, and zero for `F ≤ 1/s`.
+- *Polar factor* of a matrix `M` with independent rows: `Q = (M M†)^(−1/2) M`, the nearest matrix
+  with orthonormal rows (`Q Q† = I`).
+- *Finite 2-design*: a finite weighted list of unit vectors `v` whose average of
+  `|v⟩⟨v| ⊗ |v⟩⟨v|` equals the average over all unit vectors with the uniform measure; al-lower,
+  Statement 13, constructs one.
+- *Carathéodory's theorem*: a point of the convex hull of a set in a real space of dimension `n` is
+  a convex combination of at most `n + 1` points of the set. For a state of rank `r` this allows
+  an optimal ensemble to need up to `r²` atoms.
+- *Divided-difference derivative of the logarithm*: the derivative of the matrix function
+  `X ↦ log X` in a direction `H`. In the eigenbasis of `X`, with eigenvalues `x_i`, it multiplies
+  the entry `H_ij` by `(log x_i − log x_j)/(x_i − x_j)`, and by `1/x_i` when `x_i = x_j`.
+
 ## What was built, and what changed from `al-simplex`
 
 **Language and core libraries.** We chose Rust (`rustc 1.99.1`) with `faer` 0.24 (pure-Rust

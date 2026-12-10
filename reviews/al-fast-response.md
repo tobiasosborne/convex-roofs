@@ -203,3 +203,21 @@ All changes were rebuilt and verified with `bin/light -- env PYTHONDONTWRITEBYTE
 - **JSON fields for `src/al-race/`:** `FormationResult` exports `ensemble`, `witness`,
   `mean_trace_distance_upper`, `input_trace_distance`, `discarded_trace`,
   `continuity_allowance_lower`, `continuity_allowance_upper`, `template_upper`, and `m_curve`.
+
+## Response to round 2 (the advisor, Claude Fable 5.2, 2026-12-10; the coder's provider was on quota hold)
+
+1. **The saved ensemble dropped atoms of weight ≤ 1e-12.** Fixed in `src/al-fast/src/lib.rs`: the
+   writer now writes every atom of positive weight; the threshold `1e-12` only counts "active"
+   atoms. Rebuilt; `test/al-fast` passes (63). Check on a random full-rank state at `d = 5`
+   (625 atoms written): the mean of the saved list is within `3.0·10⁻¹⁵` of the input in trace
+   norm, the weights sum to one within `10⁻¹⁵`, and the recomputed cost equals the reported `U` to
+   ten digits. The 320 MB file of the `d = 20` headline run was written by the old binary and was
+   not regenerated (59 minutes); the reviewer's own bound from that file, `U ≤ 0.5566509475`,
+   stands for it.
+2. **Undefined notions.** A paragraph "Terms used below" now precedes "What was built" in
+   `nodes/al-fast.md` (and in the template `runs/al-fast/render_node.py`): partial transpose,
+   realignment, trace norm, `G_s`, polar factor, finite 2-design, Carathéodory's theorem, the
+   divided-difference derivative of the logarithm.
+3. **Minors not yet done** (for the coder's next round): the two family builders that accept
+   matrices that are not states; "geometric decay" of the upper end is not supported by the data
+   (the last ratio of drops is 0.71) and every stage of the adaptive run hit its iteration cap.

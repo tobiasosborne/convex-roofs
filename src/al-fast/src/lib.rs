@@ -868,6 +868,10 @@ pub fn solve_formation(
             }
             if p > 1e-12 {
                 active_atoms += 1;
+            }
+            // Every atom of positive weight is written, however small: the saved list must be an
+            // ensemble of the input (Reviewer E, round 2). The 1e-12 threshold above only counts.
+            if p > 0.0 {
                 if let Some(ref mut vec_out) = ensemble_out {
                     let inv_sp = 1.0 / p.sqrt();
                     let raw: Vec<C64> = (0..dim)
