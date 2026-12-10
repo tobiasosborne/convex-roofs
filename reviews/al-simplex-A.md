@@ -234,3 +234,88 @@ except `chart.py` and `chart_trace.py`, which exercise the solver on purpose.
   sliding/exchange papers; `bloch.py` and `exchange.py` line by line (the independent verifier
   re-checks their output, so a bug there cannot produce a false certificate unless `verify.py` is
   wrong); whether the Bloch certificates' `max_depth` values are tight.
+
+---
+
+# Round 2
+Reviewer: Claude Opus 5.5
+Verdict: ACCEPT
+
+I checked only what the advisor asked. Are M1–M4 repaired? Did the revision
+(`git diff ef81c7d -- nodes/al-simplex.md`) add anything false to Statements 1, 2 and 12–16? Do
+the tests still pass? I read the author's response, `reviews/al-simplex-A-response.md`.
+
+## The majors
+
+- **M1, repaired.** Statement 12 now states, for every isometry, `M = Herm Σ h_i u_i†`, and
+  `tr(Wρ) = tr M = U_cost`. It says the dual value is exactly `U_cost + e(W)` and gives the
+  sensitivity `‖W − W*‖_op ≤ ‖M − M*‖_op/λ`. It also gives the physical form `W = Herm(S ρ⁻¹)`,
+  with `S = Σ_i p_i Π_V(K_i⊗I)P_i`, which reduces to `W = S ρ⁻¹` at stationarity. My round-1
+  form `W = Γρ⁻¹` was for the unsymmetrised multiplier. The author's `Herm` is the right
+  statement for the Hermitian `M` the node uses. I checked this (`round2_herm.py`) at random,
+  non-stationary isometries (2x2, 2x3, 3x3):
+  - `W = Herm(Sρ⁻¹)` to 8e-15;
+  - `Sρ⁻¹` itself is off by about 1, so the `Herm` is needed;
+  - `tr(Wρ) = U_cost` to 4e-16.
+
+  The derivation "raw multiplier `= D(V₀†SV₀)D⁻¹`" is correct by hand. Part two's opening now
+  says that a fit gives only a *proposed* field with dual value `U_cost + e(W)`. The full-rank
+  example is labelled a search estimate, not a lower endpoint.
+- **M2, repaired.** Statement 14 no longer says that symmetry reduction "reaches" `(100, 10⁴)`.
+  It now says that the scalar formulas give reference values and lower bounds there. It says the
+  node supplies no finite isotropic or Werner preparation at `d = 20, 50, 100`, and that a
+  certified upper endpoint needs a preparation with checked mean and cost.
+- **M3, repaired.** A paragraph before the table says that every recorded formation lower
+  endpoint used nonnegativity or a Statement 15 minorant. It says the general entropy cover has
+  closed no recorded instance, and reports the 500-second observation. The table has a "Lower
+  certificate" column: purity ×2, Bell tangent, fidelity, conditional entropy ×2. That matches
+  `reference.json`. The solver keeps its modulus `6s`, which is valid but loose. I had suggested
+  that change as optional.
+- **M4, repaired.** Each of these now has a defining line:
+  - twirl (Statement 14, before its first use in Statement 16's field argument);
+  - subgradient (Statement 16);
+  - polar factor, tangent-space projection and retraction (Part two, opening);
+  - matrix Lagrange multiplier (Statement 12);
+  - `D₂` (Statement 13);
+  - basic feasible optimum (algorithm, step 2);
+  - Bernstein coefficients ("What was built").
+
+Round-1 minors 1, 2, 3 (the missing `rf-continuity` in `depends`), 5 and 6 were also fixed. I
+withdraw minor 10. The author is right that a zero row cannot gain weight while every other row
+stays fixed, since the total trace is already one.
+
+## Did the revision introduce anything false in Statements 1, 2, 12–16?
+
+No. The changed text in my part is listed below, and each change is correct.
+
+- Statement 1: the citation of `rf-duality`, Statement 4, and the definition of a basic optimum.
+- Statement 2: "for an optimal field `W` and an optimal preparation".
+- Statement 12: `m ≥ r`, the multiplier sentence and the self-pricing paragraph.
+- Statement 13: the definition of `D₂`.
+- Statement 14: the `O(r⁴)` time at `m = r²`, and the rewritten QED paragraph.
+- Statement 16: the definition of a subgradient.
+
+The changes in Statements 3, 4, 6, 8, 9 and 10 and "On the circle" belong to Reviewer B. I did
+not judge them.
+
+## Tests
+
+`bin/light -- env PYTHONDONTWRITEBYTECODE=1 .venv/bin/pytest -p no:cacheprovider test/al-simplex`:
+**49 passed** (37 s on the shared machine). `src/`, `test/` and `runs/` of the node are unchanged
+since round 1.
+
+## Remaining minors (fixed without another review)
+
+1. Statement 12 and "What was built" quote numbers from this review: `λ ≃ 1.7·10⁻⁶`, cost
+   0.99865, price −1.1, 500 s. CLAUDE.md rule 6 says numbers come from `runs/`. Either cite the
+   scripts (`scratch/review-al-simplex-A/fullrank.py`, `chart.py`) as their source and call the
+   values "numerical, reviewer's run", or rerun them into `runs/al-simplex/`.
+2. Letters with several meanings, kept by the author's choice:
+   - `d`: distance and local dimension;
+   - `D`: `r²−1`, difference field, `diag √λ`;
+   - `T`: `V₀D`, twirl.
+
+   At least use the dictionary's `dist(P,Q)` for the distance.
+3. Statement 16 still does not say that Terhal–Vollbrecht settle Lemma 2's `d = 3` base case by
+   comparing the three functions of their Fig. 1. One clause, when calling the formula an input
+   theorem, would do.
