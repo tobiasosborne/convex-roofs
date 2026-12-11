@@ -18,19 +18,41 @@ Questions.
      the three-by-three example of Statement 4.
   D. Two limits (Statement 3) at s = 1/2: dual lower bounds on L_N^S(rho_s)
      next to the lower bound F(s) - log2(N+1)/N for condensate sources.
+  E. (wave 6) The elementary converse of Statement 5, step <2>4: for every
+     threshold test t on n bits, Q^n(t) >= 2^{-n(D+d)} (P^n(t) - P^n[l_n > D+d]),
+     P = ((1+s)/2, (1-s)/2), Q = (1/2, 1/2), D = 1 - h2((1-s)/2); exact rationals.
+     And the best exponent -log2 Q^n(t)/n at P^n(t) >= 0.95 against D.
+  F. (wave 6) Statement 1, step <2>1: from Phi_K both parties' local isometry
+     i -> (i mod L, floor(i/L)) and discarding leave a state whose overlap with
+     Phi_L is exactly L m/K + (K - L m)/(K L), m = floor(K/L), hence at least
+     1 - L/K (dense linear algebra, K <= 12).
+  G. (wave 6) Statement 1 with the reader's rank r_min in place of d_A: random
+     few-atom condensate sources on a plane V inside A0 (x) C^3, A0 a random
+     plane of C^3 (so r_A = 2 < d_A = 3). Type projectors of (C^3)^{(x)N} are
+     computed independently, as eigenspaces of the sum of all transpositions
+     (content sums are distinct for N <= 4). Checks: types with three rows
+     have zero probability; Schur yield >= N (sbar - delta_N^S[2]); hashing
+     value S(B^N) - S(Gamma) >= N sbar - log2(N+1); both <= N sbar.
+  H. (wave 6) On the circle and Statement 6: log2(N+1) <= log2 D with
+     rb-formation's D = (j*+1)(N+1-j*); the per-use window bound
+     log2(e(1 + min(r^n, r_min^{2n})/N))/n at r = r_min = 2 for N = 2^n, 4^n,
+     next to bo-limits' Statement 5 bound (1/2n) log2(2e(1 + 4^n/N)).
 
 Command, from the repository root:
-    bin/light -- .venv/bin/python test/sh-rates/check_sh-rates.py
+    bin/light -- .venv/bin/python test/sh-rates/check_sh-rates.py [--write-runs]
 
-Output: runs/sh-rates/check_sh-rates.json (parameters, numbers, git commit).
-Deterministic (no random draws except in C, seed 20261208). Exact integer
+Output: scratch/sh-rates/check_sh-rates.json, or runs/sh-rates/check_sh-rates.json
+with --write-runs (parameters, numbers, git commit).
+Deterministic (random draws only in C and G, seed 20261208). Exact integer
 and rational arithmetic where stated; logarithms in double precision.
 Comparison tolerance TOL = 1e-12 unless stated.
 """
 
+import itertools
 import json
 import os
 import subprocess
+import sys
 from fractions import Fraction
 from math import comb, log2, sqrt, isclose
 
@@ -41,7 +63,8 @@ from scipy.optimize import minimize_scalar
 
 TOL = 1e-12
 SEED = 20261208
-OUT = "runs/sh-rates/check_sh-rates.json"
+OUT_SCRATCH = "scratch/sh-rates/check_sh-rates.json"
+OUT_RUNS = "runs/sh-rates/check_sh-rates.json"
 
 
 def h2(x):
@@ -265,6 +288,217 @@ def part_d(Ns, s=0.5):
     return rows
 
 
+# ---------------------------------------------------------------- Part E
+def part_e(s=Fraction(1, 2), ns=(16, 64, 256), deltas=(0.05, 0.1, 0.2), level=0.95):
+    """Elementary converse (Statement 5, step <2>4) on threshold tests, exact."""
+    P0 = (1 + s) / 2            # weight of Phi+ (bit 0)
+    P1 = 1 - P0                 # weight of Phi- (bit 1), = p
+    D = 1 - h2(float(P1))
+    rows = []
+    worst_margin = None
+    for n in ns:
+        Pk = [comb(n, k) * P0 ** (n - k) * P1 ** k for k in range(n + 1)]
+        Qk = [Fraction(comb(n, k), 2 ** n) for k in range(n + 1)]
+        # l_n for a string with k ones: ((n-k) log2(2 P0) + k log2(2 P1)) / n
+        ell = [((n - k) * flog2(2 * P0) + k * flog2(2 * P1)) / n for k in range(n + 1)]
+        for d in deltas:
+            bad = sum(Pk[k] for k in range(n + 1) if ell[k] > D + d)
+            for kth in range(n + 1):          # test: accept strings with <= kth ones
+                Pt = sum(Pk[:kth + 1])
+                Qt = sum(Qk[:kth + 1])
+                rhs = float(Pt - bad) * 2.0 ** (-n * (D + d))
+                margin = float(Qt) - rhs
+                worst_margin = margin if worst_margin is None else min(worst_margin, margin)
+                assert margin >= -TOL, (n, d, kth)
+        # best exponent at P^n(t) >= level (Neyman-Pearson: threshold tests are optimal
+        # among deterministic tests here because the likelihood ratio decreases in k)
+        acc = Fraction(0)
+        for kth in range(n + 1):
+            acc += Pk[kth]
+            if acc >= Fraction(level).limit_denominator(1000):
+                break
+        Qt = sum(Qk[:kth + 1])
+        rows.append(dict(n=n, best_exponent_at_level=-flog2(Qt) / n, D=D))
+    return dict(s=float(s), D=D, deltas=list(deltas), level=level, rows=rows,
+                min_margin_over_all_threshold_tests=worst_margin)
+
+
+# ---------------------------------------------------------------- Part F
+def part_f(Kmax=12):
+    """Message-free conversion Phi_K -> Phi_L: overlap L m/K + (K-Lm)/(KL) >= 1 - L/K."""
+    worst = 0.0
+    for K in range(1, Kmax + 1):
+        for L in range(1, K + 1):
+            m = K // L
+            # local isometry i -> (first, second, flag), first in [0,L), second in [0, max(m, K-mL))
+            S2 = max(m, K - m * L, 1)
+            dim = L * S2 * 2
+
+            def W(i):
+                if i < m * L:
+                    a, b, fl = i % L, i // L, 0
+                else:
+                    a, b, fl = 0, i - m * L, 1
+                return (a * S2 + b) * 2 + fl
+
+            psi = np.zeros((dim, dim))
+            for i in range(K):
+                psi[W(i), W(i)] = 1 / sqrt(K)
+            # reshape: Alice index (a, rest), Bob index (a', rest'); trace out rest on both
+            T = psi.reshape(L, S2 * 2, L, S2 * 2)
+            tau = np.einsum('arbs,crds->abcd', T, T.conj()).reshape(L * L, L * L)
+            phi = np.zeros(L * L)
+            for a in range(L):
+                phi[a * L + a] = 1 / sqrt(L)
+            ov = float(phi @ tau @ phi)
+            worst = max(worst, abs(ov - (L * m / K + (K - L * m) / (K * L))))
+            assert ov >= 1 - L / K - TOL
+    assert worst < 1e-12
+    return dict(Kmax=Kmax, max_abs_error_vs_formula=worst)
+
+
+# ---------------------------------------------------------------- Part G
+def _transposition_sum(d, N):
+    dim = d ** N
+    J = np.zeros((dim, dim))
+    idx = list(itertools.product(range(d), repeat=N))
+    pos = {t: i for i, t in enumerate(idx)}
+    for a in range(N):
+        for b in range(a + 1, N):
+            for i, t in enumerate(idx):
+                u = list(t)
+                u[a], u[b] = u[b], u[a]
+                J[pos[tuple(u)], i] += 1
+    return J
+
+
+def _partitions(N):
+    if N == 0:
+        return [()]
+    out = []
+
+    def rec(n, mx, cur):
+        if n == 0:
+            out.append(tuple(cur))
+            return
+        for k in range(min(n, mx), 0, -1):
+            rec(n - k, k, cur + [k])
+    rec(N, N, [])
+    return out
+
+
+def _content(lam):
+    return sum(j - i for i, row in enumerate(lam) for j in range(row))
+
+
+def _hook_dim(lam):
+    N = sum(lam)
+    cols = [sum(1 for r in lam if r > j) for j in range(lam[0])] if lam else []
+    prod = 1
+    for i, row in enumerate(lam):
+        for j in range(row):
+            prod *= (row - j - 1) + (cols[j] - i - 1) + 1
+    from math import factorial
+    return factorial(N) // prod
+
+
+def _vn(M):
+    ev = np.linalg.eigvalsh((M + M.conj().T) / 2)
+    ev = ev[ev > 1e-14]
+    return float(-np.sum(ev * np.log2(ev)))
+
+
+def part_g(Ns=(1, 2, 3, 4), trials=6, atoms=3, seed=SEED):
+    rng = np.random.default_rng(seed)
+    d = 3
+    rows = []
+    for N in Ns:
+        J = _transposition_sum(d, N)
+        evals, evecs = np.linalg.eigh(J)
+        lams = [lam for lam in _partitions(N)]
+        conts = {lam: _content(lam) for lam in lams}
+        assert len(set(conts.values())) == len(lams)   # distinct for N <= 4
+        proj = {}
+        for lam in lams:
+            sel = np.abs(evals - conts[lam]) < 1e-8
+            Vl = evecs[:, sel]
+            proj[lam] = Vl @ Vl.conj().T
+        f = {lam: _hook_dim(lam) for lam in lams}
+        dimU3 = {lam: int(round(np.trace(proj[lam]).real / f[lam])) for lam in lams}
+        sumU2 = sum(N - 2 * j + 1 for j in range(N // 2 + 1))
+        delta2 = log2(sumU2) / N
+        delta3 = log2(sum(dimU3.values())) / N
+        for _ in range(trials):
+            Q0, _r = np.linalg.qr(rng.normal(size=(3, 2)) + 1j * rng.normal(size=(3, 2)))
+            A0 = Q0[:, :2]                                        # random plane of C^3
+            # V = span of two random vectors of A0 (x) C^3
+            Vb = []
+            for _g in range(2):
+                M = A0 @ (rng.normal(size=(2, 3)) + 1j * rng.normal(size=(2, 3)))
+                Vb.append(M.reshape(9))
+            Vq, _r = np.linalg.qr(np.array(Vb).T)
+            w = rng.random(atoms)
+            w = w / w.sum()
+            vecs, sbar, yield_mix, ok_rows = [], 0.0, 0.0, True
+            sigmasB = []
+            for a in range(atoms):
+                c = rng.normal(size=2) + 1j * rng.normal(size=2)
+                v = Vq @ c
+                v = v / np.linalg.norm(v)
+                Z = v.reshape(3, 3)
+                sigA = Z @ Z.conj().T
+                sigB = (Z.T @ Z.conj())
+                sP = _vn(sigA)
+                sbar += w[a] * sP
+                big = sigA
+                for _k in range(N - 1):
+                    big = np.kron(big, sigA)
+                pl = {lam: float(np.trace(proj[lam] @ big).real) for lam in lams}
+                three_rows = sum(pl[lam] for lam in lams if len(lam) >= 3)
+                assert abs(three_rows) < 1e-10
+                yield_mix += w[a] * sum(pl[lam] * log2(f[lam]) for lam in lams)
+                vecs.append(v)
+                sigmasB.append(sigB)
+            # hashing value: S(Gamma_{B^N}) - S(Gamma), Gamma = sum_a w_a (v_a v_a^*)^{(x)N}
+            G = np.array([[sqrt(w[a] * w[b]) * (np.vdot(vecs[a], vecs[b]) ** N)
+                           for b in range(atoms)] for a in range(atoms)])
+            SG = _vn(G)
+            GB = 0
+            for a in range(atoms):
+                big = sigmasB[a]
+                for _k in range(N - 1):
+                    big = np.kron(big, sigmasB[a])
+                GB = GB + w[a] * big
+            SB = _vn(GB)
+            hashing = SB - SG
+            okk = (yield_mix >= N * (sbar - delta2) - 1e-9 and hashing >= N * sbar - log2(N + 1) - 1e-9
+                   and yield_mix <= N * sbar + 1e-9 and hashing <= N * sbar + 1e-9)
+            assert okk, (N, yield_mix, hashing, sbar)
+            rows.append(dict(N=N, sbar=sbar, schur_over_N=yield_mix / N, hashing_over_N=hashing / N,
+                             lower_schur_rmin=sbar - delta2, lower_schur_dA=sbar - delta3,
+                             lower_dim=sbar - log2(N + 1) / N))
+    return rows
+
+
+# ---------------------------------------------------------------- Part H
+def part_h(Nmax=400, ns=range(1, 11)):
+    worst = None
+    for N in range(1, Nmax + 1):
+        js = N // 2
+        D = (js + 1) * (N + 1 - js)
+        assert D >= N + 1
+        gap = log2(D) - log2(N + 1)
+        worst = gap if worst is None else min(worst, gap)
+    from math import e
+    table = []
+    for n in ns:
+        for label, N in (("2^n", 2 ** n), ("4^n", 4 ** n)):
+            window = log2(e * (1 + min(2 ** n, 4 ** n) / N)) / n
+            schur = log2(2 * e * (1 + 4 ** n / N)) / (2 * n)
+            table.append(dict(n=n, N=label, window_per_use=window, bo_limits_st5_per_use=schur))
+    return dict(Nmax=Nmax, min_log2D_minus_log2_Nplus1=worst, statement6_circle=table)
+
+
 def main():
     try:
         rev = subprocess.run(["git", "rev-parse", "--short", "HEAD"],
@@ -273,14 +507,21 @@ def main():
         rev = "unknown"
     result = dict(
         node="sh-rates",
-        command="bin/light -- .venv/bin/python test/sh-rates/check_sh-rates.py",
+        command="bin/light -- .venv/bin/python test/sh-rates/check_sh-rates.py"
+                + (" --write-runs" if "--write-runs" in sys.argv[1:] else ""),
         git_head=rev, seed=SEED, tolerance=TOL,
         A_repeated_blocks=part_a([1, 2, 3, 4, 5, 6, 8, 12, 16, 32, 64]),
         B_one_block_law=part_b([10, 100, 1000, 4000]),
         B_tail_bounds=part_b_tails([100, 1000, 4000]),
         C_not_a_roof=part_c(0.5),
         D_two_limits=part_d([1, 2, 3, 4, 5, 6, 7, 8, 16, 32, 64]),
+        E_converse=part_e(),
+        F_conversion=part_f(),
+        G_reader_rank=part_g(),
+        H_circle_blocks=part_h(),
     )
+    OUT = OUT_RUNS if "--write-runs" in sys.argv[1:] else OUT_SCRATCH
+    result["output"] = OUT
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, "w") as fh:
         json.dump(result, fh, indent=1)
@@ -301,6 +542,19 @@ def main():
     for r in result["D_two_limits"]:
         print("D N=%3d  L_N^S >= %.6f   condensate sources >= %.6f   E_F=%.6f"
               % (r["N"], r["L_N_S_dual_lower_bound"], r["condensate_sources_lower_bound"], r["E_F"]))
+    e_ = result["E_converse"]
+    print("E converse: min margin over threshold tests %.3e; best exponents %s vs D=%.6f"
+          % (e_["min_margin_over_all_threshold_tests"],
+             ", ".join("n=%d:%.4f" % (r["n"], r["best_exponent_at_level"]) for r in e_["rows"]), e_["D"]))
+    print("F conversion: max |overlap - (Lm/K + (K-Lm)/(KL))| = %.2e" % result["F_conversion"]["max_abs_error_vs_formula"])
+    for r in result["G_reader_rank"]:
+        print("G N=%d sbar=%.6f schur/N=%.6f >= %.6f (r_min) [%.6f with d_A]; hashing/N=%.6f >= %.6f"
+              % (r["N"], r["sbar"], r["schur_over_N"], r["lower_schur_rmin"], r["lower_schur_dA"],
+                 r["hashing_over_N"], r["lower_dim"]))
+    h = result["H_circle_blocks"]
+    print("H min(log2 D - log2(N+1)) for N<=%d: %.6f" % (h["Nmax"], h["min_log2D_minus_log2_Nplus1"]))
+    for r in h["statement6_circle"]:
+        print("H n=%2d N=%s window/use=%.4f  bo-limits St5/use=%.4f" % (r["n"], r["N"], r["window_per_use"], r["bo_limits_st5_per_use"]))
     print("all checks passed; wrote", OUT)
 
 
