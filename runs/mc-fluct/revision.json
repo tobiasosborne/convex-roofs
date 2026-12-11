@@ -1,0 +1,210 @@
+{
+  "seed": 611239,
+  "source": "src/mc-fluct/revision.py",
+  "command": "bin/light -- .venv/bin/python -B src/mc-fluct/revision.py",
+  "commit": "bc17ede",
+  "numerical": "Double precision except the flagged endpoint (70 decimal digits). Three-rung FD angle 1e-4, 12 random directions per test. Spin SVD and relative null space cutoff 1e-10, finite Hessian zero cutoff 1e-8. 16 random BFGS starts at each copy count, gradient tolerance 1e-8, maxiter 450. Flag grid 20001 weights including both endpoints.",
+  "three": [
+    {
+      "case": "house",
+      "rank": 2,
+      "real_tangent": 14,
+      "lowest": 1.0770161700249643,
+      "flat_modes": 0,
+      "normal_minimum": 5.039422421827853,
+      "max_cross_block": 3.552713678800501e-15,
+      "minimum_sampled_GF_margin": 0.12100389876225748,
+      "max_fd_error": 6.751528909276772e-07,
+      "closed_matrix_error": 5.329070518200751e-15
+    },
+    {
+      "case": "haar",
+      "rank": 3,
+      "real_tangent": 52,
+      "lowest": 4.1074471986710335e-15,
+      "flat_modes": 3,
+      "normal_minimum": 2.9013718559244444,
+      "max_cross_block": 3.552713678800501e-15,
+      "minimum_sampled_GF_margin": 1.0056939867008357,
+      "max_fd_error": 1.3735463966213501e-07
+    }
+  ],
+  "singular_three": {
+    "leakages": [
+      0.0,
+      0.0,
+      0.4999999999999998,
+      0.0,
+      0.4999999999999998,
+      0.4999999999999998,
+      0.7499999999999998
+    ],
+    "max_leak_error": 2.220446049250313e-16,
+    "max_local_finite": 6.661338147750939e-16
+  },
+  "spin": [
+    {
+      "spins": [
+        0.5,
+        1,
+        0.5
+      ],
+      "alice": 2,
+      "bob": 3,
+      "input": 2,
+      "schmidt_rank": 2,
+      "finite_dimension": 6,
+      "finite_normal_dimension": 2,
+      "zero_modes": 4,
+      "orbit_residual": 5.296530583647824e-16,
+      "finite_minimum": -5.296530583647822e-16,
+      "normal_minimum": 0.5925925925925922,
+      "one_contact": 0.9182958340544896,
+      "best_one": 0.9182958340544891,
+      "best_two": 1.8365916681089787,
+      "difference_from_product": -4.440892098500626e-16
+    },
+    {
+      "spins": [
+        0.5,
+        1.5,
+        1
+      ],
+      "alice": 2,
+      "bob": 4,
+      "input": 3,
+      "schmidt_rank": 2,
+      "finite_dimension": 16,
+      "finite_normal_dimension": 8,
+      "zero_modes": 4,
+      "orbit_residual": 1.8604151775835657e-15,
+      "finite_minimum": -1.6488941545931065e-16,
+      "normal_minimum": 0.6934210940655059,
+      "one_contact": 0.8112781244591327,
+      "best_one": 0.8112781244591325,
+      "best_two": 1.6225562489182657,
+      "difference_from_product": 2.220446049250313e-16
+    },
+    {
+      "spins": [
+        1,
+        1.5,
+        0.5
+      ],
+      "alice": 3,
+      "bob": 4,
+      "input": 2,
+      "schmidt_rank": 3,
+      "finite_dimension": 6,
+      "finite_normal_dimension": 2,
+      "zero_modes": 4,
+      "orbit_residual": 1.7002824347400284e-15,
+      "finite_minimum": -1.1976730265243728e-15,
+      "normal_minimum": 0.8685157874456917,
+      "one_contact": 1.4591479170272446,
+      "best_one": 1.4591479170272446,
+      "best_two": 2.918295834054489,
+      "difference_from_product": 0.0
+    },
+    {
+      "spins": [
+        1,
+        2,
+        1
+      ],
+      "alice": 3,
+      "bob": 5,
+      "input": 3,
+      "schmidt_rank": 3,
+      "finite_dimension": 16,
+      "finite_normal_dimension": 8,
+      "zero_modes": 4,
+      "orbit_residual": 3.0723616310286373e-15,
+      "finite_minimum": -1.2336606425874522e-15,
+      "normal_minimum": 0.9865083002249992,
+      "one_contact": 1.295461844238322,
+      "best_one": 1.2954618442383214,
+      "best_two": 2.590923688476643,
+      "difference_from_product": -8.881784197001252e-16
+    },
+    {
+      "spins": [
+        1,
+        1,
+        1
+      ],
+      "alice": 3,
+      "bob": 3,
+      "input": 3,
+      "schmidt_rank": 2,
+      "finite_dimension": 8,
+      "finite_normal_dimension": 0,
+      "zero_modes": 8,
+      "orbit_residual": 4.154074181055224e-16,
+      "finite_minimum": -5.319398085876691e-16,
+      "normal_minimum": null,
+      "one_contact": 1.0,
+      "best_one": 1.0,
+      "best_two": 1.9999999999999993,
+      "difference_from_product": -6.661338147750939e-16
+    },
+    {
+      "spins": [
+        1,
+        1.5,
+        1.5
+      ],
+      "alice": 3,
+      "bob": 4,
+      "input": 4,
+      "schmidt_rank": 2,
+      "finite_dimension": 8,
+      "finite_normal_dimension": 0,
+      "zero_modes": 4,
+      "orbit_residual": 3.782188041653144e-16,
+      "finite_minimum": -1.1264735256125924e-16,
+      "normal_minimum": null,
+      "one_contact": 0.9709505944546686,
+      "best_one": 0.9709505944546684,
+      "best_two": 1.9419011889093372,
+      "difference_from_product": 0.0
+    }
+  ],
+  "flags": {
+    "threshold": 1.8352651782549962,
+    "field_end": 11.140723975747152,
+    "order_and_min_one_site_slack": [
+      [
+        1.5,
+        -0.0
+      ],
+      [
+        1.8352651782549962,
+        -0.0
+      ],
+      [
+        2.0,
+        -0.0
+      ],
+      [
+        4.0,
+        -0.0
+      ],
+      [
+        10.0,
+        -0.0
+      ],
+      [
+        11.140723975747152,
+        -0.0
+      ],
+      [
+        12.0,
+        -3.905335917917495e-05
+      ]
+    ],
+    "endpoint_two_site_slack": -4.1454146183767713e-16,
+    "endpoint_weight": 1e-08,
+    "endpoint_decimal_precision": 70
+  }
+}
