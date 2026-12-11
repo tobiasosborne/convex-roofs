@@ -155,3 +155,15 @@ The ruling is accepted: REJECT in round 2 for one false quantifier. Statement 6(
 | Dong et al. stays conditional | The sphere consequence is marked "conditionally on the preprint", and "E_C would be a roof on two qubits". Unresolved (a) and (d) now make the two-qubit exception conditional on the preprint. |
 
 Nothing declined. Nothing new turned out false.
+
+# Minors after acceptance
+
+`sh-rates-2` was accepted (`reviews/sh-rates-2.md`). The five minors are applied; none was declined. The run file was refreshed once with `--write-runs` (git_head `0f8b12d`, node `sh-rates-2`). 11 pytest tests pass, and the compile in `scratch/sh-rates/` has no errors, no undefined references and no overfull boxes.
+
+| Minor | Action |
+|---|---|
+| 1. "`F(\|x\|) − d > 0` off the axis" is false on the pure rim | Now reads "positive at every mixed state off the axis, zero on the axis and on the rim" in the intro, the Statement 6 closing paragraph, the circle paragraph, the natural-form remark and Unresolved (d). The exponent is open only at mixed states off the axis. "At s = 1/2" is added for the chosen source in the intro, the circle paragraph, the natural-form remark and the novelty remark. The whole file was searched for "off the axis", "chosen source" and "every block"; the remaining occurrences are correct. |
+| 2. Eigenbasis of the Bell source | Statement 6(ix) now names the tensor-product eigenbasis of Φ⁺, Φ⁻ ("Bell-product source"). Proof step ⟨2⟩1 begins with that choice. The closing paragraph names the two laws separately: the interpolated law equals the target, the Bell-product law exceeds it. I verified the reviewer's example myself: at n = 2, N = 2, replacing +−, −+ by their normalised sum and difference keeps the mean (to 1e-15) and gives 0.5683704959 instead of 0.5943609378. It is recorded in check part K (`eigenbasis_choice_n2_N2`), in a new pytest test, and in Check (K) of the node. |
+| 3. Rate conventions in prose | At R = 0, Φ_1 is named as both distillation target and preparation input. The circle and sphere summaries of Statement 2 now read "a supremum of rates, the same for protocols without messages". |
+| 4. "The two infima", Unresolved (c) | From Statement 6 onward, "minimum/minima" for `q_N`, `q̄_N` is now "infimum/infima". Kept as "minimum": E_F as a minimum over sources (Statement 3 title, novelty remark), and Statement 4. The sphere sentence keeps its conditional attainment. Unresolved (c) now says the gap for the infimum over all blocks is `O(log N/N)` on the circle, and notes that a chosen block may distil more than formation. |
+| 5. Run identifier | The checker writes `node = sh-rates-2`, and the JSON is refreshed. The Check paragraph cites commit `0f8b12d`. |

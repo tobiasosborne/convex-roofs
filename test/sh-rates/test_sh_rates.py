@@ -67,3 +67,10 @@ def test_two_boson_sources():
     k = chk.part_k(ns=(1, 2), bell_cases=((1, 2), (1, 4)))
     assert k["rate_flat_N2"] < k["target_F"] < k["rate_bell_N2"]
     assert all(abs(r["rate_per_use_per_particle"] - k["target_F"]) < 1e-9 for r in k["tensor_rows"])
+
+
+def test_bell_source_depends_on_eigenbasis():
+    k = chk.part_k(ns=(1,), bell_cases=((1, 2),))
+    e = k["eigenbasis_choice_n2_N2"]
+    assert abs(e["bell_product"] - 0.5943609378) < 1e-9
+    assert abs(e["rotated_degenerate"] - 0.5683704959) < 1e-9

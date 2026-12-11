@@ -1,7 +1,7 @@
 {
- "node": "sh-rates",
+ "node": "sh-rates-2",
  "command": "bin/light -- .venv/bin/python test/sh-rates/check_sh-rates.py --write-runs",
- "git_head": "418f6b1",
+ "git_head": "0f8b12d",
  "seed": 20261208,
  "tolerance": 1e-12,
  "A_repeated_blocks": [
@@ -727,6 +727,10 @@
   "rate_bell_N2": 0.5943609377704335,
   "rate_flat_N2": 0.29456522013731573,
   "target_F": 0.35457890266527003,
+  "eigenbasis_choice_n2_N2": {
+   "bell_product": 0.594360937770433,
+   "rotated_degenerate": 0.5683704959040723
+  },
   "exact": "spectra (3/4,1/4), (5/8,3/8); Bob diagonals uniform, (7,1,1,7)/16; means = rho_s",
   "lambda_star": 0.578881094630812,
   "tensor_rows": [

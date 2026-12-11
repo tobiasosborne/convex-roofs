@@ -803,7 +803,22 @@ def part_k(ns=(1, 2, 3), bell_cases=((1, 2), (1, 4), (2, 4), (1, 8), (3, 2))):
         rate = _dvalue(G) / (n * N)
         assert abs(rate - (1 - h2(0.25) / N)) < 1e-9
         bell.append(dict(n=n, N=N, rate_per_use_per_particle=rate, formula=1 - h2(0.25) / N))
+    # (sh-rates-2 minor 2) the eigenbasis matters inside a degenerate eigenspace: at n = 2 the
+    # words +- and -+ both have eigenvalue 3/16; replacing them by their normalised sum and
+    # difference keeps the mean rho_s^{(x)2} but changes the rate at N = 2.
+    pp, pm = np.kron(nb[0], nb[0]), np.kron(nb[0], nb[1])
+    mp, mm = np.kron(nb[1], nb[0]), np.kron(nb[1], nb[1])
+    rot = [(9 / 16, pp), (3 / 16, (pm + mp) / sqrt(2)), (3 / 16, (pm - mp) / sqrt(2)), (1 / 16, mm)]
+    prod = [(9 / 16, pp), (3 / 16, pm), (3 / 16, mp), (1 / 16, mm)]
+    rates_basis = {}
+    for name, atoms in (("bell_product", prod), ("rotated_degenerate", rot)):
+        mean = sum(w * np.outer(v, v) for w, v in atoms)
+        assert np.max(np.abs(mean - np.kron(rho_n, rho_n))) < 1e-15
+        rates_basis[name] = _dvalue(_corr_state([(w, [v]) for w, v in atoms], 2, 2)) / 4
+    assert abs(rates_basis["bell_product"] - (1 - h2(0.25) / 2)) < 1e-12
+    assert rates_basis["rotated_degenerate"] < rates_basis["bell_product"] - 0.02
     return dict(s=0.5, rate_bell_N2=rate_bell, rate_flat_N2=rate_flat, target_F=target,
+                eigenbasis_choice_n2_N2=rates_basis,
                 exact="spectra (3/4,1/4), (5/8,3/8); Bob diagonals uniform, (7,1,1,7)/16; means = rho_s",
                 lambda_star=lam_star, tensor_rows=rows, bell_rows=bell)
 
@@ -815,7 +830,7 @@ def main():
     except Exception:
         rev = "unknown"
     result = dict(
-        node="sh-rates",
+        node="sh-rates-2",
         command="bin/light -- .venv/bin/python test/sh-rates/check_sh-rates.py"
                 + (" --write-runs" if "--write-runs" in sys.argv[1:] else ""),
         git_head=rev, seed=SEED, tolerance=TOL,
@@ -880,6 +895,8 @@ def main():
           % (k_["rate_flat_N2"], k_["target_F"], k_["rate_bell_N2"], k_["lambda_star"]))
     for r in k_["tensor_rows"]:
         print("K n=%d N=2 marginal err %.1e rate/use/particle %.10f" % (r["n"], r["marginal_error"], r["rate_per_use_per_particle"]))
+    print("K eigenbasis choice at n=2, N=2: Bell-product %.10f, rotated degenerate pair %.10f"
+          % (k_["eigenbasis_choice_n2_N2"]["bell_product"], k_["eigenbasis_choice_n2_N2"]["rotated_degenerate"]))
     for r in k_["bell_rows"]:
         print("K Bell n=%d N=%d rate/use/particle %.8f = 1-h2(1/4)/N %.8f" % (r["n"], r["N"], r["rate_per_use_per_particle"], r["formula"]))
     print("all checks passed; wrote", OUT)
