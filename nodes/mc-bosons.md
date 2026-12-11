@@ -1,14 +1,14 @@
 ---
 id: "mc-bosons"
 title: "Two Bose spaces on the same ladder"
-status: "draft"
+status: "accepted"
 depends: "[bo-schur]{.node}, [bo-formation]{.node}, [bo-lastparticle]{.node} including its accepted sharpening, [bo-limits]{.node}, [fd-fock]{.node}, [rb-formation]{.node}, and the notation of [mc-ladder]{.node}."
 source: "nodes/mc-bosons.md"
 ---
 
 Put two Bell pairs side by side. Make three identical rows of this ladder. Alice can measure the permutation type of each column of qubits, or the permutation type of three whole rows. The column readings add to $1/3$ bit per row in expectation. The joint reading gives $5/24$. Even a product of condensates loses something when Alice uses just one permutation measurement. These exact values are in `runs/mc-bosons/exact.json`.
 
-**Draft, awaiting review.** There are two choices here. Which permutations leave the **state** fixed? Which permutations does the **measurement** use? At fixed volume the first choice determines whether the limiting minimum is formation of the whole ladder or the sum of the one-site formations. At growing volume the second choice determines whether the reader needs exponentially many particles.
+There are two choices here. Which permutations leave the **state** fixed? Which permutations does the **measurement** use? At fixed volume the first choice determines whether the limiting minimum is formation of the whole ladder or the sum of the one-site formations. At growing volume the second choice determines whether the reader needs exponentially many particles.
 
 ::: {.hyp #H1}
 
@@ -27,7 +27,7 @@ $$
 \qquad
 \dim\mathcal K_{N,n}=D_N(r)^n,\quad \dim\mathcal H_{N,n}=D_N(r^n).
 $$
-They coincide precisely if $N=1$, $n=1$, or $r=1$. For $N\ge2$, a row condensate $\Psi^{\otimes N}$ lies in $\mathcal K_{N,n}$ precisely if $\Psi$ is a product over sites. At $N=1$ every row vector lies there.
+The column space $\mathcal K_{N,n}$ is the sector with exactly $N$ bosons at each site of the Fock space over $\bigoplus_j V$. The spaces coincide precisely if $N=1$, $n=1$, or $r=1$. For $N\ge2$, a row condensate $\Psi^{\otimes N}$ lies in $\mathcal K_{N,n}$ precisely if $\Psi$ is a product over sites. At $N=1$ every row vector lies there.
 
 :::
 
@@ -112,6 +112,8 @@ Tracing out all but the selected Alice systems gives the $N$-fold power of their
 
 On $\mathcal K_{N,n}$ Alice's entire density matrix $\sigma$ commutes with **independent** column permutations. Indeed a permutation of Alice's slots can be undone by the corresponding permutation of Bob's slots before tracing Bob. In local types the normalised permutation factors therefore have state $\bigotimes_j I_{[\lambda_j]}/f^{\lambda_j}$, separate from the joint copy coordinates. This follows by the commuting-matrix argument of [bo-schur]{.node}, Statement 1, once per site. The entropy identity of the preceding step, applied to this block structure, gives $S(\sigma)\ge N\sum_j\langle M_N^{(A_j)}\rangle$. Applied to the diagonal permutation action on the same $\sigma$, it gives $S(\sigma)\le N\langle M_N^{(A^n)}\rangle+N\delta_N(d_A^n)$. This calculation needs only commutation, even when $\sigma$ is not a tensor power. For [H1]{.usehyp}, restrict each leg to its marginal support. Either party gives the same local and joint yields, because the two parties' types agree on each symmetric column and on symmetric whole rows ([bo-limits]{.node}, Statement 1(c,d)). Read the smaller side to obtain $q^n$.
 
+Whole-row symmetry alone permits $v_A\otimes v_B\in\mathcal H_{3,2}$ for qubit legs and $V=A\otimes B$, where $v$ is a unit vector in the trivial summand of $[(2,1)]\otimes[(2,1)]$ from step $\langle1\rangle1$ on each leg, giving $S(\sigma)=0$ while $N\sum_j\langle M_N^{(A_j)}\rangle=2\log_2 2=2$.
+
 :::
 :::
 
@@ -121,17 +123,26 @@ There is also an exact reading of the loss on a fixed list of local types. Write
 
 ::: {.statement title="3. The joint reading tends to the sum of the one-site formations"}
 
-Under [H1]{.usehyp}, let $J_{N,n}$ and $K_{N,n}$ be the minima on $\mathcal K_{N,n}$ at the prescribed one-row state of the joint reading and of the sum of the site readings, respectively. All the following comparisons are finite:
+Under [H1]{.usehyp}, let $J_{N,n}$ and $\Sigma_{N,n}$ be the minima on $\mathcal K_{N,n}$ at the prescribed one-row state of the joint reading and of the sum of the site readings, respectively. These minima satisfy
 $$
-K_{N,n}=n L_N^S(\rho),\qquad
-\max\{L_N^S(\rho^{\otimes n}),\ K_{N,n}-\delta_N(q^n)\}
-\le J_{N,n}\le K_{N,n}\le nE_F(\rho).
+\Sigma_{N,n}=n L_N^S(\rho),\qquad
+\max\{L_N^S(\rho^{\otimes n}),\ \Sigma_{N,n}-\delta_N(q^n)\}
+\le J_{N,n}\le \Sigma_{N,n}\le nE_F(\rho).
 $$
 For $1\le k<N$ put $m=N\bmod k$, $c=1+1/\sqrt2$, and
 $$
 B_{N,k}=\delta_k(q)+\left(\min\{1,c(r-1)k/N\}+m/N\right)\log_2 q .
 $$
-Then $0\le nE_F-K_{N,n}\le n B_{N,k}$ and $0\le nE_F-J_{N,n}\le n B_{N,k}+\delta_N(q^n)$. At fixed $n$, both limits are $nE_F(\rho)$. On the larger space the joint limit is $F_n(\rho)=E_F(\rho^{\otimes n})$. Thus the limiting difference between the two joint readings, per site, is exactly $b_n(\rho)=E_F(\rho)-F_n(\rho)/n$ of [mc-ladder]{.node}.
+Then $0\le nE_F-\Sigma_{N,n}\le n B_{N,k}$ and $0\le nE_F-J_{N,n}\le n B_{N,k}+\delta_N(q^n)$. In particular, for $N\ge2$ write $k=\lfloor\sqrt N\rfloor$. The two error bounds take the explicit form
+$$
+\begin{aligned}
+R_N(r,q)&=(q^2-1)\frac{\log_2(k+1)}{k}
+       +\frac{\big[(1+1/\sqrt2)(r-1)+1\big]\log_2 q}{\sqrt N},\\
+0\le nE_F(\rho)-\Sigma_{N,n}&\le n R_N(r,q),\\
+0\le nE_F(\rho)-J_{N,n}&\le n R_N(r,q)+(q^{2n}-1)\frac{\log_2(N+1)}{N}.
+\end{aligned}
+$$
+At fixed $n$, both limits are $nE_F(\rho)$. On the larger space the joint limit is $F_n(\rho)=E_F(\rho^{\otimes n})$. Thus the limiting difference between the two joint readings, per site, is exactly $b_n(\rho)=E_F(\rho)-F_n(\rho)/n$ of [mc-ladder]{.node}.
 
 :::
 
@@ -143,21 +154,25 @@ Every column is feasible for its one-site minimum. A product attains their sum.
 
 ::: pf
 
-Trace away the other columns. The state is supported on $\operatorname{Sym}^N V$ and any one of its particles has density $\rho$. Conversely the product of $n$ one-site minimisers has the required *whole-row* density. Minimisers exist by finite-dimensional compactness and feasibility of lifts of spectral ensembles. Thus $K_{N,n}=nL_N^S(\rho)$. Apply Statement 2 to every feasible state and Statement 1 to the inclusion of feasible sets to bound $J_{N,n}$ on both sides.
+Trace away the other columns. The state is supported on $\operatorname{Sym}^N V$ and any one of its particles has density $\rho$. Conversely the product of $n$ one-site minimisers has the required *whole-row* density. Minimisers exist by finite-dimensional compactness and feasibility of lifts of spectral ensembles. Thus $\Sigma_{N,n}=nL_N^S(\rho)$. Apply Statement 2 to every feasible state and Statement 1 to the inclusion of feasible sets to bound $J_{N,n}$ on both sides.
 
 :::
 :::
 
 ::: {.step .qed}
 
-The block argument of [bo-formation]{.node} separates $N$ particles into groups of $k$ and $m$ leftovers. Its loss is $\delta_k(q)+(e_k/2+m/N)\log_2 q$, where $e_k$ bounds the full trace-norm error of one-site rounding. The accepted sharpening of [bo-lastparticle]{.node}, Statement 4, gives $e_k\le\min\{2,(2+\sqrt2)(r-1)k/N\}$. This proves the claimed $B_{N,k}$ with no smallest-eigenvalue dependence. For an explicit vanishing rate take $k=\lfloor\sqrt N\rfloor$ for $N\ge2$. Use $s\delta_s(d)\le\log_2\binom{s+d^2-1}{s}\le(d^2-1)\log_2(s+1)$ by counting occupations ([bo-schur]{.node}, Statement 1). Both error bounds now vanish, while [bo-formation]{.node} applied to the row gives the larger-space limit.
+Split $N$ particles into groups of $k$ and $m$ leftovers as in [bo-formation]{.node}, Statement 1, @bo-formation:eq-bof-block, proof step $\langle1\rangle4$. With $e_k$ the full trace-norm error from rounding one site, that step bounds the loss by $(m/N)E_F+(1-m/N)(\delta_k(q)+(e_k/2)\log_2 q)$. Here [bo-limits]{.node}, Statement 1(c,d), permits restriction to the marginal supports and reading the side of smaller rank $q$. The accepted sharpening of [bo-lastparticle]{.node}, Statement 4, gives $e_k\le\min\{2,(2+\sqrt2)(r-1)k/N\}$. Since $E_F\le\log_2 q$, substitution gives $B_{N,k}$.
+
+For $k=\lfloor\sqrt N\rfloor$, $m/N\le k/N\le1/\sqrt N$. By [bo-schur]{.node}, Statement 1, $s\delta_s(d)\le\log_2\binom{s+d^2-1}{s}$. The uniform-rate corollary of [bo-formation]{.node}, proof step $\langle1\rangle1$, bounds this logarithm by $(d^2-1)\log_2(s+1)$ by counting occupations. Apply it first with $(s,d)=(k,q)$ to obtain $R_N(r,q)$, then with $(N,q^n)$ to bound the joint reader's extra loss. The bounds vanish at fixed volume. Applying [bo-formation]{.node} to the whole row gives the larger-space limit.
 
 :::
 :::
+
+**One site.** At $n=1$ both readers equal $L_N^S(\rho)$. At fixed $r,q$ the reviewer and author derive the rate $E_F(\rho)-L_N^S(\rho)=O(\log N/\sqrt N)$, faster than the accepted $O((\log N/N)^{1/3})$ in [bo-formation]{.node}, @bo-formation:eq-bof-rate, by using the sharpened one-site rounding estimate in the same block proof. Both bounds are uniform in the nonzero eigenvalues of $\rho$.
 
 ## Which ensembles emerge
 
-Chiribella, Theorem 3, Eq. (13), estimates one symmetric system in the presence of arbitrary untouched systems. Its measured ray has a shifted one-particle mean. [bo-lastparticle]{.node}, Statement 1, restores the exact mean for one system by keeping a particle. For several columns, the product row constraint permits the local correction below.
+Chiribella, Theorem 3, Eq. (13), estimates one symmetric system in the presence of arbitrary untouched systems. Its measured ray has a shifted one-particle mean. [bo-lastparticle]{.node}, “Keep the last particle”, @bo-lastparticle:eq-bolp-mean, restores the exact mean for one system by keeping a particle. For several columns, the product row constraint permits the local correction below.
 
 ::: {.statement title="4. Rounding to product condensates at the exact row mean"}
 
@@ -166,7 +181,7 @@ $$
 \left\|\Gamma^{(k\ {\rm rows})}-\mathbb E P^{\otimes k}\right\|_1
 \le\min\!\left\{2,\frac{2nrk}{N}+2\sqrt{\frac{2nkr}{N+r}}\right\}.
 $$
-At $k=1$ the error is zero. The estimate concerns a fixed number of rows. A literal last-particle measurement in each column can leave the retained row entangled, even at the prescribed product mean.
+At $k=1$ the left side vanishes. The estimate concerns a fixed number of rows. A literal last-particle measurement in each column can leave the retained row entangled, even at the prescribed product mean.
 
 :::
 
@@ -178,7 +193,7 @@ Measure each full column in the condensate measurement and call its outcome $z_j
 
 ::: pf
 
-The measurement elements $D_N(r)P_z^{\otimes N}\,d\nu(z)$ integrate to the identity for uniform unit rays $z$ ([fd-fock]{.node}, finite symbols lemma). Preparing $k$ copies of the measured ray differs from tracing down to $k$ particles by at most $2rk/N$ in full trace norm even with spectators entangled with the column (Chiribella, Theorem 3, Eq. (13)). Replace the trace by the measurement one column at a time. Channels preserve trace and contract trace distance, so the resulting mixture $\mathbb E\bigotimes_j P_{z_j}^{\otimes k}$ differs from the true marginal by at most $2nrk/N$.
+The measurement elements $D_N(r)P_z^{\otimes N}\,d\nu(z)$ integrate to the identity for uniform unit rays $z$ ([fd-fock]{.node}, “Lemma on finite symbols”, @fd-fock:eq-fdf-moment). Preparing $k$ copies of the measured ray differs from tracing down to $k$ particles by at most $2rk/N$ in full trace norm even with spectators entangled with the column (Chiribella, Theorem 3, Eq. (13)). Replace the trace by the measurement one column at a time. Channels preserve trace and contract trace distance, so the resulting mixture $\mathbb E\bigotimes_j P_{z_j}^{\otimes k}$ differs from the true marginal by at most $2nrk/N$.
 
 :::
 :::
@@ -189,7 +204,7 @@ Correct the noisy row mean by a local transformation of the outcomes.
 
 ::: pf
 
-For $k=1$ the raw local output on an input with one-particle marginal $X$ is $tX+(1-t)I\operatorname{Tr}X/r$, $t=N/(N+r)$ (Chiribella, Eq. (6) at $k=1$, or the condensate integral at $N+1$). The channel factors through the partial trace, including with spectators, by linearity on matrix entries. Thus the raw joint mean is $\widetilde\rho^{\otimes n}$ with $\widetilde\rho=t\rho+(1-t)I/r$. Put $G=(t\rho\widetilde\rho^{-1})^{1/2}$ on $V$. It is a positive contraction since the two matrices commute and $t\rho\le\widetilde\rho$. Given $z$, with probability $\|Gz\|^2$ report the ray of $Gz$. Otherwise draw a ray from a spectral ensemble of $\rho$. This acts on averages as $X\mapsto GXG+\operatorname{Tr}[(I-G^2)X]\rho$. It sends $\widetilde\rho$ to $\rho$. Independent use conditional on the tuple sends the raw product mean to the required exact product mean. The transformation involves no inversion of a small eigenvalue of $\rho$ in the bound.
+For $k=1$ the raw local output on an input with one-particle marginal $X$ is $tX+(1-t)I\operatorname{Tr}X/r$, $t=N/(N+r)$ (Chiribella, Eq. (6) at $k=1$, or the condensate integral at $N+1$). The channel factors through the partial trace, including with spectators, by linearity on matrix entries. Independent permutations within the columns move any choice of one particle per column into a common row with marginal $\rho^{\otimes n}$, whereas whole-row permutations keep particles from different rows in different rows. Thus the raw joint mean is $\widetilde\rho^{\otimes n}$ with $\widetilde\rho=t\rho+(1-t)I/r$. Put $G=(t\rho\widetilde\rho^{-1})^{1/2}$ on $V$. It is a positive contraction since the two matrices commute and $t\rho\le\widetilde\rho$. Given $z$, with probability $\|Gz\|^2$ report the ray of $Gz$. Otherwise draw a ray from a spectral ensemble of $\rho$. This acts on averages as $X\mapsto GXG+\operatorname{Tr}[(I-G^2)X]\rho$. It sends $\widetilde\rho$ to $\rho$. Independent use conditional on the tuple sends the raw product mean to the required exact product mean. The transformation involves no inversion of a small eigenvalue of $\rho$ in the bound.
 
 :::
 :::
@@ -276,7 +291,7 @@ In the columns Statement 3 gives the fixed-volume limit, while $c_N/n\to0$ at fi
 $$
 \frac{\delta_N(q^n)}n\le\frac1{2n}\log_2\!\left(2e\left(1+q^{2n}/N\right)\right).
 $$
-This tends to zero at or above that exponent, even if $N/q^{2n}$ tends to zero subexponentially. For $q>1$ also $L_N^S(\rho)\to E_F$, so squeeze by Statement 3. If $E_F=0$ all three column bounds vanish at every $N$. The site rank $r$ has disappeared from the sufficient exponent, but the joint reader still imposes its exponential lower bound even for a Bell state with $r=1$. For the sum reader, $K_{N,n}/n=L_N^S(\rho)$ at all volumes. Any $N(n)\to\infty$ suffices for it.
+This tends to zero at or above that exponent, even if $N/q^{2n}$ tends to zero subexponentially. For $q>1$ also $L_N^S(\rho)\to E_F$, so squeeze by Statement 3. If $E_F=0$ all three column bounds vanish at every $N$. The site rank $r$ has disappeared from the sufficient exponent, but the joint reader still imposes its exponential lower bound even for a Bell state with $r=1$. For the sum reader, $\Sigma_{N,n}/n=L_N^S(\rho)$ at all volumes. Any $N(n)\to\infty$ suffices for it.
 
 :::
 :::
@@ -289,7 +304,7 @@ The physical modes of the logical plane $W$ are $|00\rangle,|11\rangle$. Take $\
 
 :::
 
-In the interior Statement 1 gives $(N+1)^n$ column dimensions versus $\binom{N+2^n-1}{N}$ whole-row dimensions. Restricting each condensate to real amplitudes gives $n$ circle coordinates. Statement 4 allows complex rays even at a real target. For example, the equal mixture of the two condensates of the logical $Y$ eigenvectors has real density, row mean $I/2$, and $Y\otimes Y$ expectation one on two particles in a column. Every mixture of real condensates gives zero for that test. Statement 4 applies with $r=2$, giving error at most $4nk/N+4\sqrt{nk/(N+2)}$ and the exact joint mean. Its explicit counterexample uses these two logical modes. Statement 5 costs $nF(|x|)$: independently take the two ends of the chord $x=\mathrm{const}$ with mean $z$ ([rb-formation]{.node}, Statements 1, 4). The full-space limit also equals $nF(|x|)$ here. A phase in the off-diagonal entry rotates the disc within the ball and replaces $|x|$ by $\sqrt{x^2+y^2}$ ([qb-formation]{.node}, Statement 2, canonical support).
+In the interior Statement 1 gives $(N+1)^n$ column dimensions versus $\binom{N+2^n-1}{N}$ whole-row dimensions. Restricting each condensate to real amplitudes gives $n$ circle coordinates. Statement 4 allows complex rays even at a real target. For example, the equal mixture of the two condensates of the logical $Y$ eigenvectors has real density, row mean $I/2$, and $Y\otimes Y$ expectation one on two particles in a column. Every mixture of real condensates gives zero for that test. Statement 4 applies with $r=2$, giving error at most $4nk/N+4\sqrt{nk/(N+2)}$ and the exact joint mean. Its explicit counterexample uses these two logical modes. Statement 5 costs $nF(|x|)$: independently take the two ends of the chord $x=\mathrm{const}$ with mean $z$ ([rb-formation]{.node}, Statements 1, 4). For the full space, [bo-limits]{.node}, Statements 2 and 5, give $E_C=\inf_m F_m/m=F(|x|)$, while independent one-site preparations give $F_n\le nE_F$. Thus $nF(|x|)=nE_C\le F_n\le nE_F=nF(|x|)$. A phase in the off-diagonal entry rotates the disc within the ball and replaces $|x|$ by $\sqrt{x^2+y^2}$ ([qb-formation]{.node}, Statement 2, canonical support).
 
 In Statement 2 an arbitrary row $\sum_a u_a |a\rangle_A|a\rangle_B$ induces the classical word law $|u_a|^2$. Its $T$ is the sum of its bit entropies minus its word entropy. Two perfectly correlated fair bits give $T=1$, and the joint Schur reading on that condensate equals either single-bit reading since the nonzero Alice spectra are identical. In Statement 6, [bo-limits]{.node}, Statement 5, squeezes both joint levels per site between $F(|x|)-\delta_N(2^n)/n$ and $F(|x|)$. The necessary exponent is at least $2F(|x|)$ and $2$ suffices for both. At a pure point with population $t=\cos^2(\theta/2)$, the crossover is $\min\{h_2(t),\gamma/2\}$. A diagonal state costs zero at every level: lift its mixture of the two product basis rays independently at the sites.
 
@@ -302,7 +317,7 @@ Y_4=\tfrac1{24}(1+3p_2^2-4p_3)+\tfrac3{16}(1-p_2^2)\log_2 3 .
 $$
 The sum takes $2Y_N$. The joint reading substitutes $p_l^2$ for $p_l$. At the coherent interior point $x=1/2,z=0,N=3$ the three levels are strictly ordered:
 $$
-L_3^S(\rho^{\otimes2}) < J_{3,2} < K_{3,2}=(3-\sqrt5)/12 .
+L_3^S(\rho^{\otimes2}) < J_{3,2} < \Sigma_{3,2}=(3-\sqrt5)/12 .
 $$
 The exact algebraic specification of the first two values follows. All readings here are **per row of two sites**.
 
@@ -323,42 +338,83 @@ A permutation with cycle lengths $l_i$ has expectation $\prod_i p_{l_i}$ on $\si
 
 ::: {.step #p7-s2}
 
-For the mixed point reduce the finite optimisation to probabilities on words.
+At the mixed point it suffices to maximise the probability of four constant words.
 
 ::: pf
 
-The logical word is copied to Bob, so Alice's yield on any input of three logical rows reads only the word diagonal in the logical $Z$ basis. The three-cycle fixes such a word precisely if all three row letters coincide. The preceding projector formula gives the operator $2(I-E)/9$ after compression, where $E$ projects onto the four constant row words. These four vectors are already in both Bose spaces.
-
-Work in the logical $X$ basis on all six bits. Average the input over simultaneous logical bit flips of all particles at either site and over exchange of sites. This preserves $E$ and feasibility. Flips impose one parity (even or odd number of minus signs) in each column on each block of the density matrix and make the row marginal diagonal in $X$. Within each parity pair $E$ is a rank-one projector onto a uniform vector: each constant $Z$ word has $X$ amplitudes of modulus $1/8$, and summing the four projectors cancels entries of differing parity. In the 16-word block the surviving entries are $1/16$. The uniform vector belongs to both Bose spaces.
-
-For a word let $u,v$ count minuses in the two columns. Let $h$ count rows with two minuses. The two diagonal row constraints on a site-exchange invariant state are the means of $U=(u+v)/3$ and $V'=h/3$ in the full space. These means must be $1/2$ and $1/16$, since each individual bit is minus with probability $1/4$. In the columns independent permutations replace $V'$ by its orbit average $uv/9$. Together with unit trace the two constraints specify all four row probabilities.
+In the logical $Z$ basis a word lists the two site bits in each of the three rows. Bob holds a copy of the word, so only diagonal entries of Alice's observable contribute on the logical support. A three-cycle fixes the word exactly when its three row letters coincide. By the type-projector formula in the preceding step, the joint yield is $2(I-E)/9$, where $E$ projects onto the four constant row words. All four belong to both Bose spaces.
 
 :::
 :::
 
 ::: {.step #p7-s3}
 
-Construct the maximising vector in the even-even block.
+Certify the maximum of $\langle E\rangle$ in each space.
 
 ::: pf
 
-Group the uniform vector by the distinct pairs $(U,V')$. Write $w_i$ for its squared norm in a group and $p_i$ for the candidate's probability there. A vector with the group's uniform direction and positive amplitudes has overlap $H(p)=\sum_i\sqrt{w_i p_i}$ with the uniform vector. Such a vector is invariant under the required permutations and exchange of sites.
+We construct a feasible unit vector $\phi$ with $\langle E\rangle_\phi=\eta^2$. The upper bound comes from a diagonal operator $D$ in the logical $X$ basis. Its mean depends only on the two prescribed row statistics $U,V'$ defined below. The certificate is
+$$
+ D=a+bU+cV',\qquad E\preceq D,\qquad
+ \langle D\rangle_\Gamma=\eta^2=\langle E\rangle_\phi
+ \quad\text{for every feasible }\Gamma .
+$$
+It follows that the least yield is $2(1-\eta^2)/9$. The three checks below identify the statistics, construct $\phi$, and verify the operator inequality.
 
-| space | pairs $(U,V')$ in order | weights $w$ | feasible $p$ in this block |
+:::
+
+::: {.step #p7-s3-1}
+
+Read the two row statistics and the projector $E$ in the $X$ basis.
+
+::: pf
+
+Average the input over the bit flip $X$ applied to all three particles at either site independently, and over exchange of sites. Each operation preserves $E$ and the target. A column flip multiplies an $X$ word by $(-1)^u$ if the column has $u$ minus signs. Averaging removes matrix entries between words of different column parities. It also makes the two-bit row marginal diagonal in $X$.
+
+For a word let $u,v$ be the two column counts of minus signs and $h$ the number of rows with two minus signs. The mean number of minuses per row is read by $U=(u+v)/3$. The fraction of double-minus rows is read by $V'=h/3$ on the whole-row space. In symmetric columns the two sets of minus positions are averaged independently. Each of the $u$ positions in the first set belongs to the second with probability $v/3$. Thus the mean overlap is $uv/3$, and the compression of $h/3$ reads $V'=uv/9$. The target has a minus with probability $1/4$ at either site, independently, so it fixes $\langle U\rangle=1/2$ and $\langle V'\rangle=1/16$. For a diagonal, site-exchange invariant marginal these two means and the trace specify all four probabilities.
+
+Each constant $Z$ word has $X$ amplitudes of modulus $1/8$. In the sum of the four projectors, opposite parities cancel. Within each of the four parity blocks the surviving entries are all $1/16$. Thus on each block $E$ projects onto the uniform unit vector of its 16 words. Each of these uniform vectors belongs to both Bose spaces.
+
+:::
+:::
+
+::: {.step #p7-s3-2}
+
+Construct the vector in the block with both column counts even.
+
+::: pf
+
+Group its 16 words by their values $(U,V')$. The uniform vector puts probability $w_i$ in group $i$. Give $\phi$ probability $p_i$ in that group, with equal positive amplitudes on its words. This construction respects the particle permutations of the selected space and the exchange of sites. It stays in one parity block, so its row marginal is diagonal. Its overlap with the uniform vector is $\eta=\sum_i\sqrt{w_i p_i}$.
+
+| space | pairs $(U,V')$ in order | weights $w$ | feasible group probabilities $p$ |
 |---|---|---|---|
 | columns | $(0,0),(2/3,0),(4/3,4/9)$ | $(1,6,9)/16$ | $(25,30,9)/64$ |
 | whole rows | $(0,0),(2/3,0),(4/3,1/3),(4/3,2/3)$ | $(1,6,6,3)/16$ | $(1/4+y,\,3/4-2y,\,2y-3/16,\,3/16-y)$ |
 
-These entries count the words with $u,v\in\{0,2\}$ and solve the preceding two mean equations. In the full row case choose the unique zero of $\sum_i p'_i(y)\sqrt{w_i/p_i(y)}$ on $(3/32,3/16)$. The function is strictly decreasing from positive infinity to negative infinity. Both exact joint levels are $2(1-H(p)^2)/9$ with their respective rows of the table.
+Count the words with $u,v\in\{0,2\}$ to get $w$. Solving $\sum_i p_i=1$, $\sum_i p_i U_i=1/2$, and $\sum_i p_i V'_i=1/16$ gives the last column. In the column space these equations determine $p$. In the whole-row space choose $y$ to maximise $\eta$. It is the unique zero of $2\,d\eta/dy=\sum_i p'_i(y)\sqrt{w_i/p_i(y)}$ on $(3/32,3/16)$. This derivative expression is strictly decreasing from positive infinity to negative infinity. Use the resulting $p$ in each space. The projector found in the first check now gives $\langle E\rangle_\phi=\eta^2$.
 
+:::
+:::
+
+::: {.step #p7-s3-3}
+
+Extend the bound from this vector to every parity block.
+
+::: pf
+
+In group $i$ set $D_i=\eta\sqrt{w_i/p_i}$. These values agree with an affine function $a+bU_i+cV'_i$. For the column space the three points in the table are noncollinear. For the whole-row space the four values must satisfy one linear relation, $D_0-2D_1+2D_2-D_3=0$, which is precisely the equation for $y$. Use this affine function to define $D$ on every word. Its mean on $\phi$ is $\sum_i p_iD_i=\eta^2$. Every feasible state has the same mean because $\langle U\rangle,\langle V'\rangle$ are fixed.
+
+The coefficients $a,b,c$ are positive. In the table $a=D_0>0$, $b$ has the sign of $D_1-D_0$, and $c$ has the sign of $D_2-2D_1+D_0$. Substitution gives positive signs in both cases. For the algebraic root, the rational enclosure in `runs/mc-bosons/exact.json` and the outward square-root bounds in its generator verify both signs.
+
+On a parity block with uniform unit vector $v$, conjugating by $D^{-1/2}$ shows that $|v\rangle\langle v|\preceq D$ exactly when the block average of $1/D$ is at most one. On the even-even block the average is $\sum_i w_i/D_i=1$. To compare the others, hold the second column fixed. As a function of the three minus indicators $b_l\in\{0,1\}$ in the first column, both formulas for $D$ have the form $d+\sum_l s_l b_l$, with $d>0$ and $s_l\ge0$. For $t\ge0$ the sum of $e^{-tD}$ on even words minus its sum on odd words is $e^{-td}\prod_l(1-e^{-ts_l})\ge0$. Integrating over $t$ gives the same ordering for $1/D$. The two parities have equal size, so changing the first parity to even can only increase the average. Changing the second parity to even gives the same comparison. The even-even average therefore bounds all four, which gives $E\preceq D$.
+
+:::
 :::
 :::
 
 ::: {.step .qed}
 
-Here is a matching bound on **all** parity blocks. Put $D_i=H(p)\sqrt{w_i/p_i}$ on the even-even groups. These values have the form $a+bU+cV'$: in the columns there are three distinct noncollinear pairs, and in the whole space the single linear dependence is exactly the derivative equation above. Extend this affine function to every word. The coefficients $a,b,c$ are positive. For example $a=D_0$, the sign of $b$ is the sign of $D_1-D_0$, and the sign of $c$ is the sign of $D_2-2D_1+D_0$ (indices start at zero). Substitution from the table verifies both strict inequalities; for the full root the rational bracket and outward square-root checks are in `runs/mc-bosons/exact.json` and its generating script.
-
-For a uniform unit vector $v$ on a parity block, $D\succeq |v\rangle\langle v|$ iff $\langle v,D^{-1}v\rangle\le1$, by conjugating by $D^{-1/2}$. The even-even average is exactly $\sum_i w_i/D_i=1$. It is the largest parity average: fix the bits of one column. As a function of the other bits $b_l\in\{0,1\}$, $D=d+\sum_l s_l b_l$ with $d>0,s_l\ge0$, in either space. For $t\ge0$ the difference between the sums of $e^{-tD}$ over even and odd words is $e^{-td}\prod_l(1-e^{-ts_l})\ge0$. Integrate over $t$ to compare $1/D$, then repeat in the other column. Hence $E\preceq D$ on both relevant spaces. The constructed vector saturates the bound and any feasible state has the same affine mean of $D$. This certifies the optimum. The disjoint rational intervals from the exact run give the strict ordering with the sum, whose value also follows by doubling [bo-formation]{.node}'s one-site formula for $\rho_s$ at $s=1/2$.
+The certificate yields the stated exact minimum in each space, with $\eta$ from its row of the table. The disjoint rational intervals from the exact run give the strict ordering. Doubling the one-site formula for $\rho_s$ in [bo-formation]{.node} at $s=1/2$ gives the summed level $(3-\sqrt5)/12$.
 
 :::
 :::
@@ -367,11 +423,17 @@ For a uniform unit vector $v$ on a parity block, $D\succeq |v\rangle\langle v|$ 
 
 For the diagonal itself, fix a word of row letters. The $Z$-basis record on Bob's side removes off-diagonal entries of the labelled Alice observable when compressed to the logical support. Only permutations fixing that word contribute to the projector trace in the first step of Statement 7. For a full-space occupation this diagonal is constant on its word orbit. For column occupations $u,v$ (numbers of ones), the two sets of occupied slots meet in $h$ places with probability $\binom uh\binom{N-u}{v-h}/\binom Nv$. Thus the column entry is the average of the full entries for occupations $(N-u-v+h,v-h,u-h,h)$. This specifies both programmes on the whole disc; the table and the mixed point above are evaluated minima.
 
-## A candidate beyond the circle
+## The antisymmetric source
 
 ::: {.statement title="8. The antisymmetric source can hide the entire yield at small levels"}
 
-Let $A=B=\mathbb C^d$, $V=\bigwedge^2\mathbb C^d$ (the vectors that change sign on exchanging $A,B$) and $\rho$ its normalised identity. If $2N\le d$, all three levels in Statement 3, including the full-space joint level, are zero for every $n$. Yet $E_F(\rho)=1$. This tests a candidate family for non-additivity of formation. The calculation distinguishes no pair of asymptotic costs. Christandl–Schuch–Winter use the same alternating extension in Lemma 6 to bound a different entanglement measure. Here its sign under permutations determines the Schur yield. Their Theorem 2 and §IV, Eq. (11), give $E_C(\rho)\ge\log_2(4/3)$ and discuss the special case $d=3$.
+Let $A=B=\mathbb C^d$ for $d\ge2$, and let $\rho=\alpha_d$ be the normalised identity on $V=\bigwedge^2\mathbb C^d$, the vectors that change sign on exchanging $A,B$. At one site,
+$$
+L_N^S(\alpha_d)=0\quad (N\le d/2),\qquad E_F(\alpha_d)=1.
+$$
+Independent columns attain zero for all three levels of Statement 3 at every $n$ in the same range. Any upper bound on $E_F-L_N^S$ valid for these sources must allow a gap of at least one bit whenever $d\ge2N$. A rate tending to zero must therefore depend on dimension, as $B_{N,k}$ does through $r$ and $q$.
+
+Christandl–Schuch–Winter use the same alternating extension in Lemma 6 to bound a different entanglement measure. Here its sign under permutations determines the Schur yield. Their Theorem 2 and §IV, Eq. (11), give $E_C(\rho)\ge\log_2(4/3)$ and discuss the special case $d=3$.
 
 :::
 
@@ -406,7 +468,7 @@ All values below come from `runs/mc-bosons/exact.json`. The joint columns have t
 | 3 | $20/16$ | $5/24$ | $1/3$ |
 | 4 | $35/25$ | $5/128+(45/256)\log_2 3$ | $1/16+(9/32)\log_2 3$ |
 
-At the interior point of Statement 7 the full level lies in $[1171421/20000000,2928553/50000000]$, the column joint level in $[738771/12500000,5910169/100000000]$. These are rational enclosures of the algebraic values. The run also contains both spaces and all readings for the pure rim population $1/5$, the entire diagonal diameter and the antisymmetric $d=8$ candidate at $N=1,2,3,4$. For each of these $N$ it records every nonzero two-qubit local/joint type block, its multiplicity and the dimension ratio whose logarithm divided by $N$ is the eigenvalue of $I_{N,2}$.
+At the interior point of Statement 7 the full level lies in $[1171421/20000000,2928553/50000000]$, the column joint level in $[738771/12500000,5910169/100000000]$. These are rational enclosures of the algebraic values. The run also contains both spaces and all readings for the pure rim population $1/5$ and the entire diagonal diameter. For $\alpha_8$ the run counts the one-pair weight $1/28$ and checks the one-dimensional permutation types on one column and on two independent columns. The witness directly attains the zero lower bound for every $N\le4$, the full range $2N\le d$ of the construction. The run performs no minimisation. For each of these $N$ it records every nonzero two-qubit local/joint type block, its multiplicity and the dimension ratio whose logarithm divided by $N$ is the eigenvalue of $I_{N,2}$.
 
 The generator is `src/mc-bosons/check.py`. The independent checker `test/mc-bosons/test_exact.py` compares the recorded results with fixed-word traces of projectors, counts spaces by permutation orbits, checks both occupation-basis matrices on all labelled words, checks the alternating witness, and verifies the mixed example with rational arithmetic on the labelled words. Deterministic exact comparisons use no random seed or numerical tolerance. The small-group code covers $1\le N\le4$. The formulas in Statements 1–6 have no such cutoff.
 
@@ -416,12 +478,24 @@ Two commuting ways of reading permutation types settle the fixed-volume limit. I
 
 ## Unresolved / failed
 
-The unqualified product-condensate assertion fails at $N=1$ (Statement 1). The literal last-particle recipe can return an entangled row at the exact product mean (Statement 4). The product law and both fixed-volume limits survive. The least joint-reader exponent for a general mixed source of positive cost is open in [bo-limits]{.node}; here the column-space target $E_F$ has the bounds $[2E_F,2\log_2 q]$, with no general equality claimed. The small antisymmetric levels establish no violation of additivity. The arguments in this node await independent review.
+The unqualified product-condensate assertion fails at $N=1$ (Statement 1). The literal last-particle recipe can return an entangled row at the exact product mean (Statement 4). The product law and both fixed-volume limits survive. The least joint-reader exponent for a general mixed source of positive cost is open in [bo-limits]{.node}; here the column-space target $E_F$ has the bounds $[2E_F,2\log_2 q]$, with no general equality claimed. For the antisymmetric source no levels were computed for $N>d/2$, where the alternating construction ceases to exist.
 
 ## Proposed dictionary entries
 
-$\mathcal K_{N,n}$ and $\mathcal H_{N,n}$ are the column-symmetric and whole-row-symmetric spaces. $J_{N,n}$ and $K_{N,n}$ are the joint-yield and summed-yield minima on the first space. $I_{N,n}$ is the difference of the summed and joint yield operators in bits per row.
+$\mathcal K_{N,n}$ and $\mathcal H_{N,n}$ are the column-symmetric and whole-row-symmetric spaces. $J_{N,n}$ and $\Sigma_{N,n}$ are the joint-yield and summed-yield minima on the first space. $I_{N,n}$ is the difference of the summed and joint yield operators in bits per row.
 
 ## References fetched
 
 None. The cited primary papers were read from the existing local copies under `refs/`: Christandl–Mitchison (arXiv:quant-ph/0409016), Christandl–Doran–Kousidis–Walter (1204.0741), Keyl–Werner (quant-ph/0102027), Chiribella (1010.1875), and Christandl–Schuch–Winter (0910.4151).
+
+## Changes after review round 1
+
+- **m1.** Statement 8 starts with the one-site zero level and its one-bit formation gap. It gives the dimension obstruction, the lift by independent columns, the exact range of the $d=8$ check and what lies beyond it.
+- **m2.** $\Sigma_{N,n}$ denotes the summed minimum. In Statement 7 the overlap is $\eta$, leaving $H(p)$ for Shannon entropy.
+- **m3.** Statement 3 displays both finite-$N$ rates for $k=\lfloor\sqrt N\rfloor$. The one-site remark records the reviewer's and author's comparison with the accepted uniform-rate corollary.
+- **m4.** The proof identifies the block estimate, the support-rank reduction and the source of each counting inequality. Statement 4 cites the equations for the retained particle's exact mean and the condensate resolution of the identity.
+- **m5.** The circle calculation derives $F_n=nF(|x|)$ from the accepted cost identity and independent preparations.
+- **m6.** Statement 7 gives the certificate first and checks the row statistics, the attaining vector and the operator bound in three steps. It derives $uv/9$ by counting overlap in three slots.
+- **m7.** Statement 4 identifies the independent column permutations that make every one-particle-per-column marginal a row marginal.
+- **m8.** Statement 2 gives the two-site, three-particle counterexample to the lower entropy inequality under whole-row symmetry alone.
+- **m9.** Statement 1 identifies the Fock sector, Statement 3 refers directly to its minima, and Statement 4 identifies the left side as the quantity vanishing at $k=1$.

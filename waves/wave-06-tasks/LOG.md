@@ -17,7 +17,7 @@ Quota before dispatch, 2026-12-11 15:05Z: Claude go (weekly 28 % used, 41.5 % el
 | 14:52 | `mc-ladder` round-2 revision | (message to the author's thread d1b3875a…) | Codex, gpt-6.2-astra | same thread | running |
 | 14:52 | referee the two-qubit preprints (Dong et al., Fang) | `referee-dong.md` | Claude, claude-opus-5-5, xhigh | (see thread list) | running |
 | 14:30 | review `mc-bosons` r1 | `review-mc.md` | Claude, claude-opus-5-5, high | 4de4b190-504f-4782-b9c9-bb87d4144912 | **ACCEPT** 14:47, nine minors |
-| 14:49 | `mc-bosons`: author applies the nine minors | (message to the author's thread 8d27d645…) | Codex, gpt-6.2-astra | same thread | running |
+| 14:49 | `mc-bosons`: author applies the nine minors | (message to the author's thread 8d27d645…) | Codex, gpt-6.2-astra | same thread | done 14:58; 17 tests pass (advisor's run) |
 
 Times in the rows above this one were written an hour ahead by mistake (the first dispatch was at about 13:45Z).
 | 14:30 | review `sh-rates` r1 | (message; `review-mc.md` adapted) | Codex, gpt-6.2-astra, xhigh | b2812b7b-42f1-4eb2-9d94-f43e2234e980 (prefix `…mcp%3A24fbafb5-5a85-478c-832f-a004622db90d%3Adelegate-task%3A`) | **FIX NEEDED** 14:39: two blockers (circle form of St. 4 false on the rim; endpoint attainment in St. 2), four majors; the six rate formulas hold |
