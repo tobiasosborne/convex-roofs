@@ -6,6 +6,9 @@
 //    reaches it at λ* (bisection; rate continuous and increasing on a grid).
 // 2. bo-limits: the fixed-N cap log2(N!)/(2Nn) against direct summation; the crossover min(S, γ/2).
 // 3. runs/mc-bosons/exact.json: the N = 3 row has joint yield 5/24 and site sum 1/3 (coefficients of log2 2).
+// 4. The lattice points on a ray keep γ = l/n; along the opening ray (12, 18) the proved cap per site is below
+//    the limit γ/2 = 0.75 (0.690 at the ring, rounded up), increases towards it, and is within 0.004 of it at
+//    n = 400; for a Bell rung the floor stays below the cap.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -44,4 +47,22 @@ test("the exact boson rows", () => {
   const r = rows.find((x) => x.N === 3);
   assert.equal(r.joint[0], "5/24");
   assert.equal(r.sum[0], "1/3");
+});
+
+test("finite readings along a ray", () => {
+  const pts = B.rayPoints(12, 18);
+  assert.deepEqual(pts[0], { n: 2, l: 3 });
+  for (const q of pts) assert.equal(q.l * 12, q.n * 18);
+  let prev = -1;
+  for (const q of pts) {
+    const P = B.pureLevel(1, q.n, q.l);
+    assert.ok(P.upper < P.limit && P.upper > prev && P.lowerBell <= P.upper);
+    prev = P.upper;
+  }
+  const ring = B.pureLevel(1, 12, 18);
+  assert.ok(ring.upper > 0.689 && ring.upper <= 0.690);
+  assert.ok(ring.limit === 0.75);
+  assert.ok(0.75 - B.pureLevel(1, 400, 600).upper < 0.004);
+  assert.equal(B.rayPoints(5, 0).length, 40);
+  assert.throws(() => B.rayPoints(0, 3));
 });

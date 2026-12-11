@@ -49,11 +49,12 @@ export function initLadder(root) {
     const D = dial(state.s, state.t);
     $("ladder-t-out").textContent = fx(state.t / Math.PI, 3);
     $("ladder-s-out").textContent = fx(state.s, 2);
-    drawAtoms($("v-ladder-atoms").querySelector("svg"), D.atoms, (a, i) => `p = ${fx(a.p, 3)}`, null);
+    drawAtoms($("v-ladder-atoms").querySelector("svg"), D.atoms, (a) => `weight ${fx(a.p, 3)}`, null);
     drawBars($("v-ladder-bars").querySelector("svg"), D);
     drawCurve($("v-ladder-curve").querySelector("svg"), state);
     const excess = D.free - D.product;
-    $("ladder-cap").innerHTML = `<b>Fig. 1</b>  Above: the four atoms of a preparation of two copies of <i>ρ<sub>s</sub></i>, each a two-rung ladder; a curve joins the rungs when the atom entangles them. Below: their averages. The on-site part exceeds the least price by ${fx(excess, 4)}; the correlation recovers ${fx(D.corr, 4)} of it, never more, so the price ${fx(D.cost, 4)} stays at or above the least price ${fx(D.product, 4)} (accent).`;
+    const empty = D.atoms.filter((a) => a.empty).length;
+    $("ladder-cap").innerHTML = `<b>Fig. 1</b>  Above: the atoms of a preparation of two copies of <i>ρ<sub>s</sub></i>, each a pure two-rung ladder drawn with the probability (weight) of its draw; a curve joins the rungs when the atom entangles them. ${empty ? "Here one column has weight 0: it is no atom, and it enters no average. " : ""}Below: the averages over the draw. The on-site part exceeds the least price by ${fx(excess, 4)}; the correlation recovers ${fx(D.corr, 4)} of it, never more, so the price ${fx(D.cost, 4)} stays at or above the least price ${fx(D.product, 4)} (accent).`;
     $("ladder-curve-cap").innerHTML = `<b>Fig. 2</b>  The same three averages for every dial angle, at <i>s</i> = ${fx(state.s, 2)}; the ring is the angle chosen above. At <i>t</i> = 0 the preparation is the product of two optimal one-copy preparations.`;
   };
   tIn.addEventListener("input", () => { state.t = +tIn.value * Math.PI; draw(); });
@@ -64,13 +65,18 @@ export function initLadder(root) {
 function drawAtoms(svg, atoms, top, labels) {
   const W = widthOf(svg), narrow = W < 460;
   const cols = narrow ? 2 : 4, rows = Math.ceil(atoms.length / cols);
-  const cw = W / cols, rh = 150;
+  const cw = W / cols, rh = labels ? 172 : 150;
   clear(size(svg, W, rows * rh));
   atoms.forEach((a, i) => {
     const g = el("g", {}, svg);
     const cx = (i % cols) * cw, cy = Math.floor(i / cols) * rh;
     const lw = Math.min(96, cw - 44), lx = cx + (cw - lw) / 2, ly = cy + 30, lh = 46;
     el("text", { x: cx + cw / 2, y: cy + 16, "text-anchor": "middle", class: "ink", text: top(a, i) }, g);
+    if (a.empty) {
+      el("rect", { x: lx, y: ly, width: lw, height: lh, class: "rule dashed" }, g);
+      el("text", { x: cx + cw / 2, y: ly + lh / 2 + 4, "text-anchor": "middle", class: "small", text: "no atom" }, g);
+      return;
+    }
     const xs = drawLadder(g, lx, ly, lw, lh, 2);
     if (a.entangled) {
       const mid = ly + lh / 2;
@@ -86,7 +92,7 @@ function drawAtoms(svg, atoms, top, labels) {
 
 function drawBars(svg, D) {
   const W = widthOf(svg), narrow = W < 460;
-  const lab = narrow ? 92 : 128, x0 = lab + 8, x1 = W - 20, H = 150;
+  const lab = narrow ? 92 : 128, x0 = lab + 8, x1 = W - 52, H = 150; // room right of 2 bits for a value
   clear(size(svg, W, H));
   const X = linear(0, 2, x0, x1);
   const rows = [
@@ -102,7 +108,8 @@ function drawBars(svg, D) {
     const tx = r.cls === "f3" ? X(r.a) - 6 : X(r.b) + 6;
     el("text", { x: tx, y: r.y + 5, "text-anchor": r.cls === "f3" ? "end" : "start", class: "serif small ink", text: fx(r.v, 3) }, svg);
   }
-  rich(svg, X(D.product), 132, ["least price 2", { t: "E", it: true }, { t: "F", sub: true }, ` = ${fx(D.product, 3)}`], { "text-anchor": "middle", class: "acc small" });
+  const near = X(D.product) > x1 - 70; // near 2 bits the label is set to the left of the line, so it is not cut
+  rich(svg, near ? X(D.product) - 4 : X(D.product), 132, ["least price 2", { t: "E", it: true }, { t: "F", sub: true }, ` = ${fx(D.product, 3)}`], { "text-anchor": near ? "end" : "middle", class: "acc small" });
   el("path", { d: `M${x0} 140H${x1}`, class: "axis" }, svg);
   for (const v of [0, 0.5, 1, 1.5, 2]) {
     el("path", { d: `M${X(v)} 140v4`, class: "axis" }, svg);
@@ -121,16 +128,17 @@ function drawCurve(svg, state) {
   for (const v of [0, 1, 2]) el("text", { x: x0 - 6, y: Y(v) + 4, "text-anchor": "end", class: "small", text: String(v) }, svg);
   for (const v of [0, 0.125, 0.25]) el("text", { x: X(v), y: y1 + 16, "text-anchor": "middle", class: "small", text: v === 0 ? "0" : `${v}π` }, svg);
   el("text", { x: x1, y: y1 + 28, "text-anchor": "end", class: "small", text: "dial angle t" }, svg);
-  const line = (k, cls, label) => {
-    el("path", { d: path(pts.map((p, i) => [X(i / K / 4), Y(p[k])])), class: cls }, svg);
-    el("text", { x: x1 + 6, y: Y(pts[K][k]) + 4, class: cls.replace("c", "t") + " small", text: label }, svg);
-  };
+  // end labels, pushed apart where the curves end close together (at s = 1 on-site and price both end at 2)
+  const ends = [["free", "t1", "on-site"], ["cost", "ink", "price"], ["corr", "t3", "T"]].map(([k, cls, t]) => ({ y: Y(pts[K][k]) + 4, cls, t }));
+  ends.sort((a, b) => a.y - b.y);
+  for (let i = 1; i < ends.length; i++) ends[i].y = Math.max(ends[i].y, ends[i - 1].y + 14);
+  const line = (k, cls) => el("path", { d: path(pts.map((p, i) => [X(i / K / 4), Y(p[k])])), class: cls }, svg);
   el("path", { d: `M${x0} ${Y(pts[0].product)}H${x1}`, class: "accline dashed" }, svg);
   el("text", { x: x0 + 6, y: Y(pts[0].product) + 16, class: "acc small", text: "least price" }, svg);
-  line("free", "c1", "on-site");
-  line("corr", "c3", "T");
-  el("path", { d: path(pts.map((p, i) => [X(i / K / 4), Y(p.cost)])), class: "leg" }, svg);
-  el("text", { x: x1 + 6, y: Y(pts[K].cost) + 4, class: "ink small", text: "price" }, svg);
+  line("free", "c1");
+  line("corr", "c3");
+  line("cost", "leg");
+  for (const e of ends) el("text", { x: x1 + 6, y: e.y, class: `${e.cls} small`, text: e.t }, svg);
   const cur = dial(state.s, state.t);
   for (const k of ["free", "corr", "cost"]) el("circle", { cx: X(state.t / Math.PI), cy: Y(cur[k]), r: 4.5, class: "hollow" }, svg);
 }
@@ -143,14 +151,14 @@ export function initSites(root) {
     const F = fairBit(mode);
     $("sites-order").setAttribute("aria-pressed", String(mode === "order"));
     $("sites-sign").setAttribute("aria-pressed", String(mode === "sign"));
-    drawAtoms($("v-sites").querySelector("svg"), F.atoms, (a) => `|${a.label}⟩`, (a) => a.sign === 1 ? "swap sign +" : a.sign === -1 ? "swap sign −" : "no swap sign");
+    drawAtoms($("v-sites").querySelector("svg"), F.atoms, (a) => `|${a.label}⟩, weight ${a.p === 0.25 ? "¼" : fx(a.p, 3)}`, (a) => a.sign === 1 ? "swap sign +" : a.sign === -1 ? "swap sign −" : "no swap sign");
     $("sites-read").innerHTML =
       `<div><dt>On-site, mean</dt><dd class="val">${fx(F.free, 3)}</dd></div>` +
       `<div><dt>Correlation, mean</dt><dd class="val">${fx(F.corr, 3)}</dd></div>` +
       `<div><dt>Price per block</dt><dd class="val acc">${fx(F.cost, 3)}</dd></div>`;
     $("sites-cap").innerHTML = mode === "order"
       ? `<b>Fig. 3</b>  Reading the two bits in order: four product atoms, each with probability ¼, all free. Two of them, 01 and 10, are neither symmetric nor antisymmetric under the swap of the copies: they are not states of two identical particles.`
-      : `<b>Fig. 3</b>  Reading the swap sign first: every atom has a sign, as a state of two identical particles would. The two atoms with unlike letters are a Bell pair across the rungs and cost one bit each; the average state is the same, the price is ${fx(F.cost, 3)} bit per block.`;
+      : `<b>Fig. 3</b>  Reading the swap sign first, then the letters: every atom has a sign, as a state of two identical particles would. This is one refinement that reaches the least price for sign-first readings; others exist. The two unlike-letter atoms each cost one bit and together have weight ½; the average state is the same, the price is ${fx(F.cost, 3)} bit per block.`;
   };
   $("sites-order").addEventListener("click", () => { mode = "order"; draw(); });
   $("sites-sign").addEventListener("click", () => { mode = "sign"; draw(); });

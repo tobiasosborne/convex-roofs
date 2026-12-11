@@ -10,12 +10,16 @@
 // 4. Demo 4: the code has the run's size, minimum weight and entropies (m = 3: 16 words, weight 4, 4 bits
 //    against 8, T = 4 against 0; m = 5: 65536 words, weight 8); every window of at most three rungs is the
 //    same product in both ladders; some four rungs tell them apart.
+// 6. The best mixture's components: for J = −1 "all up" and "all down" with weights (1 ± m)/2, whose mean
+//    Z-value is m; for J = +1 the single power. At m = ±1 the gap is zero to rounding (the plot's zero row).
+// 7. The words of the code on a window: on the telling four only the 8 words of even parity, each twice; on
+//    every window of three rungs all 8 words, each twice (uniform letters).
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { pairPrices, pairExactDual, rmCode, minWeight, eightRung, compareWindow, tellingFour, popcount } from "../../manycopy/web/js/meanfield.mjs";
+import { pairPrices, pairExactDual, rmCode, minWeight, eightRung, compareWindow, tellingFour, popcount, windowWords } from "../../manycopy/web/js/meanfield.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 const run = JSON.parse(readFileSync(join(root, "runs/mc-meanfield/checks.json"), "utf8"));
@@ -98,4 +102,29 @@ test("the eight-rung ladders", () => {
   assert.equal(C5.code.length, rec32.code_size);
   assert.equal(minWeight(C5.code), rec32.minimum_nonzero_weight);
   assert.equal(Math.log2(C5.code.length), rec32.alice_entropy_bits);
+});
+
+test("the mixture's components and the zero gap", () => {
+  for (const m of [-1, -0.37, 0, 0.5, 1]) {
+    const P = pairPrices(-1, m, 9);
+    assert.equal(P.parts.length, 2);
+    assert.ok(Math.abs(P.parts[0].w - (1 + m) / 2) < 1e-15 && Math.abs(P.parts[1].w - (1 - m) / 2) < 1e-15);
+    assert.ok(Math.abs(P.parts.reduce((a, x) => a + x.w * x.z, 0) - m) < 1e-15);
+    assert.deepEqual(pairPrices(1, m, 9).parts, [{ z: m, w: 1 }]);
+  }
+  for (const m of [-1, 1]) for (let n = 2; n <= 1024; n = n < 32 ? n + 1 : Math.ceil(n * 1.12)) {
+    const g = pairPrices(1, m, n).gap;
+    assert.ok(Number.isFinite(g) && Math.abs(g) <= 1e-12, `n=${n} m=${m}`);
+  }
+});
+
+test("the code's words on a window", () => {
+  const E = eightRung(), four = tellingFour(E), W = windowWords(E, four);
+  assert.equal(W.words.length, 8);
+  assert.ok(W.even && W.counts.every((c) => c === 2));
+  for (let a = 0; a < 8; a++) for (let b = a + 1; b < 8; b++) for (let c = b + 1; c < 8; c++) {
+    const T = windowWords(E, [a, b, c]);
+    assert.equal(T.words.length, 8);
+    assert.ok(T.counts.every((x) => x === 2));
+  }
 });

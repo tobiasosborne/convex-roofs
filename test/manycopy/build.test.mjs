@@ -15,7 +15,7 @@ import { dataModule, stripExport, importsOf, exportsOf, OUT } from "../../manyco
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 const web = join(root, "manycopy/web");
-export const MATHS = ["num.mjs", "ladder.mjs", "meanfield.mjs", "plane.mjs", "bosons.mjs", "chain.mjs", "flags.mjs", "renyi.mjs", "fluct.mjs"];
+export const MATHS = ["num.mjs", "fmt.mjs", "ladder.mjs", "meanfield.mjs", "plane.mjs", "bosons.mjs", "chain.mjs", "flags.mjs", "renyi.mjs", "fluct.mjs"];
 
 test("data.mjs is the build's output from runs/", () => {
   assert.equal(readFileSync(join(web, "js/data.mjs"), "utf8"), dataModule());

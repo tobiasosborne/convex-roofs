@@ -39,6 +39,7 @@
   --c2: #d1502b;
   --c3: #6c4aa6;
   --c4: #a67a00;
+  --c4-text: #7f5d00; /* the ochre darkened for text on paper (5.6:1); the mark colour --c4 stays */
   --serif: "Roofs Serif", "Roofs Math", "Century Schoolbook", serif;
   --sans: "Roofs Sans", "Roofs Serif", "Roofs Math", Futura, sans-serif;
   --track-caps: 0.16em;
@@ -58,6 +59,7 @@
     --c2: #ee6a46;
     --c3: #9271d1;
     --c4: #bd902c;
+    --c4-text: #bd902c;
   }
 }
 :root[data-theme="dark"] {
@@ -74,6 +76,7 @@
   --c2: #ee6a46;
   --c3: #9271d1;
   --c4: #bd902c;
+  --c4-text: #bd902c;
 }
 :root[data-theme="light"] { color-scheme: light; }
 :root[data-theme="dark"] { color-scheme: dark; }
@@ -151,6 +154,7 @@ h1 { margin: 0; font: 700 clamp(38px, 5.4vw, 64px)/1.0 var(--sans); letter-spaci
 .read .val { font: 400 21px/1.15 var(--serif); font-variant-numeric: lining-nums tabular-nums; }
 .read .val.acc { color: var(--accent); }
 .read .val.small { font-size: 16px; }
+.read .val .f { display: block; font: 400 13px/1.35 var(--sans); color: var(--ink-2); }
 .read .pair { display: flex; flex-direction: column; font-size: 16px; line-height: 1.3; }
 .note { margin: 0; font-size: 14.5px; line-height: 1.5; color: var(--ink-2); }
 
@@ -204,11 +208,15 @@ svg .c2 { stroke: var(--c2); fill: none; stroke-width: 1.8; }
 svg .c3 { stroke: var(--c3); fill: none; stroke-width: 1.8; }
 svg .c4 { stroke: var(--c4); fill: none; stroke-width: 1.8; }
 svg .f1 { fill: var(--c1); } svg .f2 { fill: var(--c2); } svg .f3 { fill: var(--c3); } svg .f4 { fill: var(--c4); }
-svg .t1 { fill: var(--c1); } svg .t2 { fill: var(--c2); } svg .t3 { fill: var(--c3); } svg .t4 { fill: var(--c4); }
+svg .t1 { fill: var(--c1); } svg .t2 { fill: var(--c2); } svg .t3 { fill: var(--c3); } svg .t4 { fill: var(--c4-text); }
 svg .fink { fill: var(--ink); } svg .fink2 { fill: var(--ink-2); } svg .fpaper { fill: var(--paper); } svg .fpaper2 { fill: var(--paper-2); }
 svg .tint { fill: var(--ink); fill-opacity: 0.07; }
 svg .handle { cursor: grab; }
 svg .hit { fill: transparent; cursor: pointer; }
+/* an HTML grip over a two-dimensional handle: a touch that starts on it drags the point, not the page
+   (Chromium ignores touch-action on SVG shapes) */
+.grip { position: absolute; width: 48px; height: 48px; margin: -24px 0 0 -24px; border-radius: 50%; touch-action: none; cursor: grab; }
+.seg button:disabled { color: var(--ink-3); cursor: default; }
 svg .focusring { fill: none; stroke: var(--accent); stroke-width: 2; }
 svg .dashed { stroke-dasharray: 3 3; }
 
@@ -260,8 +268,10 @@ svg .dashed { stroke-dasharray: 3 3; }
         its <i>entanglement</i> <i>s</i>(<i>ψ</i>), the entropy of Alice’s half, in bits. The least average
         cost is the <i>entanglement of formation</i> <i>E</i><sub>F</sub>(<i>ρ</i>).</p>
         <p>Now they want <i>n</i> copies, <i>ρ</i> ⊗ ⋯ ⊗ <i>ρ</i>. They may prepare the copies one at a
-        time, at <i>n</i>·<i>E</i><sub>F</sub>, or all together by a pure state of all <i>n</i> copies.
-        The least price per copy, as <i>n</i> grows, is the <i>entanglement cost</i>
+        time, at <i>n</i>·<i>E</i><sub>F</sub>, or all together: draw at random a pure state of all <i>n</i>
+        copies, so that the average of the draws is <i>ρ</i> ⊗ ⋯ ⊗ <i>ρ</i>. Each draw is one pure state of the
+        whole block; the average of the draws is the target; what Alice holds of one rung of a drawn state is
+        a marginal. The least price per copy, as <i>n</i> grows, is the <i>entanglement cost</i>
         <i>E</i><sub>C</sub>(<i>ρ</i>). <b class="idea">Read each copy as a site of a lattice, not as a
         particle: copy <i>j</i> is the rung <i>A<sub>j</sub>B<sub>j</sub></i> of a two-leg ladder, and the
         price of a pure ladder is the entanglement between Alice’s leg and Bob’s.</b></p>
@@ -302,21 +312,23 @@ svg .dashed { stroke-dasharray: 3 3; }
           <p>Write <i>S<sub>j</sub></i> for the entropy of Alice’s site <i>j</i>. Then the price of a pure
           ladder is an on-site part minus a correlation part,</p>
           <span class="eq"><i>s</i>(<i>Ψ</i>) = Σ<sub><i>j</i></sub> <i>S<sub>j</sub></i> − <i>T</i>,  <i>T</i> ≥ 0,</span>
-          <p>and <i>T</i> = 0 exactly when Alice’s leg is a product of its sites. A joint preparation can
-          only save by correlating Alice’s sites. But correlation is not free: entangling the rungs makes
-          each rung more mixed, and that raises the on-site part.</p>
+          <p>and <i>T</i> = 0 exactly when Alice’s leg is a product of its sites. Average both parts over the
+          draws of a preparation. The on-site part alone is never below <i>n</i>·<i>E</i><sub>F</sub>, and product
+          preparations reach that. So a joint preparation saves only if its mean correlation is larger than
+          the extra it pays on site.</p>
           <p>The demo uses the house example: real states on the span of |00⟩ and |11⟩, here
           <i>ρ<sub>s</sub></i> = (<i>I</i> + <i>sX</i>)/2. Its best one-copy preparation mixes two pure states
           on a chord (one pure state if <i>s</i> = 1). Two copies prepared independently give four product atoms. The dial
-          turns the two middle atoms into each other: the average stays exactly <i>ρ<sub>s</sub></i> ⊗
-          <i>ρ<sub>s</sub></i>, and the middle atoms now entangle rung 1 with rung 2.</p>
+          rotates the two middle atoms into each other: the average stays exactly <i>ρ<sub>s</sub></i> ⊗
+          <i>ρ<sub>s</sub></i>, and for <i>s</i> &lt; 1 and <i>t</i> &gt; 0 the middle atoms entangle rung 1 with rung 2.
+          The dial starts at 0, the product preparation; turn it and watch what the first correlation costs.</p>
         </div>
         <div class="demo" id="d-ladder">
           <div class="fig" id="v-ladder-atoms" role="img" aria-label="The four atoms of the two-copy preparation, each a two-rung ladder with its probability and its three entropies"><svg></svg></div>
           <div class="fig" id="v-ladder-bars" role="img" aria-label="Mean on-site entropy, mean correlation and mean price, against the least price"><svg></svg></div>
           <p class="cap" id="ladder-cap"></p>
           <div class="controls">
-            <div class="ctl"><label for="ladder-t">Dial angle <i>t</i>/π</label><input type="range" id="ladder-t" min="0" max="0.25" step="0.0025" value="0.125"><output id="ladder-t-out" for="ladder-t"></output></div>
+            <div class="ctl"><label for="ladder-t">Dial angle <i>t</i>/π</label><input type="range" id="ladder-t" min="0" max="0.25" step="0.0025" value="0"><output id="ladder-t-out" for="ladder-t"></output></div>
             <div class="ctl"><label for="ladder-s">State <i>s</i></label><input type="range" id="ladder-s" min="0" max="1" step="0.01" value="0.6"><output id="ladder-s-out" for="ladder-s"></output></div>
           </div>
           <div class="fig" id="v-ladder-curve" role="img" aria-label="The three means against the dial angle, with the current angle marked"><svg></svg></div>
@@ -349,9 +361,10 @@ svg .dashed { stroke-dasharray: 3 3; }
           <i>ρ</i> = (|00⟩⟨00| + |11⟩⟨11|)/2. Two copies are free: draw the two bits, and every atom
           (00, 01, 10, 11) is a product with no entanglement.</p>
           <p>Identical bosons or fermions would have to be symmetric or antisymmetric under the swap of the
-          two copies. The word 01 is neither. A preparation whose atoms all have a definite swap sign must use
-          (01 + 10)/√2 and (01 − 10)/√2, and each of these costs a full bit, half the time. The average forgets
-          the sign and is the same state; only the price differs.</p>
+          two copies. The word 01 is neither. Read the swap sign first, then anything: every such preparation
+          costs at least half a bit per block. The demo shows one that reaches the bound, with atoms 00, 11,
+          (01 + 10)/√2 and (01 − 10)/√2, each of weight ¼. The two unlike-letter atoms each cost one bit and
+          together occur half the time. The average is the same state; only the price differs.</p>
           <p>In the language of a purification: a third party holds the reference copies and measures them.
           Reading the swap sign of the two references first is the second preparation.</p>
         </div>
@@ -386,13 +399,16 @@ svg .dashed { stroke-dasharray: 3 3; }
           <i>mixture</i> of product states, not a single one.</p>
           <p>Here each site is a qubit and every pair of sites interacts with the same energy
           <i>J</i>·<i>Z</i>⊗<i>Z</i>; the energy per site is the average over pairs. Fix the average one-site
-          state: its <i>Z</i>-value is <i>m</i>. Three prices are computed exactly:</p>
+          state to the diagonal state <i>σ</i> = (<i>I</i> + <i>mZ</i>)/2. (A pure |+⟩ also has <i>Z</i>-value 0, but it is a
+          different state, and it rules out the mixture of “all up” and “all down”.) Three prices are computed exactly:</p>
           <p>(a) the best single product power <i>σ</i> ⊗ ⋯ ⊗ <i>σ</i> with that marginal, (b) the best mixture of
           such powers whose average marginal is the prescribed one, and (c) the true least energy of
           <i>n</i> sites.</p>
           <p>With the ferromagnetic sign <i>J</i> = −1 at <i>m</i> = 0 a single power gives 0, but the fair mixture of
           “all up” and “all down” gives −1, which is exact. With the antiferromagnetic sign the mixture
           misses the true minimum by about 1/<i>n</i>.</p>
+          <p>Only the average one-site state is fixed here. In §1 the whole average of the block must equal the
+          target <i>ρ</i> ⊗ <i>ρ</i>, and there product atoms may still carry correlated labels.</p>
         </div>
         <div class="demo" id="d-meanfield">
           <div class="seg" role="group" aria-label="The sign of the pair interaction">
@@ -435,10 +451,13 @@ svg .dashed { stroke-dasharray: 3 3; }
           the affine functions of three bits, a Reed–Muller code) and put the same word on Alice’s and Bob’s
           rung. The first ladder is the equal superposition of these 16 words. The second applies a real
           Hadamard rotation to four of the rungs (marked H).</p>
-          <p>Any two words of the code differ in at least four places, so any three rungs look the same in both
-          ladders: three independent fair bits. Alice’s whole leg tells them apart, and so does the total
-          correlation (Fig. 5, all eight rungs).</p>
-          <p>Pick rungs in the demo. Up to three, the two ladders cannot be told apart. Four rungs can already tell some of them apart.</p>
+          <p>Any three rungs look the same in both ladders: three independent fair bits. For the code state this
+          is two facts about the code. Any two of its words differ in at least four places, so on three rungs no
+          off-diagonal entry survives the trace over the other five. And no parity check of the code lives on
+          three or fewer rungs, so the three letters are uniform. Alice’s whole leg tells the ladders apart, and
+          so does the total correlation (Fig. 5, all eight rungs).</p>
+          <p>Pick rungs in the demo. Up to three, the two ladders cannot be told apart. Four rungs can: on “a
+          telling four” the code shows only its words of even parity.</p>
         </div>
         <div class="demo" id="d-window">
           <div class="fig" id="v-window" aria-label="Two eight-rung ladders; the rungs are buttons that select a window"><svg></svg></div>
@@ -475,10 +494,19 @@ svg .dashed { stroke-dasharray: 3 3; }
           that fixes the rung state, the “mean-field potential”. The test: put <i>W</i> on every rung and add.</p>
           <p>The demo checks the one-rung inequality for a full-rank state of two qutrits (three levels each),
           <i>ρ</i> = (8/9)Φ + (1/72)(<i>I</i> − Φ), with Φ the projector on (|00⟩+|11⟩+|22⟩)/√3. Its plane is
-          <i>W</i> = 3Φ + (log₂3 − 3)<i>I</i>. On a pure pair with squared Schmidt coefficients
-          <i>μ</i> = (<i>μ</i><sub>1</sub>, <i>μ</i><sub>2</sub>, <i>μ</i><sub>3</sub>) the inequality becomes</p>
-          <span class="eq"><i>H</i>(<i>μ</i>) ≥ (√<i>μ</i><sub>1</sub> + √<i>μ</i><sub>2</sub> + √<i>μ</i><sub>3</sub>)² + log₂3 − 3,</span>
-          <p>on the triangle of probability triples. Drag the point and read the gap.</p>
+          <i>W</i> = 3Φ + (log₂3 − 3)<i>I</i>. A pure pair with squared Schmidt coefficients
+          <i>μ</i> = (<i>μ</i><sub>1</sub>, <i>μ</i><sub>2</sub>, <i>μ</i><sub>3</sub>) costs <i>H</i>(<i>μ</i>). What it meets of the
+          plane depends also on how its Schmidt bases sit against Φ, and is largest when they are aligned with it.
+          So the plane stays under the cost of every pure pair exactly when</p>
+          <span class="eq"><i>H</i>(<i>μ</i>) ≥ (√<i>μ</i><sub>1</sub> + √<i>μ</i><sub>2</sub> + √<i>μ</i><sub>3</sub>)² + log₂3 − 3</span>
+          <p>on the triangle of probability triples. The triangle shows this <i>least</i> slack over the ways of
+          orienting a pair, not the slack of one given pair: a maximally entangled pair whose matrix has trace zero
+          also sits at the centre, with slack 3 bits. Drag the point and read the least slack.</p>
+          <p>The triangle tests one rung. Binding at two copies is decided on two rungs: is there a pure
+          two-rung ladder that costs less than the plane summed over both rungs? The lower demo takes the
+          product <i>c</i> ⊗ <i>c</i> of the aligned pair <i>c</i> with weights (2/3, 1/6, 1/6), tilts it towards
+          a chosen direction, and computes the entropy of Alice’s two sites against the summed plane. A negative
+          slack anywhere would prove that two copies bind.</p>
         </div>
         <div class="demo" id="d-test">
           <div class="fig" id="v-tri" tabindex="0" role="application" aria-label="The triangle of Schmidt probability triples, shaded by the gap; drag the point or use the arrow keys"><svg></svg></div>
@@ -490,6 +518,18 @@ svg .dashed { stroke-dasharray: 3 3; }
           <dl class="read" id="tri-read"></dl>
           <div class="fig" id="v-tri-line" role="img" aria-label="The gap along the line from the centre through a contact to a corner"><svg></svg></div>
           <p class="cap" id="tri-cap"></p>
+          <div class="seg" role="group" aria-label="Direction of the two-rung tilt">
+            <button type="button" id="tr-entangle" aria-pressed="true">Entangle the rungs</button>
+            <button type="button" id="tr-one" aria-pressed="false">Tilt one rung</button>
+            <button type="button" id="tr-random" aria-pressed="false">A random direction</button>
+            <button type="button" id="tr-new">Draw another</button>
+          </div>
+          <div class="fig" id="v-two-rung" role="img" aria-label="Entropy of Alice's two sites and the plane summed over both rungs against the tilt, and their difference"><svg></svg></div>
+          <div class="controls">
+            <div class="ctl"><label for="tr-t">Tilt <i>θ</i>/π</label><input type="range" id="tr-t" min="0" max="0.5" step="0.0025" value="0.05"><output id="tr-t-out" for="tr-t"></output></div>
+          </div>
+          <dl class="read" id="tr-read"></dl>
+          <p class="cap" id="tr-cap"></p>
         </div>
       </div>
       <div class="claim">
@@ -497,7 +537,9 @@ svg .dashed { stroke-dasharray: 3 3; }
         Σ<sub><i>j</i></sub> <i>W</i><sup>(<i>j</i>)</sup> stays under the cost on every ray of the <i>n</i>-rung support
         (<span class="nd">mc-ladder</span>, Statement 3a, <i>accepted</i>; the necessity is Pomeransky 2003, §IV, at a fixed state, cited; the
         route by uniqueness of the plane is new). The qutrit inequality, with equality exactly at the centre and the
-        three permutations of (2/3, 1/6, 1/6), and so the mean-field price 2(log₂3 − 1/3) for two copies: Statement 12, <i>accepted</i>.</p>
+        three permutations of (2/3, 1/6, 1/6), and so the mean-field price 2(log₂3 − 1/3) for two copies: Statement 12, <i>accepted</i>.
+        The optimal one-copy preparation given there uses nine pairs, all of the (2/3, 1/6, 1/6) type; the centre has
+        overlap 1 with Φ against the target’s 8/9, so no optimal preparation gives it weight.</p>
         <p><span class="tag weak">Numerical</span><span id="tri-search"></span>
         <span class="tag weak">Open</span>Whether the summed plane stays under the cost of every two-rung ladder here, that is whether <i>b</i><sub>2</sub> = 0 for this state.</p>
       </div>
@@ -509,21 +551,27 @@ svg .dashed { stroke-dasharray: 3 3; }
       <div class="grid">
         <div class="prose" id="lab-prose">
           <p class="lead">To watch binding happen, change the price. With a Rényi entropy in place of the
-          entropy, two copies of one simple state can be priced exactly, and binding arrives by a jump.</p>
+          entropy, one explicit two-copy vector proves binding above a certain order, and at some orders the exact
+          two-copy price is known.</p>
           <p>The <i>Rényi entropy of order p</i> weighs the Schmidt weights by their <i>p</i>-th powers: order 1 is the
-          ordinary entropy, large orders look only at the largest weight. The state is the antisymmetric state of
-          two <i>d</i>-level systems, “one fermion pair in <i>d</i> modes”. Every pure state of its support is a sum of
-          singlets, so one copy costs exactly one bit at every order.</p>
+          ordinary entropy, large orders look only at the largest weight. The state is the uniform mixture on the
+          antisymmetric subspace of two <i>d</i>-level systems, “one fermion pair in <i>d</i> modes”. The Schmidt
+          weights of every pure state of that subspace come in equal pairs, so each costs at least one bit, and a
+          single singlet costs exactly one: one copy costs one bit at every order.</p>
           <p>Two copies have two candidates. Mean field puts a singlet on each rung: two bits at every order. The
-          other vector puts a maximally entangled pair <i>along</i> each leg, Alice’s two sites with each other and
-          Bob’s with each other, and makes each rung antisymmetric. Its sites are maximally mixed, so it pays more on
-          site; its two sites are correlated, and that pays back more. Its price falls with the order and crosses
-          two bits at an order <i>p</i><sub>T</sub>(<i>d</i>).</p>
-          <p>Above <i>p</i><sub>T</sub> two copies made together are strictly cheaper than two made apart. Below it,
-          could a third vector be cheaper still? The searches (dots) found none, and for qutrits up to order 4 it is
-          proved that none exists.</p>
-          <p>Does binding announce itself? Move away from the singlet product: at every finite order the price first
-          rises, and the further the order, the sooner it turns down (lower figure). Only at order ∞ does it fall at once.</p>
+          <i>leg-pair vector</i> puts a maximally entangled pair <i>along</i> each leg, Alice’s two sites with each
+          other and Bob’s with each other, and makes each rung antisymmetric. Its sites are maximally mixed, so it
+          pays more on site, but its two sites are correlated. Averaging its rotated copies gives exactly the
+          two-copy state, so its price is an upper bound on the two-copy price. That price falls with the order, and
+          the two candidates’ prices tie at an order <i>p</i><sub>T</sub>(<i>d</i>). Above <i>p</i><sub>T</sub> it pays:
+          two copies made together are strictly cheaper than two made apart.</p>
+          <p>Below <i>p</i><sub>T</sub>, could a third vector be cheaper still? The searches (dots) found none for
+          <i>d</i> = 3 to 8, which suggests the leg-pair vector takes over exactly at the tie. The exact price is
+          known at order ∞, and for qutrits at every order up to 4.</p>
+          <p>Does binding announce itself next to the product? At every finite order the singlet product is a strict
+          local minimum, apart from its <i>orbit</i>: the products obtained by rotating the occupied plane of each
+          rung independently. Along the family in the lower figure the price first rises; the higher the order, the
+          sooner it turns down. Only at order ∞ does the product lose local stability.</p>
         </div>
         <div class="demo" id="d-lab">
           <div class="fig" id="v-lab-pic" role="img" aria-label="Two copies as a two-rung ladder: a singlet on each rung, against a pair along each leg made antisymmetric on each rung"><svg></svg></div>
@@ -544,18 +592,22 @@ svg .dashed { stroke-dasharray: 3 3; }
         log₂(2<i>d</i>/(<i>d</i> − 1)) (known before; Vollbrecht–Werner, Zhu–Chen–Hayashi); for qutrits two copies cost
         exactly two bits for every order up to 4, and <i>n</i> copies cost <i>n</i> bits for orders up to 2 (Matsumoto–Yura,
         Christandl–Schuch–Winter); for every order above <i>p</i><sub>T</sub>(<i>d</i>) two copies bind strictly. The singlet
-        product is a strict local minimum modulo its orbit (the other products of one singlet per rung) at every finite
+        product is a strict local minimum modulo its orbit (independent rotations of the two occupied planes) at every finite
         order, with least second derivative <i>p</i>/((<i>p</i> − 1) ln 2) above order 1; at order ∞ it is not a local minimum. Three copies bind at
         least two thirds as much as two: <i>b</i><sub>3</sub> ≥ (2/3) <i>b</i><sub>2</sub> (<span class="nd">mc-renyi</span>, <i>accepted</i>).</p>
         <p><span class="tag weak">Numerical</span>Let <i>p</i>* be the infimum of the orders at which two copies bind;
         <i>p</i>* ≤ <i>p</i><sub>T</sub> is proved, <i>p</i>* = <i>p</i><sub>T</sub> is found by search for <i>d</i> = 3, …, 8, and so is
         the jump to the leg-pair vector. Equality <i>b</i><sub>3</sub> = (2/3) <i>b</i><sub>2</sub> is a candidate, found by search at
-        <i>d</i> = 3, 4, 5. Two December 2026 manuscripts of X. Wang (not refereed, not verified here) bear on the open
-        cases; nothing on this page rests on them.</p>
+        <i>d</i> = 3, 4, 5.</p>
+        <p><span class="tag weak">External claims</span>Two December 2026 manuscripts of X. Wang, not refereed and not
+        verified here, make two separate claims: that <i>n</i> copies cost <i>n</i> bits at every order up to 2, in every
+        dimension; and that three qutrit copies cost log₂6 at order ∞, which would give <i>b</i><sub>3</sub> =
+        (2/3) <i>b</i><sub>2</sub> there. Nothing on this page rests on them.</p>
         <p class="false"><span class="tag">A false lead</span>The brief expected the correlation term <i>T</i> to stay
         positive for every order. It does not: on the house support the vector (|01⟩|01⟩ + |10⟩|10⟩ + |11⟩|11⟩)/√3 has
         <i>T<sub>p</sub></i> = 0 at <i>p</i> = <span id="lab-T0"></span> and <i>T</i><sub>∞</sub> = <span id="lab-Tinf"></span> bits.
-        The advisor expected a finite order at which the product goes soft here; the lower figure shows there is none.</p>
+        The advisor expected a finite order at which the product goes soft here. There is none: it is a strict local
+        minimum at every finite order (Statement 9); only at order ∞ does the lower figure’s family go down at once.</p>
       </div>
     </section>
 
@@ -564,25 +616,36 @@ svg .dashed { stroke-dasharray: 3 3; }
       <h2><span class="n">7</span>Soft or stiff?</h2>
       <div class="grid">
         <div class="prose" id="soft-prose">
-          <p class="lead">Could binding creep in, a product preparation sliding into a cheaper one, or must it jump?
-          For the entanglement of formation it must jump, at every fixed number of copies. For a Rényi price it can creep.</p>
-          <p>Why the entropy is stiff: tilting a product by a small angle <i>t</i> towards a new Schmidt component costs about
-          <i>t</i>² log₂(1/<i>t</i>²) bits, and that beats any saving of order <i>t</i>². Tilts that open nothing are controlled by an
-          inequality of Gour and Friedland. So at a product of optimal one-copy states no direction lowers the price
-          to second order.</p>
-          <p>How far away must a cheaper vector be? When every factor is <i>stiff</i> (its price curves upwards in every
-          direction), or every factor is a square invertible matrix on the smallest spaces that hold its support, at least
-          a fixed angle. That angle depends on the number of copies and shrinks as it grows. For two copies it is tiny:
-          <span id="soft-radii"></span>.</p>
-          <p>A Rényi price above order 1 has no logarithm: opening a component costs only order <i>t</i>². The demo is the
-          node’s example on a rank-two support. Above an order <i>p</i>* the price of two copies dips below the
-          mean-field line right next to the product: a soft mode. Mixing a little of the tilted vector into the
+          <p class="lead">Could binding creep in, a product preparation sliding into a cheaper one by a small
+          change? For the entanglement of formation, not to second order, at any fixed number of copies. For a
+          Rényi price it can.</p>
+          <p>Measure a vector of <i>n</i> rungs by its <i>slack</i>: its price minus the one-copy supporting plane of
+          §5 summed over the rungs. A product of optimal one-copy states (contacts) has slack 0, and binding means
+          some vector has negative slack. Tilt such a product by a small angle <i>t</i>. If a new Schmidt
+          component opens at first order, the entropy gains about <i>t</i>² log₂(1/<i>t</i>²) bits, more than any
+          change of order <i>t</i>². Tilts that open nothing are controlled by an inequality of Gour and Friedland.
+          So no direction lowers the slack to second order. A second-order term that is zero or positive does not
+          by itself rule out a descent at higher order.</p>
+          <p>How far away must a cheaper vector be? A positive angle is proved when every factor is <i>stiff</i>
+          (its one-site slack curves upwards in every direction), or when every factor is a square invertible
+          matrix on its <i>active spaces</i>, the smallest spaces that hold all vectors of its rung’s support. The
+          proved angle depends on the number of copies; nothing uniform is proved. Optima that are flat and not
+          square invertible are open. Hastings’ setting has unequal active dimensions, so it fails the square
+          hypothesis, and whether its optima are flat needs its own argument. In the node’s two-copy examples (a
+          house product and random products) its radius formula gives <span id="soft-radii"></span>: lower bounds on
+          the distance to a cheaper vector, not that distance.</p>
+          <p>A Rényi price above order 1 has no logarithm: opening a component costs only order <i>t</i>². The demo is
+          the node’s example on a rank-two support. From an order <i>p</i>* on, the slack of two copies dips below
+          zero right next to the product: a soft mode. At <i>p</i>* itself the <i>t</i>² term vanishes and the next
+          term, of order <i>t</i><sup>2<i>p</i>*</sup>, already binds. Mixing a pair of tilted vectors into the
           product preparation then saves bits.</p>
         </div>
         <div class="demo" id="d-soft">
           <div class="fig" id="v-soft" role="img" aria-label="Slack of the tilted two-copy vector against the tilt angle, at the chosen order and at order one"><svg></svg></div>
           <div class="controls">
             <div class="ctl"><label for="soft-p">Order <i>p</i></label><input type="range" id="soft-p" min="0.5" max="3" step="0.005" value="2"><output id="soft-p-out" for="soft-p"></output></div>
+            <div class="seg" role="group" aria-label="Preset orders"><button type="button" id="soft-at-star" aria-pressed="false">Order exactly <i>p</i>*</button><button type="button" id="soft-at-one" aria-pressed="false">Order 1, the entropy</button></div>
+            <div class="ctl"><label for="soft-t">Tilt <i>t</i> (rad, log scale)</label><input type="range" id="soft-t" min="0" max="1" step="0.002" value="0.6930"><output id="soft-t-out" for="soft-t"></output></div>
           </div>
           <dl class="read" id="soft-read"></dl>
           <p class="cap" id="soft-cap"></p>
@@ -591,18 +654,20 @@ svg .dashed { stroke-dasharray: 3 3; }
         </div>
       </div>
       <div class="claim" id="soft-claim">
-        <p><span class="tag">Proved here</span>For every fixed number of copies, no product of optimal one-copy states has a
-        direction that lowers the entanglement of formation to second order. If every factor is stiff, or every factor is
-        a square invertible matrix on its active spaces, a cheaper vector lies at least a fixed angle from every such
-        product. <b>That angle depends on the number of copies and shrinks as it grows; nothing uniform in the number of
-        copies is proved.</b> Two antisymmetric rungs fit neither hypothesis; there a cheaper vector lies at least
-        <span id="soft-wedge"></span> rad away, for every order from 1 to 2 (<span class="nd">mc-fluct</span>, Statements 2, 3, 3a and 5, <i>accepted</i>; the second-order inequality is
+        <p><span class="tag">Proved here</span>For every fixed number of copies, at a product of optimal one-copy states every
+        finite second-order coefficient of the entropy slack is zero or positive: no direction lowers it to second order.
+        If every factor is stiff, or every factor is a square invertible matrix on its active spaces, a cheaper vector lies
+        at least a positive angle from such products. <b>The angle depends on the number of copies; nothing uniform in the
+        number of copies is proved.</b> Two antisymmetric rungs fit neither hypothesis; there a separate estimate puts a
+        cheaper vector at least <span id="soft-wedge"></span> rad away, for every order from 1 to 2 (<span class="nd">mc-fluct</span>, Statements 2, 3, 3a and 5, <i>accepted</i>; the second-order inequality is
         Gour–Friedland’s, in the form of Ruskai–Yard). For Rényi prices: the rank-two example binds arbitrarily close to
         the product for every order from <i>p</i>* to <i>p</i>₀ = <span id="soft-p0"></span>, and below <i>p</i>* the products are strict
         local minima (Statement 4).</p>
-        <p><span class="tag weak">Numerical</span>The two-copy angles quoted in the text (<span class="nd">runs/mc-fluct</span>).</p>
+        <p><span class="tag weak">Numerical</span>The two-copy radii quoted in the text: the node’s radius formula with numerically
+        computed coefficients (<span class="nd">runs/mc-fluct/checks.json</span>).</p>
         <p><span class="tag weak">Open</span>A positive angle at optimal one-copy states that are flat and not square
-        invertible, for example with unequal active dimensions on the two sides. Hastings’ setting is among them.</p>
+        invertible. Unequal active dimensions on the two sides break the square hypothesis; Hastings’ setting has them,
+        and whether its optima are flat is a separate question.</p>
         <p class="false"><span class="tag">A false lead</span>The brief expected every new Schmidt component to cost
         logarithmically. A tilt that opens a component only at second order, with weight about <i>t</i>⁴/4, has no
         logarithm at order <i>t</i>² (Statement 2).</p>
@@ -615,7 +680,8 @@ svg .dashed { stroke-dasharray: 3 3; }
       <div class="grid">
         <div class="prose">
           <p class="lead">There are two ways to make a system large: more bosons per site, <i>N</i>, or more
-          sites, <i>n</i>. In <i>N</i> mean field is exact; in <i>n</i> it is not; and the two limits do not commute.</p>
+          sites, <i>n</i>. In <i>N</i> mean field is exact; in <i>n</i> it can fail (§10). The two orders of the
+          limits give <i>E</i><sub>C</sub> and 0, so they differ exactly when <i>E</i><sub>C</sub> &gt; 0.</p>
           <p>The earlier waves of this project read the price of one copy as the ground energy of <i>N</i>
           bosons: Alice measures the permutation symmetry type of her <i>N</i> particles, and the
           logarithm of its dimension, divided by <i>N</i>, is her <i>yield</i>. As <i>N</i> grows the least
@@ -631,6 +697,7 @@ svg .dashed { stroke-dasharray: 3 3; }
             <div class="ctl"><label for="two-S">Entanglement <i>S</i> of the pure rung</label><input type="range" id="two-S" min="0.05" max="1" step="0.01" value="1"><output id="two-S-out" for="two-S"></output></div>
           </div>
           <dl class="read" id="two-read"></dl>
+          <div class="fig" id="v-two-ray" role="img" aria-label="Along the ray through the ring: the proved yield per site at each lattice point against the number of sites, and the limit"><svg></svg></div>
           <p class="cap" id="two-cap"></p>
           <div class="fig" id="v-src" role="img" aria-label="Distillation rate of two-boson blocks for a mixture of two sources, against the mixing weight"><svg></svg></div>
           <div class="controls">
@@ -640,16 +707,17 @@ svg .dashed { stroke-dasharray: 3 3; }
         </div>
       </div>
       <div class="claim">
-        <p><span class="tag">Proved here</span>The two orders of limits and the crossover min(<i>S</i>, <i>γ</i>/2) for pure
+        <p><span class="tag">Proved here</span>The two orders of limits, <i>E</i><sub>C</sub> and 0 (equal exactly when
+        <i>E</i><sub>C</sub> = 0), and the crossover min(<i>S</i>, <i>γ</i>/2) for pure
         states (<span class="nd">bo-limits</span>, Statements 2–3, <i>accepted</i>). In the smaller space with
         <i>N</i> bosons at each site separately, the least joint yield tends to <i>n</i>·<i>E</i><sub>F</sub>,
         and the joint yield never exceeds the sum of the site yields, as an operator inequality
         (<span class="nd">mc-bosons</span>, Statements 2–3, <i>accepted</i>; the inequality itself is Christandl–Mitchison, Eq. (37), cited).
         <span id="two-bosons"></span></p>
-        <p><span class="tag">Proved here</span>For distillation, the rate guaranteed for <i>every</i> source with a given
-        one-boson state needs exponentially many bosons to reach the cost at mixed states of the house
-        example off its axis; a chosen source reaches it with two bosons at every <i>n</i>
-        (<span class="nd">sh-rates-2</span>, Statement 6, <i>accepted</i>). The lower plot computes that source.</p>
+        <p><span class="tag">Proved here</span>For distillation, at mixed states of the house example off its axis, the
+        least rate over all sources of a given one-boson state (the infimum over sources) needs exponentially many bosons to
+        reach <i>E</i><sub>C</sub>. At <i>s</i> = ½ one chosen source reaches it with two bosons for every block length
+        (<span class="nd">sh-rates-2</span>, Statement 6(ix), <i>accepted</i>). The lower plot computes that source.</p>
         <p class="false"><span class="tag">A false lead</span>The first version of <span class="nd">sh-rates</span> claimed the exponential
         boson number for each source. The reviewer’s counterexample is the lower plot: at <i>s</i> = ½ a two-boson
         Bell-product source distils <span id="two-bell"></span> per use per boson, above <i>E</i><sub>C</sub> = <span id="two-ec"></span>.</p>
@@ -661,21 +729,26 @@ svg .dashed { stroke-dasharray: 3 3; }
       <h2><span class="n">9</span>The infinite chain</h2>
       <div class="grid">
         <div class="prose">
-          <p class="lead">On an infinite ladder of copies, the least average entropy density over all
-          preparations is the entanglement cost, and almost every draw of every preparation has density at
-          least that.</p>
+          <p class="lead">On an infinite ladder of copies, the least mean entropy density over all
+          preparations is the entanglement cost. For preparations that look the same after a shift along the
+          ladder, almost every draw has density at least that.</p>
           <p>A preparation of the infinite product state draws an infinite pure ladder. Its <i>entropy density</i>
           is the entropy of Alice’s part of a long window of rungs, divided by the length; take the largest
           limit point as the window grows.</p>
           <p>Which windows? The demo shows why it matters. Here Bob’s qubits are all |0⟩ and Alice’s qubits
           are paired by random Bell states, so the cost is 0. With <i>reflected</i> pairs (site <i>j</i> with
           site 1 − <i>j</i>) a one-sided window cuts every pair, a full bit per site, while a centred window
-          cuts none. With pairs in <i>shells</i> of sizes 1, 3, 9, 27, … the centred density swings between 0 and ½
-          as the window grows.</p>
+          cuts none. With pairs in <i>shells</i>, a shell starting at radius <i>s</i> = 1, 3, 9, 27, … holds <i>s</i>
+          pairs on each side (radius <i>s</i> + <i>i</i> with 2<i>s</i> + <i>i</i>). The centred density peaks at
+          <i>s</i>/(2<i>s</i> − 1) and returns to zero at radius 3<i>s</i> − 1: its upper limit is ½ and its lower limit 0.</p>
+          <p>Which preparation? The chain above costs nothing. Take one that costs: the house state of §1 at
+          <i>s</i> = 0.6 on every rung, with <i>E</i><sub>C</sub> = <i>F</i>(0.6) ≈ 0.469 bits per rung. The lower demo
+          prepares it in three ways with the same average. The theorem takes the least density over all of them,
+          even over decompositions whose outcomes are mixed states, and a pure preparation reaches it.</p>
         </div>
         <div class="demo" id="d-chain">
           <div class="seg" role="group" aria-label="How Alice's qubits are paired">
-            <button type="button" id="ch-shell" aria-pressed="true">Shells of 1, 3, 9, …</button>
+            <button type="button" id="ch-shell" aria-pressed="true">Shells from 1, 3, 9, …</button>
             <button type="button" id="ch-reflect" aria-pressed="false">Reflected pairs</button>
           </div>
           <div class="seg" role="group" aria-label="Which window">
@@ -688,15 +761,26 @@ svg .dashed { stroke-dasharray: 3 3; }
           </div>
           <div class="fig" id="v-chain-plot" role="img" aria-label="Entropy density of the window against its radius"><svg></svg></div>
           <p class="cap" id="ch-cap"></p>
+          <div class="seg" role="group" aria-label="How the chain of house states at s = 0.6 is prepared">
+            <button type="button" id="pr-chord" aria-pressed="true">Chord draws</button>
+            <button type="button" id="pr-bell" aria-pressed="false">Bell-sign draws</button>
+            <button type="button" id="pr-dial" aria-pressed="false">Dialled pairs (§1)</button>
+            <button type="button" id="pr-again">Draw again</button>
+          </div>
+          <div class="fig" id="v-prep-strip" role="img" aria-label="The first rungs of one draw, each with the atom drawn for it"><svg></svg></div>
+          <div class="fig" id="v-prep" role="img" aria-label="Alice's entropy per rung on the first m rungs against m, for several draws, with the preparation's mean and the cost"><svg></svg></div>
+          <dl class="read" id="pr-read"></dl>
+          <p class="cap" id="pr-cap"></p>
         </div>
       </div>
       <div class="claim">
         <p><span class="tag">Proved here</span><i>E</i><sub>C</sub> is the least mean upper entropy density over
-        all preparations of the infinite product state; one pure preparation attains it with an ordinary
-        limit; and in every preparation almost every draw has upper density at least <i>E</i><sub>C</sub>
-        (<span class="nd">mc-infinite</span>, Statement 2, <i>accepted</i>; the finite form is Hayden, Horodecki and Terhal
-        2001, Theorem 1, cited). The shell pairing and its densities: the same node, counted in the text and checked by
-        enumeration in review.</p>
+        all decompositions of the infinite product state, outcomes that are mixed states included; a preparation by
+        pure states attains it, with ordinary limits almost surely (<span class="nd">mc-infinite</span>, Statement 2,
+        <i>accepted</i>; the finite form is Hayden, Horodecki and Terhal 2001, Theorem 1, cited). For every
+        shift-invariant (stationary) preparation the density exists and is at least <i>E</i><sub>C</sub> almost surely
+        (Statement 3, <i>accepted</i>). The shell pairing and its densities: the same node, counted in the text and checked by
+        enumeration in review. On the house support <i>E</i><sub>C</sub> = <i>F</i>(<i>s</i>) (§1).</p>
         <p class="false"><span class="tag">A false lead</span>The brief expected a boundary term to be small. False: reflected pairs make a
         one-sided window pay a full bit per site at zero cost.</p>
       </div>
@@ -708,7 +792,9 @@ svg .dashed { stroke-dasharray: 3 3; }
       <div class="grid">
         <div class="prose">
           <p class="lead">For some states mean field is not exact: preparing two copies together is strictly
-          cheaper than one at a time. No demo can compute such a state; here is how one is built.</p>
+          cheaper than one at a time. The known examples are random constructions proved to exist, or a formula
+          whose matrices are far too large to assemble here, and none has a known optimal preparation. Here is how one
+          is built.</p>
           <p>Hastings (2008) found two channels whose joint minimum output entropy is below the sum of
           their separate minima. Shor (2003) had shown that this is equivalent to two states
           <i>α</i>, <i>β</i> with <i>E</i><sub>F</sub>(<i>α</i> ⊗ <i>β</i>) &lt; <i>E</i><sub>F</sub>(<i>α</i>) +
@@ -743,15 +829,24 @@ svg .dashed { stroke-dasharray: 3 3; }
         <i>b</i> ≥ <i>b</i><sub>2</sub> ≥ Δ/4 &gt; 0 for a fair flag: mean field fails strictly on a complete graph of sites
         (<span class="nd">mc-meanfield</span>, Statement 4, <i>accepted</i>; its inputs are Hastings, Theorem 1, and Shor, Theorem 1, both refereed and cited).
         Additivity of formation on copies of <i>ρ</i> is the same statement as exactness of mean field (<span class="nd">mc-ladder</span>, Statement 4).</p>
-        <p><span class="tag weak">Conditional</span>A state given by a formula: from the September 2026 preprint of Shou
-        and Gorshkov (Theorem 1.1, not refereed, proof not verified here), <span class="nd">mc-meanfield</span> Statement 5 gives a
-        two-copy saving above 2<sup>−<span id="fl-exp"></span></sup> bits. Nobody can write down its optimal preparation.</p>
-        <p><span class="tag weak">Where else</span>Zero binding is known on pure and separable states, on
-        supports where tracing out Bob destroys entanglement (the house example among them; Vidal, Dür and Cirac), and on antisymmetric
-        supports (Matsumoto and Yura), all cited in <span class="nd">mc-ladder</span>, Statement 6. For all two-qubit states it is the claim of a
-        preprint: <i>for two qubits, formation is additive with any finite-dimensional partner, so entanglement cost equals Wootters’ formation;
-        this is the claim of the preprint of Dong, Song, Ye, Adesso and Wang (arXiv:2611.40180, not refereed); our referee checked its proof step by step and found no gap,
-        with two published inputs checked only numerically.</i></p>
+        <p><span class="tag weak">Conditional</span>A state given by a formula. Conditional on the September 2026 preprint of
+        Shou and Gorshkov, its Theorem 1.1 and its Bell-input comparison in Propositions 4.2–4.3 (not refereed, proof not
+        verified here), <span class="nd">mc-meanfield</span> Statement 5 gives a two-copy saving above
+        2<sup>−<span id="fl-exp"></span></sup> bits. At its dimensions the matrices cannot be assembled here, and its optimal
+        preparation is unknown.</p>
+        <p><span class="tag weak">Where else</span>Zero binding is known on pure and separable states; on
+        supports where tracing out Bob destroys entanglement (the house example among them; Vidal, Dür and Cirac); and on the
+        totally antisymmetric subspace of <i>d</i>′ − 1 systems of dimension <i>d</i>′, split as one system against the rest
+        (Matsumoto and Yura), which for two systems means two antisymmetric qutrits. All are cited in <span class="nd">mc-ladder</span>,
+        Statement 6. This does not reach two antisymmetric systems of dimension 4 or more, so it does not settle §6 at order 1
+        there.</p>
+        <p><span class="tag weak">Two qubits</span>For two qubits, formation is additive with any finite-dimensional partner, so
+        entanglement cost equals Wootters’ formation, <i>E</i><sub>C</sub> = <i>E</i><sub>F</sub> = <i>W</i>(<i>C</i>). This is
+        the claim of the preprint of Dong, Song, Ye, Adesso and Wang (arXiv:2611.40180, not refereed). Our referee checked its
+        proof step by step and found no gap. Two published inputs were checked only numerically: Hanner’s inequality for
+        Schatten norms and the Ruskai–Szarek–Werner normal form. For Bell-diagonal states an independent proof is given by
+        Fang (arXiv:2610.00187, not refereed). It rests on a tensorization theorem in a third preprint (arXiv:2606.17729,
+        Theorem 3.14), whose proof our referee reconstructed but did not check in full.</p>
         <p><span class="tag weak">The user’s conjecture</span>“Hastings counterexample could be interpreted as saying that large-N
         limit is <i>not</i> mean field (for certain systems).” In its true strength: what is proved is that additivity of formation is
         equivalent to exactness of mean field on the ladder, and that mean field fails strictly for some states, already at two sites.
@@ -764,7 +859,9 @@ svg .dashed { stroke-dasharray: 3 3; }
     <div>
       <h3>How this page was made</h3>
       <p>Every number on the page is either computed in your browser from a formula of the cited node, or
-      read from a run file of the repository, embedded when the page was built. The maths lives in modules
+      read from a run file of the repository, embedded when the page was built, except the literature sizes in the
+      table of §10, which are quoted from <span class="nd">mc-meanfield</span> and the papers it cites. Proved bounds are
+      rounded outwards; values marked ≈ are rounded to the nearest. The maths lives in modules
       with no drawing code; each is tested against the run files or exact values (<span class="nd">test/manycopy/</span>). Statuses are those of
       <span class="nd">dag.md</span> on 11 December 2026: <i>accepted</i> means accepted by a reviewer of the other
       provider. Entropies are in bits.</p>
@@ -840,7 +937,20 @@ function logScale(d0, d1, r0, r1) {
 // the width in CSS pixels at which an svg is drawn (its parent's width), for choosing a layout
 function widthOf(svg) { return Math.max(240, Math.round(svg.parentElement.getBoundingClientRect().width || 600)); }
 
-return { el, rich, clear, size, path, linear, logScale, widthOf };
+// place an HTML grip (class "grip", created once) over the point (x, y) of an svg's viewBox, inside the
+// figure element that holds the svg; a touch that starts on it is not taken by the page for scrolling
+function grip(svg, x, y) {
+  const fig = svg.parentElement;
+  let g = fig.querySelector(".grip");
+  if (!g) { g = document.createElement("div"); g.className = "grip"; g.setAttribute("aria-hidden", "true"); fig.appendChild(g); }
+  const vb = svg.viewBox.baseVal, r = svg.getBoundingClientRect();
+  const k = r.width && vb.width ? r.width / vb.width : 1;
+  g.style.left = `${(x * k).toFixed(1)}px`;
+  g.style.top = `${(y * k).toFixed(1)}px`;
+  return g;
+}
+
+return { el, rich, clear, size, path, linear, logScale, widthOf, grip };
 })();
 
 const __m_fmt = (() => {
@@ -864,7 +974,20 @@ const SUP = { "-": "⁻", "0": "⁰", "1": "¹", "2": "²", "3": "³", "4": "⁴
 function sup(n) { return String(n).split("").map((c) => SUP[c] ?? c).join(""); }
 function frac(s) { return String(s).replace(/^-/, "−"); }
 
-return { fx, sig, sup, frac };
+// directed rounding for printed bounds: an upper bound is rounded up, a lower bound down, so the printed
+// interval contains the computed one. Exact values are printed with fx, not with these.
+function up(x, d = 3) {
+  if (!Number.isFinite(x)) return fx(x, d);
+  const k = 10 ** d;
+  return fx(Math.ceil(x * k) / k, d);
+}
+function down(x, d = 3) {
+  if (!Number.isFinite(x)) return fx(x, d);
+  const k = 10 ** d;
+  return fx(Math.floor(x * k) / k, d);
+}
+
+return { fx, sig, sup, frac, up, down };
 })();
 
 const __m_num = (() => {
@@ -978,7 +1101,13 @@ function bisect(f, a, b, tol = 1e-13) {
   return (a + b) / 2;
 }
 
-return { LN2, log2, eta, shannon, h2, Fhouse, renyi, symEig, vnEntropy, log2Factorial, bisect };
+// a seeded generator of uniform numbers in [0, 1) (mulberry32), for reproducible random draws
+function rng(seed) {
+  let a = seed | 0;
+  return () => { a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+}
+
+return { LN2, log2, eta, shannon, h2, Fhouse, renyi, symEig, vnEntropy, log2Factorial, bisect, rng };
 })();
 
 const __m_ladder = (() => {
@@ -1031,12 +1160,15 @@ function dial(s, t) {
     U.map((x, i) => -st * x + ct * Vp[i]),
     half(kron(v, v)),
   ];
+  // a column of zero weight is no atom (at s = 1 and t = π/4 the third column vanishes); it is kept as an
+  // empty slot so that the picture keeps four places, and it enters no average
   const atoms = cols.map((col) => {
     const p = col.reduce((a, x) => a + x * x, 0);
+    if (p < 1e-12) return { p: 0, empty: true, amp: null, S1: 0, S2: 0, cost: 0, T: 0, entangled: false };
     const n = Math.sqrt(p);
     return { p, amp: col.map((x) => x / n), ...rungStats(col) };
   });
-  const mean = (k) => atoms.reduce((a, at) => a + at.p * at[k], 0);
+  const mean = (k) => atoms.reduce((a, at) => (at.empty ? a : a + at.p * at[k]), 0);
   const free = mean("S1") + mean("S2");
   return { s, t, atoms, free, corr: mean("T"), cost: mean("cost"), product: 2 * Fhouse(s) };
 }
@@ -1044,7 +1176,7 @@ function dial(s, t) {
 // the mean state of a list of atoms, as a 4x4 matrix on the logical words (to check it is rho_s ⊗ rho_s)
 function meanState(atoms) {
   const M = Array.from({ length: 4 }, () => [0, 0, 0, 0]);
-  for (const a of atoms) for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) M[i][j] += a.p * a.amp[i] * a.amp[j];
+  for (const a of atoms) if (!a.empty) for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) M[i][j] += a.p * a.amp[i] * a.amp[j];
   return M;
 }
 function houseSquared(s) {
@@ -1130,11 +1262,12 @@ function initLadder(root) {
     const D = dial(state.s, state.t);
     $("ladder-t-out").textContent = fx(state.t / Math.PI, 3);
     $("ladder-s-out").textContent = fx(state.s, 2);
-    drawAtoms($("v-ladder-atoms").querySelector("svg"), D.atoms, (a, i) => `p = ${fx(a.p, 3)}`, null);
+    drawAtoms($("v-ladder-atoms").querySelector("svg"), D.atoms, (a) => `weight ${fx(a.p, 3)}`, null);
     drawBars($("v-ladder-bars").querySelector("svg"), D);
     drawCurve($("v-ladder-curve").querySelector("svg"), state);
     const excess = D.free - D.product;
-    $("ladder-cap").innerHTML = `<b>Fig. 1</b>  Above: the four atoms of a preparation of two copies of <i>ρ<sub>s</sub></i>, each a two-rung ladder; a curve joins the rungs when the atom entangles them. Below: their averages. The on-site part exceeds the least price by ${fx(excess, 4)}; the correlation recovers ${fx(D.corr, 4)} of it, never more, so the price ${fx(D.cost, 4)} stays at or above the least price ${fx(D.product, 4)} (accent).`;
+    const empty = D.atoms.filter((a) => a.empty).length;
+    $("ladder-cap").innerHTML = `<b>Fig. 1</b>  Above: the atoms of a preparation of two copies of <i>ρ<sub>s</sub></i>, each a pure two-rung ladder drawn with the probability (weight) of its draw; a curve joins the rungs when the atom entangles them. ${empty ? "Here one column has weight 0: it is no atom, and it enters no average. " : ""}Below: the averages over the draw. The on-site part exceeds the least price by ${fx(excess, 4)}; the correlation recovers ${fx(D.corr, 4)} of it, never more, so the price ${fx(D.cost, 4)} stays at or above the least price ${fx(D.product, 4)} (accent).`;
     $("ladder-curve-cap").innerHTML = `<b>Fig. 2</b>  The same three averages for every dial angle, at <i>s</i> = ${fx(state.s, 2)}; the ring is the angle chosen above. At <i>t</i> = 0 the preparation is the product of two optimal one-copy preparations.`;
   };
   tIn.addEventListener("input", () => { state.t = +tIn.value * Math.PI; draw(); });
@@ -1145,13 +1278,18 @@ function initLadder(root) {
 function drawAtoms(svg, atoms, top, labels) {
   const W = widthOf(svg), narrow = W < 460;
   const cols = narrow ? 2 : 4, rows = Math.ceil(atoms.length / cols);
-  const cw = W / cols, rh = 150;
+  const cw = W / cols, rh = labels ? 172 : 150;
   clear(size(svg, W, rows * rh));
   atoms.forEach((a, i) => {
     const g = el("g", {}, svg);
     const cx = (i % cols) * cw, cy = Math.floor(i / cols) * rh;
     const lw = Math.min(96, cw - 44), lx = cx + (cw - lw) / 2, ly = cy + 30, lh = 46;
     el("text", { x: cx + cw / 2, y: cy + 16, "text-anchor": "middle", class: "ink", text: top(a, i) }, g);
+    if (a.empty) {
+      el("rect", { x: lx, y: ly, width: lw, height: lh, class: "rule dashed" }, g);
+      el("text", { x: cx + cw / 2, y: ly + lh / 2 + 4, "text-anchor": "middle", class: "small", text: "no atom" }, g);
+      return;
+    }
     const xs = drawLadder(g, lx, ly, lw, lh, 2);
     if (a.entangled) {
       const mid = ly + lh / 2;
@@ -1167,7 +1305,7 @@ function drawAtoms(svg, atoms, top, labels) {
 
 function drawBars(svg, D) {
   const W = widthOf(svg), narrow = W < 460;
-  const lab = narrow ? 92 : 128, x0 = lab + 8, x1 = W - 20, H = 150;
+  const lab = narrow ? 92 : 128, x0 = lab + 8, x1 = W - 52, H = 150; // room right of 2 bits for a value
   clear(size(svg, W, H));
   const X = linear(0, 2, x0, x1);
   const rows = [
@@ -1183,7 +1321,8 @@ function drawBars(svg, D) {
     const tx = r.cls === "f3" ? X(r.a) - 6 : X(r.b) + 6;
     el("text", { x: tx, y: r.y + 5, "text-anchor": r.cls === "f3" ? "end" : "start", class: "serif small ink", text: fx(r.v, 3) }, svg);
   }
-  rich(svg, X(D.product), 132, ["least price 2", { t: "E", it: true }, { t: "F", sub: true }, ` = ${fx(D.product, 3)}`], { "text-anchor": "middle", class: "acc small" });
+  const near = X(D.product) > x1 - 70; // near 2 bits the label is set to the left of the line, so it is not cut
+  rich(svg, near ? X(D.product) - 4 : X(D.product), 132, ["least price 2", { t: "E", it: true }, { t: "F", sub: true }, ` = ${fx(D.product, 3)}`], { "text-anchor": near ? "end" : "middle", class: "acc small" });
   el("path", { d: `M${x0} 140H${x1}`, class: "axis" }, svg);
   for (const v of [0, 0.5, 1, 1.5, 2]) {
     el("path", { d: `M${X(v)} 140v4`, class: "axis" }, svg);
@@ -1202,16 +1341,17 @@ function drawCurve(svg, state) {
   for (const v of [0, 1, 2]) el("text", { x: x0 - 6, y: Y(v) + 4, "text-anchor": "end", class: "small", text: String(v) }, svg);
   for (const v of [0, 0.125, 0.25]) el("text", { x: X(v), y: y1 + 16, "text-anchor": "middle", class: "small", text: v === 0 ? "0" : `${v}π` }, svg);
   el("text", { x: x1, y: y1 + 28, "text-anchor": "end", class: "small", text: "dial angle t" }, svg);
-  const line = (k, cls, label) => {
-    el("path", { d: path(pts.map((p, i) => [X(i / K / 4), Y(p[k])])), class: cls }, svg);
-    el("text", { x: x1 + 6, y: Y(pts[K][k]) + 4, class: cls.replace("c", "t") + " small", text: label }, svg);
-  };
+  // end labels, pushed apart where the curves end close together (at s = 1 on-site and price both end at 2)
+  const ends = [["free", "t1", "on-site"], ["cost", "ink", "price"], ["corr", "t3", "T"]].map(([k, cls, t]) => ({ y: Y(pts[K][k]) + 4, cls, t }));
+  ends.sort((a, b) => a.y - b.y);
+  for (let i = 1; i < ends.length; i++) ends[i].y = Math.max(ends[i].y, ends[i - 1].y + 14);
+  const line = (k, cls) => el("path", { d: path(pts.map((p, i) => [X(i / K / 4), Y(p[k])])), class: cls }, svg);
   el("path", { d: `M${x0} ${Y(pts[0].product)}H${x1}`, class: "accline dashed" }, svg);
   el("text", { x: x0 + 6, y: Y(pts[0].product) + 16, class: "acc small", text: "least price" }, svg);
-  line("free", "c1", "on-site");
-  line("corr", "c3", "T");
-  el("path", { d: path(pts.map((p, i) => [X(i / K / 4), Y(p.cost)])), class: "leg" }, svg);
-  el("text", { x: x1 + 6, y: Y(pts[K].cost) + 4, class: "ink small", text: "price" }, svg);
+  line("free", "c1");
+  line("corr", "c3");
+  line("cost", "leg");
+  for (const e of ends) el("text", { x: x1 + 6, y: e.y, class: `${e.cls} small`, text: e.t }, svg);
   const cur = dial(state.s, state.t);
   for (const k of ["free", "corr", "cost"]) el("circle", { cx: X(state.t / Math.PI), cy: Y(cur[k]), r: 4.5, class: "hollow" }, svg);
 }
@@ -1224,14 +1364,14 @@ function initSites(root) {
     const F = fairBit(mode);
     $("sites-order").setAttribute("aria-pressed", String(mode === "order"));
     $("sites-sign").setAttribute("aria-pressed", String(mode === "sign"));
-    drawAtoms($("v-sites").querySelector("svg"), F.atoms, (a) => `|${a.label}⟩`, (a) => a.sign === 1 ? "swap sign +" : a.sign === -1 ? "swap sign −" : "no swap sign");
+    drawAtoms($("v-sites").querySelector("svg"), F.atoms, (a) => `|${a.label}⟩, weight ${a.p === 0.25 ? "¼" : fx(a.p, 3)}`, (a) => a.sign === 1 ? "swap sign +" : a.sign === -1 ? "swap sign −" : "no swap sign");
     $("sites-read").innerHTML =
       `<div><dt>On-site, mean</dt><dd class="val">${fx(F.free, 3)}</dd></div>` +
       `<div><dt>Correlation, mean</dt><dd class="val">${fx(F.corr, 3)}</dd></div>` +
       `<div><dt>Price per block</dt><dd class="val acc">${fx(F.cost, 3)}</dd></div>`;
     $("sites-cap").innerHTML = mode === "order"
       ? `<b>Fig. 3</b>  Reading the two bits in order: four product atoms, each with probability ¼, all free. Two of them, 01 and 10, are neither symmetric nor antisymmetric under the swap of the copies: they are not states of two identical particles.`
-      : `<b>Fig. 3</b>  Reading the swap sign first: every atom has a sign, as a state of two identical particles would. The two atoms with unlike letters are a Bell pair across the rungs and cost one bit each; the average state is the same, the price is ${fx(F.cost, 3)} bit per block.`;
+      : `<b>Fig. 3</b>  Reading the swap sign first, then the letters: every atom has a sign, as a state of two identical particles would. This is one refinement that reaches the least price for sign-first readings; others exist. The two unlike-letter atoms each cost one bit and together have weight ½; the average state is the same, the price is ${fx(F.cost, 3)} bit per block.`;
   };
   $("sites-order").addEventListener("click", () => { mode = "order"; draw(); });
   $("sites-sign").addEventListener("click", () => { mode = "sign"; draw(); });
@@ -1259,7 +1399,10 @@ function pairPrices(J, m, n) {
   const EM2 = J > 0 ? leastSecondMoment(n, m) : n * n; // J < 0: put all weight on M = ±n
   const exact = (J * (EM2 - n)) / (n * (n - 1));
   const bound = Math.min(2, (6 * (2 + Math.SQRT2)) / n); // ‖h‖ = 1, d = 2, k = 2 in Statement 1
-  return { single, mixture, exact, gap: mixture - exact, bound };
+  // the components of the best mixture of powers: for J = −1, "all up" and "all down" with weights (1 ± m)/2;
+  // for J = +1, the single power of the prescribed state
+  const parts = J < 0 ? [{ z: 1, w: (1 + m) / 2 }, { z: -1, w: (1 - m) / 2 }] : [{ z: m, w: 1 }];
+  return { single, mixture, exact, gap: mixture - exact, bound, parts };
 }
 
 // least E[M^2] over laws on M in {-n, -n+2, …, n} with E[M] = n m: the lower convex envelope of M^2
@@ -1409,6 +1552,20 @@ function compareWindow(E, J) {
   return { k: sorted.length, diff, product: offProd < 1e-12, S, T: [sites[0] - S[0], sites[1] - S[1]] };
 }
 
+// the words of the code seen on the rungs J (letters in the order of J), with how often each occurs among
+// the code words, and whether every seen word has even parity (a parity check of the code lives on J)
+function windowWords(E, J) {
+  const sorted = [...J].sort((a, b) => a - b);
+  const count = new Map();
+  for (const w of E.code) {
+    const x = sorted.map((j) => (w >> j & 1 ? "1" : "0")).join("");
+    count.set(x, (count.get(x) || 0) + 1);
+  }
+  const words = [...count.keys()].sort();
+  const even = words.every((x) => [...x].filter((c) => c === "1").length % 2 === 0);
+  return { words, counts: words.map((x) => count.get(x)), even };
+}
+
 // the first set of four rungs (in lexicographic order) on which the two ladders differ
 function tellingFour(E) {
   const n = E.n;
@@ -1418,7 +1575,7 @@ function tellingFour(E) {
   return null;
 }
 
-return { pairPrices, leastSecondMoment, pairExactDual, rmCode, popcount, minWeight, infoPositions, eightRung, hadamard, rungState, aliceEntropy, compareWindow, tellingFour };
+return { pairPrices, leastSecondMoment, pairExactDual, rmCode, popcount, minWeight, infoPositions, eightRung, hadamard, rungState, aliceEntropy, compareWindow, windowWords, tellingFour };
 })();
 
 const __m_view_meanfield = (() => {
@@ -1426,10 +1583,11 @@ const __m_view_meanfield = (() => {
 // from meanfield.mjs.
 const { el, rich, clear, size, path, linear, logScale, widthOf } = __m_svg;
 const { fx, sig } = __m_fmt;
-const { pairPrices, eightRung, compareWindow, tellingFour } = __m_meanfield;
+const { pairPrices, eightRung, compareWindow, tellingFour, windowWords } = __m_meanfield;
 
 // ── Demo 3 ─────────────────────────────────────────────────────────────────────────────────────────
 const N_MIN = 2, N_MAX = 1024;
+const ZERO = 1e-12; // a gap below this is zero up to rounding
 const nOf = (u) => Math.round(N_MIN * Math.pow(N_MAX / N_MIN, u));
 
 function initMeanfield(root) {
@@ -1444,9 +1602,11 @@ function initMeanfield(root) {
     $("mf-m-out").textContent = fx(st.m, 2);
     drawPrices($("v-mf-bars").querySelector("svg"), P);
     drawGap($("v-mf-plot").querySelector("svg"), st, n);
+    const target = `the prescribed state <i>σ</i> = (<i>I</i> ${st.m < 0 ? "−" : "+"} ${fx(Math.abs(st.m), 2)}<i>Z</i>)/2`;
+    const zero = P.gap <= ZERO;
     $("mf-cap").innerHTML = st.J === -1
-      ? `<b>Fig. 4</b>  The ferromagnet at <i>n</i> = ${n}, <i>m</i> = ${fx(st.m, 2)}. A single power pays ${fx(P.single, 4)}; mixing “all up” and “all down” with the right weights pays ${fx(P.mixture, 4)}, which is the true minimum ${fx(P.exact, 4)} at every <i>n</i>. Below: the gap is zero, under the proved bound.`
-      : `<b>Fig. 4</b>  The antiferromagnet at <i>n</i> = ${n}, <i>m</i> = ${fx(st.m, 2)}. Here one power is already the best mixture, ${fx(P.mixture, 4)}; the true minimum is ${fx(P.exact, 5)}, lower by ${sig(P.gap, 3)}. Below: that gap for every <i>n</i> (dots) and the proved bound, of order 1/<i>n</i>.`;
+      ? `<b>Fig. 4</b>  The ferromagnet at <i>n</i> = ${n}, with ${target}. A single power <i>σ</i><sup>⊗<i>n</i></sup> pays ${fx(P.single, 4)}. The mixture of “all up” with weight (1 + <i>m</i>)/2 = ${fx(P.parts[0].w, 3)} and “all down” with weight (1 − <i>m</i>)/2 = ${fx(P.parts[1].w, 3)} has average one-site state <i>σ</i> and pays ${fx(P.mixture, 4)}, the true minimum ${fx(P.exact, 4)} at every <i>n</i>. Below: the gap is zero (bottom row), under the proved bound.`
+      : `<b>Fig. 4</b>  The antiferromagnet at <i>n</i> = ${n}, with ${target}. Here the single power <i>σ</i><sup>⊗<i>n</i></sup> is already the best mixture, ${fx(P.mixture, 4)}; the true minimum is ${fx(P.exact, 5)}, ${zero ? "the same: the gap is zero (bottom row)" : `lower by ${sig(P.gap, 3)}`}. Below: that gap at a sample of sizes <i>n</i> (dots; zero gaps on the bottom row) and the proved bound, of order 1/<i>n</i>.`;
   };
   $("mf-ferro").addEventListener("click", () => { st.J = -1; draw(); });
   $("mf-anti").addEventListener("click", () => { st.J = 1; draw(); });
@@ -1480,37 +1640,37 @@ function drawPrices(svg, P) {
   svg.setAttribute("viewBox", `0 0 ${W} ${yA + 36}`);
 }
 
+// the gap against n on a log scale, with a separate row for gaps that are exactly zero (no log of 0)
 function drawGap(svg, st, nNow) {
-  const W = widthOf(svg), H = 210, x0 = 54, x1 = W - 24, y0 = 12, y1 = H - 36;
+  const W = widthOf(svg), H = 236, x0 = 54, x1 = W - 24, y0 = 12, y1 = H - 66, yZ = H - 44;
   clear(size(svg, W, H));
-  const X = logScale(N_MIN, N_MAX, x0, x1), Y = logScale(1e-3, 2, y1, y0);
-  el("path", { d: `M${x0} ${y0}V${y1}H${x1}`, class: "axis" }, svg);
-  for (const v of [1e-3, 1e-2, 1e-1, 1]) {
+  const X = logScale(N_MIN, N_MAX, x0, x1), Y = logScale(1e-4, 2, y1, y0);
+  el("path", { d: `M${x0} ${y0}V${y1}`, class: "axis" }, svg);
+  el("path", { d: `M${x0} ${yZ + 10}H${x1}`, class: "axis" }, svg);
+  el("path", { d: `M${x0} ${yZ}H${x1}`, class: "rule dashed" }, svg);
+  el("text", { x: x0 - 7, y: yZ + 4, "text-anchor": "end", class: "small", text: "0" }, svg);
+  for (const v of [1e-4, 1e-3, 1e-2, 1e-1, 1]) {
     el("path", { d: `M${x0 - 4} ${Y(v)}H${x0}`, class: "axis" }, svg);
     rich(svg, x0 - 7, Y(v) + 4, v === 1 ? ["1"] : ["10", { t: `−${-Math.round(Math.log10(v))}`, sup: true }], { "text-anchor": "end", class: "small" });
   }
   for (const v of [2, 8, 32, 128, 512]) {
-    el("path", { d: `M${X(v)} ${y1}v4`, class: "axis" }, svg);
-    el("text", { x: X(v), y: y1 + 17, "text-anchor": "middle", class: "small", text: String(v) }, svg);
+    el("path", { d: `M${X(v)} ${yZ + 10}v4`, class: "axis" }, svg);
+    el("text", { x: X(v), y: yZ + 27, "text-anchor": "middle", class: "small", text: String(v) }, svg);
   }
-  el("text", { x: x1, y: y1 + 31, "text-anchor": "end", class: "small", text: "sites n" }, svg);
+  el("text", { x: x1, y: yZ + 41, "text-anchor": "end", class: "small", text: "sites n (a sample of sizes)" }, svg);
   const ns = [];
   for (let n = 2; n <= N_MAX; n = n < 32 ? n + 1 : Math.ceil(n * 1.12)) ns.push(n);
-  const bound = ns.map((n) => [X(n), Y(Math.max(1e-3, pairPrices(st.J, st.m, n).bound))]);
+  const yOf = (g) => (g <= ZERO ? yZ : Y(Math.max(1e-4, g)));
+  const bound = ns.map((n) => [X(n), Y(Math.max(1e-4, pairPrices(st.J, st.m, n).bound))]);
   el("path", { d: path(bound), class: "leg dashed" }, svg);
   el("text", { x: X(40), y: Y(pairPrices(st.J, st.m, 40).bound) - 8, class: "ink small", text: "proved bound" }, svg);
-  if (st.J === 1) {
-    for (const n of ns) {
-      const g = pairPrices(st.J, st.m, n).gap;
-      if (g > 1e-3) el("circle", { cx: X(n), cy: Y(g), r: 2.2, class: "f4" }, svg);
-    }
-    const g = pairPrices(st.J, st.m, nNow).gap;
-    el("text", { x: X(6), y: Y(pairPrices(st.J, st.m, 6).gap) + 20, class: "t4 small", text: "true gap" }, svg);
-    if (g > 1e-3) el("circle", { cx: X(nNow), cy: Y(g), r: 5, class: "hollow" }, svg);
-  } else {
-    el("text", { x: (x0 + x1) / 2, y: y1 - 10, "text-anchor": "middle", class: "t4", text: "true gap: 0 at every n" }, svg);
-  }
-  el("path", { d: `M${X(nNow)} ${y0}V${y1}`, class: "rule" }, svg);
+  for (const n of ns) el("circle", { cx: X(n), cy: yOf(pairPrices(st.J, st.m, n).gap), r: 2.2, class: "f4" }, svg);
+  const g6 = pairPrices(st.J, st.m, 6).gap;
+  const allZero = ns.every((n) => pairPrices(st.J, st.m, n).gap <= ZERO);
+  if (allZero) el("text", { x: (x0 + x1) / 2, y: yZ - 8, "text-anchor": "middle", class: "t4 small", text: "true gap: 0 at every n of the sample" }, svg);
+  else el("text", { x: X(6), y: g6 <= ZERO ? yZ - 8 : Y(g6) + 20, class: "t4 small", text: "true gap" }, svg);
+  el("circle", { cx: X(nNow), cy: yOf(pairPrices(st.J, st.m, nNow).gap), r: 5, class: "hollow" }, svg);
+  el("path", { d: `M${X(nNow)} ${y0}V${yZ + 10}`, class: "rule" }, svg);
 }
 
 // ── Demo 4 ─────────────────────────────────────────────────────────────────────────────────────────
@@ -1524,6 +1684,7 @@ function initWindow(root) {
   const draw = () => {
     drawWindow(svg, E, sel, toggle);
     const C = compareWindow(E, [...sel]);
+    const Ww = windowWords(E, [...sel]);
     const same = C.diff < 1e-12;
     const two = (a, b, d) => `<span class="pair"><span>upper ${fx(a, d)}</span><span>lower ${fx(b, d)}</span></span>`;
     $("win-read").innerHTML =
@@ -1532,7 +1693,8 @@ function initWindow(root) {
       `<div><dt>Alice’s entropy</dt><dd class="val">${two(C.S[0], C.S[1], 3)}</dd></div>` +
       `<div><dt>Correlation <i>T</i></dt><dd class="val">${two(C.T[0], C.T[1], 3)}</dd></div>`;
     $("win-cap").innerHTML = `<b>Fig. 5</b>  Upper ladder: the code state. Lower ladder: the same after Hadamards on the rungs marked H. Tap rungs (or focus one and press Enter) to choose a window. ` +
-      (C.k === 0 ? "" : same ? `On these ${C.k} rungs the two ladders are in the same state${C.product ? ", " + C.k + " independent fair bits" : ""}: no matrix entry differs by more than 10<sup>−15</sup>.` : `On these ${C.k} rungs the states differ: some matrix entry differs by ${fx(C.diff, 4)}.`);
+      (C.k === 0 ? "" : same ? `On these ${C.k} rungs the two ladders are in the same state${C.product ? ", " + C.k + " independent fair bits" : ""}: no matrix entry differs by more than 10<sup>−15</sup>.` : `On these ${C.k} rungs the states differ: some matrix entry differs by ${fx(C.diff, 4)}.`) +
+      (C.k === 4 && Ww.even && Ww.words.length === 8 ? ` The code shows only the ${Ww.words.length} words of even parity here (${Ww.words.join(", ")}), each ${Ww.counts[0]} times: a parity check of the code lives on these four rungs, so Alice’s entropy there is ${fx(C.S[0], 0)} in the upper ladder, against ${fx(C.S[1], 0)} in the lower.` : "");
     for (const [id, set] of [["win-3", [0, 1, 2]], ["win-4", four], ["win-all", [0, 1, 2, 3, 4, 5, 6, 7]], ["win-clear", []]]) {
       const on = set && set.length === sel.size && set.every((j) => sel.has(j));
       $(id).setAttribute("aria-pressed", String(on));
@@ -1602,7 +1764,7 @@ const __m_plane = (() => {
 // W = 3Φ + (log2 3 - 3) I. On a pure pair with squared Schmidt coefficients mu its expectation is at most
 // (sum_i sqrt mu_i)^2 + log2 3 - 3 (equality when the Schmidt bases are aligned), so the plane stays under
 // the cost exactly when gap(mu) = H(mu) - (sum sqrt mu_i)^2 - log2 3 + 3 >= 0 on the triangle of triples.
-const { shannon, log2 } = __m_num;
+const { shannon, log2, vnEntropy, rng } = __m_num;
 
 const F_ISO = 8 / 9;
 const PLANE_SHIFT = log2(3) - 3;
@@ -1636,7 +1798,72 @@ function toSimplex(mu) {
   return s > 0 ? c.map((x) => x / s) : [1 / 3, 1 / 3, 1 / 3];
 }
 
-return { F_ISO, PLANE_SHIFT, planeBound, gap, CONTACTS, planePrice, planeOnMatrix, onCurve, gapOnCurve, toSimplex };
+// ── Two rungs (mc-ladder, Statement 3a at n = 2) ─────────────────────────────────────────────────────
+// A two-rung vector is a real array of 81 amplitudes Ψ[a1, b1, a2, b2] (Alice's site of rung j is a_j),
+// stored at ((a1·3 + b1)·3 + a2)·3 + b2. Its cost is the entropy of Alice's two sites (a 9 × 9 matrix);
+// the summed plane is ⟨W⊗I + I⊗W⟩ = 3⟨Φ⊗I⟩ + 3⟨I⊗Φ⟩ + 2(log₂3 − 3), with
+// ⟨Φ⊗I⟩ = Σ_{a2,b2} |Σ_i Ψ[i, i, a2, b2]|²/3. The slack is cost minus summed plane; b₂ = 0 exactly when it
+// is never negative.
+
+const at = (a1, b1, a2, b2) => ((a1 * 3 + b1) * 3 + a2) * 3 + b2;
+const R2 = Math.SQRT1_2;
+// one rung as a 3 × 3 coefficient matrix M[a][b], flattened
+const RUNG_C = [Math.sqrt(2 / 3), 0, 0, 0, Math.sqrt(1 / 6), 0, 0, 0, Math.sqrt(1 / 6)];
+const RUNG_U = [0, R2, 0, R2, 0, 0, 0, 0, 0]; // (|01⟩ + |10⟩)/√2, orthogonal to RUNG_C
+const RUNG_V = [0, 0, 0, 0, 0, R2, 0, R2, 0]; // (|12⟩ + |21⟩)/√2, orthogonal to both
+
+function rungProduct(x, y) {
+  const z = new Array(81);
+  for (let i = 0; i < 9; i++) for (let j = 0; j < 9; j++) z[at(Math.floor(i / 3), i % 3, Math.floor(j / 3), j % 3)] = x[i] * y[j];
+  return z;
+}
+const dot = (a, b) => a.reduce((s, x, i) => s + x * b[i], 0);
+function unit(v) { const n = Math.sqrt(dot(v, v)); if (!(n > 0)) throw new RangeError("unit: zero vector"); return v.map((x) => x / n); }
+
+function aliceTwoRung(P) {
+  const R = Array.from({ length: 9 }, () => new Array(9).fill(0));
+  for (let a1 = 0; a1 < 3; a1++) for (let a2 = 0; a2 < 3; a2++) for (let c1 = 0; c1 < 3; c1++) for (let c2 = 0; c2 < 3; c2++) {
+    let s = 0;
+    for (let b1 = 0; b1 < 3; b1++) for (let b2 = 0; b2 < 3; b2++) s += P[at(a1, b1, a2, b2)] * P[at(c1, b1, c2, b2)];
+    R[a1 * 3 + a2][c1 * 3 + c2] = s;
+  }
+  return R;
+}
+function summedPlane(P) {
+  let p1 = 0, p2 = 0;
+  for (let a = 0; a < 3; a++) for (let b = 0; b < 3; b++) {
+    let s1 = 0, s2 = 0;
+    for (let i = 0; i < 3; i++) { s1 += P[at(i, i, a, b)]; s2 += P[at(a, b, i, i)]; }
+    p1 += s1 * s1 / 3; p2 += s2 * s2 / 3;
+  }
+  return 3 * p1 + 3 * p2 + 2 * PLANE_SHIFT;
+}
+function twoRungStats(P) {
+  const u = unit(P);
+  const cost = vnEntropy(aliceTwoRung(u)), plane = summedPlane(u);
+  return { cost, plane, slack: cost - plane };
+}
+
+// the base of the test and its directions, each a unit vector orthogonal to the base
+const BASE = rungProduct(RUNG_C, RUNG_C);
+function direction(kind, seed = 1) {
+  let y;
+  if (kind === "one") y = rungProduct(RUNG_U, RUNG_C); // tilt the first rung only: a product throughout
+  else if (kind === "entangle") { const a = rungProduct(RUNG_U, RUNG_V), b = rungProduct(RUNG_V, RUNG_U); y = a.map((x, i) => x + b[i]); }
+  else if (kind === "random") {
+    const R = rng(seed);
+    y = Array.from({ length: 81 }, () => Math.sqrt(-2 * Math.log(R() || 1e-300)) * Math.cos(2 * Math.PI * R()));
+  } else throw new RangeError("direction: one, entangle or random");
+  const k = dot(y, BASE);
+  return unit(y.map((x, i) => x - k * BASE[i]));
+}
+// x(θ) = cos θ · base + sin θ · y
+function tilted(y, theta) { return BASE.map((x, i) => Math.cos(theta) * x + Math.sin(theta) * y[i]); }
+function tiltCurve(y, K = 90) {
+  return Array.from({ length: K + 1 }, (_, i) => { const th = (i / K) * Math.PI / 2; return { theta: th, ...twoRungStats(tilted(y, th)) }; });
+}
+
+return { F_ISO, PLANE_SHIFT, planeBound, gap, CONTACTS, planePrice, planeOnMatrix, onCurve, gapOnCurve, toSimplex, RUNG_C, RUNG_U, RUNG_V, rungProduct, unit, aliceTwoRung, summedPlane, twoRungStats, BASE, direction, tilted, tiltCurve };
 })();
 
 const __m_data = (() => {
@@ -5730,9 +5957,9 @@ return { DATA };
 const __m_view_test = (() => {
 // view-test.mjs: drawing and interaction for demo 5 (the one-rung test). No mathematics: every number
 // comes from plane.mjs or from data.mjs.
-const { el, rich, clear, size, path, linear, widthOf } = __m_svg;
+const { el, rich, clear, size, path, linear, widthOf, grip } = __m_svg;
 const { fx, sig } = __m_fmt;
-const { gap, planeBound, CONTACTS, onCurve, gapOnCurve, toSimplex, planePrice } = __m_plane;
+const { gap, planeBound, CONTACTS, onCurve, gapOnCurve, toSimplex, planePrice, direction, tilted, twoRungStats, tiltCurve } = __m_plane;
 const { shannon } = __m_num;
 const { DATA } = __m_data;
 
@@ -5749,9 +5976,9 @@ function initTest(root) {
     $("tri-read").innerHTML =
       `<div><dt>Schmidt triple <i>μ</i></dt><dd class="val small">(${mu.map((x) => fx(x, 3)).join(", ")})</dd></div>` +
       `<div><dt>Cost <i>H</i>(<i>μ</i>)</dt><dd class="val">${fx(shannon(mu), 4)}</dd></div>` +
-      `<div><dt>Plane, at most</dt><dd class="val">${fx(planeBound(mu), 4)}</dd></div>` +
-      `<div><dt>Gap</dt><dd class="val ${g < 5e-4 ? "acc" : ""}">${g < 1e-9 ? "0" : sig(g, 3)}</dd></div>`;
-    $("tri-cap").innerHTML = `<b>Fig. 6</b>  Each point of the triangle is a pure qutrit pair, up to local rotations: its squared Schmidt coefficients. Shading shows the gap between the cost and the plane (lighter is a larger gap). The gap is never negative and vanishes only at the four accent points, where the optimal one-copy preparations live; averaging the plane over <i>ρ</i> gives the one-copy price ${fx(planePrice(), 4)} = log₂3 − 1/3. Below: the gap along the curve (<i>t</i>², 1, 1)/(<i>t</i>² + 2) of the proof, through the centre and one contact; between them it rises to only ${sig(gapOnCurve(Math.SQRT2), 2)}.`;
+      `<div><dt>Plane, aligned (its largest value)</dt><dd class="val">${fx(planeBound(mu), 4)}</dd></div>` +
+      `<div><dt>Least slack</dt><dd class="val ${g < 5e-4 ? "acc" : ""}">${g < 1e-9 ? "0" : sig(g, 3)}</dd></div>`;
+    $("tri-cap").innerHTML = `<b>Fig. 6</b>  Each point of the triangle is a Schmidt triple: all pure qutrit pairs with these squared Schmidt coefficients, in every orientation. The shading is the least slack over those orientations, cost minus plane at the aligned one: the denser the shade, the smaller the least slack (key at the corner). It is never negative and vanishes only at the four accent points: the centre and the three permutations of (2/3, 1/6, 1/6). The optimal one-copy preparation uses the last type only; averaging the plane over <i>ρ</i> gives the one-copy price ${fx(planePrice(), 4)} = log₂3 − 1/3. Below: the least slack along the curve (<i>t</i>², 1, 1)/(<i>t</i>² + 2) of the proof, through the centre and one contact; between them it rises to only ${sig(gapOnCurve(Math.SQRT2), 2)}.`;
   };
   const fromEvent = (e) => {
     const r = svg.getBoundingClientRect();
@@ -5760,19 +5987,21 @@ function initTest(root) {
     return geom.toMu(x, y);
   };
   let dragging = false;
-  svg.addEventListener("pointerdown", (e) => {
+  // on the figure, so that a drag starting on the HTML grip over the handle counts too
+  fig.addEventListener("pointerdown", (e) => {
     const m = fromEvent(e);
     if (!m) return;
     dragging = true;
-    svg.setPointerCapture(e.pointerId);
+    fig.setPointerCapture(e.pointerId);
     set(m);
   });
-  svg.addEventListener("pointermove", (e) => { if (dragging) set(fromEvent(e) ?? mu); });
-  svg.addEventListener("pointerup", () => { dragging = false; });
-  svg.addEventListener("pointercancel", () => { dragging = false; });
+  fig.addEventListener("pointermove", (e) => { if (dragging) set(fromEvent(e) ?? mu); });
+  fig.addEventListener("pointerup", () => { dragging = false; });
+  fig.addEventListener("pointercancel", () => { dragging = false; });
   fig.addEventListener("keydown", (e) => {
     const d = e.shiftKey ? 0.05 : 0.01;
-    const moves = { ArrowRight: [d, -d / 2, -d / 2], ArrowLeft: [-d, d / 2, d / 2], ArrowUp: [-d / 2, -d / 2, d], ArrowDown: [d / 2, d / 2, -d] };
+    // (1, 0, 0) is the bottom-left corner and (0, 1, 0) the bottom-right: Right moves weight from μ₁ to μ₂
+    const moves = { ArrowRight: [-d, d, 0], ArrowLeft: [d, -d, 0], ArrowUp: [-d / 2, -d / 2, d], ArrowDown: [d / 2, d / 2, -d] };
     const mv = moves[e.key];
     if (!mv) return;
     e.preventDefault();
@@ -5781,6 +6010,7 @@ function initTest(root) {
   $("tri-centre").addEventListener("click", () => set(CONTACTS[0]));
   $("tri-contact").addEventListener("click", () => set(CONTACTS[1]));
   $("tri-corner").addEventListener("click", () => set([1, 0, 0]));
+  initTwoRung(root);
   const q = DATA.qutritSearch;
   $("tri-search").innerHTML = `A search over all two-copy preparations of this state (${q.runs} runs, every complex amplitude and weight free; <span class="nd">${q.source}</span>) found nothing cheaper than the mean-field price: best ${fx(q.best_all, 10)} against ${fx(q.mean_field, 10)} bits per block. Finding nothing proves nothing about the true minimum. `;
   return draw;
@@ -5817,9 +6047,20 @@ function drawTriangle(svg, mu) {
   const lab = [["(1, 0, 0)", V[0], "start", 0, 18], ["(0, 1, 0)", V[1], "end", 0, 18], ["(0, 0, 1)", V[2], "middle", 0, -10]];
   for (const [t, v, a, dx, dy] of lab) el("text", { x: v[0] + dx, y: v[1] + dy, "text-anchor": a, class: "small", text: t }, svg);
   el("text", { x: V[2][0] + 14, y: V[2][1] + 26, class: "small", text: "products sit at the corners" }, svg);
+  // the key of the shading: three swatches with the least slack they stand for
+  const kx = ox, ky = V[2][1] + 4;
+  el("text", { x: kx, y: ky, class: "small", text: "least slack" }, svg);
+  [0, 0.01, 0.05].forEach((g, i) => {
+    const o = 0.5 * Math.max(0, 1 - Math.sqrt(g / 0.12));
+    el("rect", { x: kx, y: ky + 8 + i * 20, width: 14, height: 14, class: "fink", "fill-opacity": o.toFixed(3) }, svg);
+    el("rect", { x: kx, y: ky + 8 + i * 20, width: 14, height: 14, class: "rule" }, svg);
+    el("text", { x: kx + 20, y: ky + 19 + i * 20, class: "small", text: g === 0 ? "0" : fx(g, 2) }, svg);
+  });
+  el("text", { x: kx + 20, y: ky + 79, class: "small", text: "≥ 0.12: paper" }, svg);
   for (const c of CONTACTS) { const p = pt(c); el("circle", { cx: p[0], cy: p[1], r: 5, class: "accfill" }, svg); }
   const p = pt(mu);
   el("circle", { cx: p[0], cy: p[1], r: 9, class: "hollow handle" }, svg);
+  grip(svg, p[0], p[1]);
   el("circle", { cx: p[0], cy: p[1], r: 2, class: "dot" }, svg);
   const toMu = (x, y) => {
     // invert the barycentric map
@@ -5856,10 +6097,86 @@ function drawLine(svg, mu) {
     el("text", { x: X(u), y: y1 + 17, "text-anchor": u === 0 ? "start" : u === 1 ? "end" : "middle", class: "small", text: t }, svg);
   }
   for (const u of [1 / 3, 2 / 3]) el("circle", { cx: X(u), cy: Y(0), r: 4.5, class: "accfill" }, svg);
-  rich(svg, x1, y1 + 32, ["gap (cube-root scale) against ", { t: "μ", it: true }, { t: "1", sub: true }], { "text-anchor": "end", class: "small" });
+  rich(svg, x1, y1 + 32, ["least slack (cube-root scale) against ", { t: "μ", it: true }, { t: "1", sub: true }], { "text-anchor": "end", class: "small" });
   if (Math.abs(mu[1] - mu[2]) < 0.004) {
     el("circle", { cx: X(mu[0]), cy: Y(f(gap(mu))), r: 6, class: "hollow" }, svg);
   }
+}
+
+// ── the two-rung test: tilt c⊗c towards a direction and compare the entropy with the summed plane ─────
+const DIRS = {
+  one: { name: "Tilt one rung", y: "<i>u</i> ⊗ <i>c</i>", note: "Only the first rung moves, so every ladder of this family is a product, and its slack is the one-rung slack of the first rung: never negative, by the triangle." },
+  entangle: { name: "Entangle the rungs", y: "(<i>u</i> ⊗ <i>v</i> + <i>v</i> ⊗ <i>u</i>)/√2", note: "For <i>θ</i> strictly between 0 and π/2 the two rungs are entangled with each other." },
+  random: { name: "A random direction", y: "a random real vector orthogonal to <i>c</i> ⊗ <i>c</i>", note: "" },
+};
+function initTwoRung(root) {
+  const $ = (id) => root.querySelector("#" + id);
+  const st = { kind: "entangle", seed: 1, th: +$("tr-t").value * Math.PI };
+  let y = direction(st.kind, st.seed), curve = tiltCurve(y);
+  const reset = () => { y = direction(st.kind, st.seed); curve = tiltCurve(y); };
+  const draw = () => {
+    for (const k of Object.keys(DIRS)) $("tr-" + k).setAttribute("aria-pressed", String(st.kind === k));
+    $("tr-new").disabled = st.kind !== "random";
+    $("tr-t-out").textContent = fx(st.th / Math.PI, 3);
+    const now = twoRungStats(tilted(y, st.th));
+    drawTilt($("v-two-rung").querySelector("svg"), curve, st.th, now);
+    const least = Math.min(...curve.slice(1).map((c) => c.slack));
+    $("tr-read").innerHTML =
+      `<div><dt>Entropy of Alice’s two sites</dt><dd class="val">${fx(now.cost, 4)}</dd></div>` +
+      `<div><dt>Summed plane</dt><dd class="val">${fx(now.plane, 4)}</dd></div>` +
+      `<div><dt>Slack</dt><dd class="val ${now.slack < 0 ? "acc" : ""}">${Math.abs(now.slack) < 1e-9 ? "0" : sig(now.slack, 3)}</dd></div>`;
+    const D = DIRS[st.kind];
+    $("tr-cap").innerHTML = `<b>Fig. 6b</b>  Two rungs. The family is <i>x</i>(<i>θ</i>) = cos <i>θ</i> · <i>c</i> ⊗ <i>c</i> + sin <i>θ</i> · <i>y</i>, with <i>c</i> the aligned pair of weights (2/3, 1/6, 1/6), <i>u</i> = (|01⟩ + |10⟩)/√2, <i>v</i> = (|12⟩ + |21⟩)/√2, and here <i>y</i> = ${D.y}${st.kind === "random" ? ` (seed ${st.seed})` : ""}. ${D.note} Above: the entropy of Alice’s two sites (ink) and the plane <i>W</i> summed over both rungs (blue). Below: their difference, the slack, on a cube-root scale. At <i>θ</i> = 0 the product meets the summed plane. On this family the least slack away from <i>θ</i> = 0, over ${curve.length - 1} angles, is ${sig(least, 3)}${least >= 0 ? ": no binding found here" : ": two copies would bind"}. One family is not every ladder: whether <i>b</i><sub>2</sub> = 0 for this state stays open.`;
+  };
+  for (const k of Object.keys(DIRS)) $("tr-" + k).addEventListener("click", () => { st.kind = k; reset(); draw(); });
+  $("tr-new").addEventListener("click", () => { st.kind = "random"; st.seed += 1; reset(); draw(); });
+  $("tr-t").addEventListener("input", () => { st.th = +$("tr-t").value * Math.PI; draw(); });
+  draw();
+}
+
+function drawTilt(svg, curve, th, now) {
+  const W = widthOf(svg), narrow = W < 460;
+  const x0 = 46, x1 = W - (narrow ? 14 : 110), H = 330;
+  const a0 = 12, a1 = 168, b0 = 196, b1 = 290;
+  clear(size(svg, W, H));
+  const X = linear(0, Math.PI / 2, x0, x1);
+  const Ya = linear(-3, 3.5, a1, a0);
+  const f = (v) => Math.sign(v) * Math.cbrt(Math.abs(v));
+  const top = Math.max(1, ...curve.map((c) => c.slack));
+  const Yb = linear(f(-0.1), f(top), b1, b0);
+  // the chosen tilt, under everything else
+  el("path", { d: `M${X(th)} ${a0}V${b1}`, class: "rule" }, svg);
+  // upper panel: entropy and summed plane, the slack between them tinted
+  el("path", { d: `M${x0} ${a0}V${a1}H${x1}`, class: "axis" }, svg);
+  for (const v of [-2, 0, 2]) { el("path", { d: `M${x0 - 4} ${Ya(v)}H${x0}`, class: "axis" }, svg); el("text", { x: x0 - 7, y: Ya(v) + 4, "text-anchor": "end", class: "small", text: fx(v, 0) }, svg); }
+  el("path", { d: `M${x0} ${Ya(0)}H${x1}`, class: "rule" }, svg);
+  const band = curve.map((c) => [X(c.theta), Ya(c.cost)]).concat(curve.slice().reverse().map((c) => [X(c.theta), Ya(c.plane)]));
+  el("path", { d: path(band) + "Z", class: "tint" }, svg);
+  el("path", { d: path(curve.map((c) => [X(c.theta), Ya(c.cost)])), class: "leg", "stroke-width": 2 }, svg);
+  el("path", { d: path(curve.map((c) => [X(c.theta), Ya(c.plane)])), class: "c1" }, svg);
+  const last = curve[curve.length - 1];
+  if (narrow) {
+    el("text", { x: X(0.9), y: Ya(curve[Math.round(curve.length * 0.57)].cost) - 9, class: "ink small", text: "entropy" }, svg);
+    el("text", { x: X(0.2), y: Ya(-2.2), class: "t1 small", text: "summed plane" }, svg);
+  } else {
+    el("text", { x: x1 + 6, y: Ya(last.cost) + 4, class: "ink small", text: "entropy" }, svg);
+    el("text", { x: x1 + 6, y: Ya(last.plane) + 4, class: "t1 small", text: "summed plane" }, svg);
+  }
+  el("text", { x: x0 + 6, y: a0 + 4, class: "small", text: "bits" }, svg);
+  // lower panel: the slack on a signed cube-root scale; below zero would be binding
+  el("rect", { x: x0, y: Yb(0), width: x1 - x0, height: b1 - Yb(0), class: "acc-tint" }, svg);
+  el("path", { d: `M${x0} ${b0}V${b1}`, class: "axis" }, svg);
+  el("path", { d: `M${x0} ${Yb(0)}H${x1}`, class: "axis" }, svg);
+  for (const v of [0, 0.1, 1]) if (f(v) <= f(top)) { el("path", { d: `M${x0 - 4} ${Yb(f(v))}H${x0}`, class: "axis" }, svg); el("text", { x: x0 - 7, y: Yb(f(v)) + 4, "text-anchor": "end", class: "small", text: v === 0 ? "0" : String(v) }, svg); }
+  el("path", { d: path(curve.map((c) => [X(c.theta), Yb(f(c.slack))])), class: "leg" }, svg);
+  el("text", { x: x0 + 6, y: b0 - 6, class: "small", text: "slack (cube-root scale)" }, svg);
+  el("text", { x: x1 - 4, y: b1 - 4, "text-anchor": "end", class: "acc small", text: "below 0: two copies bind" }, svg);
+  for (const [v, t] of [[0, "0"], [Math.PI / 8, "π/8"], [Math.PI / 4, "π/4"], [3 * Math.PI / 8, "3π/8"], [Math.PI / 2, "π/2"]]) {
+    el("path", { d: `M${X(v)} ${b1}v4`, class: "axis" }, svg);
+    el("text", { x: X(v), y: b1 + 18, "text-anchor": "middle", class: "small", text: t }, svg);
+  }
+  el("text", { x: x1, y: b1 + 34, "text-anchor": "end", class: "small", text: "tilt θ" }, svg);
+  for (const [cy] of [[Ya(now.cost)], [Ya(now.plane)], [Yb(f(now.slack))]]) el("circle", { cx: X(th), cy, r: 4.5, class: "hollow" }, svg);
 }
 
 return { initTest };
@@ -5993,7 +6310,7 @@ const __m_view_lab = (() => {
 // view-lab.mjs: drawing and interaction for demo 6 (the laboratory). No mathematics: every number comes
 // from renyi.mjs or data.mjs.
 const { el, rich, clear, size, path, linear, widthOf } = __m_svg;
-const { fx } = __m_fmt;
+const { fx, up, down } = __m_fmt;
 const { twoCopy, trialThreshold, mInf, familyAtAngle, familyFirstBelow, houseT } = __m_renyi;
 const { bisect } = __m_num;
 const { DATA } = __m_data;
@@ -6025,16 +6342,24 @@ function initLab(root) {
     drawPicture($("v-lab-pic").querySelector("svg"));
     drawPlot($("v-lab").querySelector("svg"), D, p, pT[st.d]);
     const row = D.rows.find((r) => (r.p === "inf" ? p === Infinity : Math.abs(r.p - p) < 1e-9));
+    // exact rows show their formula; proved intervals are rounded outwards (lower ends down, upper ends up)
+    const atInf = p === Infinity;
+    const priceTxt = c.exact
+      ? (atInf ? `≈ ${fx(c.upper, 4)}<span class="f">= log₂(2<i>d</i>/(<i>d</i> − 1))</span>` : `2<span class="f">exactly</span>`)
+      : `<span class="pair"><span>${down(c.lower, 4)} to</span><span>${up(c.upper, 4)}</span></span>`;
+    const bindTxt = c.exact
+      ? (atInf ? `≈ ${fx(c.b2lo, 4)}<span class="f">= 1 − ½ log₂(2<i>d</i>/(<i>d</i> − 1))</span>` : `0<span class="f">exactly</span>`)
+      : `<span class="pair"><span>${down(c.b2lo, 4)} to</span><span>${up(c.b2hi, 4)}</span></span>`;
     $("lab-read").innerHTML =
-      `<div><dt>Rung singlets</dt><dd class="val">${fx(c.product, 3)}</dd></div>` +
-      `<div><dt>Leg pairs</dt><dd class="val">${fx(c.trial, 3)}</dd></div>` +
-      `<div><dt>Two copies, proved</dt><dd class="val">${c.exact ? fx(c.upper, 3) : `<span class="pair">${fx(c.lower, 3)} to ${fx(c.upper, 3)}</span>`}</dd></div>` +
-      `<div><dt>Binding <i>b</i><sub>2</sub> per site</dt><dd class="val acc">${c.exact ? fx(c.b2lo, 4) : `<span class="pair">${fx(c.b2lo, 4)} to ${fx(c.b2hi, 4)}</span>`}</dd></div>`;
+      `<div><dt>Rung singlets</dt><dd class="val">2</dd></div>` +
+      `<div><dt>Leg pairs</dt><dd class="val">≈ ${fx(c.trial, 4)}</dd></div>` +
+      `<div><dt>Two copies, proved</dt><dd class="val small">${priceTxt}</dd></div>` +
+      `<div><dt>Binding <i>b</i><sub>2</sub> per site, proved</dt><dd class="val small acc">${bindTxt}</dd></div>`;
     const kindWords = { exact: "known exactly", purity: `the certified purity bound (ζ<sub>2</sub> = ${D.zeta2})`, holder: `Hölder’s inequality on the purity bound and the order-∞ value`, qutrit_fourth_moment_holder: "the qutrit fourth moment" };
-    $("lab-cap").innerHTML = `<b>Fig. 7</b>  Price of two copies of the antisymmetric state at <i>d</i> = ${st.d}, in bits, against the order <i>p</i>. Grey band: where the true price lies, proved; at this order the lower end is ${kindWords[c.kind]}. Accent: the cheaper of the two candidates. Dots: the best of many searches (<span class="nd">${D.source}</span>; numerical). The leg-pair vector crosses two bits at <i>p</i><sub>T</sub> = ${fx(pT[st.d], 4)}; at order ∞ the price is log₂(2<i>d</i>/(<i>d</i> − 1)) = ${fx(mInf(st.d), 4)} exactly.${row ? ` The search at this order reached ${fx(row.search, 6)}.` : ""} Three copies: the explicit witness gives <i>b</i><sub>3</sub> ≥ ${fx(c.b3witness, 4)}.`;
+    $("lab-cap").innerHTML = `<b>Fig. 7</b>  Price of two copies of the antisymmetric state at <i>d</i> = ${st.d}, in bits, against the order <i>p</i>. Grey band: where the true price lies, proved; at this order the lower end is ${kindWords[c.kind]}. Accent: the cheaper of the two candidates, an upper bound. Dots: the best of many searches (<span class="nd">${D.source}</span>; numerical). At <i>p</i><sub>T</sub> ≈ ${fx(pT[st.d], 4)} the candidates’ prices tie. At order ∞ the exact price is log₂(2<i>d</i>/(<i>d</i> − 1)) ≈ ${fx(mInf(st.d), 4)}.${row ? ` The search at this order reached ${fx(row.search, 6)}.` : ""} Three copies: the explicit witness proves <i>b</i><sub>3</sub> ≥ ${down(c.b3witness, 4)}${c.b3witness <= 0 ? ", which says nothing here" : ""}.`;
     const first = p === Infinity ? 0 : familyFirstBelow(p, THMAX);
     drawNear($("v-lab-near").querySelector("svg"), p, first);
-    $("lab-near-cap").innerHTML = `<b>Fig. 8</b>  Leaving the singlet product along ψ(<i>θ</i>) = (<i>e</i><sub>01</sub>⊗<i>e</i><sub>01</sub> + <i>t e</i><sub>02</sub>⊗<i>e</i><sub>02</sub> + <i>t e</i><sub>12</sub>⊗<i>e</i><sub>12</sub>)/√(1 + 2<i>t</i>²), with tan <i>θ</i> = √2 <i>t</i>; the same at every <i>d</i>. Height: price minus two bits. ${p === Infinity ? "At order ∞ the price falls at once: the product is not a local minimum." : first === null ? `At order ${fx(p, 3)} the price rises along the whole family shown.` : `At order ${fx(p, 3)} the price first rises and falls below two bits only at <i>θ</i> = ${fx(first, 3)} rad (ring).`} Dashed: order ∞. As the order grows the turn moves in towards the product, so no radius serves every finite order.`;
+    $("lab-near-cap").innerHTML = `<b>Fig. 8</b>  Leaving the singlet product along ψ(<i>θ</i>) = (<i>e</i><sub>01</sub>⊗<i>e</i><sub>01</sub> + <i>t e</i><sub>02</sub>⊗<i>e</i><sub>02</sub> + <i>t e</i><sub>12</sub>⊗<i>e</i><sub>12</sub>)/√(1 + 2<i>t</i>²), with tan <i>θ</i> = √2 <i>t</i>; the same at every <i>d</i>. Height: price minus two bits; the vertical scale follows the curves. ${p === Infinity ? "At order ∞ the price falls at once: the product is not a local minimum." : first === null ? `At order ${fx(p, 3)} the sampled curve stays above two bits away from the product on this interval.` : `At order ${fx(p, 3)} the price first rises and falls below two bits only at <i>θ</i> ≈ ${fx(first, 3)} rad (ring).`} Dashed: order ∞. As the order grows the turn moves in towards the product, so no radius serves every finite order.`;
   };
   $("lab-p").addEventListener("input", () => { st.p = +$("lab-p").value; st.inf = false; draw(); });
   $("lab-inf").addEventListener("click", () => { st.inf = !st.inf; draw(); });
@@ -6092,7 +6417,7 @@ function drawPlot(svg, D, p, pT) {
   el("text", { x: x0 + 6, y: y0 + 4, class: "small", text: "bits for two copies" }, svg);
   // p_T
   el("path", { d: `M${X(pT)} ${y0 + 14}V${y1}`, class: "rule" }, svg);
-  rich(svg, X(pT) + 6, y0 + 26, [{ t: "p", it: true }, { t: "T", sub: true }], { class: "serif ink" });
+  rich(svg, X(pT) + 6, y0 + 26, [{ t: "p", it: true }, { t: "T", sub: true }, W < 460 ? "" : ": prices tie"], { class: "serif ink" });
   // the two candidates
   el("path", { d: `M${x0} ${Y(2)}H${xP}`, class: "leg" }, svg);
   const tr = C.filter(([, c]) => c.trial <= YHI).map(([q, c]) => [X(q), Y(c.trial)]);
@@ -6113,27 +6438,29 @@ function drawPlot(svg, D, p, pT) {
 }
 
 function drawNear(svg, p, first) {
-  const W = widthOf(svg), H = 200, x0 = 46, x1 = W - 16, y0 = 12, y1 = H - 40;
+  const W = widthOf(svg), H = 220, x0 = 46, x1 = W - 16, y0 = 24, y1 = H - 40;
   clear(size(svg, W, H));
-  const X = linear(0, THMAX, x0, x1), Y = linear(-0.42, 0.42, y1, y0);
+  const sample = (q) => Array.from({ length: 201 }, (_, i) => { const th = (i / 200) * THMAX; return [th, familyAtAngle(q, th) - 2]; });
+  const inf = sample(Infinity), cur = p === Infinity ? [] : sample(p);
+  const all = inf.concat(cur).map((v) => v[1]);
+  // the vertical scale follows the data shown, so nothing is clipped
+  const lo = Math.min(...all), hi = Math.max(...all), pad = 0.06 * (hi - lo || 1);
+  const X = linear(0, THMAX, x0, x1), Y = linear(lo - pad, hi + pad, y1, y0);
   el("rect", { x: x0, y: Y(0), width: x1 - x0, height: y1 - Y(0), class: "acc-tint" }, svg);
   el("path", { d: `M${x0} ${y0}V${y1}H${x1}`, class: "axis" }, svg);
-  for (const v of [-0.4, -0.2, 0, 0.2, 0.4]) { el("path", { d: `M${x0 - 4} ${Y(v)}H${x0}`, class: "axis" }, svg); el("text", { x: x0 - 7, y: Y(v) + 4, "text-anchor": "end", class: "small", text: fx(v, 1) }, svg); }
+  const step = hi - lo > 1 ? 0.5 : hi - lo > 0.4 ? 0.2 : 0.1;
+  for (let v = Math.ceil((lo - pad) / step) * step; v <= hi + pad + 1e-9; v += step) {
+    const vv = Math.abs(v) < 1e-9 ? 0 : v;
+    el("path", { d: `M${x0 - 4} ${Y(vv)}H${x0}`, class: "axis" }, svg);
+    el("text", { x: x0 - 7, y: Y(vv) + 4, "text-anchor": "end", class: "small", text: fx(vv, 1) }, svg);
+  }
   for (const v of [0, 0.25, 0.5, 0.75, 1]) el("text", { x: X(v), y: y1 + 17, "text-anchor": "middle", class: "small", text: fx(v, 2) }, svg);
   el("text", { x: x1, y: y1 + 32, "text-anchor": "end", class: "small", text: "angle θ from the product (rad)" }, svg);
   el("path", { d: `M${x0} ${Y(0)}H${x1}`, class: "rule" }, svg);
-  el("text", { x: x1 - 4, y: Y(0) + 15, "text-anchor": "end", class: "acc small", text: "cheaper than mean field" }, svg);
-  const curve = (q) => {
-    const pts = [];
-    for (let i = 0; i <= 200; i++) {
-      const th = (i / 200) * THMAX, v = familyAtAngle(q, th) - 2;
-      pts.push([X(th), Y(Math.max(-0.42, Math.min(0.42, v)))]);
-    }
-    return path(pts);
-  };
-  el("path", { d: curve(Infinity), class: "leg dashed" }, svg);
-  if (p !== Infinity) el("path", { d: curve(p), class: "leg", "stroke-width": 2 }, svg);
-  el("text", { x: x0 + 6, y: y0 + 6, class: "small", text: "price − 2 bits" }, svg);
+  el("text", { x: x0 + 8, y: y1 - 8, class: "acc small", text: "cheaper than mean field" }, svg);
+  el("path", { d: path(inf.map(([th, v]) => [X(th), Y(v)])), class: "leg dashed" }, svg);
+  if (cur.length) el("path", { d: path(cur.map(([th, v]) => [X(th), Y(v)])), class: "leg", "stroke-width": 2 }, svg);
+  el("text", { x: x0 - 40, y: 12, class: "small", text: "price − 2 bits" }, svg);
   if (first !== null && first > 0) el("circle", { cx: X(first), cy: Y(0), r: 6, class: "hollow" }, svg);
 }
 
@@ -6148,7 +6475,7 @@ const __m_fluct = (() => {
 // field is H = (log₂ 3) P_v. On two copies the ray √(1 − s) uu + √s vv has spectrum (1 − s, s/9 × 9)
 // and field price 2 s log₂ 3. Its slack (cost minus field price) is negative near s = 0 exactly when
 // p > p* = 2 ln 3/(2 ln 3 − 1): then mixing in a little of it makes two copies cheaper.
-const { log2, LN2, renyi } = __m_num;
+const { log2, LN2, renyi, bisect } = __m_num;
 
 const LOG2_3 = log2(3);
 function pStar() { return (2 * Math.log(3)) / (2 * Math.log(3) - 1); }
@@ -6158,7 +6485,16 @@ function fieldEnd() { return Math.log(3) / (Math.log(3) - 1); }
 function checkS(s) { if (!(s >= 0 && s <= 1)) throw new RangeError("weight s in [0, 1]"); }
 function oneSiteSlack(p, s) { checkS(s); return renyi([1 - s, s / 3, s / 3, s / 3], p) - s * LOG2_3; }
 function twoCopySpectrum(s) { checkS(s); return [1 - s, ...new Array(9).fill(s / 9)]; }
-function twoCopySlack(p, s) { return renyi(twoCopySpectrum(s), p) - 2 * s * LOG2_3; }
+// at finite p ≠ 1 the power sum is T = (1 − s)^p + 9^{1−p} s^p, and log T is formed from T − 1 by log1p and
+// expm1, so that the slack keeps its digits when s is tiny (at p* it is of order s^{p*}, far below s)
+function twoCopySlack(p, s) {
+  checkS(s);
+  if (Number.isFinite(p) && p > 0 && Math.abs(p - 1) >= 1e-7) {
+    const a = Math.expm1(p * Math.log1p(-s)) + 9 * Math.pow(s / 9, p);
+    return Math.log1p(a) / ((1 - p) * LN2) - 2 * s * LOG2_3;
+  }
+  return renyi(twoCopySpectrum(s), p) - 2 * s * LOG2_3;
+}
 // along the great circle at angle t from uu, s = sin² t
 function slackAtAngle(p, t) { return twoCopySlack(p, Math.sin(t) ** 2); }
 
@@ -6181,6 +6517,15 @@ function wedgeModes(d) {
 }
 // the saving per pair when the ray at angle t replaces part of the product preparation (Statement 4):
 // mass 1/[4(1 − s)] moved onto √(1 − s) uu ± √s vv, cost change = that mass times the slack
+// the weights of that move: s = sin²t; mass m = 1/[4(1 − s)] leaves the product preparation, all ¼ of uu and
+// m·s of vv (possible while s ≤ ½), and goes half to each sign; the coherences of the two signs cancel, so the
+// average stays ρ ⊗ ρ
+function pairWeights(t) {
+  const s = Math.sin(t) ** 2;
+  if (!(s <= 0.5 + 1e-15)) throw new RangeError("pairWeights: needs sin²t <= 1/2");
+  const m = 1 / (4 * (1 - s));
+  return { s, moved: m, fromUU: m * (1 - s), fromVV: m * s, perSign: m / 2 };
+}
 function savingAtAngle(p, t) {
   const s = Math.sin(t) ** 2;
   return -twoCopySlack(p, s) / (4 * (1 - s));
@@ -6193,7 +6538,20 @@ function wedgeRadius(k) {
   return Math.min(Math.PI / 2, (3 * m) / Math.pow(2 * k, 3));
 }
 
-return { LOG2_3, pStar, fieldEnd, oneSiteSlack, twoCopySpectrum, twoCopySlack, slackAtAngle, rankTwoCoefficient, wedgeCoefficient, wedgeModes, savingAtAngle, wedgeRadius };
+// the tilt below which the slack is negative (how far the soft range reaches from the product), searched on
+// a logarithmic grid from lo; null if the slack is not negative at lo
+function softEdge(p, lo = 1e-6, hi = Math.PI / 4) {
+  if (!(slackAtAngle(p, lo) < 0)) return null;
+  let prev = lo;
+  for (let k = 1; k <= 600; k++) {
+    const t = lo * Math.pow(hi / lo, k / 600);
+    if (slackAtAngle(p, t) >= 0) return bisect((x) => slackAtAngle(p, x), prev, t, 1e-13);
+    prev = t;
+  }
+  return hi;
+}
+
+return { LOG2_3, pStar, fieldEnd, oneSiteSlack, twoCopySpectrum, twoCopySlack, slackAtAngle, rankTwoCoefficient, wedgeCoefficient, wedgeModes, pairWeights, savingAtAngle, wedgeRadius, softEdge };
 })();
 
 const __m_view_soft = (() => {
@@ -6201,43 +6559,59 @@ const __m_view_soft = (() => {
 // from fluct.mjs or data.mjs.
 const { el, clear, size, path, linear, widthOf } = __m_svg;
 const { fx, sig } = __m_fmt;
-const { pStar, fieldEnd, slackAtAngle, rankTwoCoefficient, wedgeCoefficient, savingAtAngle, wedgeRadius } = __m_fluct;
+const { pStar, fieldEnd, slackAtAngle, rankTwoCoefficient, wedgeCoefficient, savingAtAngle, wedgeRadius, softEdge, pairWeights } = __m_fluct;
 const { DATA } = __m_data;
 
-const TILT = DATA.fluct.soft.angle;
 // a signed logarithmic scale, linear within a few thousandths of zero, so that a dip of a thousandth of a
 // bit is visible beside a full bit and a crossing of zero stays smooth
 const SYM = 0.003;
+// the tilt slider is logarithmic: u in [0, 1] gives t from 10⁻⁴ to π/4 (the pair can be mixed in while s = sin²t ≤ ½)
+const T_LO = 1e-4, T_HI = Math.PI / 4;
+const tiltOf = (u) => T_LO * Math.pow(T_HI / T_LO, u);
 const cbrt = (v) => Math.sign(v) * Math.log10(1 + Math.abs(v) / SYM);
 
 function initSoft(root) {
   const $ = (id) => root.querySelector("#" + id);
-  let p = +$("soft-p").value;
   const ps = pStar();
+  // the order: a slider value, or exactly p* or exactly 1 from a preset (p* is not on the slider's grid)
+  const st = { p: +$("soft-p").value, preset: null, t: tiltOf(+$("soft-t").value) };
   const draw = () => {
-    $("soft-p-out").textContent = fx(p, 3);
-    drawSlack($("v-soft").querySelector("svg"), p);
+    const p = st.preset === "star" ? ps : st.preset === "one" ? 1 : st.p;
+    $("soft-at-star").setAttribute("aria-pressed", String(st.preset === "star"));
+    $("soft-at-one").setAttribute("aria-pressed", String(st.preset === "one"));
+    $("soft-p-out").textContent = st.preset === "star" ? "p*" : fx(p, 3);
+    $("soft-t-out").innerHTML = sig(st.t, 2);
+    const edge = softEdge(p);
+    drawSlack($("v-soft").querySelector("svg"), p, st.t);
     drawCoefficients($("v-soft-coef").querySelector("svg"), p, ps);
-    const soft = p > ps;
-    const coef = p > 1 ? fx(rankTwoCoefficient(p), 3) : p === 1 ? "log" : "∞";
-    const save = savingAtAngle(p, TILT);
+    // soft: the slack is negative right next to the product, which holds for p* <= p <= p0 (Statement 4)
+    const soft = p >= ps && p <= fieldEnd();
+    const k = p > 1 ? rankTwoCoefficient(p) : null;
+    const coef = st.preset === "star" ? "0" : p > 1 ? fx(k, 3) : p === 1 ? "log" : "∞";
+    const sl = slackAtAngle(p, st.t), save = savingAtAngle(p, st.t), Wt = pairWeights(st.t);
     $("soft-read").innerHTML =
       `<div><dt>Coefficient of <i>t</i>²</dt><dd class="val">${coef}</dd></div>` +
-      `<div><dt>Soft above <i>p</i>*</dt><dd class="val">${fx(ps, 4)}</dd></div>` +
-      `<div><dt>At this order</dt><dd class="val ${soft ? "acc" : ""}">${soft ? "soft" : "stiff"}</dd></div>` +
-      `<div><dt>Saving per pair, tilt ${fx(TILT, 2)}</dt><dd class="val small">${save > 0 ? sig(save, 3) : "none"}</dd></div>`;
-    $("soft-cap").innerHTML = `<b>Fig. 9</b>  The rank-two example: one copy is <i>u</i> = |00⟩ or <i>v</i> = (|11⟩ + |22⟩ + |33⟩)/√3 with equal weights. Two copies are tilted from <i>uu</i> towards <i>vv</i> by the angle <i>t</i>. Height: the price of the tilted vector minus the mean-field price of its parts (the <i>slack</i>), on a scale that is linear near zero and logarithmic away from it. Below zero (accent) the tilted vector, mixed in with a little weight, makes two copies cheaper than mean field. At order ${fx(p, 3)} the coefficient of <i>t</i>² is ${p > 1 ? fx(rankTwoCoefficient(p), 4) : "infinite"}${p === 1 ? " (the entropy opens as <i>t</i>² log₂(1/<i>t</i>²))" : ""}. Blue: order 1, where the slack is the binary entropy of sin²<i>t</i>.`;
+      `<div><dt>Next to the product</dt><dd class="val ${soft ? "acc" : ""}">${soft ? "soft" : "stiff"}</dd></div>` +
+      `<div><dt>Slack negative for</dt><dd class="val small">${edge === null ? "no tilt" : edge >= T_HI ? "every tilt shown" : `<i>t</i> &lt; ${sig(edge, 2)}`}</dd></div>` +
+      `<div><dt>Slack at this tilt</dt><dd class="val small">${sig(sl, 3)}</dd></div>` +
+      `<div><dt>Saving per pair</dt><dd class="val small ${save > 0 ? "acc" : ""}">${save > 0 ? sig(save, 3) : "none"}</dd></div>`;
+    $("soft-cap").innerHTML = `<b>Fig. 9</b>  The rank-two example: one copy is <i>u</i> = |00⟩ or <i>v</i> = (|11⟩ + |22⟩ + |33⟩)/√3 with equal weights. Two copies are tilted from <i>uu</i> towards <i>vv</i> by the angle <i>t</i>: √(1 − <i>s</i>) <i>uu</i> ± √<i>s</i> <i>vv</i>, <i>s</i> = sin²<i>t</i>. Height: the price of the tilted vector minus the one-copy plane summed over both rungs (the <i>slack</i>), on a scale that is linear near zero and logarithmic away from it. Below zero (accent) mixing in the tilted pair makes two copies cheaper than mean field. How the pair is mixed in: take weight ${fx(Wt.moved, 4)} = 1/(4(1 − <i>s</i>)) from the product preparation’s atoms <i>uu</i> (all of its ¼) and <i>vv</i> (${fx(Wt.fromVV, 4)}), and give half of it to each sign. The two signs cancel each other’s coherence between <i>uu</i> and <i>vv</i>, so the average stays <i>ρ</i> ⊗ <i>ρ</i>; the price changes by that weight times the slack. At order ${st.preset === "star" ? "<i>p</i>*" : fx(p, 3)} the coefficient of <i>t</i>² is ${st.preset === "star" ? `exactly 0, and the next term, of order <i>t</i><sup>2<i>p</i>*</sup>, binds, but only very close to the product: on this ray the slack is negative for <i>t</i> below ${sig(edge, 2)}, by less than 10<sup>−10</sup> bits, far too little to see on this scale; set the tilt below ${sig(edge, 2)} and read it above` : p > 1 ? fx(k, 4) : "infinite"}${p === 1 ? " (the entropy opens as <i>t</i>² log₂(1/<i>t</i>²))" : ""}. Blue: order 1, where the slack is the binary entropy of sin²<i>t</i>.`;
     $("soft-coef-cap").innerHTML = `<b>Fig. 10</b>  The coefficient of <i>t</i>² against the order. Solid: the rank-two example; it crosses zero at <i>p</i>* = 2 ln 3/(2 ln 3 − 1) = ${fx(ps, 6)}, and the example binds next to the product from there up to <i>p</i>₀ = ${fx(fieldEnd(), 3)}. Dashed: two antisymmetric rungs (§6), <i>p</i>/(2(<i>p</i> − 1) ln 2), above ${fx(wedgeCoefficient(1e12), 3)} at every finite order; that product goes soft only at order ∞, which sees just the largest Schmidt weight. At order 1 both coefficients are infinite.`;
   };
-  $("soft-p").addEventListener("input", () => { p = +$("soft-p").value; draw(); });
+  $("soft-p").addEventListener("input", () => { st.p = +$("soft-p").value; st.preset = null; draw(); });
+  $("soft-t").addEventListener("input", () => { st.t = tiltOf(+$("soft-t").value); draw(); });
+  // a preset also moves the slider to the nearest step, so the two never disagree in what they show
+  const preset = (k, v) => { st.preset = st.preset === k ? null : k; if (st.preset) $("soft-p").value = String(v); st.p = +$("soft-p").value; draw(); };
+  $("soft-at-star").addEventListener("click", () => preset("star", ps));
+  $("soft-at-one").addEventListener("click", () => preset("one", 1));
   const radii = DATA.fluct.smooth.map((x) => x.radius);
-  $("soft-radii").innerHTML = `from ${sig(Math.min(...radii), 2)} to ${sig(Math.max(...radii), 2)} rad in the node’s examples (<span class="nd">${DATA.fluct.source}</span>)`;
+  $("soft-radii").innerHTML = `from ${sig(Math.min(...radii), 2)} to ${sig(Math.max(...radii), 2)} rad`;
   $("soft-wedge").textContent = `3/256 = ${fx(wedgeRadius(2), 5)}`;
   $("soft-p0").textContent = fx(fieldEnd(), 3);
   return draw;
 }
 
-function drawSlack(svg, p) {
+function drawSlack(svg, p, tilt) {
   const W = widthOf(svg), H = 230, x0 = 50, x1 = W - 16, y0 = 12, y1 = H - 40;
   clear(size(svg, W, H));
   const TMAX = Math.PI / 2;
@@ -6260,7 +6634,8 @@ function drawSlack(svg, p) {
   el("path", { d: curve(p), class: "leg", "stroke-width": 2 }, svg);
   el("text", { x: x0 + 6, y: y0 + 6, class: "small", text: "slack in bits" }, svg);
   el("text", { x: x1 - 4, y: y1 - 8, "text-anchor": "end", class: "acc small", text: "cheaper than mean field" }, svg);
-  el("circle", { cx: X(TILT), cy: Y(cbrt(slackAtAngle(p, TILT))), r: 5, class: "hollow" }, svg);
+  el("path", { d: `M${X(tilt)} ${y0}V${y1}`, class: "rule" }, svg);
+  el("circle", { cx: X(tilt), cy: Y(cbrt(slackAtAngle(p, tilt))), r: 5, class: "hollow" }, svg);
 }
 
 function drawCoefficients(svg, p, ps) {
@@ -6282,7 +6657,7 @@ function drawCoefficients(svg, p, ps) {
   line(rankTwoCoefficient, "leg");
   line(wedgeCoefficient, "leg dashed");
   el("text", { x: x1 - 4, y: Y(rankTwoCoefficient(PH)) + 18, "text-anchor": "end", class: "ink small", text: "rank-two example" }, svg);
-  el("text", { x: x1 - 4, y: Y(wedgeCoefficient(PH)) - 8, "text-anchor": "end", class: "ink small", text: "antisymmetric rungs" }, svg);
+  el("text", { x: x1 - 4, y: Y(wedgeCoefficient(PH)) - 16, "text-anchor": "end", class: "ink small", text: "antisymmetric rungs" }, svg);
   el("circle", { cx: X(ps), cy: Y(0), r: 4.5, class: "accfill" }, svg);
   el("text", { x: X(ps) - 8, y: Y(0) - 8, "text-anchor": "end", class: "acc small", text: "p*" }, svg);
   el("text", { x: x0 + 6, y: y0 + 6, class: "small", text: "coefficient of t² (bits)" }, svg);
@@ -6350,15 +6725,27 @@ function costAtHalf() { return Fhouse(0.5); } // E_C = E_F = F(1/2) on the house
 function bellRate(N) { return 1 - h2(0.25) / N; } // the Bell-product source, every n
 function lambdaStar() { return bisect((l) => sourceRate(l) - costAtHalf(), 0, 1, 1e-13); }
 
-return { fixedNCap, C0, pureLevel, blockOf, bellSource, flatSource, sourceRate, costAtHalf, bellRate, lambdaStar };
+// the lattice points (n, log₂N) = k·(n′, l′), k = 1, 2, …, on the ray of fixed γ = l/n through (n, l), with
+// (n′, l′) the reduced direction and n up to nMax: the finite readings whose limit is min(S, γ/2)
+function rayPoints(n, l, nMax = 400) {
+  if (!(Number.isInteger(n) && n >= 1 && Number.isInteger(l) && l >= 0)) throw new RangeError("rayPoints: integers n >= 1, l >= 0");
+  if (l === 0) return Array.from({ length: Math.min(40, nMax) }, (_, k) => ({ n: k + 1, l: 0 }));
+  let a = n, b = l;
+  while (b) [a, b] = [b, a % b];
+  const dn = n / a, dl = l / a, out = [];
+  for (let k = 1; k * dn <= nMax; k++) out.push({ n: k * dn, l: k * dl });
+  return out;
+}
+
+return { fixedNCap, C0, pureLevel, blockOf, bellSource, flatSource, sourceRate, costAtHalf, bellRate, lambdaStar, rayPoints };
 })();
 
 const __m_view_two = (() => {
 // view-two.mjs: drawing and interaction for demo 8 (two large numbers). No mathematics: every number
 // comes from bosons.mjs or data.mjs.
-const { el, rich, clear, size, path, linear, widthOf } = __m_svg;
-const { fx, frac } = __m_fmt;
-const { pureLevel, sourceRate, costAtHalf, bellRate, lambdaStar } = __m_bosons;
+const { el, rich, clear, size, path, linear, logScale, widthOf, grip } = __m_svg;
+const { fx, frac, up, down } = __m_fmt;
+const { pureLevel, sourceRate, costAtHalf, bellRate, lambdaStar, rayPoints } = __m_bosons;
 const { DATA } = __m_data;
 
 const NMAX = 40, LMAX = 80;
@@ -6377,13 +6764,14 @@ function initTwo(root) {
       `<div><dt>Sites <i>n</i></dt><dd class="val">${st.n}</dd></div>` +
       `<div><dt>Bosons <i>N</i></dt><dd class="val">2<sup>${st.l}</sup></dd></div>` +
       `<div><dt><i>γ</i> = log₂<i>N</i>/<i>n</i></dt><dd class="val">${fx(P.gamma, 2)}</dd></div>` +
-      `<div><dt>Yield per site, at most</dt><dd class="val">${fx(P.upper, 3)}</dd></div>` +
-      `<div><dt>Limit min(<i>S</i>, <i>γ</i>/2)</dt><dd class="val acc">${fx(P.limit, 3)}</dd></div>`;
-    $("two-cap").innerHTML = `<b>Fig. 11</b>  A pure rung of entanglement <i>S</i> = ${fx(st.S, 2)}, <i>n</i> sites, <i>N</i> bosons. Shading: the limiting yield per site min(<i>S</i>, <i>γ</i>/2) along rays of fixed <i>γ</i> (darker is more). Above the dashed line log₂<i>N</i> = 2<i>Sn</i> the bosons recover the full entanglement; below it they recover only <i>γ</i>/2. Going up first (bosons, then sites) gives <i>S</i>; going right first (sites, then bosons) gives 0. At the ring the proved upper bound per site is ${fx(P.upper, 3)}${P.lowerBell !== null ? `, and for a Bell rung the proved lower bound is ${fx(P.lowerBell, 3)}` : ""}. Drag the ring or use the arrow keys.`;
+      `<div><dt>Here, yield per site at most</dt><dd class="val">${up(P.upper, 3)}</dd></div>` +
+      `<div><dt>Limit on the ray, min(<i>S</i>, <i>γ</i>/2)</dt><dd class="val acc">${fx(P.limit, 3)}</dd></div>`;
+    $("two-cap").innerHTML = `<b>Fig. 11</b>  A pure rung of entanglement <i>S</i> = ${fx(st.S, 2)}, <i>n</i> sites, <i>N</i> bosons. Shading: the <i>limit</i> of the yield per site, min(<i>S</i>, <i>γ</i>/2), along the ray of fixed <i>γ</i> through each point (key at the top left). Above the dashed line log₂<i>N</i> = 2<i>Sn</i> the limit is the full entanglement; below it, only <i>γ</i>/2. Going up first (bosons, then sites) gives <i>S</i>; going right first (sites, then bosons) gives 0. The finite reading at the ring is lower: the proved upper bound per site there is ${up(P.upper, 3)}${P.lowerBell !== null ? `, and for a Bell rung the proved lower bound is ${down(P.lowerBell, 3)}` : ""}. Below: the finite readings at the points of the ray through the ring (small dots on the plane), against the limit. Drag the ring or use the arrow keys.`;
+    drawRay($("v-two-ray").querySelector("svg"), st);
     drawSources($("v-src").querySelector("svg"), st.lam, lstar);
     $("src-l-out").textContent = fx(st.lam, 3);
     const r = sourceRate(st.lam);
-    $("src-cap").innerHTML = `<b>Fig. 12</b>  Distillation from blocks of two bosons, one use each, of the house state at <i>s</i> = ½ (sh-rates-2, Statement 6(ix)). A source is a preparation of the one-boson state; mixing the Bell-product source (weight <i>λ</i>) with the two-ray chord source changes the rate but not the state. At <i>λ</i> = ${fx(st.lam, 3)} the rate is ${fx(r, 4)} per use per boson; the cost <i>E</i><sub>C</sub> = ${fx(costAtHalf(), 4)} (accent) is reached exactly at <i>λ</i>* = ${fx(lstar, 6)}, and the Bell-product source alone gives ${fx(bellRate(2), 4)}, above it.`;
+    $("src-cap").innerHTML = `<b>Fig. 12</b>  Distillation from blocks of two bosons, one use each, of the house state at <i>s</i> = ½ (sh-rates-2, Statement 6(ix)). A source is a preparation of the one-boson state: the chord source draws the two chord rays <i>u</i>, <i>v</i> with weight ½ each; the Bell-product source draws Φ<sup>+</sup> with weight ¾ and Φ<sup>−</sup> with weight ¼. Mixing them (weight <i>λ</i> on Bell) changes the rate but not the state. At <i>λ</i> = ${fx(st.lam, 3)} the rate is ${fx(r, 4)} per use per boson; the cost <i>E</i><sub>C</sub> = ${fx(costAtHalf(), 4)} (accent) is reached exactly at <i>λ</i>* = ${fx(lstar, 6)}, and the Bell-product source alone gives ${fx(bellRate(2), 4)}, above it. These are distillation rates, not Schur yields: with two bosons each irreducible representation of the swap has dimension one, so the Schur yield of a two-boson block is 0.`;
   };
   const fromEvent = (e) => {
     const r = svg.getBoundingClientRect(), vb = svg.viewBox.baseVal;
@@ -6391,10 +6779,11 @@ function initTwo(root) {
   };
   let drag = false;
   const move = (e) => { const p = fromEvent(e); st.n = p.n; st.l = p.l; draw(); };
-  svg.addEventListener("pointerdown", (e) => { drag = true; svg.setPointerCapture(e.pointerId); move(e); });
-  svg.addEventListener("pointermove", (e) => { if (drag) move(e); });
-  svg.addEventListener("pointerup", () => { drag = false; });
-  svg.addEventListener("pointercancel", () => { drag = false; });
+  // on the figure, so that a drag starting on the HTML grip over the ring counts too
+  fig.addEventListener("pointerdown", (e) => { drag = true; fig.setPointerCapture(e.pointerId); move(e); });
+  fig.addEventListener("pointermove", (e) => { if (drag) move(e); });
+  fig.addEventListener("pointerup", () => { drag = false; });
+  fig.addEventListener("pointercancel", () => { drag = false; });
   fig.addEventListener("keydown", (e) => {
     const k = { ArrowRight: [1, 0], ArrowLeft: [-1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[e.key];
     if (!k) return;
@@ -6437,17 +6826,29 @@ function drawPlane(svg, st) {
   el("text", { x: X(NMAX) - 4, y: Y(4) - 4, "text-anchor": "end", class: "ink small", text: "sites first → 0" }, svg);
   el("text", { x: X(0.6), y: Y(LMAX) + 18, class: "ink small", text: "bosons first → S" }, svg);
   const cx = X(st.n), cy = Y(st.l);
+  // the lattice points on the ray through the ring, drawn in the lower figure
+  for (const q of rayPoints(st.n, st.l)) if (q.n <= NMAX && q.l <= LMAX) el("circle", { cx: X(q.n), cy: Y(q.l), r: 1.8, class: "dot" }, svg);
+  // the key of the shading
+  const kx = x0 + 14, ky = y0 + 34; // under "bosons first", where the shading is uniform
+  el("rect", { x: kx - 8, y: ky - 4, width: 126, height: 62, class: "fpaper" }, svg);
+  rich(svg, kx, ky + 8, ["limit per site"], { class: "small" });
+  [[0, "0"], [0.5, "S/2"], [1, "S"]].forEach(([v, t], i) => {
+    el("rect", { x: kx + i * 38, y: ky + 16, width: 16, height: 14, class: "f1", "fill-opacity": (0.5 * v).toFixed(3) }, svg);
+    el("rect", { x: kx + i * 38, y: ky + 16, width: 16, height: 14, class: "rule" }, svg);
+    el("text", { x: kx + i * 38 + 8, y: ky + 46, "text-anchor": "middle", class: "small", text: t }, svg);
+  });
   el("circle", { cx, cy, r: 9, class: "hollow handle" }, svg);
   el("circle", { cx, cy, r: 2, class: "dot" }, svg);
+  grip(svg, cx, cy);
   return (x, y) => ({ n: Math.max(1, Math.min(NMAX, Math.round(X.invert(x)))), l: Math.max(0, Math.min(LMAX, Math.round(Y.invert(y)))) });
 }
 
 function drawSources(svg, lam, lstar) {
   const W = widthOf(svg), H = 190, x0 = 50, x1 = W - 20, y0 = 14, y1 = H - 40;
   clear(size(svg, W, H));
-  const X = linear(0, 1, x0, x1), Y = linear(0.25, 0.65, y1, y0);
+  const X = linear(0, 1, x0, x1), Y = linear(0.15, 0.65, y1, y0);
   el("path", { d: `M${x0} ${y0}V${y1}H${x1}`, class: "axis" }, svg);
-  for (const v of [0.3, 0.4, 0.5, 0.6]) { el("path", { d: `M${x0 - 4} ${Y(v)}H${x0}`, class: "axis" }, svg); el("text", { x: x0 - 7, y: Y(v) + 4, "text-anchor": "end", class: "small", text: fx(v, 1) }, svg); }
+  for (const v of [0.2, 0.3, 0.4, 0.5, 0.6]) { el("path", { d: `M${x0 - 4} ${Y(v)}H${x0}`, class: "axis" }, svg); el("text", { x: x0 - 7, y: Y(v) + 4, "text-anchor": "end", class: "small", text: fx(v, 1) }, svg); }
   for (const v of [0, 0.5, 1]) el("text", { x: X(v), y: y1 + 17, "text-anchor": "middle", class: "small", text: fx(v, 1) }, svg);
   el("text", { x: x1, y: y1 + 32, "text-anchor": "end", class: "small", text: "weight λ of the Bell-product source" }, svg);
   const ec = costAtHalf();
@@ -6455,11 +6856,31 @@ function drawSources(svg, lam, lstar) {
   rich(svg, x0 + 6, Y(ec) - 6, ["cost ", { t: "E", it: true }, { t: "C", sub: true }], { class: "acc small" });
   const pts = Array.from({ length: 101 }, (_, i) => [X(i / 100), Y(sourceRate(i / 100))]);
   el("path", { d: path(pts), class: "leg" }, svg);
-  el("text", { x: X(0) + 6, y: Y(sourceRate(0)) + 16, class: "ink small", text: "chord source" }, svg);
-  el("text", { x: X(1) - 6, y: Y(sourceRate(1)) + 18, "text-anchor": "end", class: "ink small", text: "Bell-product source" }, svg);
+  el("text", { x: X(0) + 6, y: Y(sourceRate(0)) + 24, class: "ink small", text: "chord: u, v (½ each)" }, svg);
+  el("text", { x: X(1) - 14, y: Y(sourceRate(1)) - 2, "text-anchor": "end", class: "ink small", text: "Bell: Φ⁺ (¾), Φ⁻ (¼)" }, svg);
   el("circle", { cx: X(lstar), cy: Y(ec), r: 4.5, class: "accfill" }, svg);
   el("path", { d: `M${X(lstar)} ${Y(ec)}V${y1}`, class: "rule" }, svg);
   el("circle", { cx: X(lam), cy: Y(sourceRate(lam)), r: 6, class: "hollow" }, svg);
+}
+
+function drawRay(svg, st) {
+  const W = widthOf(svg), H = 180, x0 = 46, x1 = W - 16, y0 = 18, y1 = H - 40;
+  clear(size(svg, W, H));
+  const pts = rayPoints(st.n, st.l).map((q) => ({ ...q, ...pureLevel(st.S, q.n, q.l) }));
+  const nTop = Math.max(10, pts[pts.length - 1].n);
+  const X = logScale(1, nTop, x0, x1), Y = linear(0, 1.05, y1, y0);
+  el("path", { d: `M${x0} ${y0}V${y1}H${x1}`, class: "axis" }, svg);
+  for (const v of [0, 0.5, 1]) { el("path", { d: `M${x0 - 4} ${Y(v)}H${x0}`, class: "axis" }, svg); el("text", { x: x0 - 7, y: Y(v) + 4, "text-anchor": "end", class: "small", text: fx(v, 1) }, svg); }
+  for (const v of [1, 10, 100, 400]) if (v <= nTop) { el("path", { d: `M${X(v)} ${y1}v4`, class: "axis" }, svg); el("text", { x: X(v), y: y1 + 17, "text-anchor": "middle", class: "small", text: String(v) }, svg); }
+  el("text", { x: x1, y: y1 + 32, "text-anchor": "end", class: "small", text: "sites n along the ray (log scale)" }, svg);
+  el("text", { x: x0 + 6, y: y0 - 4, class: "small", text: "yield per site" }, svg);
+  const lim = pts[0].limit;
+  el("path", { d: `M${x0} ${Y(lim)}H${x1}`, class: "accline" }, svg);
+  el("text", { x: x1 - 4, y: Y(lim) - 7, "text-anchor": "end", class: "acc small", text: `limit ${fx(lim, 3)}` }, svg);
+  for (const q of pts) el("circle", { cx: X(q.n), cy: Y(q.upper), r: 2.4, class: "dot" }, svg);
+  if (st.S === 1) for (const q of pts) el("circle", { cx: X(q.n), cy: Y(q.lowerBell), r: 2.6, class: "hollow" }, svg);
+  el("text", { x: x1 - 4, y: y1 - 8, "text-anchor": "end", class: "ink small", text: st.S === 1 ? "proved cap (dots), Bell floor (rings)" : "proved cap per site (dots)" }, svg);
+  el("circle", { cx: X(st.n), cy: Y(pureLevel(st.S, st.n, st.l).upper), r: 6, class: "hollow" }, svg);
 }
 
 return { initTwo };
@@ -6476,6 +6897,8 @@ const __m_chain = (() => {
 //   reflected: site j with site 1 - j (the same radius on the two sides);
 //   shells:    on each side separately, for s = 3^k, radius s + i with radius 2s + i, 0 <= i < s.
 // Windows: centred [1 - m, m] (length 2m) or one-sided [1, m] (length m).
+const { h2, rng } = __m_num;
+const { dial, chord } = __m_ladder;
 
 function partnerRadius(kind, r) {
   if (!(Number.isInteger(r) && r >= 1)) throw new RangeError("partnerRadius: r is a positive integer");
@@ -6521,15 +6944,67 @@ function shellCutsPerSide(m) {
   return Math.min(m - s + 1, 3 * s - 1 - m);
 }
 
-return { partnerRadius, pairs, windowEntropy, shellCutsPerSide };
+// ── Preparations of one target (mc-infinite, Statements 2–3) ─────────────────────────────────────────
+// The target is the house state ρ_s = (I + sX)/2 on every rung of an infinite ladder (s = 0.6 on the page),
+// whose cost is E_C = F(s). Three preparations, each drawing blocks independently:
+//   chord:  each rung the chord ray u or v, weight ½ each; Alice's entropy F(s) per rung;
+//   bell:   each rung Φ⁺ = (|00⟩ + |11⟩)/√2 with weight (1 + s)/2 or Φ⁻ with weight (1 − s)/2; one bit each;
+//   dial:   rungs (2k − 1, 2k) together, one of the atoms of the §1 dial at angle t (they entangle the pair).
+// Each atom lists its weight, Alice's entropy on the whole block (cost) and on the block's first rung (first).
+function prepAtoms(kind, s, t = Math.PI / 4) {
+  if (!(s >= 0 && s <= 1)) throw new RangeError("prepAtoms: s in [0, 1]");
+  if (kind === "chord") {
+    // the Schmidt weights of a chord ray are the squares of its two amplitudes
+    const { u, v } = chord(s), cu = h2(u[0] * u[0]), cv = h2(v[0] * v[0]);
+    return { block: 1, atoms: [{ w: 0.5, label: "u", cost: cu, first: cu }, { w: 0.5, label: "v", cost: cv, first: cv }] };
+  }
+  if (kind === "bell") return { block: 1, atoms: [{ w: (1 + s) / 2, label: "+", cost: 1, first: 1 }, { w: (1 - s) / 2, label: "−", cost: 1, first: 1 }] };
+  if (kind === "dial") {
+    const D = dial(s, t);
+    return { block: 2, atoms: D.atoms.map((a, i) => ({ w: a.p, label: String(i + 1), cost: a.cost, first: a.S1, entangled: a.entangled })).filter((a) => a.w > 0) };
+  }
+  throw new RangeError("prepAtoms: kind is chord, bell or dial");
+}
+// the mean entropy per rung of a preparation: its limit for almost every draw (independent blocks)
+function prepMean(kind, s, t) {
+  const P = prepAtoms(kind, s, t);
+  return P.atoms.reduce((a, x) => a + x.w * x.cost, 0) / P.block;
+}
+// one draw: the atom index of each block covering rungs 1..L, from a seeded generator
+function drawBlocks(kind, s, t, L, seed) {
+  const P = prepAtoms(kind, s, t), R = rng(seed), out = [];
+  for (let k = 0; k * P.block < L; k++) {
+    let u = R(), i = 0;
+    while (i < P.atoms.length - 1 && u >= P.atoms[i].w) { u -= P.atoms[i].w; i++; }
+    out.push(i);
+  }
+  return out;
+}
+// Alice's entropy per rung on the windows [1, m], m = 1..L, for one draw: whole blocks add their cost, a
+// block cut by the window's right end adds the entropy of its first rung
+function drawDensities(kind, s, t, blocks, L) {
+  const P = prepAtoms(kind, s, t), out = [];
+  let whole = 0;
+  for (let m = 1; m <= L; m++) {
+    const k = Math.floor((m - 1) / P.block), inBlock = m - k * P.block;
+    const a = P.atoms[blocks[k]];
+    if (inBlock === P.block) { whole += a.cost; out.push(whole / m); }
+    else out.push((whole + a.first) / m);
+  }
+  return out;
+}
+
+return { partnerRadius, pairs, windowEntropy, shellCutsPerSide, prepAtoms, prepMean, drawBlocks, drawDensities };
 })();
 
 const __m_view_chain = (() => {
 // view-chain.mjs: drawing and interaction for demo 9 (the infinite chain). No mathematics: every number
 // comes from chain.mjs.
-const { el, clear, size, path, linear, logScale, widthOf } = __m_svg;
+const { el, rich, clear, size, path, linear, logScale, widthOf } = __m_svg;
 const { fx } = __m_fmt;
-const { pairs, windowEntropy } = __m_chain;
+const { pairs, windowEntropy, prepAtoms, prepMean, drawBlocks, drawDensities } = __m_chain;
+const { Fhouse } = __m_num;
+const { chord } = __m_ladder;
 
 const MMAX = 243;
 const signed = (k) => (k < 0 ? "−" + -k : String(k));
@@ -6543,16 +7018,18 @@ function initChain(root) {
     const w = windowEntropy(st.kind, st.win, st.m);
     drawLine($("v-chain").querySelector("svg"), st, w);
     drawDensity($("v-chain-plot").querySelector("svg"), st);
-    $("ch-cap").innerHTML = `<b>Fig. 13</b>  Alice’s qubits on a line (site 1 is just right of the middle mark); each arc is a Bell pair, of a kind drawn at random; Bob’s qubits are all |0⟩. The window ${st.win === "centred" ? `[${signed(1 - st.m)}, ${st.m}]` : `[1, ${st.m}]`} cuts ${w.cuts} pairs (accent), so Alice’s entropy there is ${w.cuts} bits over ${w.length} sites: density ${fx(w.density, 3)}. Below: the density for every radius up to ${MMAX}; the ring is the window above. The cost of this state is 0, and the theorem bounds the least <i>upper</i> density: a single preparation may swing.`;
+    $("ch-cap").innerHTML = `<b>Fig. 13</b>  Alice’s qubits on a line (site 1 is just right of the middle mark); each arc is a Bell pair, of a kind drawn at random; Bob’s qubits are all |0⟩. The window ${st.win === "centred" ? `[${signed(1 - st.m)}, ${st.m}]` : `[1, ${st.m}]`} cuts ${w.cuts} pairs (accent), so Alice’s entropy there is ${w.cuts} bits over ${w.length} sites: density ${fx(w.density, 3)}. Below: the density for every radius up to ${MMAX}; the ring is the window above.${st.kind === "shell" && st.win === "centred" ? ` In the shell from ${shellStart(st.m)} the density peaks at ${shellStart(st.m)}/${2 * shellStart(st.m) - 1} (radius ${2 * shellStart(st.m) - 1}) and is 0 at radius ${3 * shellStart(st.m) - 1}.` : ""} The cost of this state is 0, and the theorem bounds the least <i>upper</i> density: a single preparation may swing.`;
   };
   $("ch-shell").addEventListener("click", () => { st.kind = "shell"; draw(); });
   $("ch-reflect").addEventListener("click", () => { st.kind = "reflect"; draw(); });
   $("ch-centred").addEventListener("click", () => { st.win = "centred"; draw(); });
   $("ch-onesided").addEventListener("click", () => { st.win = "one-sided"; draw(); });
   $("ch-m").addEventListener("input", () => { st.m = +$("ch-m").value; draw(); });
-  return draw;
+  const drawPrep = initPrep(root);
+  return () => { draw(); drawPrep(); };
 }
 
+function shellStart(m) { let s = 1; while (3 * s - 1 < m) s *= 3; return s; }
 function shownRadius(m) { let s = 1; while (3 * s - 1 < m) s *= 3; return Math.max(8, 3 * s - 1); }
 
 function drawLine(svg, st, w) {
@@ -6595,6 +7072,83 @@ function drawDensity(svg, st) {
   el("circle", { cx: X(st.m), cy: Y(windowEntropy(st.kind, st.win, st.m).density), r: 5.5, class: "hollow" }, svg);
 }
 
+// ── preparations of the house chain at s = 0.6 ───────────────────────────────────────────────────────
+const S_PREP = 0.6, T_DIAL = Math.PI / 4, L_PREP = 240, DRAWS = 5;
+const PREP = {
+  chord: { by: "chord draws", what: "each rung the chord ray <i>u</i> or <i>v</i> of §1, weight ½ each" },
+  bell: { by: "Bell-sign draws", what: "each rung Φ<sup>+</sup> with weight (1 + <i>s</i>)/2 = 0.8 or Φ<sup>−</sup> with weight (1 − <i>s</i>)/2 = 0.2" },
+  dial: { by: "dialled pairs", what: "rungs 1–2, 3–4, … each a two-rung atom of the §1 dial at <i>t</i> = π/4, with the weights of Fig. 1" },
+};
+function initPrep(root) {
+  const $ = (id) => root.querySelector("#" + id);
+  const st = { kind: "chord", seed: 1 };
+  const draw = () => {
+    for (const k of Object.keys(PREP)) $("pr-" + k).setAttribute("aria-pressed", String(st.kind === k));
+    const runs = Array.from({ length: DRAWS }, (_, i) => {
+      const blocks = drawBlocks(st.kind, S_PREP, T_DIAL, L_PREP, 1000 * st.seed + i);
+      return { blocks, dens: drawDensities(st.kind, S_PREP, T_DIAL, blocks, L_PREP) };
+    });
+    const ec = Fhouse(S_PREP), mean = prepMean(st.kind, S_PREP, T_DIAL);
+    drawStrip($("v-prep-strip").querySelector("svg"), st.kind, runs[0].blocks);
+    drawPrepPlot($("v-prep").querySelector("svg"), runs, mean, ec);
+    const last = runs[0].dens[L_PREP - 1];
+    $("pr-read").innerHTML =
+      `<div><dt>Cost <i>E</i><sub>C</sub> = <i>F</i>(0.6)</dt><dd class="val acc">${fx(ec, 4)}</dd></div>` +
+      `<div><dt>This preparation, mean per rung</dt><dd class="val">${fx(mean, 4)}</dd></div>` +
+      `<div><dt>This draw, first ${L_PREP} rungs</dt><dd class="val">${fx(last, 4)}</dd></div>`;
+    const P = PREP[st.kind], A = prepAtoms(st.kind, S_PREP, T_DIAL).atoms;
+    const flat = A.every((a) => Math.abs(a.cost - ec) < 1e-12), w0 = chord(S_PREP).u[0] ** 2;
+    $("pr-cap").innerHTML = `<b>Fig. 13b</b>  The house state at <i>s</i> = 0.6 on every rung, prepared by ${P.by}: ${P.what}. Every preparation here has the same average, <i>ρ<sub>s</sub></i> on each rung independently. Above: the first rungs of one draw. Below: Alice’s entropy per rung on the first <i>m</i> rungs, for ${DRAWS} draws (the first drawn heavier, the others thin); dashed, the preparation’s mean ${fx(mean, 4)}, which almost every draw approaches; accent, the cost ${fx(ec, 4)}. ${flat ? `Each chord ray has Schmidt weights ${fx(w0, 1)} and ${fx(1 - w0, 1)}, so entropy exactly the cost: every draw, the mean and the cost lie on one line. This preparation attains the cost: it is a minimiser.` : `This preparation pays ${fx(mean - ec, 4)} per rung more than the least.`}`;
+  };
+  for (const k of Object.keys(PREP)) $("pr-" + k).addEventListener("click", () => { st.kind = k; draw(); });
+  $("pr-again").addEventListener("click", () => { st.seed += 1; draw(); });
+  return draw;
+}
+
+function drawStrip(svg, kind, blocks) {
+  const W = widthOf(svg), H = 92, x0 = 12, x1 = W - 12;
+  clear(size(svg, W, H));
+  const P = prepAtoms(kind, S_PREP, T_DIAL);
+  const n = Math.max(8, Math.min(24, Math.floor((x1 - x0) / 26) & ~1));
+  const step = (x1 - x0) / n, yA = 30, yB = 66;
+  el("path", { d: `M${x0} ${yA}H${x1}M${x0} ${yB}H${x1}`, class: "leg" }, svg);
+  for (let j = 0; j < n; j++) {
+    const x = x0 + (j + 0.5) * step, k = Math.floor(j / P.block), a = P.atoms[blocks[k]];
+    el("path", { d: `M${x} ${yA}V${yB}`, class: "rung" }, svg);
+    el("circle", { cx: x, cy: yA, r: 2.8, class: "dot" }, svg);
+    el("circle", { cx: x, cy: yB, r: 2.8, class: "dot" }, svg);
+    if (j % P.block === 0) {
+      const xm = P.block === 2 ? x + step / 2 : x;
+      el("text", { x: xm, y: yA - 10, "text-anchor": "middle", class: "serif small ink", text: a.label }, svg);
+      if (P.block === 2 && a.entangled) {
+        const mid = (yA + yB) / 2;
+        el("path", { d: `M${x} ${mid}C${x + 6} ${mid - 14},${x + step - 6} ${mid - 14},${x + step} ${mid}`, class: "c3" }, svg);
+      }
+    }
+  }
+  el("text", { x: x1, y: H - 4, "text-anchor": "end", class: "small", text: kind === "dial" ? "atom number of each pair of rungs; a curve: the atom entangles them" : "the atom drawn on each rung" }, svg);
+}
+
+function drawPrepPlot(svg, runs, mean, ec) {
+  const W = widthOf(svg), H = 200, x0 = 46, x1 = W - 16, y0 = 14, y1 = H - 40;
+  clear(size(svg, W, H));
+  const X = logScale(1, L_PREP, x0, x1), Y = linear(0, 1.1, y1, y0);
+  el("path", { d: `M${x0} ${y0}V${y1}H${x1}`, class: "axis" }, svg);
+  for (const v of [0, 0.5, 1]) { el("path", { d: `M${x0 - 4} ${Y(v)}H${x0}`, class: "axis" }, svg); el("text", { x: x0 - 7, y: Y(v) + 4, "text-anchor": "end", class: "small", text: fx(v, 1) }, svg); }
+  for (const v of [1, 10, 100, L_PREP]) { el("path", { d: `M${X(v)} ${y1}v4`, class: "axis" }, svg); el("text", { x: X(v), y: y1 + 17, "text-anchor": "middle", class: "small", text: String(v) }, svg); }
+  el("text", { x: x1, y: y1 + 32, "text-anchor": "end", class: "small", text: "rungs m in the window (log scale)" }, svg);
+  el("path", { d: `M${x0} ${Y(mean)}H${x1}`, class: "leg dashed" }, svg);
+  if (Math.abs(mean - ec) > 0.03) el("text", { x: x1 - 4, y: Y(mean) - 7, "text-anchor": "end", class: "ink small", text: "mean of this preparation" }, svg);
+  runs.slice().reverse().forEach((r, i) => {
+    const first = i === runs.length - 1;
+    el("path", { d: path(r.dens.map((v, m) => [X(m + 1), Y(v)])), class: first ? "leg" : "axis", "stroke-width": first ? 1.6 : 0.8 }, svg);
+  });
+  // the cost last, so that it stays visible where a minimiser's draws lie on it
+  el("path", { d: `M${x0} ${Y(ec)}H${x1}`, class: "accline" }, svg);
+  rich(svg, x1 - 4, Y(ec) + 16, ["cost ", { t: "E", it: true }, { t: "C", sub: true }], { "text-anchor": "end", class: "acc small" });
+  el("text", { x: x0 + 6, y: y0 + 4, class: "small", text: "Alice’s entropy per rung" }, svg);
+}
+
 return { initChain };
 })();
 
@@ -6633,7 +7187,7 @@ const __m_view_fail = (() => {
 // number comes from flags.mjs or data.mjs; the literature sizes are quoted, with their sources, from
 // nodes/mc-meanfield.md (cited, not computed).
 const { el, clear, size, path, linear, widthOf } = __m_svg;
-const { fx } = __m_fmt;
+const { fx, down } = __m_fmt;
 const { flagWords, lowerBound } = __m_flags;
 const { DATA } = __m_data;
 
@@ -6646,8 +7200,8 @@ function initFail(root) {
     drawMosaic($("v-flags").querySelector("svg"), p, W);
     $("fl-read").innerHTML =
       `<div><dt>Unlike words</dt><dd class="val">${fx(W[1].prob + W[2].prob, 3)}</dd></div>` +
-      `<div><dt>Saving per site, at least</dt><dd class="val acc">${fx(lowerBound(p), 3)} Δ</dd></div>`;
-    $("fl-cap").innerHTML = `<b>Fig. 14</b>  Two copies of the flagged state: the flag word is <i>αα</i>, <i>αβ</i>, <i>βα</i> or <i>ββ</i> with the areas shown. Alice can read the flags for free, so the price of two copies is the average of the four words’ prices. Each unlike word saves Δ for its block of two sites; the like words save 2<i>b</i><sub>2</sub>(<i>α</i>) and 2<i>b</i><sub>2</sub>(<i>β</i>) ≥ 0. So <i>b</i><sub>2</sub> ≥ <i>p</i>(1 − <i>p</i>)Δ = ${fx(lowerBound(p), 3)} Δ, largest at <i>p</i> = ½. The curve ${widthOf($("v-flags").querySelector("svg")) < 460 ? "below the squares" : "on the right"} is that bound.`;
+      `<div><dt>Saving per site, at least</dt><dd class="val acc">${down(lowerBound(p), 3)} Δ</dd></div>`;
+    $("fl-cap").innerHTML = `<b>Fig. 14</b>  Two copies of the flagged state: the flag word is <i>αα</i>, <i>αβ</i>, <i>βα</i> or <i>ββ</i> with the areas shown. Alice can read the flags for free, so the price of two copies is the average of the four words’ prices. Each unlike word saves Δ for its block of two sites; the like words save 2<i>b</i><sub>2</sub>(<i>α</i>) and 2<i>b</i><sub>2</sub>(<i>β</i>) ≥ 0. So <i>b</i><sub>2</sub> ≥ <i>p</i>(1 − <i>p</i>)Δ ≥ ${down(lowerBound(p), 3)} Δ, largest at <i>p</i> = ½. The curve ${widthOf($("v-flags").querySelector("svg")) < 460 ? "below the squares" : "on the right"} is that bound.`;
   };
   $("fl-p").addEventListener("input", () => { p = +$("fl-p").value; draw(); });
   const B = DATA.meanfield.bell;
@@ -6663,9 +7217,11 @@ function drawMosaic(svg, p, W) {
   clear(size(svg, width, H));
   const x0 = narrow ? (width - side) / 2 : 30, y0 = 28;
   const a = side * p;
+  // copy 1 runs across (α, then β) and copy 2 down (α, then β); a word is copy 1's flag, then copy 2's,
+  // so the top-right cell is βα and the bottom-left αβ
   const cells = [
-    [x0, y0, a, a, W[0], false], [x0 + a, y0, side - a, a, W[1], true],
-    [x0, y0 + a, a, side - a, W[2], true], [x0 + a, y0 + a, side - a, side - a, W[3], false],
+    [x0, y0, a, a, W[0], false], [x0 + a, y0, side - a, a, W[2], true],
+    [x0, y0 + a, a, side - a, W[1], true], [x0 + a, y0 + a, side - a, side - a, W[3], false],
   ];
   for (const [x, y, w, h, word, unlike] of cells) {
     if (w < 0.5 || h < 0.5) continue;
@@ -6679,6 +7235,9 @@ function drawMosaic(svg, p, W) {
   el("text", { x: x0 + a / 2, y: y0 - 8, "text-anchor": "middle", class: "small", text: p > 0.08 ? "α" : "" }, svg);
   el("text", { x: x0 + a + (side - a) / 2, y: y0 - 8, "text-anchor": "middle", class: "small", text: p < 0.92 ? "β" : "" }, svg);
   el("text", { x: x0 + side / 2, y: y0 + side + 20, "text-anchor": "middle", class: "small", text: "copy 1 →, copy 2 ↓" }, svg);
+  // the row labels: copy 2's flag
+  el("text", { x: x0 - 8, y: y0 + a / 2 + 4, "text-anchor": "end", class: "small", text: p > 0.08 ? "α" : "" }, svg);
+  el("text", { x: x0 - 8, y: y0 + a + (side - a) / 2 + 4, "text-anchor": "end", class: "small", text: p < 0.92 ? "β" : "" }, svg);
   // the bound p(1 - p) against p: to the right on a desk, below on a phone
   const [gx0, gx1, gy0, gy1] = narrow
     ? [44, width - 16, y0 + side + 72, H - 40]

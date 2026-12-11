@@ -15,7 +15,10 @@ export function pairPrices(J, m, n) {
   const EM2 = J > 0 ? leastSecondMoment(n, m) : n * n; // J < 0: put all weight on M = ±n
   const exact = (J * (EM2 - n)) / (n * (n - 1));
   const bound = Math.min(2, (6 * (2 + Math.SQRT2)) / n); // ‖h‖ = 1, d = 2, k = 2 in Statement 1
-  return { single, mixture, exact, gap: mixture - exact, bound };
+  // the components of the best mixture of powers: for J = −1, "all up" and "all down" with weights (1 ± m)/2;
+  // for J = +1, the single power of the prescribed state
+  const parts = J < 0 ? [{ z: 1, w: (1 + m) / 2 }, { z: -1, w: (1 - m) / 2 }] : [{ z: m, w: 1 }];
+  return { single, mixture, exact, gap: mixture - exact, bound, parts };
 }
 
 // least E[M^2] over laws on M in {-n, -n+2, …, n} with E[M] = n m: the lower convex envelope of M^2
@@ -163,6 +166,20 @@ export function compareWindow(E, J) {
   const S = E.states.map((v) => aliceEntropy(v, sorted));
   const sites = E.states.map((v) => sorted.reduce((a, j) => a + aliceEntropy(v, [j]), 0));
   return { k: sorted.length, diff, product: offProd < 1e-12, S, T: [sites[0] - S[0], sites[1] - S[1]] };
+}
+
+// the words of the code seen on the rungs J (letters in the order of J), with how often each occurs among
+// the code words, and whether every seen word has even parity (a parity check of the code lives on J)
+export function windowWords(E, J) {
+  const sorted = [...J].sort((a, b) => a - b);
+  const count = new Map();
+  for (const w of E.code) {
+    const x = sorted.map((j) => (w >> j & 1 ? "1" : "0")).join("");
+    count.set(x, (count.get(x) || 0) + 1);
+  }
+  const words = [...count.keys()].sort();
+  const even = words.every((x) => [...x].filter((c) => c === "1").length % 2 === 0);
+  return { words, counts: words.map((x) => count.get(x)), even };
 }
 
 // the first set of four rungs (in lexicographic order) on which the two ladders differ

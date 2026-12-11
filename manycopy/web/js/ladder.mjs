@@ -47,12 +47,15 @@ export function dial(s, t) {
     U.map((x, i) => -st * x + ct * Vp[i]),
     half(kron(v, v)),
   ];
+  // a column of zero weight is no atom (at s = 1 and t = π/4 the third column vanishes); it is kept as an
+  // empty slot so that the picture keeps four places, and it enters no average
   const atoms = cols.map((col) => {
     const p = col.reduce((a, x) => a + x * x, 0);
+    if (p < 1e-12) return { p: 0, empty: true, amp: null, S1: 0, S2: 0, cost: 0, T: 0, entangled: false };
     const n = Math.sqrt(p);
     return { p, amp: col.map((x) => x / n), ...rungStats(col) };
   });
-  const mean = (k) => atoms.reduce((a, at) => a + at.p * at[k], 0);
+  const mean = (k) => atoms.reduce((a, at) => (at.empty ? a : a + at.p * at[k]), 0);
   const free = mean("S1") + mean("S2");
   return { s, t, atoms, free, corr: mean("T"), cost: mean("cost"), product: 2 * Fhouse(s) };
 }
@@ -60,7 +63,7 @@ export function dial(s, t) {
 // the mean state of a list of atoms, as a 4x4 matrix on the logical words (to check it is rho_s ⊗ rho_s)
 export function meanState(atoms) {
   const M = Array.from({ length: 4 }, () => [0, 0, 0, 0]);
-  for (const a of atoms) for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) M[i][j] += a.p * a.amp[i] * a.amp[j];
+  for (const a of atoms) if (!a.empty) for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) M[i][j] += a.p * a.amp[i] * a.amp[j];
   return M;
 }
 export function houseSquared(s) {

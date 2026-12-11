@@ -2,7 +2,7 @@
 // number comes from flags.mjs or data.mjs; the literature sizes are quoted, with their sources, from
 // nodes/mc-meanfield.md (cited, not computed).
 import { el, clear, size, path, linear, widthOf } from "./svg.mjs";
-import { fx } from "./fmt.mjs";
+import { fx, down } from "./fmt.mjs";
 import { flagWords, lowerBound } from "./flags.mjs";
 import { DATA } from "./data.mjs";
 
@@ -15,8 +15,8 @@ export function initFail(root) {
     drawMosaic($("v-flags").querySelector("svg"), p, W);
     $("fl-read").innerHTML =
       `<div><dt>Unlike words</dt><dd class="val">${fx(W[1].prob + W[2].prob, 3)}</dd></div>` +
-      `<div><dt>Saving per site, at least</dt><dd class="val acc">${fx(lowerBound(p), 3)} Δ</dd></div>`;
-    $("fl-cap").innerHTML = `<b>Fig. 14</b>  Two copies of the flagged state: the flag word is <i>αα</i>, <i>αβ</i>, <i>βα</i> or <i>ββ</i> with the areas shown. Alice can read the flags for free, so the price of two copies is the average of the four words’ prices. Each unlike word saves Δ for its block of two sites; the like words save 2<i>b</i><sub>2</sub>(<i>α</i>) and 2<i>b</i><sub>2</sub>(<i>β</i>) ≥ 0. So <i>b</i><sub>2</sub> ≥ <i>p</i>(1 − <i>p</i>)Δ = ${fx(lowerBound(p), 3)} Δ, largest at <i>p</i> = ½. The curve ${widthOf($("v-flags").querySelector("svg")) < 460 ? "below the squares" : "on the right"} is that bound.`;
+      `<div><dt>Saving per site, at least</dt><dd class="val acc">${down(lowerBound(p), 3)} Δ</dd></div>`;
+    $("fl-cap").innerHTML = `<b>Fig. 14</b>  Two copies of the flagged state: the flag word is <i>αα</i>, <i>αβ</i>, <i>βα</i> or <i>ββ</i> with the areas shown. Alice can read the flags for free, so the price of two copies is the average of the four words’ prices. Each unlike word saves Δ for its block of two sites; the like words save 2<i>b</i><sub>2</sub>(<i>α</i>) and 2<i>b</i><sub>2</sub>(<i>β</i>) ≥ 0. So <i>b</i><sub>2</sub> ≥ <i>p</i>(1 − <i>p</i>)Δ ≥ ${down(lowerBound(p), 3)} Δ, largest at <i>p</i> = ½. The curve ${widthOf($("v-flags").querySelector("svg")) < 460 ? "below the squares" : "on the right"} is that bound.`;
   };
   $("fl-p").addEventListener("input", () => { p = +$("fl-p").value; draw(); });
   const B = DATA.meanfield.bell;
@@ -32,9 +32,11 @@ function drawMosaic(svg, p, W) {
   clear(size(svg, width, H));
   const x0 = narrow ? (width - side) / 2 : 30, y0 = 28;
   const a = side * p;
+  // copy 1 runs across (α, then β) and copy 2 down (α, then β); a word is copy 1's flag, then copy 2's,
+  // so the top-right cell is βα and the bottom-left αβ
   const cells = [
-    [x0, y0, a, a, W[0], false], [x0 + a, y0, side - a, a, W[1], true],
-    [x0, y0 + a, a, side - a, W[2], true], [x0 + a, y0 + a, side - a, side - a, W[3], false],
+    [x0, y0, a, a, W[0], false], [x0 + a, y0, side - a, a, W[2], true],
+    [x0, y0 + a, a, side - a, W[1], true], [x0 + a, y0 + a, side - a, side - a, W[3], false],
   ];
   for (const [x, y, w, h, word, unlike] of cells) {
     if (w < 0.5 || h < 0.5) continue;
@@ -48,6 +50,9 @@ function drawMosaic(svg, p, W) {
   el("text", { x: x0 + a / 2, y: y0 - 8, "text-anchor": "middle", class: "small", text: p > 0.08 ? "α" : "" }, svg);
   el("text", { x: x0 + a + (side - a) / 2, y: y0 - 8, "text-anchor": "middle", class: "small", text: p < 0.92 ? "β" : "" }, svg);
   el("text", { x: x0 + side / 2, y: y0 + side + 20, "text-anchor": "middle", class: "small", text: "copy 1 →, copy 2 ↓" }, svg);
+  // the row labels: copy 2's flag
+  el("text", { x: x0 - 8, y: y0 + a / 2 + 4, "text-anchor": "end", class: "small", text: p > 0.08 ? "α" : "" }, svg);
+  el("text", { x: x0 - 8, y: y0 + a + (side - a) / 2 + 4, "text-anchor": "end", class: "small", text: p < 0.92 ? "β" : "" }, svg);
   // the bound p(1 - p) against p: to the right on a desk, below on a phone
   const [gx0, gx1, gy0, gy1] = narrow
     ? [44, width - 16, y0 + side + 72, H - 40]

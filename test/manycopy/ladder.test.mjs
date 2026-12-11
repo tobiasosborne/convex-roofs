@@ -11,6 +11,8 @@
 // 5. The fair bit (Statement 10): reading the order costs 0; reading the swap sign costs 1/2 per block,
 //    with on-site 1 and correlation 1/2 (the run's fair_bit record), and every sign atom has a sign.
 // 6. Refusals: s outside [0, 1], t outside [0, pi/4], an unknown mode.
+// 7. A column of zero weight is no atom: at s = 1, t = π/4 the third column vanishes, is marked empty and
+//    enters no average; the one surviving ray costs 2 bits (on-site 2, correlation 0), and the mean is kept.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -90,4 +92,18 @@ test("refusals", () => {
   assert.throws(() => dial(1.2, 0));
   assert.throws(() => dial(0.5, 1));
   assert.throws(() => fairBit("both"));
+});
+
+test("an empty column is no atom", () => {
+  const D = dial(1, Math.PI / 4);
+  assert.equal(D.atoms.filter((a) => a.empty).length, 1);
+  assert.ok(D.atoms[2].empty && D.atoms[2].p === 0);
+  for (const a of D.atoms.filter((x) => !x.empty)) {
+    assert.ok(Math.abs(a.cost - 2) < 1e-12 && Math.abs(a.S1 + a.S2 - 2) < 1e-12 && Math.abs(a.T) < 1e-12);
+  }
+  assert.ok(Math.abs(D.cost - 2) < 1e-12 && Math.abs(D.free - 2) < 1e-12 && Math.abs(D.corr) < 1e-12);
+  const M = meanState(D.atoms), H = houseSquared(1);
+  for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) assert.ok(Math.abs(M[i][j] - H[i][j]) < 1e-14);
+  // away from that corner no column is empty
+  for (const [s, t] of [[0.6, 0], [0.6, Math.PI / 4], [0.99, Math.PI / 4], [1, 0.7]]) assert.equal(dial(s, t).atoms.filter((a) => a.empty).length, 0);
 });

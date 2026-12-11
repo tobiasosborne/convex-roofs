@@ -56,3 +56,16 @@ export function logScale(d0, d1, r0, r1) {
 
 // the width in CSS pixels at which an svg is drawn (its parent's width), for choosing a layout
 export function widthOf(svg) { return Math.max(240, Math.round(svg.parentElement.getBoundingClientRect().width || 600)); }
+
+// place an HTML grip (class "grip", created once) over the point (x, y) of an svg's viewBox, inside the
+// figure element that holds the svg; a touch that starts on it is not taken by the page for scrolling
+export function grip(svg, x, y) {
+  const fig = svg.parentElement;
+  let g = fig.querySelector(".grip");
+  if (!g) { g = document.createElement("div"); g.className = "grip"; g.setAttribute("aria-hidden", "true"); fig.appendChild(g); }
+  const vb = svg.viewBox.baseVal, r = svg.getBoundingClientRect();
+  const k = r.width && vb.width ? r.width / vb.width : 1;
+  g.style.left = `${(x * k).toFixed(1)}px`;
+  g.style.top = `${(y * k).toFixed(1)}px`;
+  return g;
+}

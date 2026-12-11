@@ -2,10 +2,11 @@
 // from meanfield.mjs.
 import { el, rich, clear, size, path, linear, logScale, widthOf } from "./svg.mjs";
 import { fx, sig } from "./fmt.mjs";
-import { pairPrices, eightRung, compareWindow, tellingFour } from "./meanfield.mjs";
+import { pairPrices, eightRung, compareWindow, tellingFour, windowWords } from "./meanfield.mjs";
 
 // ── Demo 3 ─────────────────────────────────────────────────────────────────────────────────────────
 const N_MIN = 2, N_MAX = 1024;
+const ZERO = 1e-12; // a gap below this is zero up to rounding
 const nOf = (u) => Math.round(N_MIN * Math.pow(N_MAX / N_MIN, u));
 
 export function initMeanfield(root) {
@@ -20,9 +21,11 @@ export function initMeanfield(root) {
     $("mf-m-out").textContent = fx(st.m, 2);
     drawPrices($("v-mf-bars").querySelector("svg"), P);
     drawGap($("v-mf-plot").querySelector("svg"), st, n);
+    const target = `the prescribed state <i>σ</i> = (<i>I</i> ${st.m < 0 ? "−" : "+"} ${fx(Math.abs(st.m), 2)}<i>Z</i>)/2`;
+    const zero = P.gap <= ZERO;
     $("mf-cap").innerHTML = st.J === -1
-      ? `<b>Fig. 4</b>  The ferromagnet at <i>n</i> = ${n}, <i>m</i> = ${fx(st.m, 2)}. A single power pays ${fx(P.single, 4)}; mixing “all up” and “all down” with the right weights pays ${fx(P.mixture, 4)}, which is the true minimum ${fx(P.exact, 4)} at every <i>n</i>. Below: the gap is zero, under the proved bound.`
-      : `<b>Fig. 4</b>  The antiferromagnet at <i>n</i> = ${n}, <i>m</i> = ${fx(st.m, 2)}. Here one power is already the best mixture, ${fx(P.mixture, 4)}; the true minimum is ${fx(P.exact, 5)}, lower by ${sig(P.gap, 3)}. Below: that gap for every <i>n</i> (dots) and the proved bound, of order 1/<i>n</i>.`;
+      ? `<b>Fig. 4</b>  The ferromagnet at <i>n</i> = ${n}, with ${target}. A single power <i>σ</i><sup>⊗<i>n</i></sup> pays ${fx(P.single, 4)}. The mixture of “all up” with weight (1 + <i>m</i>)/2 = ${fx(P.parts[0].w, 3)} and “all down” with weight (1 − <i>m</i>)/2 = ${fx(P.parts[1].w, 3)} has average one-site state <i>σ</i> and pays ${fx(P.mixture, 4)}, the true minimum ${fx(P.exact, 4)} at every <i>n</i>. Below: the gap is zero (bottom row), under the proved bound.`
+      : `<b>Fig. 4</b>  The antiferromagnet at <i>n</i> = ${n}, with ${target}. Here the single power <i>σ</i><sup>⊗<i>n</i></sup> is already the best mixture, ${fx(P.mixture, 4)}; the true minimum is ${fx(P.exact, 5)}, ${zero ? "the same: the gap is zero (bottom row)" : `lower by ${sig(P.gap, 3)}`}. Below: that gap at a sample of sizes <i>n</i> (dots; zero gaps on the bottom row) and the proved bound, of order 1/<i>n</i>.`;
   };
   $("mf-ferro").addEventListener("click", () => { st.J = -1; draw(); });
   $("mf-anti").addEventListener("click", () => { st.J = 1; draw(); });
@@ -56,37 +59,37 @@ function drawPrices(svg, P) {
   svg.setAttribute("viewBox", `0 0 ${W} ${yA + 36}`);
 }
 
+// the gap against n on a log scale, with a separate row for gaps that are exactly zero (no log of 0)
 function drawGap(svg, st, nNow) {
-  const W = widthOf(svg), H = 210, x0 = 54, x1 = W - 24, y0 = 12, y1 = H - 36;
+  const W = widthOf(svg), H = 236, x0 = 54, x1 = W - 24, y0 = 12, y1 = H - 66, yZ = H - 44;
   clear(size(svg, W, H));
-  const X = logScale(N_MIN, N_MAX, x0, x1), Y = logScale(1e-3, 2, y1, y0);
-  el("path", { d: `M${x0} ${y0}V${y1}H${x1}`, class: "axis" }, svg);
-  for (const v of [1e-3, 1e-2, 1e-1, 1]) {
+  const X = logScale(N_MIN, N_MAX, x0, x1), Y = logScale(1e-4, 2, y1, y0);
+  el("path", { d: `M${x0} ${y0}V${y1}`, class: "axis" }, svg);
+  el("path", { d: `M${x0} ${yZ + 10}H${x1}`, class: "axis" }, svg);
+  el("path", { d: `M${x0} ${yZ}H${x1}`, class: "rule dashed" }, svg);
+  el("text", { x: x0 - 7, y: yZ + 4, "text-anchor": "end", class: "small", text: "0" }, svg);
+  for (const v of [1e-4, 1e-3, 1e-2, 1e-1, 1]) {
     el("path", { d: `M${x0 - 4} ${Y(v)}H${x0}`, class: "axis" }, svg);
     rich(svg, x0 - 7, Y(v) + 4, v === 1 ? ["1"] : ["10", { t: `−${-Math.round(Math.log10(v))}`, sup: true }], { "text-anchor": "end", class: "small" });
   }
   for (const v of [2, 8, 32, 128, 512]) {
-    el("path", { d: `M${X(v)} ${y1}v4`, class: "axis" }, svg);
-    el("text", { x: X(v), y: y1 + 17, "text-anchor": "middle", class: "small", text: String(v) }, svg);
+    el("path", { d: `M${X(v)} ${yZ + 10}v4`, class: "axis" }, svg);
+    el("text", { x: X(v), y: yZ + 27, "text-anchor": "middle", class: "small", text: String(v) }, svg);
   }
-  el("text", { x: x1, y: y1 + 31, "text-anchor": "end", class: "small", text: "sites n" }, svg);
+  el("text", { x: x1, y: yZ + 41, "text-anchor": "end", class: "small", text: "sites n (a sample of sizes)" }, svg);
   const ns = [];
   for (let n = 2; n <= N_MAX; n = n < 32 ? n + 1 : Math.ceil(n * 1.12)) ns.push(n);
-  const bound = ns.map((n) => [X(n), Y(Math.max(1e-3, pairPrices(st.J, st.m, n).bound))]);
+  const yOf = (g) => (g <= ZERO ? yZ : Y(Math.max(1e-4, g)));
+  const bound = ns.map((n) => [X(n), Y(Math.max(1e-4, pairPrices(st.J, st.m, n).bound))]);
   el("path", { d: path(bound), class: "leg dashed" }, svg);
   el("text", { x: X(40), y: Y(pairPrices(st.J, st.m, 40).bound) - 8, class: "ink small", text: "proved bound" }, svg);
-  if (st.J === 1) {
-    for (const n of ns) {
-      const g = pairPrices(st.J, st.m, n).gap;
-      if (g > 1e-3) el("circle", { cx: X(n), cy: Y(g), r: 2.2, class: "f4" }, svg);
-    }
-    const g = pairPrices(st.J, st.m, nNow).gap;
-    el("text", { x: X(6), y: Y(pairPrices(st.J, st.m, 6).gap) + 20, class: "t4 small", text: "true gap" }, svg);
-    if (g > 1e-3) el("circle", { cx: X(nNow), cy: Y(g), r: 5, class: "hollow" }, svg);
-  } else {
-    el("text", { x: (x0 + x1) / 2, y: y1 - 10, "text-anchor": "middle", class: "t4", text: "true gap: 0 at every n" }, svg);
-  }
-  el("path", { d: `M${X(nNow)} ${y0}V${y1}`, class: "rule" }, svg);
+  for (const n of ns) el("circle", { cx: X(n), cy: yOf(pairPrices(st.J, st.m, n).gap), r: 2.2, class: "f4" }, svg);
+  const g6 = pairPrices(st.J, st.m, 6).gap;
+  const allZero = ns.every((n) => pairPrices(st.J, st.m, n).gap <= ZERO);
+  if (allZero) el("text", { x: (x0 + x1) / 2, y: yZ - 8, "text-anchor": "middle", class: "t4 small", text: "true gap: 0 at every n of the sample" }, svg);
+  else el("text", { x: X(6), y: g6 <= ZERO ? yZ - 8 : Y(g6) + 20, class: "t4 small", text: "true gap" }, svg);
+  el("circle", { cx: X(nNow), cy: yOf(pairPrices(st.J, st.m, nNow).gap), r: 5, class: "hollow" }, svg);
+  el("path", { d: `M${X(nNow)} ${y0}V${yZ + 10}`, class: "rule" }, svg);
 }
 
 // ── Demo 4 ─────────────────────────────────────────────────────────────────────────────────────────
@@ -100,6 +103,7 @@ export function initWindow(root) {
   const draw = () => {
     drawWindow(svg, E, sel, toggle);
     const C = compareWindow(E, [...sel]);
+    const Ww = windowWords(E, [...sel]);
     const same = C.diff < 1e-12;
     const two = (a, b, d) => `<span class="pair"><span>upper ${fx(a, d)}</span><span>lower ${fx(b, d)}</span></span>`;
     $("win-read").innerHTML =
@@ -108,7 +112,8 @@ export function initWindow(root) {
       `<div><dt>Alice’s entropy</dt><dd class="val">${two(C.S[0], C.S[1], 3)}</dd></div>` +
       `<div><dt>Correlation <i>T</i></dt><dd class="val">${two(C.T[0], C.T[1], 3)}</dd></div>`;
     $("win-cap").innerHTML = `<b>Fig. 5</b>  Upper ladder: the code state. Lower ladder: the same after Hadamards on the rungs marked H. Tap rungs (or focus one and press Enter) to choose a window. ` +
-      (C.k === 0 ? "" : same ? `On these ${C.k} rungs the two ladders are in the same state${C.product ? ", " + C.k + " independent fair bits" : ""}: no matrix entry differs by more than 10<sup>−15</sup>.` : `On these ${C.k} rungs the states differ: some matrix entry differs by ${fx(C.diff, 4)}.`);
+      (C.k === 0 ? "" : same ? `On these ${C.k} rungs the two ladders are in the same state${C.product ? ", " + C.k + " independent fair bits" : ""}: no matrix entry differs by more than 10<sup>−15</sup>.` : `On these ${C.k} rungs the states differ: some matrix entry differs by ${fx(C.diff, 4)}.`) +
+      (C.k === 4 && Ww.even && Ww.words.length === 8 ? ` The code shows only the ${Ww.words.length} words of even parity here (${Ww.words.join(", ")}), each ${Ww.counts[0]} times: a parity check of the code lives on these four rungs, so Alice’s entropy there is ${fx(C.S[0], 0)} in the upper ladder, against ${fx(C.S[1], 0)} in the lower.` : "");
     for (const [id, set] of [["win-3", [0, 1, 2]], ["win-4", four], ["win-all", [0, 1, 2, 3, 4, 5, 6, 7]], ["win-clear", []]]) {
       const on = set && set.length === sel.size && set.every((j) => sel.has(j));
       $(id).setAttribute("aria-pressed", String(on));

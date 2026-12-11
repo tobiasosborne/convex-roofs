@@ -52,3 +52,15 @@ export function sourceRate(lambda) {
 export function costAtHalf() { return Fhouse(0.5); } // E_C = E_F = F(1/2) on the house support
 export function bellRate(N) { return 1 - h2(0.25) / N; } // the Bell-product source, every n
 export function lambdaStar() { return bisect((l) => sourceRate(l) - costAtHalf(), 0, 1, 1e-13); }
+
+// the lattice points (n, log₂N) = k·(n′, l′), k = 1, 2, …, on the ray of fixed γ = l/n through (n, l), with
+// (n′, l′) the reduced direction and n up to nMax: the finite readings whose limit is min(S, γ/2)
+export function rayPoints(n, l, nMax = 400) {
+  if (!(Number.isInteger(n) && n >= 1 && Number.isInteger(l) && l >= 0)) throw new RangeError("rayPoints: integers n >= 1, l >= 0");
+  if (l === 0) return Array.from({ length: Math.min(40, nMax) }, (_, k) => ({ n: k + 1, l: 0 }));
+  let a = n, b = l;
+  while (b) [a, b] = [b, a % b];
+  const dn = n / a, dl = l / a, out = [];
+  for (let k = 1; k * dn <= nMax; k++) out.push({ n: k * dn, l: k * dl });
+  return out;
+}
