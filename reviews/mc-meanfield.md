@@ -301,3 +301,188 @@ writing, reproduce `checks.json` exactly. The data file is unchanged (byte compa
 - The statements of `mc-ladder` (assumed, listed above).
 - Fannes–Spohn–Verbeure and Yaffe (abstracts only on disk), and the two August 2026 deterministic
   constructions named in Shou–Gorshkov §1 (not fetched).
+
+# Review of mc-meanfield — round 2
+Reviewer: Claude Opus 5.5 (author: GPT-6.2 Astra)
+Verdict: ACCEPT
+
+Both major issues and all fourteen minors are resolved. Minors 6 and 13 are only partly resolved,
+and what remains of them is listed below as nits. I read the new material as closely as in round 1
+and found no false sentence. Every claim about a 2026 preprint that I could check against its local
+PDF is stated correctly. The tests pass (6 passed, 0.91 s). The saved data and the figure are
+exactly what the author's functions produce.
+
+## Round-1 findings
+
+**M1 (preprint status; what is explicit).** Resolved.
+- The opening now rests "mean field fails" on Statement 4 alone, through the refereed theorems of
+  Hastings and Shor. Statement 4 opens with "Unconditionally".
+- The Shou–Gorshkov bullet and Statement 5 are both marked conditional on Thm. 1.1 and
+  Props. 4.2–4.3. They say what was read (the statements, the Bell input, the arithmetic of
+  (4.15)–(4.19)) and what was not (the §3 estimates).
+- The new paragraph "Conditional example and what is explicit" says everything round 1 asked for:
+  - the state is given by formula, but its matrices cannot be assembled;
+  - its optimal ensemble, `E_F`, `b` and the least dimensions are unknown;
+  - the certified saving is stated as a number;
+  - the factor `d^{-2}` is forced by the mean constraint (Bell weight `p ≤ 1/d²`).
+- The two August papers have been fetched. My check of the sentences about them is under "New
+  material".
+
+**M2 (three undefined notions).** Resolved.
+- *Strong subadditivity* is stated as `S(XYZ)+S(Y) ≤ S(XY)+S(YZ)`, with the three-copies-of-a-bit
+  example. Both sides are 2 bits, as claimed. The step that uses it follows.
+- *Vector model* and *matrix model* each get a one-line definition with a two-component and a 2×2
+  example.
+- *Exchangeable* means invariant under every permutation of the sites. The example is the fair
+  mixture of `01` and `10`: it is permutation-invariant and its sites are dependent.
+
+**Minors.**
+1. Resolved. Statement 1 now has the single error `min{2,(2+√2)(d²−1)k/n}`. The transfer from
+   `bo-lastparticle-sharp` Statement 4 is correct:
+   - hypothesis H1 there needs `N ≥ 2` and finite `r`; here `V = C^d⊗C^d`, so `r = d²`, and
+     `N = n`;
+   - the rounding law has the exact mean, so the purified marginals are a mixture with mean `γ`;
+     the constrained case and the zero error at `k = 1` (`e_1 = 0`) follow;
+   - the partial trace over the auxiliary copy contracts the trace norm, and
+     `|Tr h(A−B)| ≤ ‖h‖_∞‖A−B‖_1`;
+   - the case `n = k = 1` is trivial because `f` is then linear.
+
+   Minimising over `γ` gives the unconstrained bound. CKMR's `4d²k/n` is kept only as a comparison.
+2. Resolved. The text now calls Statement 1 "a direct consequence" of CKMR and `bo-lastparticle`.
+   Raggio–Werner Thm. II.6 (empirical means) is distinguished from a prescribed expected marginal.
+   The zero-temperature step is the node's own, and its bound `log d/β` per site is right: entropy
+   per site lies in `[0, log d]`.
+3. Resolved. The new step `p5-s1` pulls ensembles back along `J`, for one use and for two, with the
+   range argument. It cites MSW Thm. 1 for the correspondence.
+4. Resolved. "The unique normalised witness `W`" now follows from `rf-duality` Statements 3–4 and
+   differentiability. Holevo–Shirokov Prop. 3 is cited for the absence of a witness on the whole
+   space, and it is quoted correctly (see "New material").
+5. Resolved. The node uses the dictionary names `W`, `e(W) = 0` and `𝒞(W)`, and the isometry is
+   now `J` throughout.
+6. Partly resolved: MSW Example 5 is credited. The remaining wording point is nit 1.
+7. Resolved.
+   - `W` is read as the mean-field potential, the Lagrange multiplier for fixing the rung state.
+   - The text says "mean field is exact at `n` sites precisely when no block ray costs less than its
+     expectation of `Σ_j W_j`".
+   - The stronger support condition (entanglement-breaking, antisymmetric, Dong) is separated from
+     the minimum-output argument at mixtures of minimisers.
+8. Resolved. The "Which truncations" paragraph now says precisely why replicas do not fit
+   Statement 1: the reading uses `∫P_Ψ^{⊗L}dμ`, while the constraint fixes `∫P_Ψ dμ`.
+9. Resolved. The opening paragraph gives the verdict in three sentences. The conflicting sentence
+   about the large parameter is gone.
+10. Resolved.
+    - The section opens with the identity "invariant Bell vector = constant function on rays".
+    - Statement 8 writes `Σ_i a_i b_i` and the constant `1/√s`.
+    - The author kept Statement 8 numbered and gave a reason. Demoting it was optional.
+11. Resolved. The text now points to the definitions of `d_min, n_min` before FKM Eq. (2.15).
+12. Resolved.
+    - The test now evaluates `2h₂(η)+128η` itself at 125 digits. I get `386.885390082 η` too.
+    - The Finite-checks text calls it a test, not a separate script.
+13. Partly resolved: "pressure" is gone. The rest is nit 2.
+14. Resolved in the node's front matter. All six missing dependencies are listed, plus
+    `in-definetti`. The `dag.md` row is the advisor's: see the end of this review.
+
+## New material
+
+- **Statement 5, the certified number.** I recomputed it from the node's constants:
+  - `E = 3·272·350·q(q−1) − 2 = 5268390106224805281791998` with `q = 2^32`, as in Shou–Gorshkov
+    (4.19);
+  - with `g = 3/(2^35 ln 2)`, `L = 160` and `d = 3·2^E`, `B = g²/(4Ld²) = 2^{−(2E+70)}/[640(ln 2)²]`;
+  - `640(ln 2)² = 307.49 < 512`, so `B > 2^{−(2E+79)}`, and
+    `2E+79 = 10536780212449610563584075`, as stated;
+  - `log₂ B = −10536780212449610563584074.264…`, which matches the node's `−1.05367802124496105636·10^25`
+    to all 21 digits, with 0.74 bit to spare over the dyadic bound;
+  - the proof of `ln 2 < 3/4` from `e^{3/4} > 1 + 3/4 + 9/32 > 2` is correct.
+- **Lovitz–Wu** (local PDF; arXiv v2, 5 Oct 2026).
+  - Thm. 4.8 and Cor. 4.9: under `Δ_{k,t} > 0`, for every sufficiently large `M`, the O'Donnell–Wu
+    algorithm yields in polynomial time a channel with `H_min(Φ ⊗ Φ̄) < 2H_min(Φ)`.
+  - The text extraction drops the conjugation bar in (171), but `Δ_{k,t}` (29) is defined with the
+    maximally entangled state, and their §1 (twice, and again in §1.3) says all these constructions use the conjugate pair.
+    "With its conjugate" is right.
+  - "Output and rank parameters" fits `k` (output dimension) and `t` (the relative dimension of the
+    Stinespring subspace).
+  - Remark 4.10 says the algorithm has no explicit threshold and that the numerical value comes from
+    a separate random tail estimate (Thm. 4.13). The node says exactly this.
+  - In passing: their proof of Cor. 4.9 cites "Theorem 4.3", which is their Proposition 4.3. This is
+    their typo and does not affect the node.
+- **Zhen–Zhu–Chen–Wang** (local PDF; v1, 31 Aug 2026). Thm. 2.1 matches the node:
+  - `K ≥ 2` and rational `η > 0` with `log K > 2(3+η)²`;
+  - `N' = N + o(N)`, `K` permutations, and a channel `M_{N'−1} → M_K` with a real Stinespring
+    form;
+  - a deficit at least `(log K − 2(3+η)²)/K` nats;
+  - "no explicit numerical value of `N_0`".
+
+  The node renames `η` to `δ` and converts to bits correctly.
+- **Holevo–Shirokov Prop. 3** (local text) is quoted correctly: the state
+  `ρ = ½|Φ⁺⟩⟨Φ⁺| + ½|01⟩⟨01|` has rank two and no supporting functional. I also checked the claim
+  myself with Wootters' formula toward `σ = |10⟩⟨10|`. The ratio `(E_F(ρ) − E_F(ρ_t))/t` is 14.8,
+  48.5, 155, 490 and 1551 at `t = 10^{-2}, …, 10^{-6}`. It grows like `t^{-1/2}`, so the slope is
+  infinite and no affine minorant touches at `ρ`. The node may keep its "not verified here", or say
+  "checked here numerically". Disclosure: the paper says Prop. 3 was obtained with the help of
+  Claude Fable 5, a model of my own provider.
+- **Dong et al.**
+  - The acknowledgement reads "using OpenAI Codex (GPT-6 Astra) to help develop and check the proof
+    of Theorem 1". The node's paraphrase is accurate.
+  - "Under separate project review" is true: `waves/wave-06-tasks/referee-dong.md` is running
+    according to the log, and its report (`explore/two-qubit-cost/referee.md`) does not exist yet.
+- **Preprint markers.** I grepped every use of a 2026 source. Leung et al. (l. 296), Lovitz–Wu and
+  Zhen et al. (l. 297), Shou–Gorshkov (ll. 298, 313; in the Finite checks "remain conditional"),
+  Holevo–Shirokov (l. 417) and Dong et al. (l. 481) are each marked where they are used. The
+  bibliography lines are unmarked, which is fine. No other 2026 preprint is used.
+- **Figure** `eight-rung-window.svg`.
+  - I compared it with my round-1 rebuild (`check_codes.out`), which built the full `4^8` vectors.
+    Every 1-, 2- and 3-rung marginal of the code state and of the flattened state is `(I/2)^{⊗k}`
+    on the logical rungs, and 14 four-rung marginals differ. Alice's full entropy is 4 and 8 bits.
+    The figure shows eight rungs, a shaded window of three, the upper rail as Alice's, and
+    "4 bits" and "8 bits". All of this agrees.
+  - Its colours are all palette tokens (`--c-ink`, `--c-ink-2`, `--c-accent`, `--c-accent-tint`),
+    in League Spartan, with a `viewBox`.
+  - The path `runs/…` without `../` follows the rule in `print/FORMAT.md` (relative to the
+    repository root) and matches `mc-ladder` and `rb-real`.
+- **Code and data.**
+  - I read `src/mc-meanfield/check.py` and `test/mc-meanfield/test_checks.py`.
+  - The sharp bound is `6(2+√2)/n`, which is `(2+√2)(d²−1)k/n` at `d = k = 2`; at `n = 256` it is
+    `0.0800206303681`, as stated. CKMR's bound is `32/n`.
+  - Importing the author's functions (without running `main`, which writes `runs/`) reproduces
+    every field of `checks.json` and the SVG byte for byte. Both files are unchanged before and
+    after my runs (md5).
+
+## Minor issues and nits
+
+1. **MSW attribution, l. 464.** MSW reach Eq. (14) by additivity of the Holevo capacity (their
+   Thm. 3) at the equal mixture, then extend it to every mixture of the two minimiser images by
+   the roof. They do not use additivity of the minimum output entropy, which is what the sentence
+   "give the following conclusion … If a channel `Φ` has additive minimum output entropy …"
+   suggests. Suggested: "MSW, Example 5, Eq. (14), prove `E_C = E_F` for every mixture of the two
+   minimiser images, through capacity additivity (their Thm. 3). The same follows from additive
+   minimum output entropy: …".
+2. **Raggio–Werner paragraph, l. 83.** "Inverse temperature", "reference state", "auxiliary space"
+   and "equilibrium states" still have no plain clause. One clause would do: "at inverse
+   temperature `β` one minimises energy minus entropy`/β`".
+3. **Figure, optional.** The two rows are drawn identically. Nothing shows which four rungs receive
+   the Hadamards (the non-information positions). Marking them, for example with an open circle,
+   would show what differs between the two states while the window stays the same.
+
+## Checked (round 2)
+
+- Every new or changed sentence on Shou–Gorshkov, Lovitz–Wu, Zhen et al., Holevo–Shirokov and Dong
+  et al., against the local PDFs and text files.
+- The `bo-lastparticle-sharp` hypotheses and Statement 4 against Statement 1.
+- My own exact and 80-digit recomputation of `E`, `2E+79`, `log₂ B`, the noise budget and the
+  `n = 256` bound: `scratch/review-mc-meanfield/check_round2.py` and `.out`.
+- A Wootters-formula check of Holevo–Shirokov Prop. 3 (same script).
+- Regeneration of `checks.json` and the SVG from the author's functions.
+- `bin/light -- .venv/bin/python -B -m pytest -q -p no:cacheprovider test/mc-meanfield`: 6 passed.
+
+## Not checked
+
+- Shou–Gorshkov §3, Lovitz–Wu's and Zhen et al.'s proofs, and Dong et al.'s Theorem 1. The node
+  marks all of these as conditional or cited.
+- I did not rebuild the PDF/HTML print of the node, so the figure's rendering is checked only
+  against `print/FORMAT.md`'s rules.
+
+**For the advisor (outside the node).**
+- The `dag.md` row should say that the unconditional `b ≥ b_2 > 0` is Statement 4, and that the
+  specified state of Statement 5 is conditional on Shou–Gorshkov Thm. 1.1 and Props. 4.2–4.3. The
+  author's last bullet asks the same.
+- The accepted fragment `nodes/bo-lastparticle-sharp.tex` still titles its Statement 4 "draft".

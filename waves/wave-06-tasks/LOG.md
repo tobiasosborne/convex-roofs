@@ -31,7 +31,7 @@ Times in the rows above this one were written an hour ahead by mistake (the firs
 | 15:27 | review `mc-infinite` r2 (final) | (message to the reviewer's thread 04a9f5a9…) | Claude, claude-opus-5-5 | same thread | running |
 | 14:35 | review `mc-meanfield` r1 | `review-mc.md` | Claude, claude-opus-5-5, xhigh | 6800e299-0529-4d52-8a67-58388e3e4cbd (prefix `…mcp%3Ae417457e-f555-4c0d-8241-2e9e3b967953%3Adelegate-task%3A`) | **FIX NEEDED** 14:52: no false statement; majors of strength (the explicit example is conditional on an unchecked preprint) and three undefined notions |
 | 14:54 | `mc-meanfield` round-2 revision | (message to the author's thread d53d6d8f…) | Codex, gpt-6.2-astra | same thread | done 15:12 (6 tests pass in the advisor's run) |
-| 15:14 | review `mc-meanfield` r2 | (message to the reviewer's thread 6800e299…) | Claude, claude-opus-5-5 | same thread | running |
+| 15:14 | review `mc-meanfield` r2 | (message to the reviewer's thread 6800e299…) | Claude, claude-opus-5-5 | same thread | **ACCEPT** 15:33 (three nits; two applied by the advisor, the figure mark left for the explainer) |
 | 14:45 | review `mc-fluct` r1 | `review-mc.md` | Claude, claude-opus-5-5, xhigh | (see thread list) | running |
 | 14:57 | review `mc-renyi` r1 | `review-mc.md` | Codex, gpt-6.2-astra, xhigh | 3388cca6-1ee6-4f93-99dc-a9e81f06b422 (prefix `…mcp%3A5bdad190-909d-41aa-a961-3be3492d5402%3Adelegate-task%3A`) | **FIX NEEDED** 15:18: three blockers (unstable at `p = ∞`; exported intervals not rigorous; house symmetry group irreducible), eight majors, several of them new proofs supplied by the reviewer |
 | 15:23 | `mc-renyi` round-2 revision (final round) | (message to the author's thread c704315c…) | Claude, claude-opus-5-5 | same thread | running |
