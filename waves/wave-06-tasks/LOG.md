@@ -11,7 +11,7 @@ Quota before dispatch, 2026-12-11 15:05Z: Claude go (weekly 28 % used, 41.5 % el
 | 15:15 | author `mc-infinite` | `mc-infinite.md` | Codex, gpt-6.2-astra, xhigh | 93e7f805-c225-4351-9e68-c6d34b9f5bdd | delivered 14:30 (E_C as the least mean upper entropy density; Bratteli–Robinson not obtainable; the brief's boundary-term lead false) |
 | 15:15 | author `mc-renyi` | `mc-renyi.md` | Claude, claude-opus-5-5, high | c704315c-0f4d-49e1-9ce9-f6f0d539dcde | running |
 | 15:15 | finish `sh-rates` | `sh-rates-finish.md` | Claude, claude-opus-5-5, high | cb25705b-8e14-4092-a6e6-210837e11172 | delivered 14:28 (one false sentence, `D = √2·d_B`; three gaps closed; new Statement 6) |
-| 15:40 | author `mc-fluct` (added after the user's remark on fluctuations) | `mc-fluct.md` | Codex, gpt-6.2-astra, xhigh | 2cb7fb4d-dc9b-4b2e-b576-8c5f48ed2ae2 (prefix `…mcp%3A024abc81-8f19-4337-ae53-bee624a7d4b3%3Adelegate-task%3A`) | running |
+| 15:40 | author `mc-fluct` (added after the user's remark on fluctuations) | `mc-fluct.md` | Codex, gpt-6.2-astra, xhigh | 2cb7fb4d-dc9b-4b2e-b576-8c5f48ed2ae2 (prefix `…mcp%3A024abc81-8f19-4337-ae53-bee624a7d4b3%3Adelegate-task%3A`) | delivered 14:42 (nine statements, 11 tests; the lead of a finite Rényi stability threshold false) |
 | 15:40 | steer to `mc-renyi`: local stability of the product minimum against `p`, threshold, jump or continuous | (message in its thread) | — | — | delivered |
 | 16:00 | review `mc-ladder` r1 | `review-mc.md` | Claude, claude-opus-5-5, high | (see thread list) | running |
 | 14:30 | review `mc-bosons` r1 | `review-mc.md` | Claude, claude-opus-5-5, high | 590a…/next in thread list | running |
@@ -21,6 +21,7 @@ Times in the rows above this one were written an hour ahead by mistake (the firs
 | 14:42 | `sh-rates` round-2 revision | (message to the author's thread cb25705b…) | Claude, claude-opus-5-5 | same thread | running |
 | 14:32 | review `mc-infinite` r1 | `review-mc.md` | Claude, claude-opus-5-5, xhigh | (see thread list) | running |
 | 14:35 | review `mc-meanfield` r1 | `review-mc.md` | Claude, claude-opus-5-5, xhigh | (see thread list) | running |
+| 14:45 | review `mc-fluct` r1 | `review-mc.md` | Claude, claude-opus-5-5, xhigh | (see thread list) | running |
 
 Full task id: `node:delegated-task:command%3Amcp%3A43548b50-f849-4cc5-8332-3e092f82d09d%3Adelegate-task%3A<suffix>`.
 
