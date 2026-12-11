@@ -17,7 +17,7 @@ Quota before dispatch, 2026-12-11 15:05Z: Claude go (weekly 28 % used, 41.5 % el
 | 14:52 | `mc-ladder` round-2 revision | (message to the author's thread d1b3875a…) | Codex, gpt-6.2-astra | same thread | done 15:13 (23 tests pass in the advisor's run) |
 | 15:15 | review `mc-ladder` r2 | (message to the reviewer's thread 590a7cb8…) | Claude, claude-opus-5-5 | same thread | **ACCEPT** 15:21 (seven minors) |
 | 15:22 | `mc-ladder` minors after acceptance (no further round) | (message to the author's thread d1b3875a…) | Codex, gpt-6.2-astra | same thread | done 15:29 (all seven; the qutrit lower bound proved; 24 tests pass in the advisor's run; the advisor read the new proof) |
-| 14:52 | referee the two-qubit preprints (Dong et al., Fang) | `referee-dong.md` | Claude, claude-opus-5-5, xhigh | (see thread list) | running |
+| 14:52 | referee the two-qubit preprints (Dong et al., Fang) | `referee-dong.md` | Claude, claude-opus-5-5, xhigh | (see thread list) | done 15:44: both preprints **checked except for named steps**; no gap, no error |
 | 14:30 | review `mc-bosons` r1 | `review-mc.md` | Claude, claude-opus-5-5, high | 4de4b190-504f-4782-b9c9-bb87d4144912 | **ACCEPT** 14:47, nine minors |
 | 14:49 | `mc-bosons`: author applies the nine minors | (message to the author's thread 8d27d645…) | Codex, gpt-6.2-astra | same thread | done 14:58; 17 tests pass (advisor's run) |
 
