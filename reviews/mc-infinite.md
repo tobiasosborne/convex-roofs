@@ -411,3 +411,215 @@ Gelfand–Naimark–Segal and Kingman.
     Connes–Narnhofer–Thirring entropy, whose building block is the subalgebra entropy that
     `J_m` equals. These are leads for the author to fetch and read, not claims of mine;
   - the open lower-limit and stationary-attainment questions.
+
+---
+
+# Round 2
+
+Reviewer: Claude Opus 5.5
+Verdict: **ACCEPT WITH LISTED WORDING** (W1–W3 below, to be applied as written, without another round)
+
+No statement is false. Every new proof was rebuilt by hand. Every new citation was checked against the
+local scan, by page. The three wording changes below correct one citation that says slightly more than
+its source, state the node's own new result in its introduction, and remove one claim of a check that has
+no file behind it in the repository.
+
+## Round-1 issues
+
+| Round 1 | Status in the revision |
+|---|---|
+| M1 undefined notions | **Applied.** Defined where first used: maximal abelian (Statement 6, with the diagonal of `M_2`); minimal, finite and infinite projection, partial isometry (the shift on `ℓ²`); types I, II_1, II_∞, III, each with a smallest example; faithful normal trace; the ratio test on words (Statement 5, QED); Connes's `S(M)` (illustrated by `X ↦ HXH⁻¹`); Tomita's distribution, record algebra and pre-spectral condition. "Spin factor" is gone. The II_∞ row now has the elementary proof. |
+| M2 headline | **Applied.** Statement 2 now minimises over all decompositions, with pure attainment. Window formation is a remark explained by `δ_ω`. The introduction calls the result a reformulation of Hayden–Horodecki–Terhal. |
+| M3 strength and what is old | **Applied.** Every numbered statement opens with its strength and its source. Statement 7 is retitled, carries the one-line spectral argument, and marks `J_m` as Koashi–Winter. The `mc-ladder` cross-references are marked draft, and nothing depends on them. |
+| minors 1–16 | **All applied**: centred windows (1), proof formatting (2), the pure rung (3), Connes definition and `III_1` (4), Fekete (5), no minimal projections in `M'` (6), refinement test (7), ergodic and existence questions under Unresolved (8), Matsumoto citation (9), the mechanism of Statement 4 stated first (10), table caption (11), `mc-ladder` cross-references (12), weak convergence (13), exact variance (14), `in-halvorson` (15), the liminf example's reach (16). |
+| My suggested wording on Tomita | **Declined by the author, rightly.** See point 4 below. |
+
+## Point 2: the new headline and "exactly when"
+
+**The minimum over all decompositions.** Both bounds were reconstructed.
+- *Lower bound.* `F_m ≤ ∫ e_m ≤ ∫ a_m`, by Jensen for `E_F` and `E_F(σ) ≤ S(σ_A)`, which holds for
+  mixed `σ` too. Then reverse Fatou and Hayden–Horodecki–Terhal. Purity is never used.
+- *Upper bound.* Unchanged from round 1 (correct): growing independent optimal blocks, Chebyshev along
+  `k = j²`, Borel–Cantelli, squeezing.
+
+**"A decomposition minimises exactly when `s̄_A = E_C` almost surely."**
+- *(⇐)* Trivial.
+- *(⇒)* This is the new content: **for every decomposition of `ω`, `s̄_A ≥ E_C` almost surely.**
+  Reconstruction:
+  1. Condition on an event `C` with `q = μ(C) > 0`. By Statement 6 (whose proof does not use
+     Statement 2), the conditional mean is the vector state of `ξ = Q(C)^{1/2}Ω/√q` in the product
+     space. This uses `Q(C) ∈ M'`.
+  2. Choose a unit vector `v`, changed from `Ω` only on `[−k, k]`, with `‖v − ξ‖ ≤ ε`. On every
+     interval `J` outside `[−k, k]` the vector `v` has exactly the product marginal. Hence
+     `½‖τ_J − ω_J‖₁ ≤ √(1 − |⟨v,ξ⟩|²) ≤ ‖v − ξ‖ ≤ ε`, uniformly in the length of `J`. (Here
+     `2 − 2x ≥ 1 − x²`.)
+  3. Take `J = [k+1, m]`. Then `𝔼[a_m | C] ≥ 𝔼[a_J | C] − kL` (Araki–Lieb and subadditivity) and
+     `𝔼[a_J | C] ≥ E_F(τ_J)` (Jensen).
+  4. Winter, Corollary 4 (checked in the local copy: `½‖ρ−σ‖₁ ≤ ε`, `δ = √(ε(2−ε))`,
+     `|E_F(ρ)−E_F(σ)| ≤ δ log d + (1+δ)h(δ/(1+δ))`, with `d` the smaller local dimension, here at
+     most `d_A^{m−k}`) gives `E_F(τ_J) ≥ F_{m−k} − δ(m−k)L − O(1)`.
+  5. Divide by `m`, let `m → ∞` and then `ε → 0`: `liminf_m 𝔼[a_m/m | C] ≥ E_C`. Reverse Fatou
+     (`a_m/m ≤ L`) gives `𝔼[s̄_A | C] ≥ E_C`. With `C = {s̄_A < E_C}` this forces `μ(C) = 0`.
+
+  The proof is complete. The class is **all Borel probability measures on the state space with mean
+  `ω`**: pure or mixed outcomes, stationary or not.
+- *Convergence in mean for a minimiser.* The positive part of `a_m/m − E_C` tends to 0 almost surely
+  and, by boundedness, in mean. The negative part has mean no larger, since `𝔼 a_m/m ≥ F_m/m ≥ E_C`.
+  Correct.
+
+**What the node claims beyond Hayden–Horodecki–Terhal, and whether that is fair.** The introduction
+says the node "reformulates the known cost and gives an attaining preparation … neither a new
+numerical value nor a new criterion for binding". This is fair but slightly undersold. The
+almost-sure lower bound is a genuinely infinite-volume statement: it holds draw by draw, for every
+decomposition, and its proof uses that conditional means look like the product state far from the
+origin. Hayden–Horodecki–Terhal contains nothing like it. W2 adds one sentence.
+
+## Point 3: half-chain, centred windows, constants
+
+- **Half-chain.**
+  - *Pure outcomes force `E_F`.* Unchanged and correct; reconstructed in round 1.
+  - *Mixed outcomes restore `E_C`.* Restricting the two-sided random-offset `k`-block laws to `ℕ`
+    works:
+    - restriction commutes with the shifts (`R∘θ_ℤ = θ_ℕ∘R` with the node's convention);
+    - it keeps the mean and every `[1, m]` marginal;
+    - the inverse image of a `θ_ℕ`-invariant event is `θ_ℤ`-invariant, so ergodicity passes;
+    - the rates are `F_k/k → E_C`, and the window bound gives the matching lower bound.
+
+    "Purity changes the stationary half-chain answer exactly when `b > 0`" is correct.
+- **Centred windows.** The reflected Bell pairs give `a = 0` on `[1−m, m]` (round-1 check 2). The
+  shell pairing is the radius shells `[s, 3s−1]`, `s = 3^k`, with `s+i ↔ 2s+i`. Its per-side cut
+  count `min(m−s+1, 3s−1−m)` was confirmed by enumeration for every `m` with `s ≤ m < 3s`,
+  `k ≤ 6`. The peaks `s/(2s−1)` are 1, 3/5, 9/17, 27/53, 81/161, 243/485, 729/1457, tending to
+  `1/2`, and there are no cuts at `m = 3s−1`. So the upper density is `1/2`, the lower density 0,
+  and the window formation is 0. Correct.
+- **Variance constant.** `Σ_{i≤k} i²/t_k² = 2(2k+1)/(3k(k+1)) ≤ 4/(3k)`, verified in exact
+  rationals for `k ≤ 3000` and by algebra (`4k+2 ≤ 4k+4`). The summed bound `4L²/(3ε²) Σ j⁻²`
+  follows. Correct.
+
+## Point 4: Tomita's "distribution" — ruling
+
+**The author is right and my round-1 suggestion was wrong.** Tomita p. 78 (PDF p. 17), "Terms and
+notations 4", reads: "A regular measure μ on Ω with the total mass 1 is said to be a *distribution*."
+Nothing there requires orthogonality.
+- The orthogonal (sharp) measures correspond to Tomita's **pre-spectral** distributions, Definition
+  1.7, p. 85. There the Fourier induction `x ↦ ∫ x_ω dμ` must be an isometry of `L²(μ)` onto
+  `L²(m_μ)`.
+- The record algebra `M(μ)` is the bounded measurable functions acting on `L²(μ)` (Corollary on
+  p. 84, after Proposition 1.3).
+- Corollary 1, p. 93, concerns maximal abelianness in the commutant **on the field space `L²(μ)`**.
+
+The revised Statement 6 handles this correctly. For a sharp, state-labelled law it proves that the
+map `J: π(O)Ω ↦ (η ↦ π_η(O)Ω_η)` is unitary onto the field space, and it transports Tomita's
+`M(μ)` to the sharp record in `M'`. I checked the steps:
+- `J` is isometric by the mean identity;
+- `J*P_CJ = Q(C)`;
+- `‖(I−JJ*)P_CJv‖² = ⟨v, (Q−Q²)v⟩ = 0` for a projection `Q`;
+- density follows from a countable list of local matrices.
+
+So the transfer to `M'` is proved. The trine is a Tomita distribution with pure outcomes that is not
+pre-spectral. Check (c) below shows this on one qubit: `J` is an isometry of rank 4 into a field
+space of dimension 6, while for the two poles the rank equals the field dimension, 4.
+
+## Point 5: Mosonyi (2005)
+
+The local PDF is the named thesis (Leuven 2005, promoters Fannes and Petz; title page viewed). Its
+text layer is indeed defective; I read printed p. 61 (PDF p. 67) from the image.
+- Theorem 5.1.2: a state is ergodic, i.e. extremal among translation-invariant states (defined in
+  the paragraph above it), if and only if `lim (1/n) Σ_k φ(a γ^k(b)) = φ(a)φ(b)`, Eq. (5.9).
+- Example 5.1.3: the product state `ρ^{⊗∞}` "is always ergodic, as easily seen from the
+  characterization (5.9)".
+
+The node uses this for: an invariant `τ` with `qτ ≤ ω` equals `ω`. That follows from extremality,
+since `ω = qτ + (1−q)·(ω−qτ)/(1−q)` is a mixture of invariant states. The citation supports the use.
+The node also keeps its own two-line proof.
+
+## Point 6: definitions, strength markers, open items
+
+- **Definitions.** Every operator-algebra notion is now defined in words, with an example, where it
+  is first needed. One exception: the ratio set `r_∞` is named in step `representation-finite-types`
+  a few lines before it is defined in the QED step. W1 adds the pointer.
+- **Strength markers.** Every numbered statement carries one: proved here (draft); standard, proved
+  here for completeness; or cited with theorem number.
+- **Open items.** All are stated as open, and nothing leans on them:
+  - stationary attainment when every `F_k/k > E_C`: Statement 3 claims only the infimum, and
+    attainment only when some `F_k/k = E_C`;
+  - the lower-limit problem for `E_C > 0`: Statement 2 uses upper limits only;
+  - existence of stationary pure preparations, and the ergodic-source rate: Statement 8 says
+    "whenever such laws exist" and proves only the non-ergodic example;
+  - a one-rung characterisation of binding: not claimed.
+
+## Listed wording (apply as written)
+
+**W1** (Statement 5, step `representation-finite-types`, end of "One-dimensional support"). Definition
+3.10 of Araki–Woods is the qubit case, so the citation as written says more than its source.
+Replace
+
+> The repeated-weight argument must treat this case separately because there is only one positive word on any block, so two disjoint positive words cannot realise the ratio $1$. Araki–Woods, Lemma 2.14 and Definition 3.10, give $r_\infty(R_0)=\{0\}$ for this physical ladder with $d>1$.
+
+with
+
+> The repeated-weight argument (the ratio test of the last step below) must treat this case separately because there is only one positive word on any block, so two disjoint positive words cannot realise the ratio $1$. Araki–Woods, Lemma 2.14 and Definition 3.10, give $r_\infty(R_0)=\{0\}$ and type $\mathrm I_\infty$ for the pure qubit ladder ($d=2$). For every $d>1$ the factor is the algebra of all bounded operators on an infinite-dimensional separable space, hence isomorphic to that one.
+
+**W2** (opening, second paragraph). This states the almost-sure lower bound, the node's own new
+result. Replace
+
+> A single law on pure states attains it with an ordinary limit almost surely.
+
+with
+
+> A single law on pure states attains it with an ordinary limit almost surely. Conversely, in every decomposition almost every draw has upper density at least this number, because conditioning on an event changes the mean state only negligibly far from the origin.
+
+and replace
+
+> This reformulates the known cost and gives an attaining preparation.
+
+with
+
+> This reformulates the known cost, gives an attaining preparation and adds the almost-sure lower bound for every draw.
+
+**W3** ("How it was checked"). The sentence claims checks that exist nowhere in `test/`, `runs/` or
+`scratch/mc-infinite/` (that folder is empty). Replace
+
+> The centred-shell cut formula was checked independently by enumerating cuts, and the variance constant by summing squares in exact rational arithmetic.
+
+with
+
+> The centred-shell cut formula and the variance constant are elementary counts proved in the text; review round 2 confirmed both by enumeration (`reviews/mc-infinite.md`).
+
+## Checked (round 2)
+
+- **Author's tests.** `bin/light -- .venv/bin/python -I -B -m pytest -q -p no:cacheprovider
+  test/mc-infinite` gives `3 passed`. `test/` and `runs/` are unchanged since round 1.
+- **New checks.** `scratch/review-mc-infinite/checks2.py`, output `checks2.out`, run with
+  `bin/light -- .venv/bin/python -I -B scratch/review-mc-infinite/checks2.py`. No code is shared
+  with the author or with round 1. All pass:
+  - (a) the shell cut formula, peaks and zeros, by enumeration;
+  - (b) the variance identity and bound, in exact rationals for `k ≤ 3000`;
+  - (c) the field space against the cyclic space for two poles and for the trine (Tomita's
+    pre-spectral condition);
+  - (d) `|S(A_{1..m}) − S(A_{k+1..m})| ≤ k log₂ d_A` on 300 random states; the largest excess was
+    −0.875.
+- **Proofs rebuilt by hand.**
+  - the refinement test of Statement 1, including the nested-cover measurable choice;
+  - the almost-sure lower bound and the "exactly when" of Statement 2;
+  - the half-chain mixed-outcome infimum;
+  - the three elementary type rows: `r = 1` by compression; flat full rank by the extended trace
+    identity, faithfulness through the reference matrices, and exclusion of types I and III; flat
+    with kernel by the corner `EME` and `τ(E) ≤ (r/d)^{2n+1}`;
+  - the absence of minimal projections in `M'` (Araki–Woods Eq. (2.10), checked: a factor cut down
+    by a projection of its commutant is isomorphic to it);
+  - the unitary `J` of Statement 6.
+- **Citations opened.**
+  - Winter Corollary 4;
+  - Mosonyi Theorem 5.1.2, Eq. (5.9) and Example 5.1.3;
+  - Tomita p. 78 (Terms and notations 4), p. 84 (Corollary), p. 85 (Definition 1.7), p. 93
+    (Corollary 1);
+  - Connes Corollary 3.2.3(a): `S(M) ∩ ℝ*₊` is a closed multiplicative subgroup;
+  - Araki–Woods Definitions 2.4–2.6 and Eq. (2.10);
+  - Halvorson Eq. (2), the barycentre.
+
+  All are quoted correctly.
+- **Not checked.**
+  - the proofs inside the cited classification theorems;
+  - Tomita's proof of Corollary 1;
+  - the open questions the node lists.
