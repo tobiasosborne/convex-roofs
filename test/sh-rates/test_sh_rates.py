@@ -33,9 +33,10 @@ def test_not_a_roof_identities():
 
 
 def test_elementary_converse():
-    e = chk.part_e(ns=(16, 64))
-    assert e["min_margin_over_all_threshold_tests"] >= -chk.TOL
-    assert all(r["best_exponent_at_level"] < e["D"] for r in e["rows"])
+    e = chk.part_e(ns=(16, 64), js=range(-4, 30))
+    assert e["exact_inequalities_checked"] > 0          # part_e asserts each one exactly
+    assert all(r["exponent_fractional"] >= r["exponent_deterministic"] - 1e-12 for r in e["rows"])
+    assert all(r["exponent_fractional"] < e["D"] for r in e["rows"])
 
 
 def test_message_free_conversion():
@@ -50,3 +51,13 @@ def test_reader_rank():
 def test_circle_counts():
     h = chk.part_h(Nmax=100, ns=range(1, 4))
     assert h["min_log2D_minus_log2_Nplus1"] >= 0
+
+
+def test_hashing_exact_on_W():
+    i = chk.part_i(trials=40, grid=21)
+    assert i["max_abs_error_relent_identity"] < 1e-10 and i["min_gap_off_diameter"] > 0
+
+
+def test_random_phase_source():
+    rows = chk.part_j(cases=((1, 2), (1, 3)))
+    assert all(r["ED_upper_per_use"] <= r["statement6_upper"] + 1e-9 for r in rows)

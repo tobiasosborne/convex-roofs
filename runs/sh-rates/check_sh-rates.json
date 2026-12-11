@@ -1,7 +1,7 @@
 {
  "node": "sh-rates",
  "command": "bin/light -- .venv/bin/python test/sh-rates/check_sh-rates.py --write-runs",
- "git_head": "4f14cd7",
+ "git_head": "dcae94d",
  "seed": 20261208,
  "tolerance": 1e-12,
  "A_repeated_blocks": [
@@ -270,30 +270,35 @@
  "E_converse": {
   "s": 0.5,
   "D": 0.18872187554086717,
-  "deltas": [
-   0.05,
-   0.1,
-   0.2
-  ],
-  "level": 0.95,
+  "level": "19/20",
+  "lambdas": "2^j, j=-4..79",
+  "exact_inequalities_checked": 113904,
   "rows": [
    {
     "n": 16,
-    "best_exponent_at_level": 0.08221348312250576,
+    "boundary_weight": 7,
+    "accepted_strings": 21343,
+    "exponent_deterministic": 0.10115779018329052,
+    "exponent_fractional": 0.10115949009399094,
     "D": 0.18872187554086717
    },
    {
     "n": 64,
-    "best_exponent_at_level": 0.10766260215768708,
+    "boundary_weight": 22,
+    "accepted_strings": 105067548599414404,
+    "exponent_deterministic": 0.11649851941979905,
+    "exponent_fractional": 0.11649851941979894,
     "D": 0.18872187554086717
    },
    {
     "n": 256,
-    "best_exponent_at_level": 0.1359420258869377,
+    "boundary_weight": 76,
+    "accepted_strings": 1674759828868786555260518140714167202352767222639049880779394170286,
+    "exponent_deterministic": 0.14065934186955487,
+    "exponent_fractional": 0.14065934186955475,
     "D": 0.18872187554086717
    }
-  ],
-  "min_margin_over_all_threshold_tests": 8.283676586985015e-38
+  ]
  },
  "F_conversion": {
   "Kmax": 12,
@@ -643,5 +648,78 @@
    }
   ]
  },
+ "I_hashing_on_W": {
+  "max_abs_error_relent_identity": 9.992007221626409e-16,
+  "max_abs_gap_on_x0": 2.7755575615628914e-16,
+  "min_gap_off_diameter": 0.0034953465035124287,
+  "grid": 81
+ },
+ "J_random_phase_source": [
+  {
+   "n": 1,
+   "N": 1,
+   "err_marginal": 1.3927751895431882e-16,
+   "err_spectrum": 0.0,
+   "S_G": 0.4689955935892816,
+   "NnS_minus_log2Nfact": 0.468995593589281,
+   "S_GB": 0.9455389575797694,
+   "NnS_B": 0.9455389575797694,
+   "hashing_d": 0.47654336399048836,
+   "ED_upper_per_use": 0.47654336399048774,
+   "statement6_upper": 0.47654336399048836
+  },
+  {
+   "n": 1,
+   "N": 2,
+   "err_marginal": 8.882529978275073e-16,
+   "err_spectrum": 8.881784197001252e-16,
+   "S_G": 0.7579911871785632,
+   "NnS_minus_log2Nfact": -0.062008812821437775,
+   "S_GB": 1.1707386098492385,
+   "NnS_B": 1.174202527024657,
+   "hashing_d": 0.11810566992304738,
+   "ED_upper_per_use": 0.20637371133533766,
+   "statement6_upper": 0.6181056699230474
+  },
+  {
+   "n": 1,
+   "N": 3,
+   "err_marginal": 1.1102239097809273e-16,
+   "err_spectrum": 5.355958732078392e-17,
+   "S_G": 0.9790469055731317,
+   "NnS_minus_log2Nfact": -1.1779757199533119,
+   "S_GB": 2.8566787540745455,
+   "NnS_B": 2.9178021950690467,
+   "hashing_d": 0.5036051381004008,
+   "ED_upper_per_use": 0.6258772828338046,
+   "statement6_upper": 1.3652593050074526
+  },
+  {
+   "n": 2,
+   "N": 2,
+   "err_marginal": 1.1102230309162956e-16,
+   "err_spectrum": 2.220446049250313e-16,
+   "S_G": 1.5483823743571237,
+   "NnS_minus_log2Nfact": 0.8759823743571244,
+   "S_GB": 3.9406130652388867,
+   "NnS_B": 3.971870126251728,
+   "hashing_d": 0.5239719379736509,
+   "ED_upper_per_use": 0.5980576727204407,
+   "statement6_upper": 0.7739719379736509
+  },
+  {
+   "n": 1,
+   "N": 4,
+   "err_marginal": 8.881819170172095e-16,
+   "err_spectrum": 1.1102230246251565e-16,
+   "S_G": 1.1599531968220764,
+   "NnS_minus_log2Nfact": -2.708980126364032,
+   "S_GB": 3.286341916047072,
+   "NnS_B": 3.374492257144964,
+   "hashing_d": 0.37462747069696,
+   "ED_upper_per_use": 0.5315971798062489,
+   "statement6_upper": 1.520868095877249
+  }
+ ],
  "output": "runs/sh-rates/check_sh-rates.json"
 }

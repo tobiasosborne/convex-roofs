@@ -33,6 +33,9 @@ Questions.
      (content sums are distinct for N <= 4). Checks: types with three rows
      have zero probability; Schur yield >= N (sbar - delta_N^S[2]); hashing
      value S(B^N) - S(Gamma) >= N sbar - log2(N+1); both <= N sbar.
+  I. (round 2) Statement 7: D(rho||Delta rho) = S(rho_B) - S(rho) on the logical ball of
+     W, and F(|x|) >= hashing value on a grid of the disc.
+  J. (round 2) Statement 6(vi): the random-phase source, its spectrum and entropy bounds.
   H. (wave 6) On the circle and Statement 6: log2(N+1) <= log2 D with
      rb-formation's D = (j*+1)(N+1-j*); the per-use window bound
      log2(e(1 + min(r^n, r_min^{2n})/N))/n at r = r_min = 2 for N = 2^n, 4^n,
@@ -43,7 +46,7 @@ Command, from the repository root:
 
 Output: scratch/sh-rates/check_sh-rates.json, or runs/sh-rates/check_sh-rates.json
 with --write-runs (parameters, numbers, git commit).
-Deterministic (random draws only in C and G, seed 20261208). Exact integer
+Deterministic (random draws only in C, G, I, J, seed 20261208). Exact integer
 and rational arithmetic where stated; logarithms in double precision.
 Comparison tolerance TOL = 1e-12 unless stated.
 """
@@ -289,38 +292,60 @@ def part_d(Ns, s=0.5):
 
 
 # ---------------------------------------------------------------- Part E
-def part_e(s=Fraction(1, 2), ns=(16, 64, 256), deltas=(0.05, 0.1, 0.2), level=0.95):
-    """Elementary converse (Statement 5, step <2>4) on threshold tests, exact."""
+def part_e(s=Fraction(1, 2), ns=(16, 64, 256), level=Fraction(19, 20), js=range(-4, 80)):
+    """Statement 5, step <2>4, in exact rational arithmetic (round 2).
+
+    (a) The inequality used in the proof, Q^n(t) >= (P^n(t) - P^n[P^n/Q^n > lam]) / lam,
+        for every lam = 2^j (j in js, exact rationals) and every test t accepting all strings
+        with fewer than k ones plus a fraction phi in {0, 1/3, 1/2, 1} of the strings with
+        exactly k ones (all k). Exact Fractions throughout; no logarithm enters.
+    (b) The most powerful test at power P^n(t) >= level (Neyman-Pearson: accept strings in
+        decreasing order of probability; Q is uniform), deterministic (whole strings of the
+        boundary weight) and fractional (a fraction of one string). Its exponent
+        -log2 Q^n(t)/n is a floating-point logarithm of an exact rational (numerical).
+    """
     P0 = (1 + s) / 2            # weight of Phi+ (bit 0)
     P1 = 1 - P0                 # weight of Phi- (bit 1), = p
     D = 1 - h2(float(P1))
     rows = []
-    worst_margin = None
+    checked = 0
     for n in ns:
-        Pk = [comb(n, k) * P0 ** (n - k) * P1 ** k for k in range(n + 1)]
-        Qk = [Fraction(comb(n, k), 2 ** n) for k in range(n + 1)]
-        # l_n for a string with k ones: ((n-k) log2(2 P0) + k log2(2 P1)) / n
-        ell = [((n - k) * flog2(2 * P0) + k * flog2(2 * P1)) / n for k in range(n + 1)]
-        for d in deltas:
-            bad = sum(Pk[k] for k in range(n + 1) if ell[k] > D + d)
-            for kth in range(n + 1):          # test: accept strings with <= kth ones
-                Pt = sum(Pk[:kth + 1])
-                Qt = sum(Qk[:kth + 1])
-                rhs = float(Pt - bad) * 2.0 ** (-n * (D + d))
-                margin = float(Qt) - rhs
-                worst_margin = margin if worst_margin is None else min(worst_margin, margin)
-                assert margin >= -TOL, (n, d, kth)
-        # best exponent at P^n(t) >= level (Neyman-Pearson: threshold tests are optimal
-        # among deterministic tests here because the likelihood ratio decreases in k)
-        acc = Fraction(0)
-        for kth in range(n + 1):
-            acc += Pk[kth]
-            if acc >= Fraction(level).limit_denominator(1000):
+        cnt = [comb(n, k) for k in range(n + 1)]
+        pstr = [P0 ** (n - k) * P1 ** k for k in range(n + 1)]        # one string of weight k
+        qstr = Fraction(1, 2 ** n)
+        Pk = [cnt[k] * pstr[k] for k in range(n + 1)]
+        # (a)
+        for j in js:
+            lam = Fraction(2) ** j
+            bad = sum(Pk[k] for k in range(n + 1) if pstr[k] > lam * qstr)
+            cumP = Fraction(0)
+            cumQ = Fraction(0)
+            for k in range(n + 1):
+                for phi in (Fraction(0), Fraction(1, 3), Fraction(1, 2), Fraction(1)):
+                    Pt = cumP + phi * Pk[k]
+                    Qt = cumQ + phi * cnt[k] * qstr
+                    assert Qt * lam >= Pt - bad, (n, j, k, phi)
+                    checked += 1
+                cumP += Pk[k]
+                cumQ += cnt[k] * qstr
+        # (b) strings ordered by decreasing probability = increasing weight k (P0 > P1)
+        cumP = Fraction(0)
+        nstr = 0
+        for k in range(n + 1):
+            if cumP + Pk[k] >= level:
+                need = level - cumP                      # probability still needed
+                whole = -(-need // pstr[k])              # ceil: whole strings of weight k
+                det_Q = Fraction(nstr + whole, 2 ** n)
+                frac_Q = Fraction(nstr, 2 ** n) + (need / pstr[k]) * qstr
+                assert cumP + whole * pstr[k] >= level and cumP + (whole - 1) * pstr[k] < level
+                rows.append(dict(n=n, boundary_weight=k, accepted_strings=nstr + int(whole),
+                                 exponent_deterministic=-flog2(det_Q) / n,
+                                 exponent_fractional=-flog2(frac_Q) / n, D=D))
                 break
-        Qt = sum(Qk[:kth + 1])
-        rows.append(dict(n=n, best_exponent_at_level=-flog2(Qt) / n, D=D))
-    return dict(s=float(s), D=D, deltas=list(deltas), level=level, rows=rows,
-                min_margin_over_all_threshold_tests=worst_margin)
+            cumP += Pk[k]
+            nstr += cnt[k]
+    return dict(s=float(s), D=D, level=str(level), lambdas="2^j, j=%d..%d" % (min(js), max(js)),
+                exact_inequalities_checked=checked, rows=rows)
 
 
 # ---------------------------------------------------------------- Part F
@@ -499,6 +524,142 @@ def part_h(Nmax=400, ns=range(1, 11)):
     return dict(Nmax=Nmax, min_log2D_minus_log2_Nplus1=worst, statement6_circle=table)
 
 
+# ---------------------------------------------------------------- Part I
+def _logm_psd(M):
+    ev, U = np.linalg.eigh((M + M.conj().T) / 2)
+    return ev, U
+
+
+def _relent(rho, sigma):
+    """D(rho||sigma) in bits, supp rho inside supp sigma (dense, numerical)."""
+    er, Ur = _logm_psd(rho)
+    es, Us = _logm_psd(sigma)
+    lr = np.where(er > 1e-14, np.log2(np.clip(er, 1e-300, None)), 0.0)
+    mask = es > 1e-14
+    ls = Us[:, mask] @ np.diag(np.log2(es[mask])) @ Us[:, mask].conj().T
+    return float(np.sum(er * lr) - np.trace(rho @ ls).real)
+
+
+def part_i(trials=200, grid=81, seed=SEED):
+    """Statement 7 on the logical ball of W = span{|00>,|11>} (round 2), numerical.
+
+    (a) D(rho || Delta rho) = h2((1+z)/2) - h2((1+|r|)/2) = S(rho_B) - S(rho) for random
+        logical Bloch vectors r (Delta deletes the off-diagonal entries in |00>,|11>).
+    (b) On a grid of the closed real disc, F(|x|) >= h2((1+z)/2) - h2((1+|m|)/2), with
+        equality on the diameter x = 0, and the smallest gap at |x| >= 0.05 inside |m| <= 0.999.
+    """
+    rng = np.random.default_rng(seed)
+    worst = 0.0
+    for _ in range(trials):
+        v = rng.normal(size=3)
+        v = v / np.linalg.norm(v) * rng.random() ** (1 / 3) * 0.999
+        x, y, z = v
+        rho = 0.5 * np.array([[1 + z, x - 1j * y], [x + 1j * y, 1 - z]])
+        delta = np.diag(np.diag(rho))
+        lhs = _relent(rho, delta)
+        rB = h2((1 + z) / 2) - h2((1 + np.linalg.norm(v)) / 2)
+        worst = max(worst, abs(lhs - rB))
+    assert worst < 1e-10
+    gaps_x0 = 0.0
+    min_gap = None
+    for z in np.linspace(-1, 1, grid):
+        for x in np.linspace(-1, 1, grid):
+            m = sqrt(z * z + x * x)
+            if m > 1:
+                continue
+            d = h2((1 + z) / 2) - h2((1 + min(m, 1.0)) / 2)
+            gap = F(min(abs(x), 1.0)) - d
+            assert gap >= -1e-12, (z, x, gap)
+            if abs(x) < 1e-12:
+                gaps_x0 = max(gaps_x0, abs(gap))
+            elif abs(x) >= 0.05 and m <= 0.999:
+                min_gap = gap if min_gap is None else min(min_gap, gap)
+    return dict(max_abs_error_relent_identity=worst, max_abs_gap_on_x0=gaps_x0,
+                min_gap_off_diameter=min_gap, grid=grid)
+
+
+# ---------------------------------------------------------------- Part J
+def part_j(cases=((1, 1), (1, 2), (1, 3), (2, 2), (1, 4)), seed=SEED):
+    """Statement 6(vi): the random-phase source (round 2), numerical, exact phase average.
+
+    For a random state rho on W (logical Bloch vector r), w, e_i = spectrum and eigenvectors of
+    rho^{(x)n}. The source draws independent phases theta_i and emits the condensate of
+    sum_i sqrt(w_i) e^{i theta_i} e_i. Averaging over theta_i in the (N+1)-th roots of unity is
+    exact for the matrix entries of N copies. Checks: one-particle marginal = rho^{(x)n};
+    spectrum of G = law of the occupation vector of N draws from w; S(G) >= N n S(rho) - log2 N!;
+    S(G_B) <= N n S(rho_B); and the two bounds of Statement 6(vi).
+    """
+    from math import factorial
+    rng = np.random.default_rng(seed)
+    rows = []
+    for (n, N) in cases:
+        v = rng.normal(size=3)
+        v = v / np.linalg.norm(v) * 0.8
+        x, y, z = v
+        rl = 0.5 * np.array([[1 + z, x - 1j * y], [x + 1j * y, 1 - z]])   # logical
+        emb = np.zeros((4, 2))
+        emb[0, 0] = emb[3, 1] = 1.0                                         # |0>->|00>, |1>->|11>
+        rho = emb @ rl @ emb.T
+        rn = rho
+        for _ in range(n - 1):
+            rn = np.kron(rn, rho)
+        # reorder rho^{(x)n} from (A1B1)(A2B2).. is fine: one particle = n pairs
+        w, E = np.linalg.eigh(rn)
+        keep = w > 1e-12
+        w, E = w[keep], E[:, keep]
+        L = len(w)
+        dim1 = rn.shape[0]
+        M = N + 1
+        G = np.zeros((dim1 ** N, dim1 ** N), complex)
+        npts = 0
+        for ks in itertools.product(range(M), repeat=L):
+            ph = np.exp(2j * np.pi * np.array(ks) / M)
+            psi = E @ (np.sqrt(w) * ph)
+            big = psi
+            for _ in range(N - 1):
+                big = np.kron(big, psi)
+            G += np.outer(big, big.conj())
+            npts += 1
+        G /= npts
+        # one-particle marginal (trace out particles 2..N)
+        G1 = np.trace(G.reshape(dim1, dim1 ** (N - 1), dim1, dim1 ** (N - 1)), axis1=1, axis2=3)
+        err_marg = float(np.max(np.abs(G1 - rn)))
+        # occupation law
+        occ = {}
+        for word in itertools.product(range(L), repeat=N):
+            c = tuple(word.count(i) for i in range(L))
+            occ[c] = occ.get(c, 0.0) + float(np.prod(w[list(word)]))
+        law = np.sort(np.array(list(occ.values())))[::-1]
+        spec = np.sort(np.linalg.eigvalsh((G + G.conj().T) / 2))[::-1][:len(law)]
+        err_spec = float(np.max(np.abs(spec - law)))
+        SG = _vn(G)
+        S_rho = _vn(rl)
+        S_rhoB = h2((1 + z) / 2)
+        # Bob's state: particles are (A1 B1 ... An Bn); trace out all A's
+        dimp = 2 * n * N
+        T = G.reshape([2] * dimp + [2] * dimp)
+        a_axes = [2 * k for k in range(n * N)]
+        # partial trace over A qubits
+        GB = T
+        for cnt_, ax in enumerate(sorted(a_axes, reverse=True)):
+            nd = GB.ndim // 2
+            GB = np.trace(GB, axis1=ax, axis2=ax + nd)
+        GB = GB.reshape(2 ** (n * N), 2 ** (n * N))
+        SGB = _vn(GB)
+        d_rho = S_rhoB - S_rho
+        upper = (SGB - SG) / (n * N)                     # Statement 7 bound on E_D(G)/(nN)
+        upper2 = d_rho + log2(factorial(N)) / (n * N)    # Statement 6(vi) bound
+        assert err_marg < 1e-10 and err_spec < 1e-10
+        assert SG >= N * n * S_rho - log2(factorial(N)) - 1e-9
+        assert SGB <= N * n * S_rhoB + 1e-9
+        assert upper <= upper2 + 1e-9
+        rows.append(dict(n=n, N=N, err_marginal=err_marg, err_spectrum=err_spec, S_G=SG,
+                         NnS_minus_log2Nfact=N * n * S_rho - log2(factorial(N)),
+                         S_GB=SGB, NnS_B=N * n * S_rhoB, hashing_d=d_rho,
+                         ED_upper_per_use=upper, statement6_upper=upper2))
+    return rows
+
+
 def main():
     try:
         rev = subprocess.run(["git", "rev-parse", "--short", "HEAD"],
@@ -519,6 +680,8 @@ def main():
         F_conversion=part_f(),
         G_reader_rank=part_g(),
         H_circle_blocks=part_h(),
+        I_hashing_on_W=part_i(),
+        J_random_phase_source=part_j(),
     )
     OUT = OUT_RUNS if "--write-runs" in sys.argv[1:] else OUT_SCRATCH
     result["output"] = OUT
@@ -543,9 +706,10 @@ def main():
         print("D N=%3d  L_N^S >= %.6f   condensate sources >= %.6f   E_F=%.6f"
               % (r["N"], r["L_N_S_dual_lower_bound"], r["condensate_sources_lower_bound"], r["E_F"]))
     e_ = result["E_converse"]
-    print("E converse: min margin over threshold tests %.3e; best exponents %s vs D=%.6f"
-          % (e_["min_margin_over_all_threshold_tests"],
-             ", ".join("n=%d:%.4f" % (r["n"], r["best_exponent_at_level"]) for r in e_["rows"]), e_["D"]))
+    print("E converse: %d exact inequalities; D=%.8f" % (e_["exact_inequalities_checked"], e_["D"]))
+    for r in e_["rows"]:
+        print("E n=%3d boundary weight %d, %d strings: exponent det %.8f frac %.8f"
+              % (r["n"], r["boundary_weight"], r["accepted_strings"], r["exponent_deterministic"], r["exponent_fractional"]))
     print("F conversion: max |overlap - (Lm/K + (K-Lm)/(KL))| = %.2e" % result["F_conversion"]["max_abs_error_vs_formula"])
     for r in result["G_reader_rank"]:
         print("G N=%d sbar=%.6f schur/N=%.6f >= %.6f (r_min) [%.6f with d_A]; hashing/N=%.6f >= %.6f"
@@ -555,6 +719,13 @@ def main():
     print("H min(log2 D - log2(N+1)) for N<=%d: %.6f" % (h["Nmax"], h["min_log2D_minus_log2_Nplus1"]))
     for r in h["statement6_circle"]:
         print("H n=%2d N=%s window/use=%.4f  bo-limits St5/use=%.4f" % (r["n"], r["N"], r["window_per_use"], r["bo_limits_st5_per_use"]))
+    i_ = result["I_hashing_on_W"]
+    print("I relent identity max err %.2e; |gap| on x=0 <= %.2e; min gap off diameter %.6f"
+          % (i_["max_abs_error_relent_identity"], i_["max_abs_gap_on_x0"], i_["min_gap_off_diameter"]))
+    for r in result["J_random_phase_source"]:
+        print("J n=%d N=%d marg err %.1e spec err %.1e S(G)=%.6f >= %.6f; S(G_B)=%.6f <= %.6f; ED/use <= %.6f <= %.6f (d=%.6f)"
+              % (r["n"], r["N"], r["err_marginal"], r["err_spectrum"], r["S_G"], r["NnS_minus_log2Nfact"],
+                 r["S_GB"], r["NnS_B"], r["ED_upper_per_use"], r["statement6_upper"], r["hashing_d"]))
     print("all checks passed; wrote", OUT)
 
 
