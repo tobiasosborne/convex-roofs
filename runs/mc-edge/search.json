@@ -1,0 +1,6773 @@
+{
+  "question": "Which rays and flat-state bounds are visible at small dimensions?\nRun from the repository root: bin/light -- .venv/bin/python -B src/mc-edge/edge.py\nAll inputs are finite complex isometries. Array order is (Alice, Bob) on each site.",
+  "commit": "517db0e",
+  "metadata": {
+    "seeds": [
+      2647,
+      4049
+    ],
+    "sizes": [
+      4,
+      8,
+      12,
+      16
+    ],
+    "fractions": [
+      0.25,
+      0.5
+    ],
+    "random_starts": 12,
+    "gtol": 1e-08,
+    "ftol": 1e-13,
+    "maxiter": 160,
+    "sector_relative_svd_tolerance": 1e-11
+  },
+  "rows": [
+    {
+      "k": 2,
+      "m": 4,
+      "t": 0.25,
+      "rank": 2,
+      "seed": 2647,
+      "single": 0.3578469752102346,
+      "single_runs": [
+        {
+          "bits": 0.3578469752102349,
+          "iterations": 8,
+          "converged": true
+        },
+        {
+          "bits": 0.357846975210235,
+          "iterations": 7,
+          "converged": true
+        },
+        {
+          "bits": 0.35784697521023495,
+          "iterations": 8,
+          "converged": true
+        },
+        {
+          "bits": 0.3578469752102352,
+          "iterations": 11,
+          "converged": true
+        },
+        {
+          "bits": 0.35784697521023656,
+          "iterations": 11,
+          "converged": true
+        },
+        {
+          "bits": 0.357846975210235,
+          "iterations": 7,
+          "converged": true
+        },
+        {
+          "bits": 0.35784697521023534,
+          "iterations": 9,
+          "converged": true
+        },
+        {
+          "bits": 0.3578469752102352,
+          "iterations": 9,
+          "converged": true
+        },
+        {
+          "bits": 0.35784697521023534,
+          "iterations": 7,
+          "converged": true
+        },
+        {
+          "bits": 0.35784697521023545,
+          "iterations": 7,
+          "converged": true
+        },
+        {
+          "bits": 0.35784697521023473,
+          "iterations": 10,
+          "converged": true
+        },
+        {
+          "bits": 0.3578469752102346,
+          "iterations": 7,
+          "converged": true
+        }
+      ],
+      "bounds": {
+        "ppt_lower": 0.27276535819659287,
+        "basis_upper": 0.7273582628308716
+      },
+      "sector_dimension": 4,
+      "same": {
+        "bits": 0.7156939504204696,
+        "excess_vs_twice_single": 3.3306690738754696e-16,
+        "overlap": 0.0,
+        "starts": [
+          {
+            "bits": 0.7156939504204706,
+            "iterations": 0,
+            "converged": true
+          },
+          {
+            "bits": 0.7156939504204699,
+            "iterations": 21,
+            "converged": true
+          },
+          {
+            "bits": 0.7156939504204707,
+            "iterations": 12,
+            "converged": true
+          },
+          {
+            "bits": 0.7156939504204699,
+            "iterations": 18,
+            "converged": true
+          },
+          {
+            "bits": 0.7156939504204735,
+            "iterations": 18,
+            "converged": true
+          },
+          {
+            "bits": 0.71569395042047,
+            "iterations": 12,
+            "converged": true
+          },
+          {
+            "bits": 0.7156939504204699,
+            "iterations": 12,
+            "converged": true
+          },
+          {
+            "bits": 0.7156939504204703,
+            "iterations": 16,
+            "converged": true
+          },
+          {
+            "bits": 0.7156939504204696,
+            "iterations": 22,
+            "converged": true
+          },
+          {
+            "bits": 0.7156939504204721,
+            "iterations": 22,
+            "converged": true
+          },
+          {
+            "bits": 0.7156939504204698,
+            "iterations": 22,
+            "converged": true
+          },
+          {
+            "bits": 0.7156939504204867,
+            "iterations": 20,
+            "converged": true
+          },
+          {
+            "bits": 0.7156939504204709,
+            "iterations": 11,
+            "converged": true
+          }
+        ]
+      },
+      "conjugate": null
+    },
+    {
+      "k": 2,
+      "m": 4,
+      "t": 0.25,
+      "rank": 2,
+      "seed": 4049,
+      "single": 0.4573842320424215,
+      "single_runs": [
+        {
+          "bits": 0.4573842320424215,
+          "iterations": 6,
+          "converged": true
+        },
+        {
+          "bits": 0.4573842320424219,
+          "iterations": 6,
+          "converged": true
+        },
+        {
+          "bits": 0.4573842320424219,
+          "iterations": 6,
+          "converged": true
+        },
+        {
+          "bits": 0.4573842320424217,
+          "iterations": 6,
+          "converged": true
+        },
+        {
+          "bits": 0.7120821525013348,
+          "iterations": 8,
+          "converged": true
+        },
+        {
+          "bits": 0.4573842320424217,
+          "iterations": 7,
+          "converged": true
+        },
+        {
+          "bits": 0.712082152501335,
+          "iterations": 8,
+          "converged": true
+        },
+        {
+          "bits": 0.45738423204242196,
+          "iterations": 8,
+          "converged": true
+        },
+        {
+          "bits": 0.4573842320424218,
+          "iterations": 5,
+          "converged": true
+        },
+        {
+          "bits": 0.4573842320424215,
+          "iterations": 7,
+          "converged": true
+        },
+        {
+          "bits": 0.4573842320424217,
+          "iterations": 7,
+          "converged": true
+        },
+        {
+          "bits": 0.4573842320424217,
+          "iterations": 6,
+          "converged": true
+        }
+      ],
+      "bounds": {
+        "ppt_lower": 0.29512667429178263,
+        "basis_upper": 0.6001262622668262
+      },
+      "sector_dimension": 4,
+      "same": {
+        "bits": 0.9147684640848434,
+        "excess_vs_twice_single": 3.3306690738754696e-16,
+        "overlap": 0.0,
+        "starts": [
+          {
+            "bits": 0.9147684640848441,
+            "iterations": 0,
+            "converged": true
+          },
+          {
+            "bits": 1.1694663845437576,
+            "iterations": 13,
+            "converged": true
+          },
+          {
+            "bits": 0.9147684640848438,
+            "iterations": 12,
+            "converged": true
+          },
+          {
+            "bits": 0.914768464084845,
+            "iterations": 17,
+            "converged": true
+          },
+          {
+            "bits": 0.9147684640848436,
+            "iterations": 11,
+            "converged": true
+          },
+          {
+            "bits": 0.9147684640848435,
+            "iterations": 11,
+            "converged": true
+          },
+          {
+            "bits": 1.1694663845437623,
+            "iterations": 13,
+            "converged": true
+          },
+          {
+            "bits": 0.9147684640848434,
+            "iterations": 17,
+            "converged": true
+          },
+          {
+            "bits": 0.9147684640848435,
+            "iterations": 11,
+            "converged": true
+          },
+          {
+            "bits": 1.1694663845437576,
+            "iterations": 13,
+            "converged": true
+          },
+          {
+            "bits": 1.169466384543757,
+            "iterations": 13,
+            "converged": true
+          },
+          {
+            "bits": 1.42416430500267,
+            "iterations": 13,
+            "converged": true
+          },
+          {
+            "bits": 0.9147684640848435,
+            "iterations": 22,
+            "converged": true
+          }
+        ]
+      },
+      "conjugate": null
+    },
+    {
+      "k": 2,
+      "m": 8,
+      "t": 0.25,
+      "rank": 4,
+      "seed": 2647,
+      "single": 0.39518169945845333,
+      "single_runs": [
+        {
+          "bits": 0.5891583858115473,
+          "iterations": 13,
+          "converged": true
+        },
+        {
+          "bits": 0.39518169945845333,
+          "iterations": 17,
+          "converged": true
+        },
+        {
+          "bits": 0.5891583858115463,
+          "iterations": 13,
+          "converged": true
+        },
+        {
+          "bits": 0.39518169945845494,
+          "iterations": 21,
+          "converged": true
+        },
+        {
+          "bits": 0.5891583858115461,
+          "iterations": 13,
+          "converged": true
+        },
+        {
+          "bits": 0.39518169945845355,
+          "iterations": 11,
+          "converged": true
+        },
+        {
+          "bits": 0.3951816994584535,
+          "iterations": 14,
+          "converged": true
+        },
+        {
+          "bits": 0.589158385811552,
+          "iterations": 13,
+          "converged": true
+        },
+        {
+          "bits": 0.5891583858115466,
+          "iterations": 13,
+          "converged": true
+        },
+        {
+          "bits": 0.39518169945845333,
+          "iterations": 15,
+          "converged": true
+        },
+        {
+          "bits": 0.5891583858115464,
+          "iterations": 13,
+          "converged": true
+        },
+        {
+          "bits": 0.5891583858115473,
+          "iterations": 20,
+          "converged": true
+        }
+      ],
+      "bounds": {
+        "ppt_lower": 0.2597566988124158,
+        "basis_upper": 0.7472168236181109
+      },
+      "sector_dimension": 4,
+      "same": {
+        "bits": 0.7903633989169075,
+        "excess_vs_twice_single": 8.881784197001252e-16,
+        "overlap": 0.0,
+        "starts": [
+          {
+            "bits": 0.7903633989169075,
+            "iterations": 1,
+            "converged": true
+          },
+          {
+            "bits": 0.9843400852700138,
+            "iterations": 24,
+            "converged": true
+          },
+          {
+            "bits": 0.984340085270013,
+            "iterations": 30,
+            "converged": true
+          },
+          {
+            "bits": 0.9843400852700374,
+            "iterations": 22,
+            "converged": true
+          },
+          {
+            "bits": 0.984340085270003,
+            "iterations": 22,
+            "converged": true
+          },
+          {
+            "bits": 1.1783167716230944,
+            "iterations": 22,
+            "converged": true
+          },
+          {
+            "bits": 0.7903633989169224,
+            "iterations": 25,
+            "converged": true
+          },
+          {
+            "bits": 1.0319825770803328,
+            "iterations": 26,
+            "converged": true
+          },
+          {
+            "bits": 0.790363398916909,
+            "iterations": 29,
+            "converged": true
+          },
+          {
+            "bits": 1.178316771623107,
+            "iterations": 26,
+            "converged": true
+          },
+          {
+            "bits": 0.790363398916965,
+            "iterations": 19,
+            "converged": true
+          },
+          {
+            "bits": 1.0319825770803615,
+            "iterations": 32,
+            "converged": true
+          },
+          {
+            "bits": 0.7903633989169211,
+            "iterations": 25,
+            "converged": true
+          }
+        ]
+      },
+      "conjugate": {
+        "bits": 1.0486450172355697,
+        "excess_vs_twice_single": 0.25828161831866303,
+        "overlap": 6.108591709428835e-17,
+        "starts": [
+          {
+            "bits": 1.433182195739386,
+            "iterations": 30,
+            "converged": true
+          },
+          {
+            "bits": 1.1493101098347511,
+            "iterations": 28,
+            "converged": true
+          },
+          {
+            "bits": 1.0486450172355932,
+            "iterations": 27,
+            "converged": true
+          },
+          {
+            "bits": 1.1493101098347442,
+            "iterations": 23,
+            "converged": true
+          },
+          {
+            "bits": 1.0486450172355717,
+            "iterations": 26,
+            "converged": true
+          },
+          {
+            "bits": 1.1493101098347536,
+            "iterations": 22,
+            "converged": true
+          },
+          {
+            "bits": 1.149310109834776,
+            "iterations": 25,
+            "converged": true
+          },
+          {
+            "bits": 1.0486450172355697,
+            "iterations": 30,
+            "converged": true
+          },
+          {
+            "bits": 1.1493101098347518,
+            "iterations": 25,
+            "converged": true
+          },
+          {
+            "bits": 1.1493101098347598,
+            "iterations": 19,
+            "converged": true
+          },
+          {
+            "bits": 1.1493101098347591,
+            "iterations": 22,
+            "converged": true
+          },
+          {
+            "bits": 1.0486450172355797,
+            "iterations": 28,
+            "converged": true
+          },
+          {
+            "bits": 1.1493101098348057,
+            "iterations": 25,
+            "converged": true
+          }
+        ]
+      }
+    },
+    {
+      "k": 2,
+      "m": 8,
+      "t": 0.25,
+      "rank": 4,
+      "seed": 4049,
+      "single": 0.22598758457042242,
+      "single_runs": [
+        {
+          "bits": 0.22598758457042373,
+          "iterations": 11,
+          "converged": true
+        },
+        {
+          "bits": 0.22598758457042242,
+          "iterations": 13,
+          "converged": true
+        },
+        {
+          "bits": 0.22598758457042306,
+          "iterations": 12,
+          "converged": true
+        },
+        {
+          "bits": 0.2259875845704231,
+          "iterations": 21,
+          "converged": true
+        },
+        {
+          "bits": 0.3531536392172904,
+          "iterations": 12,
+          "converged": true
+        },
+        {
+          "bits": 0.35315363921728965,
+          "iterations": 13,
+          "converged": true
+        },
+        {
+          "bits": 0.22598758457042278,
+          "iterations": 14,
+          "converged": true
+        },
+        {
+          "bits": 0.22598758457042292,
+          "iterations": 12,
+          "converged": true
+        },
+        {
+          "bits": 0.2259875845704238,
+          "iterations": 21,
+          "converged": true
+        },
+        {
+          "bits": 0.35315363921729,
+          "iterations": 15,
+          "converged": true
+        },
+        {
+          "bits": 0.35315363921729004,
+          "iterations": 17,
+          "converged": true
+        },
+        {
+          "bits": 0.6684248885855292,
+          "iterations": 14,
+          "converged": true
+        }
+      ],
+      "bounds": {
+        "ppt_lower": 0.22752757821513717,
+        "basis_upper": 0.7516378009677195
+      },
+      "sector_dimension": 4,
+      "same": {
+        "bits": 0.45197516914084457,
+        "excess_vs_twice_single": -2.7755575615628914e-16,
+        "overlap": 0.0,
+        "starts": [
+          {
+            "bits": 0.45197516914084457,
+            "iterations": 1,
+            "converged": true
+          },
+          {
+            "bits": 0.45197516914084973,
+            "iterations": 27,
+            "converged": true
+          },
+          {
+            "bits": 0.5791412237877198,
+            "iterations": 22,
+            "converged": true
+          },
+          {
+            "bits": 0.45197516914085145,
+            "iterations": 24,
+            "converged": true
+          },
+          {
+            "bits": 0.5791412237877348,
+            "iterations": 20,
+            "converged": true
+          },
+          {
+            "bits": 0.5791412237877335,
+            "iterations": 27,
+            "converged": true
+          },
+          {
+            "bits": 0.894412473156086,
+            "iterations": 31,
+            "converged": true
+          },
+          {
+            "bits": 0.5791412237877146,
+            "iterations": 26,
+            "converged": true
+          },
+          {
+            "bits": 0.8944124731561308,
+            "iterations": 32,
+            "converged": true
+          },
+          {
+            "bits": 0.5791412237877173,
+            "iterations": 23,
+            "converged": true
+          },
+          {
+            "bits": 0.7063072784345951,
+            "iterations": 23,
+            "converged": true
+          },
+          {
+            "bits": 0.5791412237877174,
+            "iterations": 28,
+            "converged": true
+          },
+          {
+            "bits": 1.0215785278028315,
+            "iterations": 30,
+            "converged": true
+          }
+        ]
+      },
+      "conjugate": {
+        "bits": 1.019594101509055,
+        "excess_vs_twice_single": 0.5676189323682101,
+        "overlap": 7.394481376497534e-17,
+        "starts": [
+          {
+            "bits": 1.159098795765813,
+            "iterations": 73,
+            "converged": true
+          },
+          {
+            "bits": 1.019594101509057,
+            "iterations": 29,
+            "converged": true
+          },
+          {
+            "bits": 1.0195941015090555,
+            "iterations": 28,
+            "converged": true
+          },
+          {
+            "bits": 1.0593675382085757,
+            "iterations": 33,
+            "converged": true
+          },
+          {
+            "bits": 1.0593675382086012,
+            "iterations": 21,
+            "converged": true
+          },
+          {
+            "bits": 1.1590987957658077,
+            "iterations": 31,
+            "converged": true
+          },
+          {
+            "bits": 1.0195941015090577,
+            "iterations": 22,
+            "converged": true
+          },
+          {
+            "bits": 1.0195941015090662,
+            "iterations": 44,
+            "converged": true
+          },
+          {
+            "bits": 1.0593675382086003,
+            "iterations": 28,
+            "converged": true
+          },
+          {
+            "bits": 1.059367538208669,
+            "iterations": 23,
+            "converged": true
+          },
+          {
+            "bits": 1.0593675382087546,
+            "iterations": 35,
+            "converged": true
+          },
+          {
+            "bits": 1.019594101509055,
+            "iterations": 27,
+            "converged": true
+          },
+          {
+            "bits": 1.1590987957658108,
+            "iterations": 33,
+            "converged": true
+          }
+        ]
+      }
+    },
+    {
+      "k": 2,
+      "m": 12,
+      "t": 0.25,
+      "rank": 6,
+      "seed": 2647,
+      "single": 0.4755660807452848,
+      "single_runs": [
+        {
+          "bits": 0.4755660807452848,
+          "iterations": 20,
+          "converged": true
+        },
+        {
+          "bits": 0.5386916144347874,
+          "iterations": 25,
+          "converged": true
+        },
+        {
+          "bits": 0.537061830513415,
+          "iterations": 19,
+          "converged": true
+        },
+        {
+          "bits": 0.5386916144347862,
+          "iterations": 17,
+          "converged": true
+        },
+        {
+          "bits": 0.5386916144347964,
+          "iterations": 17,
+          "converged": true
+        },
+        {
+          "bits": 0.5386916144347895,
+          "iterations": 17,
+          "converged": true
+        },
+        {
+          "bits": 0.4755660807452881,
+          "iterations": 23,
+          "converged": true
+        },
+        {
+          "bits": 0.4755660807452982,
+          "iterations": 31,
+          "converged": true
+        },
+        {
+          "bits": 0.5214682769695788,
+          "iterations": 22,
+          "converged": true
+        },
+        {
+          "bits": 0.4755660807452875,
+          "iterations": 25,
+          "converged": true
+        },
+        {
+          "bits": 0.537061830513418,
+          "iterations": 17,
+          "converged": true
+        },
+        {
+          "bits": 0.47556608074528556,
+          "iterations": 25,
+          "converged": true
+        }
+      ],
+      "bounds": {
+        "ppt_lower": 0.23710973250606177,
+        "basis_upper": 0.7817328463659076
+      },
+      "sector_dimension": 4,
+      "same": {
+        "bits": 0.9511321614905679,
+        "excess_vs_twice_single": -1.6653345369377348e-15,
+        "overlap": 0.0,
+        "starts": [
+          {
+            "bits": 0.9511321614905679,
+            "iterations": 1,
+            "converged": true
+          },
+          {
+            "bits": 1.0126279112587673,
+            "iterations": 43,
+            "converged": true
+          },
+          {
+            "bits": 0.9970343577149032,
+            "iterations": 49,
+            "converged": true
+          },
+          {
+            "bits": 1.014257695180109,
+            "iterations": 47,
+            "converged": true
+          },
+          {
+            "bits": 0.9511321614906553,
+            "iterations": 45,
+            "converged": true
+          },
+          {
+            "bits": 1.0757534449482309,
+            "iterations": 38,
+            "converged": true
+          },
+          {
+            "bits": 1.0142576951802118,
+            "iterations": 42,
+            "converged": true
+          },
+          {
+            "bits": 1.0142576951800777,
+            "iterations": 35,
+            "converged": true
+          },
+          {
+            "bits": 1.0601598914045134,
+            "iterations": 35,
+            "converged": true
+          },
+          {
+            "bits": 0.9970343577148771,
+            "iterations": 60,
+            "converged": true
+          },
+          {
+            "bits": 1.0126279112587644,
+            "iterations": 34,
+            "converged": true
+          },
+          {
+            "bits": 1.0429365539392226,
+            "iterations": 40,
+            "converged": true
+          },
+          {
+            "bits": 1.0757534449482198,
+            "iterations": 39,
+            "converged": true
+          }
+        ]
+      },
+      "conjugate": {
+        "bits": 1.0605129029776559,
+        "excess_vs_twice_single": 0.10938074148708632,
+        "overlap": 1.0386634177685582e-16,
+        "starts": [
+          {
+            "bits": 1.2080102615818076,
+            "iterations": 113,
+            "converged": true
+          },
+          {
+            "bits": 1.0605129029778277,
+            "iterations": 42,
+            "converged": true
+          },
+          {
+            "bits": 1.1098152545290085,
+            "iterations": 46,
+            "converged": true
+          },
+          {
+            "bits": 1.1098152545290887,
+            "iterations": 44,
+            "converged": true
+          },
+          {
+            "bits": 1.060512902977671,
+            "iterations": 38,
+            "converged": true
+          },
+          {
+            "bits": 1.208010261580924,
+            "iterations": 48,
+            "converged": true
+          },
+          {
+            "bits": 1.0741143759618865,
+            "iterations": 37,
+            "converged": true
+          },
+          {
+            "bits": 1.1098152545289508,
+            "iterations": 38,
+            "converged": true
+          },
+          {
+            "bits": 1.0605129029776559,
+            "iterations": 41,
+            "converged": true
+          },
+          {
+            "bits": 1.0605129029776748,
+            "iterations": 40,
+            "converged": true
+          },
+          {
+            "bits": 1.1579186839726283,
+            "iterations": 52,
+            "converged": true
+          },
+          {
+            "bits": 1.1579186839726323,
+            "iterations": 54,
+            "converged": true
+          },
+          {
+            "bits": 1.109815254528944,
+            "iterations": 37,
+            "converged": true
+          }
+        ]
+      }
+    },
+    {
+      "k": 2,
+      "m": 12,
+      "t": 0.25,
+      "rank": 6,
+      "seed": 4049,
+      "single": 0.36519549096193304,
+      "single_runs": [
+        {
+          "bits": 0.36519549096193304,
+          "iterations": 15,
+          "converged": true
+        },
+        {
+          "bits": 0.4166065655593503,
+          "iterations": 19,
+          "converged": true
+        },
+        {
+          "bits": 0.38183230536219676,
+          "iterations": 18,
+          "converged": true
+        },
+        {
+          "bits": 0.41660656555935727,
+          "iterations": 18,
+          "converged": true
+        },
+        {
+          "bits": 0.3818323053621968,
+          "iterations": 17,
+          "converged": true
+        },
+        {
+          "bits": 0.4972078922915428,
+          "iterations": 19,
+          "converged": true
+        },
+        {
+          "bits": 0.4166065655593665,
+          "iterations": 18,
+          "converged": true
+        },
+        {
+          "bits": 0.4166065655593609,
+          "iterations": 22,
+          "converged": true
+        },
+        {
+          "bits": 0.38183230536219265,
+          "iterations": 20,
+          "converged": true
+        },
+        {
+          "bits": 0.38183230536220025,
+          "iterations": 24,
+          "converged": true
+        },
+        {
+          "bits": 0.36519549096193427,
+          "iterations": 16,
+          "converged": true
+        },
+        {
+          "bits": 0.49720789229154405,
+          "iterations": 19,
+          "converged": true
+        }
+      ],
+      "bounds": {
+        "ppt_lower": 0.22365936473647632,
+        "basis_upper": 0.7348690335593099
+      },
+      "sector_dimension": 4,
+      "same": {
+        "bits": 0.7303909819238646,
+        "excess_vs_twice_single": -1.4432899320127035e-15,
+        "overlap": 0.0,
+        "starts": [
+          {
+            "bits": 0.7303909819238646,
+            "iterations": 0,
+            "converged": false
+          },
+          {
+            "bits": 0.8790401976537761,
+            "iterations": 35,
+            "converged": true
+          },
+          {
+            "bits": 0.7470277963241334,
+            "iterations": 30,
+            "converged": true
+          },
+          {
+            "bits": 0.8332131311187312,
+            "iterations": 34,
+            "converged": true
+          },
+          {
+            "bits": 0.8790401976537972,
+            "iterations": 38,
+            "converged": true
+          },
+          {
+            "bits": 0.7984388709215945,
+            "iterations": 32,
+            "converged": true
+          },
+          {
+            "bits": 0.8790401976537594,
+            "iterations": 36,
+            "converged": true
+          },
+          {
+            "bits": 0.7984388709215737,
+            "iterations": 34,
+            "converged": true
+          },
+          {
+            "bits": 0.798438870921564,
+            "iterations": 31,
+            "converged": true
+          },
+          {
+            "bits": 0.7636646107243928,
+            "iterations": 34,
+            "converged": true
+          },
+          {
+            "bits": 0.8332131311187448,
+            "iterations": 30,
+            "converged": true
+          },
+          {
+            "bits": 0.9138144578509264,
+            "iterations": 38,
+            "converged": true
+          },
+          {
+            "bits": 0.7636646107244166,
+            "iterations": 32,
+            "converged": true
+          }
+        ]
+      },
+      "conjugate": {
+        "bits": 0.7833498821434944,
+        "excess_vs_twice_single": 0.052958900219628346,
+        "overlap": 6.628369094757308e-17,
+        "starts": [
+          {
+            "bits": 0.8517313472760253,
+            "iterations": 70,
+            "converged": true
+          },
+          {
+            "bits": 0.9374780547331427,
+            "iterations": 34,
+            "converged": true
+          },
+          {
+            "bits": 0.8517313472731745,
+            "iterations": 26,
+            "converged": true
+          },
+          {
+            "bits": 0.9374780547332475,
+            "iterations": 33,
+            "converged": true
+          },
+          {
+            "bits": 0.7833498821434944,
+            "iterations": 27,
+            "converged": true
+          },
+          {
+            "bits": 0.7833498821434979,
+            "iterations": 28,
+            "converged": true
+          },
+          {
+            "bits": 1.0035143768662627,
+            "iterations": 31,
+            "converged": true
+          },
+          {
+            "bits": 1.0035143768661914,
+            "iterations": 34,
+            "converged": true
+          },
+          {
+            "bits": 0.8517313472731789,
+            "iterations": 27,
+            "converged": true
+          },
+          {
+            "bits": 0.78334988214355,
+            "iterations": 26,
+            "converged": true
+          },
+          {
+            "bits": 1.003514376866306,
+            "iterations": 34,
+            "converged": true
+          },
+          {
+            "bits": 0.9374780547331263,
+            "iterations": 32,
+            "converged": true
+          },
+          {
+            "bits": 0.7833498821434999,
+            "iterations": 37,
+            "converged": true
+          }
+        ]
+      }
+    },
+    {
+      "k": 2,
+      "m": 16,
+      "t": 0.25,
+      "rank": 8,
+      "seed": 2647,
+      "single": 0.4333385040771413,
+      "single_runs": [
+        {
+          "bits": 0.43333850407714164,
+          "iterations": 22,
+          "converged": true
+        },
+        {
+          "bits": 0.43333850407716484,
+          "iterations": 25,
+          "converged": true
+        },
+        {
+          "bits": 0.43333850407714597,
+          "iterations": 20,
+          "converged": true
+        },
+        {
+          "bits": 0.4333385040771442,
+          "iterations": 23,
+          "converged": true
+        },
+        {
+          "bits": 0.43333850407714253,
+          "iterations": 27,
+          "converged": true
+        },
+        {
+          "bits": 0.4333385040771413,
+          "iterations": 21,
+          "converged": true
+        },
+        {
+          "bits": 0.5875529740623167,
+          "iterations": 18,
+          "converged": true
+        },
+        {
+          "bits": 0.4333385040771993,
+          "iterations": 37,
+          "converged": true
+        },
+        {
+          "bits": 0.43333850407714386,
+          "iterations": 24,
+          "converged": true
+        },
+        {
+          "bits": 0.43333850407714325,
+          "iterations": 25,
+          "converged": true
+        },
+        {
+          "bits": 0.43746109199827377,
+          "iterations": 16,
+          "converged": true
+        },
+        {
+          "bits": 0.43333850407714214,
+          "iterations": 28,
+          "converged": true
+        }
+      ],
+      "bounds": {
+        "ppt_lower": 0.25223968932665064,
+        "basis_upper": 0.7483165559598439
+      },
+      "sector_dimension": 4,
+      "same": {
+        "bits": 0.8666770081542815,
+        "excess_vs_twice_single": -1.1102230246251565e-15,
+        "overlap": 0.0,
+        "starts": [
+          {
+            "bits": 0.8666770081542815,
+            "iterations": 1,
+            "converged": true
+          },
+          {
+            "bits": 0.8666770081543136,
+            "iterations": 38,
+            "converged": true
+          },
+          {
+            "bits": 0.866677008154406,
+            "iterations": 41,
+            "converged": true
+          },
+          {
+            "bits": 1.0208914781395975,
+            "iterations": 38,
+            "converged": true
+          },
+          {
+            "bits": 0.8707995960755787,
+            "iterations": 38,
+            "converged": true
+          },
+          {
+            "bits": 0.8666770081610612,
+            "iterations": 47,
+            "converged": true
+          },
+          {
+            "bits": 0.8707995960760576,
+            "iterations": 34,
+            "converged": true
+          },
+          {
+            "bits": 1.0208914781395417,
+            "iterations": 35,
+            "converged": true
+          },
+          {
+            "bits": 1.0208914781395235,
+            "iterations": 36,
+            "converged": true
+          },
+          {
+            "bits": 0.8666770081544883,
+            "iterations": 50,
+            "converged": true
+          },
+          {
+            "bits": 0.8666770081543452,
+            "iterations": 37,
+            "converged": true
+          },
+          {
+            "bits": 0.8707995960772755,
+            "iterations": 56,
+            "converged": true
+          },
+          {
+            "bits": 0.8666770081543009,
+            "iterations": 39,
+            "converged": true
+          }
+        ]
+      },
+      "conjugate": {
+        "bits": 0.9279103095374234,
+        "excess_vs_twice_single": 0.06123330138314076,
+        "overlap": 5.583546451384494e-17,
+        "starts": [
+          {
+            "bits": 1.0598099260872693,
+            "iterations": 90,
+            "converged": true
+          },
+          {
+            "bits": 1.0658789203061092,
+            "iterations": 31,
+            "converged": true
+          },
+          {
+            "bits": 1.0991676662955512,
+            "iterations": 57,
+            "converged": true
+          },
+          {
+            "bits": 0.9279103095570918,
+            "iterations": 53,
+            "converged": true
+          },
+          {
+            "bits": 0.9279103095374234,
+            "iterations": 38,
+            "converged": true
+          },
+          {
+            "bits": 1.0991676662955028,
+            "iterations": 51,
+            "converged": true
+          },
+          {
+            "bits": 0.9279103095758099,
+            "iterations": 46,
+            "converged": true
+          },
+          {
+            "bits": 1.0341985311755215,
+            "iterations": 39,
+            "converged": true
+          },
+          {
+            "bits": 0.9279103095374744,
+            "iterations": 40,
+            "converged": true
+          },
+          {
+            "bits": 1.0658789203060914,
+            "iterations": 33,
+            "converged": true
+          },
+          {
+            "bits": 0.9279103095374261,
+            "iterations": 39,
+            "converged": true
+          },
+          {
+            "bits": 1.0598099260840281,
+            "iterations": 41,
+            "converged": true
+          },
+          {
+            "bits": 0.9279103095375546,
+            "iterations": 37,
+            "converged": true
+          }
+        ]
+      }
+    },
+    {
+      "k": 2,
+      "m": 16,
+      "t": 0.25,
+      "rank": 8,
+      "seed": 4049,
+      "single": 0.40366951043485294,
+      "single_runs": [
+        {
+          "bits": 0.40366951043485383,
+          "iterations": 30,
+          "converged": true
+        },
+        {
+          "bits": 0.47581419316226997,
+          "iterations": 28,
+          "converged": true
+        },
+        {
+          "bits": 0.5678739450405424,
+          "iterations": 25,
+          "converged": true
+        },
+        {
+          "bits": 0.47581419316228424,
+          "iterations": 31,
+          "converged": true
+        },
+        {
+          "bits": 0.4758141931622676,
+          "iterations": 22,
+          "converged": true
+        },
+        {
+          "bits": 0.5678739450405439,
+          "iterations": 26,
+          "converged": true
+        },
+        {
+          "bits": 0.40366951043485505,
+          "iterations": 27,
+          "converged": true
+        },
+        {
+          "bits": 0.40366951043485294,
+          "iterations": 25,
+          "converged": true
+        },
+        {
+          "bits": 0.4758141931623984,
+          "iterations": 31,
+          "converged": true
+        },
+        {
+          "bits": 0.5678739450405889,
+          "iterations": 27,
+          "converged": true
+        },
+        {
+          "bits": 0.5678739450405458,
+          "iterations": 27,
+          "converged": true
+        },
+        {
+          "bits": 0.40366951043485494,
+          "iterations": 30,
+          "converged": true
+        }
+      ],
+      "bounds": {
+        "ppt_lower": 0.22758949543027363,
+        "basis_upper": 0.8100595632771883
+      },
+      "sector_dimension": 4,
+      "same": {
+        "bits": 0.807339020869705,
+        "excess_vs_twice_single": -8.881784197001252e-16,
+        "overlap": 0.0,
+        "starts": [
+          {
+            "bits": 0.807339020869705,
+            "iterations": 1,
+            "converged": true
+          },
+          {
+            "bits": 0.8794837035975642,
+            "iterations": 56,
+            "converged": true
+          },
+          {
+            "bits": 0.8794837035972828,
+            "iterations": 55,
+            "converged": true
+          },
+          {
+            "bits": 0.9516283863251502,
+            "iterations": 57,
+            "converged": true
+          },
+          {
+            "bits": 1.0436881382028638,
+            "iterations": 49,
+            "converged": true
+          },
+          {
+            "bits": 1.043688138203005,
+            "iterations": 46,
+            "converged": true
+          },
+          {
+            "bits": 1.0925000817547053,
+            "iterations": 47,
+            "converged": true
+          },
+          {
+            "bits": 0.951628386381429,
+            "iterations": 61,
+            "converged": true
+          },
+          {
+            "bits": 0.9516283863246655,
+            "iterations": 57,
+            "converged": true
+          },
+          {
+            "bits": 0.9516283863258251,
+            "iterations": 60,
+            "converged": true
+          },
+          {
+            "bits": 0.8073390208698488,
+            "iterations": 43,
+            "converged": true
+          },
+          {
+            "bits": 0.8073390208697383,
+            "iterations": 43,
+            "converged": true
+          },
+          {
+            "bits": 0.971543455475452,
+            "iterations": 48,
+            "converged": true
+          }
+        ]
+      },
+      "conjugate": {
+        "bits": 0.9576300287517477,
+        "excess_vs_twice_single": 0.15029100788204186,
+        "overlap": 1.2241790056916996e-16,
+        "starts": [
+          {
+            "bits": 1.006227516932911,
+            "iterations": 57,
+            "converged": true
+          },
+          {
+            "bits": 0.9796781615973316,
+            "iterations": 45,
+            "converged": true
+          },
+          {
+            "bits": 0.95763002875688,
+            "iterations": 51,
+            "converged": true
+          },
+          {
+            "bits": 0.9687170786296697,
+            "iterations": 49,
+            "converged": true
+          },
+          {
+            "bits": 1.0632445757327127,
+            "iterations": 52,
+            "converged": true
+          },
+          {
+            "bits": 0.9576300287517477,
+            "iterations": 53,
+            "converged": true
+          },
+          {
+            "bits": 0.9796781615980518,
+            "iterations": 46,
+            "converged": true
+          },
+          {
+            "bits": 0.9796781615972804,
+            "iterations": 43,
+            "converged": true
+          },
+          {
+            "bits": 0.9796781615974572,
+            "iterations": 50,
+            "converged": true
+          },
+          {
+            "bits": 1.0632445757323368,
+            "iterations": 56,
+            "converged": true
+          },
+          {
+            "bits": 0.9712852865207829,
+            "iterations": 52,
+            "converged": true
+          },
+          {
+            "bits": 1.1044344681084286,
+            "iterations": 42,
+            "converged": true
+          },
+          {
+            "bits": 1.0632445757320532,
+            "iterations": 49,
+            "converged": true
+          }
+        ]
+      }
+    },
+    {
+      "k": 2,
+      "m": 4,
+      "t": 0.5,
+      "rank": 4,
+      "seed": 2647,
+      "single": -0.0,
+      "single_runs": [
+        {
+          "bits": -0.0,
+          "iterations": 29,
+          "converged": true
+        },
+        {
+          "bits": 9.529713846197284e-15,
+          "iterations": 23,
+          "converged": true
+        },
+        {
+          "bits": 1.846899309241082e-15,
+          "iterations": 22,
+          "converged": true
+        },
+        {
+          "bits": 6.442470739758204e-14,
+          "iterations": 21,
+          "converged": true
+        },
+        {
+          "bits": 1.0974987676191012e-15,
+          "iterations": 25,
+          "converged": true
+        },
+        {
+          "bits": 9.373274424283555e-16,
+          "iterations": 28,
+          "converged": true
+        },
+        {
+          "bits": 4.928209312540902e-15,
+          "iterations": 21,
+          "converged": true
+        },
+        {
+          "bits": 4.60786666215941e-15,
+          "iterations": 23,
+          "converged": true
+        },
+        {
+          "bits": 2.053302394071135e-14,
+          "iterations": 19,
+          "converged": true
+        },
+        {
+          "bits": 1.0781143650046571e-14,
+          "iterations": 24,
+          "converged": true
+        },
+        {
+          "bits": 4.164126800181709e-14,
+          "iterations": 26,
+          "converged": true
+        },
+        {
+          "bits": 1.6696947523939936e-14,
+          "iterations": 27,
+          "converged": true
+        }
+      ],
+      "bounds": {
+        "ppt_lower": 0.0354614285808528,
+        "basis_upper": 0.3730900170123837
+      },
+      "sector_dimension": 4,
+      "same": {
+        "bits": 9.26166087848566e-15,
+        "excess_vs_twice_single": 9.26166087848566e-15,
+        "overlap": 0.0,
+        "starts": [
+          {
+            "bits": 1.186666210648312e-14,
+            "iterations": 1,
+            "converged": true
+          },
+          {
+            "bits": 9.26166087848566e-15,
+            "iterations": 46,
+            "converged": true
+          },
+          {
+            "bits": 5.3349452656344414e-14,
+            "iterations": 37,
+            "converged": true
+          },
+          {
+            "bits": 3.4771321633802174e-14,
+            "iterations": 38,
+            "converged": true
+          },
+          {
+            "bits": 6.187159887335068e-14,
+            "iterations": 43,
+            "converged": true
+          },
+          {
+            "bits": 4.07860829345159e-14,
+            "iterations": 44,
+            "converged": true
+          },
+          {
+            "bits": 7.284482235546874e-14,
+            "iterations": 38,
+            "converged": true
+          },
+          {
+            "bits": 6.814873738429947e-14,
+            "iterations": 44,
+            "converged": true
+          },
+          {
+            "bits": 2.587572111177782e-14,
+            "iterations": 44,
+            "converged": true
+          },
+          {
+            "bits": 1.882178317598301e-14,
+            "iterations": 42,
+            "converged": true
+          },
+          {
+            "bits": 5.155349600192245e-14,
+            "iterations": 48,
+            "converged": true
+          },
+          {
+            "bits": 4.9740194047763654e-14,
+            "iterations": 33,
+            "converged": true
+          },
+          {
+            "bits": 1.5080733601143027e-13,
+            "iterations": 53,
+            "converged": true
+          }
+        ]
+      },
+      "conjugate": {
+        "bits": 0.021670838656274546,
+        "excess_vs_twice_single": 0.021670838656274546,
+        "overlap": 5.647850449853784e-17,
+        "starts": [
+          {
+            "bits": 0.5939818008565845,
+            "iterations": 32,
+            "converged": true
+          },
+          {
+            "bits": 0.022196655398144662,
+            "iterations": 23,
+            "converged": true
+          },
+          {
+            "bits": 0.02167083865888698,
+            "iterations": 51,
+            "converged": true
+          },
+          {
+            "bits": 0.022196655398144863,
+            "iterations": 23,
+            "converged": true
+          },
+          {
+            "bits": 0.02219665539816139,
+            "iterations": 23,
+            "converged": true
+          },
+          {
+            "bits": 0.022196655398175048,
+            "iterations": 20,
+            "converged": true
+          },
+          {
+            "bits": 0.021670838656289264,
+            "iterations": 36,
+            "converged": true
+          },
+          {
+            "bits": 0.022196655398142202,
+            "iterations": 22,
+            "converged": true
+          },
+          {
+            "bits": 0.16900275738798143,
+            "iterations": 44,
+            "converged": true
+          },
+          {
+            "bits": 0.02219665539816085,
+            "iterations": 24,
+            "converged": true
+          },
+          {
+            "bits": 0.021670838656274546,
+            "iterations": 30,
+            "converged": true
+          },
+          {
+            "bits": 0.02167083865669141,
+            "iterations": 50,
+            "converged": true
+          },
+          {
+            "bits": 0.02167083865629747,
+            "iterations": 49,
+            "converged": true
+          }
+        ]
+      }
+    },
+    {
+      "k": 2,
+      "m": 4,
+      "t": 0.5,
+      "rank": 4,
+      "seed": 4049,
+      "single": -0.0,
+      "single_runs": [
+        {
+          "bits": 9.347193931537546e-15,
+          "iterations": 22,
+          "converged": true
+        },
+        {
+          "bits": 8.109241966543209e-15,
+          "iterations": 19,
+          "converged": true
+        },
+        {
+          "bits": 5.88418203051333e-15,
+          "iterations": 18,
+          "converged": true
+        },
+        {
+          "bits": 4.768037987350156e-15,
+          "iterations": 19,
+          "converged": true
+        },
+        {
+          "bits": 2.723721510731505e-15,
+          "iterations": 19,
+          "converged": true
+        },
+        {
+          "bits": 1.3966223981459684e-14,
+          "iterations": 19,
+          "converged": true
+        },
+        {
+          "bits": 4.176982736541568e-15,
+          "iterations": 20,
+          "converged": true
+        },
+        {
+          "bits": -0.0,
+          "iterations": 21,
+          "converged": true
+        },
+        {
+          "bits": 1.887768091380742e-15,
+          "iterations": 19,
+          "converged": true
+        },
+        {
+          "bits": 1.76051615086718e-14,
+          "iterations": 20,
+          "converged": true
+        },
+        {
+          "bits": 8.910995216951614e-17,
+          "iterations": 20,
+          "converged": true
+        },
+        {
+          "bits": 1.1546319456101628e-14,
+          "iterations": 18,
+          "converged": true
+        }
+      ],
+      "bounds": {
+        "ppt_lower": 0.029533763021606523,
+        "basis_upper": 0.44194081798023865
+      },
+      "sector_dimension": 4,
+      "same": {
+        "bits": -1.6511917941891178e-15,
+        "excess_vs_twice_single": -1.6511917941891178e-15,
+        "overlap": 0.0,
+        "starts": [
+          {
+            "bits": 2.453711901960327e-14,
+            "iterations": 1,
+            "converged": true
+          },
+          {
+            "bits": -1.6511917941891178e-15,
+            "iterations": 24,
+            "converged": true
+          },
+          {
+            "bits": 1.7550026281563813e-14,
+            "iterations": 25,
+            "converged": true
+          },
+          {
+            "bits": 1.0905634155338644e-14,
+            "iterations": 31,
+            "converged": true
+          },
+          {
+            "bits": 7.930565776361617e-15,
+            "iterations": 27,
+            "converged": true
+          },
+          {
+            "bits": 1.5206521447735476e-15,
+            "iterations": 23,
+            "converged": true
+          },
+          {
+            "bits": 2.946477579306942e-14,
+            "iterations": 30,
+            "converged": true
+          },
+          {
+            "bits": 5.2633536192739286e-14,
+            "iterations": 32,
+            "converged": true
+          },
+          {
+            "bits": 1.1225976805720136e-14,
+            "iterations": 27,
+            "converged": true
+          },
+          {
+            "bits": 1.1614519075785739e-14,
+            "iterations": 29,
+            "converged": true
+          },
+          {
+            "bits": 1.7088433553897146e-14,
+            "iterations": 28,
+            "converged": true
+          },
+          {
+            "bits": 8.036234266960786e-14,
+            "iterations": 34,
+            "converged": true
+          },
+          {
+            "bits": 8.938106619858945e-14,
+            "iterations": 30,
+            "converged": true
+          }
+        ]
+      },
+      "conjugate": {
+        "bits": 0.1376892918098252,
+        "excess_vs_twice_single": 0.1376892918098252,
+        "overlap": 8.121767085755589e-17,
+        "starts": [
+          {
+            "bits": 0.25884560625831543,
+            "iterations": 56,
+            "converged": true
+          },
+          {
+            "bits": 0.33765769078236874,
+            "iterations": 31,
+            "converged": true
+          },
+          {
+            "bits": 0.2588456062582867,
+            "iterations": 25,
+            "converged": true
+          },
+          {
+            "bits": 0.258845606258268,
+            "iterations": 28,
+            "converged": true
+          },
+          {
+            "bits": 0.30957762209592904,
+            "iterations": 34,
+            "converged": true
+          },
+          {
+            "bits": 0.2588456062582722,
+            "iterations": 25,
+            "converged": true
+          },
+          {
+            "bits": 0.33765769078228275,
+            "iterations": 24,
+            "converged": true
+          },
+          {
+            "bits": 0.1376892918098649,
+            "iterations": 24,
+            "converged": true
+          },
+          {
+            "bits": 0.33765769078224955,
+            "iterations": 25,
+            "converged": true
+          },
+          {
+            "bits": 0.30957762209589224,
+            "iterations": 35,
+            "converged": true
+          },
+          {
+            "bits": 0.18591050293834055,
+            "iterations": 26,
+            "converged": true
+          },
+          {
+            "bits": 0.30957762209601764,
+            "iterations": 29,
+            "converged": true
+          },
+          {
+            "bits": 0.1376892918098252,
+            "iterations": 35,
+            "converged": true
+          }
+        ]
+      }
+    },
+    {
+      "k": 2,
+      "m": 8,
+      "t": 0.5,
+      "rank": 8,
+      "seed": 2647,
+      "single": 6.406853007629834e-16,
+      "single_runs": [
+        {
+          "bits": 1.2682714392600017e-14,
+          "iterations": 41,
+          "converged": true
+        },
+        {
+          "bits": 7.137849293446156e-14,
+          "iterations": 53,
+          "converged": true
+        },
+        {
+          "bits": 1.9150720018634418e-14,
+          "iterations": 34,
+          "converged": true
+        },
+        {
+          "bits": 1.6321580430780077e-14,
+          "iterations": 43,
+          "converged": true
+        },
+        {
+          "bits": 9.347193931537546e-15,
+          "iterations": 41,
+          "converged": true
+        },
+        {
+          "bits": 8.340958102665181e-15,
+          "iterations": 32,
+          "converged": true
+        },
+        {
+          "bits": 2.1912465223430815e-14,
+          "iterations": 31,
+          "converged": true
+        },
+        {
+          "bits": 1.2507347407246104e-14,
+          "iterations": 39,
+          "converged": true
+        },
+        {
+          "bits": 8.27157899138393e-15,
+          "iterations": 37,
+          "converged": true
+        },
+        {
+          "bits": 3.7246644591588e-15,
+          "iterations": 29,
+          "converged": true
+        },
+        {
+          "bits": 6.406853007629834e-16,
+          "iterations": 36,
+          "converged": true
+        },
+        {
+          "bits": 4.3667257379830764e-14,
+          "iterations": 61,
+          "converged": true
+        }
+      ],
+      "bounds": {
+        "ppt_lower": 0.062222988997980976,
+        "basis_upper": 0.5052438493080622
+      },
+      "sector_dimension": 4,
+      "same": {
+        "bits": 1.5443394113767203e-14,
+        "excess_vs_twice_single": 1.4162023512241236e-14,
+        "overlap": 0.0,
+        "starts": [
+          {
+            "bits": 2.280265647056328e-14,
+            "iterations": 1,
+            "converged": true
+          },
+          {
+            "bits": 1.0149373489021113e-13,
+            "iterations": 59,
+            "converged": true
+          },
+          {
+            "bits": 4.881087308445037e-13,
+            "iterations": 69,
+            "converged": true
+          },
+          {
+            "bits": 1.1219303388143069e-13,
+            "iterations": 68,
+            "converged": true
+          },
+          {
+            "bits": 3.098470021696108e-13,
+            "iterations": 108,
+            "converged": true
+          },
+          {
+            "bits": 1.0178364676693164e-12,
+            "iterations": 122,
+            "converged": true
+          },
+          {
+            "bits": 9.968592605005938e-14,
+            "iterations": 68,
+            "converged": true
+          },
+          {
+            "bits": 1.385765850808688e-13,
+            "iterations": 72,
+            "converged": true
+          },
+          {
+            "bits": 1.5443394113767203e-14,
+            "iterations": 52,
+            "converged": true
+          },
+          {
+            "bits": 1.9878530914946974e-13,
+            "iterations": 54,
+            "converged": true
+          },
+          {
+            "bits": 1.986323823431085e-13,
+            "iterations": 68,
+            "converged": true
+          },
+          {
+            "bits": 9.395009054446203e-14,
+            "iterations": 70,
+            "converged": true
+          },
+          {
+            "bits": 7.799146559217502e-14,
+            "iterations": 73,
+            "converged": true
+          }
+        ]
+      },
+      "conjugate": {
+        "bits": 0.004280050746450528,
+        "excess_vs_twice_single": 0.004280050746449247,
+        "overlap": 6.276847063426067e-17,
+        "starts": [
+          {
+            "bits": 0.0260087849507745,
+            "iterations": 121,
+            "converged": true
+          },
+          {
+            "bits": 0.05499464485049474,
+            "iterations": 61,
+            "converged": true
+          },
+          {
+            "bits": 0.05499464485058983,
+            "iterations": 70,
+            "converged": true
+          },
+          {
+            "bits": 0.004280050746450528,
+            "iterations": 96,
+            "converged": true
+          },
+          {
+            "bits": 0.05499464485069458,
+            "iterations": 62,
+            "converged": true
+          },
+          {
+            "bits": 0.04158667880094046,
+            "iterations": 64,
+            "converged": true
+          },
+          {
+            "bits": 0.008757489445828373,
+            "iterations": 84,
+            "converged": true
+          },
+          {
+            "bits": 0.04335276274722938,
+            "iterations": 62,
+            "converged": true
+          },
+          {
+            "bits": 0.008757489771548988,
+            "iterations": 88,
+            "converged": true
+          },
+          {
+            "bits": 0.041586678800976266,
+            "iterations": 68,
+            "converged": true
+          },
+          {
+            "bits": 0.01229317412750634,
+            "iterations": 70,
+            "converged": true
+          },
+          {
+            "bits": 0.008026846215940511,
+            "iterations": 91,
+            "converged": true
+          },
+          {
+            "bits": 0.04335276274985075,
+            "iterations": 77,
+            "converged": true
+          }
+        ]
+      }
+    },
+    {
+      "k": 2,
+      "m": 8,
+      "t": 0.5,
+      "rank": 8,
+      "seed": 4049,
+      "single": 6.406853007629834e-16,
+      "single_runs": [
+        {
+          "bits": 1.294716209207567e-14,
+          "iterations": 41,
+          "converged": true
+        },
+        {
+          "bits": 7.310551040239455e-15,
+          "iterations": 28,
+          "converged": true
+        },
+        {
+          "bits": 2.9976021664879227e-15,
+          "iterations": 28,
+          "converged": true
+        },
+        {
+          "bits": 1.6158194430254917e-13,
+          "iterations": 29,
+          "converged": true
+        },
+        {
+          "bits": 9.579277614803023e-15,
+          "iterations": 34,
+          "converged": true
+        },
+        {
+          "bits": 9.076707334982111e-15,
+          "iterations": 34,
+          "converged": true
+        },
+        {
+          "bits": 2.9976021664879227e-15,
+          "iterations": 39,
+          "converged": true
+        },
+        {
+          "bits": 3.3179448168694145e-15,
+          "iterations": 32,
+          "converged": true
+        },
+        {
+          "bits": 1.2762932444143882e-13,
+          "iterations": 40,
+          "converged": true
+        },
+        {
+          "bits": 3.590262188204926e-14,
+          "iterations": 24,
+          "converged": true
+        },
+        {
+          "bits": 3.622296453243075e-14,
+          "iterations": 43,
+          "converged": true
+        },
+        {
+          "bits": 6.406853007629834e-16,
+          "iterations": 34,
+          "converged": true
+        }
+      ],
+      "bounds": {
+        "ppt_lower": 0.042844986295176544,
+        "basis_upper": 0.5067807338729595
+      },
+      "sector_dimension": 4,
+      "same": {
+        "bits": 1.849481001889171e-14,
+        "excess_vs_twice_single": 1.7213439417365743e-14,
+        "overlap": 0.0,
+        "starts": [
+          {
+            "bits": 1.849481001889171e-14,
+            "iterations": 1,
+            "converged": true
+          },
+          {
+            "bits": 2.7935236045889263e-13,
+            "iterations": 78,
+            "converged": true
+          },
+          {
+            "bits": 4.251265013407804e-14,
+            "iterations": 72,
+            "converged": true
+          },
+          {
+            "bits": 5.707565255064564e-11,
+            "iterations": 75,
+            "converged": true
+          },
+          {
+            "bits": 1.4104306748914044e-13,
+            "iterations": 62,
+            "converged": true
+          },
+          {
+            "bits": 2.3894682778153394e-13,
+            "iterations": 95,
+            "converged": true
+          },
+          {
+            "bits": 8.309103175483682e-13,
+            "iterations": 80,
+            "converged": true
+          },
+          {
+            "bits": 9.155605758552156e-14,
+            "iterations": 67,
+            "converged": true
+          },
+          {
+            "bits": 6.1893078793089555e-12,
+            "iterations": 78,
+            "converged": true
+          },
+          {
+            "bits": 4.839823623649156e-13,
+            "iterations": 83,
+            "converged": true
+          },
+          {
+            "bits": 4.97389917838893e-14,
+            "iterations": 54,
+            "converged": true
+          },
+          {
+            "bits": 3.9160820156835284e-14,
+            "iterations": 64,
+            "converged": true
+          },
+          {
+            "bits": 5.9968902319578225e-12,
+            "iterations": 86,
+            "converged": true
+          }
+        ]
+      },
+      "conjugate": {
+        "bits": 0.005734575133575525,
+        "excess_vs_twice_single": 0.005734575133574244,
+        "overlap": 5.5212190593205246e-17,
+        "starts": [
+          {
+            "bits": 0.1773734512133916,
+            "iterations": 160,
+            "converged": false
+          },
+          {
+            "bits": 0.013714678477676963,
+            "iterations": 76,
+            "converged": true
+          },
+          {
+            "bits": 0.027041125211914763,
+            "iterations": 69,
+            "converged": true
+          },
+          {
+            "bits": 0.11017708652146162,
+            "iterations": 88,
+            "converged": true
+          },
+          {
+            "bits": 0.01371467847765951,
+            "iterations": 66,
+            "converged": true
+          },
+          {
+            "bits": 0.09150651687669469,
+            "iterations": 61,
+            "converged": true
+          },
+          {
+            "bits": 0.0682087610036874,
+            "iterations": 55,
+            "converged": true
+          },
+          {
+            "bits": 0.005734575133575525,
+            "iterations": 43,
+            "converged": true
+          },
+          {
+            "bits": 0.013714678478299084,
+            "iterations": 61,
+            "converged": true
+          },
+          {
+            "bits": 0.013714678477889736,
+            "iterations": 76,
+            "converged": true
+          },
+          {
+            "bits": 0.013556422817403822,
+            "iterations": 75,
+            "converged": true
+          },
+          {
+            "bits": 0.09150651687663525,
+            "iterations": 62,
+            "converged": true
+          },
+          {
+            "bits": 0.10110766058847283,
+            "iterations": 104,
+            "converged": true
+          }
+        ]
+      }
+    },
+    {
+      "k": 2,
+      "m": 12,
+      "t": 0.5,
+      "rank": 12,
+      "seed": 2647,
+      "single": 9.373274424283555e-16,
+      "single_runs": [
+        {
+          "bits": 7.903890503525371e-13,
+          "iterations": 43,
+          "converged": true
+        },
+        {
+          "bits": 2.0582404546572182e-14,
+          "iterations": 39,
+          "converged": true
+        },
+        {
+          "bits": 2.226302726664342e-13,
+          "iterations": 39,
+          "converged": true
+        },
+        {
+          "bits": 4.2205478379779256e-13,
+          "iterations": 73,
+          "converged": true
+        },
+        {
+          "bits": 4.281481261230156e-14,
+          "iterations": 45,
+          "converged": true
+        },
+        {
+          "bits": 2.8612495111904895e-14,
+          "iterations": 35,
+          "converged": true
+        },
+        {
+          "bits": 3.0174879628672495e-13,
+          "iterations": 53,
+          "converged": true
+        },
+        {
+          "bits": 1.796911878236811e-13,
+          "iterations": 57,
+          "converged": true
+        },
+        {
+          "bits": 1.7953101649849036e-13,
+          "iterations": 44,
+          "converged": true
+        },
+        {
+          "bits": 1.8823440725150662e-13,
+          "iterations": 51,
+          "converged": true
+        },
+        {
+          "bits": 7.721727029681352e-14,
+          "iterations": 52,
+          "converged": true
+        },
+        {
+          "bits": 9.373274424283555e-16,
+          "iterations": 44,
+          "converged": true
+        }
+      ],
+      "bounds": {
+        "ppt_lower": 0.05330350446334671,
+        "basis_upper": 0.5920676701186618
+      },
+      "sector_dimension": 4,
+      "same": {
+        "bits": 3.989027097254217e-14,
+        "excess_vs_twice_single": 3.801561608768546e-14,
+        "overlap": 0.0,
+        "starts": [
+          {
+            "bits": 3.989027097254217e-14,
+            "iterations": 1,
+            "converged": true
+          },
+          {
+            "bits": 4.262932205519496e-13,
+            "iterations": 148,
+            "converged": true
+          },
+          {
+            "bits": 1.285060875024925e-12,
+            "iterations": 133,
+            "converged": true
+          },
+          {
+            "bits": 7.286061020237481e-14,
+            "iterations": 82,
+            "converged": true
+          },
+          {
+            "bits": 7.844635528394205e-14,
+            "iterations": 116,
+            "converged": true
+          },
+          {
+            "bits": 2.561230326627972e-12,
+            "iterations": 145,
+            "converged": true
+          },
+          {
+            "bits": 8.885705311386752e-14,
+            "iterations": 60,
+            "converged": true
+          },
+          {
+            "bits": 3.1257741986523075e-13,
+            "iterations": 160,
+            "converged": false
+          },
+          {
+            "bits": 2.910436650120386e-13,
+            "iterations": 55,
+            "converged": true
+          },
+          {
+            "bits": 6.282895634897674e-14,
+            "iterations": 65,
+            "converged": true
+          },
+          {
+            "bits": 9.875655833351999e-14,
+            "iterations": 71,
+            "converged": true
+          },
+          {
+            "bits": 4.73486433047738e-13,
+            "iterations": 70,
+            "converged": true
+          },
+          {
+            "bits": 6.017543792492095e-13,
+            "iterations": 118,
+            "converged": true
+          }
+        ]
+      },
+      "conjugate": {
+        "bits": 0.005487657085893509,
+        "excess_vs_twice_single": 0.005487657085891635,
+        "overlap": 5.444379262168902e-17,
+        "starts": [
+          {
+            "bits": 0.059812859668469484,
+            "iterations": 160,
+            "converged": false
+          },
+          {
+            "bits": 0.0073698953203717625,
+            "iterations": 75,
+            "converged": true
+          },
+          {
+            "bits": 0.030009523849820162,
+            "iterations": 103,
+            "converged": true
+          },
+          {
+            "bits": 0.054609676799103946,
+            "iterations": 94,
+            "converged": true
+          },
+          {
+            "bits": 0.005487657085893509,
+            "iterations": 120,
+            "converged": true
+          },
+          {
+            "bits": 0.054484739838312826,
+            "iterations": 76,
+            "converged": true
+          },
+          {
+            "bits": 0.03000952384924011,
+            "iterations": 117,
+            "converged": true
+          },
+          {
+            "bits": 0.04405121188542014,
+            "iterations": 82,
+            "converged": true
+          },
+          {
+            "bits": 0.019397278912499965,
+            "iterations": 108,
+            "converged": true
+          },
+          {
+            "bits": 0.007438189701774009,
+            "iterations": 88,
+            "converged": true
+          },
+          {
+            "bits": 0.015219453373687884,
+            "iterations": 116,
+            "converged": true
+          },
+          {
+            "bits": 0.008060994133843667,
+            "iterations": 97,
+            "converged": true
+          },
+          {
+            "bits": 0.04209506889139093,
+            "iterations": 94,
+            "converged": true
+          }
+        ]
+      }
+    },
+    {
+      "k": 2,
+      "m": 12,
+      "t": 0.5,
+      "rank": 12,
+      "seed": 4049,
+      "single": 9.049199870625046e-15,
+      "single_runs": [
+        {
+          "bits": 1.2026833431673866e-14,
+          "iterations": 38,
+          "converged": true
+        },
+        {
+          "bits": 2.053302394071135e-14,
+          "iterations": 39,
+          "converged": true
+        },
+        {
+          "bits": 1.877876961179223e-14,
+          "iterations": 40,
+          "converged": true
+        },
+        {
+          "bits": 1.1455224156871774e-13,
+          "iterations": 57,
+          "converged": true
+        },
+        {
+          "bits": 1.1484742079214113e-14,
+          "iterations": 40,
+          "converged": true
+        },
+        {
+          "bits": 2.1749729620951912e-13,
+          "iterations": 68,
+          "converged": true
+        },
+        {
+          "bits": 3.8154370167549546e-14,
+          "iterations": 40,
+          "converged": true
+        },
+        {
+          "bits": 6.423829005171307e-14,
+          "iterations": 43,
+          "converged": true
+        },
+        {
+          "bits": 4.498260864740025e-14,
+          "iterations": 52,
+          "converged": true
+        },
+        {
+          "bits": 4.671706563381968e-14,
+          "iterations": 68,
+          "converged": true
+        },
+        {
+          "bits": 9.979031817856632e-14,
+          "iterations": 67,
+          "converged": true
+        },
+        {
+          "bits": 9.049199870625046e-15,
+          "iterations": 38,
+          "converged": true
+        }
+      ],
+      "bounds": {
+        "ppt_lower": 0.05099953470972814,
+        "basis_upper": 0.5486834784193627
+      },
+      "sector_dimension": 4,
+      "same": {
+        "bits": 1.3222705678155678e-14,
+        "excess_vs_twice_single": -4.875694063094415e-15,
+        "overlap": 0.0,
+        "starts": [
+          {
+            "bits": 1.3222705678155678e-14,
+            "iterations": 1,
+            "converged": true
+          },
+          {
+            "bits": 7.566219926203174e-14,
+            "iterations": 108,
+            "converged": true
+          },
+          {
+            "bits": 2.956665043981243e-13,
+            "iterations": 132,
+            "converged": true
+          },
+          {
+            "bits": 2.198368070727912e-13,
+            "iterations": 75,
+            "converged": true
+          },
+          {
+            "bits": 6.994616814860342e-13,
+            "iterations": 101,
+            "converged": true
+          },
+          {
+            "bits": 1.3636403809904355e-13,
+            "iterations": 73,
+            "converged": true
+          },
+          {
+            "bits": 5.549794781379477e-13,
+            "iterations": 138,
+            "converged": true
+          },
+          {
+            "bits": 2.250078037434311e-13,
+            "iterations": 79,
+            "converged": true
+          },
+          {
+            "bits": 3.309888469287353e-13,
+            "iterations": 103,
+            "converged": true
+          },
+          {
+            "bits": 9.524895930003806e-14,
+            "iterations": 119,
+            "converged": true
+          },
+          {
+            "bits": 3.8759738423224626e-13,
+            "iterations": 86,
+            "converged": true
+          },
+          {
+            "bits": 2.0699264385360755e-13,
+            "iterations": 128,
+            "converged": true
+          },
+          {
+            "bits": 6.356552051349976e-13,
+            "iterations": 104,
+            "converged": true
+          }
+        ]
+      },
+      "conjugate": {
+        "bits": 0.007479338268717313,
+        "excess_vs_twice_single": 0.007479338268699214,
+        "overlap": 2.5260049259054226e-17,
+        "starts": [
+          {
+            "bits": 0.22828204822791529,
+            "iterations": 68,
+            "converged": true
+          },
+          {
+            "bits": 0.025631409007173592,
+            "iterations": 128,
+            "converged": true
+          },
+          {
+            "bits": 0.03993679045460607,
+            "iterations": 115,
+            "converged": true
+          },
+          {
+            "bits": 0.026859924632944846,
+            "iterations": 112,
+            "converged": true
+          },
+          {
+            "bits": 0.02685992458519948,
+            "iterations": 142,
+            "converged": true
+          },
+          {
+            "bits": 0.06096334286420633,
+            "iterations": 119,
+            "converged": true
+          },
+          {
+            "bits": 0.007479338268717313,
+            "iterations": 88,
+            "converged": true
+          },
+          {
+            "bits": 0.09453814253522409,
+            "iterations": 76,
+            "converged": true
+          },
+          {
+            "bits": 0.10448528208631934,
+            "iterations": 75,
+            "converged": true
+          },
+          {
+            "bits": 0.03199584156317896,
+            "iterations": 84,
+            "converged": true
+          },
+          {
+            "bits": 0.03890097433379631,
+            "iterations": 71,
+            "converged": true
+          },
+          {
+            "bits": 0.0399367904377386,
+            "iterations": 141,
+            "converged": true
+          },
+          {
+            "bits": 0.026859924587706197,
+            "iterations": 127,
+            "converged": true
+          }
+        ]
+      }
+    },
+    {
+      "k": 2,
+      "m": 16,
+      "t": 0.5,
+      "rank": 16,
+      "seed": 2647,
+      "single": 5.82539280594089e-14,
+      "single_runs": [
+        {
+          "bits": 1.7372267206326727e-13,
+          "iterations": 111,
+          "converged": true
+        },
+        {
+          "bits": 1.6596167198483053e-13,
+          "iterations": 137,
+          "converged": true
+        },
+        {
+          "bits": 2.9348487728172094e-13,
+          "iterations": 110,
+          "converged": true
+        },
+        {
+          "bits": 1.444048259970588e-13,
+          "iterations": 82,
+          "converged": true
+        },
+        {
+          "bits": 3.9878449190082225e-13,
+          "iterations": 104,
+          "converged": true
+        },
+        {
+          "bits": 8.470133706768092e-13,
+          "iterations": 86,
+          "converged": true
+        },
+        {
+          "bits": 1.840442280344931e-13,
+          "iterations": 88,
+          "converged": true
+        },
+        {
+          "bits": 6.382606613449191e-13,
+          "iterations": 104,
+          "converged": true
+        },
+        {
+          "bits": 5.82539280594089e-14,
+          "iterations": 73,
+          "converged": true
+        },
+        {
+          "bits": 7.480461933513712e-13,
+          "iterations": 99,
+          "converged": true
+        },
+        {
+          "bits": 1.5040329407408847e-13,
+          "iterations": 63,
+          "converged": true
+        },
+        {
+          "bits": 5.359796533724584e-13,
+          "iterations": 80,
+          "converged": true
+        }
+      ],
+      "bounds": {
+        "ppt_lower": 0.047188956344764776,
+        "basis_upper": 0.5331054852438524
+      },
+      "sector_dimension": 4,
+      "same": {
+        "bits": 1.0111973444258447e-13,
+        "excess_vs_twice_single": -1.5388121676233342e-14,
+        "overlap": 0.0,
+        "starts": [
+          {
+            "bits": 1.0111973444258447e-13,
+            "iterations": 1,
+            "converged": true
+          },
+          {
+            "bits": 3.3129810446227468e-09,
+            "iterations": 160,
+            "converged": false
+          },
+          {
+            "bits": 1.3004754651249415e-12,
+            "iterations": 138,
+            "converged": true
+          },
+          {
+            "bits": 2.6019312530722002e-08,
+            "iterations": 160,
+            "converged": false
+          },
+          {
+            "bits": 1.3638533435887232e-08,
+            "iterations": 160,
+            "converged": false
+          },
+          {
+            "bits": 2.548688829901517e-13,
+            "iterations": 130,
+            "converged": true
+          },
+          {
+            "bits": 5.282497670212064e-13,
+            "iterations": 126,
+            "converged": true
+          },
+          {
+            "bits": 4.56206274391872e-11,
+            "iterations": 160,
+            "converged": false
+          },
+          {
+            "bits": 1.8950222555846295e-09,
+            "iterations": 160,
+            "converged": false
+          },
+          {
+            "bits": 1.5138045861303317e-09,
+            "iterations": 160,
+            "converged": false
+          },
+          {
+            "bits": 2.354038092983337e-13,
+            "iterations": 157,
+            "converged": true
+          },
+          {
+            "bits": 7.65099626450215e-13,
+            "iterations": 125,
+            "converged": true
+          },
+          {
+            "bits": 2.9418308033583274e-09,
+            "iterations": 160,
+            "converged": false
+          }
+        ]
+      },
+      "conjugate": {
+        "bits": 0.0005868502227866611,
+        "excess_vs_twice_single": 0.0005868502226701532,
+        "overlap": 5.643186383329613e-17,
+        "starts": [
+          {
+            "bits": 0.0410137293257991,
+            "iterations": 160,
+            "converged": false
+          },
+          {
+            "bits": 0.0051483359867533504,
+            "iterations": 142,
+            "converged": true
+          },
+          {
+            "bits": 0.0018147227460200577,
+            "iterations": 154,
+            "converged": true
+          },
+          {
+            "bits": 0.004246394191170446,
+            "iterations": 146,
+            "converged": true
+          },
+          {
+            "bits": 0.013822301443040714,
+            "iterations": 160,
+            "converged": false
+          },
+          {
+            "bits": 0.0014363425230592129,
+            "iterations": 147,
+            "converged": true
+          },
+          {
+            "bits": 0.003418430745243478,
+            "iterations": 160,
+            "converged": false
+          },
+          {
+            "bits": 0.0009468824746441779,
+            "iterations": 149,
+            "converged": true
+          },
+          {
+            "bits": 0.0005868502227866611,
+            "iterations": 158,
+            "converged": true
+          },
+          {
+            "bits": 0.013822300218444323,
+            "iterations": 160,
+            "converged": false
+          },
+          {
+            "bits": 0.008904661122759684,
+            "iterations": 160,
+            "converged": false
+          },
+          {
+            "bits": 0.013525578277410974,
+            "iterations": 158,
+            "converged": true
+          },
+          {
+            "bits": 0.004346984749322292,
+            "iterations": 148,
+            "converged": true
+          }
+        ]
+      }
+    },
+    {
+      "k": 2,
+      "m": 16,
+      "t": 0.5,
+      "rank": 16,
+      "seed": 4049,
+      "single": 4.726211210062793e-14,
+      "single_runs": [
+        {
+          "bits": 2.353431547315989e-13,
+          "iterations": 89,
+          "converged": true
+        },
+        {
+          "bits": 5.2414086037515956e-14,
+          "iterations": 61,
+          "converged": true
+        },
+        {
+          "bits": 1.2985786175141936e-13,
+          "iterations": 81,
+          "converged": true
+        },
+        {
+          "bits": 7.838278599313199e-14,
+          "iterations": 73,
+          "converged": true
+        },
+        {
+          "bits": 6.242324353929543e-14,
+          "iterations": 86,
+          "converged": true
+        },
+        {
+          "bits": 1.6660235728559351e-13,
+          "iterations": 89,
+          "converged": true
+        },
+        {
+          "bits": 1.808221611742786e-13,
+          "iterations": 48,
+          "converged": true
+        },
+        {
+          "bits": 1.4780523685627547e-13,
+          "iterations": 60,
+          "converged": true
+        },
+        {
+          "bits": 1.3821954373026202e-13,
+          "iterations": 53,
+          "converged": true
+        },
+        {
+          "bits": 4.771050924967967e-14,
+          "iterations": 75,
+          "converged": true
+        },
+        {
+          "bits": 2.2375171211051858e-13,
+          "iterations": 80,
+          "converged": true
+        },
+        {
+          "bits": 4.726211210062793e-14,
+          "iterations": 53,
+          "converged": true
+        }
+      ],
+      "bounds": {
+        "ppt_lower": 0.04932788854111118,
+        "basis_upper": 0.5258652134955355
+      },
+      "sector_dimension": 4,
+      "same": {
+        "bits": 4.469001672217062e-14,
+        "excess_vs_twice_single": -4.983420747908524e-14,
+        "overlap": 0.0,
+        "starts": [
+          {
+            "bits": 4.469001672217062e-14,
+            "iterations": 1,
+            "converged": true
+          },
+          {
+            "bits": 1.959118280799764e-13,
+            "iterations": 117,
+            "converged": true
+          },
+          {
+            "bits": 1.1397578986928886e-12,
+            "iterations": 101,
+            "converged": true
+          },
+          {
+            "bits": 4.0401998068150984e-13,
+            "iterations": 93,
+            "converged": true
+          },
+          {
+            "bits": 3.212297184330948e-13,
+            "iterations": 121,
+            "converged": true
+          },
+          {
+            "bits": 3.4287332824734163e-13,
+            "iterations": 111,
+            "converged": true
+          },
+          {
+            "bits": 5.223499370406379e-13,
+            "iterations": 113,
+            "converged": true
+          },
+          {
+            "bits": 3.2253923892126075e-13,
+            "iterations": 114,
+            "converged": true
+          },
+          {
+            "bits": 1.79696713308657e-13,
+            "iterations": 112,
+            "converged": true
+          },
+          {
+            "bits": 1.0346626348407202e-13,
+            "iterations": 105,
+            "converged": true
+          },
+          {
+            "bits": 4.3089614061511504e-13,
+            "iterations": 125,
+            "converged": true
+          },
+          {
+            "bits": 5.307543712805171e-12,
+            "iterations": 123,
+            "converged": true
+          },
+          {
+            "bits": 2.551312042933383e-13,
+            "iterations": 104,
+            "converged": true
+          }
+        ]
+      },
+      "conjugate": {
+        "bits": 0.0008084549306409985,
+        "excess_vs_twice_single": 0.0008084549305464743,
+        "overlap": 4.74439735108958e-17,
+        "starts": [
+          {
+            "bits": 0.010203863748227425,
+            "iterations": 160,
+            "converged": false
+          },
+          {
+            "bits": 0.0014184353137304962,
+            "iterations": 113,
+            "converged": true
+          },
+          {
+            "bits": 0.0014181618237290815,
+            "iterations": 155,
+            "converged": true
+          },
+          {
+            "bits": 0.0008084549306409985,
+            "iterations": 98,
+            "converged": true
+          },
+          {
+            "bits": 0.0014181618267594532,
+            "iterations": 155,
+            "converged": true
+          },
+          {
+            "bits": 0.011291096246582094,
+            "iterations": 96,
+            "converged": true
+          },
+          {
+            "bits": 0.024122840231381705,
+            "iterations": 160,
+            "converged": false
+          },
+          {
+            "bits": 0.005734633831510261,
+            "iterations": 114,
+            "converged": true
+          },
+          {
+            "bits": 0.017076950764142736,
+            "iterations": 104,
+            "converged": true
+          },
+          {
+            "bits": 0.005734633831585823,
+            "iterations": 95,
+            "converged": true
+          },
+          {
+            "bits": 0.00810878528624976,
+            "iterations": 112,
+            "converged": true
+          },
+          {
+            "bits": 0.010558548039673864,
+            "iterations": 126,
+            "converged": true
+          },
+          {
+            "bits": 0.014528141759130968,
+            "iterations": 131,
+            "converged": true
+          }
+        ]
+      }
+    },
+    {
+      "k": 3,
+      "m": 4,
+      "t": 0.25,
+      "rank": 3,
+      "seed": 2647,
+      "single": 0.5389024801236716,
+      "single_runs": [
+        {
+          "bits": 0.5524417685618207,
+          "iterations": 14,
+          "converged": true
+        },
+        {
+          "bits": 0.5524417685618198,
+          "iterations": 11,
+          "converged": true
+        },
+        {
+          "bits": 0.5389024801236728,
+          "iterations": 11,
+          "converged": true
+        },
+        {
+          "bits": 0.5524417685618208,
+          "iterations": 14,
+          "converged": true
+        },
+        {
+          "bits": 0.5524417685618208,
+          "iterations": 14,
+          "converged": true
+        },
+        {
+          "bits": 0.5389024801236723,
+          "iterations": 10,
+          "converged": true
+        },
+        {
+          "bits": 0.5389024801236727,
+          "iterations": 17,
+          "converged": true
+        },
+        {
+          "bits": 0.5389024801236718,
+          "iterations": 11,
+          "converged": true
+        },
+        {
+          "bits": 0.5389024801236718,
+          "iterations": 13,
+          "converged": true
+        },
+        {
+          "bits": 0.5524417685618243,
+          "iterations": 12,
+          "converged": true
+        },
+        {
+          "bits": 0.5389024801236716,
+          "iterations": 11,
+          "converged": true
+        },
+        {
+          "bits": 0.5389024801236716,
+          "iterations": 15,
+          "converged": true
+        }
+      ],
+      "bounds": {
+        "ppt_lower": 0.2479282266618681,
+        "basis_upper": 0.7564524923006196
+      },
+      "sector_dimension": 9,
+      "same": {
+        "bits": 1.0778049602473445,
+        "excess_vs_twice_single": 1.3322676295501878e-15,
+        "overlap": 0.0,
+        "starts": [
+          {
+            "bits": 1.0778049602473445,
+            "iterations": 0,
+            "converged": true
+          },
+          {
+            "bits": 1.091344248685523,
+            "iterations": 21,
+            "converged": true
+          },
+          {
+            "bits": 1.4292274609675395,
+            "iterations": 32,
+            "converged": true
+          },
+          {
+            "bits": 1.0778049602474224,
+            "iterations": 23,
+            "converged": true
+          },
+          {
+            "bits": 1.0913442486855212,
+            "iterations": 26,
+            "converged": true
+          },
+          {
+            "bits": 1.4292274609675202,
+            "iterations": 27,
+            "converged": true
+          },
+          {
+            "bits": 1.0913442486854987,
+            "iterations": 31,
+            "converged": true
+          },
+          {
+            "bits": 1.091344248685497,
+            "iterations": 25,
+            "converged": true
+          },
+          {
+            "bits": 1.091344248685519,
+            "iterations": 24,
+            "converged": true
+          },
+          {
+            "bits": 1.0913442486854994,
+            "iterations": 23,
+            "converged": true
+          },
+          {
+            "bits": 1.4292274609675302,
+            "iterations": 23,
+            "converged": true
+          },
+          {
+            "bits": 1.4292274609675224,
+            "iterations": 24,
+            "converged": true
+          },
+          {
+            "bits": 1.091344248685512,
+            "iterations": 26,
+            "converged": true
+          }
+        ]
+      },
+      "conjugate": null
+    },
+    {
+      "k": 3,
+      "m": 4,
+      "t": 0.25,
+      "rank": 3,
+      "seed": 4049,
+      "single": 0.5618187197423308,
+      "single_runs": [
+        {
+          "bits": 0.5618187197423318,
+          "iterations": 22,
+          "converged": true
+        },
+        {
+          "bits": 0.6009537752868356,
+          "iterations": 17,
+          "converged": true
+        },
+        {
+          "bits": 0.6009537752868345,
+          "iterations": 9,
+          "converged": true
+        },
+        {
+          "bits": 0.5618187197423308,
+          "iterations": 12,
+          "converged": true
+        },
+        {
+          "bits": 0.6009537752868348,
+          "iterations": 11,
+          "converged": true
+        },
+        {
+          "bits": 0.5618187197423317,
+          "iterations": 15,
+          "converged": true
+        },
+        {
+          "bits": 0.5618187197423317,
+          "iterations": 23,
+          "converged": true
+        },
+        {
+          "bits": 0.6009537752868348,
+          "iterations": 12,
+          "converged": true
+        },
+        {
+          "bits": 0.5618187197423352,
+          "iterations": 22,
+          "converged": true
+        },
+        {
+          "bits": 0.5618187197423309,
+          "iterations": 11,
+          "converged": true
+        },
+        {
+          "bits": 0.5618187197423308,
+          "iterations": 19,
+          "converged": true
+        },
+        {
+          "bits": 0.5618187197423308,
+          "iterations": 21,
+          "converged": true
+        }
+      ],
+      "bounds": {
+        "ppt_lower": 0.2144065313226002,
+        "basis_upper": 1.0464088048572562
+      },
+      "sector_dimension": 9,
+      "same": {
+        "bits": 1.123637439484664,
+        "excess_vs_twice_single": 2.4424906541753444e-15,
+        "overlap": 0.0,
+        "starts": [
+          {
+            "bits": 1.123637439484664,
+            "iterations": 0,
+            "converged": true
+          },
+          {
+            "bits": 1.1236374394846667,
+            "iterations": 35,
+            "converged": true
+          },
+          {
+            "bits": 1.162772495029166,
+            "iterations": 32,
+            "converged": true
+          },
+          {
+            "bits": 1.1236374394846973,
+            "iterations": 25,
+            "converged": true
+          },
+          {
+            "bits": 1.1236374394846655,
+            "iterations": 25,
+            "converged": true
+          },
+          {
+            "bits": 1.162772495029207,
+            "iterations": 29,
+            "converged": true
+          },
+          {
+            "bits": 1.1236374394848507,
+            "iterations": 41,
+            "converged": true
+          },
+          {
+            "bits": 1.2019075505736863,
+            "iterations": 25,
+            "converged": true
+          },
+          {
+            "bits": 1.1627724950291902,
+            "iterations": 24,
+            "converged": true
+          },
+          {
+            "bits": 1.1627724950291722,
+            "iterations": 32,
+            "converged": true
+          },
+          {
+            "bits": 1.1236374394848252,
+            "iterations": 25,
+            "converged": true
+          },
+          {
+            "bits": 1.1627724950291696,
+            "iterations": 27,
+            "converged": true
+          },
+          {
+            "bits": 1.1627724950292195,
+            "iterations": 31,
+            "converged": true
+          }
+        ]
+      },
+      "conjugate": null
+    },
+    {
+      "k": 3,
+      "m": 8,
+      "t": 0.25,
+      "rank": 6,
+      "seed": 2647,
+      "single": 0.4540351170174396,
+      "single_runs": [
+        {
+          "bits": 0.4540351170174405,
+          "iterations": 22,
+          "converged": true
+        },
+        {
+          "bits": 0.4540351170174396,
+          "iterations": 14,
+          "converged": true
+        },
+        {
+          "bits": 0.4540351170174403,
+          "iterations": 24,
+          "converged": true
+        },
+        {
+          "bits": 0.9183486478985515,
+          "iterations": 21,
+          "converged": true
+        },
+        {
+          "bits": 0.4540351170174414,
+          "iterations": 15,
+          "converged": true
+        },
+        {
+          "bits": 0.738821781740155,
+          "iterations": 22,
+          "converged": true
+        },
+        {
+          "bits": 0.4540351170174421,
+          "iterations": 17,
+          "converged": true
+        },
+        {
+          "bits": 0.4540351170174407,
+          "iterations": 24,
+          "converged": true
+        },
+        {
+          "bits": 0.738821781740157,
+          "iterations": 21,
+          "converged": true
+        },
+        {
+          "bits": 0.45403511701744015,
+          "iterations": 24,
+          "converged": true
+        },
+        {
+          "bits": 0.45403511701744,
+          "iterations": 14,
+          "converged": true
+        },
+        {
+          "bits": 0.7388217817401567,
+          "iterations": 26,
+          "converged": true
+        }
+      ],
+      "bounds": {
+        "ppt_lower": 0.254320951245566,
+        "basis_upper": 1.154288785953208
+      },
+      "sector_dimension": 9,
+      "same": {
+        "bits": 0.9080702340348816,
+        "excess_vs_twice_single": 2.4424906541753444e-15,
+        "overlap": 0.0,
+        "starts": [
+          {
+            "bits": 0.9080702340348816,
+            "iterations": 1,
+            "converged": true
+          },
+          {
+            "bits": 0.9080702340365698,
+            "iterations": 35,
+            "converged": true
+          },
+          {
+            "bits": 1.5895014982601328,
+            "iterations": 42,
+            "converged": true
+          },
+          {
+            "bits": 0.9080702340351995,
+            "iterations": 44,
+            "converged": true
+          },
+          {
+            "bits": 1.304714833537278,
+            "iterations": 39,
+            "converged": true
+          },
+          {
+            "bits": 1.1928568987576766,
+            "iterations": 36,
+            "converged": true
+          },
+          {
+            "bits": 0.9080702340468453,
+            "iterations": 46,
+            "converged": true
+          },
+          {
+            "bits": 1.5895014982604052,
+            "iterations": 48,
+            "converged": true
+          },
+          {
+            "bits": 0.9080702340348875,
+            "iterations": 29,
+            "converged": true
+          },
+          {
+            "bits": 1.1928568987576256,
+            "iterations": 41,
+            "converged": true
+          },
+          {
+            "bits": 1.3723837649160138,
+            "iterations": 38,
+            "converged": true
+          },
+          {
+            "bits": 1.5895014982600224,
+            "iterations": 43,
+            "converged": true
+          },
+          {
+            "bits": 1.192856898757744,
+            "iterations": 42,
+            "converged": true
+          }
+        ]
+      },
+      "conjugate": {
+        "bits": 1.339915251861708,
+        "excess_vs_twice_single": 0.4318450178268287,
+        "overlap": 7.709279757381675e-17,
+        "starts": [
+          {
+            "bits": 1.3399152518621622,
+            "iterations": 66,
+            "converged": true
+          },
+          {
+            "bits": 1.3399152518634023,
+            "iterations": 38,
+            "converged": true
+          },
+          {
+            "bits": 1.3399152518617676,
+            "iterations": 29,
+            "converged": true
+          },
+          {
+            "bits": 1.33991525186172,
+            "iterations": 27,
+            "converged": true
+          },
+          {
+            "bits": 1.5822632395861507,
+            "iterations": 37,
+            "converged": true
+          },
+          {
+            "bits": 1.3399152518618775,
+            "iterations": 32,
+            "converged": true
+          },
+          {
+            "bits": 1.339915251861797,
+            "iterations": 29,
+            "converged": true
+          },
+          {
+            "bits": 1.5822632395861371,
+            "iterations": 42,
+            "converged": true
+          },
+          {
+            "bits": 1.5822632395861305,
+            "iterations": 35,
+            "converged": true
+          },
+          {
+            "bits": 1.339915251861708,
+            "iterations": 30,
+            "converged": true
+          },
+          {
+            "bits": 1.5822632395861422,
+            "iterations": 39,
+            "converged": true
+          },
+          {
+            "bits": 1.5822632395862704,
+            "iterations": 45,
+            "converged": true
+          },
+          {
+            "bits": 1.3399152518617115,
+            "iterations": 25,
+            "converged": true
+          }
+        ]
+      }
+    },
+    {
+      "k": 3,
+      "m": 8,
+      "t": 0.25,
+      "rank": 6,
+      "seed": 4049,
+      "single": 0.496475626605584,
+      "single_runs": [
+        {
+          "bits": 0.69100034564972,
+          "iterations": 16,
+          "converged": true
+        },
+        {
+          "bits": 0.4964756266055865,
+          "iterations": 19,
+          "converged": true
+        },
+        {
+          "bits": 0.7215808100084192,
+          "iterations": 28,
+          "converged": true
+        },
+        {
+          "bits": 0.49647562660558514,
+          "iterations": 15,
+          "converged": true
+        },
+        {
+          "bits": 0.6224789085276328,
+          "iterations": 16,
+          "converged": true
+        },
+        {
+          "bits": 0.4964756266055852,
+          "iterations": 18,
+          "converged": true
+        },
+        {
+          "bits": 0.49647562660558975,
+          "iterations": 21,
+          "converged": true
+        },
+        {
+          "bits": 0.7215808100084209,
+          "iterations": 24,
+          "converged": true
+        },
+        {
+          "bits": 0.6910003456497199,
+          "iterations": 17,
+          "converged": true
+        },
+        {
+          "bits": 0.8479952098821485,
+          "iterations": 17,
+          "converged": true
+        },
+        {
+          "bits": 0.6224789085276331,
+          "iterations": 20,
+          "converged": true
+        },
+        {
+          "bits": 0.496475626605584,
+          "iterations": 26,
+          "converged": true
+        }
+      ],
+      "bounds": {
+        "ppt_lower": 0.2137174189963237,
+        "basis_upper": 1.111348915765895
+      },
+      "sector_dimension": 9,
+      "same": {
+        "bits": 0.9929512532111694,
+        "excess_vs_twice_single": 1.4432899320127035e-15,
+        "overlap": 0.0,
+        "starts": [
+          {
+            "bits": 0.9929512532111694,
+            "iterations": 0,
+            "converged": true
+          },
+          {
+            "bits": 1.4125811556581809,
+            "iterations": 32,
+            "converged": true
+          },
+          {
+            "bits": 1.3820006912994631,
+            "iterations": 37,
+            "converged": true
+          },
+          {
+            "bits": 1.3134792541773836,
+            "iterations": 37,
+            "converged": true
+          },
+          {
+            "bits": 1.3820006912995293,
+            "iterations": 36,
+            "converged": true
+          },
+          {
+            "bits": 1.2180564366140272,
+            "iterations": 30,
+            "converged": true
+          },
+          {
+            "bits": 1.21805643661401,
+            "iterations": 41,
+            "converged": true
+          },
+          {
+            "bits": 1.3440597185361094,
+            "iterations": 41,
+            "converged": true
+          },
+          {
+            "bits": 1.218056436614037,
+            "iterations": 27,
+            "converged": true
+          },
+          {
+            "bits": 1.1874759722553176,
+            "iterations": 36,
+            "converged": true
+          },
+          {
+            "bits": 1.4125811556581636,
+            "iterations": 42,
+            "converged": true
+          },
+          {
+            "bits": 1.3444708364878692,
+            "iterations": 37,
+            "converged": true
+          },
+          {
+            "bits": 1.1874759722553274,
+            "iterations": 39,
+            "converged": true
+          }
+        ]
+      },
+      "conjugate": {
+        "bits": 1.3150053256131526,
+        "excess_vs_twice_single": 0.3220540724019847,
+        "overlap": 9.139869328267027e-17,
+        "starts": [
+          {
+            "bits": 1.3150053256132657,
+            "iterations": 55,
+            "converged": true
+          },
+          {
+            "bits": 1.3150053256131526,
+            "iterations": 24,
+            "converged": true
+          },
+          {
+            "bits": 1.5652136967159502,
+            "iterations": 25,
+            "converged": true
+          },
+          {
+            "bits": 1.4581637585851657,
+            "iterations": 23,
+            "converged": true
+          },
+          {
+            "bits": 1.4581637585851557,
+            "iterations": 25,
+            "converged": true
+          },
+          {
+            "bits": 1.4581637585851641,
+            "iterations": 25,
+            "converged": true
+          },
+          {
+            "bits": 1.7081683933867573,
+            "iterations": 30,
+            "converged": true
+          },
+          {
+            "bits": 1.4581637585851568,
+            "iterations": 30,
+            "converged": true
+          },
+          {
+            "bits": 1.5982765025695447,
+            "iterations": 26,
+            "converged": true
+          },
+          {
+            "bits": 1.4581637585851832,
+            "iterations": 28,
+            "converged": true
+          },
+          {
+            "bits": 1.5982765025695547,
+            "iterations": 27,
+            "converged": true
+          },
+          {
+            "bits": 1.315005325613192,
+            "iterations": 27,
+            "converged": true
+          },
+          {
+            "bits": 1.4581637585851601,
+            "iterations": 26,
+            "converged": true
+          }
+        ]
+      }
+    },
+    {
+      "k": 3,
+      "m": 12,
+      "t": 0.25,
+      "rank": 9,
+      "seed": 2647,
+      "single": 0.7458625323075833,
+      "single_runs": [
+        {
+          "bits": 0.747507094695297,
+          "iterations": 44,
+          "converged": true
+        },
+        {
+          "bits": 0.7475070946953088,
+          "iterations": 42,
+          "converged": true
+        },
+        {
+          "bits": 0.7458625323075833,
+          "iterations": 27,
+          "converged": true
+        },
+        {
+          "bits": 0.8099666517833294,
+          "iterations": 23,
+          "converged": true
+        },
+        {
+          "bits": 0.7475070946953034,
+          "iterations": 46,
+          "converged": true
+        },
+        {
+          "bits": 0.8099666517833498,
+          "iterations": 28,
+          "converged": true
+        },
+        {
+          "bits": 0.7458625323075886,
+          "iterations": 23,
+          "converged": true
+        },
+        {
+          "bits": 0.8501379458697518,
+          "iterations": 22,
+          "converged": true
+        },
+        {
+          "bits": 0.8099666517833375,
+          "iterations": 23,
+          "converged": true
+        },
+        {
+          "bits": 0.8501379458697557,
+          "iterations": 21,
+          "converged": true
+        },
+        {
+          "bits": 0.756258944418237,
+          "iterations": 20,
+          "converged": true
+        },
+        {
+          "bits": 0.7475070946952933,
+          "iterations": 27,
+          "converged": true
+        }
+      ],
+      "bounds": {
+        "ppt_lower": 0.23205728685100946,
+        "basis_upper": 1.2235318507430255
+      },
+      "sector_dimension": 9,
+      "same": {
+        "bits": 1.4917250646151654,
+        "excess_vs_twice_single": -1.1102230246251565e-15,
+        "overlap": 0.0,
+        "starts": [
+          {
+            "bits": 1.4917250646151654,
+            "iterations": 1,
+            "converged": true
+          },
+          {
+            "bits": 1.5558291840909597,
+            "iterations": 44,
+            "converged": true
+          },
+          {
+            "bits": 1.5574737464787645,
+            "iterations": 60,
+            "converged": true
+          },
+          {
+            "bits": 1.4933696270029677,
+            "iterations": 44,
+            "converged": true
+          },
+          {
+            "bits": 1.4950141893909674,
+            "iterations": 75,
+            "converged": true
+          },
+          {
+            "bits": 1.5125178888364568,
+            "iterations": 45,
+            "converged": true
+          },
+          {
+            "bits": 1.5558291840910163,
+            "iterations": 42,
+            "converged": true
+          },
+          {
+            "bits": 1.5976450405651275,
+            "iterations": 39,
+            "converged": true
+          },
+          {
+            "bits": 1.493369627002961,
+            "iterations": 61,
+            "converged": true
+          },
+          {
+            "bits": 1.555829184091004,
+            "iterations": 42,
+            "converged": true
+          },
+          {
+            "bits": 1.5021214767258488,
+            "iterations": 41,
+            "converged": true
+          },
+          {
+            "bits": 1.4933696270039394,
+            "iterations": 72,
+            "converged": true
+          },
+          {
+            "bits": 1.493369627002995,
+            "iterations": 72,
+            "converged": true
+          }
+        ]
+      },
+      "conjugate": {
+        "bits": 1.571046029902315,
+        "excess_vs_twice_single": 0.07932096528714849,
+        "overlap": 9.263490870313298e-17,
+        "starts": [
+          {
+            "bits": 1.6730812043613965,
+            "iterations": 101,
+            "converged": true
+          },
+          {
+            "bits": 1.6730812043328647,
+            "iterations": 31,
+            "converged": true
+          },
+          {
+            "bits": 1.5710460299026803,
+            "iterations": 75,
+            "converged": true
+          },
+          {
+            "bits": 1.5862725581806578,
+            "iterations": 52,
+            "converged": true
+          },
+          {
+            "bits": 1.5862725581818682,
+            "iterations": 49,
+            "converged": true
+          },
+          {
+            "bits": 1.571046029902315,
+            "iterations": 37,
+            "converged": true
+          },
+          {
+            "bits": 1.5710460299023263,
+            "iterations": 39,
+            "converged": true
+          },
+          {
+            "bits": 1.7135834767615958,
+            "iterations": 53,
+            "converged": true
+          },
+          {
+            "bits": 1.736025595483744,
+            "iterations": 39,
+            "converged": true
+          },
+          {
+            "bits": 1.6982736465281245,
+            "iterations": 38,
+            "converged": true
+          },
+          {
+            "bits": 1.7135834767616516,
+            "iterations": 44,
+            "converged": true
+          },
+          {
+            "bits": 1.5862725581806154,
+            "iterations": 43,
+            "converged": true
+          },
+          {
+            "bits": 1.5710460299023241,
+            "iterations": 44,
+            "converged": true
+          }
+        ]
+      }
+    },
+    {
+      "k": 3,
+      "m": 12,
+      "t": 0.25,
+      "rank": 9,
+      "seed": 4049,
+      "single": 0.6609988818958717,
+      "single_runs": [
+        {
+          "bits": 0.6924756893765158,
+          "iterations": 22,
+          "converged": true
+        },
+        {
+          "bits": 0.7784467949711843,
+          "iterations": 19,
+          "converged": true
+        },
+        {
+          "bits": 0.6924756893765212,
+          "iterations": 18,
+          "converged": true
+        },
+        {
+          "bits": 0.759241806292956,
+          "iterations": 34,
+          "converged": true
+        },
+        {
+          "bits": 0.9052191257297149,
+          "iterations": 24,
+          "converged": true
+        },
+        {
+          "bits": 0.6609988818958717,
+          "iterations": 26,
+          "converged": true
+        },
+        {
+          "bits": 0.6609988818961818,
+          "iterations": 27,
+          "converged": true
+        },
+        {
+          "bits": 0.7592418062928988,
+          "iterations": 33,
+          "converged": true
+        },
+        {
+          "bits": 0.7592418062928992,
+          "iterations": 30,
+          "converged": true
+        },
+        {
+          "bits": 0.7592418062929039,
+          "iterations": 26,
+          "converged": true
+        },
+        {
+          "bits": 0.7592418062929185,
+          "iterations": 27,
+          "converged": true
+        },
+        {
+          "bits": 0.9052191257297354,
+          "iterations": 28,
+          "converged": true
+        }
+      ],
+      "bounds": {
+        "ppt_lower": 0.23884216457970528,
+        "basis_upper": 1.238751901058052
+      },
+      "sector_dimension": 9,
+      "same": {
+        "bits": 1.321997763791738,
+        "excess_vs_twice_single": -5.551115123125783e-15,
+        "overlap": 0.0,
+        "starts": [
+          {
+            "bits": 1.321997763791738,
+            "iterations": 1,
+            "converged": true
+          },
+          {
+            "bits": 1.5184836125858479,
+            "iterations": 54,
+            "converged": true
+          },
+          {
+            "bits": 1.451717495669529,
+            "iterations": 41,
+            "converged": true
+          },
+          {
+            "bits": 1.554905349585786,
+            "iterations": 70,
+            "converged": true
+          },
+          {
+            "bits": 1.518483612586206,
+            "iterations": 53,
+            "converged": true
+          },
+          {
+            "bits": 1.5184836125858383,
+            "iterations": 47,
+            "converged": true
+          },
+          {
+            "bits": 1.420240688188821,
+            "iterations": 43,
+            "converged": true
+          },
+          {
+            "bits": 1.3219977637918237,
+            "iterations": 40,
+            "converged": true
+          },
+          {
+            "bits": 1.3219977637920672,
+            "iterations": 50,
+            "converged": true
+          },
+          {
+            "bits": 1.5376886012642885,
+            "iterations": 51,
+            "converged": true
+          },
+          {
+            "bits": 1.5184836125862013,
+            "iterations": 52,
+            "converged": true
+          },
+          {
+            "bits": 1.451717495669606,
+            "iterations": 44,
+            "converged": true
+          },
+          {
+            "bits": 1.5184836125859207,
+            "iterations": 50,
+            "converged": true
+          }
+        ]
+      },
+      "conjugate": {
+        "bits": 1.5063478368874965,
+        "excess_vs_twice_single": 0.18435007309575302,
+        "overlap": 7.40732319873151e-17,
+        "starts": [
+          {
+            "bits": 1.5063478368875902,
+            "iterations": 76,
+            "converged": true
+          },
+          {
+            "bits": 1.5063478368875032,
+            "iterations": 32,
+            "converged": true
+          },
+          {
+            "bits": 1.7425495795907104,
+            "iterations": 60,
+            "converged": true
+          },
+          {
+            "bits": 1.6576009658253843,
+            "iterations": 40,
+            "converged": true
+          },
+          {
+            "bits": 1.5885230754612838,
+            "iterations": 48,
+            "converged": true
+          },
+          {
+            "bits": 1.6658954258072622,
+            "iterations": 52,
+            "converged": true
+          },
+          {
+            "bits": 1.588523075461619,
+            "iterations": 54,
+            "converged": true
+          },
+          {
+            "bits": 1.5063478368875869,
+            "iterations": 33,
+            "converged": true
+          },
+          {
+            "bits": 1.5063478368874965,
+            "iterations": 32,
+            "converged": true
+          },
+          {
+            "bits": 1.5885230754614394,
+            "iterations": 48,
+            "converged": true
+          },
+          {
+            "bits": 1.569485639016459,
+            "iterations": 47,
+            "converged": true
+          },
+          {
+            "bits": 1.7425495795904493,
+            "iterations": 59,
+            "converged": true
+          },
+          {
+            "bits": 1.5885230754613542,
+            "iterations": 49,
+            "converged": true
+          }
+        ]
+      }
+    },
+    {
+      "k": 3,
+      "m": 16,
+      "t": 0.25,
+      "rank": 12,
+      "seed": 2647,
+      "single": 0.6921967991155784,
+      "single_runs": [
+        {
+          "bits": 0.6921967991155814,
+          "iterations": 23,
+          "converged": true
+        },
+        {
+          "bits": 0.766617090133552,
+          "iterations": 48,
+          "converged": true
+        },
+        {
+          "bits": 0.6921967991156472,
+          "iterations": 42,
+          "converged": true
+        },
+        {
+          "bits": 0.6921967991156669,
+          "iterations": 49,
+          "converged": true
+        },
+        {
+          "bits": 0.7666170901335824,
+          "iterations": 30,
+          "converged": true
+        },
+        {
+          "bits": 0.7666170901335617,
+          "iterations": 28,
+          "converged": true
+        },
+        {
+          "bits": 0.6921967991155784,
+          "iterations": 34,
+          "converged": true
+        },
+        {
+          "bits": 0.6921967991155921,
+          "iterations": 25,
+          "converged": true
+        },
+        {
+          "bits": 0.6921967991155805,
+          "iterations": 23,
+          "converged": true
+        },
+        {
+          "bits": 0.6921967991155842,
+          "iterations": 24,
+          "converged": true
+        },
+        {
+          "bits": 0.7666170901335513,
+          "iterations": 45,
+          "converged": true
+        },
+        {
+          "bits": 0.7666170901335523,
+          "iterations": 32,
+          "converged": true
+        }
+      ],
+      "bounds": {
+        "ppt_lower": 0.22718093958429653,
+        "basis_upper": 1.2724397582877303
+      },
+      "sector_dimension": 9,
+      "same": {
+        "bits": 1.384393598231148,
+        "excess_vs_twice_single": -8.881784197001252e-15,
+        "overlap": 0.0,
+        "starts": [
+          {
+            "bits": 1.384393598231148,
+            "iterations": 1,
+            "converged": true
+          },
+          {
+            "bits": 1.6031744359891913,
+            "iterations": 55,
+            "converged": true
+          },
+          {
+            "bits": 1.5489600401642538,
+            "iterations": 60,
+            "converged": true
+          },
+          {
+            "bits": 1.3843937429315356,
+            "iterations": 61,
+            "converged": true
+          },
+          {
+            "bits": 1.4588138892507798,
+            "iterations": 58,
+            "converged": true
+          },
+          {
+            "bits": 1.458813889252026,
+            "iterations": 54,
+            "converged": true
+          },
+          {
+            "bits": 1.5489600396992211,
+            "iterations": 82,
+            "converged": true
+          },
+          {
+            "bits": 1.5332341802672638,
+            "iterations": 59,
+            "converged": true
+          },
+          {
+            "bits": 1.4588138892491727,
+            "iterations": 50,
+            "converged": true
+          },
+          {
+            "bits": 1.5332341802712048,
+            "iterations": 57,
+            "converged": true
+          },
+          {
+            "bits": 1.3843935982312638,
+            "iterations": 54,
+            "converged": true
+          },
+          {
+            "bits": 1.4588138892524245,
+            "iterations": 60,
+            "converged": true
+          },
+          {
+            "bits": 1.4588138892493148,
+            "iterations": 55,
+            "converged": true
+          }
+        ]
+      },
+      "conjugate": {
+        "bits": 1.5337545825185084,
+        "excess_vs_twice_single": 0.14936098428735156,
+        "overlap": 8.086142329327311e-17,
+        "starts": [
+          {
+            "bits": 1.8255056846527344,
+            "iterations": 58,
+            "converged": true
+          },
+          {
+            "bits": 1.6276221907248243,
+            "iterations": 54,
+            "converged": true
+          },
+          {
+            "bits": 1.5337545825189984,
+            "iterations": 52,
+            "converged": true
+          },
+          {
+            "bits": 1.5337545825657932,
+            "iterations": 58,
+            "converged": true
+          },
+          {
+            "bits": 1.5337545825200605,
+            "iterations": 64,
+            "converged": true
+          },
+          {
+            "bits": 1.5337545825185084,
+            "iterations": 47,
+            "converged": true
+          },
+          {
+            "bits": 1.5337545825185763,
+            "iterations": 49,
+            "converged": true
+          },
+          {
+            "bits": 1.53375458251855,
+            "iterations": 49,
+            "converged": true
+          },
+          {
+            "bits": 1.6331168326180512,
+            "iterations": 48,
+            "converged": true
+          },
+          {
+            "bits": 1.5337545825189811,
+            "iterations": 48,
+            "converged": true
+          },
+          {
+            "bits": 1.658669337796979,
+            "iterations": 54,
+            "converged": true
+          },
+          {
+            "bits": 1.5337545825535412,
+            "iterations": 58,
+            "converged": true
+          },
+          {
+            "bits": 1.5337545826283054,
+            "iterations": 57,
+            "converged": true
+          }
+        ]
+      }
+    },
+    {
+      "k": 3,
+      "m": 16,
+      "t": 0.25,
+      "rank": 12,
+      "seed": 4049,
+      "single": 0.7120903047296833,
+      "single_runs": [
+        {
+          "bits": 0.7120903047297149,
+          "iterations": 43,
+          "converged": true
+        },
+        {
+          "bits": 0.8811282339765767,
+          "iterations": 28,
+          "converged": true
+        },
+        {
+          "bits": 0.7120903047296889,
+          "iterations": 33,
+          "converged": true
+        },
+        {
+          "bits": 0.8146983666175798,
+          "iterations": 26,
+          "converged": true
+        },
+        {
+          "bits": 0.8146983666175811,
+          "iterations": 28,
+          "converged": true
+        },
+        {
+          "bits": 0.7818188990872537,
+          "iterations": 27,
+          "converged": true
+        },
+        {
+          "bits": 0.7120903047296948,
+          "iterations": 29,
+          "converged": true
+        },
+        {
+          "bits": 0.7837366826008924,
+          "iterations": 27,
+          "converged": true
+        },
+        {
+          "bits": 0.7818188990872132,
+          "iterations": 39,
+          "converged": true
+        },
+        {
+          "bits": 0.7951388616425559,
+          "iterations": 22,
+          "converged": true
+        },
+        {
+          "bits": 0.7120903047296833,
+          "iterations": 30,
+          "converged": true
+        },
+        {
+          "bits": 0.7837366826008932,
+          "iterations": 24,
+          "converged": true
+        }
+      ],
+      "bounds": {
+        "ppt_lower": 0.23033095361446848,
+        "basis_upper": 1.3023344415887932
+      },
+      "sector_dimension": 9,
+      "same": {
+        "bits": 1.4241806094593656,
+        "excess_vs_twice_single": -8.881784197001252e-16,
+        "overlap": 0.0,
+        "starts": [
+          {
+            "bits": 1.4241806094593656,
+            "iterations": 1,
+            "converged": true
+          },
+          {
+            "bits": 1.5655555816882765,
+            "iterations": 51,
+            "converged": true
+          },
+          {
+            "bits": 1.4241806094597678,
+            "iterations": 42,
+            "converged": true
+          },
+          {
+            "bits": 1.6782439815651857,
+            "iterations": 43,
+            "converged": true
+          },
+          {
+            "bits": 1.576957760730001,
+            "iterations": 40,
+            "converged": true
+          },
+          {
+            "bits": 1.5471707720409078,
+            "iterations": 82,
+            "converged": true
+          },
+          {
+            "bits": 1.5267886713475463,
+            "iterations": 47,
+            "converged": true
+          },
+          {
+            "bits": 1.5965172657049447,
+            "iterations": 47,
+            "converged": true
+          },
+          {
+            "bits": 1.4241806094607035,
+            "iterations": 39,
+            "converged": true
+          },
+          {
+            "bits": 1.5471707720395866,
+            "iterations": 49,
+            "converged": true
+          },
+          {
+            "bits": 1.6168993664003615,
+            "iterations": 55,
+            "converged": true
+          },
+          {
+            "bits": 1.4958269873307168,
+            "iterations": 41,
+            "converged": true
+          },
+          {
+            "bits": 1.5072291663724087,
+            "iterations": 45,
+            "converged": true
+          }
+        ]
+      },
+      "conjugate": {
+        "bits": 1.5780853920911022,
+        "excess_vs_twice_single": 0.15390478263173568,
+        "overlap": 9.592879659166617e-17,
+        "starts": [
+          {
+            "bits": 1.6015165841991503,
+            "iterations": 92,
+            "converged": true
+          },
+          {
+            "bits": 1.7079717825399185,
+            "iterations": 43,
+            "converged": true
+          },
+          {
+            "bits": 1.5780853920911022,
+            "iterations": 43,
+            "converged": true
+          },
+          {
+            "bits": 1.6059288181920834,
+            "iterations": 64,
+            "converged": true
+          },
+          {
+            "bits": 1.6335409146148128,
+            "iterations": 38,
+            "converged": true
+          },
+          {
+            "bits": 1.6382496035462988,
+            "iterations": 59,
+            "converged": true
+          },
+          {
+            "bits": 1.6402374418010237,
+            "iterations": 37,
+            "converged": true
+          },
+          {
+            "bits": 1.6176791851493275,
+            "iterations": 58,
+            "converged": true
+          },
+          {
+            "bits": 1.6015165831213587,
+            "iterations": 40,
+            "converged": true
+          },
+          {
+            "bits": 1.6402374418023622,
+            "iterations": 44,
+            "converged": true
+          },
+          {
+            "bits": 1.6059288177776985,
+            "iterations": 62,
+            "converged": true
+          },
+          {
+            "bits": 1.6004296849572655,
+            "iterations": 41,
+            "converged": true
+          },
+          {
+            "bits": 1.7054972740970973,
+            "iterations": 50,
+            "converged": true
+          }
+        ]
+      }
+    },
+    {
+      "k": 3,
+      "m": 4,
+      "t": 0.5,
+      "rank": 6,
+      "seed": 2647,
+      "single": 0.03718685873722053,
+      "single_runs": [
+        {
+          "bits": 0.03718685873723801,
+          "iterations": 34,
+          "converged": true
+        },
+        {
+          "bits": 0.03718685873722225,
+          "iterations": 18,
+          "converged": true
+        },
+        {
+          "bits": 0.03718685873722314,
+          "iterations": 20,
+          "converged": true
+        },
+        {
+          "bits": 0.03718685873722053,
+          "iterations": 18,
+          "converged": true
+        },
+        {
+          "bits": 0.03718685873722331,
+          "iterations": 27,
+          "converged": true
+        },
+        {
+          "bits": 0.14164169030563528,
+          "iterations": 43,
+          "converged": true
+        },
+        {
+          "bits": 0.1678645021774722,
+          "iterations": 29,
+          "converged": true
+        },
+        {
+          "bits": 0.14164169030562487,
+          "iterations": 27,
+          "converged": true
+        },
+        {
+          "bits": 0.037186858737222696,
+          "iterations": 19,
+          "converged": true
+        },
+        {
+          "bits": 0.037186858737222085,
+          "iterations": 20,
+          "converged": true
+        },
+        {
+          "bits": 0.14164169030562682,
+          "iterations": 46,
+          "converged": true
+        },
+        {
+          "bits": 0.05873372600748255,
+          "iterations": 22,
+          "converged": true
+        }
+      ],
+      "bounds": {
+        "ppt_lower": 0.06121881358285739,
+        "basis_upper": 0.6432609513065213
+      },
+      "sector_dimension": 9,
+      "same": {
+        "bits": 0.07437371747444431,
+        "excess_vs_twice_single": 3.247402347028583e-15,
+        "overlap": 0.0,
+        "starts": [
+          {
+            "bits": 0.07437371747444431,
+            "iterations": 1,
+            "converged": true
+          },
+          {
+            "bits": 0.20037541631339548,
+            "iterations": 63,
+            "converged": true
+          },
+          {
+            "bits": 0.20505136091498913,
+            "iterations": 67,
+            "converged": true
+          },
+          {
+            "bits": 0.5364004888596878,
+            "iterations": 48,
+            "converged": true
+          },
+          {
+            "bits": 0.17882854904293752,
+            "iterations": 53,
+            "converged": true
+          },
+          {
+            "bits": 0.12533007790343298,
+            "iterations": 39,
+            "converged": true
+          },
+          {
+            "bits": 0.5479045926297628,
+            "iterations": 69,
+            "converged": true
+          },
+          {
+            "bits": 0.30950619248311284,
+            "iterations": 77,
+            "converged": true
+          },
+          {
+            "bits": 0.13319270379170162,
+            "iterations": 40,
+            "converged": true
+          },
+          {
+            "bits": 0.43877381645965946,
+            "iterations": 51,
+            "converged": true
+          },
+          {
+            "bits": 0.3095061924832593,
+            "iterations": 126,
+            "converged": true
+          },
+          {
+            "bits": 0.09592058474477555,
+            "iterations": 38,
+            "converged": true
+          },
+          {
+            "bits": 0.10378321063322196,
+            "iterations": 45,
+            "converged": true
+          }
+        ]
+      },
+      "conjugate": {
+        "bits": 0.19208176848151132,
+        "excess_vs_twice_single": 0.11770805100707026,
+        "overlap": 6.953819512553223e-17,
+        "starts": [
+          {
+            "bits": 0.3294759072844846,
+            "iterations": 118,
+            "converged": true
+          },
+          {
+            "bits": 0.36166716942284033,
+            "iterations": 54,
+            "converged": true
+          },
+          {
+            "bits": 0.35453306240163435,
+            "iterations": 49,
+            "converged": true
+          },
+          {
+            "bits": 0.3545330624016158,
+            "iterations": 46,
+            "converged": true
+          },
+          {
+            "bits": 0.35453306240164506,
+            "iterations": 43,
+            "converged": true
+          },
+          {
+            "bits": 0.4679312144934518,
+            "iterations": 33,
+            "converged": true
+          },
+          {
+            "bits": 0.19208176848152522,
+            "iterations": 35,
+            "converged": true
+          },
+          {
+            "bits": 0.32947590726684883,
+            "iterations": 48,
+            "converged": true
+          },
+          {
+            "bits": 0.8239981776187749,
+            "iterations": 35,
+            "converged": true
+          },
+          {
+            "bits": 0.35453306240173915,
+            "iterations": 38,
+            "converged": true
+          },
+          {
+            "bits": 0.19208176848151132,
+            "iterations": 37,
+            "converged": true
+          },
+          {
+            "bits": 0.36166716942269433,
+            "iterations": 54,
+            "converged": true
+          },
+          {
+            "bits": 0.19208176848153335,
+            "iterations": 30,
+            "converged": true
+          }
+        ]
+      }
+    },
+    {
+      "k": 3,
+      "m": 4,
+      "t": 0.5,
+      "rank": 6,
+      "seed": 4049,
+      "single": 0.013339202238562622,
+      "single_runs": [
+        {
+          "bits": 0.05992198429218193,
+          "iterations": 22,
+          "converged": true
+        },
+        {
+          "bits": 0.05992198429223142,
+          "iterations": 23,
+          "converged": true
+        },
+        {
+          "bits": 0.013339202238571773,
+          "iterations": 40,
+          "converged": true
+        },
+        {
+          "bits": 0.013339202238583805,
+          "iterations": 35,
+          "converged": true
+        },
+        {
+          "bits": 0.013339202238568795,
+          "iterations": 37,
+          "converged": true
+        },
+        {
+          "bits": 0.013339202238562622,
+          "iterations": 29,
+          "converged": true
+        },
+        {
+          "bits": 0.05992198429221723,
+          "iterations": 26,
+          "converged": true
+        },
+        {
+          "bits": 0.05992198429218748,
+          "iterations": 25,
+          "converged": true
+        },
+        {
+          "bits": 0.05711789509919226,
+          "iterations": 33,
+          "converged": true
+        },
+        {
+          "bits": 0.013339202238566649,
+          "iterations": 31,
+          "converged": true
+        },
+        {
+          "bits": 0.013339202238566416,
+          "iterations": 35,
+          "converged": true
+        },
+        {
+          "bits": 0.013339202238581758,
+          "iterations": 35,
+          "converged": true
+        }
+      ],
+      "bounds": {
+        "ppt_lower": 0.07768466514373275,
+        "basis_upper": 0.7394007563181509
+      },
+      "sector_dimension": 9,
+      "same": {
+        "bits": 0.026678404477126317,
+        "excess_vs_twice_single": 1.0720591081536668e-15,
+        "overlap": 0.0,
+        "starts": [
+          {
+            "bits": 0.026678404477126317,
+            "iterations": 1,
+            "converged": true
+          },
+          {
+            "bits": 0.026678404477587105,
+            "iterations": 94,
+            "converged": true
+          },
+          {
+            "bits": 0.07326118653087854,
+            "iterations": 63,
+            "converged": true
+          },
+          {
+            "bits": 0.026678404478018225,
+            "iterations": 88,
+            "converged": true
+          },
+          {
+            "bits": 0.026678404478089918,
+            "iterations": 109,
+            "converged": true
+          },
+          {
+            "bits": 0.10697138405246226,
+            "iterations": 51,
+            "converged": true
+          },
+          {
+            "bits": 0.07045709733790469,
+            "iterations": 68,
+            "converged": true
+          },
+          {
+            "bits": 0.026678404477629255,
+            "iterations": 96,
+            "converged": true
+          },
+          {
+            "bits": 0.11423579019855264,
+            "iterations": 48,
+            "converged": true
+          },
+          {
+            "bits": 0.07045709733810111,
+            "iterations": 74,
+            "converged": true
+          },
+          {
+            "bits": 0.07045709733799327,
+            "iterations": 67,
+            "converged": true
+          },
+          {
+            "bits": 0.060388601998910725,
+            "iterations": 88,
+            "converged": true
+          },
+          {
+            "bits": 0.0266784044773731,
+            "iterations": 86,
+            "converged": true
+          }
+        ]
+      },
+      "conjugate": {
+        "bits": 0.2639647991989956,
+        "excess_vs_twice_single": 0.23728639472187038,
+        "overlap": 7.564250975667408e-17,
+        "starts": [
+          {
+            "bits": 0.327781897643545,
+            "iterations": 115,
+            "converged": true
+          },
+          {
+            "bits": 0.282602753000269,
+            "iterations": 39,
+            "converged": true
+          },
+          {
+            "bits": 0.28260275300030213,
+            "iterations": 34,
+            "converged": true
+          },
+          {
+            "bits": 0.3277818976397368,
+            "iterations": 44,
+            "converged": true
+          },
+          {
+            "bits": 0.2639647991989956,
+            "iterations": 33,
+            "converged": true
+          },
+          {
+            "bits": 0.34864725167111305,
+            "iterations": 45,
+            "converged": true
+          },
+          {
+            "bits": 0.32778189763966525,
+            "iterations": 53,
+            "converged": true
+          },
+          {
+            "bits": 0.32778189763973137,
+            "iterations": 58,
+            "converged": true
+          },
+          {
+            "bits": 0.2894804603246332,
+            "iterations": 42,
+            "converged": true
+          },
+          {
+            "bits": 0.28948046032474994,
+            "iterations": 47,
+            "converged": true
+          },
+          {
+            "bits": 0.2894804603247114,
+            "iterations": 45,
+            "converged": true
+          },
+          {
+            "bits": 0.3277818976398972,
+            "iterations": 51,
+            "converged": true
+          },
+          {
+            "bits": 0.28260275300028465,
+            "iterations": 44,
+            "converged": true
+          }
+        ]
+      }
+    },
+    {
+      "k": 3,
+      "m": 8,
+      "t": 0.5,
+      "rank": 12,
+      "seed": 2647,
+      "single": 0.04357236939995886,
+      "single_runs": [
+        {
+          "bits": 0.14477628387959207,
+          "iterations": 41,
+          "converged": true
+        },
+        {
+          "bits": 0.11612122972377384,
+          "iterations": 29,
+          "converged": true
+        },
+        {
+          "bits": 0.07729749113532862,
+          "iterations": 41,
+          "converged": true
+        },
+        {
+          "bits": 0.04357236939999863,
+          "iterations": 39,
+          "converged": true
+        },
+        {
+          "bits": 0.04357236939995886,
+          "iterations": 32,
+          "converged": true
+        },
+        {
+          "bits": 0.12973753622152295,
+          "iterations": 39,
+          "converged": true
+        },
+        {
+          "bits": 0.043572369400030876,
+          "iterations": 42,
+          "converged": true
+        },
+        {
+          "bits": 0.12973753622151707,
+          "iterations": 36,
+          "converged": true
+        },
+        {
+          "bits": 0.12973753622152318,
+          "iterations": 37,
+          "converged": true
+        },
+        {
+          "bits": 0.07729749113530558,
+          "iterations": 38,
+          "converged": true
+        },
+        {
+          "bits": 0.11612122972381077,
+          "iterations": 41,
+          "converged": true
+        },
+        {
+          "bits": 0.11612122972376993,
+          "iterations": 35,
+          "converged": true
+        }
+      ],
+      "bounds": {
+        "ppt_lower": 0.050409415764445326,
+        "basis_upper": 0.9589805170000232
+      },
+      "sector_dimension": 9,
+      "same": {
+        "bits": 0.08714473879989575,
+        "excess_vs_twice_single": -2.1968538099770285e-14,
+        "overlap": 0.0,
+        "starts": [
+          {
+            "bits": 0.08714473879989575,
+            "iterations": 1,
+            "converged": true
+          },
+          {
+            "bits": 0.12086986053714772,
+            "iterations": 81,
+            "converged": true
+          },
+          {
+            "bits": 0.22207377501508552,
+            "iterations": 66,
+            "converged": true
+          },
+          {
+            "bits": 0.08714473880102688,
+            "iterations": 70,
+            "converged": true
+          },
+          {
+            "bits": 0.08714473880020802,
+            "iterations": 62,
+            "converged": true
+          },
+          {
+            "bits": 0.18834865327959,
+            "iterations": 64,
+            "converged": true
+          },
+          {
+            "bits": 0.19892491111137695,
+            "iterations": 67,
+            "converged": true
+          },
+          {
+            "bits": 0.20703502735697907,
+            "iterations": 72,
+            "converged": true
+          },
+          {
+            "bits": 0.20703502735693569,
+            "iterations": 62,
+            "converged": true
+          },
+          {
+            "bits": 0.23265003284680735,
+            "iterations": 70,
+            "converged": true
+          },
+          {
+            "bits": 0.14584042194614846,
+            "iterations": 67,
+            "converged": true
+          },
+          {
+            "bits": 0.15459498227106078,
+            "iterations": 66,
+            "converged": true
+          },
+          {
+            "bits": 0.1795655436815741,
+            "iterations": 56,
+            "converged": true
+          }
+        ]
+      },
+      "conjugate": {
+        "bits": 0.17963927727608467,
+        "excess_vs_twice_single": 0.09249453847616695,
+        "overlap": 9.957675405462944e-17,
+        "starts": [
+          {
+            "bits": 0.18172954555117754,
+            "iterations": 143,
+            "converged": true
+          },
+          {
+            "bits": 0.20842248628789278,
+            "iterations": 97,
+            "converged": true
+          },
+          {
+            "bits": 0.17963927728598422,
+            "iterations": 89,
+            "converged": true
+          },
+          {
+            "bits": 0.21840590452153175,
+            "iterations": 67,
+            "converged": true
+          },
+          {
+            "bits": 0.32741846548958325,
+            "iterations": 62,
+            "converged": true
+          },
+          {
+            "bits": 0.17963927727638615,
+            "iterations": 70,
+            "converged": true
+          },
+          {
+            "bits": 0.208422486197298,
+            "iterations": 65,
+            "converged": true
+          },
+          {
+            "bits": 0.3981174198940502,
+            "iterations": 67,
+            "converged": true
+          },
+          {
+            "bits": 0.20842248619688866,
+            "iterations": 66,
+            "converged": true
+          },
+          {
+            "bits": 0.32132727474217293,
+            "iterations": 72,
+            "converged": true
+          },
+          {
+            "bits": 0.17963927727608467,
+            "iterations": 89,
+            "converged": true
+          },
+          {
+            "bits": 0.25607072545424286,
+            "iterations": 100,
+            "converged": true
+          },
+          {
+            "bits": 0.3981174198941106,
+            "iterations": 73,
+            "converged": true
+          }
+        ]
+      }
+    },
+    {
+      "k": 3,
+      "m": 8,
+      "t": 0.5,
+      "rank": 12,
+      "seed": 4049,
+      "single": 0.0743569022881028,
+      "single_runs": [
+        {
+          "bits": 0.14444812034408896,
+          "iterations": 30,
+          "converged": true
+        },
+        {
+          "bits": 0.11772608620136024,
+          "iterations": 36,
+          "converged": true
+        },
+        {
+          "bits": 0.18940266391139393,
+          "iterations": 29,
+          "converged": true
+        },
+        {
+          "bits": 0.0743569022881028,
+          "iterations": 35,
+          "converged": true
+        },
+        {
+          "bits": 0.1177260862010763,
+          "iterations": 48,
+          "converged": true
+        },
+        {
+          "bits": 0.1434238020833412,
+          "iterations": 32,
+          "converged": true
+        },
+        {
+          "bits": 0.14355004258109474,
+          "iterations": 36,
+          "converged": true
+        },
+        {
+          "bits": 0.11143792010930022,
+          "iterations": 45,
+          "converged": true
+        },
+        {
+          "bits": 0.11772608620107604,
+          "iterations": 44,
+          "converged": true
+        },
+        {
+          "bits": 0.17440721313122667,
+          "iterations": 36,
+          "converged": true
+        },
+        {
+          "bits": 0.11143792010926475,
+          "iterations": 42,
+          "converged": true
+        },
+        {
+          "bits": 0.11143792010925797,
+          "iterations": 45,
+          "converged": true
+        }
+      ],
+      "bounds": {
+        "ppt_lower": 0.03485385031316226,
+        "basis_upper": 0.9656241864981236
+      },
+      "sector_dimension": 9,
+      "same": {
+        "bits": 0.14871380457618216,
+        "excess_vs_twice_single": -2.3425705819590803e-14,
+        "overlap": 0.0,
+        "starts": [
+          {
+            "bits": 0.14871380457618216,
+            "iterations": 1,
+            "converged": true
+          },
+          {
+            "bits": 0.28684760416680066,
+            "iterations": 77,
+            "converged": true
+          },
+          {
+            "bits": 0.3008405840212688,
+            "iterations": 82,
+            "converged": true
+          },
+          {
+            "bits": 0.28584513324066857,
+            "iterations": 91,
+            "converged": true
+          },
+          {
+            "bits": 0.2921332993325946,
+            "iterations": 84,
+            "converged": true
+          },
+          {
+            "bits": 0.2871000851621763,
+            "iterations": 62,
+            "converged": true
+          },
+          {
+            "bits": 0.25486172219263237,
+            "iterations": 67,
+            "converged": true
+          },
+          {
+            "bits": 0.26114988828450963,
+            "iterations": 73,
+            "converged": true
+          },
+          {
+            "bits": 0.28697384466449777,
+            "iterations": 67,
+            "converged": true
+          },
+          {
+            "bits": 0.18579482239788905,
+            "iterations": 61,
+            "converged": true
+          },
+          {
+            "bits": 0.2637595661995857,
+            "iterations": 79,
+            "converged": true
+          },
+          {
+            "bits": 0.2291640063104199,
+            "iterations": 77,
+            "converged": true
+          },
+          {
+            "bits": 0.2291640063196126,
+            "iterations": 72,
+            "converged": true
+          }
+        ]
+      },
+      "conjugate": {
+        "bits": 0.27212910591487666,
+        "excess_vs_twice_single": 0.12341530133867107,
+        "overlap": 7.949974809019928e-17,
+        "starts": [
+          {
+            "bits": 0.2794318746853294,
+            "iterations": 147,
+            "converged": true
+          },
+          {
+            "bits": 0.28246207718494537,
+            "iterations": 71,
+            "converged": true
+          },
+          {
+            "bits": 0.3026391850047968,
+            "iterations": 62,
+            "converged": true
+          },
+          {
+            "bits": 0.27212910591487666,
+            "iterations": 60,
+            "converged": true
+          },
+          {
+            "bits": 0.40018686927509356,
+            "iterations": 85,
+            "converged": true
+          },
+          {
+            "bits": 0.38011392759057544,
+            "iterations": 63,
+            "converged": true
+          },
+          {
+            "bits": 0.2824620772890363,
+            "iterations": 71,
+            "converged": true
+          },
+          {
+            "bits": 0.34160033908061743,
+            "iterations": 84,
+            "converged": true
+          },
+          {
+            "bits": 0.29778413859821284,
+            "iterations": 59,
+            "converged": true
+          },
+          {
+            "bits": 0.2977841385981634,
+            "iterations": 58,
+            "converged": true
+          },
+          {
+            "bits": 0.38321519283311706,
+            "iterations": 61,
+            "converged": true
+          },
+          {
+            "bits": 0.3605175908934429,
+            "iterations": 59,
+            "converged": true
+          },
+          {
+            "bits": 0.31070130678012803,
+            "iterations": 55,
+            "converged": true
+          }
+        ]
+      }
+    },
+    {
+      "k": 3,
+      "m": 12,
+      "t": 0.5,
+      "rank": 18,
+      "seed": 2647,
+      "single": 0.1483263635447534,
+      "single_runs": [
+        {
+          "bits": 0.2020848532907609,
+          "iterations": 55,
+          "converged": true
+        },
+        {
+          "bits": 0.17480498607584843,
+          "iterations": 38,
+          "converged": true
+        },
+        {
+          "bits": 0.33089923624996825,
+          "iterations": 39,
+          "converged": true
+        },
+        {
+          "bits": 0.28565812531013257,
+          "iterations": 40,
+          "converged": true
+        },
+        {
+          "bits": 0.20208485329075002,
+          "iterations": 68,
+          "converged": true
+        },
+        {
+          "bits": 0.2834401312860086,
+          "iterations": 67,
+          "converged": true
+        },
+        {
+          "bits": 0.17494157907808527,
+          "iterations": 41,
+          "converged": true
+        },
+        {
+          "bits": 0.20208485329078765,
+          "iterations": 54,
+          "converged": true
+        },
+        {
+          "bits": 0.17480498607583791,
+          "iterations": 35,
+          "converged": true
+        },
+        {
+          "bits": 0.28344013128600065,
+          "iterations": 46,
+          "converged": true
+        },
+        {
+          "bits": 0.20208485329072287,
+          "iterations": 71,
+          "converged": true
+        },
+        {
+          "bits": 0.20208485329072126,
+          "iterations": 66,
+          "converged": true
+        }
+      ],
+      "bounds": {
+        "ppt_lower": 0.05367968858024787,
+        "basis_upper": 1.0520798988780178
+      },
+      "sector_dimension": 9,
+      "one_site_recheck": {
+        "initial": 0.17480498607583791,
+        "apparent_pair": 0.32326794262317055,
+        "leading_schmidt_weight": 0.999999999999966,
+        "starts": [
+          {
+            "bits": 0.1749415790780504,
+            "iterations": 2,
+            "converged": true
+          },
+          {
+            "bits": 0.1483263635447534,
+            "iterations": 1,
+            "converged": true
+          }
+        ]
+      },
+      "same": {
+        "bits": 0.2966527270894746,
+        "excess_vs_twice_single": -3.219646771412954e-14,
+        "overlap": 0.0,
+        "starts": [
+          {
+            "bits": 0.3496099721516706,
+            "iterations": 1,
+            "converged": true
+          },
+          {
+            "bits": 0.3504112168412853,
+            "iterations": 69,
+            "converged": true
+          },
+          {
+            "bits": 0.43342066004126967,
+            "iterations": 108,
+            "converged": true
+          },
+          {
+            "bits": 0.4710206423912405,
+            "iterations": 85,
+            "converged": true
+          },
+          {
+            "bits": 0.3770264323726899,
+            "iterations": 100,
+            "converged": true
+          },
+          {
+            "bits": 0.5329840895409205,
+            "iterations": 88,
+            "converged": true
+          },
+          {
+            "bits": 0.3770264323702531,
+            "iterations": 80,
+            "converged": true
+          },
+          {
+            "bits": 0.3498831581565186,
+            "iterations": 55,
+            "converged": true
+          },
+          {
+            "bits": 0.4317664948309773,
+            "iterations": 93,
+            "converged": true
+          },
+          {
+            "bits": 0.4755630210247816,
+            "iterations": 52,
+            "converged": true
+          },
+          {
+            "bits": 0.3925535778543694,
+            "iterations": 62,
+            "converged": true
+          },
+          {
+            "bits": 0.37702643248971446,
+            "iterations": 72,
+            "converged": true
+          },
+          {
+            "bits": 0.32326794262317055,
+            "iterations": 67,
+            "converged": true
+          },
+          {
+            "bits": 0.2966527270894746,
+            "iterations": 1,
+            "converged": true
+          }
+        ]
+      },
+      "conjugate": {
+        "bits": 0.36276517804422365,
+        "excess_vs_twice_single": 0.06611245095471685,
+        "overlap": 1.3224351278870935e-16,
+        "starts": [
+          {
+            "bits": 0.5223597371315037,
+            "iterations": 160,
+            "converged": false
+          },
+          {
+            "bits": 0.41406957262239413,
+            "iterations": 72,
+            "converged": true
+          },
+          {
+            "bits": 0.4463345339933481,
+            "iterations": 83,
+            "converged": true
+          },
+          {
+            "bits": 0.5411807723219934,
+            "iterations": 69,
+            "converged": true
+          },
+          {
+            "bits": 0.6293268578762347,
+            "iterations": 79,
+            "converged": true
+          },
+          {
+            "bits": 0.6076487828507425,
+            "iterations": 80,
+            "converged": true
+          },
+          {
+            "bits": 0.49457383454989023,
+            "iterations": 88,
+            "converged": true
+          },
+          {
+            "bits": 0.5424443831753178,
+            "iterations": 112,
+            "converged": true
+          },
+          {
+            "bits": 0.36276517804422365,
+            "iterations": 50,
+            "converged": true
+          },
+          {
+            "bits": 0.5313526850347517,
+            "iterations": 83,
+            "converged": true
+          },
+          {
+            "bits": 0.5246510162187721,
+            "iterations": 79,
+            "converged": true
+          },
+          {
+            "bits": 0.37954099261873503,
+            "iterations": 125,
+            "converged": true
+          },
+          {
+            "bits": 0.3795409926245831,
+            "iterations": 83,
+            "converged": true
+          }
+        ]
+      }
+    },
+    {
+      "k": 3,
+      "m": 12,
+      "t": 0.5,
+      "rank": 18,
+      "seed": 4049,
+      "single": 0.10985574351249801,
+      "single_runs": [
+        {
+          "bits": 0.1540971781875856,
+          "iterations": 52,
+          "converged": true
+        },
+        {
+          "bits": 0.1400219733874879,
+          "iterations": 51,
+          "converged": true
+        },
+        {
+          "bits": 0.14002197338759295,
+          "iterations": 38,
+          "converged": true
+        },
+        {
+          "bits": 0.22484460970088904,
+          "iterations": 61,
+          "converged": true
+        },
+        {
+          "bits": 0.2248446097008225,
+          "iterations": 55,
+          "converged": true
+        },
+        {
+          "bits": 0.11945141551045256,
+          "iterations": 47,
+          "converged": true
+        },
+        {
+          "bits": 0.10985574351249801,
+          "iterations": 39,
+          "converged": true
+        },
+        {
+          "bits": 0.11945141551021551,
+          "iterations": 46,
+          "converged": true
+        },
+        {
+          "bits": 0.19499053635836916,
+          "iterations": 47,
+          "converged": true
+        },
+        {
+          "bits": 0.11945141551023523,
+          "iterations": 46,
+          "converged": true
+        },
+        {
+          "bits": 0.2248446097007054,
+          "iterations": 74,
+          "converged": true
+        },
+        {
+          "bits": 0.1949905363583642,
+          "iterations": 59,
+          "converged": true
+        }
+      ],
+      "bounds": {
+        "ppt_lower": 0.050224534756448246,
+        "basis_upper": 1.0556039075607189
+      },
+      "sector_dimension": 9,
+      "same": {
+        "bits": 0.21971148702498366,
+        "excess_vs_twice_single": -1.2351231148954867e-14,
+        "overlap": 0.0,
+        "starts": [
+          {
+            "bits": 0.21971148702498366,
+            "iterations": 1,
+            "converged": true
+          },
+          {
+            "bits": 0.30484627987182256,
+            "iterations": 98,
+            "converged": true
+          },
+          {
+            "bits": 0.3167254537516219,
+            "iterations": 69,
+            "converged": true
+          },
+          {
+            "bits": 0.33470035321838165,
+            "iterations": 93,
+            "converged": true
+          },
+          {
+            "bits": 0.41452321958779836,
+            "iterations": 91,
+            "converged": true
+          },
+          {
+            "bits": 0.39226457459499,
+            "iterations": 88,
+            "converged": true
+          },
+          {
+            "bits": 0.3167254537481411,
+            "iterations": 74,
+            "converged": true
+          },
+          {
+            "bits": 0.4221186479430403,
+            "iterations": 98,
+            "converged": true
+          },
+          {
+            "bits": 0.4488590103595075,
+            "iterations": 116,
+            "converged": true
+          },
+          {
+            "bits": 0.3637242175141833,
+            "iterations": 78,
+            "converged": true
+          },
+          {
+            "bits": 0.25947338890602545,
+            "iterations": 68,
+            "converged": true
+          },
+          {
+            "bits": 0.39226457459527686,
+            "iterations": 78,
+            "converged": true
+          },
+          {
+            "bits": 0.3144419518692741,
+            "iterations": 87,
+            "converged": true
+          }
+        ]
+      },
+      "conjugate": {
+        "bits": 0.2525248699382699,
+        "excess_vs_twice_single": 0.032813382913273875,
+        "overlap": 6.866415936881552e-17,
+        "starts": [
+          {
+            "bits": 0.31562538744970536,
+            "iterations": 160,
+            "converged": false
+          },
+          {
+            "bits": 0.315625070412186,
+            "iterations": 71,
+            "converged": true
+          },
+          {
+            "bits": 0.3336509124517326,
+            "iterations": 91,
+            "converged": true
+          },
+          {
+            "bits": 0.3156250704129462,
+            "iterations": 68,
+            "converged": true
+          },
+          {
+            "bits": 0.38515481494624965,
+            "iterations": 82,
+            "converged": true
+          },
+          {
+            "bits": 0.4699864457759413,
+            "iterations": 90,
+            "converged": true
+          },
+          {
+            "bits": 0.29627446830413756,
+            "iterations": 76,
+            "converged": true
+          },
+          {
+            "bits": 0.2971375829702285,
+            "iterations": 89,
+            "converged": true
+          },
+          {
+            "bits": 0.3851548149429007,
+            "iterations": 80,
+            "converged": true
+          },
+          {
+            "bits": 0.34959324530047814,
+            "iterations": 72,
+            "converged": true
+          },
+          {
+            "bits": 0.2525248699382699,
+            "iterations": 65,
+            "converged": true
+          },
+          {
+            "bits": 0.3495932453000602,
+            "iterations": 85,
+            "converged": true
+          },
+          {
+            "bits": 0.2676685576219875,
+            "iterations": 70,
+            "converged": true
+          }
+        ]
+      }
+    },
+    {
+      "k": 3,
+      "m": 16,
+      "t": 0.5,
+      "rank": 24,
+      "seed": 2647,
+      "single": 0.08854030250958231,
+      "single_runs": [
+        {
+          "bits": 0.08854030250972424,
+          "iterations": 64,
+          "converged": true
+        },
+        {
+          "bits": 0.08854030250958231,
+          "iterations": 71,
+          "converged": true
+        },
+        {
+          "bits": 0.15807587618429642,
+          "iterations": 49,
+          "converged": true
+        },
+        {
+          "bits": 0.13784082691854288,
+          "iterations": 49,
+          "converged": true
+        },
+        {
+          "bits": 0.1417389970144428,
+          "iterations": 43,
+          "converged": true
+        },
+        {
+          "bits": 0.2219164383602133,
+          "iterations": 46,
+          "converged": true
+        },
+        {
+          "bits": 0.13794782486286275,
+          "iterations": 64,
+          "converged": true
+        },
+        {
+          "bits": 0.22191643836021024,
+          "iterations": 45,
+          "converged": true
+        },
+        {
+          "bits": 0.1746095420225013,
+          "iterations": 54,
+          "converged": true
+        },
+        {
+          "bits": 0.2596704885237491,
+          "iterations": 52,
+          "converged": true
+        },
+        {
+          "bits": 0.22735923716421955,
+          "iterations": 55,
+          "converged": true
+        },
+        {
+          "bits": 0.22735923716429443,
+          "iterations": 89,
+          "converged": true
+        }
+      ],
+      "bounds": {
+        "ppt_lower": 0.05040653529269751,
+        "basis_upper": 1.0533329419623756
+      },
+      "sector_dimension": 9,
+      "same": {
+        "bits": 0.17708060501914402,
+        "excess_vs_twice_single": -2.0594637106796654e-14,
+        "overlap": 0.0,
+        "starts": [
+          {
+            "bits": 0.17708060501914402,
+            "iterations": 1,
+            "converged": true
+          },
+          {
+            "bits": 0.3163485390448311,
+            "iterations": 103,
+            "converged": true
+          },
+          {
+            "bits": 0.17708092657286653,
+            "iterations": 88,
+            "converged": true
+          },
+          {
+            "bits": 0.33135989325470944,
+            "iterations": 115,
+            "converged": true
+          },
+          {
+            "bits": 0.24661628445232261,
+            "iterations": 81,
+            "converged": true
+          },
+          {
+            "bits": 0.1770806050420907,
+            "iterations": 108,
+            "converged": true
+          },
+          {
+            "bits": 0.3104567408789001,
+            "iterations": 98,
+            "converged": true
+          },
+          {
+            "bits": 0.3877574033659358,
+            "iterations": 80,
+            "converged": true
+          },
+          {
+            "bits": 0.17708060504780707,
+            "iterations": 117,
+            "converged": true
+          },
+          {
+            "bits": 0.2819115293958927,
+            "iterations": 107,
+            "converged": true
+          },
+          {
+            "bits": 0.17708954307232005,
+            "iterations": 81,
+            "converged": true
+          },
+          {
+            "bits": 0.17708060516032434,
+            "iterations": 141,
+            "converged": true
+          },
+          {
+            "bits": 0.25438126752115436,
+            "iterations": 85,
+            "converged": true
+          }
+        ]
+      },
+      "conjugate": {
+        "bits": 0.2383704273608578,
+        "excess_vs_twice_single": 0.061289822341693195,
+        "overlap": 1.0271761365297883e-16,
+        "starts": [
+          {
+            "bits": 0.23980511610468855,
+            "iterations": 160,
+            "converged": false
+          },
+          {
+            "bits": 0.42297072272994063,
+            "iterations": 69,
+            "converged": true
+          },
+          {
+            "bits": 0.2383704273608578,
+            "iterations": 114,
+            "converged": true
+          },
+          {
+            "bits": 0.23916081366642647,
+            "iterations": 88,
+            "converged": true
+          },
+          {
+            "bits": 0.30846314329510705,
+            "iterations": 74,
+            "converged": true
+          },
+          {
+            "bits": 0.2903432595497093,
+            "iterations": 98,
+            "converged": true
+          },
+          {
+            "bits": 0.27740178539482196,
+            "iterations": 95,
+            "converged": true
+          },
+          {
+            "bits": 0.29034325954425566,
+            "iterations": 82,
+            "converged": true
+          },
+          {
+            "bits": 0.3084631432660277,
+            "iterations": 71,
+            "converged": true
+          },
+          {
+            "bits": 0.3309640067509995,
+            "iterations": 99,
+            "converged": true
+          },
+          {
+            "bits": 0.23916081361625408,
+            "iterations": 91,
+            "converged": true
+          },
+          {
+            "bits": 0.27740229133278804,
+            "iterations": 82,
+            "converged": true
+          },
+          {
+            "bits": 0.27740178549401007,
+            "iterations": 103,
+            "converged": true
+          }
+        ]
+      }
+    },
+    {
+      "k": 3,
+      "m": 16,
+      "t": 0.5,
+      "rank": 24,
+      "seed": 4049,
+      "single": 0.11516884748403984,
+      "single_runs": [
+        {
+          "bits": 0.20627288014728112,
+          "iterations": 46,
+          "converged": true
+        },
+        {
+          "bits": 0.11516884748411511,
+          "iterations": 59,
+          "converged": true
+        },
+        {
+          "bits": 0.1521641483341446,
+          "iterations": 53,
+          "converged": true
+        },
+        {
+          "bits": 0.11516884748403984,
+          "iterations": 73,
+          "converged": true
+        },
+        {
+          "bits": 0.25945426065216504,
+          "iterations": 107,
+          "converged": true
+        },
+        {
+          "bits": 0.21971107674410512,
+          "iterations": 51,
+          "converged": true
+        },
+        {
+          "bits": 0.15216414834387898,
+          "iterations": 77,
+          "converged": true
+        },
+        {
+          "bits": 0.21698346900338958,
+          "iterations": 47,
+          "converged": true
+        },
+        {
+          "bits": 0.2092194620907427,
+          "iterations": 47,
+          "converged": true
+        },
+        {
+          "bits": 0.15957303291008426,
+          "iterations": 52,
+          "converged": true
+        },
+        {
+          "bits": 0.21971107674317492,
+          "iterations": 61,
+          "converged": true
+        },
+        {
+          "bits": 0.1151688474840434,
+          "iterations": 48,
+          "converged": true
+        }
+      ],
+      "bounds": {
+        "ppt_lower": 0.050694075403568656,
+        "basis_upper": 1.063024409942767
+      },
+      "sector_dimension": 9,
+      "same": {
+        "bits": 0.23033769496805964,
+        "excess_vs_twice_single": -2.0039525594484076e-14,
+        "overlap": 0.0,
+        "starts": [
+          {
+            "bits": 0.23033769496805964,
+            "iterations": 1,
+            "converged": true
+          },
+          {
+            "bits": 0.3811567023062563,
+            "iterations": 98,
+            "converged": true
+          },
+          {
+            "bits": 0.42893053884364524,
+            "iterations": 85,
+            "converged": true
+          },
+          {
+            "bits": 0.3811267874005961,
+            "iterations": 84,
+            "converged": true
+          },
+          {
+            "bits": 0.27335240609518807,
+            "iterations": 102,
+            "converged": true
+          },
+          {
+            "bits": 0.3900200616933086,
+            "iterations": 99,
+            "converged": true
+          },
+          {
+            "bits": 0.3163671181922447,
+            "iterations": 61,
+            "converged": true
+          },
+          {
+            "bits": 0.40095716167312156,
+            "iterations": 72,
+            "converged": true
+          },
+          {
+            "bits": 0.3949377514028443,
+            "iterations": 98,
+            "converged": true
+          },
+          {
+            "bits": 0.3321523165255982,
+            "iterations": 78,
+            "converged": true
+          },
+          {
+            "bits": 0.36494072226295954,
+            "iterations": 70,
+            "converged": true
+          },
+          {
+            "bits": 0.45199306522141036,
+            "iterations": 88,
+            "converged": true
+          },
+          {
+            "bits": 0.2709410324061463,
+            "iterations": 81,
+            "converged": true
+          }
+        ]
+      },
+      "conjugate": {
+        "bits": 0.28011465587922413,
+        "excess_vs_twice_single": 0.04977696091114445,
+        "overlap": 8.599575605745423e-17,
+        "starts": [
+          {
+            "bits": 0.3017519592785517,
+            "iterations": 160,
+            "converged": false
+          },
+          {
+            "bits": 0.28011465587922413,
+            "iterations": 81,
+            "converged": true
+          },
+          {
+            "bits": 0.39493536835659554,
+            "iterations": 87,
+            "converged": true
+          },
+          {
+            "bits": 0.34535579986008713,
+            "iterations": 65,
+            "converged": true
+          },
+          {
+            "bits": 0.452983823747039,
+            "iterations": 70,
+            "converged": true
+          },
+          {
+            "bits": 0.28250045462219175,
+            "iterations": 70,
+            "converged": true
+          },
+          {
+            "bits": 0.4956264673250626,
+            "iterations": 76,
+            "converged": true
+          },
+          {
+            "bits": 0.3847549509088449,
+            "iterations": 72,
+            "converged": true
+          },
+          {
+            "bits": 0.37041224516395377,
+            "iterations": 82,
+            "converged": true
+          },
+          {
+            "bits": 0.3368971886507079,
+            "iterations": 107,
+            "converged": true
+          },
+          {
+            "bits": 0.37857715110126205,
+            "iterations": 85,
+            "converged": true
+          },
+          {
+            "bits": 0.3847549507862898,
+            "iterations": 66,
+            "converged": true
+          },
+          {
+            "bits": 0.43467646064532667,
+            "iterations": 69,
+            "converged": true
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,378 @@
+{
+  "question": "Check Haar integral and spectral formulas, Bob readings, and the two-dimensional Bell trial.\nRun from the repository root: bin/light -- .venv/bin/python -B src/mc-edge/checks.py",
+  "commit": "0928da6",
+  "draws": 6000,
+  "seed": 744103,
+  "k": 3,
+  "m": 2,
+  "rank": 3,
+  "zb": -1.6,
+  "zf": -1.1,
+  "levels": [
+    -1.0,
+    -1.0,
+    0.3,
+    0.3,
+    1.0,
+    1.0
+  ],
+  "radial": 0.26905949669174745,
+  "radial_Haar_mean": 0.2678226681482942,
+  "radial_standard_error": 0.0009193283853963821,
+  "first_pair_formula": [
+    0.11746031746031746,
+    0.13650793650793652
+  ],
+  "first_pair_means": [
+    0.11768705576093881,
+    0.13657216368334044
+  ],
+  "first_pair_standard_errors": [
+    0.0001593561653547334,
+    0.00015194119641715728
+  ],
+  "qubit": [
+    {
+      "t": 0.1,
+      "edge": 0.8,
+      "minimum": 0.7219280948873623,
+      "analytic_gap": 0.00025729309673615535,
+      "angular_lower": 0.7269235127830835
+    },
+    {
+      "t": 0.2,
+      "edge": 0.9,
+      "minimum": 0.46899559358928117,
+      "analytic_gap": 0.00046637520726624897,
+      "angular_lower": 0.4767433752439202
+    },
+    {
+      "t": 0.25,
+      "edge": 0.9330127018922193,
+      "minimum": 0.35457890266527,
+      "analytic_gap": 0.000394579832928238,
+      "angular_lower": 0.36075117008650914
+    },
+    {
+      "t": 0.3,
+      "edge": 0.9582575694955839,
+      "minimum": 0.2502249116110708,
+      "analytic_gap": 0.0002554677968256242,
+      "angular_lower": 0.2538866211058455
+    },
+    {
+      "t": 0.4,
+      "edge": 0.9898979485566356,
+      "minimum": 0.08146891501435435,
+      "analytic_gap": 3.252823743006e-05,
+      "angular_lower": 0.08183350209369436
+    }
+  ],
+  "bob_observable": [
+    {
+      "k": 2,
+      "t": 0.25,
+      "m": 160,
+      "rank": 80,
+      "seed": 411,
+      "largest_probability": 0.9121624133863648,
+      "edge_reading": 1.112859374437769,
+      "flat_reading": 0.8805874299651897,
+      "predicted_edge": 1.1249999999999998,
+      "predicted_flat": 0.875
+    },
+    {
+      "k": 3,
+      "t": 0.5,
+      "m": 120,
+      "rank": 180,
+      "seed": 411,
+      "largest_probability": 0.9648417519505932,
+      "edge_reading": 1.9589072065757356,
+      "flat_reading": 1.665292268772287,
+      "predicted_edge": 1.9511844635310915,
+      "predicted_flat": 1.6666666666666667
+    },
+    {
+      "k": 6,
+      "t": 0.5,
+      "m": 100,
+      "rank": 300,
+      "seed": 411,
+      "largest_probability": 0.8722102118447255,
+      "edge_reading": 3.2939952470763445,
+      "flat_reading": 3.0840086211637887,
+      "predicted_edge": 3.3157378651666525,
+      "predicted_flat": 3.0833333333333335
+    },
+    {
+      "k": 12,
+      "t": 0.5,
+      "m": 60,
+      "rank": 360,
+      "seed": 411,
+      "largest_probability": 0.7514250231722049,
+      "edge_reading": 6.187211836519449,
+      "flat_reading": 6.041726464887668,
+      "predicted_edge": 6.208963060240735,
+      "predicted_flat": 6.041666666666667
+    },
+    {
+      "k": 2,
+      "t": 0.5,
+      "m": 180,
+      "rank": 180,
+      "seed": 411,
+      "largest_probability": 0.9999888398485958,
+      "edge_reading": 1.4803532026037454,
+      "flat_reading": 1.253022953361842,
+      "predicted_edge": 1.5,
+      "predicted_flat": 1.25
+    },
+    {
+      "k": 3,
+      "t": 0.6666666666666666,
+      "m": 120,
+      "rank": 240,
+      "seed": 411,
+      "largest_probability": 0.9999036562052259,
+      "edge_reading": 2.288428020938763,
+      "flat_reading": 2.1108397184440424,
+      "predicted_edge": 2.3333333333333335,
+      "predicted_flat": 2.111111111111111
+    }
+  ],
+  "witness_intervals": {
+    "k": 183,
+    "t": "1/10",
+    "sqrt_bits": 52,
+    "log_terms": 24,
+    "unit": "integer nanobits",
+    "bell_interval": [
+      -8705,
+      -8704
+    ],
+    "trial_interval": [
+      26716,
+      26717
+    ]
+  },
+  "bell_planes": [
+    {
+      "k": 2,
+      "t": 0.25,
+      "m": 32,
+      "rank": 16,
+      "seed": 1208,
+      "b": 0.439251180121331,
+      "variance": 0.010303390348934932,
+      "ell": 0.3892797812264858,
+      "ritz": 0.5188010034678939,
+      "sector_weight": 0.6276967624247932,
+      "predicted_b": 0.4375,
+      "predicted_variance": 0.0087890625,
+      "predicted_ell": 0.375,
+      "predicted_ritz": 0.5050711768802618,
+      "predicted_trial_entropy": 1.7843694207981051,
+      "predicted_sector_weight": 0.6581138830084192,
+      "trial_probability": 0.518801003467894,
+      "trial_entropy": 1.7378257138956232,
+      "bell_probability": 0.4392511801213309,
+      "bell_entropy": 1.8736238048901037
+    },
+    {
+      "k": 2,
+      "t": 0.25,
+      "m": 128,
+      "rank": 64,
+      "seed": 1208,
+      "b": 0.4372366216687492,
+      "variance": 0.008563960975090412,
+      "ell": 0.3657559111378548,
+      "ritz": 0.5006997641722355,
+      "sector_weight": 0.6805336746795456,
+      "predicted_b": 0.4375,
+      "predicted_variance": 0.0087890625,
+      "predicted_ell": 0.375,
+      "predicted_ritz": 0.5050711768802618,
+      "predicted_trial_entropy": 1.7843694207981051,
+      "predicted_sector_weight": 0.6581138830084192,
+      "trial_probability": 0.5006997641722353,
+      "trial_entropy": 1.790524059785208,
+      "bell_probability": 0.43723662166874927,
+      "bell_entropy": 1.8804060548737327
+    },
+    {
+      "k": 3,
+      "t": 0.3,
+      "m": 32,
+      "rank": 29,
+      "seed": 1208,
+      "b": 0.38044743538376424,
+      "variance": 0.006326268029183414,
+      "ell": 0.23799211176959942,
+      "ritz": 0.4159889069237664,
+      "sector_weight": 0.837926485875815,
+      "predicted_b": 0.37962962962962965,
+      "predicted_variance": 0.006290165430669866,
+      "predicted_ell": 0.22893759645061726,
+      "predicted_ritz": 0.4136782548036761,
+      "predicted_trial_entropy": 2.737356814148577,
+      "predicted_sector_weight": 0.8443770891099048,
+      "trial_probability": 0.4159889069237667,
+      "trial_entropy": 2.7145020272456306,
+      "bell_probability": 0.38044743538376435,
+      "bell_entropy": 2.811309993409336
+    },
+    {
+      "k": 3,
+      "t": 0.3,
+      "m": 120,
+      "rank": 108,
+      "seed": 1208,
+      "b": 0.37820653789305214,
+      "variance": 0.006247269146805434,
+      "ell": 0.2288616017891013,
+      "ritz": 0.41226882340119075,
+      "sector_weight": 0.8434421003354219,
+      "predicted_b": 0.37777777777777777,
+      "predicted_variance": 0.006222222222222222,
+      "predicted_ell": 0.22777777777777775,
+      "predicted_ritz": 0.4116227235594824,
+      "predicted_trial_entropy": 2.7424765265171294,
+      "predicted_sector_weight": 0.8445267920405659,
+      "trial_probability": 0.4122688234011911,
+      "trial_entropy": 2.7396920022026854,
+      "bell_probability": 0.37820653789305236,
+      "bell_entropy": 2.821657422813776
+    },
+    {
+      "k": 4,
+      "t": 0.5,
+      "m": 80,
+      "rank": 160,
+      "seed": 1208,
+      "b": 0.5302909795038959,
+      "variance": 0.007117826562549018,
+      "ell": 0.31185597613985605,
+      "ritz": 0.5590817719067281,
+      "sector_weight": 0.8957686002958143,
+      "predicted_b": 0.53125,
+      "predicted_variance": 0.00732421875,
+      "predicted_ell": 0.3125,
+      "predicted_ritz": 0.5607530377705561,
+      "predicted_trial_entropy": 2.7054136874016432,
+      "predicted_sector_weight": 0.8937807653241083,
+      "trial_probability": 0.5590817719067279,
+      "trial_entropy": 2.710904350306414,
+      "bell_probability": 0.5302909795038959,
+      "bell_entropy": 2.8312585680940834
+    }
+  ],
+  "paired_resolvents": [
+    {
+      "k": 2,
+      "t": 0.5,
+      "m": 8,
+      "rank": 8,
+      "seed": 2339,
+      "source": -1.5,
+      "readings": [
+        {
+          "orientation": "same",
+          "bottom": -0.8112958049625878,
+          "resolvent": -0.8331528288021464,
+          "saddle": -0.828093092246889,
+          "iterations": 40
+        },
+        {
+          "orientation": "conjugate",
+          "bottom": -0.8139066430148194,
+          "resolvent": -0.834568283110233,
+          "saddle": -0.828093092246889,
+          "iterations": 40,
+          "complement_bottom": -0.7146200771100512,
+          "input_Bell_reading": -0.6193805078266633
+        }
+      ]
+    },
+    {
+      "k": 2,
+      "t": 0.5,
+      "m": 12,
+      "rank": 12,
+      "seed": 2339,
+      "source": -1.5,
+      "readings": [
+        {
+          "orientation": "same",
+          "bottom": -0.7891927795151705,
+          "resolvent": -0.827353103445081,
+          "saddle": -0.8278598507869065,
+          "iterations": 40
+        },
+        {
+          "orientation": "conjugate",
+          "bottom": -0.7899173476615866,
+          "resolvent": -0.82745214199503,
+          "saddle": -0.8278598507869065,
+          "iterations": 40,
+          "complement_bottom": -0.7611618746732488,
+          "input_Bell_reading": -0.6154615956215275
+        }
+      ]
+    },
+    {
+      "k": 2,
+      "t": 0.5,
+      "m": 16,
+      "rank": 16,
+      "seed": 2339,
+      "source": -1.5,
+      "readings": [
+        {
+          "orientation": "same",
+          "bottom": -0.8496767159771501,
+          "resolvent": -0.8267928787914861,
+          "saddle": -0.827565450381149,
+          "iterations": 40
+        },
+        {
+          "orientation": "conjugate",
+          "bottom": -0.8501282295821444,
+          "resolvent": -0.8268493502260738,
+          "saddle": -0.827565450381149,
+          "iterations": 40,
+          "complement_bottom": -0.8168548370979654,
+          "input_Bell_reading": -0.6122507289990036
+        }
+      ]
+    },
+    {
+      "k": 2,
+      "t": 0.5,
+      "m": 24,
+      "rank": 24,
+      "seed": 2339,
+      "source": -1.5,
+      "readings": [
+        {
+          "orientation": "same",
+          "bottom": -0.8164544941604885,
+          "resolvent": -0.8284627274406835,
+          "saddle": -0.828552227836986,
+          "iterations": 40
+        },
+        {
+          "orientation": "conjugate",
+          "bottom": -0.8175501999288031,
+          "resolvent": -0.8286166113316453,
+          "saddle": -0.828552227836986,
+          "iterations": 40,
+          "complement_bottom": -0.8075275044537343,
+          "input_Bell_reading": -0.6231838726648224
+        }
+      ]
+    }
+  ]
+}
