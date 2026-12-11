@@ -1,0 +1,410 @@
+{
+ "question": "least Hessian eigenvalue at the trial vector (off its orbit) and the spinodal p_s(d)",
+ "command": "bin/light -- .venv/bin/python -B src/mc-renyi/run_trialbranch.py",
+ "git": "739efb1",
+ "status": "numerical (finite differences of the analytic gradient, step 1e-5)",
+ "rows": [
+  {
+   "d": 3,
+   "spinodal_p_s": 3.000000366453721,
+   "trial_threshold_p_T": 4.782311240206917,
+   "grid": [
+    {
+     "p": 0.5,
+     "least_nonzero": -2.5006714043040237,
+     "zero_modes": 8
+    },
+    {
+     "p": 1.0,
+     "least_nonzero": -3.920094580255241,
+     "zero_modes": 8
+    },
+    {
+     "p": 1.25,
+     "least_nonzero": -4.115089874565964,
+     "zero_modes": 8
+    },
+    {
+     "p": 1.5,
+     "least_nonzero": -3.9674113615618984,
+     "zero_modes": 8
+    },
+    {
+     "p": 1.75,
+     "least_nonzero": -3.529198779260363,
+     "zero_modes": 8
+    },
+    {
+     "p": 2.0,
+     "least_nonzero": -2.8853900811173503,
+     "zero_modes": 8
+    },
+    {
+     "p": 2.5,
+     "least_nonzero": -1.3625453162704522,
+     "zero_modes": 8
+    },
+    {
+     "p": 3.0,
+     "least_nonzero": 0.0,
+     "zero_modes": 16
+    },
+    {
+     "p": 3.5,
+     "least_nonzero": 0.9702831347658099,
+     "zero_modes": 8
+    },
+    {
+     "p": 4.0,
+     "least_nonzero": 1.57384913487916,
+     "zero_modes": 8
+    },
+    {
+     "p": 5.0,
+     "least_nonzero": 2.0969404658649213,
+     "zero_modes": 8
+    },
+    {
+     "p": 6.0,
+     "least_nonzero": 2.21719448346467,
+     "zero_modes": 8
+    }
+   ]
+  },
+  {
+   "d": 4,
+   "spinodal_p_s": 1.999999098727713,
+   "trial_threshold_p_T": 3.3979451876932236,
+   "grid": [
+    {
+     "p": 0.5,
+     "least_nonzero": -2.8853900817134837,
+     "zero_modes": 15
+    },
+    {
+     "p": 1.0,
+     "least_nonzero": -3.393336412155153,
+     "zero_modes": 15
+    },
+    {
+     "p": 1.25,
+     "least_nonzero": -2.6911092577955276,
+     "zero_modes": 15
+    },
+    {
+     "p": 1.5,
+     "least_nonzero": -1.8548936240721239,
+     "zero_modes": 15
+    },
+    {
+     "p": 1.75,
+     "least_nonzero": -0.8848071252019191,
+     "zero_modes": 15
+    },
+    {
+     "p": 2.0,
+     "least_nonzero": 1.4426950398637197,
+     "zero_modes": 30
+    },
+    {
+     "p": 2.5,
+     "least_nonzero": 1.174286660435097,
+     "zero_modes": 15
+    },
+    {
+     "p": 3.0,
+     "least_nonzero": 1.6753877887473247,
+     "zero_modes": 15
+    },
+    {
+     "p": 3.5,
+     "least_nonzero": 1.8326551167782037,
+     "zero_modes": 15
+    },
+    {
+     "p": 4.0,
+     "least_nonzero": 1.8533892491361712,
+     "zero_modes": 15
+    },
+    {
+     "p": 5.0,
+     "least_nonzero": 1.7938426754021646,
+     "zero_modes": 15
+    },
+    {
+     "p": 6.0,
+     "least_nonzero": 1.729983157054546,
+     "zero_modes": 15
+    }
+   ]
+  },
+  {
+   "d": 5,
+   "spinodal_p_s": 1.714655850935277,
+   "trial_threshold_p_T": 2.9346488240821524,
+   "grid": [
+    {
+     "p": 0.5,
+     "least_nonzero": -2.88539008163132,
+     "zero_modes": 24
+    },
+    {
+     "p": 1.0,
+     "least_nonzero": -2.7595461143432636,
+     "zero_modes": 24
+    },
+    {
+     "p": 1.25,
+     "least_nonzero": -1.9579432700229558,
+     "zero_modes": 24
+    },
+    {
+     "p": 1.5,
+     "least_nonzero": -0.8656170251564991,
+     "zero_modes": 24
+    },
+    {
+     "p": 1.75,
+     "least_nonzero": 0.12402115175507446,
+     "zero_modes": 24
+    },
+    {
+     "p": 2.0,
+     "least_nonzero": 0.8243971652679841,
+     "zero_modes": 24
+    },
+    {
+     "p": 2.5,
+     "least_nonzero": 1.4647209185600596,
+     "zero_modes": 24
+    },
+    {
+     "p": 3.0,
+     "least_nonzero": 1.596769267912247,
+     "zero_modes": 24
+    },
+    {
+     "p": 3.5,
+     "least_nonzero": 1.5774122291542092,
+     "zero_modes": 24
+    },
+    {
+     "p": 4.0,
+     "least_nonzero": 1.5280772362412027,
+     "zero_modes": 24
+    },
+    {
+     "p": 5.0,
+     "least_nonzero": 1.4418695426295427,
+     "zero_modes": 24
+    },
+    {
+     "p": 6.0,
+     "least_nonzero": 1.3849261506935298,
+     "zero_modes": 24
+    }
+   ]
+  },
+  {
+   "d": 6,
+   "spinodal_p_s": 1.5886390116705078,
+   "trial_threshold_p_T": 2.7024366259234345,
+   "grid": [
+    {
+     "p": 0.5,
+     "least_nonzero": -2.8853900817100486,
+     "zero_modes": 35
+    },
+    {
+     "p": 1.0,
+     "least_nonzero": -2.5572267231406705,
+     "zero_modes": 35
+    },
+    {
+     "p": 1.25,
+     "least_nonzero": -1.5393908730919437,
+     "zero_modes": 35
+    },
+    {
+     "p": 1.5,
+     "least_nonzero": -0.36067376128842665,
+     "zero_modes": 35
+    },
+    {
+     "p": 1.75,
+     "least_nonzero": 0.5316593851814662,
+     "zero_modes": 35
+    },
+    {
+     "p": 2.0,
+     "least_nonzero": 1.0492327559283174,
+     "zero_modes": 35
+    },
+    {
+     "p": 2.5,
+     "least_nonzero": 1.3899382594100604,
+     "zero_modes": 35
+    },
+    {
+     "p": 3.0,
+     "least_nonzero": 1.392946935412782,
+     "zero_modes": 35
+    },
+    {
+     "p": 3.5,
+     "least_nonzero": 1.3351451029881367,
+     "zero_modes": 35
+    },
+    {
+     "p": 4.0,
+     "least_nonzero": 1.2798351333145432,
+     "zero_modes": 35
+    },
+    {
+     "p": 5.0,
+     "least_nonzero": 1.2021202952328751,
+     "zero_modes": 35
+    },
+    {
+     "p": 6.0,
+     "least_nonzero": 1.1541500757275633,
+     "zero_modes": 35
+    }
+   ]
+  },
+  {
+   "d": 7,
+   "spinodal_p_s": 1.5211217427932813,
+   "trial_threshold_p_T": 2.5628716224185037,
+   "grid": [
+    {
+     "p": 0.5,
+     "least_nonzero": -2.885390081847839,
+     "zero_modes": 48
+    },
+    {
+     "p": 1.0,
+     "least_nonzero": -2.443683166455202,
+     "zero_modes": 48
+    },
+    {
+     "p": 1.25,
+     "least_nonzero": -1.2809049038492215,
+     "zero_modes": 48
+    },
+    {
+     "p": 1.5,
+     "least_nonzero": -0.08431334790004191,
+     "zero_modes": 48
+    },
+    {
+     "p": 1.75,
+     "least_nonzero": 0.6986183668953001,
+     "zero_modes": 48
+    },
+    {
+     "p": 2.0,
+     "least_nonzero": 1.0820212795591835,
+     "zero_modes": 48
+    },
+    {
+     "p": 2.5,
+     "least_nonzero": 1.2596712827553196,
+     "zero_modes": 48
+    },
+    {
+     "p": 3.0,
+     "least_nonzero": 1.2143548180055364,
+     "zero_modes": 48
+    },
+    {
+     "p": 3.5,
+     "least_nonzero": 1.1499142663949762,
+     "zero_modes": 48
+    },
+    {
+     "p": 4.0,
+     "least_nonzero": 1.0983991444781729,
+     "zero_modes": 48
+    },
+    {
+     "p": 5.0,
+     "least_nonzero": 1.0304692574841123,
+     "zero_modes": 48
+    },
+    {
+     "p": 6.0,
+     "least_nonzero": 0.9892757019245325,
+     "zero_modes": 48
+    }
+   ]
+  },
+  {
+   "d": 8,
+   "spinodal_p_s": 1.4807168211355874,
+   "trial_threshold_p_T": 2.469704673710159,
+   "grid": [
+    {
+     "p": 0.5,
+     "least_nonzero": -2.8853900818215483,
+     "zero_modes": 63
+    },
+    {
+     "p": 1.0,
+     "least_nonzero": -2.3785198245444423,
+     "zero_modes": 63
+    },
+    {
+     "p": 1.25,
+     "least_nonzero": -1.1113340148830273,
+     "zero_modes": 63
+    },
+    {
+     "p": 1.5,
+     "least_nonzero": 0.07462215563188222,
+     "zero_modes": 63
+    },
+    {
+     "p": 1.75,
+     "least_nonzero": 0.7604863481754404,
+     "zero_modes": 63
+    },
+    {
+     "p": 2.0,
+     "least_nonzero": 1.0492327558423677,
+     "zero_modes": 63
+    },
+    {
+     "p": 2.5,
+     "least_nonzero": 1.1344012865652036,
+     "zero_modes": 63
+    },
+    {
+     "p": 3.0,
+     "least_nonzero": 1.07069660442781,
+     "zero_modes": 63
+    },
+    {
+     "p": 3.5,
+     "least_nonzero": 1.0080325488336968,
+     "zero_modes": 63
+    },
+    {
+     "p": 4.0,
+     "least_nonzero": 0.9614977202436042,
+     "zero_modes": 63
+    },
+    {
+     "p": 5.0,
+     "least_nonzero": 0.9016768923019831,
+     "zero_modes": 63
+    },
+    {
+     "p": 6.0,
+     "least_nonzero": 0.8656168419632956,
+     "zero_modes": 63
+    }
+   ]
+  }
+ ]
+}
