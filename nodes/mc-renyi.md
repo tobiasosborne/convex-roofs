@@ -7,12 +7,12 @@ depends: "Brief waves/wave-06.md (notation). [sh-reference]{.node} (the identica
 source: "nodes/mc-renyi.md"
 ---
 
-Two people want to share many copies of the antisymmetric state of two $d$-level systems, the state that is "one fermion pair in $d$ modes". Each copy costs at least one bit when it is made on its own. Replace the von Neumann entropy by the Rényi entropy of order $p$ and ask whether two copies, made together, cost less than two bits. They do when $p$ is large enough. The cheap way to make two copies does not put a singlet on each rung of the two-leg ladder. It puts a maximally entangled pair *along* each leg (Alice's two sites with each other, Bob's two sites with each other) and antisymmetrises each rung. At every finite order the rung-singlet vector stays a strict local minimum (proved, Statement 9), so no soft mode announces binding. Only at $p=\infty$ does it go soft (proved by an explicit family, Statement 9). The leg-pair vector becomes cheaper than two bits at an order $p_T(d)$, which lies above $2$ and falls as $d$ grows (Table 1, $d=3,\dots,8$). That binding sets in exactly there, and by a jump to that distant vector, is numerical (Statement 10).
+Two people want to share many copies of the antisymmetric state of two $d$-level systems, the state that is "one fermion pair in $d$ modes". Each copy costs at least one bit when it is made on its own. Replace the von Neumann entropy by the Rényi entropy of order $p$ and ask whether two copies, made together, cost less than two bits. They do when $p$ is large enough. The cheap way to make two copies does not put a singlet on each rung of the two-leg ladder. It puts a maximally entangled pair *along* each leg (Alice's two sites with each other, Bob's two sites with each other) and antisymmetrises each rung. At every finite order the rung-singlet vector stays a strict local minimum modulo its orbit (proved, Statement 9), so no soft mode announces binding. Only at $p=\infty$ does it go soft (proved by an explicit family, Statement 9). The leg-pair vector becomes cheaper than two bits at an order $p_T(d)$, which lies above $2$ and falls as $d$ grows (Table 1, $d=3,\dots,8$). That binding sets in exactly there, and by a jump to that distant vector, is numerical (Statement 10).
 
 What is proved and what is numerical is marked at every statement. In short:
 
 - **Proved:** Statements 1–7 and 9, and parts (i)–(iv) of Statement 8. This includes the exact two-copy value at $p=\infty$ (already known; Statement 6) and the qutrit two-copy value $m_2=2$ for every $p\le4$ (Statement 8).
-- **Certified in exact arithmetic:** the purity bounds behind Statement 8, from both sides.
+- **Certified in exact arithmetic:** the 18 optima of the corrected purity relaxation, each bounded from above and attained by a feasible point of the relaxation.
 - **Numerical:** that the two-copy minimum is $\min\{2,S_p(\Psi_T)\}$ elsewhere (Tables 3 and 7); the trial vector's stability crossing (Statement 10); and the three-copy comparison.
 - **External claims, not verified here:** two December 2026 manuscripts, flagged where they bear. Nothing here rests on them.
 
@@ -156,7 +156,7 @@ Take $\Psi=\sum_{ab}\sqrt{P_{ab}}\,|ab\rangle_{A_1A_2}|ab\rangle_{B_1B_2}$, with
 $$
 T_p=H_p(\text{row sums of }P)+H_p(\text{column sums})-H_p(P).
 $$
-Start from $P=(q,1-q)\otimes(q,1-q)$ with $q\ne\frac12$; there $T_p=0$ by (a). Perturb by $\delta(1,-1,-1,1)$. This changes neither marginal, and
+Start from $P=(q,1-q)\otimes(q,1-q)$ with $\frac12<q<1$, where $T_p=0$ by (a). Perturb by $\delta(1,-1,-1,1)$. This changes neither marginal, and
 $$
 \frac{d}{d\delta}\sum P^p\Big|_0=p\,(q^{p-1}-(1-q)^{p-1})^2\ne0\qquad(p\ne1\text{ finite}).
 $$
@@ -415,7 +415,7 @@ For $p=2$, $\operatorname{Tr}\sigma^2<\frac14$ reduces to $-2d^2+4d<0$. Strict d
 
 *Criticality:* the gradient of the invariant function $f_p$ at an invariant point is an invariant vector. In the tangent space, orthogonal to $\Psi_T$ and $i\Psi_T$, the only invariant vector is $0$.
 
-*Orbit dimension:* the stabiliser contains the pairs $(U,\bar U)$, so the orbit has dimension at most $2d^2-d^2$. The tangent space removes the phase direction, leaving $d^2-1$; the tests confirm the rank.
+*Orbit dimension:* in the real wedge basis the coefficient matrix on the orbit is $\Lambda^2(U_1 U_2^{\mathsf T})/\sqrt{k}$. The unitary $g=U_1 U_2^{\mathsf T}$ runs over $U(d)$. If $\Lambda^2g$ is scalar, all pairwise products of the eigenvalues of $g$ coincide. For $d\ge3$, comparing pairs with a common third index forces all eigenvalues of $g$ to coincide. Thus the stabiliser of the ray in this parametrisation is the scalar $U(1)$, and the orbit of rays has real dimension $d^2-1$.
 :::
 :::
 :::
@@ -457,7 +457,7 @@ The programme of (ii) needs four notions, each standard.
 (i) Monotonicity is Statement 1 applied to $\mathcal M$ = the unit vectors of $W$. Continuity holds because $(p,\Psi)\mapsto H_p$ is jointly continuous on $(0,\infty]\times$ a compact set.
 
 ::: pf
-So $\{p: m_2(p)<2\}$ is an open up-set $(p^*,\infty]$. At $p^*$ itself $m_2=2$.
+So $\{p: m_2(p)<2\}$ is an open up-set $(p^*,\infty]$. If $p^*>0$, continuity gives $m_2(p^*)=2$.
 
 $p^*\le p_T$ because $S_p(\Psi_T)<2$ for $p>p_T$, by Statement 7(ii).
 
@@ -523,7 +523,7 @@ For $p>2$, $\operatorname{Tr}\sigma^p\le\lambda_{\max}^{p-2}\operatorname{Tr}\si
 (iii) On one rung, the swap of Alice's two replicas, compressed to $\Lambda^2\otimes\Lambda^2$, is $\frac12\Pi_{\mathbf{22}}-\Pi_{\mathbf{1111}}$ (CSW, Lemma 7).
 
 ::: pf
-At $d=3$ the $\mathbf{1111}$ term vanishes. So the purity is $\langle\Psi\Psi'|\bigotimes_j\tfrac12\Pi^{(j)}_{\mathbf{22}}|\Psi\Psi'\rangle\le2^{-n}$ for every $n$. The product of $n$ minimisers attains it. Matsumoto–Yura's Lemma 3 proves the same purity bound by induction on $n$. Christandl–Schuch–Winter's Corollary 10 draws the entropy conclusion. With Statement 1, $m_n(p,3)\ge n$ for $p\le2$.
+At $d=3$ the $\mathbf{1111}$ term vanishes. So the purity is $\langle\Psi\Psi'|\bigotimes_j\tfrac12\Pi^{(j)}_{\mathbf{22}}|\Psi\Psi'\rangle\le2^{-n}$ for every $n$. The product of $n$ minimisers attains it. In the corrected programme every allowed string has objective zero except the all-$\mathbf{22}$ string, with objective $2^{-n}$. Thus $\zeta_n(3)=2^{-n}$ as well. Matsumoto–Yura's Lemma 3 proves the same purity bound by induction on $n$. Christandl–Schuch–Winter's Corollary 10 draws the entropy conclusion. With Statement 1, $m_n(p,3)\ge n$ for $p\le2$.
 :::
 :::
 
@@ -668,11 +668,11 @@ Distinct blocks have disjoint index patterns, so the form is diagonal in blocks.
 Fix a finite $p$ and an integer $k\ge\max(2,p)$. Then $S_p\ge S_k$ (Statement 1), so it suffices to show $S_k>2$ near the orbit, off it.
 
 1. The orbit is compact. A unit vector $\Psi$ close to it has a nearest orbit point $\Psi_0'$, and the displacement is normal to the orbit. By the local unitary invariance we may take $\Psi_0'=\Psi_0$. Then $\Psi=(\Psi_0+\varepsilon X)/\sqrt{1+\varepsilon^2}$ with $X$ a unit tangent vector normal to the orbit.
-2. $\operatorname{Tr}\sigma^k$ is a polynomial in $\varepsilon$, with coefficients bounded uniformly over unit $X$.
+2. $(1+\varepsilon^2)^k\operatorname{Tr}\sigma^k$ is a polynomial in $\varepsilon$ of degree at most $2k$, with coefficients continuous in $X$. For fixed $d,k$, division by $(1+\varepsilon^2)^k$ gives a uniformly bounded third derivative for $|\varepsilon|\le1$ and unit $X$.
 3. Its $\varepsilon^2$ coefficient is $-k\,4^{1-k}\|P_KM_XP^B_K\|^2\le-k\,4^{1-k}\cdot\frac12$ by ⟨1⟩3–⟨1⟩4. Here $k\ge2$, so the new eigenvalues contribute only $O(\varepsilon^{2k})=O(\varepsilon^4)$.
-4. Hence $\operatorname{Tr}\sigma^k\le4^{1-k}(1-\frac k2\varepsilon^2+C\varepsilon^3)<4^{1-k}$ for $0<\varepsilon<\frac{k}{2C}$, i.e. $S_k>2$.
+4. Hence $\operatorname{Tr}\sigma^k\le4^{1-k}(1-\frac k2\varepsilon^2+C\varepsilon^3)<4^{1-k}$ for $0<\varepsilon<\min\{1,k/(2C)\}$ with $C>0$ chosen uniformly over the unit normals, i.e. $S_k>2$.
 
-This covers $p\le1$ as well, with $k=2$, and needs no finite Hessian there. At $p\le1$ a new Schmidt component costs more than any quadratic: order $\varepsilon^{2p}$, or $\varepsilon^2\log\frac1{\varepsilon^2}$ at $p=1$.
+This covers $p\le1$ as well, with $k=2$, and needs no finite Hessian there. Along each fixed unit normal, at least one new Schmidt probability is of order $\varepsilon^2$ by ⟨1⟩2 and ⟨1⟩4. The resulting entropy increase is of order $|\varepsilon|^{2p}$ for $0<p<1$ and $\varepsilon^2\log(1/\varepsilon^2)$ for $p=1$.
 :::
 :::
 
@@ -682,7 +682,7 @@ This covers $p\le1$ as well, with $k=2$, and needs no finite Hessian there. At $
 
 That matrix has characteristic polynomial $z^3-(1+2t^2)z-2t^2$. At $z=\sqrt{1+2t^2}$ the polynomial equals $-2t^2<0$, so its largest root exceeds $\sqrt{1+2t^2}$. The largest Schmidt probability of the normalised $\psi(t)$ therefore exceeds $\frac{1+2t^2}{4(1+2t^2)}=\frac14$, and $S_\infty<2$.
 
-In the language of ⟨1⟩2: a finite order sees the *sum* of the four shifts $\delta_s$, which is negative. The order $\infty$ sees their *largest*, which here is positive.
+In the language of ⟨1⟩2: for $1<p<\infty$ the quadratic term depends on the *sum* of the four shifts $\delta_s$, which is negative along this family. The order $\infty$ sees their *largest*, which here is positive.
 :::
 :::
 :::
@@ -690,14 +690,14 @@ In the language of ⟨1⟩2: a finite order sees the *sum* of the four shifts $\
 ::: {.statement title="10. The other branch, and how binding arrives (numerical)"}
 (i) *The trial vector's local-stability crossing.* $\Psi_T$ is a critical point for every $p$ (Statement 7(iv)). Remove its orbit directions ($d^2-1$ of them) from the tangent space. On what remains, the least Hessian eigenvalue is negative at $p=1$ and positive for $p>p_s(d)$, with $p_s(d)<p_T(d)$ (Table 1; `trial_branch.json`).
 
-- Method: numerical, by central differences of the analytic gradient, step $10^{-5}$, and bisection to $10^{-7}$. The orbit is projected out *before* the least eigenvalue is taken.
+- Method: numerical, by central differences of the analytic gradient, step $10^{-5}$, and Brent’s bracketed root finder with absolute tolerance $10^{-7}$. The orbit is projected out *before* the least eigenvalue is taken.
 - The computed $p_s(3)$ and $p_s(4)$ agree with $3$ and $2$ within the tolerance, and at each crossing a whole block of modes vanishes together. We have no explanation for the integers.
 
 (ii) *Answers to the three questions*, per $d=3,\dots,8$:
 
 (a) The product point is a strict local minimum modulo its orbit at every finite $p$. This is proved (Statement 9(iii)). Its least normal second derivative is $\kappa(p)$ for $1<p<\infty$ (field `hess_min_normal` in `twocopy_d<d>.json`). It stops being a local minimum only at $p=\infty$ (Statement 9(iv)).
 
-(b) The least $p$ at which the global two-copy minimum falls below 2 is $p^*(d)$. Numerically, $p^*(d)=p_T(d)$; the inequality $p^*\le p_T$ is proved.
+(b) The infimum of the orders at which the global two-copy minimum falls below 2 is $p^*(d)$. Numerically, $p^*(d)=p_T(d)$; the inequality $p^*\le p_T$ is proved.
 
 (c) Binding arrives by a **jump** (numerical). Statement 9(iii) proves that cheaper vectors cannot approach the product continuously at a finite onset. Beyond that:
 
@@ -710,7 +710,7 @@ In the language of ⟨1⟩2: a finite order sees the *sum* of the four shifts $\
 
 **Nearer context.** Gour–Kemp, Theorem 1, prove local additivity of the minimum output Rényi entropy for $p>1$. Their hypothesis: local minima $x_A$, $x_B$, at least one of them *non-degenerate*. Here both one-copy minimisers $u\wedge v$ have orbit zero modes, so their theorem does not apply directly. Statement 9 is the direct computation in this degenerate case.
 
-**The sentence for the user, as strong as what is shown.** In this laboratory a local, fluctuation computation around mean field cannot detect binding at any finite order. The mean-field point stays a strict local minimum, with stiffness $p/((p-1)\ln2)$ for $1<p<\infty$ at every $d$; this is proved. It goes soft only at $p=\infty$, also proved, which agrees with [mc-fluct]{.node}, Statement 5. Binding arrives as a first-order transition to a distant vector, the leg-pair vector, which is numerical. Werner and Holevo saw the jump at $d=3$; Statement 9 proves its local half for every $d$.
+**The sentence for the user, as strong as what is shown.** In this laboratory a local, fluctuation computation around mean field cannot detect binding at any finite order. At every finite order the mean-field point is a strict local minimum modulo its orbit, with stiffness $p/((p-1)\ln2)$ for $1<p<\infty$ at every $d$; this is proved. It goes soft only at $p=\infty$, also proved, which agrees with [mc-fluct]{.node}, Statement 5. Binding arrives as a first-order transition to a distant vector, the leg-pair vector, which is numerical. Werner and Holevo saw the jump at $d=3$; Statement 9 proves its local half for every $d$.
 
 ## Three copies {#sec-three}
 
@@ -722,7 +722,7 @@ In the language of ⟨1⟩2: a finite order sees the *sum* of the four shifts $\
 - 24 perturbed pair-plus-single starts (12 at $d=5$);
 - 48 Gaussian starts (24 at $d=5$).
 
-So, numerically, three copies bind no more per site than the candidate pairing gives: $m_3=m_2^{\rm cand}+1$, where $m_2^{\rm cand}=\min\{2,S_p(\Psi_T)\}$. It follows that $b_3<b_2$ wherever $b_2>0$, if $m_2=m_2^{\rm cand}$. These are statements about achieved costs; they do not prove that the global minima are equal.
+On this grid the best three-copy cost found agrees, to numerical precision, with $m_2^{\rm cand}+1$, where $m_2^{\rm cand}=\min\{2,S_p(\Psi_T)\}$. If both $m_2=m_2^{\rm cand}$ and $m_3=m_2^{\rm cand}+1$, then $b_3=\frac23b_2$, hence $b_3<b_2$ wherever $b_2>0$. The search supplies evidence for the equalities. The unconditional comparison is $b_3\ge\frac23b_2$.
 
 The round-1 reviewer found that, at $d=4$, $p=3.5$, all five of our earlier Gaussian starts missed the value $2.977107999584$, while 4 of 24 fresh Gaussian starts and all perturbed pair starts reached it. Our rerun's counts are in Table 5.
 
@@ -765,12 +765,12 @@ Sources: `ppt_lp.json` (ζ₂, exact rationals, dual and primal certificates che
 
 | d | p = 0.5 | p = 1.0 | p = 2.0 | p = 3.0 | p = 4.0 | p = 5.0 | p = 6.0 | p = inf |
 |---|---|---|---|---|---|---|---|---|
-| 3 | 0 (exact) | 0 (exact) | 0 (exact) | 0 (exact) | 0 (exact) | [0.0108, 0.0519] | [0.0493, 0.0831] | 0.2075… (exact) |
-| 4 | [0.0000, 0.0413] | [0.0000, 0.0413] | [0.0000, 0.0413] | [0.0000, 0.1669] | [0.0571, 0.2088] | [0.1156, 0.2297] | [0.1509, 0.2423] | 0.2925… (exact) |
-| 5 | [0.0000, 0.0964] | [0.0000, 0.0964] | [0.0000, 0.0964] | [0.0106, 0.2177] | [0.1188, 0.2582] | [0.1737, 0.2784] | [0.2068, 0.2905] | 0.3390… (exact) |
-| 6 | [0.0000, 0.1473] | [0.0000, 0.1473] | [0.0000, 0.1473] | [0.0535, 0.2579] | [0.1579, 0.2948] | [0.2106, 0.3132] | [0.2421, 0.3243] | 0.3685… (exact) |
-| 7 | [0.0000, 0.1900] | [0.0000, 0.1900] | [0.0000, 0.1900] | [0.0835, 0.2894] | [0.1850, 0.3226] | [0.2360, 0.3391] | [0.2665, 0.3491] | 0.3888… (exact) |
-| 8 | [0.0000, 0.2250] | [0.0000, 0.2250] | [0.0000, 0.2250] | [0.1057, 0.3143] | [0.2049, 0.3441] | [0.2545, 0.3590] | [0.2844, 0.3680] | 0.4037… (exact) |
+| 3 | 0 (exact) | 0 (exact) | 0 (exact) | 0 (exact) | 0 (exact) | [0.0108, 0.0519] | [0.0493, 0.0831] | ≈0.2075 (exact formula) |
+| 4 | [0.0000, 0.0413] | [0.0000, 0.0413] | [0.0000, 0.0413] | [0.0000, 0.1669] | [0.0571, 0.2088] | [0.1156, 0.2297] | [0.1509, 0.2423] | ≈0.2925 (exact formula) |
+| 5 | [0.0000, 0.0964] | [0.0000, 0.0964] | [0.0000, 0.0964] | [0.0106, 0.2177] | [0.1188, 0.2582] | [0.1737, 0.2784] | [0.2068, 0.2905] | ≈0.3390 (exact formula) |
+| 6 | [0.0000, 0.1473] | [0.0000, 0.1473] | [0.0000, 0.1473] | [0.0535, 0.2579] | [0.1579, 0.2948] | [0.2106, 0.3132] | [0.2421, 0.3243] | ≈0.3685 (exact formula) |
+| 7 | [0.0000, 0.1900] | [0.0000, 0.1900] | [0.0000, 0.1900] | [0.0835, 0.2894] | [0.1850, 0.3226] | [0.2360, 0.3391] | [0.2665, 0.3491] | ≈0.3888 (exact formula) |
+| 8 | [0.0000, 0.2250] | [0.0000, 0.2250] | [0.0000, 0.2250] | [0.1057, 0.3143] | [0.2049, 0.3441] | [0.2545, 0.3590] | [0.2844, 0.3680] | ≈0.4037 (exact formula) |
 
 Lower end: 1 − (closed-form cost of an explicit vector)/2, the product or the trial vector. Upper end: 1 − (proved lower bound on m₂)/2. Ends are rounded outward (lower down, upper up). “Exact” rows: m₂ is known exactly (p = ∞, Statement 6; d = 3, p ≤ 4, Statement 8); there the value is rounded to nearest. No search result enters this table. Source: `twocopy_d<d>.json`, fields `b2_lo`, `b2_hi`, `exact`.
 
@@ -912,7 +912,7 @@ All files are in `runs/mc-renyi/`; their fields are described in `runs/mc-renyi/
 
 | file | contents |
 |---|---|
-| `twocopy_d<d>.json` ($d=3,\dots,8$) | the $p$-grid with rigorous lower and upper ends (`exact` marks rows known exactly); the search value in its own field; the trial value, the two branches, the overlaps, the Hessian fields; the $p=\infty$ instability family; the best vectors at $p=2,4,6,\infty$ (flat lists, reshaped row-major to $k\times k$) |
+| `twocopy_d<d>.json` ($d=3,\dots,8$) | the $p$-grid with floating-point evaluations of proved lower and upper bounds (`exact` marks rows known exactly); the search value in its own field; the trial value, the two branches, the overlaps, the Hessian fields; the $p=\infty$ instability family; the best vectors at $p=2,4,6,\infty$ (flat lists, reshaped row-major to $k\times k$) |
 | `trial_branch.json` | $p_s$ |
 | `threecopy_d3/4/5.json` | the three-copy runs |
 | `ppt_lp.json` | the dual and primal certificates |
@@ -942,9 +942,9 @@ All files are in `runs/mc-renyi/`; their fields are described in `runs/mc-renyi/
 - the fourth moment;
 - the quadratic-form spectrum ($\{0,1\}$ at $d=3$, $\{0,1,2\}$ at $d=4$), the $p=\infty$ family, the orbit dimensions;
 - which site is single in the three-copy start;
-- the delivered JSON: every interval is consistent, and the exact rows, including $d=3$, $p=0.75$, have binding exactly zero.
+- the delivered JSON: every interval is consistent, and the qutrit two-copy rows through $p=4$, including $p=0.75$, have binding exactly zero. The exact two-copy rows at $p=\infty$ have positive binding.
 
-**Domain.** Integer $d\ge2$ ($d\ge3$ for the bounds and the Hessian), $n\ge1$ with $d^{2n}\le2^{22}$, $p\in(0,\infty]$. Eigenvalues below $10^{-13}$ of the largest are treated as zero.
+**Domain.** Integer $d\ge2$ ($d\ge3$ for the bounds and the Hessian), $n\ge1$ with $d^{2n}\le2^{22}$, $p\in(0,\infty]$. The numerical search discards Schmidt probabilities at or below $10^{-13}$ of the largest. Reported search costs and residuals use this convention. For $p<1$ even a small discarded probability can affect the entropy appreciably. Finite-order tests include $1\pm2^{-52}$ and extend to $10^6$; near the floating-point maximum a finite-order evaluation can overflow. The packed real input of `objective` must be a nonzero vector of length $2k^n$, supplied by the caller.
 
 ## Is this the natural form?
 
@@ -954,7 +954,7 @@ The laboratory's whole two-copy story is a contest between two explicit vectors,
 - $d=3$, $p\le4$ (Statement 8(iv));
 - $d=3$, $p\le2$, at every number of copies (Statement 8(iii)).
 
-It is open for $d=3$ on $4<p<p_T(3)$, and for $d\ge4$ at every finite $p$. The qutrit fourth moment suggests the natural tool: a moment $\operatorname{Tr}\sigma^k$ with $k$ an integer is a polynomial, and on a two-parameter family it can be computed exactly. The obstacle at $d\ge4$ is the reduction to few parameters, which at $d=3$ came from $\Lambda^2U$ filling $U(3)$.
+The two-candidate identity remains unproved here at $d=3$ for all finite $p>4$, and at $d\ge4$ for all finite $p$. The trial proves strict binding for $p>p_T$ even where its global optimality is open. The qutrit fourth moment suggests the natural tool: a moment $\operatorname{Tr}\sigma^k$ with $k$ an integer is a polynomial, and on a two-parameter family it can be computed exactly. The obstacle at $d\ge4$ is the reduction to few parameters, which at $d=3$ came from $\Lambda^2U$ filling $U(3)$.
 
 The stability result has the natural form already. It is a block-diagonal count, independent of $d$, and it says the mean-field point is protected by the antisymmetry of each rung: no first-order change inside the occupied $2\times2$ block is possible. The $p=\infty$ exception is equally natural: there only the largest shift counts, and antisymmetry does not control it. In the language of the brief, the laboratory exhibits mean field failing by a first-order transition between "intra-rung" and "inter-rung" bonding, never by a soft mode at finite order.
 
@@ -970,7 +970,7 @@ The stability result has the natural form already. It is a block-diagonal count,
   - the three-copy comparison at $d=3,4,5$.
 - **Corrected in round 2** (see `reviews/mc-renyi-response.md`):
   - the product's stability was claimed at $p=\infty$, where it fails;
-  - an exported binding interval was moved by a floating search value; the intervals are now rigorous;
+  - an exported binding interval was moved by a floating search value; the exported endpoints now evaluate proved formulas independently of the search;
   - the house group was described as reducible;
   - the two-copy value at $p=\infty$ was claimed as new; it is known;
   - the free part for $p>1$ was left open; it is now proved;

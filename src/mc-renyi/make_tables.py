@@ -40,7 +40,7 @@ def up(x, n=4):
 
 def interval(lo, hi, exact, n=4):
     if exact:
-        return "0 (exact)" if abs(lo) < 1e-15 else f"{f(lo, n)}… (exact)"
+        return "0 (exact)" if abs(lo) < 1e-15 else f"≈{f(lo, n)} (exact formula)"
     return f"[{down(lo, n)}, {up(hi, n)}]"
 
 

@@ -1,8 +1,6 @@
 """Numerical search for the least Rényi cost on V^{⊗n}, V = Λ²(C^d) (node mc-renyi).
 
-Question: m_n(p, d) = min over unit Ψ in V^{⊗n} of S_p(A^n)_Ψ.  Every value returned is the cost
-of an explicit vector, hence an upper bound on m_n (numerical: floating point, L-BFGS, stated
-seeds).  It is never a lower bound.
+Question: m_n(p, d) = min over unit Ψ in V^{⊗n} of S_p(A^n)_Ψ.  Each iterate represents an explicit vector. The returned objective uses the numerical eigenvalue cutoff and floating-point arithmetic. The exported witness bounds come from the analytic vectors. Supply a nonzero real vector of length 2*k**n.
 
 The objective is computed from the coefficients C in the orthonormal basis e_ab ⊗ … ⊗ e_ab of
 V^{⊗n}, so every iterate lies in V^{⊗n} exactly (no penalty).  Gradient: with σ = M M†,

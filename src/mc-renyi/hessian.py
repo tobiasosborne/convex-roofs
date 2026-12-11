@@ -20,7 +20,7 @@ symmetric matrices of A and B on the real tangent space; the Hessian of S_p is
     H_p = -p (A + (p-1) B) / ((p-1) ln 2).
 The loss of stability is at p_loc = 1 + min { -A(X)/B(X) : B(X) > 0 } (a generalised eigenvalue).
 
-For p <= 1 this expansion does not apply: a direction that adds a new Schmidt component raises
+For p <= 1 this expansion does not apply: a fixed unit normal opens a Schmidt probability at quadratic order and raises
 the cost by order ε^{2p} (p < 1) or ε² log(1/ε²) (p = 1), faster than any quadratic.
 """
 from __future__ import annotations

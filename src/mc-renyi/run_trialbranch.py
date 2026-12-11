@@ -7,7 +7,7 @@ U1 ⊗ U1, U2 ⊗ U2 on the two rungs) has real dimension d² - 1 in the tangent
 are projected out *before* the least eigenvalue is taken, so a physical mode that vanishes at the
 crossing is not mistaken for an orbit direction.  Least eigenvalue on the normal space (numerical:
 central differences, step 1e-5, of the analytic gradient) on a grid of p, and the crossing p_s(d)
-where it changes sign (the trial's local-stability crossing; bisection to 1e-6).
+where it changes sign (the trial's local-stability crossing; Brent root finding with xtol=1e-7).
 Command (repository root):
   bin/light -- .venv/bin/python -B src/mc-renyi/run_trialbranch.py
 Output: runs/mc-renyi/trial_branch.json
@@ -30,7 +30,7 @@ def least(d, p):
 
 out = {"question": "least Hessian eigenvalue at the trial vector on the normal space of its orbit, and the crossing p_s(d)",
        "command": "bin/light -- .venv/bin/python -B src/mc-renyi/run_trialbranch.py", "git": REV,
-       "status": "numerical (finite differences of the analytic gradient, step 1e-5; orbit projected out exactly)",
+       "status": "numerical (finite differences of the analytic gradient, step 1e-5; analytic orbit directions projected out numerically)",
        "rows": []}
 grid = [0.5, 1.0, 1.25, 1.5, 1.75, 2.0, 2.5, 3.0, 3.5, 4.0, 5.0, 6.0]
 ds = [int(a) for a in sys.argv[1:]] or list(range(3, 9))

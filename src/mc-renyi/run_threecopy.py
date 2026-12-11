@@ -90,9 +90,8 @@ def run(d, n_random, n_pert, seed0=20261211):
     out = {"question": "three-copy least Renyi cost on (Lambda^2 C^d)^{tensor 3}; per-site binding b_3 = 1 - m_3/3 against b_2",
            "command": "bin/light -- .venv/bin/python -B src/mc-renyi/run_threecopy.py " + str(d),
            "git": REV, "d": d,
-           "status": ("upper = closed-form cost of an explicit vector (upper_witness), lower = proved (weak); both rigorous. "
-                      "best_found and the start counts are numerical. b2_candidate uses min(2, S_p(trial)), which equals the "
-                      "true b_2 only where m_2 = min(2, S_p(trial)) (numerical except p = inf and d = 3, p <= 4)"),
+           "status": ("upper = closed-form cost of an explicit vector (upper_witness), lower = proved (weak); both stored as floating-point evaluations of proved bounds. "
+                      "best_found and the start counts are numerical. b2_candidate = 1 - min(2, S_p(trial))/2. It equals the true b_2 where m_2 = min(2, S_p(trial)) (numerical except p = inf and d = 3, p <= 4)"),
            "zeta3": ZETA3[d], "rows": rows}
     path = os.path.join(ROOT, "runs", "mc-renyi", f"threecopy_d{d}.json")
     json.dump(out, open(path, "w"), indent=1)

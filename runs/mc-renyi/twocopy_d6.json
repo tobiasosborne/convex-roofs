@@ -4,7 +4,7 @@
  "git": "0f8b12d",
  "d": 6,
  "k": 15,
- "status": "lower and upper are rigorous: upper = closed-form cost of an explicit vector (upper_witness), lower = proved inequality (lower_kind) or the exact value (exact = true); best_found is a floating search result and is never used for an endpoint",
+ "status": "lower and upper are floating-point evaluations of proved bounds: upper = closed-form cost of an explicit vector (upper_witness), lower = proved inequality (lower_kind) or the exact value (exact = true); best_found is a floating search result and is never used for an endpoint",
  "basis": "coefficients C[i,j] in the basis e_i (x) e_j of V (x) V, e_ab = (|ab>-|ba>)/sqrt2, pairs a<b in lexicographic order",
  "trial_threshold_closed": 2.702436625923432,
  "first_grid_p_with_binding_witness": 2.7274,
@@ -57,7 +57,7 @@
    ],
    "seed": 20267211,
    "hess_min_normal": null,
-   "hess_note": "p <= 1: directions that add Schmidt components raise the cost faster than any quadratic; no finite Hessian; strict local minimum by the k-th moment argument",
+   "hess_note": "p <= 1: along a fixed unit normal, Schmidt weight opens at quadratic order and the entropy increase dominates a quadratic; no finite Hessian; strict local minimum by the k-th moment argument",
    "seconds": 11.6
   },
   {
@@ -89,7 +89,7 @@
    ],
    "seed": 20267212,
    "hess_min_normal": null,
-   "hess_note": "p <= 1: directions that add Schmidt components raise the cost faster than any quadratic; no finite Hessian; strict local minimum by the k-th moment argument",
+   "hess_note": "p <= 1: along a fixed unit normal, Schmidt weight opens at quadratic order and the entropy increase dominates a quadratic; no finite Hessian; strict local minimum by the k-th moment argument",
    "seconds": 6.1
   },
   {
@@ -121,7 +121,7 @@
    ],
    "seed": 20267213,
    "hess_min_normal": null,
-   "hess_note": "p <= 1: directions that add Schmidt components raise the cost faster than any quadratic; no finite Hessian; strict local minimum by the k-th moment argument",
+   "hess_note": "p <= 1: along a fixed unit normal, Schmidt weight opens at quadratic order and the entropy increase dominates a quadratic; no finite Hessian; strict local minimum by the k-th moment argument",
    "seconds": 4.0
   },
   {
@@ -153,7 +153,7 @@
    ],
    "seed": 20267214,
    "hess_min_normal": null,
-   "hess_note": "p <= 1: directions that add Schmidt components raise the cost faster than any quadratic; no finite Hessian; strict local minimum by the k-th moment argument",
+   "hess_note": "p <= 1: along a fixed unit normal, Schmidt weight opens at quadratic order and the entropy increase dominates a quadratic; no finite Hessian; strict local minimum by the k-th moment argument",
    "seconds": 2.3
   },
   {

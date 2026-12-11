@@ -7,7 +7,7 @@ Question: for d = 3..8 and p on a grid in (0, 6] plus p = ∞ (refined near the 
     get lower = upper = the exact value.  The floating search never moves an endpoint.
 (ii) the least cost found by a numerical search (L-BFGS, seeded random starts + structured
     starts), in its own field, with its residual against the witness,
-(iii) the two branches: the local minimum reached from the product start and from the trial
+(iii) the two branches: the final objective values from the product start and the trial
     start, (iv) the overlap of the best vector with the nearest product vector, (v) the stability
     of the product point for finite p > 1: least Hessian eigenvalue on the normal space of its
     orbit (exact formula, hessian.py), a finite difference along it, and random kicks transverse
@@ -129,8 +129,8 @@ def run(d, n_random, seed0=20261211):
             row["min_increase_random_1e-2"] = float(min(incs))
         else:
             row["hess_min_normal"] = None
-            row["hess_note"] = ("p <= 1: directions that add Schmidt components raise the cost faster than "
-                                "any quadratic; no finite Hessian; strict local minimum by the k-th moment argument") \
+            row["hess_note"] = ("p <= 1: along a fixed unit normal, Schmidt weight opens at quadratic order "
+                                "and the entropy increase dominates a quadratic; no finite Hessian; strict local minimum by the k-th moment argument") \
                 if p != math.inf else "p = inf: NOT a local minimum (see pinf_instability)"
         row["seconds"] = round(time.time() - t0, 1)
         rows.append(row)
@@ -149,7 +149,7 @@ def run(d, n_random, seed0=20261211):
     first_bind = next((r["p"] for r in finite if r["upper"] < 2), None)
     out = {"question": "two-copy least Renyi cost on (Lambda^2 C^d)^{tensor 2}; binding b_2 = 1 - m_2/2",
            "command": "bin/light -- .venv/bin/python -B src/mc-renyi/run_twocopy.py " + str(d),
-           "git": REV, "d": d, "k": k, "status": ("lower and upper are rigorous: upper = closed-form cost of an explicit vector (upper_witness), lower = proved "
+           "git": REV, "d": d, "k": k, "status": ("lower and upper are floating-point evaluations of proved bounds: upper = closed-form cost of an explicit vector (upper_witness), lower = proved "
                       "inequality (lower_kind) or the exact value (exact = true); best_found is a floating search result and is never "
                       "used for an endpoint"),
            "basis": "coefficients C[i,j] in the basis e_i (x) e_j of V (x) V, e_ab = (|ab>-|ba>)/sqrt2, pairs a<b in lexicographic order",

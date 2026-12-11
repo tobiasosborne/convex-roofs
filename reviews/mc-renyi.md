@@ -83,3 +83,334 @@ The one-line group average, the marginal argument for product preparations and t
 - **Tests and certificates.** From the repository root, `bin/light -- .venv/bin/python -B -m pytest -p no:cacheprovider -q test/mc-renyi` passed **42/42**. `bin/light -- .venv/bin/python -B src/mc-renyi/check_certificate.py runs/mc-renyi/ppt_lp.json` passed all 18 duals and the three integer-matrix table checks. The checker imports only the standard library and NumPy, with no solver or project imports. My check builds the constraints on ordered strings, derives their entries from swaps, symmetrizes the stored duals, and verifies both sides in rational arithmetic. At $d=4,n=2$, for example, primal masses $1/51$ on $1111,1111$ and $50/51$ on $22,22$ attain the relaxed value $9/34$. Each scratch script gives its reproduction command. I rechecked the three-copy search only at the sensitive $d=4,p=3.5$ point. [Three-copy check](../scratch/review-mc-renyi/three.py)
 
 **Scratch deliverables.** The independent programs are [search.py](../scratch/review-mc-renyi/search.py), [checks.py](../scratch/review-mc-renyi/checks.py) and [three.py](../scratch/review-mc-renyi/three.py). Their outputs are [search-results.json](../scratch/review-mc-renyi/search-results.json), [checks-results.json](../scratch/review-mc-renyi/checks-results.json) and [three-results.json](../scratch/review-mc-renyi/three-results.json). The two rendered CSW pages are [csw-eq15.png](../scratch/review-mc-renyi/csw-eq15.png) and [csw-lemma17.png](../scratch/review-mc-renyi/csw-lemma17.png). The additional primary sources read locally are [Zhu–Chen–Hayashi](../scratch/review-mc-renyi/zhu.pdf), [Wang on purity](../scratch/review-mc-renyi/wang-cost.pdf) and [Wang on the qutrit channel](../scratch/review-mc-renyi/wang-qutrit.pdf).
+
+## Round 2
+
+The normalized moment in Statement 9 is a rational function of the perturbation parameter. Its numerator is polynomial. The uniform strict-minimum proof goes through with that correction. Statement 10 still calls the onset a *least* strictly binding order, although continuity rules out such a least order. The three-copy comparison also needs the hypothesis that the three-copy witness attains the three-copy minimum. Exact replacements and the data audit follow.
+
+**Verdict — ACCEPT WITH LISTED WORDING.** The product-orbit theorem, the analytic bounds and the corrected relaxation survive review. The shipped grid values can feed the explainer at the displayed precision. Its field labels and README require the substitutions below. In particular, a float on an exact row approximates a known formula, a branch-start value can come from a saddle, and a three-copy witness agrees with the best search value without proving the optimum. No recalculation of the delivered grid is needed.
+
+### Checks and limits of the verdict
+
+- **Stability and symmetry.** At the nearest orbit point, choose the phase so the overlap is positive. The derivative of the squared distance annihilates each infinitesimal orbit direction, so the normalized chart in Statement 9 has a unit normal $X$. Write $\ell=\|P_K M_X P_K^B\|_F^2$. The disjoint wedge-entry count gives $\ell\ge1/2$ on that unit sphere. For integer $k\ge2$ the quadratic coefficient of the normalized moment is $-k4^{1-k}\ell$. Its denominator is $(1+\varepsilon^2)^k$. The corrected Taylor estimate is uniform over the normals and all $0<p\le k$ by $S_p\ge S_k$, for fixed $d,k$. There is no common radius for all finite orders: at any fixed positive parameter the displayed family has $S_\infty<2$, so its $S_p$ is below 2 for sufficiently large finite $p$. The finite-order least normal **second derivative** is $p/((p-1)\ln2)$ for $1<p<\infty$. This agrees with Statement 5 of `mc-fluct`, after doubling its quadratic coefficient. The product is unstable at infinity, as the cubic in Statement 9 and Table 9 say. The six `stability` headers state that distinction correctly. The opening and explainer sentence need “modulo its orbit”, and the lower-order explanation needs to specify a quadratic opening. On the house subspace the phase commutant is diagonal, the flip forces equal diagonal entries, and the orbit of $|00\rangle$ averages to the flat state of zero roof. The independent-rung commutant proof is valid.
+- **Free part, corrected rows and qutrits.** The Fourier basis gives zero diagonal to $\sqrt\tau(H-\operatorname{Tr}\tau H)\sqrt\tau$ on the support. Hölder with $H=\sigma^{p-1}\otimes I$ bounds every atom's entropy for finite $p>1$; a top eigenvector supplies the test at infinity. Concavity works for $0<p\le1$. Convexity of the roof and the attaining product ensemble finish the equality for the free part at every order. Contracting the two swaps in $K^\dagger K$ gives $((d-2)/(4d))I+|\Phi\rangle\langle\Phi|/4$. Thus the projector on the traceless image has prefactor $4d/(d-2)$, giving the printed node's corrected $Q$ row for every $d\ge3$; the remainder is $D-\Psi-Q$. The factor-two disagreement really is in CSW, as the PDF pages retained in round 1 show. The replica cut, twirl and partial transpose now have on-page definitions. The worked qutrit LP takes one line: the coefficients on the only two allowed strings are $1/4,0$; all four dual multipliers vanish; the product attains $1/4$. The $9/34$ example is an attained **relaxation** optimum. The qutrit fourth-moment proof transcribes correctly: the oriented exterior-square representation permits arbitrary left/right unitaries, the diagonal $3\times3$ block gives $\pi_8=2+32v$, and the other six singular values give the remaining $2(x^4+y^4+z^4)$. The resulting $4-8u+4u^2+40v\le4$ has equality only at a corner. Together with $\lambda_{\max}\le1/3$ this gives both $m_2=2$ through order four and the improved lower bound above four. These arguments stand independently of Wang and Gour–Friedland. Gour–Kemp Theorem 1(b) has the stated nondegeneracy hypothesis.
+- **Every endpoint and saved witness.** My independent [audit](../scratch/review-mc-renyi/round2/audit.py) expanded the shipped certificate variables onto individual ordered strings, and checked normalization, every primal constraint, the objective, and the symmetrized dual inequalities using rational arithmetic for all 18 cases. The author's stand-alone checker also finished `ALL OK`, including the integer-operator checks at $d=3,4,5,6$. It imports no solver. Starting with the rational purities and the two trial eigenvalues, I recomputed all 300 two-copy and 42 three-copy rows with 80-digit arithmetic, including flags and witness choices. The maximum absolute endpoint error was $5.71\times10^{-16}$ bits or less. The 22 exact two-copy rows are the 16 finite qutrit rows through four (including $p=0.75$, with both binding ends exactly zero) and the six infinite-order rows. The four exact three-copy rows are $d=3$, $p=0.5,1,1.5,2$. Every one of the 54 printed non-singleton binding brackets rounds outward. At $d=3,p=\infty$ the JSON singleton is `1.584962500721156`, whereas $\log_2 3=1.584962500721156181\ldots$; its two decimal ends do not enclose that exact real number. I reconstructed all 24 `best_vectors` using the documented row-major convention. Direct singular values agreed with their stored costs within $1.4\times10^{-15}$ bits and with their candidate squared product overlaps within $4.2\times10^{-17}$.
+- **Exporter and regression.** The optimizer never supplies an endpoint. The three-copy exporter does still compare two floats within $10^{-12}$ and take their minimum. On the delivered grid that guard fired exactly four times, always with both operands already exactly `3.0`. It changed zero delivered values. `test_twocopy_json_intervals` opens all six delivered files. The corresponding three-copy regression opens $d=3,4$; my audit also covers $d=5$. The two-copy code keeps search residuals separate. For reproduction use the reviewed generator tree at `89ad7d6`: for example, the HEAD in `threecopy_d4.json` still contains the old `placed_trial` and five-start code, and the HEAD in `twocopy_d3.json` still uses `min(best,...)`. Those headers recorded the run-time HEAD while revisions were uncommitted.
+- **Trial crossing and onset.** My round-one *prose* reversed the first two dimension labels. My saved results pair **3.000000000274101 with $d=3$** and **2.000000000124123 with $d=4$**. In [a new independent calculation](../scratch/review-mc-renyi/round2/crossings.py) I used the two eigenspaces of the trial marginal to differentiate its power sum by divided differences, removed radial, phase and analytic orbit directions, and computed the least Hessian eigenvalue on the complement. Its sign changes gave $3.0000000000,2.0000000000,1.7146567021,1.5886398501,1.5211224002,1.4807171953$ at $d=3,\ldots,8$. All six agree with the author to $2.2\times10^{-8}$ or better. The integer-looking crossings are numerical here. The cost crossings $p_T$ agree independently as well, starting at $4.7823112402$ (Werner–Holevo's 4.7823). The demonstrated upper bound proves strict binding above $p_T$. The first strictly binding order has no minimum in the positive-order domain; $p^*$ is its infimum. Global equality $p^*=p_T$ and the identity of the winning branch near onset remain numerical.
+- **Three copies and Wang.** The actual theorem is $m_3\le m_2+1$, hence $b_3\ge(2/3)b_2$. The revised axis permutations put the single wedge on each intended site. I replayed all 72 seeded random and perturbed starts at $d=4,p=3.5$. Exactly **6/48 Gaussian and 24/24 perturbed** starts reached $2.9771079995838705$ within $10^{-9}$. The [individual costs](../scratch/review-mc-renyi/round2/three-starts.json) show the distinction that the aggregates report. Only this three-copy point was replayed in round 2. Both Wang PDFs match the round-one copies byte for byte. The first Theorem 1 explicitly allows arbitrary finite lists $d_i\ge2$; identical rungs are a specialization. The second claims $\nu_\infty(\Phi^{\otimes(2m+1)})=3^{-m}/2$, giving $1/6$ at three copies. Both are marked as external unverified claims. Neither feeds a bound, an exact flag, or a proof here. I checked the statements and applicability, without refereeing the manuscripts.
+- **Numerical range.** The qutrit product returns exactly 2 in my tests at $1\pm2^{-52},1024,10^6$, and the trial returns $2.91829583405449$ to 14 digits on either side of one. A remaining extreme-order counterexample to the docstring is `renyi([.25]*4, 1e308) == inf`; the exact answer is 2. The product search objective also returns infinity there. Integer dimension/copy-count guards now reject the old $n=0$ example. Shape validation is partial: `objective(np.ones(10),3,2,2)` accepts 10 reals by broadcasting and returns an 18-component gradient. `from_tensor` checks the entry count and reshapes. Grid callers supply the correct sizes. The entropy cutoff also matters inside the grid's order range. For $(e_{01}^{\otimes2}+10^{-7}e_{02}^{\otimes2})/\sqrt{1+10^{-14}}$ at $p=1/4$, the exact six nonzero Schmidt probabilities give $2.000304122777497\ldots$; the truncated objective gives 2. Thus residuals describe the implemented search objective and cannot certify arbitrary search-vector costs to $10^{-13}$. These limits do not enter the analytic witnesses or bounds.
+- **Tests, simplex and rendering.** All **78 tests passed**. I reran the unchanged simplex script against the revised core, redirecting its output to [scratch](../scratch/review-mc-renyi/round2/runs/mc-renyi/d3_simplex.json). All 12 minimizers agreed, including the corner at 4.7823 and centre at 4.8. No reported cost changed by more than $4.45\times10^{-16}$ bits on the $29{,}161$-point grid. The nine generated tables occur verbatim in the node. I ran the strict house `renderDoc` with its index and [HTML](../scratch/review-mc-renyi/round2/mc-renyi.html) in scratch: ten statements, nine numbered data tables plus the field guide, consistent cell counts, 1,144 rendered formulas, zero warnings, unresolved references or math errors. This checked the actual HTML conversion; PDF pagination and the interactive application were outside the review.
+
+### Exact replacements
+
+The substitutions below are literal fragments at their indicated locations. They concern proof text, captions, field descriptions and docstrings. They preserve the numerical fields. [Machine-readable copies](../scratch/review-mc-renyi/round2/wording.json) include the matching generator strings, so regeneration preserves the wording.
+
+#### The finite-order proof and the product orbit
+
+- `nodes/mc-renyi.md`
+
+  **Old** $\operatorname{Tr}\sigma^k$ is a polynomial in $\varepsilon$, with coefficients bounded uniformly over unit $X$.
+
+  **New** $(1+\varepsilon^2)^k\operatorname{Tr}\sigma^k$ is a polynomial in $\varepsilon$ of degree at most $2k$, with coefficients continuous in $X$. For fixed $d,k$, division by $(1+\varepsilon^2)^k$ gives a uniformly bounded third derivative for $|\varepsilon|\le1$ and unit $X$.
+
+- `nodes/mc-renyi.md`
+
+  **Old** for $0<\varepsilon<\frac{k}{2C}$
+
+  **New** for $0<\varepsilon<\min\{1,k/(2C)\}$ with $C>0$ chosen uniformly over the unit normals
+
+- `nodes/mc-renyi.md`
+
+  **Old** At $p\le1$ a new Schmidt component costs more than any quadratic: order $\varepsilon^{2p}$, or $\varepsilon^2\log\frac1{\varepsilon^2}$ at $p=1$.
+
+  **New** Along each fixed unit normal, at least one new Schmidt probability is of order $\varepsilon^2$ by ⟨1⟩2 and ⟨1⟩4. The resulting entropy increase is of order $|\varepsilon|^{2p}$ for $0<p<1$ and $\varepsilon^2\log(1/\varepsilon^2)$ for $p=1$.
+
+- `nodes/mc-renyi.md`
+
+  **Old** a finite order sees the *sum* of the four shifts $\delta_s$, which is negative.
+
+  **New** for $1<p<\infty$ the quadratic term depends on the *sum* of the four shifts $\delta_s$, which is negative along this family.
+
+- `nodes/mc-renyi.md`
+
+  **Old** At every finite order the rung-singlet vector stays a strict local minimum
+
+  **New** At every finite order the rung-singlet vector stays a strict local minimum modulo its orbit
+
+- `nodes/mc-renyi.md`
+
+  **Old** The mean-field point stays a strict local minimum, with stiffness
+
+  **New** At every finite order the mean-field point is a strict local minimum modulo its orbit, with stiffness
+
+- `runs/mc-renyi/twocopy_d*.json`
+
+  **Old** directions that add Schmidt components raise the cost faster than any quadratic
+
+  **New** along a fixed unit normal, Schmidt weight opens at quadratic order and the entropy increase dominates a quadratic
+
+#### Statements 2, 7, 8 and 10
+
+- `nodes/mc-renyi.md`
+
+  **Old** with $q\ne\frac12$; there $T_p=0$
+
+  **New** with $\frac12<q<1$, where $T_p=0$
+
+- `nodes/mc-renyi.md`
+
+  **Old** *Orbit dimension:* the stabiliser contains the pairs $(U,\bar U)$, so the orbit has dimension at most $2d^2-d^2$. The tangent space removes the phase direction, leaving $d^2-1$; the tests confirm the rank.
+
+  **New** *Orbit dimension:* in the real wedge basis the coefficient matrix on the orbit is $\Lambda^2(U_1 U_2^{\mathsf T})/\sqrt{k}$. The unitary $g=U_1 U_2^{\mathsf T}$ runs over $U(d)$. If $\Lambda^2g$ is scalar, all pairwise products of the eigenvalues of $g$ coincide. For $d\ge3$, comparing pairs with a common third index forces all eigenvalues of $g$ to coincide. Thus the stabiliser of the ray in this parametrisation is the scalar $U(1)$, and the orbit of rays has real dimension $d^2-1$.
+
+- `nodes/mc-renyi.md`
+
+  **Old** At $p^*$ itself $m_2=2$.
+
+  **New** If $p^*>0$, continuity gives $m_2(p^*)=2$.
+
+- `nodes/mc-renyi.md`
+
+  **Old** The least $p$ at which the global two-copy minimum falls below 2 is $p^*(d)$.
+
+  **New** The infimum of the orders at which the global two-copy minimum falls below 2 is $p^*(d)$.
+
+- `nodes/mc-renyi.md`
+
+  **Old** It is open for $d=3$ on $4<p<p_T(3)$, and for $d\ge4$ at every finite $p$.
+
+  **New** The two-candidate identity remains unproved here at $d=3$ for all finite $p>4$, and at $d\ge4$ for all finite $p$. The trial proves strict binding for $p>p_T$ even where its global optimality is open.
+
+- `nodes/mc-renyi.md`
+
+  **Old** the purity bounds behind Statement 8, from both sides.
+
+  **New** the 18 optima of the corrected purity relaxation, each bounded from above and attained by a feasible point of the relaxation.
+
+- `nodes/mc-renyi.md`
+
+  **Old** The product of $n$ minimisers attains it. Matsumoto–Yura
+
+  **New** The product of $n$ minimisers attains it. In the corrected programme every allowed string has objective zero except the all-$\mathbf{22}$ string, with objective $2^{-n}$. Thus $\zeta_n(3)=2^{-n}$ as well. Matsumoto–Yura
+
+- `nodes/mc-renyi.md`
+
+  **Old** and bisection to $10^{-7}$
+
+  **New** and Brent’s bracketed root finder with absolute tolerance $10^{-7}$
+
+- `runs/mc-renyi/README.md`
+
+  **Old** Bisection to 10⁻⁷
+
+  **New** Brent’s bracketed root finder with absolute tolerance 10⁻⁷
+
+- `src/mc-renyi/run_trialbranch.py`
+
+  **Old** bisection to 1e-6
+
+  **New** Brent root finding with xtol=1e-7
+
+#### The three-copy inference
+
+- `nodes/mc-renyi.md`
+
+  **Old** So, numerically, three copies bind no more per site than the candidate pairing gives: $m_3=m_2^{\rm cand}+1$, where $m_2^{\rm cand}=\min\{2,S_p(\Psi_T)\}$. It follows that $b_3<b_2$ wherever $b_2>0$, if $m_2=m_2^{\rm cand}$. These are statements about achieved costs; they do not prove that the global minima are equal.
+
+  **New** On this grid the best three-copy cost found agrees, to numerical precision, with $m_2^{\rm cand}+1$, where $m_2^{\rm cand}=\min\{2,S_p(\Psi_T)\}$. If both $m_2=m_2^{\rm cand}$ and $m_3=m_2^{\rm cand}+1$, then $b_3=\frac23b_2$, hence $b_3<b_2$ wherever $b_2>0$. The search supplies evidence for the equalities. The unconditional comparison is $b_3\ge\frac23b_2$.
+
+#### What the exported fields mean
+
+- `runs/mc-renyi/README.md`
+
+  **Old**
+
+  ~~~text
+  **Rigorous versus numerical.** In every file, the fields `lower` and `upper` (and the intervals
+  built from them) are rigorous:
+  ~~~
+
+  **New**
+
+  ~~~text
+  **Interpreting the bounds.** Throughout these files, “rigorous” describes the endpoint formulas. The JSON fields `lower` and `upper` and their binding transforms are rounded floating-point evaluations. An `exact` row has a known mathematical value, which can be irrational. Use its formula for an exact value. The non-singleton binding intervals printed in Tables 2 and 5 round outward.
+  ~~~
+
+- `runs/mc-renyi/README.md`
+
+  **Old** the exact command (run from the repository root) and the git revision.
+
+  **New** the command (run from the repository root) and the git HEAD observed during the run. The scripts had uncommitted changes. Revision `89ad7d6` contains the reviewed generators and data together.
+
+- `runs/mc-renyi/README.md`
+
+  **Old** the local minimiser reached from the product and from the trial vector. Ψ_T is a critical point, so the trial start stays put.
+
+  **New** the final objective values from the product and trial starts. A stationary starting vector can be returned even when it has a descending direction.
+
+- `nodes/mc-renyi.md`
+
+  **Old** and the exact rows, including $d=3$, $p=0.75$, have binding exactly zero.
+
+  **New** and the qutrit two-copy rows through $p=4$, including $p=0.75$, have binding exactly zero. The exact two-copy rows at $p=\infty$ have positive binding.
+
+- `nodes/mc-renyi.md`
+
+  **Old** the $p$-grid with rigorous lower and upper ends
+
+  **New** the $p$-grid with floating-point evaluations of proved lower and upper bounds
+
+- `nodes/mc-renyi.md`
+
+  **Old** the intervals are now rigorous
+
+  **New** the exported endpoints now evaluate proved formulas independently of the search
+
+- `runs/mc-renyi/twocopy_d*.json`, `src/mc-renyi/run_twocopy.py`
+
+  **Old** lower and upper are rigorous:
+
+  **New** lower and upper are floating-point evaluations of proved bounds:
+
+- `runs/mc-renyi/threecopy_d*.json`, `src/mc-renyi/run_threecopy.py`
+
+  **Old** both rigorous.
+
+  **New** both stored as floating-point evaluations of proved bounds.
+
+- `runs/mc-renyi/trial_branch.json`, `src/mc-renyi/run_trialbranch.py`
+
+  **Old** orbit projected out exactly
+
+  **New** analytic orbit directions projected out numerically
+
+In `nodes/mc-renyi.md` and `runs/mc-renyi/tables.md`, replace these six cells verbatim.
+
+| Old | New |
+|---|---|
+| 0.2075… (exact) | ≈0.2075 (exact formula) |
+| 0.2925… (exact) | ≈0.2925 (exact formula) |
+| 0.3390… (exact) | ≈0.3390 (exact formula) |
+| 0.3685… (exact) | ≈0.3685 (exact formula) |
+| 0.3888… (exact) | ≈0.3888 (exact formula) |
+| 0.4037… (exact) | ≈0.4037 (exact formula) |
+
+- `runs/mc-renyi/README.md`
+
+  **Old** `best_found` and everything derived from the search are floating-point search results. They are stored in their own fields and never move an endpoint.
+
+  **New** `best_found` and its residual use the floating-point search objective, which discards probabilities at or below 10⁻¹³ of the largest. Especially for orders below one, the residual gives no error bound on the untruncated entropy of an individual iterate. These search fields never move an endpoint.
+
+- `runs/mc-renyi/threecopy_d*.json`
+
+  **Old** b2_candidate uses min(2, S_p(trial)), which equals the true b_2 only where
+
+  **New** b2_candidate = 1 - min(2, S_p(trial))/2. It equals the true b_2 where
+
+- `src/mc-renyi/run_threecopy.py`
+
+  **Old**
+
+  ~~~text
+  b2_candidate uses min(2, S_p(trial)), which equals the "
+                        "true b_2 only where
+  ~~~
+
+  **New**
+
+  ~~~text
+  b2_candidate = 1 - min(2, S_p(trial))/2. It equals the true b_2 where
+  ~~~
+
+#### Accuracy and input conventions for the numerical routines
+
+- `nodes/mc-renyi.md`
+
+  **Old** Eigenvalues below $10^{-13}$ of the largest are treated as zero.
+
+  **New** The numerical search discards Schmidt probabilities at or below $10^{-13}$ of the largest. Reported search costs and residuals use this convention. For $p<1$ even a small discarded probability can affect the entropy appreciably. Finite-order tests include $1\pm2^{-52}$ and extend to $10^6$; near the floating-point maximum a finite-order evaluation can overflow. The packed real input of `objective` must be a nonzero vector of length $2k^n$, supplied by the caller.
+
+- `src/mc-renyi/core.py`
+
+  **Old** Numerically stable for every p in (0, inf]:
+
+  **New** Uses two floating-point formulas (very large finite p can overflow):
+
+- `src/mc-renyi/search.py`
+
+  **Old**
+
+  ~~~text
+  Every value returned is the cost
+  of an explicit vector, hence an upper bound on m_n (numerical: floating point, L-BFGS, stated
+  seeds).  It is never a lower bound.
+  ~~~
+
+  **New**
+
+  ~~~text
+  Each iterate represents an explicit vector. The returned objective uses the numerical eigenvalue cutoff and floating-point arithmetic. The exported witness bounds come from the analytic vectors. Supply a nonzero real vector of length 2*k**n.
+  ~~~
+
+- `src/mc-renyi/core.py`
+
+  **Old**
+
+  ~~~text
+  Values below 1e-13 of the largest are rounding noise of exact zeros (they would otherwise
+      contribute q^p, large for small p); they are dropped.
+  ~~~
+
+  **New**
+
+  ~~~text
+  Values at or below 1e-13 of the largest are dropped. This removes noise from exact zeros and can also remove genuine positive probabilities, with greater effects at small p.
+  ~~~
+
+#### Generated labels and their source strings
+
+- `src/mc-renyi/run_twocopy.py`
+
+  **Old**
+
+  ~~~text
+  the local minimum reached from the product start and from the trial
+      start
+  ~~~
+
+  **New**
+
+  ~~~text
+  the final objective values from the product start and the trial
+      start
+  ~~~
+
+- `src/mc-renyi/run_twocopy.py`
+
+  **Old**
+
+  ~~~text
+  directions that add Schmidt components raise the cost faster than "
+                                  "any quadratic
+  ~~~
+
+  **New**
+
+  ~~~text
+  along a fixed unit normal, Schmidt weight opens at quadratic order "
+                                  "and the entropy increase dominates a quadratic
+  ~~~
+
+- `src/mc-renyi/hessian.py`
+
+  **Old** a direction that adds a new Schmidt component raises
+
+  **New** a fixed unit normal opens a Schmidt probability at quadratic order and raises
+
+- `src/mc-renyi/make_tables.py`, exact nonzero singleton formatter
+
+  **Old** `f"{f(lo, n)}… (exact)"`
+
+  **New** `f"≈{f(lo, n)} (exact formula)"`
+
+I also applied the node substitutions to a scratch copy and ran the strict house converter on that copy. All ten statements and ten tables rendered, with zero math errors, unresolved references or warnings.

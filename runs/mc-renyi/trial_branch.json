@@ -2,7 +2,7 @@
  "question": "least Hessian eigenvalue at the trial vector on the normal space of its orbit, and the crossing p_s(d)",
  "command": "bin/light -- .venv/bin/python -B src/mc-renyi/run_trialbranch.py",
  "git": "cfdd619",
- "status": "numerical (finite differences of the analytic gradient, step 1e-5; orbit projected out exactly)",
+ "status": "numerical (finite differences of the analytic gradient, step 1e-5; analytic orbit directions projected out numerically)",
  "rows": [
   {
    "d": 3,

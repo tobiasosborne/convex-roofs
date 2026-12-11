@@ -1,17 +1,16 @@
 # runs/mc-renyi: data of the node `mc-renyi`
 
 Every file is written by one script in `src/mc-renyi/`. Its header fields give the question,
-the exact command (run from the repository root) and the git revision. Bits throughout.
+the command (run from the repository root) and the git HEAD observed during the run. The scripts had uncommitted changes. Revision `89ad7d6` contains the reviewed generators and data together. Bits throughout.
 `d` is the local dimension, `k = d(d-1)/2 = dim Λ²(C^d)`, `p` the Rényi order (`"inf"` for p = ∞).
 "m₂" is the least Rényi entropy of Alice's leg over unit vectors of Λ²⊗Λ²; b₂ = 1 − m₂/2.
 
-**Rigorous versus numerical.** In every file, the fields `lower` and `upper` (and the intervals
-built from them) are rigorous:
+**Interpreting the bounds.** Throughout these files, “rigorous” describes the endpoint formulas. The JSON fields `lower` and `upper` and their binding transforms are rounded floating-point evaluations. An `exact` row has a known mathematical value, which can be irrational. Use its formula for an exact value. The non-singleton binding intervals printed in Tables 2 and 5 round outward.
 
 - `upper` is the closed-form cost of an explicit vector;
 - `lower` is a proved inequality, or the exact value when `exact` is true.
 
-`best_found` and everything derived from the search are floating-point search results. They are stored in their own fields and never move an endpoint.
+`best_found` and its residual use the floating-point search objective, which discards probabilities at or below 10⁻¹³ of the largest. Especially for orders below one, the residual gives no error bound on the untruncated entropy of an individual iterate. These search fields never move an endpoint.
 
 | file | written by | status |
 |---|---|---|
@@ -68,7 +67,7 @@ Header fields:
 - `best_found`, `best_start`: the least cost reached by the search, and which start reached it (numerical).
 - `search_minus_upper` = `best_found` − `upper`.
 - `trial_closed`: S_p(Ψ_T) from the closed form. `product` = 2.
-- `branch_product_start`, `branch_trial_start`: the local minimiser reached from the product and from the trial vector. Ψ_T is a critical point, so the trial start stays put.
+- `branch_product_start`, `branch_trial_start`: the final objective values from the product and trial starts. A stationary starting vector can be returned even when it has a descending direction.
 - `n_starts`; `n_within_1e-6_of_best`.
 - `overlap_best_nearest_product`: the largest |⟨φ₁⊗φ₂|Ψ⟩|² over unit φ_j ∈ V, for the best vector Ψ.
 - `schmidt_top_best`: the largest Schmidt probabilities of the best vector.
@@ -88,7 +87,7 @@ Stability of the product point Ψ₀ = e₀₁⊗e₀₁, for finite p > 1 (othe
 `rows[]`, one per d = 3..8:
 
 - `spinodal_p_s`: where the least Hessian eigenvalue at Ψ_T crosses zero, on the tangent space with the orbit directions removed.
-  - Bisection to 10⁻⁷, using central differences (step 10⁻⁵) of the analytic gradient.
+  - Brent’s bracketed root finder with absolute tolerance 10⁻⁷, using central differences (step 10⁻⁵) of the analytic gradient.
 - `trial_threshold_p_T`.
 - `grid[]`: one entry per p, with
   - `least_normal`: the least eigenvalue on the normal space;

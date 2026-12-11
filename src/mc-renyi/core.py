@@ -124,14 +124,13 @@ NEAR_ONE = 0.5          # |p - 1| below this: the expm1/log1p form; above: the m
 
 def renyi_weighted(q, mult, p):
     """Rényi entropy of order p (bits) of the probability vector with values q (multiplicities
-    `mult`, which may be any positive numbers).  Numerically stable for every p in (0, inf]:
+    `mult`, which may be any positive numbers).  Uses two floating-point formulas (very large finite p can overflow):
 
       |p-1| < 1/2:  H_p = -log1p(s A)/(s ln2),  s = p-1,  A = Σ m q expm1(s ln q)/s
                     (no cancellation; A → Σ m q ln q as s → 0, the Shannon limit);
       otherwise:    H_p = [p log2 q_max + log2 Σ m (q/q_max)^p] / (1-p)   (no underflow).
 
-    Values below 1e-13 of the largest are rounding noise of exact zeros (they would otherwise
-    contribute q^p, large for small p); they are dropped."""
+    Values at or below 1e-13 of the largest are dropped. This removes noise from exact zeros and can also remove genuine positive probabilities, with greater effects at small p."""
     p = check_p(p)
     q = np.asarray(q, dtype=float).reshape(-1)
     m = np.broadcast_to(np.asarray(mult, dtype=float), q.shape)
