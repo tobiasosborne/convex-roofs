@@ -5,7 +5,7 @@ Quota before dispatch, 2026-12-11 15:05Z: Claude go (weekly 28 % used, 41.5 % el
 
 | time (UTC) | job | task text | provider, model | task id suffix | state |
 |---|---|---|---|---|---|
-| 15:15 | author `mc-ladder` | `mc-ladder.md` | Codex, gpt-6.2-astra, xhigh | d1b3875a-cdd8-4302-bd55-b80f474881df | running |
+| 15:15 | author `mc-ladder` | `mc-ladder.md` | Codex, gpt-6.2-astra, xhigh | d1b3875a-cdd8-4302-bd55-b80f474881df | delivered 15:55 (eleven statements; one lead false: an atom of a binding preparation can have `T = 0`) |
 | 15:15 | author `mc-meanfield` | `mc-meanfield.md` | Codex, gpt-6.2-astra, xhigh | d53d6d8f-3407-4456-b8bc-7a50c608d433 | running |
 | 15:15 | author `mc-bosons` | `mc-bosons.md` | Codex, gpt-6.2-astra, xhigh | 8d27d645-3c3a-471f-ae7f-8b8012a3ae9d | running |
 | 15:15 | author `mc-infinite` | `mc-infinite.md` | Codex, gpt-6.2-astra, xhigh | 93e7f805-c225-4351-9e68-c6d34b9f5bdd | running |
@@ -13,6 +13,7 @@ Quota before dispatch, 2026-12-11 15:05Z: Claude go (weekly 28 % used, 41.5 % el
 | 15:15 | finish `sh-rates` | `sh-rates-finish.md` | Claude, claude-opus-5-5, high | cb25705b-8e14-4092-a6e6-210837e11172 | running |
 | 15:40 | author `mc-fluct` (added after the user's remark on fluctuations) | `mc-fluct.md` | Codex, gpt-6.2-astra, xhigh | 2cb7fb4d-dc9b-4b2e-b576-8c5f48ed2ae2 (prefix `…mcp%3A024abc81-8f19-4337-ae53-bee624a7d4b3%3Adelegate-task%3A`) | running |
 | 15:40 | steer to `mc-renyi`: local stability of the product minimum against `p`, threshold, jump or continuous | (message in its thread) | — | — | delivered |
+| 16:00 | review `mc-ladder` r1 | `review-mc.md` | Claude, claude-opus-5-5, high | (see thread list) | running |
 
 Full task id: `node:delegated-task:command%3Amcp%3A43548b50-f849-4cc5-8332-3e092f82d09d%3Adelegate-task%3A<suffix>`.
 
