@@ -137,3 +137,32 @@ many starts, and compare with `2m_1`; the same on `V ⊗ V`; lower and upper bou
 Write the node file early (leads and skeleton first) and extend it. When you stop: reply in 5–15
 lines: the headline and its strength; which leads are proved, known, false, open; what was
 checked and how; what a reviewer should attack first.
+
+## Addendum, 2026-12-11 19:05Z (the user: "so astra is doing the efetov method?")
+
+Yes: the supersymmetry method is **your** route, not only something to read from the parallel
+exploration. The brief above asked for the proof by strong convergence and left the method to
+the other delegate; that split is withdrawn.
+
+- **Carry out the Efetov calculation yourself** for the lower edge of `T_K`: the exact
+  superintegral for the averaged resolvent (ratio of determinants; commuting and anticommuting
+  variables), the average over the Haar isometry `W` (Zirnbauer's colour–flavour transformation
+  is the form of the method for unitary groups; a Gaussian `W` with the constraint `W†W = 1`
+  imposed is another), the reduced integral over a supermatrix of fixed size, its saddle points,
+  the zero mode and the massive modes. First at one copy, where the answer is known
+  (Belinschi–Collins–Nechita): that calibrates it. Then on `V ⊗ V̄` and `V ⊗ V`, where `W`
+  enters at fourth order and the textbook derivation does not apply: say what replaces it
+  (a matrix-valued superfield `Φ`, a second decoupling, an integral of Itzykson–Zuber type) and
+  how far it can be pushed.
+- **Then make it a proof.** Each step of the method is either an exact identity (the
+  superintegral representation; the group average) or an asymptotic evaluation that can be made
+  rigorous (saddle point with error bounds: Disertori–Pinson–Spencer; Shcherbina and Shcherbina;
+  Disertori–Spencer–Zirnbauer are the models, to be read locally). Where a step cannot be made
+  rigorous by these means, replace it by a theorem of free probability or strong convergence
+  that gives the same output, and say so. The node should show both: the method's derivation,
+  marked heuristic where it is, and the theorem with its proof.
+- An averaged density of states does not control an edge by itself (an average sees no single
+  outlier): say how the edge and the union over `K` are handled (moments or resolvent bounds
+  of high order, concentration on the unitary group, a net over `K`).
+- The exploration `explore/large-n/susy.md` remains a second, independent derivation and the
+  source of numerics; where it and you disagree, say so in the node.
