@@ -6,7 +6,7 @@ Quota before dispatch, 2026-12-11 15:05Z: Claude go (weekly 28 % used, 41.5 % el
 | time (UTC) | job | task text | provider, model | task id suffix | state |
 |---|---|---|---|---|---|
 | 15:15 | author `mc-ladder` | `mc-ladder.md` | Codex, gpt-6.2-astra, xhigh | d1b3875a-cdd8-4302-bd55-b80f474881df | delivered 15:55 (eleven statements; one lead false: an atom of a binding preparation can have `T = 0`) |
-| 15:15 | author `mc-meanfield` | `mc-meanfield.md` | Codex, gpt-6.2-astra, xhigh | d53d6d8f-3407-4456-b8bc-7a50c608d433 | running |
+| 15:15 | author `mc-meanfield` | `mc-meanfield.md` | Codex, gpt-6.2-astra, xhigh | d53d6d8f-3407-4456-b8bc-7a50c608d433 | delivered 14:33 (the brief's fixed-marginal mean-field statement false for a single power; an explicit non-random violating channel exists: Shou–Gorshkov 2026) |
 | 15:15 | author `mc-bosons` | `mc-bosons.md` | Codex, gpt-6.2-astra, xhigh | 8d27d645-3c3a-471f-ae7f-8b8012a3ae9d | delivered 14:25 (17 tests; two qualifications to the brief with counterexamples) |
 | 15:15 | author `mc-infinite` | `mc-infinite.md` | Codex, gpt-6.2-astra, xhigh | 93e7f805-c225-4351-9e68-c6d34b9f5bdd | delivered 14:30 (E_C as the least mean upper entropy density; Bratteli–Robinson not obtainable; the brief's boundary-term lead false) |
 | 15:15 | author `mc-renyi` | `mc-renyi.md` | Claude, claude-opus-5-5, high | c704315c-0f4d-49e1-9ce9-f6f0d539dcde | running |
@@ -19,6 +19,7 @@ Quota before dispatch, 2026-12-11 15:05Z: Claude go (weekly 28 % used, 41.5 % el
 Times in the rows above this one were written an hour ahead by mistake (the first dispatch was at about 13:45Z).
 | 14:30 | review `sh-rates` r1 | (message; `review-mc.md` adapted) | Codex, gpt-6.2-astra, xhigh | (see thread list) | running |
 | 14:32 | review `mc-infinite` r1 | `review-mc.md` | Claude, claude-opus-5-5, xhigh | (see thread list) | running |
+| 14:35 | review `mc-meanfield` r1 | `review-mc.md` | Claude, claude-opus-5-5, xhigh | (see thread list) | running |
 
 Full task id: `node:delegated-task:command%3Amcp%3A43548b50-f849-4cc5-8332-3e092f82d09d%3Adelegate-task%3A<suffix>`.
 
