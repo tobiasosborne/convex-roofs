@@ -380,7 +380,7 @@ Work on $V=\operatorname{supp}\rho$. The unique normalised witness $W$ satisfies
 $$
 T(\Psi)\le\sum_j\bigl[S_j(\Psi)-\operatorname{Tr}(W\tau_j)\bigr].
 $$
-In particular, the stronger support condition obtained by replacing $\operatorname{Tr}(W\tau_j)$ by $E_F(\tau_j)$ suffices for all states on that support. The witness is the one-site mean-field potential, the Lagrange multiplier for fixing the rung state. Mean field is exact at $n$ sites precisely when no block ray costs less than its expectation of $\sum_jW_j$. This summed witness is forced by the one-site optimum. To conclude $b=0$ the condition must hold at every size.
+In particular, the stronger support condition obtained by replacing $\operatorname{Tr}(W\tau_j)$ by $E_F(\tau_j)$ suffices for all states on that support. The witness is the one-site mean-field potential, the Lagrange multiplier for fixing the rung state. Mean field is exact at $n$ sites precisely when no block ray costs less than its expectation of $\sum_jW_j$. This summed witness is forced by the one-site optimum. To conclude $b=0$ the condition must hold at every size. The same criterion is [mc-ladder]{.node}, Statement 3a, which is its home in this collection. The necessity direction is Pomeransky’s argument at a fixed state (§IV, Eqs. (39)–(46)). It is restated here in the notation of the mean-field potential.
 
 :::
 

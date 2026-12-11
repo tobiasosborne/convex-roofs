@@ -1,7 +1,7 @@
 ---
 id: "mc-ladder"
 title: "The cost of preparing a ladder"
-status: "draft"
+status: "accepted"
 depends: "[fd-ensembles]{.node}, [rf-duality]{.node}, [sh-reference]{.node}, [in-ecost]{.node}, [rb-formation]{.node}, [qb-formation]{.node}."
 ---
 
@@ -9,7 +9,7 @@ One copy is one rung, with Alice at one end and Bob at the other. To price a pur
 
 On the simplest ladder Alice and Bob hold the same fair bit on each rung. Reading the two ordered bits prepares the two rungs for free. Reading first whether an exchange has sign $+$ or $-$ costs half a bit for the block. The price depends on what the preparation reveals, even when forgetting its record leaves exactly the same state.
 
-**Status and prior work.** Revised draft, awaiting cross-provider review. Reading the rungs as sites splits the price into an on-site entropy and Alice’s total correlation. Their competition gives the binding energy and exposes the equality cases. Strong superadditivity of formation and its supporting-plane formulation are older results or conjectures under their respective hypotheses. Audenaert and Braunstein, Eq. (7) and Lemma 1, give the inequality and its dual. Pomeransky, Eqs. (33)–(34), (46), relates both to additivity at product states. Vidal, Dür and Cirac, Eqs. (16), (19), give the support condition and the averaging proof used on the house disc. Synak-Radtke and Horodecki, Eqs. (71)–(73), give the one-rung refinement. Koashi and Winter, Theorem 1, and [sh-reference]{.node}, Statements 1–2, give the measurement interpretation, permutation averaging and swap-sign calculation.
+**Status and prior work.** Accepted in round 2 on 2026-12-11. Reading the rungs as sites splits the price into an on-site entropy and Alice’s total correlation. Their competition gives the binding energy and exposes the equality cases. Strong superadditivity of formation and its supporting-plane formulation are older results or conjectures under their respective hypotheses. Audenaert and Braunstein, Eq. (7) and Lemma 1, give the inequality and its dual. Pomeransky, Eqs. (33)–(34), (46), relates both to additivity at product states. Vidal, Dür and Cirac, Eqs. (16), (19), give the support condition and the averaging proof used on the house disc. Synak-Radtke and Horodecki, Eqs. (71)–(73), give the one-rung refinement. Koashi and Winter, Theorem 1, and [sh-reference]{.node}, Statements 1–2, give the measurement interpretation, permutation averaging and swap-sign calculation. [Round-2 review](../reviews/mc-ladder.md)
 
 ## Reading the two legs
 
@@ -59,7 +59,7 @@ The nonzero eigenvalues on the two legs agree, being the squared singular values
 
 ::: {.statement title="2. What every free-part minimiser looks like"}
 
-Under [H1]{.usehyp}, $\min_\mu\int\sum_j S_j\,d\mu=nE_F(\rho)$. Fix any supporting matrix $W$ on $V$ for the one-copy roof at $\rho$. This means $\operatorname{Tr}(W\rho)=E_F(\rho)$ and $\operatorname{Tr}(WP_\phi)\le s(\phi)$ on every ray of $V$.
+Under [H1]{.usehyp}, $\min_\mu\int\sum_j S_j\,d\mu=nE_F(\rho)$. On $V=\operatorname{supp}\rho$ the one-copy supporting matrix $W$ is unique under the normalisation $\operatorname{Tr}(W\rho)=E_F(\rho)$. It satisfies $\operatorname{Tr}(WP_\phi)\le s(\phi)$ on every ray of $V$. Uniqueness follows from [rf-duality]{.node}, Statement 4, since the one-rung entropy is differentiable on rays as shown in Statement 3a.
 
 A feasible $\mu$ attains the free minimum exactly when, almost surely at each $j$, both conditions hold:
 
@@ -111,7 +111,7 @@ For a counterexample to compulsory product rungs, take $\rho=|0\rangle\langle0|_
 
 A *product preparation* has rays $\bigotimes_j\phi_j$ almost surely. Its site labels may be correlated provided the full mean is $\rho^{\otimes n}$. Its least cost is $nE_F(\rho)$, reached exactly when every marginal ray law is one-copy optimal.
 
-Set $b_n=E_F(\rho)-F_n(\rho)/n$. Under [H1]{.usehyp}, let $g_\mu=nE_F(\rho)-\int s\,d\mu$ be the saving of a preparation. For any one-rung supporting matrix $W$ of Statement 2 the identity is
+Set $b_n=E_F(\rho)-F_n(\rho)/n$. Under [H1]{.usehyp}, let $g_\mu=nE_F(\rho)-\int s\,d\mu$ be the saving of a preparation. For the one-rung supporting matrix $W$ of Statement 2 the identity is
 $$
  K(\Psi)=\sum_j[S_j-\operatorname{Tr}(W\tau_j)]\ge0,\qquad
  g_\mu=\int(T-K)\,d\mu,\qquad n b_n=\max_\mu g_\mu .
@@ -136,7 +136,7 @@ Trace over Bob in a tensor product and use entropy additivity. The marginal ray 
 The correlation must cover the average on-site excess.
 
 ::: pf
-Each rung averages to $\rho$, giving $\int\operatorname{Tr}(W\tau_j)d\mu=E_F(\rho)$. Subtract @eq-ladder from the product price and use the two nonnegative gaps of Statement 2 to obtain @eq-binding, including the equality condition for $K$. A strict saving gives positive mass where $T>\sum_j k_j$. In fact the mean excess must then be strictly positive by Statement 2, since zero excess forces $T=0$ almost surely. For $n\log_2 d_A>0$, $T\le n\log_2 d_A$ gives $\mu(T>0)\ge\int T\,d\mu/(n\log_2 d_A)$.
+Each rung averages to $\rho$, giving $\int\operatorname{Tr}(W\tau_j)d\mu=E_F(\rho)$. Subtract @eq-ladder from the product price and use the two nonnegative gaps of Statement 2 to obtain @eq-binding, including the equality condition for $K$. A strict saving gives positive mass where $T>K$. In fact the mean excess must then be strictly positive by Statement 2, since zero excess forces $T=0$ almost surely. For $n\log_2 d_A>0$, $T\le n\log_2 d_A$ gives $\mu(T>0)\ge\int T\,d\mu/(n\log_2 d_A)$.
 :::
 :::
 
@@ -147,9 +147,11 @@ Take any strictly cheaper finite law (existence for two identical copies is give
 :::
 :::
 
-::: {.statement title="3a. When a single plane certifies zero binding"}
+::: {.statement #zero-binding-plane number="3a" title="When a single plane certifies zero binding"}
 
 For fixed $\rho,n$ under [H1]{.usehyp}, put $\mathcal W=\sum_j W^{(j)}$ on $V^{\otimes n}$, with $W^{(j)}$ acting as $W$ on rung $j$ and as identity elsewhere. Then $b_n(\rho)=0$ **if and only if** $\langle\Psi|\mathcal W|\Psi\rangle\le s(\Psi)$ on every ray of $V^{\otimes n}$, equivalently $T(\Psi)\le K(\Psi)$ there. On the house disc this holds for all $n$ by Statement 9.
+
+The necessity direction is Pomeransky’s product-witness argument at a fixed state (§IV, Eqs. (39)–(46)). The contribution here is a proof via uniqueness of the supporting plane of the free cost. [Pomeransky](../refs/pomeransky-2003-strong-additivity-quant-ph-0305056/paper.pdf)
 
 :::
 
@@ -408,7 +410,7 @@ The squared norms are the new outcome probabilities. Rotation preserves the sum 
 
 **Computed, numerical.** The following means are in bits per two-rung block. The probabilities of each logical word determine every column of the table by Statement 9. [Run data](../runs/mc-ladder/examples.json)
 
-![On the two-rung dial the blue circles show the extra on-site entropy, and the red squares show the correlation recovered. The vertical distance between them is the extra cost over the product preparation. Lines join the sampled angles.](runs/mc-ladder/dial.svg){#fig-ladder-dial}
+![On the two-rung dial the blue circles show the extra on-site entropy, and the red squares show the correlation recovered. The vertical distance between them is the extra cost over the product preparation. Lines join the sampled angles.](../runs/mc-ladder/dial.svg){#fig-ladder-dial}
 
 At $s=0.6$ the product baseline is 0.937991 bits.
 
@@ -496,7 +498,7 @@ Each end of the rung now has three levels. Write $\Phi$ for the projector onto $
 
 ::: {.statement title="12. A certified one-copy price and a two-copy search with an open lower gap"}
 
-Under [H5]{.usehyp}, the exact mean-field price for two copies is $2(\log_2 3-1/3)$ bits. The certificate consists of a supporting plane from the refereed one-copy result of Terhal and Vollbrecht and a finite preparation reaching that plane. Without an additivity assumption the rigorous block bounds here are
+Under [H5]{.usehyp}, the exact mean-field price for two copies is $2(\log_2 3-1/3)$ bits. The certificate consists of a supporting plane proved below for every pure qutrit pair and a nine-vector preparation reaching it. Without an additivity assumption the rigorous block bounds here are
 $$
  2[\log_2 3-S(\rho)]\le F_2(\rho)\le 2(\log_2 3-1/3).
 $$
@@ -507,11 +509,37 @@ $$
 ::: proof
 
 ::: {.step #qutrit-price}
-Support the one-copy roof and attain the bound with nine vectors.
+Reduce the supporting plane to an inequality on three probabilities.
 
 ::: pf
-Terhal and Vollbrecht, Eqs. (3), (5), (24) for $d=3$, give the isotropic roof with an affine segment $3f+\log_2 3-3$ from $8/9$ to $1$. Convexity makes that line a global lower bound on the isotropic line. For any ray with overlap $f'=\langle\Phi\rangle$, averaging its rotations $U\otimes\bar U$ gives the isotropic state of overlap $f'$ while preserving each member’s cost. Thus $3\Phi+(\log_2 3-3)I$ bounds the pure cost on all rays. At the target its value is $\log_2 3-1/3$. [Terhal–Vollbrecht](../refs/terhal-2000-isotropic-quant-ph-0005062/paper.pdf)
+For a pure pair with coefficient matrix $M$, let $x_i=\sqrt{\mu_i}$ be its singular values and $S=\sum_i x_i$. Its entropy is $H(\mu)=-\sum_i\mu_i\log_2\mu_i$. Its overlap with $\Phi$ is $|\operatorname{Tr}M|^2/3\le S^2/3$ by the singular-value decomposition, with equality for $M=\operatorname{diag}(x_i)$. Thus $3\Phi+(\log_2 3-3)I$ bounds the pure cost on all rays exactly when
+$$
+H(\mu)\ge \left(\sum_i\sqrt{\mu_i}\right)^2+\log_2 3-3
+$$
+for every probability triple. This is the supporting line of Terhal and Vollbrecht, Eq. (24) at $d=3$. Their argument uses the shapes of the curves in Figs. 1–2 (see footnote 8). The next step proves the line directly. [Terhal–Vollbrecht](../refs/terhal-2000-isotropic-quant-ph-0005062/paper.pdf)
+:::
+:::
 
+::: {.step #qutrit-simplex}
+Find the minimum, including the boundary.
+
+::: pf
+Put $L=\ln 2$. Minimise $D=-\sum_i x_i^2\ln x_i^2-LS^2$ on the compact set $x_i\ge0$, $\sum_i x_i^2=1$, with $0\ln 0=0$. At a boundary point, give one zero coordinate the value $u>0$ and multiply the old coordinates by $\sqrt{1-u^2}$. The entropy changes by $O(u^2|\ln u|)$ and the right derivative of $D$ at zero is $-2LS<0$. Every minimum is interior. The multiplier equation there gives $2x_i\ln x_i+c x_i=-LS$ for a common real $c$. The left side is strictly convex in $x_i>0$, so at most two values occur.
+
+After permuting coordinates every candidate therefore has the form $(t,1,1)/\sqrt{t^2+2}$, $t>0$. Along this curve,
+$$
+D(t)=\ln(t^2+2)-\frac{t^2\ln t^2+L(t+2)^2}{t^2+2},\qquad
+D'(t)=\frac{4t}{(t^2+2)^2}g(t),\qquad
+g(t)=L(t+1-2/t)-2\ln t .
+$$
+The three values $1,\sqrt2,2$ are zeros of $g$. Since $t^2g'(t)=Lt^2-2t+2L$ is quadratic, Rolle’s theorem gives exactly these three zeros, each simple (a multiple zero would supply a third zero of $g'$). The sign of $g$ starts negative as $t\downarrow0$ and alternates. The two minima are $t=1,2$, and both give $D=\ln3-3L$. Dividing by $L$ proves the inequality, with equality exactly at $(1/3,1/3,1/3)$ and the permutations of $(2/3,1/6,1/6)$. Averaging the plane at $f=8/9$ gives the lower price $\log_2 3-1/3$.
+:::
+:::
+
+::: {.step #qutrit-ensemble}
+Attain the plane with nine vectors.
+
+::: pf
 For the upper certificate let $\omega=e^{2\pi i/3}$. Take the nine qutrit vectors $v$ given by cyclic shifts of $(0,1,-\omega^k)/\sqrt2$ for $k=0,1,2$, and write $\Pi_v=|v\rangle\langle v|$. Use the unit coefficient matrices $M_v=(I+\Pi_v)/\sqrt6$, each with probability $1/9$. Their squared singular values are $2/3,1/6,1/6$, giving exactly the supporting price. To verify the target, $\sum_v\Pi_v=3I$ by summing the three phases, and $|\langle v|w\rangle|^2=1/4$ for distinct labels. Accordingly the Gram matrix of the nine weighted vectors $M_v/3$ has diagonal $1/9$ and off-diagonal $7/72$. Its eigenvalues are $8/9$ on the constant vector and $1/72$ on the orthogonal complement. The sum of the $M_v$ is proportional to $I$, so the distinguished physical eigenvector is the maximally entangled vector defining $\Phi$. This identifies the ensemble average exactly. The checker below also constructs the entire density matrix directly in exact arithmetic.
 :::
 :::
@@ -535,9 +563,9 @@ At $k=81^2$ this covers at least one global optimum however many atoms an arbitr
 
 **How the search moves.** Start from the exact product preparation, a complex Gaussian isometry, or a perturbation of a product isometry. For the latter, split repeated product rows equally if necessary, add a complex Gaussian matrix scaled to $0.35$ times unit column norm in root mean square, and orthonormalise the columns. For a row reshaped as $M$, write $p=\operatorname{Tr}(MM^\dagger)$ and let $s_l$ be its singular values. Its contribution is $-\sum_l s_l^2\log_2(s_l^2/p)$. The program differentiates the whole sum, projects the derivative onto directions preserving orthonormality to first order, takes a conjugate-gradient step with a decrease test, and orthonormalises by QR. This varies the probabilities as well as the rays. The row costs, seeds, step budgets, stopping reasons and target residuals are in the [run record](../runs/mc-ladder/frames.json).
 
-**Certified one-copy price.** The checker verifies the exact spectral and barycentre identities above. The numerical enclosure for the logarithm uses only integer powers. With $m=1000000$ and $k=1584962$, the inequalities $2^k<3^m<2^{k+1}$ give the certified one-copy interval $[1877443/1500000,3754889/3000000]$. Doubling it gives the mean-field interval $[1877443/750000,3754889/1500000]$. The analytic single-copy value is 1.2516291674 bits to rounding.
+**Certified one-copy price.** The exact checker verifies the boundary derivative, the single-variable calculation for the lower plane, and the spectral and barycentre identities for the upper ensemble. The numerical enclosure for the logarithm uses only integer powers. With $m=1000000$ and $k=1584962$, the inequalities $2^k<3^m<2^{k+1}$ give the certified one-copy interval $[1877443/1500000,3754889/3000000]$. Doubling it gives the mean-field interval $[1877443/750000,3754889/1500000]$. The analytic single-copy value is 1.2516291674 bits to rounding.
 
-**Numerical two-copy results, bits per block.** Each row includes an exact product start. The next two columns give the lowest final cost from each kind of non-product start. The partial searches at the largest size used a shorter step budget.
+**Numerical two-copy results, bits per block.** Each row includes an exact product start. The product preparation is a critical point by [mc-fluct]{.node}, Statement 1, so gradient descent leaves it in place and only the non-product starts test for a saving. The random and perturbed columns give the lowest final cost from each kind of non-product start. The partial searches at the largest size used a shorter step budget.
 
 | Atoms | Seeds per non-product start type | Step budget | Best random | Best perturbed | Product |
 |---:|:---|---:|---:|---:|---:|
@@ -555,7 +583,7 @@ As a control on the search method, the same general-frame optimizer on the Bell 
 
 [The script](../src/mc-ladder/ladder.py) writes [one JSON record](../runs/mc-ladder/examples.json) containing the command, repository revision, sizes, seed, stopping tolerances and results. The dial and swap computations use exact ensemble identities evaluated in floating point. The Bell search uses squared singular values for the entropy and differentiates it with respect to the phases. Entropy is in bits per block throughout. No floating-point number in the run is an arithmetic certificate.
 
-[The tests](../test/mc-ladder/test_ladder.py) compare the dial against explicit physical reduced matrices, including the three-copy product preparation, both pure and classical endpoints, strict rung entanglement in the interior, and the known additive minimum. For the phase search they form and average all sixteen physical orbit projectors, independently diagonalise Alice's state, difference every phase numerically to check the gradient, reproduce the saved costs and compare with the exact analytic benchmark. The [general-frame tests](../test/mc-ladder/test_frames.py) independently trace the physical matrices, check complex derivatives by finite differences, and replay the best non-product-start runs on both sources. A [separate exact checker](../test/mc-ladder/test_certificate.py) imports no solver code. It forms the one-copy qutrit ensemble in the field generated by $i\sqrt3$, checks its barycentre and pure spectra, and verifies the rational enclosure by integer powers. The lower supporting inequality itself comes from the cited refereed theorem. The [general-frame search](../src/mc-ladder/frames.py) writes the [second run record](../runs/mc-ladder/frames.json). The [plot script](../src/mc-ladder/plot_dial.py) draws @fig-ladder-dial from the saved dial rows. Run these commands from the repository root.
+[The tests](../test/mc-ladder/test_ladder.py) compare the dial against explicit physical reduced matrices, including the three-copy product preparation, both pure and classical endpoints, strict rung entanglement in the interior, and the known additive minimum. For the phase search they form and average all sixteen physical orbit projectors, independently diagonalise Alice's state, difference every phase numerically to check the gradient, reproduce the saved costs and compare with the exact analytic benchmark. The [general-frame tests](../test/mc-ladder/test_frames.py) independently trace the physical matrices, check complex derivatives by finite differences, and replay the best non-product-start runs on both sources. A [separate exact checker](../test/mc-ladder/test_certificate.py) imports no solver code. It forms the one-copy qutrit ensemble in the field generated by $i\sqrt3$, checks its barycentre and pure spectra, and verifies the rational enclosure by integer powers. For the lower plane it checks the proof’s derivatives, zeros and two minimum values symbolically. The [general-frame search](../src/mc-ladder/frames.py) writes the [second run record](../runs/mc-ladder/frames.json). The [plot script](../src/mc-ladder/plot_dial.py) draws @fig-ladder-dial from the saved dial rows. Run these commands from the repository root.
 
 ~~~sh
 bin/light -- .venv/bin/python -B src/mc-ladder/ladder.py
@@ -585,7 +613,7 @@ Each new local folder contains the paper, layout-preserving text and abstract. T
 - DiVincenzo, Fuchs, Mabuchi, Smolin, Thapliyal and Uhlmann, *Entanglement of Assistance*, Eqs. (1)–(4). [Local copy](../refs/divincenzo-1998-assistance-quant-ph-9803033/paper.pdf) · [arXiv](https://arxiv.org/abs/quant-ph/9803033)
 - Verstraete, Popp and Cirac, *Entanglement versus Correlations in Spin Systems*, p. 2, unnumbered definition of $E_{ij}$ and theorem. [Local copy](../refs/verstraete-2003-localizable-quant-ph-0307009/paper.pdf) · [arXiv](https://arxiv.org/abs/quant-ph/0307009)
 - Fang, *Entanglement cost of quantum depolarization*, v1, Theorem 7, Eq. (40). Remark 4 specifies its reliance on the exact constant in Dong–Gao–Ou–Yao–Zhou, Theorem 3.14. [Local copy](../refs/fang-2026-depolarization-2610.00187/paper.pdf) · [arXiv](https://arxiv.org/abs/2610.00187)
-- Dong, Song, Ye, Adesso and Wang, *Entanglement Cost of an Arbitrary State of Two Qubits*, v1, Theorem 1, Eqs. (3), (S23)–(S24). The acknowledgements state that OpenAI Codex (GPT-6 Astra), the model family of this node’s author, helped the authors develop and check Theorem 1. Within this project the proof therefore counts as not independently verified. A referee from the other provider is examining it. [Local copy](../refs/dong-2026-two-qubit-cost-2611.40180/paper.pdf) · [arXiv](https://arxiv.org/abs/2611.40180)
+- Dong, Song, Ye, Adesso and Wang, *Entanglement Cost of an Arbitrary State of Two Qubits*, v1, Theorem 1, Eqs. (3), (S23)–(S24). The acknowledgements state that OpenAI Codex (GPT-6 Astra), the model family of this node’s author, helped the authors develop and check Theorem 1. Within this project the proof therefore counts as not independently verified. The proof is refereed separately in [`explore/two-qubit-cost/referee.md`](../explore/two-qubit-cost/referee.md) (2026-12-11). [Local copy](../refs/dong-2026-two-qubit-cost-2611.40180/paper.pdf) · [arXiv](https://arxiv.org/abs/2611.40180)
 
 - Dong, Gao, Ou, Yao and Zhou, *Dimension-Free Approximate Tensorization of Quantum Hypercontractivity for Qudit Depolarizing Semigroups*, arXiv:2606.17729v3, Definition 2.11 and Theorem 3.14, fetched and read in round 2. It concerns a qubit noise evolution with a full-rank stationary state. The evolution relaxes to that state, is reversible in its weighted inner product, preserves diagonal matrices and scales off-diagonal matrix units by nonnegative numbers in its eigenbasis. The theorem says its optimal logarithmic-Sobolev constant (the rate in the entropy-versus-dissipation bound) is unchanged by taking any number of independent copies. Fang uses this exact equality for a specially chosen evolution to obtain Eq. (30). [Local copy](../refs/dong-2026-qubit-tensorization-2606.17729/paper.pdf) · [arXiv](https://arxiv.org/abs/2606.17729v3)
 
@@ -593,7 +621,7 @@ Prior local sources used above include [Nielsen, Eqs. (6)–(7), (18)–(19)](..
 
 ## Changes after review round 1
 
-- **M1, status of the 2026 inputs.** Statements 6 and 11 identify the precise preprint-dependent conclusions. Fang’s tensor-power input was fetched and read. The house calculation and the one-copy Bell benchmark use independent arguments. The numerical qutrit search has its own refereed one-copy certificate.
-- **M2, prior work and the converse.** Statement 3a distinguishes the literature’s pointwise strong superadditivity from the fixed-target, fixed-plane test. Audenaert–Braunstein, Pomeransky and Vidal–Dür–Cirac are cited at the equations used. One suggested open question has an answer. For the occupied support and the entropy cost, uniqueness of the plane for the free part makes the fixed-plane certificate necessary as well as sufficient. This conclusion agrees with Pomeransky’s Eq. (46).
+- **M1, status of the 2026 inputs.** Statements 6 and 11 identify the precise preprint-dependent conclusions. Fang’s tensor-power input was fetched and read. The house calculation and the one-copy Bell benchmark use independent arguments. Statement 12 gives the qutrit search a separate one-copy certificate.
+- **M2, prior work and the converse.** Statement 3a distinguishes the literature’s pointwise strong superadditivity from the fixed-target, fixed-plane test. Audenaert–Braunstein, Pomeransky and Vidal–Dür–Cirac are cited at the equations used. On the occupied support, uniqueness of the free-cost plane gives a new route to necessity in Pomeransky’s fixed-state argument (§IV, Eqs. (39)–(46)).
 - **M3, searching beyond the Bell benchmark.** Statement 12 replaces the phase-only example as the search for binding. All complex parameters of two-qutrit preparations vary, including a run at the full finite cardinality bound. The Bell example is retained as a check of both search methods. The product upper bound is attained exactly. A matching two-qutrit lower bound is open.
 - **Minors 1–9.** The dial has a figure before the table and a non-strict analytic inequality. Statement 2 gives the pure-pair and Bob-register structure for each atom. Statement 3 states the exact saving identity with a nonnegative integrand for the penalty. The leg choice, successive-length question, two continuity terms and measured reference are explicit. The flag and house proofs have shorter paragraphs. Both preprints’ provenance is recorded above.
