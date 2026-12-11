@@ -10,6 +10,7 @@ import json
 from pathlib import Path
 
 import pytest
+from sympy import N, Rational, sqrt
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -21,7 +22,11 @@ def test_complete_graph_spectrum():
         n = row["sites"]
         measured = Fraction(row["ground_energy_density"])
         assert measured == -Fraction(1, n - 1 if n % 2 == 0 else n)
-        assert 0 < Fraction(row["product_minimum"]) - measured <= Fraction(row["full_trace_norm_bound"])
+        gap = Fraction(row["product_minimum"]) - measured
+        assert 0 < gap <= Fraction(row["ckmr_full_trace_norm_bound"])
+        sharp = min(2, 6 * (2 + sqrt(2)) / n)
+        assert Rational(gap) <= sharp
+        assert abs(Rational(row["sharp_full_trace_norm_bound"]) - N(sharp, 120)) < Rational(1, 10**98)
         if n <= 8:
             edge_sums = [
                 sum(a * b for a, b in combinations(spins, 2))
@@ -38,6 +43,7 @@ def test_code_parameters():
         assert row["minimum_nonzero_weight"] == 2 ** ((m + 1) // 2)
         assert row["largest_guaranteed_product_marginal"] == row["minimum_nonzero_weight"] - 1
         assert row["alice_entropy_bits"] == row["total_correlation_bits"] == n // 2
+        assert row["flat_alice_entropy_bits"] == n
 
 
 def test_all_small_marginals_and_both_alice_entropies():
@@ -111,3 +117,27 @@ def test_bell_insertion_and_conversion_constants():
     q = 2**32
     assert 3 * 272 * 350 * q * (q - 1) - 2 == 5268390106224805281791998
     assert Rational(388, 2**128) < Rational(3, 2**35)
+
+
+def test_logarithmic_saving_and_actual_binary_noise():
+    import mpmath as mp
+
+    row = REPORT["bell_insertion"]
+    with mp.workdps(125):
+        eta = mp.mpf(1) / 2**128
+        ln2 = mp.log(2)
+        h2 = -(eta * mp.log(eta) + (1 - eta) * mp.log1p(-eta)) / ln2
+        noise = 2 * h2 + 4 * eta * 32
+        assert noise <= 388 * eta < 3 / (2**35 * ln2)
+        assert abs(noise / eta - mp.mpf(row["noise_over_eta"])) < mp.mpf("1e-96")
+        # Cancel 3^2 from g^2 and d^2 before taking logarithms.
+        E = 5268390106224805281791998
+        expected = -(2 * E + 70 + mp.log(640 * ln2**2, 2))
+        assert (row["input_dimension_power_of_two"], row["q"], row["L"]) == (E, 2**32, 160)
+        assert abs(expected - mp.mpf(row["log2_formation_saving_lower_bound_bits"])) < mp.mpf("1e-72")
+        assert mp.mpf(row["source_eq_4_17_lower_estimate"]) > mp.mpf(3) / 4
+        assert mp.mpf(row["source_eq_4_18_required_m_over_r"]) < 350
+        # e^(3/4) > 2, so ln 2 < 3/4. This verifies the safe power without decimals.
+        t = Fraction(3, 4)
+        assert 1 + t + t**2 / 2 > 2 and 640 * t**2 < 512
+        assert row["exact_dyadic_lower_bound_negative_exponent"] == 2 * E + 70 + 9

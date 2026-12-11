@@ -1,56 +1,64 @@
 {
   "source": "src/mc-meanfield/check.py",
   "command": "bin/light -- .venv/bin/python -B src/mc-meanfield/check.py",
-  "base_commit": "35e3057",
-  "arithmetic": "integers and rational fractions, deterministic exhaustive finite checks",
+  "base_commit": "fe8002a",
+  "arithmetic": "Exact integers and fractions for energies and codes. Decimal with 100 significant digits for sharp bounds and Bell logarithms. No sampling or solver tolerance.",
   "pair_ZZ": [
     {
       "sites": 3,
       "ground_energy_density": "-1/3",
       "product_minimum": "0",
-      "full_trace_norm_bound": "2"
+      "ckmr_full_trace_norm_bound": "2",
+      "sharp_full_trace_norm_bound": "2"
     },
     {
       "sites": 4,
       "ground_energy_density": "-1/3",
       "product_minimum": "0",
-      "full_trace_norm_bound": "2"
+      "ckmr_full_trace_norm_bound": "2",
+      "sharp_full_trace_norm_bound": "2"
     },
     {
       "sites": 8,
       "ground_energy_density": "-1/7",
       "product_minimum": "0",
-      "full_trace_norm_bound": "2"
+      "ckmr_full_trace_norm_bound": "2",
+      "sharp_full_trace_norm_bound": "2"
     },
     {
       "sites": 16,
       "ground_energy_density": "-1/15",
       "product_minimum": "0",
-      "full_trace_norm_bound": "2"
+      "ckmr_full_trace_norm_bound": "2",
+      "sharp_full_trace_norm_bound": "1.28033008588991064330063327157863677946362695326635552744125490174652467942329013956889532537286559"
     },
     {
       "sites": 32,
       "ground_energy_density": "-1/31",
       "product_minimum": "0",
-      "full_trace_norm_bound": "1"
+      "ckmr_full_trace_norm_bound": "1",
+      "sharp_full_trace_norm_bound": "0.640165042944955321650316635789318389731813476633177763720627450873262339711645069784447662686432795"
     },
     {
       "sites": 63,
       "ground_energy_density": "-1/63",
       "product_minimum": "0",
-      "full_trace_norm_bound": "32/63"
+      "ckmr_full_trace_norm_bound": "32/63",
+      "sharp_full_trace_norm_bound": "0.3251631964164852427430179737342569598637782738454236260168266417134030931868673370333702413645372927"
     },
     {
       "sites": 128,
       "ground_energy_density": "-1/127",
       "product_minimum": "0",
-      "full_trace_norm_bound": "1/4"
+      "ckmr_full_trace_norm_bound": "1/4",
+      "sharp_full_trace_norm_bound": "0.1600412607362388304125791589473295974329533691582944409301568627183155849279112674461119156716081988"
     },
     {
       "sites": 256,
       "ground_energy_density": "-1/255",
       "product_minimum": "0",
-      "full_trace_norm_bound": "1/8"
+      "ckmr_full_trace_norm_bound": "1/8",
+      "sharp_full_trace_norm_bound": "0.08002063036811941520628957947366479871647668457914722046507843135915779246395563372305595783580409938"
     }
   ],
   "binary_ladders": [
@@ -61,6 +69,7 @@
       "minimum_nonzero_weight": 4,
       "largest_guaranteed_product_marginal": 3,
       "alice_entropy_bits": 4,
+      "flat_alice_entropy_bits": 8,
       "total_correlation_bits": 4
     },
     {
@@ -70,7 +79,18 @@
       "minimum_nonzero_weight": 8,
       "largest_guaranteed_product_marginal": 7,
       "alice_entropy_bits": 16,
+      "flat_alice_entropy_bits": 32,
       "total_correlation_bits": 16
     }
-  ]
+  ],
+  "bell_insertion": {
+    "q": 4294967296,
+    "input_dimension_power_of_two": 5268390106224805281791998,
+    "L": 160,
+    "source_eq_4_17_lower_estimate": "0.8026920477379588107531315468224965136184907669889207161012177826353156381294322437069273219474762461",
+    "source_eq_4_18_required_m_over_r": "331.1050863576317077830891383190629226570454197649143181089987685940300989271583628390471019429199034",
+    "noise_over_eta": "386.8853900817779268147198493620037842748490522086296611043392993637092835008260739295324263050791471",
+    "log2_formation_saving_lower_bound_bits": "-10536780212449610563584074.26439534899756711937532386993176054549035726565794239679981710862287106662",
+    "exact_dyadic_lower_bound_negative_exponent": 10536780212449610563584075
+  }
 }

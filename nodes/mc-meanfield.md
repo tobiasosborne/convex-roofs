@@ -2,15 +2,15 @@
 id: "mc-meanfield"
 title: "What a few sites can tell us about formation"
 status: "draft"
-depends: "[mc-ladder]{.node}, [sh-reference]{.node}, [bo-lastparticle]{.node}, [bo-formation]{.node}, [bo-limits]{.node}, [rf-duality]{.node}, [fd-fock]{.node}, [in-ecost]{.node}, [in-msw]{.node}."
+depends: "[mc-ladder]{.node}, [sh-reference]{.node}, [bo-lastparticle]{.node}, [bo-formation]{.node}, [bo-limits]{.node}, [rf-duality]{.node}, [fd-fock]{.node}, [in-definetti]{.node}, [in-ecost]{.node}, [in-msw]{.node}, [rb-formation]{.node}, [qb-formation]{.node}."
 source: "nodes/mc-meanfield.md"
 ---
 
-Eight rungs can carry a pure state in which Alice sees three independent fair bits on *any* three sites. Reading all eight gives her only four bits of entropy. A second pure state gives exactly the same density matrix on every three whole rungs and gives Alice eight bits. Statement 2 constructs both with real amplitudes. Repeating the construction at larger sizes hides half a bit per rung from any fixed number of sites.
+For some states, a product preparation costs strictly more per site than the true many-copy formation energy. Statement 4 derives this from the refereed results of Hastings and Shor. Two sites already suffice. Repeating independent pairs preserves the saving as the number $n$ of sites grows. The boson number $N$ used to read the entropy of a fixed block is a separate parameter.
 
-A pair energy averaged over a complete graph cannot tell these states apart. The formation cost can. A different example, from a quantum channel and its complex conjugate, makes the complete-graph product preparation strictly too expensive. The parameter taken large in this conclusion counts *sites*. The number of bosons used to read the entropy of a fixed block has a different limit.
+Why can a few sites miss the energy? On eight rungs Alice can see three independent fair bits on *any* three sites and only four bits of entropy on all eight. A second pure state gives exactly the same density matrix on every three whole rungs and gives Alice eight bits. Statement 2 constructs both with real amplitudes. Repeating the construction at larger sizes hides half a bit per rung from any fixed number of sites. An average of a fixed few-site observable cannot represent this interaction.
 
-**Status and provenance.** Draft deductions for review. The exchangeable-state bound, the channel violations and the additive classes below are literature inputs. The finite estimates, entropy comparison and flag calculation are given with their proofs. The finite checks at the end use a separate data file. No numerical solution of a nonadditive formation roof is used.
+**Status and provenance.** Revised after the first project review. An *exchangeable* state here is invariant under every permutation of the sites. The fair mixture of the two bit strings $01$ and $10$ is the smallest example with dependent sites. Statement 1 uses a finite theorem about such states. Statement 5 derives a conversion from a Bell-input entropy gap and gives a specified state conditional on an unverified preprint. The finite checks and the precision of the numerical bounds are recorded below.
 
 ## The complete graph
 
@@ -22,21 +22,14 @@ There are $n\ge k\ge1$ distinguished sites with space $\mathbb C^d$. The same He
 
 ::: {.statement title="1. Product powers, and mixtures at a prescribed mean"}
 
-Put $f(\sigma)=\operatorname{Tr}(h\sigma^{\otimes k})$, with $\sigma$ any one-site density matrix, including mixed ones. The unrestricted least energy density $e_n$ satisfies
+Put $f(\sigma)=\operatorname{Tr}(h\sigma^{\otimes k})$ for any one-site density matrix $\sigma$. Write $e_n(\gamma)$ for the least energy density at mean $\gamma$, and set
 $$
-0\le \min_\sigma f(\sigma)-e_n
- \le \|h\|_\infty\min\{2,4d^2k/n\}.
+f_{\rm cvx}(\gamma)=\min_{\int\sigma\,d\nu=\gamma}\int f(\sigma)\,d\nu,\qquad
+\epsilon_{n,k,d}=\min\{2,(2+\sqrt 2)(d^2-1)k/n\}.
 $$
-With the constraint in [H1]{.usehyp}, replace $\min f$ by the lower convex envelope
-$$
-f_{\rm cvx}(\gamma)=\min_{\int\sigma\,d\nu=\gamma}\int f(\sigma)\,d\nu .
-$$
-For $1\le k<n$ the error is at most $\|h\|_\infty$ times
-$$
-\min\left\{2,\;2k(k-1)\frac{d^2-1}{n+d^2-1}
-                   +\frac{4d^2k(k-1)}{n-1}\right\}.
-$$
-For $k=n$ the trivial factor $2$ suffices, and for $k=1$ the constrained error is zero. There is no dependence on the least eigenvalue of $\gamma$. The proposal that a single constrained power always suffices is false.
+Under [H1]{.usehyp}, $0\le f_{\rm cvx}(\gamma)-e_n(\gamma)\le\|h\|_\infty\epsilon_{n,k,d}$, uniformly in $\gamma$, including singular marginals. For $k=1$ the error is zero. Minimising over $\gamma$ gives the same bound on $\min_\sigma f(\sigma)-e_n$, where $e_n$ is the unrestricted minimum. A fixed mean can require a mixture of powers.
+
+This is a direct consequence of Christandl–König–Mitchison–Renner's finite de Finetti purification and the exact-mean rounding theorem of [bo-lastparticle]{.node}, Statements 1 and 4, written here as an energy estimate. [Lemma II.5](../refs/christandl-2006-one-and-a-half-finetti-quant-ph-0602130/paper.pdf) · [Sharp bound, Statement 4](bo-lastparticle-sharp.tex)
 
 :::
 
@@ -55,22 +48,22 @@ The energy and the mean marginal are invariant. After averaging, each marginal i
 
 ::: {.step #s2}
 
-Approximate the $k$-site density matrix.
+Purify the permutation-invariant state and round it with its one-site mean intact.
 
 ::: pf
 
-The finite de Finetti theorem says that after discarding sufficiently many sites of a permutation-invariant state, the remaining sites look like a mixture of independent identical preparations. The mixture may retain a common random label. Christandl–König–Mitchison–Renner, Thm. II.7, gives error $2d^2k/n$ in their **half** trace norm. Doubling gives the displayed full-norm constant. Here $\|h\|_\infty$ is the largest absolute eigenvalue, and the full trace norm is the sum of singular values. The change in the reading of $h$ is at most $\|h\|_\infty$ times this norm, and every such mixture has reading at least $\min f$. The distance between two density matrices is at most $2$. [Thm. II.7 and the convention before Thm. II.2](../refs/christandl-2006-one-and-a-half-finetti-quant-ph-0602130/paper.pdf)
+View the entries of $\sqrt\Gamma$ as a vector on the original sites and their conjugate copies. Its squared norm is $\operatorname{Tr}\Gamma=1$ and tracing out the conjugate copies recovers $\Gamma$. Simultaneously permuting both sets of sites fixes the vector. Regrouping each site with its auxiliary copy therefore gives a symmetric vector on $n$ sites of dimension $r=d^2$. This is the purification of Lemma II.5. A finite de Finetti theorem approximates a small marginal by a mixture of independent identical preparations. Here the last-particle construction measures $n-1$ sites and draws a ray from a pure decomposition of the remaining conditional state. Its mean equals the purified one-site marginal exactly. The sharp bound gives a full trace-norm error at most $\min\{2,(2+\sqrt2)(r-1)k/n\}$ for the $k$-site mixture, for all $1\le k\le n$, $n\ge2$. Trace out the auxiliary part of each ray to get a law of one-site states $\sigma$. Partial trace preserves the stated mean and contracts the full trace norm (test against observables tensored with the identity). For $k=1$ the two marginals agree, which also covers $n=1$. [bo-lastparticle]{.node}, Statement 1 and [Statement 4](bo-lastparticle-sharp.tex).
 
 :::
 :::
 
 ::: {.step #s3}
 
-Keep the one-site mean exact.
+Test the rounded marginal against the interaction and minimise.
 
 ::: pf
 
-Purify $\Gamma$ by writing $\sqrt\Gamma$ as a vector with matrix entries in the site basis and its conjugate. Its norm squared is $\operatorname{Tr}\Gamma=1$. A permutation acts on both indices by conjugation and fixes this vector. Regrouping each site with its auxiliary site gives a symmetric vector on $n$ copies of a $d^2$-dimensional space. [bo-lastparticle]{.node}, Statement 1, applied there, gives a law of rays with exactly the purified one-site marginal as mean, and the second displayed error for the $k$-site marginal. Trace the auxiliary system out of each ray to obtain a law of $\sigma$. Partial trace preserves the stated mean and contracts the full trace norm (test against $h\otimes I$). Testing against $h$ as in the previous step gives the constrained bound. This uses the purification in Lemma II.5 of the same reference.
+The full trace norm is the sum of singular values and $\|h\|_\infty$ is the largest absolute eigenvalue. Thus the change in the reading of $h$ is at most $\|h\|_\infty\epsilon_{n,k,d}$. The rounded reading $\int f(\sigma)\,d\nu$ is at least $f_{\rm cvx}(\gamma)$, while the mixtures in the first step give $e_n(\gamma)\le f_{\rm cvx}(\gamma)$. Minimising the uniform estimate over $\gamma$ gives the unrestricted claim because $\min_\gamma f_{\rm cvx}(\gamma)=\min_\sigma f(\sigma)$, attained by a point mass. As an independent unrestricted comparison, Christandl–König–Mitchison–Renner, Thm. II.7, gives $2d^2k/n$ in half trace norm, hence $4d^2k/n$ in the full norm. [Thm. II.7 and the convention before Thm. II.2](../refs/christandl-2006-one-and-a-half-finetti-quant-ph-0602130/paper.pdf)
 
 :::
 :::
@@ -87,7 +80,7 @@ For a qubit let $Z$ have eigenvalues $+1,-1$. With $h=-Z\otimes Z$, $\gamma=I/2$
 :::
 :::
 
-**Closest result.** Raggio–Werner, Theorems II.3 and II.4, give the thermodynamic pressure as a one-site variational problem and describe the limiting equilibrium states for a larger class of permutation-invariant Hamiltonians, including an auxiliary system. With trivial auxiliary system and tracial reference, sending inverse temperature to infinity gives the unrestricted ground-energy principle here (the entropy correction per site is bounded by $\log d$ divided by inverse temperature, in consistent units). Statement 1 gives its fixed-$k$ finite-size version and imposes an exact mean. Lewin–Nam–Rougerie, Thm. 2.1, Eq. (2.7), is the related bosonic approximation. The abstract of Fannes–Spohn–Verbeure’s *Equilibrium states for mean field models* describes limiting Gibbs and equilibrium states and applies the result to the Dicke maser model. Its full text could not be retrieved. [Raggio–Werner, pp. 984–985](../refs/raggio-1989-general-mean-field/paper.pdf) · [Lewin–Nam–Rougerie](../refs/lewin-2013-definetti-bosonic-1310.2200/paper.pdf)
+**Closest result.** Raggio–Werner, Thms. II.3–II.4, reduce a larger class of permutation-invariant systems at positive temperature to a one-site optimisation and describe the states that attain it in the limit. Our zero-temperature corollary takes their reference state proportional to the identity and their auxiliary space one-dimensional. At inverse temperature $\beta$ the entropy term changes the energy per site by at most $\log d/\beta$ in consistent units, which tends to zero as $\beta\to\infty$. Their Thm. II.6 concerns functions of empirical means (averages of observables across the sites). In Statement 1 it is the *expected* one-site density matrix that is prescribed. Lewin–Nam–Rougerie give a related finite-size bosonic approximation. The abstract of Fannes–Spohn–Verbeure describes equilibrium states at positive temperature for mean-field models including the Dicke maser model. Only their abstract was available. [Raggio–Werner, §II](../refs/raggio-1989-general-mean-field/paper.pdf) · [Lewin–Nam–Rougerie, Thm. 2.1, Eq. (2.7)](../refs/lewin-2013-definetti-bosonic-1310.2200/paper.pdf)
 
 ## The energy that the ladder minimises
 
@@ -153,6 +146,8 @@ Write a basis of $C$ as the rows of a binary matrix and choose $n/2$ independent
 :::
 :::
 :::
+
+![On either eight-rung ladder the shaded three logical rungs have state $(I/2)^{\otimes3}$. Any three rungs give the same reading. The upper rail is Alice's. Reading her whole rail distinguishes the two entropy values.](runs/mc-meanfield/eight-rung-window.svg){#fig-eight-rung-window}
 
 ## A truncation that can be minimised
 
@@ -225,7 +220,7 @@ On a product ray the entropy on $J$ is the sum of its local entropies. Each posi
 :::
 :::
 
-**Which truncations obey Statement 1?** Any linear pair or $k$-site observable averaged over all subsets does, with the value in Statement 1. A polynomial cost in the matrix entries of a $k$-site density matrix can be made such a reading on a fixed number $L$ of replicas per site: each monomial of degree $l\le L$ is a linear reading on $l$ tensor copies, padded by identities. Polynomial approximation of $-x\log_2 x$ on $[0,1]$ followed by tracing gives uniform approximations to each fixed-dimensional marginal entropy. In the enlarged space Statement 1 applies to the ordinary unconstrained Hamiltonian or its one-site constrained version. The replicated preparations have additional constraints, so their truncated roof value follows from Statement 3, not from dropping those constraints.
+**Which truncations obey Statement 1?** Any linear pair or $k$-site observable averaged over all subsets does, with the value in Statement 1. A polynomial cost in the matrix entries of a $k$-site density matrix can be made such a reading on a fixed number $L$ of replicas per site: each monomial of degree $l\le L$ is a linear reading on $l$ tensor copies, padded by identities. Polynomial approximation of $-x\log_2 x$ on $[0,1]$ followed by tracing gives uniform approximations to each fixed-dimensional marginal entropy. For a prepared block ray $\Psi$ the resulting observable is linear in $P_\Psi^{\otimes L}$. A feasible law fixes $\int P_\Psi\,d\mu=\rho^{\otimes n}$, whereas the reading uses $\int P_\Psi^{\otimes L}\,d\mu$ with the *same ray* in every replica. An arbitrary enlarged-site state with a prescribed one-site mean need not arise this way. Statement 3 treats the preparation constraint directly.
 
 There are two distinct senses of correlation order. Statement 2 precludes uniform fixed-order recovery of the full density. Statement 3 shows that this specified sequence of uniformly sampled fixed-order truncations loses any limiting binding. Yet once $F_2<2E_F$ one may repeat independent *pairs* forever and retain the same positive saving per site. Even randomising the pairing with its label retained leaves this saving. Thus positive binding does not require entanglement in blocks of diverging size. A uniformly sampled pair lands in the same prescribed block with probability $1/(n-1)$ for even $n$.
 
@@ -233,7 +228,7 @@ There are two distinct senses of correlation order. Statement 2 precludes unifor
 
 ::: {.statement title="4. A local flag converts any unlike-pair violation"}
 
-There exist finite bipartite states $\alpha,\beta$ with $\Delta=E_F(\alpha)+E_F(\beta)-E_F(\alpha\otimes\beta)>0$. After padding their local spaces and putting their fair flag on Alice, the single state $\omega$ satisfies
+Unconditionally, by the refereed theorems of Hastings and Shor, there exist finite bipartite states $\alpha,\beta$ with $\Delta=E_F(\alpha)+E_F(\beta)-E_F(\alpha\otimes\beta)>0$. After padding their local spaces and putting their fair flag on Alice, the single state $\omega$ satisfies
 $$
 b(\omega)\ \ge\ b_2(\omega)\ \ge\ \Delta/4>0.
 $$
@@ -292,14 +287,15 @@ Divide by two to obtain $b_2$. The cost formula $E_C=\inf_n F_n/n$ gives $b\ge b
 :::
 :::
 
-**Which state, and which dimensions?** Write $W:\mathbb C^s\to A\otimes B$ for the channel isometry with Alice its output. For a Bell input on two copies of the input space, the two rung marginals of the dilated pure state are the normalised range projections $WW^\dagger/s$ and $\bar W\bar W^\dagger/s$ for a conjugate pair. Each one-site roof is at least the corresponding minimum output entropy, since every pure vector in a decomposition is in the image. When the Bell output entropy is below the sum of the two minima, the pure state therefore violates strong superadditivity, the inequality that its cost be at least the sum of its two marginal roofs. Pomeransky's theorem in §IV, Eqs. (33)–(34), shows that equality on the **product of those particular marginals** would imply strong superadditivity on this pure state. Thus the range projections themselves can be used in Statement 4. When the violating Bell test uses identical channels, one can take the same isometry twice and obtain identical marginals directly. In quant-ph/0206148, Matsumoto–Shimono–Winter identify in Thm. 1, Eq. (7) and its proof the roof on the isometry image with the minimum average channel entropy at a fixed average input. [Pomeransky](../refs/pomeransky-2003-strong-additivity-quant-ph-0305056/paper.pdf) · [Matsumoto–Shimono–Winter](../refs/matsumoto-2002-additivity-holevo-eof-quant-ph-0206148/paper.pdf)
+**Which state, and which dimensions?** Write $J:\mathbb C^s\to A\otimes B$ for the channel isometry with Alice its output. For a Bell input on two copies of the input space, the two rung marginals of the dilated pure state are the normalised range projections $JJ^\dagger/s$ and $\bar J\bar J^\dagger/s$ for a conjugate pair. Each one-site roof is at least the corresponding minimum output entropy, since every pure vector in a decomposition is in the image. When the Bell output entropy is below the sum of the two minima, the pure state therefore violates strong superadditivity, the inequality that its cost be at least the sum of its two marginal roofs. Pomeransky's theorem in §IV, Eqs. (33)–(34), shows that equality on the **product of those particular marginals** would imply strong superadditivity on this pure state. Thus the range projections themselves can be used in Statement 4. When the violating Bell test uses identical channels, one can take the same isometry twice and obtain identical marginals directly. In quant-ph/0206148, Matsumoto–Shimono–Winter identify in Thm. 1, Eq. (7) and its proof the roof on the isometry image with the minimum average channel entropy at a fixed average input. [Pomeransky](../refs/pomeransky-2003-strong-additivity-quant-ph-0305056/paper.pdf) · [Matsumoto–Shimono–Winter](../refs/matsumoto-2002-additivity-holevo-eof-quant-ph-0206148/paper.pdf)
 
 **Published estimates and later preprints (cited, not computed here).** Logs in this paragraph taken from natural-log channel estimates are converted into bits by division by $\ln 2$. The dimensions refer to one channel. In the cited sources $S_{\min}$ means the least output entropy of that channel.
 
-- Hastings takes a mixture of $D$ randomly chosen unitaries in dimension $s$, with $s$ sufficiently large after $D$. Eqs. (10)–(11) give a Bell-input deficit at least $(\ln D/D-2\delta S_{\max})/\ln2$, where $\delta S_{\max}=c_1/D+\operatorname{poly}(D)O(\sqrt{\ln s/s})$ in nats. The environment can have dimension $D$ and the flagged rung dimensions can be taken as $2s$ by $D$. There is positive probability of a violation. Fukuda–King–Moser, Prop. 3, use the sufficient one-use threshold in Eq. (2.15). They bound the least number of terms meeting it by $d_{\min}<3.9\cdot10^4$ and the least matrix size meeting it by $n_{\min}<7.8\cdot10^{32}$, optimising each separately. Their supremal channel deficit exceeds $9.5\cdot10^{-6}/\ln2$ bits. [Hastings, Thm. 1](../refs/hastings-2008-superadditivity-0809.3972/paper.pdf) · [Fukuda–King–Moser, Prop. 3](../refs/fukuda-2009-hastings-0905.3697/paper.pdf)
+- Hastings takes a mixture of $D$ randomly chosen unitaries in dimension $s$, with $s$ sufficiently large after $D$. Eqs. (10)–(11) give a Bell-input deficit at least $(\ln D/D-2\delta S_{\max})/\ln2$, where $\delta S_{\max}=c_1/D+\operatorname{poly}(D)O(\sqrt{\ln s/s})$ in nats. The environment can have dimension $D$ and the flagged rung dimensions can be taken as $2s$ by $D$. There is positive probability of a violation. Fukuda–King–Moser, Prop. 3, use the sufficient one-use threshold in the definitions of $d_{\min},n_{\min}$ immediately preceding Eq. (2.15). They bound the least number of terms meeting it by $d_{\min}<3.9\cdot10^4$ and the least matrix size meeting it by $n_{\min}<7.8\cdot10^{32}$, optimising each separately. Their supremal channel deficit exceeds $9.5\cdot10^{-6}/\ln2$ bits. [Hastings, Thm. 1](../refs/hastings-2008-superadditivity-0809.3972/paper.pdf) · [Fukuda–King–Moser, Prop. 3](../refs/fukuda-2009-hastings-0905.3697/paper.pdf)
 - Brandão–Horodecki, Thm. I, Eqs. (10)–(12), take output size $q$ and an input/environment size tending to infinity at fixed $q$. Their lower bound is $(\ln q-2c)/(q\ln2)$ bits with probability tending to one, and one may use $c=1333$. Aubrun–Szarek–Werner, Thm. 1 and Prop. 3, use a random isometry from dimension $c q^2$ into $q$ by $Cq^2$ for suitable universal constants. The comparison below Eq. (7) gives a saving at least of order $(\ln q)/q$ at large $q$. [Brandão–Horodecki](../refs/brandao-2009-elementary-hastings-0907.3210/paper.pdf) · [Aubrun–Szarek–Werner](../refs/aubrun-2010-hastings-1003.4925/paper.pdf)
-- Belinschi–Collins–Nechita, Thms. 1.2 and 6.3, reach output size $183$ in their asymptotic random-isometry/Bell test. A different parameter regime approaches one bit. Leung–Lovitz–Nechita–Wu, Prop. VI.1 and Appendix C (preprint), obtain output size $182$ in a different random ensemble, with a limiting Bell comparison exceeding $477/(10^6\ln2)$ bits. Neither threshold is a universal lower bound. [Belinschi–Collins–Nechita](../refs/belinschi-2013-one-bit-1305.1567/paper.pdf) · [Leung et al.](../refs/leung-2026-output-2607.15210/paper.pdf)
-- **A deterministic example is now available.** Shou–Gorshkov, Thm. 1.1 and Props. 4.2–4.3 (September 2026 preprint), specify a deterministic channel with input dimension $d_0=3\cdot2^{5268390106224805281791998}$, output dimension $q=2^{32}$ and two **identical** uses. Its Bell witness saves more than $g_0=3/(2^{34}\ln2)$ bits against twice its minimum. Their stronger Thm. 1.3, Eq. (1.7), obtains arbitrarily large **channel** gaps with larger dimensions. Their matrices are defined by formula, far too large to assemble here. Shor’s equivalence gives existence of a formation deficit. Statement 5 gives a quantitative conversion. [Shou–Gorshkov, Eqs. (1.3)–(1.7), (4.15)–(4.19)](../refs/shou-2026-constructive-2609.23946/paper.pdf)
+- Belinschi–Collins–Nechita, Thms. 1.2 and 6.3, reach output size $183$ in their asymptotic random-isometry/Bell test. A different parameter regime approaches one bit. Leung–Lovitz–Nechita–Wu, Prop. VI.1 and Appendix C (cited preprint, not verified here), obtain output size $182$ in a different random ensemble, with a limiting Bell comparison exceeding $477/(10^6\ln2)$ bits. Neither threshold is a universal lower bound. [Belinschi–Collins–Nechita](../refs/belinschi-2013-one-bit-1305.1567/paper.pdf) · [Leung et al.](../refs/leung-2026-output-2607.15210/paper.pdf)
+- Two August 2026 papers give deterministic algorithms (cited preprints, not verified here). Lovitz–Wu, Thm. 4.8 and Cor. 4.9, fix output and rank parameters with a positive limiting gap. For every sufficiently large size parameter $M$, their algorithm produces in polynomial time a permutation-based channel violating minimum-output additivity with its conjugate. Remark 4.10 distinguishes that algorithm from Thm. 4.13's finite existence bound, obtained by a random tail estimate. Zhen–Zhu–Chen–Wang, Thm. 2.1, fix $K$ and rational $\delta>0$ with $\ln K>2(3+\delta)^2$. Given sufficiently large $M$, their algorithm produces in polynomial time $K$ permutations of $M'=M+o(M)$ letters defining a real channel from dimension $M'-1$ to $K$. Two identical uses save at least $(\ln K-2(3+\delta)^2)/(K\ln 2)$ bits of minimum output entropy. Neither algorithm supplies its starting threshold. [Lovitz–Wu, Cor. 4.9, Remark 4.10](../refs/lovitz-2026-permutations-2608.25961/paper.pdf) · [Zhen–Zhu–Chen–Wang, Thm. 2.1](../refs/zhen-2026-deterministic-2608.31081/paper.pdf)
+- In September 2026 Shou–Gorshkov gave a channel by formula. **Conditional on their Thm. 1.1 and the Bell-input comparison in Props. 4.2–4.3** (cited preprint, not verified here), its two identical uses save more than $g_0=3/(2^{34}\ln2)$ bits at the Bell input against twice the one-use minimum. The output dimension is $q=2^{32}$ and the input dimension is $d_0=3\cdot2^E$, where $E=5268390106224805281791998$. We read those statements, identified the Bell input in Eqs. (4.8)–(4.9), and checked the parameter arithmetic in Eqs. (4.15)–(4.19). The proof of the §3 estimates has not been checked in this project. The August–September preprints qualify the brief's claim that only random constructions are known. The unconditional formation result is Statement 4. [Shou–Gorshkov, Thm. 1.1 and §4](../refs/shou-2026-constructive-2609.23946/paper.pdf)
 
 ::: {.hyp #H3}
 
@@ -307,14 +303,14 @@ Let $\Lambda$ map $d$ input dimensions to $q$ output dimensions and suppose ever
 
 :::
 
-::: {.statement title="5. An explicit identical-state formation bound from a Bell witness"}
+::: {.statement title="5. A Bell-input gap gives a formation bound for identical states"}
 
-Under [H3]{.usehyp}, for any isometry $W$ implementing $\Lambda$, the state $\omega=W(I/d)W^\dagger$ obeys
+Under [H3]{.usehyp}, for any isometry $J$ implementing $\Lambda$, the state $\omega=J(I/d)J^\dagger$ obeys
 $$
 2 E_F(\omega)-E_F(\omega^{\otimes2})\ \ge\ \frac{g^2}{2Ld^2},
 \qquad b(\omega)\ge b_2(\omega)\ge\frac{g^2}{4Ld^2}.
 $$
-For the preceding explicit channel $\Phi$, take $\Lambda(X)=(1-\eta)\Phi(X)+\eta\operatorname{Tr}(X)I/q$, $\eta=2^{-128}$, $d=d_0$, $g=g_0/2$, $L=160$. Alice has dimension $q$ and Bob may be taken to have dimension $dq$. This is an analytic lower bound for a specified state. The optimal roof and the smallest size giving binding are undetermined.
+**Conditional example and what is explicit.** Assume Shou–Gorshkov Thm. 1.1 and its Bell-input form in Props. 4.2–4.3 (unrefereed preprint, proof not verified here). Their formula for $\Phi$ gives $\Lambda(X)=(1-\eta)\Phi(X)+\eta\operatorname{Tr}(X)I/q$ with $\eta=2^{-128}$, $d=d_0$, $g=g_0/2$ and $L=160$. The construction in the last step then gives by formula a state $\omega=J(I/d)J^\dagger$ on $\mathbb C^q\otimes\mathbb C^{dq}$. At these dimensions its matrices cannot be assembled in practice. Its optimal ensemble, $E_F(\omega)$, $b(\omega)$ and the least violating dimensions remain unknown. The chain certifies $b_2(\omega)\ge B=g^2/(4Ld^2)$ bits conditional on the cited result. Numerically, $\log_2 B\simeq-1.05367802124496105636\cdot10^{25}$. A conservative exact lower bound is $b_2(\omega)>2^{-10536780212449610563584075}$ bits. Indeed $B=2^{-(2E+70)}/[640(\ln 2)^2]$ and $640(\ln2)^2<512$ since $e^{3/4}>1+3/4+(3/4)^2/2>2$. The factor $d^{-2}$ comes from the mean constraint. If an ensemble of $I/d^2$ assigns weight $p$ to the Bell ray, then $I/d^2-pP\ge0$, so $p\le1/d^2$. [Shou–Gorshkov, Thm. 1.1 and Props. 4.2–4.3](../refs/shou-2026-constructive-2609.23946/paper.pdf) · [100-digit calculation](../runs/mc-meanfield/checks.json)
 
 :::
 
@@ -322,33 +318,44 @@ For the preceding explicit channel $\Phi$, take $\Lambda(X)=(1-\eta)\Phi(X)+\eta
 
 ::: {.step #p5-s1}
 
-Bound the cost of any nearby pure input using an optimal ensemble.
+Pull ensembles back to input space, for one use and for two.
 
 ::: pf
 
-Write $F=E_F(\omega)$ and take a finite optimal ensemble of unit input vectors $v_i$ with weights $p_i$ and mean $I/d$. Write $\tau_i=\Lambda(P_{v_i})$. On input space let $W_0$ be a Hermitian matrix supporting the roof at $I/d$. Its expectation is below the cost on every pure vector and $\operatorname{Tr}W_0/d=F$. It exists because the mean is interior and the roof finite ([rf-duality]{.node}, supporting-plane statement). Every optimal atom is a contact. Define $Q_i=\Lambda^*(-\log_2\tau_i)$, where the adjoint moves an output observable back to the input without changing its expectation. For every $v$, nonnegativity of relative entropy (the inequality $\operatorname{Tr}\sigma(\log\sigma-\log\tau)\ge0$ for states, with $\tau>0$) gives $S(\Lambda(P_v))\le\langle v|Q_i|v\rangle$, with equality at $v_i$. Thus $Q_i-W_0$ is positive and kills $v_i$. Also $0\le Q_i\le L I$. The same cross-entropy bound at a product output uses $Q_{ij}=Q_i\otimes I+I\otimes Q_j$, since the logarithm of a tensor product is a sum. In particular $0\le Q_{ij}\le 2LI$.
+For any input state $\sigma$, every positive-weight ray in a decomposition of $J\sigma J^\dagger$ belongs to the range of $J$ because testing the mean against its orthogonal complement gives a sum of nonnegative terms equal to zero. Applying $J^\dagger$ to each ray gives an ensemble of $\sigma$, and applying $J$ is the inverse operation. A ray $Jv$ has Alice state $\Lambda(P_v)$. Hence $E_F(J\sigma J^\dagger)$ is the least average of $S(\Lambda(P_v))$ at mean $\sigma$. With $J^{\otimes2}$ the same proof gives the two-use identity, in particular at mean $I/d^2$ for $\omega^{\otimes2}$. This is the ensemble correspondence in the proof of Matsumoto–Shimono–Winter, Thm. 1. [Eq. (7) and proof](../refs/matsumoto-2002-additivity-holevo-eof-quant-ph-0206148/paper.pdf)
 
 :::
 :::
 
 ::: {.step #p5-s2}
 
-Insert a Bell ray into a feasible two-site preparation.
+Bound the cost of any nearby pure input using an optimal ensemble.
 
 ::: pf
 
-Set $R=I/d^2$, $K=I-aP$, $0\le a\le1$. Use the unnormalised rays $K(v_i\otimes v_j)$ with their original weights $p_ip_j$ (squared norm becomes part of the weight). They have mean $KRK=R-(2a-a^2)P/d^2$. Fill the missing weight with the Bell ray. Both the filter and the rays here act on input space, and $W^{\otimes2}$ carries this ensemble to one of $\omega^{\otimes2}$.
+Write $F=E_F(\omega)$ and take a finite optimal ensemble of unit input vectors $v_i$ with weights $p_i$ and mean $I/d$. Write $\tau_i=\Lambda(P_{v_i})$. On input space let $W$ be the normalised supporting witness at $I/d$. Its expectation is below the cost on every pure vector and $\operatorname{Tr}W/d=F$. It exists because the mean is interior and the roof finite ([rf-duality]{.node}, supporting-plane statement). In the dictionary convention $e(W)=\min_v\{S(\Lambda(P_v))-\langle v|W|v\rangle\}=0$, and every optimal atom lies in its equality set $\mathcal C(W)$. Define $Q_i=\Lambda^*(-\log_2\tau_i)$, where the adjoint moves an output observable back to the input without changing its expectation. For every $v$, nonnegativity of relative entropy (the inequality $\operatorname{Tr}\sigma(\log\sigma-\log\tau)\ge0$ for states, with $\tau>0$) gives $S(\Lambda(P_v))\le\langle v|Q_i|v\rangle$, with equality at $v_i$. Thus $Q_i-W$ is positive and kills $v_i$. Also $0\le Q_i\le L I$. The same cross-entropy bound at a product output uses $Q_{ij}=Q_i\otimes I+I\otimes Q_j$, since the logarithm of a tensor product is a sum. In particular $0\le Q_{ij}\le 2LI$.
 
 :::
 :::
 
 ::: {.step #p5-s3}
 
+Insert a Bell ray into a feasible two-site preparation.
+
+::: pf
+
+Set $R=I/d^2$, $K=I-aP$, $0\le a\le1$. Use the unnormalised rays $K(v_i\otimes v_j)$ with their original weights $p_ip_j$ (squared norm becomes part of the weight). They have mean $KRK=R-(2a-a^2)P/d^2$. Fill the missing weight with the Bell ray. Both the filter and the rays here act on input space, and $J^{\otimes2}$ carries this ensemble to one of $\omega^{\otimes2}$.
+
+:::
+:::
+
+::: {.step #p5-s4}
+
 Estimate the resulting average entropy.
 
 ::: pf
 
-Write $u_{ij}=v_i\otimes v_j$ and $H=W_0\otimes I+I\otimes W_0$. The filtered contribution is at most the weighted sum of $\langle u_{ij}|KQ_{ij}K|u_{ij}\rangle$, by the first step applied to normalised filtered vectors and then multiplied by their weights. The constant term is $2F$. For the linear term $Q_{ij}u_{ij}=Hu_{ij}$, hence its average is $-2a\,\operatorname{Re}\operatorname{Tr}(RHP)=-4aF/d^2$, using the Bell ray's maximally mixed marginals. The quadratic term is at most $2La^2\operatorname{Tr}(RP)=2La^2/d^2$. Denote the added ray's entropy by $s_*$. Its contribution is $(2a-a^2)s_*/d^2$. Since $2F-s_*\ge 2S_{\min}(\Lambda)-s_*\ge g$, the saving is at least $(2ag-2La^2)/d^2$. Taking $a=g/(2L)\le1$ gives the bound.
+Write $u_{ij}=v_i\otimes v_j$ and $W_\Sigma=W\otimes I+I\otimes W$. The filtered contribution is at most the weighted sum of $\langle u_{ij}|KQ_{ij}K|u_{ij}\rangle$, by the cross-entropy bound in the second step applied to normalised filtered vectors and then multiplied by their weights. The constant term is $2F$. For the linear term $Q_{ij}u_{ij}=W_\Sigma u_{ij}$, hence its average is $-2a\,\operatorname{Re}\operatorname{Tr}(RW_\Sigma P)=-4aF/d^2$, using the Bell ray's maximally mixed marginals. The quadratic term is at most $2La^2\operatorname{Tr}(RP)=2La^2/d^2$. Denote the added ray's entropy by $s_*$. Its contribution is $(2a-a^2)s_*/d^2$. Since $2F-s_*\ge 2S_{\min}(\Lambda)-s_*\ge g$, the saving is at least $(2ag-2La^2)/d^2$. Taking $a=g/(2L)\le1$ gives the bound.
 
 :::
 :::
@@ -359,7 +366,7 @@ The small extra noise makes the constants finite.
 
 ::: pf
 
-Mixing a state with $I/q$ can only increase its entropy. At two sites expand the two independent noise choices into four branches. Their label entropy is $2h_2(\eta)$ and the total probability of any noise is at most $2\eta$, with output entropy at most $2\log_2 q$. Thus the Bell reading increases by at most $2h_2(\eta)+4\eta\log_2 q\le 388\eta<g_0/2$, using $h_2(\eta)\le\eta\log_2(e/\eta)$. The one-site eigenvalue floor and the specified $g,L$ follow. To construct $W$ without choosing unknown optimal states, form the positive matrix with blocks $\Lambda(|i\rangle\langle j|)$ (the channel's Choi matrix). Reshape columns of its positive square root into $q$ by $d$ matrices $K_l$ so that $\Lambda(X)=\sum_l K_l X K_l^\dagger$. Then $Wv=\sum_l K_l v\otimes |l\rangle$ is an isometry by trace preservation. It uses at most $dq$ labels. Only the proof of its cost bound uses an optimal ensemble. The conversion of a Bell deficit into this lower bound is a draft deduction here, following the supporting-plane idea of Shor §6 and Pomeransky §IV.
+Mixing a state with $I/q$ can only increase its entropy. At two sites expand the two independent noise choices into four branches. Their label entropy is $2h_2(\eta)$ and the total probability of any noise is at most $2\eta$, with output entropy at most $2\log_2 q$. Thus the Bell reading increases by at most $2h_2(\eta)+4\eta\log_2 q\le 388\eta<g_0/2$, using $h_2(\eta)\le\eta\log_2(e/\eta)$. The one-site eigenvalue floor and the specified $g,L$ follow. To construct $J$ without choosing unknown optimal states, form the positive matrix with blocks $\Lambda(|i\rangle\langle j|)$ (the channel's Choi matrix). Reshape columns of its positive square root into $q$ by $d$ matrices $K_l$ so that $\Lambda(X)=\sum_l K_l X K_l^\dagger$. Then $Jv=\sum_l K_l v\otimes |l\rangle$ is an isometry by trace preservation. It uses at most $dq$ labels. Only the proof of its cost bound uses an optimal ensemble. The conversion of a Bell deficit into this lower bound is a draft deduction here, following the supporting-plane idea of Shor §6 and Pomeransky §IV.
 
 :::
 :::
@@ -369,11 +376,11 @@ Mixing a state with $I/q$ can only increase its entropy. At two sites expand the
 
 ::: {.statement title="6. The one-site supporting plane tests additivity at a given state"}
 
-Work on $V=\operatorname{supp}\rho$. Let $H$ satisfy $\langle v|H|v\rangle\le s(v)$ for all unit $v\in V$ and $\operatorname{Tr}H\rho=E_F(\rho)$. Such a supporting plane exists by [rf-duality]{.node}, Statement 3. For each fixed $n$, $F_n=nE_F(\rho)$ if and only if every unit $\Psi\in V^{\otimes n}$ with rung marginals $\tau_j$ satisfies
+Work on $V=\operatorname{supp}\rho$. The unique normalised witness $W$ satisfies $\langle v|W|v\rangle\le s(v)$ for all unit $v\in V$ and $\operatorname{Tr}(W\rho)=E_F(\rho)$. In dictionary notation $e(W)=0$ and $\mathcal C(W)$ consists of the rays attaining equality. Existence and uniqueness follow from [rf-duality]{.node}, Statements 3–4, and differentiability of the pure-state entropy proved in the second step below. For each fixed $n$, $F_n=nE_F(\rho)$ if and only if every unit $\Psi\in V^{\otimes n}$ with rung marginals $\tau_j$ satisfies
 $$
-T(\Psi)\le\sum_j\bigl[S_j(\Psi)-\operatorname{Tr}(H\tau_j)\bigr].
+T(\Psi)\le\sum_j\bigl[S_j(\Psi)-\operatorname{Tr}(W\tau_j)\bigr].
 $$
-In particular, the stronger support condition obtained by replacing $\operatorname{Tr}(H\tau_j)$ by $E_F(\tau_j)$ suffices for all states on that support. This test involves block rays of every size to conclude $b=0$. It is not a classification by one-site dimension.
+In particular, the stronger support condition obtained by replacing $\operatorname{Tr}(W\tau_j)$ by $E_F(\tau_j)$ suffices for all states on that support. The witness is the one-site mean-field potential, the Lagrange multiplier for fixing the rung state. Mean field is exact at $n$ sites precisely when no block ray costs less than its expectation of $\sum_jW_j$. This summed witness is forced by the one-site optimum. To conclude $b=0$ the condition must hold at every size.
 
 :::
 
@@ -385,7 +392,7 @@ Integrate the proposed inequality.
 
 ::: pf
 
-Subtract $T$ from the sum of the $S_j$. The resulting statement is $s(\Psi)\ge\langle\Psi|\sum_j H_j|\Psi\rangle$. Integration over any preparation with mean $\rho^{\otimes n}$ gives $F_n\ge nE_F(\rho)$. The reverse bound is the product preparation. A one-site supporting plane lies below the entire roof by averaging its pure bound.
+Subtract $T$ from the sum of the $S_j$. The resulting statement is $s(\Psi)\ge\langle\Psi|\sum_j W_j|\Psi\rangle$. Integration over any preparation with mean $\rho^{\otimes n}$ gives $F_n\ge nE_F(\rho)$. The reverse bound is the product preparation. A one-site supporting plane lies below the entire roof by averaging its pure bound.
 
 :::
 :::
@@ -396,7 +403,7 @@ At a contact, the entropy fixes the action of its supporting matrix.
 
 ::: pf
 
-For a normalised ray $v$ with coefficient matrix $X$, put $\tau=XX^\dagger$. Define $B(v)=(-\log_2\tau)\otimes I$ on its occupied Alice space, setting the logarithm to zero on the kernel here. At a contact of a supporting matrix $H$, one has $Hv=\Pi_V B(v)v$. Indeed the normalised variation in a direction $u\perp v$ has entropy derivative $2\operatorname{Re}\langle u|B(v)v\rangle$. For positive eigenvalues this follows by differentiating $-\operatorname{Tr}\tau\log_2\tau$. The constant term drops by trace preservation. At a zero singular value of $X$ the perturbed singular value is $O(|t|)$ by the operator-norm perturbation bound, so its entropy contribution is $O(t^2|\log |t||)=o(|t|)$. Equivalently one can smoothly extend $-x\log_2 x$ below half the smallest positive eigenvalue, taking value and derivative zero at the origin, and use the usual trace derivative on that extension. The derivative of the contact difference vanishes along $u$ and $iu$, and its value along $v$ vanishes as well. This gives the vector equality. This is Pomeransky's contact equation (26)–(31) on the support. [Pomeransky, §III](../refs/pomeransky-2003-strong-additivity-quant-ph-0305056/paper.pdf)
+For a normalised ray $v$ with coefficient matrix $X$, put $\tau=XX^\dagger$. Define $B(v)=(-\log_2\tau)\otimes I$ on its occupied Alice space, setting the logarithm to zero on the kernel here. At a contact of a supporting matrix $W$, one has $Wv=\Pi_V B(v)v$. Indeed the normalised variation in a direction $u\perp v$ has entropy derivative $2\operatorname{Re}\langle u|B(v)v\rangle$. For positive eigenvalues this follows by differentiating $-\operatorname{Tr}\tau\log_2\tau$. The constant term drops by trace preservation. At a zero singular value of $X$ the perturbed singular value is $O(|t|)$ by the operator-norm perturbation bound, so its entropy contribution is $O(t^2|\log |t||)=o(|t|)$. Equivalently one can smoothly extend $-x\log_2 x$ below half the smallest positive eigenvalue, taking value and derivative zero at the origin, and use the usual trace derivative on that extension. The derivative of the contact difference vanishes along $u$ and $iu$, and its value along $v$ vanishes as well. This gives the vector equality. This is Pomeransky's contact equation (26)–(31) on the support. [Pomeransky, §III](../refs/pomeransky-2003-strong-additivity-quant-ph-0305056/paper.pdf)
 
 :::
 :::
@@ -407,7 +414,7 @@ Additivity makes the sum of the one-site planes a global lower bound.
 
 ::: pf
 
-Take an optimal one-site ensemble with positive weights. Its rays span $V$, since its mean has range $V$. If $F_n=nE_F$, their independently weighted products form an optimal block ensemble. A block supporting matrix $H^{(n)}$ exists on $V^{\otimes n}$ and has contact at each product of those rays. On such a product $v_1\otimes\cdots\otimes v_n$, the logarithm of its Alice state on the occupied space is the sum of the local logarithms. By the contact equation, $H^{(n)}$ acts there exactly as $\sum_j H_j$. Projection onto $V^{\otimes n}$ gives the local compressions. The products span, so the two matrices agree everywhere. A block supporting plane is feasible on every block ray, giving necessity. This is the fixed-state, $n$-site version of the supporting-plane argument in Shor, §6, and Pomeransky, §IV.
+Take an optimal one-site ensemble with positive weights. Its rays span $V$, since its mean has range $V$. If $F_n=nE_F$, their independently weighted products form an optimal block ensemble. A block supporting matrix $W^{(n)}$ exists on $V^{\otimes n}$ and has contact at each product of those rays. On such a product $v_1\otimes\cdots\otimes v_n$, the logarithm of its Alice state on the occupied space is the sum of the local logarithms. By the contact equation, $W^{(n)}$ acts there exactly as $\sum_j W_j$. Projection onto $V^{\otimes n}$ gives the local compressions. The products span, so the two matrices agree everywhere. A block supporting plane is feasible on every block ray, giving necessity. This is the fixed-state, $n$-site argument of Shor §6 and Pomeransky §IV on the occupied space, as in Pomeransky's remark before Eq. (45). Holevo–Shirokov, Prop. 3 (cited preprint, not verified here), give the equal mixture of the Bell ray $(|00\rangle+|11\rangle)/\sqrt2$ and $|01\rangle$ as a rank-two qubit-pair state with no whole-space witness. [Pomeransky, §IV](../refs/pomeransky-2003-strong-additivity-quant-ph-0305056/paper.pdf) · [Holevo–Shirokov, Prop. 3](../refs/holevo-2026-supporting-affine-eof-2608.27363/paper.pdf)
 
 :::
 :::
@@ -415,7 +422,7 @@ Take an optimal one-site ensemble with positive weights. Its rays span $V$, sinc
 
 ::: {.statement title="7. Three ways to pay for the correlations"}
 
-The stronger condition of Statement 6 holds for supports with an entanglement-breaking partial trace, and for products of the antisymmetric supports $\bigwedge^{d-1}\mathbb C^d$ with the one-particle versus remaining-particles cut ($d\ge3$). There is also a state-specific test using additive minimum output entropy. The three mechanisms give $b=0$ for the states specified below.
+The stronger condition of Statement 6 holds for supports with an entanglement-breaking partial trace, and for products of the antisymmetric supports $\bigwedge^{d-1}\mathbb C^d$ with the one-particle versus remaining-particles cut ($d\ge3$). The minimum-output-entropy argument verifies the witness inequality at the particular mixtures of minimisers specified below. All three mechanisms give $b=0$ for their stated targets.
 
 :::
 
@@ -427,12 +434,12 @@ A measurement on one support destroys its entanglement with any reference.
 
 ::: pf
 
-Here “entanglement-breaking” means the channel can be performed by a measurement followed by preparing a state depending on the result. Measuring a bit and writing its value is the smallest example. Refine the positive measurement effects into rank-one pieces. Apply the restricted partial trace on the first rung of a pure state of that rung and an arbitrary remaining bipartite block $ab$. The residual state on $ab$, conditioned on a fine result $l$, is pure, say $\nu_l$, and Alice's state on $Aa$ is $\sum_l p_l\eta_l^A\otimes(\nu_l)_a$. Concavity of conditional entropy $S(a|A)=S(Aa)-S(A)$ gives
+Here “entanglement-breaking” means the channel can be performed by a measurement followed by preparing a state depending on the result. Measuring a bit and writing its value is the smallest example. Refine the positive measurement effects into rank-one pieces. Apply the restricted partial trace on the first rung of a pure state of that rung and an arbitrary remaining bipartite block $ab$. The residual state on $ab$, conditioned on a fine result $l$, is pure, say $\nu_l$, and Alice's state on $Aa$ is $\sum_l p_l\eta_l^A\otimes(\nu_l)_a$. Strong subadditivity says $S(XYZ)+S(Y)\le S(XY)+S(YZ)$. If $X,Y,Z$ each record the same fair bit, both sides are two bits. Take $X=a$, $Y=A$ and $Z$ the classical measurement record. Conditioning on that record gives the branch average, so $S(a|A)=S(Aa)-S(A)\ge\sum_l p_l S((\nu_l)_a)$. Thus
 $$
 S(Aa)\ \ge\ S(A)+\sum_l p_l S((\nu_l)_a)
            \ \ge\ E_F(\tau_1)+E_F(\tau_{\rm rest}).
 $$
-The first inequality is strong subadditivity applied after adjoining the classical record, and the second uses the roof definition. Apply this inequality to a pure decomposition to extend it to mixed block states by convexity. Iteration then gives $s(\Psi)\ge\sum_j E_F(\tau_j)$, equivalently the stronger $T$ bound. The entropy inequality is Eq. (3) of [Ruskai’s review](../refs/ruskai-2002-entropy-quant-ph-0205064/paper.pdf). The same review gives the cross-entropy bound used in Statement 5 as Thm. 3, Eq. (16). This is Vidal–Dür–Cirac's unnumbered theorem, Eqs. (12), (16), (20)–(21). Shor's channel analogues are Thms. 1–2. [Vidal–Dür–Cirac](../refs/vidal-2001-entanglement-cost-mixed-quant-ph-0112131/paper.pdf) · [Shor on entanglement-breaking channels](../refs/shor-2002-breaking-quant-ph-0201149/paper.pdf)
+The second inequality uses the roof definition for both marginals. Apply this inequality to a pure decomposition to extend it to mixed block states by convexity. Iteration then gives $s(\Psi)\ge\sum_j E_F(\tau_j)$, equivalently the stronger $T$ bound. The entropy inequality is Eq. (3) of [Ruskai’s review](../refs/ruskai-2002-entropy-quant-ph-0205064/paper.pdf). The same review gives the cross-entropy bound used in Statement 5 as Thm. 3, Eq. (16). This is Vidal–Dür–Cirac's unnumbered theorem, Eqs. (12), (16), (20)–(21). Shor's channel analogues are Thms. 1–2. [Vidal–Dür–Cirac](../refs/vidal-2001-entanglement-cost-mixed-quant-ph-0112131/paper.pdf) · [Shor on entanglement-breaking channels](../refs/shor-2002-breaking-quant-ph-0201149/paper.pdf)
 
 :::
 :::
@@ -454,7 +461,7 @@ The minimum output entropy can itself be a supporting plane.
 
 ::: pf
 
-If a channel $\Phi$ has additive minimum output entropy on its powers, and the target $\rho$ on its isometry image is a mixture of one-use minimisers, then $E_F(\rho)=S_{\min}(\Phi)$ and every pure block costs at least $nS_{\min}(\Phi)$. Take $H=S_{\min}(\Phi)I$ in Statement 6. For a unital qubit channel (one preserving $I/2$) King, Thm. 1, Eq. (6), supplies the minimum-output inequality even with an arbitrary partner channel. The least entropy on the Bloch sphere is attained at antipodal ends of a longest output radius because a unital channel acts linearly on Bloch vectors and entropy decreases with their length. Every mixture of these input ends lifted to the isometry space has $b=0$. A qubit dephasing channel has the two basis poles as minimisers. Matsumoto–Shimono–Winter give this family in Example 5, Eq. (14). Their Thm. 3 also applies at capacity-optimal averages when Holevo capacities add. The Holevo quantity is the output entropy of the average less the mean output entropy, maximised over preparations. At a fixed average the subtracted optimum is the formation roof. King's channel theorem by itself gives no minimum-output certificate for averages outside the convex hull of minimisers. [King, Thm. 1](../refs/king-2002-unital-quant-ph-0103156/paper.pdf) · [Matsumoto–Shimono–Winter, Eq. (8) and Example 5](../refs/matsumoto-2002-additivity-holevo-eof-quant-ph-0206148/paper.pdf)
+Matsumoto–Shimono–Winter, Example 5, Eq. (14), give the following conclusion for every unital qubit channel in their normal form. If a channel $\Phi$ has additive minimum output entropy on its powers, and the target $\rho$ on its isometry image is a mixture of one-use minimisers, then $E_F(\rho)=S_{\min}(\Phi)$ and every pure block costs at least $nS_{\min}(\Phi)$. Take $W=S_{\min}(\Phi)I$ in Statement 6. For a unital qubit channel (one preserving $I/2$) King, Thm. 1, Eq. (6), supplies the minimum-output inequality even with an arbitrary partner channel. The least entropy on the Bloch sphere is attained at antipodal ends of a longest output radius because a unital channel acts linearly on Bloch vectors and entropy decreases with their length. Every mixture of these input ends lifted to the isometry space has $b=0$. A qubit dephasing channel has the two basis poles as minimisers. Matsumoto–Shimono–Winter’s Thm. 3 also applies at capacity-optimal averages when Holevo capacities add. The Holevo quantity is the output entropy of the average less the mean output entropy, maximised over preparations. At a fixed average the subtracted optimum is the formation roof. King's channel theorem by itself gives no minimum-output certificate for averages outside the convex hull of minimisers. [King, Thm. 1](../refs/king-2002-unital-quant-ph-0103156/paper.pdf) · [Matsumoto–Shimono–Winter, Eq. (8) and Example 5](../refs/matsumoto-2002-additivity-holevo-eof-quant-ph-0206148/paper.pdf)
 
 :::
 :::
@@ -471,13 +478,15 @@ For a pure target its powers have only that ray and the Alice entropies add. A s
 :::
 :::
 
-**A broader two-qubit result (cited preprint).** Dong–Song–Ye–Adesso–Wang, Thm. 1, Eq. (3), applies the stronger inequality in Statement 6 to *any* distinguished pair of qubits against an arbitrary finite auxiliary bipartite block. For a pure global ray their supplemental Lemma 2, Eq. (S23), chooses local measurements of the two qubits such that the decrease of Alice’s entropy on average is at least the formation of that pair. The leftover pure rays average to the remaining block marginal, so their mean cost bounds its formation from above. Averaging this inequality over a decomposition gives Eq. (S24). Iterating gives the stronger $T$ bound and $b=0$ on every two-qubit support. This November 2026 preprint is a literature input, with no independent verification here of its matrix norm estimate. The circle also follows directly from the first step of Statement 7. [Dong et al., Thm. 1 and supplementary Lemma 2](../refs/dong-2026-two-qubit-cost-2611.40180/paper.pdf)
+**A broader two-qubit result.** Conditional on Dong–Song–Ye–Adesso–Wang, Thm. 1, Eq. (3) (cited preprint, not verified here), the stronger inequality in Statement 6 applies to *any* distinguished pair of qubits against an arbitrary finite auxiliary bipartite block. For a pure global ray their supplemental Lemma 2, Eq. (S23), chooses local measurements of the two qubits such that the decrease of Alice’s entropy on average is at least the formation of that pair. The leftover pure rays average to the remaining block marginal, so their mean cost bounds its formation from above. Averaging this inequality over a decomposition gives Eq. (S24). Iterating gives the stronger $T$ bound and $b=0$ on every two-qubit support. The authors credit OpenAI Codex (GPT-6 Astra) with helping develop and check the proof. Its matrix norm estimate is under separate project review. The circle also follows directly from the first step of Statement 7. [Dong et al., Thm. 1 and supplementary Lemma 2](../refs/dong-2026-two-qubit-cost-2611.40180/paper.pdf)
 
 ## Vector against matrix
 
+The common representation identifies the invariant Bell vector with the constant function on rays. A vector model has variables $x_i$ with one index transformed by the symmetry, for example a rotation of $(x_1,x_2)$. A matrix model has variables $X_{ij}$ transformed on two indices, for example a Hermitian two-by-two matrix sent to $UXU^\dagger$.
+
 ::: {.statement title="8. The invariant vector is exactly the trace direction"}
 
-On $\mathbb C^s\otimes\overline{\mathbb C^s}$ identify $e_i\otimes\bar e_j$ with the matrix unit $|i\rangle\langle j|$. Then $\Omega_s$ is $I/\sqrt s$, conjugation by $U$ is $U\otimes\bar U$, and contracting the two indices takes the trace. In the first ket–bra sector of [fd-fock]{.node}, the pair annihilator sends $\Omega_s$ to $\sqrt{s}$ times the vacuum. This vector lies in the orthogonal complement of the traceless, pair-free sector.
+On $\mathbb C^s\otimes\overline{\mathbb C^s}$ identify $e_i\otimes\bar e_j$ with the matrix unit $|i\rangle\langle j|$. Then $\Omega_s$ is $I/\sqrt s$, conjugation by $U$ is $U\otimes\bar U$, and contracting the two indices takes the trace. In the first ket–bra sector of [fd-fock]{.node}, the pair annihilator $\sum_i a_i b_i$ sends $\Omega_s$ to $\sqrt{s}$ times the vacuum. On a pure-state projector $P$ its matrix $I/\sqrt s$ gives the constant function $\operatorname{Tr}(P I/\sqrt s)=1/\sqrt s$. This vector lies in the orthogonal complement of the traceless, pair-free sector.
 
 :::
 
@@ -516,11 +525,11 @@ Statement 2 uses this very plane on every rung. At the centre the code ray can s
 
 ## Finite checks
 
-The [calculation](../src/mc-meanfield/check.py) writes [the data and parameters](../runs/mc-meanfield/checks.json). All operations use integers or rational fractions. There is no random seed or floating-point tolerance.
+The [calculation](../src/mc-meanfield/check.py) writes the [data](../runs/mc-meanfield/checks.json) and the ladder figure. The energy spectra, code counts and finite matrix checks use integers and fractions. The logarithms and square roots quoted numerically are deterministic evaluations at 100 significant digits, with guard digits for the noise entropy. There is no random sampling.
 
-- **Pair interaction.** Summing $Z_iZ_j$ over edges gives $\bigl((\sum_i Z_i)^2-nI\bigr)/2$. The least density is $-1/(n-1)$ for even $n$ and $-1/n$ for odd $n$, while on a power the density is a square with minimum zero. The data cover eight sizes from three to 256 sites. For 256 sites the saving is $1/255$ and the unrestricted bound in Statement 1 is $1/8$. The [independent checks](../test/mc-meanfield/test_checks.py) compare the rational results with the closed formula and also enumerate the spin strings and sum their edges through eight sites.
-- **Hidden entropy.** The script exhausts the two codes on eight and 32 positions and tests self-duality and fairness of each coordinate. On 32 positions it finds 65,536 words, minimum weight eight and $T=16$ bits. An independent check constructs the eight-position code directly from affine functions, applies the four local Hadamards using integer signs and evaluates every entry of every one-, two- and three-rung density matrix of both states. It also checks the two full Alice entropies. The generator rejects other code parameters, and the pair routine rejects nonintegers and sizes below two.
-- A separate rational-matrix check of Statement 5 tests the Bell insertion weight and the linear term for a non-scalar supporting matrix. It also recomputes the input-dimension exponent from Shou–Gorshkov Eq. (4.19) and checks the noise budget by an integer inequality. The script header gives the reproduction command. The general size and formation bounds are analytic.
+- **Pair interaction.** Summing $Z_iZ_j$ over edges gives $\bigl((\sum_i Z_i)^2-nI\bigr)/2$. The least density is $-1/(n-1)$ for even $n$ and $-1/n$ for odd $n$, while on a power the density is a square with minimum zero. The data cover eight sizes from three to 256 sites. For 256 sites the saving is $1/255$, Statement 1 gives $6(2+\sqrt2)/256\simeq0.08002063$, and the unrestricted comparison from Thm. II.7 gives $1/8$. The tests check the sharp bound against an independently evaluated radical, the rational energies against the closed form, and every spin string through eight sites.
+- **Hidden entropy.** The script exhausts the two codes on eight and 32 positions and tests self-duality and fairness of each coordinate. On 32 positions it finds 65,536 words, minimum weight eight and $T=16$ bits. An independent test constructs the eight-position code directly from affine functions, applies the four local Hadamards using integer signs and evaluates every entry of every one-, two- and three-rung density matrix of both states. It also checks the two full Alice entropies. The generator rejects other code parameters, and the pair routine rejects nonintegers and sizes below two.
+- **Bell insertion.** A rational-matrix test checks the missing Bell weight and the linear term for a non-scalar witness. The run evaluates the parameter choices in Shou–Gorshkov Eqs. (4.17)–(4.19) and evaluates the actual two-use noise budget in Statement 5, numerically $386.88539008\,\eta<388\eta$. A second implementation checks that entropy directly and recomputes $\log_2 B$ after cancelling the dimension-independent factors, using 125-digit arithmetic and absolute tolerances $10^{-96}$ and $10^{-72}$ respectively. The safe integer exponent in Statement 5 also has a rational check. The channel estimates providing the input to this conversion remain conditional. [Independent tests](../test/mc-meanfield/test_checks.py) · [Run parameters and numerical results](../runs/mc-meanfield/checks.json)
 
 ## Is this the natural form?
 
@@ -530,7 +539,7 @@ For an ordinary complete-graph energy, the object a few sites recover is a law o
 
 The single-power claim with a fixed marginal fails even for commuting pair energies. Literal mutual information is nonlinear. Locality of its arguments alone does not put it under the observable theorem. Exactness for every fixed truncation in the infinite-size limit does not force the same answer when $k=n$. The complete graph here means permutation symmetry and uniform choice of sites. No pair Hamiltonian generating the full entropy has been found, and Statement 2 rules out uniform approximation by bounded-order marginals.
 
-The quantitative lower bound in Statement 5 uses deliberately small added noise and a very large input dimension. It leaves the optimal formation gap and the smallest violating rung dimensions undecided. The citations and new deductions have not undergone project review. The doubled index in the Bell ray supplies a representation identity. There is no derived matrix-model dynamics.
+The quantitative lower bound in Statement 5 uses deliberately small added noise and a very large input dimension. It leaves the optimal formation gap and the smallest violating rung dimensions undecided. The first project review found no false statement and requested the revisions recorded below. This revision awaits re-review. The doubled index in the Bell ray supplies a representation identity. There is no derived matrix-model dynamics.
 
 ## Proposed dictionary entries
 
@@ -549,6 +558,8 @@ Each full-source directory below contains exactly the three reference files used
 - [Aubrun–Szarek–Werner, random subspaces](../refs/aubrun-2010-hastings-1003.4925/paper.pdf).
 - [Belinschi–Collins–Nechita, almost one bit](../refs/belinschi-2013-one-bit-1305.1567/paper.pdf).
 - [Leung–Lovitz–Nechita–Wu, output dimension](../refs/leung-2026-output-2607.15210/paper.pdf).
+- [Lovitz–Wu, deterministic permutation algorithm and separate existence estimate](../refs/lovitz-2026-permutations-2608.25961/paper.pdf) (August submission, v2 dated October 2026).
+- [Zhen–Zhu–Chen–Wang, deterministic real-channel algorithm](../refs/zhen-2026-deterministic-2608.31081/paper.pdf) (August 2026, v1).
 - [Shou–Gorshkov, explicit channel](../refs/shou-2026-constructive-2609.23946/paper.pdf).
 - [Shor, entanglement-breaking channels](../refs/shor-2002-breaking-quant-ph-0201149/paper.pdf).
 - [King, unital qubit channels](../refs/king-2002-unital-quant-ph-0103156/paper.pdf).
@@ -556,3 +567,12 @@ Each full-source directory below contains exactly the three reference files used
 - [Dong–Song–Ye–Adesso–Wang, arbitrary two-qubit states](../refs/dong-2026-two-qubit-cost-2611.40180/paper.pdf).
 
 Only the [Fannes–Spohn–Verbeure abstract](../refs/fannes-1980-mean-field/abstract.txt) and the [Yaffe abstract](../refs/yaffe-1982-classical-limits/abstract.txt) were available from the publication records. The existing Diaconis–Freedman directory records an unavailable full text. The quantum finite-size theorem above uses the locally available Christandl et al. source. The other pre-existing sources, including Matsumoto–Shimono–Winter and Matsumoto–Yura, are linked at the statements using them.
+
+## Changes after review round 1
+
+- **M1, minors 3 and 9.** The opening and Statement 4 now ground strict failure of mean field solely in the refereed Hastings–Shor route. Statement 5 first pulls ensembles back along the isometry. Its application states the precise unverified Shou–Gorshkov input, the closed-form state, its limits and the saving in bits. The two August algorithms have been fetched and distinguished from the September formula. Each use of a 2026 theorem identifies its preprint status.
+- **M2, minors 10 and 13.** Added the exchangeable pair of bits, the three-bit example of strong subadditivity and two-component vector and two-by-two matrix examples. The vector–matrix section opens with the trace identity, writes the annihilator and evaluates the constant on rays. Statement 8 keeps its number so the circle and the first review still refer to the same identity. The mean-field literature paragraph now explains its zero-temperature step.
+- **Minors 1–2.** One uniform constrained corollary of the finite de Finetti purification and last-particle rounding supplies the linear-in-$k$ error for both problems. The earlier unrestricted estimate is retained as a comparison. Raggio–Werner's empirical means and the expected marginal used here are distinguished.
+- **Minors 4–7.** The normalised witness $W$ is unique on the occupied support and is the Lagrange multiplier for the rung constraint. The block optimum forces its sum over the rungs. The examples distinguish the stronger inequality on an entire support from the minimum-output argument at mixtures of minimisers. Matsumoto–Shimono–Winter give the latter example for unital qubit channels. The isometry is $J$ throughout.
+- **Minors 8, 11–12 and the requested picture.** The replica constraint now names both of its moments, and the one-use threshold points to the definitions before Fukuda–King–Moser Eq. (2.15). The tests evaluate the binary-entropy noise term itself. The eight-rung figure shows the identical window and the different full-leg entropies.
+- **Minor 14, for the advisor's DAG row.** The front matter lists all dependencies, including the accepted sharpening within [bo-lastparticle]{.node}. The row's summary should attribute unconditional $b\ge b_2>0$ to Statement 4 and label the specified state in Statement 5 conditional on Shou–Gorshkov Thm. 1.1 and Props. 4.2–4.3.

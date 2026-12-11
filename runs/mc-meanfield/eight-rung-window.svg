@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="650" height="160" viewBox="0 0 650 160">
+<title>Eight-rung states with identical three-rung windows</title>
+<g font-family="League Spartan, sans-serif" font-size="15" fill="#161514">
+<text x="6" y="42">Code</text>
+<rect x="151" y="17" width="92" height="54" rx="5" fill="#f9dccf" stroke="#b7401c"/>
+<path d="M165 36 h224" stroke="#45423d"/>
+<path d="M165 53 h224" stroke="#45423d"/>
+<path d="M165 36 v17" stroke="#45423d"/>
+<circle cx="165" cy="36" r="3" fill="#161514"/>
+<circle cx="165" cy="53" r="3" fill="#161514"/>
+<path d="M197 36 v17" stroke="#45423d"/>
+<circle cx="197" cy="36" r="3" fill="#161514"/>
+<circle cx="197" cy="53" r="3" fill="#161514"/>
+<path d="M229 36 v17" stroke="#45423d"/>
+<circle cx="229" cy="36" r="3" fill="#161514"/>
+<circle cx="229" cy="53" r="3" fill="#161514"/>
+<path d="M261 36 v17" stroke="#45423d"/>
+<circle cx="261" cy="36" r="3" fill="#161514"/>
+<circle cx="261" cy="53" r="3" fill="#161514"/>
+<path d="M293 36 v17" stroke="#45423d"/>
+<circle cx="293" cy="36" r="3" fill="#161514"/>
+<circle cx="293" cy="53" r="3" fill="#161514"/>
+<path d="M325 36 v17" stroke="#45423d"/>
+<circle cx="325" cy="36" r="3" fill="#161514"/>
+<circle cx="325" cy="53" r="3" fill="#161514"/>
+<path d="M357 36 v17" stroke="#45423d"/>
+<circle cx="357" cy="36" r="3" fill="#161514"/>
+<circle cx="357" cy="53" r="3" fill="#161514"/>
+<path d="M389 36 v17" stroke="#45423d"/>
+<circle cx="389" cy="36" r="3" fill="#161514"/>
+<circle cx="389" cy="53" r="3" fill="#161514"/>
+<text x="415" y="42">All of Alice: 4 bits</text>
+<text x="6" y="116">After Hadamards</text>
+<rect x="151" y="91" width="92" height="54" rx="5" fill="#f9dccf" stroke="#b7401c"/>
+<path d="M165 110 h224" stroke="#45423d"/>
+<path d="M165 127 h224" stroke="#45423d"/>
+<path d="M165 110 v17" stroke="#45423d"/>
+<circle cx="165" cy="110" r="3" fill="#161514"/>
+<circle cx="165" cy="127" r="3" fill="#161514"/>
+<path d="M197 110 v17" stroke="#45423d"/>
+<circle cx="197" cy="110" r="3" fill="#161514"/>
+<circle cx="197" cy="127" r="3" fill="#161514"/>
+<path d="M229 110 v17" stroke="#45423d"/>
+<circle cx="229" cy="110" r="3" fill="#161514"/>
+<circle cx="229" cy="127" r="3" fill="#161514"/>
+<path d="M261 110 v17" stroke="#45423d"/>
+<circle cx="261" cy="110" r="3" fill="#161514"/>
+<circle cx="261" cy="127" r="3" fill="#161514"/>
+<path d="M293 110 v17" stroke="#45423d"/>
+<circle cx="293" cy="110" r="3" fill="#161514"/>
+<circle cx="293" cy="127" r="3" fill="#161514"/>
+<path d="M325 110 v17" stroke="#45423d"/>
+<circle cx="325" cy="110" r="3" fill="#161514"/>
+<circle cx="325" cy="127" r="3" fill="#161514"/>
+<path d="M357 110 v17" stroke="#45423d"/>
+<circle cx="357" cy="110" r="3" fill="#161514"/>
+<circle cx="357" cy="127" r="3" fill="#161514"/>
+<path d="M389 110 v17" stroke="#45423d"/>
+<circle cx="389" cy="110" r="3" fill="#161514"/>
+<circle cx="389" cy="127" r="3" fill="#161514"/>
+<text x="415" y="116">All of Alice: 8 bits</text>
+</g></svg>
