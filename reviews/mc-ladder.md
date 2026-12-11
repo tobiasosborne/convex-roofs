@@ -288,3 +288,209 @@ flags.
    - I did not run a search on a support where binding is unknown (that is M3's request of the
      author).
    - I did not check `bo-limits` or `fd-ensembles` beyond the statements used.
+
+# Review of mc-ladder — round 2
+Reviewer: Claude Opus 5.5 (author: GPT-6.2 Astra)
+Verdict: ACCEPT
+
+No blocker remains, and no statement is false. M1, M2 and M3 are resolved, and so are minors 1–9
+of round 1. The new material is correct: Statement 3a (both directions), the structure of a free
+minimiser, and Statement 12. The minors listed below should be fixed without another round. The
+most important is minor 1: the word "certified" overstates the lower half of the qutrit price.
+
+## Round-1 findings
+
+- **M1, resolved.**
+  - Statement 6 now separates "direct argument or refereed source" from "conditional on unrefereed
+    preprints". Every preprint-dependent sentence, including the 2×2 open-set claim, carries the
+    qualifier in the statement itself.
+  - Statement 11 carries the qualifier and names arXiv:2606.17729 Theorem 3.14. It also gives an
+    independent proof of the one-copy lower bound. I checked that proof:
+    `2|det M| = |z₀² − Σ zᵢ²| ≥ 2|z₀|² − 1`, then monotonicity and convexity of `F`, then Jensen.
+  - The note on the AI-developed proof appears once, under "References fetched".
+  - Fang's dependence is quoted correctly. His Remark 4 cites the constant for Eq. (30), and his
+    Eq. (26) uses it. I read Dong–Gao–Ou–Yao–Zhou (local, 30 pp., v3, 25 Jul 2026), Definition
+    2.11 (positive off-diagonal scaling) and Theorem 3.14 (a full-rank qubit state σ; a primitive
+    σ-reversible generator that is PODS in an eigenbasis of σ; `α₂(L^{(n)}) = α₂(L)`). They match
+    the node's plain-words description.
+- **M2, resolved.** The node names strong superadditivity and cites, at the equations used:
+  Audenaert–Braunstein Eq. (7), Lemma 1, Eqs. (8)–(9); Pomeransky Eqs. (33)–(34) and (46);
+  Vidal–Dür–Cirac Eqs. (16) and (19). I checked each number against the local copies. Minor 2
+  below adds one attribution.
+- **M3, resolved.**
+  - Statement 12 sets an unrestricted two-copy search on a full-rank two-qutrit isotropic state.
+  - The reasons that no known theorem decides it are right. The support is the whole space, so
+    tracing Bob out is the identity on Alice and the Vidal–Dür–Cirac condition fails. The state is
+    not antisymmetric and not two-qubit. Fang's interval in Eqs. (65)–(67) and (72) has distinct
+    endpoints.
+  - The node says plainly "Finding no improvement proves nothing about the global minimum" and
+    "Whether `b_2 = 0` at this state is unresolved".
+- **Minors 1–9, resolved.** The dial inequality is now non-strict. The register structure is
+  stated. The saving identity is in the statement. Mixed rungs are named as the only source of the
+  difference between the two legs. "Is `b_n` monotone?" is listed as open. The Bures distance is
+  defined and asymptotic continuity glossed. `I←` is named. A figure is added. Provenance is
+  recorded.
+
+## What is new, read closely
+
+**(a) Statement 3a: `b_n(ρ) = 0` exactly when `Σ_j W^{(j)} ≤ s` on `V^{⊗n}`. True; both directions
+are proved.**
+- *Sufficiency:* integrate.
+- *Necessity:* take the block supporting plane `H` of `rf-duality` Statement 3.
+  - `H ≤ s ≤ Σ_j S_j` on rays, and `Tr(Hρ^{⊗n}) = nE_F`, which is the free roof (Statement 2). So
+    `H` and `𝒲` are both supporting planes of the free cost at the full-rank `ρ^{⊗n}`.
+  - Both touch, almost surely, every atom of a free-optimal ensemble.
+  - The free cost is differentiable on rays. A singular value that opens is `O(|t|)` and
+    contributes `o(|t|)`; on the rest of the spectrum a smooth cutoff gives the usual trace
+    derivative. So `H − 𝒲` has zero value and zero derivative at each atom, and annihilates it.
+  - The atoms span `V^{⊗n}`, so `H = 𝒲`.
+
+  This is a clean proof, and shorter than the contact-equation route.
+
+*Which plane, if not unique.* The question does not arise. The same differentiability argument at
+`n = 1` with `rf-duality` Statement 4 makes the one-rung `W` unique, given `Tr(Wρ) = E_F` and
+`V = supp ρ`. The node should say so where `W` is introduced (minor 3); "any supporting matrix"
+reads as if there were a choice.
+
+*Agreement with the two sibling drafts.* `mc-meanfield` Statement 6 and `mc-fluct` Statement 1
+assert the same equivalence for the same normalised matrix. `mc-fluct` writes `H = W + e(W)I`,
+`Tr(Hρ) = E_F`, which is the node's `W`. Both prove it by Pomeransky's contact equation on
+products of contacts. The three agree.
+- `mc-fluct` adds different targets on different sites.
+- `mc-meanfield` adds the uniqueness statement and the Holevo–Shirokov example with no
+  whole-space witness.
+
+Ownership is not clear: three drafts by one author carry the same numbered theorem. I recommend
+that `mc-ladder` Statement 3a own it, as the foundation node, and that the other two cite it and
+keep only their additions. That is for the advisor (minor 2).
+
+*Old or new.* The necessity direction is Pomeransky §IV at a fixed state: his Eqs. (39)–(46)
+force the block plane to equal `H₁ ⊗ 1 + 1 ⊗ H₂` on the product of the optimal supports. The
+siblings say so ("This is Pomeransky's product-witness argument …, rather than a new additivity
+theorem"). `mc-ladder` mentions Eq. (46) only in the "Relation to strong superadditivity"
+paragraph and in its change log ("One suggested open question has an answer"). That suggests more
+novelty than there is. The proof route is new; the statement is Pomeransky's (minor 2).
+
+**(b) A free minimiser is a set of fixed pure pairs times a joint state of Bob's registers.
+Correct.**
+- Polarisation gives `Tr_{B_j}|e_a⟩⟨e_b| = δ_ab σ`. Writing `e_a = Σ_l √λ_l |l⟩|v_{la}⟩` turns
+  this into `⟨v_{mb}|v_{la}⟩ = δ_{ml}δ_{ab}`. Hence `|l⟩|a⟩ ↦ |v_{la}⟩` is an isometry, and `e_a`
+  is the canonical purification of `σ` tensored with `|a⟩`.
+- The atom lies in the tensor product of its rung supports: the local support projectors commute
+  and each fixes it. Undoing Bob's isometries rung by rung leaves the pure pairs times one vector
+  on the registers.
+- The remark that every ray of a rung support of dimension at least two touches `W` is right:
+  such a ray can enter a decomposition of `τ_j`, and both gaps vanish.
+
+**(c) Statement 12.**
+- *The upper certificate is exact, and I checked it with my own exact arithmetic* (sympy; no
+  shared code). The nine vectors are the Hesse SIC:
+  - `Σ Π_v = 3I`, and every distinct overlap is `|⟨v|w⟩|² = 1/4`;
+  - each `(I + Π_v)/√6` has Alice spectrum `(2/3, 1/6, 1/6)`, entropy `log₂3 − 1/3`;
+  - the equal mixture is exactly `(8/9)Φ + (1/72)(I − Φ)`.
+
+  The author's checker `test/mc-ladder/test_certificate.py` does the same in exact arithmetic and
+  verifies `2^k < 3^m < 2^{k+1}`. I verified that inequality with my own integer arithmetic too.
+- *The lower plane is cited, and its source is weaker than "refereed result" suggests* (minor 1).
+  Terhal–Vollbrecht prove `E(ρ_F) = co R_{1,d−1}(F)` (Theorem 1, Eqs. (21)–(23)). For `d = 3`, two
+  steps are "by inspection of the figure": the claim that `R(F) = R₁₂(F)` (their footnote [8]:
+  "Instead of a proof by inspection of the figure, one can give an entirely rigorous proof …
+  unpublished") and the location of the hull ("Figure 2 indicates …"). Eq. (24) is labelled a
+  conjecture for general `d`; at `d = 3` it is the computed hull.
+  - What the certificate needs is only `s(ψ) ≥ 3⟨Φ⟩_ψ + log₂3 − 3` for every ray. Since
+    `⟨Φ⟩_ψ ≤ (Σ√μᵢ)²/3` for Schmidt weights `μ`, and the line is increasing, this reduces to one
+    inequality in two variables:
+    `H(μ) ≥ (Σ√μᵢ)² + log₂3 − 3` on the probability simplex.
+  - I checked it numerically on a 1200-step grid of the simplex, with refinements from four
+    starts. The minimum is 0 to within 10⁻¹⁵, attained at `(1/3, 1/3, 1/3)` and `(2/3, 1/6, 1/6)`.
+    It is never negative.
+  - **Repair:** state the reduction, and either prove the inequality (a two-variable calculus or
+    interval-arithmetic check) or say "the lower plane is Terhal–Vollbrecht's `d = 3` hull,
+    established there by inspection of a figure and checked numerically here". Until then the
+    one-copy price is exact on the upper side and cited on the lower side, not "certified" in the
+    sense of `CLAUDE.md` rule 6. The value is not in doubt.
+- *Bounds.*
+  - `2[log₂3 − S(ρ)] = 1.4967416652`: I recomputed `S(ρ) = 0.8365916681`.
+  - Fang's conditional lower bound, 2.4779088035: I reproduced it from the typeset Eq. (67)
+    (page 11 rendered). Middle branch, since `c = 7/9 < c* = 0.80161`. `c₃ = 1/√2`, `z = 1/√8`,
+    so Eq. (66) is `2r³ + 15r² − 8 = 0`, root 0.6984944229. Then
+    `B₃ = log₂[2d(1+c)/(1 + c + (1−c)r²)²] + 3(1−c)log₂r = 1.2389544018` per copy.
+  - Fang's `F(ρ) = 2 max Tr(ρΦ) − 1` (his Eq. (3)), so `c = 7/9` is right.
+- *The search* (`src/mc-ladder/frames.py`, `runs/mc-ladder/frames.json`).
+  - 21 runs. Every complex amplitude and weight is varied: the rows of `QL` with `Q` a free
+    `k × 81` isometry, and conversely every `k`-atom preparation arises this way.
+  - The node's 81², by `rf-duality` Statement 5(b), bounds the number of atoms an optimum needs.
+  - All 9 table entries agree with the record, and the record's mean errors are ≤ 3.2·10⁻¹⁶.
+  - Every non-product run stopped on its step budget. The 6561-atom runs took 24 steps. The
+    product start is a critical point (gradient 7·10⁻¹⁶), so product starts never move, as
+    `mc-fluct` predicts. The node states the budgets and draws no conclusion from the search, which
+    is the right strength.
+- *My own short search* (`scratch/review-mc-ladder/check_qutrit.py`, `check_qutrit_search.out`).
+  - Hughston–Jozsa–Wootters frames with `K = 81` and `K = 100`; Riemannian descent with an
+    analytic gradient; 1500 steps; random and perturbed-product starts; seed 20261211.
+  - All six runs ended above mean field, by 0.017 to 0.034 bits. None had converged (gradient
+    about 2·10⁻³).
+  - This search is weaker than the author's. Like the author's, it finds nothing and proves
+    nothing.
+
+**(d) Statements 6 and 11:** see M1 above. Every preprint-dependent sentence is qualified in the
+statement.
+
+**(e) Prior work:** see M2 above.
+
+## Minor issues and nits (fix without another round)
+
+1. **Statement 12 and "Certified one-copy price".** The lower plane rests on Terhal–Vollbrecht's
+   figure-inspected `d = 3` hull (their footnote [8]). Add the reduction to
+   `H(μ) ≥ (Σ√μᵢ)² + log₂3 − 3` and prove it, or mark the lower half "cited, figure-based in the
+   source; checked numerically". Reserve "certified" for the exact upper ensemble and the
+   logarithm enclosure.
+2. **Statement 3a: attribution and ownership.**
+   - Say in the statement that the necessity direction is Pomeransky §IV, Eqs. (39)–(46), at a
+     fixed state, and that what is new here is the proof route (uniqueness of the free-cost plane).
+   - Drop "One suggested open question has an answer" from the change log, or qualify it.
+   - Ask the advisor to make 3a the one owner, with `mc-meanfield` 6 and `mc-fluct` 1 citing it.
+3. **Statement 2.** State that `W` is unique (normalised by `Tr(Wρ) = E_F`, on `V = supp ρ`), by
+   `rf-duality` Statement 4 and the differentiability shown in 3a. Replace "any" accordingly.
+4. **Statement 3, step "mean-saving".** "`T > Σ_j k_j`": `k_j` is no longer defined. Write `T > K`.
+5. **Figure link.** `runs/mc-ladder/dial.svg` lacks the `../` that every other link in the node
+   uses. Check that it renders.
+6. **"References fetched", Dong entry.** "A referee from the other provider is examining it" is
+   a process remark that will go stale. Remove it, or date it and name where the review lives.
+7. **Statement 12, the search paragraph.** Add one sentence: the product preparation is a critical
+   point (`mc-fluct` Statement 1), so product starts cannot move, and only the non-product starts
+   test anything.
+
+## The two standards (round 2)
+
+**Elementary.** Met. The new notions are defined on the spot: isotropic state, the SIC vectors (as
+an explicit list), the Kronecker sum, positive off-diagonal scaling and the logarithmic-Sobolev
+constant (in plain words, in "References fetched").
+
+**From the Book.** Met.
+- Statement 3's one-line identity `g = ∫(T − K)` together with Statement 3a is now the natural
+  form: a single plane on one rung prices every block, and binding is exactly a ray below that
+  plane.
+- The register structure of Statement 2 explains the counterexample.
+- The remaining question of form is ownership, minor 2.
+
+## Checked in round 2
+
+- **Tests.** `bin/light -- .venv/bin/python -B -m pytest -q -p no:cacheprovider test/mc-ladder`:
+  **23 passed in 6.7 s.**
+- **Sources read by number.**
+  - Terhal–Vollbrecht: Eq. (3), Theorem 1, Eqs. (21)–(24), footnote [8].
+  - Fang: Eqs. (3), (26), (33), (65)–(67), (71)–(72); Theorem 8; Proposition 12; Remark 4.
+  - Dong–Gao–Ou–Yao–Zhou: Definition 2.11, Theorem 3.14.
+  - Pomeransky: §IV, Eqs. (33)–(48).
+  - `mc-meanfield` Statement 6 and `mc-fluct` Statement 1.
+- **My own computations** (in `scratch/review-mc-ladder/`, sharing no code with the author's):
+  - `check_qutrit.py exact`: the exact SIC ensemble;
+  - `check_qutrit.py numbers`: the integer enclosure, `S(ρ)`, and Fang's `B₃(7/9)`;
+  - `check_qutrit.py tv`: the Terhal–Vollbrecht inequality on the simplex;
+  - `check_qutrit.py search`: the short two-copy search.
+
+  Outputs are in `check_qutrit_*.out`.
+- **Not checked.** I did not verify the proofs inside the three 2026 preprints. I did not rerun
+  `src/mc-ladder/frames.py` or `src/mc-ladder/ladder.py`, since they would overwrite `runs/`. I did
+  not prove the Terhal–Vollbrecht inequality rigorously.
