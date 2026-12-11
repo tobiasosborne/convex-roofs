@@ -1,6 +1,6 @@
 {
   "question": "Check Haar integral and spectral formulas, Bob readings, and the two-dimensional Bell trial.\nRun from the repository root: bin/light -- .venv/bin/python -B src/mc-edge/checks.py",
-  "commit": "0928da6",
+  "commit": "9909819",
   "draws": 6000,
   "seed": 744103,
   "k": 3,
@@ -31,6 +31,14 @@
     0.0001593561653547334,
     0.00015194119641715728
   ],
+  "qubit_band": {
+    "k": 2,
+    "t": 0.25,
+    "band_half_width": 1.9073486328125e-06,
+    "cutoff": 7.275957614183426e-12,
+    "entropy_excess": 2.7648182395365485e-11,
+    "ensemble_gap": 3.4560227994206856e-12
+  },
   "qubit": [
     {
       "t": 0.1,

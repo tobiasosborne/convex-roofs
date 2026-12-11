@@ -291,3 +291,89 @@ def test_witness_signs_by_rational_quadrature():
 
     assert 2*entropy(k,a[0])[1] < entropy(d,b)[0]
     assert 2*entropy(k,a[1])[0] > entropy(d,beta[0])[1]
+
+
+def test_revised_qubit_constants():
+    from decimal import Decimal as D, localcontext
+
+    data = checks.qubit_band_example()
+    assert data["band_half_width"] == pytest.approx(2**-19, rel=1e-14)
+    # Check its dyadic stopping rule by direct integration in the original eigenvalue.
+    from scipy.integrate import quad
+    a = 0.5+np.sqrt(3)/4
+    def allowed(h):
+        mass = quad(lambda x: np.sqrt((a-x)*(x+a-1))/(np.pi*x*(1-x)),
+                    a-h,a,epsabs=1e-17)[0]
+        return (h < (a-0.5)/4 and 8*np.sqrt(2*h)+4*h < 1/32 and
+                mass < 1/(16*400000*4*np.log(9)))
+    assert allowed(data["band_half_width"])
+    assert not allowed(2*data["band_half_width"])
+    with localcontext() as ctx:
+        ctx.prec = 48
+        a = (2+D(3).sqrt())/4
+        def h(p):
+            return -(p*p.ln()+(1-p)*(1-p).ln())/D(2).ln()
+        s = D(2)**-19 / (16*4096*4)
+        band_gap = (h(a-s)-h(a))/8
+        ct = 1/(D("3.141592653589793238462643383279502884")*a*(1-a)/4)
+        delta = min((a-D(".5"))/2,(15/(32*ct))**2)
+        qubit_gap = (1-h(a))*delta/(2*a-1)
+        assert data["ensemble_gap"] == pytest.approx(float(band_gap),rel=2e-13,abs=0)
+        assert checks.qubit(.25)["analytic_gap"] == pytest.approx(float(qubit_gap),rel=2e-13)
+
+
+def test_full_threshold_certificates():
+    import json
+    import threshold
+
+    data = json.loads((edge.ROOT/"runs/mc-edge/threshold.json").read_text())
+    assert data["scale"] == threshold.SCALE
+    rows = data["dimension_covers"]
+    assert [row["k"] for row in rows] == list(range(2,183))
+    for row in rows:
+        bound = threshold.verify_cover(row["k"],row["tree"])
+        assert bound == row["max_upper_scaled_nats"] < 0
+    with pytest.raises(ValueError):
+        threshold.verify_cover(182,"0")
+    with pytest.raises(ValueError):
+        threshold.verify_cover(2,rows[0]["tree"][:-1])
+    with pytest.raises(ValueError):
+        threshold.verify_cover(2,rows[0]["tree"]+"0")
+
+
+def test_threshold_scales_and_local_peaks():
+    import json
+    from decimal import Decimal as D, localcontext
+    import threshold
+
+    data = json.loads((edge.ROOT/"runs/mc-edge/threshold.json").read_text())
+    with localcontext() as ctx:
+        ctx.prec = 55
+        def readings(k,t):
+            d = k*k
+            a = ((t*(1-D(1)/k)).sqrt()+((1-t)/k).sqrt())**2
+            b = t+(1-t)/d
+            ell = (1+2*t+(d-4)*t*t)/d
+            v = (d-1)*t*t*(1-t)/d**2
+            # Stable increment from (beta-b)(beta-ell)=v.
+            inc = 2*v/(b-ell+((b-ell)**2+4*v).sqrt())
+            def cost(n,x):
+                return -(x*x.ln()+(1-x)*((1-x)/(n-1)).ln())/D(2).ln()
+            vals = {key:2*cost(k,a)-cost(d,p) for key,p in (("bell",b),("trial",b+inc))}
+            return inc,vals
+        inc,vals = readings(183,D("0.1"))
+        example = data["example"]
+        assert example["probability_improvement"] == pytest.approx(float(inc),rel=1e-10,abs=0)
+        assert example["entropy_improvement_bits"] == pytest.approx(float(vals["trial"]-vals["bell"]),
+                                                                    rel=1e-9,abs=0)
+        assert data["peak_window"] == [.01,.6]
+        for k in (182,183):
+            for name,peak in data["window_peaks"][str(k)].items():
+                t = D(str(peak["t"]))
+                x = readings(k,t)[1][name]
+                assert peak["gain_bits"] == pytest.approx(float(x),abs=6e-14)
+                assert all(readings(k,t+step)[1][name]<x for step in (D("-.00001"),D(".00001")))
+                assert max(threshold.gains(k,j/1000)[name] for j in range(10,601)) < float(x)
+        for n,d in ((1,1),(1,3),(123,128),(129,7),(1,10**18)):
+            lo,hi = threshold.scaled_log(n,d)
+            assert D(lo) <= D(threshold.SCALE)*(D(n)/d).ln() <= D(hi)

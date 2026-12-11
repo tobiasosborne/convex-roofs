@@ -78,6 +78,29 @@ def qubit(t):
                 angular_lower=float(entropy2(a)+(1-entropy2(a))/(a-0.5)*(a-p_bound)))
 
 
+def qubit_band_example():
+    """Evaluate the band estimate of Statement 11 at the qubit quarter fraction."""
+    k,t = 2,0.25
+    a = 0.5+np.sqrt(t*(1-t))
+    r0 = k*t+(1-t)/k
+    d0 = a*(a-t)+(1-a)*(1-a-t)-(1-t)/k
+    h = 0.5
+    while True:
+        # Integrate in y=(a-x)/h to avoid subtracting the endpoints of a narrow band.
+        def integrand(y):
+            x = a-h*y
+            return h*np.sqrt(h*y*(x-1+a))/(2*np.pi*x*(1-x))
+        if (h < (a-0.5)/4 and 4*k*np.sqrt(2*h)+2*k*h < d0/8 and
+                k*quad(integrand,0,1,epsabs=1e-20)[0] < d0**2/(400000*k*k*np.log(9))):
+            break
+        h /= 2
+    s = h*d0*d0/(4096*k*k)
+    # e = h_2(a-s)-h_2(a), evaluated by integrating its derivative on this interval.
+    e = s*quad(lambda y: np.log2((a-s*y)/(1-a+s*y)),0,1)[0]
+    return dict(k=k, t=t, band_half_width=h, cutoff=s, entropy_excess=e,
+                ensemble_gap=e*d0/(2*r0+d0))
+
+
 def pair_first(k, m, d):
     n = k*m
     if n < 2 or not (1 <= d <= n):
@@ -306,6 +329,7 @@ if __name__ == "__main__":
         radial_standard_error=np.std(ratios,ddof=1)/np.sqrt(count),
         first_pair_formula=pair_first(3,2,d), first_pair_means=np.mean(first,axis=0).tolist(),
         first_pair_standard_errors=(np.std(first,axis=0,ddof=1)/np.sqrt(count)).tolist(),
+        qubit_band=qubit_band_example(),
         qubit=[qubit(t) for t in (0.1,0.2,0.25,0.3,0.4)],
         bob_observable=[bob_reading(k,t,m,411) for k,t,m in
             [(2,.25,160),(3,.5,120),(6,.5,100),(12,.5,60),(2,.5,180),(3,2/3,120)]],
