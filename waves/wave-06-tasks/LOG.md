@@ -1,0 +1,18 @@
+# Wave 6 dispatch log (the advisor dispatches; task ids are the suffix after `delegate-task%3A`)
+
+Quota before dispatch, 2026-12-11 15:05Z: Claude go (weekly 28 % used, 41.5 % elapsed); Codex go
+(70 %, 84.6 %; resets 2026-12-12 15:30Z). Gemini and Muse not used this wave (the user's word).
+
+| time (UTC) | job | task text | provider, model | task id suffix | state |
+|---|---|---|---|---|---|
+| 15:15 | author `mc-ladder` | `mc-ladder.md` | Codex, gpt-6.2-astra, xhigh | d1b3875a-cdd8-4302-bd55-b80f474881df | running |
+| 15:15 | author `mc-meanfield` | `mc-meanfield.md` | Codex, gpt-6.2-astra, xhigh | d53d6d8f-3407-4456-b8bc-7a50c608d433 | running |
+| 15:15 | author `mc-bosons` | `mc-bosons.md` | Codex, gpt-6.2-astra, xhigh | 8d27d645-3c3a-471f-ae7f-8b8012a3ae9d | running |
+| 15:15 | author `mc-infinite` | `mc-infinite.md` | Codex, gpt-6.2-astra, xhigh | 93e7f805-c225-4351-9e68-c6d34b9f5bdd | running |
+| 15:15 | author `mc-renyi` | `mc-renyi.md` | Claude, claude-opus-5-5, high | c704315c-0f4d-49e1-9ce9-f6f0d539dcde | running |
+| 15:15 | finish `sh-rates` | `sh-rates-finish.md` | Claude, claude-opus-5-5, high | cb25705b-8e14-4092-a6e6-210837e11172 | running |
+
+Full task id: `node:delegated-task:command%3Amcp%3A43548b50-f849-4cc5-8332-3e092f82d09d%3Adelegate-task%3A<suffix>`.
+
+Next, as reports arrive: review each Astra node with a fresh Opus (`reviews/mc-<x>.md`), `mc-renyi`
+and `sh-rates` with Astra; then the artifacts (`manycopy/`), see `waves/wave-06.md`.
