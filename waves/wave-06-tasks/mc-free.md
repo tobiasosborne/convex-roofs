@@ -123,3 +123,57 @@ hypothesis in the statement), and says exactly what is missing.
 Write the node file early (skeleton and leads first) and extend it. When you stop: reply in 5–15
 lines: the headline and its strength; which of (i), (ii) the numerics favour and what is proved;
 what you relied on from `mc-edge`; what was checked and how; what a reviewer should attack first.
+
+## Part 2, 2026-12-11 20:10Z: the fractions above the threshold
+
+Your first delivery (Statements 1–9 and 5a) is under independent review as it stands: **do not
+change the text of those statements or their proofs**. Write everything new below a heading
+"Part 2" at the end of the node, with new statement numbers from 10, new code in
+`src/mc-free/part2*.py`, tests in `test/mc-free/test_part2*.py`, data in `runs/mc-free/part2*`.
+If Part 2 shows something in Statements 1–9 to be wrong, say so at the top of Part 2 and in your
+reply; do not repair it in place.
+
+**The job: additivity above `t_P`, where reading the support by a measurement is no longer
+available, up to and including the fractions where the conjugate Bell input lowers the
+minimum.** By your Statement 5, `f_n = n f_1` if and only if `R_K = 0` for every `K`: the one
+bounded optimal price `A` (Statement 5a, for `t < 1/k`) summed over the sites lies below every
+`C_K` except on a part of vanishing trace. Decide it:
+
+ (i) prove `R_K = 0` for all two-site `K` (then all `n`) on a larger range of `t`, ideally all
+     `0 < t < 1`; or
+ (ii) exhibit one `K` with `R_K > 0`: order-one binding by your Statement 5.
+
+Leads from the advisor (unreviewed; each may be false):
+
+1. *Why additivity is plausible for independent supports.* A violation of positive trace is a
+   subspace of positive relative dimension in `V₁ ⊗ V₂` on which the entropy lies below the
+   summed one-site price. Superpositions `Σ c_i ψ_i ⊗ φ_i` of cheap product vectors whose Bob
+   parts are nearly orthogonal give Alice a classical mixture `Σ |c_i|² σ_i ⊗ σ'_i`, which
+   costs more, not less (concavity). A saving needs coherence between the terms on Bob's side,
+   which the Bell vector gets from using the *same* support twice, and that sector has
+   vanishing trace. For independent supports, is there any mechanism left? Make this a proof:
+   a bound on the positive part `τ_2[(A ⊗ 1 + 1 ⊗ A − C_K)_+]` through moments of mixed words,
+   which factorise.
+2. *A weaker reading that still decides everything.* `R_K` is a tracial quantity of a
+   polynomial-like expression in two tensor-independent copies of the one-site algebra. In the
+   tensor product of two tracial algebras, the spectral distribution of `X ⊗ 1 + 1 ⊗ Y − C_K`
+   is computable when `C_K` is a finite sum `Σ T_a ⊗ T_b`: operator-valued free probability
+   over `M_k ⊗ M_k`, or direct moment recursion (your `words.py`). Compute `R_K` numerically
+   from the limit model itself (no sampling) for Bell-like, classically correlated and random
+   entangled `K` across the whole range of `t`, with error control, at `k = 2, 3`.
+3. *The test where it matters.* The Bell-violating fractions need large `k`
+   (`k ≥ 183` at `t = 1/2`; `mc-edge` Statement 14 gives `k = 183, t = 1/10`). A limit-model
+   computation is independent of `m`, so large `k` is reachable if the price `A` has a
+   symmetric form (your Statement 6: Alice rotations; is `A` a function of a few invariant
+   words at large `k`?). An asymptotic analysis in `1/k` of `f_1`, `A` and the worst `R_K` may
+   be possible and would settle the Hastings regime.
+4. *Interpolation.* Additivity holds for `t ≤ t_P`. Is `2f_1 − f_2` real-analytic, monotone or
+   convex in `t` on some range, so that vanishing on an interval propagates? (Probably too
+   much to hope for; say why if not.)
+5. *Uniformity in `n`.* Above `t_F` your cost statement lacks the uniformity in the block
+   length (Statement 7's test on means). Does additivity at every fixed `n` in the limit model
+   plus the Gaussian tail of `mc-edge` Statement 13 give `E_C → f_1`? What is the missing
+   estimate, exactly?
+
+Close with a reply of 5–15 lines as before: what is now proved and on which range; what the
+limit-model numerics say above `t_P`; the first thing a reviewer should attack.

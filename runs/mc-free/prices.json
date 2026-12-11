@@ -1,0 +1,3339 @@
+{
+ "command": "bin/light -- .venv/bin/python -B src/mc-free/free.py",
+ "commit": "fd3cc82",
+ "optimiser": {
+  "ftol": 1e-13,
+  "gtol": 1e-08,
+  "maxiter": 600,
+  "maxcor": 12
+ },
+ "log_floor": 1e-15,
+ "isometry_tolerance": 1e-10,
+ "target": 0.0008,
+ "box": 5.0,
+ "cube_budget": 350000,
+ "random_starts": 12,
+ "seeds": "draw=seed, frame=seed+1+100*j (0..3), pair=seed+2",
+ "rows": [
+  {
+   "m": 5,
+   "D": 5,
+   "t": 0.5,
+   "seed": 5075,
+   "upper": 0.15317196005140038,
+   "lower": 0.15230646328463862,
+   "tr": 0.1531719600514006,
+   "axis_norm": 2.3353749931950833,
+   "frame": {
+    "iterations": 67,
+    "status": 0,
+    "residual": 2.0992582717762675e-15,
+    "tangent_error": 6.001761641179474e-07,
+    "seed": 5076,
+    "upper": 0.15317196005140038,
+    "lower": 0.15230646328463862
+   },
+   "trials": [
+    {
+     "iterations": 67,
+     "status": 0,
+     "residual": 2.0992582717762675e-15,
+     "tangent_error": 6.001761641179474e-07,
+     "seed": 5076,
+     "upper": 0.15317196005140038,
+     "lower": 0.15230646328463862
+    }
+   ],
+   "boxes": {
+    "shift": -0.0008654967667619885,
+    "upper_shift": 0.0,
+    "cubes": 13889,
+    "half_side": 0.01953125,
+    "finished": true
+   },
+   "pair_search": [
+    {
+     "bill": 2.3968061535484253e-07,
+     "impurity": 4.884981308350689e-15,
+     "iterations": 27,
+     "status": 0
+    },
+    {
+     "bill": -1.7607040270206653e-08,
+     "impurity": 0.0,
+     "iterations": 1,
+     "status": 0
+    },
+    {
+     "bill": 2.3968061713119937e-07,
+     "impurity": 2.1094237467877974e-15,
+     "iterations": 38,
+     "status": 0
+    },
+    {
+     "bill": 2.396806324522771e-07,
+     "impurity": 4.440892098500626e-15,
+     "iterations": 35,
+     "status": 0
+    },
+    {
+     "bill": 2.396805995896756e-07,
+     "impurity": 1.9984014443252818e-15,
+     "iterations": 36,
+     "status": 0
+    },
+    {
+     "bill": 2.3968063000978646e-07,
+     "impurity": 4.440892098500626e-15,
+     "iterations": 37,
+     "status": 0
+    },
+    {
+     "bill": 1.196141458104094e-07,
+     "impurity": 1.3100631690576847e-14,
+     "iterations": 55,
+     "status": 0
+    },
+    {
+     "bill": 1.1961413770578133e-07,
+     "impurity": 2.3314683517128287e-15,
+     "iterations": 47,
+     "status": 0
+    },
+    {
+     "bill": 1.099059843134853e-07,
+     "impurity": 8.881784197001252e-16,
+     "iterations": 53,
+     "status": 0
+    },
+    {
+     "bill": 2.396806142446195e-07,
+     "impurity": 1.4432899320127035e-15,
+     "iterations": 36,
+     "status": 0
+    },
+    {
+     "bill": 2.3968060758328136e-07,
+     "impurity": 8.881784197001252e-16,
+     "iterations": 37,
+     "status": 0
+    },
+    {
+     "bill": 1.0990595189497299e-07,
+     "impurity": 5.551115123125783e-16,
+     "iterations": 40,
+     "status": 0
+    },
+    {
+     "bill": 2.396805924842482e-07,
+     "impurity": 9.992007221626409e-16,
+     "iterations": 43,
+     "status": 0
+    },
+    {
+     "bill": 1.1216776485412083e-07,
+     "impurity": 2.808864252301646e-14,
+     "iterations": 51,
+     "status": 0
+    }
+   ],
+   "coherent": -0.1307929730052316,
+   "moment": 0.009644333697445317,
+   "lower_pair": 0.019288667394890633,
+   "upper_pair": 0.30634392010280076
+  },
+  {
+   "m": 5,
+   "D": 5,
+   "t": 0.5,
+   "seed": 5076,
+   "upper": 0.12733845517430648,
+   "lower": 0.12647295840754466,
+   "tr": 0.12733845517430664,
+   "axis_norm": 2.3878127456327256,
+   "frame": {
+    "iterations": 283,
+    "status": 0,
+    "residual": 2.4079987037663646e-15,
+    "tangent_error": 7.221987029817399e-07,
+    "seed": 5077,
+    "upper": 0.12733845517430648,
+    "lower": 0.12647295840754466
+   },
+   "trials": [
+    {
+     "iterations": 283,
+     "status": 0,
+     "residual": 2.4079987037663646e-15,
+     "tangent_error": 7.221987029817399e-07,
+     "seed": 5077,
+     "upper": 0.12733845517430648,
+     "lower": 0.12647295840754466
+    }
+   ],
+   "boxes": {
+    "shift": -0.0008654967667619885,
+    "upper_shift": 0.0,
+    "cubes": 148593,
+    "half_side": 0.01953125,
+    "finished": true
+   },
+   "pair_search": [
+    {
+     "bill": 5.7037774892076953e-08,
+     "impurity": 1.0658141036401503e-14,
+     "iterations": 48,
+     "status": 0
+    },
+    {
+     "bill": 2.219431904926239e-07,
+     "impurity": 0.0,
+     "iterations": 15,
+     "status": 0
+    },
+    {
+     "bill": 2.074166045029635e-07,
+     "impurity": 3.9968028886505635e-15,
+     "iterations": 100,
+     "status": 0
+    },
+    {
+     "bill": -1.2993657316773266e-08,
+     "impurity": 3.3306690738754696e-16,
+     "iterations": 179,
+     "status": 0
+    },
+    {
+     "bill": -9.049921304016273e-08,
+     "impurity": 2.886579864025407e-15,
+     "iterations": 145,
+     "status": 0
+    },
+    {
+     "bill": 7.449821071148222e-08,
+     "impurity": 2.4424906541753444e-15,
+     "iterations": 83,
+     "status": 0
+    },
+    {
+     "bill": -1.29693309980361e-07,
+     "impurity": 6.661338147750939e-15,
+     "iterations": 132,
+     "status": 0
+    },
+    {
+     "bill": 3.530451520017408e-08,
+     "impurity": 7.771561172376096e-15,
+     "iterations": 85,
+     "status": 0
+    },
+    {
+     "bill": 3.237491530416747e-08,
+     "impurity": 2.2426505097428162e-14,
+     "iterations": 99,
+     "status": 0
+    },
+    {
+     "bill": 3.23694342441172e-08,
+     "impurity": 6.106226635438361e-15,
+     "iterations": 84,
+     "status": 0
+    },
+    {
+     "bill": 8.608978707691506e-08,
+     "impurity": 9.725553695716371e-14,
+     "iterations": 106,
+     "status": 0
+    },
+    {
+     "bill": 3.2369337543691756e-08,
+     "impurity": 9.103828801926284e-15,
+     "iterations": 113,
+     "status": 0
+    },
+    {
+     "bill": -2.336439647310229e-08,
+     "impurity": 4.884981308350689e-15,
+     "iterations": 104,
+     "status": 0
+    },
+    {
+     "bill": 5.703798350298328e-08,
+     "impurity": 6.439293542825908e-15,
+     "iterations": 104,
+     "status": 0
+    }
+   ],
+   "coherent": -0.23306105147650488,
+   "moment": 0.0060386428454568715,
+   "lower_pair": 0.012077285690913743,
+   "upper_pair": 0.25467691034861295
+  },
+  {
+   "m": 6,
+   "D": 6,
+   "t": 0.5,
+   "seed": 6075,
+   "upper": 0.19349475976084785,
+   "lower": 0.19262926299408553,
+   "tr": 0.1934947597608475,
+   "axis_norm": 2.577206415401373,
+   "frame": {
+    "iterations": 211,
+    "status": 0,
+    "residual": 3.1312366832850016e-15,
+    "tangent_error": 1.6624721831516957e-06,
+    "seed": 6076,
+    "upper": 0.19349475976084785,
+    "lower": 0.19262926299408553
+   },
+   "trials": [
+    {
+     "iterations": 211,
+     "status": 0,
+     "residual": 3.1312366832850016e-15,
+     "tangent_error": 1.6624721831516957e-06,
+     "seed": 6076,
+     "upper": 0.19349475976084785,
+     "lower": 0.19262926299408553
+    }
+   ],
+   "boxes": {
+    "shift": -0.0008654967667619885,
+    "upper_shift": 0.0,
+    "cubes": 23937,
+    "half_side": 0.01953125,
+    "finished": true
+   },
+   "pair_search": [
+    {
+     "bill": 1.9355072566895615e-07,
+     "impurity": 6.461498003318411e-14,
+     "iterations": 35,
+     "status": 0
+    },
+    {
+     "bill": 1.051355111303387e-08,
+     "impurity": 0.0,
+     "iterations": 1,
+     "status": 0
+    },
+    {
+     "bill": 1.9355071279036906e-07,
+     "impurity": 3.5083047578154947e-14,
+     "iterations": 47,
+     "status": 0
+    },
+    {
+     "bill": 1.9355068037185674e-07,
+     "impurity": 3.219646771412954e-14,
+     "iterations": 49,
+     "status": 0
+    },
+    {
+     "bill": -2.298213506168878e-07,
+     "impurity": 1.4654943925052066e-14,
+     "iterations": 65,
+     "status": 0
+    },
+    {
+     "bill": -2.298212560258861e-07,
+     "impurity": 1.0769163338864018e-14,
+     "iterations": 62,
+     "status": 0
+    },
+    {
+     "bill": -6.531927495556644e-07,
+     "impurity": 2.298161660974074e-14,
+     "iterations": 150,
+     "status": 0
+    },
+    {
+     "bill": -2.298215766582956e-07,
+     "impurity": 2.098321516541546e-14,
+     "iterations": 82,
+     "status": 0
+    },
+    {
+     "bill": -6.396607321601522e-08,
+     "impurity": 3.3306690738754696e-15,
+     "iterations": 69,
+     "status": 0
+    },
+    {
+     "bill": -6.531938285814221e-07,
+     "impurity": 2.531308496145357e-14,
+     "iterations": 124,
+     "status": 0
+    },
+    {
+     "bill": -3.2909609437581366e-07,
+     "impurity": 4.3298697960381105e-15,
+     "iterations": 102,
+     "status": 0
+    },
+    {
+     "bill": 1.9355064040382786e-07,
+     "impurity": 4.218847493575595e-15,
+     "iterations": 43,
+     "status": 0
+    },
+    {
+     "bill": 9.427531055816729e-08,
+     "impurity": 1.6653345369377348e-15,
+     "iterations": 60,
+     "status": 0
+    },
+    {
+     "bill": 1.9355067193416176e-07,
+     "impurity": 5.995204332975845e-15,
+     "iterations": 41,
+     "status": 0
+    }
+   ],
+   "coherent": -0.14518088795977352,
+   "moment": 0.008414147842938499,
+   "lower_pair": 0.016828295685876998,
+   "upper_pair": 0.3869895195216957
+  },
+  {
+   "m": 6,
+   "D": 6,
+   "t": 0.5,
+   "seed": 6076,
+   "upper": 0.21948561924628504,
+   "lower": 0.21862012247952312,
+   "tr": 0.2194856192462851,
+   "axis_norm": 2.47828925068146,
+   "frame": {
+    "iterations": 86,
+    "status": 0,
+    "residual": 2.272466942058668e-15,
+    "tangent_error": 1.312592376989255e-06,
+    "seed": 6077,
+    "upper": 0.21948561924628504,
+    "lower": 0.21862012247952312
+   },
+   "trials": [
+    {
+     "iterations": 86,
+     "status": 0,
+     "residual": 2.272466942058668e-15,
+     "tangent_error": 1.312592376989255e-06,
+     "seed": 6077,
+     "upper": 0.21948561924628504,
+     "lower": 0.21862012247952312
+    }
+   ],
+   "boxes": {
+    "shift": -0.0008654967667619885,
+    "upper_shift": 0.0,
+    "cubes": 30249,
+    "half_side": 0.01953125,
+    "finished": true
+   },
+   "pair_search": [
+    {
+     "bill": 1.6684033266045617e-07,
+     "impurity": 4.3076653355456074e-14,
+     "iterations": 63,
+     "status": 0
+    },
+    {
+     "bill": 4.636307726624267e-09,
+     "impurity": 0.0,
+     "iterations": 1,
+     "status": 0
+    },
+    {
+     "bill": 5.459374952110352e-08,
+     "impurity": 1.2323475573339238e-14,
+     "iterations": 55,
+     "status": 0
+    },
+    {
+     "bill": 5.4593791265489244e-08,
+     "impurity": 5.162537064506978e-14,
+     "iterations": 50,
+     "status": 0
+    },
+    {
+     "bill": 1.9852255617180958e-08,
+     "impurity": 6.916689443414725e-14,
+     "iterations": 85,
+     "status": 0
+    },
+    {
+     "bill": 1.1071703376330788e-07,
+     "impurity": 2.2426505097428162e-14,
+     "iterations": 60,
+     "status": 0
+    },
+    {
+     "bill": 8.578159449434963e-08,
+     "impurity": 8.337774914934926e-14,
+     "iterations": 68,
+     "status": 0
+    },
+    {
+     "bill": 1.6684041259651394e-07,
+     "impurity": 1.2778667013435552e-13,
+     "iterations": 93,
+     "status": 0
+    },
+    {
+     "bill": 1.985216502298215e-08,
+     "impurity": 1.2878587085651816e-14,
+     "iterations": 74,
+     "status": 0
+    },
+    {
+     "bill": 1.668402844767769e-07,
+     "impurity": 7.460698725481052e-14,
+     "iterations": 80,
+     "status": 0
+    },
+    {
+     "bill": 9.06617504403684e-08,
+     "impurity": 1.9761969838327786e-14,
+     "iterations": 91,
+     "status": 0
+    },
+    {
+     "bill": 5.45938478868635e-08,
+     "impurity": 1.8207657603852567e-14,
+     "iterations": 46,
+     "status": 0
+    },
+    {
+     "bill": 5.4593864762253475e-08,
+     "impurity": 1.27675647831893e-14,
+     "iterations": 56,
+     "status": 0
+    },
+    {
+     "bill": 1.1071700378728622e-07,
+     "impurity": 1.509903313490213e-14,
+     "iterations": 80,
+     "status": 0
+    }
+   ],
+   "coherent": -0.18017188748025706,
+   "moment": 0.011181614762496978,
+   "lower_pair": 0.022363229524993956,
+   "upper_pair": 0.4389712384925701
+  },
+  {
+   "m": 8,
+   "D": 8,
+   "t": 0.5,
+   "seed": 8075,
+   "upper": 0.21953788712657518,
+   "lower": 0.21867239035981315,
+   "tr": 0.21953788712657513,
+   "axis_norm": 2.656975148204622,
+   "frame": {
+    "iterations": 600,
+    "status": 1,
+    "residual": 2.686711437981825e-15,
+    "tangent_error": 4.614977659325837e-06,
+    "seed": 8076,
+    "upper": 0.21953788712657518,
+    "lower": 0.21867239035981315
+   },
+   "trials": [
+    {
+     "iterations": 600,
+     "status": 1,
+     "residual": 2.686711437981825e-15,
+     "tangent_error": 4.614977659325837e-06,
+     "seed": 8076,
+     "upper": 0.21953788712657518,
+     "lower": 0.21867239035981315
+    }
+   ],
+   "boxes": {
+    "shift": -0.0008654967667619885,
+    "upper_shift": 0.0,
+    "cubes": 72081,
+    "half_side": 0.01953125,
+    "finished": true
+   },
+   "pair_search": [
+    {
+     "bill": 6.100410495646358e-06,
+     "impurity": 1.2656542480726785e-14,
+     "iterations": 58,
+     "status": 0
+    },
+    {
+     "bill": -4.4885360322988177e-07,
+     "impurity": 2.220446049250313e-16,
+     "iterations": 34,
+     "status": 0
+    },
+    {
+     "bill": -3.00520210494426e-07,
+     "impurity": 3.8191672047105385e-14,
+     "iterations": 97,
+     "status": 0
+    },
+    {
+     "bill": -7.311081329230973e-07,
+     "impurity": 6.5503158452884236e-15,
+     "iterations": 65,
+     "status": 0
+    },
+    {
+     "bill": 5.9050305423191674e-08,
+     "impurity": 1.142419492339286e-13,
+     "iterations": 177,
+     "status": 0
+    },
+    {
+     "bill": -1.1940118971320857e-07,
+     "impurity": 1.0391687510491465e-13,
+     "iterations": 106,
+     "status": 0
+    },
+    {
+     "bill": -2.112709063251117e-07,
+     "impurity": 3.0753177782116836e-14,
+     "iterations": 119,
+     "status": 0
+    },
+    {
+     "bill": -1.5799671554406203e-07,
+     "impurity": 2.5757174171303632e-14,
+     "iterations": 127,
+     "status": 0
+    },
+    {
+     "bill": 4.361020156107287e-08,
+     "impurity": 1.7541523789077473e-14,
+     "iterations": 83,
+     "status": 0
+    },
+    {
+     "bill": -7.311081959837651e-07,
+     "impurity": 1.354472090042691e-14,
+     "iterations": 54,
+     "status": 0
+    },
+    {
+     "bill": -3.0052061417151776e-07,
+     "impurity": 3.1530333899354446e-14,
+     "iterations": 89,
+     "status": 0
+    },
+    {
+     "bill": -2.1127078553284662e-07,
+     "impurity": 5.828670879282072e-14,
+     "iterations": 83,
+     "status": 0
+    },
+    {
+     "bill": 2.668124351457024e-07,
+     "impurity": 2.2037927038809357e-13,
+     "iterations": 114,
+     "status": 0
+    },
+    {
+     "bill": 3.1152387510724466e-06,
+     "impurity": 2.8754776337791554e-14,
+     "iterations": 90,
+     "status": 0
+    }
+   ],
+   "coherent": -0.20299293544004257,
+   "moment": 0.008975790740272167,
+   "lower_pair": 0.017951581480544335,
+   "upper_pair": 0.43907577425315036
+  },
+  {
+   "m": 8,
+   "D": 8,
+   "t": 0.5,
+   "seed": 8076,
+   "upper": 0.25132971753155475,
+   "lower": 0.2504642207647927,
+   "tr": 0.2513297175315547,
+   "axis_norm": 2.600505804569604,
+   "frame": {
+    "iterations": 474,
+    "status": 0,
+    "residual": 3.0032068391306417e-15,
+    "tangent_error": 9.44965816969501e-07,
+    "seed": 8077,
+    "upper": 0.25132971753155475,
+    "lower": 0.2504642207647927
+   },
+   "trials": [
+    {
+     "iterations": 474,
+     "status": 0,
+     "residual": 3.0032068391306417e-15,
+     "tangent_error": 9.44965816969501e-07,
+     "seed": 8077,
+     "upper": 0.25132971753155475,
+     "lower": 0.2504642207647927
+    }
+   ],
+   "boxes": {
+    "shift": -0.0008654967667619885,
+    "upper_shift": 0.0,
+    "cubes": 69009,
+    "half_side": 0.009765625,
+    "finished": true
+   },
+   "pair_search": [
+    {
+     "bill": -2.6562377430927597e-07,
+     "impurity": 2.5202062658991053e-14,
+     "iterations": 53,
+     "status": 0
+    },
+    {
+     "bill": 4.219913307679235e-10,
+     "impurity": 0.0,
+     "iterations": 1,
+     "status": 0
+    },
+    {
+     "bill": -1.1170421165829225e-07,
+     "impurity": 3.9623859748871837e-13,
+     "iterations": 151,
+     "status": 0
+    },
+    {
+     "bill": -1.1538636268682012e-08,
+     "impurity": 4.6629367034256575e-14,
+     "iterations": 91,
+     "status": 0
+    },
+    {
+     "bill": -1.886633476111399e-07,
+     "impurity": 1.942890293094024e-14,
+     "iterations": 109,
+     "status": 0
+    },
+    {
+     "bill": -1.3637757034778986e-07,
+     "impurity": 4.596323321948148e-14,
+     "iterations": 72,
+     "status": 0
+    },
+    {
+     "bill": 6.542188479841116e-08,
+     "impurity": 2.3803181647963356e-13,
+     "iterations": 108,
+     "status": 0
+    },
+    {
+     "bill": -1.363777080154449e-07,
+     "impurity": 4.030109579389318e-14,
+     "iterations": 74,
+     "status": 0
+    },
+    {
+     "bill": -1.886641813886314e-07,
+     "impurity": 5.1958437552457326e-14,
+     "iterations": 71,
+     "status": 0
+    },
+    {
+     "bill": -2.7536505298186853e-07,
+     "impurity": 3.752553823233029e-14,
+     "iterations": 107,
+     "status": 0
+    },
+    {
+     "bill": -1.8866423801000565e-07,
+     "impurity": 4.4075854077618715e-14,
+     "iterations": 93,
+     "status": 0
+    },
+    {
+     "bill": -1.8866419670970913e-07,
+     "impurity": 3.530509218307998e-14,
+     "iterations": 91,
+     "status": 0
+    },
+    {
+     "bill": -1.8866401263473165e-07,
+     "impurity": 1.5210055437364645e-14,
+     "iterations": 100,
+     "status": 0
+    },
+    {
+     "bill": 1.6981940387239547e-07,
+     "impurity": 4.807265696626928e-14,
+     "iterations": 146,
+     "status": 0
+    }
+   ],
+   "coherent": -0.18079334984028758,
+   "moment": 0.0106644938415714,
+   "lower_pair": 0.0213289876831428,
+   "upper_pair": 0.5026594350631095
+  },
+  {
+   "m": 12,
+   "D": 6,
+   "t": 0.25,
+   "seed": 12075,
+   "upper": 0.6245603532818409,
+   "lower": 0.623694856515079,
+   "tr": 0.624560353281841,
+   "axis_norm": 1.941835809187105,
+   "frame": {
+    "iterations": 191,
+    "status": 0,
+    "residual": 2.3127370755839637e-15,
+    "tangent_error": 3.991891229423129e-07,
+    "seed": 12076,
+    "upper": 0.6245603532818409,
+    "lower": 0.623694856515079
+   },
+   "trials": [
+    {
+     "iterations": 191,
+     "status": 0,
+     "residual": 2.3127370755839637e-15,
+     "tangent_error": 3.991891229423129e-07,
+     "seed": 12076,
+     "upper": 0.6245603532818409,
+     "lower": 0.623694856515079
+    }
+   ],
+   "boxes": {
+    "shift": -0.0008654967667619885,
+    "upper_shift": 0.0,
+    "cubes": 8801,
+    "half_side": 0.009765625,
+    "finished": true
+   },
+   "pair_search": [
+    {
+     "bill": -8.829006414856622e-10,
+     "impurity": 9.514611321037592e-14,
+     "iterations": 45,
+     "status": 0
+    },
+    {
+     "bill": -4.011305287932032e-09,
+     "impurity": 0.0,
+     "iterations": 1,
+     "status": 0
+    },
+    {
+     "bill": -8.829461606296718e-10,
+     "impurity": 2.5646151868841116e-14,
+     "iterations": 45,
+     "status": 0
+    },
+    {
+     "bill": -8.828962005935637e-10,
+     "impurity": 3.8413716652030416e-14,
+     "iterations": 52,
+     "status": 0
+    },
+    {
+     "bill": 7.999878337550115e-08,
+     "impurity": 3.197442310920451e-14,
+     "iterations": 61,
+     "status": 0
+    },
+    {
+     "bill": 0.0009965820850263984,
+     "impurity": 5.795364188543317e-14,
+     "iterations": 67,
+     "status": 0
+    },
+    {
+     "bill": 2.1310799791507407e-09,
+     "impurity": 4.9960036108132044e-15,
+     "iterations": 50,
+     "status": 0
+    },
+    {
+     "bill": -8.828162645357907e-10,
+     "impurity": 7.061018436615996e-14,
+     "iterations": 47,
+     "status": 0
+    },
+    {
+     "bill": 2.1311790110445372e-09,
+     "impurity": 2.8754776337791554e-14,
+     "iterations": 54,
+     "status": 0
+    },
+    {
+     "bill": 0.0009965820848323315,
+     "impurity": 1.1446399383885364e-13,
+     "iterations": 61,
+     "status": 0
+    },
+    {
+     "bill": 7.999858819829342e-08,
+     "impurity": 5.6621374255882984e-14,
+     "iterations": 62,
+     "status": 0
+    },
+    {
+     "bill": 0.000996582086249198,
+     "impurity": 6.439293542825908e-13,
+     "iterations": 64,
+     "status": 0
+    },
+    {
+     "bill": 8.301262832688394e-08,
+     "impurity": 3.1308289294429414e-14,
+     "iterations": 68,
+     "status": 0
+    },
+    {
+     "bill": 2.131111731529245e-09,
+     "impurity": 2.7977620220553945e-14,
+     "iterations": 51,
+     "status": 0
+    }
+   ],
+   "coherent": 0.4106305389790244,
+   "moment": 0.0473390000885536,
+   "lower_pair": 0.8212610779580488,
+   "upper_pair": 1.2491207065636818
+  },
+  {
+   "m": 12,
+   "D": 6,
+   "t": 0.25,
+   "seed": 12076,
+   "upper": 0.6469212294278776,
+   "lower": 0.6460557326611156,
+   "tr": 0.6469212294278776,
+   "axis_norm": 1.839240776652224,
+   "frame": {
+    "iterations": 145,
+    "status": 0,
+    "residual": 1.1598757739042237e-15,
+    "tangent_error": 1.2223292022783261e-06,
+    "seed": 12177,
+    "upper": 0.6469212294278776,
+    "lower": 0.6460557326611156
+   },
+   "trials": [
+    {
+     "iterations": 116,
+     "status": 0,
+     "residual": 1.910345870280158e-15,
+     "tangent_error": 3.437285721891058e-07,
+     "seed": 12077,
+     "upper": 0.6469282772578819,
+     "lower": 0.6443182786798569
+    },
+    {
+     "iterations": 145,
+     "status": 0,
+     "residual": 1.1598757739042237e-15,
+     "tangent_error": 1.2223292022783261e-06,
+     "seed": 12177,
+     "upper": 0.6469212294278776,
+     "lower": 0.6460557326611156
+    }
+   ],
+   "boxes": {
+    "shift": -0.0008654967667619885,
+    "upper_shift": 0.0,
+    "cubes": 10521,
+    "half_side": 0.009765625,
+    "finished": true
+   },
+   "pair_search": [
+    {
+     "bill": -1.442154939912399e-07,
+     "impurity": 7.216449660063518e-15,
+     "iterations": 49,
+     "status": 0
+    },
+    {
+     "bill": -8.280311103447957e-09,
+     "impurity": 0.0,
+     "iterations": 5,
+     "status": 0
+    },
+    {
+     "bill": 2.7203565844402533e-08,
+     "impurity": 1.199040866595169e-14,
+     "iterations": 51,
+     "status": 0
+    },
+    {
+     "bill": -1.0494049207387945e-07,
+     "impurity": 5.6066262743570405e-14,
+     "iterations": 52,
+     "status": 0
+    },
+    {
+     "bill": 3.0994560029640184e-08,
+     "impurity": 1.3988810110276972e-14,
+     "iterations": 62,
+     "status": 0
+    },
+    {
+     "bill": -5.5430893208807674e-09,
+     "impurity": 3.68594044175552e-14,
+     "iterations": 44,
+     "status": 0
+    },
+    {
+     "bill": -1.4421537097852877e-07,
+     "impurity": 4.451994328746878e-14,
+     "iterations": 77,
+     "status": 0
+    },
+    {
+     "bill": -1.4421523508723055e-07,
+     "impurity": 1.3988810110276972e-14,
+     "iterations": 74,
+     "status": 0
+    },
+    {
+     "bill": 5.500436639493955e-08,
+     "impurity": 2.3381296898605797e-13,
+     "iterations": 99,
+     "status": 0
+    },
+    {
+     "bill": 6.127399698740987e-09,
+     "impurity": 5.2513549064769904e-14,
+     "iterations": 52,
+     "status": 0
+    },
+    {
+     "bill": -2.935656095992556e-08,
+     "impurity": 1.965094753586527e-14,
+     "iterations": 64,
+     "status": 0
+    },
+    {
+     "bill": 2.7203658881091997e-08,
+     "impurity": 1.1435297153639112e-14,
+     "iterations": 50,
+     "status": 0
+    },
+    {
+     "bill": -1.0873151268242509e-07,
+     "impurity": 2.3869795029440866e-14,
+     "iterations": 53,
+     "status": 0
+    },
+    {
+     "bill": 6.127276463985254e-09,
+     "impurity": 6.661338147750939e-15,
+     "iterations": 45,
+     "status": 0
+    }
+   ],
+   "coherent": 0.46436597127125734,
+   "moment": 0.0516401622314681,
+   "lower_pair": 0.9287319425425147,
+   "upper_pair": 1.293842458855755
+  },
+  {
+   "m": 16,
+   "D": 8,
+   "t": 0.25,
+   "seed": 16075,
+   "upper": 0.6568419312692363,
+   "lower": 0.6559764345024742,
+   "tr": 0.6568419312692362,
+   "axis_norm": 1.9302257931232951,
+   "frame": {
+    "iterations": 115,
+    "status": 0,
+    "residual": 3.710392120564773e-15,
+    "tangent_error": 5.056493871921718e-07,
+    "seed": 16076,
+    "upper": 0.6568419312692363,
+    "lower": 0.6559764345024742
+   },
+   "trials": [
+    {
+     "iterations": 115,
+     "status": 0,
+     "residual": 3.710392120564773e-15,
+     "tangent_error": 5.056493871921718e-07,
+     "seed": 16076,
+     "upper": 0.6568419312692363,
+     "lower": 0.6559764345024742
+    }
+   ],
+   "boxes": {
+    "shift": -0.0008654967667619885,
+    "upper_shift": 0.0,
+    "cubes": 10425,
+    "half_side": 0.01953125,
+    "finished": true
+   },
+   "pair_search": [
+    {
+     "bill": -1.0007255246691216e-08,
+     "impurity": 3.674838211509268e-14,
+     "iterations": 40,
+     "status": 0
+    },
+    {
+     "bill": -1.2120734860232574e-08,
+     "impurity": 0.0,
+     "iterations": 6,
+     "status": 0
+    },
+    {
+     "bill": 5.6829796424295864e-09,
+     "impurity": 2.2648549702353193e-14,
+     "iterations": 51,
+     "status": 0
+    },
+    {
+     "bill": 2.139880250773274e-08,
+     "impurity": 1.8762769116165146e-14,
+     "iterations": 56,
+     "status": 0
+    },
+    {
+     "bill": 1.4159590833173752e-08,
+     "impurity": 4.796163466380676e-14,
+     "iterations": 82,
+     "status": 0
+    },
+    {
+     "bill": 5.708459482889339e-09,
+     "impurity": 4.241051954068098e-14,
+     "iterations": 53,
+     "status": 0
+    },
+    {
+     "bill": 5.683001624845474e-09,
+     "impurity": 2.1316282072803006e-14,
+     "iterations": 51,
+     "status": 0
+    },
+    {
+     "bill": -1.000699079156675e-08,
+     "impurity": 1.9129142714291447e-13,
+     "iterations": 49,
+     "status": 0
+    },
+    {
+     "bill": -1.5561947286357736e-09,
+     "impurity": 5.6288307348495437e-14,
+     "iterations": 61,
+     "status": 0
+    },
+    {
+     "bill": 5.708466810361301e-09,
+     "impurity": 1.1657341758564144e-14,
+     "iterations": 56,
+     "status": 0
+    },
+    {
+     "bill": 5.708725492326039e-09,
+     "impurity": 1.7674750552032492e-13,
+     "iterations": 55,
+     "status": 0
+    },
+    {
+     "bill": 5.708759687195197e-09,
+     "impurity": 8.593126210598712e-14,
+     "iterations": 65,
+     "status": 0
+    },
+    {
+     "bill": 5.682975201537488e-09,
+     "impurity": 5.140332604014475e-14,
+     "iterations": 69,
+     "status": 0
+    },
+    {
+     "bill": 2.13733908349667e-08,
+     "impurity": 6.439293542825908e-14,
+     "iterations": 47,
+     "status": 0
+    }
+   ],
+   "coherent": 0.46571442739027713,
+   "moment": 0.053175658634609366,
+   "lower_pair": 0.9314288547805543,
+   "upper_pair": 1.3136838625384726
+  },
+  {
+   "m": 16,
+   "D": 8,
+   "t": 0.25,
+   "seed": 16076,
+   "upper": 0.6262888557077664,
+   "lower": 0.6254233589410044,
+   "tr": 0.6262888557077664,
+   "axis_norm": 1.686526554870963,
+   "frame": {
+    "iterations": 136,
+    "status": 0,
+    "residual": 4.100015390326915e-15,
+    "tangent_error": 6.811318530534929e-07,
+    "seed": 16077,
+    "upper": 0.6262888557077664,
+    "lower": 0.6254233589410044
+   },
+   "trials": [
+    {
+     "iterations": 136,
+     "status": 0,
+     "residual": 4.100015390326915e-15,
+     "tangent_error": 6.811318530534929e-07,
+     "seed": 16077,
+     "upper": 0.6262888557077664,
+     "lower": 0.6254233589410044
+    }
+   ],
+   "boxes": {
+    "shift": -0.0008654967667619885,
+    "upper_shift": 0.0,
+    "cubes": 11377,
+    "half_side": 0.009765625,
+    "finished": true
+   },
+   "pair_search": [
+    {
+     "bill": 5.9132943430739715e-08,
+     "impurity": 7.793765632868599e-14,
+     "iterations": 65,
+     "status": 0
+    },
+    {
+     "bill": 2.0293391855830123e-08,
+     "impurity": 0.0,
+     "iterations": 1,
+     "status": 0
+    },
+    {
+     "bill": 1.3637851448145e-07,
+     "impurity": 7.294165271787278e-14,
+     "iterations": 68,
+     "status": 0
+    },
+    {
+     "bill": -1.1581843062380415e-07,
+     "impurity": 3.141931159689193e-14,
+     "iterations": 80,
+     "status": 0
+    },
+    {
+     "bill": 4.495689109873524e-08,
+     "impurity": 2.55351295663786e-14,
+     "iterations": 58,
+     "status": 0
+    },
+    {
+     "bill": 1.3840642409945758e-08,
+     "impurity": 3.941291737419306e-14,
+     "iterations": 67,
+     "status": 0
+    },
+    {
+     "bill": 2.1951978013134976e-09,
+     "impurity": 8.204548151979907e-14,
+     "iterations": 55,
+     "status": 0
+    },
+    {
+     "bill": -8.639357895745547e-09,
+     "impurity": 1.5265566588595902e-13,
+     "iterations": 85,
+     "status": 0
+    },
+    {
+     "bill": -3.1451727444675726e-08,
+     "impurity": 5.495603971894525e-14,
+     "iterations": 61,
+     "status": 0
+    },
+    {
+     "bill": 1.3840580015411774e-08,
+     "impurity": 7.016609515630989e-14,
+     "iterations": 71,
+     "status": 0
+    },
+    {
+     "bill": -1.1581856429465631e-07,
+     "impurity": 1.7541523789077473e-14,
+     "iterations": 60,
+     "status": 0
+    },
+    {
+     "bill": -8.638087800605376e-09,
+     "impurity": 5.057065877167588e-13,
+     "iterations": 101,
+     "status": 0
+    },
+    {
+     "bill": -3.1451830251327806e-08,
+     "impurity": 3.885780586188048e-14,
+     "iterations": 56,
+     "status": 0
+    },
+    {
+     "bill": 1.213655320686513e-07,
+     "impurity": 1.84297022087776e-14,
+     "iterations": 54,
+     "status": 0
+    }
+   ],
+   "coherent": 0.43578500515233304,
+   "moment": 0.04664034484671987,
+   "lower_pair": 0.8715700103046661,
+   "upper_pair": 1.2525777114155328
+  },
+  {
+   "m": 24,
+   "D": 12,
+   "t": 0.25,
+   "seed": 24075,
+   "upper": 0.6284794590316881,
+   "lower": 0.6276139622649264,
+   "tr": 0.6284794590316883,
+   "axis_norm": 1.8958185681024018,
+   "frame": {
+    "iterations": 240,
+    "status": 0,
+    "residual": 3.1089481131120812e-15,
+    "tangent_error": 1.8708068574668864e-06,
+    "seed": 24076,
+    "upper": 0.6284794590316881,
+    "lower": 0.6276139622649264
+   },
+   "trials": [
+    {
+     "iterations": 240,
+     "status": 0,
+     "residual": 3.1089481131120812e-15,
+     "tangent_error": 1.8708068574668864e-06,
+     "seed": 24076,
+     "upper": 0.6284794590316881,
+     "lower": 0.6276139622649264
+    }
+   ],
+   "boxes": {
+    "shift": -0.0008654967667619885,
+    "upper_shift": 0.0,
+    "cubes": 25849,
+    "half_side": 0.009765625,
+    "finished": true
+   },
+   "pair_search": [
+    {
+     "bill": -5.466543513410471e-07,
+     "impurity": 2.2715163083830703e-13,
+     "iterations": 110,
+     "status": 0
+    },
+    {
+     "bill": -5.049602513906848e-08,
+     "impurity": 0.0,
+     "iterations": 4,
+     "status": 0
+    },
+    {
+     "bill": 0.0009745999598380628,
+     "impurity": 4.347633364432113e-13,
+     "iterations": 86,
+     "status": 0
+    },
+    {
+     "bill": -5.972624999017739e-07,
+     "impurity": 5.121458812595847e-13,
+     "iterations": 121,
+     "status": 0
+    },
+    {
+     "bill": 1.1799913046672827e-08,
+     "impurity": 3.540501225529624e-13,
+     "iterations": 129,
+     "status": 0
+    },
+    {
+     "bill": -6.478705159018716e-07,
+     "impurity": 1.2112533198660458e-13,
+     "iterations": 109,
+     "status": 0
+    },
+    {
+     "bill": 0.0009745493513866332,
+     "impurity": 1.2811973704174306e-13,
+     "iterations": 93,
+     "status": 0
+    },
+    {
+     "bill": 0.0009748342890907313,
+     "impurity": 1.2886358646824192e-12,
+     "iterations": 91,
+     "status": 0
+    },
+    {
+     "bill": -5.972625514161223e-07,
+     "impurity": 2.1582735598713043e-13,
+     "iterations": 107,
+     "status": 0
+    },
+    {
+     "bill": -3.123249765479841e-07,
+     "impurity": 1.2333467580560864e-12,
+     "iterations": 113,
+     "status": 0
+    },
+    {
+     "bill": 0.0009745493516128967,
+     "impurity": 5.972999872483342e-13,
+     "iterations": 111,
+     "status": 0
+    },
+    {
+     "bill": 0.000974549351256293,
+     "impurity": 1.667554982986985e-13,
+     "iterations": 96,
+     "status": 0
+    },
+    {
+     "bill": 0.0009745493511554848,
+     "impurity": 3.6781688805831436e-13,
+     "iterations": 98,
+     "status": 0
+    },
+    {
+     "bill": 0.0019497465735403008,
+     "impurity": 3.11972669919669e-13,
+     "iterations": 68,
+     "status": 0
+    }
+   ],
+   "coherent": 0.4204089820276782,
+   "moment": 0.04877017343729446,
+   "lower_pair": 0.8408179640553564,
+   "upper_pair": 1.2569589180633762
+  },
+  {
+   "m": 24,
+   "D": 12,
+   "t": 0.25,
+   "seed": 24076,
+   "upper": 0.656355959962141,
+   "lower": 0.655490463195379,
+   "tr": 0.6563559599621409,
+   "axis_norm": 1.9686237082530835,
+   "frame": {
+    "iterations": 241,
+    "status": 0,
+    "residual": 4.457996392403091e-15,
+    "tangent_error": 1.5188770427354913e-06,
+    "seed": 24077,
+    "upper": 0.656355959962141,
+    "lower": 0.655490463195379
+   },
+   "trials": [
+    {
+     "iterations": 241,
+     "status": 0,
+     "residual": 4.457996392403091e-15,
+     "tangent_error": 1.5188770427354913e-06,
+     "seed": 24077,
+     "upper": 0.656355959962141,
+     "lower": 0.655490463195379
+    }
+   ],
+   "boxes": {
+    "shift": -0.0008654967667619885,
+    "upper_shift": 0.0,
+    "cubes": 26241,
+    "half_side": 0.009765625,
+    "finished": true
+   },
+   "pair_search": [
+    {
+     "bill": 2.2766279994534955e-07,
+     "impurity": 3.1541436129600697e-13,
+     "iterations": 76,
+     "status": 0
+    },
+    {
+     "bill": -8.412972540838837e-09,
+     "impurity": 0.0,
+     "iterations": 3,
+     "status": 0
+    },
+    {
+     "bill": 2.2766333973578412e-07,
+     "impurity": 3.36952687973735e-13,
+     "iterations": 68,
+     "status": 0
+    },
+    {
+     "bill": 3.1879701278825223e-07,
+     "impurity": 1.0147438445073931e-13,
+     "iterations": 106,
+     "status": 0
+    },
+    {
+     "bill": 4.286883914517148e-08,
+     "impurity": 8.071321389024888e-14,
+     "iterations": 85,
+     "status": 0
+    },
+    {
+     "bill": 1.553342630078447e-07,
+     "impurity": 4.199973702156967e-13,
+     "iterations": 93,
+     "status": 0
+    },
+    {
+     "bill": 8.301330223225989e-08,
+     "impurity": 3.400946191334242e-12,
+     "iterations": 124,
+     "status": 0
+    },
+    {
+     "bill": 5.7685764165427145e-08,
+     "impurity": 2.603472992745992e-13,
+     "iterations": 176,
+     "status": 0
+    },
+    {
+     "bill": 8.30053048517243e-08,
+     "impurity": 8.01136934569513e-13,
+     "iterations": 109,
+     "status": 0
+    },
+    {
+     "bill": 8.300540721428717e-08,
+     "impurity": 5.74651437545981e-13,
+     "iterations": 125,
+     "status": 0
+    },
+    {
+     "bill": 1.5533432939918157e-07,
+     "impurity": 1.7918999617450027e-13,
+     "iterations": 94,
+     "status": 0
+    },
+    {
+     "bill": 3.1879774842202835e-07,
+     "impurity": 6.286082765427636e-13,
+     "iterations": 121,
+     "status": 0
+    },
+    {
+     "bill": 8.300677145633983e-08,
+     "impurity": 2.808642207696721e-12,
+     "iterations": 117,
+     "status": 0
+    },
+    {
+     "bill": 8.300840859121195e-08,
+     "impurity": 4.300115818978156e-12,
+     "iterations": 134,
+     "status": 0
+    }
+   ],
+   "coherent": 0.4505561245327604,
+   "moment": 0.05070807488887076,
+   "lower_pair": 0.9011122490655208,
+   "upper_pair": 1.312711919924282
+  },
+  {
+   "m": 30,
+   "D": 6,
+   "t": 0.1,
+   "seed": 30075,
+   "upper": 0.8409932414640521,
+   "lower": 0.8401277446972901,
+   "tr": 0.8409932414640521,
+   "axis_norm": 1.2422072795396841,
+   "frame": {
+    "iterations": 135,
+    "status": 0,
+    "residual": 2.2195262532777848e-15,
+    "tangent_error": 3.2581605758135797e-07,
+    "seed": 30076,
+    "upper": 0.8409932414640521,
+    "lower": 0.8401277446972901
+   },
+   "trials": [
+    {
+     "iterations": 135,
+     "status": 0,
+     "residual": 2.2195262532777848e-15,
+     "tangent_error": 3.2581605758135797e-07,
+     "seed": 30076,
+     "upper": 0.8409932414640521,
+     "lower": 0.8401277446972901
+    }
+   ],
+   "boxes": {
+    "shift": -0.0008654967667619885,
+    "upper_shift": 0.0,
+    "cubes": 7049,
+    "half_side": 0.009765625,
+    "finished": true
+   },
+   "pair_search": [
+    {
+     "bill": -1.5077758597215052e-08,
+     "impurity": 7.527312106958561e-14,
+     "iterations": 35,
+     "status": 0
+    },
+    {
+     "bill": 1.58758854951202e-08,
+     "impurity": 0.0,
+     "iterations": 2,
+     "status": 0
+    },
+    {
+     "bill": -1.5077776804872656e-08,
+     "impurity": 1.9095836023552692e-14,
+     "iterations": 58,
+     "status": 0
+    },
+    {
+     "bill": -1.5077322279566374e-08,
+     "impurity": 3.9968028886505635e-14,
+     "iterations": 55,
+     "status": 0
+    },
+    {
+     "bill": 3.6937146008497734e-08,
+     "impurity": 7.771561172376096e-14,
+     "iterations": 79,
+     "status": 0
+    },
+    {
+     "bill": -3.1915074583110936e-08,
+     "impurity": 4.529709940470639e-14,
+     "iterations": 67,
+     "status": 0
+    },
+    {
+     "bill": -6.036054545077718e-09,
+     "impurity": 7.915890165577366e-14,
+     "iterations": 65,
+     "status": 0
+    },
+    {
+     "bill": 5.377646150606097e-08,
+     "impurity": 1.3987699887252347e-12,
+     "iterations": 63,
+     "status": 0
+    },
+    {
+     "bill": -1.5077447734768157e-08,
+     "impurity": 2.7755575615628914e-13,
+     "iterations": 57,
+     "status": 0
+    },
+    {
+     "bill": -1.5077707304911314e-08,
+     "impurity": 4.3853809472693683e-14,
+     "iterations": 65,
+     "status": 0
+    },
+    {
+     "bill": -1.110381742108757e-07,
+     "impurity": 9.43689570931383e-15,
+     "iterations": 64,
+     "status": 0
+    },
+    {
+     "bill": -3.191521402712283e-08,
+     "impurity": 3.0309088572266774e-14,
+     "iterations": 61,
+     "status": 0
+    },
+    {
+     "bill": -1.1103810937385106e-07,
+     "impurity": 1.532107773982716e-14,
+     "iterations": 58,
+     "status": 0
+    },
+    {
+     "bill": 1.1083869355665854e-07,
+     "impurity": 8.104628079763643e-15,
+     "iterations": 83,
+     "status": 0
+    }
+   ],
+   "coherent": 0.7577712999660832,
+   "moment": 0.0,
+   "lower_pair": 1.5155425999321663,
+   "upper_pair": 1.6819864829281042
+  },
+  {
+   "m": 30,
+   "D": 6,
+   "t": 0.1,
+   "seed": 30076,
+   "upper": 0.8291512431342402,
+   "lower": 0.8282857463674783,
+   "tr": 0.8291512431342403,
+   "axis_norm": 1.229354103206579,
+   "frame": {
+    "iterations": 142,
+    "status": 0,
+    "residual": 1.874906112877182e-15,
+    "tangent_error": 2.8575943651031914e-07,
+    "seed": 30177,
+    "upper": 0.8291512431342402,
+    "lower": 0.8282857463674783
+   },
+   "trials": [
+    {
+     "iterations": 123,
+     "status": 0,
+     "residual": 2.4249007148306393e-15,
+     "tangent_error": 2.972398969190819e-07,
+     "seed": 30077,
+     "upper": 0.8291546504046138,
+     "lower": 0.8276234752910855
+    },
+    {
+     "iterations": 142,
+     "status": 0,
+     "residual": 1.874906112877182e-15,
+     "tangent_error": 2.8575943651031914e-07,
+     "seed": 30177,
+     "upper": 0.8291512431342402,
+     "lower": 0.8282857463674783
+    }
+   ],
+   "boxes": {
+    "shift": -0.0008654967667619885,
+    "upper_shift": 0.0,
+    "cubes": 5785,
+    "half_side": 0.009765625,
+    "finished": true
+   },
+   "pair_search": [
+    {
+     "bill": 1.980964281500519e-10,
+     "impurity": 9.670042544485113e-13,
+     "iterations": 63,
+     "status": 0
+    },
+    {
+     "bill": 1.4811559312377653e-08,
+     "impurity": 0.0,
+     "iterations": 8,
+     "status": 0
+    },
+    {
+     "bill": 3.6767122679748354e-10,
+     "impurity": 2.688960165642129e-13,
+     "iterations": 122,
+     "status": 0
+    },
+    {
+     "bill": -3.4646663316095783e-09,
+     "impurity": 9.070522111187529e-14,
+     "iterations": 69,
+     "status": 0
+    },
+    {
+     "bill": 2.0215273899282238e-10,
+     "impurity": 2.322475545213365e-12,
+     "iterations": 99,
+     "status": 0
+    },
+    {
+     "bill": 1.7230029558668036e-07,
+     "impurity": 3.0175861809311755e-13,
+     "iterations": 84,
+     "status": 0
+    },
+    {
+     "bill": 3.678155557906848e-10,
+     "impurity": 7.76378961120372e-13,
+     "iterations": 88,
+     "status": 0
+    },
+    {
+     "bill": -3.6337086672943997e-09,
+     "impurity": 1.6603385333269216e-12,
+     "iterations": 60,
+     "status": 0
+    },
+    {
+     "bill": -3.633811695991085e-09,
+     "impurity": 2.361444373377708e-13,
+     "iterations": 65,
+     "status": 0
+    },
+    {
+     "bill": 1.7230024140779676e-07,
+     "impurity": 1.1153300505384323e-12,
+     "iterations": 102,
+     "status": 0
+    },
+    {
+     "bill": 1.9874080159354435e-10,
+     "impurity": 4.115152663075605e-12,
+     "iterations": 90,
+     "status": 0
+    },
+    {
+     "bill": 3.6786840240665697e-10,
+     "impurity": 1.688205131245013e-12,
+     "iterations": 81,
+     "status": 0
+    },
+    {
+     "bill": -3.6339851128275313e-09,
+     "impurity": 1.0325074129013956e-12,
+     "iterations": 75,
+     "status": 0
+    },
+    {
+     "bill": 3.6768654787522337e-10,
+     "impurity": 8.963940700823514e-13,
+     "iterations": 81,
+     "status": 0
+    }
+   ],
+   "coherent": 0.744765145202539,
+   "moment": 0.0,
+   "lower_pair": 1.489530290405078,
+   "upper_pair": 1.6583024862684803
+  },
+  {
+   "m": 60,
+   "D": 12,
+   "t": 0.1,
+   "seed": 60075,
+   "upper": 0.8400308835149892,
+   "lower": 0.8391653867482278,
+   "tr": 0.8400308835149898,
+   "axis_norm": 1.3880125071545817,
+   "frame": {
+    "iterations": 167,
+    "status": 0,
+    "residual": 5.312335755164155e-15,
+    "tangent_error": 1.2860159963262405e-06,
+    "seed": 60076,
+    "upper": 0.8400308835149892,
+    "lower": 0.8391653867482278
+   },
+   "trials": [
+    {
+     "iterations": 167,
+     "status": 0,
+     "residual": 5.312335755164155e-15,
+     "tangent_error": 1.2860159963262405e-06,
+     "seed": 60076,
+     "upper": 0.8400308835149892,
+     "lower": 0.8391653867482278
+    }
+   ],
+   "boxes": {
+    "shift": -0.0008654967667619885,
+    "upper_shift": 0.0,
+    "cubes": 11761,
+    "half_side": 0.01953125,
+    "finished": true
+   },
+   "pair_search": [
+    {
+     "bill": 4.244857065849317e-08,
+     "impurity": 1.9952595131655926e-11,
+     "iterations": 66,
+     "status": 0
+    },
+    {
+     "bill": -2.1768757685336482e-08,
+     "impurity": 0.0,
+     "iterations": 5,
+     "status": 0
+    },
+    {
+     "bill": 4.107229349958885e-07,
+     "impurity": 2.101985252522809e-12,
+     "iterations": 75,
+     "status": 0
+    },
+    {
+     "bill": 7.789989202588998e-07,
+     "impurity": 1.5699663791224339e-12,
+     "iterations": 78,
+     "status": 0
+    },
+    {
+     "bill": 4.2445782888478334e-08,
+     "impurity": 1.6836532168440499e-12,
+     "iterations": 68,
+     "status": 0
+    },
+    {
+     "bill": 4.1072224998828233e-07,
+     "impurity": 4.214406601477094e-13,
+     "iterations": 75,
+     "status": 0
+    },
+    {
+     "bill": 7.789989804329878e-07,
+     "impurity": 2.498001805406602e-13,
+     "iterations": 72,
+     "status": 0
+    },
+    {
+     "bill": 7.790005134289402e-07,
+     "impurity": 7.831513215705854e-12,
+     "iterations": 61,
+     "status": 0
+    },
+    {
+     "bill": 4.107225011207305e-07,
+     "impurity": 1.2747580768746047e-12,
+     "iterations": 67,
+     "status": 0
+    },
+    {
+     "bill": 7.790009486363658e-07,
+     "impurity": 3.0374591730719658e-12,
+     "iterations": 75,
+     "status": 0
+    },
+    {
+     "bill": 4.6738899595055727e-07,
+     "impurity": 1.4134249326502868e-12,
+     "iterations": 98,
+     "status": 0
+    },
+    {
+     "bill": 4.1072232659367103e-07,
+     "impurity": 8.603118217820338e-13,
+     "iterations": 67,
+     "status": 0
+    },
+    {
+     "bill": 4.107225970439998e-07,
+     "impurity": 1.3855583347321954e-12,
+     "iterations": 75,
+     "status": 0
+    },
+    {
+     "bill": 3.7688601106644626e-07,
+     "impurity": 2.78432832345743e-12,
+     "iterations": 97,
+     "status": 0
+    }
+   ],
+   "coherent": 0.7543688648882698,
+   "moment": 0.0,
+   "lower_pair": 1.5087377297765396,
+   "upper_pair": 1.6800617670299784
+  },
+  {
+   "m": 60,
+   "D": 12,
+   "t": 0.1,
+   "seed": 60076,
+   "upper": 0.8515123492889963,
+   "lower": 0.8506468525222348,
+   "tr": 0.8515123492889968,
+   "axis_norm": 1.237803910110436,
+   "frame": {
+    "iterations": 161,
+    "status": 0,
+    "residual": 3.777209684093353e-15,
+    "tangent_error": 1.5651048216181258e-06,
+    "seed": 60077,
+    "upper": 0.8515123492889963,
+    "lower": 0.8506468525222348
+   },
+   "trials": [
+    {
+     "iterations": 161,
+     "status": 0,
+     "residual": 3.777209684093353e-15,
+     "tangent_error": 1.5651048216181258e-06,
+     "seed": 60077,
+     "upper": 0.8515123492889963,
+     "lower": 0.8506468525222348
+    }
+   ],
+   "boxes": {
+    "shift": -0.0008654967667619885,
+    "upper_shift": 0.0,
+    "cubes": 10161,
+    "half_side": 0.009765625,
+    "finished": true
+   },
+   "pair_search": [
+    {
+     "bill": -1.1298385094171692e-07,
+     "impurity": 6.59472476627343e-13,
+     "iterations": 50,
+     "status": 0
+    },
+    {
+     "bill": -6.60017374087829e-09,
+     "impurity": 0.0,
+     "iterations": 5,
+     "status": 0
+    },
+    {
+     "bill": 4.8945134611955154e-09,
+     "impurity": 2.0610180229141406e-12,
+     "iterations": 80,
+     "status": 0
+    },
+    {
+     "bill": -1.1298386959346374e-07,
+     "impurity": 2.2037927038809357e-13,
+     "iterations": 74,
+     "status": 0
+    },
+    {
+     "bill": 4.9093933363053566e-09,
+     "impurity": 6.674660824046441e-12,
+     "iterations": 95,
+     "status": 0
+    },
+    {
+     "bill": -3.861602149157761e-08,
+     "impurity": 1.5204504322241519e-12,
+     "iterations": 86,
+     "status": 0
+    },
+    {
+     "bill": 4.891678173635228e-09,
+     "impurity": 9.36584143573782e-13,
+     "iterations": 86,
+     "status": 0
+    },
+    {
+     "bill": -3.861692565720887e-08,
+     "impurity": 2.5413005033669833e-13,
+     "iterations": 82,
+     "status": 0
+    },
+    {
+     "bill": -1.1298008706361884e-07,
+     "impurity": 1.709521413317816e-12,
+     "iterations": 81,
+     "status": 0
+    },
+    {
+     "bill": 4.894448846215482e-09,
+     "impurity": 3.036015883139953e-12,
+     "iterations": 104,
+     "status": 0
+    },
+    {
+     "bill": 5.771987856562077e-07,
+     "impurity": 3.7980729672426605e-13,
+     "iterations": 78,
+     "status": 0
+    },
+    {
+     "bill": -3.8616431830007514e-08,
+     "impurity": 1.2503331703328513e-12,
+     "iterations": 65,
+     "status": 0
+    },
+    {
+     "bill": -1.1298389979153001e-07,
+     "impurity": 6.833422716567839e-13,
+     "iterations": 73,
+     "status": 0
+    },
+    {
+     "bill": 9.439205903571946e-07,
+     "impurity": 1.3408163468398016e-12,
+     "iterations": 66,
+     "status": 0
+    }
+   ],
+   "coherent": 0.7718314208774797,
+   "moment": 0.0,
+   "lower_pair": 1.5436628417549594,
+   "upper_pair": 1.7030246985779927
+  },
+  {
+   "m": 50,
+   "D": 6,
+   "t": 0.06,
+   "seed": 50075,
+   "upper": 0.9058667334009652,
+   "lower": 0.9050012366342033,
+   "tr": 0.9058667334009652,
+   "axis_norm": 0.9764325931489476,
+   "frame": {
+    "iterations": 116,
+    "status": 0,
+    "residual": 2.488243088695422e-15,
+    "tangent_error": 3.09227806264989e-07,
+    "seed": 50076,
+    "upper": 0.9058667334009652,
+    "lower": 0.9050012366342033
+   },
+   "trials": [
+    {
+     "iterations": 116,
+     "status": 0,
+     "residual": 2.488243088695422e-15,
+     "tangent_error": 3.09227806264989e-07,
+     "seed": 50076,
+     "upper": 0.9058667334009652,
+     "lower": 0.9050012366342033
+    }
+   ],
+   "boxes": {
+    "shift": -0.0008654967667619885,
+    "upper_shift": 0.0,
+    "cubes": 4369,
+    "half_side": 0.009765625,
+    "finished": true
+   },
+   "pair_search": [
+    {
+     "bill": 3.7392734020258445e-08,
+     "impurity": 1.0758061108617767e-13,
+     "iterations": 39,
+     "status": 0
+    },
+    {
+     "bill": -1.1187217152652806e-08,
+     "impurity": 0.0,
+     "iterations": 4,
+     "status": 0
+    },
+    {
+     "bill": -1.0761378677059952e-08,
+     "impurity": 1.268984917146554e-13,
+     "iterations": 51,
+     "status": 0
+    },
+    {
+     "bill": -3.9368849069632006e-08,
+     "impurity": 4.042322032660195e-13,
+     "iterations": 43,
+     "status": 0
+    },
+    {
+     "bill": -3.9368926119109915e-08,
+     "impurity": 6.550315845288424e-14,
+     "iterations": 43,
+     "status": 0
+    },
+    {
+     "bill": 1.8223540010353645e-08,
+     "impurity": 9.61564161627848e-13,
+     "iterations": 86,
+     "status": 0
+    },
+    {
+     "bill": -2.9302120285734645e-08,
+     "impurity": 1.7655876760613864e-12,
+     "iterations": 75,
+     "status": 0
+    },
+    {
+     "bill": -9.434397707508424e-10,
+     "impurity": 1.9985124666277443e-12,
+     "iterations": 119,
+     "status": 0
+    },
+    {
+     "bill": -1.0133167638315399e-08,
+     "impurity": 3.7192471324942744e-14,
+     "iterations": 50,
+     "status": 0
+    },
+    {
+     "bill": -1.1188119763971827e-08,
+     "impurity": 3.9968028886505635e-14,
+     "iterations": 60,
+     "status": 0
+    },
+    {
+     "bill": 4.159015620786022e-08,
+     "impurity": 4.474198789239381e-14,
+     "iterations": 45,
+     "status": 0
+    },
+    {
+     "bill": -3.93688532884795e-08,
+     "impurity": 4.674038933671909e-14,
+     "iterations": 46,
+     "status": 0
+    },
+    {
+     "bill": -3.9368851290078055e-08,
+     "impurity": 2.666755705149626e-13,
+     "iterations": 48,
+     "status": 0
+    },
+    {
+     "bill": 1.8223638820202837e-08,
+     "impurity": 1.2079226507921703e-13,
+     "iterations": 90,
+     "status": 0
+    }
+   ],
+   "coherent": 0.857313417468983,
+   "moment": 0.0,
+   "lower_pair": 1.8100024732684066,
+   "upper_pair": 1.8117334668019305
+  },
+  {
+   "m": 50,
+   "D": 6,
+   "t": 0.06,
+   "seed": 50076,
+   "upper": 0.9279699132746259,
+   "lower": 0.9271044165078637,
+   "tr": 0.9279699132746256,
+   "axis_norm": 0.8520672615534297,
+   "frame": {
+    "iterations": 73,
+    "status": 0,
+    "residual": 2.4495791660619026e-15,
+    "tangent_error": 2.773238100018908e-07,
+    "seed": 50077,
+    "upper": 0.9279699132746259,
+    "lower": 0.9271044165078637
+   },
+   "trials": [
+    {
+     "iterations": 73,
+     "status": 0,
+     "residual": 2.4495791660619026e-15,
+     "tangent_error": 2.773238100018908e-07,
+     "seed": 50077,
+     "upper": 0.9279699132746259,
+     "lower": 0.9271044165078637
+    }
+   ],
+   "boxes": {
+    "shift": -0.0008654967667619885,
+    "upper_shift": 0.0,
+    "cubes": 3513,
+    "half_side": 0.01953125,
+    "finished": true
+   },
+   "pair_search": [
+    {
+     "bill": 1.3625421013685468e-08,
+     "impurity": 1.7986723221952161e-12,
+     "iterations": 66,
+     "status": 0
+    },
+    {
+     "bill": 1.0630613278550527e-08,
+     "impurity": 0.0,
+     "iterations": 3,
+     "status": 0
+    },
+    {
+     "bill": -4.064715297680266e-08,
+     "impurity": 1.9906298831529057e-13,
+     "iterations": 59,
+     "status": 0
+    },
+    {
+     "bill": 9.672545875361038e-09,
+     "impurity": 8.970602038971265e-14,
+     "iterations": 66,
+     "status": 0
+    },
+    {
+     "bill": -1.1167692104407934e-08,
+     "impurity": 9.348077867343818e-14,
+     "iterations": 53,
+     "status": 0
+    },
+    {
+     "bill": -1.116767212039349e-08,
+     "impurity": 4.948264020754323e-13,
+     "iterations": 74,
+     "status": 0
+    },
+    {
+     "bill": 1.831177676159257e-08,
+     "impurity": 5.112577028398846e-13,
+     "iterations": 51,
+     "status": 0
+    },
+    {
+     "bill": -1.116776360277072e-08,
+     "impurity": 1.397770788003072e-13,
+     "iterations": 57,
+     "status": 0
+    },
+    {
+     "bill": -1.1167718305671315e-08,
+     "impurity": 1.0103029524088925e-13,
+     "iterations": 55,
+     "status": 0
+    },
+    {
+     "bill": 1.8311696825534796e-08,
+     "impurity": 1.4654943925052066e-13,
+     "iterations": 44,
+     "status": 0
+    },
+    {
+     "bill": -4.0646633392427134e-08,
+     "impurity": 1.2126966097980585e-12,
+     "iterations": 60,
+     "status": 0
+    },
+    {
+     "bill": -1.1167670566081256e-08,
+     "impurity": 2.630118345336996e-13,
+     "iterations": 61,
+     "status": 0
+    },
+    {
+     "bill": 9.672314726927311e-09,
+     "impurity": 1.1157741397482823e-13,
+     "iterations": 59,
+     "status": 0
+    },
+    {
+     "bill": -4.0646990440151853e-08,
+     "impurity": 2.90656387846866e-13,
+     "iterations": 56,
+     "status": 0
+    }
+   ],
+   "coherent": 0.8954300289841134,
+   "moment": 0.0,
+   "lower_pair": 1.8542088330157274,
+   "upper_pair": 1.8559398265492517
+  },
+  {
+   "m": 100,
+   "D": 12,
+   "t": 0.06,
+   "seed": 100075,
+   "upper": 0.9205121917413871,
+   "lower": 0.9196372596629514,
+   "tr": 0.9205121917413871,
+   "axis_norm": 0.9571067815632137,
+   "frame": {
+    "iterations": 183,
+    "status": 0,
+    "residual": 5.21099224274231e-15,
+    "tangent_error": 2.0994720562305978e-06,
+    "seed": 100076,
+    "upper": 0.9205121917413871,
+    "lower": 0.9196372596629514
+   },
+   "trials": [
+    {
+     "iterations": 183,
+     "status": 0,
+     "residual": 5.21099224274231e-15,
+     "tangent_error": 2.0994720562305978e-06,
+     "seed": 100076,
+     "upper": 0.9205121917413871,
+     "lower": 0.9196372596629514
+    }
+   ],
+   "boxes": {
+    "shift": -0.000874932078435733,
+    "upper_shift": -9.435311673744451e-06,
+    "cubes": 7977,
+    "half_side": 0.009765625,
+    "finished": true
+   },
+   "pair_search": [
+    {
+     "bill": -4.905908144614557e-06,
+     "impurity": 7.644995747568828e-13,
+     "iterations": 82,
+     "status": 0
+    },
+    {
+     "bill": -7.897759335406818e-09,
+     "impurity": 0.0,
+     "iterations": 6,
+     "status": 0
+    },
+    {
+     "bill": 2.868733801619783e-07,
+     "impurity": 9.388045896230324e-13,
+     "iterations": 105,
+     "status": 0
+    },
+    {
+     "bill": -4.905906479724109e-06,
+     "impurity": 1.345912270522831e-11,
+     "iterations": 81,
+     "status": 0
+    },
+    {
+     "bill": -2.507425196141e-06,
+     "impurity": 2.1886936707460336e-12,
+     "iterations": 119,
+     "status": 0
+    },
+    {
+     "bill": -1.0893383661780831e-07,
+     "impurity": 4.459543845314329e-12,
+     "iterations": 114,
+     "status": 0
+    },
+    {
+     "bill": -4.905907602159587e-06,
+     "impurity": 4.026001754198205e-12,
+     "iterations": 86,
+     "status": 0
+    },
+    {
+     "bill": -2.5074255123325173e-06,
+     "impurity": 3.869238263121133e-12,
+     "iterations": 138,
+     "status": 0
+    },
+    {
+     "bill": -1.089442374091476e-07,
+     "impurity": 6.100675520315235e-13,
+     "iterations": 116,
+     "status": 0
+    },
+    {
+     "bill": -2.1116081443395274e-06,
+     "impurity": 2.4216184613123914e-12,
+     "iterations": 91,
+     "status": 0
+    },
+    {
+     "bill": -4.9059065301282345e-06,
+     "impurity": 5.9190430334865596e-12,
+     "iterations": 103,
+     "status": 0
+    },
+    {
+     "bill": -2.111605744703482e-06,
+     "impurity": 1.777666902569308e-11,
+     "iterations": 85,
+     "status": 0
+    },
+    {
+     "bill": -2.5074173526373755e-06,
+     "impurity": 1.0122791493927252e-11,
+     "iterations": 105,
+     "status": 0
+    },
+    {
+     "bill": -4.905902591278988e-06,
+     "impurity": 2.3910318169839684e-11,
+     "iterations": 84,
+     "status": 0
+    }
+   ],
+   "coherent": 0.8777288645995438,
+   "moment": 0.0,
+   "lower_pair": 1.8392745193259028,
+   "upper_pair": 1.8410243834827742
+  },
+  {
+   "m": 100,
+   "D": 12,
+   "t": 0.06,
+   "seed": 100076,
+   "upper": 0.909521564185546,
+   "lower": 0.908656067418784,
+   "tr": 0.909521564185546,
+   "axis_norm": 1.0887399289668993,
+   "frame": {
+    "iterations": 190,
+    "status": 0,
+    "residual": 4.348933792917201e-15,
+    "tangent_error": 1.516121254062509e-06,
+    "seed": 100077,
+    "upper": 0.909521564185546,
+    "lower": 0.908656067418784
+   },
+   "trials": [
+    {
+     "iterations": 190,
+     "status": 0,
+     "residual": 4.348933792917201e-15,
+     "tangent_error": 1.516121254062509e-06,
+     "seed": 100077,
+     "upper": 0.909521564185546,
+     "lower": 0.908656067418784
+    }
+   ],
+   "boxes": {
+    "shift": -0.0008654967667619885,
+    "upper_shift": 0.0,
+    "cubes": 10665,
+    "half_side": 0.009765625,
+    "finished": true
+   },
+   "pair_search": [
+    {
+     "bill": 9.705973380569333e-08,
+     "impurity": 3.952393967665557e-12,
+     "iterations": 68,
+     "status": 0
+    },
+    {
+     "bill": 6.6863251380056e-08,
+     "impurity": 5.573319583618286e-14,
+     "iterations": 13,
+     "status": 0
+    },
+    {
+     "bill": 4.164052191946155e-08,
+     "impurity": 1.5163648114935313e-11,
+     "iterations": 107,
+     "status": 0
+    },
+    {
+     "bill": 6.067035362988804e-08,
+     "impurity": 2.5251578605889335e-11,
+     "iterations": 94,
+     "status": 0
+    },
+    {
+     "bill": 2.564337202581868e-07,
+     "impurity": 8.933076500738935e-12,
+     "iterations": 105,
+     "status": 0
+    },
+    {
+     "bill": 5.247541068342798e-09,
+     "impurity": 4.477529458313256e-12,
+     "iterations": 110,
+     "status": 0
+    },
+    {
+     "bill": 6.066892588307837e-08,
+     "impurity": 5.077271936215766e-12,
+     "iterations": 102,
+     "status": 0
+    },
+    {
+     "bill": 2.4278268506705558e-08,
+     "impurity": 3.3502089991088724e-12,
+     "iterations": 102,
+     "status": 0
+    },
+    {
+     "bill": 6.066885838151848e-08,
+     "impurity": 2.3258062142872404e-12,
+     "iterations": 94,
+     "status": 0
+    },
+    {
+     "bill": 6.067076752103162e-08,
+     "impurity": 6.7126304514886215e-12,
+     "iterations": 74,
+     "status": 0
+    },
+    {
+     "bill": 9.706239589846177e-08,
+     "impurity": 1.6808221481312557e-11,
+     "iterations": 77,
+     "status": 0
+    },
+    {
+     "bill": -1.3782855967647833e-08,
+     "impurity": 5.1390003363849246e-12,
+     "iterations": 91,
+     "status": 0
+    },
+    {
+     "bill": 9.706125392305864e-08,
+     "impurity": 4.9667492341143316e-11,
+     "iterations": 77,
+     "status": 0
+    },
+    {
+     "bill": 9.706110959406544e-08,
+     "impurity": 6.756484260961315e-12,
+     "iterations": 75,
+     "status": 0
+    }
+   ],
+   "coherent": 0.859383357906032,
+   "moment": 0.0,
+   "lower_pair": 1.718766715812064,
+   "upper_pair": 1.819043128371092
+  },
+  {
+   "m": 100,
+   "D": 8,
+   "t": 0.04,
+   "seed": 100075,
+   "upper": 0.9362096738037056,
+   "lower": 0.9353441770369436,
+   "tr": 0.9362096738037056,
+   "axis_norm": 0.780566245512103,
+   "frame": {
+    "iterations": 116,
+    "status": 0,
+    "residual": 3.9058921202912305e-15,
+    "tangent_error": 3.6231938499352223e-07,
+    "seed": 100076,
+    "upper": 0.9362096738037056,
+    "lower": 0.9353441770369436
+   },
+   "trials": [
+    {
+     "iterations": 116,
+     "status": 0,
+     "residual": 3.9058921202912305e-15,
+     "tangent_error": 3.6231938499352223e-07,
+     "seed": 100076,
+     "upper": 0.9362096738037056,
+     "lower": 0.9353441770369436
+    }
+   ],
+   "boxes": {
+    "shift": -0.0008654967667619885,
+    "upper_shift": 0.0,
+    "cubes": 3921,
+    "half_side": 0.01953125,
+    "finished": true
+   },
+   "pair_search": [
+    {
+     "bill": -2.692599592180045e-07,
+     "impurity": 2.871036741680655e-13,
+     "iterations": 42,
+     "status": 0
+    },
+    {
+     "bill": 9.485923158081278e-11,
+     "impurity": 0.0,
+     "iterations": 1,
+     "status": 0
+    },
+    {
+     "bill": -1.2607256105745535e-07,
+     "impurity": 2.0472512574087887e-13,
+     "iterations": 76,
+     "status": 0
+    },
+    {
+     "bill": -2.692598826126158e-07,
+     "impurity": 1.6053824936079764e-13,
+     "iterations": 60,
+     "status": 0
+    },
+    {
+     "bill": -7.2479596324726e-08,
+     "impurity": 1.1957101975212936e-13,
+     "iterations": 70,
+     "status": 0
+    },
+    {
+     "bill": -1.2428229201333352e-07,
+     "impurity": 1.7286172493413687e-13,
+     "iterations": 63,
+     "status": 0
+    },
+    {
+     "bill": -1.2428211815240786e-07,
+     "impurity": 1.1302070390684094e-13,
+     "iterations": 57,
+     "status": 0
+    },
+    {
+     "bill": -1.2607245625240182e-07,
+     "impurity": 2.9043434324194095e-13,
+     "iterations": 66,
+     "status": 0
+    },
+    {
+     "bill": -1.2607248156548678e-07,
+     "impurity": 5.954126081064715e-13,
+     "iterations": 71,
+     "status": 0
+    },
+    {
+     "bill": -1.262659958811696e-07,
+     "impurity": 2.402522625288839e-13,
+     "iterations": 73,
+     "status": 0
+    },
+    {
+     "bill": -2.6925996632343185e-07,
+     "impurity": 2.09277040141842e-13,
+     "iterations": 80,
+     "status": 0
+    },
+    {
+     "bill": -7.426879045091539e-08,
+     "impurity": 1.407429728317311e-12,
+     "iterations": 93,
+     "status": 0
+    },
+    {
+     "bill": 1.7114402117712757e-08,
+     "impurity": 4.913847106990943e-13,
+     "iterations": 91,
+     "status": 0
+    },
+    {
+     "bill": -1.2428196405345204e-07,
+     "impurity": 1.73749903353837e-13,
+     "iterations": 68,
+     "status": 0
+    }
+   ],
+   "coherent": 0.9113967513083215,
+   "moment": 0.0,
+   "lower_pair": 1.8706883540738872,
+   "upper_pair": 1.8724193476074111
+  },
+  {
+   "m": 100,
+   "D": 8,
+   "t": 0.04,
+   "seed": 100076,
+   "upper": 0.935431649460497,
+   "lower": 0.934566152693735,
+   "tr": 0.935431649460497,
+   "axis_norm": 0.7490694835439575,
+   "frame": {
+    "iterations": 95,
+    "status": 0,
+    "residual": 4.409761314989985e-15,
+    "tangent_error": 3.089818982815779e-07,
+    "seed": 100077,
+    "upper": 0.935431649460497,
+    "lower": 0.934566152693735
+   },
+   "trials": [
+    {
+     "iterations": 95,
+     "status": 0,
+     "residual": 4.409761314989985e-15,
+     "tangent_error": 3.089818982815779e-07,
+     "seed": 100077,
+     "upper": 0.935431649460497,
+     "lower": 0.934566152693735
+    }
+   ],
+   "boxes": {
+    "shift": -0.0008654967667619885,
+    "upper_shift": 0.0,
+    "cubes": 4457,
+    "half_side": 0.009765625,
+    "finished": true
+   },
+   "pair_search": [
+    {
+     "bill": 1.922322701020107e-08,
+     "impurity": 8.986145161316017e-13,
+     "iterations": 52,
+     "status": 0
+    },
+    {
+     "bill": -7.801229662263154e-09,
+     "impurity": 0.0,
+     "iterations": 1,
+     "status": 0
+    },
+    {
+     "bill": 4.740214887277716e-10,
+     "impurity": 2.6711965972481266e-13,
+     "iterations": 55,
+     "status": 0
+    },
+    {
+     "bill": 4.744087345187609e-10,
+     "impurity": 1.4016565685892601e-12,
+     "iterations": 53,
+     "status": 0
+    },
+    {
+     "bill": 9.848766024944666e-09,
+     "impurity": 4.738431869100168e-13,
+     "iterations": 64,
+     "status": 0
+    },
+    {
+     "bill": 9.850629645313802e-09,
+     "impurity": 2.7475799413423374e-12,
+     "iterations": 62,
+     "status": 0
+    },
+    {
+     "bill": 1.0210897904983085e-08,
+     "impurity": 1.0114131754335176e-13,
+     "iterations": 55,
+     "status": 0
+    },
+    {
+     "bill": 1.9224885239310652e-08,
+     "impurity": 9.553469126899472e-13,
+     "iterations": 86,
+     "status": 0
+    },
+    {
+     "bill": 9.849611126711011e-09,
+     "impurity": 4.831690603168681e-13,
+     "iterations": 74,
+     "status": 0
+    },
+    {
+     "bill": 4.749460824626794e-10,
+     "impurity": 2.134958876354176e-12,
+     "iterations": 52,
+     "status": 0
+    },
+    {
+     "bill": 9.848772242193604e-09,
+     "impurity": 1.2779777236460177e-12,
+     "iterations": 71,
+     "status": 0
+    },
+    {
+     "bill": 4.744078463403412e-10,
+     "impurity": 1.407651772922236e-12,
+     "iterations": 47,
+     "status": 0
+    },
+    {
+     "bill": 1.9223626690489937e-08,
+     "impurity": 1.4118706204158116e-12,
+     "iterations": 69,
+     "status": 0
+    },
+    {
+     "bill": 9.848646342902612e-09,
+     "impurity": 4.4153569689342476e-13,
+     "iterations": 71,
+     "status": 0
+    }
+   ],
+   "coherent": 0.9092743129373656,
+   "moment": 0.0,
+   "lower_pair": 1.86913230538747,
+   "upper_pair": 1.870863298920994
+  },
+  {
+   "m": 150,
+   "D": 12,
+   "t": 0.04,
+   "seed": 150075,
+   "upper": 0.9308679780483442,
+   "lower": 0.9300024812815821,
+   "tr": 0.9308679780483441,
+   "axis_norm": 0.8460299900153427,
+   "frame": {
+    "iterations": 153,
+    "status": 0,
+    "residual": 4.436796712720792e-15,
+    "tangent_error": 1.318648899826474e-06,
+    "seed": 150076,
+    "upper": 0.9308679780483442,
+    "lower": 0.9300024812815821
+   },
+   "trials": [
+    {
+     "iterations": 153,
+     "status": 0,
+     "residual": 4.436796712720792e-15,
+     "tangent_error": 1.318648899826474e-06,
+     "seed": 150076,
+     "upper": 0.9308679780483442,
+     "lower": 0.9300024812815821
+    }
+   ],
+   "boxes": {
+    "shift": -0.0008654967667619885,
+    "upper_shift": 0.0,
+    "cubes": 6105,
+    "half_side": 0.009765625,
+    "finished": true
+   },
+   "pair_search": [
+    {
+     "bill": 6.939722263510362e-08,
+     "impurity": 2.1755930390554568e-12,
+     "iterations": 62,
+     "status": 0
+    },
+    {
+     "bill": 9.32775190420898e-10,
+     "impurity": 1.509903313490213e-14,
+     "iterations": 11,
+     "status": 0
+    },
+    {
+     "bill": 6.93981010435607e-08,
+     "impurity": 1.512023839467247e-11,
+     "iterations": 57,
+     "status": 0
+    },
+    {
+     "bill": 1.814358663310145e-08,
+     "impurity": 1.477729050236576e-11,
+     "iterations": 75,
+     "status": 0
+    },
+    {
+     "bill": 6.942136865362158e-08,
+     "impurity": 6.064371227409993e-11,
+     "iterations": 60,
+     "status": 0
+    },
+    {
+     "bill": 3.103815560123735e-08,
+     "impurity": 2.467137605322023e-12,
+     "iterations": 68,
+     "status": 0
+    },
+    {
+     "bill": -2.022553169389596e-08,
+     "impurity": 3.787969937718572e-12,
+     "iterations": 83,
+     "status": 0
+    },
+    {
+     "bill": 6.940319208226242e-08,
+     "impurity": 1.437572283435884e-11,
+     "iterations": 59,
+     "status": 0
+    },
+    {
+     "bill": 3.216664490324206e-09,
+     "impurity": 6.3649086001760224e-12,
+     "iterations": 87,
+     "status": 0
+    },
+    {
+     "bill": 6.940687513612431e-08,
+     "impurity": 4.2703396374577096e-11,
+     "iterations": 57,
+     "status": 0
+    },
+    {
+     "bill": 6.939892838175865e-08,
+     "impurity": 9.476530671292949e-12,
+     "iterations": 83,
+     "status": 0
+    },
+    {
+     "bill": 6.939688934615162e-08,
+     "impurity": 2.687849942617504e-13,
+     "iterations": 59,
+     "status": 0
+    },
+    {
+     "bill": 6.269677799153328e-08,
+     "impurity": 2.989397618335943e-11,
+     "iterations": 89,
+     "status": 0
+    },
+    {
+     "bill": 6.94018658098372e-08,
+     "impurity": 6.037059741004214e-12,
+     "iterations": 64,
+     "status": 0
+    }
+   ],
+   "coherent": 0.9007964303897392,
+   "moment": 0.0,
+   "lower_pair": 1.8600049625631643,
+   "upper_pair": 1.8617359560966884
+  },
+  {
+   "m": 150,
+   "D": 12,
+   "t": 0.04,
+   "seed": 150076,
+   "upper": 0.9415097141681721,
+   "lower": 0.94064421740141,
+   "tr": 0.941509714168172,
+   "axis_norm": 0.7905854273820663,
+   "frame": {
+    "iterations": 140,
+    "status": 0,
+    "residual": 4.29984497600046e-15,
+    "tangent_error": 1.547487746729669e-06,
+    "seed": 150077,
+    "upper": 0.9415097141681721,
+    "lower": 0.94064421740141
+   },
+   "trials": [
+    {
+     "iterations": 140,
+     "status": 0,
+     "residual": 4.29984497600046e-15,
+     "tangent_error": 1.547487746729669e-06,
+     "seed": 150077,
+     "upper": 0.9415097141681721,
+     "lower": 0.94064421740141
+    }
+   ],
+   "boxes": {
+    "shift": -0.0008654967667619885,
+    "upper_shift": 0.0,
+    "cubes": 5921,
+    "half_side": 0.01953125,
+    "finished": true
+   },
+   "pair_search": [
+    {
+     "bill": 2.0986099884545695e-06,
+     "impurity": 3.484879051995904e-12,
+     "iterations": 51,
+     "status": 0
+    },
+    {
+     "bill": -8.578816323989713e-09,
+     "impurity": 0.0,
+     "iterations": 9,
+     "status": 0
+    },
+    {
+     "bill": 1.0418125564459757e-06,
+     "impurity": 3.808731108279062e-12,
+     "iterations": 76,
+     "status": 0
+    },
+    {
+     "bill": 1.10670845376859e-06,
+     "impurity": 5.55100410082332e-12,
+     "iterations": 83,
+     "status": 0
+    },
+    {
+     "bill": 1.0285835638779162e-06,
+     "impurity": 5.4390936199411044e-12,
+     "iterations": 91,
+     "status": 0
+    },
+    {
+     "bill": 2.0986114273036094e-06,
+     "impurity": 7.914890964855203e-12,
+     "iterations": 70,
+     "status": 0
+    },
+    {
+     "bill": 6.572352437839157e-07,
+     "impurity": 8.436862319882721e-11,
+     "iterations": 74,
+     "status": 0
+    },
+    {
+     "bill": 2.0986099884545695e-06,
+     "impurity": 5.626055177287981e-12,
+     "iterations": 70,
+     "status": 0
+    },
+    {
+     "bill": 1.1067081500115705e-06,
+     "impurity": 1.960764883790489e-12,
+     "iterations": 69,
+     "status": 0
+    },
+    {
+     "bill": 1.106705453057799e-06,
+     "impurity": 8.64908145103982e-12,
+     "iterations": 78,
+     "status": 0
+    },
+    {
+     "bill": 3.6682532567056114e-08,
+     "impurity": 1.3630985229440284e-11,
+     "iterations": 98,
+     "status": 0
+    },
+    {
+     "bill": 1.0285878915272662e-06,
+     "impurity": 1.47271084216527e-11,
+     "iterations": 99,
+     "status": 0
+    },
+    {
+     "bill": 1.0418118219224226e-06,
+     "impurity": 2.9362068332261515e-12,
+     "iterations": 64,
+     "status": 0
+    },
+    {
+     "bill": 2.0986113624665848e-06,
+     "impurity": 1.1014300582701253e-11,
+     "iterations": 70,
+     "status": 0
+    }
+   ],
+   "coherent": 0.9117824721920152,
+   "moment": 0.0,
+   "lower_pair": 1.88128843480282,
+   "upper_pair": 1.8830194283363442
+  },
+  {
+   "m": 200,
+   "D": 16,
+   "t": 0.04,
+   "seed": 200075,
+   "upper": 0.9390854205196459,
+   "lower": 0.9382199237528842,
+   "tr": 0.9390854205196462,
+   "axis_norm": 0.8725034957479512,
+   "frame": {
+    "iterations": 225,
+    "status": 0,
+    "residual": 4.8261253281857046e-15,
+    "tangent_error": 3.97639850232225e-06,
+    "seed": 200076,
+    "upper": 0.9390854205196459,
+    "lower": 0.9382199237528842
+   },
+   "trials": [
+    {
+     "iterations": 225,
+     "status": 0,
+     "residual": 4.8261253281857046e-15,
+     "tangent_error": 3.97639850232225e-06,
+     "seed": 200076,
+     "upper": 0.9390854205196459,
+     "lower": 0.9382199237528842
+    }
+   ],
+   "boxes": {
+    "shift": -0.0008654967667619885,
+    "upper_shift": 0.0,
+    "cubes": 8009,
+    "half_side": 0.009765625,
+    "finished": true
+   },
+   "pair_search": [
+    {
+     "bill": 1.4578428515488184e-06,
+     "impurity": 3.683697791245777e-11,
+     "iterations": 78,
+     "status": 0
+    },
+    {
+     "bill": -4.053268054526882e-08,
+     "impurity": 1.199040866595169e-14,
+     "iterations": 30,
+     "status": 0
+    },
+    {
+     "bill": 8.183377637838163e-05,
+     "impurity": 3.793154679243571e-11,
+     "iterations": 83,
+     "status": 0
+    },
+    {
+     "bill": 8.183377727499774e-05,
+     "impurity": 8.019984676366221e-11,
+     "iterations": 81,
+     "status": 0
+    },
+    {
+     "bill": 7.121939322729531e-07,
+     "impurity": 1.4831358363665004e-10,
+     "iterations": 115,
+     "status": 0
+    },
+    {
+     "bill": 6.644545922362965e-07,
+     "impurity": 2.5429502947815763e-10,
+     "iterations": 131,
+     "status": 0
+    },
+    {
+     "bill": 7.121843712543097e-07,
+     "impurity": 7.128075907303355e-11,
+     "iterations": 119,
+     "status": 0
+    },
+    {
+     "bill": 7.121797218623271e-07,
+     "impurity": 8.428668873960987e-11,
+     "iterations": 124,
+     "status": 0
+    },
+    {
+     "bill": 8.183377321335783e-05,
+     "impurity": 2.3472113142020135e-11,
+     "iterations": 90,
+     "status": 0
+    },
+    {
+     "bill": 4.164580977583654e-05,
+     "impurity": 1.5108914119821293e-11,
+     "iterations": 111,
+     "status": 0
+    },
+    {
+     "bill": 4.0852280686287656e-05,
+     "impurity": 2.099875828776021e-11,
+     "iterations": 117,
+     "status": 0
+    },
+    {
+     "bill": 9.496210420234519e-07,
+     "impurity": 1.578620567599387e-10,
+     "iterations": 131,
+     "status": 0
+    },
+    {
+     "bill": 4.085227855310514e-05,
+     "impurity": 2.2751134309828558e-11,
+     "iterations": 86,
+     "status": 0
+    },
+    {
+     "bill": 4.090014979940548e-05,
+     "impurity": 2.053879288865801e-11,
+     "iterations": 109,
+     "status": 0
+    }
+   ],
+   "coherent": 0.9046828334055237,
+   "moment": 0.0,
+   "lower_pair": 1.8764398475057684,
+   "upper_pair": 1.8781708410392919
+  },
+  {
+   "m": 200,
+   "D": 16,
+   "t": 0.04,
+   "seed": 200076,
+   "upper": 0.9402830020971343,
+   "lower": 0.9394175053303723,
+   "tr": 0.9402830020971342,
+   "axis_norm": 0.8162580613848446,
+   "frame": {
+    "iterations": 175,
+    "status": 0,
+    "residual": 7.532019336560923e-15,
+    "tangent_error": 3.0735940247088353e-06,
+    "seed": 200077,
+    "upper": 0.9402830020971343,
+    "lower": 0.9394175053303723
+   },
+   "trials": [
+    {
+     "iterations": 175,
+     "status": 0,
+     "residual": 7.532019336560923e-15,
+     "tangent_error": 3.0735940247088353e-06,
+     "seed": 200077,
+     "upper": 0.9402830020971343,
+     "lower": 0.9394175053303723
+    }
+   ],
+   "boxes": {
+    "shift": -0.0008654967667619885,
+    "upper_shift": 0.0,
+    "cubes": 7009,
+    "half_side": 0.009765625,
+    "finished": true
+   },
+   "pair_search": [
+    {
+     "bill": -8.434243037314104e-08,
+     "impurity": 9.357736807658057e-12,
+     "iterations": 63,
+     "status": 0
+    },
+    {
+     "bill": 1.4271780734986805e-07,
+     "impurity": 9.414691248821327e-14,
+     "iterations": 11,
+     "status": 0
+    },
+    {
+     "bill": -1.9775949322564657e-08,
+     "impurity": 3.442068852166358e-11,
+     "iterations": 128,
+     "status": 0
+    },
+    {
+     "bill": -1.4513680099970117e-06,
+     "impurity": 6.72907285448332e-11,
+     "iterations": 117,
+     "status": 0
+    },
+    {
+     "bill": -8.433805431806718e-08,
+     "impurity": 2.8070434865412608e-11,
+     "iterations": 76,
+     "status": 0
+    },
+    {
+     "bill": 1.5512689444108219e-07,
+     "impurity": 9.539036227579345e-12,
+     "iterations": 89,
+     "status": 0
+    },
+    {
+     "bill": 9.103387577091837e-08,
+     "impurity": 1.9487855773547835e-10,
+     "iterations": 136,
+     "status": 0
+    },
+    {
+     "bill": -1.4513833401785803e-06,
+     "impurity": 2.830136125453464e-11,
+     "iterations": 113,
+     "status": 0
+    },
+    {
+     "bill": -6.258262292835326e-07,
+     "impurity": 1.3161660650240492e-10,
+     "iterations": 84,
+     "status": 0
+    },
+    {
+     "bill": 1.7837535226661316e-07,
+     "impurity": 1.8767098985961184e-11,
+     "iterations": 71,
+     "status": 0
+    },
+    {
+     "bill": -8.453356987736527e-07,
+     "impurity": 3.3907654461984293e-11,
+     "iterations": 145,
+     "status": 0
+    },
+    {
+     "bill": -6.471450222367281e-07,
+     "impurity": 4.9154680326068956e-11,
+     "iterations": 106,
+     "status": 0
+    },
+    {
+     "bill": 1.9971959419606833e-07,
+     "impurity": 1.7468027024847288e-11,
+     "iterations": 90,
+     "status": 0
+    },
+    {
+     "bill": 1.9972040199434105e-07,
+     "impurity": 1.7168599875105883e-11,
+     "iterations": 70,
+     "status": 0
+    }
+   ],
+   "coherent": 0.9100112027175999,
+   "moment": 0.0,
+   "lower_pair": 1.8788350106607445,
+   "upper_pair": 1.8805660041942687
+  }
+ ]
+}

@@ -1,0 +1,159 @@
+{
+ "command": "bin/light -- .venv/bin/python -B src/mc-free/words.py",
+ "commit": "fd3cc82",
+ "moment_tolerance": 1e-11,
+ "thresholds": [
+  {
+   "k": 2,
+   "spatial": 0.06698729810778067,
+   "linear": 0.028595479208968322,
+   "axes": 0.04587585476806851
+  },
+  {
+   "k": 3,
+   "spatial": 0.028595479208968315,
+   "linear": 0.008418376202803649,
+   "axes": null
+  },
+  {
+   "k": 4,
+   "spatial": 0.01587708172407289,
+   "linear": 0.0035898384862245417,
+   "axes": null
+  },
+  {
+   "k": 183,
+   "spatial": 7.46519353555843e-06,
+   "linear": 4.0682631987705684e-08,
+   "axes": null
+  }
+ ],
+ "checks": [
+  {
+   "k": 2,
+   "t": 0.05358983848622454,
+   "root": false,
+   "min_eigenvalue": -5.551115123125786e-17,
+   "max_moment_error": 1.1102230246251565e-16
+  },
+  {
+   "k": 2,
+   "t": 0.05358983848622454,
+   "root": true,
+   "min_eigenvalue": -1.1102230246251605e-16,
+   "max_moment_error": 1.1102230246251565e-16
+  },
+  {
+   "k": 2,
+   "t": 0.06698729810778067,
+   "root": false,
+   "min_eigenvalue": -1.3406295570678739e-16,
+   "max_moment_error": 1.1102230246251565e-16
+  },
+  {
+   "k": 2,
+   "t": 0.06698729810778067,
+   "root": true,
+   "min_eigenvalue": -1.1407566356004543e-27,
+   "max_moment_error": 1.1102230246251565e-16
+  },
+  {
+   "k": 2,
+   "t": 0.0803847577293368,
+   "root": false,
+   "min_eigenvalue": -0.0780395889010926,
+   "max_moment_error": 2.220446049250313e-16
+  },
+  {
+   "k": 2,
+   "t": 0.0803847577293368,
+   "root": true,
+   "min_eigenvalue": -1.1102230246251666e-16,
+   "max_moment_error": 2.220446049250313e-16
+  },
+  {
+   "k": 3,
+   "t": 0.022876383367174652,
+   "root": false,
+   "min_eigenvalue": -2.561396443080954e-16,
+   "max_moment_error": 7.771561172376096e-16
+  },
+  {
+   "k": 3,
+   "t": 0.022876383367174652,
+   "root": true,
+   "min_eigenvalue": -1.166570446779363e-16,
+   "max_moment_error": 1.1102230246251565e-15
+  },
+  {
+   "k": 3,
+   "t": 0.028595479208968315,
+   "root": false,
+   "min_eigenvalue": -2.825972591231741e-16,
+   "max_moment_error": 4.440892098500626e-16
+  },
+  {
+   "k": 3,
+   "t": 0.028595479208968315,
+   "root": true,
+   "min_eigenvalue": -1.7102854159697397e-16,
+   "max_moment_error": 1.1102230246251565e-15
+  },
+  {
+   "k": 3,
+   "t": 0.03431457505076198,
+   "root": false,
+   "min_eigenvalue": -0.08010483677077607,
+   "max_moment_error": 6.106226635438361e-16
+  },
+  {
+   "k": 3,
+   "t": 0.03431457505076198,
+   "root": true,
+   "min_eigenvalue": -1.7438135786602644e-16,
+   "max_moment_error": 1.1102230246251565e-15
+  },
+  {
+   "k": 4,
+   "t": 0.012701665379258313,
+   "root": false,
+   "min_eigenvalue": -1.011031466413359e-15,
+   "max_moment_error": 5.88418203051333e-15
+  },
+  {
+   "k": 4,
+   "t": 0.012701665379258313,
+   "root": true,
+   "min_eigenvalue": -4.996003610813204e-16,
+   "max_moment_error": 7.549516567451064e-15
+  },
+  {
+   "k": 4,
+   "t": 0.01587708172407289,
+   "root": false,
+   "min_eigenvalue": -5.494411215851084e-16,
+   "max_moment_error": 2.3314683517128287e-15
+  },
+  {
+   "k": 4,
+   "t": 0.01587708172407289,
+   "root": true,
+   "min_eigenvalue": -4.495912513236831e-16,
+   "max_moment_error": 7.549516567451064e-15
+  },
+  {
+   "k": 4,
+   "t": 0.019052498068887466,
+   "root": false,
+   "min_eigenvalue": -0.08259334255355377,
+   "max_moment_error": 4.3298697960381105e-15
+  },
+  {
+   "k": 4,
+   "t": 0.019052498068887466,
+   "root": true,
+   "min_eigenvalue": -4.15272257261526e-16,
+   "max_moment_error": 7.549516567451064e-15
+  }
+ ]
+}
