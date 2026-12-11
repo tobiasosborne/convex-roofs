@@ -1,0 +1,691 @@
+{
+ "question": "Question: on V = \u039b\u00b2(C^d), is the least R\u00e9nyi cost m_4(p, d) on four copies equal to twice the\ntwo-copy candidate, 2\u00b7min{2, S_p(\u03a8_T)} (\"mean field of pairs is exact\")?  And three side\nquestions that calibrate the replica picture: (i) the per-site replica sectors (22, 211, 1111 of\n\u039b\u00b2\u2297\u039b\u00b2) of \u03a8_T \u2297 \u03a8_T, whose weights reproduce the purity; (ii) the cost of the qutrit 'baryon',\nthe SU(3)-invariant vector of V^{\u22973} at d = 3; (iii) the best vector in the three-dimensional\nfamily of four-site vectors invariant under U on sites 1, 2 and \u016a on sites 3, 4.",
+ "seed": 20261211,
+ "command": "bin/light -- .venv/bin/python src/large-n/lab_clusters.py",
+ "commit": "be7b490",
+ "replica_sectors": [
+  {
+   "d": 3,
+   "joint_law": {
+    "22,22": 0.6666666666666671,
+    "22,211": 0.0,
+    "22,1111": 0.0,
+    "211,22": 0.0,
+    "211,211": 0.33333333333333354,
+    "211,1111": 0.0,
+    "1111,22": 0.0,
+    "1111,211": 0.0,
+    "1111,1111": 0.0
+   },
+   "site_marginal_law": {
+    "22": 0.6666666666666666,
+    "211": 0.3333333333333333,
+    "1111": 0.0
+   },
+   "purity_from_sectors": 0.16666666666666677,
+   "purity_closed": 0.16666666666666669
+  },
+  {
+   "d": 4,
+   "joint_law": {
+    "22,22": 0.5555555555555559,
+    "22,211": 0.0,
+    "22,1111": 2.9618603180233025e-33,
+    "211,22": 4.279844320860527e-35,
+    "211,211": 0.4166666666666669,
+    "211,1111": 2.1399221604302705e-35,
+    "1111,22": 2.9618603180233025e-33,
+    "1111,211": 0.0,
+    "1111,1111": 0.02777777777777775
+   },
+   "site_marginal_law": {
+    "22": 0.5555555555555556,
+    "211": 0.4166666666666667,
+    "1111": 0.027777777777777766
+   },
+   "purity_from_sectors": 0.16666666666666674,
+   "purity_closed": 0.16666666666666669
+  },
+  {
+   "d": 5,
+   "joint_law": {
+    "22,22": 0.4999999999999999,
+    "22,211": 0.0,
+    "22,1111": 8.413912110134259e-33,
+    "211,22": 8.559688641721045e-35,
+    "211,211": 0.45,
+    "211,1111": 1.1075434631576868e-34,
+    "1111,22": 4.759629451163849e-33,
+    "1111,211": 0.0,
+    "1111,1111": 0.04999999999999992
+   },
+   "site_marginal_law": {
+    "22": 0.5,
+    "211": 0.45,
+    "1111": 0.04999999999999998
+   },
+   "purity_from_sectors": 0.17499999999999988,
+   "purity_closed": 0.175
+  },
+  {
+   "d": 6,
+   "joint_law": {
+    "22,22": 0.4666666666666663,
+    "22,211": 0.0,
+    "22,1111": 6.805917880942661e-33,
+    "211,22": 7.623472696532755e-36,
+    "211,211": 0.46666666666666584,
+    "211,1111": 9.830267424476445e-36,
+    "1111,22": 7.526000465026327e-33,
+    "1111,211": 0.0,
+    "1111,1111": 0.06666666666666651
+   },
+   "site_marginal_law": {
+    "22": 0.4666666666666667,
+    "211": 0.4666666666666667,
+    "1111": 0.06666666666666664
+   },
+   "purity_from_sectors": 0.18333333333333307,
+   "purity_closed": 0.18333333333333335
+  }
+ ],
+ "baryon_qutrit": {
+  "spectrum_distinct": [
+   0.0625,
+   0.0
+  ],
+  "costs": {
+   "1.0": 4.0,
+   "2.0": 4.0,
+   "4.0": 4.0,
+   "6.0": 4.0,
+   "inf": 3.9999999999999996
+  }
+ },
+ "invariant_family": [
+  {
+   "d": 3,
+   "p": 2.0,
+   "best_in_invariant_family": 5.169925001442311,
+   "pair_witness": 4.0,
+   "argmin": [
+    -0.5221850360138075,
+    0.5221850222101666,
+    1.6470586225133128,
+    3.141592678489247,
+    -0.04214281842414576
+   ]
+  },
+  {
+   "d": 3,
+   "p": 5.0,
+   "best_in_invariant_family": 3.9567926240912623,
+   "pair_witness": 3.9567926240912636,
+   "argmin": [
+    0.37320107991624474,
+    0.373201080340097,
+    0.4488891003121728,
+    1.9507820429712997e-08,
+    1.4865787923749296
+   ]
+  },
+  {
+   "d": 3,
+   "p": "inf",
+   "best_in_invariant_family": 3.1699250014423117,
+   "pair_witness": 3.1699250014423126,
+   "argmin": [
+    0.3194306832112276,
+    -0.3194306799178807,
+    -0.7350433106684756,
+    -8.336725677979422e-09,
+    -0.4082770895016351
+   ]
+  },
+  {
+   "d": 4,
+   "p": 2.0,
+   "best_in_invariant_family": 5.169925001442305,
+   "pair_witness": 4.0,
+   "argmin": [
+    4.3605370390646756e-08,
+    1.3620480011182636e-07,
+    1.251862123434396,
+    -1.0199144831508593,
+    0.6326165499674017
+   ]
+  },
+  {
+   "d": 4,
+   "p": 4.0,
+   "best_in_invariant_family": 3.7712369461352933,
+   "pair_witness": 3.7712369461352946,
+   "argmin": [
+    -0.8331256373586848,
+    0.8331256488339912,
+    -0.8331255836466802,
+    1.7415254507797289e-09,
+    -4.085487886182846e-09
+   ]
+  },
+  {
+   "d": 4,
+   "p": "inf",
+   "best_in_invariant_family": 2.8300749985576865,
+   "pair_witness": 2.830074998557688,
+   "argmin": [
+    0.6235143501670706,
+    -0.6235143399019925,
+    0.6235143549725011,
+    -3.141592664799008,
+    -3.27530896443309e-08
+   ]
+  }
+ ],
+ "four_copies": [
+  {
+   "d": 3,
+   "p": 1.0,
+   "best_found": 3.9999999999995044,
+   "pair_witness": 4.0,
+   "best_minus_witness": -4.956035581926699e-13,
+   "runs": {
+    "singlets_start_cost": 4.0,
+    "singlets": 4.0,
+    "singlets_perturbed": 3.9999999999995968,
+    "pairs_12_34_start_cost": 5.836591668108978,
+    "pairs_12_34": 5.836591668108979,
+    "pairs_12_34_perturbed": 3.999999999999555,
+    "pairs_13_24_start_cost": 5.836591668108978,
+    "pairs_13_24": 5.83659166810898,
+    "pairs_13_24_perturbed": 4.000000000000095,
+    "pair_12_singlets_start_cost": 4.918295834054492,
+    "pair_12_singlets": 4.918295834054487,
+    "pair_12_singlets_perturbed": 3.9999999999996767,
+    "invariant_family_0_start_cost": 5.646770437827545,
+    "invariant_family_0": 5.5341591278503675,
+    "invariant_family_0_perturbed": 4.000000000000003,
+    "invariant_family_1_start_cost": 5.728609885922735,
+    "invariant_family_1": 5.588032551856819,
+    "invariant_family_1_perturbed": 3.9999999999996168,
+    "invariant_family_2_start_cost": 5.689256963319,
+    "invariant_family_2": 5.588032551856778,
+    "invariant_family_2_perturbed": 4.000000000000012,
+    "gaussian": [
+     3.9999999999995577,
+     3.999999999999564,
+     3.9999999999995066,
+     3.999999999999595,
+     4.000000000000059,
+     4.000000000000517,
+     3.9999999999995044,
+     3.9999999999995315,
+     3.999999999999609,
+     3.9999999999996154
+    ]
+   }
+  },
+  {
+   "d": 3,
+   "p": 2.0,
+   "best_found": 3.9999999999999996,
+   "pair_witness": 4.0,
+   "best_minus_witness": -4.440892098500626e-16,
+   "runs": {
+    "singlets_start_cost": 4.0,
+    "singlets": 4.0,
+    "singlets_perturbed": 4.0,
+    "pairs_12_34_start_cost": 5.169925001442314,
+    "pairs_12_34": 5.169925001442312,
+    "pairs_12_34_perturbed": 4.0,
+    "pairs_13_24_start_cost": 5.169925001442313,
+    "pairs_13_24": 5.169925001442312,
+    "pairs_13_24_perturbed": 4.0,
+    "pair_12_singlets_start_cost": 4.584962500721154,
+    "pair_12_singlets": 4.584962500721156,
+    "pair_12_singlets_perturbed": 3.9999999999999996,
+    "invariant_family_0_start_cost": 5.415928203793531,
+    "invariant_family_0": 5.169925001442313,
+    "invariant_family_0_perturbed": 3.9999999999999996,
+    "invariant_family_1_start_cost": 5.379413498044018,
+    "invariant_family_1": 5.169925001442312,
+    "invariant_family_1_perturbed": 4.0,
+    "invariant_family_2_start_cost": 5.233847120747403,
+    "invariant_family_2": 5.169925001442313,
+    "invariant_family_2_perturbed": 4.0,
+    "gaussian": [
+     4.0,
+     3.9999999999999996,
+     4.0,
+     4.0,
+     4.0,
+     4.0,
+     3.9999999999999996,
+     4.0,
+     4.0,
+     3.9999999999999996
+    ]
+   }
+  },
+  {
+   "d": 3,
+   "p": 4.0,
+   "best_found": 3.9999999999999996,
+   "pair_witness": 4.0,
+   "best_minus_witness": -4.440892098500626e-16,
+   "runs": {
+    "singlets_start_cost": 4.0,
+    "singlets": 4.0,
+    "singlets_perturbed": 4.0,
+    "pairs_12_34_start_cost": 4.1969705890174485,
+    "pairs_12_34": 4.196970589017448,
+    "pairs_12_34_perturbed": 4.1969705890174485,
+    "pairs_13_24_start_cost": 4.196970589017448,
+    "pairs_13_24": 4.196970589017448,
+    "pairs_13_24_perturbed": 4.196970589017448,
+    "pair_12_singlets_start_cost": 4.0984852945087225,
+    "pair_12_singlets": 4.098485294508724,
+    "pair_12_singlets_perturbed": 4.098485294508724,
+    "invariant_family_0_start_cost": 4.824810600285292,
+    "invariant_family_0": 4.196970589017448,
+    "invariant_family_0_perturbed": 4.196970589017448,
+    "invariant_family_1_start_cost": 4.728100586212641,
+    "invariant_family_1": 4.196970589017447,
+    "invariant_family_1_perturbed": 4.196970589017446,
+    "invariant_family_2_start_cost": 4.536058425320528,
+    "invariant_family_2": 4.196970589017448,
+    "invariant_family_2_perturbed": 4.196970589017449,
+    "gaussian": [
+     3.9999999999999996,
+     4.0,
+     4.0,
+     4.0,
+     3.9999999999999996,
+     4.0,
+     4.0,
+     4.0,
+     4.000000000000001,
+     4.0
+    ]
+   }
+  },
+  {
+   "d": 3,
+   "p": 5.0,
+   "best_found": 3.9567926240912628,
+   "pair_witness": 3.9567926240912636,
+   "best_minus_witness": -8.881784197001252e-16,
+   "runs": {
+    "singlets_start_cost": 4.0,
+    "singlets": 4.0,
+    "singlets_perturbed": 4.0,
+    "pairs_12_34_start_cost": 3.956792624091264,
+    "pairs_12_34": 3.956792624091263,
+    "pairs_12_34_perturbed": 3.956792624091264,
+    "pairs_13_24_start_cost": 3.9567926240912636,
+    "pairs_13_24": 3.9567926240912636,
+    "pairs_13_24_perturbed": 3.9567926240912628,
+    "pair_12_singlets_start_cost": 3.9783963120456307,
+    "pair_12_singlets": 3.978396312045631,
+    "pair_12_singlets_perturbed": 3.978396312045632,
+    "invariant_family_0_start_cost": 4.7013609730138,
+    "invariant_family_0": 3.9567926240912628,
+    "invariant_family_0_perturbed": 3.956792624091263,
+    "invariant_family_1_start_cost": 4.306180323370071,
+    "invariant_family_1": 3.9567926240912628,
+    "invariant_family_1_perturbed": 3.9567926240912636,
+    "invariant_family_2_start_cost": 4.307828850131315,
+    "invariant_family_2": 3.956792624091263,
+    "invariant_family_2_perturbed": 3.9567926240912636,
+    "gaussian": [
+     4.0,
+     3.956792624091264,
+     4.0,
+     4.0,
+     3.956792624091263,
+     3.9783963120456334,
+     4.0,
+     4.0,
+     3.9783963120456325,
+     4.0
+    ]
+   }
+  },
+  {
+   "d": 3,
+   "p": 6.0,
+   "best_found": 3.802783995487953,
+   "pair_witness": 3.802783995487954,
+   "best_minus_witness": -8.881784197001252e-16,
+   "runs": {
+    "singlets_start_cost": 4.0,
+    "singlets": 4.0,
+    "singlets_perturbed": 4.000000000000001,
+    "pairs_12_34_start_cost": 3.8027839954879545,
+    "pairs_12_34": 3.802783995487953,
+    "pairs_12_34_perturbed": 3.802783995487954,
+    "pairs_13_24_start_cost": 3.802783995487954,
+    "pairs_13_24": 3.802783995487954,
+    "pairs_13_24_perturbed": 3.802783995487954,
+    "pair_12_singlets_start_cost": 3.901391997743976,
+    "pair_12_singlets": 3.901391997743977,
+    "pair_12_singlets_perturbed": 3.901391997743976,
+    "invariant_family_0_start_cost": 4.0855004598089275,
+    "invariant_family_0": 3.802783995487954,
+    "invariant_family_0_perturbed": 3.802783995487953,
+    "invariant_family_1_start_cost": 3.943477815777574,
+    "invariant_family_1": 3.802783995487953,
+    "invariant_family_1_perturbed": 3.802783995487953,
+    "invariant_family_2_start_cost": 4.19175888844581,
+    "invariant_family_2": 3.802783995487953,
+    "invariant_family_2_perturbed": 3.8027839954879545,
+    "gaussian": [
+     4.0,
+     3.901391997743976,
+     4.0,
+     3.901391997743977,
+     4.0,
+     3.9013919977439775,
+     4.0,
+     3.9013919977439784,
+     4.000000000000001,
+     3.8027839954879545
+    ]
+   }
+  },
+  {
+   "d": 3,
+   "p": "inf",
+   "best_found": 3.169925001442311,
+   "pair_witness": 3.1699250014423126,
+   "best_minus_witness": -1.7763568394002505e-15,
+   "runs": {
+    "singlets_start_cost": 4.0,
+    "singlets": 4.0,
+    "singlets_perturbed": 3.169925001442312,
+    "pairs_12_34_start_cost": 3.169925001442313,
+    "pairs_12_34": 3.169925001442312,
+    "pairs_12_34_perturbed": 3.1699250014423135,
+    "pairs_13_24_start_cost": 3.1699250014423126,
+    "pairs_13_24": 3.169925001442312,
+    "pairs_13_24_perturbed": 3.1699250014423135,
+    "pair_12_singlets_start_cost": 3.584962500721155,
+    "pair_12_singlets": 3.5849625007211565,
+    "pair_12_singlets_perturbed": 3.1699250014423135,
+    "invariant_family_0_start_cost": 3.4511665325087697,
+    "invariant_family_0": 3.1699250014423126,
+    "invariant_family_0_perturbed": 3.1699250014423126,
+    "invariant_family_1_start_cost": 3.3541373573669353,
+    "invariant_family_1": 3.169925001442312,
+    "invariant_family_1_perturbed": 3.1699250014423126,
+    "invariant_family_2_start_cost": 3.384264969382925,
+    "invariant_family_2": 3.169925001442312,
+    "invariant_family_2_perturbed": 3.1699250014423117,
+    "gaussian": [
+     3.1699250014423117,
+     3.169925001442311,
+     3.1699250014423117,
+     3.1699250014423126,
+     3.1699250014423117,
+     3.1699250014423126,
+     3.1699250014423135,
+     3.169925001442313,
+     3.169925001442312,
+     3.1699250014423117
+    ]
+   }
+  },
+  {
+   "d": 4,
+   "p": 1.0,
+   "best_found": 3.999999999998416,
+   "pair_witness": 4.0,
+   "best_minus_witness": -1.5840662115351734e-12,
+   "runs": {
+    "singlets_start_cost": 4.0,
+    "singlets": 4.0,
+    "singlets_perturbed": 3.999999999998803,
+    "pairs_12_34_start_cost": 6.792481250360576,
+    "pairs_12_34": 6.792481250360578,
+    "pairs_12_34_perturbed": 3.9999999999988347,
+    "pairs_13_24_start_cost": 6.792481250360576,
+    "pairs_13_24": 6.792481250360577,
+    "pairs_13_24_perturbed": 3.9999999999991918,
+    "pair_12_singlets_start_cost": 5.3962406251802895,
+    "pair_12_singlets": 5.396240625180289,
+    "pair_12_singlets_perturbed": 3.9999999999985425,
+    "invariant_family_0_start_cost": 6.851759741011982,
+    "invariant_family_0": 5.169925001439492,
+    "invariant_family_0_perturbed": 3.99999999999934,
+    "invariant_family_1_start_cost": 6.92565108465277,
+    "invariant_family_1": 5.169925001441164,
+    "invariant_family_1_perturbed": 3.9999999999989644,
+    "invariant_family_2_start_cost": 6.793301879971651,
+    "invariant_family_2": 6.407028830488286,
+    "invariant_family_2_perturbed": 3.999999999998818,
+    "gaussian": [
+     3.999999999998416,
+     3.9999999999996936,
+     3.9999999999990874,
+     3.999999999999229
+    ]
+   }
+  },
+  {
+   "d": 4,
+   "p": 2.0,
+   "best_found": 3.999999999999999,
+   "pair_witness": 4.0,
+   "best_minus_witness": -8.881784197001252e-16,
+   "runs": {
+    "singlets_start_cost": 4.0,
+    "singlets": 4.0,
+    "singlets_perturbed": 3.9999999999999996,
+    "pairs_12_34_start_cost": 5.169925001442312,
+    "pairs_12_34": 5.169925001442312,
+    "pairs_12_34_perturbed": 4.0,
+    "pairs_13_24_start_cost": 5.169925001442312,
+    "pairs_13_24": 5.169925001442311,
+    "pairs_13_24_perturbed": 3.9999999999999996,
+    "pair_12_singlets_start_cost": 4.584962500721156,
+    "pair_12_singlets": 4.584962500721157,
+    "pair_12_singlets_perturbed": 3.999999999999999,
+    "invariant_family_0_start_cost": 5.631991688447912,
+    "invariant_family_0": 5.169925001442313,
+    "invariant_family_0_perturbed": 3.9999999999999996,
+    "invariant_family_1_start_cost": 5.7930721809181795,
+    "invariant_family_1": 5.169925001442313,
+    "invariant_family_1_perturbed": 4.0,
+    "invariant_family_2_start_cost": 5.604240725990872,
+    "invariant_family_2": 5.169925001442311,
+    "invariant_family_2_perturbed": 4.0,
+    "gaussian": [
+     4.0,
+     3.9999999999999996,
+     4.0,
+     4.0
+    ]
+   }
+  },
+  {
+   "d": 4,
+   "p": 3.0,
+   "best_found": 3.999999999999999,
+   "pair_witness": 4.0,
+   "best_minus_witness": -8.881784197001252e-16,
+   "runs": {
+    "singlets_start_cost": 4.0,
+    "singlets": 4.0,
+    "singlets_perturbed": 4.0,
+    "pairs_12_34_start_cost": 4.215728691055438,
+    "pairs_12_34": 4.215728691055436,
+    "pairs_12_34_perturbed": 4.215728691055437,
+    "pairs_13_24_start_cost": 4.215728691055438,
+    "pairs_13_24": 4.2157286910554355,
+    "pairs_13_24_perturbed": 4.215728691055436,
+    "pair_12_singlets_start_cost": 4.107864345527719,
+    "pair_12_singlets": 4.1078643455277195,
+    "pair_12_singlets_perturbed": 4.1078643455277195,
+    "invariant_family_0_start_cost": 4.582883099023022,
+    "invariant_family_0": 4.215728691055436,
+    "invariant_family_0_perturbed": 4.215728691055435,
+    "invariant_family_1_start_cost": 4.89455885232654,
+    "invariant_family_1": 4.215728691055437,
+    "invariant_family_1_perturbed": 4.215728691055438,
+    "invariant_family_2_start_cost": 4.3489023716545825,
+    "invariant_family_2": 4.215728691055437,
+    "invariant_family_2_perturbed": 4.215728691055436,
+    "gaussian": [
+     4.0,
+     3.9999999999999996,
+     4.000000000000001,
+     3.999999999999999
+    ]
+   }
+  },
+  {
+   "d": 4,
+   "p": 3.5,
+   "best_found": 3.954215999167741,
+   "pair_witness": 3.9542159991677424,
+   "best_minus_witness": -1.3322676295501878e-15,
+   "runs": {
+    "singlets_start_cost": 4.0,
+    "singlets": 4.0,
+    "singlets_perturbed": 4.0,
+    "pairs_12_34_start_cost": 3.954215999167743,
+    "pairs_12_34": 3.9542159991677415,
+    "pairs_12_34_perturbed": 3.954215999167743,
+    "pairs_13_24_start_cost": 3.954215999167743,
+    "pairs_13_24": 3.954215999167741,
+    "pairs_13_24_perturbed": 3.9542159991677437,
+    "pair_12_singlets_start_cost": 3.977107999583871,
+    "pair_12_singlets": 3.977107999583871,
+    "pair_12_singlets_perturbed": 3.977107999583872,
+    "invariant_family_0_start_cost": 4.42245637833242,
+    "invariant_family_0": 3.9542159991677415,
+    "invariant_family_0_perturbed": 3.9542159991677415,
+    "invariant_family_1_start_cost": 4.77354182644391,
+    "invariant_family_1": 3.9542159991677424,
+    "invariant_family_1_perturbed": 3.9542159991677424,
+    "invariant_family_2_start_cost": 4.159706612491805,
+    "invariant_family_2": 3.9542159991677415,
+    "invariant_family_2_perturbed": 3.954215999167741,
+    "gaussian": [
+     4.0,
+     4.0,
+     4.0,
+     4.0
+    ]
+   }
+  },
+  {
+   "d": 4,
+   "p": 4.0,
+   "best_found": 3.7712369461352924,
+   "pair_witness": 3.7712369461352946,
+   "best_minus_witness": -2.220446049250313e-15,
+   "runs": {
+    "singlets_start_cost": 4.0,
+    "singlets": 4.0,
+    "singlets_perturbed": 4.0,
+    "pairs_12_34_start_cost": 3.771236946135295,
+    "pairs_12_34": 3.771236946135294,
+    "pairs_12_34_perturbed": 3.771236946135295,
+    "pairs_13_24_start_cost": 3.771236946135295,
+    "pairs_13_24": 3.7712369461352933,
+    "pairs_13_24_perturbed": 3.7712369461352946,
+    "pair_12_singlets_start_cost": 3.885618473067647,
+    "pair_12_singlets": 3.885618473067648,
+    "pair_12_singlets_perturbed": 3.885618473067648,
+    "invariant_family_0_start_cost": 4.045734508402019,
+    "invariant_family_0": 3.771236946135294,
+    "invariant_family_0_perturbed": 3.7712369461352933,
+    "invariant_family_1_start_cost": 4.352707332198968,
+    "invariant_family_1": 3.771236946135294,
+    "invariant_family_1_perturbed": 3.771236946135295,
+    "invariant_family_2_start_cost": 4.04935188768314,
+    "invariant_family_2": 3.7712369461352946,
+    "invariant_family_2_perturbed": 3.7712369461352924,
+    "gaussian": [
+     3.885618473067647,
+     3.8856184730676477,
+     4.0,
+     4.0
+    ]
+   }
+  },
+  {
+   "d": 4,
+   "p": 6.0,
+   "best_found": 3.3960737103876197,
+   "pair_witness": 3.396073710387623,
+   "best_minus_witness": -3.1086244689504383e-15,
+   "runs": {
+    "singlets_start_cost": 4.0,
+    "singlets": 4.0,
+    "singlets_perturbed": 4.0,
+    "pairs_12_34_start_cost": 3.396073710387623,
+    "pairs_12_34": 3.396073710387622,
+    "pairs_12_34_perturbed": 3.396073710387623,
+    "pairs_13_24_start_cost": 3.396073710387623,
+    "pairs_13_24": 3.396073710387621,
+    "pairs_13_24_perturbed": 3.3960737103876197,
+    "pair_12_singlets_start_cost": 3.6980368551938114,
+    "pair_12_singlets": 3.698036855193812,
+    "pair_12_singlets_perturbed": 3.698036855193812,
+    "invariant_family_0_start_cost": 3.9090319749950373,
+    "invariant_family_0": 3.396073710387623,
+    "invariant_family_0_perturbed": 3.396073710387623,
+    "invariant_family_1_start_cost": 3.748989676512438,
+    "invariant_family_1": 3.396073710387621,
+    "invariant_family_1_perturbed": 3.396073710387622,
+    "invariant_family_2_start_cost": 3.9495794655532577,
+    "invariant_family_2": 3.396073710387623,
+    "invariant_family_2_perturbed": 3.396073710387621,
+    "gaussian": [
+     3.6980368551938114,
+     3.396073710387623,
+     3.396073710387623,
+     3.6980368551938114
+    ]
+   }
+  },
+  {
+   "d": 4,
+   "p": "inf",
+   "best_found": 2.830074998557687,
+   "pair_witness": 2.830074998557688,
+   "best_minus_witness": -8.881784197001252e-16,
+   "runs": {
+    "singlets_start_cost": 4.0,
+    "singlets": 4.0,
+    "singlets_perturbed": 2.8300749985576883,
+    "pairs_12_34_start_cost": 2.830074998557688,
+    "pairs_12_34": 2.8300749985576874,
+    "pairs_12_34_perturbed": 2.8300749985576883,
+    "pairs_13_24_start_cost": 2.830074998557688,
+    "pairs_13_24": 2.830074998557687,
+    "pairs_13_24_perturbed": 2.8300749985576883,
+    "pair_12_singlets_start_cost": 3.415037499278844,
+    "pair_12_singlets": 3.415037499278844,
+    "pair_12_singlets_perturbed": 2.830074998557688,
+    "invariant_family_0_start_cost": 3.3428976778694657,
+    "invariant_family_0": 2.830074998557688,
+    "invariant_family_0_perturbed": 2.8300749985576874,
+    "invariant_family_1_start_cost": 3.0995505647734176,
+    "invariant_family_1": 2.830074998557688,
+    "invariant_family_1_perturbed": 2.830074998557689,
+    "invariant_family_2_start_cost": 2.917071977164395,
+    "invariant_family_2": 2.830074998557687,
+    "invariant_family_2_perturbed": 2.830074998557687,
+    "gaussian": [
+     2.830074998557688,
+     2.8300749985576887,
+     2.8300749985576896,
+     2.8300749985576883
+    ]
+   }
+  }
+ ]
+}

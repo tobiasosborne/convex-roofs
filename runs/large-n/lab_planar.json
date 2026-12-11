@@ -1,0 +1,228 @@
+{
+ "question": "Question: the trial (leg-pair) vector \u03a8_T of nodes/mc-renyi.md, Statement 7, has Alice spectrum\n\u03bb* = (d-1)/(2d) once and \u03bc = 1/(2d(d-1)) with multiplicity d\u00b2-1.  Where does its R\u00e9nyi cost\nS_p(\u03a8_T) cross 2 (the threshold p_T(d)), and how does p_T(d) behave as d grows?  The planar\nprediction: S_p(\u03a8_T) -> p/(p-1) for p > 1, so p_T(d) -> 2, with\np_T(d) = 2 + 2/(d ln 2) + O(1/d\u00b2).  Also the purity Tr \u03c3\u00b2 of \u03a8_T in closed form,\n(1/4)(1 - 2(d-2)/(d(d-1))).",
+ "command": "bin/light -- .venv/bin/python src/large-n/lab_planar.py",
+ "commit": "8589a69",
+ "precision_digits": 50,
+ "rows": [
+  {
+   "d": 3,
+   "p_T": 4.7823112402069174,
+   "p_T_minus_2_times_d": 8.346933720620752,
+   "planar_coefficient_2_over_ln2": 2.8853900817779268,
+   "residual_times_d2": 16.384630916528476,
+   "S2_trial": 2.584962500721156,
+   "purity_trial": 0.16666666666666666,
+   "purity_closed_form": 0.16666666666666666,
+   "b2_at_p_inf_closed": 0.2075187496394219
+  },
+  {
+   "d": 4,
+   "p_T": 3.397945187693224,
+   "p_T_minus_2_times_d": 5.591780750772897,
+   "planar_coefficient_2_over_ln2": 2.8853900817779268,
+   "residual_times_d2": 10.825562675979882,
+   "S2_trial": 2.584962500721156,
+   "purity_trial": 0.16666666666666666,
+   "purity_closed_form": 0.16666666666666666,
+   "b2_at_p_inf_closed": 0.2924812503605781
+  },
+  {
+   "d": 5,
+   "p_T": 2.934648824082147,
+   "p_T_minus_2_times_d": 4.673244120410735,
+   "planar_coefficient_2_over_ln2": 2.8853900817779268,
+   "residual_times_d2": 8.939270193164043,
+   "S2_trial": 2.5145731728297585,
+   "purity_trial": 0.175,
+   "purity_closed_form": 0.175,
+   "b2_at_p_inf_closed": 0.33903595255631885
+  },
+  {
+   "d": 6,
+   "p_T": 2.7024366259234323,
+   "p_T_minus_2_times_d": 4.214619755540594,
+   "planar_coefficient_2_over_ln2": 2.8853900817779268,
+   "residual_times_d2": 7.975378042576006,
+   "S2_trial": 2.4474589769712214,
+   "purity_trial": 0.18333333333333332,
+   "purity_closed_form": 0.18333333333333332,
+   "b2_at_p_inf_closed": 0.3684827970831031
+  },
+  {
+   "d": 7,
+   "p_T": 2.562871622418505,
+   "p_T_minus_2_times_d": 3.940101356929536,
+   "planar_coefficient_2_over_ln2": 2.8853900817779268,
+   "residual_times_d2": 7.3829789260612655,
+   "S2_trial": 2.3923174227787602,
+   "purity_trial": 0.19047619047619047,
+   "purity_closed_form": 0.19047619047619047,
+   "b2_at_p_inf_closed": 0.38880378933177606
+  },
+  {
+   "d": 8,
+   "p_T": 2.46970467371016,
+   "p_T_minus_2_times_d": 3.7576373896812765,
+   "planar_coefficient_2_over_ln2": 2.8853900817779268,
+   "residual_times_d2": 6.977978463226798,
+   "S2_trial": 2.347923303420307,
+   "purity_trial": 0.19642857142857142,
+   "purity_closed_form": 0.19642857142857142,
+   "b2_at_p_inf_closed": 0.40367746102880203
+  },
+  {
+   "d": 10,
+   "p_T": 2.3530675693299035,
+   "p_T_minus_2_times_d": 3.5306756932990346,
+   "planar_coefficient_2_over_ln2": 2.8853900817779268,
+   "residual_times_d2": 6.452856115211078,
+   "S2_trial": 2.282399730700725,
+   "purity_trial": 0.20555555555555555,
+   "purity_closed_form": 0.20555555555555555,
+   "b2_at_p_inf_closed": 0.423998453277475
+  },
+  {
+   "d": 16,
+   "p_T": 2.202666383104172,
+   "p_T_minus_2_times_d": 3.242662129666756,
+   "planar_coefficient_2_over_ln2": 2.8853900817779268,
+   "residual_times_d2": 5.716352766221271,
+   "S2_trial": 2.1789701410453195,
+   "purity_trial": 0.22083333333333333,
+   "purity_closed_form": 0.22083333333333333,
+   "b2_at_p_inf_closed": 0.45344529780425924
+  },
+  {
+   "d": 32,
+   "p_T": 2.0951336204407434,
+   "p_T_minus_2_times_d": 3.0442758541037906,
+   "planar_coefficient_2_over_ln2": 2.8853900817779268,
+   "residual_times_d2": 5.084344714427637,
+   "S2_trial": 2.090010165732595,
+   "purity_trial": 0.23487903225806453,
+   "purity_closed_form": 0.23487903225806453,
+   "b2_at_p_inf_closed": 0.4770981551934376
+  },
+  {
+   "d": 64,
+   "p_T": 2.0462349667055006,
+   "p_T_minus_2_times_d": 2.9590378691520534,
+   "planar_coefficient_2_over_ln2": 2.8853900817779268,
+   "residual_times_d2": 4.713458391944112,
+   "S2_trial": 2.0450651715315313,
+   "purity_trial": 0.24231150793650794,
+   "purity_closed_form": 0.24231150793650794,
+   "b2_at_p_inf_closed": 0.4886399617499582
+  },
+  {
+   "d": 128,
+   "p_T": 2.0228159609671845,
+   "p_T_minus_2_times_d": 2.920443003799636,
+   "planar_coefficient_2_over_ln2": 2.8853900817779268,
+   "residual_times_d2": 4.486774018778734,
+   "S2_trial": 2.0225397734265638,
+   "purity_trial": 0.24612450787401574,
+   "purity_closed_form": 0.24612450787401574,
+   "b2_at_p_inf_closed": 0.4943423433860829
+  },
+  {
+   "d": 256,
+   "p_T": 2.0113374233361503,
+   "p_T_minus_2_times_d": 2.902380374054419,
+   "planar_coefficient_2_over_ln2": 2.8853900817779268,
+   "residual_times_d2": 4.34951482278199,
+   "S2_trial": 2.0112707656667035,
+   "purity_trial": 0.24805453431372548,
+   "purity_closed_form": 0.24805453431372548,
+   "b2_at_p_inf_closed": 0.49717671842942895
+  },
+  {
+   "d": 1024,
+   "p_T": 2.0028217897549347,
+   "p_T_minus_2_times_d": 2.8895127090533896,
+   "planar_coefficient_2_over_ln2": 2.8853900817779268,
+   "residual_times_d2": 4.221570330073742,
+   "S2_trial": 2.0028177592625096,
+   "purity_trial": 0.24951219605327468,
+   "purity_closed_form": 0.24951219605327468,
+   "b2_at_p_inf_closed": 0.4992952148726643
+  },
+  {
+   "d": 4096,
+   "p_T": 2.000704690107628,
+   "p_T_minus_2_times_d": 2.8864106808456413,
+   "planar_coefficient_2_over_ln2": 2.8853900817779268,
+   "residual_times_d2": 4.180373781358799,
+   "S2_trial": 2.000704440867913,
+   "purity_trial": 0.24987795949710012,
+   "purity_closed_form": 0.24987795949710012,
+   "b2_at_p_inf_closed": 0.4998238682641855
+  },
+  {
+   "d": 16384,
+   "p_T": 2.0001761257609822,
+   "p_T_minus_2_times_d": 2.8856444679308852,
+   "planar_coefficient_2_over_ln2": 2.8853900817779268,
+   "residual_times_d2": 4.167862730069437,
+   "S2_trial": 2.0001761102333897,
+   "purity_trial": 0.24996948428463384,
+   "purity_closed_form": 0.24996948428463384,
+   "b2_at_p_inf_closed": 0.49995597109771
+  },
+  {
+   "d": 65536,
+   "p_T": 2.0000440285281735,
+   "p_T_minus_2_times_d": 2.885453622371175,
+   "planar_coefficient_2_over_ln2": 2.8853900817779268,
+   "residual_times_d2": 4.164196319132741,
+   "S2_trial": 2.0000440275586038,
+   "purity_trial": 0.24999237072188585,
+   "purity_closed_form": 0.24999237072188585,
+   "b2_at_p_inf_closed": 0.499988993026368
+  }
+ ],
+ "planar_limit": [
+  {
+   "p": 1.5,
+   "planar_S_p": 3.0,
+   "b2_planar": 0.0,
+   "S_p_trial_d_65536": 3.0000220126036288
+  },
+  {
+   "p": 2.0,
+   "planar_S_p": 2.0,
+   "b2_planar": 0.0,
+   "S_p_trial_d_65536": 2.0000440275586038
+  },
+  {
+   "p": 2.5,
+   "planar_S_p": 1.6666666666666667,
+   "b2_planar": 0.16666666666666666,
+   "S_p_trial_d_65536": 1.66670335657877
+  },
+  {
+   "p": 3.0,
+   "planar_S_p": 1.5,
+   "b2_planar": 0.25,
+   "S_p_trial_d_65536": 1.5000330209208959
+  },
+  {
+   "p": 4.0,
+   "planar_S_p": 1.3333333333333333,
+   "b2_planar": 0.3333333333333333,
+   "S_p_trial_d_65536": 1.3333626852630187
+  },
+  {
+   "p": 6.0,
+   "planar_S_p": 1.2,
+   "b2_planar": 0.4,
+   "S_p_trial_d_65536": 1.2000264167367167
+  },
+  {
+   "p": 10.0,
+   "planar_S_p": 1.1111111111111112,
+   "b2_planar": 0.4444444444444444,
+   "S_p_trial_d_65536": 1.1111355710525155
+  }
+ ]
+}

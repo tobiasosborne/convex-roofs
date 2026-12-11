@@ -1,0 +1,259 @@
+{
+ "question": "Question: for a pure state P with Schmidt probabilities s (r nonzero entries), the level of the\nproject's Schur measurement is L_N(P) = (1/N) E_\u03bb[log2 f^\u03bb], \u03bb distributed as the Schur\u2013Weyl law\nof \u03c3^{\u2297N}, \u03c3 = diag(s) (nodes/bo-limits.tex, Statement 3, step <1>1).  Large-N lore (Stirling on\nthe hook formula, Gaussian fluctuations of \u03bb/N; Keyl\u2013Werner) predicts\n    N (S(s) - L_N) = c(s) log2 N + O(1),\nwith c = (r-1)/2 when the entries of s are distinct and c = (r-1)(r+2)/4 when s is flat.\nExact rational/log-gamma evaluation of the distribution (no sampling).",
+ "command": "bin/light -- .venv/bin/python src/large-n/boson_corrections.py",
+ "commit": "be7b490",
+ "cases": {
+  "qubit_0.8_0.2": {
+   "s": [
+    0.8,
+    0.2
+   ],
+   "S": 0.7219280948873623,
+   "predicted_coefficient": 0.5,
+   "rows": [
+    {
+     "N": 8,
+     "L_N": 0.3505381633931582,
+     "N_times_S_minus_L": 2.971119451953633,
+     "local_slope_vs_log2N": null,
+     "prob_total_check": 1.0000000000000004
+    },
+    {
+     "N": 16,
+     "L_N": 0.49379178457026857,
+     "N_times_S_minus_L": 3.6501809650734995,
+     "local_slope_vs_log2N": 0.6790615131198665,
+     "prob_total_check": 1.0000000000000009
+    },
+    {
+     "N": 32,
+     "L_N": 0.5896370796317731,
+     "N_times_S_minus_L": 4.2333124881788535,
+     "local_slope_vs_log2N": 0.583131523105354,
+     "prob_total_check": 1.0000000000000018
+    },
+    {
+     "N": 64,
+     "L_N": 0.6473839582802838,
+     "N_times_S_minus_L": 4.770824742853023,
+     "local_slope_vs_log2N": 0.5375122546741693,
+     "prob_total_check": 1.0000000000000036
+    },
+    {
+     "N": 128,
+     "L_N": 0.6806078993098431,
+     "N_times_S_minus_L": 5.2889850339224616,
+     "local_slope_vs_log2N": 0.5181602910694387,
+     "prob_total_check": 1.000000000000007
+    },
+    {
+     "N": 256,
+     "L_N": 0.6992798172385668,
+     "N_times_S_minus_L": 5.797959078091647,
+     "local_slope_vs_log2N": 0.508974044169185,
+     "prob_total_check": 1.0000000000000142
+    },
+    {
+     "N": 512,
+     "L_N": 0.7096186755900286,
+     "N_times_S_minus_L": 6.302422680234911,
+     "local_slope_vs_log2N": 0.5044636021432645,
+     "prob_total_check": 1.0000000000000284
+    },
+    {
+     "N": 1024,
+     "L_N": 0.715282929893936,
+     "N_times_S_minus_L": 6.804648953268512,
+     "local_slope_vs_log2N": 0.5022262730336013,
+     "prob_total_check": 1.0000000000000568
+    },
+    {
+     "N": 2048,
+     "L_N": 0.7183608288982135,
+     "N_times_S_minus_L": 7.305760745776772,
+     "local_slope_vs_log2N": 0.5011117925082598,
+     "prob_total_check": 1.0000000000001137
+    }
+   ]
+  },
+  "qubit_flat": {
+   "s": [
+    0.5,
+    0.5
+   ],
+   "S": 1.0,
+   "predicted_coefficient": 1.0,
+   "rows": [
+    {
+     "N": 8,
+     "L_N": 0.5014033120269551,
+     "N_times_S_minus_L": 3.9887735037843592,
+     "local_slope_vs_log2N": null,
+     "prob_total_check": 1.0
+    },
+    {
+     "N": 16,
+     "L_N": 0.688805187772805,
+     "N_times_S_minus_L": 4.9791169956351204,
+     "local_slope_vs_log2N": 0.9903434918507612,
+     "prob_total_check": 1.0
+    },
+    {
+     "N": 32,
+     "L_N": 0.8133894829005021,
+     "N_times_S_minus_L": 5.971536547183935,
+     "local_slope_vs_log2N": 0.9924195515488146,
+     "prob_total_check": 1.0
+    },
+    {
+     "N": 64,
+     "L_N": 0.8911329512120926,
+     "N_times_S_minus_L": 6.967491122426078,
+     "local_slope_vs_log2N": 0.995954575242143,
+     "prob_total_check": 1.0
+    },
+    {
+     "N": 128,
+     "L_N": 0.9377698671236675,
+     "N_times_S_minus_L": 7.965457008170557,
+     "local_slope_vs_log2N": 0.9979658857444793,
+     "prob_total_check": 1.0
+    },
+    {
+     "N": 256,
+     "L_N": 0.9649826149868614,
+     "N_times_S_minus_L": 8.964450563363462,
+     "local_slope_vs_log2N": 0.9989935551929046,
+     "prob_total_check": 1.0
+    },
+    {
+     "N": 512,
+     "L_N": 0.9805391517604108,
+     "N_times_S_minus_L": 9.96395429866967,
+     "local_slope_vs_log2N": 0.9995037353062077,
+     "prob_total_check": 1.0
+    },
+    {
+     "N": 1024,
+     "L_N": 0.9892932525681999,
+     "N_times_S_minus_L": 10.963709370163338,
+     "local_slope_vs_log2N": 0.9997550714936683,
+     "prob_total_check": 1.0
+    },
+    {
+     "N": 2048,
+     "L_N": 0.9941584041911666,
+     "N_times_S_minus_L": 11.963588216490729,
+     "local_slope_vs_log2N": 0.9998788463273911,
+     "prob_total_check": 1.0
+    }
+   ]
+  },
+  "qutrit_0.6_0.3_0.1": {
+   "s": [
+    0.6,
+    0.3,
+    0.1
+   ],
+   "S": 1.295461844238322,
+   "predicted_coefficient": 1.0,
+   "rows": [
+    {
+     "N": 8,
+     "L_N": 0.5384109529381081,
+     "N_times_S_minus_L": 6.05640713040171,
+     "local_slope_vs_log2N": null,
+     "prob_total_check": 0.9999999999999998
+    },
+    {
+     "N": 16,
+     "L_N": 0.7946602799489515,
+     "N_times_S_minus_L": 8.012825028629926,
+     "local_slope_vs_log2N": 1.9564178982282163,
+     "prob_total_check": 0.9999999999999996
+    },
+    {
+     "N": 32,
+     "L_N": 0.992539768280261,
+     "N_times_S_minus_L": 9.693506430657948,
+     "local_slope_vs_log2N": 1.6806814020280214,
+     "prob_total_check": 0.9999999999999991
+    },
+    {
+     "N": 64,
+     "L_N": 1.1227842370204357,
+     "N_times_S_minus_L": 11.051366861944715,
+     "local_slope_vs_log2N": 1.3578604312867668,
+     "prob_total_check": 0.9999999999999982
+    },
+    {
+     "N": 128,
+     "L_N": 1.2000599422310825,
+     "N_times_S_minus_L": 12.211443456926647,
+     "local_slope_vs_log2N": 1.1600765949819323,
+     "prob_total_check": 0.9999999999999964
+    },
+    {
+     "N": 256,
+     "L_N": 1.2435700115906265,
+     "N_times_S_minus_L": 13.284309157810027,
+     "local_slope_vs_log2N": 1.07286570088338,
+     "prob_total_check": 0.9999999999999929
+    }
+   ]
+  },
+  "qutrit_flat": {
+   "s": [
+    0.3333333333333333,
+    0.3333333333333333,
+    0.3333333333333333
+   ],
+   "S": 1.584962500721156,
+   "predicted_coefficient": 2.5,
+   "rows": [
+    {
+     "N": 8,
+     "L_N": 0.6305596242337906,
+     "N_times_S_minus_L": 7.6352230118989235,
+     "local_slope_vs_log2N": null,
+     "prob_total_check": 1.0
+    },
+    {
+     "N": 16,
+     "L_N": 0.9464099675009283,
+     "N_times_S_minus_L": 10.216840531523644,
+     "local_slope_vs_log2N": 2.5816175196247206,
+     "prob_total_check": 1.0
+    },
+    {
+     "N": 32,
+     "L_N": 1.1871095714994395,
+     "N_times_S_minus_L": 12.731293735094932,
+     "local_slope_vs_log2N": 2.5144532035712874,
+     "prob_total_check": 1.0
+    },
+    {
+     "N": 64,
+     "L_N": 1.3469785803266425,
+     "N_times_S_minus_L": 15.23097090524887,
+     "local_slope_vs_log2N": 2.499677170153939,
+     "prob_total_check": 1.0
+    },
+    {
+     "N": 128,
+     "L_N": 1.4464492575771366,
+     "N_times_S_minus_L": 17.729695122434478,
+     "local_slope_vs_log2N": 2.4987242171856074,
+     "prob_total_check": 1.0
+    },
+    {
+     "N": 256,
+     "L_N": 1.5059437182250517,
+     "N_times_S_minus_L": 20.2288083190027,
+     "local_slope_vs_log2N": 2.4991131965682207,
+     "prob_total_check": 1.0
+    }
+   ]
+  }
+ }
+}

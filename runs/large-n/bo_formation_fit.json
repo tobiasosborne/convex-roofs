@@ -1,0 +1,22 @@
+{
+ "question": "Question: nodes/bo-formation.tex, the remark after the rate statement (lines 332\u2013334 of the file\non 2026-12-11), quotes gap\u00b7N/log2 N for E_F - L_N^S: 1.14 at N = 128 and 1.09 at N = 2048 for the\nBell condensate; 0.81 at N = 128 and 0.74 at N = 512 for rho_{4/5}.  Prediction 6a says\nN\u00b7gap = c\u00b7log2 N + k + o(1), so gap\u00b7N/log2 N = c + k/log2 N, with c = 1 for a flat qubit spectrum\n(the Bell condensate is a pure state with Schmidt probabilities (1/2, 1/2)) and c = 1/2 when the\noptimal atoms have two distinct Schmidt probabilities.  (i) Do the flat-qubit values of\nruns/large-n/boson_corrections.json reproduce the quoted Bell numbers?  (ii) Solving the two\nquoted rho_{4/5} values for (c, k) gives which c?",
+ "command": ".venv/bin/python src/large-n/bo_formation_fit.py",
+ "bell_condensate": [
+  {
+   "N": 128,
+   "quoted": 1.14,
+   "computed_gap_times_N_over_log2N": 1.137922429738651
+  },
+  {
+   "N": 2048,
+   "quoted": 1.09,
+   "computed_gap_times_N_over_log2N": 1.0875989287718844
+  }
+ ],
+ "rho_4_5_two_point_fit": {
+  "c": 0.4949999999999997,
+  "k": 2.2050000000000023,
+  "predicted_c": 0.5,
+  "note": "inputs have two significant digits; c is uncertain by about \u00b10.05"
+ }
+}
