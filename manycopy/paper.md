@@ -2,8 +2,9 @@
 title: "Many copies as a lattice"
 subtitle: "The entanglement of formation of many copies, read as a ladder of labelled sites: mean field, where it fails, how stable it is, a laboratory, two large numbers and infinite volume"
 pagetitle: "Copies as a lattice"
-version: "1.1"
-date: "2026-12-11 (wave 6, revised after review round 1)"
+pagesearch: "A written account, with proofs, of the entanglement cost of many copies of a quantum state read as a two-leg ladder of labelled sites. It covers when preparing the copies one at a time (mean field) is exact, where it fails, how stable it is, a laboratory of Rényi costs, bosons as a second large number, and infinite volume, with a ledger of what is proved, cited, numerical and open. A long typeset paper in eight sections with four figures; cream paper, light and dark themes. Also: additivity of the entanglement of formation, binding energy."
+version: "1.2"
+date: "2026-12-11 (wave 6, revised after review round 2)"
 ---
 
 ::: abstract
@@ -15,8 +16,8 @@ correlation*; the on-site part costs exactly $nE_F(\rho)$, attained by product (
 preparations, so $b=E_F-E_C$ is a binding energy per site and **mean field is exact in the volume
 exactly when formation is additive on copies of $\rho$**, a test one summed one-rung plane decides. By the theorems of Hastings and Shor mean field fails strictly for some
 states, already on two sites, and few-site marginals cannot see why. At each fixed number of copies
-mean field has no downhill quadratic direction for formation; in a Rényi laboratory it stays a strict
-local minimum while binding sets in by a jump (numerically), and elsewhere a smooth cost goes soft. Bosons give a second large number; in infinite volume $E_C$ is a least entropy density of
+mean field has no downhill quadratic direction for formation; in the Rényi laboratory the product stays a strict local minimum modulo its orbit at every finite
+order, while numerics indicate a jump to a different minimiser. Elsewhere a smooth cost goes soft. Bosons give a second large number; in infinite volume $E_C$ is a least entropy density of
 one infinite state. Each statement is proved here or cited to its node; conditional, numerical and
 open claims are marked.
 :::
@@ -714,10 +715,9 @@ largest Schmidt weight above $\tfrac14$ at once. Gour and Kemp (Theorem 1) prove
 the least output Rényi entropy when one minimiser is non-degenerate; the wedges have orbit zero modes,
 so this is the degenerate case, computed directly.
 
-Yet these supports bind: the normalised *pairing vector* $\sum_{i<j}a_{ij}\otimes a_{ij}$ costs less than
-two bits above orders $4.782311$, $3.397945$, $2.934649$, $2.702437$ at $d=3,4,5,6$
-(`runs/mc-fluct/checks.json`; the laboratory's trial vector, @sec-renyi). So binding cannot start
-softly here at any finite order: the radius is uniform for $1\le p\le k$ at each integer $k$
+Yet these supports bind: the *pairing vector* proportional to $\sum_{i<j}a_{ij}\otimes a_{ij}$ drops below two
+bits above the crossings $p_T(d)\approx4.782311,3.397945,2.934649,2.702437$ for $d=3,4,5,6$
+(`runs/mc-fluct/checks.json` and @sec-renyi). The exclusion radius is uniform for $1\le p\le k$ at each integer $k\ge2$
 ($3m_k/(2k)^3$, $m_k=k4^{1-k}/2$, in place of $3/256$), so cheaper rays cannot approach the product
 orbit as the order crosses a finite onset. The brief's lead of a finite stability threshold was
 false; which ray wins at the onset is numerical (@sec-renyi).
@@ -774,11 +774,11 @@ dimension.
 
 ## The laboratory: Rényi costs {#sec-renyi}
 
-Every known binding state for formation needs very large matrices: their dimensions can be written
-down (@sec-hastings), and conditionally one state by formula, but not their arrays of entries. To
-watch mean field fail on a small ladder, change the price. The *Rényi entropy* of order $p\in(0,\infty]$
-of a probability vector $q$ is $H_p(q)=\log_2(\sum_iq_i^p)/(1-p)$, Shannon's at $p=1$ and
-$H_\infty(q)=-\log_2\max_iq_i$; large $p$ sees only the largest weight. Price a pure state by
+The known formation counterexamples use very large matrices (@sec-hastings). Proposition 12
+conditionally specifies one by formula. To watch mean field fail on a small ladder, change the price.
+The *Rényi entropy* of order $p\in(0,\infty]$ of a probability vector $q$ is
+$H_p(q)=\log_2(\sum_iq_i^p)/(1-p)$ for finite $p\ne1$, Shannon's at $p=1$, and
+$H_\infty(q)=-\log_2\max_iq_i$. Price a pure state by
 the Rényi entropy $f_p(\psi)=S_p(\operatorname{Tr}_B|\psi\rangle\langle\psi|)$ of Alice's state ($S_p$ is $H_p$ of
 the eigenvalues), take its roof $R_p$ (so $R_1=E_F$), and define $F^{(p)}_n$,
 $b^{(p)}_n=R_p-F^{(p)}_n/n$, $b^{(p)}=\sup_nb^{(p)}_n$ and $T_p=\sum_jS_{p,j}-S_p(A^n)$ as in @sec-picture.
@@ -807,8 +807,7 @@ $\operatorname{span}\{00,11\}$, $T_p=2H_p(\tfrac13,\tfrac23)-\log_23$, negative 
 
 The laboratory is the antisymmetric state $\alpha_d=P_V/k$ on $V=\wedge^2\mathbb C^d$, $k=d(d-1)/2$, $d\ge3$:
 "one fermion pair in $d$ modes", the state behind Werner and Holevo's counterexample to the
-multiplicativity of output norms. A group of unitaries acts *irreducibly* if it maps no proper
-subspace into itself; a state is *invariant* if every element fixes it; a ray's *orbit* is the set of
+multiplicativity of output norms. A group of unitaries acts *irreducibly* if it leaves no nonzero proper subspace invariant; a state is *invariant* if every element fixes it; a ray's *orbit* is the set of
 its images. On the house span the local phases and the flip $|00\rangle\leftrightarrow|11\rangle$ are such a
 group, with the fair bit as its only invariant state.
 For any cost unchanged by a group acting irreducibly on the support, the roof at the flat state
@@ -1071,11 +1070,10 @@ in it: the double-scaling parameter is $\log_2N/n$.
 A *source* draws a pure state $P$ of the pair from a law $\mu$ and emits $N$ pairs all in the state
 $P$: the block $\Gamma_N[\mu]=\int P^{\otimes N}d\mu(P)$, a mixture of condensates. Let it toss a fair
 coin between the product $|00\rangle$ and the Bell vector $(|00\rangle+|11\rangle)/\sqrt2$. Its pairs carry
-half a bit of entanglement on average. Given many independent blocks, Alice and Bob can distil about
-half a Bell pair per pair. Given a single block, they do not know which state they got: a guaranteed
-yield is $0$, and a preparation that must be right in both cases costs $1$. The three numbers
-$0,\tfrac12,1$ are the least, the mean and the largest entanglement that the source draws, and that
-holds for every source and every operational rate ([sh-rates-2]{.node}, Statements 1–2;
+half a bit of entanglement on average. For independent repetitions the distillation rate per pair tends to $\tfrac12$ as $N$ grows.
+For one growing block the distillation supremum is $0$ and the preparation infimum is $1$. These
+are the minimum and maximum drawn entropies for this coin. For a general fixed law the two
+one-block thresholds are its essential extremes, and the repeated-block rates tend to its mean ([sh-rates-2]{.node}, Statements 1–2;
 **accepted**).
 
 The operational rates are the usual ones: *distillable entanglement* $E_D$ is the number of Bell
@@ -1135,8 +1133,9 @@ $$
 3. On the house disc $N=2^n$ suffices for both infima, for all four rates.
 4. **A chosen source needs no exponent.** At $s=\tfrac12$, for every $n$ a source of real rays with
    one-pair state $\rho_s^{\otimes n}$ reaches $F(\tfrac12)=E_C(\rho_s)$ per use per particle exactly, with
-   two bosons. The Bell-product source (the tensor-product eigenbasis of $\Phi^\pm=(|00\rangle\pm|11\rangle)/\sqrt2$,
-   each word drawn with its eigenvalue) gives $1-h_2(\tfrac14)/N$ for all $n,N$, above the target.
+   two bosons. The Bell-product source draws each word of $\Phi^\pm=(|00\rangle\pm|11\rangle)/\sqrt2$ in
+   the tensor-product eigenbasis with its eigenvalue as probability. Its distillation rate is
+   $1-h_2(\tfrac14)/N$ for all $n,N$, below the target at $N=1$ and above it for $N\ge2$.
 
 On the house disc, with $u=\sqrt{x^2+z^2}$,
 $D_\to=E_D=h_2(\tfrac{1+z}2)-h_2(\tfrac{1+u}2)\le F(|x|)=E_C=E_F$, with equality on the axis $x=0$ and on
@@ -1214,8 +1213,9 @@ complete blocks, whose draw has rank one. After $k$ blocks, $t_k=k(k+1)/2$ rungs
 sum $Y_k$ of independent terms $X_i$ with $\mathbb EX_i=F_i$ and $0\le X_i\le iL$. So $\mathbb EY_k/t_k$, a
 weighted mean of the $F_i/i$, tends to $E_C$, and $\operatorname{Var}Y_k/t_k^2\le4L^2/(3k)$. Along $k=j^2$ the
 probabilities of deviations above any $\epsilon>0$ are summable, so $Y_k/t_k\to E_C$ almost surely
-there; $Y_k$ is nondecreasing and $t_{(j+1)^2}/t_{j^2}\to1$, which fills the gaps. An unfinished block
-adds at most $(k+1)L$.
+there; $Y_k$ is nondecreasing and $t_{(j+1)^2}/t_{j^2}\to1$, which fills the gaps. The completed pure blocks factor from the unfinished block, whose Alice entropy and formation
+are each between $0$ and $(k+1)L$. Thus on these one-sided windows both costs divided by $m$ tend to
+$E_C$ almost surely.
 :::
 :::
 
@@ -1334,7 +1334,7 @@ one-dimensional and the only draw is the fixed product.
 
 The project's own contributions are few: the ladder reading and its exact free part; the uniqueness
 route to the one-plane test; the code window; the flag identity and the conversion of a Bell-input
-gap into binding of one specified state; local stability at each fixed number of copies; the
+gap into binding of one specified state; absence of downhill quadratic directions at each fixed number of copies; the
 laboratory's stability proofs and qutrit fourth moment; the two Bose spaces and their orders of
 limits; the window, infima and exponents of block sources; infinite-volume attainment with an
 almost-sure lower bound. No new value of $E_C$ is obtained. In the table, *proved* means in an
@@ -1344,7 +1344,7 @@ named steps; *preprint* unrefereed and not verified; then *numerical* and *open*
 
 | result | strength | node |
 |-------------------------------|-------------------------------------|--------------------------------|
-| Thm 1–2, Prop 3 | proved, new ($E_C$ old) | mc-ladder |
+| Thm 1–2, Prop 3 | proved; ladder reading and equality cases new | mc-ladder |
 | Prop 4: swap sign | proved, new | mc-ladder |
 | Prop 5: house disc | cited; ladder form new | mc-ladder |
 | Prop 6: mean field | proved from cited | mc-meanfield |
@@ -1402,11 +1402,12 @@ necessary boson exponent holds for every block source (refuted, @sec-rates).
 "a result that I would claim as new would be an application of rigourous large-N theory that
 delivers a nontrivial statement about E_C", and added: "high-energy community understands a lot of
 large-N stuff maybe that can be used to predict results we can then prove rigourously". By this bar
-the account contains no such result yet. Mean field with a rate is exact for every cost built from
-windows of a fixed number of rungs (Proposition 6, and the truncated cost after Proposition 10), and
-such costs are blind to binding. Local stability is proved at each fixed number of copies, with
-nothing uniform in that number (Theorem 13). The infinite-volume formula (Theorem 25) restates $E_C$
-and gives no value of it. The work continues in `nodes/mc-largen.md`, which is open.
+the account contains no such result yet. Proposition 6 controls uniformly averaged fixed-order linear interactions by mixtures of powers.
+The fixed-size random-subset entropy after Proposition 10 tends at its minimum to $E_F$, even
+when $E_C<E_F$. Theorem 13 excludes downhill quadratic directions at fixed $n$; its exclusion
+angle needs extra hypotheses and has no proved uniform bound. Theorem 25 adds an attaining
+preparation and an almost-sure bound without computing a new value of $E_C$. The large-$N$
+question continues in `nodes/mc-largen.md`, a draft under review at this revision.
 
 ## Sources {.unnumbered #sec-sources}
 

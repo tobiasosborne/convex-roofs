@@ -56,6 +56,8 @@ function frontMatterValue(key) {
 }
 const shorttitle = article.match(/data-shorttitle="([^"]*)"/)?.[1] ?? '';
 const title = (frontMatterValue('pagetitle') ?? shorttitle).replace(/&amp;/g, '&');
+// an optional description for the artifact host's search (front matter `pagesearch:`), set right after the title
+const pagesearch = frontMatterValue('pagesearch');
 const words = title.trim().split(/\s+/).length;
 if (words < 2 || words > 4) fail(`the page title "${title}" has ${words} words; give the source a \`pagetitle:\` of two to four words`);
 
@@ -128,7 +130,7 @@ const html = `<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <meta name="generator" content="convex-roofs print/single.mjs (pandoc, Temml, inline SVG)">
-<title>${esc(title)}</title>
+<title>${esc(title)}</title>${pagesearch ? `\n<meta name="claude:search" content="${esc(pagesearch).replace(/"/g, '&quot;')}">` : ''}
 <style>
 ${css}
 html, body { margin: 0; }
