@@ -82,3 +82,74 @@ binding preparation has `T > 0`.
 The project summary and overview were not updated for this wave. The account's last line calls
 `mc-largen` "a draft under review at this revision"; it was accepted after publication. Wave 5 and
 the algorithm strand remain parked.
+
+## After the close: the supersymmetry question (2026-12-11, evening)
+
+The user asked whether Efetov's supersymmetry method had been tried on the many-copy problem for
+a random support. It had not. Outcome, in order.
+
+**Efetov's method** (`explore/large-n/susy.md`, Opus, unreviewed; and `mc-edge` Statement 4).
+At one copy it works exactly: the Legendre form of the entropy turns the minimum into the lower
+edge of a random Hamiltonian, the saddle point is free compression, and it reproduces
+Belinschi–Collins–Nechita. At two copies the isometry enters at fourth order and no closed saddle
+was found. More to the point, the method computes edges (minima), and binding is about the
+formation of the flat state, which does not depend on edges. The free-energy route to the
+formation was tried and fails (`mc-free`, after Statement 8: one exceptional eigenvalue can
+dominate). The method is no longer in use.
+
+**`mc-edge`, accepted** (Astra 6.2; Opus r1 FIX NEEDED, r2 ACCEPT WITH LISTED WORDING). For the
+flat state on a Haar-random subspace of `C^k ⊗ C^m`, rank fraction `t`, as `m` grows:
+
+- the formation at each fixed number of copies has a deterministic limit `f_n(k,t)`, the same
+  for identical, conjugate and independently drawn copies (Statement 5): the roof of a flat
+  state sees only trace moments, and the trace on a tensor product factorises. The
+  conjugate-pair mechanism of Hayden–Winter and Hastings lowers the minimum and leaves the
+  formation untouched;
+- `limsup E_C ≤ inf f_n/n`, so a fixed-block saving in the limit model is binding (Statement 6);
+- one-copy formation is strictly above the minimum for `0 < t ≤ 1 − 1/k` (Statement 11);
+- the cost has a Gaussian tail around its mean, uniformly in the block length (Statement 13);
+- an explicit paired input is cheaper than the Bell input; it gives a violation of additivity
+  of the minimum at `k = 183`, `t = 1/10`, where the Bell input gives none, and no violation
+  below Alice dimension 183 (Statement 14; about `3.5·10⁻⁵` bit).
+
+Against the bar (the reviewer): nothing outright; Statements 5–6 come closest.
+
+**`mc-free`, draft, not accepted** (Astra 6.3). Part 1 (Statements 1–9, 5a) has review r1 by
+Opus: **FIX NEEDED**, no blocker, no statement found false; two majors, both wording. The
+revision has **not** been made. Part 2 (Statements 10–16) is **unreviewed**. Claims:
+
+- Part 1: `f_n = n f_1` at every block length for `t ≤ t_P = (1 − √(1 − k⁻²))/2`; for `t ≤ t_F`
+  (smaller) `E_C → f_1 > 0` almost surely, uniformly in the block length; qubit values 0.066987
+  and 0.045876. The reviewer: Statement 2 is the Vidal–Dür–Cirac theorem; the threshold of
+  Statement 3 *is* Fukuda–Nechita's (their Eq. (10.2)), not a coincidence with it; Statement 4
+  is that mechanism plus a standard entanglement-breaking certificate. New: the limiting model
+  on a space of words, entanglement breaking equals positive partial transpose in the limit,
+  and Statement 1. The bar is met in letter, not in spirit: large-N theory only certifies
+  entanglement breaking, and `f_1` is not computed.
+- Part 2: additivity through `t_I = (2k−1)²/[8k²(k²−1)+(2k−1)²]` (about `2t_P`) by a measurement
+  that says at least as much about the other sites as Alice's output; `E_F = E_C` eventually
+  almost surely for `k ≥ 3`, `t ≤ 1/(12k²)`; the Bell field and the improved field of `mc-edge`
+  Statement 14 have zero defect at `k = 183`; `f_1 = (1−t)log₂k + h₂(t) + O(log k/√k)`.
+
+**Open.** Whether a Haar-random flat state binds at a rank fraction where the Bell input
+violates additivity (`t` of order one, `k ≥ 183`). By `mc-edge` Statements 5–6 this is the
+deterministic question `inf f_n/n < f_1`; by `mc-free` Statement 5 (under review) it is whether
+one field `K` has a positive trace defect `R_K`. No witness was found numerically. The
+advisor's reading, unchecked: this is close to the open question of Hayden–Leung–Winter on the
+cost of generic states, since the known lower bounds on `E_C` there are of order one while
+`f_1` grows like `(1−t)log₂k`.
+
+**To resume.** (1) Send the `mc-free` author (thread `…eb398bf4…`, Astra 6.3) the review
+`reviews/mc-free.md` for a revision of Part 1; then r2 with the same reviewer (thread
+`…7930b140…`), and a first review of Part 2. (2) Only then another proof round on the open
+question. (3) The explainer and the account do not mention any of this.
+
+**Advisor's leads found false here.** "Binding is decided by the minimum off the Bell sector"
+(it decides `F_2 ≥ 2m_1`, not binding; formation is above the minimum by an order-one amount);
+"Hastings' violation is the diffuson" (the Bell vector is not an eigenvector; the sector is not
+invariant); the sector lemma with a dimension-only condition (needs the local dimension:
+`mc-edge` Statement 3; the exploration's version of the lemma is false as written); "the
+free-energy form of the roof is computable from the limiting spectral density".
+
+Tooling: GPT-6.3 Astra became available on the Codex account at 19:31 UTC on 2026-12-11
+(`gpt-6.3-astra`; accepted by `delegate_task` though not yet listed in its catalogue).
