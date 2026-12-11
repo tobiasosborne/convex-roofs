@@ -1236,3 +1236,909 @@ Each new directory contains `abstract.txt`, `paper.pdf` and
 - [Hayden–Leung–Winter, *Aspects of generic entanglement*, quant-ph/0407049](../refs/hayden-2004-generic-quant-ph-0407049/paper.pdf).
 - [Nechita, *On the separability of unitarily invariant random quantum states*, 1802.00067](../refs/nechita-2018-unbalanced-1802.00067/paper.pdf).
 - [Zhao–Chen, *Additivity of entanglement of formation via entanglement-breaking space*, 1901.04389](../refs/zhao-2019-eb-1901.04389/paper.pdf).
+
+## Part 2
+
+For $k\ge3$ and $0<t\le1/(12k^2)$, the flat random state's
+formation and cost agree almost surely in all sufficiently large
+dimensions. This extends the interval in Statement 4. At larger
+fractions a measurement can still pay for one site in the limit model
+after it ceases to reproduce Alice's output. It suffices that its answer tells us **at least as much
+about the other sites** as that output does. In the word model this
+extends additivity at every fixed length through
+$$
+ t_{\rm I}=\frac{(2k-1)^2}{8k^2(k^2-1)+(2k-1)^2}>t_{\rm P}.
+$$
+The [new fractions](../runs/mc-free/part2.json) are $3/35$ for
+a qubit and $25/601$ for a qutrit. The ratio to $t_{\rm P}$ tends
+to two. The proof below includes a finite polynomial sign check,
+with two exact implementations. These are draft results.
+
+This interval still ends before the Bell violations of the minimum.
+At $k=183$ and $t=1/10,1/2$ we can exclude the entropy fields of both
+the Bell input and its two-dimensional improvement as witnesses for
+a formation gap. The decision for all fields there remains open.
+
+### Reading correlations
+
+The comparison we need is called the fully quantum less noisy order in
+[Hirche–Rouzé–Stilck França, definition preceding Eq. (2.9)](../refs/hirche-2020-orders-2011.05949/paper.pdf).
+Mutual information $I(A:R)=S(A)+S(R)-S(AR)$ counts, for example,
+one bit for two copies of a fair classical bit. For a classical record
+$L$ the difference $S(R)-I(L:R)$ is the average entropy given the record,
+by diagonalising its blocks.
+[Belzig–Gao–Smith–Wu, Eqs. (15)–(19), Lemma 4.1](../refs/belzig-2024-reverse-2411.19890/paper.pdf)
+compare channels by differentiating relative entropy twice. Here is a
+sufficient matrix test, including the reference, which lets the
+reconstruction use **negative eigenvalues**.
+
+::: {.statement title="10. A second moment that pays for the other sites"}
+On a finite input let $T$ be the adjoint of a channel to Alice.
+Take a measurement $M_l$ and trace-one Hermitian matrices $D_l$ on Alice.
+Suppose $T(a)=\sum_l\operatorname{Tr}(D_l a)M_l$. For a Hermitian
+orthonormal basis $a_1,\ldots,a_h$ of the traceless letters $E$ of
+Statement 3, $h=k^2-1$, set $b_i(l)=\operatorname{Tr}(D_l a_i)$.
+Suppose the following block matrix on $E\otimes\text{input}$ is positive
+semidefinite,
+$$
+ G_{ij}=T(a_i a_j)-\sum_l b_i(l)b_j(l) M_l .
+$$
+Then $I(A:R)\le I(L:R)$ for every joint input with any finite reference
+$R$. The two experiments keep the same reference. Only one of the
+experiments is performed at a time. Statement 2's conclusions hold
+if this test is available on each finite word truncation, or on the
+given finite support for its finite conclusions.
+:::
+
+::: proof
+::: {.step #p10-square}
+Let the measured state be $X=\bigoplus_l X_l$, where the $X_l$ are
+unnormalised states of $R$. The Alice experiment gives
+$Y=\sum_l D_l\otimes X_l$. For an arbitrary complex matrix
+$Z=I\otimes Z_0+\sum_i a_i\otimes Z_i$ put
+$z_l=Z_0+\sum_i b_i(l)Z_i$. Then
+$$
+ \operatorname{Tr}Y Z^*Z\ \ge\ \sum_l\operatorname{Tr}X_l z_l^*z_l .
+$$
+The difference is the input expectation of
+$\sum_{ij}G_{ij}\otimes Z_i^*Z_j$. This is a square by writing
+$G_{ij}=B_i^* B_j$ using the block columns of $\sqrt G$. Terms involving
+$Z_0$ cancel by reconstruction. Replacing $Z$ by $Z^*$ gives the
+other order of the factors.
+:::
+
+::: {.step #p10-integral}
+Join the product of the two input marginals to their joint state by a
+line, with parameter $s\in[0,1]$. Thus $Y_0$ is the product of the
+output marginals and likewise for $X_0$ (here the subscript denotes
+position on the line). In natural units $I(A:R)$ is
+$\operatorname{Tr}Y_1(\ln Y_1-\ln Y_0)$, since the logarithm of a product
+state is the sum of its local logarithms on its support. The same holds
+for $I(L:R)$. Both expressions vanish along with their first derivative
+at $s=0$.
+
+At $0\le s<1$, the second derivative for $Y$ is the integral from
+$v=0$ to $1$ of
+$$
+ \sup_Z\big\{2\Re\operatorname{Tr}\dot Y Z^*
+ -(1-v)\operatorname{Tr}Y_s Z^*Z-v\operatorname{Tr}Y_s ZZ^*\big\}.
+$$
+Indeed in an eigenbasis of $Y_s$ with positive eigenvalues $\lambda_i$,
+complete each square. Integrating gives $|\dot Y_{ij}|^2$ times
+$(\ln\lambda_i-\ln\lambda_j)/(\lambda_i-\lambda_j)$, with reciprocal
+at equality. These are exactly the terms of
+$\operatorname{Tr}\dot Y\, (d\ln Y_s/ds)$. This follows by differentiating
+$\ln y=\int_0^\infty((1+u)^{-1}-(y+u)^{-1})\,du$ on the positive
+support. In particular $\operatorname{Tr}Y_s(d\ln Y_s/ds)=
+\operatorname{Tr}\dot Y=0$, giving the stated derivatives. Each joint
+state is supported on the product of its marginal supports, since a
+zero marginal probability kills the corresponding subspace. Thus the
+initial support suffices throughout, and including rows and columns
+outside it cannot increase the supremum. The same argument applies to
+$X$, where one may take block diagonal tests.
+:::
+
+::: {.step .qed}
+The linear term is unchanged by replacing $Z$ by $\bigoplus_l z_l$,
+and both penalties can only decrease by the first step. So the second
+derivative for $X$ dominates that for $Y$. Integrate twice, take the
+continuous endpoint and return to bits. With the other Alice outputs
+as $R$, this gives precisely $S(AR)\ge S(A)+\sum_l w_l S(R_l)$
+of Statement 2. That proof now applies, using the original measurement
+effects to condition the remaining input. Increasing finite word lengths
+give a dense union. For a continuous measurement with continuous
+matrix densities on a compact outcome space one may first compress to
+finite length and take a finite combination preserving the mass, first
+and second moments, by compactness of the convex hull as in Statement 2.
+:::
+:::
+
+### The fraction reached by the comparison
+
+::: {.statement title="11. All fields and all fixed lengths above the measurement threshold"}
+Under [H1]{.usehyp}, if $0<t\le t_{\rm I}$, then $R_K=0$ for every
+length and field, $f_n=n f_1$ for every $n$, and $f_*=f_1$.
+Statement 5a's single price works as an operator at all lengths.
+For $t_{\rm P}<t\le t_{\rm I}$ the word channel cannot be implemented
+by measuring and preparing states.
+:::
+
+::: proof
+::: {.step #p11-measure}
+Work on the tree in Statement 3. Use
+$$
+ x=\sqrt{ht/(1-t)},\quad
+ r=2(t+\sqrt{ht(1-t)})=\frac{2x(h+x)}{h+x^2},\quad
+ u=t/r=\frac{x}{2(h+x)} .
+$$
+Our range is $0<x\le(2k-1)/(2\sqrt2\,k)<1$. At $t_{\rm P}$,
+$r=1$ and $x=\sqrt h/(k+\sqrt h)<1/2$, below the new endpoint.
+Also $t_{\rm I}<1/(2k^2)<1/k$ by substitution. The last assertion
+of the statement follows from Statement 3.
+
+Use the same block density $M_P$ as in Statement 3 with $t$ in
+$\alpha,\beta,B_P,w$ replaced by $u$. In particular
+$\alpha=1/2-u$, $\beta=1/2+u$, $w=(1/2-ku)(k+1)/k$.
+Use edge coefficient $e/r$ in place of $c$, where $e=\sqrt{t(1-t)}$
+and $e=\sqrt t$ at the empty parent. The empty parent again has mass
+one. The blocks are positive since $ku\le1/2$ and
+$\alpha^2=ht(1-t)/r^2$, with $\alpha\ge ht/r^2$ at the empty parent
+by $h+2x\ge x^2$. The new reconstruction is
+$D_P=I/k+r(P-I/k)$. The first moments in Statement 3 now multiply
+by $r$ on traceless letters. Summing the blocks over the tree
+therefore gives $T$ exactly. The reconstruction fails to be a state
+as soon as $r>1$.
+:::
+
+::: {.step #p11-split}
+We check $G$ on adjacent lengths. The scalar part of $a_i a_j$ is
+$\delta_{ij}I$. We may apportion the resulting identity in $G$ between
+neighbouring blocks independently of the measurement masses. Write
+$$
+ g=1-r^2/(k+1),\qquad z=\tfrac12+\frac{2}{5k},
+ \qquad b=1-zg-\alpha r^2/(k+1).
+$$
+Give each nonempty parent scalar mass $zg+\alpha r^2/(k+1)$
+and the child of the preceding block mass $b$. The empty parent keeps
+mass one. This sums to identity at every length.
+
+Write $m_i=\operatorname{Tr}(P a_i)$, so $b_i(P)=r m_i$.
+The parent diagonal block of $G$ is $zg I_E$ or, at the root, $g I_E$,
+since $\mathbb E m_i m_j=\delta_{ij}/(k+1)$.
+Define $X:E\otimes E\to E$ by $X(v\otimes w)=(vw)_0$, where
+the subscript removes the scalar part, and let $F$ interchange the
+letters. The row from children to parent is
+$$
+ e X\big[I-r(I+F)/(k+2)\big].
+$$
+Indeed the edge of $T(a_i a_j)$ on child $v$ gives
+$e\operatorname{tr}_k(a_i a_j a_v)$. The subtracted edge uses
+$r e(k+1)\mathbb E m_i m_j m_v$, given by the two three-cycles
+in Statement 3. The common suffix just carries identity.
+:::
+
+::: {.step #p11-child}
+Here is the child diagonal block, with rows $(i,l)$ and columns $(j,v)$.
+Put $\delta=\sum_i a_i\otimes a_i$, $J=|\delta\rangle\langle\delta|$,
+$A_0=X^*X+J$ and $D_{il,jv}=\operatorname{tr}_k(a_i a_j a_l a_v)$.
+Then $(A_0)_{il,jv}=\operatorname{tr}_k(a_l a_i a_j a_v)$.
+Define
+$$
+ \begin{aligned}
+ L&=(kI+A_0+DF)/(k+2),\\
+ L'&=(kI+FA_0F+D)/(k+2),\\
+ Q&=\frac1k\left[I-\frac{L+L'}k+
+ \frac{k(I+F+J)+(I+F)A_0(I+F)+D+DF}{k(k+3)}\right].
+ \end{aligned}
+$$
+The child block is
+$$
+ (b-t)I+t A_0-r^2\big[uL+(1/2-ku)Q\big].
+$$
+
+::: pf
+The action of $T$ gives the first two terms by centring $a_i a_j$.
+For the others, $L,L'$ are the matrices of
+$k(k+1)\mathbb E m_i m_j L_P$ and its right multiplication version.
+For example $(L_P)_{lv}=\operatorname{Tr}(P a_v a_l)/k$.
+The transposition joining $i,j$ contributes $kI$ in the numerator,
+and the two three-cycles give $A_0,DF$. The matrix $Q$ is
+$(k+1)\mathbb E m_i m_j Q_P/k$. The last term of $Q_P$ in
+Statement 3 has entries $(k+2)m_l m_v/k$.
+Use that statement's Gaussian pairing proof also at order four.
+Of the permutations contributing to the fourth moment of $m$, the
+three pairs give $k(I+F+J)$ and the six cycles give the six displayed
+four-letter traces, after removing a common factor $k$ from numerator
+and denominator. This proves the formulas.
+:::
+:::
+
+::: {.step #p11-small}
+Only a two-dimensional matrix and scalar tests remain.
+The completeness rules
+$\sum_i a_i B a_i=k\operatorname{Tr}(B)I-B$ and
+$\sum_i a_i\operatorname{tr}_k(a_i B)=B_0$
+follow by including the identity in the basis and using matrix units.
+They give
+$$
+ X\delta=0,\quad XX^*=(k^2-2)I,\quad XFX^*=-2I,\quad
+ D\delta=-\delta,\quad DX^*=-(I+F)X^* .
+$$
+For instance, on traceless $B$ the last contraction is
+$\sum_j\operatorname{tr}_k(a_i a_j a_l(a_jB)_0)
+=-\operatorname{tr}_k((a_i a_l+a_l a_i)B)$.
+For $XX^*$ and $XFX^*$ sum $a_j(a_jB)_0$ and $a_j(Ba_j)_0$
+respectively. Also $D$ is Hermitian, commutes with $F$ by cyclicity
+and has norm at most $k$. Indeed interchange the column indices in
+a tensor of two matrices and compress back to $E\otimes E$. Its
+$(il,jv)$ entry is
+$\sum_{abcd}\overline{(a_i)_{ab}(a_l)_{cd}}(a_j)_{ad}(a_v)_{cb}/k^2
+=D_{il,jv}/k$. The interchange preserves length.
+
+Assume $g>0$, checked below. Complete the square in the parent variable.
+This subtracts from the child block the square of the parent row divided
+by its diagonal scalar. We may use the larger multiplier
+$y=t(1-t)/(zg)$ at both sorts of parents since $z\le1-t$.
+Use the following orthogonal spaces.
+
+- On the line of $\delta$, $A_0=J=h$, $F=1$ and $D=-1$ as scalars.
+  The row vanishes, $L=k-1$, $Q=1$. The test is
+  $s=b+t(h-1)-r^2\alpha\ge0$.
+- Put $p_+=(k^2-4)/2$, $p_-=k^2/2$, denoted by $p,q$ just in this
+  calculation. The maps $(I\pm F)X^*/(2\sqrt{p_\pm})$ are isometries
+  with orthogonal images, omitting the plus sign at $k=2$. In these
+  coordinates $F$ has signs $+,-$, $D$ has entries $-2,0$ on the
+  diagonal and $A_0$ is the outer product of $(\sqrt p,\sqrt q)$.
+  Substitution gives $Q=\operatorname{diag}(2/(k+2),0)$.
+  With $a=1-2r/(k+2)$ the remaining matrix tensored with identity is
+  $$
+    \begin{pmatrix} U&\sqrt{pq}\,C\\ \sqrt{pq}\,C& V\end{pmatrix},
+    \qquad
+    \begin{aligned}
+    U&=b-t+tp-r^2(1+u(p-k-2))/(k+2)-ypa^2,\\
+    V&=b-t+tq-r^2uk/2-yq,\\
+    C&=t-r^2u/(k+2)-ya .
+    \end{aligned}
+  $$
+  It suffices to check $V>0$ and $UV-pqC^2>0$. At $k=2$ only $V$
+  is needed.
+- On the orthogonal complement $J=A_0=FA_0F=0$ and the row vanishes.
+  Diagonalise $F,D$ together. Since the expressions are affine in
+  the eigenvalue of $D$, check both endpoints $\pm k$. The possible
+  pairs $(L,Q)$ for $F=1$ at these endpoints are
+  $(2k/(k+2),(k^2+5k+2)/(k(k+2)(k+3)))$ and $(0,1/k)$.
+  For $F=-1$ the first coordinates are interchanged and the second
+  is $1/(k+2)$ in both cases. The pair $(0,1/k)$ leaves at least
+  $s$ since $r^2(k-1)/(2k)\ge th$ by $r^2\ge4ht$
+  (expand $(h+x)^2\ge h(h+x^2)$). The other three leave at least
+  $$
+   o=b-t-r^2\left[\frac{2ku}{k+2}
+       +\frac{(1/2-ku)(k^2+5k+2)}{k(k+2)(k+3)}\right].
+  $$
+:::
+
+::: {.step #p11-integers}
+Here are reproducible finite arithmetic details for the five strict
+signs $g,s,o,V,UV-pqC^2$. Use $t=x^2/(h+x^2)$, divide numerator and
+denominator by their common polynomial factors, and take positive
+leading denominator coefficient in $k,x$. Both polynomials of each
+fraction have positive value by the following coefficient test.
+Substitute $k=2+j$, $x=(2k-1)\sqrt2/(4k(1+w))$ with $j,w\ge0$.
+For each polynomial of degree $d$ in $x$ use this loop, beginning with
+all coefficient pairs zero.
+
+::: pf
+For each monomial $c k^a x^l$ of the polynomial, and
+$0\le i\le a+d-l$, $0\le v\le l$, $0\le m\le d-l$,
+add to coordinate $l\bmod 2$ of pair $(i+v,m)$ the integer
+$$
+ c\,2^{\lfloor l/2\rfloor}4^{d-l}
+ {a+d-l\choose i}2^{a+d-l-i}{l\choose v}2^v3^{l-v}{d-l\choose m}.
+$$
+This expands after multiplication by the positive $(4k(1+w))^d$.
+For every resulting pair $(A,B)$, $A+B\sqrt2\ge0$, strictly for
+the constant term. For opposite signs compare $A^2$ and $2B^2$.
+[Exact loop](../src/mc-free/part2.py) and
+[degrees, counts and constant terms](../runs/mc-free/part2.json)
+give the arithmetic. An [independent check](../test/mc-free/test_part2.py)
+forms the inequalities directly in the shifted variables with common
+positive denominators, expanding the determinant before its rank-one
+square term cancels. It uses no polynomial division or binomial loop.
+The tests also integrate the original blocks by numerical quadrature
+for $k=2,3$, checking the row, the four-letter contractions, the
+small matrix and the mutual informations with a three-dimensional
+reference. These checks are separate from the sign proof.
+:::
+:::
+
+::: {.step .qed}
+The blocks of $G$ are therefore positive. Sum over suffix lengths as
+in Statement 3 and compress to arbitrary finite lengths, including the
+parent contribution on the final level. Statement 10 gives additivity,
+Statement 5 gives the zero defects and Statement 5a applies since
+$t_{\rm I}<1/k$. The Bell comparison after Statement 4 still applies,
+since its bounds only used $t\le1/(2k^2)$.
+:::
+:::
+
+### What becomes of the Bell field
+
+For the conjugate input trial the large output probability and its
+optimised improvement come from
+[Belinschi–Collins–Nechita, Theorem 6.2](../refs/belinschi-2013-one-bit-1305.1567/paper.pdf)
+and [mc-edge]{.node}, Statement 14 (unreviewed at the time of writing).
+The first is $t+(1-t)/k^2$ and the second is larger. Here we can
+exclude the **entropy bills of both trials** from witnessing binding
+at the two large-$k$ examples. The estimates use the measurement of a
+letter on the other word. They make no assumption on the form of the
+optimal price.
+
+::: {.statement title="12. Two tests for a rank-one field"}
+Assume [H1]{.usehyp}. Write $d=k^2$ and
+$g_j(a)=\log_2(1+(2^a-1)/j)$. Let $P$ be any Alice pair ray projector,
+$\lambda$ the largest eigenvalue of either of its one-site marginals
+and $K=-bP$ for $b\ge0$. Then
+$$
+ R_K\le\left[2g_k(tb/2)-g_d(b)+
+ b\left((1-t)\lambda/k+2\sqrt{t\lambda/k}\right)\right]_+ .
+$$
+For a maximally entangled ray ($\lambda=1/k$) there are two consequences.
+
+- At $k=183$, both for $t=1/10$ and for $t=1/2$, every
+  $b\ge b_*=\log_2(1+dt/(1-t))$ gives $R_K=0$. The same holds for
+  every fixed $0<t<1$ and all sufficiently large $k$ depending on $t$.
+- Independently of this bound, if $t<1/k$ and
+  $\rho=1-k x_-(t)\le\sqrt{2/(k+1)}$ with $x_-$ from Statement 4,
+  then $R_K=0$ for **all** $b\ge0$.
+:::
+
+::: proof
+::: {.step #p12-transfer}
+At any fraction it suffices to bound the defect for every feasible
+one-letter price $H\in\mathcal A_1$ on words. Indeed use precisely
+the repaired approximants of Statement 1. Their bills approach $f_1$
+and by Statement 5 their defects converge to $R_K$, taking the
+dimension limit at each fixed approximation first. In particular
+this argument also works where Statement 5a makes no assertion of
+bounded attainment.
+:::
+
+::: {.step #p12-phases}
+Use a basis in which the ray is $\sum_i\sqrt{\lambda_i}|ii\rangle$,
+by singular value decomposition. Measure the second input by the
+effects $kN(Q)$ against the uniform independent phases of
+$q=k^{-1/2}\sum_i e^{i\theta_i}|i\rangle$, $Q=|q\rangle\langle q|$.
+Here $N$ is any positive unital map from second-site matrices to
+operators on the second word space. These effects have mean identity.
+Use the first-site field $-aP_q$, where $P_q$ projects onto
+$\sum_i\sqrt{\lambda_i}e^{-i\theta_i}|i\rangle$.
+By cancelling phases,
+$$
+ k\mathbb E(P_q\otimes Q)
+ =P+\sum_{i\ne j}\lambda_i |ij\rangle\langle ij|\ \ge P .
+$$
+Pair each first-site price inequality with the corresponding effect
+and integrate. Since the extra terms are products of positive
+matrices, for $a\ge0$ this gives
+$$
+ H\otimes I\le (\log_2 k+g_k(a))I-a(T\otimes N)(P).
+$$
+:::
+
+::: {.step #p12-letter}
+Take for $N$ the normalised trace on the empty word and compressed
+left multiplication on the first letter of each nonempty word,
+with identity on the suffix. This is positive and unital, by evaluating
+on matrices $v$ with the inner product $\operatorname{tr}_k(v^*v)$.
+Write $P=\rho_1\otimes I/k+\sum_i A_i\otimes a_i$ where
+$\rho_1=\operatorname{Tr}_2P$ and $a_i$ are the traceless basis of
+Statement 10. Taking the second normalised partial trace of $P^2=P$
+gives $\sum_i A_i^2=\rho_1/k-\rho_1^2/k^2$.
+
+For $B=(T\otimes T)(P)$ the word action gives
+$$
+ B=t(T\otimes N)(P)+(1-t)T(\rho_1)\otimes I/k+V+V^*,
+ \qquad \|V\|^2\le t\lambda/k .
+$$
+Indeed $V=\sum_i T(A_i)\otimes V_i$ with $V_i$ insertion of $a_i$
+including its edge coefficient. The insertion ranges are orthogonal,
+$V_i^*V_i\le tI$ and $T(A_i)^2\le T(A_i^2)$ by compression.
+Thus $B\le t(T\otimes N)(P)+\epsilon I$ for
+$\epsilon=(1-t)\lambda/k+2\sqrt{t\lambda/k}$.
+Use this and its site reversal in the previous step at $a=tb/2$.
+The two terms $-bB/2$ cancel the interaction in the pair bill.
+The remaining scalar proves the first bound.
+:::
+
+::: {.step #p12-large}
+For the maximally entangled ray check $g_d(b)>2g_k(tb/2)+b\epsilon$
+first at $b_*$. In natural logarithms the left side is $-\ln(1-t)\ge t$.
+At the two stated fractions, respectively, $b_*<12,16$ since
+$1+dt/(1-t)<2^{12},2^{16}$ respectively. Hence $2^{tb_*/2}\le 2,16$.
+Using $\ln(1+y)\le y$ and $\ln2<1$, the right side in natural units
+is bounded above respectively by
+$$
+ \frac2{183}+12\left(\frac1{183^2}+\frac{2}{3\cdot183}\right)<\frac1{10},
+ \qquad
+ \frac{30}{183}+16\left(\frac1{183^2}+\frac{2}{183}\right)<\frac12 .
+$$
+For fixed $t$ as $k$ grows it is $O_t(k^{t-1}+(\ln k)/k)$,
+which tends to zero.
+
+For $b\ge b_*$ the derivative of the left side in bits is
+$2^b/(d-1+2^b)\ge t$. The derivative of $2g_k(tb/2)$ is at most
+$t/2$ while $2^{tb/2}\le k-1$. Thereafter the derivative difference
+is at least $1-(d-1)/(k-1)^{2/t}-t$. Both lower bounds exceed
+$\epsilon$ at the two fractions (use $2/t\ge4$), and eventually at
+each fixed $t$. This proves the claimed half-lines. An output with
+eigenvalue $p$ on $P$ and equal other eigenvalues has entropy field
+$b=\log_2((d-1)p/(1-p))$. Thus these half-lines include the fields
+for both trial outputs above. At $t=1/10$ the improvement is important
+for the minimum comparison, as explained in [mc-edge]{.node},
+Statement 14 (unreviewed at the time of writing).
+:::
+
+::: {.step .qed}
+For the second test take $P$ in standard maximally entangled form
+and instead measure a uniform ray $Q$ by the second-site effects
+$k(T(Q)-x_- I)/\rho$. These are positive by Statement 4 and have
+unit mean. Use $-a\bar Q$ on the first site. By the order-two
+pairing of Statement 3, $k\mathbb E(\bar Q\otimes Q)=(I+kP)/(k+1)$.
+Thus the coefficient of $-a$ in the first-site inequality is now
+$I/k+k(B-I/d)/(\rho(k+1))$. With the reversed inequality and
+$a=cb$, $c=\rho(k+1)/(2k)$, the remaining scalar is
+$2(g_k(cb)-cb/k)-(g_d(b)-b/d)$.
+
+It is nonpositive under the stated condition. It increases with
+$c\ge0$ by differentiation, so use $c=\sqrt{(k+1)/2}/k$.
+At $b=0$ it vanishes. For $X=2^b>1$,
+$$
+ \frac{(X^c-1)/(k+X^c-1)}{(X-1)/(d+X-1)}\le ck ,
+$$
+since $X^c-1\le c(X-1)$ and $ck\ge1$. The ratio of the two
+centred derivatives (including the factor two) is therefore at most
+$2ck\cdot ck/(k+1)=1$. This proves the last assertion.
+:::
+:::
+
+The sign result at large $k$ also covers a neighbourhood in field
+space. If the scalar before the positive part is $-\delta<0$, every
+perturbation of norm at most $\delta/2$ keeps the test valid. Compression
+changes the linear term by at most that norm, and eigenvalue order
+bounds the change of $z$ by the same norm. This still leaves general
+entangled eigenbases and many distinct eigenvalues to be tested.
+
+### An interval with no need to exchange limits
+
+The same comparison also improves the finite-support result in
+Statement 4 when $k\ge3$. This time use a measurement built **in**
+the algebra. Matrix entries of the second-moment test can then be
+carried back to a finite random support. The following interval lies
+below $t_{\rm P}$, independently of the extension in Statement 11.
+Indeed for $t_{\rm P}\le t<1/k$ the first two terms of the
+condition below sum to at least
+$1-1/k^2+\sqrt{1-2/k^2}>1$, by using
+$r_0\ge2(k+1)\sqrt{(k-1)t(1-t)}$.
+
+::: {.statement title="13. A finite-support comparison uniform in the number of copies"}
+Under [H1]{.usehyp}, suppose $0<t<1/k$. Set
+$r_0=(k+1)(1-k x_-(t))$. A sufficient condition for almost sure
+additivity of formation with every partner for every state on each
+sufficiently large support is
+$$
+ \frac{r_0^2}{k+1}+2\sqrt{(k^2-2)t}
+       + t\left(1+\frac{r_0(k-2)}{k+2}\right)<1 .
+$$
+In particular this holds on $0<t\le1/(12k^2)$ for every $k\ge3$,
+strictly extending $t_{\rm F}$ there. Throughout the sufficient range
+$E_C(\alpha_m)\to f_1$ and $\sup_n |F_n/n-f_1|\to0$ almost surely.
+:::
+
+::: proof
+::: {.step #p13-density}
+Increase $r_0$ slightly to $r$, keeping the strict inequality.
+On the finite input take the effect density and reconstruction
+$$
+ M_P=I+\frac{k+1}{r}\,(kT_P-I),\qquad D_P=I/k+r(P-I/k).
+$$
+Positivity holds eventually uniformly in the ray $P$ by Statement 4's
+lower edge. The mass and reconstruction follow from the first two
+moments in Statement 3. Using its third moment as well, the block
+matrix of Statement 10 is
+$$
+ G=(1-r^2/(k+1))I+\sum_i[(1-v)R_{a_i}-v L_{a_i}]\otimes T_{a_i},
+ \qquad v=r/(k+2).
+$$
+Indeed $kP-I=\sum_i m_i a_i$ and the coefficient of $T_{a_l}$
+in $T(a_i a_j)$ is $\operatorname{tr}_k(a_i a_j a_l)=(R_{a_l})_{ij}$.
+The term subtracted from it is $v$ times the sum of both orders
+of multiplication. Here $0<v<1$ by the strict inequality.
+:::
+
+::: {.step #p13-norm}
+In the word model each of the two insertion operators with coefficients
+$R_{a_i}$ or $L_{a_i}$ has norm at most $\sqrt{(k^2-2)t}$. Indeed
+the insertion ranges are orthogonal and
+$\sum_i L_{a_i}^2=\sum_i R_{a_i}^2=(k^2-2)I$ by the completeness
+rules in Statement 11. The adjoints give the same bound. At each
+positive length the term preserving length is
+$t\sum_i[(1-v)R_{a_i}-vL_{a_i}]\otimes L_{a_i}$ on the first letters.
+Before compression to traceless matrices the right-left sum acts on
+one column and one row index as $k^2 P_{\rm Bell}-I$. The left-left
+sum acts on two row indices as $kF-I$ with $F$ interchange. To check,
+include the identity letter and sum the tensor products
+$a_i^{\mathsf T}\otimes a_i$ and $a_i\otimes a_i$ by completeness.
+Thus the first sum is bounded below by $-I$ and the second above by
+$(k-1)I$, also after compression. The contribution at the empty word
+is zero. Together these give the strictly positive lower bound on $G$
+in the hypothesis with $r$ in place of $r_0$.
+:::
+
+::: {.step #p13-return}
+For ranks rounded up to whole Bob labels, the scalar polynomial norm
+convergence used at the start of the node suffices also for these
+fixed-size matrices of polynomials. For Hermitian block matrix $B_m$
+of size $h$ in blocks,
+$\|B_m\|^{2l}\le h\max_{ij}\|(B_m^{2l})_{ij}\|$ by the triangle
+inequality on the block rows. The limiting right side is at most
+$h\|B\|^{2l}$. Take roots and then $l\to\infty$. To bound the smallest
+eigenvalue of $G_m$, apply this to $B_m=C I-G_m$ on the corner, with
+$C$ larger than the uniform norm bound from the finite sum defining
+$G_m$. The corner identity is the support projection in the ambient
+polynomial. The limiting corner has faithful trace as in Statement 1.
+Thus $G_m$ is strictly positive eventually. Nest the actual support
+in the rounded one. All entries of $G_m$ are linear compressions
+including the constant, so the lower bound passes down. The continuous
+measurement now meets Statement 10 at finite dimension. Products of
+optimal ensembles give the reverse inequality at all lengths, hence
+the claims on cost follow from Statement 1.
+:::
+
+::: {.step .qed}
+For the explicit interval, use
+$r_0=(k+1)((k-2)t+2\sqrt{(k-1)t(1-t)})$.
+Squaring the upper bound obtained by putting $t=1/(12k^2)$ and
+$1-t\le1$ gives
+$$
+ \frac{r_0^2}{k+1}
+ \le\frac13+\frac{1-1/k}{6\sqrt{3k}}+\frac1{144k}
+ \le\frac13+\frac1{27}+\frac1{432}.
+$$
+For the cross term use $(k+1)(k-2)\le k(k-1)$ and maximise
+$(1-1/k)/\sqrt k$ at $k=3$. Thus $r_0<\sqrt{k+1}$, the middle term
+in the condition is at most $1/\sqrt3$ and the last at most
+$(1+\sqrt{k+1})/(12k^2)\le1/36$. The sum is below one.
+Finally $(k+1)(1+\sqrt{1-1/k})^2>12$ for $k\ge3$ gives the strict
+improvement over $t_{\rm F}$.
+:::
+:::
+
+### How close is the price to a scalar at large Alice dimension?
+
+The one-copy sandwich from [mc-edge]{.node}, Statement 8 (unreviewed
+at the time of writing), is already enough to bound every defect in
+a second limit, $k\to\infty$ after $m\to\infty$. The extra ingredient
+is a tail bound on the **price**, since the sandwich itself controls
+only its trace.
+
+::: {.statement title="14. An estimate uniform over the fields"}
+Fix $0<t<1$ in [H1]{.usehyp}. Write $M=\log_2 k$,
+$L_k(p)=h_2(p)+(1-p)\log_2(k-1)$,
+$u=t+(1-t)/k$, $a=1$ for $t+1/k\ge1$ and otherwise
+$a=(\sqrt{t(1-1/k)}+\sqrt{(1-t)/k})^2$.
+Put $\ell=L_k(a)$, $U=L_k(u)$, $\eta=1/k$, and
+$$
+ D=\sqrt{2M-\ell}\,(\sqrt{e_\eta}+\sqrt{U-\ell+e_\eta}).
+$$
+Then $\ell\le f_1\le U$ and almost surely
+$\limsup_m\tau_{1,m}|A_m-\ell I|\le D$.
+For any $\ell<c<M$ and every $n,K$,
+$$
+ \frac{R_K}{n}\le\frac{D^2}{4(c-\ell)}
+                 +\frac{2^{-n(M-c)}}{n e\ln 2}.
+$$
+Here $e$ is the base of natural logarithms. In particular
+$f_1=(1-t)M+h_2(t)+O_t(M/\sqrt k)$, $D=O_t(M/k^{1/4})$, and
+$\sup_{n\ge2,K} R_K/n=O_t(M/\sqrt k+k^{-t})$.
+:::
+
+::: proof
+::: {.step #p14-sandwich}
+The minimum $m_1$ tends almost surely to $\ell$ by
+[Belinschi–Collins–Nechita, Theorem 5.2 and Eq. (6)](../refs/belinschi-2013-one-bit-1305.1567/paper.pdf).
+For the upper bound project the vectors $v$ of a product basis onto
+the support and use weights $\|P_m v\|^2/D_m$. This has the flat mean.
+For fixed $v$, $x=\|P_m v\|^2$ tends in probability to $t$ by the
+ratio of sums of squared standard complex Gaussians. The normalised
+projection is $\sqrt x\,v+\sqrt{1-x}\,w$ with $w$ conditionally
+uniform in $v^\perp$ by unitary invariance. The same normalised Gaussian
+description gives marginal $I/k+o(1)$ for $w$ in probability by
+the law of large numbers on its $k^2$ row inner products. Omitting
+the coordinate of $v$ has vanishing effect. The cross term uses one
+Bob column and tends to zero as well. Thus the mean bill tends to
+$U$ in expectation, by exchangeability and boundedness of the
+entropy and of $km x/D_m$ for large $m$. Statement 1 gives the
+one-copy sandwich. For fixed $t$, both arguments $a,u$ equal
+$t+O_t(1/\sqrt k)$, so the claimed approximations follow by
+differentiation on a closed interval inside $(0,1)$ for large $k$.
+:::
+
+::: {.step #p14-tail}
+At finite $m$ use the same optimal one-site ensemble and smoothed
+bills as in Statement 5. Compare $A_m$ to the feasible $m_1 I$.
+For an orthogonal projection $P$ put $\xi=\tau_{1,m}P$. In the
+Cauchy–Schwarz step use $P$ in place of the unitary. If $P$ projects
+onto $A_m>c>m_1$, the second squared lengths, for both prices, are
+at most $(2M-m_1)\xi$ because each smoothed bill is at most $2M I$.
+The first squared lengths are at most $e_\eta$ and
+$F_1-m_1+e_\eta$. Subtracting the two comparisons gives
+$$
+ \tau_{1,m}(A_m-cI)_+\le D_m'\sqrt\xi-(c-m_1)\xi
+ \le (D_m')^2/[4(c-m_1)],
+$$
+where $D_m'$ uses $m_1,F_1$ in place of $\ell,U$ in $D$.
+With the sign unitary instead, the second squared lengths are at
+most $2M-m_1$ since $F_1\ge m_1$. This gives
+$\tau_{1,m}|A_m-m_1 I|\le D_m'$. Pass to the limit.
+:::
+
+::: {.step .qed}
+By the variational formula for trace of positive part, split off
+the $n$ copies of $A_m-cI$. The remaining term in the limit is
+$\tau_n(ncI-C_K)_+$. Use $x_+\le2^x/(e\ln2)$.
+In an eigenbasis of the compressed bill, scalar convexity gives
+$\tau_n 2^{-C_K}\le \operatorname{tr}_{k^n}2^{-K-z(K)I}=k^{-n}$.
+Indeed at finite dimension compare each exponential to the expectation
+of the uncompressed exponential on the same vector, then take the
+trace limit using Statement 1. This gives the estimate. Taking
+$c=(M+\ell)/2$ proves the final order uniformly in $n\ge2$.
+:::
+:::
+
+The defect bound tends to zero even with the field chosen after $k$
+and the length. It does not imply $f_*=f_1$ at any fixed $k$.
+The repair in Statement 5 pays the **sum** of the defects over a
+cover of the bills. Its size depends on both $k$ and $n$.
+
+### Finite calculations in the limit model
+
+The next bounds use only word moments and one-site inequalities.
+They give intervals for the exact optimal-price defect even when
+the optimal price itself has not been computed to high accuracy.
+
+::: {.statement title="15. Bounds from six moments and from a complete Alice space"}
+In [H1]{.usehyp} take $n=2$. Choose any two one-site fields $H_1,H_2$
+and put
+$$
+ J=(H_1+z(H_1)I)\otimes I+I\otimes(H_2+z(H_2)I)-K-z(K)I,\quad
+ Z=(T\otimes T)(J),\qquad \mu_i=\tau_2 Z^i.
+$$
+For any positive $a,b$, put $s=a+b$, $p=ab$. Define the polynomial
+$q$ of degree three by
+$$
+ q(x^2)-x=
+ \frac{(x-a)^2(x-b)^2(x^2+2sx+s^2+p)}{2s^3p}.
+$$
+With $q_i$ its coefficients and $w=\min(1,(k^2-1)(1-t)/t)$,
+$$
+ 0\le R_K\le\frac{\mu_1+\min\{\sqrt{\mu_2},\sum_{i=0}^3 q_i\mu_{2i}\}}{2},
+ \qquad
+ R_K\le w^2\operatorname{tr}_{k^2}
+ \left[(2\log_2 k-z(K))I-K\right]_+ .
+$$
+The last trace, too, is taken after positive part.
+:::
+
+::: proof
+::: {.step #p15-polynomial}
+The two bills dominate the one-site prices. Test on effects as in
+Statement 5 and take the dimension limit. Thus $R_K\le\tau_2 Z_+$.
+On the right of the definition of $q$, odd terms of degrees five
+and three vanish and the coefficient of $x$ is $-1$ by multiplication.
+Taking $x\ge0$ proves $q(x^2)\ge x$. Use this or Cauchy–Schwarz
+on $\tau_2|Z|$, and $Z_+=(Z+|Z|)/2$. The moments through order six
+require words only up to length three at each site. Indeed compute
+the four vectors $Z^j(1\otimes1)$, $0\le j\le3$, and pair them.
+Each multiplication inserts at most one letter on each side.
+:::
+
+::: {.step #p15-full}
+Let $c=km-D_m$. Bob's columns in a basis of the orthogonal complement
+of the support span at most $kc$ dimensions, counting the $k$ rows
+of each vector. Choose a Bob space $B_0$ of dimension $(m-kc)_+$
+orthogonal to that span. Thus the support splits as
+$(\mathbb C^k\otimes B_0)\oplus W$ with $W\subset\mathbb C^k\otimes B_0^\perp$.
+The dimension fraction of $W$ tends to $w$. Every compressed Alice
+matrix respects this direct sum. The flat price can be taken to be
+zero on the first block and the flat optimal price of $W$ on the
+other. Indeed the blocks of every bill dominate this choice and
+preparations on the separate blocks attain its trace (the full block
+has a product basis). The exact price is unique by Statement 5's
+one-site comparison at zero loss with $\eta\downarrow0$.
+:::
+
+::: {.step .qed}
+On a pair involving a full block every joint bill passes the price
+test. For one full block, first condition a pure ray on its Bob basis
+and use concavity of output entropy. Each conditional ray lies on
+$\mathbb C^k\otimes W$ with only the first Alice and the second site
+left. Its Alice pair entropy is the remaining Bob entropy, by purity.
+This dominates the price of the $W$ marginal by decomposing that
+marginal into pure states and using concavity again. Two full blocks
+have price zero. On $W\otimes W$ use only the upper bound $\log_2 k$
+on each price. Scalar convexity on the eigenbasis of the compressed
+bill bounds its trace of positive defect by the corresponding
+uncompressed positive part averaged on the same space. The flat
+one-site Alice marginal of $W$ tends to $I/k$, by subtracting the
+full block's contribution from the original trace limit and dividing
+by $w>0$. This gives precisely the second bound.
+:::
+:::
+
+**Numerical evaluation.** [The program](../src/mc-free/part2_fields.py)
+uses $H_1=\operatorname{Tr}_2 K/k$ and $H_2=\operatorname{Tr}_1 K/k$.
+The remaining nonconstant term then has zero partial traces.
+For the polynomial contacts choose the positive square roots of the
+two generalised eigenvalues of the matrices
+$(\mu_{2(i+j+1)})$ relative to $(\mu_{2(i+j)})$ for $i,j=0,1$.
+These are the eigenvalues of multiplication by $Z^2$ compressed to
+the span of $1,Z^2$, by writing its two quadratic forms. This choice
+is optional since the inequality holds at any positive contacts.
+Use just the second moment if the matrices degenerate.
+
+[Upper endpoints in bits](../runs/mc-free/part2_fields.md) and
+[moments, contacts, field seeds and tolerances](../runs/mc-free/part2_fields.json)
+cover $k=2,3$ from low to almost full fractions. There is no sampling
+of supports. The fields are $-b_*P$ for the Bell ray and the ray
+with Schmidt amplitudes proportional to $1,\ldots,k$, the diagonal
+$-b_*\sum_i|ii\rangle\langle ii|$, and two fixed random Hermitians per
+dimension. The last are seeded complex Gaussian matrices plus their
+adjoints, centred and divided by their root mean square eigenvalue.
+The program verifies full Schmidt rank of all their eigenvectors
+numerically. The diagonal fields always give zero by the adaptive
+basis argument following Statement 5a. The other intervals take the
+best applicable bound from Statements 11, 12 and 15. The large-$k$
+rows need only Statements 12 and 15's last bound.
+
+These intervals control what is lost by the price relaxation and the
+polynomial majorant. The endpoints are floating-point evaluations,
+without a certified bound on roundoff. No truncation of higher word
+lengths enters these six moments. [Independent tests](../test/mc-free/test_part2_fields.py)
+recompute mixed moments by the noncrossing-partition recursion of
+Statement 4, test the Bell moments and check the polynomial on scalar
+laws. They also verify the phase average and the first-letter estimate
+in Statement 12. The reported intervals for generic fields are narrow just above
+$t_{\rm I}$ and again near full rank, and wider in the middle.
+Every positive upper endpoint leaves zero possible. No lower endpoint
+supports a binding claim.
+
+### What continuity and independence give
+
+::: {.statement title="16. Nested fractions"}
+For fixed $k,n$, $f_n(k,t)$ is continuous and nonincreasing in
+$0<t<1$. The nonnegative gap $2f_1-f_2$ vanishes through
+$t_{\rm I}$ and tends to zero as $t\uparrow1$.
+:::
+
+::: proof
+::: {.step #p16-nest}
+For $t<s$ take ranks tending to the two fractions and nest a smaller
+uniform subspace inside the larger one. Conditional on the larger
+space, the mean of the smaller flat state is the larger flat state,
+by invariance under all basis rotations there. Use independent choices
+inside it for each site. Their conditional product mean is exactly the
+larger tensor power, so convexity of formation gives the inequality
+after averaging and taking limits. The smaller supports are correlated
+across sites before conditioning. This does not change the limit in
+Statement 1. Each site's polynomial traces converge on the intersection
+of finitely many probability-one events, then a tensor trace factors
+and the uniform price approximation applies unchanged.
+:::
+::: {.step .qed}
+For continuity instead use the same smaller support at each site.
+The trace distance of the two flat tensor powers tends to
+$1-(t/s)^n$ by nesting. Apply the continuity estimate in Statement 4
+with $k^n$ as Alice dimension. Its right side tends to zero as
+$t/s\uparrow1$. The gap claims follow from subadditivity, Statement 11
+and $0\le 2f_1-f_2\le2U$ with $U$ from Statement 14.
+:::
+:::
+
+The two monotonicity inequalities do not order the gap. For instance
+on $[0,1]$ use $g_1(t)=1-t$ and $g_2(t)=2g_1(t)-\epsilon h(t)$
+with $h(t)=(t-a)_+^2(b-t)_+^2$ for $t_{\rm I}<a<b<1$.
+For sufficiently small positive $\epsilon$ both functions are
+nonnegative and decreasing, while the gap is positive between $a,b$.
+Even a uniform limit of polynomials can have this behaviour. A globally
+convex or monotone gap would vanish by the two endpoints. A real analytic
+one (locally a convergent power series) would vanish by continuation
+of the zero interval. The moment rules give polynomials at fixed order,
+but approaching the optimum takes limits and uses the kink of positive
+part. There is no derivative estimate here to justify continuation.
+
+**Coherence survives independence.** Superposing products with
+orthogonal Bob parts really does remove their cross terms. Independence
+of supports does not ensure this orthogonality for vectors chosen using
+the supports. Take the normalised traceless letter
+$a=\sqrt{k/2}\operatorname{diag}(1,-1,0,\ldots,0)$ and rotate the
+empty word and $a$ by an angle $0<\theta<\pi/4$. In this orthonormal
+pair $v_1,v_2$, the diagonal entries of $T_a$ are
+$\pm\sqrt t\sin(2\theta)$ and the off-diagonal entry is
+$\sqrt t\cos(2\theta)$ by Statement 3, since
+$\operatorname{tr}_k a^3=0$. Each vector therefore costs strictly
+less than $\log_2 k$ by its nonuniform output. On independent tensor
+sites the equal superposition of $v_1\otimes v_1$ and
+$v_2\otimes v_2$ changes the $a\otimes a$ reading from that of their
+equal mixture by $t\cos^2(2\theta)$. These are bounded word polynomials
+acting on the trace vector, since $a$ as a word is $T_a/\sqrt t$ there.
+The state of any such unit vector $X1$ is bounded on positive tests by
+$\|X\|^2$ times the trace, by cycling $XX^*$ in that trace. Thus this
+example needs no exceptional ray of vanishing trace. It exhibits
+coherence, without showing any saving against optimal prices.
+
+### On the house disc
+
+For the span of $00,11$ the actual effects read the bit $l$ and
+$D_l=|l\rangle\langle l|$. Statement 10's matrix on input $l$ has
+entries $\langle l|a_i(I-|l\rangle\langle l|)a_j|l\rangle$, a matrix
+of inner products, hence positive. The two mutual informations
+are equal. This gives the conclusions of Statements 11 and 13 for
+every block length directly. The real chord at $(I+xX+zZ)/2$ still
+costs $h_2((1+\sqrt{1-x^2})/2)$ per site by the argument on the
+house disc in Part 1. At the flat centre the price and the minimum
+are zero. Thus every price tail in Statement 14 above a positive
+cutoff and every defect in Statements 12 and 15 vanish.
+For example the Bell projector compresses to $1/2$ on the two equal
+bit words and zero on the other two. With $K=-bP_{\rm Bell}$ and
+$H_1=H_2=0$, Statement 15 gives
+$\mu_i=((b/2-g_4(b))^i+(-g_4(b))^i)/2$.
+There is no full Alice space at a fixed Bob label, so the remaining
+block is the whole support. There is no rank parameter to interpolate
+in Statement 16. The gap stays zero along every path on the disc,
+and the two logical basis vectors have exactly orthogonal Bob parts.
+
+### Is this the natural form?
+
+For the stated intervals the information comparison has a direct
+meaning. Ask how much of the remaining output the record predicts.
+The preparation of Alice from the record in Statement 2 is sufficient
+for that comparison. Statement 11 separates the two conditions within
+this very model. For the larger fractions the question remains
+whether one can charge the correlations against the two prices without
+a single measurement that works for every reference.
+
+### Unresolved / failed
+
+- This gives alternative (i) on a larger interval. Above $t_{\rm I}$
+  there is no decision for all fields here. Statements 12 and 14
+  exclude specific witnesses or bound their size. The general
+  fixed-$k$ question at the Bell violations of the minimum is open.
+  The numerical bounds alone do not decide between the alternatives.
+- The extension beyond $t_{\rm P}$ works on words. The measurement
+  uses the first letter and the empty word, which are absent from
+  a generic finite input description. Statement 13 uses a different
+  density for that reason. Outside the finite sufficient ranges, even
+  where $f_*=f_1$, what is missing is still
+  $\liminf_m\inf_n\mathbb E[F_n/n]\ge f_1$. The uniform tail in
+  [mc-edge]{.node}, Statement 13 (unreviewed at the time of writing),
+  controls fluctuations around these means. The deterministic array
+  of Statement 7 already has zero fluctuations and violates the
+  proposed inference from fixed lengths.
+- The counterexample to automatic loss of coherence does not assert
+  that the vectors used are contacts for the optimal price. The
+  interpolation example only tests the inference from monotonicity
+  and continuity. No failure of Statements 1–9 or 5a was found in
+  these calculations.
+
+### Proposed dictionary entries
+
+Local to Part 2, $t_{\rm I}$ denotes a sufficient fraction for
+additivity of the limiting flat formation values by comparing mutual
+information with a measurement. It is not asserted optimal.
+
+### References fetched
+
+Each new directory contains `paper.pdf`, `paper.txt` and `abstract.txt`.
+
+- [Hirche–Rouzé–Stilck França, *On contraction coefficients, partial orders and approximation of capacities for quantum channels*, 2011.05949](../refs/hirche-2020-orders-2011.05949/paper.pdf).
+- [Belzig–Gao–Smith–Wu, *Reverse-type Data Processing Inequality*, 2411.19890](../refs/belzig-2024-reverse-2411.19890/paper.pdf).
