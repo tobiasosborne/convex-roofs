@@ -57,3 +57,28 @@ test("demo 10 prints its bound rounded down", () => {
   for (let i = 0; i <= 100; i++) { const p = i / 100; assert.ok(num(down(lowerBound(p), 3)) <= lowerBound(p)); }
   assert.equal(down(lowerBound(0.5), 3), "0.250");
 });
+
+test("near-zero slacks: exact zero only at contacts, the rounding level, and the ticks of Fig. 9's panel", async () => {
+  const { slackText, ROUNDING, unitTicks } = await import("../../manycopy/web/js/fmt.mjs");
+  const P = await import("../../manycopy/web/js/plane.mjs");
+  // the double-precision slacks are within 10⁻¹⁴ of their analytic values, so 10⁻¹³ is a safe floor:
+  // at the four contacts and at the two-rung products of contacts (analytic 0) ...
+  for (const c of P.CONTACTS) assert.ok(Math.abs(P.gap(c)) < 1e-14);
+  for (const k of ["one", "entangle", "random"]) assert.ok(Math.abs(P.twoRungStats(P.tilted(P.direction(k, 1), 0)).slack) < 1e-14);
+  // ... and next to the centre, where the slack is (9/4 − 3/(2 ln 2)) ε² + O(ε⁴) along (1, −1, 0)/√2
+  const q = 0.5 * (4.5 - 3 / Math.LN2), v = [Math.SQRT1_2, -Math.SQRT1_2, 0];
+  for (const e of [1e-4, 1e-5, 1e-6, 1e-7]) {
+    const g = P.gap(v.map((x) => 1 / 3 + e * x));
+    assert.ok(Math.abs(g - q * e * e) < 1e-14 + 2 * e ** 4, `ε=${e}`);
+  }
+  assert.ok(ROUNDING >= 10 * 1e-14);
+  assert.equal(slackText(3e-16, true), `0<span class="f">exactly: a contact</span>`);
+  assert.match(slackText(3e-16), /^\|·\| &lt; 10<sup>−13<\/sup>/);
+  assert.match(slackText(1.54e-10), /^1\.54×10<sup>−10<\/sup><span class="f">computed/); // the critic's pointer reading
+  assert.equal(slackText(0.00992), "0.00992");
+  // ticks in a unit 10^e
+  const T = unitTicks(-0.3e-10, 1.4e-10, 4);
+  assert.equal(T.e, -10);
+  assert.deepEqual(T.ticks.map((x) => +(x / 1e-10).toFixed(6)), [0, 0.5, 1]);
+  assert.deepEqual(unitTicks(-3.9e-5, 0, 4).ticks.map((x) => Math.round(x / 1e-5)), [-3, -2, -1, 0]);
+});

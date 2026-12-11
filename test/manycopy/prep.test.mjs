@@ -73,3 +73,12 @@ test("each chord ray costs exactly F(s): its Schmidt weights are (1 ± √(1 −
   }
   assert.ok(Math.abs(chord(0.6).u[0] ** 2 - 0.9) < 1e-15); // the 0.9 and 0.1 of Fig. 13b
 });
+
+test("Fig. 13b prints the probabilities of each preparation", () => {
+  const near = (a, b) => assert.ok(Math.abs(a - b) < 1e-15, `${a} vs ${b}`);
+  const d = C.prepAtoms("dial", 0.6, Math.PI / 4).atoms.map((a) => a.w);
+  [0.25, 0.34, 0.16, 0.25].forEach((w, i) => near(d[i], w)); // ¼ ± s²/4 in the middle
+  const b = C.prepAtoms("bell", 0.6).atoms.map((a) => a.w);
+  near(b[0], 0.8); near(b[1], 0.2);
+  for (const a of C.prepAtoms("chord", 0.6).atoms) near(a.w, 0.5);
+});

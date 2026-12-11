@@ -74,10 +74,11 @@ function drawDensity(svg, st) {
 
 // ── preparations of the house chain at s = 0.6 ───────────────────────────────────────────────────────
 const S_PREP = 0.6, T_DIAL = Math.PI / 4, L_PREP = 240, DRAWS = 5;
+// what each preparation draws, with its probabilities A from chain.mjs (fixed settings, not the live §1 dial)
 const PREP = {
-  chord: { by: "chord draws", what: "each rung the chord ray <i>u</i> or <i>v</i> of §1, weight ½ each" },
-  bell: { by: "Bell-sign draws", what: "each rung Φ<sup>+</sup> with weight (1 + <i>s</i>)/2 = 0.8 or Φ<sup>−</sup> with weight (1 − <i>s</i>)/2 = 0.2" },
-  dial: { by: "dialled pairs", what: "rungs 1–2, 3–4, … each a two-rung atom of the §1 dial at <i>t</i> = π/4, with the weights of Fig. 1" },
+  chord: { by: "chord draws", what: (A) => `each rung the chord ray <i>u</i> or <i>v</i> of §1, with probabilities ${fx(A[0].w, 1)} and ${fx(A[1].w, 1)}` },
+  bell: { by: "Bell-sign draws", what: (A) => `each rung Φ<sup>+</sup> with probability (1 + <i>s</i>)/2 = ${fx(A[0].w, 1)} or Φ<sup>−</sup> with probability (1 − <i>s</i>)/2 = ${fx(A[1].w, 1)}` },
+  dial: { by: "dialled pairs", what: (A) => `rungs 1–2, 3–4, … each one of the four two-rung atoms of the §1 dial at <i>s</i> = 0.6, <i>t</i> = π/4, with respective probabilities ${A.map((a) => fx(a.w, 2)).join(", ")}` },
 };
 function initPrep(root) {
   const $ = (id) => root.querySelector("#" + id);
@@ -98,7 +99,7 @@ function initPrep(root) {
       `<div><dt>This draw, first ${L_PREP} rungs</dt><dd class="val">${fx(last, 4)}</dd></div>`;
     const P = PREP[st.kind], A = prepAtoms(st.kind, S_PREP, T_DIAL).atoms;
     const flat = A.every((a) => Math.abs(a.cost - ec) < 1e-12), w0 = chord(S_PREP).u[0] ** 2;
-    $("pr-cap").innerHTML = `<b>Fig. 13b</b>  The house state at <i>s</i> = 0.6 on every rung, prepared by ${P.by}: ${P.what}. Every preparation here has the same average, <i>ρ<sub>s</sub></i> on each rung independently. Above: the first rungs of one draw. Below: Alice’s entropy per rung on the first <i>m</i> rungs, for ${DRAWS} draws (the first drawn heavier, the others thin); dashed, the preparation’s mean ${fx(mean, 4)}, which almost every draw approaches; accent, the cost ${fx(ec, 4)}. ${flat ? `Each chord ray has Schmidt weights ${fx(w0, 1)} and ${fx(1 - w0, 1)}, so entropy exactly the cost: every draw, the mean and the cost lie on one line. This preparation attains the cost: it is a minimiser.` : `This preparation pays ${fx(mean - ec, 4)} per rung more than the least.`}`;
+    $("pr-cap").innerHTML = `<b>Fig. 13b</b>  The house state at <i>s</i> = 0.6 on every rung, prepared by ${P.by}: ${P.what(A)}. Every preparation here has the same average, <i>ρ<sub>s</sub></i> on each rung independently. Above: the first rungs of one draw. Below: Alice’s entropy per rung on the first <i>m</i> rungs, for ${DRAWS} draws (the first drawn heavier, the others thin); dashed, the preparation’s mean ${fx(mean, 4)}, which almost every draw approaches; accent, the cost ${fx(ec, 4)}. ${flat ? `Each chord ray has Schmidt weights ${fx(w0, 1)} and ${fx(1 - w0, 1)}, so entropy exactly <i>F</i>(0.6): every draw, the mean and the cost lie on one line. On the house support formation is additive at every block length, <i>F<sub>n</sub></i> = <i>n</i> <i>F</i>(<i>s</i>) (<span class="nd">mc-ladder</span>, Statement 9), so the cost is <i>F</i>(0.6), and independent chord draws attain the least density: a minimiser.` : `This preparation pays ${fx(mean - ec, 4)} per rung more than the least.`}`;
   };
   for (const k of Object.keys(PREP)) $("pr-" + k).addEventListener("click", () => { st.kind = k; draw(); });
   $("pr-again").addEventListener("click", () => { st.seed += 1; draw(); });
@@ -126,7 +127,7 @@ function drawStrip(svg, kind, blocks) {
       }
     }
   }
-  el("text", { x: x1, y: H - 4, "text-anchor": "end", class: "small", text: kind === "dial" ? "atom number of each pair of rungs; a curve: the atom entangles them" : "the atom drawn on each rung" }, svg);
+  el("text", { x: x1, y: H - 4, "text-anchor": "end", class: "small", text: kind === "dial" ? "Number = pair drawn. Arc = entangled rungs." : "the atom drawn on each rung" }, svg);
 }
 
 function drawPrepPlot(svg, runs, mean, ec) {
@@ -138,7 +139,6 @@ function drawPrepPlot(svg, runs, mean, ec) {
   for (const v of [1, 10, 100, L_PREP]) { el("path", { d: `M${X(v)} ${y1}v4`, class: "axis" }, svg); el("text", { x: X(v), y: y1 + 17, "text-anchor": "middle", class: "small", text: String(v) }, svg); }
   el("text", { x: x1, y: y1 + 32, "text-anchor": "end", class: "small", text: "rungs m in the window (log scale)" }, svg);
   el("path", { d: `M${x0} ${Y(mean)}H${x1}`, class: "leg dashed" }, svg);
-  if (Math.abs(mean - ec) > 0.03) el("text", { x: x1 - 4, y: Y(mean) - 7, "text-anchor": "end", class: "ink small", text: "mean of this preparation" }, svg);
   runs.slice().reverse().forEach((r, i) => {
     const first = i === runs.length - 1;
     el("path", { d: path(r.dens.map((v, m) => [X(m + 1), Y(v)])), class: first ? "leg" : "axis", "stroke-width": first ? 1.6 : 0.8 }, svg);
@@ -147,4 +147,6 @@ function drawPrepPlot(svg, runs, mean, ec) {
   el("path", { d: `M${x0} ${Y(ec)}H${x1}`, class: "accline" }, svg);
   rich(svg, x1 - 4, Y(ec) + 16, ["cost ", { t: "E", it: true }, { t: "C", sub: true }], { "text-anchor": "end", class: "acc small" });
   el("text", { x: x0 + 6, y: y0 + 4, class: "small", text: "Alice’s entropy per rung" }, svg);
+  // the mean's label last, so that its halo keeps it readable over the draws
+  if (Math.abs(mean - ec) > 0.03) el("text", { x: x1 - 4, y: Y(mean) - 9, "text-anchor": "end", class: "ink small", text: "mean of this preparation" }, svg);
 }

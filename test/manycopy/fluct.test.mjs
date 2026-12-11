@@ -99,3 +99,36 @@ test("the tilted pair keeps the target", () => {
   }
   assert.throws(() => F.pairWeights(1));
 });
+
+test("Fig. 9 has one tilt range, 0 to π/4, and its magnified panel holds the dip at p*", () => {
+  const ps = F.pStar();
+  // the binding range of Statement 4 is [p*, p0]; the order slider ends at 3 < p0
+  assert.ok(ps < 3 && 3 < F.fieldEnd());
+  // at order 3 the slack is negative on the whole selectable range (so "every selectable tilt"), and
+  // positive further out on the great circle, off the figure (the critic's +0.30289659 at t = 1)
+  for (let k = 1; k <= 200; k++) assert.ok(F.slackAtAngle(3, (k / 200) * Math.PI / 4) < 0);
+  assert.equal(F.softEdge(3), Math.PI / 4);
+  assert.ok(Math.abs(F.slackAtAngle(3, 1) - 0.30289659) < 5e-9);
+  // the magnified panel, 0 to 0.006 rad: at p* the slack dips below zero and crosses inside it
+  const e = F.softEdge(ps);
+  assert.ok(e < 0.006);
+  assert.ok(F.slackAtAngle(ps, 0.003) < 0 && F.slackAtAngle(ps, 0.006) > 0);
+  // the wedge radius is printed in full: 3/256 = 0.01171875
+  assert.equal(F.wedgeRadius(2), 3 / 256);
+});
+
+test("§7: the entropy can fall at first order while a Schmidt amplitude opens (the slack cannot)", () => {
+  // the critic's example: the chord ray c = (√0.9, √0.1, 0) of ρ_0.6 in the basis |ii⟩, tilted towards
+  // (√0.1, −√0.9, 1)/√2; its Schmidt weights are the squared amplitudes, the third one opening as sin²t/2
+  const H = (t) => {
+    const a = Math.cos(t) * Math.sqrt(0.9) + Math.sin(t) * Math.sqrt(0.1) / Math.SQRT2;
+    const b = Math.cos(t) * Math.sqrt(0.1) - Math.sin(t) * Math.sqrt(0.9) / Math.SQRT2;
+    const c = Math.sin(t) / Math.SQRT2;
+    return [a * a, b * b, c * c].reduce((s, w) => (w > 0 ? s - w * Math.log2(w) : s), 0);
+  };
+  assert.ok(Math.abs(H(0) - h2(0.1)) < 1e-15);
+  assert.ok(Math.abs(H(0.001) - H(0) + 0.00133411) < 5e-9); // the entropy falls
+  const slope = (H(1e-7) - H(-1e-7)) / 2e-7;
+  assert.ok(Math.abs(slope + 1.34488528) < 1e-6);
+  assert.ok(Math.abs(slope + (0.6 / Math.SQRT2) * Math.log2(9)) < 1e-6); // −(2·0.3/√2) log2 9
+});

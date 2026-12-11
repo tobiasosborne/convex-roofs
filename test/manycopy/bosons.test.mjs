@@ -66,3 +66,43 @@ test("finite readings along a ray", () => {
   assert.equal(B.rayPoints(5, 0).length, 40);
   assert.throws(() => B.rayPoints(0, 3));
 });
+
+test("the cap from log₂N alone is an upper bound on the exact cap, and close to it", () => {
+  // exact log2(N!) by summation for N ≤ 2^12; above, num.mjs's Stirling series (truncated after a positive term)
+  for (let L = 0; L <= 12; L++) {
+    const N = 2 ** L;
+    let lf = 0;
+    for (let k = 2; k <= N; k++) lf += Math.log2(k);
+    for (const n of [1, 2, 7, 40]) assert.ok(B.capFromLog2N(L, n) >= lf / (2 * N * n) - 1e-15, `L=${L} n=${n}`);
+  }
+  for (let L = 13; L <= 60; L++) for (const n of [1, 3, 40]) {
+    const exact = B.fixedNCap(2 ** L, n), c = B.capFromLog2N(L, n);
+    assert.ok(c >= exact - 1e-14 && c - exact <= (L + 2) * 2 ** -L, `L=${L} n=${n}`);
+  }
+  assert.equal(B.capFromLog2N(0, 5), 0); // N = 1: nothing to yield
+});
+
+test("Fig. 11: every point of every selectable ray is finite and ordered", () => {
+  // the ring takes n = 1…40 and log2 N = 0…80; the rung slider S runs from 0.05 to 1
+  const L2E = Math.log2(Math.E);
+  let points = 0;
+  for (const S of [0.05, 0.5, 0.99, 1]) for (let n = 1; n <= 40; n++) for (let l = 0; l <= 80; l++) {
+    for (const q of B.rayPoints(n, l)) {
+      const P = B.pureLevel(S, q.n, q.l);
+      points++;
+      for (const v of [P.gamma, P.limit, P.upper]) assert.ok(Number.isFinite(v), `S=${S} n=${q.n} l=${q.l}`);
+      assert.ok(P.upper >= 0 && P.upper <= P.limit + 1e-12 && P.limit <= S, `S=${S} n=${q.n} l=${q.l}`);
+      // the bound tends to the limit along the ray: N! ≥ (N/e)^N puts it within log2(e)/(2n) below
+      assert.ok(P.limit - P.upper <= L2E / (2 * q.n) + 1e-12, `S=${S} n=${q.n} l=${q.l}`);
+      if (S === 1) assert.ok(Number.isFinite(P.lowerBell) && P.lowerBell >= 0 && P.lowerBell <= P.upper, `n=${q.n} l=${q.l}`);
+      else assert.equal(P.lowerBell, null);
+    }
+  }
+  assert.ok(points > 100000);
+  // the critic's case: n = 1, log2 N = 80, 400 points up to log2 N = 32000, every upper bound 1 at S = 1
+  const R = B.rayPoints(1, 80);
+  assert.equal(R.length, 400);
+  for (const q of R) assert.equal(B.pureLevel(1, q.n, q.l).upper, 1);
+  // N = 1: yield and limit are both 0
+  for (let n = 1; n <= 40; n++) { const P = B.pureLevel(1, n, 0); assert.ok(P.upper === 0 && P.limit === 0 && P.lowerBell === 0); }
+});

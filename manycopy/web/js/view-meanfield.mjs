@@ -2,11 +2,11 @@
 // from meanfield.mjs.
 import { el, rich, clear, size, path, linear, logScale, widthOf } from "./svg.mjs";
 import { fx, sig } from "./fmt.mjs";
-import { pairPrices, eightRung, compareWindow, tellingFour, windowWords } from "./meanfield.mjs";
+import { pairPrices, GAP_FLOOR, GAP_ZERO, eightRung, compareWindow, tellingFour, windowWords } from "./meanfield.mjs";
 
 // ── Demo 3 ─────────────────────────────────────────────────────────────────────────────────────────
 const N_MIN = 2, N_MAX = 1024;
-const ZERO = 1e-12; // a gap below this is zero up to rounding
+const ZERO = GAP_ZERO; // a gap at most this is an analytic zero (meanfield.mjs)
 const nOf = (u) => Math.round(N_MIN * Math.pow(N_MAX / N_MIN, u));
 
 export function initMeanfield(root) {
@@ -63,12 +63,12 @@ function drawPrices(svg, P) {
 function drawGap(svg, st, nNow) {
   const W = widthOf(svg), H = 236, x0 = 54, x1 = W - 24, y0 = 12, y1 = H - 66, yZ = H - 44;
   clear(size(svg, W, H));
-  const X = logScale(N_MIN, N_MAX, x0, x1), Y = logScale(1e-4, 2, y1, y0);
+  const X = logScale(N_MIN, N_MAX, x0, x1), Y = logScale(GAP_FLOOR, 2, y1, y0);
   el("path", { d: `M${x0} ${y0}V${y1}`, class: "axis" }, svg);
   el("path", { d: `M${x0} ${yZ + 10}H${x1}`, class: "axis" }, svg);
   el("path", { d: `M${x0} ${yZ}H${x1}`, class: "rule dashed" }, svg);
   el("text", { x: x0 - 7, y: yZ + 4, "text-anchor": "end", class: "small", text: "0" }, svg);
-  for (const v of [1e-4, 1e-3, 1e-2, 1e-1, 1]) {
+  for (const v of [1e-5, 1e-4, 1e-3, 1e-2, 1e-1, 1]) {
     el("path", { d: `M${x0 - 4} ${Y(v)}H${x0}`, class: "axis" }, svg);
     rich(svg, x0 - 7, Y(v) + 4, v === 1 ? ["1"] : ["10", { t: `−${-Math.round(Math.log10(v))}`, sup: true }], { "text-anchor": "end", class: "small" });
   }
@@ -79,8 +79,8 @@ function drawGap(svg, st, nNow) {
   el("text", { x: x1, y: yZ + 41, "text-anchor": "end", class: "small", text: "sites n (a sample of sizes)" }, svg);
   const ns = [];
   for (let n = 2; n <= N_MAX; n = n < 32 ? n + 1 : Math.ceil(n * 1.12)) ns.push(n);
-  const yOf = (g) => (g <= ZERO ? yZ : Y(Math.max(1e-4, g)));
-  const bound = ns.map((n) => [X(n), Y(Math.max(1e-4, pairPrices(st.J, st.m, n).bound))]);
+  const yOf = (g) => (g <= ZERO ? yZ : Y(Math.max(GAP_FLOOR, g)));
+  const bound = ns.map((n) => [X(n), Y(Math.max(GAP_FLOOR, pairPrices(st.J, st.m, n).bound))]);
   el("path", { d: path(bound), class: "leg dashed" }, svg);
   el("text", { x: X(40), y: Y(pairPrices(st.J, st.m, 40).bound) - 8, class: "ink small", text: "proved bound" }, svg);
   for (const n of ns) el("circle", { cx: X(n), cy: yOf(pairPrices(st.J, st.m, n).gap), r: 2.2, class: "f4" }, svg);

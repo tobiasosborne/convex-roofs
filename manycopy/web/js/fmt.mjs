@@ -30,3 +30,27 @@ export function down(x, d = 3) {
   const k = 10 ** d;
   return fx(Math.floor(x * k) / k, d);
 }
+
+// A computed slack near zero. "0" only where the zero is analytic (a contact, passed as exact); a value
+// below the rounding level of the computation is not printed as a digit; a small value carries that level.
+// ROUNDING bounds the double-precision error of the slacks of plane.mjs (test/manycopy/fmt.test.mjs).
+export const ROUNDING = 1e-13;
+export function slackText(v, exact = false) {
+  if (exact) return `0<span class="f">exactly: ${exact === true ? "a contact" : exact}</span>`;
+  if (Math.abs(v) < ROUNDING) return `|·| &lt; 10<sup>−13</sup><span class="f">rounding level</span>`;
+  if (Math.abs(v) < 1e-6) return `${sig(v, 3)}<span class="f">computed, error below 10<sup>−13</sup></span>`;
+  return sig(v, 3);
+}
+
+// ticks for a linear axis on [lo, hi], written in a unit 10^e (e from the larger end): steps of 1, 2 or 5
+// tenths, units or tens of units, at most `most` ticks. Returns e, the step and the tick values.
+export function unitTicks(lo, hi, most = 5) {
+  if (!(hi > lo)) throw new RangeError("unitTicks: hi > lo");
+  const e = Math.floor(Math.log10(Math.max(Math.abs(lo), Math.abs(hi))));
+  const u = 10 ** e;
+  let step = 10 * u;
+  for (const m of [0.1, 0.2, 0.5, 1, 2, 5]) if ((hi - lo) / (m * u) <= most) { step = m * u; break; }
+  const ticks = [];
+  for (let k = Math.ceil(lo / step - 1e-9); k * step <= hi * (1 + 1e-12) + 1e-300; k++) ticks.push(k * step || 0);
+  return { e, step, ticks, decimals: step < u ? 1 : 0 };
+}

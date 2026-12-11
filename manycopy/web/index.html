@@ -263,8 +263,7 @@ svg .dashed { stroke-dasharray: 3 3; }
     <section class="intro" aria-label="The question">
       <div class="prose">
         <p class="lead">Alice and Bob want to share a mixed state <i>ρ</i>. Someone prepares it for them by
-        drawing a pure state <i>ψ</i> at random and handing Alice and Bob its two halves. The draw is a
-        <i>preparation</i>: a probability law on pure states whose average is <i>ρ</i>. Each pure state costs
+        drawing a pure state <i>ψ</i> at random and handing Alice and Bob its two halves. The probability law for the draws is a <i>preparation</i>. The average of its pure-state projectors is <i>ρ</i>. Each pure state costs
         its <i>entanglement</i> <i>s</i>(<i>ψ</i>), the entropy of Alice’s half, in bits. The least average
         cost is the <i>entanglement of formation</i> <i>E</i><sub>F</sub>(<i>ρ</i>).</p>
         <p>Now they want <i>n</i> copies, <i>ρ</i> ⊗ ⋯ ⊗ <i>ρ</i>. They may prepare the copies one at a
@@ -318,7 +317,7 @@ svg .dashed { stroke-dasharray: 3 3; }
           the extra it pays on site.</p>
           <p>The demo uses the house example: real states on the span of |00⟩ and |11⟩, here
           <i>ρ<sub>s</sub></i> = (<i>I</i> + <i>sX</i>)/2. Its best one-copy preparation mixes two pure states
-          on a chord (one pure state if <i>s</i> = 1). Two copies prepared independently give four product atoms. The dial
+          on a chord (one pure state if <i>s</i> = 1). Two copies prepared independently give four labelled product outcomes, called atoms. At <i>s</i> = 1 their states coincide. The dial
           rotates the two middle atoms into each other: the average stays exactly <i>ρ<sub>s</sub></i> ⊗
           <i>ρ<sub>s</sub></i>, and for <i>s</i> &lt; 1 and <i>t</i> &gt; 0 the middle atoms entangle rung 1 with rung 2.
           The dial starts at 0, the product preparation; turn it and watch what the first correlation costs.</p>
@@ -501,12 +500,13 @@ svg .dashed { stroke-dasharray: 3 3; }
           <span class="eq"><i>H</i>(<i>μ</i>) ≥ (√<i>μ</i><sub>1</sub> + √<i>μ</i><sub>2</sub> + √<i>μ</i><sub>3</sub>)² + log₂3 − 3</span>
           <p>on the triangle of probability triples. The triangle shows this <i>least</i> slack over the ways of
           orienting a pair, not the slack of one given pair: a maximally entangled pair whose matrix has trace zero
-          also sits at the centre, with slack 3 bits. Drag the point and read the least slack.</p>
+          also sits at the centre, with slack 3 bits. A pure pair at which the plane meets the cost (slack 0)
+          is a <i>contact</i>; here the contacts are the aligned pairs at the centre and at the permutations of
+          (2/3, 1/6, 1/6). Drag the point and read the least slack.</p>
           <p>The triangle tests one rung. Binding at two copies is decided on two rungs: is there a pure
           two-rung ladder that costs less than the plane summed over both rungs? The lower demo takes the
           product <i>c</i> ⊗ <i>c</i> of the aligned pair <i>c</i> with weights (2/3, 1/6, 1/6), tilts it towards
-          a chosen direction, and computes the entropy of Alice’s two sites against the summed plane. A negative
-          slack anywhere would prove that two copies bind.</p>
+          a chosen direction, and computes the entropy of Alice’s two sites against the summed plane. A ray with rigorously negative slack would prove that two copies bind. A negative numerical reading would need verification.</p>
         </div>
         <div class="demo" id="d-test">
           <div class="fig" id="v-tri" tabindex="0" role="application" aria-label="The triangle of Schmidt probability triples, shaded by the gap; drag the point or use the arrow keys"><svg></svg></div>
@@ -538,8 +538,7 @@ svg .dashed { stroke-dasharray: 3 3; }
         (<span class="nd">mc-ladder</span>, Statement 3a, <i>accepted</i>; the necessity is Pomeransky 2003, §IV, at a fixed state, cited; the
         route by uniqueness of the plane is new). The qutrit inequality, with equality exactly at the centre and the
         three permutations of (2/3, 1/6, 1/6), and so the mean-field price 2(log₂3 − 1/3) for two copies: Statement 12, <i>accepted</i>.
-        The optimal one-copy preparation given there uses nine pairs, all of the (2/3, 1/6, 1/6) type; the centre has
-        overlap 1 with Φ against the target’s 8/9, so no optimal preparation gives it weight.</p>
+        The optimal one-copy preparation given there uses nine pairs, all of the (2/3, 1/6, 1/6) type; the aligned centre contact has overlap 1 with Φ. Every other contact has overlap 8/9, exactly the target’s overlap, so the centre contact receives zero weight in every optimal preparation.</p>
         <p><span class="tag weak">Numerical</span><span id="tri-search"></span>
         <span class="tag weak">Open</span>Whether the summed plane stays under the cost of every two-rung ladder here, that is whether <i>b</i><sub>2</sub> = 0 for this state.</p>
       </div>
@@ -554,7 +553,7 @@ svg .dashed { stroke-dasharray: 3 3; }
           entropy, one explicit two-copy vector proves binding above a certain order, and at some orders the exact
           two-copy price is known.</p>
           <p>The <i>Rényi entropy of order p</i> weighs the Schmidt weights by their <i>p</i>-th powers: order 1 is the
-          ordinary entropy, large orders look only at the largest weight. The state is the uniform mixture on the
+          ordinary entropy, larger finite orders give greater emphasis to the largest weight. Only the infinite-order price depends on that weight alone. The state is the uniform mixture on the
           antisymmetric subspace of two <i>d</i>-level systems, “one fermion pair in <i>d</i> modes”. The Schmidt
           weights of every pure state of that subspace come in equal pairs, so each costs at least one bit, and a
           single singlet costs exactly one: one copy costs one bit at every order.</p>
@@ -606,8 +605,7 @@ svg .dashed { stroke-dasharray: 3 3; }
         <p class="false"><span class="tag">A false lead</span>The brief expected the correlation term <i>T</i> to stay
         positive for every order. It does not: on the house support the vector (|01⟩|01⟩ + |10⟩|10⟩ + |11⟩|11⟩)/√3 has
         <i>T<sub>p</sub></i> = 0 at <i>p</i> = <span id="lab-T0"></span> and <i>T</i><sub>∞</sub> = <span id="lab-Tinf"></span> bits.
-        The advisor expected a finite order at which the product goes soft here. There is none: it is a strict local
-        minimum at every finite order (Statement 9); only at order ∞ does the lower figure’s family go down at once.</p>
+        The advisor expected a finite order at which the product goes soft here. There is none: it is a strict local minimum modulo rotations of the two occupied planes at every finite order (Statement 9); only at order ∞ does the lower figure’s family go down at once.</p>
       </div>
     </section>
 
@@ -618,14 +616,10 @@ svg .dashed { stroke-dasharray: 3 3; }
         <div class="prose" id="soft-prose">
           <p class="lead">Could binding creep in, a product preparation sliding into a cheaper one by a small
           change? For the entanglement of formation, not to second order, at any fixed number of copies. For a
-          Rényi price it can.</p>
+          Rényi price of some orders it can.</p>
           <p>Measure a vector of <i>n</i> rungs by its <i>slack</i>: its price minus the one-copy supporting plane of
-          §5 summed over the rungs. A product of optimal one-copy states (contacts) has slack 0, and binding means
-          some vector has negative slack. Tilt such a product by a small angle <i>t</i>. If a new Schmidt
-          component opens at first order, the entropy gains about <i>t</i>² log₂(1/<i>t</i>²) bits, more than any
-          change of order <i>t</i>². Tilts that open nothing are controlled by an inequality of Gour and Friedland.
-          So no direction lowers the slack to second order. A second-order term that is zero or positive does not
-          by itself rule out a descent at higher order.</p>
+          §5 summed over the rungs. A product of contacts (§5) has slack 0, and binding means
+          some vector has negative slack. Tilt such a product by a small angle <i>t</i>. The summed plane cancels the entropy’s linear change at a product of contacts. A Schmidt amplitude opening at first order adds a positive term proportional to <i>t</i>² log₂(1/<i>t</i>²) to the slack. In directions with no first-order opening, the Gour–Friedland inequality gives a nonnegative quadratic coefficient. A positive coefficient keeps the slack positive along that direction near zero. A zero coefficient leaves higher orders undecided. The entropy alone can fall at first order; the slack cannot.</p>
           <p>How far away must a cheaper vector be? A positive angle is proved when every factor is <i>stiff</i>
           (its one-site slack curves upwards in every direction), or when every factor is a square invertible
           matrix on its <i>active spaces</i>, the smallest spaces that hold all vectors of its rung’s support. The
@@ -634,14 +628,15 @@ svg .dashed { stroke-dasharray: 3 3; }
           hypothesis, and whether its optima are flat needs its own argument. In the node’s two-copy examples (a
           house product and random products) its radius formula gives <span id="soft-radii"></span>: lower bounds on
           the distance to a cheaper vector, not that distance.</p>
-          <p>A Rényi price above order 1 has no logarithm: opening a component costs only order <i>t</i>². The demo is
-          the node’s example on a rank-two support. From an order <i>p</i>* on, the slack of two copies dips below
+          <p>For finite Rényi order above 1 the entropy has an ordinary second-order expansion, even when a Schmidt amplitude opens. The demo is
+          the node’s example on a rank-two support. For orders from <i>p</i>* through <i>p</i>₀, while the one-copy plane supports the price, the slack of two copies dips below
           zero right next to the product: a soft mode. At <i>p</i>* itself the <i>t</i>² term vanishes and the next
           term, of order <i>t</i><sup>2<i>p</i>*</sup>, already binds. Mixing a pair of tilted vectors into the
           product preparation then saves bits.</p>
         </div>
         <div class="demo" id="d-soft">
-          <div class="fig" id="v-soft" role="img" aria-label="Slack of the tilted two-copy vector against the tilt angle, at the chosen order and at order one"><svg></svg></div>
+          <div class="fig" id="v-soft" role="img" aria-label="Slack of the tilted two-copy vector against the tilt angle up to π/4, at the chosen order and at order one"><svg></svg></div>
+          <div class="fig" id="v-soft-zoom" role="img" aria-label="The first 0.006 radians magnified: the slack at the chosen order on a linear scale fitted to it"><svg></svg></div>
           <div class="controls">
             <div class="ctl"><label for="soft-p">Order <i>p</i></label><input type="range" id="soft-p" min="0.5" max="3" step="0.005" value="2"><output id="soft-p-out" for="soft-p"></output></div>
             <div class="seg" role="group" aria-label="Preset orders"><button type="button" id="soft-at-star" aria-pressed="false">Order exactly <i>p</i>*</button><button type="button" id="soft-at-one" aria-pressed="false">Order 1, the entropy</button></div>
@@ -661,7 +656,7 @@ svg .dashed { stroke-dasharray: 3 3; }
         number of copies is proved.</b> Two antisymmetric rungs fit neither hypothesis; there a separate estimate puts a
         cheaper vector at least <span id="soft-wedge"></span> rad away, for every order from 1 to 2 (<span class="nd">mc-fluct</span>, Statements 2, 3, 3a and 5, <i>accepted</i>; the second-order inequality is
         Gour–Friedland’s, in the form of Ruskai–Yard). For Rényi prices: the rank-two example binds arbitrarily close to
-        the product for every order from <i>p</i>* to <i>p</i>₀ = <span id="soft-p0"></span>, and below <i>p</i>* the products are strict
+        the product for every order from <i>p</i>* to <i>p</i>₀ ≈ <span id="soft-p0"></span>, and below <i>p</i>* the products are strict
         local minima (Statement 4).</p>
         <p><span class="tag weak">Numerical</span>The two-copy radii quoted in the text: the node’s radius formula with numerically
         computed coefficients (<span class="nd">runs/mc-fluct/checks.json</span>).</p>
@@ -697,7 +692,7 @@ svg .dashed { stroke-dasharray: 3 3; }
             <div class="ctl"><label for="two-S">Entanglement <i>S</i> of the pure rung</label><input type="range" id="two-S" min="0.05" max="1" step="0.01" value="1"><output id="two-S-out" for="two-S"></output></div>
           </div>
           <dl class="read" id="two-read"></dl>
-          <div class="fig" id="v-two-ray" role="img" aria-label="Along the ray through the ring: the proved yield per site at each lattice point against the number of sites, and the limit"><svg></svg></div>
+          <div class="fig" id="v-two-ray" role="img" aria-label="Finite upper bounds on yield per site along the ray through the ring, the Bell lower bounds when available, and the limiting yield"><svg></svg></div>
           <p class="cap" id="two-cap"></p>
           <div class="fig" id="v-src" role="img" aria-label="Distillation rate of two-boson blocks for a mixture of two sources, against the mixing weight"><svg></svg></div>
           <div class="controls">
@@ -730,21 +725,22 @@ svg .dashed { stroke-dasharray: 3 3; }
       <div class="grid">
         <div class="prose">
           <p class="lead">On an infinite ladder of copies, the least mean entropy density over all
-          preparations is the entanglement cost. For preparations that look the same after a shift along the
-          ladder, almost every draw has density at least that.</p>
+          preparations is the entanglement cost. In every preparation, even one whose outcomes are mixed states, almost every draw has density at least the cost. When the law of the draws is unchanged by a shift along the ladder, the density is moreover an ordinary limit, almost surely.</p>
           <p>A preparation of the infinite product state draws an infinite pure ladder. Its <i>entropy density</i>
           is the entropy of Alice’s part of a long window of rungs, divided by the length; take the largest
-          limit point as the window grows.</p>
+          limit point as the window grows (the upper limit), since the ratio need not settle.</p>
           <p>Which windows? The demo shows why it matters. Here Bob’s qubits are all |0⟩ and Alice’s qubits
           are paired by random Bell states, so the cost is 0. With <i>reflected</i> pairs (site <i>j</i> with
           site 1 − <i>j</i>) a one-sided window cuts every pair, a full bit per site, while a centred window
           cuts none. With pairs in <i>shells</i>, a shell starting at radius <i>s</i> = 1, 3, 9, 27, … holds <i>s</i>
           pairs on each side (radius <i>s</i> + <i>i</i> with 2<i>s</i> + <i>i</i>). The centred density peaks at
-          <i>s</i>/(2<i>s</i> − 1) and returns to zero at radius 3<i>s</i> − 1: its upper limit is ½ and its lower limit 0.</p>
+          <i>s</i>/(2<i>s</i> − 1) and returns to zero at radius 3<i>s</i> − 1: its upper limit is ½ and its lower limit 0, which is why the
+          density is defined by the upper limit.</p>
           <p>Which preparation? The chain above costs nothing. Take one that costs: the house state of §1 at
           <i>s</i> = 0.6 on every rung, with <i>E</i><sub>C</sub> = <i>F</i>(0.6) ≈ 0.469 bits per rung. The lower demo
           prepares it in three ways with the same average. The theorem takes the least density over all of them,
-          even over decompositions whose outcomes are mixed states, and a pure preparation reaches it.</p>
+          even over decompositions whose outcomes are mixed states, and a pure preparation reaches it. Whatever
+          the preparation, almost every draw ends at or above the cost; a minimiser’s draws end on it.</p>
         </div>
         <div class="demo" id="d-chain">
           <div class="seg" role="group" aria-label="How Alice's qubits are paired">
@@ -776,9 +772,10 @@ svg .dashed { stroke-dasharray: 3 3; }
       <div class="claim">
         <p><span class="tag">Proved here</span><i>E</i><sub>C</sub> is the least mean upper entropy density over
         all decompositions of the infinite product state, outcomes that are mixed states included; a preparation by
-        pure states attains it, with ordinary limits almost surely (<span class="nd">mc-infinite</span>, Statement 2,
+        pure states attains it, with ordinary limits almost surely; and in every decomposition almost every draw
+        has upper density at least <i>E</i><sub>C</sub> (<span class="nd">mc-infinite</span>, Statement 2 and its proof,
         <i>accepted</i>; the finite form is Hayden, Horodecki and Terhal 2001, Theorem 1, cited). For every
-        shift-invariant (stationary) preparation the density exists and is at least <i>E</i><sub>C</sub> almost surely
+        shift-invariant (stationary) preparation the density is moreover an ordinary limit almost surely
         (Statement 3, <i>accepted</i>). The shell pairing and its densities: the same node, counted in the text and checked by
         enumeration in review. On the house support <i>E</i><sub>C</sub> = <i>F</i>(<i>s</i>) (§1).</p>
         <p class="false"><span class="tag">A false lead</span>The brief expected a boundary term to be small. False: reflected pairs make a
@@ -792,9 +789,7 @@ svg .dashed { stroke-dasharray: 3 3; }
       <div class="grid">
         <div class="prose">
           <p class="lead">For some states mean field is not exact: preparing two copies together is strictly
-          cheaper than one at a time. The known examples are random constructions proved to exist, or a formula
-          whose matrices are far too large to assemble here, and none has a known optimal preparation. Here is how one
-          is built.</p>
+          cheaper than one at a time. Hastings’ random construction, with Shor’s equivalence, proves that such states exist. Two preprints give deterministic algorithms that work in sufficiently large dimensions, without saying where large begins; a third gives a formula whose matrices are too large to assemble here. No optimal preparation is known for the flagged witness built below.</p>
           <p>Hastings (2008) found two channels whose joint minimum output entropy is below the sum of
           their separate minima. Shor (2003) had shown that this is equivalent to two states
           <i>α</i>, <i>β</i> with <i>E</i><sub>F</sub>(<i>α</i> ⊗ <i>β</i>) &lt; <i>E</i><sub>F</sub>(<i>α</i>) +

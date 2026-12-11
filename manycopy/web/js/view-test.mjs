@@ -1,17 +1,17 @@
 // view-test.mjs: drawing and interaction for demo 5 (the one-rung test). No mathematics: every number
 // comes from plane.mjs or from data.mjs.
 import { el, rich, clear, size, path, linear, widthOf, grip } from "./svg.mjs";
-import { fx, sig } from "./fmt.mjs";
+import { fx, sig, slackText } from "./fmt.mjs";
 import { gap, planeBound, CONTACTS, onCurve, gapOnCurve, toSimplex, planePrice, direction, tilted, twoRungStats, tiltCurve } from "./plane.mjs";
 import { shannon } from "./num.mjs";
 import { DATA } from "./data.mjs";
 
 export function initTest(root) {
   const $ = (id) => root.querySelector("#" + id);
-  let mu = [0.55, 0.3, 0.15];
+  let mu = [0.55, 0.3, 0.15], exact = false; // exact: mu is a contact set by a button, so its slack is 0 analytically
   const fig = $("v-tri"), svg = fig.querySelector("svg");
   let geom = null;
-  const set = (m) => { mu = toSimplex(m); draw(); };
+  const set = (m, isContact = false) => { mu = isContact ? m.slice() : toSimplex(m); exact = isContact; draw(); };
   const draw = () => {
     geom = drawTriangle(svg, mu);
     drawLine($("v-tri-line").querySelector("svg"), mu);
@@ -20,8 +20,8 @@ export function initTest(root) {
       `<div><dt>Schmidt triple <i>μ</i></dt><dd class="val small">(${mu.map((x) => fx(x, 3)).join(", ")})</dd></div>` +
       `<div><dt>Cost <i>H</i>(<i>μ</i>)</dt><dd class="val">${fx(shannon(mu), 4)}</dd></div>` +
       `<div><dt>Plane, aligned (its largest value)</dt><dd class="val">${fx(planeBound(mu), 4)}</dd></div>` +
-      `<div><dt>Least slack</dt><dd class="val ${g < 5e-4 ? "acc" : ""}">${g < 1e-9 ? "0" : sig(g, 3)}</dd></div>`;
-    $("tri-cap").innerHTML = `<b>Fig. 6</b>  Each point of the triangle is a Schmidt triple: all pure qutrit pairs with these squared Schmidt coefficients, in every orientation. The shading is the least slack over those orientations, cost minus plane at the aligned one: the denser the shade, the smaller the least slack (key at the corner). It is never negative and vanishes only at the four accent points: the centre and the three permutations of (2/3, 1/6, 1/6). The optimal one-copy preparation uses the last type only; averaging the plane over <i>ρ</i> gives the one-copy price ${fx(planePrice(), 4)} = log₂3 − 1/3. Below: the least slack along the curve (<i>t</i>², 1, 1)/(<i>t</i>² + 2) of the proof, through the centre and one contact; between them it rises to only ${sig(gapOnCurve(Math.SQRT2), 2)}.`;
+      `<div><dt>Least slack</dt><dd class="val ${g < 5e-4 ? "acc" : ""}">${slackText(g, exact)}</dd></div>`;
+    $("tri-cap").innerHTML = `<b>Fig. 6</b>  Each point of the triangle is a Schmidt triple: all pure qutrit pairs with these squared Schmidt coefficients, in every orientation. The shading is the least slack over those orientations, cost minus plane at the aligned one: the denser the shade, the smaller the least slack (key at the corner). It is never negative and vanishes only at the four accent points: the centre and the three permutations of (2/3, 1/6, 1/6). The optimal one-copy preparation uses the last type only; averaging the plane over <i>ρ</i> gives the one-copy price log₂3 − 1/3 ≈ ${fx(planePrice(), 4)}. Below: the least slack along the curve (<i>t</i>², 1, 1)/(<i>t</i>² + 2) of the proof, through the centre and one contact; between them it rises to only ${sig(gapOnCurve(Math.SQRT2), 2)}.`;
   };
   const fromEvent = (e) => {
     const r = svg.getBoundingClientRect();
@@ -50,13 +50,14 @@ export function initTest(root) {
     e.preventDefault();
     set(mu.map((x, i) => x + mv[i]));
   });
-  $("tri-centre").addEventListener("click", () => set(CONTACTS[0]));
-  $("tri-contact").addEventListener("click", () => set(CONTACTS[1]));
+  $("tri-centre").addEventListener("click", () => set(CONTACTS[0], true));
+  $("tri-contact").addEventListener("click", () => set(CONTACTS[1], true));
   $("tri-corner").addEventListener("click", () => set([1, 0, 0]));
-  initTwoRung(root);
+  const drawTwo = initTwoRung(root);
   const q = DATA.qutritSearch;
   $("tri-search").innerHTML = `A search over all two-copy preparations of this state (${q.runs} runs, every complex amplitude and weight free; <span class="nd">${q.source}</span>) found nothing cheaper than the mean-field price: best ${fx(q.best_all, 10)} against ${fx(q.mean_field, 10)} bits per block. Finding nothing proves nothing about the true minimum. `;
-  return draw;
+  // the section redraw (also on resize) covers both figures
+  return () => { draw(); drawTwo(); };
 }
 
 // the triangle with vertices (1,0,0) at the bottom left, (0,1,0) at the bottom right, (0,0,1) at the top
@@ -160,21 +161,21 @@ function initTwoRung(root) {
   const draw = () => {
     for (const k of Object.keys(DIRS)) $("tr-" + k).setAttribute("aria-pressed", String(st.kind === k));
     $("tr-new").disabled = st.kind !== "random";
-    $("tr-t-out").textContent = fx(st.th / Math.PI, 3);
+    $("tr-t-out").textContent = fx(st.th / Math.PI, 4);
     const now = twoRungStats(tilted(y, st.th));
     drawTilt($("v-two-rung").querySelector("svg"), curve, st.th, now);
     const least = Math.min(...curve.slice(1).map((c) => c.slack));
     $("tr-read").innerHTML =
       `<div><dt>Entropy of Alice’s two sites</dt><dd class="val">${fx(now.cost, 4)}</dd></div>` +
       `<div><dt>Summed plane</dt><dd class="val">${fx(now.plane, 4)}</dd></div>` +
-      `<div><dt>Slack</dt><dd class="val ${now.slack < 0 ? "acc" : ""}">${Math.abs(now.slack) < 1e-9 ? "0" : sig(now.slack, 3)}</dd></div>`;
+      `<div><dt>Slack</dt><dd class="val ${now.slack < 0 ? "acc" : ""}">${slackText(now.slack, st.th === 0 && "a product of contacts")}</dd></div>`;
     const D = DIRS[st.kind];
-    $("tr-cap").innerHTML = `<b>Fig. 6b</b>  Two rungs. The family is <i>x</i>(<i>θ</i>) = cos <i>θ</i> · <i>c</i> ⊗ <i>c</i> + sin <i>θ</i> · <i>y</i>, with <i>c</i> the aligned pair of weights (2/3, 1/6, 1/6), <i>u</i> = (|01⟩ + |10⟩)/√2, <i>v</i> = (|12⟩ + |21⟩)/√2, and here <i>y</i> = ${D.y}${st.kind === "random" ? ` (seed ${st.seed})` : ""}. ${D.note} Above: the entropy of Alice’s two sites (ink) and the plane <i>W</i> summed over both rungs (blue). Below: their difference, the slack, on a cube-root scale. At <i>θ</i> = 0 the product meets the summed plane. On this family the least slack away from <i>θ</i> = 0, over ${curve.length - 1} angles, is ${sig(least, 3)}${least >= 0 ? ": no binding found here" : ": two copies would bind"}. One family is not every ladder: whether <i>b</i><sub>2</sub> = 0 for this state stays open.`;
+    $("tr-cap").innerHTML = `<b>Fig. 6b</b>  Two rungs. The family is <i>x</i>(<i>θ</i>) = cos <i>θ</i> · <i>c</i> ⊗ <i>c</i> + sin <i>θ</i> · <i>y</i>, with <i>c</i> the aligned pair of weights (2/3, 1/6, 1/6), <i>u</i> = (|01⟩ + |10⟩)/√2, <i>v</i> = (|12⟩ + |21⟩)/√2, and here <i>y</i> = ${D.y}${st.kind === "random" ? ` (seed ${st.seed})` : ""}. ${D.note} Above: the entropy of Alice’s two sites (ink) and the plane <i>W</i> summed over both rungs (blue). Below: their difference, the slack, on a cube-root scale. At <i>θ</i> = 0 the product meets the summed plane. Among the ${curve.length - 1} nonzero angles sampled on this family, the smallest computed slack is ${sig(least, 3)}${least >= 0 ? ": no binding found here" : ": candidate negative slack; verify before concluding binding"}. One family is not every ladder: whether <i>b</i><sub>2</sub> = 0 for this state stays open.`;
   };
   for (const k of Object.keys(DIRS)) $("tr-" + k).addEventListener("click", () => { st.kind = k; reset(); draw(); });
   $("tr-new").addEventListener("click", () => { st.kind = "random"; st.seed += 1; reset(); draw(); });
   $("tr-t").addEventListener("input", () => { st.th = +$("tr-t").value * Math.PI; draw(); });
-  draw();
+  return draw;
 }
 
 function drawTilt(svg, curve, th, now) {

@@ -20,6 +20,7 @@ import { readFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { pairPrices, pairExactDual, rmCode, minWeight, eightRung, compareWindow, tellingFour, popcount, windowWords } from "../../manycopy/web/js/meanfield.mjs";
+import * as MF from "../../manycopy/web/js/meanfield.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 const run = JSON.parse(readFileSync(join(root, "runs/mc-meanfield/checks.json"), "utf8"));
@@ -127,4 +128,25 @@ test("the code's words on a window", () => {
     assert.equal(T.words.length, 8);
     assert.ok(T.counts.every((x) => x === 2));
   }
+});
+
+test("Fig. 4: the log scale holds every positive gap, and the zero row holds only analytic zeros", () => {
+  const { GAP_FLOOR, GAP_ZERO } = MF;
+  // every size the slider gives (n = round(2·512^u)) and every m on the 0.01 grid
+  const ns = new Set();
+  for (let i = 0; i <= 2000; i++) ns.add(Math.round(2 * Math.pow(512, i / 2000)));
+  for (let n = 2; n <= 1024; n = n < 32 ? n + 1 : Math.ceil(n * 1.12)) ns.add(n); // the plotted sample
+  let least = Infinity, at = null;
+  for (const J of [1, -1]) for (let i = -100; i <= 100; i++) {
+    const m = i / 100;
+    for (const n of ns) {
+      const g = pairPrices(J, m, n).gap;
+      const analyticZero = J === -1 || Math.abs(i) === 100;
+      assert.equal(g <= GAP_ZERO, analyticZero, `J=${J} m=${m} n=${n} gap=${g}`);
+      if (!analyticZero && g < least) { least = g; at = [J, Math.abs(m), n]; }
+    }
+  }
+  assert.ok(least >= GAP_FLOOR);
+  assert.deepEqual(at, [1, 0.99, 1024]);
+  assert.ok(Math.abs(least - 1559 / 81840000) < 1e-15); // the critic’s exact value (m² − exact loses ~10⁻¹⁶)
 });

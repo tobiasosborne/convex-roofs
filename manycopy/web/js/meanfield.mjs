@@ -6,6 +6,11 @@ import { shannon } from "./num.mjs";
 // magnetisation M = sum_i Z_i. The prescribed mean one-site state is diag((1+m)/2, (1-m)/2).
 // The Hamiltonian is diagonal in the Z basis, so dephasing any state keeps its energy and its diagonal
 // marginals: the constrained minimum is a linear programme over laws of M with mean n m (exact below).
+// the lower end of Fig. 4's log scale: every positive gap the demo can show (m on its 0.01 grid, 2 ≤ n ≤ 1024)
+// lies above it, the least being 1559/81840000 ≈ 1.905×10⁻⁵ at |m| = 0.99, n = 1024 (meanfield.test.mjs)
+export const GAP_FLOOR = 1e-5;
+// a computed gap at most this is an analytic zero (J = −1 at every m, or |m| = 1): the zero row of Fig. 4
+export const GAP_ZERO = 1e-12;
 export function pairPrices(J, m, n) {
   if (!(J === 1 || J === -1)) throw new RangeError("pairPrices: J is +1 or -1");
   if (!(m >= -1 && m <= 1)) throw new RangeError("pairPrices: m must lie in [-1, 1]");

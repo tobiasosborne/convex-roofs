@@ -9,14 +9,22 @@ export function fixedNCap(N, n) {
   return log2Factorial(N) / (2 * N * n);
 }
 
+const LOG2E = log2(Math.E);
+// For N = 2^L with L > 40 (where N! is out of reach, and N itself overflows past L = 1023), an upper bound
+// on the cap from L alone. ln k ≤ ∫_k^{k+1} ln x dx for k ≥ 1 gives ln N! = Σ_{k=2}^{N-1} ln k + ln N ≤
+// ∫_1^N ln x dx + ln N = N ln N − N + 1 + ln N, so in bits log2(N!) ≤ N L − (N − 1) log2 e + L and
+// log2(N!)/(2Nn) ≤ (L − log2 e + (L + log2 e) 2^−L)/(2n). The last term is below 10^−10 at L > 40.
+export function capFromLog2N(L, n) {
+  if (!(L >= 0 && n >= 1)) throw new RangeError("capFromLog2N: L >= 0, n >= 1");
+  return (L - LOG2E + (L + LOG2E) * Math.pow(2, -L)) / (2 * n);
+}
 // bo-limits Statement 3 for a pure rung of entanglement S: the upper bound min(S, log2(N!)/(2Nn)), and
 // the scaled limit min(S, gamma/2) when log2 N / n -> gamma. For a maximally entangled rung (a Bell pair,
 // S = 1) also the absolute lower bound min(n S, log2(N)/2) - c0, divided by n, c0 = 1 + log2(e)/2.
 export const C0 = 1 + 0.5 * log2(Math.E);
 export function pureLevel(S, n, log2N) {
   if (!(S >= 0 && S <= 1)) throw new RangeError("pureLevel: S in [0, 1] (a qubit rung)");
-  const N = Math.pow(2, log2N);
-  const upper = Math.min(S, log2N > 40 ? log2N / (2 * n) - log2(Math.E) / (2 * n) + log2(2 * Math.PI * N) / (4 * N * n) : fixedNCap(N, n));
+  const upper = Math.min(S, log2N > 40 ? capFromLog2N(log2N, n) : fixedNCap(Math.pow(2, log2N), n));
   const gamma = log2N / n;
   const lowerBell = S === 1 ? Math.max(0, Math.min(1, log2N / (2 * n)) - C0 / n) : null;
   return { gamma, limit: Math.min(S, gamma / 2), upper: Math.max(0, upper), lowerBell };
