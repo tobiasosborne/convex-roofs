@@ -2,7 +2,7 @@
 id: "mc-fluct"
 title: "How far is a cheaper vector from a product preparation?"
 status: "accepted"
-status_note: "Revised after round 1, awaiting independent review"
+status_note: "Accepted in round 2 on 2026-12-11 (reviews/mc-fluct.md), with five listed wording changes applied"
 source: "nodes/mc-fluct.md"
 depends: "[rf-duality]{.node}, [qb-formation]{.node}, [rb-formation]{.node}, [bo-lift]{.node}, [bo-twobody]{.node}, [bo-limits]{.node}, [mc-ladder]{.node}, [mc-meanfield]{.node}"
 ---

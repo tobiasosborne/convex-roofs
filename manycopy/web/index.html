@@ -1,0 +1,784 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Copies are sites</title>
+<meta name="description" content="Many copies of a quantum state are the sites of a lattice: preparing them one by one is mean field, and the saving of the best joint preparation is a binding energy. Ten demos that compute what they show.">
+<style>
+/* VOICE  an explainer of the many-copy results of wave 6 (direction `series`, no band)
+   IDEA   copies are the rungs of a two-leg ladder; preparing them one by one is mean field; the saving
+          of a joint preparation is a binding energy, zero on many supports and positive for some
+   PICTURE a ladder in every section: rungs, Alice's leg above, Bob's below
+   COLOUR cream paper and ink; the vermilion accent marks the least price (the roof) and what the
+          reader must notice; the four data hues name series, always labelled
+   TYPE   League Spartan for heads and labels, TeX Gyre Schola for text and numbers
+   LAYOUT desk: statement beside its demo, the strength of each claim below; phone: one column */
+
+@font-face { font-family: "Roofs Serif"; src: url("../../design/fonts/web/texgyreschola-regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: block; }
+@font-face { font-family: "Roofs Serif"; src: url("../../design/fonts/web/texgyreschola-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: block; }
+@font-face { font-family: "Roofs Serif"; src: url("../../design/fonts/web/texgyreschola-bold.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: block; }
+@font-face { font-family: "Roofs Math"; src: url("../../design/fonts/web/texgyreschola-math.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: block; }
+@font-face { font-family: "Roofs Sans"; src: url("../../design/fonts/web/LeagueSpartan-Medium.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: block; }
+@font-face { font-family: "Roofs Sans"; src: url("../../design/fonts/web/LeagueSpartan-SemiBold.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: block; }
+@font-face { font-family: "Roofs Sans"; src: url("../../design/fonts/web/LeagueSpartan-Bold.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: block; }
+
+/* colours: the `series` tokens of design/tokens/tokens.toml, light and dark; c1–c4 the categorical data hues */
+:root {
+  color-scheme: light dark;
+  --paper: #fbf5eb;
+  --paper-2: #f2e9da;
+  --ink: #161514;
+  --ink-2: #45423d;
+  --ink-3: #7a756c;
+  --rule: #cfc6b6;
+  --rule-2: #e8dfcf;
+  --accent: #b7401c;
+  --accent-tint: #f9dccf;
+  --c1: #2f62b3;
+  --c2: #d1502b;
+  --c3: #6c4aa6;
+  --c4: #a67a00;
+  --serif: "Roofs Serif", "Roofs Math", "Century Schoolbook", serif;
+  --sans: "Roofs Sans", "Roofs Serif", "Roofs Math", Futura, sans-serif;
+  --track-caps: 0.16em;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #14161c;
+    --paper-2: #1d2029;
+    --ink: #f1ebe0;
+    --ink-2: #c3bcb0;
+    --ink-3: #938c81;
+    --rule: #3b3d46;
+    --rule-2: #272a33;
+    --accent: #f07a52;
+    --accent-tint: #40231a;
+    --c1: #558ade;
+    --c2: #ee6a46;
+    --c3: #9271d1;
+    --c4: #bd902c;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #14161c;
+  --paper-2: #1d2029;
+  --ink: #f1ebe0;
+  --ink-2: #c3bcb0;
+  --ink-3: #938c81;
+  --rule: #3b3d46;
+  --rule-2: #272a33;
+  --accent: #f07a52;
+  --accent-tint: #40231a;
+  --c1: #558ade;
+  --c2: #ee6a46;
+  --c3: #9271d1;
+  --c4: #bd902c;
+}
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+
+* { box-sizing: border-box; min-width: 0; }
+html { background: var(--paper); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.55 var(--serif); font-synthesis: none; overflow-x: clip; }
+.wrap { max-width: 1220px; margin: 0 auto; padding-left: max(16px, 3vw, env(safe-area-inset-left, 0px)); padding-right: max(16px, 3vw, env(safe-area-inset-right, 0px)); }
+i, .v { font-style: italic; }
+.num { font-variant-numeric: lining-nums tabular-nums; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+sub, sup { font-size: 0.72em; line-height: 0; }
+a { color: inherit; text-decoration: underline; text-decoration-color: var(--ink-3); text-underline-offset: 3px; }
+a:hover { text-decoration-color: var(--ink); }
+.nd { font: 500 0.82em/1 var(--sans); letter-spacing: 0.02em; color: var(--ink-2); white-space: nowrap; }
+b.idea { font-weight: 400; font-style: italic; background: linear-gradient(transparent 62%, var(--accent-tint) 62%); }
+
+/* ── the head ── */
+.mast { display: flex; align-items: flex-end; gap: 0.9em; padding-top: 20px; border-bottom: 0.6pt solid var(--ink); font: 400 12.5px/1.15 var(--sans); }
+.idbox { background: var(--ink); color: var(--paper); font-weight: 700; letter-spacing: 0.04em; padding: 0.22em 0.42em 0.1em; }
+.proj { color: var(--ink); font-weight: 500; text-transform: uppercase; letter-spacing: var(--track-caps); padding-bottom: 0.2em; }
+.date { color: var(--ink-2); flex: 1 1 auto; padding-bottom: 0.2em; }
+.textbtn { background: none; border: 0; padding: 0 0 0.2em; cursor: pointer; font: 500 12.5px/1.15 var(--sans); text-transform: uppercase; letter-spacing: var(--track-caps); color: var(--ink-2); min-height: 24px; }
+.textbtn:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.titlerow { padding: 22px 0 16px; border-bottom: 2.4pt solid var(--ink); }
+h1 { margin: 0; font: 700 clamp(38px, 5.4vw, 64px)/1.0 var(--sans); letter-spacing: -0.015em; }
+.sub { margin: 8px 0 0; font: 500 clamp(17px, 2vw, 21px)/1.3 var(--sans); color: var(--ink-2); max-width: 60ch; }
+
+/* ── the opening ── */
+.intro { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 20px 48px; padding: 26px 0 8px; align-items: start; }
+.intro p { margin: 0 0 0.75em; max-width: 66ch; }
+.intro figure { margin: 0; }
+.toc { border-top: 0.6pt solid var(--ink); margin-top: 18px; padding-top: 10px; }
+.toc ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px 32px; }
+.toc li { display: grid; grid-template-columns: 1.8em minmax(0, 1fr); align-items: baseline; padding: 5px 0 4px; border-bottom: 0.6pt solid var(--rule); font-size: 15px; line-height: 1.35; }
+.toc li .k { font: 700 15px/1 var(--sans); color: var(--accent); }
+.toc li a { text-decoration: none; }
+.toc li a b { font: 600 15px/1.2 var(--sans); color: var(--ink); }
+.toc li a span { color: var(--ink-2); }
+.toc li a:hover b { text-decoration: underline; text-underline-offset: 3px; }
+
+/* ── a section ── */
+.sec { border-top: 0.6pt solid var(--ink); margin-top: 44px; padding-top: 14px; scroll-margin-top: 8px; }
+.sec > h2 { margin: 0 0 14px; font: 700 clamp(24px, 2.6vw, 30px)/1.12 var(--sans); letter-spacing: -0.008em; display: flex; gap: 0.5em; align-items: baseline; }
+.sec > h2 .n { color: var(--accent); }
+.grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 18px 48px; align-items: start; }
+.prose p { margin: 0 0 0.75em; max-width: 64ch; }
+.prose p.lead { font-size: 18.5px; line-height: 1.5; }
+.eq { display: block; margin: 0.4em 0 0.8em; padding-left: 1.2em; font-size: 17.5px; }
+.claim { margin: 18px 0 0; padding-top: 10px; border-top: 0.6pt solid var(--rule); font-size: 14.5px; line-height: 1.55; color: var(--ink-2); max-width: 118ch; }
+.claim p { margin: 0 0 0.45em; }
+.tag { display: inline-block; font: 600 11px/1 var(--sans); text-transform: uppercase; letter-spacing: var(--track-caps); color: var(--ink); border: 0.6pt solid var(--ink); padding: 0.34em 0.5em 0.2em; margin-right: 0.45em; vertical-align: 0.1em; white-space: nowrap; }
+.tag.weak { border-style: dashed; color: var(--ink-2); border-color: var(--ink-2); }
+.false { margin-top: 10px; }
+.false .tag { border-color: var(--accent); color: var(--accent); }
+
+/* ── a demo ── */
+.demo { display: flex; flex-direction: column; gap: 10px; }
+.fig { position: relative; touch-action: pan-y; -webkit-user-select: none; user-select: none; }
+.fig > svg { display: block; width: 100%; height: auto; overflow: visible; }
+.cap { margin: 2px 0 0; font: 400 13.5px/1.45 var(--sans); color: var(--ink-2); }
+.cap b { font-weight: 700; color: var(--ink); }
+.controls { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; padding-top: 8px; border-top: 0.6pt solid var(--ink); }
+.ctl { display: grid; grid-template-columns: 9.5em minmax(0, 1fr) 4.6em; align-items: center; gap: 4px 12px; }
+.ctl label, .lbl { font: 500 14px/1.2 var(--sans); color: var(--ink-2); }
+.ctl output { font: 400 16px/1 var(--serif); font-variant-numeric: lining-nums tabular-nums; text-align: right; color: var(--ink); }
+.seg { display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: center; }
+.seg button { background: none; border: 0; padding: 7px 0 5px; min-height: 32px; cursor: pointer; font: 500 14.5px/1.2 var(--sans); color: var(--ink-2); }
+.seg button:hover { color: var(--ink); }
+.seg button[aria-pressed="true"] { color: var(--ink); font-weight: 700; box-shadow: inset 0 -2px 0 var(--ink); }
+.read { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5em, 1fr)); gap: 8px 18px; padding: 8px 0 10px; border-top: 0.6pt solid var(--rule); border-bottom: 0.6pt solid var(--rule); }
+.read div { display: flex; flex-direction: column; gap: 2px; }
+.read dt, .read .k { font: 500 13px/1.25 var(--sans); color: var(--ink-2); }
+.read .val { font: 400 21px/1.15 var(--serif); font-variant-numeric: lining-nums tabular-nums; }
+.read .val.acc { color: var(--accent); }
+.read .val.small { font-size: 16px; }
+.read .pair { display: flex; flex-direction: column; font-size: 16px; line-height: 1.3; }
+.note { margin: 0; font-size: 14.5px; line-height: 1.5; color: var(--ink-2); }
+
+input[type="range"] { -webkit-appearance: none; appearance: none; width: 100%; height: 32px; background: transparent; margin: 0; cursor: pointer; display: block; }
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 11px;
+  background: linear-gradient(var(--ink-3), var(--ink-3)) center / 100% 1px no-repeat,
+              linear-gradient(var(--ink-3), var(--ink-3)) left center / 1px 7px no-repeat,
+              linear-gradient(var(--ink-3), var(--ink-3)) right center / 1px 7px no-repeat;
+}
+input[type="range"]::-moz-range-track { height: 11px; background: linear-gradient(var(--ink-3), var(--ink-3)) center / 100% 1px no-repeat; }
+input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px; margin-top: -4.5px; border-radius: 50%; background: var(--paper); border: 1.5px solid var(--ink); }
+input[type="range"]::-moz-range-thumb { width: 17px; height: 17px; border-radius: 50%; background: var(--paper); border: 1.5px solid var(--ink); }
+input[type="range"]:hover::-webkit-slider-thumb { background: var(--paper-2); }
+input[type="range"]:focus-visible { outline: none; }
+input[type="range"]:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 3px var(--rule); }
+
+/* ── the table of cited sizes ── */
+table.sizes { width: 100%; border-collapse: collapse; margin: 22px 0 0; font-size: 14px; line-height: 1.4; }
+table.sizes caption { caption-side: top; text-align: left; font-size: 14px; color: var(--ink-2); padding-bottom: 8px; }
+table.sizes th { text-align: left; font-weight: 600; color: var(--ink-2); border-bottom: 1px solid var(--rule); padding: 6px 8px 6px 0; }
+table.sizes td { vertical-align: top; border-bottom: 1px solid var(--rule); padding: 7px 8px 7px 0; overflow-wrap: anywhere; }
+table.sizes td:nth-child(2) { color: var(--ink-2); }
+.claim p { overflow-wrap: anywhere; }
+table.sizes th:nth-child(1) { width: 38%; } table.sizes th:nth-child(2) { width: 24%; }
+@media (max-width: 640px) {
+  table.sizes thead { display: none; }
+  table.sizes tr { display: block; border-bottom: 1px solid var(--rule); padding: 8px 0; }
+  table.sizes td { display: block; border: 0; padding: 1px 0; }
+  table.sizes td:nth-child(2) { font-size: 13px; }
+}
+
+/* ── svg marks ── */
+svg text { font-family: var(--sans); font-weight: 500; font-size: 13px; fill: var(--ink-2); paint-order: stroke; stroke: var(--paper); stroke-width: 4px; stroke-linejoin: round; }
+svg text.serif { font-family: var(--serif); font-weight: 400; }
+svg text.ink { fill: var(--ink); }
+svg text.acc { fill: var(--accent); }
+svg text.big { font-size: 15px; }
+svg text.small { font-size: 11.5px; }
+svg .axis { stroke: var(--ink-3); stroke-width: 0.8; fill: none; }
+svg .rule { stroke: var(--rule); stroke-width: 0.8; fill: none; }
+svg .leg { stroke: var(--ink); stroke-width: 1.4; fill: none; }
+svg .rung { stroke: var(--ink-2); stroke-width: 1.2; fill: none; }
+svg .dot { fill: var(--ink); }
+svg .hollow { fill: var(--paper); stroke: var(--ink); stroke-width: 1.3; }
+svg .accline { stroke: var(--accent); stroke-width: 2; fill: none; }
+svg .accfill { fill: var(--accent); }
+svg .acc-tint { fill: var(--accent-tint); }
+svg .c1 { stroke: var(--c1); fill: none; stroke-width: 1.8; }
+svg .c2 { stroke: var(--c2); fill: none; stroke-width: 1.8; }
+svg .c3 { stroke: var(--c3); fill: none; stroke-width: 1.8; }
+svg .c4 { stroke: var(--c4); fill: none; stroke-width: 1.8; }
+svg .f1 { fill: var(--c1); } svg .f2 { fill: var(--c2); } svg .f3 { fill: var(--c3); } svg .f4 { fill: var(--c4); }
+svg .t1 { fill: var(--c1); } svg .t2 { fill: var(--c2); } svg .t3 { fill: var(--c3); } svg .t4 { fill: var(--c4); }
+svg .fink { fill: var(--ink); } svg .fink2 { fill: var(--ink-2); } svg .fpaper { fill: var(--paper); } svg .fpaper2 { fill: var(--paper-2); }
+svg .tint { fill: var(--ink); fill-opacity: 0.07; }
+svg .handle { cursor: grab; }
+svg .hit { fill: transparent; cursor: pointer; }
+svg .focusring { fill: none; stroke: var(--accent); stroke-width: 2; }
+svg .dashed { stroke-dasharray: 3 3; }
+
+.foot { border-top: 0.6pt solid var(--ink); margin-top: 48px; padding: 14px 0 36px; display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 12px 48px; font-size: 14px; line-height: 1.5; color: var(--ink-2); }
+.foot p { margin: 0 0 0.6em; max-width: 84ch; }
+.foot h3 { margin: 0 0 6px; font: 600 12px/1.2 var(--sans); text-transform: uppercase; letter-spacing: var(--track-caps); color: var(--ink); }
+
+@media (max-width: 960px) {
+  .grid, .intro { grid-template-columns: minmax(0, 1fr); }
+  .toc ol { grid-template-columns: minmax(0, 1fr); }
+  .foot { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 560px) {
+  body { font-size: 16.5px; }
+  .mast .date { display: none; }
+  .ctl { grid-template-columns: minmax(0, 1fr) 4.4em; }
+  .ctl label { grid-column: 1 / -1; }
+  .ctl input { grid-column: 1; }
+  .sec { margin-top: 36px; }
+  .prose p.lead { font-size: 17.5px; }
+  .read .val { font-size: 19px; }
+  svg text { font-size: 14px; }
+  svg text.small { font-size: 12.5px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="mast">
+      <span class="idbox">COPIES</span>
+      <span class="proj">Convex roofs</span>
+      <span class="date">An explainer with ten demos · wave 6 · 11 December 2026</span>
+      <button class="textbtn" id="theme" type="button" aria-label="Switch between light and dark">Dark</button>
+    </div>
+    <div class="titlerow">
+      <h1>Copies are sites</h1>
+      <p class="sub">Many copies of a quantum state form a lattice. Preparing them one at a time is mean field; what a joint preparation saves is a binding energy.</p>
+    </div>
+  </header>
+
+  <main>
+    <section class="intro" aria-label="The question">
+      <div class="prose">
+        <p class="lead">Alice and Bob want to share a mixed state <i>ρ</i>. Someone prepares it for them by
+        drawing a pure state <i>ψ</i> at random and handing Alice and Bob its two halves. The draw is a
+        <i>preparation</i>: a probability law on pure states whose average is <i>ρ</i>. Each pure state costs
+        its <i>entanglement</i> <i>s</i>(<i>ψ</i>), the entropy of Alice’s half, in bits. The least average
+        cost is the <i>entanglement of formation</i> <i>E</i><sub>F</sub>(<i>ρ</i>).</p>
+        <p>Now they want <i>n</i> copies, <i>ρ</i> ⊗ ⋯ ⊗ <i>ρ</i>. They may prepare the copies one at a
+        time, at <i>n</i>·<i>E</i><sub>F</sub>, or all together by a pure state of all <i>n</i> copies.
+        The least price per copy, as <i>n</i> grows, is the <i>entanglement cost</i>
+        <i>E</i><sub>C</sub>(<i>ρ</i>). <b class="idea">Read each copy as a site of a lattice, not as a
+        particle: copy <i>j</i> is the rung <i>A<sub>j</sub>B<sub>j</sub></i> of a two-leg ladder, and the
+        price of a pure ladder is the entanglement between Alice’s leg and Bob’s.</b></p>
+        <p>Preparing the sites one at a time is the <i>mean-field</i> recipe of many-body physics: every
+        site sees only an average of the others. What the best joint preparation saves per site is a
+        <i>binding energy</i>, <i>b</i> = <i>E</i><sub>F</sub> − <i>E</i><sub>C</sub> ≥ 0. Formation is
+        <i>additive</i> on copies of <i>ρ</i> exactly when <i>b</i> = 0. Each section below states one
+        result, shows it in a demo that computes what it shows, and says how strong the result is.</p>
+      </div>
+      <figure>
+        <div class="fig" id="v-hero" role="img" aria-label="A two-leg ladder: Alice's leg above, Bob's below, one rung for each copy"><svg></svg></div>
+        <p class="cap" id="hero-cap"><b>Fig. 0</b>  Four copies of a state on Alice’s and Bob’s systems, drawn as four rungs. Alice’s leg is the upper rail, Bob’s the lower. A pure state of the whole ladder costs the entropy of Alice’s whole leg (the accent bracket).</p>
+      </figure>
+    </section>
+
+    <nav class="toc" aria-label="Contents">
+      <ol>
+        <li><span class="k">1</span><a href="#s-ladder"><b>The ladder</b> <span>· on-site entropy minus correlation</span></a></li>
+        <li><span class="k">2</span><a href="#s-sites"><b>Sites, not particles</b> <span>· a swap sign costs half a bit</span></a></li>
+        <li><span class="k">3</span><a href="#s-meanfield"><b>Mean field on a complete graph</b> <span>· exact up to 1/<i>n</i></span></a></li>
+        <li><span class="k">4</span><a href="#s-window"><b>Same marginals, different correlation</b> <span>· why entropy escapes</span></a></li>
+        <li><span class="k">5</span><a href="#s-test"><b>The one-rung test</b> <span>· a plane under the cost</span></a></li>
+        <li><span class="k">6</span><a href="#s-lab"><b>The laboratory</b> <span>· binding that can be computed</span></a></li>
+        <li><span class="k">7</span><a href="#s-soft"><b>Soft or stiff?</b> <span>· can binding creep in?</span></a></li>
+        <li><span class="k">8</span><a href="#s-two"><b>Two large numbers</b> <span>· bosons per site against sites</span></a></li>
+        <li><span class="k">9</span><a href="#s-chain"><b>The infinite chain</b> <span>· entropy density and its windows</span></a></li>
+        <li><span class="k">10</span><a href="#s-fail"><b>Where mean field fails</b> <span>· Hastings, with flags</span></a></li>
+      </ol>
+    </nav>
+
+    <!-- 1 ──────────────────────────────────────────────────────────────── -->
+    <section class="sec" id="s-ladder">
+      <h2><span class="n">1</span>The ladder</h2>
+      <div class="grid">
+        <div class="prose">
+          <p class="lead">Price a pure ladder by Alice’s whole leg. Reading her sites one by one counts
+          some information twice; the excess is her <i>total correlation</i> <i>T</i>.</p>
+          <p>Write <i>S<sub>j</sub></i> for the entropy of Alice’s site <i>j</i>. Then the price of a pure
+          ladder is an on-site part minus a correlation part,</p>
+          <span class="eq"><i>s</i>(<i>Ψ</i>) = Σ<sub><i>j</i></sub> <i>S<sub>j</sub></i> − <i>T</i>,  <i>T</i> ≥ 0,</span>
+          <p>and <i>T</i> = 0 exactly when Alice’s leg is a product of its sites. A joint preparation can
+          only save by correlating Alice’s sites. But correlation is not free: entangling the rungs makes
+          each rung more mixed, and that raises the on-site part.</p>
+          <p>The demo uses the house example: real states on the span of |00⟩ and |11⟩, here
+          <i>ρ<sub>s</sub></i> = (<i>I</i> + <i>sX</i>)/2. Its best one-copy preparation mixes two pure states
+          on a chord (one pure state if <i>s</i> = 1). Two copies prepared independently give four product atoms. The dial
+          turns the two middle atoms into each other: the average stays exactly <i>ρ<sub>s</sub></i> ⊗
+          <i>ρ<sub>s</sub></i>, and the middle atoms now entangle rung 1 with rung 2.</p>
+        </div>
+        <div class="demo" id="d-ladder">
+          <div class="fig" id="v-ladder-atoms" role="img" aria-label="The four atoms of the two-copy preparation, each a two-rung ladder with its probability and its three entropies"><svg></svg></div>
+          <div class="fig" id="v-ladder-bars" role="img" aria-label="Mean on-site entropy, mean correlation and mean price, against the least price"><svg></svg></div>
+          <p class="cap" id="ladder-cap"></p>
+          <div class="controls">
+            <div class="ctl"><label for="ladder-t">Dial angle <i>t</i>/π</label><input type="range" id="ladder-t" min="0" max="0.25" step="0.0025" value="0.125"><output id="ladder-t-out" for="ladder-t"></output></div>
+            <div class="ctl"><label for="ladder-s">State <i>s</i></label><input type="range" id="ladder-s" min="0" max="1" step="0.01" value="0.6"><output id="ladder-s-out" for="ladder-s"></output></div>
+          </div>
+          <div class="fig" id="v-ladder-curve" role="img" aria-label="The three means against the dial angle, with the current angle marked"><svg></svg></div>
+          <p class="cap" id="ladder-curve-cap"></p>
+        </div>
+      </div>
+      <div class="claim">
+        <p><span class="tag">Proved here</span>The identity <i>s</i> = Σ<i>S<sub>j</sub></i> − <i>T</i>, the
+        statement that the on-site part alone has least mean <i>n</i>·<i>E</i><sub>F</sub>, reached by product
+        preparations, and the binding energy <i>b</i> = <i>E</i><sub>F</sub> − <i>E</i><sub>C</sub> ≥ 0
+        (<span class="nd">mc-ladder</span>, Statements 1–4, <i>accepted</i>). On the house support the
+        extra on-site entropy always pays for the correlation, at every number of copies: <i>b</i> = 0
+        (Statement 9, <i>accepted</i>; the additivity itself is Vidal, Dür and Cirac 2002, Eqs. (7)–(16), cited).</p>
+        <p><span class="tag weak">Numerical</span>The demo’s numbers are floating-point evaluations of
+        exact formulas. They agree with the run <span class="nd">runs/mc-ladder/examples.json</span> at its five
+        dial angles to 10<sup>−12</sup> (test <span class="nd">ladder.test.mjs</span>).</p>
+        <p class="false"><span class="tag">A false lead</span>The brief expected every atom of a cheaper
+        preparation to carry <i>T</i> &gt; 0. False: mixing a cheaper preparation with an optimal product one still saves, and has atoms with <i>T</i> = 0. What is true is that the <i>average</i> correlation must exceed the saving (Statement 3).</p>
+      </div>
+    </section>
+
+    <!-- 2 ──────────────────────────────────────────────────────────────── -->
+    <section class="sec" id="s-sites">
+      <h2><span class="n">2</span>Sites, not particles</h2>
+      <div class="grid">
+        <div class="prose">
+          <p class="lead">Copies carry labels. Identical particles do not. Forcing the copies to behave like
+          identical particles costs half a bit.</p>
+          <p>Take the simplest ladder: on each rung Alice and Bob hold the same fair random bit,
+          <i>ρ</i> = (|00⟩⟨00| + |11⟩⟨11|)/2. Two copies are free: draw the two bits, and every atom
+          (00, 01, 10, 11) is a product with no entanglement.</p>
+          <p>Identical bosons or fermions would have to be symmetric or antisymmetric under the swap of the
+          two copies. The word 01 is neither. A preparation whose atoms all have a definite swap sign must use
+          (01 + 10)/√2 and (01 − 10)/√2, and each of these costs a full bit, half the time. The average forgets
+          the sign and is the same state; only the price differs.</p>
+          <p>In the language of a purification: a third party holds the reference copies and measures them.
+          Reading the swap sign of the two references first is the second preparation.</p>
+        </div>
+        <div class="demo" id="d-sites">
+          <div class="seg" role="group" aria-label="How the two copies are prepared">
+            <button type="button" id="sites-order" aria-pressed="true">Read the order: 00, 01, 10, 11</button>
+            <button type="button" id="sites-sign" aria-pressed="false">Read the swap sign first</button>
+          </div>
+          <div class="fig" id="v-sites" role="img" aria-label="The four atoms of the chosen preparation and their costs"><svg></svg></div>
+          <dl class="read" id="sites-read"></dl>
+          <p class="cap" id="sites-cap"></p>
+        </div>
+      </div>
+      <div class="claim">
+        <p><span class="tag">Proved here</span>Reading the sign first, then anything, costs at least ½ bit
+        for the block of two, and exactly ½ is reached; the unrestricted price is 0
+        (<span class="nd">mc-ladder</span>, Statement 10, <i>accepted</i>; the binary case of
+        <span class="nd">sh-reference</span>, companion Statement 2, <i>accepted</i>). For three or more copies, measurements that are blind to the order of the copies
+        cannot even reach every preparation when the rank is at least two (<span class="nd">sh-reference</span>, <i>accepted</i>).
+        This is why the wave-2 reading of copies as a condensate of identical particles did not help:
+        sites keep their labels.</p>
+      </div>
+    </section>
+
+    <!-- 3 ──────────────────────────────────────────────────────────────── -->
+    <section class="sec" id="s-meanfield">
+      <h2><span class="n">3</span>Mean field on a complete graph</h2>
+      <div class="grid">
+        <div class="prose">
+          <p class="lead">For an ordinary pair interaction among <i>n</i> interchangeable sites, mean field is
+          exact up to an error of order 1/<i>n</i>. But the right ansatz at a prescribed one-site state is a
+          <i>mixture</i> of product states, not a single one.</p>
+          <p>Here each site is a qubit and every pair of sites interacts with the same energy
+          <i>J</i>·<i>Z</i>⊗<i>Z</i>; the energy per site is the average over pairs. Fix the average one-site
+          state: its <i>Z</i>-value is <i>m</i>. Three prices are computed exactly:</p>
+          <p>(a) the best single product power <i>σ</i> ⊗ ⋯ ⊗ <i>σ</i> with that marginal, (b) the best mixture of
+          such powers whose average marginal is the prescribed one, and (c) the true least energy of
+          <i>n</i> sites.</p>
+          <p>With the ferromagnetic sign <i>J</i> = −1 at <i>m</i> = 0 a single power gives 0, but the fair mixture of
+          “all up” and “all down” gives −1, which is exact. With the antiferromagnetic sign the mixture
+          misses the true minimum by about 1/<i>n</i>.</p>
+        </div>
+        <div class="demo" id="d-meanfield">
+          <div class="seg" role="group" aria-label="The sign of the pair interaction">
+            <button type="button" id="mf-ferro" aria-pressed="true">Ferromagnet, <i>J</i> = −1</button>
+            <button type="button" id="mf-anti" aria-pressed="false">Antiferromagnet, <i>J</i> = +1</button>
+          </div>
+          <div class="fig" id="v-mf-bars" role="img" aria-label="The three prices at the chosen n and m"><svg></svg></div>
+          <div class="controls">
+            <div class="ctl"><label for="mf-n">Sites <i>n</i></label><input type="range" id="mf-n" min="0" max="1" step="0.001" value="0.3"><output id="mf-n-out" for="mf-n"></output></div>
+            <div class="ctl"><label for="mf-m">One-site <i>Z</i>-value <i>m</i></label><input type="range" id="mf-m" min="-1" max="1" step="0.01" value="0"><output id="mf-m-out" for="mf-m"></output></div>
+          </div>
+          <div class="fig" id="v-mf-plot" role="img" aria-label="The gap between the mixture of powers and the exact minimum against n, with the proved bound"><svg></svg></div>
+          <p class="cap" id="mf-cap"></p>
+        </div>
+      </div>
+      <div class="claim">
+        <p><span class="tag">Proved here</span>For any interaction among <i>k</i> sites of dimension <i>d</i>, the
+        best mixture of powers with the prescribed mean exceeds the true minimum by at most
+        ‖<i>h</i>‖·min{2, (2+√2)(<i>d</i>²−1)<i>k</i>/<i>n</i>}, uniformly in the prescribed state
+        (<span class="nd">mc-meanfield</span>, Statement 1, <i>accepted</i>; from the finite de Finetti theorem of
+        Christandl, König, Mitchison and Renner, Lemma II.5, cited, and <span class="nd">bo-lastparticle</span>).
+        A <i>de Finetti theorem</i> says that a few sites of a state symmetric under all permutations look like a mixture of independent identical copies.
+        The exact energies of the demo agree with <span class="nd">runs/mc-meanfield/checks.json</span> at
+        its eight sizes.</p>
+        <p class="false"><span class="tag">A false lead</span>The brief stated mean field with one product
+        power at a fixed one-site state. False: for −<i>Z</i>⊗<i>Z</i> at <i>I</i>/2 a single power gives 0 against the true −1.
+        The true statement minimises over mixtures of powers.</p>
+      </div>
+    </section>
+
+    <!-- 4 ──────────────────────────────────────────────────────────────── -->
+    <section class="sec" id="s-window">
+      <h2><span class="n">4</span>Same marginals, different correlation</h2>
+      <div class="grid">
+        <div class="prose">
+          <p class="lead">The mean-field theorem needs an energy that is an average of few-site observables.
+          The correlation <i>T</i> is not one: two ladders can agree on every few rungs and differ in <i>T</i> by
+          half a bit per rung.</p>
+          <p>On eight rungs of the house support, take the 16 binary words of a code (the truth tables of
+          the affine functions of three bits, a Reed–Muller code) and put the same word on Alice’s and Bob’s
+          rung. The first ladder is the equal superposition of these 16 words. The second applies a real
+          Hadamard rotation to four of the rungs (marked H).</p>
+          <p>Any two words of the code differ in at least four places, so any three rungs look the same in both
+          ladders: three independent fair bits. Alice’s whole leg tells them apart, and so does the total
+          correlation (Fig. 5, all eight rungs).</p>
+          <p>Pick rungs in the demo. Up to three, the two ladders cannot be told apart. Four rungs can already tell some of them apart.</p>
+        </div>
+        <div class="demo" id="d-window">
+          <div class="fig" id="v-window" aria-label="Two eight-rung ladders; the rungs are buttons that select a window"><svg></svg></div>
+          <div class="seg" role="group" aria-label="Choose a window">
+            <button type="button" id="win-3" aria-pressed="false">Any three: rungs 1–3</button>
+            <button type="button" id="win-4" aria-pressed="false">A telling four</button>
+            <button type="button" id="win-all" aria-pressed="false">All eight</button>
+            <button type="button" id="win-clear" aria-pressed="false">Clear</button>
+          </div>
+          <dl class="read" id="win-read"></dl>
+          <p class="cap" id="win-cap"></p>
+        </div>
+      </div>
+      <div class="claim">
+        <p><span class="tag">Proved here</span>For every odd <i>m</i> ≥ 3 there are two real ladders on
+        2<sup><i>m</i></sup> rungs whose states on every set of fewer than 2<sup>(<i>m</i>+1)/2</sup> rungs agree and are products, with
+        total correlations 2<sup><i>m</i>−1</sup> and 0. So no function of the few-rung marginals can estimate <i>T</i>/<i>n</i> to better than 1/4
+        (<span class="nd">mc-meanfield</span>, Statement 2, <i>accepted</i>). The demo computes both eight-rung states from
+        the code and compares every window; the counts agree with <span class="nd">runs/mc-meanfield/checks.json</span>.
+        A truncation that reads only <i>k</i> random sites loses every binding as <i>n</i> grows (Statement 3, <i>accepted</i>), yet repeating a binding pair forever keeps the saving: binding needs no large entangled blocks.</p>
+      </div>
+    </section>
+
+    <!-- 5 ──────────────────────────────────────────────────────────────── -->
+    <section class="sec" id="s-test">
+      <h2><span class="n">5</span>The one-rung test</h2>
+      <div class="grid">
+        <div class="prose">
+          <p class="lead">One copy comes with a plane under the cost. Binding is zero at <i>n</i> copies exactly
+          when the sum of these planes over the <i>n</i> rungs stays under the cost of every pure ladder.</p>
+          <p>A <i>supporting plane</i> at <i>ρ</i> is a Hermitian matrix <i>W</i> with ⟨<i>ψ</i>|<i>W</i>|<i>ψ</i>⟩ ≤
+          <i>s</i>(<i>ψ</i>) for every pure state of the support and Tr(<i>Wρ</i>) = <i>E</i><sub>F</sub>(<i>ρ</i>): an
+          average of the plane can never exceed the true price, and it is reached. It is the Lagrange multiplier
+          that fixes the rung state, the “mean-field potential”. The test: put <i>W</i> on every rung and add.</p>
+          <p>The demo checks the one-rung inequality for a full-rank state of two qutrits (three levels each),
+          <i>ρ</i> = (8/9)Φ + (1/72)(<i>I</i> − Φ), with Φ the projector on (|00⟩+|11⟩+|22⟩)/√3. Its plane is
+          <i>W</i> = 3Φ + (log₂3 − 3)<i>I</i>. On a pure pair with squared Schmidt coefficients
+          <i>μ</i> = (<i>μ</i><sub>1</sub>, <i>μ</i><sub>2</sub>, <i>μ</i><sub>3</sub>) the inequality becomes</p>
+          <span class="eq"><i>H</i>(<i>μ</i>) ≥ (√<i>μ</i><sub>1</sub> + √<i>μ</i><sub>2</sub> + √<i>μ</i><sub>3</sub>)² + log₂3 − 3,</span>
+          <p>on the triangle of probability triples. Drag the point and read the gap.</p>
+        </div>
+        <div class="demo" id="d-test">
+          <div class="fig" id="v-tri" tabindex="0" role="application" aria-label="The triangle of Schmidt probability triples, shaded by the gap; drag the point or use the arrow keys"><svg></svg></div>
+          <div class="seg" role="group" aria-label="Jump to a point">
+            <button type="button" id="tri-centre">Centre</button>
+            <button type="button" id="tri-contact">(2/3, 1/6, 1/6)</button>
+            <button type="button" id="tri-corner">A product (1, 0, 0)</button>
+          </div>
+          <dl class="read" id="tri-read"></dl>
+          <div class="fig" id="v-tri-line" role="img" aria-label="The gap along the line from the centre through a contact to a corner"><svg></svg></div>
+          <p class="cap" id="tri-cap"></p>
+        </div>
+      </div>
+      <div class="claim">
+        <p><span class="tag">Proved here</span>The test: <i>b<sub>n</sub></i>(<i>ρ</i>) = 0 if and only if
+        Σ<sub><i>j</i></sub> <i>W</i><sup>(<i>j</i>)</sup> stays under the cost on every ray of the <i>n</i>-rung support
+        (<span class="nd">mc-ladder</span>, Statement 3a, <i>accepted</i>; the necessity is Pomeransky 2003, §IV, at a fixed state, cited; the
+        route by uniqueness of the plane is new). The qutrit inequality, with equality exactly at the centre and the
+        three permutations of (2/3, 1/6, 1/6), and so the mean-field price 2(log₂3 − 1/3) for two copies: Statement 12, <i>accepted</i>.</p>
+        <p><span class="tag weak">Numerical</span><span id="tri-search"></span>
+        <span class="tag weak">Open</span>Whether the summed plane stays under the cost of every two-rung ladder here, that is whether <i>b</i><sub>2</sub> = 0 for this state.</p>
+      </div>
+    </section>
+
+    <!-- 6 ──────────────────────────────────────────────────────────────── -->
+    <section class="sec" id="s-lab">
+      <h2><span class="n">6</span>The laboratory</h2>
+      <div class="grid">
+        <div class="prose" id="lab-prose">
+          <p class="lead">To watch binding happen, change the price. With a Rényi entropy in place of the
+          entropy, two copies of one simple state can be priced exactly, and binding arrives by a jump.</p>
+          <p>The <i>Rényi entropy of order p</i> weighs the Schmidt weights by their <i>p</i>-th powers: order 1 is the
+          ordinary entropy, large orders look only at the largest weight. The state is the antisymmetric state of
+          two <i>d</i>-level systems, “one fermion pair in <i>d</i> modes”. Every pure state of its support is a sum of
+          singlets, so one copy costs exactly one bit at every order.</p>
+          <p>Two copies have two candidates. Mean field puts a singlet on each rung: two bits at every order. The
+          other vector puts a maximally entangled pair <i>along</i> each leg, Alice’s two sites with each other and
+          Bob’s with each other, and makes each rung antisymmetric. Its sites are maximally mixed, so it pays more on
+          site; its two sites are correlated, and that pays back more. Its price falls with the order and crosses
+          two bits at an order <i>p</i><sub>T</sub>(<i>d</i>).</p>
+          <p>Above <i>p</i><sub>T</sub> two copies made together are strictly cheaper than two made apart. Below it,
+          could a third vector be cheaper still? The searches (dots) found none, and for qutrits up to order 4 it is
+          proved that none exists.</p>
+          <p>Does binding announce itself? Move away from the singlet product: at every finite order the price first
+          rises, and the further the order, the sooner it turns down (lower figure). Only at order ∞ does it fall at once.</p>
+        </div>
+        <div class="demo" id="d-lab">
+          <div class="fig" id="v-lab-pic" role="img" aria-label="Two copies as a two-rung ladder: a singlet on each rung, against a pair along each leg made antisymmetric on each rung"><svg></svg></div>
+          <div class="seg" role="group" aria-label="Local dimension d" id="lab-d"></div>
+          <div class="fig" id="v-lab" role="img" aria-label="Price of two copies against the order p: rung singlets, leg pairs, and the proved interval"><svg></svg></div>
+          <div class="controls">
+            <div class="ctl"><label for="lab-p">Order <i>p</i></label><input type="range" id="lab-p" min="0.25" max="6" step="0.025" value="5"><output id="lab-p-out" for="lab-p"></output></div>
+            <div class="seg" role="group" aria-label="Infinite order"><button type="button" id="lab-inf" aria-pressed="false">Order ∞</button></div>
+          </div>
+          <dl class="read" id="lab-read"></dl>
+          <p class="cap" id="lab-cap"></p>
+          <div class="fig" id="v-lab-near" role="img" aria-label="Price along a family of vectors leaving the singlet product, against the angle, at the chosen order and at order infinity"><svg></svg></div>
+          <p class="cap" id="lab-near-cap"></p>
+        </div>
+      </div>
+      <div class="claim" id="lab-claim">
+        <p><span class="tag">Proved here</span>One copy costs one bit at every order; at order ∞ two copies cost
+        log₂(2<i>d</i>/(<i>d</i> − 1)) (known before; Vollbrecht–Werner, Zhu–Chen–Hayashi); for qutrits two copies cost
+        exactly two bits for every order up to 4, and <i>n</i> copies cost <i>n</i> bits for orders up to 2 (Matsumoto–Yura,
+        Christandl–Schuch–Winter); for every order above <i>p</i><sub>T</sub>(<i>d</i>) two copies bind strictly. The singlet
+        product is a strict local minimum modulo its orbit (the other products of one singlet per rung) at every finite
+        order, with least second derivative <i>p</i>/((<i>p</i> − 1) ln 2) above order 1; at order ∞ it is not a local minimum. Three copies bind at
+        least two thirds as much as two: <i>b</i><sub>3</sub> ≥ (2/3) <i>b</i><sub>2</sub> (<span class="nd">mc-renyi</span>, <i>accepted</i>).</p>
+        <p><span class="tag weak">Numerical</span>Let <i>p</i>* be the infimum of the orders at which two copies bind;
+        <i>p</i>* ≤ <i>p</i><sub>T</sub> is proved, <i>p</i>* = <i>p</i><sub>T</sub> is found by search for <i>d</i> = 3, …, 8, and so is
+        the jump to the leg-pair vector. Equality <i>b</i><sub>3</sub> = (2/3) <i>b</i><sub>2</sub> is a candidate, found by search at
+        <i>d</i> = 3, 4, 5. Two December 2026 manuscripts of X. Wang (not refereed, not verified here) bear on the open
+        cases; nothing on this page rests on them.</p>
+        <p class="false"><span class="tag">A false lead</span>The brief expected the correlation term <i>T</i> to stay
+        positive for every order. It does not: on the house support the vector (|01⟩|01⟩ + |10⟩|10⟩ + |11⟩|11⟩)/√3 has
+        <i>T<sub>p</sub></i> = 0 at <i>p</i> = <span id="lab-T0"></span> and <i>T</i><sub>∞</sub> = <span id="lab-Tinf"></span> bits.
+        The advisor expected a finite order at which the product goes soft here; the lower figure shows there is none.</p>
+      </div>
+    </section>
+
+    <!-- 7 ──────────────────────────────────────────────────────────────── -->
+    <section class="sec" id="s-soft">
+      <h2><span class="n">7</span>Soft or stiff?</h2>
+      <div class="grid">
+        <div class="prose" id="soft-prose">
+          <p class="lead">Could binding creep in, a product preparation sliding into a cheaper one, or must it jump?
+          For the entanglement of formation it must jump, at every fixed number of copies. For a Rényi price it can creep.</p>
+          <p>Why the entropy is stiff: tilting a product by a small angle <i>t</i> towards a new Schmidt component costs about
+          <i>t</i>² log₂(1/<i>t</i>²) bits, and that beats any saving of order <i>t</i>². Tilts that open nothing are controlled by an
+          inequality of Gour and Friedland. So at a product of optimal one-copy states no direction lowers the price
+          to second order.</p>
+          <p>How far away must a cheaper vector be? When every factor is <i>stiff</i> (its price curves upwards in every
+          direction), or every factor is a square invertible matrix on the smallest spaces that hold its support, at least
+          a fixed angle. That angle depends on the number of copies and shrinks as it grows. For two copies it is tiny:
+          <span id="soft-radii"></span>.</p>
+          <p>A Rényi price above order 1 has no logarithm: opening a component costs only order <i>t</i>². The demo is the
+          node’s example on a rank-two support. Above an order <i>p</i>* the price of two copies dips below the
+          mean-field line right next to the product: a soft mode. Mixing a little of the tilted vector into the
+          product preparation then saves bits.</p>
+        </div>
+        <div class="demo" id="d-soft">
+          <div class="fig" id="v-soft" role="img" aria-label="Slack of the tilted two-copy vector against the tilt angle, at the chosen order and at order one"><svg></svg></div>
+          <div class="controls">
+            <div class="ctl"><label for="soft-p">Order <i>p</i></label><input type="range" id="soft-p" min="0.5" max="3" step="0.005" value="2"><output id="soft-p-out" for="soft-p"></output></div>
+          </div>
+          <dl class="read" id="soft-read"></dl>
+          <p class="cap" id="soft-cap"></p>
+          <div class="fig" id="v-soft-coef" role="img" aria-label="The coefficient of t squared against the order, for the rank-two example and for two antisymmetric rungs"><svg></svg></div>
+          <p class="cap" id="soft-coef-cap"></p>
+        </div>
+      </div>
+      <div class="claim" id="soft-claim">
+        <p><span class="tag">Proved here</span>For every fixed number of copies, no product of optimal one-copy states has a
+        direction that lowers the entanglement of formation to second order. If every factor is stiff, or every factor is
+        a square invertible matrix on its active spaces, a cheaper vector lies at least a fixed angle from every such
+        product. <b>That angle depends on the number of copies and shrinks as it grows; nothing uniform in the number of
+        copies is proved.</b> Two antisymmetric rungs fit neither hypothesis; there a cheaper vector lies at least
+        <span id="soft-wedge"></span> rad away, for every order from 1 to 2 (<span class="nd">mc-fluct</span>, Statements 2, 3, 3a and 5, <i>accepted</i>; the second-order inequality is
+        Gour–Friedland’s, in the form of Ruskai–Yard). For Rényi prices: the rank-two example binds arbitrarily close to
+        the product for every order from <i>p</i>* to <i>p</i>₀ = <span id="soft-p0"></span>, and below <i>p</i>* the products are strict
+        local minima (Statement 4).</p>
+        <p><span class="tag weak">Numerical</span>The two-copy angles quoted in the text (<span class="nd">runs/mc-fluct</span>).</p>
+        <p><span class="tag weak">Open</span>A positive angle at optimal one-copy states that are flat and not square
+        invertible, for example with unequal active dimensions on the two sides. Hastings’ setting is among them.</p>
+        <p class="false"><span class="tag">A false lead</span>The brief expected every new Schmidt component to cost
+        logarithmically. A tilt that opens a component only at second order, with weight about <i>t</i>⁴/4, has no
+        logarithm at order <i>t</i>² (Statement 2).</p>
+      </div>
+    </section>
+
+    <!-- 8 ──────────────────────────────────────────────────────────────── -->
+    <section class="sec" id="s-two">
+      <h2><span class="n">8</span>Two large numbers</h2>
+      <div class="grid">
+        <div class="prose">
+          <p class="lead">There are two ways to make a system large: more bosons per site, <i>N</i>, or more
+          sites, <i>n</i>. In <i>N</i> mean field is exact; in <i>n</i> it is not; and the two limits do not commute.</p>
+          <p>The earlier waves of this project read the price of one copy as the ground energy of <i>N</i>
+          bosons: Alice measures the permutation symmetry type of her <i>N</i> particles, and the
+          logarithm of its dimension, divided by <i>N</i>, is her <i>yield</i>. As <i>N</i> grows the least
+          yield tends to <i>E</i><sub>F</sub> (<span class="nd">bo-formation</span>, <i>accepted</i>). Put <i>n</i> sites
+          under each boson and both numbers are large at once.</p>
+          <p>The yield per boson is at most about ½ log₂<i>N</i> per block whatever the state. So the order matters:
+          bosons first, then sites, gives <i>E</i><sub>C</sub>; sites first gives 0. In between, with
+          log₂<i>N</i> ≈ <i>γ</i>·<i>n</i>, a pure state of entanglement <i>S</i> gives min(<i>S</i>, <i>γ</i>/2) per site.</p>
+        </div>
+        <div class="demo" id="d-two">
+          <div class="fig" id="v-two" tabindex="0" role="application" aria-label="The plane of sites n against log2 of the boson number; drag the point or use the arrow keys"><svg></svg></div>
+          <div class="controls">
+            <div class="ctl"><label for="two-S">Entanglement <i>S</i> of the pure rung</label><input type="range" id="two-S" min="0.05" max="1" step="0.01" value="1"><output id="two-S-out" for="two-S"></output></div>
+          </div>
+          <dl class="read" id="two-read"></dl>
+          <p class="cap" id="two-cap"></p>
+          <div class="fig" id="v-src" role="img" aria-label="Distillation rate of two-boson blocks for a mixture of two sources, against the mixing weight"><svg></svg></div>
+          <div class="controls">
+            <div class="ctl"><label for="src-l">Weight of the Bell source <i>λ</i></label><input type="range" id="src-l" min="0" max="1" step="0.001" value="0.5"><output id="src-l-out" for="src-l"></output></div>
+          </div>
+          <p class="cap" id="src-cap"></p>
+        </div>
+      </div>
+      <div class="claim">
+        <p><span class="tag">Proved here</span>The two orders of limits and the crossover min(<i>S</i>, <i>γ</i>/2) for pure
+        states (<span class="nd">bo-limits</span>, Statements 2–3, <i>accepted</i>). In the smaller space with
+        <i>N</i> bosons at each site separately, the least joint yield tends to <i>n</i>·<i>E</i><sub>F</sub>,
+        and the joint yield never exceeds the sum of the site yields, as an operator inequality
+        (<span class="nd">mc-bosons</span>, Statements 2–3, <i>accepted</i>; the inequality itself is Christandl–Mitchison, Eq. (37), cited).
+        <span id="two-bosons"></span></p>
+        <p><span class="tag">Proved here</span>For distillation, the rate guaranteed for <i>every</i> source with a given
+        one-boson state needs exponentially many bosons to reach the cost at mixed states of the house
+        example off its axis; a chosen source reaches it with two bosons at every <i>n</i>
+        (<span class="nd">sh-rates-2</span>, Statement 6, <i>accepted</i>). The lower plot computes that source.</p>
+        <p class="false"><span class="tag">A false lead</span>The first version of <span class="nd">sh-rates</span> claimed the exponential
+        boson number for each source. The reviewer’s counterexample is the lower plot: at <i>s</i> = ½ a two-boson
+        Bell-product source distils <span id="two-bell"></span> per use per boson, above <i>E</i><sub>C</sub> = <span id="two-ec"></span>.</p>
+      </div>
+    </section>
+
+    <!-- 9 ──────────────────────────────────────────────────────────────── -->
+    <section class="sec" id="s-chain">
+      <h2><span class="n">9</span>The infinite chain</h2>
+      <div class="grid">
+        <div class="prose">
+          <p class="lead">On an infinite ladder of copies, the least average entropy density over all
+          preparations is the entanglement cost, and almost every draw of every preparation has density at
+          least that.</p>
+          <p>A preparation of the infinite product state draws an infinite pure ladder. Its <i>entropy density</i>
+          is the entropy of Alice’s part of a long window of rungs, divided by the length; take the largest
+          limit point as the window grows.</p>
+          <p>Which windows? The demo shows why it matters. Here Bob’s qubits are all |0⟩ and Alice’s qubits
+          are paired by random Bell states, so the cost is 0. With <i>reflected</i> pairs (site <i>j</i> with
+          site 1 − <i>j</i>) a one-sided window cuts every pair, a full bit per site, while a centred window
+          cuts none. With pairs in <i>shells</i> of sizes 1, 3, 9, 27, … the centred density swings between 0 and ½
+          as the window grows.</p>
+        </div>
+        <div class="demo" id="d-chain">
+          <div class="seg" role="group" aria-label="How Alice's qubits are paired">
+            <button type="button" id="ch-shell" aria-pressed="true">Shells of 1, 3, 9, …</button>
+            <button type="button" id="ch-reflect" aria-pressed="false">Reflected pairs</button>
+          </div>
+          <div class="seg" role="group" aria-label="Which window">
+            <button type="button" id="ch-centred" aria-pressed="true">Centred window</button>
+            <button type="button" id="ch-onesided" aria-pressed="false">One-sided window</button>
+          </div>
+          <div class="fig" id="v-chain" role="img" aria-label="Alice's qubits on a line, pairs drawn as arcs, the window shaded, cut pairs in the accent"><svg></svg></div>
+          <div class="controls">
+            <div class="ctl"><label for="ch-m">Window radius <i>m</i></label><input type="range" id="ch-m" min="1" max="243" step="1" value="17"><output id="ch-m-out" for="ch-m"></output></div>
+          </div>
+          <div class="fig" id="v-chain-plot" role="img" aria-label="Entropy density of the window against its radius"><svg></svg></div>
+          <p class="cap" id="ch-cap"></p>
+        </div>
+      </div>
+      <div class="claim">
+        <p><span class="tag">Proved here</span><i>E</i><sub>C</sub> is the least mean upper entropy density over
+        all preparations of the infinite product state; one pure preparation attains it with an ordinary
+        limit; and in every preparation almost every draw has upper density at least <i>E</i><sub>C</sub>
+        (<span class="nd">mc-infinite</span>, Statement 2, <i>accepted</i>; the finite form is Hayden, Horodecki and Terhal
+        2001, Theorem 1, cited). The shell pairing and its densities: the same node, counted in the text and checked by
+        enumeration in review.</p>
+        <p class="false"><span class="tag">A false lead</span>The brief expected a boundary term to be small. False: reflected pairs make a
+        one-sided window pay a full bit per site at zero cost.</p>
+      </div>
+    </section>
+
+    <!-- 10 ─────────────────────────────────────────────────────────────── -->
+    <section class="sec" id="s-fail">
+      <h2><span class="n">10</span>Where mean field fails</h2>
+      <div class="grid">
+        <div class="prose">
+          <p class="lead">For some states mean field is not exact: preparing two copies together is strictly
+          cheaper than one at a time. No demo can compute such a state; here is how one is built.</p>
+          <p>Hastings (2008) found two channels whose joint minimum output entropy is below the sum of
+          their separate minima. Shor (2003) had shown that this is equivalent to two states
+          <i>α</i>, <i>β</i> with <i>E</i><sub>F</sub>(<i>α</i> ⊗ <i>β</i>) &lt; <i>E</i><sub>F</sub>(<i>α</i>) +
+          <i>E</i><sub>F</sub>(<i>β</i>); call the deficit Δ &gt; 0.</p>
+          <p>To get identical copies, mix: with probability <i>p</i> prepare <i>α</i>, otherwise <i>β</i>,
+          and give Alice a flag that records which. Two copies of this one state <i>ω</i> show the flag word
+          <i>αα</i>, <i>αβ</i>, <i>βα</i> or <i>ββ</i>. The unlike words save Δ each.</p>
+        </div>
+        <div class="demo" id="d-fail">
+          <div class="fig" id="v-flags" role="img" aria-label="The four flag words of two copies, with their probabilities; the unlike words carry the saving"><svg></svg></div>
+          <div class="controls">
+            <div class="ctl"><label for="fl-p">Probability <i>p</i> of <i>α</i></label><input type="range" id="fl-p" min="0" max="1" step="0.01" value="0.5"><output id="fl-p-out" for="fl-p"></output></div>
+          </div>
+          <dl class="read" id="fl-read"></dl>
+          <p class="cap" id="fl-cap"></p>
+          <table class="sizes" id="v-sizes">
+            <caption><b>Known sizes.</b> Quoted from <span class="nd">mc-meanfield</span> and the papers it cites, not computed here. None is a least size.</caption>
+            <thead><tr><th scope="col">Construction</th><th scope="col">Status</th><th scope="col">Size</th></tr></thead>
+            <tbody>
+              <tr><td>Hastings 2008, random unitaries; bounds of Fukuda, King and Moser, Prop. 3</td><td>refereed; random</td><td>fewer than 3.9·10<sup>4</sup> terms; matrix size below 7.8·10<sup>32</sup> (each bounded separately)</td></tr>
+              <tr><td>Belinschi, Collins and Nechita 2013, Thms. 1.2 and 6.3</td><td>refereed; random, asymptotic</td><td>output size 183</td></tr>
+              <tr><td>Leung, Lovitz, Nechita and Wu 2026, Prop. VI.1</td><td>preprint, not refereed, not verified here</td><td>output size 182</td></tr>
+              <tr><td>Shou and Gorshkov 2026, Thm. 1.1</td><td>preprint, not refereed, proof not verified here; by formula</td><td>output 2<sup>32</sup>; input 3·2<sup><i>E</i></sup>, <i>E</i> = <span id="fl-E"></span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="claim">
+        <p><span class="tag">Proved here</span>The flag formula <i>b</i><sub>2</sub>(<i>ω<sub>p</sub></i>) =
+        <i>p</i>²<i>b</i><sub>2</sub>(<i>α</i>) + (1−<i>p</i>)²<i>b</i><sub>2</sub>(<i>β</i>) + <i>p</i>(1−<i>p</i>)Δ
+        (<span class="nd">mc-ladder</span>, Statement 5, <i>accepted</i>), and with it, unconditionally,
+        <i>b</i> ≥ <i>b</i><sub>2</sub> ≥ Δ/4 &gt; 0 for a fair flag: mean field fails strictly on a complete graph of sites
+        (<span class="nd">mc-meanfield</span>, Statement 4, <i>accepted</i>; its inputs are Hastings, Theorem 1, and Shor, Theorem 1, both refereed and cited).
+        Additivity of formation on copies of <i>ρ</i> is the same statement as exactness of mean field (<span class="nd">mc-ladder</span>, Statement 4).</p>
+        <p><span class="tag weak">Conditional</span>A state given by a formula: from the September 2026 preprint of Shou
+        and Gorshkov (Theorem 1.1, not refereed, proof not verified here), <span class="nd">mc-meanfield</span> Statement 5 gives a
+        two-copy saving above 2<sup>−<span id="fl-exp"></span></sup> bits. Nobody can write down its optimal preparation.</p>
+        <p><span class="tag weak">Where else</span>Zero binding is known on pure and separable states, on
+        supports where tracing out Bob destroys entanglement (the house example among them; Vidal, Dür and Cirac), and on antisymmetric
+        supports (Matsumoto and Yura), all cited in <span class="nd">mc-ladder</span>, Statement 6. For all two-qubit states it is the claim of a
+        preprint: <i>for two qubits, formation is additive with any finite-dimensional partner, so entanglement cost equals Wootters’ formation;
+        this is the claim of the preprint of Dong, Song, Ye, Adesso and Wang (arXiv:2611.40180, not refereed); our referee checked its proof step by step and found no gap,
+        with two published inputs checked only numerically.</i></p>
+        <p><span class="tag weak">The user’s conjecture</span>“Hastings counterexample could be interpreted as saying that large-N
+        limit is <i>not</i> mean field (for certain systems).” In its true strength: what is proved is that additivity of formation is
+        equivalent to exactness of mean field on the ladder, and that mean field fails strictly for some states, already at two sites.
+        The failure lives in the number of sites <i>n</i>; in the number of bosons <i>N</i> mean field is exact (§8).</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div>
+      <h3>How this page was made</h3>
+      <p>Every number on the page is either computed in your browser from a formula of the cited node, or
+      read from a run file of the repository, embedded when the page was built. The maths lives in modules
+      with no drawing code; each is tested against the run files or exact values (<span class="nd">test/manycopy/</span>). Statuses are those of
+      <span class="nd">dag.md</span> on 11 December 2026: <i>accepted</i> means accepted by a reviewer of the other
+      provider. Entropies are in bits.</p>
+      <p id="foot-data"></p>
+    </div>
+    <div>
+      <h3>Words used</h3>
+      <p><i>Rung</i>: one copy, the pair <i>A<sub>j</sub>B<sub>j</sub></i>. <i>Preparation</i>: a law on pure
+      states with the right average. <i>Product preparation</i> (mean field): every atom a product over rungs.
+      <i>Binding energy</i>: <i>b</i> = <i>E</i><sub>F</sub> − <i>E</i><sub>C</sub>, and <i>b<sub>n</sub></i> =
+      <i>E</i><sub>F</sub> − <i>E</i><sub>F</sub>(<i>ρ</i><sup>⊗<i>n</i></sup>)/<i>n</i>.</p>
+    </div>
+  </footer>
+</div>
+<script type="module" src="js/app.mjs"></script>
+</body>
+</html>

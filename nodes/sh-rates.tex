@@ -1,4 +1,4 @@
-\nodehead{sh-rates-2}{Three rates of a condensate source; distillation from copies is not a roof}{draft}
+\nodehead{sh-rates-2}{Three rates of a condensate source; distillation from copies is not a roof}{accepted}
   {\texttt{bo-schur}, Statement~1 (yield on one condensate) and the decomposition before it (the
   type measurement); \texttt{bo-formation}, Statement (Eqs.\ bof-block, bof-limit), its paragraph
   ``Why $d_A\le d_B$ is no loss'', and its Corollary (uniform rate in $u=(\log_2N/(N-1))^{1/3}$);
@@ -953,7 +953,6 @@ suffices for the infimum over condensate sources; on correlated supports (vi)--(
 $d(\rho)=S(\rho_B)-S(\rho)$.
 
 \paragraph{Check.}
-\begin{sloppypar}
 \texttt{test/sh-rates/check\_sh-rates.py} writes \texttt{scratch/sh-rates/check\_sh-rates.json}, or with
 \texttt{--write-runs} \texttt{runs/sh-rates/check\_sh-rates.json} (command, commit, seed $20261208$,
 tolerance $10^{-12}$; all assertions pass, about twenty-five seconds under \texttt{bin/light});
@@ -1020,7 +1019,6 @@ $0.3545789027$ per use per particle; the Bell-product source at $(n,N)=(1,2),(1,
 $1-h_2(\tfrac14)/N$ to $10^{-9}$. At $n=2$, $N=2$, the source with the degenerate pair $+-,-+$ replaced by its
 normalised sum and difference has mean $\rho_s^{\otimes2}$ (to $10^{-15}$) and rate $0.5683704959$ per use per
 particle, against $0.5943609378$ for the product eigenbasis. All numbers are floating-point (numerical) except those marked exact.
-\end{sloppypar}
 
 \begin{remark}[Closest prior results, and what is new]
 Matsumoto (2007), Thms.~5 and~9, give the cost and the distillable entanglement of any sequence of
@@ -1143,8 +1141,6 @@ The other sources were already on disk, in the folders
 \item \texttt{hayden-2000-entanglement-cost-quant-ph-0008134} (Hayden--Horodecki--Terhal),
 \item \texttt{vidal-2001-entanglement-cost-mixed-quant-ph-0112131} (Vidal--D\"ur--Cirac).
 \end{itemize}
-\begin{sloppypar}
 Hastings (\texttt{hastings-2008-superadditivity-\allowbreak0809.3972}) and Shor
 (\texttt{shor-2003-additivity-\allowbreak quant-ph-0305035}) enter only through \texttt{sh-reference.md}; this node
 has not read them.
-\end{sloppypar}

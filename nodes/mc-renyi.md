@@ -2,7 +2,7 @@
 id: "mc-renyi"
 title: "The laboratory: Rényi costs on the antisymmetric subspace"
 status: "accepted"
-status_note: "(round 2: revised after the round-1 review, reviews/mc-renyi.md; response in reviews/mc-renyi-response.md)"
+status_note: "Accepted in round 2 on 2026-12-11 (reviews/mc-renyi.md), with the listed wording applied; response to round 1 in reviews/mc-renyi-response.md"
 depends: "Brief waves/wave-06.md (notation). [sh-reference]{.node} (the identical-copies picture, for contrast). [mc-fluct]{.node}, Statement 5 (the same stiffness, and the instability at infinite order). Vollbrecht–Werner §IV.A, eqs. (38)–(41), and eqs. (69)–(71); Grudka–Horodecki–Pankowski eqs. (5)–(12), Prop. 1, Lemma 1; Werner–Holevo eqs. (6)–(13); Christandl–Schuch–Winter Lemmas 7–9, 17–18, Corollaries 3, 10, 11, §V; Matsumoto–Yura Lemmas 1–3; Zhu–Chen–Hayashi eqs. (66)–(70), Prop. 21; Gour–Kemp Theorem 1 (all read locally in refs/)."
 source: "nodes/mc-renyi.md"
 ---
