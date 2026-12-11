@@ -7,6 +7,8 @@ status: "exploration; nothing here is accepted; every claim carries its own mark
 
 ## Unfinished {.unnumbered}
 
+**Added by the advisor, 2026-12-11, after `mc-largen` was accepted.** Prediction 5 in its unrestricted form is refuted: at the qubit half fraction the planar one-copy minimum of a Haar support is zero while the flat state has cost at least 0.019953 ([mc-largen]{.node}, Statements 1–2). Its restriction to the regime where the Bell vector saves an order-one amount is undecided. Its symmetric part is where the question now stands: an irreducible group of local unitaries carries a channel saving to the product target without dilution, but fixed-count sets of Weyl unitaries lose the saving to inputs that are not stabiliser states ([mc-largen]{.node}, Statements 7–9 and its second review).
+
 What is missing: Prediction 5 is untested (Section 6). Prediction 1 is tested only in its
 finite-size form. The proof sketches in Section 3 are outlines, not proofs. Nothing here has been
 reviewed.
