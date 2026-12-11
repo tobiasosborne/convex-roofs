@@ -13,7 +13,9 @@ Quota before dispatch, 2026-12-11 15:05Z: Claude go (weekly 28 % used, 41.5 % el
 | 15:15 | finish `sh-rates` | `sh-rates-finish.md` | Claude, claude-opus-5-5, high | cb25705b-8e14-4092-a6e6-210837e11172 | delivered 14:28 (one false sentence, `D = √2·d_B`; three gaps closed; new Statement 6) |
 | 15:40 | author `mc-fluct` (added after the user's remark on fluctuations) | `mc-fluct.md` | Codex, gpt-6.2-astra, xhigh | 2cb7fb4d-dc9b-4b2e-b576-8c5f48ed2ae2 (prefix `…mcp%3A024abc81-8f19-4337-ae53-bee624a7d4b3%3Adelegate-task%3A`) | delivered 14:42 (nine statements, 11 tests; the lead of a finite Rényi stability threshold false) |
 | 15:40 | steer to `mc-renyi`: local stability of the product minimum against `p`, threshold, jump or continuous | (message in its thread) | — | — | delivered |
-| 16:00 | review `mc-ladder` r1 | `review-mc.md` | Claude, claude-opus-5-5, high | (see thread list) | running |
+| 14:00 | review `mc-ladder` r1 | `review-mc.md` | Claude, claude-opus-5-5, high | 590a7cb8-1100-4eac-8eed-7dfca2457d1e | **FIX NEEDED** 14:49: no false statement, three majors (preprints cited as established, one with an AI-developed proof; prior work not named; example (c) not a real search) |
+| 14:52 | `mc-ladder` round-2 revision | (message to the author's thread d1b3875a…) | Codex, gpt-6.2-astra | same thread | running |
+| 14:52 | referee the two-qubit preprints (Dong et al., Fang) | `referee-dong.md` | Claude, claude-opus-5-5, xhigh | (see thread list) | running |
 | 14:30 | review `mc-bosons` r1 | `review-mc.md` | Claude, claude-opus-5-5, high | 4de4b190-504f-4782-b9c9-bb87d4144912 | **ACCEPT** 14:47, nine minors |
 | 14:49 | `mc-bosons`: author applies the nine minors | (message to the author's thread 8d27d645…) | Codex, gpt-6.2-astra | same thread | running |
 
