@@ -1,0 +1,5 @@
+632a1e3
+Command from repository root: bin/light -- .venv/bin/python -I -B -m pytest -q -p no:cacheprovider test/mc-infinite
+Exact finite checks, enumerated cases, no randomness or tolerance. Source: test/mc-infinite/test_window.py
+...                                                                      [100%]
+3 passed in 0.61s
