@@ -36,6 +36,11 @@ Questions.
   I. (round 2) Statement 7: D(rho||Delta rho) = S(rho_B) - S(rho) on the logical ball of
      W, and F(|x|) >= hashing value on a grid of the disc.
   J. (round 2) Statement 6(vi): the random-phase source, its spectrum and entropy bounds.
+  K. (restatement sh-rates-2) Statement 6(ix): at s = 1/2 two two-boson sources of rho_s,
+     the Bell source (rate 1 - h2(1/4)/2 per particle) and the flat source (rate
+     (1 + h2(1/8) - h2(3/8))/2), exact at n = 1; the mixture reaching F(1/2); the n-use
+     tensor construction; the Bell source at N bosons. I also checks the derivative identity
+     behind the strictness proof of Statement 7.
   H. (wave 6) On the circle and Statement 6: log2(N+1) <= log2 D with
      rb-formation's D = (j*+1)(N+1-j*); the per-use window bound
      log2(e(1 + min(r^n, r_min^{2n})/N))/n at r = r_min = 2 for N = 2^n, 4^n,
@@ -574,8 +579,27 @@ def part_i(trials=200, grid=81, seed=SEED):
                 gaps_x0 = max(gaps_x0, abs(gap))
             elif abs(x) >= 0.05 and m <= 0.999:
                 min_gap = gap if min_gap is None else min(min_gap, gap)
+    # (c) the strictness proof (restatement): with c = sqrt(x^2+y^2), r = sqrt(c^2+z^2),
+    # H(u) = h2((1+u)/2), d(z) = H(z) - H(r) has d'(z) = (z/ln2)(atanh(r)/r - atanh(z)/z),
+    # and d = F(c) at the pure end z = sqrt(1-c^2). Symbolic derivative, evaluated at points.
+    zs, cs = sp.symbols('z c', positive=True)
+    Hs = lambda u: -((1 + u) / 2) * sp.log((1 + u) / 2, 2) - ((1 - u) / 2) * sp.log((1 - u) / 2, 2)
+    rs = sp.sqrt(cs ** 2 + zs ** 2)
+    dd = sp.diff(Hs(zs) - Hs(rs), zs)
+    claim = zs / sp.log(2) * (sp.atanh(rs) / rs - sp.atanh(zs) / zs)
+    worst_d = 0.0
+    for _ in range(50):
+        c0 = 0.02 + 0.96 * rng.random()
+        z0 = (0.01 + 0.98 * rng.random()) * sqrt(1 - c0 * c0)
+        a = float(dd.subs({zs: z0, cs: c0}))
+        b = float(claim.subs({zs: z0, cs: c0}))
+        assert b > 0
+        worst_d = max(worst_d, abs(a - b))
+        zmax = sqrt(1 - c0 * c0)
+        assert abs(h2((1 + zmax) / 2) - 0.0 - F(c0)) < 1e-12
+    assert worst_d < 1e-10
     return dict(max_abs_error_relent_identity=worst, max_abs_gap_on_x0=gaps_x0,
-                min_gap_off_diameter=min_gap, grid=grid)
+                min_gap_off_diameter=min_gap, grid=grid, max_abs_error_derivative_identity=worst_d)
 
 
 # ---------------------------------------------------------------- Part J
@@ -660,6 +684,130 @@ def part_j(cases=((1, 1), (1, 2), (1, 3), (2, 2), (1, 4)), seed=SEED):
     return rows
 
 
+# ---------------------------------------------------------------- Part K
+def _H(p):
+    p = np.asarray(p, float)
+    p = p[p > 1e-15]
+    return float(-(p * np.log2(p)).sum())
+
+
+def _corr_state(atoms, n, N):
+    """Emitted N-particle state of a source whose atoms are product rays over n uses.
+
+    Everything lives on a correlated support span{|u>|u>}, so a ray of one pair is a vector of
+    C^2 (coefficients of |00>, |11>), a ray of one particle is a vector of (C^2)^{(x)n}, and the
+    N-particle state is a matrix on (C^2)^{(x)nN} in the basis |u>|u>. Bob's state is its
+    diagonal; partial traces over whole particles are ordinary partial traces in this basis.
+    atoms: list of (weight, [vectors of C^2, one per use]).
+    """
+    dim = 2 ** (n * N)
+    G = np.zeros((dim, dim))
+    for w, vs in atoms:
+        v = vs[0]
+        for u in vs[1:]:
+            v = np.kron(v, u)
+        big = v
+        for _ in range(N - 1):
+            big = np.kron(big, v)
+        G += w * np.outer(big, big)
+    return G
+
+
+def _dvalue(G):
+    """Statement 7 on a correlated support: E_D = D_-> = H(diag G) - S(G), in bits."""
+    return _H(np.diag(G)) - _H(np.linalg.eigvalsh((G + G.T) / 2))
+
+
+def part_k(ns=(1, 2, 3), bell_cases=((1, 2), (1, 4), (2, 4), (1, 8), (3, 2))):
+    """Statement 6(ix) (restatement): a chosen source reaches E_C at two bosons for every n.
+
+    rho_s at s = 1/2 on W. Bell source: draw Phi+ (weight 3/4) or Phi- (1/4). Flat source: the
+    two rays psi_{1,2} of Statement 5, step <1>1, weight 1/2 each. Exact (sympy) at n = 1, N = 2:
+    both have mean rho_s; Bell: spectrum (3/4, 1/4), Bob diagonal uniform, rate per particle
+    1 - h2(1/4)/2; flat: spectrum (5/8, 3/8), Bob diagonal (7,1,1,7)/16, rate
+    (1 + h2(1/8) - h2(3/8))/2. Numerical: the mixing weight lambda* at which the rate is F(1/2)
+    (bisection, after checking the bracket), the n-use tensor construction at n in ns (marginal
+    rho_s^{(x)n}, rate per use per particle = F(1/2)), and the Bell source at (n, N): rate per
+    use per particle 1 - h2(1/4)/N, so along N = 2^n it tends to one ebit.
+    """
+    s_ = sp.Rational(1, 2)
+    t = (1 - sp.sqrt(1 - s_ ** 2)) / 2
+    bp = sp.Matrix([1, 1]) / sp.sqrt(2)
+    bm = sp.Matrix([1, -1]) / sp.sqrt(2)
+    p1 = sp.Matrix([sp.sqrt(1 - t), sp.sqrt(t)])
+    p2 = sp.Matrix([sp.sqrt(t), sp.sqrt(1 - t)])
+    rho = sp.Matrix([[s_ * 0 + sp.Rational(1, 2), s_ / 2], [s_ / 2, sp.Rational(1, 2)]])
+
+    def two(v):
+        w = sp.Matrix(sp.kronecker_product(v, v))
+        return w * w.T
+
+    mean_bell = sp.Rational(3, 4) * bp * bp.T + sp.Rational(1, 4) * bm * bm.T
+    mean_flat = (p1 * p1.T + p2 * p2.T) / 2
+    assert sp.simplify(mean_bell - rho) == sp.zeros(2, 2)
+    assert sp.simplify(mean_flat - rho) == sp.zeros(2, 2)
+    GB = sp.Rational(3, 4) * two(bp) + sp.Rational(1, 4) * two(bm)
+    GF = (two(p1) + two(p2)) / 2
+    lam = sp.symbols('lam')
+    evB = sorted([sp.nsimplify(sp.simplify(e)) for e, m in GB.eigenvals().items() for _ in range(m)])
+    evF = sorted([sp.nsimplify(sp.simplify(e)) for e, m in GF.eigenvals().items() for _ in range(m)])
+    diagB = [sp.simplify(GB[i, i]) for i in range(4)]
+    diagF = [sp.simplify(GF[i, i]) for i in range(4)]
+    assert evB == [0, 0, sp.Rational(1, 4), sp.Rational(3, 4)], evB
+    assert evF == [0, 0, sp.Rational(3, 8), sp.Rational(5, 8)], evF
+    assert diagB == [sp.Rational(1, 4)] * 4
+    assert diagF == [sp.Rational(7, 16), sp.Rational(1, 16), sp.Rational(1, 16), sp.Rational(7, 16)]
+    assert sp.simplify((p1.T * p2)[0] - s_) == 0      # overlap of the two flat rays = s
+    rate_bell = 1 - h2(0.25) / 2
+    rate_flat = (1 + h2(1 / 8) - h2(3 / 8)) / 2
+    target = F(0.5)
+    assert rate_flat < target < rate_bell
+    # numerical sources at n = 1, N = 2 reproduce the exact values
+    nb = [np.array([1, 1]) / sqrt(2), np.array([1, -1]) / sqrt(2)]
+    tf = float(t)
+    nf = [np.array([sqrt(1 - tf), sqrt(tf)]), np.array([sqrt(tf), sqrt(1 - tf)])]
+    one_atoms = lambda L: [(L * 0.75, nb[0]), (L * 0.25, nb[1]), ((1 - L) / 2, nf[0]), ((1 - L) / 2, nf[1])]
+    rate1 = lambda L: _dvalue(_corr_state([(w, [v]) for w, v in one_atoms(L)], 1, 2)) / 2
+    assert abs(rate1(1.0) - rate_bell) < TOL and abs(rate1(0.0) - rate_flat) < TOL
+    lo, hi = 0.0, 1.0
+    for _ in range(200):
+        mid = (lo + hi) / 2
+        if rate1(mid) < target:
+            lo = mid
+        else:
+            hi = mid
+    lam_star = (lo + hi) / 2
+    rows = []
+    rho_n = np.array([[0.5, 0.25], [0.25, 0.5]])
+    for n in ns:
+        atoms = []
+        for combo in itertools.product(one_atoms(lam_star), repeat=n):
+            w = float(np.prod([c[0] for c in combo]))
+            atoms.append((w, [c[1] for c in combo]))
+        G = _corr_state(atoms, n, 2)
+        d = 2 ** n
+        marg = np.trace(G.reshape(d, d, d, d), axis1=1, axis2=3)
+        rn = rho_n
+        for _ in range(n - 1):
+            rn = np.kron(rn, rho_n)
+        err = float(np.max(np.abs(marg - rn)))
+        rate = _dvalue(G) / (2 * n)
+        assert err < 1e-12 and abs(rate - target) < 1e-9, (n, err, rate, target)
+        rows.append(dict(n=n, N=2, marginal_error=err, rate_per_use_per_particle=rate))
+    bell = []
+    for (n, N) in bell_cases:
+        atoms = []
+        for combo in itertools.product([(0.75, nb[0]), (0.25, nb[1])], repeat=n):
+            atoms.append((float(np.prod([c[0] for c in combo])), [c[1] for c in combo]))
+        G = _corr_state(atoms, n, N)
+        rate = _dvalue(G) / (n * N)
+        assert abs(rate - (1 - h2(0.25) / N)) < 1e-9
+        bell.append(dict(n=n, N=N, rate_per_use_per_particle=rate, formula=1 - h2(0.25) / N))
+    return dict(s=0.5, rate_bell_N2=rate_bell, rate_flat_N2=rate_flat, target_F=target,
+                exact="spectra (3/4,1/4), (5/8,3/8); Bob diagonals uniform, (7,1,1,7)/16; means = rho_s",
+                lambda_star=lam_star, tensor_rows=rows, bell_rows=bell)
+
+
 def main():
     try:
         rev = subprocess.run(["git", "rev-parse", "--short", "HEAD"],
@@ -682,6 +830,7 @@ def main():
         H_circle_blocks=part_h(),
         I_hashing_on_W=part_i(),
         J_random_phase_source=part_j(),
+        K_two_boson_sources=part_k(),
     )
     OUT = OUT_RUNS if "--write-runs" in sys.argv[1:] else OUT_SCRATCH
     result["output"] = OUT
@@ -726,6 +875,13 @@ def main():
         print("J n=%d N=%d marg err %.1e spec err %.1e S(G)=%.6f >= %.6f; S(G_B)=%.6f <= %.6f; ED/use <= %.6f <= %.6f (d=%.6f)"
               % (r["n"], r["N"], r["err_marginal"], r["err_spectrum"], r["S_G"], r["NnS_minus_log2Nfact"],
                  r["S_GB"], r["NnS_B"], r["ED_upper_per_use"], r["statement6_upper"], r["hashing_d"]))
+    k_ = result["K_two_boson_sources"]
+    print("K rates per particle at n=1,N=2: flat %.8f  target F(1/2) %.8f  Bell %.8f  lambda* %.10f"
+          % (k_["rate_flat_N2"], k_["target_F"], k_["rate_bell_N2"], k_["lambda_star"]))
+    for r in k_["tensor_rows"]:
+        print("K n=%d N=2 marginal err %.1e rate/use/particle %.10f" % (r["n"], r["marginal_error"], r["rate_per_use_per_particle"]))
+    for r in k_["bell_rows"]:
+        print("K Bell n=%d N=%d rate/use/particle %.8f = 1-h2(1/4)/N %.8f" % (r["n"], r["N"], r["rate_per_use_per_particle"], r["formula"]))
     print("all checks passed; wrote", OUT)
 
 

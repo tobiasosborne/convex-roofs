@@ -1,4 +1,4 @@
-\nodehead{sh-rates}{Three rates of a condensate source; distillation from copies is not a roof}{draft}
+\nodehead{sh-rates-2}{Three rates of a condensate source; distillation from copies is not a roof}{draft}
   {\texttt{bo-schur}, Statement~1 (yield on one condensate) and the decomposition before it (the
   type measurement); \texttt{bo-formation}, Statement (Eqs.\ bof-block, bof-limit), its paragraph
   ``Why $d_A\le d_B$ is no loss'', and its Corollary (uniform rate in $u=(\log_2N/(N-1))^{1/3}$);
@@ -22,6 +22,8 @@
   Matsumoto--Hayashi 2005, Eqs.~(5)--(6);
   Dong--Song--Ye--Adesso--Wang, arXiv:2611.40180 (preprint), Thm.~1 and Eqs.~(3)--(6)}
 
+\noindent\emph{Restates \texttt{sh-rates} (rejected in round 2 for one false quantifier in Statement~6).}\par\medskip
+
 A source draws a pure state $P$ of a pair of systems $AB$ and then emits $N$ pairs all in
 that one state: the $N$-boson state $\Gamma_N[\mu]=\int P^{\otimes N}\dd\mu(P)$, a mixture of
 condensates. Let the source flip a fair coin between the product ray $\ket{00}$ and the Bell
@@ -36,7 +38,8 @@ uses the mean to give the formation roof an operational form with both limits na
 which order of the limits is needed, shows that distillation from copies of $\rho$
 itself is not a roof, and says how many bosons a block of $n$ uses needs (Statement~6), in
 agreement with \texttt{bo-limits}. On the house example distillation from copies is known exactly
-(Statement~7), and there the bosons are needed in exponential numbers to lift it to formation.
+(Statement~7), and there the minimum over sources needs exponentially many bosons to rise to formation,
+although a chosen source reaches formation with two (Statement~6(ix)).
 
 \hyp{H1}{$A,B$ are finite-dimensional complex Hilbert spaces of positive dimensions
 $d_A,d_B$, and $V\subseteq A\otimes B$ is a subspace of dimension $r\ge1$. A particle is a
@@ -99,10 +102,10 @@ block $\Gamma$, in ebits per block, and $\EF(\Gamma)$ is the formation of one bl
 divided by $N$, per particle.
 \item \emph{One growing block.} For a sequence $\omega_\bullet=(\omega_N)_{N\ge1}$, $\omega_N$ a
 state of $N$ particles: the protocol at index $N$ receives the single state $\omega_N$ and nothing
-else. $E_D^{\rm one}[\omega_\bullet]$ is the supremum of the $R$ with LOCC maps $\Lambda_N$ such that
+else. $E_D^{\rm one}[\omega_\bullet]$ is the supremum of the $R\ge0$ with LOCC maps $\Lambda_N$ such that
 $d_B(\Lambda_N(\omega_N),\Phi_{\lfloor2^{NR}\rfloor})\to0$, and $\EC^{\rm one}[\omega_\bullet]$
-the infimum of the $R$ with LOCC maps $\Lambda_N$ such that
-$d_B(\Lambda_N(\Phi_{\lceil2^{NR}\rceil}),\omega_N)\to0$. These are Matsumoto's $E_d$ and
+the infimum of the $R\ge0$ with LOCC maps $\Lambda_N$ such that
+$d_B(\Lambda_N(\Phi_{\lceil2^{NR}\rceil}),\omega_N)\to0$ ($R=0$ has target $\Phi_1$, a product). These are Matsumoto's $E_d$ and
 $E_c$ of a sequence (his Sec.~2 and the proofs of his Lemmas~4 and~7; he writes $n$ for our $N$ and
 asks for fidelity tending to one).
 \end{itemize}
@@ -289,8 +292,8 @@ Under \usehyp{H1}--\usehyp{H2}, for the sequence $\Gamma_\bullet[\mu]=(\Gamma_N[
 Here the \emph{essential infimum} is the largest $c$ with $s(P)\ge c$ for $\mu$-almost every $P$,
 and the essential supremum the least $c$ with $s(P)\le c$ almost surely (dictionary). Since $s$
 is continuous, they are the least and largest values of $s$ on the support of $\mu$, the
-smallest closed set of full mass. The supremum $E_D^{\rm one}$ is already reached by protocols
-\emph{without any message}: every rate below $\operatorname{ess\,inf}_\mu s$ is achieved by the two type
+smallest closed set of full mass. Protocols \emph{without any message} have the same supremum
+$E_D^{\rm one}$: every rate below $\operatorname{ess\,inf}_\mu s$ is achieved by the two type
 measurements and a local conversion. The endpoint itself need not be achievable, even with messages both
 ways: for the one-atom source $\mu=\delta_P$, $P$ of Schmidt weights $(\tfrac34,\tfrac14)$, no LOCC maps take
 $\Gamma_N[\mu]=P^{\otimes N}$ to $\Phi_{\lfloor2^{NR}\rfloor}$ with error tending to zero at $R=s(P)$.
@@ -363,7 +366,7 @@ $\Pr[X_N>x]\ge c-\Pr[|X_N-s(P)|\ge(M-x)/2]\to c$, so $\Pr[X_N\le x]\not\to1$. Th
 probabilistic upper limit is $M$. The lower limit is the same argument with the inequalities
 reversed.
 \step{1}{6} Every rate $R<a:=\operatorname{ess\,inf}_\mu s$ is achieved without a message.
-\pf Rate $R\le0$ is trivial (output $\Phi_1$). Let $0<R<R'<a$. Both parties measure their type and
+\pf Rate $R=0$ is trivial (output $\Phi_1$). Let $0<R<R'<a$. Both parties measure their type and
 obtain the same $\lambda$, which leaves $\Phi_{f^\lambda}$ (Statement~1, step $\langle1\rangle4$); each
 knows $\lambda$ from its own outcome. By step $\langle1\rangle4$, $Y_N-s(P)\to0$ in probability, and
 $s(P)\ge a$ almost surely, so $\Pr[Y_N<R']\le\Pr[Y_N-s(P)<R'-a]\to0$. When $f^\lambda\ge2^{NR'}$, both
@@ -626,29 +629,41 @@ then $\bar q_{N(n)}(\rho^{\otimes n})/n\to\EC(\rho)$; if $\kappa\ge\log_2r+2\log
 \item (one boson) $q_1(\rho^{\otimes n})=\bar q_1(\rho^{\otimes n})=Q(\rho^{\otimes n})$. For $Q=\EC$ this is
 $n\EC(\rho)$; for $Q=\EF$ it is $\EF(\rho^{\otimes n})$; for $\rho=\rho_s$ ($p$ as in Statement~5) and $Q\in\{D_\to,E_D\}$ it is
 $n(1-h_2(p))<nF(s)$, while $\lim_N\bar q_N(\rho_s^{\otimes n})/n=F(s)$;
-\item (distillation from below, every block) $q_N(\rho^{\otimes n})\ge nD_\to(\rho)$ for every $Q$;
+\item (distillation from below, every block) every feasible block $\Gamma$ has $Q(\Gamma)\ge nND_\to(\rho)$, so
+$q_N(\rho^{\otimes n})\ge nD_\to(\rho)$, for every $Q$;
 \item (distillation on correlated supports) if $\supp\rho\subseteq\operatorname{span}\{\ket i\ket i\}$ for some
 orthonormal bases $(\ket i)$ of Alice and Bob, $Q\in\{D_\to,E_D\}$ and $d(\rho)=S(\rho_B)-S(\rho)$, then
 \[
  d(\rho)\ \le\ \frac{q_N(\rho^{\otimes n})}n\ \le\ \frac{\bar q_N(\rho^{\otimes n})}n\ \le\ d(\rho)+\frac{\log_2(N!)}{nN};
 \]
-\item (necessary exponent) under the hypotheses of (vi): every fixed or subexponential $N(n)$
+\item (necessary exponent for the minima) under the hypotheses of (vi): every fixed or subexponential $N(n)$
 ($\log_2N(n)/n\to0$) gives $q_{N(n)}(\rho^{\otimes n})/n\to d(\rho)$ and $\bar q_{N(n)}(\rho^{\otimes n})/n\to
-d(\rho)$; and if either tends to $\EC(\rho)$, the value of (iii), then
+d(\rho)$; and if either minimum tends to $\EC(\rho)$, the value of (iii), then
 $\liminf_n\log_2N(n)/n\ge\EC(\rho)-d(\rho)$. On $\rho_s$, $0<s<1$, this lower bound is
 $F(s)-(1-h_2(p))=g(t_*)+g(p)>0$ of Statement~5;
-\item (the circle, every block) for the house example ($\rho$ real on $W$, $\abs x$ as in ``On the
-circle''), every $Q$ and all $n,N$,
+\item (the circle) for the house example ($\rho$ real on $W$, $\abs x$ as in ``On the circle''), every $Q$
+and all $n,N$: every feasible block $\Gamma$ has $Q(\Gamma)/(nN)\ge F(\abs x)-n^{-1}\log_2(e(1+2^n/N))$, and
+hence, with the upper bound by formation, which holds for the minima,
 \[
  F(\abs x)-\frac1n\log_2\!\Big(e\Big(1+\frac{2^n}N\Big)\Big)\ \le\ \frac{q_N(\rho^{\otimes n})}n\ \le\
- \frac{\bar q_N(\rho^{\otimes n})}n\ \le\ F(\abs x).
+ \frac{\bar q_N(\rho^{\otimes n})}n\ \le\ F(\abs x);
 \]
+\item (a chosen source needs no exponent) at $s=\tfrac12$ and $Q\in\{D_\to,E_D\}$: for every $n$ there is
+a source $\mu_n\in\mathcal M(\rho_s^{\otimes n})$ of real rays with $Q(\Gamma_2[\mu_n])/(2n)=F(\tfrac12)=\EC(\rho_s)$
+exactly, at two bosons. The Bell source (draw an eigenvector of $\rho_s^{\otimes n}$ with its eigenvalue as
+probability) gives $Q(\Gamma_N)/(nN)=1-h_2(\tfrac14)/N$ for all $n,N$: $0.59436094>F(\tfrac12)=0.35457890$ at
+$N=2$, and one ebit per use per particle in the limit along $N=2^n$.
 \end{enumerate}
-So for cost and formation one boson per block suffices (take $N=1$ and let $n\to\infty$). For
-distillation the bosons are what lift the rate from $d(\rho)$ to formation, and on the house example
-they must be exponentially many: on $\rho_s$ the operational exponent lies between $F(s)-(1-h_2(p))$ and
-$1$, by (vii) and (viii), for every block and not only for the Schur reading. For the Schur level alone,
-\texttt{bo-limits}, Statement~4(ii), shows that $\liminf_n\log_2N(n)/n\ge2\EC(\rho)$ is necessary.
+So for cost and formation one boson per block suffices for the minima (take $N=1$ and let
+$n\to\infty$). For distillation the bosons are what lift the \emph{minimum} over sources from $d(\rho)$ to
+formation, and at every mixed state of the house example off the axis $x=0$ the minimum needs
+exponentially many: there $\EC-d>0$ (Statement~7), and the exponent needed for the minima to reach
+$\EC$ lies between $\EC-d$ and $1$, by (vii) and (viii), for the minima over all blocks and not only for the
+Schur reading. This is a statement about the rate guaranteed for every source with the given one-particle
+state, not about each source: a chosen source reaches $\EC(\rho_s)$ with two bosons for every $n$, and
+exceeds it (ix). So exponent $1$ makes the minimum converge to formation, not the rate of each block. For
+the Schur level alone, \texttt{bo-limits}, Statement~4(ii), shows that $\liminf_n\log_2N(n)/n\ge2\EC(\rho)$ is
+necessary.
 \end{statement}
 
 \begin{proof}
@@ -676,7 +691,8 @@ those block lengths), gives $R/n\le1-h_2(p)$. Finally $\lim_N\bar q_N(\rho_s^{\o
 by Statement~3 and Statement~5, step $\langle1\rangle2$.
 \step{1}{5} The last sentence.
 \pf By \texttt{bo-limits}, Statement~4(ii), the lower limit of $L_{N(n)}^S(\rho^{\otimes n})/n$ is at most half
-that of $\log_2N(n)/n$, and $L_N^S\le q_N$ by (i). The operational exponents are (vii) and (viii).
+that of $\log_2N(n)/n$, and $L_N^S\le q_N$ by (i). The exponents for the minima over all blocks are (vii)
+and (viii); (ix) is the reason the sentence speaks of minima.
 \step{1}{6} (v): distil each particle position separately.
 \pf A one-way protocol for copies of $\rho$ at rate $R$, used on $nJ$ copies, is one for $J$ copies of
 $\rho^{\otimes n}$ at rate $nR$; so $D_\to(\rho^{\otimes n})\ge nD_\to(\rho)$. Let $R<D_\to(\rho^{\otimes n})$
@@ -726,7 +742,40 @@ $H(w)\ge nNF(\abs x)$; Bob's state is the same, since $\Tr_A(\ket w\bra{w'}\otim
 \delta_{ww'}\ket w\bra w$. $\Gamma$ lives on the bosonic space of $V^{\otimes n}$, of dimension at most
 $\binom{N+2^n-1}N\le(e(1+2^n/N))^N$ (Statement~1, step $\langle1\rangle8$). Devetak--Winter, Thm.~10, give
 $Q(\Gamma)\ge D_\to(\Gamma)\ge S(\Gamma_B)-S(\Gamma)\ge nNF(\abs x)-N\log_2(e(1+2^n/N))$; divide by $nN$.
-\qedstep{1} \pf Steps $\langle1\rangle1$--$\langle1\rangle9$.
+This bound holds for each block, hence for the minima; the upper bound $\bar q_N\le\EF(\rho^{\otimes n})$
+holds for the minima only, since a single block may distil more (step $\langle1\rangle10$).
+\step{1}{10} (ix). Write $\rho=\rho_{1/2}=\tfrac34\ket{\Phi^+}\bra{\Phi^+}+\tfrac14\ket{\Phi^-}\bra{\Phi^-}$; every
+state below lies on a correlated support (inside $W^{\otimes nN}$), so by Statement~7 both its distillation
+rates equal $S(\cdot_B)-S(\cdot)$, Bob's state being the diagonal in the words.
+\step{2}{1} The Bell source.
+\pf The eigenvectors $e_i$ of $\rho^{\otimes n}$ are the products of $n$ vectors $\Phi^\pm$, with eigenvalues
+$w_i$ (products of $\tfrac34$ and $\tfrac14$); drawing $e_i$ with probability $w_i$ is a source in
+$\mathcal M(\rho^{\otimes n})$. Its block is $\Gamma_N=\sum_iw_i(e_ie_i^\dagger)^{\otimes N}$. The vectors
+$e_i^{\otimes N}$ are orthonormal, so $S(\Gamma_N)=H(w)=nh_2(\tfrac14)$. Each $e_i$ is maximally entangled
+between Alice's $n$ qubits and Bob's, so Bob's state of each $e_i^{\otimes N}$, and hence of $\Gamma_N$, is
+$I/2^{nN}$, of entropy $nN$. So the rate is $nN-nh_2(\tfrac14)$ per block, $1-h_2(\tfrac14)/N$ per use per
+particle; along $N=2^n$ it tends to $1$.
+\step{2}{2} The flat source at $n=1$, $N=2$.
+\pf Take the two rays $\psi_1,\psi_2$ of Statement~5, step $\langle1\rangle1$, at $s=\tfrac12$, weights $\tfrac12$
+(mean $\rho$). Their overlap is $2\sqrt{t_*(1-t_*)}=s=\tfrac12$, so $\psi_1^{\otimes2},\psi_2^{\otimes2}$ have
+overlap $\tfrac14$, and the equal mixture of two unit vectors with real overlap $c$ has nonzero eigenvalues
+$(1\pm c)/2$, here $\tfrac58,\tfrac38$. On the words $00,01,10,11$ of the two logical bits, Bob's state has
+the diagonal $\tfrac12((1-t_*)^2+t_*^2),\ t_*(1-t_*),\ t_*(1-t_*),\ \tfrac12((1-t_*)^2+t_*^2)$, which is
+$(7,1,1,7)/16$ since $t_*(1-t_*)=s^2/4=\tfrac1{16}$; its entropy is $1+h_2(\tfrac18)$. The rate per particle
+is $\tfrac12\big(1+h_2(\tfrac18)-h_2(\tfrac38)\big)=0.29456522<F(\tfrac12)$.
+\step{2}{3} A mixture of the two sources reaches $F(\tfrac12)$ exactly at $n=1$, $N=2$.
+\pf For $0\le\lambda\le1$ the law $\mu_\lambda=\lambda\mu_{\rm Bell}+(1-\lambda)\mu_{\rm flat}$ has mean $\rho$, and its
+two-boson block is the same mixture $G_\lambda$ of the two blocks, on the correlated support $W^{\otimes2}$.
+The rate $f(\lambda)=S((G_\lambda)_B)-S(G_\lambda)$ is continuous in $\lambda$ (eigenvalues depend continuously
+on the matrix, and the entropy on the eigenvalues), with $f(0)/2=0.29456522$ and $f(1)/2=0.59436094$. So some
+$\lambda_*$ has $f(\lambda_*)/2=F(\tfrac12)$ (numerically $\lambda_*=0.5788810946$, Check~(K)).
+\step{2}{4} Every $n$.
+\pf Let $\mu_n$ draw $P_1,\dots,P_n$ independently from $\mu_{\lambda_*}$ and emit the condensate of
+$P_1\otimes\cdots\otimes P_n$; its mean is $\rho^{\otimes n}$. Its two-boson block is
+$\int(P_1\otimes\cdots\otimes P_n)^{\otimes2}=\bigotimes_j\int P_j^{\otimes2}\dd\mu_{\lambda_*}$ after regrouping the
+pairs by use, a local relabelling: $n$ copies of $G_{\lambda_*}$. Entropies of tensor products add, so its
+rate is $nf(\lambda_*)$, that is $F(\tfrac12)$ per use per particle. All rays are real.
+\qedstep{1} \pf Steps $\langle1\rangle1$--$\langle1\rangle10$.
 \end{proof}
 
 \begin{statement}[7. Comparison with one separable state; distillation is exact on correlated supports]
@@ -744,9 +793,8 @@ On the house example, for every state $\rho=\tfrac12(I+xX+yY+zZ)$ on $W$ (logica
 \begin{equation}\label{eq:shr-house}
  D_\to(\rho)=E_D(\rho)=h_2\big(\tfrac{1+z}2\big)-h_2\big(\tfrac{1+\abs{\mathbf r}}2\big)\ \le\ F\big(\sqrt{x^2+y^2}\big)=\EC(\rho)=\EF(\rho),
 \end{equation}
-with equality on the axis $x=y=0$ (both sides vanish) and on the sphere $\abs{\mathbf r}=1$ (pure states).
-The inequality is strict on the equator $z=0$ for $0<\sqrt{x^2+y^2}<1$ (Statement~5); elsewhere it is checked
-on a grid only (Check~(I)).
+with equality on the axis $x=y=0$ (both sides vanish) and on the sphere $\abs{\mathbf r}=1$ (pure states),
+and strict inequality at every other point: every mixed state off the axis.
 \end{statement}
 
 \begin{proof}
@@ -792,7 +840,17 @@ phase on one qubit takes $\rho$ to the real state with $\abs x$ replaced by $\sq
 Hayden--Horodecki--Terhal, Thm.~1, as in Statement~5, step $\langle1\rangle2$). The
 inequality is $E_D\le\EC$ (Statement~1). On the axis $\abs{\mathbf r}=\abs z$ and both sides vanish; on
 the sphere $\rho$ is pure and both sides are $s(\rho)$ (Statement~5, step $\langle1\rangle5$).
-\qedstep{1} \pf Steps $\langle1\rangle3$, $\langle1\rangle5$ and $\langle1\rangle6$.
+\step{1}{7} Strictness off the axis.
+\pf Fix $c=\sqrt{x^2+y^2}\in(0,1)$; as $h_2$ is symmetric, take $z\ge0$, and write $H(u)=h_2((1+u)/2)$,
+$r=\sqrt{c^2+z^2}$, $d(z)=H(z)-H(r)$, for $0\le z\le z_1=\sqrt{1-c^2}$ (the mixed states have $z<z_1$). Since
+$H'(u)=-\operatorname{atanh}(u)/\ln2$ and $dr/dz=z/r$,
+\[
+ d'(z)=\frac z{\ln2}\Big(\frac{\operatorname{atanh}r}r-\frac{\operatorname{atanh}z}z\Big)>0\qquad(0<z<z_1),
+\]
+because $\operatorname{atanh}(u)/u=\sum_{k\ge0}u^{2k}/(2k+1)$ increases strictly on $(0,1)$ and $r>z$. So $d$
+increases strictly on $[0,z_1]$, and at $z_1$ (where $r=1$, $H(1)=0$) it equals
+$H(\sqrt{1-c^2})=F(c)$. Hence $d(z)<F(c)$ for $z<z_1$. (Check~(I) verifies the derivative formula.)
+\qedstep{1} \pf Steps $\langle1\rangle3$, $\langle1\rangle5$, $\langle1\rangle6$ and $\langle1\rangle7$.
 \end{proof}
 
 \paragraph{On the circle.}
@@ -819,21 +877,24 @@ $F(\abs x)-\bar q_N(\rho)\le\log_2(N+1)/N$.
 $s_{\min}(W)=0$, and minimised over sources one block distils nothing. On the rim $\abs m=1$ the state is the
 pure $P_\theta$ itself, its support is the line it spans, its only source is the point mass, and one block
 distils $s_{\min}=s(P_\theta)=F(\abs x)$ per pair; at the Bell point $x=\pm1$, $N$ pairs already are
-$\Phi_{2^N}$, one ebit per pair. The chord law of \texttt{rb-formation}, Statement~1 (its two ends have the
+$\Phi_{2^N}$ up to a local unitary, one ebit per pair. The chord law of \texttt{rb-formation}, Statement~1 (its two ends have the
 same entropy $F(\abs x)$; on the rim, the point mass) is flat and optimal, so $s^\sharp(\rho)=F(\abs x)=\EF(\rho)$
 on the whole closed disc: here formation is also the cost of one block drawn once.
 \emph{Statements~5 and~7}: on the whole closed disc
 $D_\to(\rho)=E_D(\rho)=h_2((1+z)/2)-h_2((1+\abs m)/2)\le F(\abs x)=\EC(\rho)$, equal on the axis $x=0$ (both
-vanish) and on the rim, and strictly smaller on the diameter $z=0$, where $\rho=\rho_s$ up to a local
-unitary ($s=\abs x$, and the left side is $1-h_2((1-\abs x)/2)$), for $0<\abs x<1$.
+vanish) and on the rim, and strictly smaller at every other point (Statement~7, step $\langle1\rangle7$); on
+the diameter $z=0$, $\rho=\rho_s$ up to a local unitary ($s=\abs x$, and the left side is $1-h_2((1-\abs x)/2)$).
 \emph{Statement~6}: formation is additive on the disc, $\EF(\rho^{\otimes n})=nF(\abs x)$
-(\texttt{rb-formation}, Statement~4), and (viii) gives, for every $Q$ and every block,
+(\texttt{rb-formation}, Statement~4), and (viii) gives, for every $Q$, the lower bound
+$F(\abs x)-n^{-1}\log_2(e(1+2^n/N))$ on the rate per use and particle of every block, hence
 $F(\abs x)-n^{-1}\log_2(e(1+2^n/N))\le q_N(\rho^{\otimes n})/n\le\bar q_N(\rho^{\otimes n})/n\le F(\abs x)$: exponent
-$1$ ($N=2^n$) suffices for all four rates. For the Schur level \texttt{bo-limits}, Statement~5, gives exponent
+$1$ ($N=2^n$) suffices for the minima of all four rates. For the Schur level \texttt{bo-limits}, Statement~5, gives exponent
 $2$ as sufficient and $2F(\abs x)$ as necessary. For distillation, one boson gives $d=h_2((1+z)/2)-h_2((1+\abs m)/2)$
-per use, every subexponential $N(n)$ still gives $d$, and reaching $F(\abs x)$ needs
-$\liminf_n\log_2N(n)/n\ge F(\abs x)-d$ (Statement~6(vi)--(vii)); at $\rho_s$, $s=\tfrac12$, the bound is
-$0.1658570271$ (Check~(C)), so the operational exponent lies in $[0.1659,1]$.
+per use, every subexponential $N(n)$ still gives the minimum $d$, and for the minimum to reach $F(\abs x)$
+needs $\liminf_n\log_2N(n)/n\ge F(\abs x)-d>0$ off the axis (Statement~6(vi)--(vii)); at $\rho_s$, $s=\tfrac12$,
+the bound is $F(\tfrac12)-1+h_2(\tfrac14)=0.1658570271\ldots$ (Check~(C)), so the exponent needed by the
+minima lies in $[0.16585,1]$. A chosen source does better: at $s=\tfrac12$ two bosons reach $F(\tfrac12)$ for
+every $n$ (Statement~6(ix)).
 
 \paragraph{On the sphere.}
 Let $V$ be any two-dimensional support of two qubits (\texttt{qb-formation}, \usehyp{H1}), so $r=2$. If
@@ -841,20 +902,20 @@ $V$ contains an entangled ray then $r_{\min}=2$ and $\varepsilon_N\le\log_2(N+1)
 every ray of $V$ is a product (\texttt{qb-formation}, Statement~1, the case $S=0$) and all rates vanish.
 The \emph{concurrence} of a two-qubit ray with coefficient matrix $Z$ is $c=2\abs{\det Z}$ (dictionary), and its
 entropy is $F(c)$; the concurrence $C(\rho)$ of a state is the least mean of $c$ over $\mathcal M(\rho)$.
-\texttt{qb-formation}, Statement~2, computes it on the Bloch ball of $V$ as $C(\mathbf r)=kD(\mathbf r)$ when the
-two product marks of $V$ are distinct and as $k(1-\mathbf a\cdot\mathbf r)$ when they coincide at $\mathbf a$, and
+\texttt{qb-formation}, Statement~2, computes it on the Bloch ball of $V$ in closed form (a scaled
+distance when the two product rays of $V$ are distinct, with a separate formula when they coincide), and
 gives $\EF(\rho)=F(C(\rho))$.
 \emph{Statement~2}: for a source $\mu$ on the Bloch sphere of $V$, one growing block distils
 $\min F(c)$ (as a supremum, without messages) and costs $\max F(c)$, over the support of $\mu$.
 \emph{Statement~3}: the limit is $\EF=F(C(\rho))$.
 \emph{Statement~4}: every two-dimensional support of two qubits contains a product ray
 (\texttt{qb-formation}, Statement~1), so $s_{\min}(V)=0$ for every rank-two two-qubit state. Its
-formation-minimising law (the two ends of the chord parallel to $\mathbf h$, or a law on the latitude
-$\mathbf a\cdot\mathbf n=\mathbf a\cdot\mathbf r$ for a double root; \texttt{qb-formation}, Statement~2)
-has constant concurrence, hence constant entropy $F(c)$: it is flat, and $s^\sharp=\EF$ for every rank-two
+formation-minimising law (the two ends of a chord, or, when the product rays coincide, a law on a
+circle of the Bloch sphere; \texttt{qb-formation}, Statement~2) has constant concurrence, hence constant entropy $F(c)$: it is flat, and $s^\sharp=\EF$ for every rank-two
 two-qubit state. Example~(ii) of Statement~4 (two qutrits) shows that this fails in larger dimension.
 \emph{Statements~5 and~7}: on $W$ and its images under local unitaries (the correlated two-qubit supports)
-$D_\to=E_D=S(\rho_B)-S(\rho)$ on the whole ball, \eqref{eq:shr-house}, strictly below $\EC$ on the equator. For
+$D_\to=E_D=S(\rho_B)-S(\rho)$ on the whole ball, \eqref{eq:shr-house}, strictly below $\EC$ at every mixed
+state off the axis. For
 other supports, such as $\operatorname{span}\{\ket{00},\ket{1+}\}$, this node gives the hashing lower bound and the
 upper bound \eqref{eq:shr-relent} for any separable $\sigma$, but does not determine $E_D$.
 \emph{Cost, cited from a preprint.} Dong, Song, Ye, Adesso and Wang (arXiv:2611.40180, November 2026, not
@@ -873,21 +934,23 @@ $Q\in\{\EC,\EF\}$ and all $n,N\ge1$,
 Indeed $\bar q_N(\rho^{\otimes n})\le\EF(\rho^{\otimes n})=n\EF(\rho)$ by Statement~6(i) and Eq.~(4) iterated.
 A feasible $\Gamma$ is a state of $nN$ qubits on each side in which the pair formed by use $j$ of particle
 $k$ has marginal $\rho$; Eq.~(6) with the matching of these $nN$ pairs gives $\EC(\Gamma)\ge nN\EF(\rho)$, and
-$\EF(\Gamma)\ge\EC(\Gamma)$ (Statement~1). For cost and formation on two qubits the bosons then change nothing at
-any $n$ and $N$, and $\EC$ is a roof there; the state behind Statement~5's ``neither is cost'' lives in large dimension.
+$\EF(\Gamma)\ge\EC(\Gamma)$ (Statement~1). So, conditionally on the preprint, the bosons do not change the two
+minima for cost and formation on two qubits at any $n$ and $N$ (each block has cost and formation at least
+$nN\EF(\rho)$, and some block has exactly that), and $\EC$ would be a roof on two qubits; the state behind
+Statement~5's ``neither is cost'' lives in large dimension.
 \emph{Statement~6} on the sphere: with additivity (from the preprint in general), (i) reads
 $\EF(\rho)-n^{-1}\log_2(e(1+2^n/N))\le\bar q_N(\rho^{\otimes n})/n\le\EF(\rho)$ for every $Q$, so exponent $1$
-suffices for condensate sources; on correlated supports (vi)--(vii) hold for distillation with
+suffices for the minimum over condensate sources; on correlated supports (vi)--(vii) hold for distillation with
 $d(\rho)=S(\rho_B)-S(\rho)$.
 
 \paragraph{Check.}
 \begin{sloppypar}
 \texttt{test/sh-rates/check\_sh-rates.py} writes \texttt{scratch/sh-rates/check\_sh-rates.json}, or with
 \texttt{--write-runs} \texttt{runs/sh-rates/check\_sh-rates.json} (command, commit, seed $20261208$,
-tolerance $10^{-12}$; all assertions pass, about twenty seconds under \texttt{bin/light});
+tolerance $10^{-12}$; all assertions pass, about twenty-five seconds under \texttt{bin/light});
 \texttt{test/sh-rates/test\_sh\_rates.py} runs the same checks at reduced sizes under pytest.
-The numbers below are those of \texttt{runs/sh-rates/check\_sh-rates.json} (wave 6, round 2, written with
-\texttt{--write-runs} at commit \texttt{dcae94d} plus the uncommitted round-2 changes to this node's files).
+The numbers below are those of \texttt{runs/sh-rates/check\_sh-rates.json} (wave 6, restatement \texttt{sh-rates-2},
+written with \texttt{--write-runs} at commit \texttt{418f6b1} plus the uncommitted changes to this node's files).
 (A) For the coin source of the opening paragraph, $V=\mathrm{span}\{\ket{00},\ket{11}\}$, $r=2$,
 $\bar s=\tfrac12$, the two computable lower bounds on $D_\to(\Gamma_N[\mu])/N$ from steps
 $\langle1\rangle5$--$\langle1\rangle6$ of Statement~1 are evaluated from exact spectra and exact
@@ -932,12 +995,20 @@ $0.2443$ at $N=2^n$ and $0.1444$ at $N=4^n$, against $0.6222$ and $0.1721$ for \
 Statement~5. (I) Statement~7 on $W$: for $200$ random logical Bloch vectors, $D(\rho\Vert\Delta\rho)$ computed
 from the matrices equals $h_2((1+z)/2)-h_2((1+\abs{\mathbf r})/2)$ to $10^{-15}$; on an $81\times81$ grid of the
 real disc, $F(\abs x)-d\ge-10^{-12}$ everywhere, it vanishes on the axis $x=0$ (to $3\times10^{-16}$), and it is
-at least $0.0035$ at the grid points with $\abs x\ge0.05$ and $\abs m\le0.999$. (J) The random-phase source of
+at least $0.00349$ at the grid points with $\abs x\ge0.05$ and $\abs m\le0.999$; the derivative formula of
+Statement~7, step $\langle1\rangle7$, agrees with the symbolic derivative to $6\times10^{-16}$ at 50 random
+points, and $d=F(c)$ at the pure end. (J) The random-phase source of
 Statement~6, step $\langle1\rangle7$, for a random state on $W$ at $(n,N)=(1,1),(1,2),(1,3),(2,2),(1,4)$, with the
 phase average taken exactly over $(N+1)$-th roots of unity: the one-particle marginal is $\rho^{\otimes n}$ and
 the spectrum of $G$ is the occupation law (both to $9\times10^{-16}$), $S(G)\ge nNS(\rho)-\log_2(N!)$,
 $S(G_B)\le nNS(\rho_B)$, and $(S(G_B)-S(G))/(nN)\le d+\log_2(N!)/(nN)$ (at $(2,2)$: $1.548382\ge0.875982$ and
-$0.598058\le0.773972$, $d=0.523972$). All numbers are floating-point (numerical) except those marked exact.
+$0.598058\le0.773972$, $d=0.523972$). (K) Statement~6(ix) at $s=\tfrac12$: exactly (sympy), both two-boson
+sources have mean $\rho_s$, the Bell block has spectrum $(\tfrac34,\tfrac14)$ and uniform Bob diagonal, the flat
+block has spectrum $(\tfrac58,\tfrac38)$ and Bob diagonal $(7,1,1,7)/16$; their rates per particle are
+$0.59436094$ and $0.29456522$, around $F(\tfrac12)=0.35457890$. Bisection gives $\lambda_*=0.5788810946$, and the
+tensor construction at $n=1,2,3$ has marginal $\rho_s^{\otimes n}$ (to $2\times10^{-16}$) and rate
+$0.3545789027$ per use per particle; the Bell source at $(n,N)=(1,2),(1,4),(2,4),(1,8),(3,2)$ gives
+$1-h_2(\tfrac14)/N$ to $10^{-9}$. All numbers are floating-point (numerical) except those marked exact.
 \end{sloppypar}
 
 \begin{remark}[Closest prior results, and what is new]
@@ -950,24 +1021,26 @@ bounds $E_D$ of Bell-diagonal states, and the proof of Statement~5 is the elemen
 already give exponentially small tails of the Schur yield of one pure state on either side of its entropy;
 conditioning on the draw and bounded convergence then give the qualitative limits of Statement~2 for a
 mixture. Datta--Leditzky, Thm.~5.16, give the second-order term that makes the endpoint of Statement~2
-fail. Statement~7 is the relative-entropy upper bound on distillation in its simplest form, which we
-expect to be known; no source on disk states it, so it is proved here and not claimed as new. New here:
+fail. Devetak--Winter, just before their Thm.~10, list the relative entropy of entanglement (the least
+$D(\omega\Vert\sigma)$ over separable $\sigma$; their ref.~[51]) among the known upper bounds on $E_D$;
+\eqref{eq:shr-relent} for each $\sigma$ follows, and the direct proof of Statement~7 is given only to keep the
+node self-contained. New here:
 the evaluation of Matsumoto's limits for every mixture of condensates as the essential extremes of
 $s$, with explicit finite-$N$ tails \eqref{eq:shr-tails} uniform in the rank; the window \eqref{eq:shr-window} that puts all four
 repeated-block rates within $\min\{\log_2D_N/N,\delta_N^S[r_{\min}]\}$ of the mean; formation as a
 minimum over sources with the order of limits named and an explicit rate \eqref{eq:shr-limit}; the
 other order \eqref{eq:shr-wrong}--\eqref{eq:shr-sharp} and its link with flat laws; the
 gap identity \eqref{eq:shr-c9}; and Statement~6, which sets the boson numbers of the condensate sources
-beside those of \texttt{bo-limits}, with an operational lower bound on the exponent for distillation
-(the random-phase source). That $E_D(\rho_p)<\EC(\rho_p)$ is stated by Vidal--D\"ur--Cirac after
+beside those of \texttt{bo-limits}, with an operational lower bound on the exponent the minima need for
+distillation (the random-phase source), and a chosen source that needs none. That $E_D(\rho_p)<\EC(\rho_p)$ is stated by Vidal--D\"ur--Cirac after
 their Eq.~(4).
 \end{remark}
 
 \begin{remark}[In the language of sites]
 In the notation of \texttt{waves/wave-06.md}, Statement~1 is about a ladder whose sites are the blocks: site
 $j$ carries the rung $\Sym^N(V)$ (Alice's $N$ halves and Bob's $N$ halves of block $j$), the state of the
-sites is the product $\Gamma_N[\mu]^{\otimes n}$, and the repeated-block rates are limits over the number $n$
-of sites, while inside a site the $N$ particles are bosons, all in one drawn pure state. Statement~3 minimises
+sites is the product $\Gamma_N[\mu]^{\otimes n}$, and the repeated-block rates $D_\to,E_D,\EC$ are limits over the
+number $n$ of sites ($\EF$ of a block is a one-site quantity with no limit), while inside a site the $N$ particles are bosons, all in one drawn pure state. Statement~3 minimises
 over the one-site state at fixed one-pair state $\rho$ and then lets the number $N$ of bosons per site grow,
 not the number of sites, and finds $\EF(\rho)$.
 \end{remark}
@@ -989,8 +1062,10 @@ operationally: they are exactly the states whose formation is also a one-shot, s
 cost, which on the sphere is every state. Statement~6 is the consistency with \texttt{bo-limits}. For
 cost, a repeated-block rate carries its own repetition limit, which is why one boson already gives the
 cost (for single-block formation there is no repetition limit, and the limit over uses does the work).
-For distillation the exponential boson numbers are not an artefact of the Schur reading: on the house
-example every block of $n$ uses needs at least $2^{n(\EC-d)-o(n)}$ bosons to reach $\EC$ (Statement~6(vii)).
+For distillation the exponential boson numbers are not an artefact of the Schur reading, but they concern
+the minimum over sources: on the house example the minimum reaches $\EC$ only if $N(n)\ge2^{n(\EC-d)-o(n)}$
+(Statement~6(vii)), while a chosen source reaches it with two bosons (Statement~6(ix)). The minimum is what
+the roof is about: formation is the least mean over sources.
 \end{remark}
 
 \begin{remark}[Unresolved / failed]
@@ -1000,19 +1075,22 @@ qubits the two are equal, resting on the preprint of Dong et al.\ (``On the sphe
 one-block rates over condensate sources only, not over all sequences of bosonic blocks with one-pair
 state $\rho$. (c) The rate in \eqref{eq:shr-limit} is that of \texttt{bo-formation}; for condensate
 sources alone the much faster $\varepsilon_N$ holds, and on the circle \texttt{rb-formation}, Statement~3,
-gives $O(\log N/N)$ for all blocks. (d) For distillation on correlated supports, fixed $N$ as $n\to\infty$ gives $d(\rho)$ (Statement~6(vii));
-the exact operational exponent is open: on the house example it lies between $\EC-d$ and $1$ (at $\rho_s$,
-$s=\tfrac12$, between $0.1659$ and $1$). For cost and formation beyond two qubits, the behaviour of
+gives $O(\log N/N)$ for all blocks. (d) For distillation on correlated supports, fixed $N$ as $n\to\infty$
+gives the minimum $d(\rho)$ (Statement~6(vii)); the exact exponent the minima need is open: on the house
+example it lies between $\EC-d$ and $1$ (at $\rho_s$, $s=\tfrac12$, between $0.16585$ and $1$). For cost and
+formation beyond two qubits (and on two qubits too, unless the preprint of Dong et al.\ holds), the behaviour of
 $q_N(\rho^{\otimes n})/n$ at fixed $N\ge2$ as $n\to\infty$ is not determined (for the Schur level it tends to
 zero, \texttt{bo-limits}, Statement~2).
 (e) That $\EC$ is not a roof rests on Hastings and Shor through \texttt{sh-reference.md}, cited and not
-re-derived. (f) On two-qubit supports that are not correlated, $E_D$ is not determined here; strictness of
-$E_D<\EC$ inside the disc off the diameter is checked on a grid only. (g) What turned out false. Wave~3:
+re-derived. (f) On two-qubit supports that are not correlated, $E_D$ is not determined here. (g) What turned
+out false. Wave~3:
 Hayden--Horodecki--Terhal's distance is $\sqrt2\,d_B$, not $d_B$ (harmless). Round~1 of review: the claim
 that one block distils nothing anywhere in the closed disc (false on the rim: the Bell point distils one
 ebit per pair); the claim that the distillation rate of Statement~2 is reached (only the supremum is; the
 endpoint fails at weights $(\tfrac34,\tfrac14)$); and the description of Check~(E) as optimal and exact
 (the cutoffs included the whole boundary weight, and the comparison used floating-point logarithms).
+Round~2: the reading of Statement~6(vii) as a requirement on every block (it bounds the minima; a chosen
+source reaches $\EC(\rho_{1/2})$ at two bosons, Statement~6(ix)); restated as \texttt{sh-rates-2}.
 \end{remark}
 
 \begin{remark}[Proposed dictionary entries]

@@ -24,14 +24,17 @@ Times in the rows above this one were written an hour ahead by mistake (the firs
 | 14:30 | review `sh-rates` r1 | (message; `review-mc.md` adapted) | Codex, gpt-6.2-astra, xhigh | b2812b7b-42f1-4eb2-9d94-f43e2234e980 (prefix `…mcp%3A24fbafb5-5a85-478c-832f-a004622db90d%3Adelegate-task%3A`) | **FIX NEEDED** 14:39: two blockers (circle form of St. 4 false on the rim; endpoint attainment in St. 2), four majors; the six rate formulas hold |
 | 14:42 | `sh-rates` round-2 revision | (message to the author's thread cb25705b…) | Claude, claude-opus-5-5 | same thread | done 14:58 (nothing declined; new Statement 7, Statement 6 (v)–(viii); 9 tests pass in the advisor's run) |
 | 15:00 | review `sh-rates` r2 (final) | (message to the reviewer's thread b2812b7b…) | Codex, gpt-6.2-astra | same thread | **REJECT** 15:10: round-1 findings resolved, all displayed bounds hold; one new claim false (the necessary exponent holds for the infimum over sources, not for each block; counterexample at exponent zero) |
-| 15:12 | advisor's ruling: restate as `sh-rates-2` (same file; the quantifier corrected, the counterexample added as a part of Statement 6, minors) | (message to the author's thread cb25705b…) | Claude, claude-opus-5-5 | same thread | running |
+| 15:12 | advisor's ruling: restate as `sh-rates-2` (same file; the quantifier corrected, the counterexample added as a part of Statement 6, minors) | (message to the author's thread cb25705b…) | Claude, claude-opus-5-5 | same thread | done 15:17 (10 tests pass in the advisor's run) |
+| 15:22 | review `sh-rates-2` r1 (changed parts) → `reviews/sh-rates-2.md` | (message to the reviewer's thread b2812b7b…) | Codex, gpt-6.2-astra | same thread | running |
 | 14:32 | review `mc-infinite` r1 | `review-mc.md` | Claude, claude-opus-5-5, xhigh | 04a9f5a9-4340-418d-9fff-c502c2c770b5 | **FIX NEEDED** 14:58: nothing false, every statement reconstructed; majors of presentation (undefined notions; the headline's natural form and what it adds to Hayden–Horodecki–Terhal; strength markers) |
-| 14:59 | `mc-infinite` round-2 revision | (message to the author's thread 93e7f805…) | Codex, gpt-6.2-astra | same thread | running |
+| 14:59 | `mc-infinite` round-2 revision | (message to the author's thread 93e7f805…) | Codex, gpt-6.2-astra | same thread | done 15:26 (3 tests pass in the advisor's run; one suggested correction declined, on Tomita) |
+| 15:27 | review `mc-infinite` r2 (final) | (message to the reviewer's thread 04a9f5a9…) | Claude, claude-opus-5-5 | same thread | running |
 | 14:35 | review `mc-meanfield` r1 | `review-mc.md` | Claude, claude-opus-5-5, xhigh | 6800e299-0529-4d52-8a67-58388e3e4cbd (prefix `…mcp%3Ae417457e-f555-4c0d-8241-2e9e3b967953%3Adelegate-task%3A`) | **FIX NEEDED** 14:52: no false statement; majors of strength (the explicit example is conditional on an unchecked preprint) and three undefined notions |
 | 14:54 | `mc-meanfield` round-2 revision | (message to the author's thread d53d6d8f…) | Codex, gpt-6.2-astra | same thread | done 15:12 (6 tests pass in the advisor's run) |
 | 15:14 | review `mc-meanfield` r2 | (message to the reviewer's thread 6800e299…) | Claude, claude-opus-5-5 | same thread | running |
 | 14:45 | review `mc-fluct` r1 | `review-mc.md` | Claude, claude-opus-5-5, xhigh | (see thread list) | running |
-| 14:57 | review `mc-renyi` r1 | `review-mc.md` | Codex, gpt-6.2-astra, xhigh | (see thread list) | running |
+| 14:57 | review `mc-renyi` r1 | `review-mc.md` | Codex, gpt-6.2-astra, xhigh | 3388cca6-1ee6-4f93-99dc-a9e81f06b422 (prefix `…mcp%3A5bdad190-909d-41aa-a961-3be3492d5402%3Adelegate-task%3A`) | **FIX NEEDED** 15:18: three blockers (unstable at `p = ∞`; exported intervals not rigorous; house symmetry group irreducible), eight majors, several of them new proofs supplied by the reviewer |
+| 15:23 | `mc-renyi` round-2 revision (final round) | (message to the author's thread c704315c…) | Claude, claude-opus-5-5 | same thread | running |
 
 Full task id: `node:delegated-task:command%3Amcp%3A43548b50-f849-4cc5-8332-3e092f82d09d%3Adelegate-task%3A<suffix>`.
 

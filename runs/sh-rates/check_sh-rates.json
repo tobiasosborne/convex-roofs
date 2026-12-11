@@ -1,7 +1,7 @@
 {
  "node": "sh-rates",
  "command": "bin/light -- .venv/bin/python test/sh-rates/check_sh-rates.py --write-runs",
- "git_head": "dcae94d",
+ "git_head": "418f6b1",
  "seed": 20261208,
  "tolerance": 1e-12,
  "A_repeated_blocks": [
@@ -652,7 +652,8 @@
   "max_abs_error_relent_identity": 9.992007221626409e-16,
   "max_abs_gap_on_x0": 2.7755575615628914e-16,
   "min_gap_off_diameter": 0.0034953465035124287,
-  "grid": 81
+  "grid": 81,
+  "max_abs_error_derivative_identity": 5.551115123125783e-16
  },
  "J_random_phase_source": [
   {
@@ -721,5 +722,65 @@
    "statement6_upper": 1.520868095877249
   }
  ],
+ "K_two_boson_sources": {
+  "s": 0.5,
+  "rate_bell_N2": 0.5943609377704335,
+  "rate_flat_N2": 0.29456522013731573,
+  "target_F": 0.35457890266527003,
+  "exact": "spectra (3/4,1/4), (5/8,3/8); Bob diagonals uniform, (7,1,1,7)/16; means = rho_s",
+  "lambda_star": 0.578881094630812,
+  "tensor_rows": [
+   {
+    "n": 1,
+    "N": 2,
+    "marginal_error": 1.1102230246251565e-16,
+    "rate_per_use_per_particle": 0.3545789026652699
+   },
+   {
+    "n": 2,
+    "N": 2,
+    "marginal_error": 8.326672684688674e-17,
+    "rate_per_use_per_particle": 0.3545789026652699
+   },
+   {
+    "n": 3,
+    "N": 2,
+    "marginal_error": 8.326672684688674e-17,
+    "rate_per_use_per_particle": 0.3545789026652697
+   }
+  ],
+  "bell_rows": [
+   {
+    "n": 1,
+    "N": 2,
+    "rate_per_use_per_particle": 0.5943609377704333,
+    "formula": 0.5943609377704335
+   },
+   {
+    "n": 1,
+    "N": 4,
+    "rate_per_use_per_particle": 0.7971804688852164,
+    "formula": 0.7971804688852168
+   },
+   {
+    "n": 2,
+    "N": 4,
+    "rate_per_use_per_particle": 0.7971804688852152,
+    "formula": 0.7971804688852168
+   },
+   {
+    "n": 1,
+    "N": 8,
+    "rate_per_use_per_particle": 0.898590234442607,
+    "formula": 0.8985902344426084
+   },
+   {
+    "n": 3,
+    "N": 2,
+    "rate_per_use_per_particle": 0.594360937770433,
+    "formula": 0.5943609377704335
+   }
+  ]
+ },
  "output": "runs/sh-rates/check_sh-rates.json"
 }
