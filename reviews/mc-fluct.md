@@ -351,3 +351,345 @@ docstring gives its exact command.
 - The constant `C` of 3a against a numerical third derivative. I checked it by hand: trace norms
   `2^j`, the resolvent bounds `1/m` and `1/m²`, the term `24/m`.
 - Novelty of the rank-two soft example against the Rényi-roof literature (no search was made).
+
+## Round 2
+
+Reviewer: Claude Opus 5.5 (author: GPT-6.2 Astra). Node read at commit `9a7827e`.
+Verdict: **ACCEPT WITH LISTED WORDING**
+
+I found no statement that is false or unproved. The new induction over copies is correct. I
+rebuilt it step by step (section 1) and tested it at three copies with my own code, including a
+singular case whose two-site block has cheaper vectors elsewhere. The rectangular example is right
+and refutes only what the node says it refutes. The rank-two Rényi example is right in every
+claim, including binding exactly at `p*`. The author is right about my frequency equation. The
+three sibling nodes say the same thing.
+
+The five replacements below are wording. Two of them matter to the user. W1 and W3 say that the
+proved angle depends on the number of copies; nothing uniform in that number is proved, and
+without the sentence a reader takes "for any fixed number of copies" as uniform. W1 also defines
+"active spaces" where the opening first uses it. The other three are precision.
+
+### Blockers
+
+None.
+
+### Listed wording (each old text occurs exactly once in the node)
+
+I applied all five to a copy of the node in `scratch/review-mc-fluct/mc-fluct.with-wording.md`
+with `scratch/review-mc-fluct/apply_wording.py`. Each old text occurs once and the replacements
+do not interact.
+
+**W1** (opening paragraph).
+
+Old:
+```text
+or every factor is square invertible in its active spaces, a cheaper **vector** must lie a positive angle from that product. The explicit lower bounds can be tiny.
+```
+New:
+```text
+or every factor is a square invertible matrix in its active spaces (the smallest Alice and Bob subspaces containing every vector of the support), a cheaper **vector** must lie a positive angle from every such product. The explicit lower bounds can be tiny, and they depend on the number of copies; no bound uniform in that number is proved.
+```
+
+**W2** (Statement 3a, first sentence).
+
+Old:
+```text
+Choose active local spaces once for each rung so that **all vectors in its support** fit there.
+```
+New:
+```text
+The active local spaces of a rung are the smallest Alice and Bob subspaces in which **all vectors of its support** fit.
+```
+
+**W3** ("What one can tell the user").
+
+Old:
+```text
+If every factor is stiff or every factor is square invertible, a cheaper vector must lie a positive angle from that product.
+```
+New:
+```text
+If every factor is stiff or every factor is square invertible in its active spaces, a cheaper vector must lie at least a fixed positive angle from every such product. That angle depends on the number of copies, and no bound uniform in that number is proved.
+```
+
+**W4** (Statement 2).
+
+Old:
+```text
+A zero summand is zero.
+```
+New:
+```text
+Read $\nu_j\log_2\nu_j$ as zero when $\nu_j=0$.
+```
+
+**W5** (Statement 1). The cited criterion, mc-ladder Statement 3a, is for identical rungs. The
+extension to different targets is the node's own last step, which is correct.
+
+Old:
+```text
+Both observations and the criterion allow different targets on different sites.
+```
+New:
+```text
+Both observations hold for different targets on different sites, and the last step below extends the criterion to that case.
+```
+
+### 1. The induction over copies (rebuilt)
+
+Write `a = z₁⊗…⊗z_{n−1}` for the block (a vector of `A₁…A_{n−1} : B₁…B_{n−1}`), `b = z_n`, and
+`H_[n] = H_[n−1]⊗I + I⊗H_n`. These are the steps, each checked.
+
+- **Changing one factor.** On products, `G_n(a′⊗b′) = G_{n−1}(a′) + G₁(b′)` exactly, because both
+  the entropy and the summed field add. So the two "change one factor" blocks of the form are the
+  block's own form and the last site's form.
+- **Why the block is critical.** The contact equation `H z_j = Π_V D(z_j) z_j` holds at every
+  site. At a product, `D(x)x = Σ_j D(z_j)_j x` (Statement 1, step 2). So the gradient of
+  `G_{n−1}` vanishes at `a` in every direction of `V^{⊗(n−1)}`, entangled directions included.
+  Nothing else about the block is used; in particular nothing says it minimises `G_{n−1}`.
+- **Why a positive semidefinite block form is enough.** Take a normal direction `z` with its
+  Schmidt decomposition `z = Σ c_l u_l⊗v_l` across the cut (block | last site). The bound
+  `q(z) ≥ Σ c_l² (q̄_a(u_l) + q̄_b(v_l))` is a property of the entropy at a tensor product of two
+  invertible matrices, and uses nothing else about `a`:
+  - the `Γ` term adds exactly, because `log(σ_a⊗σ_b) = log σ_a⊗I + I⊗log σ_b` and the partial
+    traces of `zz†` carry the weights `c_l²`;
+  - the `M` term is bounded entry by entry by Gour–Friedland, Lemma 6;
+  - the summed field adds exactly on both sides and does not change with the phase of a
+    direction.
+
+  The `u_l` lie in `V^{⊗(n−1)} ∩ a^⊥`, so `q_a(u_l)` is the block's form, which is `≥ 0` by
+  induction.
+- **Mixed entries.** The first derivative in any normal direction vanishes at *every* product,
+  critical or not. Differentiating that identity along a product direction leaves the mixed entry
+  plus a gradient term, and criticality kills the gradient term.
+- **The singular step.** This is the claim "pads that entire block, takes the finite-direction
+  limit, and only then uses its sign".
+  - The deformed block `a_δ` (padded to square, `a + δ(I − P_a)`, normalised) is invertible. It is
+    neither a product nor critical, which is why only the inequality, which needs neither, is used
+    at `δ > 0`.
+  - Every finite block direction (one in `E_a`) is exactly orthogonal to `a_δ`.
+  - At `a_δ⊗b_δ`, a finite direction has entries between vanishing levels of size `O(δ)`. For its
+    normal part they are exactly zero, because a finite direction has zero product leakage. The
+    matching divided differences are `O(1 + |ln δ|)`: product levels are at least a constant
+    times `δ²`, and across signs one uses the weighted mean of `h′(u)/u`. So every form converges.
+  - The mixed entries tend to zero, because the frame derivative is `a_δ ⊗ (slice of z)`, a
+    direction in `E_b`, where the compressed gradient tends to the gradient at `b`, which is zero.
+  - The sign of the limiting block form is used only after the limit.
+
+  I checked each of these. The phrase "a block already having lower-cost vectors elsewhere" is
+  accurate: global minimality never enters.
+- **Strictness under H3.** If the block's finite form is strictly positive, then
+  `q̄_a(u) > 0` for every nonzero `u ∈ E_a`, so every nonzero normal part costs strictly. Local
+  parts cost strictly by induction and by stiffness of the last site.
+- **The block under H4.** A Kronecker product of square invertible matrices is square invertible
+  in the tensor product of the active spaces, and `V^{⊗(n−1)}` lies in that product. The argument
+  of 3a, step 2 also works for a block. Because `(u⊗v)† = u†⊗v†`, a Hermitian `z` has a slice
+  space that is closed under adjoint, and the Hermitian vector found there lies in
+  `V^{⊗(n−1)} ∩ a^⊥`. Step 3's split of a fully normal direction (block-only part plus
+  both-factor part, with no last-site part) is right.
+- **The radius for `n` copies** is
+  `R_n = min{π/8, s/(2(2n+1)), μ_n/((2n+1)C_n)}`, and I re-derived each piece:
+  - each factor of the nearest product ray is within `2t`;
+  - the generator has norm `≤ 1`;
+  - the patch stays within `(2n+1)t` of `x`;
+  - the one-site slacks are `≥ 0` at every product, not only at contacts;
+  - the normal first derivative vanishes there.
+
+  **What it depends on.**
+  - The number `s` is the product of the least singular values, so for identical rungs
+    `m = s²/4` falls exponentially in `n`.
+  - `C_n` is dominated by `8/(m² ln 2)`.
+  - `‖H_[n]‖ ≤ n‖H‖`.
+  - `μ_n ≤ μ₂` for identical rungs, since the `n`-copy normal space contains the two-site normals.
+    At `n = 3` the two are equal in all my examples.
+
+  So the proved `R_n` behaves like `μ₂ s₁^{4n}/n` and decays exponentially. The node says
+  "uniformity in n is open" in Statement 3a's proof and in "Unresolved". The user-facing sentences
+  do not say it, hence W1 and W3.
+- **Statement 3, step 4 (the H3 radius) for `n` copies.** It is unchanged in form. The polynomial
+  interpolates at the distinct occupied probabilities of the `n`-fold product. Stiff contacts are
+  isolated, so there are finitely many products for each `n`. Correct.
+
+**Anything that holds only for one rung?** I looked for it and found nothing.
+- Schmidt bases of a block are tensor products with degenerate values. Any choice works, since
+  Lemma 6 needs only positive ratios.
+- Isolation of stiff contacts is used only at one site.
+- Criticality and positive semidefiniteness are the only properties of the block that are used.
+
+**Numerical test at three copies** (`n3check.py`, my code). Results:
+- **House.** All 14 real tensor axes at `a⊗a⊗a` and `a⊗a′⊗a` follow the node's rule:
+  `jk − 2/ln 2` (real) and `jk` (imaginary) when `j` factors change. Error `4·10⁻⁶` at `c = 0.6`,
+  with off-diagonal entries `4·10⁻⁶`. At `c = 0.25` the error is `1.6·10⁻³` at step `10⁻⁴`, falling
+  to `1.6·10⁻⁵` at step `10⁻⁵` (as `h²`). That case has a Schmidt probability of `4·10⁻⁶`, so the
+  error is truncation. The least fully normal value is `5.03942 = 2k − 2/ln 2`.
+- **Rank-3 support with a circle of contacts, three copies at phases 0, 1, 2.2.** Real tangent
+  dimension 52, exactly 3 zero modes (one orbit direction per site). The least fully normal value
+  is `2.85227`, the same as each of the three two-copy normal minima. The block-form bound with the
+  two-site **block** as first factor holds on 200 random normal directions, with margin `≥ 1.001`.
+  The block form is positive semidefinite (least eigenvalue `4·10⁻⁹`).
+- **Singular, `C³⊗C³`, Alice rank 2 of 3, three random sites.** `V = span{a, u, w₁, w₂}` with `u`
+  in the occupied block, so finite directions that change all three sites exist. Results:
+  - Finite dimensions are 14 at `n = 2` and 38 at `n = 3`, of which 26 are fully normal, against
+    real tangents of 30 and 126. So the finite fully normal directions are not a corner case here.
+  - **Stiff sites** (one-site finite form `≥ 0.5`). Two of the three sites are *not* global minima
+    (one-site slack down to `−0.653`), so the block `a⊗a` has cheaper vectors elsewhere. The
+    finite form is strictly positive: least `0.5` at both `n`. The least fully normal value is
+    `3.7863`, and the mixed entries are `≤ 1.4·10⁻⁷`.
+  - **Flat sites** (one zero mode each). The form is positive semidefinite at both `n`. Its only
+    zero modes are the three one-site flat directions. The least fully normal value is `2.5655`.
+
+### 2. The gap and the rectangular example
+
+I rebuilt `V = |Φ⟩_{AB₀} ⊗ C²_{B₁}`, `H = I`. For `n = 1, 2, 3`, `|G_n| ≤ 9·10⁻¹⁶` on 150 random
+vectors. The three-copy fully normal form vanishes (`|eig| ≤ 3·10⁻⁹`).
+
+**What it refutes.** It refutes "the normal block is strictly positive in case (b)". It does not
+refute the existence of a radius in case (b): here `G_n ≡ 0`, so every radius works. My round-1
+remark ("case (b) may well be closable") was about the radius, and as such it is not refuted. But
+the evidence I offered for it, strictly positive normal blocks in four spin supports, does not
+generalise, and the node is right to say so. The mechanism is the one-party symmetry I used in
+round 1. Unitaries acting jointly on Bob's free qubits of two rungs leave the entropy and the field
+unchanged and move the product in a normal direction. Statement 3a excludes this for square
+invertible contacts, and the rectangular shape allows it. One sentence saying so would help a
+reader, but it is not required.
+
+**Is the open question at its true strength?** Yes. A general radius is open for flat contacts
+that are not square invertible in the active spaces, and for mixed products that are neither all
+H3 nor all H4. Within case (a), higher order matters only on the kernel of the leakage map. Each
+of these sentences is right.
+
+**The Hastings sentence is right.** A `k×m` random support with `k < m` cannot satisfy H4. Its
+contacts are in case (b) only if they are flat and of full Alice rank. If they are stiff,
+Statement 3 gives a radius for every fixed `n`.
+
+### 3. The rank-two Rényi example
+
+Each claim checked, in 60-digit arithmetic (`n3check.py`, part E).
+- **Support holds exactly for `1 < p ≤ p₀ = ln 3/(ln 3 − 1) = 11.1407239757`.** The node's
+  reduction at `p₀` is right: `(p₀ − 1) ln 3 = p₀` turns the inequality into `A^{p₀} + B^{p₀} ≤ 1`.
+  I re-derived `f′ = 2s e^{2s}[(s − 1) + (1 + s)e^{−2}]`, which has a single sign change, with
+  `f(0) = f(1) = 1`. The least slack on a 4000-point grid is positive at
+  `p = 1.2, p*, 2, 6, p₀` (`4.95·10⁻⁸` at `p₀`). At `p₀(1 + 10⁻⁴)` the slack at `s = 10⁻⁸` is
+  `−1.56·10⁻¹³`, so support fails just above `p₀`.
+- **The least product coefficient changes sign at `p* = 2 ln 3/(2 ln 3 − 1) = 1.83526517825`.** The
+  coefficient is `p/((p − 1) ln 2) − 2 log₂ 3`, attained at `uu → vv`. This agrees with my round-1
+  value.
+- **At `p = p*` the next term is negative and dominates.** The exact two-rung slack along
+  `uu → vv` is `−2.5·10⁻¹¹` at `s = 10⁻⁵`, `−2.3·10⁻¹⁴` at `10⁻⁷` and `−1.07·10⁻¹⁹` at `10⁻¹⁰`.
+  Its ratio to the node's leading term `−9^{1−p*} s^{p*}/((p* − 1) ln 2)` rises to `0.87` at
+  `s = 10⁻¹⁰`, with a correction of order `s^{2−p*} = s^{0.165}`. The slack is still positive at
+  `s = 10⁻³`, because the `O(s²)` term wins down to about `s ≈ 2·10⁻⁵`. "Already binds at `p*`"
+  is true, at extremely small angles.
+- **The compensated two-sign ensemble.** I built it as matrices:
+  - atoms `uv`, `vu` with weight `¼` each;
+  - atom `vv` with weight `¼ − s/(4(1 − s))`;
+  - atoms `√(1−s) uu ± √s vv` with weight `1/(8(1 − s))` each.
+
+  Its mean equals `ρ⊗ρ` to `6·10⁻¹⁷`. Savings: `2.8787·10⁻³` bits (`p = 2`, `s = 0.05`),
+  `6.86·10⁻⁴` (`p = 2`, `s = 0.01`) and `2.756·10⁻¹³` (`p = p*`, `s = 10⁻⁶`). Each agrees with the
+  closed form `−slack/(4(1 − s))`. At `s = 10⁻⁸` double precision is not enough; only the closed
+  form is reliable there.
+
+### 4. Minor 9: the frequency equation
+
+**The author is right and I was wrong.** For `M = I` in one mode, `det(I − ωJ) = 1 + ω²` has no
+real root. The correct condition is `det(M − iωJ) = 0`, equivalently `±iω` are eigenvalues of
+`JM`; for `M = I` it gives `ω = 1`. The node's sentence is correct. I also re-derived its
+one-mode example: spacing `√(αβ)`, lowest energy `(√(αβ) − (α + β)/2)/2`.
+
+### 5. Consistency of the three nodes
+
+They say the same thing.
+- **mc-ladder Statement 3a (accepted)** states that `b_n = 0` exactly when the summed normalised
+  one-rung plane lies below the cost on `V^{⊗n}`. That is mc-fluct Statement 1 for identical rungs,
+  with the same normalisation (`Tr Wρ = E_F`) and the same uniqueness route.
+- **mc-meanfield Statement 6** is cited as a restatement, which is correct.
+- **mc-renyi.** Revised Statement 9 and the mc-renyi review's blocker 1 match mc-fluct Statement 5:
+  - mc-renyi's form `2‖P_K M_X P_K^B‖²` has eigenvalues `0, 1, 2`. mc-fluct's `ℓ` has
+    `0, ½, 1`, the same form halved.
+  - Both say that at `d = 3` the top value is absent. mc-fluct's multiplicity formula gives
+    `m² − 1 − 2a − a² = 0` there.
+  - Both say the least second derivative off the orbit is `p/((p − 1) ln 2)`, which is twice
+    mc-fluct's least half-Hessian.
+  - Both say the product is a strict local minimum at every finite order. mc-renyi's (iii) proves
+    it for all `p ∈ (0, ∞)` without a radius. mc-fluct gives the explicit radius
+    `3m_k/(2k)³` for `1 ≤ p ≤ k` and does not treat `p < 1`, which is no conflict.
+  - Both say the product is unstable at `p = ∞`, with the same perturbation:
+    `x cos t + Y sin t ∝ a₁₂a₁₂ + (tan t/√2)(a₁₃a₁₃ + a₂₃a₂₃)`, which is mc-renyi's `ψ(t_R)`
+    with `t_R = tan t/√2` after relabelling.
+
+### 6. The sentence for the user
+
+The opening and the paragraph after 3a are as strong as the proofs allow, except that they omit
+that the angle is per copy count (W1, W3). With W1 and W3 applied, they are no stronger than the
+proofs. The sentence I would sign:
+
+> For every fixed number of copies, a product of optimal one-copy preparations is never softly unstable for the entanglement of formation: no direction lowers the cost at second order. If the one-copy optima are all nondegenerate, or all are square invertible in their active spaces, every vector that beats the product price lies at least a fixed angle away from every such product. That angle is proved for each number of copies separately and is tiny (from 6·10⁻¹² to 5·10⁻⁷ rad for two copies in our examples), so the jump is qualitative. For optima that are flat and not square invertible only the first sentence is proved. Every support with unequal active dimensions, Hastings' among them, fails square invertibility, so there the angle is proved when the optima are nondegenerate and open when they are flat. Two antisymmetric rungs are a proved exception, at 3/256 rad. The angle is between vectors: a cheaper preparation may put arbitrarily small weight on a cheaper vector.
+
+### 7. Round-1 minors, strength markers, definitions
+
+All eleven round-1 minors are applied, and the one partial refusal (minor 9) is right.
+- **1:** cites mc-ladder 3a and mc-meanfield 6, and keeps uniqueness; see W5 for one phrase.
+- **2:** Ruskai–Yard Eq. (45), Gour–Friedland §IV and Ruskai–Yard §6.2 are now named. Old and new
+  are separated at the end of Statement 3.
+- **3:** step 3 is now four numbered sub-steps that I could check line by line.
+- **4:** the sum-field wording is fixed.
+- **5:** the threshold is proved, not just flagged.
+- **6:** Nam–Seiringer is now "Theorem 4, unnumbered limit, Eq. (10)". I checked this against the
+  PDF in round 1.
+- **7:** Statement 2 now covers an arbitrary `x` and `K`, and lead (ii) is named.
+- **8:** the antisymmetric radius is in the opening.
+- **9:** Hermite remainder, Newton divided differences and concurrence are defined; the frequency
+  equation is corrected.
+- **10:** the first display is the "change one rung / change both" bound, with the house numbers
+  as its example.
+- **11:** done.
+
+Strength markers: numerical material is labelled as such (the spin table, the pairing crossings,
+"these searches give no global optimality certificate"). The Rényi threshold and binding at `p*`
+are proved.
+
+Definitions: every notion is now defined where used, except "active spaces" in the opening (W1).
+"Leakage" in Statement 3, step 3 means `L` of Statement 2; a reader can find it, so I list no
+replacement.
+
+### The two standards
+
+**Elementary:** met after W1–W2.
+
+**From the Book:** the node now opens with the right displayed inequality and its house example.
+The induction is the natural form of the `n`-copy statement: split off one rung and treat the rest
+as one factor.
+
+### Checked (round 2)
+
+- **Author's tests:** `bin/light -- .venv/bin/python -B -m pytest -q -p no:cacheprovider
+  test/mc-fluct` gives 23 passed in 2.44 s.
+- **My code** (shares nothing with `src/mc-fluct/`): `scratch/review-mc-fluct/n3check.py`, output
+  in `n3check.out`. It covers the house, the rank-3 circle and the singular cases at three copies,
+  the block-form bound with a block factor, the rectangular example, and the Rényi example. Run
+  as `bin/light -- .venv/bin/python -B scratch/review-mc-fluct/n3check.py` (13 s).
+  `apply_wording.py` checks W1–W5.
+- **Numbers against `runs/mc-fluct/revision.json`:**
+  - house three-copy `normal_minimum` `5.039422` against my `5.03942` ✓;
+  - house `lowest` `1.0770162 = k − 2/ln 2` ✓;
+  - `flags.threshold` `1.8352651782549962` and `flags.field_end` `11.140723975747152` match my
+    closed forms ✓;
+  - `endpoint_two_site_slack` `−4.1454146·10⁻¹⁶` at `s = 10⁻⁸` against my 60-digit
+    `−4.1454146·10⁻¹⁶` ✓;
+  - the spin normal minima `0.5925926, 0.6934211, 0.8685158, 0.9865083`, the finite dimensions
+    `6, 16, 6, 16, 8, 8` and the zero modes `4, 4, 4, 4, 8, 4` match my round-1 `spin.out` ✓;
+  - the Haar three-copy record has 3 flat modes, as my independent rank-3 instance does (its
+    `2.90137` is for the author's instance, which I did not rebuild).
+- **Line by line:**
+  - the induction of Statements 3 and 3a and the `n`-copy radius, including the third-derivative
+    constant;
+  - Statement 4's support proof at `p₀`, its endpoint expansion at `p*`, and the ensemble;
+  - Statement 6, step 2;
+  - mc-ladder 3a, and mc-renyi Statement 9 with its review's blocker 1.
+
+**Not checked:**
+- The author's Haar three-copy instance, and their 70-digit computation (I used 60 digits on the
+  closed form).
+- A computed numerical value of `R_n` for `n ≥ 3`; I checked its form and dependence only.
+- Statements 6–9 beyond the round-1 checks; they are unchanged apart from the minors.

@@ -1,13 +1,13 @@
 ---
 id: "mc-fluct"
 title: "How far is a cheaper vector from a product preparation?"
-status: "draft"
+status: "accepted"
 status_note: "Revised after round 1, awaiting independent review"
 source: "nodes/mc-fluct.md"
 depends: "[rf-duality]{.node}, [qb-formation]{.node}, [rb-formation]{.node}, [bo-lift]{.node}, [bo-twobody]{.node}, [bo-limits]{.node}, [mc-ladder]{.node}, [mc-meanfield]{.node}"
 ---
 
-For any fixed number of copies, no product of optimal one-copy pure states has a negative quadratic direction for entanglement of formation. If every factor is stiff (strictly positive one-site curvature in every direction), or every factor is square invertible in its active spaces, a cheaper **vector** must lie a positive angle from that product. The explicit lower bounds can be tiny. Evaluated numerically on two copies, they are about $5.4\cdot10^{-7}$ rad on the house state at $c=0.6$ and $6.3\cdot10^{-12}$ to $2.0\cdot10^{-7}$ rad on the Haar examples. The jump is qualitative. A general radius is open at contacts that are flat and not square invertible in the active spaces. Two antisymmetric rungs are one such case with a proved von Neumann radius of $3/256$ rad.
+For any fixed number of copies, no product of optimal one-copy pure states has a negative quadratic direction for entanglement of formation. If every factor is stiff (strictly positive one-site curvature in every direction), or every factor is a square invertible matrix in its active spaces (the smallest Alice and Bob subspaces containing every vector of the support), a cheaper **vector** must lie a positive angle from every such product. The explicit lower bounds can be tiny, and they depend on the number of copies; no bound uniform in that number is proved. Evaluated numerically on two copies, they are about $5.4\cdot10^{-7}$ rad on the house state at $c=0.6$ and $6.3\cdot10^{-12}$ to $2.0\cdot10^{-7}$ rad on the Haar examples. The jump is qualitative. A general radius is open at contacts that are flat and not square invertible in the active spaces. Two antisymmetric rungs are one such case with a proved von Neumann radius of $3/256$ rad.
 
 The two-copy calculation separates changing one rung from changing both. At a product $a\otimes b$ write the change as $u\otimes b+a\otimes v+z$, with $z$ perpendicular to changes of a single rung. Write $q$ for the coefficient of the squared angle on finite directions. In the Schmidt expansion $z=\sum_l c_l u_l\otimes v_l$ **between the rungs**, the $c_l^2$ sum to $\|z\|^2$. The bar averages the costs of a direction and its multiple by $i$. Then
 $$
@@ -38,7 +38,7 @@ $W$ is any optimal one-rung field on $V$. Include its offset by writing $H=W+e(W
 
 ::: {.statement title="1. A cheaper vector is necessary and sufficient"}
 
-Under [H1]{.usehyp}–[H2]{.usehyp}, the fixed-state, fixed-length supporting-plane criterion is @mc-ladder:zero-binding-plane, also [mc-meanfield]{.node}, Statement 6: $F_n(\rho)=nE_F(\rho)$ exactly when $G_n\ge0$ on $V^{\otimes n}$. Necessity is Pomeransky's product-witness argument. Here the contact equation fixes the normalized field $H$ on atoms that span $V$, so it is unique on $V$. Every product of contacts is a critical zero, even when another vector violates the plane. Both observations and the criterion allow different targets on different sites. [Pomeransky, §IV, Eqs. (31), (33)–(34), (45)–(46)](../refs/pomeransky-2003-strong-additivity-quant-ph-0305056/paper.pdf)
+Under [H1]{.usehyp}–[H2]{.usehyp}, the fixed-state, fixed-length supporting-plane criterion is @mc-ladder:zero-binding-plane, also [mc-meanfield]{.node}, Statement 6: $F_n(\rho)=nE_F(\rho)$ exactly when $G_n\ge0$ on $V^{\otimes n}$. Necessity is Pomeransky's product-witness argument. Here the contact equation fixes the normalized field $H$ on atoms that span $V$, so it is unique on $V$. Every product of contacts is a critical zero, even when another vector violates the plane. Both observations hold for different targets on different sites, and the last step below extends the criterion to that case. [Pomeransky, §IV, Eqs. (31), (33)–(34), (45)–(46)](../refs/pomeransky-2003-strong-additivity-quant-ph-0305056/paper.pdf)
 
 :::
 
@@ -71,7 +71,7 @@ Let $x$ be any unit vector on a finite block, $K$ any Hermitian field there, and
 $$
 G(x(t))=G(x)+g_1t+\ell\,t^2\log_2(1/t^2)+t^2\left(q_0(y)-\sum_j\nu_j\log_2\nu_j\right)+o(t^2).
 $$
-Here $g_1=2\operatorname{Re}\langle y,(D(x)-K)x\rangle$. At any product of contacts with $K=H_{[n]}$, Statement 1 gives $G(x)=g_1=0$. A zero summand is zero. For $\ell=0$ the ordinary second derivative is $2q_0(y)$. The logarithmic term is positive precisely when the perturbation opens a singular value at **first order in amplitude**.
+Here $g_1=2\operatorname{Re}\langle y,(D(x)-K)x\rangle$. At any product of contacts with $K=H_{[n]}$, Statement 1 gives $G(x)=g_1=0$. Read $\nu_j\log_2\nu_j$ as zero when $\nu_j=0$. For $\ell=0$ the ordinary second derivative is $2q_0(y)$. The logarithmic term is positive precisely when the perturbation opens a singular value at **first order in amplitude**.
 
 :::
 
@@ -167,7 +167,7 @@ Gour–Friedland, Theorems 5 and 7, concern minimum output entropy of channels, 
 
 ::: {.statement title="3a. Every product of square, invertible contacts has a positive exclusion distance"}
 
-Choose active local spaces once for each rung so that **all vectors in its support** fit there. The invertibility hypothesis **H4** requires every contact matrix in the product $x$ to be square invertible there. For each fixed $n\ge2$ the finite form is strictly positive on the normal space to fully product rays, even if all one-site contacts are flat. This normal space is the complex orthogonal complement of $x$ and all one-site changes. Let $\mu_n$ be its least real half-Hessian eigenvalue, $s$ the least singular value of $x$, and $m=s^2/4$. For a nonempty normal space put
+The active local spaces of a rung are the smallest Alice and Bob subspaces in which **all vectors of its support** fit. The invertibility hypothesis **H4** requires every contact matrix in the product $x$ to be square invertible there. For each fixed $n\ge2$ the finite form is strictly positive on the normal space to fully product rays, even if all one-site contacts are flat. This normal space is the complex orthogonal complement of $x$ and all one-site changes. Let $\mu_n$ be its least real half-Hessian eigenvalue, $s$ the least singular value of $x$, and $m=s^2/4$. For a nonempty normal space put
 $$
  C_n=\frac{8|\ln m|+24/m+8/m^2}{\ln2}+8\|H_{[n]}\|_{\rm op},\qquad
  R=\min\left\{\frac{\pi}{8},\frac{s}{2(2n+1)},\frac{\mu_n}{(2n+1)C_n}\right\}.
@@ -209,7 +209,7 @@ On this two-parameter patch the amplitude differs from $x$ by at most $u+|v|\le(
 :::
 :::
 
-**What one can tell the user.** For any fixed number of copies, a product of optimal one-copy pure states has no downhill quadratic direction for formation. If every factor is stiff or every factor is square invertible, a cheaper vector must lie a positive angle from that product. The two-copy lower bounds range numerically from $6.3\cdot10^{-12}$ to $5.4\cdot10^{-7}$ rad on the Haar and house examples, so “jump” is qualitative. A general radius is open at flat contacts that are not square invertible in their active spaces; the two-copy antisymmetric support has radius $3/256$ rad by Statement 5. The distance is between rays. Mixing a cheaper preparation into a product preparation can take arbitrarily small weight.
+**What one can tell the user.** For any fixed number of copies, a product of optimal one-copy pure states has no downhill quadratic direction for formation. If every factor is stiff or every factor is square invertible in its active spaces, a cheaper vector must lie at least a fixed positive angle from every such product. That angle depends on the number of copies, and no bound uniform in that number is proved. The two-copy lower bounds range numerically from $6.3\cdot10^{-12}$ to $5.4\cdot10^{-7}$ rad on the Haar and house examples, so “jump” is qualitative. A general radius is open at flat contacts that are not square invertible in their active spaces; the two-copy antisymmetric support has radius $3/256$ rad by Statement 5. The distance is between rays. Mixing a cheaper preparation into a product preparation can take arbitrarily small weight.
 
 ## Smooth costs can bind locally
 
