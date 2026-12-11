@@ -5,11 +5,11 @@ status: "draft"
 depends: "[fd-ensembles]{.node}, [rf-duality]{.node}, [sh-reference]{.node}, [in-ecost]{.node}, [rb-formation]{.node}, [qb-formation]{.node}."
 ---
 
-One copy is one rung, with Alice at one end and Bob at the other. To price a pure ladder, read the entropy of Alice's whole leg. Reading each of her sites separately counts some information more than once. The excess is exactly the total correlation between her sites.
+One copy is one rung, with Alice at one end and Bob at the other. To price a pure ladder, read the entropy of Alice's whole leg. Reading each of her sites separately counts some information more than once. The sum of the separate entropies minus the whole-leg entropy is called the *total correlation* $T$.
 
 On the simplest ladder Alice and Bob hold the same fair bit on each rung. Reading the two ordered bits prepares the two rungs for free. Reading first whether an exchange has sign $+$ or $-$ costs half a bit for the block. The price depends on what the preparation reveals, even when forgetting its record leaves exactly the same state.
 
-**Status and prior work.** Draft arguments below await cross-provider review. Entropy subadditivity supplies the first identity. Synak-Radtke and Horodecki, Eqs. (71)–(73), already give the one-rung refinement argument for its free part. Koashi and Winter, Theorem 1, and [sh-reference]{.node}, Statements 1–2, give the reference measurement, permutation averaging and swap-sign results. The contributions here are the equality conditions for the free part of an entire ladder, the bounds on total correlation for a saving, and the worked comparisons. The sources for additivity and continuity are identified at their use.
+**Status and prior work.** Revised draft, awaiting cross-provider review. Reading the rungs as sites splits the price into an on-site entropy and Alice’s total correlation. Their competition gives the binding energy and exposes the equality cases. Strong superadditivity of formation and its supporting-plane formulation are older results or conjectures under their respective hypotheses. Audenaert and Braunstein, Eq. (7) and Lemma 1, give the inequality and its dual. Pomeransky, Eqs. (33)–(34), (46), relates both to additivity at product states. Vidal, Dür and Cirac, Eqs. (16), (19), give the support condition and the averaging proof used on the house disc. Synak-Radtke and Horodecki, Eqs. (71)–(73), give the one-rung refinement. Koashi and Winter, Theorem 1, and [sh-reference]{.node}, Statements 1–2, give the measurement interpretation, permutation averaging and swap-sign calculation.
 
 ## Reading the two legs
 
@@ -26,7 +26,7 @@ $$
  F_n(\rho)=E_F(\rho^{\otimes n})=\min_\mu\int\left(\sum_j S_j-T\right)d\mu .
 $$ {#eq-ladder}
 
-Here $T\ge0$, with equality exactly when Alice's whole reduced state is the product of its one-site marginals. Bob's leg gives the same cost. His total correlation differs from Alice's by $\sum_j[S(B_j)-S(A_j)]$, which can be nonzero.
+Here $T\ge0$, with equality exactly when Alice's whole reduced state is the product of its one-site marginals. Bob's leg gives the same cost. His total correlation differs from Alice's by $\sum_j[S(B_j)-S(A_j)]$, which can be nonzero. A pure rung has $S(A_j)=S(B_j)$, so only mixed rungs can contribute to the difference. Their contributions can cancel.
 
 :::
 
@@ -66,7 +66,7 @@ A feasible $\mu$ attains the free minimum exactly when, almost surely at each $j
 1. All unit vectors in $\operatorname{supp}\tau_j$ have the same reduced state on $A_j$.
 2. $E_F(\tau_j)=\operatorname{Tr}(W\tau_j)$.
 
-Such a preparation has $T=0$ almost surely. Its rungs may still be entangled with each other.
+For each such atom and each rung, Bob can identify a fixed pure pair and a register held only by him, through an isometry on his occupied space. The pair and the identification may depend on the atom and the rung. The full atom is the product of those pure pairs times a joint pure state of Bob’s registers. Thus $T=0$, and all entanglement between rungs lies in these registers.
 
 :::
 
@@ -89,10 +89,12 @@ If $S(\tau_A)=E_F(\tau)$, every decomposition of $\tau$ has that same mean cost.
 :::
 
 ::: {.step #free-decouple}
-Condition 1 makes Alice at this site independent of all remaining rungs.
+Recover Bob’s register.
 
 ::: pf
-For an orthonormal basis $e_a$ of $\operatorname{supp}\tau_j$, the condition and linearity give $\operatorname{Tr}_{B_j}|e_a\rangle\langle e_b|=\delta_{ab}(\tau_j)_A$. For $a\ne b$, apply the condition to $(e_a\pm e_b)/\sqrt2$ and $(e_a\pm i e_b)/\sqrt2$ and subtract. Expand $\Psi=\sum_a e_a\otimes v_a$ using vectors $v_a$ on the other rungs. Tracing $B_j$ now leaves $(\tau_j)_A\otimes\sum_a |v_a\rangle\langle v_a|$. Trace the other Bob sites. Factoring off Alice sites successively gives a product on $A^n$, so $T=0$ by Statement 1.
+Take an orthonormal basis $e_a$ of $\operatorname{supp}\tau_j$ and write $\sigma=(\tau_j)_A$. Applying condition 1 to $(e_a\pm e_b)/\sqrt2$ and $(e_a\pm i e_b)/\sqrt2$ and subtracting gives $\operatorname{Tr}_{B_j}|e_a\rangle\langle e_b|=\delta_{ab}\sigma$. In a positive eigenbasis $\sigma=\sum_l\lambda_l|l\rangle\langle l|$, expand $e_a=\sum_l\sqrt{\lambda_l}|l\rangle_A|v_{la}\rangle_B$. The partial-trace identity says $\langle v_{mb}|v_{la}\rangle=\delta_{ml}\delta_{ab}$. Consequently the map $|l\rangle|a\rangle\mapsto |v_{la}\rangle$ is an isometry into Bob’s space. Under this identification $e_a$ is precisely $(\sum_l\sqrt{\lambda_l}|l,l\rangle)\otimes|a\rangle$.
+
+The full atom belongs to the product of its rung supports because the local support projectors commute and each fixes it. Undo Bob’s isometries on that product. Each pure pair factors off, leaving a single pure vector on the registers with basis labels $a$. Tracing Bob leaves a product on Alice’s leg. If some rungs are entangled, some such register has dimension at least two. Every ray of that rung support touches $W$, since it can participate in a decomposition of $\tau_j$ and both gaps vanish.
 :::
 :::
 
@@ -109,10 +111,12 @@ For a counterexample to compulsory product rungs, take $\rho=|0\rangle\langle0|_
 
 A *product preparation* has rays $\bigotimes_j\phi_j$ almost surely. Its site labels may be correlated provided the full mean is $\rho^{\otimes n}$. Its least cost is $nE_F(\rho)$, reached exactly when every marginal ray law is one-copy optimal.
 
-Set $b_n=E_F(\rho)-F_n(\rho)/n$. Under [H1]{.usehyp}, $n b_n$ is the maximum over preparations of
+Set $b_n=E_F(\rho)-F_n(\rho)/n$. Under [H1]{.usehyp}, let $g_\mu=nE_F(\rho)-\int s\,d\mu$ be the saving of a preparation. For any one-rung supporting matrix $W$ of Statement 2 the identity is
 $$
- \int T\,d\mu-\left(\int\sum_j S_j\,d\mu-nE_F(\rho)\right).
+ K(\Psi)=\sum_j[S_j-\operatorname{Tr}(W\tau_j)]\ge0,\qquad
+ g_\mu=\int(T-K)\,d\mu,\qquad n b_n=\max_\mu g_\mu .
 $$ {#eq-binding}
+Pointwise $K=0$ exactly under conditions 1 and 2 at every rung. Its average is the on-site penalty $\int\sum_j S_j\,d\mu-nE_F(\rho)$.
 
 If a preparation saves $g=nE_F(\rho)-\int s\,d\mu>0$, then $\int T\,d\mu>g$. In particular an optimal preparation satisfies $\int T\,d\mu\ge n b_n$, strictly if $b_n>0$. Positive saving requires positive correlation on a set of positive probability. It need not occur at every atom. Extensive correlation is possible even in an optimal preparation with zero binding.
 
@@ -132,7 +136,7 @@ Trace over Bob in a tensor product and use entropy additivity. The marginal ray 
 The correlation must cover the average on-site excess.
 
 ::: pf
-Subtract @eq-ladder from the product minimum to obtain @eq-binding. Statement 2 gives the nonnegativity of the parenthesis. More precisely $k_j=S_j-\operatorname{Tr}(W\tau_j)\ge0$ pointwise and $g=\int(T-\sum_j k_j)d\mu$. The original on-site excess is an average and may have negative integrand if written $\sum_j S_j-nE_F(\rho)$. A strict saving gives positive mass where $T>\sum_j k_j$. In fact the mean excess must then be strictly positive by Statement 2, since zero excess forces $T=0$ almost surely. For $n\log_2 d_A>0$, $T\le n\log_2 d_A$ gives $\mu(T>0)\ge\int T\,d\mu/(n\log_2 d_A)$.
+Each rung averages to $\rho$, giving $\int\operatorname{Tr}(W\tau_j)d\mu=E_F(\rho)$. Subtract @eq-ladder from the product price and use the two nonnegative gaps of Statement 2 to obtain @eq-binding, including the equality condition for $K$. A strict saving gives positive mass where $T>\sum_j k_j$. In fact the mean excess must then be strictly positive by Statement 2, since zero excess forces $T=0$ almost surely. For $n\log_2 d_A>0$, $T\le n\log_2 d_A$ gives $\mu(T>0)\ge\int T\,d\mu/(n\log_2 d_A)$.
 :::
 :::
 
@@ -142,6 +146,35 @@ Take any strictly cheaper finite law (existence for two identical copies is give
 :::
 :::
 :::
+
+::: {.statement title="3a. When a single plane certifies zero binding"}
+
+For fixed $\rho,n$ under [H1]{.usehyp}, put $\mathcal W=\sum_j W^{(j)}$ on $V^{\otimes n}$, with $W^{(j)}$ acting as $W$ on rung $j$ and as identity elsewhere. Then $b_n(\rho)=0$ **if and only if** $\langle\Psi|\mathcal W|\Psi\rangle\le s(\Psi)$ on every ray of $V^{\otimes n}$, equivalently $T(\Psi)\le K(\Psi)$ there. On the house disc this holds for all $n$ by Statement 9.
+
+:::
+
+::: proof
+
+::: {.step #plane-suffices}
+A pointwise lower plane bounds all preparations.
+
+::: pf
+Integrate @eq-binding and use the product law for attainment. In the converse direction assume $b_n=0$. By [rf-duality]{.node}, Statement 3, some block supporting matrix $H$ satisfies $\langle H\rangle_\Psi\le s(\Psi)$ and $\operatorname{Tr}(H\rho^{\otimes n})=nE_F(\rho)$. Both $H$ and $\mathcal W$ are now supporting planes for the *free* cost $\sum_j S_j$ at this same state. Indeed $s\le\sum_j S_j$ by Statement 1, $\langle\mathcal W\rangle\le\sum_j S_j$ by Statement 2, and both attain its roof.
+:::
+:::
+
+::: {.step .qed}
+::: pf
+The free cost is differentiable on the rays, including points where a marginal loses rank. For each cut $A_j$ against the rest, reshape the vector as a matrix $M$. Its entropy is the sum of $-u^2\log_2 u^2$ over its singular values $u$. Along a smooth curve of vectors the singular values initially zero are $O(|t|)$ by the singular-value perturbation bound, so their entropy contribution is $o(|t|)$. For the positive spectrum, one may replace $-x\log_2 x$ by a smooth function agreeing near the positive eigenvalues and vanishing near zero. The trace of this smooth function of $MM^\dagger$ is differentiable (in an eigenbasis its first variation is $\sum_i f'(\lambda_i)(d(MM^\dagger))_{ii}$). Sum over sites.
+
+At a full-support target a differentiable ray cost has a unique normalised supporting plane by [rf-duality]{.node}, Statement 4. Briefly, both planes touch every atom of a finite free-optimal ensemble. At each contact their difference has zero value and zero directional derivatives, so its matrix annihilates that vector. These vectors span the support of their average. Thus $H=\mathcal W$ throughout $V^{\otimes n}$ and $\mathcal W$ bounds $s$ on all its rays.
+:::
+:::
+:::
+
+**Relation to strong superadditivity.** For a pure ladder the inequality $s(\Psi)\ge\sum_j E_F(\tau_j)$ is exactly $T(\Psi)\le\sum_j[S_j-E_F(\tau_j)]$. For two blocks this is Audenaert–Braunstein, Eq. (7), on pure states. Convexity extends the pure inequality to mixed states. Their Lemma 1, Eqs. (8)–(9), translates its universal form into a bound for the sum $W_1\otimes I+I\otimes W_2$ (the Kronecker sum). Pomeransky’s theorem, Eqs. (33)–(34), gives strong superadditivity for joint states when formation is additive for the product of their two specific marginals. Eq. (46) identifies the supporting matrix on the product support. In particular universal additivity and universal strong superadditivity are equivalent. [Audenaert–Braunstein](../refs/audenaert-2003-strong-superadditivity-quant-ph-0303045/paper.pdf) · [Pomeransky](../refs/pomeransky-2003-strong-additivity-quant-ph-0305056/paper.pdf)
+
+For fixed $\rho$, Statement 3a tests its particular plane $W$. Since $\operatorname{Tr}(W\tau_j)\le E_F(\tau_j)$, the strong inequality on every ray of the support suffices. A strictly saving law must violate the strong inequality on a set of positive mass. Its mean violation $\int[\sum_j E_F(\tau_j)-s]d\mu$ exceeds the nonnegative gap $\sum_j\int E_F(\tau_j)d\mu-nE_F(\rho)$. Vidal–Dür–Cirac, Eq. (16), proves the strong inequality on their supports, and Eq. (19) averages it. The same steps appear for two qubits in Dong et al., Eqs. (S23)–(S24), conditional on that preprint. The sites, the on-site entropy and its equality cases, and the reading of the excess correlation as binding specify what the ladder formulation adds.
 
 ::: {.statement title="4. Block lengths and local changes"}
 
@@ -165,7 +198,11 @@ Their product has the specified mean, and pure costs add across the block cut as
 
 ::: {.step .qed}
 ::: pf
-Local unitary conjugations and their inverses take feasible laws to feasible laws and preserve every Schmidt spectrum. A local ancilla can be adjoined by sampling its pure spectral decomposition independently on each side. Conversely, discarding local systems cannot increase formation. For a pure input measure each discarded system in an orthonormal basis and keep the labels. At Alice's measurement the conditional Bob states average to his original state, so their mean entropy cannot increase. At Bob's measurement use Alice's entropy in each branch. The retained pure branches prepare the partial trace when labels are forgotten. Average an optimal input law to get the mixed-state assertion. This argument also applies to blocks. Take the limit for $E_C$ and subtract for $b_n,b$. The per-site bounds assert monotonicity on multiples. For a check on what follows from subadditivity alone, the abstract subadditive sequence $a_n=\lceil n/2\rceil$ has $a_2/2<a_3/3$, so the normalised savings can decrease in such sequences.
+Local unitary conjugations and their inverses take feasible laws to feasible laws and preserve every Schmidt spectrum.
+
+A local ancilla can be adjoined by sampling its pure spectral decomposition independently on each side. Conversely, discarding local systems cannot increase formation. For a pure input measure each discarded system in an orthonormal basis and keep the labels. At Alice's measurement the conditional Bob states average to his original state, so their mean entropy cannot increase. At Bob's measurement use Alice's entropy in each branch. The retained pure branches prepare the partial trace when labels are forgotten. Average an optimal input law to get the mixed-state assertion. This argument also applies to blocks. Take the limit for $E_C$ and subtract for $b_n,b$.
+
+The per-site bounds assert monotonicity on multiples. For a check on what follows from subadditivity alone, the abstract subadditive sequence $a_n=\lceil n/2\rceil$ has $a_2/2<a_3/3$, so the normalised savings can decrease in such sequences. Whether $b_{n+1}<b_n$ can occur for the powers of an actual state remains open here.
 :::
 :::
 :::
@@ -208,7 +245,9 @@ Flagging optimal ensembles gives the upper bound. In any pure ensemble of the fl
 Count typical letters to obtain the rate.
 
 ::: pf
-Write $K$ for a binomial count of $n$ draws with success probability $p$. Since $G(k,n-k)\le F_k(\alpha)+F_{n-k}(\beta)$, division by $n$ in @eq-flags gives $E_C(\omega_p)\le pE_C(\alpha)+(1-p)E_C(\beta)$. Explicitly for $0<p<1$, $K/n\to p$ in probability by $\operatorname{Var}(K/n)=p(1-p)/n$. Both counts grow in probability and $F_k/k$ is bounded by $\log_2 d$, so the means of the normalised terms converge to the indicated rates. Endpoints are identities. Subtract the rate inequality from the one-copy identity. For $n=mq$ and $p=u/q$, compare each word with one having exactly $mu$ zero flags. Discarding all excess letters down to the shared subword lowers formation by Statement 4, while adding $|K-mu|$ letters costs at most $|K-mu|\log_2 d$ on either side. Thus the absolute deviation from $G(mu,m(q-u))$ is at most this bound. Its mean is at most $\sqrt{np(1-p)}\log_2 d$. Divide by $n$ and use Statement 4 on the $q$-letter block.
+Write $K$ for a binomial count of $n$ draws with success probability $p$. Since $G(k,n-k)\le F_k(\alpha)+F_{n-k}(\beta)$, division by $n$ in @eq-flags gives $E_C(\omega_p)\le pE_C(\alpha)+(1-p)E_C(\beta)$. Explicitly for $0<p<1$, $K/n\to p$ in probability by $\operatorname{Var}(K/n)=p(1-p)/n$. Both counts grow in probability and $F_k/k$ is bounded by $\log_2 d$, so the means of the normalised terms converge to the indicated rates. Endpoints are identities. Subtract the rate inequality from the one-copy identity.
+
+For $n=mq$ and $p=u/q$, compare each word with one having exactly $mu$ zero flags. Discarding all excess letters down to the shared subword lowers formation by Statement 4, while adding $|K-mu|$ letters costs at most $|K-mu|\log_2 d$ on either side. Thus the absolute deviation from $G(mu,m(q-u))$ is at most this bound. Its mean is at most $\sqrt{np(1-p)}\log_2 d$. Divide by $n$ and use Statement 4 on the $q$-letter block.
 :::
 :::
 
@@ -227,7 +266,11 @@ Under [H1]{.usehyp}, in fixed local dimensions $E_F$, $E_C$, $b$ and each $b_n$ 
 $$
  |b(\rho)-b(\sigma)|\le 3\delta\log_2 d+2g(\delta).
 $$
-The positive-binding set is relatively open. Every state with $b>0$ has a neighbourhood of states with $b>0$. It is nonempty in the dimensions furnished by Statement 5 and their local isometric enlargements. The zero set is relatively closed and contains a full-dimensional open ball of separable states. It also contains entangled states, including all the families below.
+The positive-binding set is relatively open. Every state with $b>0$ has a neighbourhood of states with $b>0$. It is nonempty in the dimensions furnished by Statement 5 and their local isometric enlargements. The zero set is relatively closed.
+
+**Direct argument or refereed source.** Pure and separable states have $b=0$. Gurvits–Barnum give a full-dimensional separable ball. The entanglement-breaking supports of Vidal–Dür–Cirac, including the house disc, and the antisymmetric family of Matsumoto–Yura below also have zero binding.
+
+**Conditional on unrefereed preprints.** Fang, Theorem 7, gives $b=0$ on all two-qubit Bell-diagonal states, using Dong–Gao–Ou–Yao–Zhou, Theorem 3.14. Dong–Song–Ye–Adesso–Wang, Theorem 1, gives $b=0$ on the whole $2\times2$ space. Thus a full-dimensional open set consisting of entangled states with $b=0$ exists in $2\times2$ if the latter preprint is correct. In other dimensions with both local factors nontrivial, the existence of such a full-dimensional entangled open set remains open in the literature reviewed here. Interior within a fixed lower-dimensional support is a different question.
 
 :::
 
@@ -237,7 +280,7 @@ The positive-binding set is relatively open. Every state with $b>0$ has a neighb
 Use the continuity estimate for the regularised quantity itself.
 
 ::: pf
-Nielsen, Eqs. (6)–(7) and (18)–(19), bounds pure entropy of entanglement in trace distance and mixed $E_F$ in his Bures distance. In Eq. (18), for his distance $D\le1/e$, the mixed bound is $(5\log_2 d_A+4\log_2 d_B)D-2D\log_2 D$. Synak-Radtke and Horodecki, Proposition 4 and Eq. (66), show that a pure convex roof inherits asymptotic continuity when the input cost has it and grows at most as a constant times log dimension. Eqs. (71)–(73) apply this to $E_F$. Both results concern the single-copy roof. Winter, Corollary 4, separately bounds $|E_F(\rho)-E_F(\sigma)|$ by $\delta\log_2 d+g(\delta)$ and $|E_C(\rho)-E_C(\sigma)|$ by $2\delta\log_2 d+g(\delta)$. The second estimate controls the many-copy limit directly. Add them for $b$. For fixed $n$, telescoping the tensor powers gives trace distance at most $\min(1,n\epsilon)$, so the first estimate with dimensions $d^n$ gives continuity of $F_n$ and hence $b_n$. No estimate uses a lower bound on the positive eigenvalues.
+Nielsen, Eqs. (6)–(7) and (18)–(19), bounds pure entropy of entanglement in trace distance and mixed $E_F$ in his Bures distance $D=2\sqrt{1-f}$, where $f=\|\sqrt{\rho}\sqrt{\sigma}\|_1$ is the fidelity (his Eq. (10)). In Eq. (18), for his distance $D\le1/e$, the mixed bound is $(5\log_2 d_A+4\log_2 d_B)D-2D\log_2 D$. Synak-Radtke and Horodecki, Proposition 4 and Eq. (66), show that a pure convex roof inherits asymptotic continuity when the input cost has it and grows at most as a constant times log dimension. Asymptotic continuity controls changes even as the dimension grows. After division by $1+\log_2(\dim A\,\dim B)$ the change tends uniformly to zero with the trace distance. Eqs. (71)–(73) apply this to $E_F$. Both results concern the single-copy roof. Winter, Corollary 4, separately bounds $|E_F(\rho)-E_F(\sigma)|$ by $\delta\log_2 d+g(\delta)$ and $|E_C(\rho)-E_C(\sigma)|$ by $2\delta\log_2 d+g(\delta)$. The second estimate controls the many-copy limit directly. Add them for $b$. For fixed $n$, telescoping the tensor powers gives trace distance at most $\min(1,n\epsilon)$, so the first estimate with dimensions $d^n$ gives continuity of $F_n$ and hence $b_n$. No estimate uses a lower bound on the positive eigenvalues.
 :::
 :::
 
@@ -249,7 +292,7 @@ A pure target has its unique ray preparation and its entropy adds. A separable t
 
 Vidal, Dür and Cirac, theorem, Eqs. (11)–(12), give additivity with *every* finite-dimensional companion when tracing out Bob on $V$ breaks entanglement with any extra system, meaning that each resulting state on Alice and the extra system is a mixture of product states between them. For the span of $|ii\rangle$ the partial trace reads the letter $i$, leaving exactly such a mixture. This includes the house disc (their Example 1). Matsumoto and Yura, Theorem 1 and Corollary 2, give $F_n=n\log_2(d'-1)$ for states in the totally antisymmetric subspace of $d'-1$ systems of dimension $d'\ge3$, divided as one system against the rest. In this subspace swapping any two systems negates the vector. At $d'=3$ this gives one bit per copy for any state on the span of $(|ij\rangle-|ji\rangle)/\sqrt2$.
 
-Two recent preprints give further zero sets. Fang, Theorem 7, Eq. (40), gives $E_C=E_F$ on all two-qubit mixtures of the four Bell basis vectors. Dong, Song, Ye, Adesso and Wang, Theorem 1, Eq. (3), give the stronger inequality $E_F(A_1A':B_1B')\ge E_F(A_1:B_1)+E_F(A':B')$ when $A_1,B_1$ are qubits, with arbitrary finite-dimensional $A',B'$. Applied to a product it gives additivity by the reverse product-ensemble bound. Hence in $2\times2$ the entire state space, including open sets of entangled states, has $b=0$ according to this preprint. These are cited results. The Bell-diagonal benchmark below already follows from Fang's narrower theorem.
+For the conditional claims, Fang’s Eq. (33) bounds every block using the exact tensor-power constant from Dong–Gao–Ou–Yao–Zhou. Theorem 7, Eq. (40), matches its lower bound for Bell-diagonal states. The other preprint gives $E_F(A_1A':B_1B')\ge E_F(A_1:B_1)+E_F(A':B')$ for a distinguished qubit pair and finite-dimensional remainder, Eq. (3). For a product input the opposite inequality follows from independent ensembles. The provenance and verification status of both inputs are recorded under “References fetched”.
 :::
 :::
 
@@ -289,7 +332,7 @@ In the fair-bit example the optimal ordered products $01$ and $10$ are exchanged
 
 ::: {.statement title="8. The least entropy a reference measurement leaves"}
 
-Under [H1]{.usehyp} purify each rung by adding a reference $R$. On $n$ such triples $F_n$ is the least mean entanglement between $A^n$ and $B^n$ left by a joint rank-one measurement on $R^n$. If $J(A^n\mid R^n)$ is the greatest decrease of Alice's entropy when she learns the outcome, then
+Under [H1]{.usehyp} purify each rung by adding a reference $R$. On $n$ such triples $F_n$ is the least mean entanglement between $A^n$ and $B^n$ left by a joint rank-one measurement on $R^n$. If $J(A^n\mid R^n)$ is the greatest decrease of Alice's entropy when she learns the outcome of a measurement on $R^n$ (Koashi–Winter’s $I^{\leftarrow}$, with the measurement on the reference), then
 $$
  F_n+J(A^n\mid R^n)=n S(\rho_A),\qquad E_C=S(\rho_A)-\lim_{n\to\infty}J(A^n\mid R^n)/n.
 $$
@@ -334,7 +377,9 @@ Under [H3]{.usehyp}, every pure ladder is $\sum_w c_w |w\rangle_A|w\rangle_B$, w
 The logical letters are Schmidt labels for the two legs.
 
 ::: pf
-Tracing out either leg deletes all off-diagonal words. Tracing further to one site gives its letter distribution. A rung state of rank two would have the entire logical span as its support, including $|0_L\rangle,|1_L\rangle$ with different Alice states. Statement 2 therefore forces each rung of a free minimiser to be pure. A pure marginal splits off as a tensor factor, by the singular-value decomposition across that rung. Apply this at every site and use Statement 3 for the converse and the marginal optimality. The independent chord law is permutation invariant. Tensor-product atoms with different site labels ordinarily form a whole orbit.
+Tracing out either leg deletes all off-diagonal words. Tracing further to one site gives its letter distribution.
+
+A rung state of rank two would have the entire logical span as its support, including $|0_L\rangle,|1_L\rangle$ with different Alice states. Statement 2 therefore forces each rung of a free minimiser to be pure. A pure marginal splits off as a tensor factor, by the singular-value decomposition across that rung. Apply this at every site and use Statement 3 for the converse and the marginal optimality. The independent chord law is permutation invariant. Tensor-product atoms with different site labels ordinarily form a whole orbit.
 :::
 :::
 
@@ -363,6 +408,8 @@ The squared norms are the new outcome probabilities. Rotation preserves the sum 
 
 **Computed, numerical.** The following means are in bits per two-rung block. The probabilities of each logical word determine every column of the table by Statement 9. [Run data](../runs/mc-ladder/examples.json)
 
+![On the two-rung dial the blue circles show the extra on-site entropy, and the red squares show the correlation recovered. The vertical distance between them is the extra cost over the product preparation. Lines join the sampled angles.](runs/mc-ladder/dial.svg){#fig-ladder-dial}
+
 At $s=0.6$ the product baseline is 0.937991 bits.
 
 | $t/\pi$ | Mean $\sum_j S_j$ | Mean $T$ | On-site excess | Mean cost |
@@ -373,7 +420,7 @@ At $s=0.6$ the product baseline is 0.937991 bits.
 | 0.1875 | 1.390804 | 0.166670 | 0.452813 | 1.224134 |
 | 0.2500 | 1.468996 | 0.216520 | 0.531004 | 1.252476 |
 
-At three copies the eight independent chord products give 1.406987 bits for the block. The exact values are $2h_2(1/10)$ and $3h_2(1/10)$ at two and three copies. The on-site excess exceeds the correlation at every nonzero dial setting in the table. The inequality for the entire continuous dial follows from Statement 9.
+At three copies the eight independent chord products give 1.406987 bits for the block. The exact values are $2h_2(1/10)$ and $3h_2(1/10)$ at two and three copies. Throughout the continuous dial the on-site excess is at least the correlation by Statement 9. The displayed positive differences at the sampled nonzero angles are numerical.
 
 ### The fair bit and the sign of a swap
 
@@ -400,7 +447,7 @@ Reading $00,11,(01+10)/\sqrt2,(01-10)/\sqrt2$ reveals the sign and fixes the uno
 :::
 :::
 
-### A search on four Bell states
+### A check on four Bell states
 
 ::: {.hyp #H4}
 
@@ -408,13 +455,13 @@ For this computation only, take the rank-four two-qubit state with probabilities
 
 :::
 
-::: {.statement title="11. Feasible two-copy search and its independent lower bound"}
+::: {.statement title="11. Bell-diagonal benchmark and conditional lower bound"}
 
 Under [H4]{.usehyp} put $p_i$ for the probabilities. Choose any sixteen phases with $\theta_{00}=0$ and take a ray with coefficient matrix
 $$
  M(\theta)=\tfrac12\sum_{ij}\sqrt{p_i p_j}\,e^{i\theta_{ij}}P_i\otimes P_j .
 $$
-Each such ray gives a feasible preparation of $\rho^{\otimes2}$ with mean cost $S(MM^\dagger)$. The zero phases attain the mean-field price $2h_2(1/5)$. This is also a lower bound for *all* two-copy preparations by Fang, Theorem 7. Hence $b_2=0$ here.
+Each such ray gives a feasible preparation of $\rho^{\otimes2}$ with mean cost $S(MM^\dagger)$. The zero phases attain the mean-field price $2h_2(1/5)$. The upper bound and the one-copy price follow directly below. **Conditional on unrefereed preprints**, the matching two-copy lower bound and $b_2=0$ follow from Fang, Theorem 7 (using Dong–Gao–Ou–Yao–Zhou, arXiv:2606.17729v3, Theorem 3.14), or as a consequence of Dong–Song–Ye–Adesso–Wang, Theorem 1. Neither lower-bound proof has been independently verified in this node.
 
 :::
 
@@ -430,31 +477,100 @@ Choose independently uniform Pauli matrices $P_a,P_b$ on the two rungs. On Alice
 
 ::: {.step .qed}
 ::: pf
-At zero phases the coefficient matrix factors into two copies of $(\sqrt{p_0}I+\sum_{i>0}\sqrt{p_i}P_i)/\sqrt2$. The traceless Pauli sum squares to $(1-p_0)I$. For the stated probabilities the one-copy squared singular values are $4/5,1/5$. Independently, Fang, Theorem 7, Eq. (40), gives $E_C=E_F=F(2p_0-1)$ for these Bell weights. By Statement 4, every $F_n/n$ lies between those equal endpoints. This supplies a lower bound matching the feasible upper bound even for ensembles whose members have unequal Bell-word amplitudes.
+At zero phases the coefficient matrix factors into two copies of $(\sqrt{p_0}I+\sum_{i>0}\sqrt{p_i}P_i)/\sqrt2$. The traceless Pauli sum squares to $(1-p_0)I$. For the stated probabilities the one-copy squared singular values are $4/5,1/5$. For the one-copy lower bound, write a general unit vector as $\sum_i z_i P_i/\sqrt2$ in matrix form. Twice its determinant in absolute value is $|z_0^2-\sum_{i>0}z_i^2|\ge 2|z_0|^2-1$. Its entropy is the increasing convex function $F$ of twice the absolute determinant ([rb-formation]{.node}, proof of Statement 1). Averaging the determinant bound in any preparation and applying Jensen yields $E_F\ge F(2p_0-1)=h_2(1/5)$, attained by the one-rung Pauli orbit at zero phases. This proves the mean-field benchmark without either preprint.
+
+For the conditional two-copy assertion, Fang, Theorem 7, Eq. (40), gives $E_C=E_F=F(2p_0-1)$ for these Bell weights. By Statement 4, every $F_n/n$ lies between those equal endpoints. This supplies a lower bound matching the feasible upper bound even for ensembles whose members have unequal Bell-word amplitudes.
 :::
 :::
 :::
 
-**Computed, numerical.** The search varied all fifteen relative phases together, with an analytic entropy gradient and L-BFGS-B. It started once at the product and 12 times at independent uniform random phases (seed 12062026). Its best feasible cost was 1.4438561898 bits per block, against a mean-field value of 1.4438561898. Every random start reached the same value to the comparison tolerance of $10^{-10}$ bit. Each trial prepares one orbit of vectors with fixed Bell-word amplitudes. The proof of the lower bound is independent of that restriction. [Starts, stopping tolerances, final phases and costs](../runs/mc-ladder/examples.json)
+**Computed, numerical.** The search varied all fifteen relative phases together, with an analytic entropy gradient and L-BFGS-B. It started once at the product and 12 times at independent uniform random phases (seed 12062026). Its best feasible cost was 1.4438561898 bits per block, against a mean-field value of 1.4438561898. Every random start reached the same value to the comparison tolerance of $10^{-10}$ bit. Each trial prepares one orbit of vectors with fixed Bell-word amplitudes. The conditional lower bound, if valid, applies to every preparation. We also ran a general-frame check on this example using the same program as for the qutrits below. [Starts, stopping tolerances, final phases and costs](../runs/mc-ladder/examples.json)
+
+### Searching on two qutrits
+
+::: {.hyp #H5}
+
+Each end of the rung now has three levels. Write $\Phi$ for the projector onto $(|00\rangle+|11\rangle+|22\rangle)/\sqrt3$. Take the full-rank state $\rho=f\Phi+(1-f)(I-\Phi)/8$ with $f=8/9$. It has one preferred maximally entangled vector and equal weights on the eight orthogonal directions (an *isotropic state*). All two-copy preparations on the resulting rank-81 support are allowed.
+
+:::
+
+::: {.statement title="12. A certified one-copy price and a two-copy search with an open lower gap"}
+
+Under [H5]{.usehyp}, the exact mean-field price for two copies is $2(\log_2 3-1/3)$ bits. The certificate consists of a supporting plane from the refereed one-copy result of Terhal and Vollbrecht and a finite preparation reaching that plane. Without an additivity assumption the rigorous block bounds here are
+$$
+ 2[\log_2 3-S(\rho)]\le F_2(\rho)\le 2(\log_2 3-1/3).
+$$
+**Numerical.** A search varying all complex amplitudes and weights of the preparation found no value below the upper endpoint. Whether $b_2=0$ at this state is unresolved. **Conditional on an unrefereed preprint**, Fang’s Theorem 8 and Proposition 12 give a stronger lower endpoint, evaluated below. They still leave a gap.
+
+:::
+
+::: proof
+
+::: {.step #qutrit-price}
+Support the one-copy roof and attain the bound with nine vectors.
+
+::: pf
+Terhal and Vollbrecht, Eqs. (3), (5), (24) for $d=3$, give the isotropic roof with an affine segment $3f+\log_2 3-3$ from $8/9$ to $1$. Convexity makes that line a global lower bound on the isotropic line. For any ray with overlap $f'=\langle\Phi\rangle$, averaging its rotations $U\otimes\bar U$ gives the isotropic state of overlap $f'$ while preserving each member’s cost. Thus $3\Phi+(\log_2 3-3)I$ bounds the pure cost on all rays. At the target its value is $\log_2 3-1/3$. [Terhal–Vollbrecht](../refs/terhal-2000-isotropic-quant-ph-0005062/paper.pdf)
+
+For the upper certificate let $\omega=e^{2\pi i/3}$. Take the nine qutrit vectors $v$ given by cyclic shifts of $(0,1,-\omega^k)/\sqrt2$ for $k=0,1,2$, and write $\Pi_v=|v\rangle\langle v|$. Use the unit coefficient matrices $M_v=(I+\Pi_v)/\sqrt6$, each with probability $1/9$. Their squared singular values are $2/3,1/6,1/6$, giving exactly the supporting price. To verify the target, $\sum_v\Pi_v=3I$ by summing the three phases, and $|\langle v|w\rangle|^2=1/4$ for distinct labels. Accordingly the Gram matrix of the nine weighted vectors $M_v/3$ has diagonal $1/9$ and off-diagonal $7/72$. Its eigenvalues are $8/9$ on the constant vector and $1/72$ on the orthogonal complement. The sum of the $M_v$ is proportional to $I$, so the distinguished physical eigenvector is the maximally entangled vector defining $\Phi$. This identifies the ensemble average exactly. The checker below also constructs the entire density matrix directly in exact arithmetic.
+:::
+:::
+
+::: {.step #qutrit-lower}
+Locate the unanswered two-copy question.
+
+::: pf
+Concavity of conditional entropy says the entropy difference $S(AB)-S(B)$ on an ensemble mean is at least its average on the ensemble members (strong subadditivity with the classical label, as used in Winter, proof of Lemma 2). On pure members that difference is minus the entanglement. Apply this to any preparation of $\rho^{\otimes2}$, using $\rho_B=I/3$. Independent copies of the previous preparation give the upper bound. The support is all of $A\otimes B$, so tracing out Bob can transmit an arbitrary qutrit on Alice intact, including one entangled with an external system. It fails the Vidal–Dür–Cirac hypothesis on either leg. It is also outside the antisymmetric support, and both local ranks are three. The qubit statements do not apply. For this overlap Fang’s higher-dimensional interval, Eqs. (65)–(67), (72), has distinct endpoints. We found no theorem deciding the two-copy equality here.
+:::
+:::
+
+::: {.step .qed}
+::: pf
+Every preparation with a specified number $k$ of outcomes is accessible. In Alice-leg/Bob-leg order form the square matrix $L$ whose rows are the flattened product amplitudes $M_v\otimes M_w/9$. The target of such rows is $L^{\mathsf T}\bar L$. For a complex $k\times81$ matrix $Q$ with $Q^\dagger Q=I$, use the rows of $QL$ as subnormalised pure vectors. Their squared norms are the weights. Conversely, for any rows $C$ giving that target, $Q=CL^{-1}$ satisfies $Q^\dagger Q=I$. Zero rows are permitted. This is the finite measurement/ensemble correspondence of Statement 8 in a different basis. No phase, modulus, orbit or marginal of an individual member is fixed.
+
+At $k=81^2$ this covers at least one global optimum however many atoms an arbitrary law uses. Take a finite optimum from [rf-duality]{.node}, Statements 1 and 3. Its projectors touch the same block supporting plane. If they are linearly dependent, adjust their weights along a dependence until one reaches zero. The mean is fixed and the cost, being given by that plane on the contacts, is fixed too. At most $81^2$ linearly independent Hermitian matrices remain. This is a parameter-count argument. Finding the global minimum in those parameters is a separate problem.
+:::
+:::
+:::
+
+**How the search moves.** Start from the exact product preparation, a complex Gaussian isometry, or a perturbation of a product isometry. For the latter, split repeated product rows equally if necessary, add a complex Gaussian matrix scaled to $0.35$ times unit column norm in root mean square, and orthonormalise the columns. For a row reshaped as $M$, write $p=\operatorname{Tr}(MM^\dagger)$ and let $s_l$ be its singular values. Its contribution is $-\sum_l s_l^2\log_2(s_l^2/p)$. The program differentiates the whole sum, projects the derivative onto directions preserving orthonormality to first order, takes a conjugate-gradient step with a decrease test, and orthonormalises by QR. This varies the probabilities as well as the rays. The row costs, seeds, step budgets, stopping reasons and target residuals are in the [run record](../runs/mc-ladder/frames.json).
+
+**Certified one-copy price.** The checker verifies the exact spectral and barycentre identities above. The numerical enclosure for the logarithm uses only integer powers. With $m=1000000$ and $k=1584962$, the inequalities $2^k<3^m<2^{k+1}$ give the certified one-copy interval $[1877443/1500000,3754889/3000000]$. Doubling it gives the mean-field interval $[1877443/750000,3754889/1500000]$. The analytic single-copy value is 1.2516291674 bits to rounding.
+
+**Numerical two-copy results, bits per block.** Each row includes an exact product start. The next two columns give the lowest final cost from each kind of non-product start. The partial searches at the largest size used a shorter step budget.
+
+| Atoms | Seeds per non-product start type | Step budget | Best random | Best perturbed | Product |
+|---:|:---|---:|---:|---:|---:|
+| 81 | 13, 37, 71, 103 | 240 | 2.5129673484 | 2.5032586079 | 2.5032583348 |
+| 108 | 13, 37, 71, 103 | 200 | 2.5105570966 | 2.5032586108 | 2.5032583348 |
+| 6561 | 13 | 24 | 2.5714377093 | 2.5074735971 | 2.5032583348 |
+
+The best upper bound found was the product price, 2.5032583348. With all product starts excluded the best was 2.5032586079. Across 21 runs the largest entrywise error in the ensemble mean was 3.2e-16. The gradient stopping threshold was $10^{-8}$ and the comparison tolerance $10^{-9}$ bit. All qutrit runs from random and perturbed starts reached their step budgets. These searches give feasible prices. Finding no improvement proves nothing about the global minimum.
+
+The unconditional lower endpoint from conditional entropy is 1.4967416652 bits to rounding. Conditional on Fang’s Theorem 8 and Proposition 12, the lower endpoint improves to 2.4779088035. To reproduce this number put $c=2f-1=7/9$ in Eq. (67), middle branch. Its Eq. (66) becomes $2r^3+15r^2-8=0$ for the positive root. The upper endpoint exceeds even this conditional lower bound.
+
+As a control on the search method, the same general-frame optimizer on the Bell example of Statement 11 used 18 starts with 16 and 32 atoms. Its best random start reached 1.4438561898 bits, matching the independently known mean-field price of 1.4438561898 to the comparison tolerance. [Run data](../runs/mc-ladder/frames.json)
 
 ## What was computed and checked
 
 [The script](../src/mc-ladder/ladder.py) writes [one JSON record](../runs/mc-ladder/examples.json) containing the command, repository revision, sizes, seed, stopping tolerances and results. The dial and swap computations use exact ensemble identities evaluated in floating point. The Bell search uses squared singular values for the entropy and differentiates it with respect to the phases. Entropy is in bits per block throughout. No floating-point number in the run is an arithmetic certificate.
 
-[The tests](../test/mc-ladder/test_ladder.py) compare the dial against explicit physical reduced matrices, including the three-copy product preparation, both pure and classical endpoints, strict rung entanglement in the interior, and the known additive minimum. For the search they form and average all sixteen physical orbit projectors, independently diagonalise Alice's state, difference every phase numerically to check the gradient, reproduce the saved costs and compare with the exact analytic benchmark. They also exercise the stated input domain and invalid inputs. Run both commands from the repository root.
+[The tests](../test/mc-ladder/test_ladder.py) compare the dial against explicit physical reduced matrices, including the three-copy product preparation, both pure and classical endpoints, strict rung entanglement in the interior, and the known additive minimum. For the phase search they form and average all sixteen physical orbit projectors, independently diagonalise Alice's state, difference every phase numerically to check the gradient, reproduce the saved costs and compare with the exact analytic benchmark. The [general-frame tests](../test/mc-ladder/test_frames.py) independently trace the physical matrices, check complex derivatives by finite differences, and replay the best non-product-start runs on both sources. A [separate exact checker](../test/mc-ladder/test_certificate.py) imports no solver code. It forms the one-copy qutrit ensemble in the field generated by $i\sqrt3$, checks its barycentre and pure spectra, and verifies the rational enclosure by integer powers. The lower supporting inequality itself comes from the cited refereed theorem. The [general-frame search](../src/mc-ladder/frames.py) writes the [second run record](../runs/mc-ladder/frames.json). The [plot script](../src/mc-ladder/plot_dial.py) draws @fig-ladder-dial from the saved dial rows. Run these commands from the repository root.
 
 ~~~sh
 bin/light -- .venv/bin/python -B src/mc-ladder/ladder.py
+bin/light -- .venv/bin/python -B src/mc-ladder/frames.py
+bin/light -- .venv/bin/python -B src/mc-ladder/plot_dial.py
 bin/light -- .venv/bin/python -B -m pytest -q -p no:cacheprovider test/mc-ladder
 ~~~
 
 ## Is this the natural form?
 
-For one copy the supporting plane prices every preparation. On the ladder the *same* plane prices every rung. This gives a pointwise nonnegative excess $S_j-\operatorname{Tr}(W\tau_j)$ and says exactly what the mean correlation must pay before preparation becomes cheaper. On the house disc the letters already give the whole calculation. The purification gives the operational reading whenever a third party chooses the preparation by making a measurement.
+The same one-rung plane explains all lengths. Its sum over rungs is the Kronecker-sum plane of Audenaert and Braunstein. Statement 3a identifies exactly when it remains below the pure-leg entropy for a given target. When it fails, Statement 3 measures what one can save at the prescribed mean. On the house disc the letters give the entire calculation. Measuring the purifying leg gives its operational interpretation.
 
 ## Unresolved / failed
 
-The free-part lead holds. The assertion that every atom of a preparation beating mean field has $T>0$ fails by the mixed preparation of Statement 3. The unrestricted product-preparation **minimum** is $nE_F$, and an individual product preparation can cost more. Free minimisers need not have product rungs. The general shape of the zero-binding set and a bound on the block length needed to see a given saving remain undetermined here. The numerical search checks one rank-four state with a known answer. The strictly positive example uses the existence result behind Statement 5 and has no numerical gap estimate in this node.
+The free-part lead holds. The assertion that every atom of a preparation beating mean field has $T>0$ fails by the mixed preparation of Statement 3. The unrestricted product-preparation **minimum** is $nE_F$, and an individual product preparation can cost more. Free minimisers need not have product rungs. The general shape of the zero-binding set and a bound on the block length needed to see a given saving remain undetermined here. The two-qutrit search in Statement 12 leaves $b_2$ open. Whether the normalised sequence $b_n$ ever decreases at successive lengths for an actual state is also open here. The strictly positive example uses the existence result behind Statement 5 and has no numerical gap estimate in this node.
 
 ## Proposed dictionary entries
 
@@ -464,11 +580,20 @@ The free-part lead holds. The assertion that every atom of a preparation beating
 
 ## References fetched
 
-Each new local folder contains the paper, layout-preserving text and abstract. The first two distinguish the three measurement tasks. The last two give current additivity inputs for the larger numerical example and the topology statement.
+Each new local folder contains the paper, layout-preserving text and abstract. The first two distinguish the measurement tasks. The 2026 preprints below are conditional inputs.
 
 - DiVincenzo, Fuchs, Mabuchi, Smolin, Thapliyal and Uhlmann, *Entanglement of Assistance*, Eqs. (1)–(4). [Local copy](../refs/divincenzo-1998-assistance-quant-ph-9803033/paper.pdf) · [arXiv](https://arxiv.org/abs/quant-ph/9803033)
 - Verstraete, Popp and Cirac, *Entanglement versus Correlations in Spin Systems*, p. 2, unnumbered definition of $E_{ij}$ and theorem. [Local copy](../refs/verstraete-2003-localizable-quant-ph-0307009/paper.pdf) · [arXiv](https://arxiv.org/abs/quant-ph/0307009)
-- Fang, *Entanglement cost of quantum depolarization*, v1, Theorem 7, Eq. (40). [Local copy](../refs/fang-2026-depolarization-2610.00187/paper.pdf) · [arXiv](https://arxiv.org/abs/2610.00187)
-- Dong, Song, Ye, Adesso and Wang, *Entanglement Cost of an Arbitrary State of Two Qubits*, v1, Theorem 1, Eqs. (3), (S23)–(S24). [Local copy](../refs/dong-2026-two-qubit-cost-2611.40180/paper.pdf) · [arXiv](https://arxiv.org/abs/2611.40180)
+- Fang, *Entanglement cost of quantum depolarization*, v1, Theorem 7, Eq. (40). Remark 4 specifies its reliance on the exact constant in Dong–Gao–Ou–Yao–Zhou, Theorem 3.14. [Local copy](../refs/fang-2026-depolarization-2610.00187/paper.pdf) · [arXiv](https://arxiv.org/abs/2610.00187)
+- Dong, Song, Ye, Adesso and Wang, *Entanglement Cost of an Arbitrary State of Two Qubits*, v1, Theorem 1, Eqs. (3), (S23)–(S24). The acknowledgements state that OpenAI Codex (GPT-6 Astra), the model family of this node’s author, helped the authors develop and check Theorem 1. Within this project the proof therefore counts as not independently verified. A referee from the other provider is examining it. [Local copy](../refs/dong-2026-two-qubit-cost-2611.40180/paper.pdf) · [arXiv](https://arxiv.org/abs/2611.40180)
+
+- Dong, Gao, Ou, Yao and Zhou, *Dimension-Free Approximate Tensorization of Quantum Hypercontractivity for Qudit Depolarizing Semigroups*, arXiv:2606.17729v3, Definition 2.11 and Theorem 3.14, fetched and read in round 2. It concerns a qubit noise evolution with a full-rank stationary state. The evolution relaxes to that state, is reversible in its weighted inner product, preserves diagonal matrices and scales off-diagonal matrix units by nonnegative numbers in its eigenbasis. The theorem says its optimal logarithmic-Sobolev constant (the rate in the entropy-versus-dissipation bound) is unchanged by taking any number of independent copies. Fang uses this exact equality for a specially chosen evolution to obtain Eq. (30). [Local copy](../refs/dong-2026-qubit-tensorization-2606.17729/paper.pdf) · [arXiv](https://arxiv.org/abs/2606.17729v3)
 
 Prior local sources used above include [Nielsen, Eqs. (6)–(7), (18)–(19)](../refs/nielsen-1999-continuity-entanglement-quant-ph-9908086/paper.pdf), [Synak-Radtke and Horodecki, Proposition 4](../refs/synak-2005-asymptotic-continuity-quant-ph-0507126/paper.pdf), [Winter, Corollary 4](../refs/winter-2015-tight-continuity-1507.07775/paper.pdf), [Vidal–Dür–Cirac, Eqs. (11)–(12)](../refs/vidal-2001-entanglement-cost-mixed-quant-ph-0112131/paper.pdf), [Matsumoto–Yura, Corollary 2](../refs/matsumoto-2003-antisymmetric-cost-quant-ph-0306009/paper.pdf), [Gurvits–Barnum, Corollary 3](../refs/gurvits-2002-separable-balls-quant-ph-0204159/paper.pdf), [Hayden–Horodecki–Terhal, Theorem 1](../refs/hayden-2000-entanglement-cost-quant-ph-0008134/paper.pdf), [Koashi–Winter, Theorem 1](../refs/koashi-2004-monogamy-quant-ph-0310037/paper.pdf), [Hastings, Theorem 1](../refs/hastings-2008-superadditivity-0809.3972/paper.pdf) and [Shor, Theorem 1](../refs/shor-2003-additivity-quant-ph-0305035/paper.pdf).
+
+## Changes after review round 1
+
+- **M1, status of the 2026 inputs.** Statements 6 and 11 identify the precise preprint-dependent conclusions. Fang’s tensor-power input was fetched and read. The house calculation and the one-copy Bell benchmark use independent arguments. The numerical qutrit search has its own refereed one-copy certificate.
+- **M2, prior work and the converse.** Statement 3a distinguishes the literature’s pointwise strong superadditivity from the fixed-target, fixed-plane test. Audenaert–Braunstein, Pomeransky and Vidal–Dür–Cirac are cited at the equations used. One suggested open question has an answer. For the occupied support and the entropy cost, uniqueness of the plane for the free part makes the fixed-plane certificate necessary as well as sufficient. This conclusion agrees with Pomeransky’s Eq. (46).
+- **M3, searching beyond the Bell benchmark.** Statement 12 replaces the phase-only example as the search for binding. All complex parameters of two-qutrit preparations vary, including a run at the full finite cardinality bound. The Bell example is retained as a check of both search methods. The product upper bound is attained exactly. A matching two-qutrit lower bound is open.
+- **Minors 1–9.** The dial has a figure before the table and a non-strict analytic inequality. Statement 2 gives the pure-pair and Bob-register structure for each atom. Statement 3 states the exact saving identity with a nonnegative integrand for the penalty. The leg choice, successive-length question, two continuity terms and measured reference are explicit. The flag and house proofs have shorter paragraphs. Both preprints’ provenance is recorded above.
