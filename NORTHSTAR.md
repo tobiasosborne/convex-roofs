@@ -133,6 +133,14 @@ particles; the cost of `ρ^{⊗n}` is an on-site term whose minimum is `n·E_F` 
 correlation among Alice's sites; mean field (product preparations) is exact iff formation is
 additive; `E_F − E_C` is a binding energy per site. Brief `waves/wave-06.md`; nodes `mc-*`.
 
+**The bar for a new result** (the user, 2026-12-11, after the seven many-copy nodes were accepted):
+"a result that I would claim as new would be an application of rigourous large-N theory that
+delivers a nontrivial statement about E_C"; "high-energy community understands a lot of large-N
+stuff maybe that can be used to predict results we can then prove rigourously". By that bar the
+wave has nothing yet: mean field with a rate is blind to binding, local stability is not uniform
+in the number of copies, the infinite-volume bound gives no value. The method from here: predict
+from large-N lore (`explore/large-n/predictions.md`), then prove (`nodes/mc-largen.md`).
+
 ## The points of view
 
 The same objects, seen four ways. Each must end in theorems, and the theorems must connect.
