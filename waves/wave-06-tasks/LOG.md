@@ -23,7 +23,8 @@ Times in the rows above this one were written an hour ahead by mistake (the firs
 | 14:30 | review `sh-rates` r1 | (message; `review-mc.md` adapted) | Codex, gpt-6.2-astra, xhigh | b2812b7b-42f1-4eb2-9d94-f43e2234e980 (prefix `…mcp%3A24fbafb5-5a85-478c-832f-a004622db90d%3Adelegate-task%3A`) | **FIX NEEDED** 14:39: two blockers (circle form of St. 4 false on the rim; endpoint attainment in St. 2), four majors; the six rate formulas hold |
 | 14:42 | `sh-rates` round-2 revision | (message to the author's thread cb25705b…) | Claude, claude-opus-5-5 | same thread | running |
 | 14:32 | review `mc-infinite` r1 | `review-mc.md` | Claude, claude-opus-5-5, xhigh | (see thread list) | running |
-| 14:35 | review `mc-meanfield` r1 | `review-mc.md` | Claude, claude-opus-5-5, xhigh | (see thread list) | running |
+| 14:35 | review `mc-meanfield` r1 | `review-mc.md` | Claude, claude-opus-5-5, xhigh | 6800e299-0529-4d52-8a67-58388e3e4cbd (prefix `…mcp%3Ae417457e-f555-4c0d-8241-2e9e3b967953%3Adelegate-task%3A`) | **FIX NEEDED** 14:52: no false statement; majors of strength (the explicit example is conditional on an unchecked preprint) and three undefined notions |
+| 14:54 | `mc-meanfield` round-2 revision | (message to the author's thread d53d6d8f…) | Codex, gpt-6.2-astra | same thread | running |
 | 14:45 | review `mc-fluct` r1 | `review-mc.md` | Claude, claude-opus-5-5, xhigh | (see thread list) | running |
 
 Full task id: `node:delegated-task:command%3Amcp%3A43548b50-f849-4cc5-8332-3e092f82d09d%3Adelegate-task%3A<suffix>`.
