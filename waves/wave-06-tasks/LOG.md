@@ -17,7 +17,8 @@ Quota before dispatch, 2026-12-11 15:05Z: Claude go (weekly 28 % used, 41.5 % el
 | 14:30 | review `mc-bosons` r1 | `review-mc.md` | Claude, claude-opus-5-5, high | 590a…/next in thread list | running |
 
 Times in the rows above this one were written an hour ahead by mistake (the first dispatch was at about 13:45Z).
-| 14:30 | review `sh-rates` r1 | (message; `review-mc.md` adapted) | Codex, gpt-6.2-astra, xhigh | (see thread list) | running |
+| 14:30 | review `sh-rates` r1 | (message; `review-mc.md` adapted) | Codex, gpt-6.2-astra, xhigh | b2812b7b-42f1-4eb2-9d94-f43e2234e980 (prefix `…mcp%3A24fbafb5-5a85-478c-832f-a004622db90d%3Adelegate-task%3A`) | **FIX NEEDED** 14:39: two blockers (circle form of St. 4 false on the rim; endpoint attainment in St. 2), four majors; the six rate formulas hold |
+| 14:42 | `sh-rates` round-2 revision | (message to the author's thread cb25705b…) | Claude, claude-opus-5-5 | same thread | running |
 | 14:32 | review `mc-infinite` r1 | `review-mc.md` | Claude, claude-opus-5-5, xhigh | (see thread list) | running |
 | 14:35 | review `mc-meanfield` r1 | `review-mc.md` | Claude, claude-opus-5-5, xhigh | (see thread list) | running |
 
