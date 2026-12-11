@@ -16,7 +16,7 @@
 //   Each document's HTML print/build/print/<doc>.html and report <doc>.report.json are removed
 //   before it is rendered, so a failed render never leaves an older page to be built.
 //         <name>: nodes | dictionary | summary | plan | overview   (converted from .tex: print/build/md/)
-//                 rebit-summary | rebit-paper | algorithm-summary | native-fixture     (native house Markdown: DOCS[name].src)
+//                 rebit-summary | rebit-paper | algorithm-summary | manycopy-paper | native-fixture     (native house Markdown: DOCS[name].src)
 
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
@@ -55,13 +55,14 @@ export const DOCS = {
 	'rebit-paper': { docnumber: 'CR 7', shorttitle: 'Convex roofs on a circle', shape: 'journal', src: 'rebit/paper.md' },
 	'rebit-summary': { docnumber: 'CR 8', shorttitle: 'The rebit in brief', shape: 'working', src: 'rebit/summary.md' },
 	'algorithm-summary': { docnumber: 'CR 9', shorttitle: 'Certified intervals in brief', shape: 'working', src: 'algorithm/summary.md' },
+	'manycopy-paper': { docnumber: 'CR 10', shorttitle: 'Many copies as a lattice', shape: 'journal', src: 'manycopy/paper.md' },
 	// the test document of the native format (print/test/fixtures/native/); never built by --all
 	'native-fixture': { docnumber: 'CR 0', shorttitle: 'Native format fixture', shape: 'working', src: 'print/test/fixtures/native/fixture.md', test: true },
 	// the test document of the page-layout rules (print/test/fixtures/layout/); never built by --all
 	'layout-fixture': { docnumber: 'CR 0', shorttitle: 'Layout fixture', shape: 'journal', src: 'print/test/fixtures/layout/layout.md', test: true },
 };
 /** The documents `--all` builds, in order: the converted ones, then the native ones whose source exists. */
-export const ALL_DOCS = ['nodes', 'dictionary', 'summary', 'plan', 'overview', 'rebit-paper', 'rebit-summary', 'algorithm-summary'];
+export const ALL_DOCS = ['nodes', 'dictionary', 'summary', 'plan', 'overview', 'rebit-paper', 'rebit-summary', 'algorithm-summary', 'manycopy-paper'];
 export const isNative = (name) => !!DOCS[name]?.src;
 
 export class FigureError extends Error {

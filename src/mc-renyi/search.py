@@ -18,13 +18,16 @@ import math
 import numpy as np
 from scipy.optimize import minimize
 
-from core import (alice_matrix, check_d, check_n, check_p, from_tensor, to_tensor,
+from core import (NEAR_ONE, alice_matrix, check_d, check_n, check_p, from_tensor, to_tensor,
                   schmidt_probs, renyi)
 
 EIG_FLOOR = 1e-14
 
 
 def objective(x, d, n, p):
+    d = check_d(d)
+    n = check_n(n, d)
+    p = check_p(p)
     k = d * (d - 1) // 2
     m = k ** n
     C = x[:m] + 1j * x[m:]
@@ -46,12 +49,24 @@ def objective(x, d, n, p):
         Lop = (U * L) @ U.conj().T
         GM = -(Lop @ M + val * M) / N
     else:
-        pos = w > EIG_FLOOR
-        tr = float((w[pos] ** p).sum())
-        val = math.log2(tr) / (1 - p)
-        wp = np.where(pos, np.where(pos, w, 1) ** (p - 1), 0.0)
-        Rop = (U * wp) @ U.conj().T
-        GM = p * (Rop @ M - tr * M) / ((1 - p) * math.log(2) * N * tr)
+        # c_i = (w_i^{p-1}/Σw^p - 1)/(1-p), computed without cancellation (see module docstring);
+        # eigenvectors with w_i = 0 do not contribute (u_i† M = 0 there).
+        pos = w > EIG_FLOOR * w[-1]
+        wpos = w[pos] / w[pos].sum()
+        val = renyi(wpos, p)
+        s = p - 1
+        lw = np.log(wpos)
+        if abs(s) < NEAR_ONE:
+            E = np.expm1(s * lw) / s                    # (w^{s} - 1)/s
+            A = float((wpos * E).sum())                 # (Σw^p - 1)/s
+            c = -(E - A) / (1 + s * A)
+        else:
+            lm = lw.max()
+            r = np.exp(s * (lw - lm))                   # (w/w_max)^{p-1}
+            Z = float((wpos * r).sum())                 # Σ w^p / w_max^{p-1}
+            c = (r / Z - 1) / (1 - p)
+        Up = U[:, pos]
+        GM = p * ((Up * c) @ (Up.conj().T @ M)) / (math.log(2) * N)
     # back to the tensor and the coefficients
     axes = [2 * j for j in range(n)] + [2 * j + 1 for j in range(n)]
     GT = GM.reshape((d,) * (2 * n))

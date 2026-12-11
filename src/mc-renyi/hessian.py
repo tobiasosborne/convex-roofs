@@ -174,9 +174,66 @@ def hessian_at(x, d, p, h=1e-5):
     return Bn.T @ Hm @ Bn
 
 
+def orbit_tangent(x, d):
+    """Orthonormal real basis of the tangent space, at x in V ⊗ V, of its orbit under independent
+    unitaries U1 ⊗ U1 on rung 1 and U2 ⊗ U2 on rung 2, projected onto the tangent space of the
+    sphere (x and i·x removed).  The orbit is the set of vectors these unitaries reach from x."""
+    from core import embedding
+    d = check_d(d)
+    E = embedding(d)
+    k = E.shape[1]
+    m = k * k
+    C = (x[:m] + 1j * x[m:]).reshape(k, k)
+    I = np.eye(d)
+    vecs = []
+    for a in range(d):
+        for b in range(d):
+            for kind in ("re", "im", "diag"):
+                if kind == "diag" and a != b:
+                    continue
+                if kind != "diag" and a >= b:
+                    continue
+                H = np.zeros((d, d), complex)
+                if kind == "diag":
+                    H[a, a] = 1
+                elif kind == "re":
+                    H[a, b] = H[b, a] = 1
+                else:
+                    H[a, b], H[b, a] = -1j, 1j
+                G = E.T @ (np.kron(H, I) + np.kron(I, H)) @ E      # generator on V
+                for Y in (1j * G @ C, 1j * C @ G.T):
+                    vecs.append(np.concatenate([Y.real.ravel(), Y.imag.ravel()]))
+    Vm = np.array(vecs).T
+    ix = np.concatenate([-x[m:], x[:m]])
+    Bx = np.stack([x, ix], axis=1)
+    Vm = Vm - Bx @ (Bx.T @ Vm)
+    u, sv, _ = np.linalg.svd(Vm, full_matrices=False)
+    return u[:, sv > 1e-8 * sv[0]]
+
+
+def normal_spectrum(x, d, p, h=1e-5):
+    """Eigenvalues of the Hessian of S_p at the critical point x on the normal space of its orbit
+    (the tangent space of the sphere with the orbit directions projected out), sorted, and the
+    dimension of the orbit.  Numerical (central differences of the analytic gradient)."""
+    from search import objective
+    n = len(x)
+    m = n // 2
+    Hm = np.zeros((n, n))
+    for i in range(n):
+        e = np.zeros(n)
+        e[i] = h
+        Hm[:, i] = (objective(x + e, d, 2, p)[1] - objective(x - e, d, 2, p)[1]) / (2 * h)
+    Hm = (Hm + Hm.T) / 2
+    O = orbit_tangent(x, d)
+    ix = np.concatenate([-x[m:], x[:m]])
+    Bn = null_space(np.hstack([np.stack([x, ix], axis=1), O]).T)
+    return np.linalg.eigvalsh(Bn.T @ Hm @ Bn), O.shape[1]
+
+
 def trial_branch_spectrum(d, p, h=1e-5):
-    """Eigenvalues of the Hessian of S_p at the trial vector (numerical), sorted."""
+    """Hessian eigenvalues at the trial vector on the normal space of its orbit (numerical), and
+    the orbit dimension (d² - 1)."""
     from core import trial_vector
     from search import tensor_to_x
     x = tensor_to_x(trial_vector(d), d, 2)
-    return np.linalg.eigvalsh(hessian_at(x, d, p, h))
+    return normal_spectrum(x, d, p, h)

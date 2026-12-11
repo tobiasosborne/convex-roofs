@@ -1,408 +1,408 @@
 {
- "question": "least Hessian eigenvalue at the trial vector (off its orbit) and the spinodal p_s(d)",
+ "question": "least Hessian eigenvalue at the trial vector on the normal space of its orbit, and the crossing p_s(d)",
  "command": "bin/light -- .venv/bin/python -B src/mc-renyi/run_trialbranch.py",
- "git": "739efb1",
- "status": "numerical (finite differences of the analytic gradient, step 1e-5)",
+ "git": "cfdd619",
+ "status": "numerical (finite differences of the analytic gradient, step 1e-5; orbit projected out exactly)",
  "rows": [
   {
    "d": 3,
-   "spinodal_p_s": 3.000000366453721,
-   "trial_threshold_p_T": 4.782311240206917,
+   "spinodal_p_s": 3.0,
+   "trial_threshold_p_T": 4.782311240206919,
    "grid": [
     {
      "p": 0.5,
-     "least_nonzero": -2.5006714043040237,
-     "zero_modes": 8
+     "least_normal": -2.500671404314346,
+     "orbit_dim": 8
     },
     {
      "p": 1.0,
-     "least_nonzero": -3.920094580255241,
-     "zero_modes": 8
+     "least_normal": -3.920094580255241,
+     "orbit_dim": 8
     },
     {
      "p": 1.25,
-     "least_nonzero": -4.115089874565964,
-     "zero_modes": 8
+     "least_normal": -4.115089874431506,
+     "orbit_dim": 8
     },
     {
      "p": 1.5,
-     "least_nonzero": -3.9674113615618984,
-     "zero_modes": 8
+     "least_normal": -3.9674113615091278,
+     "orbit_dim": 8
     },
     {
      "p": 1.75,
-     "least_nonzero": -3.529198779260363,
-     "zero_modes": 8
+     "least_normal": -3.5291987792244557,
+     "orbit_dim": 8
     },
     {
      "p": 2.0,
-     "least_nonzero": -2.8853900811173503,
-     "zero_modes": 8
+     "least_normal": -2.88539008108213,
+     "orbit_dim": 8
     },
     {
      "p": 2.5,
-     "least_nonzero": -1.3625453162704522,
-     "zero_modes": 8
+     "least_normal": -1.362545316301101,
+     "orbit_dim": 8
     },
     {
      "p": 3.0,
-     "least_nonzero": 0.0,
-     "zero_modes": 16
+     "least_normal": -3.7372705364527107e-10,
+     "orbit_dim": 8
     },
     {
      "p": 3.5,
-     "least_nonzero": 0.9702831347658099,
-     "zero_modes": 8
+     "least_normal": 0.9702831347365654,
+     "orbit_dim": 8
     },
     {
      "p": 4.0,
-     "least_nonzero": 1.57384913487916,
-     "zero_modes": 8
+     "least_normal": 1.5738491348492467,
+     "orbit_dim": 8
     },
     {
      "p": 5.0,
-     "least_nonzero": 2.0969404658649213,
-     "zero_modes": 8
+     "least_normal": 2.0969404658373065,
+     "orbit_dim": 8
     },
     {
      "p": 6.0,
-     "least_nonzero": 2.21719448346467,
-     "zero_modes": 8
+     "least_normal": 2.21719448343152,
+     "orbit_dim": 8
     }
    ]
   },
   {
    "d": 4,
-   "spinodal_p_s": 1.999999098727713,
-   "trial_threshold_p_T": 3.3979451876932236,
+   "spinodal_p_s": 2.0,
+   "trial_threshold_p_T": 3.3979451876932245,
    "grid": [
     {
      "p": 0.5,
-     "least_nonzero": -2.8853900817134837,
-     "zero_modes": 15
+     "least_normal": -2.8853900817082483,
+     "orbit_dim": 15
     },
     {
      "p": 1.0,
-     "least_nonzero": -3.393336412155153,
-     "zero_modes": 15
+     "least_normal": -3.3933364121551555,
+     "orbit_dim": 15
     },
     {
      "p": 1.25,
-     "least_nonzero": -2.6911092577955276,
-     "zero_modes": 15
+     "least_normal": -2.691109257669537,
+     "orbit_dim": 15
     },
     {
      "p": 1.5,
-     "least_nonzero": -1.8548936240721239,
-     "zero_modes": 15
+     "least_normal": -1.8548936240476497,
+     "orbit_dim": 15
     },
     {
      "p": 1.75,
-     "least_nonzero": -0.8848071252019191,
-     "zero_modes": 15
+     "least_normal": -0.8848071251998602,
+     "orbit_dim": 15
     },
     {
      "p": 2.0,
-     "least_nonzero": 1.4426950398637197,
-     "zero_modes": 30
+     "least_normal": -6.254864034095951e-10,
+     "orbit_dim": 15
     },
     {
      "p": 2.5,
-     "least_nonzero": 1.174286660435097,
-     "zero_modes": 15
+     "least_normal": 1.1742866603986093,
+     "orbit_dim": 15
     },
     {
      "p": 3.0,
-     "least_nonzero": 1.6753877887473247,
-     "zero_modes": 15
+     "least_normal": 1.675387788707485,
+     "orbit_dim": 15
     },
     {
      "p": 3.5,
-     "least_nonzero": 1.8326551167782037,
-     "zero_modes": 15
+     "least_normal": 1.8326551167424334,
+     "orbit_dim": 15
     },
     {
      "p": 4.0,
-     "least_nonzero": 1.8533892491361712,
-     "zero_modes": 15
+     "least_normal": 1.8533892491114772,
+     "orbit_dim": 15
     },
     {
      "p": 5.0,
-     "least_nonzero": 1.7938426754021646,
-     "zero_modes": 15
+     "least_normal": 1.7938426753656784,
+     "orbit_dim": 15
     },
     {
      "p": 6.0,
-     "least_nonzero": 1.729983157054546,
-     "zero_modes": 15
+     "least_normal": 1.729983157019622,
+     "orbit_dim": 15
     }
    ]
   },
   {
    "d": 5,
-   "spinodal_p_s": 1.714655850935277,
-   "trial_threshold_p_T": 2.9346488240821524,
+   "spinodal_p_s": 1.7146567023800694,
+   "trial_threshold_p_T": 2.9346488240821498,
    "grid": [
     {
      "p": 0.5,
-     "least_nonzero": -2.88539008163132,
-     "zero_modes": 24
+     "least_normal": -2.8853900816223064,
+     "orbit_dim": 24
     },
     {
      "p": 1.0,
-     "least_nonzero": -2.7595461143432636,
-     "zero_modes": 24
+     "least_normal": -2.759546114343264,
+     "orbit_dim": 24
     },
     {
      "p": 1.25,
-     "least_nonzero": -1.9579432700229558,
-     "zero_modes": 24
+     "least_normal": -1.9579432699759558,
+     "orbit_dim": 24
     },
     {
      "p": 1.5,
-     "least_nonzero": -0.8656170251564991,
-     "zero_modes": 24
+     "least_normal": -0.8656170251674269,
+     "orbit_dim": 24
     },
     {
      "p": 1.75,
-     "least_nonzero": 0.12402115175507446,
-     "zero_modes": 24
+     "least_normal": 0.12402115174676401,
+     "orbit_dim": 24
     },
     {
      "p": 2.0,
-     "least_nonzero": 0.8243971652679841,
-     "zero_modes": 24
+     "least_normal": 0.8243971652536581,
+     "orbit_dim": 24
     },
     {
      "p": 2.5,
-     "least_nonzero": 1.4647209185600596,
-     "zero_modes": 24
+     "least_normal": 1.46472091856413,
+     "orbit_dim": 24
     },
     {
      "p": 3.0,
-     "least_nonzero": 1.596769267912247,
-     "zero_modes": 24
+     "least_normal": 1.5967692679032528,
+     "orbit_dim": 24
     },
     {
      "p": 3.5,
-     "least_nonzero": 1.5774122291542092,
-     "zero_modes": 24
+     "least_normal": 1.5774122291369719,
+     "orbit_dim": 24
     },
     {
      "p": 4.0,
-     "least_nonzero": 1.5280772362412027,
-     "zero_modes": 24
+     "least_normal": 1.528077236236402,
+     "orbit_dim": 24
     },
     {
      "p": 5.0,
-     "least_nonzero": 1.4418695426295427,
-     "zero_modes": 24
+     "least_normal": 1.4418695426253676,
+     "orbit_dim": 24
     },
     {
      "p": 6.0,
-     "least_nonzero": 1.3849261506935298,
-     "zero_modes": 24
+     "least_normal": 1.3849261506849395,
+     "orbit_dim": 24
     }
    ]
   },
   {
    "d": 6,
-   "spinodal_p_s": 1.5886390116705078,
-   "trial_threshold_p_T": 2.7024366259234345,
+   "spinodal_p_s": 1.5886398513134605,
+   "trial_threshold_p_T": 2.702436625923432,
    "grid": [
     {
      "p": 0.5,
-     "least_nonzero": -2.8853900817100486,
-     "zero_modes": 35
+     "least_normal": -2.8853900817014435,
+     "orbit_dim": 35
     },
     {
      "p": 1.0,
-     "least_nonzero": -2.5572267231406705,
-     "zero_modes": 35
+     "least_normal": -2.557226723140664,
+     "orbit_dim": 35
     },
     {
      "p": 1.25,
-     "least_nonzero": -1.5393908730919437,
-     "zero_modes": 35
+     "least_normal": -1.5393908730687824,
+     "orbit_dim": 35
     },
     {
      "p": 1.5,
-     "least_nonzero": -0.36067376128842665,
-     "zero_modes": 35
+     "least_normal": -0.36067376126475986,
+     "orbit_dim": 35
     },
     {
      "p": 1.75,
-     "least_nonzero": 0.5316593851814662,
-     "zero_modes": 35
+     "least_normal": 0.5316593851986682,
+     "orbit_dim": 35
     },
     {
      "p": 2.0,
-     "least_nonzero": 1.0492327559283174,
-     "zero_modes": 35
+     "least_normal": 1.049232755942705,
+     "orbit_dim": 35
     },
     {
      "p": 2.5,
-     "least_nonzero": 1.3899382594100604,
-     "zero_modes": 35
+     "least_normal": 1.3899382594183514,
+     "orbit_dim": 35
     },
     {
      "p": 3.0,
-     "least_nonzero": 1.392946935412782,
-     "zero_modes": 35
+     "least_normal": 1.3929469354262378,
+     "orbit_dim": 35
     },
     {
      "p": 3.5,
-     "least_nonzero": 1.3351451029881367,
-     "zero_modes": 35
+     "least_normal": 1.3351451029977273,
+     "orbit_dim": 35
     },
     {
      "p": 4.0,
-     "least_nonzero": 1.2798351333145432,
-     "zero_modes": 35
+     "least_normal": 1.279835133325748,
+     "orbit_dim": 35
     },
     {
      "p": 5.0,
-     "least_nonzero": 1.2021202952328751,
-     "zero_modes": 35
+     "least_normal": 1.2021202952410879,
+     "orbit_dim": 35
     },
     {
      "p": 6.0,
-     "least_nonzero": 1.1541500757275633,
-     "zero_modes": 35
+     "least_normal": 1.154150075741489,
+     "orbit_dim": 35
     }
    ]
   },
   {
    "d": 7,
-   "spinodal_p_s": 1.5211217427932813,
-   "trial_threshold_p_T": 2.5628716224185037,
+   "spinodal_p_s": 1.521122421244798,
+   "trial_threshold_p_T": 2.5628716224185055,
    "grid": [
     {
      "p": 0.5,
-     "least_nonzero": -2.885390081847839,
-     "zero_modes": 48
+     "least_normal": -2.8853900818434886,
+     "orbit_dim": 48
     },
     {
      "p": 1.0,
-     "least_nonzero": -2.443683166455202,
-     "zero_modes": 48
+     "least_normal": -2.443683166455203,
+     "orbit_dim": 48
     },
     {
      "p": 1.25,
-     "least_nonzero": -1.2809049038492215,
-     "zero_modes": 48
+     "least_normal": -1.2809049038298752,
+     "orbit_dim": 48
     },
     {
      "p": 1.5,
-     "least_nonzero": -0.08431334790004191,
-     "zero_modes": 48
+     "least_normal": -0.08431334789753898,
+     "orbit_dim": 48
     },
     {
      "p": 1.75,
-     "least_nonzero": 0.6986183668953001,
-     "zero_modes": 48
+     "least_normal": 0.6986183668989462,
+     "orbit_dim": 48
     },
     {
      "p": 2.0,
-     "least_nonzero": 1.0820212795591835,
-     "zero_modes": 48
+     "least_normal": 1.0820212795634219,
+     "orbit_dim": 48
     },
     {
      "p": 2.5,
-     "least_nonzero": 1.2596712827553196,
-     "zero_modes": 48
+     "least_normal": 1.2596712827585153,
+     "orbit_dim": 48
     },
     {
      "p": 3.0,
-     "least_nonzero": 1.2143548180055364,
-     "zero_modes": 48
+     "least_normal": 1.214354818008726,
+     "orbit_dim": 48
     },
     {
      "p": 3.5,
-     "least_nonzero": 1.1499142663949762,
-     "zero_modes": 48
+     "least_normal": 1.149914266397759,
+     "orbit_dim": 48
     },
     {
      "p": 4.0,
-     "least_nonzero": 1.0983991444781729,
-     "zero_modes": 48
+     "least_normal": 1.0983991444710008,
+     "orbit_dim": 48
     },
     {
      "p": 5.0,
-     "least_nonzero": 1.0304692574841123,
-     "zero_modes": 48
+     "least_normal": 1.0304692574861132,
+     "orbit_dim": 48
     },
     {
      "p": 6.0,
-     "least_nonzero": 0.9892757019245325,
-     "zero_modes": 48
+     "least_normal": 0.9892757019303322,
+     "orbit_dim": 48
     }
    ]
   },
   {
    "d": 8,
-   "spinodal_p_s": 1.4807168211355874,
-   "trial_threshold_p_T": 2.469704673710159,
+   "spinodal_p_s": 1.4807171957288432,
+   "trial_threshold_p_T": 2.4697046737101593,
    "grid": [
     {
      "p": 0.5,
-     "least_nonzero": -2.8853900818215483,
-     "zero_modes": 63
+     "least_normal": -2.8853900818174743,
+     "orbit_dim": 63
     },
     {
      "p": 1.0,
-     "least_nonzero": -2.3785198245444423,
-     "zero_modes": 63
+     "least_normal": -2.378519824544448,
+     "orbit_dim": 63
     },
     {
      "p": 1.25,
-     "least_nonzero": -1.1113340148830273,
-     "zero_modes": 63
+     "least_normal": -1.1113340148220976,
+     "orbit_dim": 63
     },
     {
      "p": 1.5,
-     "least_nonzero": 0.07462215563188222,
-     "zero_modes": 63
+     "least_normal": 0.07462215567087578,
+     "orbit_dim": 63
     },
     {
      "p": 1.75,
-     "least_nonzero": 0.7604863481754404,
-     "zero_modes": 63
+     "least_normal": 0.7604863482096714,
+     "orbit_dim": 63
     },
     {
      "p": 2.0,
-     "least_nonzero": 1.0492327558423677,
-     "zero_modes": 63
+     "least_normal": 1.0492327558738288,
+     "orbit_dim": 63
     },
     {
      "p": 2.5,
-     "least_nonzero": 1.1344012865652036,
-     "zero_modes": 63
+     "least_normal": 1.1344012865941273,
+     "orbit_dim": 63
     },
     {
      "p": 3.0,
-     "least_nonzero": 1.07069660442781,
-     "zero_modes": 63
+     "least_normal": 1.0706966044513,
+     "orbit_dim": 63
     },
     {
      "p": 3.5,
-     "least_nonzero": 1.0080325488336968,
-     "zero_modes": 63
+     "least_normal": 1.0080325488514175,
+     "orbit_dim": 63
     },
     {
      "p": 4.0,
-     "least_nonzero": 0.9614977202436042,
-     "zero_modes": 63
+     "least_normal": 0.9614977202621625,
+     "orbit_dim": 63
     },
     {
      "p": 5.0,
-     "least_nonzero": 0.9016768923019831,
-     "zero_modes": 63
+     "least_normal": 0.901676892320758,
+     "orbit_dim": 63
     },
     {
      "p": 6.0,
-     "least_nonzero": 0.8656168419632956,
-     "zero_modes": 63
+     "least_normal": 0.8656168419770309,
+     "orbit_dim": 63
     }
    ]
   }

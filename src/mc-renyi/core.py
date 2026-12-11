@@ -75,7 +75,11 @@ def antisym_projector(d):
 
 def to_tensor(C, d, n):
     """Coefficients C (shape k^n, in the basis e_ab ⊗ … ⊗ e_ab) → tensor of shape (d,)*2n."""
+    d = check_d(d)
+    n = check_n(n, d)
     E = embedding(d)
+    if np.asarray(C).size != E.shape[1] ** n:
+        raise ValueError(f"expected {E.shape[1] ** n} coefficients, got {np.asarray(C).size}")
     k = E.shape[1]
     T = np.asarray(C).reshape((k,) * n)
     for j in range(n):
@@ -86,7 +90,11 @@ def to_tensor(C, d, n):
 
 def from_tensor(T, d, n):
     """Adjoint of to_tensor: tensor of shape (d,)*2n → coefficients of shape (k,)*n."""
+    d = check_d(d)
+    n = check_n(n, d)
     E = embedding(d)
+    if np.asarray(T).size != d ** (2 * n):
+        raise ValueError(f"expected a tensor with {d ** (2 * n)} entries")
     X = np.asarray(T).reshape((d * d,) * n)
     for j in range(n):
         X = np.tensordot(X, E, axes=([0], [0]))
@@ -95,6 +103,10 @@ def from_tensor(T, d, n):
 
 def alice_matrix(T, d, n):
     """The d^n × d^n matrix M[(a_1…a_n), (b_1…b_n)] of a ladder tensor; σ_A = M M†."""
+    d = check_d(d)
+    n = check_n(n, d)
+    if np.asarray(T).shape != (d,) * (2 * n):
+        raise ValueError(f"expected a tensor of shape {(d,) * (2 * n)}, got {np.asarray(T).shape}")
     axes = [2 * j for j in range(n)] + [2 * j + 1 for j in range(n)]
     return np.transpose(T, axes).reshape(d ** n, d ** n)
 
@@ -107,20 +119,43 @@ def schmidt_probs(T, d, n):
     return q / q.sum()
 
 
-def renyi(q, p):
-    """Rényi entropy of order p (bits) of a probability vector q."""
+NEAR_ONE = 0.5          # |p - 1| below this: the expm1/log1p form; above: the max-normalised form
+
+
+def renyi_weighted(q, mult, p):
+    """Rényi entropy of order p (bits) of the probability vector with values q (multiplicities
+    `mult`, which may be any positive numbers).  Numerically stable for every p in (0, inf]:
+
+      |p-1| < 1/2:  H_p = -log1p(s A)/(s ln2),  s = p-1,  A = Σ m q expm1(s ln q)/s
+                    (no cancellation; A → Σ m q ln q as s → 0, the Shannon limit);
+      otherwise:    H_p = [p log2 q_max + log2 Σ m (q/q_max)^p] / (1-p)   (no underflow).
+
+    Values below 1e-13 of the largest are rounding noise of exact zeros (they would otherwise
+    contribute q^p, large for small p); they are dropped."""
     p = check_p(p)
-    q = np.asarray(q, dtype=float)
-    # eigenvalues below 1e-13 of the largest are rounding noise of exact zeros (they would
-    # otherwise contribute q^p, large for small p); they are dropped.
-    q = q[q > 1e-13 * q.max()]
-    q = q / q.sum()
+    q = np.asarray(q, dtype=float).reshape(-1)
+    m = np.broadcast_to(np.asarray(mult, dtype=float), q.shape)
+    if q.size == 0 or not np.all(np.isfinite(q)) or q.min() < -1e-12 or q.max() <= 0:
+        raise ValueError("q must be a nonnegative finite vector with a positive entry")
+    keep = q > 1e-13 * q.max()
+    q, m = q[keep], m[keep]
+    q = q / float((m * q).sum())
     if p == math.inf:
         return -math.log2(q.max())
+    lq = np.log(q)
     if p == 1:
-        return float(-(q * np.log2(q)).sum())
+        return float(-(m * q * lq).sum() / math.log(2))
+    s = p - 1
+    if abs(s) < NEAR_ONE:
+        A = float((m * q * np.expm1(s * lq)).sum()) / s
+        return -math.log1p(s * A) / (s * math.log(2))
     qm = q.max()
-    return float((p * math.log2(qm) + math.log2(((q / qm) ** p).sum())) / (1 - p))
+    return float((p * math.log2(qm) + math.log2(float((m * (q / qm) ** p).sum()))) / (1 - p))
+
+
+def renyi(q, p):
+    """Rényi entropy of order p (bits) of a probability vector q (see renyi_weighted)."""
+    return renyi_weighted(q, 1.0, p)
 
 
 def cost(T, d, n, p):
@@ -167,11 +202,15 @@ def trial_probs_closed(d):
 
 
 def trial_cost_closed(d, p):
-    return renyi(trial_probs_closed(d), p)
+    """S_p of the trial vector from the closed-form spectrum (two distinct values)."""
+    d = check_d(d)
+    return renyi_weighted([(d - 1) / (2 * d), 1 / (2 * d * (d - 1))], [1, d * d - 1], p)
 
 
 def random_ladder(d, n, rng):
     """A random vector of V^{⊗n} (complex Gaussian coefficients), as a tensor."""
+    d = check_d(d)
+    n = check_n(n, d)
     k = d * (d - 1) // 2
     C = rng.standard_normal(k ** n) + 1j * rng.standard_normal(k ** n)
     C /= np.linalg.norm(C)
@@ -201,3 +240,32 @@ def pair_entropies(T, d, n, p):
         rho = X @ X.conj().T
         res[(i, j)] = renyi(np.clip(np.linalg.eigvalsh(rho), 0, None), p)
     return res
+
+
+# ---------------------------------------------------------------------------------------------
+# The free part (node, Statement 2): a pure decomposition with equal expectations
+
+
+def equal_expectation_decomposition(tau, H):
+    """Pure decomposition τ = Σ_j q_j |φ_j><φ_j| in which every atom has <φ_j|H|φ_j> = Tr τH.
+
+    Construction (node, Statement 2): diagonalise M = √τ (H - h) √τ on the support of τ
+    (h = Tr τH, so Tr M = 0), take the discrete Fourier basis f_j of its eigenbasis (each diagonal
+    entry of M in it is the mean of the eigenvalues, 0), and set φ_j ∝ √τ f_j, q_j = <f_j|τ|f_j>.
+    Returns (q, Phi) with the atoms as columns of Phi."""
+    tau = np.asarray(tau, dtype=complex)
+    H = np.asarray(H, dtype=complex)
+    if tau.ndim != 2 or tau.shape[0] != tau.shape[1] or H.shape != tau.shape:
+        raise ValueError("tau and H must be square matrices of the same size")
+    w, U = np.linalg.eigh((tau + tau.conj().T) / 2)
+    keep = w > 1e-12 * w.max()
+    S = U[:, keep] * np.sqrt(w[keep])                  # √τ restricted to the support (columns)
+    h = float(np.real(np.trace(tau @ H)))
+    M = S.conj().T @ (H - h * np.eye(len(H))) @ S       # √τ (H - h) √τ in the support basis
+    _, V = np.linalg.eigh((M + M.conj().T) / 2)
+    r = V.shape[0]
+    Fm = np.exp(2j * np.pi * np.outer(np.arange(r), np.arange(r)) / r) / math.sqrt(r)
+    Fb = V @ Fm                                          # Fourier basis of the eigenbasis
+    vecs = S @ Fb                                        # √τ f_j
+    q = np.real(np.sum(np.abs(vecs) ** 2, axis=0))
+    return q, vecs / np.sqrt(q)

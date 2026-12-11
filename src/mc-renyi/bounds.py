@@ -12,6 +12,12 @@ Question: how small can S_p(A^n) be on V^{⊗n}?  Three bounds, all valid for ev
    (`check_certificate.py`, which imports nothing from here).
 3. Monotonicity in p and Hölder: S_p >= S_2 for p <= 2; for p >= 2,
    Tr σ^p <= λ_max^{p-2} Tr σ²  gives  S_p >= [(p-2)(-log2 λ*) - log2 ζ_2] / (p-1)   (n = 2).
+4. d = 3, n = 2 (node, Statement 8, proved; `qutrit_moment.py`): Tr σ⁴ <= 4^{-3}, so S_p >= 2 for
+   p <= 4, and for p > 4  S_p >= [(p-4)(-log2 λ*) + 6] / (p-1).
+
+The programme of item 2 is the *corrected* one: the printed Eq. (15) and Lemma 17 of
+Christandl–Schuch–Winter carry a factor 1/2 in the Q row (node, Statement 8).  Its value is
+certified from both sides: a rational dual (upper bound) and a rational primal (attained).
 
 Domain: integer d >= 3 (for d = 2, V is one-dimensional), n in {1, 2, 3}, p in (0, ∞].
 """
@@ -191,8 +197,8 @@ def rational_certificate(d, n, max_den=10 ** 6):
 
 
 def lower_bound_two_copies(d, p, zeta2):
-    """Best of the bounds 1 and 3 of the module docstring for m_2(p, d), with zeta2 a proved upper
-    bound on the two-copy purity.  Returns (value, which)."""
+    """Best of the bounds 1, 3 and 4 of the module docstring for m_2(p, d), with zeta2 a proved
+    upper bound on the two-copy purity.  Returns (value, which)."""
     d = check_d(d)
     p = check_p(p)
     Linf = L_inf(d)
@@ -202,4 +208,32 @@ def lower_bound_two_copies(d, p, zeta2):
         cands.append((L2, "purity"))
     elif p < math.inf:
         cands.append((((p - 2) * (-math.log2(lam_star(d))) + L2) / (p - 1), "holder"))
+    if d == 3 and p <= 4:
+        cands.append((2.0, "qutrit_fourth_moment"))
+    elif d == 3 and p < math.inf:
+        cands.append((((p - 4) * (-math.log2(lam_star(d))) + 6) / (p - 1), "qutrit_fourth_moment_holder"))
     return max(cands)
+
+
+def exact_two_copies(d, p):
+    """m_2(p, d) where it is known exactly (proved in the node), else None:
+    p = ∞: log2(2d/(d-1)) (Statement 6); d = 3, p <= 4: 2 (Statement 8)."""
+    d = check_d(d)
+    p = check_p(p)
+    if p == math.inf:
+        return L_inf(d)
+    if d == 3 and p <= 4:
+        return 2.0
+    return None
+
+
+def rational_primal(d, n, max_den=10 ** 6):
+    """A rational feasible point x of the programme (orbit variables) whose objective equals the
+    certified dual value.  Rationalises the solver's primal, renormalises exactly, and returns it;
+    the caller (check_certificate.py) verifies feasibility and the objective exactly."""
+    val, x, y, z, orbits = lp_zeta(d, n)
+    _, obj, cons, mult = lp_setup(d, n)
+    xq = [max(Fraction(0), Fraction(float(v)).limit_denominator(max_den)) for v in x]
+    norm = sum(m * v for m, v in zip(mult, xq))
+    xq = [v / norm for v in xq]
+    return {"".join(c): str(v) for c, v in zip(["|".join(o) for o in orbits], xq)}, xq

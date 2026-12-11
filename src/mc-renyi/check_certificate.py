@@ -8,7 +8,10 @@ on the value of the Christandl–Schuch–Winter linear programme?  This file
   (3) checks, in exact rational arithmetic, the dual inequalities
         obj_c + Σ_r y_r cons_{r,c} <= ζ · mult_c   for every variable c,  with y >= 0,
       which prove  obj·x <= ζ  for every feasible x.
-  (4) `exact_table(d)` recomputes the table itself from permutation operators in exact integer
+  (4) checks, also exactly, the stored primal point: x >= 0, Σ_c mult_c x_c = 1, every
+      constraint cons_r·x >= 0, and obj·x = ζ.  With (3) this proves that ζ is the exact optimum
+      of the (corrected) programme.
+  (5) `exact_table(d)` recomputes the table itself from permutation operators in exact integer
       arithmetic (numpy int64 with tracked denominators), for small d, and compares.
 
 Command (from the repository root):
@@ -77,6 +80,29 @@ def check(d, n, zeta, y):
         lhs = obj[ci] + sum(y[r] * cons[r][ci] for r in range(len(cons)))
         if lhs > zeta * mult[ci]:
             return False, f"dual inequality fails at {var[ci]}"
+    return True, "ok"
+
+
+def check_primal(d, n, zeta, primal):
+    """primal: dict 'y1,y2,...' -> value (Fraction) of the orbit variable; omitted ones are 0."""
+    var, mult, obj, cons = programme(d, n)
+    x = []
+    keys = set(primal)
+    for c in var:
+        key = ",".join(c)
+        x.append(primal.get(key, Fraction(0)))
+        keys.discard(key)
+    if keys:
+        return False, f"unknown primal variables {sorted(keys)}"
+    if any(v < 0 for v in x):
+        return False, "negative primal entry"
+    if sum(m * v for m, v in zip(mult, x)) != 1:
+        return False, "primal not normalised"
+    for r, row in enumerate(cons):
+        if sum(a * v for a, v in zip(row, x)) < 0:
+            return False, f"primal violates constraint {r}"
+    if sum(o * v for o, v in zip(obj, x)) != zeta:
+        return False, "primal objective differs from zeta"
     return True, "ok"
 
 
@@ -180,7 +206,12 @@ def main(path):
         y = [Fraction(s) for s in rec["dual"]]
         ok, msg = check(d, n, zeta, y)
         ok_all &= ok
-        print(f"d={d} n={n} zeta={zeta}: {msg}")
+        if "primal" in rec:
+            okp, msgp = check_primal(d, n, zeta, {k: Fraction(v) for k, v in rec["primal"].items()})
+        else:
+            okp, msgp = False, "no primal stored"
+        ok_all &= okp
+        print(f"d={d} n={n} zeta={zeta}: dual {msg}, primal {msgp}")
     for d in data.get("exact_table_d", []):
         ex = exact_table(d)
         cl, cols = table(d)
