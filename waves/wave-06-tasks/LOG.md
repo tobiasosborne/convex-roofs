@@ -44,6 +44,8 @@ Times in the rows above this one were written an hour ahead by mistake (the firs
 | 15:48 | author: the account (`manycopy/paper.md`, CR 10) | `paper.md` | Claude, claude-opus-5-5, xhigh | 8b725a58-3e3b-435b-88bb-84bdbbb6cebd (same prefix) | delivered 16:29: 40 pages, 27 statements, 0 warnings; reported a pipeline fault (`sloppypar` in `sh-rates.tex`, removed by the advisor) and stale status labels (fixed) |
 | 16:29 | author `mc-largen` (a rigorous large-N statement about `E_C`) | `mc-largen.md` | Codex, gpt-6.2-astra, xhigh | 381eb0f4-a75e-43aa-a3df-b6f1a180b64b (prefix `…mcp%3A194ba19d-7592-4135-8405-1beb3f79247f%3Adelegate-task%3A`) | running |
 | 16:29 | exploration: large-N predictions (`explore/large-n/predictions.md`) | `largen-predictions.md` | Claude, claude-opus-5-5, xhigh | 29724bec-9ef1-44ca-ba12-b07e5231147b (same prefix) | running |
+| 16:29 | review of the account (`manycopy/paper.md`) r1 → `reviews/manycopy-paper.md` | `review-paper.md` | Codex, gpt-6.2-astra, xhigh | 5f8110af-4fcd-465d-8a8e-90ac48d9fd8c (prefix `…mcp%3A194ba19d-7592-4135-8405-1beb3f79247f%3Adelegate-task%3A`) | running |
+| 16:29 | critique of the explainer r1 → `reviews/critic-explainer-r1.md` | `critic-explainer.md` | Codex, gpt-6.2-astra, xhigh | 5a53a60f-eac8-4bee-955d-73b298031aea (same prefix) | running |
 
 Full task id: `node:delegated-task:command%3Amcp%3A43548b50-f849-4cc5-8332-3e092f82d09d%3Adelegate-task%3A<suffix>`.
 
