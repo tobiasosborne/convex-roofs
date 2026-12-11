@@ -1,8 +1,8 @@
 ---
 id: "mc-infinite"
 title: "Preparing an infinite ladder"
-status: "draft"
-status_note: "Revised after round 1 (FIX NEEDED), awaiting re-review"
+status: "accepted"
+status_note: "Accepted in round 2 on 2026-12-11, with three listed wording changes applied"
 depends: "[fd-ensembles]{.node}, [rf-duality]{.node}, [rf-continuity]{.node}, [sh-reference]{.node}, [in-ecost]{.node}, [in-halvorson]{.node}, [rb-formation]{.node}, [qb-formation]{.node}"
 ---
 

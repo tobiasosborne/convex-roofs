@@ -1,7 +1,7 @@
 ---
 id: "mc-meanfield"
 title: "What a few sites can tell us about formation"
-status: "draft"
+status: "accepted"
 depends: "[mc-ladder]{.node}, [sh-reference]{.node}, [bo-lastparticle]{.node}, [bo-formation]{.node}, [bo-limits]{.node}, [rf-duality]{.node}, [fd-fock]{.node}, [in-definetti]{.node}, [in-ecost]{.node}, [in-msw]{.node}, [rb-formation]{.node}, [qb-formation]{.node}."
 source: "nodes/mc-meanfield.md"
 ---
