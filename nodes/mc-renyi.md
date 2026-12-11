@@ -742,7 +742,7 @@ The on-site cost rises: each $A_j$ is maximally mixed, $S_{p,j}=\log_2d>1$, so t
 
 Its symmetry is $U\otimes U$ on one rung against $\bar U\otimes\bar U$ on the other. The two rungs form a single $U(d)$-invariant unit, a bond *between rungs*, where mean field puts a singlet *within* each rung. Statement 3 turns it into a preparation of $\alpha_d^{\otimes2}$: apply independent uniformly random $U_1\otimes U_1\otimes U_2\otimes U_2$.
 
-For the explainer: "copies are sites", and the cheap preparation entangles the sites with each other along each leg, which the cost does not charge.
+For the explainer: "copies are sites", and the cheap preparation correlates the sites with each other along each leg, which the cost does not charge. (Alice's two sites are in an isotropic state with overlap $(d-1)/(2d)$ with the maximally entangled vector: entangled for $d\ge4$, separable at $d=3$, where the overlap is exactly $1/d$.)
 
 ## Tables {#sec-tables}
 

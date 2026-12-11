@@ -2,23 +2,23 @@
 title: "Many copies as a lattice"
 subtitle: "The entanglement of formation of many copies, read as a ladder of labelled sites: mean field, where it fails, how stable it is, a laboratory, two large numbers and infinite volume"
 pagetitle: "Copies as a lattice"
-version: "1.0"
-date: "2026-12-11 (wave 6, first version)"
+version: "1.1"
+date: "2026-12-11 (wave 6, revised after review round 1)"
 ---
 
 ::: abstract
-Preparing $n$ copies of a bipartite state $\rho$ costs at best $E_F(\rho^{\otimes n})$, and its rate per
-copy is the entanglement cost $E_C(\rho)$. Read the copies as the labelled sites of a two-leg ladder.
-The price of a pure ladder state splits exactly into the entropies of Alice's single sites minus their
-*total correlation*; the on-site part costs exactly $nE_F(\rho)$, attained by product (mean-field)
+The least mean entanglement of a pure-state preparation of $n$ copies of a bipartite state $\rho$ is
+$E_F(\rho^{\otimes n})$; its rate per copy, the entanglement cost $E_C(\rho)$, is the number of Bell
+pairs per copy that preparing many copies needs. Read the copies as the labelled sites of a two-leg
+ladder. The price of a pure ladder state is the entropies of Alice's sites minus their *total
+correlation*; the on-site part costs exactly $nE_F(\rho)$, attained by product (mean-field)
 preparations, so $b=E_F-E_C$ is a binding energy per site and **mean field is exact in the volume
-exactly when formation is additive on copies of $\rho$**. One summed one-rung plane decides this at
-each block length. By the theorems of Hastings and Shor mean field fails strictly for some states,
-already on two sites, and few-site marginals cannot see why. At a fixed number of copies mean field
-has no downhill quadratic direction for formation; a Rényi laboratory shows binding arriving by a
-jump, another smooth cost goes soft. Bosons give a second large number, per site exact and across
-whole rows exponentially slow; in infinite volume $E_C$ is a least entropy density of one infinite
-state. Every statement is proved here or cited to the node that proves it.
+exactly when formation is additive on copies of $\rho$**, a test one summed one-rung plane decides. By the theorems of Hastings and Shor mean field fails strictly for some
+states, already on two sites, and few-site marginals cannot see why. At each fixed number of copies
+mean field has no downhill quadratic direction for formation; in a Rényi laboratory it stays a strict
+local minimum while binding sets in by a jump (numerically), and elsewhere a smooth cost goes soft. Bosons give a second large number; in infinite volume $E_C$ is a least entropy density of
+one infinite state. Each statement is proved here or cited to its node; conditional, numerical and
+open claims are marked.
 :::
 
 ## The picture {#sec-picture}
@@ -26,14 +26,12 @@ state. Every statement is proved here or cited to the node that proves it.
 One copy of a bipartite state gave this project a system with no space in it: $N$ bosons in $r$
 modes, with $1/N$ in the role of Planck's constant and the pure states as its classical
 configurations. That is quantum mechanics of a single site, a field theory in zero space
-dimensions plus time. On rereading the whole project the user wrote:
+dimensions plus time. On rereading the whole project the user wrote two remarks:
 
 > "the many copy case feels very suspiciously to me like a quantum field theory lurking in the
 > background ... the case of a bipartite state led us to a 0+1 QFT. Many copies feels pretty much
 > like a second dimension"
-
-and
-
+>
 > "Hastings counterexample could be interpreted as saying that large-N limit is *not* mean field
 > (for certain systems)".
 
@@ -46,12 +44,13 @@ paper.
 
 ::: {.hyp #H1}
 $\rho$ is a density matrix on finite-dimensional $A\otimes B$, with support $V$ of dimension $r$
-and $d=\min(\dim A,\dim B)$. Entropies are in bits. For a unit vector $\psi\in A\otimes B$,
-$s(\psi)=S(\operatorname{Tr}_B|\psi\rangle\langle\psi|)$ is its entropy of entanglement. A
+and $d=\min(\dim A,\dim B)$. Entropies are in bits, $S(\sigma)=-\sum_i\lambda_i\log_2\lambda_i$ over the
+eigenvalues of $\sigma$. For a unit vector $\psi\in A\otimes B$, $s(\psi)=S(\operatorname{Tr}_B|\psi\rangle\langle\psi|)$ is
+its entropy of entanglement; a *Bell pair* $(|00\rangle+|11\rangle)/\sqrt2$ has $s=1$. A
 *preparation* of a state $\sigma$ is a probability measure $\mu$ on the pure states (rays) with
 mean $\int|\psi\rangle\langle\psi|\,d\mu=\sigma$; the *entanglement of formation* $E_F(\sigma)$ is the
 least mean of $s$ over preparations of $\sigma$, attained by a finite one ([rf-duality]{.node},
-Statement 1). We write $F_n(\rho)=E_F(\rho^{\otimes n})$ and
+Statement 1): the *convex roof* of $s$. We write $F_n(\rho)=E_F(\rho^{\otimes n})$ and
 $$
 E_C(\rho)=\lim_{n\to\infty}\frac{F_n(\rho)}n=\inf_{n}\frac{F_n(\rho)}n ,
 $$ {#eq-ec}
@@ -59,11 +58,17 @@ the entanglement cost of Hayden, Horodecki and Terhal (their Theorem 1, Eq. (7);
 the number of Bell pairs per copy that preparing many copies needs.
 :::
 
+**Status words.** Each statement names the node that proves it, with its statement number and its
+status in `dag.md`: **accepted** means accepted after review by a model of another provider. Every
+node cited is accepted except [in-ecost]{.node}, a published input (`scratch/manycopy-paper/status.py`
+checks this). Preprint claims and numerical observations keep their own labels. Every number computed
+here is read from `runs/` by `scratch/manycopy-paper/numbers.py`; numbers from papers are marked cited.
+
 ::: {.hyp #H2}
 The **house example**. $|0_L\rangle=|00\rangle$, $|1_L\rangle=|11\rangle$, and
 $\rho=(I+zZ+xX)/2$ on their span, with $x^2+z^2\le1$ and $Z,X$ acting on the logical letter: the
-real two-qubit states on $\operatorname{span}\{|00\rangle,|11\rangle\}$, a disc. $h_2$ is the
-binary entropy and
+real two-qubit states on $\operatorname{span}\{|00\rangle,|11\rangle\}$, a disc (real states; their
+preparations may use complex vectors). $h_2(t)=-t\log_2t-(1-t)\log_2(1-t)$ and
 $$
 F(u)=h_2\Bigl(\tfrac{1+\sqrt{1-u^2}}2\Bigr),\qquad E_F(\rho)=F(|x|)
 $$ {#eq-house}
@@ -73,17 +78,11 @@ diameter $\rho_s=(I+sX)/2$, $0\le s\le1$, is the *dial*; its centre $s=0$ is the
 and Bob holding the same uniformly random bit.
 :::
 
-**Status words.** Each statement names the node that proves it in full, with its statement
-number, and the node's status in `dag.md`: **accepted** means accepted after review by a model of
-another provider. Every node cited here is accepted; `scratch/manycopy-paper/status.py` checks this
-against `dag.md`. Every number below comes from a data file in `runs/` and is read off by
-`scratch/manycopy-paper/numbers.py`.
-
 ### The price of a ladder {#sec-identity}
 
 A pure state of $n$ copies is a unit vector $\Psi\in V^{\otimes n}$, a state of the two-leg ladder
 $A^n=A_1\cdots A_n$ against $B^n=B_1\cdots B_n$. Its price is $s(\Psi)=S(A^n)_\Psi$. Write
-$\tau_j$ for its state on rung $j$, $S_j(\Psi)=S(A_j)_\Psi$ for the entropy of Alice's site $j$, and
+$\tau_j$ for its state on rung $j$ (its *marginal*: the partial trace over all other rungs), $S_j(\Psi)=S(A_j)_\Psi$ for the entropy of Alice's site $j$, and
 $$
 T(\Psi)=\sum_{j=1}^nS_j(\Psi)-S(A^n)_\Psi
 $$ {#eq-T}
@@ -100,20 +99,22 @@ the minimum over preparations $\mu$ of $\rho^{\otimes n}$.
 :::
 
 *Idea of the proof.* $T$ is the relative entropy $D(\gamma\Vert\gamma_1\otimes\cdots\otimes\gamma_n)$ of
-Alice's state $\gamma$ to the product of its marginals, so $T\ge0$ with the stated equality case.
+Alice's state $\gamma$ to the product of its marginals, $D(\gamma\Vert\kappa)=\operatorname{Tr}\gamma(\log_2\gamma-\log_2\kappa)$,
+which is positive unless $\gamma=\kappa$; so $T\ge0$ with the stated equality case.
 Every preparation of $\rho^{\otimes n}$ lives on rays of $V^{\otimes n}$, where $s=\sum_jS_j-T$; so
 @eq-I is the definition of $F_n$ rewritten.
 
 **On the house example.** Every pure ladder is $\sum_wc_w|w\rangle_A|w\rangle_B$ over binary words
-$w$ of length $n$: tracing either leg removes every off-diagonal word. So the letters
-$W_1,\dots,W_n$ drawn with probabilities $|c_w|^2$ are Schmidt labels; the price is the Shannon
+$w$ of length $n$: tracing either leg removes every off-diagonal word. So the weights $|c_w|^2$ are the
+Schmidt weights (squared singular values of the coefficient matrix); with letters $W_1,\dots,W_n$ drawn
+with these probabilities the price is the Shannon
 entropy $H(W_1,\dots,W_n)$, the site entropies are $H(W_j)$, and $T$ is the classical total
 correlation of the letters ([mc-ladder]{.node}, Statement 9; **accepted**). Two perfectly
 correlated fair letters have $T=1$.
 
 ### Mean field costs exactly $nE_F$ {#sec-free}
 
-Drop the interaction: what does the on-site part $\sum_jS_j$ cost on its own? A *product
+Drop the interaction: what does the on-site part $\sum_jS_j$, the *free part*, cost on its own? A *product
 preparation* is one whose rays are almost surely products $\phi_1\otimes\cdots\otimes\phi_n$ over
 the sites; the labels may be correlated, as long as the mean is $\rho^{\otimes n}$. It is the
 mean-field ansatz of this problem, and on it $T=0$.
@@ -127,37 +128,17 @@ and the least cost of a product preparation is also $nE_F(\rho)$, attained by in
 an optimal one-copy preparation. In particular $F_n(\rho)\le nE_F(\rho)$.
 :::
 
-::: proof
-::: {.step #t2-s1}
-On every ray, $S_j\ge E_F(\tau_j)$, and $\int\tau_j\,d\mu=\rho$.
+*Idea of the proof.* On every ray $S_j\ge E_F(\tau_j)$, since a pure decomposition of $\tau_j$ has mean
+Alice entropy at most $S_j$ by concavity; $\int\tau_j\,d\mu=\rho$, so Jensen's inequality for the convex
+roof gives $\int S_j\,d\mu\ge E_F(\rho)$. On a product ray $T=0$ and each site's law of rays prepares
+$\rho$. Independent optimal one-copy draws attain $nE_F(\rho)$ in both minima.
 
-::: pf
-A pure decomposition of $\tau_j$ has mean Alice entropy at most $S_j$, by concavity of the entropy.
-Partial trace is linear, and the rung-$j$ marginal of $\rho^{\otimes n}$ is $\rho$.
-:::
-:::
-
-::: {.step #t2-s3}
-$\int\sum_jS_j\,d\mu\ge nE_F(\rho)$.
-
-::: pf
-By ⟨1⟩1 and Jensen's inequality for the convex roof $E_F$, $\int S_j\,d\mu\ge E_F(\rho)$. Sum over $j$.
-:::
-:::
-
-::: {.step .qed}
-::: pf
-On a product ray $S(A^n)=\sum_js(\phi_j)$ and $T=0$; each site's marginal law of rays prepares
-$\rho$ and so costs at least $E_F(\rho)$. Independent draws from an optimal one-copy preparation
-have mean $\rho^{\otimes n}$ and attain $nE_F(\rho)$ in both minima.
-:::
-:::
-:::
-
-**The free minimisers are not all products** ([mc-ladder]{.node}, Statement 2): on every rung all
-vectors of the support of $\tau_j$ must have the same state on $A_j$, so $T=0$ on Alice's leg while
-Bob's sites may be entangled. Example: $\rho=|0\rangle\langle0|_A\otimes I_B/2$, $n=2$, Bob's two qubits
-in a random Bell vector.
+**The free minimisers are not all products** ([mc-ladder]{.node}, Statement 2). A preparation
+minimises the free part exactly when, almost surely on every rung, all vectors of the support of
+$\tau_j$ have the same state on $A_j$ **and** $E_F(\tau_j)=\operatorname{Tr}(W\tau_j)$, with $W$ the plane of
+Theorem 7 (the rung pays the one-copy price). Then $T=0$ on Alice's leg, while Bob's sites may be
+entangled. Example: $\rho=|0\rangle\langle0|_A\otimes I_B/2$ and $n=2$, with Bob's two qubits in a
+random Bell vector.
 
 **On the house example.** A rung state of rank two has the whole logical span as its support, which
 contains $|00\rangle$ and $|11\rangle$ with different Alice states. So every rung of a free minimiser
@@ -178,7 +159,9 @@ the **binding energy per site** at block length $n$ and in the limit.
 $$
 0\le b_n\le b=\lim_{k\to\infty}b_k=\sup_kb_k\le E_F(\rho)\le\log_2d ,
 $$
-and the total saving $nb_n$ is superadditive: $(m+n)b_{m+n}\ge mb_m+nb_n$. Hence **mean field is
+and the total saving $nb_n$ is superadditive, $(m+n)b_{m+n}\ge mb_m+nb_n$, so $b_{km}\ge b_m$ and
+$b_n\ge\lfloor n/m\rfloor mb_m/n$ for $n\ge m$. Local unitaries and an added independent product
+ancilla change none of $F_n$, $E_F$, $E_C$, $b_n$, $b$. Hence **mean field is
 exact at every block length if and only if $b(\rho)=0$, if and only if formation is additive on the
 copies of $\rho$**, $E_F(\rho^{\otimes n})=nE_F(\rho)$ for all $n$. With $W$ the one-rung supporting
 matrix of Theorem 7 and $K=\sum_j[S_j-\operatorname{Tr}(W\tau_j)]\ge0$, the saving
@@ -190,19 +173,22 @@ so a preparation that saves $g>0$ has $\int T\,d\mu>g$.
 :::
 
 *Idea of the proof.* Independent optimal preparations of two blocks give $F_{m+n}\le F_m+F_n$, so
-$nb_n$ is superadditive and Fekete's lemma gives $\lim b_n=\sup b_n=E_F-E_C$ by @eq-ec. For
+$nb_n$ is superadditive; with the floor bound this gives $\lim b_n=\sup b_n=E_F-E_C$ by @eq-ec. For
 @eq-saving integrate $s=\sum_jS_j-T$ and use $\int\operatorname{Tr}(W\tau_j)\,d\mu=\operatorname{Tr}(W\rho)=E_F$, and
-$K\ge0$ because $S_j\ge E_F(\tau_j)\ge\operatorname{Tr}(W\tau_j)$.
+$K\ge0$ because $S_j\ge E_F(\tau_j)\ge\operatorname{Tr}(W\tau_j)$. So $\int T\ge g$. Equality would force
+$K=0$ almost surely; then the law minimises the free part, so $T=0$ almost surely by the equality
+cases above, and $g=0$, a contradiction.
 
 So $b$ is the user's question in exact form: is the large-volume limit mean field? It is, for a
-given $\rho$, exactly when formation is additive on its copies. This is a reformulation, not a new
-criterion; the interest is in what it makes visible. The advisor's lead that every atom of a
+given $\rho$, exactly when formation is additive on its copies: a reformulation, not a new
+criterion. The advisor's lead that every atom of a
 binding preparation has $T>0$ was false: mixing a binding preparation half and half with a product
-one keeps half the saving on atoms with $T=0$; only the *mean* of $T$ must exceed the saving.
+one retains half the saving and gives positive mass to rays with $T=0$; only the *mean* of $T$ must
+exceed the saving.
 Nor does large correlation imply binding: with Alice and Bob exchanged, the Bell-basis example above
-has $\int T\,d\mu=2$ bits at an optimum with $b_2=0$. By Winter's continuity bounds (his Corollary 4;
-[mc-ladder]{.node}, Statement 6) $b$ and each $b_n$ are continuous, so the states with $b>0$ form an
-open set.
+has $\int T\,d\mu=2$ bits at an optimum with $b_2=0$. By Winter's continuity bounds (Corollary 4;
+[mc-ladder]{.node}, Statement 6) $b$ and each $b_n$ are continuous in fixed local dimensions, so $b>0$
+on an open set.
 
 **On the house example.** $b_n=b=0$ for every $n$ and every state of the disc, so
 $F_n=nF(|x|)$ (Proposition 5 below).
@@ -210,12 +196,13 @@ $F_n=nF(|x|)$ (Proposition 5 below).
 ### Sites, not particles {#sec-sites}
 
 Here is the first sign that the labels of the sites matter. Measure the purifying system instead
-of preparing the state: give each rung a reference $R_j$ that purifies it. By the correspondence
-between preparations and measurements ([fd-ensembles]{.node}, Statements 1–2), every preparation
-of $\rho^{\otimes n}$ is the outcome of a rank-one measurement on $R_1\cdots R_n$, and conversely.
-So $F_n$ is the least entanglement between the two legs that a measurement of the *third* leg can
-leave behind; with $J(A^n\mid R^n)$ the largest decrease of Alice's entropy on learning the outcome
-of a measurement of the references,
+of preparing the state: give each rung a reference $R_j$ that *purifies* it (a pure state of
+$A_jB_jR_j$ with marginal $\rho$ on $A_jB_j$). A *rank-one measurement* has effects that are positive
+multiples of ray projections adding up to the identity; its outcome is recorded. Every preparation
+of $\rho^{\otimes n}$ is the law of the conditional states of a rank-one measurement on $R_1\cdots R_n$,
+and conversely ([fd-ensembles]{.node}, Statements 1–2). So $F_n$ is the least entanglement between the
+legs that a measurement of the *third* leg can leave behind; with $J(A^n\mid R^n)$ the largest
+decrease of Alice's entropy on learning such an outcome,
 $$
 F_n(\rho)+J(A^n\mid R^n)=nS(\rho_A)
 $$ {#eq-kw}
@@ -239,10 +226,12 @@ $\tfrac12$. Reading $00,\,11,\,(01\pm10)/\sqrt2$ attains $\tfrac12$.
 
 The sign-first reading has mean on-site sum $1$, mean correlation $\tfrac12$ and price $\tfrac12$
 (`runs/mc-ladder/examples.json`): the half bit is the price of forgetting which copy is which. For
-$n\ge3$ no complete measurement can be symmetric at all ([sh-reference]{.node}, "Derivation of the
-obstruction"; **accepted**): that wave-2 verdict treated copies as particles. Sites keep their labels;
-what can be made symmetric is the *law*, by a random relabelling of the rungs kept with the ray
-([mc-ladder]{.node}, Statement 7).
+reference rank $r\ge2$ and $n\ge3$, a complete rank-one measurement cannot have every effect
+individually invariant under every permutation ([sh-reference]{.node}, "Derivation of the
+obstruction"; **accepted**); a permutation can still permute its recorded labels. That wave-2 verdict
+treated copies as particles. Sites keep their labels; the *law* can be made symmetric by a random
+relabelling of the rungs kept with the ray, which preserves the law of $T$ and equalises the mean
+$S_j$ ([mc-ladder]{.node}, Statement 7).
 
 ### Two rungs with a dial {#sec-dial}
 
@@ -258,7 +247,7 @@ The rotation keeps the sum of the column projectors, so the mean stays exactly $
 and for $0<s<1$, $t>0$ the rotated columns entangle the two rungs ([mc-ladder]{.node}, "Two rungs
 with a dial").
 
-![The two-rung dial at $s=0.6$. Blue circles: the mean on-site entropy above the product value (the on-site excess). Red squares: the mean total correlation $T$ recovered. Their vertical distance is what the rotated preparation pays above mean field; it is never negative on the house disc. Lines join the five sampled angles; data `runs/mc-ladder/examples.json`.](runs/mc-ladder/dial.svg){#fig-dial}
+![The two-rung dial at $s=0.6$. Blue circles: the mean on-site entropy above the product value (the on-site excess). Red squares: the mean total correlation $T$ recovered. Their vertical distance is what the rotated preparation pays above mean field; it is never negative on the house disc. Lines join the five sampled angles; data `runs/mc-ladder/examples.json`.](runs/mc-ladder/dial.svg){#fig-dial width=86%}
 
 From $t=0$ to $t=\pi/4$ the mean price rises from the product value $2h_2(1/10)=0.937991$ to
 $1.252476$ bits per block while the mean $T$ rises only to $0.216520$ (`runs/mc-ladder/examples.json`,
@@ -281,9 +270,8 @@ found in Theorem 2. ∎
 
 Mean field is a theorem on a complete graph whenever the energy is a sum of few-site terms: the
 ground-state energy per site of a permutation-symmetric Hamiltonian is approached by product
-states. This section states that theorem in the corrected form our problem needs, says which of its
-hypotheses the price breaks, and then gives the test that decides, state by state, whether mean field
-is nevertheless exact.
+states. Here is that theorem in the form our problem needs, the hypothesis the price breaks, and the
+test that decides, state by state, whether mean field is nevertheless exact.
 
 ### The theorem that does hold {#sec-cg}
 
@@ -304,17 +292,20 @@ uniformly in $\gamma$; the error is zero for $k=1$. The comparison class is **mi
 $\sigma^{\otimes n}$ with mean $\gamma$, not a single power.
 :::
 
-*Idea of the proof.* Symmetrise an optimal state over the sites, purify it to a symmetric vector on
-sites of dimension $d^2$ (Christandl, König, Mitchison and Renner, Lemma II.5), measure all sites but
-one and draw a ray from the last site's conditional state: the law of that ray has exactly the right
-mean, and its mixture of powers is within the stated trace distance of every $k$-site marginal
-([bo-lastparticle]{.node}, Statements 1 and 4; **accepted**).
+*Idea of the proof.* Symmetrise an optimal state over the sites and purify it to a symmetric vector on
+purified sites of dimension $d^2$ (Christandl, König, Mitchison and Renner, Lemma II.5). Measure all
+purified sites but one and draw a ray from the last one's conditional state: the law of that ray
+has exactly the right mean, and its mixture of powers is within the stated full trace norm (the sum
+of singular values) of every $k$-site marginal ([bo-lastparticle]{.node}, Statements 1 and 4;
+**accepted**). Tracing out the auxiliary half of each ray leaves a generally mixed one-site state
+$\sigma$, keeps the mean and does not increase the norm. Pure physical powers would not do: the pair
+marginal of $(I/2)^{\otimes n}$ has antisymmetric weight $\tfrac14$, every pure qubit power zero.
 
-**A single power is not enough**, as the brief expected: for qubits, $h=-Z\otimes Z$, $\gamma=I/2$, the
+**A single power is not enough**, contrary to the brief's lead: for qubits, $h=-Z\otimes Z$, $\gamma=I/2$, the
 fair mixture of the all-zero and all-one strings has energy $-1$, the only power $0$. On the house
 example $h=+Z\otimes Z$ at $n=256$ saves $1/255$ against the bound $0.08002063$
-(`runs/mc-meanfield/checks.json`). The closest prior result is Raggio and Werner's mean-field theorem
-at positive temperature (their Theorems II.3–II.4).
+(`runs/mc-meanfield/checks.json`). The closest prior result, Raggio and Werner's mean-field theorem at
+positive temperature (Theorems II.3–II.4), gives the limit, not this finite error.
 
 **Which hypothesis the price breaks.** In @eq-I the whole block mean is fixed, so every linear
 observable of the block has the same expectation under every preparation. The price is linear in
@@ -323,7 +314,9 @@ and not even a function of the few-site marginals of the rays (@sec-window).
 
 ### The one-rung test {#sec-plane}
 
-Mean field has a potential: the Lagrange multiplier for fixing the rung state. By the duality of
+One plane under the one-rung price, added over the sites, either lies under the price of every block
+ray, or a cheaper preparation exists. Mean field has a potential: the constraint plane for fixing the
+rung state. By the duality of
 roofs ([rf-duality]{.node}, Statements 3–4, **accepted**), at the full-rank state $\rho$ on its
 support $V$ there is a Hermitian $W$ on $V$ with
 $$
@@ -367,9 +360,10 @@ $\operatorname{Tr}(\mathcal W\rho^{\otimes n})=nE_F(\rho)$.
 ::: pf
 The free price is differentiable on rays (a singular value that opens from zero contributes
 $o(|t|)$ to the entropy), so it has a unique supporting plane at the full-rank state
-$\rho^{\otimes n}$ ([rf-duality]{.node}, Statement 4): both planes touch every atom of a finite optimal
-preparation with zero value and zero derivative there, so their difference kills those atoms, which
-span $V^{\otimes n}$. Hence $H=\mathcal W$, and $\mathcal W$ lies under $s$. The last equivalence is
+$\rho^{\otimes n}$ ([rf-duality]{.node}, Statement 4): at every atom of a finite optimal preparation
+both slacks, $\sum_jS_j-\langle H\rangle$ and $\sum_jS_j-\langle\mathcal W\rangle$, vanish with zero derivative
+along the sphere. So $\langle H-\mathcal W\rangle$ has zero value and zero derivative there, $H-\mathcal W$
+kills those atoms, and they span $V^{\otimes n}$. Hence $H=\mathcal W$, and $\mathcal W$ lies under $s$. The last equivalence is
 $s=\sum_jS_j-T$ rewritten.
 :::
 :::
@@ -378,10 +372,10 @@ $s=\sum_jS_j-T$ rewritten.
 **What is old.** Necessity at a fixed state is Pomeransky's product-witness argument (§IV,
 Eqs. (39)–(46)); the route through uniqueness is the node's. The pointwise inequality
 $s(\Psi)\ge\sum_jE_F(\tau_j)$, *strong superadditivity* on pure states, implies the test; Audenaert and
-Braunstein (Eq. (7), Lemma 1) give it for two blocks, and Pomeransky (Eqs. (33)–(34), (46)) shows
-that universal additivity and universal strong superadditivity are equivalent. The ladder adds the
-reading: $\mathcal W$ is the summed mean-field potential. To conclude $b=0$ the test must pass at
-every $n$.
+Braunstein formulate it for two blocks in their Eq. (7), and their Lemma 1 gives an equivalent
+inequality for the conjugate function. It fails in general: by Pomeransky (Eqs. (33)–(34), (46)) it
+holds universally exactly when additivity does, which §3 refutes. To conclude $b=0$ the test must
+pass at every $n$.
 
 **On the house example.** At an interior logical state the tangent to $F(|x|)$ in the $x$ direction
 is the plane $W$: it lies under the complex one-copy roof $F(\sqrt{x^2+y^2})$ of the logical plane
@@ -397,8 +391,8 @@ Each case below is a reason why the sites pay for every correlation.
 $b=0$, and so $F_n=nE_F$ for all $n$, in each of these cases.
 
 1. Pure states and separable states (mixtures of product vectors), and so the whole ball
-   $\|\rho-I/D_0\|_2\le1/\sqrt{D_0(D_0-1)}$, $D_0=\dim A\dim B$, which is separable (Gurvits and
-   Barnum, Corollary 3).
+   $\|\rho-I/D_0\|_2\le1/\sqrt{D_0(D_0-1)}$ in the Hilbert–Schmidt norm, $D_0=\dim A\dim B>1$, which
+   is separable (Gurvits and Barnum, Corollary 3).
 2. States whose support has an *entanglement-breaking* partial trace on one leg: tracing out Bob on
    $V$ can be done by a measurement followed by preparing a state of Alice that depends on the
    outcome. Vidal, Dür and Cirac (their theorem, Eqs. (11)–(12), (16)) prove additivity with every
@@ -406,28 +400,30 @@ $b=0$, and so $F_n=nE_F$ for all $n$, in each of these cases.
 3. States on the totally antisymmetric subspace of $d-1$ systems of dimension $d\ge3$, one system
    against the rest: $F_n=n\log_2(d-1)$ (Matsumoto and Yura, Theorem 1 and Corollary 2; for $d=3$,
    Yura, Theorem 1).
-4. Mixtures of the input states of least output entropy of a channel whose least output entropy is
-   additive, carried to the image of the channel's isometry: the constant plane $W=S_{\min}I$ passes
-   the test of Theorem 7. Matsumoto, Shimono and Winter (Example 5, Eq. (14)) and King (Theorem 1,
+4. A *channel* maps states by an isometry into an output and an environment, followed by forgetting
+   the environment; its least output entropy $S_{\min}$ is the minimum over pure inputs. Take mixtures
+   of the input states of least output entropy of a channel whose least output entropy is additive on
+   its powers, carried to the image of the isometry: the constant plane $W=S_{\min}I$ passes the test
+   of Theorem 7. Matsumoto, Shimono and Winter (Example 5, Eq. (14)) and King (Theorem 1,
    Eq. (6)) give the unital qubit channels.
 
 **Conditional on unrefereed preprints.** For two qubits, Dong, Song, Ye, Adesso and Wang
-(arXiv:2611.40180, Theorem 1) prove strong superadditivity against any finite partner, hence $b=0$
-for *every* two-qubit state; our referee's verdict is **checked except for named steps** (Hanner's
-inequality, the Ruskai–Szarek–Werner normal form; `explore/two-qubit-cost/referee.md`). For
-Bell-diagonal states Fang (arXiv:2610.00187, Theorem 7) gives a proof resting on a third preprint
-(arXiv:2606.17729, Theorem 3.14).
+(arXiv:2611.40180, Theorem 1) claim strong superadditivity against any finite partner, hence $b=0$
+for *every* two-qubit state. Our referee checked the proof except for two published inputs, tested
+numerically (Hanner's inequality, the Ruskai–Szarek–Werner normal form;
+`explore/two-qubit-cost/referee.md`). Fang's independent Bell-diagonal proof (arXiv:2610.00187,
+Theorem 7) depends on the tensorization theorem of Dong, Gao, Ou, Yao and Zhou (arXiv:2606.17729,
+Theorem 3.14), reconstructed but not checked in full.
 :::
 
-The mechanisms differ: in case 2 strong subadditivity with the measurement record pays for the
-correlation, in case 3 a purity bound (Matsumoto–Yura, Lemmas 2–3), in case 4 the plane is
-constant ([mc-meanfield]{.node}, Statement 7). Whether an open set of *entangled* states with $b=0$
-exists beyond $2\times2$ is open in the literature we read.
+In case 2 strong subadditivity with the measurement record pays for the correlation, in case 3 a
+purity bound (Matsumoto–Yura, Lemmas 2–3), in case 4 a constant plane ([mc-meanfield]{.node},
+Statement 7). An open set of *entangled* states with $b=0$ beyond $2\times2$ is not known to us.
 
 ### Two examples that are not settled {#sec-qutrit}
 
-The cases above are exactly those in which a proof exists. Where none exists, a numerical search for
-a saving is the honest test.
+These are the zero-binding mechanisms used here. Where none applies, a numerical search for a saving
+is the honest test; on the house disc, by contrast, two copies cost exactly $2F(|x|)$.
 
 ::: {.hyp #H4}
 Two qutrits: $\Phi$ projects onto $(|00\rangle+|11\rangle+|22\rangle)/\sqrt3$, and
@@ -444,21 +440,21 @@ $$
 Whether $b_2(\rho)=0$ is **open**.
 :::
 
-*Idea of the proof.* The plane $3\Phi+(\log_23-3)I$ lies under the price: for Schmidt probabilities
-$\mu$ it reads $H(\mu)\ge(\sum_i\sqrt{\mu_i})^2+\log_23-3$, proved in the node on every triple with
-equality exactly at the uniform triple and the permutations of $(\tfrac23,\tfrac16,\tfrac16)$; this is
-Terhal and Vollbrecht's line (their Eq. (24), read off a figure there). Nine pure pairs with the
-second spectrum and weight $\frac19$ average to $\rho$ (checked in exact arithmetic). The lower bound for
-$F_2$ is concavity of the conditional entropy.
+*Idea of the proof.* The one-copy price is Terhal and Vollbrecht's (their Eq. (24), read off a
+figure there); the node supplies an exact certificate. The plane $3\Phi+(\log_23-3)I$ lies under the
+price: for Schmidt probabilities $\mu$ it reads $H(\mu)\ge(\sum_i\sqrt{\mu_i})^2+\log_23-3$, proved on
+every triple with equality exactly at the uniform triple and the permutations of
+$(\tfrac23,\tfrac16,\tfrac16)$. Nine pure pairs with the second spectrum and weight $\frac19$ average to
+$\rho$ (checked in exact arithmetic). The lower bound for $F_2$ is concavity of the conditional entropy.
 
 **Numerical.** A search over two-copy preparations on 81, 108 and 6561 atoms (21 runs, seeds 13,
-37, 71, 103) found nothing below the product price 2.5032583348 bits per block; the best from a
-non-product start was 2.5032586079 (`runs/mc-ladder/frames.json`). That proves nothing about the
-minimum, whose proved lower end is 1.4967416652, or 2.4779088035 *conditional on Fang's preprint*
-(Theorem 8, Proposition 12). None of the mechanisms of Proposition 8 applies. On the Bell-diagonal
-benchmark $(0.90,0.05,0.03,0.02)$ a search found the mean-field price 1.4438561898 to $10^{-10}$
-(`runs/mc-ladder/examples.json`); $b_2=0$ there conditional on Fang's Theorem 7
-([mc-ladder]{.node}, Statement 11).
+37, 71, 103; gradient tolerance $10^{-8}$, comparison tolerance $10^{-9}$) found nothing below the
+product price 2.5032583348 bits per block; the best from a non-product start was 2.5032586079
+(`runs/mc-ladder/frames.json`). That proves nothing about the minimum, whose proved lower end is
+1.4967416652, or 2.4779088035 *conditional on Fang's preprint* (his Theorem 8 and Proposition 12,
+evaluated numerically). On the Bell-diagonal benchmark $(0.90,0.05,0.03,0.02)$ a search (seed 12062026)
+found the mean-field price $2h_2(0.8)=1.4438561898$ to $10^{-10}$ (`runs/mc-ladder/examples.json`;
+[mc-ladder]{.node}, Statement 11).
 
 ## Where mean field fails {#sec-failure}
 
@@ -469,7 +465,7 @@ three whole rungs: there both are the product of the mixed logical state $I/2$, 
 independent fair bits. On all eight rungs Alice's entropy is four bits in the first state and eight
 in the second (@fig-window). An observable of few sites cannot tell them apart; the price can.
 
-![On either eight-rung ladder the three shaded logical rungs are in the state $(I/2)^{\otimes3}$, and so is every other set of three rungs. The upper rail is Alice's. Reading her whole rail distinguishes the two states: four bits of entropy in one, eight in the other, so $T=4$ against $T=0$. Data `runs/mc-meanfield/checks.json`.](runs/mc-meanfield/eight-rung-window.svg){#fig-window}
+![On either eight-rung ladder the three shaded logical rungs are in the state $(I/2)^{\otimes3}$, and so is every other set of three rungs. The upper rail is Alice's. Reading her whole rail distinguishes the two states: four bits of entropy in one, eight in the other, so $T=4$ against $T=0$. Data `runs/mc-meanfield/checks.json`.](runs/mc-meanfield/eight-rung-window.svg){#fig-window width=88%}
 
 ::: {.proposition #prop-window number="10" title="Identical small marginals, an extensive difference in T"}
 ([mc-meanfield]{.node}, Statement 2; **accepted**.) For every odd $m\ge3$ put $n=2^m$ and
@@ -480,26 +476,28 @@ $n/2$ and $0$. Any function of all those marginals misses $T/n$ by at least $\tf
 
 *Idea of the proof.* Index the rungs by $m$-bit words and let $C$ be the Reed–Muller code, the truth
 tables of binary polynomials of degree at most $(m-1)/2$: it has $2^{n/2}$ words, equals its own set
-of parity checks, and every nonzero word has at least $D$ ones. The uniform superposition of
-$|w\rangle_A|w\rangle_B$ over $w\in C$ has uniform diagonal reductions on fewer than $D$ rungs and
-$T=n/2$; a real Hadamard on the $n/2$ check rungs makes all amplitudes of one modulus, $T=0$, without
-changing small marginals. The node's check enumerates both codes: on eight rungs 16 words of least
-weight 4 and $T=4$ against $0$; on 32 rungs 65,536 words of least weight 8 and $T=16$ against $0$
-(`runs/mc-meanfield/checks.json`, exact integers).
+of parity checks (words whose binary inner product, the number of common ones modulo two, with every
+codeword vanishes), and every nonzero word has at least $D$ ones. The uniform superposition of
+$|w\rangle_A|w\rangle_B$ over $w\in C$ has uniform diagonal reductions on fewer than $D$ rungs, by the
+distance of $C$ and of its parity checks, and $T=n/2$. Choose $n/2$ rungs on which the codewords
+take every value (information positions) and apply the logical Hadamard
+$|0_L\rangle\mapsto(|0_L\rangle+|1_L\rangle)/\sqrt2$, $|1_L\rangle\mapsto(|0_L\rangle-|1_L\rangle)/\sqrt2$ on the
+**other** rungs: all amplitudes get one modulus, $T=0$, and the small marginals, all equal to the
+identity, are unchanged (both codes enumerated in `runs/mc-meanfield/checks.json`).
 
-So no theorem about bounded-order marginals captures $T$, and the naive repair, averaging $T_J/k$ over
-random $k$-subsets, has a minimum tending to $E_F$ at fixed $k$ ([mc-meanfield]{.node}, Statement 3).
-Yet binding needs no large blocks: once $F_2<2E_F$, independent pairs keep the same saving per site.
+So no theorem about bounded-order marginals captures $T$. The naive repair reads only random
+$k$-site subsets $J$: its truncated cost $\min_\mu\mathbb E_{\mu,J}S(A_J)/k$ has a minimum tending to $E_F$
+at fixed $k$ ([mc-meanfield]{.node}, Statement 3). Yet binding needs no large blocks: once
+$F_2<2E_F$, independent pairs keep the same saving per site at every even volume (an odd remainder
+dilutes it).
 
 ### Strict failure, unconditionally {#sec-hastings}
 
-A *channel* takes states of one system to states of another, realised by an isometry into an output
-and an environment followed by forgetting the environment; its least output entropy $S_{\min}$ is the
-minimum over pure inputs. Hastings (Theorem 1, Eqs. (6)–(12)) proved that for some channel
-$\Phi$ and its complex conjugate $\bar\Phi$ the least output entropy of the pair is strictly below the
-sum of the two. Shor (Theorem 1, (i)$\Leftrightarrow$(iii)) proved that universal additivity of the
-least output entropy is equivalent to universal additivity of formation for products of two
-different states. Together: there are finite bipartite states $\alpha,\beta$ with
+With channels as in Proposition 8, Hastings (Theorem 1, Eqs. (6)–(12)) proved that for some channel
+$\Phi$ and its conjugate $\bar\Phi$ the least output entropy of the pair is strictly below the sum of
+the two; Shor (Theorem 1, (i)$\Leftrightarrow$(iii)) proved that universal additivity of the least output
+entropy is equivalent to that of formation on products of two states. So there are finite bipartite
+states $\alpha,\beta$ with
 $$
 \Delta=E_F(\alpha)+E_F(\beta)-E_F(\alpha\otimes\beta)>0 .
 $$
@@ -518,71 +516,51 @@ $$
 2b_2(\omega_p)=p^2\delta(\alpha)+(1-p)^2\delta(\beta)+2p(1-p)\Delta .
 $$
 For Hastings' and Shor's pair and $p=\tfrac12$, $b(\omega)\ge b_2(\omega)\ge\Delta/4>0$: **mean field
-fails strictly, already on two sites**, and independent pairs carry the failure to every volume.
+fails strictly, already on two sites**, and $b_n\ge2\lfloor n/2\rfloor b_2/n$ for $n\ge2$ (an unpaired
+rung gives the odd bound; $b_1=0$).
 :::
 
-::: proof
-::: {.step #p11-s1}
-A local flag costs the weighted mean.
-
-::: pf
-Flagged optimal preparations of $\alpha$ and $\beta$ give "$\le$". Conversely, in any pure preparation
-of $\omega_p$ let Alice measure the flag on each atom: the branches are pure, those with flag $0$
-average to $\alpha$, those with flag $1$ to $\beta$. Before the measurement Bob's state is the mixture
-of his branch states, whose entropy is at least their mean by concavity; so the mean price does not
-increase, and each branch family costs at least its roof.
-:::
-:::
-
-::: {.step #p11-s2}
-Two independent flags give four sectors.
-
-::: pf
-$\omega_p^{\otimes2}$ is a flagged mixture of $\alpha\otimes\alpha$, $\alpha\otimes\beta$, $\beta\otimes\alpha$, $\beta\otimes\beta$ with
-probabilities $p^2,p(1-p),p(1-p),(1-p)^2$. By ⟨1⟩1, its formation is the weighted mean of theirs; the
-two unlike sectors have the same formation (swap both legs, a local unitary).
-:::
-:::
-
-::: {.step .qed}
-::: pf
-Subtract from $2E_F(\omega_p)$ and divide by two. With $\delta\ge0$ and $p=\tfrac12$,
-$b_2\ge\Delta/4$; $b\ge b_2$ by Proposition 3.
-:::
-:::
-:::
+*Idea of the proof.* A local flag costs the weighted mean: flagged optimal preparations give
+"$\le$"; conversely, in any pure preparation of $\omega_p$ let Alice measure the flag on each atom. The
+branches are pure and average to $\alpha$ and $\beta$; Bob's state before the measurement is the mixture
+of his branch states, so by concavity the mean price does not increase, and each branch family costs at
+least its roof. $\omega_p^{\otimes2}$ is a flagged mixture of $\alpha\otimes\alpha$, $\alpha\otimes\beta$,
+$\beta\otimes\alpha$, $\beta\otimes\beta$ with probabilities $p^2,p(1-p),p(1-p),(1-p)^2$, so its formation is their
+weighted mean, and the unlike sectors have equal formation (swap both legs). Subtract from
+$2E_F(\omega_p)$ and divide by two; with $\delta\ge0$ and $p=\tfrac12$, $b_2\ge\Delta/4$. Proposition 3
+gives $b\ge b_2$ and the bound on $b_n$.
 
 **On the house example** flags change nothing: a flagged mixture of two house states costs the
 weighted one-copy value per site, and $\Delta=0$ ([mc-ladder]{.node}, Statement 9). This is the flagged
 derivation of [sh-reference]{.node} (**accepted**); for $n$ draws,
 $b(\omega_p)\ge pb(\alpha)+(1-p)b(\beta)$ ([mc-ladder]{.node}, Statement 5).
 
-**How large, how small** (cited, from the local copies; natural logarithms converted to bits). Fukuda,
-King and Moser (Proposition 3) bound the least number of unitaries for Hastings' threshold by
-$3.9\cdot10^4$ and the least matrix size by $7.8\cdot10^{32}$, with a channel deficit above
-$9.5\cdot10^{-6}/\ln2$ bits. Brandão and Horodecki (Theorem I) and Aubrun, Szarek and Werner (Theorem 1,
-Proposition 3) give savings of order $(\ln q)/q$ at output size $q$; Belinschi, Collins and Nechita
-(Theorems 1.2, 6.3) reach output size 183 in an asymptotic test. Unrefereed and not verified: Leung,
-Lovitz, Nechita and Wu (Proposition VI.1) reach 182; Lovitz and Wu (Theorem 4.8) and Zhen, Zhu, Chen
-and Wang (Theorem 2.1) give deterministic algorithms for every large size.
+**How large, how small** (cited; natural logarithms converted to bits). Fukuda, King and Moser
+(Proposition 3) meet Hastings' threshold with fewer than $3.9\cdot10^4$ unitaries or, separately
+optimised, matrices below size $7.8\cdot10^{32}$. Savings are at least of order $(\ln q)/q$ at output size $q$ (Brandão and Horodecki, Theorem I;
+Aubrun, Szarek and Werner, Theorem 1). Channel comparisons reach output size 183 (Belinschi, Collins and
+Nechita, Theorems 1.2, 6.3) and 182 (Leung, Lovitz, Nechita and Wu, Proposition VI.1; preprint); these
+are not lower bounds on the size of a binding state.
 
 **A specified state, conditionally.** In September 2026 Shou and Gorshkov gave a channel by formula
-whose two identical uses violate additivity at the Bell input (Theorem 1.1, Propositions 4.2–4.3;
-an unrefereed preprint whose proof of the §3 estimates has not been checked in this project). The
-node converts any such Bell-input gap into a formation bound for one specified state.
+whose two identical uses violate additivity at the Bell input (Theorem 1.1, Propositions 4.2–4.3; an
+unrefereed preprint whose §3 estimates are not checked here). A Bell-input saving is a channel
+quantity, $\Delta$ in Theorem 11 a formation deficit. The offending marginals are the normalised range
+projections of the channel's isometry and of its conjugate, by Pomeransky's argument
+([mc-meanfield]{.node}, after Statement 4); Proposition 12 turns the saving into binding of one state.
 
 ::: {.proposition #prop-sg number="12" title="From a Bell-input gap to binding of one state"}
 ([mc-meanfield]{.node}, Statement 5; **accepted**; the example **conditional on the Shou–Gorshkov
 preprint**.) Let a channel $\Lambda$ from $d$ to $q$ dimensions have every output eigenvalue at least
-$\eta/q$, put $L=\log_2(q/\eta)$ and let $P$ project onto the maximally entangled input
+$\eta/q$, $0<\eta<1$, put $L=\log_2(q/\eta)$ and let $P$ project onto the maximally entangled input
 $d^{-1/2}\sum_i|ii\rangle$. If $2S_{\min}(\Lambda)-S(\Lambda^{\otimes2}(P))\ge g>0$, then for any
 isometry $J$ realising $\Lambda$ the state $\omega=J(I/d)J^\dagger$ has
 $$
 b(\omega)\ge b_2(\omega)\ge\frac{g^2}{4Ld^2}.
 $$
-Conditional on Shou and Gorshkov's theorem, their channel with a little added noise gives a state
-$\omega$ written by formula, on $\mathbb C^q\otimes\mathbb C^{dq}$ with $q=2^{32}$ and $d=3\cdot2^E$,
-$E=5268390106224805281791998$, with
+Conditional on Shou and Gorshkov's theorem, their channel with added noise $\eta=2^{-128}$
+($L=160$) gives a state $\omega$ written by formula, on $\mathbb C^q\otimes\mathbb C^{dq}$ with $q=2^{32}$
+and $d=3\cdot2^E$, $E=5268390106224805281791998$, with
 $$
 b_2(\omega)>2^{-10536780212449610563584075}\ \text{bits}.
 $$
@@ -590,20 +568,17 @@ $$
 
 *Idea of the proof.* $E_F(\omega)$ is the least mean output entropy at mean input $I/d$. Filter each
 product of atoms of an optimal one-copy preparation by $I-aP$ and give the missing weight
-$(2a-a^2)/d^2$ to the Bell ray, which saves $g$; a cross-entropy bound controls the filtered atoms, and
-$a=g/(2L)$ gives the bound. $\log_2$ of the bound is $-1.053678\times10^{25}$
-(`runs/mc-meanfield/checks.json`, 100-digit arithmetic). The matrices of this state cannot be written
-down in practice. On the house disc Theorem 11 and Proposition 12 are empty: $b=0$ there.
+$(2a-a^2)/d^2$ to the Bell ray, which saves at least $g$. Positivity of relative entropy bounds the
+filtered atoms' entropy by a quadratic in $a$ whose coefficient the eigenvalue floor $\eta/q$ keeps
+at most $2L/d^2$; $a=g/(2L)$ gives the bound. $\log_2$ of the bound is
+$-1.053678\times10^{25}$ (`runs/mc-meanfield/checks.json`, 100-digit arithmetic): a lower bound in
+bits, not an estimate of the actual binding. The state is specified by formula, but its array of
+entries cannot be stored. On the house disc Theorem 11 and Proposition 12 are empty: $b=0$ there.
 
 **The user's remark at its true strength.** For some states the large-*volume* limit is not mean
-field: Theorem 11 is unconditional. In the other large number, the number $N$ of bosons that carry
-one block, mean field is exact for every state ([bo-formation]{.node}, [bo-lastparticle]{.node};
-@sec-bosons). So the failure belongs to the volume direction, and it already appears on two sites. What a field theory of the volume
-direction would be is not claimed here. The advisor's further lead, that Hastings' Bell input is a
-"matrix" against a "vector" and so explains the failure, was judged: the maximally entangled vector
-is the identity matrix under $|i\rangle\langle j|\leftrightarrow e_i\otimes\bar e_j$, the trace direction
-([mc-meanfield]{.node}, Statement 8; **accepted**), a representation identity and nothing more. Yaffe's
-1982 abstract, the only source available, derives classical limits for vector *and* matrix models.
+field: Theorem 11 is unconditional. In the number $N$ of bosons that carry one block, mean field is
+exact for every state ([bo-formation]{.node}, [bo-lastparticle]{.node}; @sec-bosons). The failure
+belongs to the volume, already on two sites. No field theory of the volume is claimed.
 
 ## Is mean field stable? {#sec-fluct}
 
@@ -612,41 +587,48 @@ this case". The first tool is the second variation. Write
 $$
 G_n(\Psi)=s(\Psi)-\langle\Psi|\mathcal W|\Psi\rangle ,\qquad \Psi\in V^{\otimes n}\ \text{a unit vector},
 $$ {#eq-G}
-the price of a block ray minus the summed one-rung plane of Theorem 7; binding at $n$ sites is a
-ray with $G_n<0$. A *contact* is a unit $\phi\in V$ where the plane touches, $\langle\phi|W|\phi\rangle=s(\phi)$:
-the atoms of optimal one-copy preparations are contacts. At a product of contacts $G_n$ is zero and
-has zero derivative in every direction, including the entangled ones, because entropy and plane add
-over the rungs there ([mc-fluct]{.node}, Statement 1; **accepted**). Mean field is a critical point of the
-many-site problem. Is it a local minimum, and can binding start softly, by a direction of negative
-curvature, or only by a jump to a distant ray?
+the price of a block ray minus the summed plane of Theorem 7; binding at $n$ sites is a ray with
+$G_n<0$. A *contact* is a unit $\phi\in V$ where the plane touches, $\langle\phi|W|\phi\rangle=s(\phi)$;
+optimal one-copy atoms are contacts. At a product of contacts $G_n$ vanishes with zero derivative in
+every direction, entangled ones included: the gradient of the entropy is a sum of one-rung terms (the
+logarithm of a tensor product is a sum), each matched to the plane by the contact equations
+([mc-fluct]{.node}, Statement 1; **accepted**). Additivity along products alone would not give this,
+and for a Rényi price it fails (@sec-soft). So mean field is a *critical point*. Is it a local
+minimum; can binding start softly, by a loss of nonnegative curvature (a *soft mode*), or only by a
+jump to a distant ray?
 
 ### What a small change costs {#sec-second}
 
 Move a block ray along the great circle $\Psi(t)=\Psi\cos t+\Upsilon\sin t$, with $\Upsilon$ a unit vector
 orthogonal to $\Psi$. Write $Z,Y$ for their coefficient matrices between the legs, $P,Q$ for the
-projections onto the column and row spaces of $Z$, and $\ell=\|(I-P)Y(I-Q)\|^2$ (Frobenius norm):
-the part of the change that opens new Schmidt components at first order. Then
-([mc-fluct]{.node}, Statement 2; **accepted**)
+projections onto the column and row spaces of $Z$, $\nu_i$ for the squared singular values of the
+*leakage* $(I-P)Y(I-Q)$ and $\ell=\sum_i\nu_i$ (its squared Frobenius norm): the part of the change that
+opens new Schmidt components at first order. Then ([mc-fluct]{.node}, Statement 2; **accepted**)
 $$
-G_n(\Psi(t))=G_n(\Psi)+g_1t+\ell\,t^2\log_2(1/t^2)+q\,t^2+o(t^2),
+\begin{aligned}
+G_n(\Psi(t))={}&G_n(\Psi)+g_1t+\ell\,t^2\log_2\tfrac1{t^2}\\
+&+\Bigl(q_0-\textstyle\sum_i\nu_i\log_2\nu_i\Bigr)t^2+o(t^2),
+\end{aligned}
 $$
-with $g_1$ and the finite coefficient $q$ given by divided differences of $-u^2\log_2u^2$ at the signed
-singular values. A direction with $\ell>0$ costs more than any quadratic. The brief's lead that every
-new Schmidt component costs such a logarithm was false: the direction
-$Y=(|0\rangle\langle1|+|1\rangle\langle0|)/\sqrt2$ at $Z=|0\rangle\langle0|$ opens a weight $t^4/4+O(t^6)$ with no
-logarithm. So stability is decided by the finite coefficient $q$ on the directions with $\ell=0$.
+with $g_1$ and the finite coefficient $q_0$ given by divided differences of $-u^2\log_2u^2$ at the
+signed singular values (the singular values of $Z$ with both signs). A direction with $\ell>0$ costs
+more than any quadratic. The brief's lead that every new Schmidt component costs such a logarithm was
+false: the direction $Y=(|0\rangle\langle1|+|1\rangle\langle0|)/\sqrt2$ at $Z=|0\rangle\langle0|$ opens a weight
+$t^4/4+O(t^6)$ with no quadratic logarithm (its entropy has a term of order $t^4\log(1/|t|)$). If
+$\ell=0$, $q_0$ decides the sign at second order; when $q_0=0$, higher orders can decide.
 
-Two words for the one-copy problem. A contact is *stiff* if the one-rung slack $s-\langle W\rangle$ has
-strictly positive second derivative in every direction there, and *square invertible* if its
-coefficient matrix is square and invertible on the *active spaces*, the smallest Alice and Bob
-subspaces that contain every vector of $V$.
+A contact is *stiff* if the one-rung *slack* $s-\langle W\rangle$ (price minus plane) has strictly
+positive second derivative in every direction there, and *square invertible* if its coefficient
+matrix is square and invertible on the *active spaces*, the least Alice and Bob subspaces containing
+every vector of $V$; the angle between rays is $\arccos|\langle x,y\rangle|$.
 
 ::: {.theorem #thm-stable number="13" title="No soft mode for formation"}
 ([mc-fluct]{.node}, Statements 3 and 3a; **accepted**.) Under [H1]{.usehyp}, fix $n$ and a product
 $x=\phi_1\otimes\cdots\otimes\phi_n$ of contacts.
 
-1. Every finite quadratic coefficient of $G_n$ at $x$ is $\ge0$: mean field has no downhill direction
-   at second order.
+1. On each direction with zero leakage the ordinary half second derivative $q_0$ of $G_n$ at $x$ is
+   $\ge0$; directions with $\ell>0$ cost more than any quadratic. Mean field has no downhill
+   direction at second order.
 2. If every $\phi_j$ is stiff, or every $\phi_j$ is square invertible, there is an explicit angle
    $R_n>0$ with $G_n\ge0$ on every ray within angle $R_n$ of $x$: a cheaper block ray lies a fixed
    angle away. $R_n$ depends on $n$; no bound uniform in $n$ is proved.
@@ -667,33 +649,33 @@ plane adds the same terms to both sides. Singular contacts are limits (Gour–Fr
 sites, split the block as $(n-1)\,|\,1$: the bound needs only that both factors are critical with
 positive semidefinite forms, which the induction supplies. Square invertible contacts give
 strictness because equality forces a Hermitian $z$, whose slices cost strictly more at the phase
-$\mathrm i$. A third-derivative bound and Taylor's formula give $R_n$; for identical rungs the proved
-$R_n$ falls exponentially in $n$ (`reviews/mc-fluct.md`, round 2).
+$\mathrm i$. A third-derivative bound and Taylor's formula give $R_n$; for repeated identical square
+invertible contacts this explicit bound falls exponentially in $n$ (`reviews/mc-fluct.md`, round 2),
+an inner bound that says nothing about how the true neighbourhood scales.
 
 **What is old, what is new.** Gour and Friedland (Theorems 5, 7) proved local additivity of the least
-output entropy of channels, which is the case of a constant plane; Ruskai and Yard (Theorem 9) allowed
-a reference output. The node allows any supporting plane, adds strictness when both contacts are flat
-and square invertible, gives explicit radii, and extends to $n$ sites. The radii are tiny: about
-$5.4\times10^{-7}$ rad at a house state, between $6.3\times10^{-12}$ and $2.0\times10^{-7}$ rad at six
-random supports of two qubits (`runs/mc-fluct/checks.json`), and they shrink with $n$. "A jump" is
-a qualitative statement.
+output entropy of channels, the case of a constant plane; Ruskai and Yard (Eq. (45), Theorem 9) gave
+the phase-averaged estimate, with a field from an output reference. New in the node: any supporting
+input plane, strict normal curvature at flat square invertible contacts, explicit radii, and every
+fixed $n$ by induction. The two-copy radii are tiny, about $5.4\times10^{-7}$ rad at a house state and
+$6.3\times10^{-12}$ to $2.0\times10^{-7}$ rad at six random two-qubit supports (`runs/mc-fluct/checks.json`).
 
-**On the house example** the plane is $W=(F(c)-cF'(c))I+F'(c)X$ at $|x|=c\in(0,1)$, with $F$ from
-@eq-house, and the contacts are the two chord ends. With $k=2F'(c)/c>2/\ln2$, the two-site
-half-Hessian at each of the four products of chord ends is diagonal ([mc-fluct]{.node}, Statement 9):
+**On the house example** let the state be **mixed**, with $0<c=|x|<1$, and change the logical phase
+so that $x=c$. Then the plane is $W=(F(c)-cF'(c))I+F'(c)X$, with $F$ from @eq-house, and the contacts
+are the two chord ends. With $k=2F'(c)/c>2/\ln2$, the two-site half-Hessian (half the second
+derivative) at each of the four products of chord ends is diagonal, complex directions included
+([mc-fluct]{.node}, Statement 9): changing one rung (either) costs $k-2/\ln2$ in a real and $k$ in an
+imaginary amplitude, changing both rungs $2k-2/\ln2$ and $2k$. All six curvatures are positive;
+real preparations keep the real ones. Separately, $G_n\ge0$
+globally at every $n$ here, by Proposition 5; the radius quoted above is a numerical evaluation of
+the explicit bound. At a pure house state $V$ is a line and there are no directions to test.
 
-| change | real amplitude | imaginary amplitude |
-|---|---:|---:|
-| one rung | $k-2/\ln2$ | $k$ |
-| both rungs | $2k-2/\ln2$ | $2k$ |
-
-All six curvatures are positive; and here $G_n\ge0$ globally at every $n$, by Proposition 5.
-
-**What it does not say.** It is about rays, not preparations: mixing a distant cheaper ray into a
-product preparation with small weight lowers the price by a small amount. No angle uniform in $n$ is
-proved. A support with unequal active dimensions, Hastings' random supports in
-$\mathbb C^k\otimes\mathbb C^m$ with $k<m$ among them, is never square invertible; there the angle is
-proved when the contacts are stiff and open when they are flat. Strict positivity of the change-both
+**What it does not say.** It is about rays. A cheaper ray cannot simply be mixed into a feasible
+law, which would change its mean; but if some ray has $G_n<0$, a cheaper *feasible law* exists
+(Theorem 7), and it can be mixed with the product law in arbitrarily small proportion. No angle
+uniform in $n$ is proved. Flat contacts that are not square invertible, square
+rank-deficient or rectangular, are open; a support with unequal active dimensions, Hastings' random
+supports in $\mathbb C^k\otimes\mathbb C^m$ with $k<m$ among them, is never square invertible. Strict positivity of the change-both
 block can fail in that case: on $V=|\Phi\rangle\otimes\mathbb C^2$, a Bell pair with a free qubit on
 Bob's side, every block ray has $G_n=0$, because unitaries on Bob's free qubits move a product in a
 normal direction at no cost ([mc-fluct]{.node}, "Unresolved"; there every angle works).
@@ -702,16 +684,23 @@ normal direction at no cost ([mc-fluct]{.node}, "Unresolved"; there every angle 
 
 Replace the von Neumann price by the Rényi entropy of order $p>1$ of Alice's state,
 $S_p(\sigma)=\log_2\operatorname{Tr}\sigma^p/(1-p)$ (@sec-renyi is the laboratory for it). Then the
-logarithm in the expansion is gone and the quadratic coefficient can change sign. Both things
-happen.
+logarithm in the expansion is gone and the quadratic coefficient can change sign. The summed plane
+need not even be stationary: on the house disc at $p=2$ the pure cost is $-\log_2(1-c^2/2)$ in the
+concurrence $c=2|\det Z|$, the same chords are optimal, yet at an interior chord end the derivative
+of the price into an entangled two-rung direction is nonzero while that of any summed plane is zero
+([mc-fluct]{.node}, Statement 4, step 2). A smooth price must therefore fit its plane to the values
+and first derivatives at the contacts before the quadratic test means anything.
 
 ::: {.proposition #prop-wedge number="14" title="Two antisymmetric rungs: stable at every finite order"}
 ([mc-fluct]{.node}, Statement 5, and [mc-renyi]{.node}, Statement 9; both **accepted**.) Let $d\ge3$, $V=\wedge^2\mathbb C^d$ (the
-antisymmetric vectors of $\mathbb C^d\otimes\mathbb C^d$) and $\rho=I_V/\dim V$. A simple wedge
-$(|12\rangle-|21\rangle)/\sqrt2$ costs one bit at every order, and the two-rung product of two wedges
-is a contact product. For every finite $p>1$ its half-Hessian has the eigenvalues
-$\frac p{(p-1)\ln2}\times\{0,\tfrac12,1\}$, the zero modes being the rotations of the two wedge planes;
-at every finite order the product is a strict local minimum modulo its orbit. Every ray within
+antisymmetric vectors of $\mathbb C^d\otimes\mathbb C^d$) and $\rho=I_V/\dim V$. A *simple wedge*, the
+normalised antisymmetric pair $(|12\rangle-|21\rangle)/\sqrt2$ or its image under $U\otimes U$, costs one bit
+at every order, and the two-rung product of two wedges is a contact product. For every finite $p>1$
+its half-Hessian has the eigenvalues $\frac p{(p-1)\ln2}\times\{0,\tfrac12\}$ for $d=3$ and
+$\frac p{(p-1)\ln2}\times\{0,\tfrac12,1\}$ for $d\ge4$; the zero modes move the occupied two-dimensional
+subspace of either wedge, that is, they run along the *orbit* of the product under the local
+unitaries. At every finite order the product is a strict local minimum modulo its orbit (every
+nearby ray off the orbit costs more). Every ray within
 $3/256$ rad of the orbit costs at least two bits for all $1\le p\le2$. At $p=\infty$ the product is
 not a local minimum.
 :::
@@ -721,69 +710,78 @@ from weight leaking out of them, which the antisymmetry makes diagonal in a basi
 radius comes from the polynomial slack $\tfrac14-\operatorname{Tr}\sigma^2$ with a third-derivative bound
 and monotonicity of $S_p$ in $p$. At $p=\infty$ the direction
 $(a_{13}\otimes a_{13}+a_{23}\otimes a_{23})/\sqrt2$, $a_{ij}$ the wedge of $|i\rangle,|j\rangle$, raises the
-largest Schmidt weight above $\tfrac14$ at once.
+largest Schmidt weight above $\tfrac14$ at once. Gour and Kemp (Theorem 1) prove local additivity of
+the least output Rényi entropy when one minimiser is non-degenerate; the wedges have orbit zero modes,
+so this is the degenerate case, computed directly.
 
-Yet these supports bind: the *pairing vector* $\sum_{i<j}a_{ij}\otimes a_{ij}$, normalised, costs less
-than two bits above an order of $4.782311$ at $d=3$, $3.397945$ at $d=4$, $2.934649$ at $d=5$ and
-$2.702437$ at $d=6$ (`runs/mc-fluct/checks.json`; the same thresholds as the laboratory's trial
-vector, @sec-renyi). So on this support binding cannot start softly at any finite order: the radius
-above is uniform for $1\le p\le k$ at each integer $k$ (with $3m_k/(2k)^3$, $m_k=k4^{1-k}/2$, in
-place of $3/256$), so cheaper rays cannot approach the product orbit as the order crosses a finite
-onset. The brief's lead of a finite stability threshold was false. Which ray wins at the onset is
-numerical (@sec-renyi).
+Yet these supports bind: the normalised *pairing vector* $\sum_{i<j}a_{ij}\otimes a_{ij}$ costs less than
+two bits above orders $4.782311$, $3.397945$, $2.934649$, $2.702437$ at $d=3,4,5,6$
+(`runs/mc-fluct/checks.json`; the laboratory's trial vector, @sec-renyi). So binding cannot start
+softly here at any finite order: the radius is uniform for $1\le p\le k$ at each integer $k$
+($3m_k/(2k)^3$, $m_k=k4^{1-k}/2$, in place of $3/256$), so cheaper rays cannot approach the product
+orbit as the order crosses a finite onset. The brief's lead of a finite stability threshold was
+false; which ray wins at the onset is numerical (@sec-renyi).
 
-::: {.proposition #prop-soft number="15" title="A support where binding starts softly"}
+::: {.proposition #prop-soft number="15" title="A support where local instability starts at a finite order"}
 ([mc-fluct]{.node}, Statement 4; **accepted**.) Let $u=|00\rangle$,
-$v=(|11\rangle+|22\rangle+|33\rangle)/\sqrt3$ and $\rho=\tfrac12(P_u+P_v)$. For
+$v=(|11\rangle+|22\rangle+|33\rangle)/\sqrt3$, $\rho=\tfrac12(P_u+P_v)$ and $H=(\log_23)P_v$, $P_v$ the
+projection onto $v$. For
 $$
 p_*=\frac{2\ln3}{2\ln3-1}<p\le p_0=\frac{\ln3}{\ln3-1}
 $$
-(numerically $1.835265$ and $11.1407$, `runs/mc-fluct/revision.json`) the product $u\otimes u$ has a
-downhill direction for the Rényi price, and for $p_*\le p\le p_0$ preparations arbitrarily close to
-the product preparation are cheaper. For $1<p<p_*$ the four products of contacts are strict local
-minima.
+(numerically $1.835265$ and $11.1407$, `runs/mc-fluct/revision.json`) the slack of the price against
+the summed plane, $S_p-\langle H^{(1)}+H^{(2)}\rangle$, has a negative quadratic direction at $u\otimes u$;
+for $p_*\le p\le p_0$ preparations arbitrarily close to the product preparation are cheaper, so
+$b_2^{(p)}(\rho)>0$. For $1<p<p_*$ the four products of contacts are strict local minima of this
+slack; global binding below $p_*$ is not ruled out.
 :::
 
-*Idea of the proof.* The plane $(\log_2 3)P_v$ supports the one-copy Rényi price up to $p_0$. At the
-product $u\otimes u$, moving towards $v\otimes v$ by angle $t$ costs $\frac p{(p-1)\ln2}t^2$ in entropy and
-gains up to $2\log_2 3\cdot t^2$ in the plane; the difference changes sign at $p_*$, and at $p_*$
-itself a fractional power $s^{p_*}$ is already negative. A two-sign mixture of
-$\sqrt{1-s}\,uu\pm\sqrt s\,vv$ restores the product mean. At $p=2$ and angle $0.05$ it saves
-$1.7612\times10^{-4}$ bits per pair (`runs/mc-fluct/checks.json`).
-
-So "binding is a jump" is special to the von Neumann price and to some supports; a smooth price can
-go soft on one support and stay locally stable on another.
+*Idea of the proof.* $H$ supports the one-copy Rényi price up to $p_0$, and the summed plane fits all
+values and first derivatives at the four products. The ray $uu$ has Rényi entropy zero; the slack moves. With $s=\sin^2t$, moving from $u\otimes u$ towards $v\otimes v$ by angle $t$
+raises the entropy by $\frac p{(p-1)\ln2}s$ and the plane by up to $2\log_23\cdot s$ to leading order;
+the difference changes sign at $p_*$, and at $p_*$ itself a term $-cs^{p_*}$ with $c>0$ already makes
+it negative. Replace mass $\tfrac14$ of $uu$ and mass $s/[4(1-s)]$ of $vv$ in the product preparation by
+equal weights on the two signed rays $\sqrt{1-s}\,uu\pm\sqrt s\,vv$, of total mass $1/[4(1-s)]$: the
+signs cancel the cross terms and the product mean is kept exactly, and the price changes by this mass
+times the slack. At $p=2$ and angle $0.05$ the saving is $1.7612\times10^{-4}$ bits per pair
+(`runs/mc-fluct/checks.json`).
 
 ### Fluctuations in the three large numbers {#sec-fluctN}
 
-Each large number of this account has a fluctuation theory; what it computes is this
-([mc-fluct]{.node}, Statements 6–8; **accepted**).
-
-- **Bosons.** For a price polynomial in the pure projector, the $N$-boson operator of
-  [bo-lift]{.node} converges, on any fixed finite number of excitations out of a contact, to the
-  quadratic oscillator of the Hessian of the slack. The theorems on the whole low spectrum (Nam and
-  Seiringer, Theorem 4; Deleporte, Theorems A–B) need hypotheses the constrained lift does not meet,
-  and entropy is not a polynomial. On the house disc the classical frequencies are
-  $\sqrt{k(k-2/\ln2)}$ and, for the mode that changes both rungs, $\sqrt{2k(2k-2/\ln2)}$.
-- **Copies.** Collective observables $n^{-1/2}\sum_jX_j$ of $\rho^{\otimes n}$ become a Gaussian field
-  (Goderis, Verbeure and Vets, Theorem 3.1; Kahn and Guţă, Theorem 4.4). It describes the state, not
-  its roof: isospectral states with different formation have the same field. For mixed states only
-  $0\le F_n-nE_C\le\lfloor n/k\rfloor(F_k-kE_C)+F_m-mE_C$ is known, $m$ the remainder of $n$ by $k$; on
-  the house disc $F_n=nE_F$ exactly.
-- **Local dimension.** For random supports in $\mathbb C^k\otimes\mathbb C^m$, $m\to\infty$, the one-rung
-  spectra have an exact limit and a paired-conjugate test vector saves $2S(x_*)-S(\gamma)\to h_2(t)$
-  (Belinschi, Collins and Nechita, Theorems 5.2, 6.2–6.3); through Statement 1 of the node and the
-  flag of Theorem 11 a strict saving gives binding. The house disc has fixed dimension.
+Each large number has a fluctuation theory ([mc-fluct]{.node}, Statements 6–8; **accepted**; the
+Gaussian and random-channel limits are literature inputs). **Bosons:** at fixed field and fixed $n$,
+take the $N$-boson lift of a price polynomial in the pure projector ([bo-lift]{.node}), subtract the
+field and the contact value, and multiply by $N$; between states with fixed finite numbers of bosons
+outside the contact mode (*excitations*) its matrix elements converge to those of the quadratic
+oscillator of the Hessian of the slack. Without the factor $N$ the limit is zero: for the one-body
+cost $\langle1|P|1\rangle$ at the contact $|0\rangle$ one excitation costs $1/N$. Theorems on the whole
+low spectrum (Nam and Seiringer, Theorem 4; Deleporte, Theorems A–B) need hypotheses the constrained
+lift does not meet, and entropy is not a polynomial. On the house disc the classical frequencies are
+$\sqrt{k(k-2/\ln2)}$ and, changing both rungs, $\sqrt{2k(2k-2/\ln2)}$. **Copies:** for each *centred*
+rung observable $X$, $\operatorname{Tr}\rho X=0$, the observables $n^{-1/2}\sum_jX_j$ converge in the
+product state, in ordered characteristic functions, to a Gaussian field (Goderis, Verbeure and Vets,
+Theorem 3.1; Kahn and Guţă, Theorem 4.4); $X=I$ would give $\sqrt nI$. The field sees the state, not
+its roof: isospectral states with different formation have the same field. For mixed states only
+$0\le F_n-nE_C\le\lfloor n/k\rfloor(F_k-kE_C)+F_m-mE_C$ is known, $m$ the remainder of $n$ by $k$; on the
+house disc $F_n=nE_F$. **Local dimension:** at fixed Alice output dimension $k$ and $0<t<1$, let the
+environment dimension $m\to\infty$ with a uniformly random support of dimension $D_m\sim tkm$. The Bell
+test, the vector pairing a basis of the support with its conjugate, saves $2S(x_*)-S(\gamma)$ against
+two one-use minima, $x_*$ the limiting least-entropy spectrum and $\gamma$ the vector's (Belinschi,
+Collins and Nechita, Theorems 5.2, 6.2–6.3). **Next**, as $k\to\infty$ at fixed $t$, this tends to
+$h_2(t)$. A strictly positive test gives a strictly positive formation deficit (Statement 1 of the
+node and the flag of Theorem 11), without identifying their magnitudes. The house disc has fixed
+dimension.
 
 ## The laboratory: Rényi costs {#sec-renyi}
 
-Binding for formation is known only in dimensions that cannot be written down (@sec-hastings). To
-watch mean field fail on a small ladder, change the price. For a probability vector $q$ and an order
-$p\in(0,\infty]$ the *Rényi entropy* is $H_p(q)=\log_2(\sum_iq_i^p)/(1-p)$, with the Shannon entropy at
-$p=1$ and $H_\infty(q)=-\log_2\max_iq_i$; large $p$ sees only the largest weight. Price a pure state by
-the Rényi entropy $f_p(\psi)=S_p(\operatorname{Tr}_B|\psi\rangle\langle\psi|)$ of Alice's state, take its roof
-$R_p$ (so $R_1=E_F$), and define $F^{(p)}_n$, $b^{(p)}_n=R_p-F^{(p)}_n/n$ and $T_p=\sum_jS_{p,j}-S_p(A^n)$
-as in @sec-picture.
+Every known binding state for formation needs very large matrices: their dimensions can be written
+down (@sec-hastings), and conditionally one state by formula, but not their arrays of entries. To
+watch mean field fail on a small ladder, change the price. The *Rényi entropy* of order $p\in(0,\infty]$
+of a probability vector $q$ is $H_p(q)=\log_2(\sum_iq_i^p)/(1-p)$, Shannon's at $p=1$ and
+$H_\infty(q)=-\log_2\max_iq_i$; large $p$ sees only the largest weight. Price a pure state by
+the Rényi entropy $f_p(\psi)=S_p(\operatorname{Tr}_B|\psi\rangle\langle\psi|)$ of Alice's state ($S_p$ is $H_p$ of
+the eigenvalues), take its roof $R_p$ (so $R_1=E_F$), and define $F^{(p)}_n$,
+$b^{(p)}_n=R_p-F^{(p)}_n/n$, $b^{(p)}=\sup_nb^{(p)}_n$ and $T_p=\sum_jS_{p,j}-S_p(A^n)$ as in @sec-picture.
 
 ::: {.proposition #prop-renyi-free number="16" title="What survives at every order"}
 ([mc-renyi]{.node}, Statement 2; **accepted**.) For every state $\rho$ and every $p\in(0,\infty]$:
@@ -794,11 +792,14 @@ as in @sec-picture.
    vector of two rungs has $T_p<0$: Rényi "total correlation" is not a correlation.
 :::
 
-*Idea of the proof of 2.* For any Hermitian $H$ the state $\tau$ of a rung has a pure decomposition whose
-atoms all have $\langle H\rangle=\operatorname{Tr}\tau H$ (conjugate a discrete Fourier basis by $\sqrt\tau$).
-With $H=\sigma^{p-1}\otimes I$, $\sigma$ Alice's marginal, Hölder's inequality gives every atom Rényi
-entropy at most $S_p(\sigma)$; so $R_p(\tau)\le S_p(\sigma)$, and convexity of $R_p$ over the rungs
-finishes. The argument is the round-1 reviewer's, checked in the node.
+*Idea of the proof of 2.* For any Hermitian $H$ the state $\tau$ of a rung has a pure decomposition
+whose atoms all have $\langle H\rangle=h=\operatorname{Tr}\tau H$: take an eigenbasis of
+$\sqrt\tau(H-h)\sqrt\tau$, Fourier-transform it, apply $\sqrt\tau$ and normalise each vector. Let $\sigma$
+be Alice's marginal. For $1<p<\infty$ take $H=\sigma^{p-1}\otimes I$: Hölder's inequality,
+$\operatorname{Tr}XY\le(\operatorname{Tr}X^p)^{1/p}(\operatorname{Tr}Y^{p/(p-1)})^{(p-1)/p}$ for positive $X,Y$, gives every atom
+Rényi entropy at most $S_p(\sigma)$. For $p=\infty$ take the projection onto a top eigenvector of
+$\sigma$; for $0<p\le1$ use concavity of $S_p$. So $R_p(\tau)\le S_p(\sigma)$, and convexity of $R_p$ over
+the rungs finishes. The argument is the round-1 reviewer's, checked in the node.
 
 **On the house example** item 3 is explicit: for
 $\Psi=(|01\rangle_{A_1A_2}|01\rangle_{B_1B_2}+|10\rangle|10\rangle+|11\rangle|11\rangle)/\sqrt3$, with both rungs in
@@ -806,7 +807,14 @@ $\operatorname{span}\{00,11\}$, $T_p=2H_p(\tfrac13,\tfrac23)-\log_23$, negative 
 
 The laboratory is the antisymmetric state $\alpha_d=P_V/k$ on $V=\wedge^2\mathbb C^d$, $k=d(d-1)/2$, $d\ge3$:
 "one fermion pair in $d$ modes", the state behind Werner and Holevo's counterexample to the
-multiplicativity of output norms.
+multiplicativity of output norms. A group of unitaries acts *irreducibly* if it maps no proper
+subspace into itself; a state is *invariant* if every element fixes it; a ray's *orbit* is the set of
+its images. On the house span the local phases and the flip $|00\rangle\leftrightarrow|11\rangle$ are such a
+group, with the fair bit as its only invariant state.
+For any cost unchanged by a group acting irreducibly on the support, the roof at the flat state
+equals the least cost of a ray, attained by spreading a minimiser uniformly over its orbit
+([mc-renyi]{.node}, Statement 3; the single-invariant-state reduction is Vollbrecht and Werner's, §IV.A,
+Eqs. (38)–(41)).
 
 ::: {.theorem #thm-lab number="17" title="In the laboratory the roof is a minimum"}
 ([mc-renyi]{.node}, Statements 3–5; **accepted**.) Let $U(d)^n$ act by $U_j\otimes U_j$ on rung $j$.
@@ -819,34 +827,36 @@ multiplicativity of output norms.
    the simple wedges $u\wedge v$. Hence $R_p(\alpha_d)=1$ and $b^{(p)}_n(\alpha_d)=1-m_n(p,d)/n$.
 :::
 
-*Idea of the proof.* An operator commuting with the diagonal unitaries is diagonal in the basis
-$e_{ab}=(|ab\rangle-|ba\rangle)/\sqrt2$, and permutations make the diagonal constant; by Burnside's theorem
-the product group then acts irreducibly on $V^{\otimes n}$. The uniform average over the orbit of a
-minimiser is an invariant state on $V^{\otimes n}$, hence the flat one, and every atom costs the least
-price. An antisymmetric coefficient matrix has its singular values in equal pairs.
+*Idea of the proof.* Average over the diagonal phases and over the basis permutations separately at
+each rung: an operator commuting with the phases is diagonal in the basis
+$e_{ab}=(|ab\rangle-|ba\rangle)/\sqrt2$, and the permutations make the diagonal constant, so the average of
+any state of $V^{\otimes n}$ is the flat one. The uniform average over the orbit of a minimiser is
+therefore $\alpha_d^{\otimes n}$, and every atom costs the least price. An antisymmetric coefficient matrix
+has its singular values in equal pairs.
 
-**On the house example** the same lemma holds for the local phases and the flip on
-$\operatorname{span}\{00,11\}$: the orbit of $|00\rangle$ averages to the fair bit, whose roof is zero
-for every order ([mc-renyi]{.node}, round-2 review).
+**On the house example** the orbit of $|00\rangle$ averages to the fair bit, whose roof is zero at every
+order, so there is nothing to bind ([mc-renyi]{.node}, round-2 review); whether the Rényi roof is
+additive elsewhere on the house disc is not examined in the nodes.
 
 Two copies are a contest between two vectors. *Mean field* puts a singlet in each rung,
 $e_{12}\otimes e_{12}$, at two bits. The *trial vector* $\Psi_T=k^{-1/2}\sum_ie_i\otimes\bar e_i$, $(e_i)$ any
 orthonormal basis of $V$, is proportional to $(1-F_{A_1B_1})|\Phi\rangle_{A_1A_2}|\Phi\rangle_{B_1B_2}$ with $F$ the
-swap: a maximally entangled pair *along* each leg, antisymmetrised on each rung (Grudka, Horodecki
-and Pankowski, Eq. (5)). Its Alice weights are $\frac{d-1}{2d}$ once and $\frac1{2d(d-1)}$ with multiplicity
-$d^2-1$, so its cost $S_p(\Psi_T)$ is explicit and falls with $p$; it crosses two bits at a unique order
-$p_T(d)>2$, Werner and Holevo's $4.7823$ at $d=3$.
+swap: a maximally entangled pair *along* each leg, antisymmetrised on each rung. Grudka, Horodecki
+and Pankowski use this vector (their Eq. (5)) and prove binding for $p>p_G(d)$ (their Eq. (12)). Its
+Alice weights are $\frac{d-1}{2d}$ once and $\frac1{2d(d-1)}$ with multiplicity $d^2-1$, so $S_p(\Psi_T)$ is
+explicit and falls with $p$; it crosses two bits at a unique order $p_T(d)>2$ (a numerical root of
+this closed-form equation) below $p_G(d)$; at $d=3$ this is Werner and Holevo's crossing, $4.7823$.
 
 ::: {.proposition #prop-lab-two number="18" title="Two copies in the laboratory"}
 ([mc-renyi]{.node}, Statements 6–8 and "Three copies"; **accepted**.)
 
-1. At $p=\infty$: $m_2=\log_2\frac{2d}{d-1}$, attained by $\Psi_T$ (known: Vollbrecht and Werner §IV.A;
-   Zhu, Chen and Hayashi, Proposition 21).
+1. At $p=\infty$: $m_2=\log_2\frac{2d}{d-1}$, attained by $\Psi_T$ (known: Vollbrecht and Werner,
+   Eqs. (69)–(71); Zhu, Chen and Hayashi, Eq. (66), Proposition 21, Eq. (70)).
 2. $b^{(p)}_2(\alpha_d)>0$ for every $p>p_T(d)$. The binding is non-decreasing in $p$; its onset
    $p^*(d)$, the infimum of the binding orders, satisfies $p^*\le p_T$.
-3. For qutrits, $b^{(p)}_2(\alpha_3)=0$ for all $p\le4$ (a fourth-moment bound), and
-   $b^{(p)}_n(\alpha_3)=0$ at every $n$ for $p\le2$ (Matsumoto and Yura, Lemma 3; Christandl, Schuch
-   and Winter, Corollary 10).
+3. For qutrits, $b^{(p)}_2(\alpha_3)=0$ for all $p\le4$ (a fourth-moment bound, proved in the node),
+   and $b^{(p)}_n(\alpha_3)=0$ at every $n$ for $p\le2$ (cited: Matsumoto and Yura, Lemma 3;
+   Christandl, Schuch and Winter, Corollary 10).
 4. $b^{(p)}_3\ge\frac23b^{(p)}_2$ and $b^{(p)}\ge b^{(p)}_2$.
 :::
 
@@ -856,30 +866,33 @@ Cauchy–Schwarz. Item 2: $\Psi_T$ is an explicit vector below two bits. Item 3:
 vector of $V$ is a wedge and $U\mapsto\wedge^2U$ fills $U(3)$, which reduces the fourth moment to a few
 parameters. Item 4: a two-copy minimiser times a one-copy minimiser costs $m_2+1$.
 
-**On the house example** the flat state is the fair bit, whose roof is zero at every order, so there
-is nothing to bind; whether the Rényi roof is additive elsewhere on the house disc is not examined
-in the nodes.
-
 Lower bounds for $d\ge4$ come from Christandl, Schuch and Winter's linear programme for the purity
-(Lemmas 7–9), with a factor of two in their Eq. (15) corrected and all 18 optima certified in exact
-arithmetic (`runs/mc-renyi/ppt_lp.json`): $-\log_2\zeta_2=2$ at $d=3$ but $1.9175$ at $d=4$, so even
-$b^{(2)}_2(\alpha_4)=0$ is open.
+$\operatorname{Tr}\sigma^2$ of Alice's two-site state (Lemmas 7–9), a relaxation with optimum $\zeta_2(d)$; a
+factor of two in their Eq. (15) is corrected, and all 18 optima carry exact rational certificates
+(`runs/mc-renyi/ppt_lp.json`). $-\log_2\zeta_2=2$ at $d=3$ but $1.9175$ at $d=4$, and $\zeta_2(d)>\tfrac14$
+for every $d\ge4$ ([mc-renyi]{.node}, Statement 8(v)), so the relaxation cannot decide $p\le2$ for
+$d\ge4$; even $b^{(2)}_2(\alpha_4)=0$ is open. For $p>2$ the certified lower bound on $m_2$ interpolates
+between $-\log_2\zeta_2$ and the value at $p=\infty$, and at $d=3$, $p>4$, the fourth moment does better
+(Statement 8(ii), (iv)): these give the upper ends in @fig-lab.
 
-![The laboratory: the proved interval for the two-copy binding $b_2=1-m_2/2$ against the order $p$.
-Lines: the lower end, from the cheaper of the two explicit vectors, for $d=3,4,6,8$; bands: the whole
-interval for $d=3$ and $d=8$, its upper end a proved lower bound on $m_2$. The lower end is zero up
-to $p_T(d)$ and positive after it. Data `runs/mc-renyi/twocopy_d<d>.json`; script
+![The laboratory: the proved bracket $1-U(p)/2\le b_2(p)\le1-L(p)/2$ for the two-copy binding, with
+$U$ the cost of the cheaper explicit vector and $L$ the certified lower bound on $m_2$. Points: the
+sampled orders, where both ends are evaluated; lines and band edges only join them. Lower ends for
+$d=3,4,6,8$; bands: the whole bracket for $d=3$ and $d=8$. The lower end is zero up to $p_T(d)$ and
+positive after it. Data `runs/mc-renyi/twocopy_d<d>.json`; script
 `manycopy/figures/lab_binding.py`.](figures/lab-binding.svg){#fig-lab}
 
-**How binding arrives** (numerical, [mc-renyi]{.node}, Statement 10). On a grid of 50 orders for each
-$d=3,\dots,8$, with 12 to 17 starts per order, the least cost found equals
-$\min\{2,S_p(\Psi_T)\}$ to within $1.1\times10^{-13}$ (`runs/mc-renyi/tables.md`, Table 3): numerically
-$p^*=p_T$. The mean-field point stays a strict local minimum modulo its orbit at every finite order
-(Proposition 14), and the trial vector becomes a local minimum at an order $p_s(d)<p_T(d)$. Between
-the two both are local minima; at $p_T$ they tie; above it the trial vector is cheaper. The overlap
-of the cheapest vector with the nearest product drops from $1$ to $1/k$. In the words of physics
-this is a first-order transition from bonds *within* rungs to bonds *between* rungs, and no soft mode
-announces it.
+**How binding arrives** (numerical, [mc-renyi]{.node}, Statement 10). On 50 orders for each
+$d=3,\dots,8$, with 12 to 17 seeded starts per order (`runs/mc-renyi/twocopy_d<d>.json`), the least
+cost found differs from $\min\{2,S_p(\Psi_T)\}$ by less than $1.14\times10^{-13}$ for the implemented
+search objective, which drops Schmidt weights at or below $10^{-13}$ of the largest
+(`runs/mc-renyi/tables.md`, Table 3); this certifies no entropy to that accuracy, least of all at
+$p<1$. Numerically, then, $p^*=p_T$. The mean-field point stays a strict local minimum modulo its
+orbit at every finite order (Proposition 14, proved); numerically the least Hessian eigenvalue of the
+trial vector off its orbit changes sign near $p_s(d)<p_T(d)$, both are local minima between the two
+orders, they tie at $p_T$, and above it the trial vector is cheaper. The squared overlap of the
+cheapest vector found with the nearest product across the rung cut drops from $1$ to $1/k$: a
+first-order transition from bonds *within* rungs to bonds *between* rungs, with no soft mode.
 
 | $d$ | $p_T(d)$ | $p_s(d)$ | $b_2$ at $p=\infty$ |
 |---:|---:|---:|---:|
@@ -890,30 +903,33 @@ announces it.
 | 7 | 2.562872 | 1.5211 | 0.3888 |
 | 8 | 2.469705 | 1.4807 | 0.4037 |
 
-($p_T$ and $b_2(\infty)$ from closed forms, $p_s$ numerical; `runs/mc-renyi/twocopy_d<d>.json` and
-`trial_branch.json`. Why $p_s(3)=3$ and $p_s(4)=2$ to the tolerance is unexplained.)
+($b_2(\infty)$ from its closed form; $p_T$ a numerical root of the closed-form equation $S_p(\Psi_T)=2$;
+$p_s$ numerical; `runs/mc-renyi/twocopy_d<d>.json` and `trial_branch.json`. Why $p_s(3)=3$ and
+$p_s(4)=2$ to the tolerance is unexplained.)
 
-**The binding vector, read on the ladder.** $\Psi_T$ makes Alice's sites maximally mixed, raising the
-free part by $2(\log_2d-1)$, and the correlation $T_p=2\log_2d-S_p(\Psi_T)$ along the leg gains more:
-it entangles the sites of each leg, which the price does not charge.
+**The binding vector, read on the ladder.** $\Psi_T$ is entangled between the two whole rungs. Both
+one-site marginals on Alice's leg are maximally mixed, raising the free part by $2(\log_2d-1)$; their
+correlation $T_p=2\log_2d-S_p(\Psi_T)$ pays back more than this when $S_p(\Psi_T)<2$. Alice's two-site
+state need not be entangled: invariant under $U\otimes\bar U$, it is fixed by its overlap $\frac{d-1}{2d}$
+with the maximally entangled vector, at $d=3$ equal to $\frac13$, the overlap of the separable average
+of $|v\rangle\langle v|\otimes|\bar v\rangle\langle\bar v|$ over unit $v$. So at $d=3$ binding comes with a separable
+leg (observed in the review of this account).
 
 **Three copies and beyond.** At $d=3,4,5$ on fourteen orders the best three-copy vector found costs
-$\min\{3,S_p(\Psi_T)+1\}$ (`runs/mc-renyi/threecopy_d<d>.json`), so $b_3=\frac23b_2$ is the candidate;
-only $b_3\ge\frac23b_2$ is proved. Whether $b^{(p)}>b^{(p)}_2$ anywhere is open. Two December 2026
-manuscripts of X. Wang, unrefereed and not verified here, claim the purity bound $2^{-n}$ on all
-antisymmetric ladders (which would give $b^{(p)}_n=0$ for $p\le2$, every $d$ and $n$) and the
-three-copy value at $p=\infty$, $d=3$; nothing above rests on them.
+$\min\{3,S_p(\Psi_T)+1\}$ (`runs/mc-renyi/threecopy_d<d>.json`): $b_3=\frac23b_2$ is the candidate,
+$b_3\ge\frac23b_2$ is proved, and whether $b^{(p)}>b^{(p)}_2$ anywhere is open. Two unrefereed December
+2026 manuscripts of X. Wang, not verified here, claim the purity bound $2^{-n}$ on all antisymmetric
+ladders ($b^{(p)}_n=0$ for $p\le2$, all $d$, $n$) and the three-copy value at $p=\infty$, $d=3$.
 
 ## Two large numbers {#sec-bosons}
 
 One copy carried a large number of its own: $N$ bosons, each a copy of the pair, with $1/N$ in the
-role of Planck's constant. With many copies there are two large numbers, $N$ and the volume $n$.
-Put the $n$ sites in a row and stack $N$ such rows: a grid of $N\times n$ pairs, one pair at each
-place. A *column* is the $N$ pairs of one site; a *row* contains one pair from every site. Bosons
-can be made identical in two ways. Exchange the pairs within each column, each column separately:
-then site $j$ holds $N$ bosons in the $r$ modes of $V$, an ordinary lattice Bose gas with $nr$
-modes. Or exchange whole rows only: then each boson is a whole row, a chain of $n$ pairs, with $r^n$
-modes. The first space lies inside the second.
+role of Planck's constant. With many copies there are two, $N$ and the volume $n$. Stack $N$ rows
+of $n$ sites: a grid of $N\times n$ pairs. A *column* is the $N$ pairs of one site; a *row* has one pair
+from every site. Bosons can be made identical in two ways. Exchange the pairs within each column
+separately: site $j$ holds $N$ bosons in the $r$ modes of $V$, a lattice Bose gas with $nr$ modes. Or
+exchange whole rows only: each boson is a chain of $n$ pairs, with $r^n$ modes. The first space lies
+inside the second.
 
 ::: {.hyp #H6}
 [H1]{.usehyp}, with $n,N\ge1$. $\mathcal K_{N,n}=(\operatorname{Sym}^NV)^{\otimes n}$ (each column
@@ -922,22 +938,23 @@ on either space is *feasible* when one whole row is in the state $\rho^{\otimes 
 $q=\min(\operatorname{rank}\rho_A,\operatorname{rank}\rho_B)$.
 :::
 
-**The reading.** Permutations of Alice's $N$ copies of a system split her space into blocks, one
-for each *permutation type* $\lambda$ (a list of decreasing row lengths adding up to $N$), on which
-the permutations act irreducibly in $f^\lambda$ dimensions: no proper subspace of those dimensions
-is left invariant by all of them (for $N=2$ the two types are the symmetric and antisymmetric
-subspaces, both with $f^\lambda=1$). Measuring the type and paying $(\log_2f^\lambda)/N$ bits per row
-is the *Schur yield* $M_N$ of [bo-schur]{.node}: on a condensate $\psi^{\otimes N}$ it reads $s(\psi)$
-up to an error $\delta_N(q)$ that vanishes like $\log N/N$, and its least mean over $N$-boson states
-whose one-boson state is $\sigma$ is the *Schur level* $L_N^S(\sigma)$, which tends to $E_F(\sigma)$
-([bo-formation]{.node}, Statement 1; **accepted**). On the grid Alice can read each column
+**The reading.** A *symmetric* vector is one fixed by every permutation of the particles; a
+*condensate* $\psi^{\otimes N}$ puts all of them in one state. Permutations of Alice's $N$ copies of a
+system split her space into blocks, one for each *permutation type* $\lambda$ (a list of decreasing
+row lengths adding up to $N$). Each block is several copies of one irreducible action of the
+permutations, of dimension $f^\lambda$, and of an action $U_\lambda$ of the unitaries of one system (for
+$N=2$ the types are the symmetric and antisymmetric subspaces, $f^\lambda=1$). Measuring the type and
+paying $(\log_2f^\lambda)/N$ bits per row is the *Schur yield* $M_N$ of [bo-schur]{.node}: on a condensate
+it reads $s(\psi)$ up to $\delta_N(d_A)=N^{-1}\log_2\sum_\lambda\dim U_\lambda\le N^{-1}\log_2\binom{N+d_A^2-1}N$,
+of order $\log N/N$. Its least mean over $N$-boson states whose one-boson state is $\sigma$ is the
+*Schur level* $L_N^S(\sigma)$, which tends to $E_F(\sigma)$ ([bo-formation]{.node}, Statement 1;
+**accepted**). On the grid Alice can read each column
 separately and add, or read whole rows at once.
 
-**The smallest example.** Put two Bell pairs side by side ($n=2$) and make three identical rows
-($N=3$), a product of condensates. Read column by column, Alice's yields add up to $\tfrac13$ bit
-per row; read as three whole rows, they give $\tfrac5{24}$ (exact, `runs/mc-bosons/exact.json`).
-Even with no entanglement between the sites, one permutation measurement on whole rows loses
-something.
+**The smallest example.** Two Bell pairs side by side ($n=2$), three identical rows ($N=3$): read
+column by column, Alice's yields add up to $\tfrac13$ bit per row; read as whole rows, $\tfrac5{24}$
+(exact, `runs/mc-bosons/exact.json`). Even with no entanglement between the sites, one permutation
+measurement on whole rows loses something.
 
 ::: {.proposition #prop-inclusion number="19" title="Two Bose spaces, one inside the other"}
 ([mc-bosons]{.node}, Statement 1; **accepted**.) Under [H6]{.usehyp},
@@ -950,15 +967,18 @@ $\Psi^{\otimes N}$ lies in $\mathcal K_{N,n}$ exactly when $\Psi$ is a product o
 *Proof.* Whole-row permutations are the permutations that act the same way in every column, so
 $\mathcal K$ is fixed by them. A swap of two particles of column $j$ has expectation
 $\operatorname{Tr}\tau_j^2$ on $\Psi^{\otimes N}$, $\tau_j$ the row's state at site $j$; it is one exactly when
-$\tau_j$ is pure, that is, when site $j$ factors from the rest. Count occupations for the dimensions. ∎
+$\tau_j$ is pure, that is, when site $j$ factors from the rest. For $n,r\ge2$ an entangled row exists, so
+its condensate shows the inclusion strict for $N\ge2$. Counting occupations gives the dimensions, and
+fixing $N$ bosons at each site identifies the Fock sector. ∎
 
-**On the house example** the two dimensions are $(N+1)^n$ against $\binom{N+2^n-1}N$: at two sites
+**On the house example**, in the interior of the disc, the two dimensions are $(N+1)^n$ against
+$\binom{N+2^n-1}N$ (on the rim both are one): at two sites
 $9$ against $10$ for $N=2$, $16$ against $20$ for $N=3$, $25$ against $35$ for $N=4$
 (`runs/mc-bosons/exact.json`).
 
 ::: {.proposition #prop-interaction number="20" title="The interaction is an operator with a sign"}
-([mc-bosons]{.node}, Statement 2; **accepted**; the operator inequality is Christandl and
-Mitchison's, their Eq. (37).) Let $M_N^{(A_j)}$ read the type of column $j$ on Alice's side and
+([mc-bosons]{.node}, Statement 2; **accepted**; the dimension inequality behind it is Christandl and
+Mitchison's Eq. (37); reading its logarithm as a loss of yield is the node's.) Let $M_N^{(A_j)}$ read the type of column $j$ on Alice's side and
 $M_N^{(A^n)}$ the type of whole rows of her leg, and put
 $$
 I_{N,n}=\sum_{j=1}^nM_N^{(A_j)}-M_N^{(A^n)} .
@@ -981,8 +1001,9 @@ and of the sum of the column readings. Then $\Sigma_{N,n}=nL_N^S(\rho)$,
 $$
 \max\{L_N^S(\rho^{\otimes n}),\ \Sigma_{N,n}-\delta_N(q^n)\}\le J_{N,n}\le\Sigma_{N,n}\le nE_F(\rho),
 $$
-and at fixed $n$ both tend to $nE_F(\rho)$ as $N\to\infty$, with an explicit error of order
-$\log N/\sqrt N$ per site. On the larger space $\mathcal H_{N,n}$ the whole-row reading tends to
+and at fixed $n$ both tend to $nE_F(\rho)$ as $N\to\infty$: with $k=\lfloor\sqrt N\rfloor$,
+$0\le nE_F-\Sigma_{N,n}\le nR_N$ and $0\le nE_F-J_{N,n}\le nR_N+(q^{2n}-1)\log_2(N+1)/N$, where
+$R_N=(q^2-1)\log_2(k+1)/k+[(1+1/\sqrt2)(r-1)+1]\log_2q/\sqrt N$. On the larger space $\mathcal H_{N,n}$ the whole-row reading tends to
 $F_n(\rho)$ instead. **The difference between the two limits, per site, is exactly the binding
 energy $b_n(\rho)$.**
 :::
@@ -994,12 +1015,19 @@ rounds each with the sharpened last-particle estimate ([bo-lastparticle]{.node},
 which needs no lower bound on the eigenvalues of $\rho$. On $\mathcal H$ the whole row is one
 particle with one-particle state $\rho^{\otimes n}$, and [bo-formation]{.node} applies to it.
 
-So the user's "large-$N$ limit" is mean field in the direction of the particles: with independent
-column symmetry, *no* binding survives the limit $N\to\infty$. Binding lives only in the whole-row
-space, where a boson is a chain of sites. At one site the rate $O(\log N/\sqrt N)$ improves the
-accepted cube-root rate of [bo-formation]{.node}. The literal last-particle recipe fails on columns
-(it can leave the remaining row entangled across sites); measuring whole columns and correcting
-locally works ([mc-bosons]{.node}, Statement 4).
+So with independent column symmetry *no* binding survives $N\to\infty$: binding lives only in the
+whole-row space, where a boson is a chain of sites. At one site the rate $O(\log N/\sqrt N)$ improves the
+accepted cube-root rate of [bo-formation]{.node}.
+
+**What emerges** ([mc-bosons]{.node}, Statements 4, 5 and 8; **accepted**). Every feasible state on
+$\mathcal K_{N,n}$ has one law of product rays $\bigotimes_jP_{w_j}$ with the **exact** row mean
+$\rho^{\otimes n}$ whose condensates approximate it on every $k$ retained rows at once, within full
+trace norm $\min\{2,\,2nrk/N+2\sqrt{2nkr/(N+r)}\}$ (the literal last-particle recipe can leave the
+retained row entangled across sites). The classical configurations are lists of $n$
+rays; polynomials in their projectors approximate every continuous function of the list, and under the
+mean constraint the least classical joint entropy is $nE_F(\rho)$. No rate can be uniform in the
+dimension: for the laboratory state, $L_N^S(\alpha_d)=0$ while $E_F(\alpha_d)=1$ whenever $2N\le d$, and
+independent columns give zero for all three levels of Theorem 21 at every $n$.
 
 **On the house example** $E_F=E_C=F(|x|)$, so the two limits agree. At the mixed point $x=\tfrac12$,
 $z=0$, with $N=3$ and two sites the three levels are strictly ordered,
@@ -1011,16 +1039,18 @@ bits per row; the first two are certified by rational enclosures of algebraic nu
 
 Now let both numbers grow. Divide every reading by $n$, bits per site.
 
-::: {.proposition #prop-limits number="22" title="The limits do not commute"}
+::: {.proposition #prop-limits number="22" title="The two orders of the joint reading"}
 ([mc-bosons]{.node}, Statement 6, and [bo-limits]{.node}, Statements 1–5; both **accepted**.)
-Under [H6]{.usehyp}:
+Under [H6]{.usehyp}, for the whole-row (joint) reading on either space; the orders differ exactly
+when the first limit is positive, and agree on separable states:
 
 1. For the whole-row reading on $\mathcal H$: $N\to\infty$ first, then $n\to\infty$, gives $E_C(\rho)$;
    the other order gives $0$, because every reading is at most $c_N=(\log_2N!)/(2N)\le\frac12\log_2N$
    per row, as $f^\lambda\le\sqrt{N!}$ for every type.
 2. For the whole-row reading on $\mathcal K$: the first order gives $E_F(\rho)$, the other $0$. For the
    sum of the column readings both orders give $E_F(\rho)$.
-3. For a pure $\psi$ and $\log_2N(n)/n\to\gamma$, the reading per site tends to $\min\{s(\psi),\gamma/2\}$.
+3. For a pure $\psi$ and $\log_2N(n)/n\to\gamma$, either joint reading per site tends to
+   $\min\{s(\psi),\gamma/2\}$ (the column sum tends to $s(\psi)$ for every $N(n)\to\infty$).
 4. The least exponent $\liminf\log_2N/n$ that recovers $E_C$ on $\mathcal H$ lies in
    $[2E_C,\ \log_2r+2\log_2q]$; on $\mathcal K$ the least exponent that recovers $E_F$ lies in
    $[2E_F,\ 2\log_2q]$; for a pure state it is $2s(\psi)$.
@@ -1030,10 +1060,11 @@ Under [H6]{.usehyp}:
 condensate ([bo-limits]{.node}, Statement 3); item 4 combines the cap with an error bound in which $N$
 must beat $r^nq^{2n}$.
 
-**On the house example** ([bo-limits]{.node}, Statement 5): $2F(|x|)\le\gamma_*\le2$, about $4^n$
-bosons suffice; at a pure point of population $t$ the crossover is $\min\{h_2(t),\gamma/2\}$. The
-volume wins over the particles unless their number grows exponentially in the volume. The
-double-scaling parameter is $\log_2N/n$.
+**On the house example** ([bo-limits]{.node}, Statement 5) the least successful exponent $\gamma_*$
+(the infimum of $\liminf\log_2N/n$ over sequences that recover the cost) has $2F(|x|)\le\gamma_*\le2$, so
+$4^n$ bosons suffice; at a pure point of population $t$ the crossover is $\min\{h_2(t),\gamma/2\}$. For
+a joint reading and positive cost the volume wins unless the number of particles grows exponentially
+in it: the double-scaling parameter is $\log_2N/n$.
 
 ### What a source of boson blocks gives {#sec-rates}
 
@@ -1047,63 +1078,84 @@ $0,\tfrac12,1$ are the least, the mean and the largest entanglement that the sou
 holds for every source and every operational rate ([sh-rates-2]{.node}, Statements 1–2;
 **accepted**).
 
-Here the operational rates are the usual ones: *distillable entanglement* $E_D$ is the number of
-Bell pairs per copy that local operations and classical communication can extract with vanishing
-error, $D_\to$ the same with messages from Alice to Bob only, and the cost $E_C$ the number of Bell
-pairs per copy they need to prepare the copies; $D_\to\le E_D\le E_C\le E_F$.
+The operational rates are the usual ones: *distillable entanglement* $E_D$ is the number of Bell
+pairs per copy that local operations and classical communication extract with vanishing error,
+$D_\to$ the same with messages from Alice to Bob only, and $E_C$ the number needed to prepare the
+copies; $D_\to\le E_D\le E_C\le E_F$. *Hashing* is the one-way rate $S(\Gamma_B)-S(\Gamma)$ of Devetak
+and Winter's protocol (their Theorem 10); in the *type measurement* both parties read their
+permutation types locally, which match, and keep what is left, with no message.
 
-::: {.proposition #prop-sources number="23" title="Every rate of a block source is its mean entropy"}
-([sh-rates-2]{.node}, Statements 1 and 3; **accepted**.) For independent copies of the block
+::: {.proposition #prop-sources number="23" title="Repeated-block rates approach the mean drawn entropy as the block grows"}
+([sh-rates-2]{.node}, Statements 1–4; **accepted**.) For independent copies of the block
 $\Gamma=\Gamma_N[\mu]$, with $\bar s=\int s\,d\mu$,
 $$
 \bar s-\varepsilon_N\le\frac{D_\to(\Gamma)}N\le\frac{E_D(\Gamma)}N\le\frac{E_C(\Gamma)}N\le\frac{E_F(\Gamma)}N\le\bar s,
 $$
-with $\varepsilon_N\le\min\{r-1,\ q^2-1\}\log_2(N+1)/N$,
-whatever $\mu$ and the eigenvalues of $\rho$. Minimised over sources with one-pair state $\rho$, each
-of the four rates per pair tends to $E_F(\rho)$, in this order of limits: repetition inside the
-rate, then the infimum over blocks, then $N\to\infty$. In the other order (one block, then the
-infimum) distillation gives the least entanglement on the support, $0$ whenever $V$ contains a
-product vector, and cost gives the least largest entanglement of a preparation, $\ge E_F$
-([sh-rates-2]{.node}, Statement 4).
+with $\varepsilon_N\le\min\{r-1,\ q^2-1\}\log_2(N+1)/N$ whatever $\mu$ and the eigenvalues of $\rho$; so
+all four rates per pair tend to $\bar s$ as $N\to\infty$, taken **after** the repeated-block rates. For
+one growing block from a fixed law the best distillation and least preparation rates are instead the
+essential infimum and supremum of $s$ under $\mu$ (its least and largest values on the support); a
+rate at the endpoint need not be achievable. For a rate $Q$ let $q_N(\rho)$ be the least $Q(\Gamma)/N$
+over all states $\Gamma$ of $N$ bosons with one-pair state $\rho$, and $\bar q_N(\rho)$ the least over
+mixtures of condensates. Then $L_N^S\le q_N\le\bar q_N\le E_F$, and both tend to $E_F(\rho)$ as
+$N\to\infty$. In the other order (one growing block, then the infimum) distillation gives the least
+entanglement of a ray of $V$ (zero if $V$ contains a product vector), and cost the least largest
+entanglement of a preparation, equal to $E_F$ exactly when $\rho$ has an optimal law of constant cost.
 :::
-
-![The coin source, $\bar s=\frac12$, read with repeated blocks of $N$ pairs. Two lower bounds on the distillable entanglement per pair: hashing (circles) and Alice's type measurement with no message (squares). Both stay under the mean entropy (line at $\frac12$) and close the window of Proposition 23, whose lower edge $\bar s-\log_2(N+1)/N$ is the dashed curve. Exact spectra and type probabilities at eleven values of $N$; data `runs/sh-rates/check_sh-rates.json`.](figures/coin-rates.svg){#fig-coin}
 
 At the coin source the hashing bound is $0.468525$ at $N=4$ and within $10^{-9}$ of $\tfrac12$ at
-$N=32$ and $64$, much faster than the window's edge; the type measurement alone gives $0.445566$ at $N=64$
-(@fig-coin). Now let one boson carry a whole block of $n$ uses, $V^{\otimes n}$ and $\rho^{\otimes n}$
-in place of $V$ and $\rho$, as in @sec-volume, and write $q_N(\rho^{\otimes n})$ for the least rate
-per particle over all feasible bosonic blocks.
+$N=32$ and $64$, much faster than the window's edge; the type measurement alone gives $0.445566$ at
+$N=64$ (@fig-coin). At $N=1$ the block is one pair in the mean state, on a correlated support, and its
+distillable entanglement is exactly the hashing value $0.210402$, not $\tfrac12$
+([sh-rates-2]{.node}, Statement 7).
 
-::: {.proposition #prop-exponent number="24" title="How many bosons a block of uses needs"}
-([sh-rates-2]{.node}, Statements 6 and 7; **accepted**.) Let $\rho$ live on a correlated support
-$\operatorname{span}\{|i\rangle|i\rangle\}$, as the house disc does, and $d(\rho)=S(\rho_B)-S(\rho)$. For
-distillation ($D_\to$ or $E_D$):
+![The coin source, $\bar s=\frac12$, read with repeated blocks of $N$ pairs: two lower bounds on the distillable entanglement per pair, hashing (circles) and the type measurement (squares). Both stay under the mean entropy (line) and close the window of Proposition 23, whose lower edge $\bar s-\log_2(N+1)/N$ is dashed. Exact values at eleven $N$; data `runs/sh-rates/check_sh-rates.json`.](figures/coin-rates.svg){#fig-coin}
 
-1. one boson gives $d(\rho)$ per use, $d(\rho)=E_D(\rho)$, and so does every subexponential
-   $N(n)$;
-2. if the infimum $q_{N(n)}(\rho^{\otimes n})/n$ over sources tends to $E_C(\rho)$, then
-   $\liminf_n\log_2N(n)/n\ge E_C(\rho)-d(\rho)$;
-3. on the house disc $N=2^n$ suffices for all four rates;
-4. **a chosen source needs no exponent**: at $s=\tfrac12$, for every $n$ a source of real rays with
-   one-pair state $\rho_s^{\otimes n}$ reaches $F(\tfrac12)=E_C(\rho_s)$ per use per particle exactly,
-   with two bosons.
+Now let one boson carry a whole block of $n$ uses, $V^{\otimes n}$ and $\rho^{\otimes n}$ in place of $V$
+and $\rho$, as in @sec-volume. Both infima then reach $E_C(\rho)$ per use along $N(n)$ with
+$\liminf\log_2N(n)/n\ge\min\{\log_2r,2\log_2q\}$ for $\bar q_N$ and $\ge\log_2r+2\log_2q$ for $q_N$
+([sh-rates-2]{.node}, Statement 6(iii)): sufficient exponents for the operational rates, not for the
+Schur reading of Proposition 22. For cost and formation one boson already suffices: at $N=1$ both
+infima are the rate of $\rho^{\otimes n}$ itself and recover $E_C$ as $n\to\infty$. Matsumoto (2007,
+Theorems 5 and 9) gives cost and distillation of any sequence of symmetric states, and Matsumoto and
+Hayashi (Eqs. (5)–(6)) the tails of the yield of one condensate; the window, the order of the infima
+and the two-boson interpolation are the node's.
 
-On the house disc,
-$D_\to=E_D=h_2(\tfrac{1+z}2)-h_2(\tfrac{1+|\mathbf r|}2)\le F(\sqrt{x^2+y^2})=E_C=E_F$, with equality
-on the axis $x=y=0$ and on the pure states, and strict inequality at every mixed state off the axis.
+::: {.proposition #prop-exponent number="24" title="How many bosons the infimum over sources needs"}
+([sh-rates-2]{.node}, Statements 6(vi)–(ix) and 7; **accepted**.) Let $\rho$ live on a correlated
+support $\operatorname{span}\{|i\rangle|i\rangle\}$, as the house disc does, and $d(\rho)=S(\rho_B)-S(\rho)$. For
+distillation ($Q=D_\to$ or $E_D$), and all $n,N$,
+$$
+d(\rho)\le\frac{q_N(\rho^{\otimes n})}n\le\frac{\bar q_N(\rho^{\otimes n})}n\le d(\rho)+\frac{\log_2(N!)}{nN}.
+$$
+
+1. One boson gives $d(\rho)=E_D(\rho)$ per use, and every fixed or subexponential $N(n)$ gives both
+   infima the limit $d(\rho)$.
+2. If either infimum tends to $E_C(\rho)$, then $\liminf_n\log_2N(n)/n\ge E_C(\rho)-d(\rho)$.
+3. On the house disc $N=2^n$ suffices for both infima, for all four rates.
+4. **A chosen source needs no exponent.** At $s=\tfrac12$, for every $n$ a source of real rays with
+   one-pair state $\rho_s^{\otimes n}$ reaches $F(\tfrac12)=E_C(\rho_s)$ per use per particle exactly, with
+   two bosons. The Bell-product source (the tensor-product eigenbasis of $\Phi^\pm=(|00\rangle\pm|11\rangle)/\sqrt2$,
+   each word drawn with its eigenvalue) gives $1-h_2(\tfrac14)/N$ for all $n,N$, above the target.
+
+On the house disc, with $u=\sqrt{x^2+z^2}$,
+$D_\to=E_D=h_2(\tfrac{1+z}2)-h_2(\tfrac{1+u}2)\le F(|x|)=E_C=E_F$, with equality on the axis $x=0$ and on
+the rim, and strict inequality at every mixed state off the axis.
 :::
 
-*Idea of the proof.* On a correlated support $d$ is the exact one-way rate of Devetak and Winter
-(their Theorem 10) and also an upper bound; $N$ bosons change it by at most $\log_2(N!)/(nN)$ per use.
-Item 4 mixes the two-boson Bell source, $0.59436094$, with a flat source, $0.29456522$, with weight
-$\lambda_*=0.5788810946$ to hit $F(\tfrac12)=0.35457890$; a tensor construction gives $0.3545789027$ at
-$n=1,2,3$ (`runs/sh-rates/check_sh-rates.json`).
+*Idea of the proof.* Every feasible block distils at least $d$ per use per particle: distil each
+particle position separately, and on a correlated support $d=D_\to=E_D$ (Devetak and Winter's hashing
+lower bound, matched by the upper bound $S(B)-S(AB)$ there). A *random-phase source*, the condensate of
+$\sum_i\sqrt{w_i}e^{\mathrm i\theta_i}e_i$ over the eigenvectors of $\rho^{\otimes n}$ with independent
+uniform phases, has entropy at least $NS(\rho^{\otimes n})-\log_2N!$, which gives the upper bound for the
+infima. Item 4 mixes the two-boson Bell-product law, $0.59436094$, with a flat law, $0.29456522$, with
+weight $\lambda_*=0.5788810946$ to hit $F(\tfrac12)=0.35457890$, and draws independently across the uses:
+$0.3545789027$ at $n=1,2,3$ (`runs/sh-rates/check_sh-rates.json`). The eigenbasis matters: at $n=N=2$,
+rotating the two words $+-,-+$ of equal eigenvalue gives $0.5683704959$ instead of $0.5943609378$.
 
-The node's first version claimed the exponent of item 2 for every block; the reviewer refuted it
-with the Bell source above. The exponent bounds the *infimum over sources*: at $s=\frac12$ it lies in
-$[0.1658570271,\,1]$. Neither $E_D$ ($0.1887218755<E_F$ at $s=\frac12$) nor, by Theorem 11, $E_C$ is a
-convex roof ([sh-rates-2]{.node}, Statement 5).
+The exponent of item 2 bounds the *infimum over sources*, not every source (as the node's first
+version claimed); at $s=\frac12$ it lies in $[0.1658570271,\,1]$. Neither $E_D$ ($0.1887218755<E_F$ at
+$s=\frac12$) nor, by Theorem 11, $E_C$ is a convex roof ([sh-rates-2]{.node}, Statement 5).
 
 ## Infinite volume {#sec-infinite}
 
@@ -1112,17 +1164,16 @@ $|11\rangle$: once Alice sees the coins she knows her whole string, and her leg 
 density matrices, on every finite stretch of rungs, arise if the coins choose between
 $(|00\rangle\pm|11\rangle)/\sqrt2$ instead: now Alice's leg carries one bit per rung even after she
 sees the coins. The infinite product state fixes every experiment on finite stretches; a
-preparation says which story produced them. This section makes "the cheapest story for the whole
-infinite ladder" precise, and finds that its price per site is $E_C$.
+preparation says which story produced them. The cheapest story for the whole infinite ladder costs
+$E_C$ per site.
 
 **The infinite ladder in plain terms** ([mc-infinite]{.node}, Statement 1, standard). The rungs are
 indexed by $j\in\mathbb Z$. An observable of a finite stretch $I$ is a matrix on $(A\otimes B)^{\otimes I}$,
-extended to longer stretches by identities; the completion of all of them in the operator norm is
-the *quasi-local algebra* of the ladder. A state of the infinite ladder is the same thing as one
-density matrix $\eta_I$ for every finite stretch $I$, consistent under partial trace; the product
-state $\omega$ has $\omega_I=\rho^{\otimes I}$. A *decomposition* of $\omega$ is a probability measure
-$\mu$ on these states whose mean is $\omega_I$ on every stretch; it is a *preparation* when its draws
-are pure (not a mixture of two different states) with probability one. Purity concerns the whole
+extended by identities; their completion in the operator norm is the *quasi-local algebra*. A state
+of the infinite ladder is one density matrix $\eta_I$ per finite stretch $I$, consistent under
+partial trace; the product state $\omega$ has $\omega_I=\rho^{\otimes I}$. A *decomposition* of $\omega$ is a
+probability measure $\mu$ on these states with mean $\omega_I$ on every stretch, a *preparation* if its
+draws are pure (not a mixture of two different states) with probability one. Purity concerns the whole
 infinite draw: a single Bell pair has mixed one-site parts.
 
 ::: {.hyp #H7}
@@ -1139,7 +1190,7 @@ $$
 the minimum over all decompositions of the product state $\omega$. A preparation by pure states
 attains it, with $a_m/m\to E_C(\rho)$ almost surely. In **every** decomposition, pure or mixed,
 almost every draw has $\bar s_A\ge E_C(\rho)$; so a decomposition is minimal exactly when
-$\bar s_A=E_C(\rho)$ almost surely.
+$\bar s_A=E_C(\rho)$ almost surely, and then $a_m/m\to E_C(\rho)$ in mean absolute error.
 :::
 
 ::: proof
@@ -1158,28 +1209,45 @@ Growing blocks attain it: prepare rungs $1$, then $2,3$, then $4,5,6$, and so on
 length $i$ by an independent optimal preparation of $\rho^{\otimes i}$; rungs $j\le0$ one at a time.
 
 ::: pf
-Each draw is pure and the mean is $\omega$. After $k$ blocks Alice's entropy is a sum $Y_k$ of
-independent terms of means $F_i$ and sizes at most $iL$; Chebyshev along $k=j^2$ and monotonicity give
-$Y_k/t_k\to E_C$ almost surely, $t_k=k(k+1)/2$, and an unfinished block is $o(t_k)$.
+The mean is $\omega$. Each draw is pure: any splitting of it must agree on every finite union of
+complete blocks, whose draw has rank one. After $k$ blocks, $t_k=k(k+1)/2$ rungs, Alice's entropy is a
+sum $Y_k$ of independent terms $X_i$ with $\mathbb EX_i=F_i$ and $0\le X_i\le iL$. So $\mathbb EY_k/t_k$, a
+weighted mean of the $F_i/i$, tends to $E_C$, and $\operatorname{Var}Y_k/t_k^2\le4L^2/(3k)$. Along $k=j^2$ the
+probabilities of deviations above any $\epsilon>0$ are summable, so $Y_k/t_k\to E_C$ almost surely
+there; $Y_k$ is nondecreasing and $t_{(j+1)^2}/t_{j^2}\to1$, which fills the gaps. An unfinished block
+adds at most $(k+1)L$.
 :::
 :::
 
 ::: {.step .qed}
 ::: pf
-Conditioned on an event $C$ of positive probability, the mean state agrees with $\omega$ within
-$\epsilon$ on every stretch outside some $[-k,k]$ (it is a vector state of the representation of
-@sec-factor). Winter's continuity bound (his Corollary 4) and reverse Fatou give
-$\mathbb E[\bar s_A\mid C]\ge E_C$; take $C=\{\bar s_A<E_C\}$.
+Condition on an event $C$ of probability $\mu(C)>0$. By Proposition 27(1) below ($\Omega$ the product of
+purifications, $Q$ the measurement of the references that yields the decomposition, @sec-factor) the
+conditioned mean is the state of the unit vector $\xi=Q(C)^{1/2}\Omega/\sqrt{\mu(C)}$. Approximate $\xi$ within $\epsilon$ by a
+unit vector changed from $\Omega$ only on $[-k,k]$: its state is exactly $\rho^{\otimes(m-k)}$ on
+$J=[k+1,m]$, so the conditioned mean $\tau_J$ is within half trace distance $\epsilon$ of $\rho^{\otimes(m-k)}$,
+uniformly in $m>k$. Dropping Alice's first $k$ sites changes her entropy by at most $kL$. The window
+bound of ⟨1⟩1 for the conditioned law and Winter's Corollary 4 give, with $\delta=\sqrt{\epsilon(2-\epsilon)}$,
+$$
+\mathbb E[a_m\mid C]\ge F_{m-k}-kL-\delta(m-k)L-(1+\delta)h_2\bigl(\tfrac\delta{1+\delta}\bigr).
+$$
+Divide by $m$, let $m\to\infty$ at fixed $k$, then $\epsilon\downarrow0$; reverse Fatou under the
+conditioned law gives $\mathbb E[\bar s_A\mid C]\ge E_C$. So $C=\{\bar s_A<E_C\}$ has probability zero.
+For a minimiser, $a_m/m-E_C$ has positive part tending to zero almost surely and in mean, and a
+negative part of no larger mean, since $\mathbb E[a_m/m]\ge F_m/m\ge E_C$.
 :::
 :::
 :::
 
-The number is Hayden, Horodecki and Terhal's; what the theorem adds is one preparation of the
-infinite ladder that attains it with an ordinary limit, and the almost-sure lower bound. It gives no
-new value of $E_C$ and no new criterion for binding. The entanglement of Alice's window with the rest
-need not be a boundary term: pairing Alice's qubits at $j$ and $1-j$ in random Bell vectors, with Bob
-fixed at $|0\rangle$, gives $a_m=m$ on $[1,m]$ and zero on $[1-m,m]$ ([mc-infinite]{.node}, remarks
-after Statement 2).
+The number is Hayden, Horodecki and Terhal's; the theorem adds one preparation of the infinite
+ladder that attains it with an ordinary limit, and the almost-sure lower bound, but no new value of
+$E_C$ and no new criterion for binding. Only the upper limit has the almost-sure lower bound; for
+$E_C>0$ the problem with the lower limit is open. Centred windows $[1-m,m]$, divided by $2m$, behave
+alike: independent growing blocks outward on both sides attain $E_C$, for Alice's entropy and for the
+formation of the window. Alice's window entropy need not be a boundary term: pairing her qubits at
+$j$ and $1-j$ in random Bell vectors, Bob fixed at $|0\rangle$, gives $a_m=m$ on $[1,m]$ and zero on
+$[1-m,m]$; pairing in growing shells gives centred windows of upper density $\tfrac12$, lower density
+zero and zero window formation ([mc-infinite]{.node}, remarks after Statement 2).
 
 ::: {.proposition #prop-stationary number="26" title="Translation-invariant preparations"}
 ([mc-infinite]{.node}, Statements 3 and 4; **accepted**.) Call a law *stationary* if shifting every
@@ -1189,48 +1257,53 @@ probability $0$ or $1$.
 1. On the two-sided ladder $\mathbb Z$, every stationary decomposition has an almost sure entropy
    density $s_A=\lim a_m/m\ge E_C$, constant for ergodic laws; the infimum of $\int s_A\,d\mu$ over
    stationary ergodic preparations is $E_C(\rho)$, attained when $F_k/k=E_C$ for some $k$, in
-   particular whenever $b(\rho)=0$.
+   particular whenever $b(\rho)=0$; attainment when every $F_k/k>E_C$ is open.
 2. On the half-ladder $\{1,2,\dots\}$ the shift discards the first rung. A stationary *pure*
    preparation is almost surely a product of single-rung pure states, so its least mean density is
-   $E_F(\rho)$, not $E_C(\rho)$; stationary ergodic decompositions with mixed draws still reach
-   $E_C(\rho)$ in the infimum. **Purity changes the stationary half-ladder answer exactly when
-   $b(\rho)>0$.**
+   $E_F(\rho)$, which differs from the mixed-draw infimum $E_C(\rho)$ of stationary ergodic
+   decompositions precisely when $b(\rho)>0$.
 :::
 
 *Proof of item 2.* If a draw and its shift are both pure, each effect $C$ on the first rung defines
 the positive functional $Y\mapsto\eta(C\otimes Y)$ on the tail, dominated by the pure tail state and
 therefore a multiple of it: the first rung factors off, and is pure. Stationarity gives a single
 event of probability one on which this holds after every shift. A product of single-rung rays
-costs the sum of their entropies, and each rung's law prepares $\rho$. ∎
+costs the sum of their entropies, and each rung's law prepares $\rho$; independent optimal one-rung
+draws attain $E_F$. For the mixed infimum restrict to the half-chain the bilateral laws of item 1
+built from independent optimal $k$-blocks with a random offset: restriction keeps stationarity,
+ergodicity and every reading of a window of positive sites, and $F_k/k\to E_C$. ∎
 
-Item 1 rests on Kingman's subadditive ergodic theorem (Steele's statement, Eq. (1.1)); a fair coin
-between the two stationary preparations of the opening paragraph shows that stationarity alone does
-not make the density constant.
+Item 1 rests on Kingman's subadditive ergodic theorem (Steele, Eq. (1.1)); a fair coin between the
+two stationary preparations of the opening paragraph shows that stationarity alone does not make
+the density constant.
 
 ### What the algebra of the ladder does and does not see {#sec-factor}
 
-The product state comes with a Hilbert space: attach a reference $R=\mathbb C^r$ to each rung,
-purify $\rho$ there, and take all vectors that differ from the product of purifications on finitely
-many rungs (the representation of Gelfand, Naimark and Segal for $\omega$). Matrices of the
-physical rungs act on it; their limits form an algebra $M$, and the operators commuting with all of
-them, the *commutant* $M'$, are exactly the limits of reference matrices. In finite volume a
-preparation is a measurement of the references; in infinite volume the same holds with $M'$ in
-place of the references.
+What the algebra cannot see comes first: two full-rank states with the same eigenvalues, one binding
+and one not, give isomorphic algebras (Proposition 27(3)). The product state comes with a Hilbert
+space: purify $\rho$ on a reference $R=\mathbb C^r$ at each rung, take the linear span of the vectors
+that differ from the product $\Omega$ of purifications on finitely many rungs, and complete it (the
+Gelfand–Naimark–Segal representation; $\pi(O)$ is the operator of an observable $O$). The weak
+operator limits (convergence of every matrix element) of physical matrices form an algebra $M$; the
+operators commuting with all of them, the *commutant* $M'$, are the weak limits of reference
+matrices. A preparation is a measurement of the references, in infinite volume one in $M'$.
 
 ::: {.proposition #prop-commutant number="27" title="Preparations are measurements in the commutant; the type sees only the spectrum"}
 ([mc-infinite]{.node}, Statements 5–7; **accepted**; the correspondence is Halvorson's, Lemma 1 and
 Theorem 1; the type table is Araki and Woods's and Connes's.)
 
-1. Labelled decompositions of $\omega$ correspond one to one, up to null sets, to measurements
+1. On a fixed standard Borel label space (an interval, or sequences over a finite alphabet),
+   labelled decompositions of $\omega$ correspond one to one, up to null sets, to measurements
    $Q$ with effects in $M'$, by $\int_C\eta_x(O)\,dq(x)=\langle\Omega,\pi(O)Q(C)\Omega\rangle$. A
    sharp state-labelled record gives a pure preparation exactly when its effects generate a
    commutative algebra that no larger commutative algebra in $M'$ contains (Tomita, Corollary 1, p. 93).
-2. $M$ is a *factor*: only multiples of the identity commute with both $M$ and $M'$. Its *type*
-   depends only on the eigenvalues of $\rho$ and on whether it has a kernel: all bounded operators
-   (type I) for a pure rung on a larger space; a factor with a normalised trace and no minimal
-   projections (type II$_1$) for $\rho$ flat on all of $A\otimes B$; type II$_\infty$ for a flat state with a
-   kernel; type III$_\lambda$ or III$_1$ for unequal eigenvalues, according as the logarithms of their
-   ratios generate $(\ln\lambda)\mathbb Z$ or a dense subgroup of $\mathbb R$.
+2. $M$ is a *factor*: only multiples of the identity commute with both $M$ and $M'$. For
+   $D_0=\dim(A\otimes B)>1$ its *type* depends only on the eigenvalues of $\rho$ and its rank $r$: all
+   bounded operators (type I$_\infty$) for a pure rung; a factor with a normalised trace and no minimal
+   projections (type II$_1$) for $\rho$ flat of full rank; type II$_\infty$ for $\rho$ flat of rank
+   $1<r<D_0$; type III$_\lambda$ or III$_1$ for unequal positive eigenvalues, according as the natural
+   logarithms of the ratios of positive eigenvalues generate $(\ln\lambda)\mathbb Z$ or a dense subgroup of
+   $\mathbb R$. At $D_0=1$ the algebra is the scalars.
 3. There are two full-rank states on the same rung, with the same eigenvalues, one with $b>0$ and one
    with $b=0$; even their representations together with the product state are isomorphic. So **the
    factor and its type cannot detect binding.** With Alice's window algebras restored,
@@ -1243,84 +1316,102 @@ $b(\zeta_t)\ge\Delta/8>0$ for small $t$. Put the same eigenvalues on a product b
 state, $b=0$. A unitary of one rung carries one to the other, and so intertwines the two product
 states and their representations. ∎
 
-**A source with memory.** Choosing once, with probability $p$, the ladder of Bell pairs and otherwise
-that of $|00\rangle$ gives least mean density $p$ but operational cost one Bell pair per rung
-([mc-infinite]{.node}, Statement 8; **accepted**): for stationary sources that are not products the two
-differ.
+**A source with memory.** Choosing once, with probability $p$, $0<p<1$, the ladder of Bell pairs and
+otherwise that of $|00\rangle$ gives least mean density $p$ but operational cost one Bell pair per rung
+([mc-infinite]{.node}, Statement 8; **accepted**; behind it, Matsumoto 2007, Theorem 2): an example
+of a stationary non-product source where the two differ. For ergodic sources with stationary pure
+preparations, whether they agree is open.
 
-**On the house example.** Independent chord preparations on every rung give every window of every
-draw Alice entropy $mF(|x|)$ exactly; all the minima above are attained, $b=0$, and
-$J_m=m[h_2(\tfrac{1+z}2)-F(|x|)]$. The eigenvalues are $(1\pm u)/2$, $u=\sqrt{x^2+z^2}$: for $0<u<1$ the
-factor has type III$_{(1-u)/(1+u)}$; at the centre the support ladder gives II$_1$ and the physical
-four-dimensional rung II$_\infty$; on the rim the physical factor is of type I$_\infty$. The chord
-preparation is the independent measurement, on each reference qubit, of the two complementary
-projections that the chord's two rays define.
+**On the house example.** Independent chord preparations give every window of every draw Alice
+entropy $mF(|x|)$ exactly; all minima above are attained, $b=0$, $J_m=m[h_2(\tfrac{1+z}2)-F(|x|)]$.
+With eigenvalues $(1\pm u)/2$, $u=\sqrt{x^2+z^2}$, the factor has type III$_{(1-u)/(1+u)}$ for
+$0<u<1$; at the centre the support ladder gives II$_1$ and the physical rung II$_\infty$; on the rim,
+I$_\infty$. For interior states the chord preparation measures each reference qubit in the two
+complementary rank-one projections the chord's rays define; on the rim the reference is
+one-dimensional and the only draw is the fixed product.
 
 ## What is known, what is ours, what is open {#sec-ledger}
 
-Strength words: *proved* (in an accepted node of this project, on the page or cited by statement);
-*cited* (a refereed paper, read in its local copy); *preprint, checked* (an unrefereed 2026 preprint
-checked here except for named steps); *preprint* (unrefereed, not verified); *numerical*; *open*.
-Every node named is **accepted** in `dag.md`.
+The project's own contributions are few: the ladder reading and its exact free part; the uniqueness
+route to the one-plane test; the code window; the flag identity and the conversion of a Bell-input
+gap into binding of one specified state; local stability at each fixed number of copies; the
+laboratory's stability proofs and qutrit fourth moment; the two Bose spaces and their orders of
+limits; the window, infima and exponents of block sources; infinite-volume attainment with an
+almost-sure lower bound. No new value of $E_C$ is obtained. In the table, *proved* means in an
+accepted node, *new* the project's own, *old* a published result reproved; *cited* is a refereed
+paper read in its local copy; *preprint, checked* an unrefereed 2026 preprint checked here except
+named steps; *preprint* unrefereed and not verified; then *numerical* and *open*.
 
 | result | strength | node |
-|---|---|---|
-| Thm 1–2, Prop 3: ladder, free part, $b$ | proved | mc-ladder |
-| Prop 4: swap sign costs $\tfrac12$ | proved | mc-ladder |
-| Prop 5: house disc, $b=0$ | proved | mc-ladder |
-| Prop 6: complete graph | proved | mc-meanfield |
-| Thm 7: one plane decides $b_n$ | proved; necessity cited | mc-ladder |
-| Prop 8: known $b=0$ cases | cited | mc-ladder, mc-meanfield |
-| $b=0$ on all two qubits | preprint, checked | mc-ladder |
-| Prop 9: qutrit price | proved | mc-ladder |
-| Prop 9: no qutrit saving | numerical | mc-ladder |
-| Prop 10: code window | proved | mc-meanfield |
-| Thm 11: $b\ge\Delta/4>0$ | proved from cited | mc-meanfield |
-| Prop 12: gap to binding | proved | mc-meanfield |
-| Prop 12: a formula state | preprint | mc-meanfield |
-| Thm 13: no soft mode | proved, extends cited | mc-fluct |
-| Angle uniform in $n$ | open | mc-fluct |
-| Props 14–15: Rényi stability | proved | mc-fluct, mc-renyi |
-| Fluctuation limits | proved; cited | mc-fluct |
-| Prop 16, Thm 17: laboratory | proved | mc-renyi |
-| Prop 18: $m_2(\infty)$ | cited | mc-renyi |
-| Prop 18: other items | proved | mc-renyi |
-| Onset $=p_T$; $b_3=\frac23b_2$ | numerical | mc-renyi |
-| Purity $2^{-n}$ for all $d$ | preprint | mc-renyi |
-| Props 19–20, Thm 21: bosons | proved; sign cited | mc-bosons |
-| Prop 22: limits | proved | bo-limits |
-| Props 23–24: sources | proved | sh-rates-2 |
-| Thm 25, Props 26–27 | proved; types cited | mc-infinite |
-| Field theory of volume | not claimed | — |
+|-------------------------------|-------------------------------------|--------------------------------|
+| Thm 1–2, Prop 3 | proved, new ($E_C$ old) | mc-ladder |
+| Prop 4: swap sign | proved, new | mc-ladder |
+| Prop 5: house disc | cited; ladder form new | mc-ladder |
+| Prop 6: mean field | proved from cited | mc-meanfield |
+| Thm 7: one plane | proved; necessity old | mc-ladder |
+| Prop 8: $b=0$ cases | cited | mc-ladder, mc-meanfield |
+| $b=0$, two qubits | preprint, checked | mc-ladder |
+| Prop 9: qutrits | cited, certificate new | mc-ladder |
+| Prop 10: code window | proved, new | mc-meanfield |
+| Thm 11: $b\ge\Delta/4$ | proved from cited | mc-meanfield |
+| Prop 12 | proved, new | mc-meanfield |
+| formula state of Prop 12 | conditional on a preprint | mc-meanfield |
+| Thm 13: angle $R_n$ | proved, extends cited | mc-fluct |
+| $b_2$ in Prop 9 | open | mc-ladder |
+| uniform angle, flat case | open | mc-fluct |
+| Props 14–15 | proved, new | mc-fluct, mc-renyi |
+| §4.3 limits | cited; finite lift proved | mc-fluct |
+| Prop 16, Thm 17 | proved; reduction old | mc-renyi |
+| Prop 18(1) | cited | mc-renyi |
+| Prop 18(2) | proved; vector old | mc-renyi |
+| Prop 18(3) | new ($p\le4$); cited ($p\le2$) | mc-renyi |
+| Prop 18(4) | proved, new | mc-renyi |
+| onset $p_T$, $p_s$, $b_3=\frac23b_2$ | numerical | mc-renyi |
+| purity $2^{-n}$, all $d$ | preprint | mc-renyi |
+| Props 19–21 | proved, new; inequality cited | mc-bosons |
+| Prop 22 | proved | bo-limits, mc-bosons |
+| Props 23–24 | proved, new; rates cited | sh-rates-2 |
+| Thm 25, Props 26–27 | proved; value, types cited | mc-infinite |
+| field theory of volume | not claimed | — |
 
 **Open questions.**
 
 - Does the two-qutrit example of Proposition 9 have $b_2=0$?
 - Is there a state with $b>b_2$? Can $b_{n+1}<b_n$ happen?
-- Is there a state with matrices one can write down and binding proved without a preprint?
-- Does an open set of entangled states with $b=0$ exist beyond two qubits?
-- Is the angle of Theorem 13 uniform in $n$; does one exist at flat, non-square contacts?
+- Is there a binding state one can write down, proved without a preprint?
+- Is there an open set of entangled states with $b=0$ beyond two qubits?
+- Is the angle of Theorem 13 uniform in $n$; does one exist at flat contacts that are not square
+  invertible?
 - Is $m_2(p,d)=\min\{2,S_p(\Psi_T)\}$ for all $p,d$; is even $b^{(2)}_2(\alpha_4)=0$? Why is $p_s(3)=3$?
 - What is the second-order term of $F_n-nE_C$ for mixed states?
-- What exponent of bosons per block does the guaranteed source rate need (Proposition 24)?
+- Infinite volume: the lower-limit problem for $E_C>0$; stationary pure attainment on $\mathbb Z$ when
+  every $F_k/k>E_C$; density against operational cost for ergodic sources.
 
-**Leads that failed.**
+**Leads that failed.** Every atom of a binding preparation has $T>0$ (only the mean of $T$ must
+exceed the saving). Mean field is one power at a fixed one-site mean (mixtures are needed,
+Proposition 6). No explicit binding state is known (outdated, conditionally, by Proposition 12).
+Hastings' Bell input is a "matrix" against a "vector" (the maximally entangled vector is the
+identity under $|i\rangle\langle j|\leftrightarrow e_i\otimes\bar e_j$, a representation identity only;
+[mc-meanfield]{.node}, Statement 8). Every new Schmidt
+component costs a quadratic logarithm (false, @sec-second). Smooth costs lose stability at a finite
+order on the antisymmetric support (Proposition 14). $T_p\ge0$ for Rényi costs (false for every
+$p\ne1$, Proposition 16). At $p=2$ the laboratory is an eigenvalue problem (false for $d\ge4$). The
+necessary boson exponent holds for every block source (refuted, @sec-rates).
 
-- Every atom of a binding preparation has $T>0$ (only the mean of $T$ must exceed the saving).
-- Mean field is one power at a fixed one-site mean (mixtures are needed, Proposition 6).
-- No explicit binding state is known (outdated, conditionally, by Proposition 12).
-- Hastings' Bell input is a matrix against a vector (a representation identity only).
-- Every new Schmidt component costs a quadratic logarithm (false, @sec-second).
-- Smooth costs lose stability at a finite order on the antisymmetric support (Proposition 14).
-- $T_p\ge0$ for Rényi costs (false for every $p\ne1$, Proposition 16).
-- At $p=2$ the laboratory is an eigenvalue problem (false for $d\ge4$).
-- The necessary boson exponent holds for every block source (refuted, @sec-rates).
+**Measured against the user's bar.** On 2026-12-11 the user set the bar for a result to claim as new:
+"a result that I would claim as new would be an application of rigourous large-N theory that
+delivers a nontrivial statement about E_C", and added: "high-energy community understands a lot of
+large-N stuff maybe that can be used to predict results we can then prove rigourously". By this bar
+the account contains no such result yet. Mean field with a rate is exact for every cost built from
+windows of a fixed number of rungs (Proposition 6, and the truncated cost after Proposition 10), and
+such costs are blind to binding. Local stability is proved at each fixed number of copies, with
+nothing uniform in that number (Theorem 13). The infinite-volume formula (Theorem 25) restates $E_C$
+and gives no value of it. The work continues in `nodes/mc-largen.md`, which is open.
 
 ## Sources {.unnumbered #sec-sources}
 
-Works are named in the text with the numbered items used; the local copies are in `refs/`, listed by
-each node under "References fetched". The unrefereed 2026 sources: Dong, Song, Ye, Adesso and Wang,
-arXiv:2611.40180; Fang, arXiv:2610.00187, with Dong et al., arXiv:2606.17729; Shou and Gorshkov,
-arXiv:2609.23946; Leung, Lovitz, Nechita and Wu, arXiv:2607.15210; Lovitz and Wu, arXiv:2608.25961;
-Zhen, Zhu, Chen and Wang, arXiv:2608.31081; two manuscripts of X. Wang (December 2026, no arXiv
-number). Only the first two were checked here (`explore/two-qubit-cost/referee.md`).
+Works are named where used; local copies are in `refs/` ("References fetched" in each node).
+Unrefereed 2026 sources: Dong, Song, Ye, Adesso and Wang, arXiv:2611.40180; Fang, arXiv:2610.00187;
+Dong et al., arXiv:2606.17729; Shou and Gorshkov, arXiv:2609.23946; Leung et al., arXiv:2607.15210;
+X. Wang, two manuscripts (December 2026). Only the first two were checked here
+(`explore/two-qubit-cost/referee.md`).

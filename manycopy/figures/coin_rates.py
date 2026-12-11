@@ -24,22 +24,22 @@ schur = [r["schur_over_N"] for r in rows]
 edge = [r["lower_dim"] for r in rows]
 sbar = rows[0]["sbar"]
 
-fig, ax = rf.figure("column", height=2.3)
+fig, ax = rf.figure("column", height=1.9)
 ax.axhline(sbar, color=rf.c("ink_2"), linewidth=0.8)
 ax.annotate("mean entropy", (N[-1], sbar), xytext=(0, 4), textcoords="offset points",
             ha="right", va="bottom", color=rf.c("ink_2"))
 keep = [i for i, e in enumerate(edge) if e > 0]
 ax.plot([N[i] for i in keep], [edge[i] for i in keep], color=rf.c("ink_2"), linewidth=0.9,
         linestyle=(0, (3, 2)))
-ax.annotate("window edge", (N[-1], edge[-1]), xytext=(0, -5), textcoords="offset points",
-            ha="right", va="top", color=rf.c("ink_2"))
-for values, text, colour, marker, dy in [
-    (hashing, "hashing", rf.cat(0), "o", -9),
-    (schur, "type measurement", rf.c("accent"), "s", -9),
+ax.annotate("window edge", (N[8], edge[8]), xytext=(8, -8), textcoords="offset points",
+            ha="left", va="top", color=rf.c("ink_2"))
+for values, text, colour, marker, at, off, ha, va in [
+    (hashing, "hashing", rf.cat(0), "o", 3, (4, -9), "left", "top"),
+    (schur, "type measurement", rf.c("accent"), "s", 2, (-6, 6), "right", "bottom"),
 ]:
     ax.plot(N, values, color=colour, marker=marker, markersize=3.5, linewidth=1.1)
-    ax.annotate(text, (N[3], values[3]), xytext=(4, dy), textcoords="offset points",
-                ha="left", va="top", color=colour)
+    ax.annotate(text, (N[at], values[at]), xytext=off, textcoords="offset points",
+                ha=ha, va=va, color=colour)
 ax.set_xscale("log", base=2)
 ax.set_xticks(N, [str(n) for n in N])
 ax.minorticks_off()

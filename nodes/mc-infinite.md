@@ -70,7 +70,7 @@ For a conditional state $\eta$ write $a_m(\eta)=S(\eta_{A_{I_m}})$, $e_m(\eta)=E
 
 ::: {.statement title="2. The least mean entropy density over all decompositions"}
 
-*Proved here (draft), using Hayden–Horodecki–Terhal, Theorem 1, Eq. (7).* Under [H1]{.usehyp},
+*Proved here, using Hayden–Horodecki–Terhal, Theorem 1, Eq. (7).* Under [H1]{.usehyp},
 $$
  E_C(\rho)=\min_{\mu:\,\int\eta\,d\mu=\omega}\int\bar s_A(\eta)\,d\mu(\eta).
 $$
@@ -167,7 +167,7 @@ A different pairing gives positive upper density on centred windows. Count radii
 
 ::: {.statement title="3. Stationary infimum and almost sure density"}
 
-*Proved here (draft).* Kingman's theorem gives existence of the entropy density. Independent blocks with a random offset give the stationary infimum.
+*Proved here.* Kingman's theorem gives existence of the entropy density. Independent blocks with a random offset give the stationary infimum.
 
 Let $\theta$ shift a state's finite coordinates one rung, so $a_m(\theta^j\eta)$ measures sites $j+1,\ldots,j+m$. A stationary law is one unchanged by $\theta$. It is ergodic if every shift-invariant event has probability zero or one. For every stationary decomposition of $\omega$, $a_m/m$ converges almost surely to a shift-invariant $s_A$, with
 $$
@@ -226,7 +226,7 @@ Statement 2 bounds every such mean below by $E_C$. The preceding step attains th
 
 ::: {.statement title="4. The half-chain gives a different stationary answer"}
 
-*Proved here (draft).* On sites $\mathbb N$ the shift discards the first rung. It can turn a pure state into a mixed one, as when it cuts a Bell pair. For a stationary law on pure states, however, the restricted state has the original law and must again be pure. This forces the first rung to factor from the tail, and forces the same splitting at every subsequent rung.
+*Proved here.* On sites $\mathbb N$ the shift discards the first rung. It can turn a pure state into a mixed one, as when it cuts a Bell pair. For a stationary law on pure states, however, the restricted state has the original law and must again be pure. This forces the first rung to factor from the tail, and forces the same splitting at every subsequent rung.
 
 Thus every stationary pure preparation is almost surely a product of single-rung rays. Its least mean density is $E_F(\rho)$, attained by an independent optimal one-rung ensemble. If mixed outcomes are allowed, even stationary ergodic decompositions have infimum $E_C(\rho)$. Without stationarity the pure growing-block law of Statement 2 again attains $E_C$. Purity therefore changes the stationary half-chain answer exactly when $b>0$.
 
@@ -415,7 +415,7 @@ A typical infinite word of eigenlabels illustrates why one must use event probab
 
 ::: {.statement title="7. The factor forgets binding and Alice’s windows recover the finite formation costs"}
 
-*Proved here (draft) from the cited strict-pair existence theorem. The formula for $J_m$ is standard (Koashi–Winter, Theorem 1).* Every spectrum occurs for a separable state diagonal in a product basis, whose binding is zero. Since a state with positive binding exists, the spectrum alone cannot decide binding.
+*Proved here from the cited strict-pair existence theorem. The formula for $J_m$ is standard (Koashi–Winter, Theorem 1).* Every spectrum occurs for a separable state diagonal in a product basis, whose binding is zero. Since a state with positive binding exists, the spectrum alone cannot decide binding.
 
 There exist two full-rank states on the same physical rung with identical eigenvalues, including multiplicities, with $b>0$ for one and $b=0$ for the other. Even their full product representations **with the distinguished product state** are isomorphic after forgetting the leg cut.
 
