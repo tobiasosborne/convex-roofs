@@ -48,7 +48,8 @@ Times in the rows above this one were written an hour ahead by mistake (the firs
 | 16:29 | review of the account (`manycopy/paper.md`) r1 → `reviews/manycopy-paper.md` | `review-paper.md` | Codex, gpt-6.2-astra, xhigh | 5f8110af-4fcd-465d-8a8e-90ac48d9fd8c (prefix `…mcp%3A194ba19d-7592-4135-8405-1beb3f79247f%3Adelegate-task%3A`) | **FIX NEEDED** 16:48: blockers in Propositions 14, 15, 24, the fluctuation limits, Theorem 25 (statements stronger than their nodes or proofs with a gap); all 27 statements covered; 162 tests and 18 certificates pass |
 | 16:48 | account, revision after review r1 (with a closing paragraph on the user's bar) | (message to the author's thread 8b725a58…) | Claude, claude-opus-5-5 | same thread | running |
 | 16:29 | critique of the explainer r1 → `reviews/critic-explainer-r1.md` | `critic-explainer.md` | Codex, gpt-6.2-astra, xhigh | 5a53a60f-eac8-4bee-955d-73b298031aea (same prefix) | **6/10, FIX NEEDED** 16:41: nine blockers (sentences stronger than the nodes, chiefly §7's universal jump and §6's trial against optimum), seven findings; all 43 controls operated, 142 values checked |
-| 16:41 | explainer, revision after critique r1 | (message to the author's thread 89c3ba10…) | Claude, claude-opus-5-5 | same thread | running |
+| 16:41 | explainer, revision after critique r1 | (message to the author's thread 89c3ba10…) | Claude, claude-opus-5-5 | same thread | done 17:20: all nine blockers found right and answered; two new demos (two-rung plane test; preparations of one chain target compared); 62 tests and the single-file check pass in the advisor's run |
+| 17:20 | critique of the explainer r2 (last before publishing) → `reviews/critic-explainer-r2.md` | (message to the critic's thread 5a53a60f…) | Codex, gpt-6.2-astra | same thread | running |
 
 Full task id: `node:delegated-task:command%3Amcp%3A43548b50-f849-4cc5-8332-3e092f82d09d%3Adelegate-task%3A<suffix>`.
 
