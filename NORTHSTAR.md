@@ -121,6 +121,18 @@ Where it ends (the user, 2026-12-10): "Ultimately I want a package people can do
 super user friendly, parallelisable (GPU and CPU alike), which can calculate roofs screamingly
 fast." Roofs in general, with the formation as the first cost function.
 
+**Many copies as a lattice** (the user, 2026-12-11, after rereading the project: the mathematics
+of one copy is "more or less settled"; "one lacking picture is the more direct connection to the
+quantum Shannon side"). The user's proposal: "the case of a bipartite state led us to a 0+1 QFT.
+Many copies feels pretty much like a second dimension"; and the conjecture: "Hastings
+counterexample could be interpreted as saying that large-N limit is *not* mean field (for certain
+systems)". The order: "I first want to solidify the many copy case", with "an example-driven
+explainer with plenty of interactive demos" and "a comprehensive account of the results". The
+advisor's reading, none of it a result until its node is accepted: copies are sites, not
+particles; the cost of `ρ^{⊗n}` is an on-site term whose minimum is `n·E_F` less the total
+correlation among Alice's sites; mean field (product preparations) is exact iff formation is
+additive; `E_F − E_C` is a binding energy per site. Brief `waves/wave-06.md`; nodes `mc-*`.
+
 ## The points of view
 
 The same objects, seen four ways. Each must end in theorems, and the theorems must connect.
