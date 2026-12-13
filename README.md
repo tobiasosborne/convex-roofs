@@ -25,7 +25,9 @@ in print and where.
 established is what [`dag.md`](dag.md) marks `accepted`: a statement with a written proof or a
 tested code node that a second model, from another provider where possible, has reviewed. Nothing
 here has been refereed by a person. Counted from the status cells of `dag.md`: 125 rows, of which
-44 `accepted`, 23 `draft`, 36 `open`, 10 `input` and 9 merged into other rows.
+44 `accepted`, 23 `draft`, 36 `open`, 10 `input`, 9 merged into other rows, and three others
+(`rb-numerics`, code, `done`; `sy-dh`, both candidates decided and the wish open; one
+cross-reference row).
 
 - **The rebit (one real qubit) is finished.** Pure states are a circle, states a disc, and the
   roof is the lower hull of a curve drawn over the circle. Twelve accepted nodes (`nodes/rb-*.md`),
@@ -35,7 +37,8 @@ here has been refereed by a person. Counted from the status cells of `dag.md`: 1
   review (`al-grid`, `al-entropic` and `al-flow` among them).
 - **The qubit** (pure states a sphere, states a ball): two nodes accepted, three drafts, four not
   started.
-- **The algorithm** (`nodes/al-*.md`, 2026-12-10): four accepted nodes and three drafts. Intervals for the
+- **The algorithm** (`nodes/al-*.md`, 2026-12-10): four accepted nodes and six drafts, three of
+  them counted with the general case above. Intervals for the
   entanglement of formation at local dimension 20 are validated in double precision, not
   certified; for a generic full-rank state the interval is still wide.
 - **Many copies as a lattice** (`nodes/mc-*.md`): eight accepted nodes and one draft.

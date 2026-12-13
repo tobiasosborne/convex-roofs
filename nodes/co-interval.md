@@ -122,7 +122,7 @@ The architecture of a two-sided interval for a roof from many symmetric copies i
 Gühne and Rico (arXiv:2610.37785): a lower bound from the fixed-marginal symmetric programme,
 their Eq. (17), with a polynomial below the entropy for `E_F`, their Eq. (22); an upper bound
 from a decomposition extracted from the optimiser (their Result 4) and repaired to mean exactly
-`ρ` (their Eq. (21)). Their grid error `ϵ` in Eq. (22) "is estimated from the polynomial
+`ρ` (their Eq. (21)). Their grid error `ϵ` of the finite-grid form, Eq. (23) and Result 5, "is estimated from the polynomial
 returned by the solver" (their App. F 1), so their bounds rest on solver output. The
 polynomial case is Tóth, Moroder and Gühne (arXiv:1409.3806), Eq. (10). Not found in the
 sources read (a partial search, `explore/prior-art/LEDGER.md`, section 4): an interval for `E_F`
