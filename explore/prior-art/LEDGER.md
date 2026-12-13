@@ -125,3 +125,31 @@ did not find is that reading stated for a general cost or for the entanglement o
 chain from measures through bosons to the functional in one place, its use for an interval valid
 by proof, and the lattice reading of many copies. "As far as I could find" is the strongest
 honest wording.
+
+## 7. Corrections from the workers who carried this into the documents (2026-12-13)
+
+Found by the four Opus workers of `waves/introduction-01.md` while reading the sources again.
+
+1. **Tóth-Pitrik's scope is narrower than "the variance cost" may suggest.** The `1/N` statement
+   is for the ferromagnetic sign (cost `-⟨h⟩²`) and for one-particle states that arise from
+   ground states. It does not cover a cost of the opposite sign, such as the `+Z⊗Z` example of
+   `rb-bosons` Statement 6 (worker B).
+2. **The entanglement of formation in van Cleemput-Gühne-Rico** is their Result 5; Result 1 is
+   the convergence of the polynomial bound (worker A). Section 1 above cites only Result 1.
+3. **Three "not cited" remarks of the readers were wrong.** Gour-Friedland was already cited in
+   `manycopy/paper.md` and `mc-fluct` (worker C); Sanyal-Sottile-Sturmfels, Bohnet-Waldraff et
+   al. (2016), Eckert et al. and Tura et al. were already among the sources of `rebit/paper.md`.
+   What was missing there was the 2017 paper on the truncated moment problem and Caves-Fuchs-
+   Rungta.
+4. **"Liebert et al. 2021, Thm 9"** is Liebert, Castillo, Labbé and Schilling (arXiv:2106.03918),
+   Thm 9, Eq. (32), not Liebert-Schilling (arXiv:2010.06634) (workers A and D).
+5. **Not confirmed again, so not cited in the nodes:** the v1 wording "symmetric (bosonic)
+   subspace" of Tóth-Pitrik (only the scratch copy has it); whether Borsoni leaves the dual open;
+   the sentence from Liebert's thesis (worker D did not re-read it; the advisor's check in
+   section 2 stands).
+6. **A derivation, not a citation** (worker D, unreviewed): Tóth-Pitrik's argument (S67) to
+   (S73) appears to need only a permutation-invariant state, which would give a bound
+   `(1 − 1/N) F_Q/4` for every `ρ`, beside the constant of `rf-fisher`. Recorded in
+   `nodes/nv-novelty.md` as the worker's own; no statement was changed.
+7. **Local copies still missing:** 116 folders that `refs/README.md` lists are absent in this
+   checkout, among them the introduction's [9] to [14] and Wootters 1998 [3].

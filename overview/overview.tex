@@ -3,6 +3,7 @@
 \usepackage{amsmath,amssymb,amsthm,bm}
 \usepackage[margin=1in]{geometry}
 \usepackage{microtype,enumitem,booktabs,array}
+\usepackage{cite}
 \usepackage[hidelinks]{hyperref}
 \input{../nodes/macros}
 \input{example-numbers}
@@ -15,12 +16,78 @@
 % Numerical illustration computed by overview/example.py
 \newcommand{\numl}{(numerical, \texttt{example.py})}
 \newcommand{\placeholder}[2]{\par\medskip\noindent\fbox{\parbox{0.96\textwidth}{\small
-  \textbf{Place kept for wave 3: #1.}\ #2}}\par\medskip}
+  \textbf{Place kept for a later revision: #1.}\ #2}}\par\medskip}
 \title{The entanglement of formation from four points of view\\[2pt]
-\large Overview, version 0}
-\author{}\date{8 December 2026, wave 3 (written from the fifteen nodes accepted in wave 2;
-to be revised once at the end of wave 3)}
+\large Overview, version 1}
+\author{}\date{13 December 2026. The introduction is the author's. The four views were written on
+8 December 2026 from the fifteen nodes accepted in wave 2; on 13 December 2026 their statuses were
+brought up to \texttt{dag.md} and the prior work each view owes was added}
 \begin{document}\maketitle
+
+%% The introduction below is overview/introduction/revision.md, set in LaTeX by
+%% scratch/introduction-A/intro2tex.py. It is the author's text: do not edit it here.
+\section*{Introduction}
+
+Here is the story of this project.
+
+I started my PhD studies in applied mathematics. My project was focussed on free-surface problems in fluid mechanics largely because, at the time, this seemed like the most interesting area of mathematics studied at the University of Queensland. (It had to be mathematics because I didn't fulfil the prerequisites for a degree in physics, as I actively avoided experimental physics.) After a series of events (my supervisor left for another university), I ended up a waif and stray and was adopted by Gerard Milburn. As it happened, Michael Nielsen arrived at UQ soon after and accepted the role of supervisor for my remaining studies.
+
+Thus it was, towards the end of my PhD project, that I ended up working on entanglement measures. The reason is fairly simple: this was the hottest area in quantum information theory at the time, and many people said it was challenging. Overconfident and inexperienced, I immediately decided to work on what I perceived to be the most difficult problem, namely, calculating them. The entanglement measure du jour was the entanglement of formation~\cite{b1} and, although the pure-state case was completely settled~\cite{b2}, the mixed-state case was wildly difficult. The most consequential result in this space was the analytic formula of Bill Wootters for general two-qubit mixed-state entanglement~\cite{b3}.
+
+Full of arrogance, I threw myself at this problem and spent many days trying multiple approaches. It was already known at the time that a general, analytic, easy-to-compute formula was off the table, as the separability problem was NP-hard~\cite{b4,b5}. Nevertheless, one could imagine a variety of scenarios where progress might be made. One observation that seemed too important to ignore was that the space of pure states for qudits (and hence pairs thereof) is complex projective space, which is a central object in algebraic geometry. I was dying to somehow have a reason to combine algebraic or differential geometry with quantum information theory. This was the height of string theory, and Witten and coworkers were much in the media, celebrated for combining geometry with string theory. I wanted a bit of that.
+
+I had to admit, however, that the marriage wasn't perfect. My command of the mathematical foundations was clumsy and inexperienced and naive, and so it was hard for me to actually push the idea very far. Nevertheless, I gained some personal insight into the problem. I thought it was fascinating that the generalised Bloch sphere (the ``Poincaré sphere'') in higher dimensions was the common zero locus of a bunch of quadratic equations. Combine this with the simple observation that an entanglement measure like the entanglement of formation is a convex roof~\cite{b6,b7}: that is to say, its value at an interior point is the minimum average value achieved by the pure-state function over all convex combinations of pure boundary points whose barycentre is the point in question. This, in turn, is equivalent to computing the largest convex function over the full volume of the Poincaré sphere which agrees with a given function on the pure-state boundary.
+
+I noticed, and was convinced it was important, that one way to do this might be to take the set of all functions that vanished on the pure-state boundary (known as the ideal of the variety), add them to a given guess for the entanglement, and try to solve for the best linear combination that was still convex. This kind of worked, but my experiments were disappointing enough that I eventually gave up and discarded this line of attack. The results that I could find, such as they are, I recorded in the paper quant-ph/0402055~\cite{b8}. This was, in the end, a rather disheartening episode: the payoff was so minor versus my expectations that I felt burnt and was repelled from pursuing entanglement measures for a long time afterwards. This was also a period when the entanglement gold rush dried up, and most authors moved on to greener pastures. In my case, I moved to tensor networks, which have turned out, in the meantime, to be a very fertile area.
+
+Nevertheless, as the years passed, shadows and hints that somehow \emph{something} about my initial naive ideas was correct never left me. These flashbacks were most intense when I learnt about symplectic geometry (I volunteered to teach this subject as a way to force myself to learn it; the videos are \href{https://youtube.com/playlist?list=PLDfPUNusx1EoVnrQcCRishydtNBYU6A0c}{here}) and again when I learnt about the rigorous theory of mean-field limits~\cite{b9,b10,b11} and fluctuations~\cite{b12,b13} from Reinhard Werner around 2010–2015.
+
+By then entanglement theory was positively retro and hardly seemed worth revisiting, as all the excitement had moved to tensor networks.
+
+I never really expected to come back to my old PhD white whale. But then the summer of AI 2026 happened, and the extraordinary capabilities of frontier models kept improving and improving. So the other day I thought, why not? Fable 5.2 had been around for a while, and then Astra 6.3 was released: they are exceptionally capable models. With a little bit of quota left over, I revisited the problem of computing entanglement via the convex roof and explored what could be made of all those dormant thoughts. As it happens, a lot can still be made of these ideas. To my rather great personal satisfaction, it turns out you can use exactly the connections described above to understand convex roofs and also calculate them for somewhat nontrivial cases. In particular, the dream of an algorithm to compute the entanglement of formation and supply a lower- and upper-bound certificate was quite possible.
+
+This project is the result. Essentially all the ideas can be understood in terms of a very simple running example, that of two rebits in a state of rank two (in the worked example, a real mixture supported on the span of $|00\rangle$ and $|11\rangle$). Such a state lives on a single rebit, whose pure states form a circle and whose mixed states fill a disc, so here everything can be visualised, and the equations solved. The higher-dimensional situation is more intricate, but the main thing that breaks is easy to name. On the circle the moments of a probability measure form a Toeplitz matrix, and for a polynomial cost the positivity of that matrix settles everything. Already on the sphere of a single qubit the matrix that takes its place is exact only up to degree three, which is why we lose an easy bound. But the underlying structure is the same:
+
+(1) A convex decomposition of a density operator is equivalent to a probability distribution on the complex projective space $\mathbb{CP}^{d-1}$ (which is the space of all pure states of a quantum $d$-level system)~\cite{b14}. Our search space is thus nonnegative functions on $\mathbb{CP}^{d-1}$ whose barycentre is the density matrix in question. (If we are being rigorous, probability measures: the best ones turn out to sit on finitely many points.)
+
+(2) A pure-state entanglement measure is a function on $\mathbb{CP}^{d-1}$.
+
+(3) A convex roof (i.e., a mixed-state entanglement measure) is thus the minimum of the average pure-state entanglement over all probability distributions whose barycentre is the density matrix in question.
+
+(4) We can obtain a convex roof with an infinite-dimensional linear programme~\cite{b15}.
+
+(5) Convex duality furnishes lower bounds~\cite{b16,b17}.
+
+(6) The space of (square-integrable) functions on $\mathbb{CP}^{d-1}$ just happens to be isomorphic to a bosonic system, namely, a (0+1)-dimensional quantum field theory on $\mathbb{CP}^{d-1}$. To be precise, it is the part of a Fock space with two kinds of boson, one for the ket and one for the bra, in which the two come in equal numbers and no pair can annihilate.
+
+(7) Thus, our search space is also interpretable as a quantum field problem.
+
+(8) Indeed, this field problem turns out to be a bosonic density functional theory (DFT), of the kind in which the one-particle density matrix is held fixed~\cite{b18,b19}. The convex roof is what it gives in the limit of many bosons.
+
+(9) By studying this bosonic DFT, we also obtain insights from methods to minimise the energy of a fictitious system associated with the pure-state entanglement measure~\cite{b20}.
+
+An apology is in order. These ideas have been out there for some time, and I claim no real priority. Ensembles as probability measures with a given barycentre, and the convex roof as a minimum over them, are in Halvorson~\cite{b21} and Shirokov~\cite{b22}, and the dual of point (5) is already in Audenaert and Braunstein~\cite{b23}. The formula for the running example is that of Caves, Fuchs and Rungta for two rebits~\cite{b24}. Tóth, Moroder and Gühne~\cite{b20} wrote the roof of a polynomial as a minimum over symmetric states of many copies with one marginal held fixed, and van Cleemput, Gühne and Rico~\cite{b25} have just extended this to the entanglement of formation, which is in essence how the lower bounds here are built. Neither paper reads the problem as one of bosons with a fixed one-particle density matrix. The closest I know to that reading is Tóth and Pitrik~\cite{b26}, who show for one cost (the variance, whose roof is the quantum Fisher information) that the lowest energy at a fixed one-particle state tends to the roof, with an error of order $1/N$. Benavides-Riveros and coauthors~\cite{b18} find the same limit for a model with two modes, without calling it a roof, and Cotar, Friesecke and Pass~\cite{b27} proved the classical version in full. The synthesis is fascinating to me still and, I think, novel: as far as I could find, the chain from measures through bosons to a density functional has not been written down for a general cost, nor for the entanglement of formation, nor used to compute it with certificates. I would be glad to be corrected.
+
+We have just entered an era where proof generation is trivial, where LLMs are capable of truly creative work. In this new reality we have a new challenge, that of \emph{understanding} and communicating understanding. What drew me back was the desire to understand this project on my terms in the language familiar to me. The references below demonstrate that the ideas and results were already there, but in a piecemeal fashion hard for me to process. If my understanding isn't a great fit for the reader, that is ok, but maybe there are some out there who might get some value out of this.
+
+\paragraph{The nine points in this text.}
+The text that follows carries out the introduction's nine points for one state, in the notation
+of \texttt{dictionary.tex}. Its running example (Section~\ref{sec:example}) is the introduction's:
+$\rho_s$ is a real state of two qubits of rank two, supported on the span of $\ket{00}$ and
+$\ket{11}$, so it is a state of one logical rebit, and its entanglement of formation is given by
+the two-rebit formula of Caves, Fuchs and Rungta~\cite{b24}. The first view
+(Section~\ref{sec:prob}) is points (1) to (5): a way of mixing is a probability law on pure states
+(1), the cost is a function on pure states (2), the roof is the least mean cost (3), a linear
+programme (4) whose dual gives lower bounds (5). The second view (Section~\ref{sec:bose}) is points
+(6) to (8): functions on pure states are observables of many bosons (6, 7), and the roof is the
+lowest energy of bosons at a fixed one-particle density matrix, reached as the number of bosons
+grows (8). Each of those lowest energies is a computable lower bound; that is the part of point
+(9) that this text carries out. The fourth view (Section~\ref{sec:anal}) reads point (3) as a
+convex function and asks which equation it solves. The third view (Section~\ref{sec:symp}), a
+phase space with $\hbar=1/N$, is not one of the nine points, and it is the thinnest. Each view
+ends with a paragraph on prior work. Nothing in it claims more than the introduction's apology
+allows: every piece named there is in print, and what the searches behind it did not find is
+said in the introduction, in the author's words.
 
 \paragraph{How to read this text.}
 It explains one quantity, the entanglement of formation, in four ways, and says how the four
@@ -39,10 +106,13 @@ hand). They are floating-point numbers and are marked \emph{numerical}.
 
 Two of the four views rest on accepted theorems (Sections~\ref{sec:prob} and~\ref{sec:bose}).
 The phase-space view (Section~\ref{sec:symp}) is \textbf{the thinnest}: its accepted nodes
-compute no roof. The analysis view (Section~\ref{sec:anal}) has one accepted theorem and its
-other statements are being written now. Boxes mark the places that the revision at the end of
-wave~3 will fill. Statements inside a node are cited by their content, not by number, because
-the editing pass of wave~3 is reordering them.
+compute no roof. The analysis view (Section~\ref{sec:anal}) has two accepted theorems, the roof as
+the largest convex function and the equation it solves; its statements on cooling are drafts.
+Boxes mark the places that a later revision will fill. Statements inside a node are mostly cited
+by their content, not by number. The views were written on 8 December 2026; on 13 December 2026
+every status in them was checked against \texttt{dag.md}, and the statements accepted since then
+(\texttt{bo-limits}, \texttt{an-equation} and the sharpening of \texttt{bo-lastparticle}) are cited
+as accepted, in the words of their nodes.
 
 \section{The running example}\label{sec:example}
 
@@ -147,9 +217,8 @@ $r$ some cost needs all $r^2$ \nd{rf-duality}{fixed-average duality, and extreme
 count $r^2$}. Every optimal witness, shifted to $H=W+e(W)I_V$, satisfies
 $0\le(\max f)I_V-H\le(\osc f/\lambda_{\min})I_V$, where $\osc f=\max f-\min f$ and
 $\lambda_{\min}$ is the least nonzero eigenvalue of $\rho$, and this constant is attained
-\nd{rf-duality}{fixed-average duality}. The duality itself is known (Carrijo, Cardoso and
-Avelar, 2021, as recorded in the node); the contact characterisation and the sharp bound are
-the node's own.
+\nd{rf-duality}{fixed-average duality}. The duality is known, and so is half of the contact
+characterisation; see the paragraph on prior work at the end of this section.
 
 \emph{In the example} the witness is
 \[
@@ -177,8 +246,8 @@ entanglement entropy of a pure state is $F(c)$ with $F$ increasing and strictly 
 $\EF=F(\kappa)$, and the optimal preparations for formation are those carried by the contact
 rays of the concurrence witness with $c=\kappa$ \nd{rf-flat}{witness, contact rays and
 optimal ensembles}. The flatness of the concurrence roof and the value are Uhlmann's and
-Wootters'; the explicit witness, its full contact set and the list of all optimal laws are the
-node's. The same mechanism, a computed linear lower bound whose contact set carries a law of
+Wootters'; the node writes out the explicit witness, its full contact set and the list of
+all optimal laws. The same mechanism, a computed linear lower bound whose contact set carries a law of
 barycentre $\rho$, gives the closed form of the roof of every cost $y_B-y_A^2/y_C$ with $C>0$,
 and with it Yu's identity: the roof of the variance of an observable $A$ is a quarter of the
 quantum Fisher information \nd{rf-ratio}{a ratio and all its optimal preparations; variance and
@@ -229,6 +298,24 @@ measurement (the one in $\ket{00},\ket{11}$ above) explains $J(A|R)=1-\EF(\rho_s
 of it. For this family formation is additive, so $\EC(\rho_s)=\EF(\rho_s)=\exEF$ bits
 \lit{in-ecost}{Vidal--D\"ur--Cirac, Theorem and Example~1; Hayden--Horodecki--Terhal, Thm.~1}.
 
+\paragraph{Prior work.} Nothing in this view is new. Ensembles as probability measures with a
+given barycentre, not only finite ones, are in Halvorson~\cite{b21} (the sentence after his
+Eq.~(2)), whose Thm.~1 obtains such a measure from a measurement on the commutant, the partner's
+side; the roof as an infimum over all probability measures with barycentre $\rho$ is Shirokov's
+$\mu$-convex hull~\cite{b22}, Sec.~2.2, Eq.~(3). That the roof is the largest convex function
+equal to $f$ on pure states is Uhlmann's~\cite{b7}, Definition~3.2 and Proposition~3.5. The dual
+over witnesses is Audenaert and Braunstein's~\cite{b23}, Eqs.~(3) to~(5); their Proposition~1(a)
+says that every member of an optimal ensemble attains the conjugate function at an optimal
+witness, which is one half of the contact characterisation above. The same dual gives the
+quantitative witnesses of Eisert, Brand\~ao and Audenaert~\cite{b16}, Eqs.~(23), (25) and~(30), and
+the Legendre transform over pure states of G\"uhne, Reimpell and Werner~\cite{b17}, Eqs.~(7)
+and~(8). Carrijo, Cardoso and Avelar~\cite{b15} write the primal over finitely supported ensembles
+and the dual as a linear semi-infinite programme (their Eqs.~(2) to~(4)) and show that there is no
+duality gap (their Sec.~III\,A). The closed form \eqref{eq:ef} of the running example is the
+two-rebit formula of Caves, Fuchs and Rungta~\cite{b24}, Eqs.~(3.1) and~(3.2): on
+$\operatorname{span}\{\ket{00},\ket{11}\}$ one has $\Tr(\rho_s\,\sigma_y\otimes\sigma_y)=-s$, so their
+concurrence is $s$ and their Eq.~(3.1) is $F(s)$.
+
 \section{Second view: the lowest energy of many bosons}\label{sec:bose}
 
 \subsection{Functions on pure states are observables of many bosons}
@@ -267,7 +354,7 @@ for $H_N$ is the mean cost $\int f\,\dd\mu$. Hence, for a cost of degree $k\le N
 where $L_N^{\rm pol}$ is the same minimum over \emph{all} states of $N$ bosons with one-body
 density $\rho$ \nd{bo-lift}{the constrained search; hypotheses: $\rho$ with support $V$, $f$ of
 degree at most $k$, $1\le k\le N$}. (Exactness over condensate mixtures is T\'oth, Moroder and
-G\"uhne's, as the node records.) Both minima are dual to a one-body field $W$, a matrix chemical
+G\"uhne's~\cite{b20}, Eq.~(10).) Both minima are dual to a one-body field $W$, a matrix chemical
 potential that enforces the density:
 $L_N^{\rm pol}(f;\rho)=\max_W\{\Tr(W\rho)+\lambda_{\rm low}(H_N-\dG(W)/N)\}$, the roof being
 the same formula with the least eigenvalue replaced by the least value of the symbol, $e(W)$.
@@ -302,8 +389,10 @@ state with one-body density $\rho$ has two-body marginal within $\sqrt{r-1}/(N-1
 of a mixture of condensate pairs with exactly that density. The bound is attained by the qubit
 example above at every even $N$ \nd{bo-twobody}{the fixed-density two-particle bound and the
 two-body error}. Whether the factor $\sqrt{r-1}$ is attained for $r\ge3$ is open (stated in
-the node). Whether the error of last-particle rounding is linear in $k$ is \nyp{bo-lastparticle,
-new statement}{is being written by Astra in wave 3 (draft \texttt{nodes/bo-lastparticle-sharp.tex})}.
+the node). The error of last-particle rounding is in fact linear in $k$: for $1\le k\le N$,
+$\norm{\Gamma^{(k)}-\Gamma_k[\mu]}_1\le\min\{2,\,(2+\sqrt2)(r-1)k/N\}$, again with no
+$\lambda_{\min}$ \nd{bo-lastparticle}{the sharpening, Statement~4 of
+\texttt{nodes/bo-lastparticle-sharp.tex}}; its best coefficient is open.
 
 \emph{In the example}, for the tangle at $\rho_s$: $t(K_2)=\extK$ \numl, so the gap is at most
 $1/(N-1)$. The computed levels are \numl:
@@ -370,17 +459,20 @@ proved bound, best $k$ (\texttt{bo-formation}) & \exBSii & \exBSviii & \exBSxxxi
 The levels rise to $\EF(\rho_s)=\exEF$. The proved bound says nothing (it exceeds $\EF$ itself)
 until $N=\exNnonvac$ \numl; the computed gap falls below a tenth of $\EF$ by $N=\exNtenpc$.
 The computed gap behaves like a constant times $\log_2N/N$, and the constant is still drifting
-down at $N=\exNform$. That the true order is $\log N/N$ is \nyp{bo-rate}{is being written by
-Astra in wave 3 (dag: open)}.
+down at $N=\exNform$. That the true order is $\log N/N$ is \nyp{bo-rate}{status draft in
+\texttt{dag.md}}.
 
 \subsection{Where this picture stops: the cost}
 The cost $\EC$ concerns many copies of $\rho$, so a second index enters: one boson would carry
-a block of $n$ copies. The expected statement is
+a block of $n$ copies. Then
 $\EC(\rho)=\lim_n\frac1n\lim_NL_N^S(\rho^{\otimes n})$, while at fixed $N$,
-$L_N^S(\rho^{\otimes n})/n\le\log_2(N!)/(2Nn)\to0$: the two limits do not commute, and the
-bosons must be exponentially many in the number of copies. All of this is \nyp{bo-limits}{is
-being written in wave 3 (dag: open; vital; a draft is in \texttt{nodes/bo-limits.tex})}. What is
-accepted is negative and precise: $n$ copies of a purification are a condensate only by
+$L_N^S(\rho^{\otimes n})/n\le\log_2(N!)/(2Nn)\to0$: the two limits agree exactly when
+$\EC(\rho)=0$ \nd{bo-limits}{Statement~2, cost is formation of a block, and the two limits do not
+commute; hypothesis: finite dimensions}. If the levels at $N(n)$ bosons recover the cost, then
+$\liminf_n\log_2N(n)/n\ge2\EC(\rho)$, so for $\EC(\rho)>0$ the bosons must be exponentially many
+in the number of copies; an explicit sufficient number of bosons, with its error, is in the same
+statement \nd{bo-limits}{Statement~4, how many bosons are needed}. The other half is negative and
+precise: $n$ copies of a purification are a condensate only by
 relabelling, since exchange symmetry gives no access to the separate references; measurements on
 the references whose rank-one effects are each unchanged by permuting the copies cannot be
 complete from three copies on, for a reference of rank at least two;
@@ -388,9 +480,28 @@ and reading a permutation sector first costs extra, $k(1-\sum_it_i^2)$ bits for 
 a classically correlated source with letter weights $t_i$ \nd{sh-reference}{research note,
 answer to question (j) and the symmetry obstruction; reading a sector first}. The natural
 statement of cost found so far is the environment's one of Section~\ref{sec:prob}.
-\placeholder{\texttt{bo-limits}}{If accepted: the iterated-limit formula for $\EC$, the fixed-$N$
-cap, the pure crossover $\min(S,a/2)$ when $\log_2N/n\to a$, and a sufficient number of bosons;
-with the running example's cost $\EC(\rho_s)=\exEF$ as the check.}
+
+\paragraph{Prior work.} The exactness of the level over mixtures of condensates is T\'oth, Moroder
+and G\"uhne's~\cite{b20}, Eq.~(10): the roof of a polynomial cost is the least value of a linear
+function over symmetric, fully separable states of $N$ copies whose one-copy marginal is $\rho$.
+Van Cleemput, G\"uhne and Rico~\cite{b25} relax this to a semidefinite programme over
+Bose-symmetric states of $k$ copies with the one-copy marginal fixed and positive partial
+transposes (their Eq.~(17)), show that it converges to the roof (their Result~1), and extend the
+hierarchy to the entanglement of formation (their Result~5). Neither paper reads the problem as
+one of bosons with a fixed one-particle density matrix. That reading, with the lowest energy at a
+fixed one-particle state tending to the roof with an error of order $1/N$, is in T\'oth and
+Pitrik~\cite{b26} for one cost, the variance, whose roof is a quarter of the quantum Fisher
+information (their Supplement SM4, Eqs.~(S74) and~(S75)). For the two-mode Bose--Hubbard dimer,
+Benavides-Riveros, Wolff, Marques and Schilling~\cite{b18}, App.~B\,2, Eqs.~(B9) to~(B11), find
+that the ensemble functional, divided by $N^2$, has a large-$N$ limit that does not depend on the
+off-diagonal entry of the one-particle density matrix, and that the pure and ensemble functionals
+coincide as $N\to\infty$;
+their one-particle states form a disc and the condensates its rim, and they do not speak of a
+roof. Liebert and Schilling~\cite{b19} set up the functional theory of bosons at a fixed
+one-particle density matrix (their Eqs.~(1) to~(3)). The classical version is Cotar, Friesecke and
+Pass's~\cite{b27}: the $N$-body optimal transport problem at a fixed one-body marginal tends to the
+infinite-body one (their Thm.~1.2, Eq.~(1.20)), which is a minimum over mixtures of products with
+that marginal (their Thm.~2.6, Eq.~(2.6)).
 
 \section{Third view: a phase space with $\hbar=1/N$}\label{sec:symp}
 
@@ -407,8 +518,8 @@ $1/N$: $[\dG(A)/N,\dG(B)/N]=\dG([A,B])/N^2$. In a condensate the average $\dG(A)
 $y_A(z)$ and variance $\Var_P(A)/N$; two condensates overlap as $(1-\operatorname{dist}^2)^N$;
 near a fixed ray the condensates become the coherent states of harmonic oscillators (their
 minimum-uncertainty states). The phase space is
-the set of pure states and $\hbar_{\rm eff}=1/N$. All of this is \nyp{bo-hbar}{is being written
-in wave 3 (dag: open; a draft is in \texttt{nodes/bo-hbar.tex})}. In that language the roof of
+the set of pure states and $\hbar_{\rm eff}=1/N$. All of this is \nyp{bo-hbar}{status draft in
+\texttt{dag.md}: round~1 found fixes needed, round~2 written, not yet re-reviewed}. In that language the roof of
 Section~\ref{sec:prob} is a classical problem (a measure on phase space with prescribed averages
 of the coordinates $y_A$), and the bosonic levels of Section~\ref{sec:bose} are its quantisation,
 the gap of order $1/N$ being a quantum correction of order $\hbar_{\rm eff}$; this reading is an
@@ -494,18 +605,28 @@ it is not yet stated in a node.) So at every interior state $u$ is affine along 
 its matrix of second derivatives, wherever it exists, has a zero eigenvalue.
 
 \subsection{The equation the roof solves}
-That is the general rule one expects: at every state $\sigma$ of rank at least two, the roof is
+That is the general rule: at every state $\sigma$ of rank at least two, the roof is
 affine along a segment through $\sigma$ inside the face of $\sigma$ (the states with the same
 support), so the smallest eigenvalue of its second derivative vanishes, $\lambda_{\rm
 low}(D^2u)=0$, in a sense that does not need derivatives (test functions touching from below or
 above); and the roof is the only continuous function equal to $f$ on pure states that solves this
 equation on every face of rank at least two; for $d\ge3$ the full-rank states alone do not
-determine it. This is \nyp{an-equation}{is being written in wave 3 (dag: open; vital; a draft is
-in \texttt{nodes/an-equation.tex})}.
-\placeholder{\texttt{an-equation}}{If accepted: the face equation, uniqueness, the qutrit example
-where full rank is not enough, and the form without derivatives (convex, equal to $f$ on pure
-states, affine on a segment through every state of rank at least two). For the example: $u$
-above, affine along the vertical chords.}
+determine it \nd{an-equation}{Statements~1 and~3; hypotheses: all states on $\C^d$, $2\le
+d<\infty$, and $f$ real and continuous on the rays}. The same node states the form without
+derivatives: the roof is the only continuous function that equals $f$ on pure states, is convex,
+and makes every state of rank at least two the midpoint of a segment of states, of positive
+length, on which it is affine \nd{an-equation}{Statement~4}.
+In the example, $u$ above is affine along the vertical chords.
+
+\paragraph{Prior work.} That the roof is the largest convex function equal to $f$ on pure states
+is Uhlmann's~\cite{b7}, Definition~3.2 and Proposition~3.5. That the convex envelope of boundary
+values solves $\lambda_1[u]=0$, the smallest eigenvalue of the Hessian, in the sense of touching
+test functions, is the starting point of Oberman and Silvestre~\cite{b28} (the equation (PDE) of
+their introduction), and their Thm.~3.2 is the geometric fact behind it: the contact set of a
+supporting plane at an interior point is convex and contains a segment from that point to the
+boundary. They treat one domain with prescribed boundary values; on states the boundary of a face
+is made of faces of lower rank, which is why \texttt{an-equation} imposes the equation face by
+face.
 
 \subsection{Cooling}
 Add a temperature $\tau>0$ (a parameter of the algorithm, not a physical temperature) and
@@ -517,8 +638,8 @@ $\propto\exp(-(f-y_{W_\tau})/\tau)$ with a field $W_\tau$ fitted so that the bar
 $\rho$; $\roof_\tau$ should be smooth and decrease to $\roof_f$ as $\tau\to0$ at an explicit rate,
 and a path in $\tau$ should carry the uniform law to optimal ones. The existence and uniqueness of
 the fitted field, the bound on $\roof_\tau-\roof_f$ and the path are \nyp{an-fieldfit,
-\texttt{al-entropic}, \texttt{al-flow}}{are being written in wave 3 (dag: open; drafts of
-\texttt{an-fieldfit} and \texttt{al-flow} are in \texttt{nodes/})}. What is accepted is the case
+\texttt{al-entropic}, \texttt{al-flow}}{all three with status draft in \texttt{dag.md};
+\texttt{al-entropic} and \texttt{al-flow} finished for review, not yet reviewed}. What is accepted is the case
 $f=0$ at a state that is already the barycentre of some Gibbs law $\pi_K$: there $\pi_K$ is the
 unique law of largest entropy \nd{bo-freebose}{classical limit of the whole state}; that every
 state of full rank is such a barycentre is part of \texttt{an-fieldfit}.
@@ -566,8 +687,8 @@ least mean entanglement, attained (\texttt{rf-duality}); $nS(\rho_A)-J(A^n|R^n)$
 $\lim_NL_N^S=\sup_NL_N^S$ (\texttt{bo-formation}); a polynomial cost: least energy of condensate
 mixtures (\texttt{bo-lift}) &
 not yet (\texttt{bo-hbar}; exploration) &
-largest convex function below the entropy (\texttt{rf-duality}); its equation: not yet
-(\texttt{an-equation})\\
+largest convex function below the entropy (\texttt{rf-duality}); its equation
+$\lambda_{\rm low}(D^2u)=0$ on every face (\texttt{an-equation})\\
 The witness $W$ &
 dual variable; the affine lower bound $y_W+e(W)$ (\texttt{rf-duality}) &
 one-body field, Lagrange multiplier of the density (\texttt{bo-lift}) &
@@ -581,10 +702,10 @@ at finite $N$ the minimisers need not be condensate mixtures (example: \texttt{b
 with exact mean (\texttt{bo-lastparticle}) &
 minima of $f-y_W$ on the sphere (\texttt{rf-duality}); coherent states near them: not yet
 (\texttt{bo-hbar}) &
-segments where the roof is affine: not yet (\texttt{an-equation}); limits of cooling: not yet
+segments where the roof is affine (\texttt{an-equation}); limits of cooling: not yet
 (\texttt{al-entropic})\\
 Corrections &
---- &
+(none) &
 gap $\le t(K_2)/(N-1)$, attained (\texttt{bo-twobody}, \texttt{bo-gap}); formation bound
 (\texttt{bo-formation}); order $\log N/N$: not yet (\texttt{bo-rate}) &
 free bosons within $(r\Delta_K+\Delta_K^2/8)/(2N)$ (\texttt{bo-freebose}); $\hbar=1/N$: not yet
@@ -593,10 +714,10 @@ temperature $\tau$: not yet (\texttt{al-entropic})\\
 Cost $\EC$ &
 $S(\rho_A)-C_{\rm cr}^{R\to A}$ (Lit.\ \texttt{in-ecost}, Koashi--Winter, via
 \texttt{sh-reference}) &
-no literal Bose system (\texttt{sh-reference}); two limits that do not commute: not yet
+no literal Bose system (\texttt{sh-reference}); two limits that do not commute
 (\texttt{bo-limits}) &
---- &
----\\
+(none) &
+(none)\\
 Example $\rho_s$ &
 $\EF=F(s)=\exEF$, unique optimal pair of rays (\texttt{rf-flat}) &
 $L_N^S\uparrow\exEF$; tangle levels $\uparrow s^2$ (numerical) &
@@ -616,40 +737,74 @@ the views add to each other is so far this: the bosonic view turns the roof into
 computable lower bounds that converge (\texttt{bo-lift}, \texttt{bo-formation}); the probability
 view gives the exact answer when a flat law exists (\texttt{rf-flat}, \texttt{rf-ratio}); the
 phase-space view gives upper bounds from random frames and from the laws of free bosons
-(\texttt{sy-count}, \texttt{bo-freebose}), and computes no roof; the analysis view promises the equation and the
-cooling, not yet proved.
+(\texttt{sy-count}, \texttt{bo-freebose}), and computes no roof; the analysis view gives the
+equation the roof solves (\texttt{an-equation}), while the cooling is not yet proved.
 
 \section{What is not yet proved}\label{sec:open}
 Every statement of this text marked ``not yet proved'', with the node meant to prove it and its
-status in \texttt{dag.md} on 8 December 2026:
+status in \texttt{dag.md} on 13 December 2026. Three items of the list of 8 December have been
+accepted since and are cited above as accepted: the cost as an iterated limit and the number of
+bosons it needs (\texttt{bo-limits}), the error linear in $k$ for last-particle rounding (the
+sharpening of \texttt{bo-lastparticle}), and the face equation with its uniqueness
+(\texttt{an-equation}).
 \begin{enumerate}[leftmargin=2em,itemsep=1pt]
-\item $\EC(\rho)=\lim_n\frac1n\lim_NL_N^S(\rho^{\otimes n})$; the fixed-$N$ cap
-$\log_2(N!)/(2Nn)$; the two limits do not commute; how many bosons are needed: \texttt{bo-limits},
-open (vital; draft file exists).
-\item The order $\log N/N$ of $\EF-L_N^S$: \texttt{bo-rate}, open (author Astra).
-\item An error linear in $k$ for last-particle rounding: new statement of
-\texttt{bo-lastparticle}, being written (author Astra).
+\item The order $\log N/N$ of $\EF-L_N^S$: \texttt{bo-rate}, draft.
 \item The phase-space structure: commutators of order $1/N$, condensate variance $\Var_P(A)/N$,
 overlap $(1-\operatorname{dist}^2)^N$, coherent states, $\hbar_{\rm eff}=1/N$: \texttt{bo-hbar},
-open (draft file exists).
-\item The face equation $\lambda_{\rm low}(D^2u)=0$ and uniqueness: \texttt{an-equation}, open
-(vital; draft file exists).
+draft (round~1 found fixes needed; round~2 written, not yet re-reviewed).
 \item The fitted Gibbs density, the smoothed roof and its second derivative:
-\texttt{an-fieldfit} and \texttt{an-curvature}, open.
-\item The bound on $\roof_\tau-\roof_f$ and the limit of cooling: \texttt{al-entropic}, open.
-\item The reweighting path and its excess cost: \texttt{al-flow}, open (draft file exists).
+\texttt{an-fieldfit} and \texttt{an-curvature}, draft.
+\item The bound on $\roof_\tau-\roof_f$ and the limit of cooling: \texttt{al-entropic}, draft,
+finished for review, not yet reviewed.
+\item The reweighting path and its excess cost: \texttt{al-flow}, draft, finished for review, not
+yet reviewed.
 \item The concurrence $\kappa=\sqrt{x^2+y^2}$ on the whole logical ball (used in
 Section~\ref{sec:anal}): our reading of \texttt{rf-flat}, numerical only, in no node.
 \item The diagonal form of $M_N$ on $\operatorname{span}\{\ket{00},\ket{11}\}$ and its counting
 formula (used to compute the example): \texttt{bo-twoqubit}, open; checked by brute force for
 $N\le8$.
 \item A use of the Duistermaat--Heckman theorem that does real work: the user's wish,
-\texttt{sy-dh}, open; the exploration of wave 3 is looking.
+\texttt{sy-dh}; both candidates are decided and neither uses the theorem as a proof step, so the
+wish stays open.
 \end{enumerate}
 Every number of the example is floating-point output of \texttt{overview/example.py}, run from
 the repository root with
 \[\texttt{bin/light -{}- .venv/bin/python overview/example.py}\]
 and logged with its grid sizes, seeds and tolerances in \texttt{overview/example.txt}. None is
 certified in the sense of rule~6 of \texttt{CLAUDE.md}.
+
+%% References 1 to 27 are those of the introduction, with the author's details verbatim
+%% (overview/introduction/revision.md); 28 is cited by the views only.
+\begin{thebibliography}{99}
+\bibitem{b1} C. H. Bennett, D. P. DiVincenzo, J. A. Smolin and W. K. Wootters, ``Mixed-state entanglement and quantum error correction'', \emph{Phys. Rev. A} \textbf{54}, 3824–3851 (1996), arXiv:quant-ph/9604024.
+\bibitem{b2} C. H. Bennett, H. J. Bernstein, S. Popescu and B. Schumacher, ``Concentrating partial entanglement by local operations'', \emph{Phys. Rev. A} \textbf{53}, 2046–2052 (1996), arXiv:quant-ph/9511030.
+\bibitem{b3} W. K. Wootters, ``Entanglement of formation of an arbitrary state of two qubits'', \emph{Phys. Rev. Lett.} \textbf{80}, 2245–2248 (1998), arXiv:quant-ph/9709029.
+\bibitem{b4} L. Gurvits, ``Quantum matching theory (with new complexity theoretic, combinatorial and topological insights on the nature of the quantum entanglement)'', arXiv:quant-ph/0201022 (2002).
+\bibitem{b5} L. Gurvits, ``Classical deterministic complexity of Edmonds' problem and quantum entanglement'', in \emph{Proceedings of the Thirty-Fifth Annual ACM Symposium on Theory of Computing}, pp. 10–19 (2003), arXiv:quant-ph/0303055.
+\bibitem{b6} A. Uhlmann, ``Entropy and optimal decompositions of states relative to a maximal commutative subalgebra'', \emph{Open Syst. Inf. Dyn.} \textbf{5}, 209–228 (1998), arXiv:quant-ph/9704017.
+\bibitem{b7} A. Uhlmann, ``Roofs and convexity'', \emph{Entropy} \textbf{12}, 1799–1832 (2010), arXiv:1108.3218.
+\bibitem{b8} T. J. Osborne, ``Convex hulls of varieties and entanglement measures based on the roof construction'', \emph{Quantum Inf. Comput.} \textbf{7}, 209–227 (2007), arXiv:quant-ph/0402055.
+\bibitem{b9} G. A. Raggio and R. F. Werner, ``Quantum statistical mechanics of general mean field systems'', \emph{Helv. Phys. Acta} \textbf{62}, 980–1003 (1989).
+\bibitem{b10} N. G. Duffield and R. F. Werner, ``Local dynamics of mean-field quantum systems'', \emph{Helv. Phys. Acta} \textbf{65}, 1016–1054 (1992).
+\bibitem{b11} R. F. Werner, ``Large deviations and mean-field quantum systems'', in \emph{Quantum Probability and Related Topics}, pp. 349–381 (World Scientific, 1992).
+\bibitem{b12} D. Goderis, A. Verbeure and P. Vets, ``Non-commutative central limits'', \emph{Probab. Theory Related Fields} \textbf{82}, 527–544 (1989).
+\bibitem{b13} M. Keyl, J. Kiukas and R. F. Werner, ``Schwartz operators'', \emph{Rev. Math. Phys.} \textbf{28}, 1630001 (2016), arXiv:1503.04086.
+\bibitem{b14} L. P. Hughston, R. Jozsa and W. K. Wootters, ``A complete classification of quantum ensembles having a given density matrix'', \emph{Phys. Lett. A} \textbf{183}, 14–18 (1993).
+\bibitem{b15} T. M. Carrijo, W. B. Cardoso and A. T. Avelar, ``Linear semi-infinite programming approach for entanglement quantification'', \emph{Phys. Rev. A} \textbf{104}, 022413 (2021), arXiv:2007.13818.
+\bibitem{b16} J. Eisert, F. G. S. L. Brandão and K. M. R. Audenaert, ``Quantitative entanglement witnesses'', \emph{New J. Phys.} \textbf{9}, 46 (2007), arXiv:quant-ph/0607167.
+\bibitem{b17} O. Gühne, M. Reimpell and R. F. Werner, ``Estimating entanglement measures in experiments'', \emph{Phys. Rev. Lett.} \textbf{98}, 110502 (2007), arXiv:quant-ph/0607163.
+\bibitem{b18} C. L. Benavides-Riveros, J. Wolff, M. A. L. Marques and C. Schilling, ``Reduced density matrix functional theory for bosons'', \emph{Phys. Rev. Lett.} \textbf{124}, 180603 (2020), arXiv:2002.06943.
+\bibitem{b19} J. Liebert and C. Schilling, ``Functional theory for Bose-Einstein condensates'', \emph{Phys. Rev. Research} \textbf{3}, 013282 (2021), arXiv:2010.06634.
+\bibitem{b20} G. Tóth, T. Moroder and O. Gühne, ``Evaluating convex roof entanglement measures'', \emph{Phys. Rev. Lett.} \textbf{114}, 160501 (2015), arXiv:1409.3806.
+\bibitem{b21} H. Halvorson, ``Remote preparation of arbitrary ensembles and quantum bit commitment'', \emph{J. Math. Phys.} \textbf{45}, 4920–4931 (2004), arXiv:quant-ph/0310001.
+\bibitem{b22} M. E. Shirokov, ``On properties of the space of quantum states and their application to the construction of entanglement monotones'', \emph{Izv. Math.} \textbf{74}, 849–882 (2010), arXiv:0804.1515.
+\bibitem{b23} K. M. R. Audenaert and S. L. Braunstein, ``On strong superadditivity of the entanglement of formation'', \emph{Commun. Math. Phys.} \textbf{246}, 443–452 (2004), arXiv:quant-ph/0303045.
+\bibitem{b24} C. M. Caves, C. A. Fuchs and P. Rungta, ``Entanglement of formation of an arbitrary state of two rebits'', \emph{Found. Phys. Lett.} \textbf{14}, 199–212 (2001), arXiv:quant-ph/0009063.
+\bibitem{b25} A. van Cleemput, O. Gühne and A. Rico, ``Entanglement measures and LOCC conversion criteria from Schur-Weyl duality'', arXiv:2610.37785 (2026).
+\bibitem{b26} G. Tóth and J. Pitrik, ``Quantum Fisher information and separable energy minima in spin systems'', arXiv:2605.03022 (2026).
+\bibitem{b27} C. Cotar, G. Friesecke and B. Pass, ``Infinite-body optimal transport with Coulomb cost'', \emph{Calc. Var. Partial Differ. Equ.} \textbf{54}, 717–742 (2015), arXiv:1307.6540.
+\bibitem{b28} A. M. Oberman and L. Silvestre, ``The Dirichlet problem for the convex envelope'',
+\emph{Trans. Amer. Math. Soc.} \textbf{363}, 5871--5886 (2011), arXiv:1007.0773.
+\end{thebibliography}
 
 \end{document}

@@ -3,13 +3,33 @@ title: "Convex roofs on a circle"
 subtitle: "The whole project on one rebit, in five pictures"
 pagetitle: "Roofs on a circle"
 docnumber: "CR 8"
-version: "1.3"
-date: "2026-12-09 (wave 4, every node accepted)"
+version: "1.4"
+date: "2026-12-13 (v1.4: the introduction and prior work added; no statement changed)"
 ---
 
 A *rebit* is a qubit with real amplitudes: its states fill a disc, its pure states form the rim,
 and every question about convex roofs can be drawn. Each picture below is drawn from computed data
 in `runs/rebit/`. Every statement below is marked **accepted**; one not yet reviewed would say so.
+
+The rebit is the running example of the project's introduction (`overview/introduction/revision.md`),
+which says:
+
+> Essentially all the ideas can be understood in terms of a very simple running example, that of
+> two rebits in a state of rank two (in the worked example, a real mixture supported on the span
+> of $|00\rangle$ and $|11\rangle$). Such a state lives on a single rebit, whose pure states form a
+> circle and whose mixed states fill a disc, so here everything can be visualised, and the
+> equations solved.
+
+Of the nine points in which the introduction states the structure of the project, this summary
+draws points (1) to (5) on the circle: a way of mixing is a probability measure on the circle, a
+cost is a function on it, the roof is the cheapest average, the linear programme is one small
+semidefinite programme, and its dual is a plane under the curve. The boson points (6) to (8) are in
+the long version, `rebit/paper.md`. Much of what is drawn here is in print; of the running example the
+introduction's apology says:
+
+> The formula for the running example is that of Caves, Fuchs and Rungta for two rebits [24].
+
+([24] is the introduction's numbering.) The other sources are cited where they are used.
 
 ![One state $m=0.35+0.2i$ (ring), mixed three ways; on each disc $z$ is to the right and $x$ up. Left: from two pure states (dots) on a chord through $m$. Middle: from three. Right: from a continuous spread over the circle, drawn as a comb whose length is the density. The printed numbers are weights: they add up to 1 and their weighted mean approximates $m$.](figures/ensembles.svg){#fig-ensembles}
 
@@ -56,7 +76,9 @@ $$
 \qquad [\mathbb T_k(c)]_{jl}=c_{l-j},
 $$
 so the $(k+1)\times(k+1)$ matrix $\mathbb T_k(c)$, constant along its diagonals, is positive
-semidefinite; a classical theorem (Carathéodory–Toeplitz) says this is also enough. Hence the roof
+semidefinite; a classical theorem (Carathéodory–Toeplitz) says this is also enough, and in convex
+geometry the hull of a trigonometric curve is described by this matrix (Sanyal, Sottile and
+Sturmfels, *Orbitopes*, Theorem 5.2 and Corollary 5.3). Hence the roof
 is **one semidefinite programme of size $k+1$**, exact: minimise $\sum_\ell\hat f_\ell c_\ell$ over
 $c_1=m$ and $\mathbb T_k(c)\succeq0$. For $f=\cos^2\theta$ it gives $R_f=z^2$, constant on each chord
 $z=\text{const}$ ([rb-closed]{.node}, **accepted**).
@@ -92,7 +114,9 @@ As $\theta$ and $\pi-\theta$ cost the same, $f=F(|\sin\theta|)$ with $F$ convex 
 $F(|x|)$ is convex, equals $f$ on the rim, bounds every ensemble from below (Jensen), and the ends
 of the chord $x=\text{const}$ through $m$ attain it. Complex ensembles do no better. This is
 [rb-closed]{.node} and [rb-formation]{.node}, both **accepted**; formation as a function of the
-concurrence is [rf-flat]{.node}, **accepted**.
+concurrence is [rf-flat]{.node}, **accepted**. The formula itself is that of Caves, Fuchs and Rungta
+for two rebits (*Found. Phys. Lett.* **14**, 199–212 (2001), arXiv:quant-ph/0009063, Eqs.
+(3.1)–(3.2)): on this span $\sigma_y\otimes\sigma_y$ acts as $-X$, so their concurrence is $|x|$.
 
 ![For the entropy cost the roof depends on $x$ alone. Left: level chords $x=\text{const}$; in black, the one joining $\theta$ and $\pi-\theta$, two pure states of equal cost. Right, at the height of each chord: a bar as long as the roof on it; the bars' ends trace $F(|x|)$. Rings: five computed states, on the disc and at their roof value; the two at the same height $x$ have the same roof.](figures/entropy-roof.svg){#fig-entropy}
 
@@ -102,4 +126,7 @@ concurrence is [rf-flat]{.node}, **accepted**.
 interior value bracketed by an actual ensemble above and a plane under the curve below. The three agree to
 $1.9\times10^{-13}$, the bracket is at most $3.8\times10^{-14}$, and the closed forms $z^2$ and
 $F(|x|)$ hold to $10^{-14}$ (`scratch/rebit-summary/numbers.py` on `runs/rebit/`). Floating-point
-checks, not proofs. **Reviewed:** all twelve rebit theory nodes are **accepted** in `dag.md`, each by a reviewer from another provider. **Not yet done:** interval arithmetic (only the quartic's two triangles are proved exactly) and a survey of prior work.
+checks, not proofs. **Reviewed:** all twelve rebit theory nodes are **accepted** in `dag.md`, each by a reviewer from another provider. **Not yet done:** interval arithmetic (only the quartic's two triangles are proved exactly). **Prior
+work** was surveyed on 2026-12-13 (`explore/prior-art/LEDGER.md`); the search was partial. It did
+not find the roof of a trigonometric cost stated as the Toeplitz programme, nor the disc with
+preparations on its rim drawn as a picture of a roof.

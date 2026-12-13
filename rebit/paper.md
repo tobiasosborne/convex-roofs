@@ -2,8 +2,8 @@
 title: "Convex roofs on a circle"
 subtitle: "The whole project on one rebit: pictures, programmes, certificates and bosons"
 pagetitle: "Convex roofs, rebit paper"
-version: "3.0"
-date: "2026-12-09 (wave 4, paper v3 after its second reading)"
+version: "3.1"
+date: "2026-12-13 (v3.1: the introduction's running example and prior work added; no statement changed)"
 ---
 
 ::: abstract
@@ -20,6 +20,77 @@ cooling, the disc's symmetry and the qubit sphere; every statement is proved her
 :::
 
 ![One state $m=0.35+0.2i$ (ring), mixed three ways; on each disc $z$ is to the right and $x$ up. Left: from two pure states (dots) on a chord through $m$. Middle: from three. Right: from a continuous spread over the circle, drawn as a comb whose length is the density. The printed numbers are the weights, rounded: they add up to 1 and their weighted mean approximates $m$. The roof asks which way of mixing is cheapest.](figures/ensembles.svg){#fig-ensembles}
+
+## The running example {.unnumbered #sec-running}
+
+The project's introduction (`overview/introduction/revision.md`) is the author's own account of
+why the project exists. Of the rebit it says:
+
+> Essentially all the ideas can be understood in terms of a very simple running example, that of
+> two rebits in a state of rank two (in the worked example, a real mixture supported on the span
+> of $|00\rangle$ and $|11\rangle$). Such a state lives on a single rebit, whose pure states form a
+> circle and whose mixed states fill a disc, so here everything can be visualised, and the
+> equations solved. The higher-dimensional situation is more intricate, but the main thing that
+> breaks is easy to name. On the circle the moments of a probability measure form a Toeplitz
+> matrix, and for a polynomial cost the positivity of that matrix settles everything. Already on
+> the sphere of a single qubit the matrix that takes its place is exact only up to degree three,
+> which is why we lose an easy bound.
+
+The introduction then states the structure of the project in nine numbered points. This paper
+carries out the first eight on the circle:
+
+| Point of the introduction | On the circle | Here |
+|:--|:--|:--|
+| (1) a decomposition of $\rho$ is a probability distribution on the pure states | a probability measure on the circle with first moment $c_1=m$ | Lemma 1 |
+| (2) a pure-state measure is a function on the pure states | a cost $f(\theta)$; the entropy cost is the entanglement of $\cos\frac\theta2\lvert00\rangle+\sin\frac\theta2\lvert11\rangle$ | @sec-intro, @sec-formation |
+| (3) the roof is the least average over distributions with barycentre $\rho$ | $R_f(m)$ of @eq-roof, the lower hull of a curve | @sec-hull |
+| (4) the roof is an infinite-dimensional linear programme | for a cost of degree $k$, one semidefinite programme of size $k+1$ | Theorem 6 |
+| (5) convex duality gives lower bounds | the highest plane under the curve; its gap is a square $\lvert q\rvert^2$ | Theorems 6 and 7 |
+| (6) functions on the pure states are a bosonic system | a cost of degree $k$ is the value of a $k$-body operator on real condensates | @sec-bosons |
+| (7) the search space is a field problem | mixtures of real condensates are the rescaled positive Toeplitz matrices | Theorem 14 |
+| (8) a bosonic density functional at fixed one-particle state, the roof in the limit of many bosons | the level $L_N$ at one-particle state $\rho$ lies below the roof and rises to it | @sec-bosons, @sec-formation |
+
+On the circle most of these parts are in print. The introduction's apology, which sets what this
+paper may claim, reads in full (bracketed numbers refer to the introduction's list of references):
+
+> An apology is in order. These ideas have been out there for some time, and I claim no real
+> priority. Ensembles as probability measures with a given barycentre, and the convex roof as a
+> minimum over them, are in Halvorson [21] and Shirokov [22], and the dual of point (5) is already
+> in Audenaert and Braunstein [23]. The formula for the running example is that of Caves, Fuchs
+> and Rungta for two rebits [24]. Tóth, Moroder and Gühne [20] wrote the roof of a polynomial as a
+> minimum over symmetric states of many copies with one marginal held fixed, and van Cleemput,
+> Gühne and Rico [25] have just extended this to the entanglement of formation, which is in essence
+> how the lower bounds here are built. Neither paper reads the problem as one of bosons with a
+> fixed one-particle density matrix. The closest I know to that reading is Tóth and Pitrik [26],
+> who show for one cost (the variance, whose roof is the quantum Fisher information) that the
+> lowest energy at a fixed one-particle state tends to the roof, with an error of order $1/N$.
+> Benavides-Riveros and coauthors [18] find the same limit for a model with two modes, without
+> calling it a roof, and Cotar, Friesecke and Pass [27] proved the classical version in full. The
+> synthesis is fascinating to me still and, I think, novel: as far as I could find, the chain from
+> measures through bosons to a density functional has not been written down for a general cost,
+> nor for the entanglement of formation, nor used to compute it with certificates. I would be glad
+> to be corrected.
+
+**What is known on the circle.** Each item is cited again where it is used, with the place in
+the source. Preparations as measures with a given barycentre and the roof as a minimum over them:
+Halvorson and Shirokov (@sec-setup). The test for moment lists and the squared-modulus form of
+nonnegative trigonometric polynomials are the classical theorems of Carathéodory–Toeplitz and
+Fejér–Riesz, and the convex hull of a trigonometric curve is already described by the Toeplitz
+matrix in *Orbitopes* by Sanyal, Sottile and Sturmfels (@sec-sdp). The closed form for the entropy
+cost is the formula of Caves, Fuchs and Rungta for two rebits (@sec-formation). Mixtures of
+equatorial condensates as rescaled Toeplitz matrices are in Qian and Zhang; the two-site boson
+problem behind the square cost, with its limit of many bosons on this very disc, is in
+Benavides-Riveros, Wolff, Marques and Schilling; the variance cost at a fixed one-particle state is
+in Tóth and Pitrik (@sec-bosons). The equation for the roof is Oberman and Silvestre's
+(@sec-cooling). The sphere's moment matrix as a partial transpose, its exactness through degree
+three and its failure at four are in Bohnet-Waldraff, Braun and Giraud, Eckert et al. and Tura et
+al., for separability (@sec-beyond). What the searches recorded in `explore/prior-art/LEDGER.md`
+did not find is the roof of a trigonometric cost stated as the Toeplitz programme, the disc with
+preparations on its rim drawn as a picture of a roof, and, for costs other than quadratic ones, the
+roof read as the limit of the lowest energy of bosons at a fixed one-particle state (that
+relaxations by symmetric extensions converge is noted by Tóth, Moroder and Gühne after their
+Observation 2).
+Those searches were partial, and absence there is weak evidence.
 
 ## The question {#sec-intro}
 
@@ -64,8 +135,9 @@ a $Z$ measurement, $h_2\bigl((1+\cos\theta)/2\bigr)$ with $h_2$ the binary entro
 **What is classical.** The matrix test for moment lists, the squared-modulus form of nonnegative
 trigonometric polynomials, the description of all measures by points in discs, and reading atoms off a
 kernel polynomial are classical moment theory; we prove the first two because the paper rests on them.
-What the roof reading adds is their meaning for mixing a state, the geometry of the cut of the disc,
-the boson picture, and the entanglement of formation as one example.
+The closed form for the entanglement of formation in @sec-formation is that of Caves, Fuchs and
+Rungta. What the roof reading adds is their meaning for mixing a state, the geometry of the cut of
+the disc and the boson levels, within the limits set out in @sec-running.
 
 **Status words.** Each statement names the node that proves it in full, with its statement number,
 and the node's status in `dag.md` (*accepted* after an independent review from another model
@@ -97,6 +169,13 @@ outcome of positive probability ([rb-setup]{.node}, Statement 2; **accepted**; i
 continuous labels; this is the real case of the project's [fd-ensembles]{.node}, Statement 1). At the
 centre the rule reads $M_i=2p_iP(\theta_i)$, and the condition that the $M_i$ add up to $I$ is exactly
 $\sum_ip_i=1$, $\sum_ip_ie^{i\theta_i}=0$.
+
+**Prior work.** Halvorson (*Remote preparation of arbitrary ensembles*, the paragraph after his
+Eq. (2)) considers "all measures with barycenter $\rho$, and not just those with finite support",
+and his Theorem 1, Eq. (6), gives for each such measure a measurement on the purifying system
+that prepares it, in the general form of the rule above. Shirokov (arXiv:0804.1515, Eq. (10))
+defines the roof of a function on pure states as the infimum over all probability measures
+supported by pure states with barycentre $\rho$, which is @eq-roof.
 
 ## The roof is the lower hull of a curve {#sec-hull}
 
@@ -358,7 +437,10 @@ points on it. Three free atoms give the roof exactly (Theorem 7).
 
 **Prior work.** Sanyal, Sottile and Sturmfels (*Orbitopes*, Theorem 5.2, Eqs. (5.2), (5.4),
 Corollaries 5.3–5.4) describe the convex hull of the trigonometric moment curve by this matrix, with
-the square factorisation as dual; the roof takes the slice $c_1=m$.
+the square factorisation as dual (their Eq. (5.4), which they name the Fejér–Riesz theorem); they
+trace these hulls to Carathéodory (their §5 and ref. [8]). The roof takes the slice $c_1=m$ and the
+lower boundary of the hull over it. That step was not found stated in the searches of
+`explore/prior-art/` (partial); it is one step from their Corollary 5.3.
 
 ## Closed forms {#sec-closed}
 
@@ -388,7 +470,8 @@ The term $2|\hat f_2|(1-|m|^2)$ in @eq-quad is what the best chord saves. For th
 variance of a real observable $A=a_0I+a_zZ+a_xX$ the same proposition gives the roof
 $(a_zx-a_xz)^2$, which is a quarter of the quantum Fisher information $F_Q(\rho,A)$, and the qubit
 roof is the same ([rb-closed]{.node}, Statement 4; **accepted**; the general formula is the project's
-[rf-ratio]{.node}, Statement 2).
+[rf-ratio]{.node}, Statement 2). The variance is the cost for which Tóth and Pitrik
+state the boson reading at a fixed one-particle state (see the end of @sec-bosons).
 
 ::: {.proposition #prop-poly number="9" title="The triangle and the square"}
 ([rb-closed]{.node}, Statement 2, and [rb-shape]{.node}, Statement 4; **accepted**.) For
@@ -684,8 +767,28 @@ three higher harmonics are open.
 states with a fixed marginal. Circular occupations identify the mixtures of *real* condensates among
 them, after the rescaling by $D_a$, with the Toeplitz matrices of *Orbitopes*. General symmetric
 separable states include more: the equal mixture of the two circular-mode condensates has $G=\operatorname{diag}(2,0,2)$
-at $N=2$. The quadratic level is the ensemble problem for two-site
-bosons studied by Benavides-Riveros, Wolff, Marques and Schilling (their Eqs. (A2)–(A3)).
+at $N=2$. Qian and Zhang (arXiv:2611.24473, Definition 1, Eq. (1) and Proposition 2) call mixtures
+of products of equatorial condensates *Toeplitz states*; for one group of qubits and a positive
+measure, after the rotation that takes the real circle to the equator, this is Theorem 14. They
+treat separability, not costs.
+
+The quadratic level is the ensemble problem for two-site bosons studied by Benavides-Riveros,
+Wolff, Marques and Schilling (their Eqs. (A2)–(A3)). Their interaction $\sum_jn_j(n_j-1)$ is, per
+ordered pair of bosons, $(1+Z\otimes Z)/2$, and their one-particle matrices are real, so their
+one-particle states are this disc. Their App. B 2, Eqs. (B9)–(B11), find that the
+ensemble functional divided by $N^2/2$ tends to $1+4(\gamma_{LL}-\frac12)^2=1+z^2$, and that "the pure
+and ensemble functionals coincide in the limit $N\to\infty$": the level of $Z\otimes Z$ tends to the
+roof $z^2$ of $\cos^2\theta$ (Proposition 8), without the word roof. Their Eq. (B10) at
+$\gamma_{LL}=\frac12$ is the even-$N$ level of Proposition 15. Tóth and Pitrik (arXiv:2605.03022) treat
+the two-body energy $\pm h\otimes h$ at a fixed one-particle state. For the sign of $Z\otimes Z$
+used here, their Eq. (10) gives the minimum over mixtures of condensates as $\langle h\rangle_\rho^2$,
+which for $h=Z$ is the roof $z^2$. For the opposite sign the cost on condensates is $-\langle h\rangle^2$,
+the variance of $h$ less the linear term $\operatorname{Tr}(Ph^2)$, so its roof is a quarter of the
+quantum Fisher information less $\operatorname{Tr}(\rho h^2)$; for it their Eqs. (5), (6) and (S74)
+show that the lowest energy over all $N$-particle states with that one-particle state tends to the
+roof with an error of order $1/N$, for the one-particle states of ground states of the fully
+connected model. Their rate is not stated for the sign used here; [rb-bosons]{.node}, Statement 6,
+gives it.
 
 ## The entropy cost and the entanglement of formation {#sec-formation}
 
@@ -714,6 +817,15 @@ concurrence is at least $2|\rho_{00,11}|=|x|$, with equality at both chord ends.
 $c$ has entanglement $F(c)$, increasing and convex (Proposition 10), and Jensen finishes. This is the
 flat-ensemble rule of the project's [rf-flat]{.node}, Statement 1, and Wootters' formula (his Eqs.
 (6)–(10)) restricted to this span.
+
+**Prior work.** For real states the formula is that of Caves, Fuchs and Rungta for two rebits
+(*Entanglement of formation of an arbitrary state of two rebits*, Eqs. (3.1)–(3.2)):
+$E=h_2\bigl((1+\sqrt{1-C^2})/2\bigr)$ with $C=|\operatorname{tr}(\rho\,\sigma_y\otimes\sigma_y)|$. On
+the span, $\sigma_y\otimes\sigma_y$ sends $|00\rangle$ to $-|11\rangle$ and $|11\rangle$ to $-|00\rangle$,
+so it acts as $-X$ on the logical qubit, $C=|x|$, and their $E$ is $F(|x|)$. Their minimising
+ensemble has every member of the same preconcurrence (their Eqs. (2.18)–(2.24)); on the circle
+these members are the two ends of the chord. What Theorem 16 adds is the drawing on the disc and
+the statement that complex preparations do no better, which on this span is Wootters' formula.
 
 **Reality matters.** The ray $(|00\rangle+i|11\rangle)/\sqrt2$ lies in the same complex span, has
 $z=0$ and $x=2\operatorname{Re}\rho_{00,11}=0$, and carries one ebit, while $F(0)=0$. On the complex span
@@ -833,7 +945,8 @@ $1/\kappa=\sin^2\delta\,(p_1/\gamma_1+p_2/\gamma_2)$, where $2\delta$ is the ang
 and the same $\kappa$ is the limit of $\tau$ over the variance of the warm preparation across the chord
 ([rb-analysis]{.node}, Statement 6; **accepted**). The hypotheses matter: a side of a flat triangle has
 a third contact, and there the curvature jumps (from $0$ to $12$ for $\cos3\theta$). The log-partition derivatives are those of exponential families (Wainwright and Jordan,
-Proposition 2); the selection rule and curvature formula are new as far as the node's search goes.
+Proposition 2); the selection rule and curvature formula are derived in the node, and their
+priority is open.
 
 ## The symmetry of the disc {#sec-symmetry}
 
@@ -945,12 +1058,14 @@ polynomials that agree on the sphere counted as one, with $L(1)=1$ and $L(\bar p
 for a true preparation is $\int P^{\otimes2j}d\mu$. Up to a fixed change of basis, the matrix of averages
 of products of sphere polynomials of degree at most $j$, one factor conjugated, is the **partial
 transpose of $\Gamma_{2j}$ on its first $j$ bosons** ([rb-beyond]{.node}, Statement 2; **accepted**;
-Bohnet-Waldraff, Braun and Giraud give it in Pauli coordinates, their Eqs. (14), (25)): one pure state's
+Bohnet-Waldraff, Braun and Giraud give it in Pauli coordinates, their 2016 paper, Eqs. (14), (25),
+and in the language of the truncated moment problem, their 2017 paper, Sec. IV C): one pure state's
 projector, partially transposed, is the projector onto $\bar\psi^{\otimes j}\otimes\psi^{\otimes j}$, whose
 entries are exactly those products. So the sphere's Toeplitz condition is "positive, and positive after
 partial transposition". At degree three it is exact on the cut of one boson against two:
 $\Gamma_3\succeq0$ and $\Gamma_3^{T_1}\succeq0$ characterise the sphere moments (Statement 3, using Eckert,
-Schliemann, Bruß and Lewenstein, Theorem 6.2). At degree four it fails: the four-qubit state of Tura,
+Schliemann, Bruß and Lewenstein, Theorem 6.2; as a moment theorem on the sphere this is
+Bohnet-Waldraff, Braun and Giraud 2017, Sec. V, Theorem 3 and Eq. (39)). At degree four it fails: the four-qubit state of Tura,
 Aloy, Quesada, Lewenstein and Sanpera (2018, Example E.1) passes positivity, the balanced cut $2|2$ and
 the unbalanced cut $1|3$ at the centre, and the node builds a quartic cost, strictly positive on the
 sphere, to which that state assigns cost zero. This rules out the four-copy test only: whether some
@@ -960,7 +1075,10 @@ onto the disc).
 
 For one fixed polynomial cost and one fixed state, more bosons repair the test: at some finite order
 $j$, depending on the cost and the state, the relaxation gives the roof exactly (Statement 5, from
-Scheiderer 2006, Corollary 3.4). On a compact set cut out by finitely many polynomial inequalities
+Scheiderer 2006, Corollary 3.4). For separability, with no cost, the hierarchy of more bosons is the
+PPT symmetric extension of Tóth and Gühne (2009) and the moment hierarchy of Bohnet-Waldraff, Braun
+and Giraud (2017, Sec. III C, Theorem 2, and Sec. III D); what is stated here and in the node is its use for a
+roof. On a compact set cut out by finitely many polynomial inequalities
 $g_i\ge0$ with a boundedness certificate (Assumption 3.1 of Laraki and Lasserre, supplied by adding
 $R^2-|x|^2\ge0$ for a containing ball), their Theorem 3.2(a) gives increasing semidefinite lower
 bounds that converge to the convex envelope of a polynomial cost at each mean.
@@ -994,7 +1112,27 @@ Vidal, Dür and Cirac (2002), Example 1, Eqs. (2)–(4), (7)–(12), Hayden, Hor
 Theorem 1, Eq. (7) ([rb-formation]{.node}); Vollbrecht and Werner (quant-ph/0010095)
 ([rb-real]{.node}); Loustau, *Hyperbolic geometry*, Verstraete, Dehaene and De Moor (quant-ph/0011111)
 ([rb-symplectic]{.node}); Osborne, PRA 72, 022309 (2005), Theorem 1, Bohnet-Waldraff, Braun and Giraud,
-Eqs. (14), (25), Eckert, Schliemann, Bruß and Lewenstein (2002), Theorem 6.2, Tura, Aloy, Quesada,
+PRA 94, 042343 (2016) (arXiv:1606.07635), Eqs. (14), (25), Eckert, Schliemann, Bruß and Lewenstein (2002), Theorem 6.2, Tura, Aloy, Quesada,
 Lewenstein and Sanpera (2018), Example E.1, Scheiderer (2006), Corollary 3.4, and *Spectrahedral
 shadows*, Corollary 4.24, Laraki and Lasserre (2008), Assumption 3.1, Theorem 3.2, Blekherman, Smith and
 Velasco, Theorem 1.1, Doherty, Parrilo and Spedalieri, Theorem 1 ([rb-beyond]{.node}).
+
+Added on 2026-12-13 from the prior-art survey (`explore/prior-art/`), read in local copies under
+`refs/` at these places. C. M. Caves, C. A. Fuchs and P. Rungta, "Entanglement of formation of an
+arbitrary state of two rebits", *Found. Phys. Lett.* **14**, 199–212 (2001), arXiv:quant-ph/0009063,
+Eqs. (2.18)–(2.24), (3.1), (3.2) (@sec-formation). H. Halvorson, "Remote preparation of arbitrary
+ensembles and quantum bit commitment", *J. Math. Phys.* **45**, 4920–4931 (2004),
+arXiv:quant-ph/0310001, Eq. (2) and the paragraph after it; M. E. Shirokov, "On properties of the
+space of quantum states and their application to the construction of entanglement monotones",
+*Izv. Math.* **74**, 849–882 (2010), arXiv:0804.1515, Eq. (10) (@sec-setup). C. L. Benavides-Riveros,
+J. Wolff, M. A. L. Marques and C. Schilling, "Reduced density matrix functional theory for bosons",
+*Phys. Rev. Lett.* **124**, 180603 (2020), arXiv:2002.06943, App. B 2, Eqs. (B9)–(B11); G. Tóth and
+J. Pitrik, "Quantum Fisher information and separable energy minima in spin systems",
+arXiv:2605.03022 (2026), Eqs. (5), (6), (10), (S74); L. Qian and T. Zhang, "Bound entanglement as a
+trigonometric moment problem", arXiv:2611.24473 (2026), Definition 1, Eq. (1), Proposition 2
+(@sec-bosons). F. Bohnet-Waldraff, D. Braun and O. Giraud, "Entanglement and the truncated moment
+problem", *Phys. Rev. A* **96**, 032312 (2017), arXiv:1704.02277, Sec. III C, Theorem 2, Sec. III D,
+Sec. IV C, Sec. V, Theorem 3, Eq. (39); G. Tóth and O. Gühne, "Entanglement and permutational
+symmetry", *Phys. Rev. Lett.* **102**, 170503 (2009), arXiv:0812.4453, the definition of the PPT
+symmetric extension (@sec-beyond). The introduction's full list of references is in
+`overview/introduction/revision.md`.

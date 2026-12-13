@@ -479,8 +479,14 @@ non-vertical one would be an attaining $H$.
 Uhlmann (2010), Prop.~3.5, Eqs.~(31)--(34), gives the graph hull and its
 vertical intervals, and, in the paragraph after its proof, the dimension-squared
 count at their endpoints. In the proof of Prop.~3.6, Eq.~(35) asserts an
-affine minorant touching the roof at every state. Statement~6 refutes this
-ambient assertion at a rank-one qubit state. Equation~(35) holds at full rank,
+affine minorant touching the roof at every state. Holevo and Shirokov (2026,
+arXiv:2608.27363), Prop.~3 with Eq.~(13), refuted this ambient assertion first, for
+the entanglement of formation itself, at the rank-two two-qubit state
+$\tfrac12\ket{\Phi^+}\bra{\Phi^+}+\tfrac12\ket{01}\bra{01}$; their Theorem~1 shows that a
+supporting functional on a subspace containing the support exists exactly when a one-sided
+trace-norm Lipschitz bound holds there, and their Lemma~8 is the witness-width argument
+for $\EF$. Statement~6 is a shorter instance of the same failure, at a rank-one qubit
+state, with an artificial cost. Equation~(35) holds at full rank,
 and for every state on its own support, by Statement~3. Prop.~3.6 itself is
 unaffected: applying (35) inside the support of the state gives a complete
 leaf, because optimal decompositions of a state stay in its support.
@@ -502,6 +508,24 @@ requiring all $r^2$ rays, and explains the possible loss of ambient attainment.
 Pinelis, Cor.~11, gives the extreme laws with a fixed vector of moments. Here
 the moments are the means of $r^2$ real coordinates of $P$; taking the trace
 as one coordinate fixes the total mass.
+
+The dual formula for a general cost is older than Carrijo et al.: Audenaert and Braunstein
+(2004, arXiv:quant-ph/0303045), Eqs.~(3)--(6), write the convex closure as a supremum of
+$\Tr\rho X$ over $X$ with $\Tr\Psi X\le f(\Psi)$ on pure states, and its conjugate form; their
+Prop.~1(a)(ii) says that every member of an optimal ensemble is a contact point of an optimal
+$X$, the necessity half of the contact criterion. Their Eq.~(5) writes ``max'' over $X$, the
+global attainment that fails at rank-deficient states. Eisert, Brand\~ao and Audenaert
+(arXiv:quant-ph/0607167), Eq.~(23), and G\"uhne, Reimpell and Werner
+(arXiv:quant-ph/0607163), Eqs.~(5)--(8), state the same duality for entanglement measures.
+Measures in place of finite ensembles are in Halvorson (arXiv:quant-ph/0310001), \S II, after
+Eq.~(2) (``we consider all measures with barycenter $\rho$, and not just those with finite
+support''), and the roof as an infimum over such measures, attained, is Shirokov
+(arXiv:0804.1515), \S2.3, Eq.~(10) and Prop.~3. The count of at most $r^2$ pure states in an
+optimal decomposition is Uhlmann (1998, arXiv:quant-ph/9704017), Lemma~1, for his roof, by
+Carath\'eodory. Not found in the sources read (a partial search,
+\texttt{explore/prior-art/LEDGER.md} and \texttt{nv-novelty}): attainment on the support
+with the witness bound for an arbitrary continuous cost, the contact criterion as an
+equivalence for every and for some optimal witness, and a cost that needs all $r^2$ rays.
 \end{remark}
 
 \paragraph{Check.}

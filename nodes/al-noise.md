@@ -243,6 +243,15 @@ On the compact replay law, an explicit submass of at least 0.3139% still gives a
 
 **Checking the saved generic preparation.** Each entry of the stored row frame is a pair of IEEE binary16 numbers. Its exact row polar gives a preparation of the original normalized binary generator. With $A=ZZ^*$ close to identity, $Z\mapsto(3I-A)Z/2$ preserves its polar: the left factor is positive and commutes with $A$. For a singular value $s$ near one the updated value is $s(3-s^2)/2$, with decreasing distance to one. Two iterations suffice; in a ball of operator norm at most 1.1 one iteration is Frobenius-Lipschitz with constant $(3+3(1.1)^2)/2$, by expanding the three factors. The replay bounds the rounded products at each step and uses $|s-1|\le|s^2-1|$ to enclose the final distance to the exact row polar. The 14.3 MB archive replayed independently of the search in 2.8 s (rounded up), giving an upper end of 0.551610 bit. Relative to the uncompressed search this costs less than 0.000003 bit. [Saved frame](../runs/al-noise/generic-9600-law.npz) · [Replay and SHA-256](../runs/al-noise/generic-packed.json) · [Portable replay](../src/al-noise/packed_law.py)
 
+## Prior work
+
+For one signal ray the field is priced in the Schmidt probabilities alone. A reduction of the same
+kind is in Eisert, Brandão and Audenaert (quant-ph/0607167), Example 3: for the witness
+$|\phi\rangle\langle\phi|^\Gamma$ the conjugate function is invariant under local unitaries, so
+$|\phi\rangle$ may be taken in Schmidt form (their Eq. (37)). The field as a lower bound is
+Audenaert and Braunstein (quant-ph/0303045), Eq. (3); the descent on the upper side is that of
+[al-fast]{.node}, which names its sources.
+
 ## Is this the natural form?
 
 On the real circle $x=(\cos t,\sin t)$ the feature monomials become ordinary trigonometric polynomials, with the two antipodal vectors giving the same price. For one signal ray, its Schmidt probabilities price a field over the entire physical space. With several signal rays the extra variable is a ray in the field’s column space. The transverse calculation adds what a support-only treatment discards: the cost of those off-support components that the input actually contains. On the preparation side the diagonal block and off-diagonal budgets are the exact variables of the phase symmetry. On a general state the simplest compact object to exchange between solvers is a row frame for its given square-root factor.

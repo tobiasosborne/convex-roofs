@@ -438,13 +438,30 @@ T\'oth--Moroder--G\"uhne (2015), Observation~1, Eq.~(7), write the roof of a qua
 pure-state function (theirs: the linear entropy) as $\min\Tr(L\omega_{12})$ over
 \emph{symmetric} separable two-copy states with $\omega_1=\rho$; they note that such states are
 supported on the symmetric subspace and are mixtures of $\ket\Psi\bra\Psi^{\otimes2}$ (their
-footnote [23]). Statement~2(a) is that fact in this notation. New here, as far as
-\texttt{refs/} shows: the variance split with its exact $1/N$ (Statement~1), that the symmetry
-can be dropped for $K_A$ without changing the minimum, with the full set of minimisers
-(Statement~2(b)--(c)), and the strict two-sided picture over all bosonic states
-(Statement~3), and the two-boson value of a qubit (Statement~4, wave~5); Yu names the
-Wigner--Yanase skew information only as a relative of $\FQ/4$ (his text after Eq.~(1)), not as a
-minimum over two-boson states.
+footnote [23]). Statement~2(a) is that fact in this notation.
+
+T\'oth and Pitrik (2026, arXiv:2605.03022v3) work with the same cost, the variance, at a fixed
+one-particle state. Since $\Tr(K_A\omega)=\Tr(\rho A^2)-\Tr((A\otimes A)\omega)$ when both
+marginals of $\omega$ are $\rho$, their Eq.~(3), in the proof of their Theorem~1, is
+Statement~2(b): the largest $\langle A\otimes A\rangle$ over separable two-particle states with
+marginals $\rho$ equals the largest over symmetric separable ones, and equals
+$\Tr(\rho A^2)-\FQ/4$. Their Eq.~(6), with Eqs.~(S62)--(S63), (S74) and (S77) of their
+Supplement SM4, is the two-sided picture of Statement~3(b) for this cost: the least of
+$\Tr(K_A\Gamma^{(2)})$ over all $N$-particle states $\Gamma$ with one-particle marginal $\rho$
+(their set $D_N(\rho)$, defined after their Eq.~(S48)), not only bosonic ones, lies between
+$(1-\tfrac1N)\FQ/4$ and $\FQ/4$ and increases with $N$. They state it for the marginal of a
+ground state of their complete-graph Hamiltonian (their Theorem~2); the argument of SM4,
+Eqs.~(S67)--(S73), uses only a permutation-invariant state with marginal $\rho$ (our reading,
+\texttt{nv-novelty}, update item~1). Over bosonic states it would give the constant $\FQ/(4N)$
+in place of $t/(N-1)$; neither is smaller in every case. Their Table~I, line (c), gives for
+qubits the least value over all two-particle states with both marginals $\rho$ as the
+Wigner--Yanase skew information $\Tr(\rho A^2)-\Tr(\sqrt\rho A\sqrt\rho A)$, the value of
+Statement~4 (their derivation, in their SM2, was not read here). Not found in the sources read
+(a partial search, \texttt{explore/prior-art/LEDGER.md}): the split of Statement~1 with its exact
+$1/N$; the full set of minimisers in Statement~2(c); the bosonic constant $t/(N-1)$ and the
+strictness in Statement~3(b)--(c); and, in Statement~4, that a two-boson state attains the value
+of Table~I(c). Yu names the Wigner--Yanase skew information only as a relative of $\FQ/4$ (his
+text after Eq.~(1)).
 \end{remark}
 
 \paragraph{Check (numerical).}
@@ -623,3 +640,5 @@ information where condensates see the Fisher information.
 \paragraph{References fetched.}
 None new. Read locally: Yu (arXiv:1302.5311), Eqs.~(1), (4), (13)--(14);
 T\'oth--Moroder--G\"uhne (arXiv:1409.3806), Observation~1, Eqs.~(5)--(7) and footnote [23].
+Added 2026-12-13, read locally: T\'oth--Pitrik (arXiv:2605.03022v3), Eqs.~(2), (3), (6), Table~I,
+Supplement SM3 (text after Eq.~(S48)) and SM4, Eqs.~(S62)--(S63), (S74), (S77).

@@ -727,6 +727,19 @@ up to 2 Statement 13 pricing insertions so $r = 8$ centres converge cleanly), we
   (15.75 s/iter), and $d = 100, r = 40\text{–}64$ converges in seconds,
   but converging unstructured full-rank $r \ge 2500$ with $m \gg r$ requires GPU-class dense GEMM.
 
+## Prior work
+
+The upper end is a descent over preparations of a fixed length, which is older than this node.
+Audenaert, Verstraete and De Moor (quant-ph/0006128) characterise the formation by a function
+minimised over unitary matrices and give a minimisation algorithm (abstract). Röthlisberger,
+Lehmann and Loss (arXiv:0905.3106), §II, Eq. (8), parametrise the preparations of length $k$ by the
+Stiefel manifold $\mathrm{St}(k,r)$ and report that $k=\operatorname{rank}\rho+4$ was accurate in
+their tests. Zhu, Zhang, An and Zeng (arXiv:2406.19683) make the Stiefel problem unconstrained by
+polar projection (abstract). The lower ends are those of [al-lower]{.node}, which names their
+sources. What this node adds is the implementation at the sizes recorded above and the replay of
+the returned preparations; the search for prior work was partial
+(`explore/prior-art/algorithm.md`).
+
 ## Is this the natural form?
 
 Representing preparations on the Stiefel manifold $X X^\dagger = I_r$ with adaptive warm-started

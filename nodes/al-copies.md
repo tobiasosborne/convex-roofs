@@ -338,6 +338,18 @@ The stored preparations remove the need to rerun the primal search. To regenerat
 A degree is the power in the Schmidt **probabilities**; a copy count may exceed the degree. Times are wall times on a shared machine and include the implementation's setup. The temporary native contraction kernel uses a C99 compiler. The integer copy-budget example uses `src/al-copies/copy_budget.py`. The heavy stages use one BLAS thread; the packed rank-16 calculation runs under the regular 4 GiB light-job cap.
 
 
+## Prior work
+
+Pricing a roof by symmetric copies is not this node's idea. Tóth, Moroder and Gühne
+(arXiv:1409.3806), Eq. (10), write the roof of a polynomial cost as a minimum over symmetric, fully
+separable states of $N$ copies with one-copy marginal $\rho$. Van Cleemput, Gühne and Rico
+(arXiv:2610.37785) do the same for the entropy: the best polynomial under the cost (Eq. (22)),
+found by a linear programme on a grid of spectra (§VIII), a $k$-copy semidefinite programme on the
+symmetric subspace with the marginal fixed and partial-transpose constraints (Eq. (17)),
+convergence (Results 1 and 5), and the matrix side $\binom{k+r-1}{k}$ at rank $r$ (§V). This node
+works with the eigenvalue form of [al-lower]{.node}, Statement 16, and its own minorants and
+budgets; the search for prior work was partial (`explore/prior-art/algorithm.md`).
+
 ## Is this the natural form?
 
 For the empirical Schmidt measure the optimal pointwise polynomial comes from a Gauss–Radau moment problem, one small eigenproblem per degree. For a trace-polynomial cost the native symmetric operator is unique, and its one-body constraint has exactly the field multiplier used by exchange. This explains why fitting the field *after* choosing a polynomial pays: changing the minorant changes the optimization problem. The physically meaningful size is the number of support modes and copies, with two distinct opportunities to save space: represent spectral corrections on their images, or price a structured full-space field whose exact conjugate has fewer variables. The first helped on the Wishart ladder. The second reached all three absolute-gold noisy-state intervals using only Schmidt probabilities and two scalar grids. Neither observation establishes a generic full-rank complexity bound.

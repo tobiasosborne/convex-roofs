@@ -6,7 +6,7 @@ depends: "[mc-ladder]{.node}, [sh-reference]{.node}, [bo-lastparticle]{.node}, [
 source: "nodes/mc-meanfield.md"
 ---
 
-For some states, a product preparation costs strictly more per site than the true many-copy formation energy. Statement 4 derives this from the refereed results of Hastings and Shor. Two sites already suffice. Repeating independent pairs preserves the saving as the number $n$ of sites grows. The boson number $N$ used to read the entropy of a fixed block is a separate parameter.
+For some states, a product preparation costs strictly more per site than the true many-copy formation energy. Statement 4 derives this from the refereed results of Hastings and Shor. The reading as a failure of mean field is this node's; the sources say additivity, and Gour and Friedland (arXiv:1105.6122, abstract) call the non-additivity of the least output entropy "a global effect of quantum channels". Two sites already suffice. Repeating independent pairs preserves the saving as the number $n$ of sites grows. The boson number $N$ used to read the entropy of a fixed block is a separate parameter.
 
 Why can a few sites miss the energy? On eight rungs Alice can see three independent fair bits on *any* three sites and only four bits of entropy on all eight. A second pure state gives exactly the same density matrix on every three whole rungs and gives Alice eight bits. Statement 2 constructs both with real amplitudes. Repeating the construction at larger sizes hides half a bit per rung from any fixed number of sites. An average of a fixed few-site observable cannot represent this interaction.
 

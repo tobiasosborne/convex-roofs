@@ -8,11 +8,26 @@ date: "2026-12-10 (the algorithm strand, at its first stop)"
 ---
 
 Two systems of twenty levels each share a mixed state $\rho$, a $400\times400$ matrix. Its
-*entanglement of formation* is the cost of the cheapest way to prepare it from pure states; no
-formula is known beyond two qubits. The algorithm described here returns two numbers,
+*entanglement of formation* is the cost of the cheapest way to prepare it from pure states; for a
+generic state no formula is known beyond two qubits. The algorithm described here returns two numbers,
 $L\le E_F(\rho)\le U$, each with a reason that can be checked without trusting the search that
 found it. Every picture is drawn from stored runs in `runs/`, and every statement says whether its
 node is **accepted** or still **under review**.
+
+This is the algorithm strand of the project. The project's introduction
+(`overview/introduction/revision.md`) is the author's own account of why it exists; of the
+algorithm it says:
+
+> In particular, the dream of an algorithm to compute the entanglement of formation and supply a
+> lower- and upper-bound certificate was quite possible.
+
+The introduction states the structure of the project in nine numbered points. This document
+carries out six of them. A preparation is the probability distribution of point (1), and its
+average cost is the upper end. A field is the dual of point (5), a linear function under the cost
+on the pure states. The method that alternates between the two solves the linear programme of
+point (4). The polynomial floor below is points (6), (7) and (9): identical copies of a pure state
+are bosons, and the price of a field is bounded below by the lowest energy of a system of $N$
+bosons. Most of this was known before; @sec-prior says by whom.
 
 ![The smallest example, a real qubit, whose pure states form a circle. Black: the cost of each pure state. Blue: a field that stays under the cost. Dots: the two pure states of a preparation of the mixed state $m=0.2+0.6i$. Left: the weights are 0.438 and 0.562; the field misses the cost at the atoms, and the weighted gaps (vermilion) add up to the width. Right: the weights are 0.625 and 0.375; the field touches the cost at both atoms, and the interval closes on the roof, 0.469.](figures/certificate.svg){#fig-certificate}
 
@@ -75,8 +90,10 @@ S(\psi)-\langle\psi|W|\psi\rangle\;\ge\;\langle\psi^{\otimes N}|M|\psi^{\otimes 
 $$
 Identical copies live in the symmetric subspace: they are $N$ bosons, with one mode for each
 dimension of the support of $\rho$. **The floor of the price is the lowest energy of $N$ bosons**,
-one eigenvalue problem, and an eigenvalue bound is a proof. This is the Fock space of the thesis
-turned into an algorithm ([al-lower]{.node}, Statement 16, **accepted**).
+one eigenvalue problem, and an eigenvalue bound is a proof ([al-lower]{.node}, Statement 16,
+**accepted**). The architecture is not this project's: a polynomial under the cost, evaluated on
+many symmetric copies with one marginal held at $\rho$, is Tóth, Moroder and Gühne's for
+polynomial costs, and van Cleemput, Gühne and Rico's for the entropy (@sec-prior).
 
 The matrix has side $\binom{r+N-1}{N}$ for a state of rank $r$. At rank 4 with a polynomial of
 degree 8 and 14 copies that is 680, and the floor takes three seconds. At rank 400 it is out of
@@ -102,7 +119,8 @@ kept.
 - **Blocks.** If local measurements split the state into blocks, each block is bounded alone.
 - **The polynomial floor** above, for states of low rank.
 - **Pure states plus noise.** A field of low rank, priced on the whole space; for a single pure
-  state the price reduces to a problem in the Schmidt probabilities alone.
+  state the price reduces to a problem in the Schmidt probabilities alone (a reduction to Schmidt
+  form of the same kind is in Eisert, Brandão and Audenaert, Example 3).
 
 The first five are in [al-lower]{.node}, **accepted**; the last is [al-copies]{.node} and
 [al-noise]{.node}, **under review**.
@@ -144,6 +162,51 @@ most 0.217 on this state. The interval is $[0.03890,\,0.55161]$.
 The best preparation is made of thousands of nearly product states. What is missing is a theorem
 that bounds how far a field fitted at those atoms can dip below the cost elsewhere. Such a theorem
 would let the lower end rise towards the upper end.
+
+## What was known before {.unnumbered #sec-prior}
+
+The introduction's apology begins:
+
+> These ideas have been out there for some time, and I claim no real priority.
+
+For the algorithm that is so piece by piece. Each source below was read in its local copy in
+`refs/`.
+
+- **The field below.** The roof as a supremum of $\operatorname{tr}(X\rho)$ over operators $X$
+  that stay under the cost on every pure state is Audenaert and Braunstein (quant-ph/0303045),
+  Eq. (3), with the conjugate function in Eqs. (4)–(5) and Proposition 1. Eisert, Brandão and
+  Audenaert (quant-ph/0607167), Eq. (23), and Gühne, Reimpell and Werner (quant-ph/0607163),
+  Eqs. (5) and (8), use it for lower bounds on the entanglement of formation.
+- **The method.** Carrijo, Cardoso and Avelar (arXiv:2007.13818), §III, write the dual of the roof
+  as a linear semi-infinite programme, problem $D_\rho$, and solve it by a central cutting-plane
+  algorithm; [al-simplex]{.node} names them as the closest general roof algorithm.
+- **The upper end.** Descent over all preparations of a fixed length is Audenaert, Verstraete and
+  De Moor (quant-ph/0006128), who minimise over unitary matrices (abstract); Röthlisberger, Lehmann
+  and Loss (arXiv:0905.3106), Eq. (8), over the Stiefel manifold; and Zhu, Zhang, An and Zeng
+  (arXiv:2406.19683), over the Stiefel manifold made unconstrained by polar projection (abstract).
+- **Analytic lower ends.** Chen, Albeverio and Fei (quant-ph/0511155), Theorem: the trace norms of
+  the partial transpose and the realignment bound the formation from below, for every bipartite
+  state.
+- **The polynomial floor.** Tóth, Moroder and Gühne (arXiv:1409.3806), Eq. (10), write the roof
+  of a polynomial cost as a minimum over symmetric, fully separable states of $N$ copies whose
+  one-copy marginal is $\rho$. Van Cleemput, Gühne and Rico (arXiv:2610.37785) extend this to the
+  entanglement of formation: a polynomial under the entropy (Eq. (22)), the $k$-copy problem on
+  the symmetric subspace with the marginal fixed, relaxed to a semidefinite programme with
+  partial-transpose constraints (Eq. (17)), convergence as $k$ grows (Results 1 and 5), and the
+  same matrix side $\binom{k+r-1}{k}$ at rank $r$ (§V). They write the marginal condition with
+  bosonic creation operators (App. D); neither paper reads the problem as one of bosons with a
+  fixed one-particle density matrix.
+
+What differs here, as far as the accepted nodes go ([al-lower]{.node}, Statement 16): the floor
+is the smallest eigenvalue of one matrix on the symmetric subspace, with no partial-transpose
+constraint and no semidefinite solver; the polynomial lies under the entropy term by a proof
+(confluent Hermite interpolation), where van Cleemput, Gühne and Rico fit it on a grid of spectra
+and subtract a grid error computed numerically (§VIII and Result 5); the endpoints are replayed in
+binary64 under a stated rounding model, where their programmes are solved by an interior-point
+solver at its default tolerances (App. I); and the size reached is rank 4 at local dimension 20.
+These searches found no published interval for the formation of a generic full-rank state that is
+valid by proof, other than the analytic bounds; the one found here is wide (@sec-open). The
+search of the literature was partial (`explore/prior-art/LEDGER.md`).
 
 ## What is proved, what is checked, what is not {.unnumbered #sec-checked}
 

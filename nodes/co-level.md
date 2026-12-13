@@ -61,6 +61,19 @@ Status: draft, UNFINISHED (stopped by the orchestrator on 2026-12-08, wave pause
 See the docstring of `src/co-level/level.py` (state checks, Hermitian K, N >= k, D_N <= 1500,
 min(dA, dB) <= 3, rho full rank on its coordinate support, callable costs refused).
 
+## Prior work (added 2026-12-13, part D of `waves/introduction-01.md`)
+
+The polynomial level is the fixed-marginal search of Tóth, Moroder and Gühne
+(arXiv:1409.3806), Eq. (10), over states of many symmetric copies with one-copy marginal `ρ`,
+and of van Cleemput, Gühne and Rico (arXiv:2610.37785), Eq. (17), who add positive partial
+transposes, prove convergence (their Result 1) and monotonicity in the level (their App. C), and
+reduce to the symmetric subspace in an occupation-number basis (their App. D, Eq. (D1)). Their
+entanglement-of-formation bound puts a polynomial of the entanglement spectrum below the entropy
+(their Eq. (22)); the Schur level here uses the Schur–Weyl yield instead (`bo-schur`,
+`bo-formation`). Not found in the sources read (a partial search,
+`explore/prior-art/LEDGER.md`): a lower level certified by an exact dual matrix and an
+independent checker.
+
 ## Files written
 src/co-level/certify.py, src/co-level/level.py, test/co-level/independent.py,
 scratch/co-level/*.py, nodes/co-level.md.

@@ -1020,11 +1020,11 @@ $1-h_2(\tfrac14)/N$ to $10^{-9}$. At $n=2$, $N=2$, the source with the degenerat
 normalised sum and difference has mean $\rho_s^{\otimes2}$ (to $10^{-15}$) and rate $0.5683704959$ per use per
 particle, against $0.5943609378$ for the product eigenbasis. All numbers are floating-point (numerical) except those marked exact.
 
-\begin{remark}[Closest prior results, and what is new]
+\begin{remark}[Closest prior results, and what this node adds]
 Matsumoto (2007), Thms.~5 and~9, give the cost and the distillable entanglement of any sequence of
 symmetric states as the probabilistic upper and lower limits of $-N^{-1}\log_2(p_\lambda/f^\lambda)$;
 Matsumoto--Hayashi and \texttt{bo-schur} give the yield on one condensate; Devetak--Winter, Thm.~10,
-is the hashing bound; Hayden--Horodecki--Terhal give $\EC$ as regularised formation; Rains, Eq.~(47),
+is the hashing bound; Hayden--Horodecki--Terhal, Thm.~1, Eq.~(7), give $\EC$ as regularised formation; Rains, Eq.~(47),
 bounds $E_D$ of Bell-diagonal states, and the proof of Statement~5 is the elementary form of that bound
 (a comparison with one separable state and a Chebyshev estimate). Matsumoto--Hayashi, Eqs.~(5)--(6),
 already give exponentially small tails of the Schur yield of one pure state on either side of its entropy;
@@ -1033,7 +1033,13 @@ mixture. Datta--Leditzky, Thm.~5.16, give the second-order term that makes the e
 fail. Devetak--Winter, just before their Thm.~10, list the relative entropy of entanglement (the least
 $D(\omega\Vert\sigma)$ over separable $\sigma$; their ref.~[51]) among the known upper bounds on $E_D$;
 \eqref{eq:shr-relent} for each $\sigma$ follows, and the direct proof of Statement~7 is given only to keep the
-node self-contained. New here:
+node self-contained. The optimisation behind formation at a fixed one-body density is older:
+T\'oth--Moroder--G\"uhne (arXiv:1409.3806), Eq.~(10), minimise over symmetric states of $N$ copies
+with one-copy marginal $\rho$ for polynomial costs; van~Cleemput--G\"uhne--Rico (arXiv:2610.37785)
+relax it on the symmetric subspace with the marginal fixed (Eq.~(17), Result~1) and reach the entropy
+through polynomials below it (Eq.~(22), Result~5), with convergence as the number of copies grows;
+neither reads it as bosons at a fixed one-particle density matrix. Added here, and
+not found in the sources read (the search was partial):
 the evaluation of Matsumoto's limits for every mixture of condensates as the essential extremes of
 $s$, with explicit finite-$N$ tails \eqref{eq:shr-tails} uniform in the rank; the window \eqref{eq:shr-window} that puts all four
 repeated-block rates within $\min\{\log_2D_N/N,\delta_N^S[r_{\min}]\}$ of the mean; formation as a

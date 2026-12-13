@@ -266,10 +266,31 @@ one-body density is the bosonic reduced-density-matrix functional of
 Benavides-Riveros, Wolff, Marques and Schilling (2020), Eq.~(4) (their one-body
 matrix has trace $N$); their Eq.~(A11) writes the ground energy in a one-body
 potential as a minimum over one-body matrices, the Legendre form behind
-\eqref{eq:bo-lift-field}. Its comparison with the roof, the exactness test and
-the gap bound \eqref{eq:bo-lift-gap} were not found in the sources we read for
-them: T\'oth--Moroder--G\"uhne, Lewin--Nam--Rougerie, Jeronimo--Wu--Xu and
-Benavides-Riveros et al., all in \texttt{refs/}.
+\eqref{eq:bo-lift-field}. They define the functional and do not compare it with a roof; for
+the Bose--Hubbard dimer (two modes, one quadratic qubit cost) their App.~B\,2,
+Eqs.~(B9)--(B11), find that ``the pure and ensemble functionals coincide in the limit
+$N\to\infty$'', without the word roof. Schilling (2018, arXiv:1812.09291), Eq.~(7), and
+Liebert, Castillo, Labb\'e and Schilling (arXiv:2106.03918), Theorem~9, Eq.~(32), show that the
+ensemble functional is the lower convex envelope of the pure one. That is a hull of a
+function of the one-particle matrix at fixed $N$; the roof is a hull over pure one-particle
+states, and the two agree only as $N\to\infty$.
+
+The same fixed-marginal programme, relaxed, is van Cleemput, G\"uhne and Rico (2026,
+arXiv:2610.37785), Eq.~(17): states on the $k$-copy symmetric subspace with first marginal
+$\rho$ and positive partial transposes. Their Result~1 proves convergence to the roof of a
+polynomial cost through the de Finetti theorem for Bose-symmetric states, their Appendix~C that
+the bound is nondecreasing in $k$ (the partial-trace argument of Statement~1), and their
+Eq.~(22) with Result~5 extends it to the entanglement of formation. For one cost, the variance,
+T\'oth and Pitrik (2026, arXiv:2605.03022v3) state the reading itself: the least energy of $N$
+particles at fixed one-particle state tends to the roof ($\FQ/4$) with error of order $1/N$
+(Supplement SM4, Eqs.~(S74)--(S75)) and monotonically in $N$ (Eq.~(S77)); see
+\texttt{rf-fisher}. Audenaert (2004, arXiv:quant-ph/0402076), Theorem~1, has the monotone
+chain for the largest eigenvalue of a symmetrised $N$-copy matrix, converging to a
+mean-field maximum, with no marginal fixed. The classical version of the whole limit is
+Cotar, Friesecke and Pass (arXiv:1307.6540), Theorems~1.2 and~2.6. Not found in the sources
+read (a partial search, \texttt{explore/prior-art/LEDGER.md}): the comparison of the exact
+bosonic level with the roof for a general polynomial cost, the monotone chain for that level,
+the exactness test, and the gap bound \eqref{eq:bo-lift-gap}.
 \end{remark}
 
 \paragraph{Check.}

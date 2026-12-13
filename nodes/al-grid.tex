@@ -371,7 +371,11 @@ covering radius, with the exact qubit threshold; a bound on the steepness of the
 which is what makes the discretisation error explicit; and a lower bound valid for any matrix $H$
 from a covering, which turns a dual point into a certified lower bound without a global search.
 Discretisation of semi-infinite programmes is classical; the general texts (Goberna--L\'opez, cited by
-Carrijo et al.) are not in \texttt{refs/}, so the two-sided bound is not claimed as new.
+Carrijo et al.) are not in \texttt{refs/}, so no priority is claimed for the two-sided bound.
+The dual itself, a matrix below the cost on every ray as a lower bound on the roof, is Audenaert and
+Braunstein (quant-ph/0303045), Eq.~(3) and Proposition~1; Eisert, Brand\~ao and Audenaert
+(quant-ph/0607167), Eq.~(23), and G\"uhne, Reimpell and Werner (quant-ph/0607163), Eqs.~(5) and~(8),
+use it for lower bounds on the entanglement of formation.
 \end{remark}
 
 \paragraph{Check.} The numerical script \texttt{test/al-grid/check\_al-grid.py} (run as

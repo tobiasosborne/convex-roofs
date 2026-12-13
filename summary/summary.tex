@@ -5,9 +5,51 @@
 \usepackage{microtype,enumitem}
 \usepackage[hidelinks]{hyperref}
 \title{Convex roofs as measures, operators and bosons: summary of the current state}
-\author{}\date{Version 3, wave 4, 9 December 2026}
+\author{}\date{Version 4, 13 December 2026}
 \providecommand{\Tr}{\operatorname{tr}}\providecommand{\dG}{\mathrm d\Gamma}
 \begin{document}\maketitle
+
+\section*{Why this project exists}
+The project's introduction (\texttt{overview/introduction/revision.md}, printed in full at the
+front of \texttt{overview/overview.pdf}) is the author's account of why it exists. It ends:
+\begin{quote}
+We have just entered an era where proof generation is trivial, where LLMs are capable of truly
+creative work. In this new reality we have a new challenge, that of \emph{understanding} and
+communicating understanding. What drew me back was the desire to understand this project on my
+terms in the language familiar to me.
+\end{quote}
+The introduction states the structure of the project in nine points. In the notation of
+\texttt{dictionary.tex}, and with the nodes of \texttt{dag.md} that carry them out:
+\begin{enumerate}[leftmargin=2em,label=(\arabic*),itemsep=0pt]
+\item a way of writing $\rho$ as a mixture of pure states is a probability law on the pure
+states with average $\rho$ (\texttt{fd-ensembles}, accepted);
+\item a pure-state entanglement measure is a function $f$ on the pure states (the dictionary);
+\item the convex roof $R_f(\rho)$ is the least mean of $f$ over those laws (\texttt{rf-duality},
+accepted);
+\item it is an infinite-dimensional linear programme (\texttt{rf-duality}; the exchange algorithm
+\texttt{al-simplex}, accepted);
+\item its dual gives lower bounds (\texttt{rf-duality}; the portfolio \texttt{al-lower}, accepted);
+\item the square-integrable functions on pure states are the part of a Fock space with two kinds
+of boson, equal numbers of each and no pair that can annihilate (\texttt{fd-fock}, accepted);
+\item so the search space is a quantum field problem with no space dimension (\texttt{fd-fock},
+\texttt{bo-lift}, accepted);
+\item that problem is a bosonic density functional theory at a fixed one-particle density matrix,
+and the roof is its limit for many bosons (\texttt{bo-lift}, \texttt{bo-lastparticle},
+\texttt{bo-twobody}; for formation \texttt{bo-formation}; all accepted);
+\item the lowest energies of that Bose system are computable lower bounds (\texttt{bo-formation},
+\texttt{al-lower}, accepted; \texttt{al-copies}, draft).
+\end{enumerate}
+The running example is the introduction's: two rebits in a state of rank two, supported on the
+span of $|00\rangle$ and $|11\rangle$, a state of one logical rebit (\texttt{rb-*}, twelve nodes,
+all accepted). The pieces are in print, and the introduction says so in an apology paragraph that
+credits them; the section ``What is already known'' below gives the places. In the author's words:
+\begin{quote}
+These ideas have been out there for some time, and I claim no real priority. [\dots] The synthesis
+is fascinating to me still and, I think, novel: as far as I could find, the chain from measures
+through bosons to a density functional has not been written down for a general cost, nor for the
+entanglement of formation, nor used to compute it with certificates. I would be glad to be
+corrected.
+\end{quote}
 
 \section*{The goal}
 A quantum system that we know only partially is described by a density matrix $\rho$. Such a state
@@ -36,6 +78,15 @@ convexity, many bosons, symplectic geometry, and analysis.
 A statement counts as proved only after it is written as a node and accepted by a reviewer from a
 different provider than its author; status lives in \texttt{dag.md}.
 
+On 13 December 2026 \texttt{dag.md} has 125 rows, counted by their status cells: 44
+\texttt{accepted}, 23 \texttt{draft}, 36 \texttt{open}, 10 \texttt{input}, 9 merged into other
+rows, and three others (\texttt{rb-numerics}, code, \texttt{done}; \texttt{sy-dh}, both candidates
+decided and the wish open; one cross-reference row). One of the drafts, \texttt{sh-rates}, was
+rejected in its second round and restated as \texttt{sh-rates-2}, which is accepted. The 44
+accepted nodes are 18 of the general case (\texttt{fd-}, \texttt{rf-}, \texttt{bo-}, \texttt{sh-},
+\texttt{sy-}, \texttt{an-}), 4 of the algorithm (\texttt{al-}), 12 of the rebit (\texttt{rb-}), 2 of
+the qubit (\texttt{qb-}) and 8 of many copies (\texttt{mc-}). Nothing has been refereed by a person.
+
 \subsection*{Wave 2: general framework (accepted)}
 \begin{itemize}[leftmargin=2em]
 \item \texttt{fd-ensembles} (author GPT-6.2 Astra; reviewers Gemini Neon, round 1, and Claude Opus,
@@ -50,7 +101,9 @@ observables $W$ on the support, both sides attained; the optimal ensembles are e
 the contact set of an optimal $W$, and $r^2$ rays suffice and are sometimes needed. Every optimal
 witness obeys $0\le MI-H\le(\operatorname{osc}f/\lambda_{\min})I$, and this is attained. On a space
 larger than the support the dual is only a supremum, which refutes one equation in Uhlmann's proof
-(not his result). The duality itself is Carrijo, Cardoso and Avelar's. A later standards revision
+(not his result). The dual over witnesses is Audenaert and Braunstein's (2004), and Carrijo,
+Cardoso and Avelar (2021) show that there is no duality gap (``What is already known'' gives the
+places). A later standards revision
 organised the node around one fixed-average duality lemma; an infeasible family in Statement~6 was
 caught by Astra and corrected.
 \item \texttt{rf-continuity} (author Astra; reviewer Opus, round 2). The roof is continuous on
@@ -102,7 +155,8 @@ $H_N-\mathrm{d}\Gamma(W)/N$ against its least eigenvalue. Because the cost is sm
 unique, so the level is exact if and only if one explicit matrix is positive. A later standards
 revision set both duals side by side with a worked $N=2$ qubit example and moved witness
 uniqueness to \texttt{rf-duality}; a dropped ambient non-attainment claim was caught by Astra and
-restored with a polynomial qubit example.
+restored with a polynomial qubit example. Exactness over mixtures of condensates is T\'oth,
+Moroder and G\"uhne's (2015, Eq.~(10)).
 \item \texttt{bo-gap} (author Astra; reviewer Opus, round 1). For a qubit with cost $(\operatorname{tr} ZP)^2$ at
 $\rho=I/2$ the roof is $0$, while $N$ bosons reach $-1/(N-1)$ (even $N$) or $-1/N$ (odd $N$):
 the relaxation is strict at every $N$, and an error of order $1/N$ is unavoidable.
@@ -112,7 +166,10 @@ the part of the interaction that moves both particles out of a common state; equ
 two-body marginal of any $N$-boson state with one-body density $\rho$ is within
 $\sqrt{r-1}/(N-1)$ in trace norm of a mixture of condensate pairs with exactly the same one-body
 density. This is Jeronimo, Wu and Xu's constant: fixing the density costs nothing. It is attained
-for a qubit at even $N$.
+for a qubit at even $N$. For one two-body cost, the variance, the lowest energy at a fixed
+one-particle state and its approach to the roof (a quarter of the quantum Fisher information) with
+an error of order $1/N$ are in T\'oth and Pitrik (arXiv:2605.03022, 2026, Supplement SM4,
+Eqs.~(S74) and (S75)).
 \item \texttt{bo-lastparticle} (author Astra; reviewer Opus, round 1). Measure all bosons but one with
 the condensate measurement and keep the last: the ray it leaves has a law whose mean is
 \emph{exactly} the one-particle density, and whose lift approximates every $k$-particle marginal
@@ -143,13 +200,15 @@ Duistermaat--Heckman theorem names this density but no proof step uses it.
 
 \subsection*{Wave 3: general drafts}
 Wave~3 was paused at quota before any independent review completed. Wave~5 (2026-12-09) brought
-\texttt{an-equation} and \texttt{bo-limits} to acceptance (below). At wave~5's pause the others are
-still drafts, and nothing in them counts as proved: \texttt{bo-hbar}, \texttt{rf-width} (round~1
-found fixes needed; revised, awaiting round~2), \texttt{al-grid}, \texttt{bo-toeplitz},
-\texttt{rf-fisher}, \texttt{al-entropic}, \texttt{al-flow} (finished, awaiting review),
-\texttt{sh-rates}, \texttt{bo-rate}, \texttt{sh-series}, \texttt{bo-locc},
-\texttt{an-fieldfit}, \texttt{an-curvature}, \texttt{an-ldp}, \texttt{co-level} and
-\texttt{nv-novelty} (untouched since wave~3).
+\texttt{an-equation} and \texttt{bo-limits} to acceptance (below), and wave~6 (2026-12-11) rejected
+\texttt{sh-rates} in its second round and accepted its restatement \texttt{sh-rates-2}. On
+13 December 2026 the others are still drafts, and nothing in them counts as proved:
+\texttt{bo-hbar} and \texttt{rf-width} (round~1 found fixes needed; round~2 written, not yet
+re-reviewed), \texttt{al-grid}, \texttt{bo-toeplitz}, \texttt{rf-fisher}, \texttt{al-entropic},
+\texttt{al-flow} (finished, not yet reviewed), \texttt{bo-rate}, \texttt{sh-series},
+\texttt{bo-locc}, \texttt{an-fieldfit}, \texttt{an-curvature}, \texttt{an-ldp}, \texttt{co-level}
+and \texttt{nv-novelty} (the record of prior work; it is being brought into line with
+\texttt{explore/prior-art/LEDGER.md}).
 
 \subsection*{Wave 5: verdicts on the wave-3 drafts}
 Accepted (each by a reviewer of another provider than its author):
@@ -187,9 +246,10 @@ rank-two two-qubit state, drawn in the Bloch ball of its support. The product st
 marked points on its sphere (two, one, none, or all of it). With two marks, the mixed concurrence is an
 explicit function of the Bloch vector that vanishes exactly on the chord joining them; the cheapest
 preparation of an interior state is the unique chord through it parallel to that one, and the formation
-is $ of the concurrence, which reproduces Wootters' formula. Much of this is in Hill and Wootters,
-Wootters, Uhlmann, Osborne and Regula--Adesso; what is ours is the one picture and its connections. For
-a qubit support inside a larger system (\times3$) the pure entropy is still a function of a quadratic,
+is $F$ of the concurrence, which reproduces Wootters' formula. The roots, the hull geometry and the
+formation formula are in Hill and Wootters, Wootters, Uhlmann, Osborne and Regula--Adesso; the node
+reads the same picture as a quadratic roof, a two-boson moment matrix and a supporting plane. For
+a qubit support inside a larger system ($2\times3$) the pure entropy is still a function of a quadratic,
 but applying it after the quadratic's roof can overshoot the formation (computed examples).
 \end{itemize}
 
@@ -293,7 +353,9 @@ $D_a$; the tuned even-$N$ checkerboard hits zero only at $N=2$).
 \item \texttt{rb-formation} (author Astra; reviewer Neon, round 1). Identifying $|0\rangle,|1\rangle$
 with $|00\rangle,|11\rangle$, the $Z$-measurement entropy is the pure entanglement of
 $\cos(\theta/2)|00\rangle+\sin(\theta/2)|11\rangle$, so its real and complex roofs both equal the
-two-qubit entanglement of formation $E_F(\rho)=F(|x|)$, and additivity on this span
+two-qubit entanglement of formation $E_F(\rho)=F(|x|)$ (this value is Caves, Fuchs and Rungta's
+two-rebit formula, 2001, Eqs.~(3.1) and (3.2): on span$\{|00\rangle,|11\rangle\}$ their
+concurrence $|\Tr(\rho\,\sigma_y\otimes\sigma_y)|$ is $|x|$), and additivity on this span
 (\texttt{in-ecost}) gives $E_C(\rho)=F(|x|)$. Truncating the Fourier series at degree $k$ has exact
 uniform error $T_k=\max|f_k-f|=\max|R_{f_k}-R_f|\sim 1/(2k^2\ln 2)$ (also $\Theta(k^{-2})$ for
 best degree-$k$ approximation), while an exact two-label entropy identity bounds the $N$-pair
@@ -306,8 +368,8 @@ the seed's $(\log k)/k^2$ guess for Fourier truncation error.
 \item \texttt{rb-analysis} (author Astra; reviewer Muse, round 1). The roof $R_f$ is the largest
 convex function on the disc with rim values at most $f$; where twice differentiable it obeys
 $D^2 R_f\succeq 0$ and $\det D^2 R_f=0$ (the \emph{homogeneous Monge--Amp\`ere equation}, meaning
-straightness in at least one direction), and across the whole open disc---including flat-face edges
-where curvature jumps---it is uniquely characterised by upper and lower \emph{touching tests}
+straightness in at least one direction), and across the whole open disc (including flat-face edges
+where curvature jumps) it is uniquely characterised by upper and lower \emph{touching tests}
 (local comparison with smooth functions touching from above or below). Adding \emph{relative
 entropy} $\tau D(\mu\|\nu)$ ($\int p\log p\,d\nu$ for $d\mu=p\,d\nu$) at temperature $\tau>0$
 gives a unique smooth Gibbs density $p_\tau\propto\exp((b_\tau\cdot u-f)/\tau)$ (for $f=0$, the
@@ -365,11 +427,81 @@ the sphere; round 1 required an opening reorganisation before Neon's round 2 acc
 \end{itemize}
 
 \noindent\textbf{Numerical code (wave 4, status \texttt{done}, not a proof):} \texttt{rb-numerics}
-(Opus, Astra and Neon). Three independent rebit solvers---Toeplitz semidefinite programme, grid
+(Opus, Astra and Neon). Three independent rebit solvers (Toeplitz semidefinite programme, grid
 linear programme and lower hull in \texttt{src/rebit/} (Opus), dual exchange in
 \texttt{src/rebit-astra/} (Astra), and chords and triangles in \texttt{src/rebit-neon/}
-(Neon)---agree to $1.9\times 10^{-13}$ at every specification point across the five example costs
+(Neon)) agree to $1.9\times 10^{-13}$ at every specification point across the five example costs
 (\texttt{test/rebit/test\_agree.py}).
+
+\subsection*{The algorithm (10 December 2026)}
+An algorithm for the entanglement of formation in the manner of the simplex method, returning an
+interval $[L,U]$ with a reason for each end: a preparation above, a field below
+(\texttt{algorithm/summary.md}). Accepted:
+\begin{itemize}[leftmargin=2em]
+\item \texttt{al-simplex} (author Astra; reviewers Opus, two parts, round 2). Threshold exchange
+with retained constraints: a finite linear programme prices the rays already seen, and a pricing
+step either finds an underpriced ray or proves that a small shift makes the field feasible on
+every ray. It returns $[L,U]\ni R_f(\rho)$ with a preparation and a field, with a packing bound on
+the number of pivots. For large qudits: a preparation on an isometry, its multiplier as the field,
+and lower ends from entropy minorants. Fast certification at rank in the hundreds is open.
+\item \texttt{al-smoothed} (author Astra; reviewers C and D, Opus, round 2). A condition number for
+a roof instance; for a well-conditioned instance the number of cuts does not depend on the final
+tolerance, and certified refinement then takes $O(\log\log(1/\varepsilon))$ Newton steps. The
+proved setup bounds are many orders of magnitude above what is observed.
+\item \texttt{al-fast} (author Neon; reviewer E, Opus, round 3, accepted as a record of what the
+code does). The solver in Rust: an explicit preparation by descent on isometries, the extracted
+field, and lower ends proved only by global inequalities. On the generic full-rank draw at local
+dimension $d=20$ (a $400\times400$ state) its interval is $[0.03890598,\,0.55665095]$ bits
+(\texttt{nodes/al-fast.md}); the upper end is not converged.
+\item \texttt{al-lower} (author Astra; reviewers F and G, Opus, round 2). Sixteen statements on lower
+bounds, used as a portfolio, among them a polynomial floor under the entropy that sees the whole Schmidt spectrum,
+priced on symmetric copies (Statement~16). On random states of rank 2, 3 and 4 at $d=20$ it
+closes the interval to widths 0.01483, 0.01932 and 0.02292 bit (\texttt{nodes/al-lower.md}, the
+table ``Nine matched draws''). The intervals are validated in double precision under a stated
+rounding model, with code shared between search and replay; no independent checker exists, so
+they are numerical, not certified in the sense of rule~6 of \texttt{CLAUDE.md}.
+\end{itemize}
+Drafts, not accepted: \texttt{al-copies} (round~2 found one major), \texttt{al-noise} (round~1
+found fixes needed), \texttt{al-race} (not yet reviewed). The algorithm's lower end has the
+architecture of T\'oth, Moroder and G\"uhne (2015) and van Cleemput, G\"uhne and Rico (2026): a
+polynomial under the cost, priced on symmetric copies with the marginal fixed (``What is already
+known'').
+
+\subsection*{Wave 6: many copies as a lattice (11 December 2026)}
+Copies of $\rho$ are read as the sites of a two-leg ladder (\texttt{manycopy/paper.md}). Accepted:
+\begin{itemize}[leftmargin=2em]
+\item \texttt{mc-ladder} (vital; author Astra; reviewer Opus, round 2). The cost of a pure state of
+$n$ copies is the entropies of Alice's sites less their total correlation; the on-site part has
+minimum $nE_F$, attained by product (mean-field) preparations, and $E_F-E_C$ is a binding energy
+per site.
+\item \texttt{mc-meanfield} (vital; author Astra; reviewer Opus, round 2). Mean field on a complete
+graph with its rate, minimising over mixtures of powers with the prescribed mean; where the
+entropic interaction breaks it (Hastings and Shor).
+\item \texttt{mc-bosons} (author Astra; reviewer Opus, round 1). The two nested Bose systems; the
+joint yield is at most the sum of the site yields as an operator inequality (Christandl and
+Mitchison, as the node says).
+\item \texttt{mc-infinite} (author Astra; reviewer Opus, round 2). $E_C$ as the least mean upper
+entropy density over pure preparations of the infinite product state, attained by one explicit
+preparation.
+\item \texttt{mc-renyi} (author Opus; reviewer Astra, round 2). Costs given by R\'enyi entropies on
+the antisymmetric subspace, as a laboratory for binding.
+\item \texttt{mc-fluct} (author Astra; reviewer Opus, round 2). For the von Neumann cost, at each fixed
+number of copies, no product of contacts has a downhill quadratic direction.
+\item \texttt{mc-largen} (author Astra; reviewer Opus, round 2, with listed wording). The uniform
+state on a Haar-random $m$-dimensional subspace of $\mathbb C^2\otimes\mathbb C^m$ has, almost
+surely as $m\to\infty$, $\liminf E_C\ge0.019953$ and $\limsup E_C\le0.557305$ ebits per copy
+(\texttt{nodes/mc-largen.md}, approximate values of exact constants), although the support has a
+basis of product vectors. Binding is open.
+\item \texttt{mc-edge} (author Astra; reviewer Opus, round 2, with listed wording). The many-copy
+minimum on a random support as the lower edge of a random Hamiltonian; the formation of a
+Haar-random flat state has a deterministic limit at each block length. Binding at Bell-violating
+fractions is open.
+\item \texttt{sh-rates-2} (author Opus; reviewer Astra, round 1), the restatement of
+\texttt{sh-rates} after its rejection: rates of sources of $N$-boson blocks, with the
+corrected statement that exponentially many bosons are needed for the \emph{least} distillation
+rate over sources to reach the cost, while a chosen source can do so at exponent zero.
+\end{itemize}
+Draft, not accepted: \texttt{mc-free} (Part~1 found fixes needed, Part~2 not reviewed).
 
 \subsection*{Background: wave 1 and the main line of the plan}
 
@@ -402,7 +534,7 @@ and antiparticles; the square-integrable functions on pure states are exactly it
 numbers of each and no particle--antiparticle pairs. So step~3 of the thesis holds once the modes
 are doubled. For roofs the right closeness is the uniform one, in which the polynomials are dense.
 \item \emph{A roof is a many-boson ground-state problem.} Over mixtures of condensates it is
-exact for polynomial costs (known: T\'oth, Moroder and G\"uhne, 2015). Over all bosonic states the
+exact for polynomial costs (known: T\'oth, Moroder and G\"uhne, 2015, Eq.~(10)). Over all bosonic states the
 energy is strictly lower at every finite $N$ (one qubit example: $-1/(N-1)$ against $0$), and it
 comes back with an error of order $1/N$: measure all bosons but one and keep the last.
 \item \emph{Formation is a condensate problem; cost is a second limit.} The entanglement of
@@ -419,17 +551,85 @@ the same for the counting of ensembles: it gives the right picture, the proofs d
 and it has computed no roof so far.
 
 \section*{What is already known}
-The roof as a linear programme with a dual is in Carrijo, Cardoso and Avelar (2021); the exact
-bosonic formulation over condensate mixtures is T\'oth, Moroder and G\"uhne (2015); remote
-preparation of arbitrary ensembles is Halvorson (2003); the operational rates of symmetric
-states are Matsumoto (2007). On the circle, the Toeplitz moment test and square factorisation
-are classical (Carath\'eodory--Toeplitz and Fej\'er--Riesz; Sanyal, Sottile and Sturmfels, 2011),
-the disc parameter space is Verblunsky's theorem (Simon, 2005), the convex-envelope touching tests
-are Oberman and Silvestre (2011), and the fitted exponential family is Wainwright and Jordan
-(2008); on the sphere and beyond, the cubic and quartic positive partial-transpose results are Eckert et al.\ (2002) and
-Tura et al.\ (2018), the sums-of-squares boundaries are Scheiderer (2000, 2006, 2016), and moment
-convergence for convex envelopes is Laraki and Lasserre (2008). Each node cites the local copies
-in \texttt{refs/} by theorem or equation number.
+No single piece of the project is new, and the introduction's apology says so. This section
+follows the prior-art readers' ledger (\texttt{explore/prior-art/LEDGER.md}); every place cited was
+read in the local copy under \texttt{refs/}. Where a work is not among the 27 references of the
+introduction it is given by its arXiv number.
+
+\paragraph{Measures and the roof.} Ensembles as probability measures with a given barycentre, not
+only finite ones: Halvorson (2004), the sentence after his Eq.~(2), and his Thm.~1, which obtains
+such a measure from a measurement on the commutant. The roof as an infimum over all probability
+measures with barycentre $\rho$: Shirokov (2010), Sec.~2.2, Eq.~(3). The roof as the largest convex
+function equal to $f$ on pure states: Uhlmann (2010), Definition~3.2 and Proposition~3.5. Remote
+preparation of arbitrary ensembles is Halvorson's, and the operational rates of symmetric states
+are Matsumoto (2007).
+
+\paragraph{The dual.} The dual over witnesses is Audenaert and Braunstein (2004), Eqs.~(3) to (5);
+their Proposition~1 puts every member of an optimal ensemble on the contact set of an optimal
+witness. It reappears in Eisert, Brand\~ao and Audenaert (2007), Eqs.~(23), (25) and (30), and in
+G\"uhne, Reimpell and Werner (2007), Eqs.~(7) and (8). Carrijo, Cardoso and Avelar (2021) write the
+primal and the dual as a linear semi-infinite programme (Eqs.~(2) to (4)) with no duality gap
+(Sec.~III\,A).
+
+\paragraph{The running example.} The entanglement of formation of two rebits is Caves, Fuchs and
+Rungta (2001), Eqs.~(3.1) and (3.2); restricted to span$\{|00\rangle,|11\rangle\}$ it is $F(|x|)$
+of \texttt{rb-formation}. On the circle the Toeplitz moment test and the square factorisation are
+classical (Carath\'eodory--Toeplitz and Fej\'er--Riesz), the convex hull of a trigonometric curve is
+a projected spectrahedron (Sanyal, Sottile and Sturmfels, 2011, Cor.~5.3), and the disc parameter
+space is Verblunsky's theorem (Simon, 2005). On the sphere and beyond, the cubic and quartic
+positive partial-transpose results are Eckert et al.\ (2002) and Tura et al.\ (2018), the
+sums-of-squares boundaries are Scheiderer (2000, 2006, 2016), and moment convergence for convex
+envelopes is Laraki and Lasserre (2008). The roof of a trigonometric cost as a Toeplitz programme,
+and the disc with measures on its rim as a picture of a roof, were not found by the searches
+described at the end of this section.
+
+\paragraph{Many bosons and the density functional.} Exactness over mixtures of condensates for a
+polynomial cost is T\'oth, Moroder and G\"uhne (2015), Eq.~(10): a minimum over symmetric, fully
+separable states of $N$ copies with one-copy marginal $\rho$. Van Cleemput, G\"uhne and Rico
+(arXiv:2610.37785, 2026) relax it to Bose-symmetric states of $k$ copies with the marginal fixed
+(Eq.~(17)), prove convergence to the roof (Result~1) and extend it to the entanglement of formation
+(Result~5). Neither paper reads the problem as one of bosons at a fixed one-particle density
+matrix. That reading is in T\'oth and Pitrik (arXiv:2605.03022, 2026) for one cost, the variance:
+the lowest energy at a fixed one-particle state tends to the roof, a quarter of the quantum Fisher
+information, with an error of order $1/N$ (Supplement SM4, Eqs.~(S74) and (S75)). For the two-mode
+Bose--Hubbard dimer, Benavides-Riveros, Wolff, Marques and Schilling (2020), App.~B\,2,
+Eqs.~(B9) to (B11), find that the pure and ensemble functionals coincide as $N\to\infty$; the
+one-particle states are a disc, the condensates its rim, and the word roof is not used. At fixed
+$N$, Schilling (arXiv:1812.09291) writes the ensemble functional as the lower convex envelope of
+the pure one (Eq.~(7)): a hull of a function of the one-particle matrix, not the roof, and the two
+agree only as $N\to\infty$. The functional theory of bosons at a fixed one-particle density matrix
+is Liebert and Schilling (2021). The classical version of the whole limit is Cotar, Friesecke and
+Pass (2015), Thms.~1.2 and 2.6.
+
+\paragraph{Many copies.} The cost as the regularised formation is Hayden, Horodecki and Terhal
+(arXiv:quant-ph/0008134), Thm.~1. The minimum output entropy is locally additive (Gour and
+Friedland, arXiv:1105.6122, Thm.~5), so that Hastings' counterexample is ``a global effect''
+(their abstract); it is the nearest published statement to \texttt{mc-fluct}, whose statement
+names it. The many-copy
+account (\texttt{manycopy/paper.md}) gives the rest of its prior work.
+
+\paragraph{The equation and cooling.} The convex envelope as a solution of $\lambda_1[u]=0$, the
+smallest eigenvalue of the Hessian, with touching tests: Oberman and Silvestre (2011), the equation
+(PDE) of their introduction and Thm.~3.2. The fitted exponential family is Wainwright and Jordan
+(2008).
+
+\paragraph{The algorithm.} The lower end's architecture, a polynomial under the cost priced on
+symmetric copies with the marginal fixed, is T\'oth, Moroder and G\"uhne (2015) for polynomial
+costs and van Cleemput, G\"uhne and Rico (2026) for the entropy. The upper end's descent over
+preparations is Audenaert, Verstraete and De Moor (arXiv:quant-ph/0006128), Sec.~III\,A (conjugate
+gradients on the unitary group), R\"othlisberger, Lehmann and Loss (arXiv:0905.3106), Sec.~III and
+Eq.~(8), and Zhu, Zhang, An and Zeng (arXiv:2406.19683), Eq.~(3) (the Stiefel manifold). The
+analytic lower bound from the partial transpose and the realignment is Chen, Albeverio and Fei
+(arXiv:quant-ph/0511155), Eqs.~(6) and (7).
+
+\paragraph{What was not found.} Six readers searched, and the search was partial: the arXiv
+interface and Semantic Scholar were rate-limited, and the one decisive find (T\'oth and Pitrik)
+came from a citation list, not from a keyword query. They did not find the density-functional
+reading stated for a general cost or for the entanglement of formation, the two-species Fock space
+of all degrees, many copies read as a lattice or as a boson problem, an interval for the
+entanglement of formation of a generic full-rank state that is valid by proof beyond the analytic
+bounds, or the chain from measures through bosons to the functional in one place. Absence from
+these searches is weak evidence.
 
 \section*{What is open}
 Everything in \texttt{dag.md} not marked \texttt{accepted} or \texttt{input} remains open or an
@@ -460,13 +660,23 @@ whether each individual polynomial roof value is nevertheless attained at some f
 moment hierarchy is open.
 \end{itemize}
 
-\paragraph{General case (parked during wave 4).}
-The eighteen wave-3 drafts (including vital node \texttt{bo-limits}) await independent review, the
-remaining \texttt{open} nodes in \texttt{dag.md} await proofs or code ports, and the assembly
-(\texttt{fd-field}) and overview (\texttt{fd-views}) remain to be written. The standing advisor
-questions remain open: whether any non-artificial proof step uses the Duistermaat--Heckman theorem
-(\texttt{sy-dh}; the remaining candidate is the orbit integral for rank exceeding~$1$), how to classify
-ray-by-ray saturated roofs (\texttt{rf-class}), average-case certified algorithms
+\paragraph{General case.}
+Fifteen drafts written in wave~3 await review (listed under ``Wave 3: general drafts'' above), the remaining \texttt{open} nodes in \texttt{dag.md} await proofs
+or code ports, and the assembly (\texttt{fd-field}) and the views (\texttt{fd-views}) remain open;
+\texttt{overview/overview.pdf} is a first overview, not that node. The standing advisor questions
+remain open: whether any non-artificial proof step uses the Duistermaat--Heckman theorem
+(\texttt{sy-dh}; the remaining candidate is the orbit integral for rank exceeding~$1$), how to
+classify ray-by-ray saturated roofs (\texttt{rf-class}), average-case certified algorithms
 (\texttt{al-average}), general multi-well bosonic fluctuations (\texttt{bo-fluct}), and the full
 bosonic--Shannon dictionary (\texttt{bo-dictionary}).
+
+\paragraph{The algorithm.} A proved interval of width within the user's ``gold'' standard for a
+generic full-rank state at $d=20$: the interval of \texttt{al-fast} above is far wider, and neither
+end is converged. Fast certification at rank in the hundreds (\texttt{al-simplex}); the drafts
+\texttt{al-copies}, \texttt{al-noise} and \texttt{al-race}; an independent checker for the
+validated intervals.
+
+\paragraph{Many copies.} Whether the flat state on a Haar-random support binds, that is whether
+$E_C<E_F$ there (\texttt{mc-largen}, \texttt{mc-edge}); the value of the cost in \texttt{mc-largen};
+the draft \texttt{mc-free}.
 \end{document}

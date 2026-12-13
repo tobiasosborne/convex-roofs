@@ -223,8 +223,21 @@ sum using labelled coefficients. Their Thm.~3.1 gives the same trace-norm
 constant $\sqrt{r-1}/(N-1)$ (half of it in their normalised trace distance,
 Eq.~(2.1)) when the approximating mixture may have any first marginal. The point
 here: fixing the one-body density costs nothing; the one-body field absorbs the
-constraint. No fixed-marginal version appears in their paper; nothing beyond
-\texttt{refs/} was searched.
+constraint. No fixed-marginal version appears in their paper.
+
+For one quadratic cost, the variance $P\mapsto\Var_P(A)$ of an observable $A$ (whose roof is $\FQ(\rho,A)/4$), T\'oth and Pitrik
+(2026, arXiv:2605.03022v3), Eq.~(6) and Supplement SM4, Eq.~(S74), bound the gap between the
+roof and the least energy of $N$ particles at fixed one-particle state: at most $\FQ/(4N)$, hence
+at most $[\lambda_{\max}(A)-\lambda_{\min}(A)]^2/(4N)$, in the normalisation used here. Their
+minimum is over all $N$-particle states with that marginal (their $D_N$, defined after their
+Eq.~(S48)), not only bosonic ones, and they state it for the marginal of a ground state of their
+complete-graph Hamiltonian. The classical analogue is Cotar, Friesecke and Pass
+(arXiv:1307.6540), Prop.~3.2, Eq.~(3.2): a symmetric $N$-point law has a mixture of products
+with exactly the same one-point marginal and two-point marginal within $1/N$ in total
+variation (a translation of Diaconis--Freedman's Theorem~13), and their Eqs.~(3.4)--(3.6) give
+the $1/N$ gap of the energies for bounded costs. Not found in the sources read (a partial
+search, \texttt{explore/prior-art/LEDGER.md}): the quantum bound at fixed density for every
+quadratic cost, and the constant $t(K_2)$ with its attainment at even $N$.
 \end{remark}
 
 \paragraph{Check (numerical).}

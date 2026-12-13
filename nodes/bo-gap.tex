@@ -79,9 +79,18 @@ fails because $\lambda_{\rm low}(H_N)<0=e(0)$.
 The even case is old in substance and elementary: $N$ exchangeable $\pm1$
 outcomes have pair correlation at least $-1/(N-1)$, because the mean square of
 their sum is nonnegative, which is the identity
-$\dG(Z)^2=NI+N(N-1)H_N$ used here (no source for it is in \texttt{refs/}).
-The part worth stating is the odd case, where the marginal constraint forces
-equal weights and zero coherence on the twofold degenerate lowest space.
+$\dG(Z)^2=NI+N(N-1)H_N$ used here. For permutation-symmetric qubits that
+identity is Wang and M{\o}lmer (arXiv:quant-ph/0106145), Eq.~(10), in the form
+$\langle\sigma_1^\alpha\sigma_2^\alpha\rangle=(4\langle S_\alpha^2\rangle-N)/(N(N-1))$.
+The even value itself is in Benavides-Riveros, Wolff, Marques and Schilling
+(arXiv:2002.06943), App.~B\,2, Eq.~(B10), at half filling $n=N/2$: their
+interaction $W=\sum_jn_j(n_j-1)$ is $N(N-1)(1+H_N)/2$ (with $J=n_L-n_R=\dG(Z)$,
+$W=(N^2+J^2)/2-N$), so their value $N(N-2)/2$ is $H_N=-1/(N-1)$. Their
+Eqs.~(B9)--(B11) also contain the large-$N$ approach to the roof for this cost
+(\texttt{nv-novelty}, \texttt{bo-gap} section).
+The part not found in these sources is the odd case, where the marginal constraint forces
+equal weights and zero coherence on the twofold degenerate lowest space, and the
+uniqueness of the minimisers.
 T\'oth--Moroder--G\"uhne (2015), Eq.~(10), concerns the condensate search,
 not this example.
 \end{remark}

@@ -509,7 +509,7 @@ for (below). Its limit is the dimension `2r − 2` of the space of rays.
 | `chart_bnb` | proved here (bound 7) | rank `r`; practical for `r ≤ 3`, borderline at `r = 4` | `r = 2`: under 1 s; `r = 3`: about 10⁴–10⁵ boxes, seconds to a minute | concave, degree one |
 | `prover_roof` | `nodes/al-lower.md` Statements 2, 3 (bound 8) | `d_A = d_B`, `d² ≤ 500` | a few seconds | entropy |
 | `log_product` | `nodes/al-lower.md` Statement 3, optimised `Y` (bound 9) | `d_A = d_B` | 400×400 eigensolves per step; 10–60 s | entropy |
-| `moment_floor` | `nodes/al-lower.md` Statement 16 (bound 10) | rank `r`, side `C(r+N−1, N)` with `N ≥` degree; `d_A = d_B` | one eigensolve of that side: rank 4 at degree 8, side 969, seconds | entropy (any `f` with a polynomial minorant) |
+| `moment_floor` | `nodes/al-lower.md` Statement 16 (bound 10); the copy architecture is Tóth–Moroder–Gühne Eq. (10) and van Cleemput–Gühne–Rico Eqs. (17), (22) | rank `r`, side `C(r+N−1, N)` with `N ≥` degree; `d_A = d_B` | one eigensolve of that side: rank 4 at degree 8, side 969, seconds | entropy (any `f` with a polynomial minorant) |
 | `copies_floor` | `nodes/al-copies.md` Statements 1, 3, 4 (bound 11; under review) | as bound 10; plan by rank | rank 4: 5–10 s; rank 8 (degree 6, 8 copies, refit, packed): about 240 s; rank 16 (degree 4, 5 copies, side 15 504): about 490 s, 1 GB | entropy (any `f` with a verified polynomial minorant) |
 | `cubic_floor` | `nodes/al-copies.md`, "An odd degree" (bound 11) | rank 17–40; ceiling `B < 1` | rank 32: side 5 984 | entropy |
 | `rankone` | `nodes/al-copies.md` Statement 9, two local penalties (bound 12; under review) | `d_A = d_B ≤ 100`; any rank | `d = 20`: 2–3 minutes with the fit; `d = 5`: 20 s | entropy |

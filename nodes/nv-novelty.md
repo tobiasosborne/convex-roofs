@@ -1,10 +1,12 @@
 # What is already known: prior work for the accepted nodes
 
-Research node *nv-novelty* · wave 3 · draft
+Research node *nv-novelty* · wave 3 · draft · brought into line with `explore/prior-art/LEDGER.md` on 2026-12-13 (part D of `waves/introduction-01.md`)
 
 ## Statement
 
 For each of the fifteen accepted nodes: the closest prior result, read in its local copy under `refs/`, cited by theorem or equation number, and what the node adds over it, or the plain statement that it adds nothing. Where a node's own prior-work remark is wrong or incomplete, the correction is stated. The two debts of the wave-2 report come first (continuity bounds for roofs; Koashi–Winter and Devetak–Winter), then the main line (`rf-duality` → `fd-fock` → `bo-lift` → `bo-lastparticle` → `bo-formation`), then the other nodes.
+
+The prior-art survey of 2026-12-13 (`explore/prior-art/`, six readers and the advisor's ledger) found sources that this node missed. They are collected in the section *Update from the prior-art survey* below, and the rows and corrections they change are amended in place. The ceiling for every claim of this node is section 6 of the ledger: no priority for any single piece; what was not found is not found in a partial search.
 
 How each claim was checked:
 
@@ -12,72 +14,117 @@ How each claim was checked:
 - **[Reader]**: a Sonnet reader located the passage. It is used only for side remarks and was not re-read.
 - **[Derived]**: a short computation made here, given in full.
 
-"New" always means "not found in the sources listed under *Search* below". It never means "new to the literature".
+"Not found" always means "not found in the sources listed under *Search* below and in the prior-art survey". Both searches were partial (the survey's readers report rate-limited arXiv and Semantic Scholar queries), so absence is weak evidence. Older text of this node that says "new" is to be read in this sense only.
 
 ## Summary
 
-| Node | Closest prior result (local copy) | What the node adds |
+| Node | Closest prior result (local copy) | What was not found in these sources |
 |---|---|---|
 | `rf-continuity` | Synak-Radtke–Horodecki 2006, Prop. 4, Eq. (66): $\sqrt{\|\rho-\sigma\|_1}\,\log d$ modulus for the roof of a general asymptotically continuous $f$, by Nielsen's 2000 mechanism (Eqs. (11)–(18)) | Explicit dimension-free constant $\osc f+\operatorname{Lip}f$ in the Bures distance, with no remainder; sharp qubit example |
-| `sh-reference` | Koashi–Winter Thm. 1, Eqs. (2)–(3), with the $n$-copy identity in their proof after Eq. (5); Devetak–Winter Eq. (24) | Nothing for Eq. (1) or for $E_C$. Statement 1 is Vollbrecht–Werner Eq. (41) plus a count. New: the sector-first penalty and the $n\ge3$ obstruction |
-| `rf-duality` | EBA Eq. (23) and GRW Eqs. (5)–(8) (sup form); Holevo–Shirokov 2026, Thm. 1, Lemma 8, Prop. 3 (attained on the support, width bound, ambient failure, all for $E_F$) | The same for every continuous cost; the contact criterion; $r^2$ extreme laws, with a cost that needs all of them. The ambient failure is not new (H–S Prop. 3) |
+| `sh-reference` | Koashi–Winter Thm. 1, Eqs. (2)–(3), with the $n$-copy identity in their proof after Eq. (5); Devetak–Winter Eq. (24) | Nothing for Eq. (1) or for $E_C$. Statement 1 is Vollbrecht–Werner Eq. (41) plus a count. Not found: the sector-first penalty and the $n\ge3$ obstruction |
+| `rf-duality` | Audenaert–Braunstein 2004, Eqs. (3)–(6) and Prop. 1 (the dual for a general $f$, with the contact condition), then EBA Eq. (23) and GRW Eqs. (5)–(8); Holevo–Shirokov 2026, Thm. 1, Lemma 8, Prop. 3 (attained on the support, width bound, ambient failure, all for $E_F$); measures with barycentre $\rho$: Halvorson 2004, Shirokov 2008 Eq. (10) and Prop. 3; $r^2$ atoms: Uhlmann 1998 Lemma 1 | Attainment on the support with the width bound, for every continuous cost; a cost that needs all $r^2$ rays. Known: the dual, the contact condition, the $r^2$ count, the ambient failure (H–S Prop. 3) |
 | `fd-fock` | Aschieri–Ruba–Solovej (thesis ch. 4), Props. 4–5 and 11, Cor. 12 | The particle–antiparticle reading and elementary proofs only |
-| `bo-lift` | TMG Eq. (10); bosonic RDMFT (Benavides-Riveros et al. 2020, Eqs. (4), (A11); Liebert–Schilling 2021, Eq. (5)); classical: Cotar–Friesecke–Pass Thms. 1.2 and 2.6 | Exactness criterion (Gram certificate) at the unique witness; monotone chain; gap bound |
-| `bo-lastparticle` | Lewin–Nam–Rougerie Thms. 2.1–2.2, Chiribella Thm. 3, NOP Thm. 2 (all with shifted mean); classical with exact mean: CFP Prop. 3.2 (from Diaconis–Freedman Thm. 13) | A quantum de Finetti law with mean exactly $\Gamma^{(1)}$ and no $\lambda_{\min}$ |
-| `bo-formation` | None states it; nearest are Matsumoto–Hayashi Lemma 1 and Matsumoto 2007 Thms. 5 and 9 | The whole statement, as far as these sources go |
-| `fd-ensembles` | Halvorson Thms. 1–2 (from Tomita); Nielsen Thm. 2; Wootters 2018 | Explicit event formula for Borel laws, $J_\mu$, inverse ray map (node accurate) |
+| `bo-lift` | TMG Eq. (10) (level 1); van Cleemput–Gühne–Rico 2026, Eq. (17), Result 1, App. C (level 1); variance cost: Tóth–Pitrik 2026, SM4, Eqs. (S62)–(S63), (S74), (S77) (level 3, one cost); two-mode dimer: Benavides-Riveros et al. 2020, App. B 2, Eqs. (B9)–(B11) (level 2, one model); the functional: B-R et al. Eqs. (4), (A11), Liebert–Schilling 2021 Eq. (5) (level 1 for the roof); classical: Cotar–Friesecke–Pass Thms. 1.2 and 2.6 (level 3); monotone eigenvalue chain without a marginal: Audenaert 2004 Thm. 1 | The reading for a general polynomial cost; the monotone chain for the exact bosonic level $L_N^{\rm pol}$ (vCGR and TP have it for their own programmes); exactness criterion (Gram certificate) at the unique witness; gap bound |
+| `bo-lastparticle` | Lewin–Nam–Rougerie Thms. 2.1–2.2, Chiribella Thm. 3, NOP Thm. 2 (all with shifted mean); classical with exact mean: CFP Prop. 3.2 (from Diaconis–Freedman Thm. 13) | A quantum de Finetti law with mean exactly $\Gamma^{(1)}$, with rates and no $\lambda_{\min}$. An exact-mean repair without a rate is vCGR Eq. (21) |
+| `bo-formation` | For the architecture: van Cleemput–Gühne–Rico 2026, Eq. (22), Result 5, Eq. (F4) (a polynomial under the entropy, a $k$-copy Bose-symmetric programme with first marginal $\rho$, converging to $E_F$); for the Schur yield: Matsumoto–Hayashi Lemma 1, Matsumoto 2007 Thms. 5 and 9 | The Schur–Weyl yield as a bosonic energy at fixed one-pair density and the convergence of its levels to $E_F$ |
+| `fd-ensembles` | Halvorson Thms. 1–2 (from Tomita), with all measures of barycentre $\rho$ (his §II, Eq. (2) and the sentence after it); Shirokov 2008 Eq. (10); Nielsen Thm. 2; Wootters 2018 | Explicit event formula for Borel laws, $J_\mu$, inverse ray map (node accurate) |
 | `bo-gap` | Even case: Benavides-Riveros et al. 2020, Eq. (B10) at half filling; identity: Wang–Mølmer 2002, Eq. (10) | The odd case $-1/N$; uniqueness of minimisers |
 | `bo-freebose` | Carusotto–Castin Eqs. (24)–(26); Gottlieb Prop. 3 | Density on output rays; whole-state $1/N$ bound (node accurate) |
 | `sy-count` | Olshanski 2013 Cor. 3.2 and Thm. 3.3 ($K=1$, Eq. (1)); Cantarella–Shonkwiler Prop. 18; Nielsen Thm. 3 | Repeated and padded spectra, Gram classes, elementary proof; the rest is known |
-| `bo-twobody` | Jeronimo–Wu–Xu Prop. 3.5, Thm. 3.1; classical: CFP Prop. 3.2, Eqs. (3.4)–(3.6) | Quantum fixed-density version; the constant $t(K_2)$, attained at even $N$ |
+| `bo-twobody` | Jeronimo–Wu–Xu Prop. 3.5, Thm. 3.1; variance cost at fixed marginal: Tóth–Pitrik 2026, Eqs. (S61), (S74); classical: CFP Prop. 3.2, Eqs. (3.4)–(3.6) | The fixed-density bound for every quadratic cost; the constant $t(K_2)$, attained at even $N$ |
 | `bo-schur` | Matsumoto–Hayashi Eqs. (1)–(3), Lemma 1 | Mean-yield deficit bound; operator superadditivity (elementary) |
 | `rf-ratio` | Yu 2013 Eqs. (1), (4), (8) and the text after (12) | General denominator $C$, all optimal laws, contact set (node accurate; no further search) |
 | `rf-flat` | Uhlmann 2000 Thm. 1, Cor. 4, Eqs. (32)–(33): value, flatness and composition for every conjugation | Closed-form witness $K_c$, full contact set, every optimal law |
+
+Two draft nodes are added here because the survey found prior art for them:
+
+| Node | Closest prior result (local copy) | What was not found in these sources |
+|---|---|---|
+| `rf-fisher` (draft) | Statement 2(b): Tóth–Pitrik 2026, Eq. (3) with Eq. (2) (the same minimum over separable and over symmetric separable two-particle states); Statement 3(b): Tóth–Pitrik, Eq. (6), Eqs. (S74), (S77) (two-sided bound and monotone chain for the same cost, over all $N$-particle states with the marginal) | The split of Statement 1; the minimisers of Statement 2(c); the bosonic constant $t/(N-1)$ and strictness in 3(b)–(c); Statement 4 |
+| `fd-fock` | unchanged (Aschieri–Ruba–Solovej, see below) | The two-species Fock space of all degrees was not found by reader B (level 0) |
+
+## Update from the prior-art survey (2026-12-13)
+
+Each item below was read by the author of this update in the local copy named, at the place given. Items marked [Reader] rest on one reader of `explore/prior-art/` and were not read again. Levels are those of `explore/prior-art/BRIEF.md`: 1 formally present but not stated, 2 stated, 3 stated and used.
+
+1. **Tóth–Pitrik 2026** (`refs/toth-2026-qfi-separable-energy-minima-2605.03022`, arXiv v3). The cost is the variance $\mathrm{Var}_P(h)$, whose roof is $F_Q/4$.
+   - Abstract: "We develop a general method to bound the minimum energy of spin Hamiltonians over separable states with fixed single-particle reduced density matrices."
+   - Eq. (3), in the proof of their Eq. (2) (Theorem 1): the largest $\langle h\otimes h\rangle$ over separable two-particle states with both marginals $\varrho$ equals the largest over symmetric separable ones, and equals $\langle h^2\rangle_\varrho-F_Q/4$. Since $\Tr(K_h\omega)=\langle h^2\rangle_\varrho-\langle h\otimes h\rangle_\omega$ for such $\omega$, this is `rf-fisher`, Statement 2(b).
+   - Supplement SM4, Eqs. (S62)–(S63): $F_Q^{(N)}=4[\langle h^2\rangle_\varrho-C_N(\varrho)]$, with $C_N$ the largest mean pair correlation over $D_N(\varrho)$, which "contains all $N$-particle states with the prescribed" marginal (SM3, the text after Eq. (S48)). The text after Eq. (S72): "$\omega_N$ minimizes the energy among states with the same single-particle marginal $\varrho$". Eq. (S74): the error is at most $F_Q/N\le[\lambda_{\max}(h)-\lambda_{\min}(h)]^2/N$; Eq. (S75): the limit is $F_Q$; Eq. (S77): the sequence is monotone in $N$.
+   - In this repository's words: for the variance cost, the least energy of $N$ particles at fixed one-particle state tends to the roof, with an error of order $1/N$ and monotonically. Level 3 for this one cost. The minimum there is over all $N$-particle states with the marginal, a larger set than the bosonic states of `bo-lift`; reader F reports that v1 says the optimiser "lies in the symmetric (bosonic) subspace" [Reader]. There is no general cost, no density functional, no $E_F$ and no $E_C$.
+   - It is prior art for the variance case of `bo-lift` (the limit), `bo-twobody` (a $1/N$ bound at fixed marginal, with a different constant) and `rf-fisher` (Statements 2(b) and 3(b)).
+   - [Derived here, not reviewed; a lead for the reviewer of `rf-fisher`.] The argument of Eqs. (S67)–(S73) uses only that the $N$-particle state is permutation invariant with marginal $\varrho$. Since bosonic states are among them, it gives $L_N^{\rm pol}(\mathrm{Var}(A);\rho)\ge(1-\tfrac1N)F_Q/4$, with constant $F_Q/(4N)$ in place of `rf-fisher`'s $t/(N-1)$. Neither constant is smaller in every case ($t=0<F_Q/4$ for a pure $\rho$ with $A_V=0$). Nothing in `rf-fisher` changes.
+2. **van Cleemput–Gühne–Rico 2026** (`refs/vancleemput-2026-schur-weyl-entanglement-measures-2610.37785`).
+   - Eq. (17): the lower bound $\min\Tr(O_P\Omega_k)$ over states $\Omega_k$ on the $k$-copy symmetric subspace with first marginal $\rho$ and positive partial transposes. Result 1: it converges to the roof of a polynomial $P$ of the entanglement spectrum, by the de Finetti theorem for Bose-symmetric states. Appendix C: it is nondecreasing in $k$.
+   - Eq. (22), Result 5 and Eq. (F4): with the best polynomial under a continuous spectral function $F$, the bounds converge to its roof, $E_F$ included.
+   - Eq. (21): an exact-barycentre repair $\ket{\varphi_j}=\rho^{1/2}\sigma^{-1/2}\sqrt{p_j}\ket{\psi_j}$ of an approximate decomposition, valid when $\operatorname{supp}\rho\subseteq\operatorname{supp}\sigma$, with no rate.
+   - App. D, around Eq. (D1): the symmetric subspace with occupation-number bases and bosonic creation operators, as bookkeeping.
+   - Level 1 for the density-functional reading (ledger: none of the words "ground state", "energy", "Hamiltonian", "density functional", "mean field" occurs). It is the architecture of the lower bounds of `bo-lift`, `bo-formation` and the `al-*` nodes. It is prior art for the monotone chain of `bo-lift` in its own programme, and a loose instance of the exact mean of `bo-lastparticle`.
+3. **Schilling 2018** (`refs/schilling-2018-pure-ensemble-functional-1812.09291`; J. Chem. Phys. 149, 231102 (2018)), Eq. (7), $F_e\equiv\operatorname{conv}(F_p)$: "the ensemble functional follows instead as the lower convex envelop of the pure functional". **Liebert, Castillo, Labbé and Schilling** (`refs/liebert-2021-excited-states-rdmft-2106.03918`; J. Chem. Theory Comput. 18, 124–140 (2022), from Crossref), Theorem 9 (credited to Schilling), Eq. (32): the same. The difference from `bo-lift`: this is the hull of a function of the one-particle matrix, at fixed $N$, over pure $N$-particle states. The roof is a hull over pure one-particle states of the condensate energy. The two agree only as $N\to\infty$. Neither paper says "roof" [Reader B, nine papers of that group].
+4. **Audenaert 2004** (`refs/audenaert-2004-quantum-global-optimisation-quant-ph-0402076`; "There, and Back Again: Quantum Theory and Global Optimisation", Proc. MTNS 2004, arXiv:quant-ph/0402076), Theorem 1: $\lambda_{\max}(P_{q+n}(A\otimes I^{\otimes n}))$ is non-increasing in $n$ and tends to $\max_\rho\Tr(A\rho^{\otimes q})$, by the quantum de Finetti theorem. This is the monotone eigenvalue chain of an $N$-boson matrix converging to a mean-field value, for the relaxations, with no marginal fixed. `bo-lift`'s chain is the same device with the one-particle density fixed.
+5. **Audenaert–Braunstein 2004** (`refs/audenaert-2003-strong-superadditivity-quant-ph-0303045`; Commun. Math. Phys. 246, 443–452 (2004)), Eqs. (3)–(6): for a general $f$, $\hat f(\rho)=\sup\{\Tr\rho X:\Tr\Psi X\le f(\Psi)\ \forall\psi\}$ and its conjugate form; Prop. 1(a)(ii): every member of an optimal ensemble is a contact point of an optimal $X$. This is the witness dual of `rf-duality`, three years before EBA and GRW, with the necessity half of the contact criterion. Its Eq. (5) writes "max" over $X$, the global attainment that Holevo–Shirokov refute at rank-deficient states.
+6. **Measures with fixed barycentre.** Halvorson 2004 (`refs/halvorson-2003-remote-preparation-ensembles-quant-ph-0310001`; J. Math. Phys. 45, 4920–4931 (2004)), §II, Eq. (2) and the sentence after it: "we consider all measures with barycenter ρ, and not just those with finite support". Shirokov 2008 (`refs/shirokov-2008-space-of-quantum-states-0804.1515`; Izv. Math. 74, 849–882 (2010)), §2.3, Eq. (10): the roof as the infimum "over all probability measures µ supported by pure states with the barycenter ρ"; Prop. 3: it is attained. Level 3 for S1. These are prior art for the measure picture of `fd-ensembles` and `rf-duality`.
+7. **Borsoni 2025** (`refs/borsoni-2025-metric-convex-extensions-ot-2512.01722`, arXiv v5), Definition 1.2, Eq. (1.4): the convex roof of a function on the extreme points as an infimum over measures with given barycentre, and a correspondence between convex roofs and Kantorovich optimal transport (abstract). Whether it states the dual was not checked here.
+8. **Uhlmann 1998** (`refs/uhlmann-1997-optimal-decompositions-quant-ph-9704017`; Open Syst. Inf. Dyn. 5, 209–228 (1998)), Lemma 1: an optimal decomposition with at least $\operatorname{rank}\omega$ and at most $(\operatorname{rank}\omega)^2$ pure states, for his roof of a concave function, by Carathéodory; the text before it says that his Lemmas 1–3 hold for every unital subalgebra. This is the $r^2$ count of `rf-duality` [reader A also gives Uhlmann's Appendix, Lemma A-1, for the graph hull; not read here].
+9. **Cotar–Friesecke–Pass** (`refs/cotar-2013-infinite-body-ot-1307.6540`; Calc. Var. Partial Differ. Equ. 54, 717–742 (2015)). Abstract: the $N$-body problem at fixed one-body marginal "is well approximated by the infinite-body problem"; Thm. 1.2; Thm. 2.6; Prop. 3.2, Eq. (3.2). Unchanged from the main lines below; the ledger grades it level 3 for the classical version of the whole limit.
+
+**What this changes.** Read against the ledger's section 6:
+
+- `bo-lift`: the roof as the limit of the energy at fixed one-particle density is in print for one cost (Tóth–Pitrik), one model (Benavides-Riveros et al.) and the classical case (Cotar–Friesecke–Pass); the fixed-marginal symmetric programme and its monotonicity are in Tóth–Moroder–Gühne and van Cleemput–Gühne–Rico. What was not found is the reading stated for a general cost, the monotone chain for the exact bosonic level, the exactness criterion and the gap bound.
+- `bo-formation`: the lower-bound architecture for $E_F$ (a polynomial under the entropy, a fixed-marginal symmetric hierarchy converging to $E_F$) is van Cleemput–Gühne–Rico's. What was not found is the Schur–Weyl yield as a bosonic energy at fixed one-pair density, and its levels' convergence to $E_F$.
+- `rf-duality`: the dual and the necessity of the contact condition are Audenaert–Braunstein's; the $r^2$ count is Uhlmann 1998's. What was not found is attainment on the support with the width bound for a general continuous cost, and a cost that needs all $r^2$ rays.
+- `rf-fisher`, `bo-twobody`: see item 1.
+- `bo-lastparticle`: exact barycentre by a repair is in van Cleemput–Gühne–Rico, Eq. (21), without a rate; the claim narrows to a law with exact mean and explicit rates.
+- The many-copy nodes (`mc-*`, `bo-limits`) still have no rows here. The leads are reader D's (`explore/prior-art/manycopy.md`), unverified; their remarks belong to part C of the wave.
 
 ## Corrections to the nodes' own prior-work remarks
 
 These are the findings that change what a node may claim. They are ordered by weight.
 
-1. **`rf-duality` — the ambient counterexample is not first.**
+1. **`rf-duality`: the ambient counterexample is not first.**
    - Holevo–Shirokov (arXiv:2608.27363, 27 Aug 2026), Prop. 3, Eq. (13), shows that $E_F$ has no global supporting affine functional at the rank-two two-qubit state $\tfrac12\ket{\Phi^+}\bra{\Phi^+}+\tfrac12\ket{01}\bra{01}$. For the natural cost, this refutes the global minorant assumed in Uhlmann's Eq. (35).
    - Their Theorem 1 proves that a supporting functional exists exactly when a one-sided trace-norm Lipschitz bound holds.
    - Their Lemma 8 is the node's witness-width argument for $E_F$.
 
    The node should cite all three, and present its own example as the shortest instance.
-2. **`bo-lift` — the level is the bosonic RDMFT functional.**
+2. **`bo-lift`: the level is the bosonic RDMFT functional.**
    - $L_N^{\rm pol}$ is the ensemble universal functional of bosonic reduced-density-matrix functional theory for the interaction $H_N$ (Benavides-Riveros–Wolff–Marques–Schilling 2020, Eq. (4); Liebert–Schilling 2021, Eq. (5)).
    - Its field dual is that theory's Legendre–Fenchel relation (Eq. (A11)).
-   - Benavides-Riveros et al., App. B.2, Eq. (B11), already show the large-$N$ convergence to the convex envelope of the condensate energy for the two-mode dimer.
+   - Benavides-Riveros et al., App. B.2, Eqs. (B9)–(B11), reach the large-$N$ limit for the two-mode dimer: "Due to the convexity of the ensemble functional this implies that F_N in the limit of large N is independent of γ_LR" and "the pure and ensemble functionals coincide in the limit N → ∞". The words "convex envelope of the condensate energy" for this limit are this node's gloss, not their wording (update of 2026-12-13).
    - The classical analogue of the whole B line is Cotar–Friesecke–Pass, Theorems 1.2 and 2.6 and Prop. 3.2.
+   - These RDMFT papers define the functional; they do not connect it with a roof. That the level is a bosonic RDMFT functional is a reading made here, correct as mathematics; for the roof reading the RDMFT sources are at level 1 and the dimer at level 2 (ledger, section 2).
+   - The closest source with the roof reading itself is Tóth–Pitrik 2026, for the variance cost only (see the update section below).
 
    Tóth–Moroder–Gühne alone is an incomplete prior-work remark.
-3. **`bo-gap` — the even case has a source.**
+3. **`bo-gap`: the even case has a source.**
    - It is Benavides-Riveros et al., Eq. (B10), at $n=N/2$, after the affine change $W/(N(N-1))=\tfrac12+\tfrac12H_N$ derived above.
    - The identity $\dG(Z)^2=NI+N(N-1)H_N$ is Wang–Mølmer's Eq. (10).
 
    The odd case and uniqueness remain the node's own.
-4. **`rf-continuity` — the prior-work remark must be rewritten.**
+4. **`rf-continuity`: the prior-work remark must be rewritten.**
    - "None is in `refs/`" is no longer true.
    - The mechanism is Nielsen's.
    - A general-$f$ theorem with modulus $\sqrt{\|\rho-\sigma\|_1}\log d$ is Synak-Radtke–Horodecki, Prop. 4.
    - Holevo–Shirokov Prop. 3 shows the same exponent $1/2$ for $E_F$.
 
-   What stays new is the explicit dimension-free Lipschitz constant in the Bures distance and the sharp qubit example.
-5. **`sy-count` — the "classical" results now have sources.**
+   What was not found is the explicit dimension-free Lipschitz constant in the Bures distance and the sharp qubit example.
+5. **`sy-count`: the "classical" results now have sources.**
    - The uniform interlacing array is Olshanski, Cor. 3.2.
    - The one-weight B-spline is Olshanski, Thm. 3.3 at $K=1$ (Eq. (1), credited to Okounkov).
    - The polygon picture is Cantarella–Shonkwiler, Prop. 18.
 
    The node's own contribution narrows to repeated and padded spectra, the Gram classes and the elementary proof.
-6. **`rf-flat` — cite the original.** The composition rule at flat leaves and the flat concurrence roof for every conjugation are in Uhlmann 2000 (Thm. 1, Cor. 4, Eqs. (32)–(33)), not only in his 2010 review.
-7. **`rf-duality` — a sharper witness width.** [Derived from H–S Lemma 8.] An attained witness on the support has spectral width at most $(\max f-\roof_f(\rho))/\lambda_{\min}$. This never exceeds the node's $\osc f/\lambda_{\min}$. The node's sharpness claim for $\osc f$ is unaffected, because its example has $\roof_f(\rho)=\min f$.
-8. **`bo-lastparticle` and `bo-twobody` — add the classical analogue.**
+6. **`rf-flat`: cite the original.** The composition rule at flat leaves and the flat concurrence roof for every conjugation are in Uhlmann 2000 (Thm. 1, Cor. 4, Eqs. (32)–(33)), not only in his 2010 review.
+7. **`rf-duality`: a sharper witness width.** [Derived from H–S Lemma 8.] An attained witness on the support has spectral width at most $(\max f-\roof_f(\rho))/\lambda_{\min}$. This never exceeds the node's $\osc f/\lambda_{\min}$. The node's sharpness claim for $\osc f$ is unaffected, because its example has $\roof_f(\rho)=\min f$.
+8. **`bo-lastparticle` and `bo-twobody`: add the classical analogue.**
    - The exact-marginal de Finetti approximation is CFP Prop. 3.2, a translation of Diaconis–Freedman's Theorem 13.
    - NOP Thm. 2, Eq. (7), is a third instance of the shifted mean.
-   - No quantum source with exact mean was found.
-9. **`sh-reference`, `fd-ensembles`, `fd-fock`, `bo-freebose`, `bo-schur`, `rf-ratio`, `bo-formation` — remarks accurate.**
+   - No quantum source with exact mean and a rate was found. (Update of 2026-12-13: van Cleemput–Gühne–Rico, Eq. (21), repair an approximate decomposition to one with mean exactly $\rho$ when $\operatorname{supp}\rho\subseteq\operatorname{supp}\sigma$, with no rate.)
+9. **`sh-reference`, `fd-ensembles`, `fd-fock`, `bo-freebose`, `bo-schur`, `rf-ratio`, `bo-formation`: remarks accurate.**
    - `sh-reference` may add that the $n$-copy identity is written in Koashi–Winter's proof of Eq. (3).
    - `fd-ensembles` may name the square-root ("pretty good") measurement once a source for it is on disk.
+   - Update of 2026-12-13: `fd-ensembles` now owes Halvorson's sentence on all measures and Shirokov 2008 Eq. (10) (update item 6), and `bo-formation` owes van Cleemput–Gühne–Rico (update item 2).
+10. **Update of 2026-12-13: `rf-fisher`, `bo-twobody`, `bo-lift` owe Tóth–Pitrik 2026** (update item 1); `rf-duality` owes Audenaert–Braunstein and Uhlmann 1998 (items 5, 8).
 
 ## Debt 1: `rf-continuity` against quantitative continuity bounds for roofs
 
@@ -120,7 +167,7 @@ This is the closest prior result. It is a general-$f$ continuity theorem for roo
   - the mechanism of one preparation for both states, through purifications at maximal fidelity (Nielsen 2000; Synak-Radtke–Horodecki 2006);
   - the square-root trace-norm modulus for general $f$ (Synak-Radtke–Horodecki, Eq. (66));
   - the failure of a linear modulus at a rank-deficient state, for $E_F$ (Holevo–Shirokov, Proposition 3).
-- **New in the node, as far as these sources go:**
+- **Not found in these sources:**
   - a non-asymptotic inequality with the explicit constant $\osc f+\operatorname{Lip}f$ and no dimension factor and no $O(\cdot)$ remainder, for any Lipschitz cost;
   - its Bures form, which makes it a Lipschitz statement;
   - a qubit cost that shows the exponent $1/2$ is optimal with constant one.
@@ -129,7 +176,7 @@ This is the closest prior result. It is a general-$f$ continuity theorem for roo
 
 **Correction.** The node's remark says the quantitative literature "is not in `refs/`, so the estimate above is not claimed as new". Both Nielsen and Synak-Radtke–Horodecki are now on disk. The remark should read:
 
-> The mechanism (one preparation for both states, via purifications at maximal fidelity) is Nielsen's, Eqs. (11)–(18), for $E_F$, and Synak-Radtke–Horodecki's, Prop. 4, Eq. (66), for general asymptotically continuous $f$ with modulus $\sqrt{\|\rho-\sigma\|_1}\,\log d$. New here are the explicit dimension-free constant for Lipschitz costs, the Bures form, and the sharpness example.
+> The mechanism (one preparation for both states, via purifications at maximal fidelity) is Nielsen's, Eqs. (11)–(18), for $E_F$, and Synak-Radtke–Horodecki's, Prop. 4, Eq. (66), for general asymptotically continuous $f$ with modulus $\sqrt{\|\rho-\sigma\|_1}\,\log d$. Not found in these sources: the explicit dimension-free constant for Lipschitz costs, the Bures form, and the sharpness example.
 
 **A lead, not checked.** Holevo–Shirokov (arXiv:2609.12667), footnote 4, state that the von Neumann entropy is Lipschitz for the Bures distance. They cite Sekatski et al. 2021, which is not on disk. If that holds with constant $L$, then $f(\psi)=S(\operatorname{Tr}_B\psi)$ is Lipschitz for $\operatorname{dist}$ with constant at most $\sqrt2L$, because the Bures distance of the marginals is at most $\sqrt2\operatorname{dist}$. The node would then give a Bures-Lipschitz bound for $E_F$ itself, to set against Winter's Corollary 4. This is worth one line in a later revision, after the source is read.
 
@@ -157,7 +204,7 @@ The rank-one remark after Eq. (24) is the one-copy precursor of the outcome coun
 
 - Eq. (1) and the cost formula $E_C=S(\rho_A)-C_{\rm cr}^{R\to A}$ add nothing. They are Koashi–Winter Eqs. (2)–(3) with Devetak–Winter Eq. (24), as the node says.
 - Statement 1 is Vollbrecht–Werner Eq. (41) for the copy permutations, plus Carathéodory's theorem in the invariant subspace. The node's "natural form" remark says so. What it adds is only the count $\binom{n+r^2-1}{r^2-1}$ of starting vectors.
-- New, as far as these sources go:
+- Not found in these sources:
   - Statement 2, the sector-first formula with the exact $k$-pair penalty $k(1-\sum_it_i^2)$;
   - the obstruction for permutation-invariant rank-one effects at $n\ge3$;
   - the round-2 value $\tfrac12+\tfrac14\log_23$ at three copies.
@@ -190,14 +237,16 @@ Both are exactly $\roof_f(\rho)=\sup_W\{\Tr W\rho+e(W)\}$. Neither restricts $W$
 
 **What `rf-duality` adds.**
 
-- Holevo–Shirokov state Theorem 1 and Lemma 8 for $E_F$ only. The node's statements for an arbitrary continuous cost on a finite-dimensional support are therefore new in that generality, as far as these sources go:
+- Holevo–Shirokov state Theorem 1 and Lemma 8 for $E_F$ only. For an arbitrary continuous cost on a finite-dimensional support, these were not found in these sources:
   - the max formula on the support with both sides attained;
-  - the contact criterion for optimal laws, for every and for some optimal witness;
+  - the contact criterion for every and for some optimal witness, as an equivalence (the necessity half is Audenaert–Braunstein, Prop. 1(a)(ii), for general $f$; update item 5);
   - the witness bound;
-  - extreme laws with linearly independent projectors, and the cost requiring all $r^2$ rays.
+  - extreme laws with linearly independent projectors, and the cost requiring all $r^2$ rays (the count $r^2$ itself is Uhlmann 1998, Lemma 1; update item 8).
+
+  The dual formula itself, for general $f$, is Audenaert–Braunstein 2004, Eqs. (3)–(6) (update item 5).
 
   For $E_F$ the max formula and its attainment are known (EBA Eq. (23); GRW Eq. (8); Holevo–Shirokov Theorem 1 with Lemma 8).
-- The ambient failure of attainment is **not new in substance**. Holevo–Shirokov, Proposition 3, gives it for the natural cost $E_F$, at a rank-two two-qubit state. The node's example is an artificial cost at a pure state. It is shorter and shows the same mechanism.
+- The ambient failure of attainment is **known in substance**. Holevo–Shirokov, Proposition 3, gives it for the natural cost $E_F$, at a rank-two two-qubit state. The node's example is an artificial cost at a pure state. It is shorter and shows the same mechanism.
 - **[Derived] A sharper width bound.** Lemma 8's argument applies verbatim to any continuous cost $f$ with $M=\max f$ on the support. Let $\Lambda$ be an attained local witness at $\rho$, and set $\sigma=\rho+\lambda_{\min}(\ket\alpha\bra\alpha-\ket\beta\bra\beta)$. Then
   $$M\ \ge\ \roof_f(\sigma)\ \ge\ \Tr\Lambda\sigma\ =\ \roof_f(\rho)+\lambda_{\min}D(\Lambda).$$
   Hence $D(\Lambda)\le(M-\roof_f(\rho))/\lambda_{\min}$. This is at most the node's $\osc f/\lambda_{\min}$, and strictly smaller whenever $\roof_f(\rho)>\min f$. Both bounds agree on the node's extremal example, where $\roof_f(\rho)=\min f=0$. So the node's claim "the constant cannot be improved" is correct as a statement about $\osc f$. The spectral width of an optimal witness, however, obeys the smaller bound with $\max f-\roof_f(\rho)$ in place of $\osc f$.
@@ -247,12 +296,12 @@ The isometry $\sup_\rho|\roof_f-\roof_g|=\|f-g\|_\infty$ is elementary. Its proo
 
 - In TMG Eq. (10), mixtures of condensates are already exact for a polynomial of degree at most $N$. The node's Statement 1 is that, read as bosons.
 - That $L_N^{\rm pol}$ is a lower bound and an RDMFT functional, and that it has a Legendre dual in a one-body field, is the standard structure of bosonic RDMFT (B-R–W–M–S Eqs. (4), (A11); Liebert–Schilling Eq. (5)).
-- New, as far as these sources go:
-  - the monotone chain in $N$;
+- Not found in these sources:
+  - the monotone chain in $N$ for the exact bosonic level $L_N^{\rm pol}$ (the same device is in Audenaert 2004, Thm. 1, without a marginal, in van Cleemput–Gühne–Rico, App. C, for their relaxation, and in Tóth–Pitrik, Eq. (S77), for the variance; update items 1, 2, 4);
   - the exactness criterion $H_N-\dG(W)/N\succeq e(W)$, the Gram certificate, at the unique optimal roof witness;
   - the gap bound (`bo-lift-gap`).
 
-**Correction.** The node's prior-work remark names only TMG. It should say that $L_N^{\rm pol}$ is the bosonic RDMFT ensemble functional of the interaction $H_N$ (Gilbert; Levy–Lieb), and that its dual is the Legendre–Fenchel relation of that theory. It should also say that the classical analogue of "the roof is a mixture-of-products problem, approached by the $N$-body problem at fixed marginal" is Cotar–Friesecke–Pass, Theorems 1.2 and 2.6. The novelty line moves to the exactness criterion and the explicit rates of `bo-lastparticle` and `bo-twobody`.
+**Correction.** The node's prior-work remark names only TMG. It should say that $L_N^{\rm pol}$ is the bosonic RDMFT ensemble functional of the interaction $H_N$ (Gilbert; Levy–Lieb), and that its dual is the Legendre–Fenchel relation of that theory. It should also say that the classical analogue of "the roof is a mixture-of-products problem, approached by the $N$-body problem at fixed marginal" is Cotar–Friesecke–Pass, Theorems 1.2 and 2.6. What remains not found moves to the exactness criterion and the explicit rates of `bo-lastparticle` and `bo-twobody`. (Update of 2026-12-13: the remark should also name Tóth–Pitrik 2026 for the variance cost and van Cleemput–Gühne–Rico 2026 for the fixed-marginal symmetric programme with $E_F$.)
 
 ## Main line 4: `bo-lastparticle`
 
@@ -275,7 +324,7 @@ Classically, then, the exact mean comes for free: the empirical measure of the s
 
 **What `bo-lastparticle` adds.** A quantum de Finetti approximation whose law has mean exactly $\Gamma^{(1)}$, with explicit bounds that do not depend on $\lambda_{\min}$. The fixed-$k$ form $2k(k-1)\theta_N+\dots$ has the same $k(k-1)/N$ shape as the classical Diaconis–Freedman bound. CFP's Eq. (3.8) quotes it as $k(k-1)/N$ ([Reader]; Diaconis–Freedman itself could not be fetched: Project Euclid served a bot challenge, not the PDF).
 
-**Correction.** The node says "we know of no source for last-particle rounding itself, but searched only `refs/`". That stays true after this search: no quantum source with exact mean was found in CKMR, NOP, Lewin–Nam–Rougerie, Chiribella or Jeronimo–Wu–Xu. The remark should add the classical analogue (CFP Prop. 3.2, from Diaconis–Freedman Thm. 13) and NOP Thm. 2 as a third instance of the shifted mean.
+**Correction.** The node says "we know of no source for last-particle rounding itself, but searched only `refs/`". That stays true after this search: no quantum source with exact mean was found in CKMR, NOP, Lewin–Nam–Rougerie, Chiribella or Jeronimo–Wu–Xu. The remark should add the classical analogue (CFP Prop. 3.2, from Diaconis–Freedman Thm. 13) and NOP Thm. 2 as a third instance of the shifted mean. (Update of 2026-12-13: and van Cleemput–Gühne–Rico, Eq. (21), an exact-mean repair without a rate.)
 
 ## Main line 5: `bo-formation`
 
@@ -287,7 +336,7 @@ Classically, then, the exact mean comes for free: the empirical measure of the s
 - TMG's Eq. (10) hierarchy needs a polynomial cost, and the entropy is not one.
 - Hayashi–Koashi–Matsumoto–Morikoshi–Winter (quant-ph/0206097) concentrate entanglement by types in a known Schmidt basis. They have no Young diagrams ([Reader]).
 
-**What it adds.** The whole statement, as far as these sources go. The convergence of the levels is new. So is the block bound (`bof-block`); the node itself calls its rate an artefact.
+**What it adds.** Not found in these sources: the statement with the Schur–Weyl yield as the energy, the convergence of its levels, and the block bound (`bof-block`); the node itself calls its rate an artefact. (Update of 2026-12-13: a different fixed-marginal symmetric hierarchy, with a polynomial under the entropy, converges to $E_F$ in van Cleemput–Gühne–Rico 2026, Result 5, Eq. (F4); update item 2. The architecture is theirs.)
 
 ## `fd-ensembles`
 
@@ -413,9 +462,13 @@ The node's comparison is accurate.
 
 Uhlmann 2000 has the value, the flatness and the composition rule for conjugations.
 
-**Correction.** The node's remark cites Uhlmann's 2010 review (Def. 2.1b, Eq. (5); Props. 4.1–4.2, Eq. (52)) for the composition rule and the flat roof. The original is Uhlmann 2000, Theorem 1, Corollary 4 and Eqs. (32)–(33). The "natural form" remark extends Statement 2 to every complex symmetric $J$. For that extension Uhlmann 2000 already gives the value and the flatness, so only the witness and the contact set would be new there.
+**Correction.** The node's remark cites Uhlmann's 2010 review (Def. 2.1b, Eq. (5); Props. 4.1–4.2, Eq. (52)) for the composition rule and the flat roof. The original is Uhlmann 2000, Theorem 1, Corollary 4 and Eqs. (32)–(33). The "natural form" remark extends Statement 2 to every complex symmetric $J$. For that extension Uhlmann 2000 already gives the value and the flatness, so only the witness and the contact set would be unfound there.
 
 ## Search
+
+The prior-art survey of 2026-12-13 searched again, by topic, with six readers; its searches are listed in section 5 of each report under `explore/prior-art/`, and its conclusions in `explore/prior-art/LEDGER.md`. The update section above rests on that survey and on the local copies named there.
+
+The search of this node (wave 3):
 
 **What was searched.**
 
@@ -481,6 +534,10 @@ Each folder holds `paper.pdf`, `paper.txt` (`pdftotext -layout`) and `abstract.t
 
 **Fetch failed:** `diaconis-1980-finite-exchangeable/`, which holds only `NOTE.txt`.
 
+**This checkout (2026-12-13).** Many of the folders above are absent from the present `refs/`, which is untracked. For the update, five were fetched again from arXiv into the same folder names: `nielsen-1999-continuity-entanglement-quant-ph-9908086`, `synak-2005-asymptotic-continuity-quant-ph-0507126`, `wang-2001-pairwise-symmetric-quant-ph-0106145`, `olshanski-2013-orbital-splines-1302.7116`, `cantarella-2013-equilateral-polygons-1310.5924`. Some folders are present under other names: `benavides-riveros-2020-bosonic-rdmft-2002.06943` (was `benavides-2020-rdmft-bosons-2002.06943`), `liebert-2021-functional-theory-bosons-2010.06634` (was `liebert-2020-functional-theory-bec-2010.06634`), `uhlmann-2000-conjugated-states-quant-ph-9909060` (was `uhlmann-1999-conjugated-concurrence-quant-ph-9909060`), `christandl-2006-one-and-a-half-definetti-quant-ph-0602130`, `friesecke-2013-n-density-representability-ot-1304.0679`.
+
+**Read for the update of 2026-12-13** (the passages are given in the update section): `toth-2026-qfi-separable-energy-minima-2605.03022`, `vancleemput-2026-schur-weyl-entanglement-measures-2610.37785`, `schilling-2018-pure-ensemble-functional-1812.09291`, `liebert-2021-excited-states-rdmft-2106.03918`, `audenaert-2004-quantum-global-optimisation-quant-ph-0402076`, `audenaert-2003-strong-superadditivity-quant-ph-0303045`, `halvorson-2003-remote-preparation-ensembles-quant-ph-0310001`, `shirokov-2008-space-of-quantum-states-0804.1515`, `borsoni-2025-metric-convex-extensions-ot-2512.01722`, `uhlmann-1997-optimal-decompositions-quant-ph-9704017`, `cotar-2013-infinite-body-ot-1307.6540`, `benavides-riveros-2020-bosonic-rdmft-2002.06943`, `holevo-2026-supporting-affine-eof-2608.27363`.
+
 ## Is this the natural form?
 
 A list per node is what the task asks for. The corrections point to a more useful form: three outside frameworks that already contain much of the project.
@@ -489,4 +546,4 @@ A list per node is what the task asks for. The corrections point to a more usefu
 - **Bosonic reduced-density-matrix functional theory, and its classical twin, multi-marginal transport at a fixed marginal** (Cotar–Friesecke–Pass). Between them they contain the frame of `bo-lift`, `bo-lastparticle` and `bo-twobody`.
 - **Orbital measures and Gelfand–Tsetlin polytopes** (Olshanski). It contains `sy-count`.
 
-Each node's remark should name its framework once. What the node may then claim as new is what is left over: an explicit constant, an exact mean, a criterion, or a case such as odd $N$ or repeated spectra.
+Each node's remark should name its framework once. What the node may then call not found (in a partial search) is what is left over: an explicit constant, an exact mean, a criterion, or a case such as odd $N$ or repeated spectra.

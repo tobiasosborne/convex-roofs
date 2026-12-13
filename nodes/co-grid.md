@@ -50,3 +50,14 @@ certified upper bound with an ensemble of mean exactly ρ, and certified lower b
 qubit Var(X+Z/2), exact 0.1725: n=448 h=0.088 lower −0.299; n=1928 lower −0.046; n=7976 lower
 0.064; n=31296 lower 0.118; n=127736 h=0.0050 lower 0.1457; upper 0.17250000000000 (refined) at every n.
 The first-order width is ≈ 5.4·h. With L_C2 (spot run, not yet in runs/): n=8000 lower 0.1701.
+
+## Prior work (added 2026-12-13, part D of `waves/introduction-01.md`)
+
+The roof as a linear programme over pure states with the mean fixed, and its dual over Hermitian
+`X` with `E([ψ]) + Tr([ψ]X) ≥ 0` on all rays, is Carrijo, Cardoso and Avelar
+(arXiv:2007.13818; Phys. Rev. A 104, 022413 (2021)), Eqs. (1)–(3); they solve the dual by
+Gribik's central cutting-plane algorithm, a discretisation method (their Sec. III B), and test it
+on three qubits. The dual over operators below the cost on pure states is older: Audenaert and
+Braunstein (arXiv:quant-ph/0303045), Eqs. (3)–(6). Not found in the sources read (a partial
+search, `explore/prior-art/LEDGER.md`, sections 1 and 4): a grid bound with a proved error term
+in the covering radius and both ends confirmed in exact arithmetic by an independent checker.

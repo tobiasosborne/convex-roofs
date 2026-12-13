@@ -22,6 +22,21 @@ one infinite state. Each statement is proved here or cited to its node; conditio
 open claims are marked.
 :::
 
+## Where this account comes from {.unnumbered #sec-origin}
+
+The project's introduction (`overview/introduction/revision.md`) is the author's own account of why
+the project exists. Of the large-$N$ tools that this account uses, it says:
+
+> These flashbacks were most intense when I learnt about symplectic geometry (I volunteered to teach this subject as a way to force myself to learn it; the videos are [here](https://youtube.com/playlist?list=PLDfPUNusx1EoVnrQcCRishydtNBYU6A0c)) and again when I learnt about the rigorous theory of mean-field limits [9–11] and fluctuations [12, 13] from Reinhard Werner around 2010–2015.
+
+The bracketed numbers are references of the introduction. Its nine numbered points concern one copy
+of a state. This account applies the first three to $n$ copies: a preparation of $\rho^{\otimes n}$ is
+a probability measure on its pure states with that mean (point (1)), and $E_F(\rho^{\otimes n})$ is
+the least mean cost over them (points (2) and (3)). The bosons of points (6) to (8) return in
+@sec-bosons as a second large number. The many-copy questions themselves, the cost as regularised
+formation and the additivity of formation and its failure, are older than the project;
+@sec-ledger says what is known and what these searches did not find.
+
 ## The picture {#sec-picture}
 
 One copy of a bipartite state gave this project a system with no space in it: $N$ bosons in $r$
@@ -654,9 +669,10 @@ $\mathrm i$. A third-derivative bound and Taylor's formula give $R_n$; for repea
 invertible contacts this explicit bound falls exponentially in $n$ (`reviews/mc-fluct.md`, round 2),
 an inner bound that says nothing about how the true neighbourhood scales.
 
-**What is old, what is new.** Gour and Friedland (Theorems 5, 7) proved local additivity of the least
+**What is old, what the node adds.** Gour and Friedland (Theorems 5, 7) proved local additivity of the least
 output entropy of channels, the case of a constant plane; Ruskai and Yard (Eq. (45), Theorem 9) gave
-the phase-averaged estimate, with a field from an output reference. New in the node: any supporting
+the phase-averaged estimate, with a field from an output reference. Added in the node, and not found in
+the sources read: any supporting
 input plane, strict normal curvature at flat square invertible contacts, explicit radii, and every
 fixed $n$ by induction. The two-copy radii are tiny, about $5.4\times10^{-7}$ rad at a house state and
 $6.3\times10^{-12}$ to $2.0\times10^{-7}$ rad at six random two-qubit supports (`runs/mc-fluct/checks.json`).
@@ -1332,45 +1348,65 @@ one-dimensional and the only draw is the fixed product.
 
 ## What is known, what is ours, what is open {#sec-ledger}
 
-The project's own contributions are few: the ladder reading and its exact free part; the uniqueness
-route to the one-plane test; the code window; the flag identity and the conversion of a Bell-input
-gap into binding of one specified state; absence of downhill quadratic directions at each fixed number of copies; the
-laboratory's stability proofs and qutrit fourth moment; the two Bose spaces and their orders of
-limits; the window, infima and exponents of block sources; infinite-volume attainment with an
-almost-sure lower bound. No new value of $E_C$ is obtained. In the table, *proved* means in an
-accepted node, *new* the project's own, *old* a published result reproved; *cited* is a refereed
+Most of the ground here is older than the project. The entanglement cost is the regularised
+formation (Hayden, Horodecki and Terhal, Theorem 1, Eq. (7)), and the same paper remarks (§I) that
+"it might be more economical to produce the state $\rho^{\otimes n}$ all at once than it is to
+produce its $n$ constituents one by one", which is binding in this account's words. Additivity of formation is
+equivalent to the additivity questions for channels (Shor, Theorem 1; Matsumoto, Shimono and Winter,
+Theorem 1, Eq. (7), which writes a channel capacity as an entropy minus a formation), and it fails
+(Hastings, Theorem 1). The conjugate-function form of formation is Audenaert and Braunstein
+(Eqs. (4)–(5)), and Pomeransky (Eqs. (6), (7), (9)) writes the conjugate as a maximum over pure
+states of an expectation minus the cost; strong superadditivity is equivalent to subadditivity of
+the conjugate under a Kronecker sum (Audenaert and Braunstein, Lemma 1, Eq. (9)).
+Local additivity of the least output entropy, the flat case of Theorem 13, is Gour and Friedland
+(Theorem 5), who call the non-additivity "a global effect of quantum channels" (abstract).
+Christandl, Schuch and Winter (Lemma 8, Eqs. (12)–(13), and Theorem 2) relax the purity of many
+copies of the antisymmetric state to a linear programme over mixtures of two-fold products of one
+pure state, states on a symmetric subspace, with a dual feasible point as certificate; they do not
+use the language of bosons.
+
+What these searches did not find stated elsewhere (`explore/prior-art/manycopy.md`; the search of
+the citing literature was partial, so this is weak evidence): the ladder reading and its exact free
+part; the uniqueness route to the one-plane test; the code window; the flag identity and the
+conversion of a Bell-input gap into binding of one specified state; absence of downhill quadratic
+directions at each fixed number of copies; the laboratory's stability proofs and qutrit fourth
+moment; the two Bose spaces and their orders of limits; the window, infima and exponents of block
+sources; infinite-volume attainment with an almost-sure lower bound. No priority is claimed for
+any of it. No new value of $E_C$ is obtained. In the table, *proved* means in an
+accepted node, *not found elsewhere* not found in that partial search, *old* a published result
+reproved; *cited* is a refereed
 paper read in its local copy; *preprint, checked* an unrefereed 2026 preprint checked here except
 named steps; *preprint* unrefereed and not verified; then *numerical* and *open*.
 
 | result | strength | node |
 |-------------------------------|-------------------------------------|--------------------------------|
-| Thm 1–2, Prop 3 | proved; ladder reading and equality cases new | mc-ladder |
-| Prop 4: swap sign | proved, new | mc-ladder |
-| Prop 5: house disc | cited; ladder form new | mc-ladder |
+| Thm 1–2, Prop 3 | proved; ladder reading and equality cases not found elsewhere | mc-ladder |
+| Prop 4: swap sign | proved, not found elsewhere | mc-ladder |
+| Prop 5: house disc | cited; ladder form not found elsewhere | mc-ladder |
 | Prop 6: mean field | proved from cited | mc-meanfield |
 | Thm 7: one plane | proved; necessity old | mc-ladder |
 | Prop 8: $b=0$ cases | cited | mc-ladder, mc-meanfield |
 | $b=0$, two qubits | preprint, checked | mc-ladder |
-| Prop 9: qutrits | cited, certificate new | mc-ladder |
-| Prop 10: code window | proved, new | mc-meanfield |
+| Prop 9: qutrits | cited; certificate not found elsewhere | mc-ladder |
+| Prop 10: code window | proved, not found elsewhere | mc-meanfield |
 | Thm 11: $b\ge\Delta/4$ | proved from cited | mc-meanfield |
-| Prop 12 | proved, new | mc-meanfield |
+| Prop 12 | proved, not found elsewhere | mc-meanfield |
 | formula state of Prop 12 | conditional on a preprint | mc-meanfield |
 | Thm 13: angle $R_n$ | proved, extends cited | mc-fluct |
 | $b_2$ in Prop 9 | open | mc-ladder |
 | uniform angle, flat case | open | mc-fluct |
-| Props 14–15 | proved, new | mc-fluct, mc-renyi |
+| Props 14–15 | proved, not found elsewhere | mc-fluct, mc-renyi |
 | §4.3 limits | cited; finite lift proved | mc-fluct |
 | Prop 16, Thm 17 | proved; reduction old | mc-renyi |
 | Prop 18(1) | cited | mc-renyi |
 | Prop 18(2) | proved; vector old | mc-renyi |
-| Prop 18(3) | new ($p\le4$); cited ($p\le2$) | mc-renyi |
-| Prop 18(4) | proved, new | mc-renyi |
+| Prop 18(3) | not found elsewhere ($p\le4$); cited ($p\le2$) | mc-renyi |
+| Prop 18(4) | proved, not found elsewhere | mc-renyi |
 | onset $p_T$, $p_s$, $b_3=\frac23b_2$ | numerical | mc-renyi |
 | purity $2^{-n}$, all $d$ | preprint | mc-renyi |
-| Props 19–21 | proved, new; inequality cited | mc-bosons |
+| Props 19–21 | proved, not found elsewhere; inequality cited | mc-bosons |
 | Prop 22 | proved | bo-limits, mc-bosons |
-| Props 23–24 | proved, new; rates cited | sh-rates-2 |
+| Props 23–24 | proved, not found elsewhere; rates cited | sh-rates-2 |
 | Thm 25, Props 26–27 | proved; value, types cited | mc-infinite |
 | field theory of volume | not claimed | — |
 
@@ -1407,7 +1443,7 @@ The fixed-size random-subset entropy after Proposition 10 tends at its minimum t
 when $E_C<E_F$. Theorem 13 excludes downhill quadratic directions at fixed $n$; its exclusion
 angle needs extra hypotheses and has no proved uniform bound. Theorem 25 adds an attaining
 preparation and an almost-sure bound without computing a new value of $E_C$. The large-$N$
-question continues in `nodes/mc-largen.md`, a draft under review at this revision.
+question continues in `nodes/mc-largen.md`, accepted on 2026-12-11 (`dag.md`), which this account does not yet cover.
 
 ## Sources {.unnumbered #sec-sources}
 
@@ -1416,3 +1452,9 @@ Unrefereed 2026 sources: Dong, Song, Ye, Adesso and Wang, arXiv:2611.40180; Fang
 Dong et al., arXiv:2606.17729; Shou and Gorshkov, arXiv:2609.23946; Leung et al., arXiv:2607.15210;
 X. Wang, two manuscripts (December 2026). Only the first two were checked here
 (`explore/two-qubit-cost/referee.md`).
+Further unrefereed 2026 preprints on additivity, read in their abstracts only and not used above:
+Salek, Negari, Smith, Eisert and Leung, arXiv:2610.06758 (a fermionic two-mode Gaussian state under
+parity superselection whose formation on two copies equals that on one); Adesso, arXiv:2608.01909
+(formation is additive on tensor products of two-mode Gaussian states) and arXiv:2611.37222
+(fermionic Gaussian states); Zhen, Zhu, Chen and Wang, arXiv:2608.31081 and arXiv:2609.18747
+(non-additivity of the least output entropy, and of its Rényi versions at all orders).

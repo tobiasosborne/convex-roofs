@@ -7,30 +7,55 @@ states, and that from there it becomes a problem about many bosons. We want thos
 proved, in their most natural form, and from them a plain explanation of the entanglement of
 formation from several points of view.
 
-**Status, 2026-12-09: paused after wave 5.** The repo starts from an AI research session kept
-verbatim in [`session/`](session/README.md). The session is the direction. It is not a result.
-What is established is what [`dag.md`](dag.md) marks `accepted`: a statement with a written proof
-or a tested code node that a second model, from another provider where possible, has reviewed.
-Nothing here has been refereed by a person.
+The project's introduction is the author's account of why it exists, in his words:
+[`overview/introduction/revision.md`](overview/introduction/revision.md), also printed at the front
+of [`print/out/overview.pdf`](print/out/overview.pdf). Three of its sentences:
+
+> This project is the result. Essentially all the ideas can be understood in terms of a very
+> simple running example, that of two rebits in a state of rank two (in the worked example, a real
+> mixture supported on the span of $|00\rangle$ and $|11\rangle$). [...] These ideas have been out
+> there for some time, and I claim no real priority.
+
+Its nine numbered points state the structure of the project; its apology paragraph credits the
+prior work, and [`explore/prior-art/LEDGER.md`](explore/prior-art/LEDGER.md) records what was found
+in print and where.
+
+**Status, 2026-12-13.** The repo starts from an AI research session kept verbatim in
+[`session/`](session/README.md). The session is the direction. It is not a result. What is
+established is what [`dag.md`](dag.md) marks `accepted`: a statement with a written proof or a
+tested code node that a second model, from another provider where possible, has reviewed. Nothing
+here has been refereed by a person. Counted from the status cells of `dag.md`: 125 rows, of which
+44 `accepted`, 23 `draft`, 36 `open`, 10 `input` and 9 merged into other rows.
 
 - **The rebit (one real qubit) is finished.** Pure states are a circle, states a disc, and the
   roof is the lower hull of a curve drawn over the circle. Twelve accepted nodes (`nodes/rb-*.md`),
   a paper, a four-page summary, three interactive pages and a short film.
-- **The general case** has 17 accepted nodes (measures, duality, the lift to bosons, the limits
-  for formation and cost) and 16 drafts awaiting a verdict.
-- **The qubit** (pure states a sphere, states a ball) is under way: two nodes accepted, three
-  drafts, four not started.
-- **To resume:** [`waves/wave-05-report.md`](waves/wave-05-report.md), section "Paused 2026-12-09".
+- **The general case** has 18 accepted nodes (measures, duality, the lift to bosons, the limits
+  for formation and cost, the equation the roof solves) and 15 drafts written in wave 3 awaiting
+  review (`al-grid`, `al-entropic` and `al-flow` among them).
+- **The qubit** (pure states a sphere, states a ball): two nodes accepted, three drafts, four not
+  started.
+- **The algorithm** (`nodes/al-*.md`, 2026-12-10): four accepted nodes and three drafts. Intervals for the
+  entanglement of formation at local dimension 20 are validated in double precision, not
+  certified; for a generic full-rank state the interval is still wide.
+- **Many copies as a lattice** (`nodes/mc-*.md`): eight accepted nodes and one draft.
+- **Reports:** [`waves/wave-06-report.md`](waves/wave-06-report.md) (many copies),
+  [`waves/algorithm-01-report.md`](waves/algorithm-01-report.md) (the algorithm),
+  [`waves/wave-05-report.md`](waves/wave-05-report.md) (the qubit, paused 2026-12-09).
 
 | Read | For |
 |---|---|
+| [`overview/introduction/revision.md`](overview/introduction/revision.md) | The introduction: why the project exists, its nine points, and the prior work it owes |
 | [`NORTHSTAR.md`](NORTHSTAR.md) | The thesis, the points of view and what done means |
 | [`print/out/rebit-summary.pdf`](print/out/rebit-summary.pdf) | The rebit in four pages: the best first thing to read |
-| [`print/out/algorithm-summary.pdf`](print/out/algorithm-summary.pdf) | The algorithm in six pages: certified intervals for the entanglement of formation, and where they stand at local dimension 20 |
-| [`print/out/rebit-paper.pdf`](print/out/rebit-paper.pdf) | The rebit in full (35 pages), every statement tied to its node |
-| [`print/out/artifacts/`](print/out/artifacts/) | Single-file HTML to open in a browser: `rebit-site.html` (front page, with the film), `rebit-roof.html`, `rebit-bosons.html`, `rebit-cooling.html` (interactive), `rebit-summary.html`, `rebit-paper.html`, `algorithm-summary.html` |
+| [`print/out/overview.pdf`](print/out/overview.pdf) | The introduction in full, then the entanglement of formation from four points of view on one running example |
+| [`print/out/algorithm-summary.pdf`](print/out/algorithm-summary.pdf) | The algorithm: intervals for the entanglement of formation, and where they stand at local dimension 20 |
+| [`print/out/manycopy-paper.pdf`](print/out/manycopy-paper.pdf) | Many copies read as a ladder of sites: mean field, where it fails, how stable it is |
+| [`print/out/rebit-paper.pdf`](print/out/rebit-paper.pdf) | The rebit in full, every statement tied to its node |
+| [`print/out/artifacts/`](print/out/artifacts/) | Single-file HTML to open in a browser: `rebit-site.html` (front page, with the film), `rebit-roof.html`, `rebit-bosons.html`, `rebit-cooling.html` (interactive), `rebit-summary.html`, `rebit-paper.html`, `algorithm-summary.html`, `manycopy-explainer.html` (interactive), `manycopy-paper.html` |
 | [`print/out/rebit-film.mp4`](print/out/rebit-film.mp4) | The film |
-| [`summary/summary.pdf`](summary/summary.pdf) | The state of the general case in plain language |
+| [`summary/summary.pdf`](summary/summary.pdf) | The state of the whole project in plain language, and what is already known |
+| [`explore/prior-art/LEDGER.md`](explore/prior-art/LEDGER.md) | What of the synthesis is already in print, by six readers and the advisor's check; the readers' reports beside it |
 | [`dag.md`](dag.md) | The statements to prove, check or refute, with their status |
 | [`waves/`](waves/) | The brief and the report of each wave of work |
 | [`dictionary.pdf`](dictionary.pdf) | Notation, and how the session's clashing symbols map to it |
