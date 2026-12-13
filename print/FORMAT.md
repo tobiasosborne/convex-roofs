@@ -37,6 +37,13 @@ Interfaces fixed by `print/PLAN.md`; this page settles the details.
    built as `<id>-<n>.md` with `restates: "<id>"`, placed and given its status by the row
    `<id>-<n>`; its section is `#<id>-<n>`, and its head also carries the anchor `#<id>`, so a link
    to the restated node reaches it. The fidelity check files it under `<id>-<n>` too.
+10. **Unicode super- and subscripts in inline code**: the code face (Courier Prime) has only
+   ¹ ² ³ ⁴. In an inline code span, a run of Unicode superscripts or subscripts that holds a
+   character the face lacks is set as `<sup>` or `<sub>` of the characters' NFKC forms, in the
+   code face: `‖·‖₁` → `‖·‖<sub>1</sub>`, `λ_max(W)₊` → `…<sub>+</sub>`, `2⁻⁵³` →
+   `2<sup>−53</sup>`, `σⁿ` → `σ<sup>n</sup>`; `r²` stays (print/render/house.lua,
+   `code_scripts`). Fenced code blocks and `.output` blocks are not touched. In print,
+   paginate.js already sets every run of ⁰–⁹ ⁺ ⁻ ⁽ ⁾ ᵀ outside maths as a superscript.
 
 ## Front matter
 

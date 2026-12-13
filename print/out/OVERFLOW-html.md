@@ -1,6 +1,6 @@
 # Displays wider than the measure, HTML build
 
-Written by print/build.mjs (2026-12-13T20:48Z) after `bin/roofs-pdf --all`. The rule is in
+Written by print/build.mjs (2026-12-13T21:31Z) after `bin/roofs-pdf --all`. The rule is in
 `design/specimens/OVERFLOW.md`: a display wider than its measure extends into the outer margin; one wider still is
 set smaller, to no less than 85 %, and reported as a warning; one that would need less fails the build.
 Widths in pt past the measure.
@@ -364,7 +364,7 @@ R_n=\frac{\det\mathbb T_{n-1}}{\det\mathb…` |
 | dictionary | 18 | 2 | 0 |
 | nodes-fd | 21 | 4 | 2 |
 | nodes-rf | 76 | 9 | 2 |
-| nodes-al | failed | 26 | 12 |
+| nodes-al | 421 | 26 | 12 |
 | nodes-bo | 145 | 34 | 25 |
 | nodes-sh | 70 | 9 | 6 |
 | nodes-sy | 16 | 0 | 1 |

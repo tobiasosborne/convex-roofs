@@ -673,6 +673,61 @@ local function link(el)
   return el
 end
 
+-- Unicode super- and subscripts in inline code (print/FORMAT.md, deviation 10). The code face,
+-- Courier Prime, has of these only ¹ ² ³ ⁴ (its cmap, all three weights, read with fontTools);
+-- no house face has the subscripts, so the browser would set them in a fallback face. A maximal
+-- run of superscripts (subscripts) that holds a character the face lacks is set as
+-- <sup>…</sup> (<sub>…</sub>) of the characters' NFKC forms in the code face: ₁₂ → <sub>12</sub>,
+-- ₊ → <sub>+</sub>, ⁻ → − (U+2212), ⁿ → <sup>n</sup>. A run the face can set (r², 2³) is left.
+-- Fenced code blocks (`.output` included) are CodeBlock, not Code, and are never touched.
+local CODE_SUP = {
+  ['⁰'] = '0', ['¹'] = '1', ['²'] = '2', ['³'] = '3', ['⁴'] = '4', ['⁵'] = '5', ['⁶'] = '6',
+  ['⁷'] = '7', ['⁸'] = '8', ['⁹'] = '9', ['⁺'] = '+', ['⁻'] = '−', ['⁼'] = '=', ['⁽'] = '(',
+  ['⁾'] = ')', ['ⁱ'] = 'i', ['ⁿ'] = 'n', ['ᵀ'] = 'T',
+}
+local CODE_SUB = {
+  ['₀'] = '0', ['₁'] = '1', ['₂'] = '2', ['₃'] = '3', ['₄'] = '4', ['₅'] = '5', ['₆'] = '6',
+  ['₇'] = '7', ['₈'] = '8', ['₉'] = '9', ['₊'] = '+', ['₋'] = '−', ['₌'] = '=', ['₍'] = '(',
+  ['₎'] = ')', ['ₐ'] = 'a', ['ₑ'] = 'e', ['ₒ'] = 'o', ['ₓ'] = 'x', ['ₕ'] = 'h', ['ₖ'] = 'k',
+  ['ₗ'] = 'l', ['ₘ'] = 'm', ['ₙ'] = 'n', ['ₚ'] = 'p', ['ₛ'] = 's', ['ₜ'] = 't', ['ᵢ'] = 'i',
+  ['ᵣ'] = 'r', ['ᵤ'] = 'u', ['ᵥ'] = 'v', ['ⱼ'] = 'j',
+}
+local CODE_FACE_HAS = { ['¹'] = true, ['²'] = true, ['³'] = true, ['⁴'] = true }
+
+local function code_scripts(el)
+  local runs, rk, cur, lacks, any = {}, nil, {}, false, false
+  local function flush()
+    if rk then table.insert(runs, { kind = rk, chars = cur, lacks = lacks }) end
+    rk, cur, lacks = nil, {}, false
+  end
+  for _, cp in utf8.codes(el.text) do
+    local c = utf8.char(cp)
+    local k = CODE_SUP[c] and 'sup' or CODE_SUB[c] and 'sub' or 'text'
+    if k ~= rk then flush(); rk = k end
+    table.insert(cur, c)
+    if k ~= 'text' and not CODE_FACE_HAS[c] then lacks = true; any = true end
+  end
+  flush()
+  if not any then return nil end
+  local out = {}
+  for _, r in ipairs(runs) do
+    local s = table.concat(r.chars)
+    if r.kind == 'text' or not r.lacks then
+      table.insert(out, esc(s))
+    else
+      local map = r.kind == 'sup' and CODE_SUP or CODE_SUB
+      local t = {}
+      for _, c in ipairs(r.chars) do table.insert(t, map[c]) end
+      table.insert(out, '<' .. r.kind .. '>' .. esc(table.concat(t)) .. '</' .. r.kind .. '>')
+    end
+  end
+  local attrs = ''
+  if #el.classes > 0 then attrs = ' class="' .. esc(table.concat(el.classes, ' ')) .. '"' end
+  if el.identifier ~= '' then attrs = attrs .. ' id="' .. esc(el.identifier) .. '"' end
+  for k, v in pairs(el.attributes) do attrs = attrs .. ' data-' .. esc(k) .. '="' .. esc(v) .. '"' end
+  return raw('<code' .. attrs .. '>' .. table.concat(out) .. '</code>')
+end
+
 local note_count = 0
 local function note(el)
   note_count = note_count + 1
@@ -686,7 +741,7 @@ end
 local function inline_html(inlines)
   local d = pandoc.Pandoc({ pandoc.Plain(inlines) })
   d = d:walk({ Cite = cite, Span = span, Note = note })
-  d = d:walk({ Math = math_inline })
+  d = d:walk({ Math = math_inline, Code = code_scripts })
   local h = pandoc.write(d, 'html5', { wrap_text = 'none' })
   return (h:gsub('^%s+', ''):gsub('%s+$', ''))
 end
@@ -727,7 +782,7 @@ local function run(d)
   end })
   d.blocks = process_blocks(d.blocks, ctx)
   d = d:walk({ Cite = cite, Span = span, Link = link, Note = note })
-  d = d:walk({ Math = math_inline })
+  d = d:walk({ Math = math_inline, Code = code_scripts })
 
   local meta = d.meta
   local function mhtml(k)

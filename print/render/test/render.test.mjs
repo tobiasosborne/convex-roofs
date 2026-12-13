@@ -196,3 +196,46 @@ test('a node restated in its own file answers to both ids (FORMAT.md, deviation 
 	assert.match(bb, /href="nodes-aa\.html#aa-one-2"/);
 	assert.doesNotMatch(aa + bb, /unresolved|absent/);
 });
+
+// FORMAT.md, deviation 10: Unicode super- and subscripts the code face lacks, in inline code
+test('inline code: sub- and superscripts the code face lacks become <sub>/<sup>', (t) => {
+	const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'roofs-codescripts-'));
+	t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+	const md = path.join(dir, 'cs-one.md');
+	fs.writeFileSync(md, [
+		'---', 'id: "cs-one"', 'title: "Scripts in code"', '---', '',
+		'Norm `‖·‖₁`, order `λ₁ < λ₂`, `ε₂(c) = h₂(x)`, part `λ_max(W)₊`, power `tr σ_ψⁿ`,',
+		'`u = 2⁻⁵³`, `10⁻¹²`, kept `r²` and `2³`; text λ₁ outside code is not code.', '',
+		'| bound | value |', '|---|---|', '| `‖ρ^Γ‖₁` | 1 |', '',
+	].join('\n'));
+	const h = renderDoc(md, { mdRoot: dir }).body;
+	assert.match(h, /<code>‖·‖<sub>1<\/sub><\/code>/);
+	assert.match(h, /<code>λ<sub>1<\/sub> &lt; λ<sub>2<\/sub><\/code>/);
+	assert.match(h, /<code>ε<sub>2<\/sub>\(c\) = h<sub>2<\/sub>\(x\)<\/code>/);
+	assert.match(h, /<code>λ_max\(W\)<sub>\+<\/sub><\/code>/);
+	assert.match(h, /<code>tr σ_ψ<sup>n<\/sup><\/code>/);
+	// a run with one character the face lacks is set whole: ⁻⁵³ → −53 (U+2212, as NFKC)
+	assert.match(h, /<code>u = 2<sup>−53<\/sup><\/code>/);
+	assert.match(h, /<code>10<sup>−12<\/sup><\/code>/);
+	// runs the face can set are left as they are
+	assert.match(h, /<code>r²<\/code>/);
+	assert.match(h, /<code>2³<\/code>/);
+	assert.match(h, /text λ₁ outside/);
+	assert.match(h, /<td[^>]*><code>‖ρ\^Γ‖<sub>1<\/sub><\/code><\/td>/);
+	assert.doesNotMatch(h, /<code>[^<]*[₀-₉₊₋ⁿ]/);
+});
+
+test('inline code rule: fenced code blocks and program output are left untouched', (t) => {
+	const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'roofs-codeblock-'));
+	t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+	const md = path.join(dir, 'cs-two.md');
+	fs.writeFileSync(md, [
+		'---', 'id: "cs-two"', 'title: "Blocks"', '---', '',
+		'```', 'x₁ = 2⁻⁵³ + yⁿ', '```', '',
+		'``` {.output src="runs/x.txt"}', 'ε₂ = 0.5', '```', '',
+	].join('\n'));
+	const h = renderDoc(md, { mdRoot: dir }).body;
+	assert.match(h, /<pre><code>x₁ = 2⁻⁵³ \+ yⁿ\n?<\/code><\/pre>/);
+	assert.match(h, /<pre class="output"[^>]*><code>ε₂ = 0\.5\n?<\/code><\/pre>/);
+	assert.doesNotMatch(h, /<sub>|<sup>/);
+});
