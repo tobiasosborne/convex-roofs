@@ -198,3 +198,48 @@ This part is the advisor's. It concerns the mathematics and the status in `dag.m
   pure states, and these are quadratic and linear equations in the Bloch coordinates. No
   positivity condition is needed.
 - **`CP^{d-1}`** (all three, kind `fact`) is right and is the repo's notation.
+
+## 8. Revision 1 (`revision.md`, 2026-12-13)
+
+Built by the advisor after the author answered the eight queries that all three editors raised,
+with the word "you can judge the corrections, and build them in" and the rule "no em dashes".
+
+**The author's answers, and what was done with them.**
+
+| Query | Answer | In the revision |
+|---|---|---|
+| 1, hardness | Gurvits was known (quant-ph/0201022); it was accepted that separability was hard | sentence kept; cites both Gurvits papers. The arXiv record shows the first version on 7 January 2002 and the hardness proof added in the second, 14 March 2002, so Astra's and Neon's dates are both right |
+| 2, videos | the playlist link | linked from "here" (the share-tracking parameter `si=` removed; the playlist is "Symplectic geometry & classical mechanics") |
+| 3, Werner | told in person; "look at raggio and werner etc. follow the refs" | mean-field limits: Raggio–Werner 1989, Duffield–Werner 1992, Werner 1992; fluctuations: Goderis–Verbeure–Vets 1989 (the central limit theorem `mc-fluct` uses) and Keyl–Kiukas–Werner 2016 (its abstract: "convergence properties of fluctuation operators"). The two Helvetica Physica Acta papers could not be downloaded today, so their reference lists were not followed further |
+| 4, rebits | "two rebits, but rank-2" | "two rebits in a state of rank two", with the worked example (span of 00 and 11) and the single rebit it lives on |
+| 5, what breaks | "whatever the repo supports" | "only one thing breaks" became "the main thing that breaks"; the Toeplitz test on the circle against exactness up to degree three on the sphere (`rb-toeplitz`, `qb-moments`) |
+| 6, functions or measures | vague on purpose; measures if rigorous | the sentence kept, with one bracketed sentence after it (`rf-duality`: finitely many atoms suffice) |
+| 7, Fock space | the repo has results | one sentence added from `fd-fock` |
+| 8, DFT | a paper found in the repo's investigations minimises at a fixed one-particle density matrix | Benavides-Riveros et al. 2020 and Liebert–Schilling 2021, the prior work recorded for `bo-lift` in `nodes/nv-novelty.md`; one sentence added on the limit of many bosons (`bo-twobody`, `bo-formation`) |
+
+The sentences with wording by the advisor are: the three after "running example" in P10, the
+bracketed sentence in L1, the second sentence of L6, and "of the kind …" with the sentence after
+it in L8.
+
+**The rows of §3.** 1 Neon; 2 Neon; 3 Muse and Neon; 4 Astra's clause for the Witten sentence,
+the source for "dying to somehow have a reason"; 5 Neon (colon); 6 Neon; 7 Neon ("versus"); 8
+Neon; 9 Astra's "have", otherwise the source; 10 Neon (semicolon; Astra's dash is excluded by the
+author's rule); 11 Muse and Neon; 12 Neon; 13 Neon; 14 Neon; 15 Neon; 16 Astra; 17 Neon; 18
+"nonnegative", "nontrivial" (two against one each); 19 Neon. Where two edits differed in how far
+they went, the smaller was taken.
+
+**Single-editor suggestions (§4).** Taken: "my supervisor", "have turned out", "decomposition of",
+a blank line between the points, the citation at L9 (Astra); the citation at L1 (Muse); "My
+project", "calculating them", "is complex projective space", the citations for the pure-state
+case, Uhlmann 1998, L4, and the second citations at L5 and L8 (Neon). Not taken: everything else
+in §4, including the citation for Witten and the earlier citation of the author's paper in P5.
+
+**References.** 1–8, 10, 14–20 are as their editors recorded them (fetched 2026-12-13). The
+advisor checked today: 4 (arXiv record), 11 and 12 (Crossref records for
+10.1142/9789814354783_0024 and 10.1007/BF00341282), 13 (arXiv abstract and the Crossref record
+of the journal version). 9 is as Neon recorded it and as `nodes/mc-meanfield.md` cites it. This
+checkout has no local copies in `refs/`.
+
+**Left as the author wrote it,** because no answer was given: "pure-state boundary" (query 9),
+the scope of the algorithm sentence (10), "all functions" in the ideal (11), the name "Poincaré
+sphere" (12), "summer of AI 2026" and "the other day" (13), the model names (14).
