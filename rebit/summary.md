@@ -2,6 +2,7 @@
 title: "Convex roofs on a circle"
 subtitle: "The whole project on one rebit, in five pictures"
 pagetitle: "Roofs on a circle"
+pagesearch: "A short summary, in five pictures, of convex roofs on one rebit, a qubit with real amplitudes whose states fill a disc. The pictures show preparations of a state as measures on a circle, the roof as the lower hull of a curve, the plane underneath as a certificate, and the entanglement of formation of two rebits. A short typeset document; cream paper, light and dark themes."
 docnumber: "CR 8"
 version: "1.4"
 date: "2026-12-13 (v1.4: the introduction and prior work added; no statement changed)"

@@ -2,6 +2,7 @@
 title: "Certified intervals for convex roofs"
 subtitle: "The entanglement of formation at local dimension 20, in five pictures"
 pagetitle: "Certified roofs"
+pagesearch: "A short account, in five pictures, of an algorithm that brackets the entanglement of formation of a mixed state of two systems of twenty levels each between a lower and an upper number, each with a reason that can be checked without trusting the search. It explains preparations as upper bounds, fields as lower bounds, the method that alternates between them, and what was known before. A short typeset document; cream paper, light and dark themes. Also: convex roof, bounds on entanglement."
 docnumber: "CR 9"
 version: "1.0"
 date: "2026-12-10 (the algorithm strand, at its first stop)"

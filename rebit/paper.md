@@ -2,6 +2,7 @@
 title: "Convex roofs on a circle"
 subtitle: "The whole project on one rebit: pictures, programmes, certificates and bosons"
 pagetitle: "Convex roofs, rebit paper"
+pagesearch: "A paper, with proofs, on convex roofs for one rebit, a qubit with real amplitudes whose states fill a disc. It treats the cheapest way to prepare a mixed state from pure states as a linear programme over probability measures on a circle, solves it by one small semidefinite programme, and reads the same problem as bosons with a fixed one-particle state. A long typeset paper with figures; cream paper, light and dark themes. Also: entanglement of formation of two rebits, Toeplitz matrices, convex hull of a trigonometric curve."
 version: "3.1"
 date: "2026-12-13 (v3.1: the introduction's running example and prior work added; no statement changed)"
 ---
