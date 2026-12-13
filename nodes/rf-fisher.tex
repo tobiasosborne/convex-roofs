@@ -169,9 +169,14 @@ products of rays of $V$, and every $\Gamma_2[\mu]$ is a finite mixture $\sum_kq_
 with $\sum_kq_kP_k=\rho$.
 \pf A product of mixed states is a mixture of products of rays (decompose each factor). A
 marginal $\rho$ forces every ray into $V$: $\Tr((I-\Pi_V)P_k)\ge0$ has mean $0$.
-For $\Gamma_2[\mu]$: the products $P\otimes P$ form a compact set in a real space of finite
-dimension $d$, so their convex hull is compact (each point is a mixture of at most $d+1$ of
-them, by Carath\'eodory's theorem, and the weights and points range over a compact set).
+Carath\'eodory's theorem says: a point of the convex hull of a set in a real space of
+dimension $d$ is a mixture of at most $d+1$ points of the set. The products $P\otimes Q$ of
+rays form a compact set in the real space of Hermitian matrices on $\mathcal H\otimes\mathcal H$,
+of finite dimension $d$, so their convex hull is the continuous image of the compact set of
+$d+1$ weights and $d+1$ products, hence compact and closed. So if $\Sep(\rho,\rho)$ is read as
+the closure of the finite mixtures, it contains nothing more, and the first claim stands.
+For $\Gamma_2[\mu]$: the same argument for the products $P\otimes P$ shows that their convex
+hull is compact.
 $\Gamma_2[\mu]$ is a limit of finite averages over $\mu$, hence lies in this hull; tracing out
 the second factor of the resulting finite mixture gives its first marginal, which is
 $\int P\,\dd\mu=\rho$.
@@ -350,7 +355,9 @@ would commute with $A_V$; so would $\rho=\sum_ip_iP_i$.
 \step{2}{3} The field. By \texttt{rf-ratio}, Statement~1 (with $B=A_V^2$, $C=I_V$), the witness
 $W=A_V^2-\rho^{-1/2}X\rho X\rho^{-1/2}$ is optimal with $e(W)=0$, and the eigenbasis
 ensemble is optimal. On it the function $f-y_W\ge e(W)=0$ has mean
-$\roof_f(\rho)-\Tr(W\rho)=0$, so every atom $z$ is a contact: $f(z)-y_W(z)=0$. Since the masses times variances of those atoms sum
+$\roof_f(\rho)-\Tr(W\rho)=0$. Every atom has positive mass, $p_i=\bra{u_i}\rho\ket{u_i}\ge
+\lambda_{\min}(\rho|_V)>0$ for the orthonormal eigenbasis $u_i$ of $X$ (\texttt{rf-ratio},
+Statement~1), so every atom $z$ is a contact: $f(z)-y_W(z)=0$. Since the masses times variances of those atoms sum
 to $\FQ/4>0$ (step $\langle2\rangle2$), some atom $z$ has $\Var_{P_z}(A_V)>0$.
 \step{2}{4} For $G=H_N-\dG(W)/N$ and $\varphi=\ket{z;N}$: $\bra\varphi G\ket\varphi=0$ and
 $G\varphi\ne0$.
@@ -418,9 +425,12 @@ Statement~3(b), strictness, and the qubit value at $N=2$ (Statement~4) are prove
 is of exact order $1/N$, as the bound allows, is open; the qubit numbers in the Check are
 consistent with order $1/N$ for $s=0.8$ and show a much smaller gap for $s=0.2$. (2) For real
 qutrits, whether $L_2^{\rm pol}=I_{\rm WY}$ (seen in six of six random cases) is open; only
-``$\le$'' is proved. (3) The $\sqrt{r-1}$ question of \texttt{bo-twobody} does not
+``$\le$'' is proved. (A source not read here may settle it; see the end of the next remark.) (3) The $\sqrt{r-1}$ question of \texttt{bo-twobody} does not
 arise: for this cost the double excitation has rank one, so $t(K_2)$ is exact, but whether
-$t/(N-1)$ is attained is open. (4) Whether the relaxation of $\Sep(\rho,\rho)$ to states that stay
+$t/(N-1)$ is attained is open. (4) The partial transpose of a matrix on $V\otimes V$ is the
+linear map with $(Y\otimes Y')^{\Gamma}=Y\otimes Y'^{\,T}$ (transpose the second factor only, in a
+fixed basis); it keeps every separable state positive, since $Y'^{\,T}$ is a state when $Y'$ is.
+Whether the relaxation of $\Sep(\rho,\rho)$ to states that stay
 positive under partial transposition already gives $\FQ/4$ in Statement~2(b) for qutrits is open:
 for qubits it does (numerical, to $3\cdot10^{-9}$); for
 qutrits two independent solver codes end $10^{-8}$ to $3\cdot10^{-7}$ below $\FQ/4$ with status
@@ -432,36 +442,90 @@ positive matrix and the partial transpose of one.
 \begin{remark}[Closest prior results]
 Yu (2013), Eq.~(4), proves $\min\sum_kp_k\sigma_{\phi_k}(H)=F/4$ over ensembles (his $F$ is
 $\FQ$, his Eq.~(1)); Eqs.~(13)--(14) give an ensemble in which every member has
-$\bra{V_k}H\ket{V_k}=\Tr\rho H$, so the mean variance is the full variance. Statement~1(c)
-is these two facts, joined by convexity, through the accepted \texttt{rf-ratio}.
+$\bra{V_k}H\ket{V_k}=\Tr\rho H$, so the mean variance is the full variance. That this is the
+largest value is T\'oth and Petz (2013), Theorem~1, Eq.~(5) (the variance is its own concave
+roof); Yu credits it to them (his introduction and closing paragraph, his Ref.~[6]). Statement~1(c)
+is these facts, joined by convexity, through the accepted \texttt{rf-ratio}.
 T\'oth--Moroder--G\"uhne (2015), Observation~1, Eq.~(7), write the roof of a quadratic
 pure-state function (theirs: the linear entropy) as $\min\Tr(L\omega_{12})$ over
 \emph{symmetric} separable two-copy states with $\omega_1=\rho$; they note that such states are
 supported on the symmetric subspace and are mixtures of $\ket\Psi\bra\Psi^{\otimes2}$ (their
 footnote [23]). Statement~2(a) is that fact in this notation.
 
-T\'oth and Pitrik (2026, arXiv:2605.03022v3) work with the same cost, the variance, at a fixed
-one-particle state. Since $\Tr(K_A\omega)=\Tr(\rho A^2)-\Tr((A\otimes A)\omega)$ when both
-marginals of $\omega$ are $\rho$, their Eq.~(3), in the proof of their Theorem~1, is
-Statement~2(b): the largest $\langle A\otimes A\rangle$ over separable two-particle states with
-marginals $\rho$ equals the largest over symmetric separable ones, and equals
-$\Tr(\rho A^2)-\FQ/4$. Their Eq.~(6), with Eqs.~(S62)--(S63), (S74) and (S77) of their
-Supplement SM4, is the two-sided picture of Statement~3(b) for this cost: the least of
-$\Tr(K_A\Gamma^{(2)})$ over all $N$-particle states $\Gamma$ with one-particle marginal $\rho$
-(their set $D_N(\rho)$, defined after their Eq.~(S48)), not only bosonic ones, lies between
-$(1-\tfrac1N)\FQ/4$ and $\FQ/4$ and increases with $N$. They state it for the marginal of a
-ground state of their complete-graph Hamiltonian (their Theorem~2); the argument of SM4,
-Eqs.~(S67)--(S73), uses only a permutation-invariant state with marginal $\rho$ (our reading,
-\texttt{nv-novelty}, update item~1). Over bosonic states it would give the constant $\FQ/(4N)$
-in place of $t/(N-1)$; neither is smaller in every case. Their Table~I, line (c), gives for
-qubits the least value over all two-particle states with both marginals $\rho$ as the
-Wigner--Yanase skew information $\Tr(\rho A^2)-\Tr(\sqrt\rho A\sqrt\rho A)$, the value of
-Statement~4 (their derivation, in their SM2, was not read here). Not found in the sources read
-(a partial search, \texttt{explore/prior-art/LEDGER.md}): the split of Statement~1 with its exact
-$1/N$; the full set of minimisers in Statement~2(c); the bosonic constant $t/(N-1)$ and the
-strictness in Statement~3(b)--(c); and, in Statement~4, that a two-boson state attains the value
-of Table~I(c). Yu names the Wigner--Yanase skew information only as a relative of $\FQ/4$ (his
-text after Eq.~(1)).
+Statement~2(b) is in print. T\'oth and Pitrik (2022, arXiv:2209.09925; Quantum~7, 1143, 2023),
+Observation~1, Eq.~(64), state $\FQ(\rho,H)=\min2\Tr[(H\otimes I-I\otimes H)^2\omega]$ over
+separable $\omega$ with both marginals $\rho$, which is $\min_{\Sep(\rho,\rho)}\Tr(K_A\omega)=\FQ/4$;
+their Eq.~(63) is the same minimum over symmetric separable states. Their proof,
+Eqs.~(65)--(71), bounds $\langle H\otimes H\rangle$ by the Cauchy--Schwarz inequality where steps
+$\langle1\rangle3$--$\langle1\rangle4$ above complete a square and apply the roof to both
+marginal laws. Their Observation~2, Eq.~(72), is the largest end of Statement~1(c) in
+two-copy form (symmetric separable states), and their Example~1, Eqs.~(73)--(77), shows that
+the largest value over all separable couplings can exceed the variance (for $\rho=I/2$: $2$
+against $1$), while by Observation~1 the least value cannot fall below $\FQ/4$. Their
+Eqs.~(61)--(62) relax symmetric separable states to symmetric states that stay positive under
+partial transposition, with equality for two qubits; the relaxation of the whole
+$\Sep(\rho,\rho)$ in Remark~(4) was not found in their Sections~4--5, the parts read.
+
+T\'oth and Pitrik (2026, arXiv:2605.03022v3) work with the same cost at a fixed one-particle
+state. Since $\Tr(K_A\omega)=\Tr(\rho A^2)-\Tr((A\otimes A)\omega)$ when both marginals of
+$\omega$ are $\rho$, their Eq.~(3), in the proof of their Theorem~1, is again Statement~2(b),
+for every local dimension (their text after Eq.~(2)), and the display before it is the argument
+of steps $\langle1\rangle3$--$\langle1\rangle4$ above; after their Eq.~(S42) they credit the
+form with $(h\otimes I-I\otimes h)^2$ to their Ref.~[17], the 2022 paper above.
+For $N$ particles: let $D_N(\rho)$ be the set of all $N$-particle states, bosonic or not, whose
+one-particle marginals are all $\rho$ (their definition after Eq.~(S48)), and $L_N^{\rm all}$ the
+least of $\Tr(K_A\Gamma^{(2)})$ over it, the pair marginal averaged over pairs. Their Eq.~(6),
+with Eqs.~(S62)--(S63), says $(1-\tfrac1N)\FQ/4\le L_N^{\rm all}\le\FQ/4$; their Eq.~(S77),
+proved by Eqs.~(S78)--(S80), says $L_N^{\rm all}$ increases with $N$; and their sentence after
+Eq.~(6), with Eqs.~(S61) and (S74), bounds the absolute error:
+$\FQ/4-L_N^{\rm all}\le\Var_\rho(A)/N\le t_{\rm amb}/N$, with
+$t_{\rm amb}=(\lambda_{\max}(A)-\lambda_{\min}(A))^2/4$ from the ambient spectrum of $A$.
+As stated, all of this is their Theorem~2, only for $\rho$ the one-particle marginal of the
+zero-temperature state of their complete-graph ferromagnetic Hamiltonian, and that $\rho$
+depends on $N$. Their argument, Eqs.~(S67)--(S73), uses only a permutation-invariant state of
+$D_N(\rho)$ that attains the extremum in Eq.~(S63) (our reading, \texttt{nv-novelty}, update
+item~1); read so, it holds for every $\rho$. Bosonic states lie in $D_N(\rho)$, so
+$L_N^{\rm pol}(f;\rho)\ge L_N^{\rm all}$, and the re-read Eq.~(6) gives
+$L_N^{\rm pol}(f;\rho)\ge(1-\tfrac1N)\FQ/4$ (the spectral form is weaker, since
+$\FQ/4\le\Var_\rho(A)\le t_{\rm amb}$). Against the lower line of Statement~3(b): for full-rank
+$\rho$, $A_V=A$ and $t=t_{\rm amb}\ge\FQ/4$, so the re-read bound is at least as strong at every
+$N$, and strictly when $t>0$: $\FQ/(4N)$ in place of $t/(N-1)$. The constant $t/(N-1)$ of Statement~3(b) is the smaller one only when $\rho$ is
+rank-deficient and $A_V$ has a narrow spectrum against the transitions out of $V$; for example
+$\rho=\operatorname{diag}(0.6,0.4,0)$ and $A$ with $A_V=\varepsilon\sigma_x$ and all four entries
+between $V$ and $\ker\rho$ equal to $1$ give $t=\varepsilon^2$ and $\FQ/4\ge\Tr(\rho\Lambda)=1$
+(H2), so $t/(N-1)<1/N\le\FQ/(4N)$ once $\varepsilon^2<1-\tfrac1N$.
+Their Table~II, line (b), and Eq.~(S100) give the least $\langle A\otimes A\rangle$ over
+symmetric separable two-particle states, $\Tr(\rho A)^2$: the largest noise over mixtures of
+condensates is $\Var_\rho(A)$, the right end of Statement~1(c) again. Their Table~I, line (c),
+with Eqs.~(S40) and (S76), gives for two qubits the least value over all two-particle states
+with both marginals $\rho$ as the Wigner--Yanase skew information
+$\Tr(\rho A^2)-\Tr(\sqrt\rho A\sqrt\rho A)$, the value of Statement~4 over a larger set; Eq.~(S40)
+says this is proved for two qubits in their Ref.~[26] (T\'oth and Pitrik, arXiv:2605.03027),
+which is not in \texttt{refs/} and was not read. If it holds, the lower bound of Statement~4
+follows from it, since two-boson states are two-particle states; the attainment by a two-boson
+state does not.
+
+A lead for Remark~(2), not followed here. T\'oth and Pitrik (2022), Eq.~(3) with their
+Eqs.~(1) and (4), quote from De Palma and Trevisan (their Ref.~[46], not in \texttt{refs/}, not
+read) that the least of $\tfrac12\Tr[(H^T\otimes I-I\otimes H)^2\omega]$ over all two-particle
+states $\omega$ with marginals $\rho^T$ and $\rho$ is the Wigner--Yanase skew information. For
+$\rho$ and $A$ both real this is the least $\Tr(K_A\omega)$ over all two-particle states with both
+marginals $\rho$; with the Example it would give $L_2^{\rm pol}=I_{\rm WY}$ for every jointly
+real pair in every dimension, and it agrees with the value $1-\sqrt{1-s^2}$ of Statement~2(d).
+
+Not found in the sources read (Yu 2013; T\'oth and Petz 2013; T\'oth, Moroder and G\"uhne 2015;
+T\'oth and Pitrik 2022, Sections~4--5; T\'oth and Pitrik 2026, main text, SM2--SM4 and SM6; a
+partial search, \texttt{explore/prior-art/LEDGER.md}): the split of Statement~1(a) with its exact
+$1/N$ and its form for all bosonic states in Statement~3(a); the full set of minimisers in
+Statement~2(c), with the minimiser $\omega_*$ that is not supported on $\Sym^2V$; an explicit entangled
+coupling below $\FQ/4$ as in Statement~2(d) (T\'oth and Pitrik 2022, Eq.~(81), has only the
+inequality); in Statement~3(b), a lower constant taken from the compression $A_V$, which is the
+smaller one for some rank-deficient $\rho$ as above, and the largest-noise line over all
+bosonic states, above $\Var_\rho(A)$; the criterion for strictness in Statement~3(c), with the
+case $[A,\rho]\ne0$ and no drop; the balanced-qubit values of Statement~3(d); and, in
+Statement~4, that a two-boson state attains the value of their Table~I(c), with the closed form
+$\abs{\mathbf a\times\mathbf r}^2/(1+\sqrt{1-\abs{\mathbf r}^2})$. Yu names the Wigner--Yanase
+skew information only as a relative of $\FQ/4$ (his text after Eq.~(1)).
 \end{remark}
 
 \paragraph{Check (numerical).}
@@ -496,7 +560,7 @@ two-particle states with both marginals $\rho$ equals the two-boson minimum $L_2
 (numerical observation, not used).
 
 \emph{Second check, wave 5} (code that shares nothing with the first; the symmetric subspace is
-built by averaging all $N!$ permutations, $\FQ$ by a Sylvester solve of the dictionary's equation
+built by averaging all $N!$ permutations, $\FQ$ by a direct linear solve of the dictionary's equation
 and by the eigenbasis sum): \texttt{bin/light -- .venv/bin/python
 test/rf-fisher/check\_rf-fisher\_w5.py --write-runs}, a few seconds, writes
 \texttt{runs/rf-fisher/check\_rf-fisher\_w5.txt}; all checks pass. Seeds 5101--5143. It checks
@@ -514,10 +578,29 @@ variance cost is $(a_z\sin\theta-a_x\cos\theta)^2$ on the circle, and \texttt{rb
 Statement~4, gives the Fisher roof in closed form: $\FQ(\rho,A)/4=(a_zx-a_xz)^2$, the squared
 distance of the state from the line through the centre in the direction $(a_z,a_x)$, times
 $a_z^2+a_x^2$, attained by the chord through the state parallel to $(a_z,a_x)$ (the rebit and
-qubit roofs agree, same statement). So Statements~1--2 on the circle say: two equally weighted
-condensates, at the two ends of that chord, carry the least quantum noise; their means $y_A$ are
-$a_0$ plus the two ends' projections on $(a_z,a_x)$, and the classical spread between them is
-the rest of $\Var_\rho(A)$. The opening example is the vertical chord at $z=s$.
+qubit roofs agree, same statement). So Statements~1--2 on the circle say: at a state with
+$\abs m^2=z^2+x^2<1$ and $(a_z,a_x)\ne(0,0)$, the least quantum noise is carried by the two
+condensates at the ends of that chord, and by no other law on the circle. Their weights are
+in general not equal. Each end is at distance $1$ from the centre and, like the state, at
+distance $\abs{a_zx-a_xz}/\sqrt{a_z^2+a_x^2}$ from the line through the centre along
+$(a_z,a_x)$; so by Pythagoras its mean is
+$y_\pm=a_0\pm\sqrt{a_z^2+a_x^2-\FQ(\rho,A)/4}$, and $y_+>y_-$ because $\abs m<1$. Every law in
+$\mathcal M(\rho)$ gives $y_A$ the mean $\Tr(\rho A)$, so the weights $p_\pm$ at the two ends
+solve $p_+y_++p_-y_-=\Tr(\rho A)$, $p_++p_-=1$:
+\[
+ p_\pm=\frac12\Big(1\pm\frac{\Tr(\rho A)-a_0}{\sqrt{a_z^2+a_x^2-\FQ(\rho,A)/4}}\Big).
+\]
+These are the chord weights of \texttt{rb-closed} (the paragraph after its H1, which shows that
+the mean fixes them). They are equal exactly when $\Tr(\rho A)=a_0$, that is, when the state lies
+on the diameter perpendicular to $(a_z,a_x)$, which is when it is the midpoint of its chord. The
+opening example is such a case, the vertical chord at $z=s$ with $A=\sigma_x$. For $A=Z$ at
+$(z,x)=(0.2,0.3)$ the chord is horizontal and the weights are $\tfrac12(1\pm0.2/\sqrt{0.91})$.
+The classical spread between the two ends is
+$p_+p_-(y_+-y_-)^2=a_z^2+a_x^2-\FQ/4-(\Tr(\rho A)-a_0)^2=(a_z^2+a_x^2)(1-\abs m^2)$ (use
+$(a_zz+a_xx)^2+(a_zx-a_xz)^2=(a_z^2+a_x^2)\abs m^2$), the rest of
+$\Var_\rho(A)=a_z^2+a_x^2-(a_zz+a_xx)^2$; it depends on the state only through $\abs m$.
+(Checked numerically on 2000 random states and observables, errors below $10^{-14}$; the
+script and its output are in the round-2 response, \texttt{reviews/rf-fisher-response.md}.)
 
 For two or more bosons the operator matters (\texttt{rb-bosons}, the paragraph ``Why the
 representative matters''). On the rebit, $K_A$ restricted to two bosons is the square of
@@ -529,11 +612,14 @@ closed forms (Statement~5 at $N=2$, Statement~6 for the rate) are for $\lambda=0
 apply. The difference shows at the centre: there \texttt{rb-bosons}, Statement~4
 (= \texttt{bo-gap}), lets $Z\otimes Z$ save $1/(N-1)$ below the roof $0$ at even $N$, while
 $K_A\succeq0$ saves nothing. In its place the variance has its own two-boson formula, on the
-circle and on the whole sphere:
+circle and on the whole sphere.
 
-\begin{statement}[4: two bosons of a qubit (wave 5, not yet reviewed)]
-Let $\rho=\tfrac12(I+\mathbf r\cdot\boldsymbol\sigma)$ be any qubit state and $A=a_0I+\mathbf a\cdot\boldsymbol\sigma$
-any Hermitian $2\times2$ matrix. Then $\FQ(\rho,A)/4=\abs{\mathbf a\times\mathbf r}^2$ and
+\hyp{H4}{$\mathcal H=\C^2$; $\rho=\tfrac12(I+\mathbf r\cdot\boldsymbol\sigma)$ with
+$\mathbf r\in\R^3$, $\abs{\mathbf r}\le1$; $A=a_0I+\mathbf a\cdot\boldsymbol\sigma$ with $a_0\in\R$,
+$\mathbf a\in\R^3$ (every qubit state and every Hermitian $2\times2$ matrix).}
+
+\begin{statement}[4: two bosons of a qubit (wave 5; the node is not yet accepted)]
+Assume H4. Then $\FQ(\rho,A)/4=\abs{\mathbf a\times\mathbf r}^2$ and
 \[
  L_2^{\rm pol}(\Var(A);\rho)=\frac{\abs{\mathbf a\times\mathbf r}^2}{1+\sqrt{1-\abs{\mathbf r}^2}}
  =\Tr(\rho A^2)-\Tr(\sqrt\rho A\sqrt\rho A).
@@ -565,16 +651,22 @@ entries between them zero; $J_y$ is purely imaginary there.
 \step{1}{4} Lower bound. Let $p_\pm,w$ be the weights of $\Gamma$ on $e_\pm,e_0$. Then
 $\Tr(K_X\Gamma)=2w$, $x=p_+-p_-$ and
 $\abs z=\sqrt2\abs{\operatorname{Re}(\Gamma_{+0}+\Gamma_{-0})}\le\sqrt{2w}\,(\sqrt{p_+}+\sqrt{p_-})$, since
-positivity bounds $\abs{\Gamma_{\pm0}}$ by $\sqrt{p_\pm w}$. With $q=1-w=p_++p_-$ and
-$u=q+\sqrt{q^2-x^2}=(\sqrt{p_+}+\sqrt{p_-})^2$ this reads $z^2\le2(1-q)u$, and $q=(u+x^2/u)/2$ turns it
-into $(u-1)^2\le1-x^2-z^2=1-\abs{\mathbf r}^2$. So $u\le u_*=1+\sqrt{1-\abs{\mathbf r}^2}$; as $q$ grows
-with $u$, $q\le(u_*+x^2/u_*)/2$ and
+positivity bounds $\abs{\Gamma_{\pm0}}$ by $\sqrt{p_\pm w}$. Put $q=1-w=p_++p_-$ and
+$u=(\sqrt{p_+}+\sqrt{p_-})^2=q+\sqrt{q^2-x^2}$ (since $4p_+p_-=q^2-x^2$); then $u\ge q\ge\abs x$.
+If $u=0$, then $p_\pm=0$, so $x=0$ and $z=0$ by the bound just given, and the claim below,
+$\Tr(K_X\Gamma)=2\ge0$, holds. Otherwise the bound reads $z^2\le2(1-q)u$, and $q=(u+x^2/u)/2$
+(solve $(u-q)^2=q^2-x^2$ for $q$) turns it into $(u-1)^2\le1-x^2-z^2=1-\abs{\mathbf r}^2$. So
+$u\le u_*=1+\sqrt{1-\abs{\mathbf r}^2}$. The function $g(u)=(u+x^2/u)/2$ has derivative
+$(1-x^2/u^2)/2\ge0$ on $u\ge\abs x$, and $u_*\ge1\ge\abs x$; so $q=g(u)\le g(u_*)$ and
 \[
  \Tr(K_X\Gamma)=2-2q\ge2-u_*-\frac{x^2}{u_*}=\frac{1-(u_*-1)^2-x^2}{u_*}=\frac{z^2}{1+\sqrt{1-\abs{\mathbf r}^2}} .
 \]
-\step{1}{5} Attained. With $u=u_*$, $q=(u_*+x^2/u_*)/2$ and $p_\pm=(q\pm x)/2$ (nonnegative, since
-$q\ge\abs x$ by the arithmetic--geometric mean inequality, and $q\le1$ because $u_*\le1+\sqrt{1-x^2}$),
-the real unit vector $\sqrt{p_+}e_++\operatorname{sign}(z)\sqrt{1-q}\,e_0+\sqrt{p_-}e_-$ has
+\step{1}{5} Attained. With $u=u_*$, $q=g(u_*)=(u_*+x^2/u_*)/2$ and $p_\pm=(q\pm x)/2$. These are
+nonnegative, since $q\ge\abs x$ by the arithmetic--geometric mean inequality. And $q\le1$: $g$
+is increasing on $[\abs x,\infty)$, $\abs x\le u_*\le\bar u=1+\sqrt{1-x^2}$, and $g(\bar u)=1$
+because $\bar u^2+x^2=2+2\sqrt{1-x^2}=2\bar u$. If $z=0$ then $\abs{\mathbf r}=\abs x$, $u_*=\bar u$
+and $1-q=0$, so the value given to $\operatorname{sign}(0)$ does not matter. The real unit vector
+$\sqrt{p_+}e_++\operatorname{sign}(z)\sqrt{1-q}\,e_0+\sqrt{p_-}e_-$ has
 $\langle J_x\rangle=x$, $\langle J_z\rangle=z$ (equality in step $\langle1\rangle4$) and
 $\langle J_y\rangle=0$ (a real vector and a purely imaginary Hermitian matrix), so its marginal
 is $\rho$ by step $\langle1\rangle2$.
@@ -614,6 +706,11 @@ the symbol). (ii) \emph{Within-condensate noise} $n(\Gamma)=\Tr(K_A\Gamma^{(2)})
 state $\Gamma$; for $\Gamma_N[\mu]$ it is $\int\Var_P(A)\,\dd\mu$. (iii) Local to this node:
 $\Pi_V$, $A_V$, $a$, $a_\pm$, $U_\lambda$, $\sigma_\lambda$, $\Lambda$, $\omega_*$; $X$ is the
 solution matrix of \texttt{rf-ratio} (the Pauli matrices are written $\sigma_x,\sigma_z$ here).
+(iv) Amendment to \emph{two-copy observable}: $K_A=\tfrac12(A\otimes I-I\otimes A)^2$ acts on
+$\mathcal H\otimes\mathcal H$ with $A$ the ambient observable on $\mathcal H$, and $\Sep(\rho,\rho)$ is the
+set of separable states on $\mathcal H\otimes\mathcal H$ with both marginals $\rho$ (they are supported on
+$V\otimes V$), as in H2. Read with $A_V$ on $V\otimes V$ instead, every value $\FQ(\rho,A)/4$ becomes
+$\FQ(\rho,A)/4-\Tr(\rho\Lambda)$.
 
 \begin{remark}[Is this the natural form?]
 Statement~1 is the law of total variance and nothing more; its content is that the two
@@ -642,3 +739,10 @@ None new. Read locally: Yu (arXiv:1302.5311), Eqs.~(1), (4), (13)--(14);
 T\'oth--Moroder--G\"uhne (arXiv:1409.3806), Observation~1, Eqs.~(5)--(7) and footnote [23].
 Added 2026-12-13, read locally: T\'oth--Pitrik (arXiv:2605.03022v3), Eqs.~(2), (3), (6), Table~I,
 Supplement SM3 (text after Eq.~(S48)) and SM4, Eqs.~(S62)--(S63), (S74), (S77).
+Round 2, read locally: T\'oth--Pitrik (arXiv:2605.03022v3), the sentence after Eq.~(6), Table~I(c)
+and Table~II(b) with their captions, SM2 Eqs.~(S39)--(S43) and the sentence after (S42), SM4
+Eqs.~(S60)--(S80) including (S61) and (S74), SM6 Eq.~(S100); T\'oth--Pitrik (arXiv:2209.09925,
+already in \texttt{refs/}), Eqs.~(1)--(4), Observation~1 with Eqs.~(55)--(71), Observation~2,
+Eq.~(72), Example~1, Eqs.~(73)--(77), Eqs.~(79)--(81); T\'oth--Petz (arXiv:1109.2831), Theorem~1,
+Eq.~(5). Not fetched, not read: T\'oth--Pitrik, arXiv:2605.03027 (the proof of their 2026
+Table~I(c)); De Palma--Trevisan (the source of Eq.~(3) of the 2022 paper).
