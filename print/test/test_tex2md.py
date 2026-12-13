@@ -170,3 +170,30 @@ def test_after_the_switch_markdown_sources_are_taken(tmp_path, monkeypatch):
     assert 'source: "dictionary.md"' in (build / "dictionary.md").read_text()
     order = json.loads((build / "nodes" / "_order.json").read_text())
     assert [e["id"] for e in order] == ["xx-a", "xx-a-note"] and order[1]["companion"] == "xx-a"
+
+
+# ── citations as LaTeX's cite package prints them ─────────────────────────────────────────────
+
+def test_cite_list_sorts_and_joins_ranges():
+    """Sorted, each number once; three or more consecutive numbers become a range with an en dash
+    whose ends are links; two consecutive numbers stay a list (the cite package's rule)."""
+    c = tex2md.cite_list
+    assert c([(11, "b11"), (9, "b9"), (10, "b10")]) == "[9](#ref-b9)\u2013[11](#ref-b11)"
+    assert c([(5, "b5"), (4, "b4")]) == "[4](#ref-b4), [5](#ref-b5)"
+    assert c([(1, "b1"), (3, "b3"), (4, "b4"), (5, "b5"), (7, "b7"), (8, "b8"), (3, "b3")]) == \
+        "[1](#ref-b1), [3](#ref-b3)\u2013[5](#ref-b5), [7](#ref-b7), [8](#ref-b8)"
+    assert c([(2, "b2")]) == "[2](#ref-b2)"
+
+
+def test_cite_in_a_document_reads_as_pdflatex_prints_it(tmp_path):
+    """\\cite{b9,b10,b11} (and the same keys out of order) give [9–11], linked at both ends."""
+    items = "".join(f"\\bibitem{{b{k}}} Item {k}.\n" for k in range(1, 12))
+    tex = tmp_path / "t.tex"
+    tex.write_text("As shown \\cite{b9,b10,b11} and \\cite{b11,b9,b10} and \\cite{b4,b5}.\n\n"
+                   "\\begin{thebibliography}{99}\n" + items + "\\end{thebibliography}\n")
+    md = tmp_path / "t.md"
+    subprocess.run([str(REPO / "print" / "tex2md"), str(tex), "-o", str(md)], check=True,
+                   capture_output=True, text=True)
+    text = md.read_text()
+    assert text.count("\\[[9](#ref-b9)\u2013[11](#ref-b11)\\]") == 2, text
+    assert "\\[[4](#ref-b4), [5](#ref-b5)\\]" in text, text

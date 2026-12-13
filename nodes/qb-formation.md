@@ -1,8 +1,8 @@
 ---
 id: "qb-formation"
 title: "Entanglement of formation in a ball"
-status: "draft"
-depends: "The dictionary, The qubit. [rb-beyond]{.node}, Statement 1. [rb-formation]{.node}, Statement 1. [rb-closed]{.node}, Statements 3–4. [rf-flat]{.node}, Statements 1–2. [qb-moments]{.node}, Statements 1–2 (draft)."
+status: "accepted"
+depends: "The dictionary, The qubit. [rb-beyond]{.node}, Statement 1. [rb-formation]{.node}, Statement 1. [rb-closed]{.node}, Statements 3–4. [rf-flat]{.node}, Statements 1–2. [qb-moments]{.node}, Statements 1–2 (accepted)."
 source: "nodes/qb-formation.md"
 ---
 

@@ -18,6 +18,8 @@ How each claim was checked:
 
 ## Summary
 
+::: {.compact-table}
+
 | Node | Closest prior result (local copy) | What was not found in these sources |
 |---|---|---|
 | `rf-continuity` | Synak-Radtke–Horodecki 2006, Prop. 4, Eq. (66): $\sqrt{\|\rho-\sigma\|_1}\,\log d$ modulus for the roof of a general asymptotically continuous $f$, by Nielsen's 2000 mechanism (Eqs. (11)–(18)) | Explicit dimension-free constant $\osc f+\operatorname{Lip}f$ in the Bures distance, with no remainder; sharp qubit example |
@@ -36,12 +38,18 @@ How each claim was checked:
 | `rf-ratio` | Yu 2013 Eqs. (1), (4), (8) and the text after (12) | General denominator $C$, all optimal laws, contact set (node accurate; no further search) |
 | `rf-flat` | Uhlmann 2000 Thm. 1, Cor. 4, Eqs. (32)–(33): value, flatness and composition for every conjugation | Closed-form witness $K_c$, full contact set, every optimal law |
 
+:::
+
 Two draft nodes are added here because the survey found prior art for them:
+
+::: {.compact-table}
 
 | Node | Closest prior result (local copy) | What was not found in these sources |
 |---|---|---|
 | `rf-fisher` (draft) | Statement 2(b): Tóth–Pitrik 2026, Eq. (3) with Eq. (2) (the same minimum over separable and over symmetric separable two-particle states); Statement 3(b): Tóth–Pitrik, Eq. (6), Eqs. (S74), (S77) (two-sided bound and monotone chain for the same cost, over all $N$-particle states with the marginal) | The split of Statement 1; the minimisers of Statement 2(c); the bosonic constant $t/(N-1)$ and strictness in 3(b)–(c); Statement 4 |
 | `fd-fock` | unchanged (Aschieri–Ruba–Solovej, see below) | The two-species Fock space of all degrees was not found by reader B (level 0) |
+
+:::
 
 ## Update from the prior-art survey (2026-12-13)
 

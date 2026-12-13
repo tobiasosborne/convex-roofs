@@ -161,9 +161,9 @@ Every method emitted in `proved_bounds` either cites a proved statement of [al-s
   $\alpha \langle \psi, W \psi\rangle = \alpha \langle \psi^{\otimes 2}, \frac{1}{2}(W \otimes I
   + I \otimes W)\psi^{\otimes 2}\rangle$ for any $\alpha \ge 0$ and Hermitian $W$ on $V$, every
   product state $\psi^{\otimes 2} \in \operatorname{Sym}^2 V$ satisfies
-  $$S(\sigma_A(\psi)) - \alpha \langle \psi, W \psi\rangle \ge -\log_2 q_0 + \frac{1}{\ln 2}
-  - \lambda_{\max}\!\left(\Pi_{\operatorname{Sym}^2 V}\!\left(\frac{1}{q_0 \ln 2} S_A +
-  \frac{\alpha}{2}(W \otimes I + I \otimes W)\right)\!\Pi_{\operatorname{Sym}^2 V}\right).$$
+  $$\begin{aligned}S(\sigma_A(\psi)) - \alpha \langle \psi, W \psi\rangle &\ge -\log_2 q_0 + \frac{1}{\ln 2}\\
+  &\quad - \lambda_{\max}\!\left(\Pi_{\operatorname{Sym}^2 V}\!\left(\frac{1}{q_0 \ln 2} S_A +
+  \frac{\alpha}{2}(W \otimes I + I \otimes W)\right)\!\Pi_{\operatorname{Sym}^2 V}\right).\end{aligned}$$
   Integrating over any ensemble $\sum_i p_i P_i = \rho$ yields $E_F(\rho) \ge \alpha \operatorname{tr}(W\rho)
   - \log_2 q_0 + (\ln 2)^{-1} - \lambda_{\max}(\cdot)$. In `lower.rs`, $\lambda_{\max}$ is
   bounded from above by checking positive definiteness of $(q_{\text{hi}} I - M)$ via Cholesky
@@ -296,6 +296,8 @@ wall-time ratio (4079.8 ms $\to$ 206.29 ms; **4806×** on
 `entropy-exchange-from-spectral-rays`) reflects both language/algorithmic speed and the different
 arithmetic standard.
 
+::: {.compact-table}
+
 | Instance | Kind | Reference `[L, U]` | `al-fast` `[L, U]` | Arithmetic | Lower method | Ref (ms) | `al-fast` (ms) | Ratio |
 |:---|:---|---:|---:|:---|:---|---:|---:|---:|
 | rebit-quadratic | bloch | [0.10363, 0.11363] | [0.10363, 0.11363] | `rigorous` | `exchange` | 89.1 | 4.03 | 22.1× |
@@ -332,6 +334,8 @@ arithmetic standard.
 | **Total (15 Bloch)** | **bloch** | — | — | `rigorous` | — | **8304.6** | **1681.47** | **4.9×** |
 | **Total (15 formation)** | **formation** | — | — | `float64` | — | **4079.8** | **206.29** | **19.8×** |
 
+:::
+
 ### 2. Formula targets solved blind, including locally rotated symmetric states ($d = 2$ to $100$)
 
 All states below are passed as explicit dense support eigenbases or dense rotated matrices **blind**
@@ -362,6 +366,8 @@ Highlights (including where blind Stiefel does *not* reach $10^{-6}$ at fixed $m
   because building a product decomposition of a full-rank state requires more than $2r$ atoms (whereas
   `U_tpl` from Statement 13 certifies exact $0.000000$ on `isotropic-d20-F=1/40`). On `Werner-d50-w=-1`
   ($r = 1225$), the 20-iteration budget probe leaves $U - E_F = +1.36e+00$ bits.
+
+::: {.compact-table}
 
 | Target | $d$ | $r$ | $m$ | Exact | `U` (Stiefel) | `U_tpl` (St. 13) | $U - E_F$ | `L` (proved) | Method | `L` (no twirl) | @ $10^{-3}$ | @ $10^{-6}$ | Total |
 |:---|---:|---:|---:|---:|---:|---:|---:|---:|:---|---:|---:|---:|---:|
@@ -423,6 +429,8 @@ Highlights (including where blind Stiefel does *not* reach $10^{-6}$ at fixed $m
 | planted-local-flags-d50 | 50 | 20 | 42 | 1.224633 | 1.224633 | — | +1.45e-08 | 1.224633 | `conditional_B` | 1.224633 | 167.1 ms | 239.7 ms | 949.0 ms |
 | planted-local-flags-d100 | 100 | 40 | 82 | 1.186393 | 1.186393 | — | +1.50e-08 | 1.186393 | `conditional_B` | 1.186393 | 2.18 s | 3.73 s | 14.94 s |
 
+:::
+
 ### 3. Random Wishart states ($d = 20, 50, 100$ and full rank up to $d = 50$)
 
 Haar-random Wishart states $\rho = G G^\dagger / \operatorname{tr}(G G^\dagger)$ ($G \in \mathbb{C}^{d^2 \times r}$
@@ -435,6 +443,8 @@ bits; $d = 20, r = 400$: $L = 0.03891$ bits). For $r \le 16$, `purity_witness` /
 vs $U = 5.86917$), and `conditional` still proves $L = 0.63726$ at
 $d = 100, r = 64$. Full-rank dense optimisation fits under 12 GB up to $d = 50, r = 2500$
 (15.75 s/iter).
+
+::: {.compact-table}
 
 | $d$ | $r$ | $m$ | $\lambda_{\min}$ | `U` | `L` (proved) | Lower method | Proved gap | Search gap | Iters | ms / iter | Total time |
 |---:|---:|---:|---:|---:|---:|:---|---:|---:|---:|---:|---:|
@@ -465,6 +475,8 @@ $d = 100, r = 64$. Full-rank dense optimisation fits under 12 GB up to $d = 50, 
 | 30 | 900 (full) | 900 | 5.08e-09 | 2.42815 | 0.00000 | `conditional_B` | 2.4281 | — | 20 | 523.1 | 10.89 s |
 | 50 | 2500 (full) | 2500 | 6.14e-11 | 4.73145 | 0.00000 | `conditional_B` | 4.7314 | — | 5 | 15745.9 | 87.51 s |
 
+:::
+
 ## How fast, and why: kernel profiles and scaling
 
 Profiled on 8 threads under the 12 GB cap (`runs/al-fast/profiles.json`, fixed iteration counts).
@@ -480,6 +492,8 @@ Profiled on 8 threads under the 12 GB cap (`runs/al-fast/profiles.json`, fixed i
   roughly **2.1× faster per iteration**
   than `c64` (366.3 ms/iter).
 
+::: {.compact-table}
+
 | Instance | $d$ | $r$ | $m$ | Iters | Total (s) | GEMM | Atom EVD | Retract | L-BFGS | `c32` warm | Pricing |
 |:---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | random-d100-r64-m128 | 100 | 64 | 129 | 140 | 29.91 | 6.09s (20%) | 19.62s (66%) | 0.12s (0%) | 0.47s (2%) | 0.00s (0%) | 2.89s (10%) |
@@ -487,6 +501,8 @@ Profiled on 8 threads under the 12 GB cap (`runs/al-fast/profiles.json`, fixed i
 | isotropic-d20-r400-m800-c32 | 20 | 400 | 801 | 430 | 114.75 | 17.03s (15%) | 5.43s (5%) | 12.59s (11%) | 26.83s (23%) | 44.58s (39%) | 0.42s (0%) |
 | Werner-d50-r1225-m1225 | 50 | 1225 | 1225 | 10 | 50.21 | 21.87s (44%) | 3.61s (7%) | 5.96s (12%) | 15.09s (30%) | 0.00s (0%) | 0.00s (0%) |
 | random-d50-r2500-m2500 | 50 | 2500 | 2500 | 3 | 52.82 | 19.11s (36%) | 1.21s (2%) | 6.97s (13%) | 16.65s (32%) | 0.00s (0%) | 0.00s (0%) |
+
+:::
 
 **Thread scaling** on this hybrid laptop CPU (2 P-cores + 8 E-cores): scaling $1 \to 8$ threads reaches
 **4.92×** on EVD-dominated `random-d100-r32-m64` and **3.91×** on GEMM-dominated
@@ -556,6 +572,8 @@ up to 2 Statement 13 pricing insertions so $r = 8$ centres converge cleanly), we
    margin** $\gamma = \min_{\text{far}} g_W - \min_{\text{all}} g_W$ together with the hit rate
    `(hits/n)` of samples where any non-contact minimum was found (leaving `— (0/n)` when every pricing
    start fell directly onto the active contacts).
+
+::: {.compact-table}
 
 | Centre | Group | $(d, r)$ | $\sigma$ | $n$ | Med time | Med iters | Med contacts | Med least wt | Med least curv | Med $\sigma_{\min}(J)$ | Med least Schmidt | Med search gap | Med far margin (hit) | Med proved gap |
 |:---|:---|:---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -628,7 +646,11 @@ up to 2 Statement 13 pricing insertions so $r = 8$ centres converge cleanly), we
 | rand-d10-r8 | random | (10,8) | 1e-02 | 50 | 423.0 ms | 362 | 22 | 0.0069 | +2.82e-02 | 9.31e-04 | 0.0013 | 0.0103 | 0 (48/50) | 0.672 |
 | rand-d10-r8 | random | (10,8) | 1e-01 | 50 | 292.9 ms | 346 | 22 | 0.0055 | +2.16e-02 | 7.84e-04 | 0.0012 | 0.0095 | 0 (49/50) | 0.672 |
 
+:::
+
 **Tail probabilities and correlations with iteration count.**
+
+::: {.compact-table}
 
 | Centre | $\sigma$ | $P(\sigma_{\min}(J) < 10^{-4})$ | $P(\text{lwt} < 10^{-2})$ | $P(\text{far\_marg} < 10^{-4})$ | Corr(iters, $-\log_{10} \sigma_{\min}(J)$) | Corr(iters, $-\log_{10}$ lwt) |
 |:---|---:|---:|---:|---:|---:|---:|
@@ -656,6 +678,8 @@ up to 2 Statement 13 pricing insertions so $r = 8$ centres converge cleanly), we
 | rand-d10-r8 | 1e-03 | 0.00 | 0.76 | 0.66 | +0.14 | +0.19 |
 | rand-d10-r8 | 1e-02 | 0.00 | 0.66 | 0.86 | +0.24 | +0.25 |
 | rand-d10-r8 | 1e-01 | 0.08 | 0.78 | 0.94 | — | +0.24 |
+
+:::
 
 **What the data support (no claims beyond the tables).**
 1. *Flat continuous-symmetry degeneracy at low rank breaks cleanly as $\sigma$ grows.* On

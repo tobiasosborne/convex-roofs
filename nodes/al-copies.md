@@ -25,7 +25,7 @@ On the seven matched draws, absolute gold extends through rank 6, relative gold 
 | 32 | 2.37502 | 3.14175 | .76672 | 24.40% | cubic / 3, support ceiling | 5,984 |
 | 64 | 1.37979 | 2.83217 | 1.45237 | 51.29% | retuned quadratic / 2, PPT band | 2,080 |
 
-![Certificate widths, optimal atom losses by polynomial degree, and the gold threshold across the seven ranks](../runs/al-copies/frontier.png)
+[Certificate widths, optimal atom losses by polynomial degree, and the gold threshold across the seven ranks](../runs/al-copies/frontier.png)
 
 The degree-eight calculations at ranks 5 and 6 took 18 and 87 seconds. The packed runs at ranks 8 and 16 took 144 and 641 seconds, respectively, starting with the previously fitted native fields. At rank 12 the degree-four calculation at five copies took 56 seconds. At rank 32 the validated upper bound on the maximum Schmidt probability was .61767 (rounded up). The cubic with its interior node at .13314 had atom loss .30782 and took 128 seconds to price. Its lower endpoint beats 2.28717, the purity-chord bound at three copies (the earlier degree-two tangent gave 2.28350). At rank 64 retuning the collective PPT result raised .95630 to 1.35185 and the purity chord then raised it to 1.37979, exceeding the earlier 1.27737 support-purity result. [Direct levels](../runs/al-copies/levels.json) · [Packed levels](../runs/al-copies/stream.json) · [Cubic](../runs/al-copies/cubic.json) · [Retuned quadratics](../runs/al-copies/retuned.json)
 

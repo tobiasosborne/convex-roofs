@@ -3,7 +3,8 @@
 // Adapted from ~/Projects/PicoGPT.jl/print/build.mjs (one renderer: HTML → Paged.js → Chromium → PDF).
 //
 //   node print/build.mjs <doc> …          dictionary | nodes | summary | plan | overview |
-//                                         rebit-paper | rebit-summary | native-fixture
+//                                         rebit-paper | rebit-summary | algorithm-summary |
+//                                         manycopy-paper | native-fixture
 //   node print/build.mjs --all            every document whose HTML exists (overview only if it does)
 //
 // Flags: --proof (page PNGs + contact sheet)  --strict (warnings fail)  --keep-open
@@ -40,8 +41,8 @@ const OUTDIR = path.resolve(opt('out', path.join(HERE, 'out')));
 const WORKDIR = path.resolve(opt('work', path.join(HERE, '.work')));
 const STRICT = flag('strict');
 const TOLERANT = flag('tolerant'); // proofs while sources are in flux: unresolved references and Temml errors become warnings
-const DOCS = ['dictionary', 'nodes', 'summary', 'plan', 'overview', 'rebit-paper', 'rebit-summary', 'algorithm-summary'];
-const OPTIONAL = new Set(['overview', 'rebit-paper', 'rebit-summary', 'algorithm-summary']); // built by --all only if their HTML exists
+const DOCS = ['dictionary', 'nodes', 'summary', 'plan', 'overview', 'rebit-paper', 'rebit-summary', 'algorithm-summary', 'manycopy-paper'];
+const OPTIONAL = new Set(['overview', 'rebit-paper', 'rebit-summary', 'algorithm-summary', 'manycopy-paper']); // built by --all only if their HTML exists
 const PROJECT = 'Convex roofs';
 
 const t0 = Date.now();

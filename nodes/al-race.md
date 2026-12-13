@@ -1005,6 +1005,8 @@ rotated isotropic state (`t = 0.5`, `F â‰ˆ 0.525`) or a rotated Werner state (`â
 
 ### The screen per class (mean floor over the class instances)
 
+::: {.compact-table}
+
 <!-- TABLES:floors -->
 
 | Class | d | neglog_q | line_q | smin_q | tau_quad | tau_quad[16] | tau_quad[64] | topk_1 | topk_2 | topk_4 |
@@ -1051,6 +1053,8 @@ rotated isotropic state (`t = 0.5`, `F â‰ˆ 0.525`) or a rotated Werner state (`â
 | werner_rot | 20 | 0.080 | 0.053 | 0.002 | 0.082 | 0.080 | 0.075 | 0.002 | 0.000 | 0.000 |
 
 <!-- /TABLES:floors -->
+
+:::
 
 ## Domain of validity
 

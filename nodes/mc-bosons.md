@@ -386,10 +386,14 @@ Construct the vector in the block with both column counts even.
 
 Group its 16 words by their values $(U,V')$. The uniform vector puts probability $w_i$ in group $i$. Give $\phi$ probability $p_i$ in that group, with equal positive amplitudes on its words. This construction respects the particle permutations of the selected space and the exchange of sites. It stays in one parity block, so its row marginal is diagonal. Its overlap with the uniform vector is $\eta=\sum_i\sqrt{w_i p_i}$.
 
+::: {.compact-table}
+
 | space | pairs $(U,V')$ in order | weights $w$ | feasible group probabilities $p$ |
 |---|---|---|---|
 | columns | $(0,0),(2/3,0),(4/3,4/9)$ | $(1,6,9)/16$ | $(25,30,9)/64$ |
 | whole rows | $(0,0),(2/3,0),(4/3,1/3),(4/3,2/3)$ | $(1,6,6,3)/16$ | $(1/4+y,\,3/4-2y,\,2y-3/16,\,3/16-y)$ |
+
+:::
 
 Count the words with $u,v\in\{0,2\}$ to get $w$. Solving $\sum_i p_i=1$, $\sum_i p_i U_i=1/2$, and $\sum_i p_i V'_i=1/16$ gives the last column. In the column space these equations determine $p$. In the whole-row space choose $y$ to maximise $\eta$. It is the unique zero of $2\,d\eta/dy=\sum_i p'_i(y)\sqrt{w_i/p_i(y)}$ on $(3/32,3/16)$. This derivative expression is strictly decreasing from positive infinity to negative infinity. Use the resulting $p$ in each space. The projector found in the first check now gives $\langle E\rangle_\phi=\eta^2$.
 

@@ -74,8 +74,8 @@ Suppose a known compact symmetry group preserves the cost, the target and the me
 ::: {.statement title="2. The master's own price localises all active rays"}
 
 Use the projector sine distance. Choose $0<\mu\le1\le L$ with $\mu\,\mathrm{dist}(Q,S)^2\le g_*(Q)\le L\,\mathrm{dist}(Q,P_i)^2$ for every ray $Q$ and every true contact $P_i\in S$. These constants exist by Taylor expansion and compactness in H2. Write $a=\sigma_{\min}[P_i]$, $w=\min p_i$, and $\lambda=\lambda_{\min}\rho$. Let $b$ be a chart radius valid for curvature checks, $d_0=\min(\mathrm{sep}/5,b/4,1/8)$, and $R$ a Newton radius in charts centred at the chosen representatives, also at most $b/8,w/4$ and $1/(8\|J_*^{-1}\|\operatorname{Lip}J)$. Bounds uniform under these small chart displacements are used. Set
-$$V=(L+1)/\lambda+(16/w+2/a^2)/\mu,\quad s=\mu d_0/4,\qquad
-\xi_*=\min\{\mu d_0^2/2,\lambda s^2/(L+s),\mu w^2a^2/8,\lambda/(L+1),R^2/V\}.$$
+$$\begin{gathered}V=(L+1)/\lambda+(16/w+2/a^2)/\mu,\quad s=\mu d_0/4,\\
+\xi_*=\min\{\mu d_0^2/2,\lambda s^2/(L+s),\mu w^2a^2/8,\lambda/(L+1),R^2/V\}.\end{gathered}$$
 If the finite master has exact optimal multiplier $W$, upper priced column costs $b_j\ge f(Q_j)$, and a *global* proof $g_W\ge-\xi$ with $\xi<\xi_*$, **all** its positive rays cluster. One weighted representative per cluster, cluster masses, and $W-\xi I$ are in the Newton basin. A gap supplied by a different field gives only mass concentration. Worst case without a curvature or margin has no such stopping threshold.
 :::
 

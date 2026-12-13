@@ -38,7 +38,7 @@ $W$ is any optimal one-rung field on $V$. Include its offset by writing $H=W+e(W
 
 ::: {.statement title="1. A cheaper vector is necessary and sufficient"}
 
-Under [H1]{.usehyp}–[H2]{.usehyp}, the fixed-state, fixed-length supporting-plane criterion is @mc-ladder:zero-binding-plane, also [mc-meanfield]{.node}, Statement 6: $F_n(\rho)=nE_F(\rho)$ exactly when $G_n\ge0$ on $V^{\otimes n}$. Necessity is Pomeransky's product-witness argument. Here the contact equation fixes the normalized field $H$ on atoms that span $V$, so it is unique on $V$. Every product of contacts is a critical zero, even when another vector violates the plane. Both observations hold for different targets on different sites, and the last step below extends the criterion to that case. [Pomeransky, §IV, Eqs. (31), (33)–(34), (45)–(46)](../refs/pomeransky-2003-strong-additivity-quant-ph-0305056/paper.pdf)
+Under [H1]{.usehyp}–[H2]{.usehyp}, the fixed-state, fixed-length supporting-plane criterion is @mc-ladder:st-zero-binding-plane, also [mc-meanfield]{.node}, Statement 6: $F_n(\rho)=nE_F(\rho)$ exactly when $G_n\ge0$ on $V^{\otimes n}$. Necessity is Pomeransky's product-witness argument. Here the contact equation fixes the normalized field $H$ on atoms that span $V$, so it is unique on $V$. Every product of contacts is a critical zero, even when another vector violates the plane. Both observations hold for different targets on different sites, and the last step below extends the criterion to that case. [Pomeransky, §IV, Eqs. (31), (33)–(34), (45)–(46)](../refs/pomeransky-2003-strong-additivity-quant-ph-0305056/paper.pdf)
 
 :::
 

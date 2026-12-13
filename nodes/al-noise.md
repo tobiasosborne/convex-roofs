@@ -37,7 +37,7 @@ Each row uses one signal draw, shared across channels and strengths. White repla
 
 Of the 30 noise tests, 8 reached gold, 11 silver and 11 stayed wide. At 1% both channels reached at least silver at every tested signal rank. At 20% both stayed wide for every mixed signal. [Winning fields and preparations](../runs/al-noise/portfolio.json)
 
-![Validated formation intervals by signal rank and channel](../runs/al-noise/noise-ladder.png)
+[Validated formation intervals by signal rank and channel](../runs/al-noise/noise-ladder.png)
 
 ### Other remainders
 

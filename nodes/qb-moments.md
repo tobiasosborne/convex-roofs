@@ -1,7 +1,7 @@
 ---
 id: "qb-moments"
 title: "Which sphere moments can a preparation have?"
-status: "draft"
+status: "accepted"
 depends: "[rb-beyond]{.node} Statements 1–5, [rb-toeplitz]{.node} Statements 1–3, [rb-bosons]{.node} Statements 1–2, [fd-fock]{.node} Statement 1 and [bo-lift]{.node} Statement 1."
 source: "nodes/qb-moments.md"
 ---

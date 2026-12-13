@@ -147,7 +147,7 @@ Take any strictly cheaper finite law (existence for two identical copies is give
 :::
 :::
 
-::: {.statement #zero-binding-plane number="3a" title="When a single plane certifies zero binding"}
+::: {.statement #st-zero-binding-plane number="3a" title="When a single plane certifies zero binding"}
 
 For fixed $\rho,n$ under [H1]{.usehyp}, put $\mathcal W=\sum_j W^{(j)}$ on $V^{\otimes n}$, with $W^{(j)}$ acting as $W$ on rung $j$ and as identity elsewhere. Then $b_n(\rho)=0$ **if and only if** $\langle\Psi|\mathcal W|\Psi\rangle\le s(\Psi)$ on every ray of $V^{\otimes n}$, equivalently $T(\Psi)\le K(\Psi)$ there. On the house disc this holds for all $n$ by Statement 9.
 
@@ -528,9 +528,11 @@ Put $L=\ln 2$. Minimise $D=-\sum_i x_i^2\ln x_i^2-LS^2$ on the compact set $x_i\
 
 After permuting coordinates every candidate therefore has the form $(t,1,1)/\sqrt{t^2+2}$, $t>0$. Along this curve,
 $$
-D(t)=\ln(t^2+2)-\frac{t^2\ln t^2+L(t+2)^2}{t^2+2},\qquad
+\begin{gathered}
+D(t)=\ln(t^2+2)-\frac{t^2\ln t^2+L(t+2)^2}{t^2+2},\\
 D'(t)=\frac{4t}{(t^2+2)^2}g(t),\qquad
 g(t)=L(t+1-2/t)-2\ln t .
+\end{gathered}
 $$
 The three values $1,\sqrt2,2$ are zeros of $g$. Since $t^2g'(t)=Lt^2-2t+2L$ is quadratic, Rolle’s theorem gives exactly these three zeros, each simple (a multiple zero would supply a third zero of $g'$). The sign of $g$ starts negative as $t\downarrow0$ and alternates. The two minima are $t=1,2$, and both give $D=\ln3-3L$. Dividing by $L$ proves the inequality, with equality exactly at $(1/3,1/3,1/3)$ and the permutations of $(2/3,1/6,1/6)$. Averaging the plane at $f=8/9$ gives the lower price $\log_2 3-1/3$.
 :::

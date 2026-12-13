@@ -146,6 +146,28 @@ def norm_label(lab: str, kind: str) -> str:
     return key
 
 
+def cite_list(cites: list[tuple[int, str]]) -> str:
+    """The numbers of one \\cite as LaTeX's cite package prints them: sorted, each once, and three
+    or more consecutive numbers joined as a range with an en dash ([9–11]); a range links its first
+    and its last entry. `cites` holds (number, anchor key) pairs; the result has no brackets."""
+    seen: dict[int, str] = {}
+    for n, k in cites:
+        seen.setdefault(n, k)
+    nums = sorted(seen)
+    link = lambda n: f"[{n}](#ref-{seen[n]})"  # noqa: E731
+    parts, i = [], 0
+    while i < len(nums):
+        j = i
+        while j + 1 < len(nums) and nums[j + 1] == nums[j] + 1:
+            j += 1
+        if j - i >= 2:
+            parts.append(f"{link(nums[i])}–{link(nums[j])}")
+        else:
+            parts.extend(link(n) for n in nums[i:j + 1])
+        i = j + 1
+    return ", ".join(parts)
+
+
 def roman(n: int) -> str:
     out = ""
     for v, s in ((1000, "m"), (900, "cm"), (500, "d"), (400, "cd"), (100, "c"), (90, "xc"),
@@ -1680,8 +1702,8 @@ class Converter:
         def rep(m):
             mode, key = m.group(1), m.group(2)
             if mode == "c":
-                return "\\[" + ", ".join(f"[{self.bib_order.index(k) + 1}](#ref-{norm_label(k, '')})"
-                                         for k in key.split(","))
+                return "\\[" + cite_list([(self.bib_order.index(k) + 1, norm_label(k, ""))
+                                          for k in key.split(",")])
             if key in self.fig_numbers:
                 return f"[{self.fig_numbers[key]}](#{key})" if mode == "-" else f"Figure {self.fig_numbers[key]}"
             if key in self.labels:
