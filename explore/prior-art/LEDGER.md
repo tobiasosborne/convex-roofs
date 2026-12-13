@@ -153,3 +153,8 @@ Found by the four Opus workers of `waves/introduction-01.md` while reading the s
    `nodes/nv-novelty.md` as the worker's own; no statement was changed.
 7. **Local copies still missing:** 116 folders that `refs/README.md` lists are absent in this
    checkout, among them the introduction's [9] to [14] and Wootters 1998 [3].
+8. **Christandl-Schuch-Winter, where the mixture form is.** Eq. (13) of their Lemma 8 is a sum
+   over Young labels; the mixture `∫ μ(α)|α⟩⟨α|⊗|α⟩⟨α| dα`, and "every separable state on
+   Sym² takes this form", are at the end of the proof of that lemma (checked by the advisor in
+   the local copy after the second citation check questioned it). Reader D's quotation is right;
+   its location is the proof, not the equation.

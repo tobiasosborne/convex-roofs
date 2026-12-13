@@ -1360,7 +1360,7 @@ states of an expectation minus the cost; strong superadditivity is equivalent to
 the conjugate under a Kronecker sum (Audenaert and Braunstein, Lemma 1, Eq. (9)).
 Local additivity of the least output entropy, the flat case of Theorem 13, is Gour and Friedland
 (Theorem 5), who call the non-additivity "a global effect of quantum channels" (abstract).
-Christandl, Schuch and Winter (Lemma 8, Eqs. (12)–(13), and Theorem 2) relax the purity of many
+Christandl, Schuch and Winter (Lemma 8, Eqs. (12)–(13), the end of its proof, and Theorem 2) relax the purity of many
 copies of the antisymmetric state to a linear programme over mixtures of two-fold products of one
 pure state, states on a symmetric subspace, with a dual feasible point as certificate; they do not
 use the language of bosons.
