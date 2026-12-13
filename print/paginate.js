@@ -350,9 +350,42 @@
 		}
 	}
 
+	// A table row is never divided (break-inside: avoid, §B of print.css). Paged.js looks for the
+	// break at the first node that starts below the foot of the page and keeps everything before
+	// it. A row that ends just above the foot is kept, but once the table is cut after it, the
+	// table's closing rule (border-bottom, collapsed) is set under it and crosses the foot by a
+	// fraction of a point; the row then overflows into the next column, off the page, and is lost
+	// from the PDF (al-fast, al-race: the row at a page turn of a compact table, ending 0.1 px above
+	// the foot). The same happens to a row that itself crosses the foot. The break goes before the
+	// first row that, with its table's closing rule, does not end above the foot.
+	function crossingRow(overflow, rendered, bounds) {
+		if (!bounds) return;
+		const rules = new Map();
+		const rule = (table) => {
+			if (!rules.has(table)) rules.set(table, parseFloat(getComputedStyle(table).borderBottomWidth) || 0);
+			return rules.get(table);
+		};
+		for (const tr of rendered.querySelectorAll('tr')) {
+			const table = tr.closest('table');
+			if (!table || tr.getBoundingClientRect().bottom + rule(table) <= bounds.bottom) continue;
+			// only a row before the cut (a row after it goes to the next page anyway)
+			const at = document.createRange();
+			at.selectNode(tr);
+			if (at.compareBoundaryPoints(Range.START_TO_START, overflow) >= 0) return;
+			return tr;
+		}
+	}
+
 	class RoofsTables extends window.Paged.Handler {
-		onOverflow(overflow, rendered) {
+		onOverflow(overflow, rendered, bounds) {
 			if (!overflow) return;
+			const crossing = crossingRow(overflow, rendered, bounds);
+			if (crossing) {
+				// the question row and the first answer of a compact group go together, as below
+				const table = crossing.closest('table');
+				const first = table.tHead && !table.dataset.splitFrom && (crossing.parentElement === table.tHead || crossing === table.tBodies[0]?.rows[0]);
+				return beforeBlock(first ? table : crossing, overflow, rendered);
+			}
 			const el = overflowElement(overflow);
 			const table = el.closest('table');
 			if (!table?.tHead || table.dataset.splitFrom) return;

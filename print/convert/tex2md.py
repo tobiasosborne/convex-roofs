@@ -1912,25 +1912,50 @@ def node_labels(exclude: Path | None = None, node_ids=None) -> dict:
     return out
 
 
+def node_id(p: Path) -> str:
+    """The id of the node a file holds: its stem, unless its head names `<stem>-<n>`. That is a
+    restatement (dag.md row `<stem>-<n>`) kept in the file of the node it restates, so that links
+    to the file stay good; the node is built under the head's id, and `restates(p)` gives the
+    file's id, which the HTML keeps as a second anchor (print/FORMAT.md, deviation 9)."""
+    head = p.read_text()[:4000]
+    m = (re.search(r"\\nodehead\{([\w-]+)\}", head) if p.suffix == ".tex" else
+         re.search(r'\A---\n(?:.*\n)*?id:[ \t]*"?([\w-]+)"?[ \t]*\n', head))
+    if m and re.fullmatch(re.escape(p.stem) + r"-[0-9]+", m.group(1)):
+        return m.group(1)
+    return p.stem
+
+
+def restates(p: Path) -> str | None:
+    """The id a restatement in file p restates (its stem), or None (see node_id)."""
+    return p.stem if node_id(p) != p.stem else None
+
+
+def with_restates(md: str, old: str) -> str:
+    """The front matter of a restatement gets `restates: <old id>` after its `id:` line."""
+    return re.sub(r"\A(---\n(?:.*\n)*?id:.*\n)", lambda m: m.group(1) + f"restates: {yq(old)}\n", md, count=1)
+
+
 def node_files() -> tuple[dict[str, Path], dict[str, tuple[Path, str]]]:
     """Nodes present: id -> .tex or .md path; and the companion notes (.md whose id has a .tex)."""
     nodes, notes = {}, {}
     files = sorted(p for p in (REPO / "nodes").iterdir()
                    if p.suffix in (".tex", ".md") and p.name not in NOT_NODES and p.name != "WORKER.md")
+    tex_ids = {}
     for p in files:
         if p.suffix == ".tex":
-            nodes[p.stem] = p
+            nodes[node_id(p)] = p
+            tex_ids[p.stem] = node_id(p)
     for p in files:
         if p.suffix == ".md":
             # a note: beside a .tex of the same id (before the switch), or a file that names its
             # node in the front matter, `companion: <id>` (after it: nodes/<id>-note.md)
             m = re.search(r'^companion:[ \t]*"?([\w-]+)"?', p.read_text()[:2000], re.M)
-            if p.stem in nodes:
-                notes[p.stem + "-note"] = (p, p.stem)
+            if p.stem in tex_ids:
+                notes[tex_ids[p.stem] + "-note"] = (p, tex_ids[p.stem])
             elif m and p.read_text().startswith("---\n"):
                 notes[p.stem] = (p, m.group(1))
             else:
-                nodes[p.stem] = p
+                nodes[node_id(p)] = p
     return nodes, notes
 
 
@@ -1980,9 +2005,11 @@ def run_all() -> int:
             emit(BUILD / f"{name}.md", fn)
     for nid, p in nodes.items():
         if p.suffix == ".tex":
-            emit(BUILD / "nodes" / f"{nid}.md", lambda p=p: convert_file(p, node_ids, ext))
+            conv = lambda p=p: convert_file(p, node_ids, ext)  # noqa: E731
         else:
-            emit(BUILD / "nodes" / f"{nid}.md", lambda p=p, nid=nid: normalise_md_node(p, nid, dag))
+            conv = lambda p=p, nid=nid: normalise_md_node(p, nid, dag)  # noqa: E731
+        old = restates(p)
+        emit(BUILD / "nodes" / f"{nid}.md", (lambda conv=conv, old=old: with_restates(conv(), old)) if old else conv)
     for nid, (p, comp) in notes.items():
         emit(BUILD / "nodes" / f"{nid}.md", lambda p=p, nid=nid, comp=comp: normalise_md_node(p, nid, dag, comp))
     for name, src in REPORTS.items():
@@ -2001,6 +2028,8 @@ def run_all() -> int:
     for r in dag_rows:
         if r["id"] in nodes and r["id"] not in placed:
             order.append({"id": r["id"], "status": r["status"], "in_dag": True})
+            if restates(nodes[r["id"]]):
+                order[-1]["restates"] = restates(nodes[r["id"]])
             placed.add(r["id"])
             for note, (_, comp) in notes.items():
                 if comp == r["id"]:
@@ -2013,6 +2042,8 @@ def run_all() -> int:
                  "in_dag": False}
             if comp:
                 e["companion"] = comp
+            if nid in nodes and restates(nodes[nid]):
+                e["restates"] = restates(nodes[nid])
             order.append(e)
             placed.add(nid)
     (BUILD / "nodes" / "_order.json").write_text(json.dumps(order, indent=1) + "\n")

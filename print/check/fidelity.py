@@ -759,14 +759,15 @@ def extract_md(path: Path) -> Source:
                     _numbering(inner, None, ln, counter, out)
                 i = e + 2 + (after.end() if after else 0)
                 continue
-            # inline: $ followed by non-space, closing $ preceded by non-space, not followed by digit
+            # inline: $ followed by non-space, closing $ preceded by non-space, not followed by an
+            # ASCII digit (pandoc's rule: `s$_1$²` is maths, the superscript two is not a digit to it)
             if i + 1 < n and text[i + 1] not in " \t\n":
                 j = i + 1
                 while j < n:
                     if text[j] == "\\":
                         j += 2
                         continue
-                    if text[j] == "$" and text[j - 1] not in " \t\n" and not (j + 1 < n and text[j + 1].isdigit()):
+                    if text[j] == "$" and text[j - 1] not in " \t\n" and not (j + 1 < n and text[j + 1] in "0123456789"):
                         break
                     if text[j] == "\n" and j + 1 < n and text[j + 1] == "\n":
                         j = n
@@ -1126,20 +1127,30 @@ def compare_refs(src: Source, html: HPart, all_ids: set[str], res: Result) -> No
 BUILD = ROOT / "print/build"
 
 
+def node_name(p: Path) -> str:
+    """The section a node file is built into: its stem, or `<stem>-<n>` when its head names that id
+    (a restatement kept in the file of the node it restates, print/FORMAT.md, deviation 9)."""
+    head = p.read_text()[:4000]
+    m = (re.search(r"\\nodehead\{([\w-]+)\}", head) if p.suffix == ".tex" else
+         re.search(r'\A---\n(?:.*\n)*?id:[ \t]*"?([\w-]+)"?[ \t]*\n', head))
+    return m.group(1) if m and re.fullmatch(re.escape(p.stem) + r"-[0-9]+", m.group(1)) else p.stem
+
+
 def node_sources() -> dict[str, Path]:
     out: dict[str, Path] = {}
     for p in sorted((ROOT / "nodes").glob("*.md")):
         if p.name in ("WORKER.md",):
             continue
-        out[p.stem] = p
+        out[node_name(p)] = p
     for p in sorted((ROOT / "nodes").glob("*.tex")):
         if p.name in ("main.tex", "macros.tex"):
             continue
+        name = node_name(p)
         if p.stem in out:
             # both exist: the .tex is node <id>, the .md its companion note <id>-note
             # (print/FORMAT.md, deviation 7), a section of the collection of its own
-            out[f"{p.stem}-note"] = out[p.stem]
-        out[p.stem] = p  # .tex wins when both exist (it is the source of truth until the switch)
+            out[f"{name}-note"] = out.pop(p.stem)
+        out[name] = p  # .tex wins when both exist (it is the source of truth until the switch)
     return out
 
 

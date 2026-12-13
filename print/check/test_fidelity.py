@@ -244,3 +244,22 @@ def test_companion_note_is_a_document_of_its_own():
     for nid, p in srcs.items():
         if nid.endswith("-note"):
             assert p.suffix == ".md" and srcs[nid[:-5]].suffix == ".tex"
+
+
+def test_restated_node_is_checked_under_its_head_id(tmp_path, monkeypatch):
+    """nodes/aa-one.tex whose head is aa-one-2 is the section aa-one-2 (FORMAT.md, deviation 9)."""
+    nodes = tmp_path / "nodes"
+    nodes.mkdir()
+    (nodes / "aa-one.tex").write_text("\\nodehead{aa-one-2}{T}{accepted}{none}\n")
+    (nodes / "aa-one.md").write_text("A companion note.\n")
+    (nodes / "bb.tex").write_text("\\nodehead{bb-x}{T}{draft}{none}\n")
+    monkeypatch.setattr(F, "ROOT", tmp_path)
+    assert F.node_sources() == {"aa-one-2": nodes / "aa-one.tex", "aa-one-2-note": nodes / "aa-one.md",
+                                "bb": nodes / "bb.tex"}
+
+
+def test_md_dollar_before_a_superscript_digit_closes(tmp_path):
+    """pandoc closes `$_1$` before `²` (only an ASCII digit keeps a `$` open), so does the check."""
+    f = tmp_path / "x.md"
+    f.write_text('---\nid: "x"\n---\n\nweights s$_1$², s$_2$² and $b$\n')
+    assert [x.tex for x in F.extract_md(f).formulas] == ["_1", "_2", "b"]

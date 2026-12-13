@@ -43,7 +43,7 @@ For the exact constant let $a=2-\sqrt3$, $d=2+\sqrt3$, $B=3/2$ and let $Y$ have 
 $$
  c_f=\frac{1}{\ln2}\left[\frac{v}{B}-\frac{w}{B^2}\ln(1+Bv/w)\right]>0.
 $$
-Take $c$ to be the larger of the two $c_f$ for the negative spectral projector $f(x)=\boldsymbol{1}_{x<0}$ and the continuous ramp $f(x)=\min(1,\max(0,(1-5x)/2))$. The latter gives the quoted numerical bound. In fact every fixed $f$ continuous except on a set of zero limiting probability gives a valid lower bound by the same argument. There is no uniformity requirement on the block length in a random-matrix limit. The finite-state lower witness in Statement 2 works for **every** block length before taking $m\to\infty$.
+Take $c$ to be the larger of the two $c_f$ for the negative spectral projector $f(x)=\mathbf{1}_{x<0}$ and the continuous ramp $f(x)=\min(1,\max(0,(1-5x)/2))$. The latter gives the quoted numerical bound. In fact every fixed $f$ continuous except on a set of zero limiting probability gives a valid lower bound by the same argument. There is no uniformity requirement on the block length in a random-matrix limit. The finite-state lower witness in Statement 2 works for **every** block length before taking $m\to\infty$.
 
 :::
 

@@ -197,3 +197,24 @@ def test_cite_in_a_document_reads_as_pdflatex_prints_it(tmp_path):
     text = md.read_text()
     assert text.count("\\[[9](#ref-b9)\u2013[11](#ref-b11)\\]") == 2, text
     assert "\\[[4](#ref-b4), [5](#ref-b5)\\]" in text, text
+
+
+def test_restated_node_in_the_file_it_restates(tmp_path, monkeypatch):
+    """nodes/aa-one.tex with head aa-one-2 is node aa-one-2 restating aa-one (FORMAT.md, deviation 9);
+    a head that only begins with the stem, or a different id, is not."""
+    nodes = tmp_path / "nodes"
+    nodes.mkdir()
+    (nodes / "aa-one.tex").write_text("\\nodehead{aa-one-2}{T}{accepted}{none}\n")
+    (nodes / "aa-one.md").write_text("A companion note.\n")
+    (nodes / "bb-one.tex").write_text("\\nodehead{bb-one}{T}{draft}{none}\n")
+    (nodes / "cc.tex").write_text("\\nodehead{cc-x}{T}{draft}{none}\n")
+    (nodes / "dd-one.md").write_text('---\nid: "dd-one-3"\ntitle: "T"\n---\n\nText.\n')
+    monkeypatch.setattr(tex2md, "REPO", tmp_path)
+    found, notes = tex2md.node_files()
+    assert set(found) == {"aa-one-2", "bb-one", "cc", "dd-one-3"}
+    assert notes == {"aa-one-2-note": (nodes / "aa-one.md", "aa-one-2")}
+    assert tex2md.restates(nodes / "aa-one.tex") == "aa-one"
+    assert tex2md.restates(nodes / "dd-one.md") == "dd-one"
+    assert tex2md.restates(nodes / "bb-one.tex") is None and tex2md.restates(nodes / "cc.tex") is None
+    md = tex2md.with_restates('---\nid: "aa-one-2"\ntitle: "T"\n---\n\nBody with id: x\n', "aa-one")
+    assert md == '---\nid: "aa-one-2"\nrestates: "aa-one"\ntitle: "T"\n---\n\nBody with id: x\n'

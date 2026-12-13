@@ -31,6 +31,12 @@ Interfaces fixed by `print/PLAN.md`; this page settles the details.
    A2, … (enumitem `label=A\arabic*`; the pattern shows item 1), `::: enum` around a definition
    list for items with irregular explicit labels, `::: box` (a framed paragraph), `::: abstract`,
    `::: center`, and fenced code `{.output src="runs/…"}` for a program output the source inputs.
+9. **A restated node in the file of the node it restates**: when the head of `nodes/<id>.tex` (or
+   the `id:` of `nodes/<id>.md`) is `<id>-<n>`, the file holds node `<id>-<n>` (the advisor's
+   restatement, its own row of `dag.md`), and keeps its name so that links to it stay good. It is
+   built as `<id>-<n>.md` with `restates: "<id>"`, placed and given its status by the row
+   `<id>-<n>`; its section is `#<id>-<n>`, and its head also carries the anchor `#<id>`, so a link
+   to the restated node reaches it. The fidelity check files it under `<id>-<n>` too.
 
 ## Front matter
 

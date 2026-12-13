@@ -752,6 +752,7 @@ local function run(d)
     status = mstr('status'), statusNote = mhtml('status_note'), depends = mhtml('depends'),
     -- `toc: false` reaches Lua as the boolean false, which mstr would lose: kept as a string
     companion = mstr('companion'),
+    restates = mstr('restates'),
     wantToc = (type(meta.toc) == 'boolean') and tostring(meta.toc) or mstr('toc'),
     doc = mstr('doc'), shorttitle = mstr('shorttitle'), docnumber = mstr('docnumber'),
     date = mstr('date'), version = mstr('version'),

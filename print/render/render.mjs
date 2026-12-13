@@ -259,6 +259,8 @@ export function dictIds(dictMd) {
 function makeIndex(mdRoot) {
 	const nodesDir = path.join(mdRoot, 'nodes');
 	const present = fs.existsSync(nodesDir) ? fs.readdirSync(nodesDir).filter((f) => f.endsWith('.md')).map((f) => f.slice(0, -3)) : [];
+	// a node restated in its own file answers to its old id too (print/FORMAT.md, deviation 9)
+	for (const o of readOrder(path.join(nodesDir, '_order.json')) ?? []) if (o.restates && !present.includes(o.restates)) present.push(o.restates);
 	const index = { present, dag: dagIds() };
 	const dict = dictIds(path.join(mdRoot, 'dictionary.md'));
 	if (dict) index.dict = dict;
@@ -548,7 +550,9 @@ function nodeSection(r, opts) {
 	const dep = (m.companion ? `<dt>Companion of</dt><dd class="companion"><a class="ref ref-node" href="${escHtml((opts.nodeHref ?? '#%s').replace('%s', m.companion))}">${escHtml(m.companion)}</a></dd>` : '') +
 		(m.depends ? `<dt>Depends on</dt><dd class="depends">${m.depends}</dd>` : '');
 	return `<section class="node" id="${escHtml(id)}" data-status="${escHtml(status)}"${differs ? ` data-status-file="${escHtml(fileStatus)}"` : ''}${notInDag ? ' data-in-dag="false"' : ''} data-source="${escHtml(path.relative(REPO, r.src))}">\n` +
-		`<header class="nodehead"><span class="node-id">${escHtml(id)}</span>` +
+		// a restatement in the file of the node it restates (print/FORMAT.md, deviation 9): the
+		// head also answers to the old id, so links to the restated node land here
+		`<header class="nodehead"${m.restates && m.restates !== id ? ` id="${escHtml(m.restates)}"` : ''}><span class="node-id">${escHtml(id)}</span>` +
 		`<h2 class="node-title" id="${escHtml(id)}-title">${m.titleHtml ?? escHtml(id)}</h2>` +
 		`<dl class="node-meta"><dt>Status</dt>${statusDd}${dep}</dl></header>\n` +
 		r.body.trim() + '\n</section>';
@@ -559,7 +563,7 @@ export function readOrder(file) {
 	if (!fs.existsSync(file)) return null;
 	let data = JSON.parse(fs.readFileSync(file, 'utf8'));
 	if (data && !Array.isArray(data)) data = data.order ?? data.nodes ?? Object.entries(data).map(([id, status]) => ({ id, status }));
-	return data.map((x) => (typeof x === 'string' ? { id: x } : Array.isArray(x) ? { id: x[0], status: x[1] } : { id: x.id, status: x.status }));
+	return data.map((x) => (typeof x === 'string' ? { id: x } : Array.isArray(x) ? { id: x[0], status: x[1] } : { id: x.id, status: x.status, ...(x.restates ? { restates: x.restates } : {}) }));
 }
 
 /**

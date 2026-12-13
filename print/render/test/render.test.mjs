@@ -49,8 +49,9 @@ test('equations are numbered per node; align lines get \\tag; refs resolve', () 
 	assert.deepEqual(tags, [2, 3]);
 	assert.match(h, /<span class="eq-anchor" id="fx-alpha-eq-two"><\/span>/);
 	assert.match(h, /<a class="ref ref-eq" href="#fx-alpha-eq-witness">\(1\)<\/a> and <a class="ref ref-eq" href="#fx-alpha-eq-two">\(2\)<\/a>/);
-	// the annotation keeps the TeX as written (with \label and \nonumber, without \tag)
-	assert.match(h, /<annotation encoding="application\/x-tex">\\begin\{align\}\na &amp;= b \\label\{eq-two\}\\\\\nc &amp;= d \\nonumber/);
+	// the annotation keeps the TeX as written (with \label and \nonumber, without \tag); pandoc
+	// 3.1.3 keeps the newline after the opening $$ in the maths, so the TeX may start with it
+	assert.match(h, /<annotation encoding="application\/x-tex">\n?\\begin\{align\}\na &amp;= b \\label\{eq-two\}\\\\\nc &amp;= d \\nonumber/);
 	assert.doesNotMatch(h, /annotation[^>]*>[^<]*\\tag\{/);
 	// the second node starts again at (1), with its own ids
 	assert.match(strip(beta.html), /id="fx-beta-eq-witness"><math\/><span class="eqno">\(1\)<\/span>/);
@@ -112,20 +113,26 @@ test('document: sections numbered, refs, node and dictionary links, title block'
 	assert.equal(r.counts.numbered, 2);
 });
 
+// bad.md holds two formulas Temml refuses: `$\frac{1}{$` (pandoc reads it as maths: the opening $
+// is followed and the closing $ preceded by a non-space) and `$\nosuchmacro$`. Both are reported.
 test('a formula Temml refuses is a build error naming document and formula', () => {
 	assert.throws(() => renderDoc(path.join(FX, 'bad.md'), { mdRoot: FX }), (e) => {
 		assert.ok(e instanceof MathError);
-		assert.match(e.message, /^bad: Temml: .*\\nosuchmacro/);
-		assert.match(e.message, /formula: \\nosuchmacro/);
+		assert.match(e.message, /^bad: Temml: .*\\frac\{1\}\{/);
+		assert.match(e.message, /^bad: Temml: .*\\nosuchmacro/m);
+		assert.match(e.message, /formula: \\frac\{1\}\{$/m);
+		assert.match(e.message, /formula: \\nosuchmacro$/m);
+		assert.equal(e.errors.length, 2);
 		return true;
 	});
 });
 
 test('--tolerant turns it into span.math-error and a warning', () => {
 	const r = renderDoc(path.join(FX, 'bad.md'), { mdRoot: FX, tolerant: true });
+	assert.match(r.body, /<span class="math-error" data-tex="\\frac\{1\}\{">/);
 	assert.match(r.body, /<span class="math-error" data-tex="\\nosuchmacro">/);
 	assert.ok(r.warnings.some((w) => /Temml error/.test(w)));
-	assert.equal(r.mathErrors.length, 1);
+	assert.deepEqual(r.mathErrors.map((x) => x.tex), ['\\frac{1}{', '\\nosuchmacro']);
 });
 
 test('front-matter macros are read and merged', () => {
@@ -168,4 +175,24 @@ test('family pages keep DAG order, local links and cross-family equation targets
 	assert.match(aa, /href="nodes-bb\.html#bb-one"/);
 	assert.match(aa, /href="nodes-bb\.html#bb-one-eq-value">\(1\)/);
 	assert.match(fs.readFileSync(path.join(print, 'nodes-bb.html'), 'utf8'), /id="bb-one-eq-value"/);
+});
+
+test('a node restated in its own file answers to both ids (FORMAT.md, deviation 9)', (t) => {
+	const root = fs.mkdtempSync(path.join(os.tmpdir(), 'roofs-restated-'));
+	t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+	const dir = path.join(root, 'md', 'nodes');
+	fs.mkdirSync(dir, { recursive: true });
+	// what the converter writes for nodes/aa-one.tex whose head is \nodehead{aa-one-2}
+	fs.writeFileSync(path.join(dir, '_order.json'), JSON.stringify([{ id: 'aa-one-2', status: 'accepted', restates: 'aa-one' }, { id: 'bb-one', status: 'draft' }]));
+	fs.writeFileSync(path.join(dir, 'aa-one-2.md'), '---\nid: "aa-one-2"\nrestates: "aa-one"\ntitle: "Two"\nstatus: "accepted"\n---\n\n*Restates [aa-one]{.node}.*\n');
+	fs.writeFileSync(path.join(dir, 'bb-one.md'), '---\nid: "bb-one"\ntitle: "One"\n---\n\nSee [aa-one]{.node} and [aa-one-2]{.node}.\n');
+	const print = path.join(root, 'print');
+	buildAll({ mdRoot: path.dirname(dir), outRoot: root, only: ['nodes'], dag: new Map([['aa-one', 'rejected'], ['aa-one-2', 'accepted'], ['bb-one', 'draft']]) });
+	const aa = fs.readFileSync(path.join(print, 'nodes-aa.html'), 'utf8');
+	assert.match(aa, /<section class="node" id="aa-one-2" data-status="accepted"(?! data-status-file)[^>]*>\n<header class="nodehead" id="aa-one">/);
+	assert.match(aa, /class="ref ref-node" href="#aa-one"/);
+	const bb = fs.readFileSync(path.join(print, 'nodes-bb.html'), 'utf8');
+	assert.match(bb, /href="nodes-aa\.html#aa-one"/);
+	assert.match(bb, /href="nodes-aa\.html#aa-one-2"/);
+	assert.doesNotMatch(aa + bb, /unresolved|absent/);
 });
