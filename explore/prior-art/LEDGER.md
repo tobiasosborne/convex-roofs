@@ -158,3 +158,24 @@ Found by the four Opus workers of `waves/introduction-01.md` while reading the s
    Sym² takes this form", are at the end of the proof of that lemma (checked by the advisor in
    the local copy after the second citation check questioned it). Reader D's quotation is right;
    its location is the proof, not the equation.
+
+## 8. A second, independent hunt (Muse, 2026-12-13): `muse.md`
+
+A model of another provider was told to assume the density-functional statement is in print and
+to find it where the six readers had not looked: forward-citation lists read by abstract
+(OpenAlex, INSPIRE, Semantic Scholar), the optimal-transport, functional-theory, mean-field and
+polynomial-optimisation dialects, the many-copy side, and work after 2024. **It found no
+statement at level 2 or above for S3, S4 or S6 that this ledger lacks, and does not disagree with
+any headline grade.** Its three smaller points, none checked by the advisor:
+
+1. Wang 2025 (thesis, arXiv:2511.14822), Definition 2.6 and Proposition 2.13, states the pure
+   against ensemble envelope for every generalised functional theory, at fixed particle number.
+   It belongs beside Schilling 2018 in section 2, point 5, and is the same different statement.
+2. Borsoni 2025, Proposition 1.4, is a stated identity between a roof and a quotient of a
+   Kantorovich cost: level 3 for the primal side of S1 in optimal-transport words. On the dual,
+   one case (Frobenius, order two) is settled by Miller; the others are open.
+3. Tóth and Pitrik 2022 (arXiv:2209.09925) already state the variance roof as a problem over
+   separable couplings with fixed marginals. It is the direct predecessor of their 2026 paper:
+   level 2 in optimal-transport words for that one cost, level 1 for the energy reading.
+
+Still weak evidence, and still one lead unread in full by anyone here: Raggio-Werner 1989.
