@@ -43,3 +43,46 @@ None beyond the blocker.
 ```sh
 /home/tobias/Projects/convex-roofs/bin/light -- /home/tobias/Projects/convex-roofs/.venv/bin/python -IB /home/tobias/Projects/convex-roofs/scratch/review-bo-hbar/check.py > /home/tobias/Projects/convex-roofs/scratch/review-bo-hbar/check.txt
 ```
+
+## Round 2
+
+# Review of bo-hbar, round 2 (final)
+Reviewer: Muse (muse-wonder-full-1.0), taking over from Astra
+Verdict: ACCEPT
+
+### Blockers
+
+None. The round 1 blocker is repaired on the page, not only in the response.
+
+### Major issues
+
+None.
+
+### Round 1 findings, checked at the repaired step
+
+- Blocker, Statement 5(2) sharpness: repaired. The false phrases are gone. Statement 5(2) now claims only the exact limit, that no single factor c below 1 on the whole right side works for all displacements and all N, and that at fixed nonzero displacement the bound is not best possible, with ratio tending to the stated factor at least 2. I checked step 1.2 as rewritten: with R in [1, exp(x)], x the squared displacement over 4N, and the coefficient set to 0 past N, the error factor is a difference of two nonnegative terms, its square is at most the sum of their squares, and the tail case j above N is covered because j(j-1)/(2N) is at least 1 there. The Poisson sum then gives 5/16, 1, 1/2 as printed, and the reviewer is credited at that step. Step 1.3 proves the no-uniform-factor claim at N = 1 from the j = 2 coefficient, and the fixed displacement ratio from the two limits. Both arguments are correct as written.
+- Minor, spread wording and exact orthogonality: repaired in the remark "Why this is the classical limit" (standard deviation, exponentially small, exactly zero only for orthogonal rays, 2 to the power minus N for the named pair).
+- Minor, circle zoom and sphere momentum: repaired. The circle paragraph holds v fixed, says a fixed nonzero angle is a different limit about which item 2 says nothing, and the sphere paragraph gives p exactly off the south pole and only to first order at the north pole, citing qb-moments, Statement 1.
+- Minor, raising formula and finite moments in 5(4): repaired. Step 1.5.1 uses only lowering operators and states that a raising formula would need the projection onto at most N transverse bosons. Step 1.5.2 is stated for vectors with finite displayed moment and proved coefficient by coefficient.
+- Minor, centring: repaired (the centred operator is now dGamma(A) minus N times the symbol, in "Is this the natural form?").
+- Elementary note on the volume form, and the Book note on one lowering operator: both applied. The exact mean v_k/(1 + s/N) and error |v_k| s/(N + s) in 5(4) are correct by Statement 2, as the proof at the end of step 1.5.3 shows.
+
+### Minor issues and nits (for the author; none blocks acceptance)
+
+- Header and reference list: "Lieb and Solovej 2015, section 2 and eq. (10)". In the fetched copy (below) eq. (10) is in section 5; section 2 defines the coherent states. Say "sections 2 and 5, eq. (10)".
+- Statement 5(4), the case m = n = 0: the bound gives convergence of the inner product; the squared modulus limit then follows by continuity. One half sentence saying so would close the step.
+
+### The two standards
+
+Elementary: no notion beyond the stated background is used without an on the spot definition in the revised text. Dominated convergence is written out as a cut sum argument and named once. The volume aside now explains its notation.
+
+From the Book: the restated 5(2) is the natural form. The exact limit is the sharp content; the explicit bound is honestly labelled as off by a factor at least 2 at fixed displacement, and the only uniformity claimed for it is the one proved at N = 1. I would not restate further.
+
+### Checked
+
+- Every numbered statement read against its proof as it now stands, including the new Xi_M for general M (the same sum of squares feeds 5(4); the three estimates in step 1.5.3 follow it correctly), the 5(3) mean and excitation identity, and the 5(5) pullback with its 4s/N deviation bound. No revision-introduced false statement found.
+- Citations: the three cited folders were absent in this checkout (listed as absent in refs/README.md). I fetched arXiv:1506.07633, arXiv:1208.3632 and arXiv:1402.1153 into the folder names the node cites and checked by equation number in the extracted text: Lieb and Solovej 2015 eq. (10) is the resolution of the identity by tensor powers with the dimension factor; Lieb and Solovej 2012 eq. (2) has the factor (2J+1)/(4 pi), and Appendix A uses the scale (2/J) to the power 1/2 with the finite level condition eq. (31) and no rate, as the node says; Nam and Seiringer eqs. (7) and (8) define the excitation unitary and its adjoint, and the second identity after (8) is the raising identity whose adjoint the node uses, as now stated. No statement is taken from the papers the node says are not on disk.
+- On the circle: rb-symplectic, Statement 1, states no nondegenerate alternating form on the circle, half area on the sphere, and zero restriction, as cited. rb-bosons, H1, gives the binomial weights and D_a, and Statement 1 gives the mixture as D_a times the Toeplitz matrix times D_a dagger with marginal c_1, as cited. The two variance formulas and their sum were rederived and checked numerically (below). qb-moments, Statement 1, is about the averaged tensor power and its partial transposes, as the sphere paragraph says; that node is still draft, and the paragraph only names it as the place those mixtures are treated.
+- Independent break attempt, own code in scratch/review-bo-hbar-r2/check.py (imports nothing from src/ or test/), run as "bin/light -- .venv/bin/python -IB scratch/review-bo-hbar-r2/check.py": full tensor word basis for Statements 2 to 4 at r = 2, 3 and N = 1, 2, 3 (worst errors at most 2.4e-14); binomial against Poisson coefficients for 5(2) at 11 displacements from 0 to 20 and 7 values of N with no violation (largest distance over bound 0.999867 at displacement 1e-4, N = 1), N times distance 0.612353 at displacement 1, N = 8000 against the limit 0.612372, bound over distance 1.137538, 1.013371, 1.001334, 1.000133 at N = 1; 1792 occupation basis matrix elements for 5(4) at r = 3 including orders above N and the vacuum pair, largest error over bound 0.1714; exact one-lowering mean to 2.7e-15; 5(3) commutator means including off diagonal to 3.4e-15; 5(5) pullback by centred differences to 3.3e-10; circle variances to 4.4e-16. No failures.
+- Node check rerun: "bin/light -- .venv/bin/python test/bo-hbar/check_bo-hbar.py" passes, and its output text matches runs/bo-hbar/check_bo-hbar.txt after the header line. The numbers quoted in the node Check paragraph, including the new round 2 lines, are those in that file.
+
