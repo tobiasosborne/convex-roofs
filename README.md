@@ -25,15 +25,15 @@ in print and where.
 established is what [`dag.md`](dag.md) marks `accepted`: a statement with a written proof or a
 tested code node that a second model, from another provider where possible, has reviewed. Nothing
 here has been refereed by a person. Counted from the status cells of `dag.md`: 125 rows, of which
-44 `accepted`, 23 `draft`, 36 `open`, 10 `input`, 9 merged into other rows, and three others
+46 `accepted`, 21 `draft`, 36 `open`, 10 `input`, 9 merged into other rows, and three others
 (`rb-numerics`, code, `done`; `sy-dh`, both candidates decided and the wish open; one
 cross-reference row).
 
 - **The rebit (one real qubit) is finished.** Pure states are a circle, states a disc, and the
   roof is the lower hull of a curve drawn over the circle. Twelve accepted nodes (`nodes/rb-*.md`),
   a paper, a four-page summary, three interactive pages and a short film.
-- **The general case** has 18 accepted nodes (measures, duality, the lift to bosons, the limits
-  for formation and cost, the equation the roof solves) and 15 drafts written in wave 3 awaiting
+- **The general case** has 20 accepted nodes (measures, duality, the lift to bosons, the limits
+  for formation and cost, the equation the roof solves) and 13 drafts written in wave 3 awaiting
   review (`al-grid`, `al-entropic` and `al-flow` among them).
 - **The qubit** (pure states a sphere, states a ball): two nodes accepted, three drafts, four not
   started.
