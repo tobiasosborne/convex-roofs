@@ -1,0 +1,52 @@
+{
+  "command": "bin/light -- env PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=2 python3 scratch/algorithm-faster/test_directed_round.py",
+  "threads": 2,
+  "mpmath_check_n64": {
+    "c_violations": 0,
+    "c_total_entries": 12288,
+    "blas_violations": 0,
+    "blas_total_entries": 4096,
+    "exact_frob": 1.7488211972185396e-13,
+    "directed_encl_frob": 2.0197695123066244e-12,
+    "ratio": 11.549319710437075
+  },
+  "openblas_mxcsr_n512": {
+    "frac_hi_gt_lo": 0.5166015625,
+    "violations_hi_lt_lo": 0
+  },
+  "benchmarks": [
+    {
+      "n": 500,
+      "chol_s": 0.0086,
+      "f64_res_s": 0.0174,
+      "f64_res": 1.1454338895860198e-14,
+      "c_2thr_directed_s": 0.0345,
+      "c_2thr_encl": 3.3436736797613943e-13,
+      "blas_6dgemm_s": 0.0188,
+      "blas_encl": 1.2226666512106792e-13,
+      "blas_frac_strict_hi_gt_lo": 0.5184
+    },
+    {
+      "n": 1000,
+      "chol_s": 0.0406,
+      "f64_res_s": 0.0964,
+      "f64_res": 1.6212266528419184e-14,
+      "c_2thr_directed_s": 0.2473,
+      "c_2thr_encl": 9.216602322271253e-13,
+      "blas_6dgemm_s": 0.1214,
+      "blas_encl": 2.2674470077290604e-13,
+      "blas_frac_strict_hi_gt_lo": 0.5069
+    },
+    {
+      "n": 2000,
+      "chol_s": 0.2161,
+      "f64_res_s": 0.6701,
+      "f64_res": 2.4056650348126896e-14,
+      "c_2thr_directed_s": 4.2506,
+      "c_2thr_encl": 2.5767273858553377e-12,
+      "blas_6dgemm_s": 0.775,
+      "blas_encl": 4.181065705376863e-13,
+      "blas_frac_strict_hi_gt_lo": 0.5013
+    }
+  ]
+}

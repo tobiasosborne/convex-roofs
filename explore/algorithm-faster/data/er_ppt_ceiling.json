@@ -1,0 +1,58 @@
+{
+  "command": "bin/light -- env PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=2 python3 scratch/algorithm-faster/check_er_and_safeguard.py",
+  "threads": 2,
+  "cases": [
+    {
+      "d": 5,
+      "wall_s": 0.015,
+      "raw_upper": 0.33007873135064436,
+      "safe_upper": 0.33203679102357153,
+      "alpha_mix": 2.4999999999999998e-05,
+      "min_eig_sigma": 0.018526849294670023,
+      "min_eig_sigma_pt": 1.0385933254938333e-06,
+      "evd_err_allowance": 5.551115123125783e-14,
+      "strictly_ppt_with_margin": true,
+      "trace_err_before_norm": 0.0013534406946251742,
+      "ppt_log_lower": 0.20608966778674076,
+      "log_product_lower": 0.3227289471364481,
+      "name": "noise-d5-p0.5",
+      "dual_lower": -0.12096184147649314,
+      "D_rho_sigma": 0.33203679102357153,
+      "lmax_safe": 1.3688825155565345
+    },
+    {
+      "d": 10,
+      "wall_s": 0.171,
+      "raw_upper": 0.12235068264560667,
+      "safe_upper": 0.12250776349305692,
+      "alpha_mix": 9.999999999999999e-05,
+      "min_eig_sigma": 0.007930200125947867,
+      "min_eig_sigma_pt": 1.00989623774048e-06,
+      "evd_err_allowance": 2.220446049250313e-13,
+      "strictly_ppt_with_margin": true,
+      "trace_err_before_norm": 0.00010175525212807734,
+      "ppt_log_lower": 0.06689399054970407,
+      "log_product_lower": 0.12032382656691962,
+      "name": "noise-d10-p0.2",
+      "dual_lower": -0.3681468155189709,
+      "D_rho_sigma": 0.12250776349305692,
+      "lmax_safe": 1.40508224448262
+    },
+    {
+      "d": 20,
+      "wall_s": 68.512,
+      "raw_upper": 0.04721891830619551,
+      "safe_upper": 0.04732906639621781,
+      "alpha_mix": 0.00039999999999999996,
+      "min_eig_sigma": 1.41115062497969e-06,
+      "min_eig_sigma_pt": 1.002445130768265e-06,
+      "evd_err_allowance": 8.881784197001252e-13,
+      "strictly_ppt_with_margin": true,
+      "trace_err_before_norm": 5.373782948447925e-05,
+      "ppt_log_lower": 0.028356550951599037,
+      "log_product_lower": 0.03830107988069941,
+      "name": "shared-d20-r400",
+      "seed": 20281610
+    }
+  ]
+}

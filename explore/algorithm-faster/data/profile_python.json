@@ -1,0 +1,115 @@
+{
+  "command": "bin/light -- env PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=2 python3 scratch/algorithm-faster/profile_kernels.py",
+  "threads": 2,
+  "al_copies": [
+    {
+      "case": "r5-k8-N10",
+      "rank": 5,
+      "degree": 8,
+      "N_dense": 10,
+      "timings": {
+        "moment_build_s": 2.263340707999305,
+        "native_lift_s": 0.014762600007088622,
+        "native_side": 495,
+        "native_spectral_floor_s": 0.014298599999165162,
+        "extra_lift_s": 0.05539409999983036,
+        "lifted_side": 1001,
+        "lifted_spectral_floor_s": 0.09483609999733744,
+        "lifted_lo": -0.04104691018414488,
+        "total_s": 2.459343408001587
+      }
+    },
+    {
+      "case": "r8-k6-N7",
+      "rank": 8,
+      "degree": 6,
+      "N_dense": 7,
+      "timings": {
+        "moment_build_s": 13.360982681999303,
+        "native_lift_s": 0.10230980000051204,
+        "native_side": 1716,
+        "native_spectral_floor_s": 0.43072164399927715,
+        "refit_s": 1.9608471430001373,
+        "refit_iters": 6,
+        "refit_gain_raw": 0.017851816151517194,
+        "extra_lift_s": 0.5529542839976784,
+        "lifted_side": 3432,
+        "lifted_spectral_floor_s": 2.8827037359988026,
+        "lifted_lo": -0.09242246546868557,
+        "total_s": 19.33383408499867
+      }
+    },
+    {
+      "case": "r12-k4-N5",
+      "rank": 12,
+      "degree": 4,
+      "N_dense": 5,
+      "timings": {
+        "moment_build_s": 2.013064056998701,
+        "native_lift_s": 0.03532080400327686,
+        "native_side": 1365,
+        "native_spectral_floor_s": 0.28596973700041417,
+        "refit_s": 1.90186003800045,
+        "refit_iters": 6,
+        "refit_gain_raw": 0.01240952327655459,
+        "packed_setup_s": 0.024705603002075804,
+        "packed_eigsh_s": 0.5009540619976178,
+        "packed_certify_s": 1.823944825999206,
+        "packed_side": 4368,
+        "packed_lo": -0.20466678071873962,
+        "extra_lift_s": 0.7345787710000877,
+        "lifted_side": 4368,
+        "lifted_spectral_floor_s": 6.20583279100174,
+        "lifted_lo": -0.20466470280292026,
+        "total_s": 13.574404194001545
+      }
+    },
+    {
+      "case": "r64-k2-N2",
+      "rank": 64,
+      "degree": 2,
+      "N_dense": 2,
+      "timings": {
+        "moment_build_s": 0.9730979330015543,
+        "native_lift_s": 0.10106929299945477,
+        "native_side": 2080,
+        "native_spectral_floor_s": 1.0887356179991912,
+        "refit_s": 4.8827270199981285,
+        "refit_iters": 6,
+        "refit_gain_raw": 0.017405968653954496,
+        "total_s": 7.205279452999093
+      }
+    },
+    {
+      "case": "r32-cubic-N3",
+      "rank": 32,
+      "degree": 3,
+      "N_dense": 3,
+      "timings": {
+        "ceiling_s": 0.013476598000124795,
+        "moment_build_s": 20.229573485998117,
+        "lift_s": 0.7721067370039236,
+        "side": 5984,
+        "eigsh_s": 4.842936786997598,
+        "cholesky_s": 3.748205367999617,
+        "residual_check_s": 7.630665754000802,
+        "total_s": 37.79482613000073
+      }
+    }
+  ],
+  "al_noise_transport": {
+    "d": 20,
+    "rank": 400,
+    "m": 3200,
+    "product_steps": 20,
+    "polish_steps": 10,
+    "gram_s": 1.2215546189981978,
+    "chol_polar_s": 2.081387303001975,
+    "apply_gemm_s": 1.0901879399825702,
+    "prod_svd_s": 0.7609064989992476,
+    "prod_pow_s": 0.4088161640102044,
+    "polish_svd_s": 2.6190278549984214,
+    "total_s": 8.42304415900071
+  },
+  "total_wall_s": 89.55169709300026
+}

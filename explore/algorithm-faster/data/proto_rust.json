@@ -1,0 +1,451 @@
+{
+  "command": "bin/light -- env PYTHONDONTWRITEBYTECODE=1 python3 scratch/algorithm-faster/bench_rust_proto.py",
+  "threads": 2,
+  "reference_check": {
+    "wall_s": 0.976,
+    "num_cases": 30,
+    "any_inverted": false,
+    "any_missed_exact": false
+  },
+  "parity": [
+    {
+      "label": "random-d20-r400-m800-c64",
+      "base": {
+        "command": "/home/tobiasosborne/Projects/convex-roofs/scratch/algorithm-faster/target/release/al-fast random --d 20 --rank 400 --seed 20281610 --m 800 --no-adaptive-m --starts 1 --max-iters 60 --pricing-rounds 1 --pricing-starts 8 --threads 2 --tol 1e-6",
+        "wall_s": 22.3215,
+        "solver_time_s": 22.1771,
+        "U": 0.8065071840369804,
+        "L": 0.038905979682140365,
+        "lower_method": "ppt_log",
+        "iterations": 140,
+        "num_atoms": 801,
+        "recon_frob_err": 2.664111061132008e-14,
+        "stiefel_err": 2.664111061132008e-14,
+        "grad_norm": 0.006052644007189682,
+        "profile": {
+          "gemm_s": 5.939995327,
+          "atom_evd_s": 2.6685738809999995,
+          "retract_s": 2.174637014000001,
+          "lbfgs_ops_s": 9.303979081999994,
+          "warmstart_c32_s": 0.0,
+          "pricing_s": 0.248003653,
+          "lower_bounds_s": 1.544310027,
+          "total_evals": 150,
+          "total_iters": 140
+        }
+      },
+      "proto": {
+        "command": "/home/tobiasosborne/Projects/convex-roofs/scratch/algorithm-faster/target_proto/release/al-fast random --d 20 --rank 400 --seed 20281610 --m 800 --no-adaptive-m --starts 1 --max-iters 60 --pricing-rounds 1 --pricing-starts 8 --threads 2 --tol 1e-6",
+        "wall_s": 22.2041,
+        "solver_time_s": 22.0593,
+        "U": 0.8065071851102112,
+        "L": 0.038905979682140365,
+        "lower_method": "ppt_log",
+        "iterations": 140,
+        "num_atoms": 801,
+        "recon_frob_err": 2.5901858068849286e-14,
+        "stiefel_err": 2.5901858068849286e-14,
+        "grad_norm": 0.006052606588528347,
+        "profile": {
+          "gemm_s": 5.945514032000001,
+          "atom_evd_s": 2.6651360209999995,
+          "retract_s": 2.174792395,
+          "lbfgs_ops_s": 9.312090995000004,
+          "warmstart_c32_s": 0.0,
+          "pricing_s": 0.246804099,
+          "lower_bounds_s": 1.4255119969999999,
+          "total_evals": 150,
+          "total_iters": 140
+        }
+      },
+      "speedup": 1.005
+    },
+    {
+      "label": "random-d20-r400-m800-c32",
+      "base": {
+        "command": "/home/tobiasosborne/Projects/convex-roofs/scratch/algorithm-faster/target/release/al-fast random --d 20 --rank 400 --seed 20281610 --m 800 --no-adaptive-m --starts 1 --max-iters 30 --c32 --c32-iters 60 --pricing-rounds 0 --threads 2 --tol 1e-6",
+        "wall_s": 11.4216,
+        "solver_time_s": 11.2741,
+        "U": 0.8703720565468165,
+        "L": 0.038905979682140365,
+        "lower_method": "ppt_log",
+        "iterations": 90,
+        "num_atoms": 800,
+        "recon_frob_err": 2.6596380147217806e-14,
+        "stiefel_err": 2.6596380147217806e-14,
+        "grad_norm": 0.010385307228806361,
+        "profile": {
+          "gemm_s": 1.313541814,
+          "atom_evd_s": 0.6001860729999999,
+          "retract_s": 0.47553406700000006,
+          "lbfgs_ops_s": 1.8968286920000004,
+          "warmstart_c32_s": 5.282731943,
+          "pricing_s": 0.0,
+          "lower_bounds_s": 1.5756843210000002,
+          "total_evals": 34,
+          "total_iters": 30
+        }
+      },
+      "proto": {
+        "command": "/home/tobiasosborne/Projects/convex-roofs/scratch/algorithm-faster/target_proto/release/al-fast random --d 20 --rank 400 --seed 20281610 --m 800 --no-adaptive-m --starts 1 --max-iters 30 --c32 --c32-iters 60 --pricing-rounds 0 --threads 2 --tol 1e-6",
+        "wall_s": 10.3049,
+        "solver_time_s": 10.1604,
+        "U": 0.8779886327316606,
+        "L": 0.038905979682140365,
+        "lower_method": "ppt_log",
+        "iterations": 90,
+        "num_atoms": 800,
+        "recon_frob_err": 2.613582952677301e-14,
+        "stiefel_err": 2.613582952677301e-14,
+        "grad_norm": 0.01100713184315046,
+        "profile": {
+          "gemm_s": 1.348578407,
+          "atom_evd_s": 0.616023873,
+          "retract_s": 0.501836949,
+          "lbfgs_ops_s": 1.915365637,
+          "warmstart_c32_s": 4.230531072,
+          "pricing_s": 0.0,
+          "lower_bounds_s": 1.42086933,
+          "total_evals": 34,
+          "total_iters": 30
+        }
+      },
+      "speedup": 1.108
+    },
+    {
+      "label": "random-d20-r400-m3200-c64",
+      "base": {
+        "command": "/home/tobiasosborne/Projects/convex-roofs/scratch/algorithm-faster/target/release/al-fast random --d 20 --rank 400 --seed 20281610 --m 3200 --no-adaptive-m --starts 1 --max-iters 25 --pricing-rounds 0 --no-ppt-log --no-template --threads 2 --tol 1e-6",
+        "wall_s": 14.7125,
+        "solver_time_s": 14.571,
+        "U": 1.2122179129880928,
+        "L": 0.005346428364490433,
+        "lower_method": "partial_transpose",
+        "iterations": 25,
+        "num_atoms": 3200,
+        "recon_frob_err": 1.830972950873538e-14,
+        "stiefel_err": 1.830972950873538e-14,
+        "grad_norm": 0.05399500560194873,
+        "profile": {
+          "gemm_s": 4.503482021,
+          "atom_evd_s": 1.9248304330000001,
+          "retract_s": 1.4901571219999998,
+          "lbfgs_ops_s": 5.883984929000001,
+          "warmstart_c32_s": 0.0,
+          "pricing_s": 0.0,
+          "lower_bounds_s": 0.437410013,
+          "total_evals": 26,
+          "total_iters": 25
+        }
+      },
+      "proto": {
+        "command": "/home/tobiasosborne/Projects/convex-roofs/scratch/algorithm-faster/target_proto/release/al-fast random --d 20 --rank 400 --seed 20281610 --m 3200 --no-adaptive-m --starts 1 --max-iters 25 --pricing-rounds 0 --no-ppt-log --no-template --threads 2 --tol 1e-6",
+        "wall_s": 14.7425,
+        "solver_time_s": 14.5535,
+        "U": 1.212217912988087,
+        "L": 0.005346428364490433,
+        "lower_method": "partial_transpose",
+        "iterations": 25,
+        "num_atoms": 3200,
+        "recon_frob_err": 1.7462376100507803e-14,
+        "stiefel_err": 1.7462376100507803e-14,
+        "grad_norm": 0.05399500560194865,
+        "profile": {
+          "gemm_s": 4.439667825000001,
+          "atom_evd_s": 1.9134199260000002,
+          "retract_s": 1.5369744029999997,
+          "lbfgs_ops_s": 5.896021938000001,
+          "warmstart_c32_s": 0.0,
+          "pricing_s": 0.0,
+          "lower_bounds_s": 0.41445648599999996,
+          "total_evals": 26,
+          "total_iters": 25
+        }
+      },
+      "speedup": 0.998
+    },
+    {
+      "label": "random-d20-r32-m64",
+      "base": {
+        "command": "/home/tobiasosborne/Projects/convex-roofs/scratch/algorithm-faster/target/release/al-fast random --d 20 --rank 32 --seed 20281242 --m 64 --no-adaptive-m --starts 1 --max-iters 200 --pricing-rounds 2 --pricing-starts 16 --threads 2 --tol 1e-6",
+        "wall_s": 3.2035,
+        "solver_time_s": 3.1622,
+        "U": 3.138541611638377,
+        "L": 1.0548511994002276,
+        "lower_method": "ppt_log",
+        "iterations": 380,
+        "num_atoms": 66,
+        "recon_frob_err": 2.73027783522933e-15,
+        "stiefel_err": 2.73027783522933e-15,
+        "grad_norm": 2.2802209892477788e-07,
+        "profile": {
+          "gemm_s": 0.13594947099999974,
+          "atom_evd_s": 0.5855632779999999,
+          "retract_s": 0.03608308700000002,
+          "lbfgs_ops_s": 0.15530895099999992,
+          "warmstart_c32_s": 0.0,
+          "pricing_s": 0.13217686099999998,
+          "lower_bounds_s": 2.112814095,
+          "total_evals": 395,
+          "total_iters": 380
+        }
+      },
+      "proto": {
+        "command": "/home/tobiasosborne/Projects/convex-roofs/scratch/algorithm-faster/target_proto/release/al-fast random --d 20 --rank 32 --seed 20281242 --m 64 --no-adaptive-m --starts 1 --max-iters 200 --pricing-rounds 2 --pricing-starts 16 --threads 2 --tol 1e-6",
+        "wall_s": 3.0046,
+        "solver_time_s": 2.9655,
+        "U": 3.138541611638377,
+        "L": 1.0548511994002276,
+        "lower_method": "ppt_log",
+        "iterations": 380,
+        "num_atoms": 66,
+        "recon_frob_err": 2.73027783522933e-15,
+        "stiefel_err": 2.73027783522933e-15,
+        "grad_norm": 2.2802209892477788e-07,
+        "profile": {
+          "gemm_s": 0.13693296500000005,
+          "atom_evd_s": 0.5831186150000002,
+          "retract_s": 0.037743232,
+          "lbfgs_ops_s": 0.1602306949999999,
+          "warmstart_c32_s": 0.0,
+          "pricing_s": 0.133894878,
+          "lower_bounds_s": 1.909076316,
+          "total_evals": 395,
+          "total_iters": 380
+        }
+      },
+      "speedup": 1.066
+    },
+    {
+      "label": "random-d20-r16-m32",
+      "base": {
+        "command": "/home/tobiasosborne/Projects/convex-roofs/scratch/algorithm-faster/target/release/al-fast random --d 20 --rank 16 --seed 20281226 --m 32 --no-adaptive-m --starts 1 --max-iters 200 --pricing-rounds 2 --pricing-starts 16 --threads 2 --tol 1e-6",
+        "wall_s": 2.3695,
+        "solver_time_s": 2.3322,
+        "U": 3.3218048570042797,
+        "L": 2.5088579500820947,
+        "lower_method": "purity_witness",
+        "iterations": 357,
+        "num_atoms": 34,
+        "recon_frob_err": 1.548962503960615e-15,
+        "stiefel_err": 1.548962503960615e-15,
+        "grad_norm": 5.099713675376618e-07,
+        "profile": {
+          "gemm_s": 0.05141658199999994,
+          "atom_evd_s": 0.30049337700000006,
+          "retract_s": 0.028910611999999985,
+          "lbfgs_ops_s": 0.012222601000000005,
+          "warmstart_c32_s": 0.0,
+          "pricing_s": 0.09154532,
+          "lower_bounds_s": 1.84527119,
+          "total_evals": 384,
+          "total_iters": 357
+        }
+      },
+      "proto": {
+        "command": "/home/tobiasosborne/Projects/convex-roofs/scratch/algorithm-faster/target_proto/release/al-fast random --d 20 --rank 16 --seed 20281226 --m 32 --no-adaptive-m --starts 1 --max-iters 200 --pricing-rounds 2 --pricing-starts 16 --threads 2 --tol 1e-6",
+        "wall_s": 2.1485,
+        "solver_time_s": 2.11,
+        "U": 3.3218048570042797,
+        "L": 2.513797120432688,
+        "lower_method": "purity_witness",
+        "iterations": 357,
+        "num_atoms": 34,
+        "recon_frob_err": 1.548962503960615e-15,
+        "stiefel_err": 1.548962503960615e-15,
+        "grad_norm": 5.099713675376618e-07,
+        "profile": {
+          "gemm_s": 0.05000049599999995,
+          "atom_evd_s": 0.29833235699999994,
+          "retract_s": 0.029344450999999976,
+          "lbfgs_ops_s": 0.012338589000000002,
+          "warmstart_c32_s": 0.0,
+          "pricing_s": 0.091553623,
+          "lower_bounds_s": 1.626011696,
+          "total_evals": 384,
+          "total_iters": 357
+        }
+      },
+      "speedup": 1.103
+    },
+    {
+      "label": "random-d100-r32-m64",
+      "base": {
+        "command": "/home/tobiasosborne/Projects/convex-roofs/scratch/algorithm-faster/target/release/al-fast random --d 100 --rank 32 --seed 20261210 --m 64 --no-adaptive-m --starts 1 --max-iters 40 --pricing-rounds 1 --pricing-starts 8 --threads 2 --tol 1e-6",
+        "wall_s": 9.3949,
+        "solver_time_s": 9.3147,
+        "U": 5.838939519399955,
+        "L": 1.6239239784030919,
+        "lower_method": "conditional_B",
+        "iterations": 120,
+        "num_atoms": 65,
+        "recon_frob_err": 3.2276172972557472e-15,
+        "stiefel_err": 3.2276172972557472e-15,
+        "grad_norm": 0.0002478908839289372,
+        "profile": {
+          "gemm_s": 0.6817217109999998,
+          "atom_evd_s": 7.33476902,
+          "retract_s": 0.016363427000000003,
+          "lbfgs_ops_s": 0.06810388399999999,
+          "warmstart_c32_s": 0.0,
+          "pricing_s": 1.00043502,
+          "lower_bounds_s": 0.090066129,
+          "total_evals": 140,
+          "total_iters": 120
+        }
+      },
+      "proto": {
+        "command": "/home/tobiasosborne/Projects/convex-roofs/scratch/algorithm-faster/target_proto/release/al-fast random --d 100 --rank 32 --seed 20261210 --m 64 --no-adaptive-m --starts 1 --max-iters 40 --pricing-rounds 1 --pricing-starts 8 --threads 2 --tol 1e-6",
+        "wall_s": 9.3662,
+        "solver_time_s": 9.2855,
+        "U": 5.838939519399955,
+        "L": 1.6239239784030919,
+        "lower_method": "conditional_B",
+        "iterations": 120,
+        "num_atoms": 65,
+        "recon_frob_err": 3.2276172972557472e-15,
+        "stiefel_err": 3.2276172972557472e-15,
+        "grad_norm": 0.0002478908839289372,
+        "profile": {
+          "gemm_s": 0.675361364,
+          "atom_evd_s": 7.280492031999995,
+          "retract_s": 0.015661356,
+          "lbfgs_ops_s": 0.065170544,
+          "warmstart_c32_s": 0.0,
+          "pricing_s": 1.032668185,
+          "lower_bounds_s": 0.093234401,
+          "total_evals": 140,
+          "total_iters": 120
+        }
+      },
+      "speedup": 1.003
+    }
+  ],
+  "cold": [
+    {
+      "command": "/home/tobiasosborne/Projects/convex-roofs/scratch/algorithm-faster/target_proto/release/al-fast random --d 20 --rank 400 --seed 20281610 --m 3200 --no-adaptive-m --starts 1 --max-iters 0 --cold-init --cold-prod 80 --cold-polish 60 --pricing-rounds 0 --no-ppt-log --no-template --threads 2 --tol 1e-6",
+      "wall_s": 27.6513,
+      "solver_time_s": 27.4994,
+      "U": 0.5740176927957454,
+      "L": 0.005346428364490433,
+      "lower_method": "partial_transpose",
+      "iterations": 140,
+      "num_atoms": 3200,
+      "recon_frob_err": 1.5160668562759926e-14,
+      "stiefel_err": 1.5160668562759926e-14,
+      "grad_norm": 0.0030915147543980753,
+      "profile": {
+        "gemm_s": 20.770408399,
+        "atom_evd_s": 5.463009818999999,
+        "retract_s": 0.0,
+        "lbfgs_ops_s": 0.0,
+        "warmstart_c32_s": 0.0,
+        "pricing_s": 0.0,
+        "lower_bounds_s": 0.344246957,
+        "total_evals": 1,
+        "total_iters": 140
+      },
+      "label": "cold-d20-r400-m3200-only"
+    },
+    {
+      "command": "/home/tobiasosborne/Projects/convex-roofs/scratch/algorithm-faster/target_proto/release/al-fast random --d 20 --rank 400 --seed 20281610 --m 3200 --no-adaptive-m --starts 1 --max-iters 25 --cold-init --cold-prod 80 --cold-polish 40 --pricing-rounds 0 --no-ppt-log --no-template --threads 2 --tol 1e-6",
+      "wall_s": 37.2767,
+      "solver_time_s": 37.1218,
+      "U": 0.5727490354871638,
+      "L": 0.005346428364490433,
+      "lower_method": "partial_transpose",
+      "iterations": 145,
+      "num_atoms": 3200,
+      "recon_frob_err": 1.7828663304812177e-14,
+      "stiefel_err": 1.7828663304812177e-14,
+      "grad_norm": 0.001456325325699164,
+      "profile": {
+        "gemm_s": 22.621115262999997,
+        "atom_evd_s": 6.013518808000001,
+        "retract_s": 1.509275394,
+        "lbfgs_ops_s": 5.635160295999999,
+        "warmstart_c32_s": 0.0,
+        "pricing_s": 0.0,
+        "lower_bounds_s": 0.356537212,
+        "total_evals": 29,
+        "total_iters": 145
+      },
+      "label": "cold-d20-r400-m3200-hybrid"
+    },
+    {
+      "command": "/home/tobiasosborne/Projects/convex-roofs/scratch/algorithm-faster/target_proto/release/al-fast random --d 20 --rank 400 --seed 20281610 --m 9600 --no-adaptive-m --starts 1 --max-iters 0 --cold-init --cold-prod 90 --cold-polish 75 --pricing-rounds 0 --no-ppt-log --no-template --threads 2 --tol 1e-6",
+      "wall_s": 76.358,
+      "solver_time_s": 76.2227,
+      "U": 0.5516698656369686,
+      "L": 0.005346428364490433,
+      "lower_method": "partial_transpose",
+      "iterations": 165,
+      "num_atoms": 9600,
+      "recon_frob_err": 1.0715364857699182e-14,
+      "stiefel_err": 1.0715364857699182e-14,
+      "grad_norm": 0.00346873295848409,
+      "profile": {
+        "gemm_s": 52.19113345200004,
+        "atom_evd_s": 20.755882943,
+        "retract_s": 0.0,
+        "lbfgs_ops_s": 0.0,
+        "warmstart_c32_s": 0.0,
+        "pricing_s": 0.0,
+        "lower_bounds_s": 0.38171395799999996,
+        "total_evals": 1,
+        "total_iters": 165
+      },
+      "label": "cold-d20-r400-m9600-only"
+    },
+    {
+      "command": "/home/tobiasosborne/Projects/convex-roofs/scratch/algorithm-faster/target/release/al-fast random --d 20 --rank 64 --seed 20281274 --m 512 --no-adaptive-m --starts 1 --max-iters 120 --pricing-rounds 0 --no-ppt-log --no-template --threads 2 --tol 1e-6",
+      "wall_s": 3.5032,
+      "solver_time_s": 3.4532,
+      "U": 2.791637378171494,
+      "L": 0.1586274644874018,
+      "lower_method": "partial_transpose",
+      "iterations": 120,
+      "num_atoms": 512,
+      "recon_frob_err": 9.626519826723046e-15,
+      "stiefel_err": 9.626519826723046e-15,
+      "grad_norm": 0.0008491264358430098,
+      "profile": {
+        "gemm_s": 0.41674809099999993,
+        "atom_evd_s": 1.4289368229999997,
+        "retract_s": 0.08771794099999997,
+        "lbfgs_ops_s": 1.0527013619999992,
+        "warmstart_c32_s": 0.0,
+        "pricing_s": 0.0,
+        "lower_bounds_s": 0.439315499,
+        "total_evals": 121,
+        "total_iters": 120
+      },
+      "label": "base-d20-r64-m512"
+    },
+    {
+      "command": "/home/tobiasosborne/Projects/convex-roofs/scratch/algorithm-faster/target_proto/release/al-fast random --d 20 --rank 64 --seed 20281274 --m 512 --no-adaptive-m --starts 1 --max-iters 40 --cold-init --cold-prod 50 --cold-polish 40 --pricing-rounds 0 --no-ppt-log --no-template --threads 2 --tol 1e-6",
+      "wall_s": 2.5809,
+      "solver_time_s": 2.5318,
+      "U": 2.7930531317686853,
+      "L": 0.1586274644874018,
+      "lower_method": "partial_transpose",
+      "iterations": 130,
+      "num_atoms": 512,
+      "recon_frob_err": 1.0192816928044085e-14,
+      "stiefel_err": 1.0192816928044085e-14,
+      "grad_norm": 0.0020532961482880477,
+      "profile": {
+        "gemm_s": 0.5310450929999999,
+        "atom_evd_s": 1.1318017379999998,
+        "retract_s": 0.030420287000000004,
+        "lbfgs_ops_s": 0.3154453909999998,
+        "warmstart_c32_s": 0.0,
+        "pricing_s": 0.0,
+        "lower_bounds_s": 0.417134486,
+        "total_evals": 44,
+        "total_iters": 130
+      },
+      "label": "cold-d20-r64-m512-hybrid"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "command": "bin/light -m 6 ... d=30 r=900 m=1800 base20 vs cold 40+20",
+  "threads": 2,
+  "results": {
+    "d30_r900_m1800_base20": {
+      "wall_s": 26.279,
+      "U": 2.0992818650187273,
+      "iso": 3.8083288511064044e-14,
+      "prof": {
+        "gemm_s": 9.372616080000002,
+        "atom_evd_s": 1.9884120600000001,
+        "retract_s": 3.07469268,
+        "lbfgs_ops_s": 10.495571913,
+        "warmstart_c32_s": 0.0,
+        "pricing_s": 0.0,
+        "lower_bounds_s": 0.07508795500000001,
+        "total_evals": 21,
+        "total_iters": 20
+      }
+    },
+    "d30_r900_m1800_cold": {
+      "wall_s": 62.264,
+      "U": 1.0648482411117017,
+      "iso": 3.5076006768373525e-14,
+      "prof": {
+        "gemm_s": 57.03684269300001,
+        "atom_evd_s": 2.8205801590000004,
+        "retract_s": 0.0,
+        "lbfgs_ops_s": 0.0,
+        "warmstart_c32_s": 0.0,
+        "pricing_s": 0.0,
+        "lower_bounds_s": 0.07269192399999999,
+        "total_evals": 1,
+        "total_iters": 60
+      }
+    }
+  }
+}
