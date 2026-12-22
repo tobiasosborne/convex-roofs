@@ -45,7 +45,8 @@ All delegates: Claude Opus 5.6 through `delegate_task`, shared checkout.
 | 10:15 | author: `mc-free`, minors of the last round (same worker) | high | done; 51 passages marked †, 36 tests | draft, waits for another provider; 10:19 |
 | 10:17 | review `an-smoothed-ef` r1 (fresh reviewer; stays draft) | high | FIX NEEDED: one major of wording (which neighbourhood), seven minors, no formula wrong; all repairs were exact texts and are applied | stays draft; 10:23 |
 | 10:17 | author: `al-race`, revision after r1 (fresh worker) | high | running | |
-| 10:19 | review `qb-hull` r1 (vital; fresh reviewer; stays draft) | high | running | |
+| 10:19 | review `qb-hull` r1 (vital; fresh reviewer; stays draft) | high | FIX NEEDED: no numbered statement false; one false sentence, a sharper bound for degree 5 and up, the survey misses curves of triangles; ten minors | sent to the author; 10:29 |
 | 10:21 | author: `fd-field`, the assembly of the central theorem (no new mathematics) | high | running | |
 | 10:21 | author: `bo-holevo` and `bo-dictionary` | high | running | |
 | 10:23 | review `qb-cooling` r2 (same reviewer, new passages only; stays draft) | high | ACCEPT, three minors, applied | stays draft until another provider reads it; 10:25 |
+| 10:29 | author: `qb-hull`, revision after r1 (same worker) | high | running | |
