@@ -1,6 +1,6 @@
 # Brief for node reviewers
 
-Repo: `/home/tobias/Projects/convex-roofs` (shared checkout). Read `NORTHSTAR.md`, `CLAUDE.md`,
+Repo: `/home/tobiasosborne/Projects/convex-roofs` (shared checkout). Read `NORTHSTAR.md`, `CLAUDE.md`,
 `dictionary.tex`, the `dag.md` row of the node, the node file (`nodes/<id>.tex` or
 `nodes/<id>.md`), its code and tests if any (`src/<id>/`, `test/<id>/`), and the nodes and
 references it depends on (`refs/`; read the cited theorem yourself). Do not edit anything except

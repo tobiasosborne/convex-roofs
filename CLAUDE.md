@@ -53,6 +53,8 @@ second example.
 | `qubit/` | The second house example (wave 5): documents and figures, `summary.md` ("Roofs in a ball"). Not created yet (wave 5 paused before the documents); the seed is `explore/qubit/qubit.md`. Its nodes are `nodes/qb-*.md`, its code `src/qubit/`, its data `runs/qubit/`. |
 | `algorithm/` | The algorithm strand (2026-12-10): `summary.md` ("Certified intervals for convex roofs") and `figures/`. Its nodes are `nodes/al-*.md`, its code `src/al-*/`, its runs `runs/al-*/`; briefs `waves/algorithm-01*.md`. |
 | `manycopy/` | Many copies as a lattice (wave 6): `paper.md` (the account), `figures/`, `web/` (the explainer with interactive demos). Its nodes are `nodes/mc-*.md`, its code `src/mc-*/` and `src/manycopy/`. |
+| `lean/` | Lean 4 proofs (`lean/ConvexRoofs/`), Mathlib shared with other projects of this machine. Run only through `bin/roofs-lean`. Its nodes are `nodes/ln-*.md`. |
+| `explore/book/` | The Book strand: `BOOK.md` ("Short proofs about convex roofs", CR 11) and its topic notes, unaccepted. Its nodes are `nodes/bk-*.md` (wave 8). |
 | `overview/` | `overview.tex`, the project-wide document ("The entanglement of formation from four points of view"), its example script and numbers; `introduction/` holds the author's introduction (`revision.md`, settled with him) and the edits it was built from. |
 | `explore/prior-art/` | What of the synthesis is already in print: six readers' reports, their brief, and the advisor's `LEDGER.md`, which says which quotations were checked. |
 | `waves/` | `wave-NN.md`: the advisor's brief for a wave of work. `wave-NN-report.md`: the orchestrator's report. |
@@ -115,6 +117,11 @@ outside it with an error, and tests the refusal. Run everything under `bin/light
 
 ## Who does what
 
+**In force since 2026-12-22, until the user says otherwise** (`waves/wave-08.md`): orchestrators and workers are Claude Opus 5.6
+at effort `high` or `xhigh`, nothing else; reviewers are GPT-6.2 Sol or a fresh Opus 5.6, and an Opus review of an Opus node
+counts; "lean is the ultimate review" (the user); each track has an orchestrator who lands its own paths with
+`bin/land`; Claude is not held to the weekly pace. Where the list below differs, this paragraph holds.
+
 Set by the user on 2026-12-08.
 
 - **Advisor and project lead** (Claude Fable 5.2): owns the project and `NORTHSTAR.md`; writes
@@ -153,5 +160,5 @@ provider's command line (the user, 2026-12-09).
 
 ## Housekeeping
 
-Commit small and often on `main`. No hooks, no gates, no issue tracker. PDFs of `dictionary.tex`,
+Commit small and often on `main`, with `bin/land` when several tracks run (one lock, named paths only). No hooks, no gates, no issue tracker. PDFs of `dictionary.tex`,
 `nodes/main.tex` and `summary/summary.tex` are committed alongside their sources.

@@ -1,0 +1,11 @@
+[Unit]
+Description=Resource cap for the Lean builds of convex-roofs
+
+[Slice]
+CPUAccounting=yes
+CPUQuota=1200%
+MemoryAccounting=yes
+MemoryHigh=13G
+MemoryMax=15G
+MemorySwapMax=1G
+TasksMax=2048

@@ -1,6 +1,6 @@
 # Brief for node workers (read this, then your task)
 
-Repo: `/home/tobias/Projects/convex-roofs`, a shared checkout on one laptop. Read `NORTHSTAR.md`,
+Repo: `/home/tobiasosborne/Projects/convex-roofs`, a shared checkout on one laptop. Read `NORTHSTAR.md`,
 `CLAUDE.md`, `dictionary.tex` (or `dictionary.pdf`) and `dag.md` first.
 
 `session/` holds the AI research session this repo starts from. Your node's row in `dag.md` names
@@ -42,7 +42,7 @@ of `dictionary.tex`).
 - **Results handed on** go to `runs/<id>/` as plain text (CSV or JSON) with a header or sidecar
   giving parameters, seeds, the code path and `git rev-parse --short HEAD`.
 
-## Compute (one laptop: 12 threads, 30 GB, no GPU, shared)
+## Compute (one machine: 64 threads, 62 GB, no GPU, shared with other projects)
 
 - Python 3.12 in `.venv/` (numpy, scipy, sympy, matplotlib, pytest; pins in `requirements.txt`).
   Ask the orchestrator for anything else.

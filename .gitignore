@@ -42,3 +42,6 @@ runs/**/large/
 
 # Rust build products of the fast solver
 /src/al-fast/target/
+
+# Lean: build products and the link to the shared Mathlib
+/lean/.lake/

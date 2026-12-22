@@ -1,0 +1,55 @@
+#!/usr/bin/env bash
+# The only way to run Lean in this repo. Mathlib is shared, read only, with other projects of this machine
+# (~/.cache/aipm-lean/packages-v4.36.0): never run `lake update`, `lake clean` or `lake exe cache` here.
+#   bin/roofs-lean file lean/ConvexRoofs/Foo.lean   elaborate one file (its imports must be built)
+#   bin/roofs-lean build [ConvexRoofs.Foo ...]      build modules, or everything (one build at a time)
+#   bin/roofs-lean audit ConvexRoofs.Foo thm ...    build the module, print the axioms of the theorems
+#   bin/roofs-lean gate [ConvexRoofs.Foo ...]       build, then refuse sorry, axiom, native_decide
+# At most 4 calls run at once, 2 threads each, inside a slice with 12 CPUs and 15 GB. The rest wait.
+set -euo pipefail
+ROOT="$(cd "$(dirname "$(readlink -f "$0")")/.." && pwd -P)"
+CALLER="$PWD"; cd "$ROOT/lean"
+export PATH="$HOME/.elan/bin:$PATH"
+SHARED="$HOME/.cache/aipm-lean/packages-v4.36.0"
+[ -d "$SHARED/mathlib/.lake/build" ] || { echo "shared Mathlib missing at $SHARED" >&2; exit 1; }
+mkdir -p .lake; [ -e .lake/packages ] || ln -s "$SHARED" .lake/packages
+U="$HOME/.config/systemd/user/roofs-lean.slice"; mkdir -p "$(dirname "$U")"
+cmp -s infra/roofs-lean.slice "$U" || { cp infra/roofs-lean.slice "$U"; systemctl --user daemon-reload; }
+SLOTS="$HOME/.cache/roofs-lean"; mkdir -p "$SLOTS"
+run() {  # takes a slot, runs "$@" in the slice, returns its exit code
+  local told=0 i fd
+  while true; do
+    for i in 1 2 3 4; do
+      exec {fd}>"$SLOTS/slot$i"
+      if flock -n "$fd"; then
+        local rc=0
+        systemd-run --user --scope --quiet --slice=roofs-lean.slice \
+          env LEAN_NUM_THREADS="${LEAN_NUM_THREADS:-2}" "$@" || rc=$?
+        exec {fd}>&-; return "$rc"
+      fi
+      exec {fd}>&-
+    done
+    [ "$told" = 1 ] || echo "roofs-lean: all 4 slots busy, waiting" >&2
+    told=1; sleep 2
+  done
+}
+build() { ( exec 9>"$SLOTS/build"; flock 9; run lake build --no-ansi "$@" ); }
+cmd="${1:-}"; shift || true
+case "$cmd" in
+  file)
+    f="$1"; [[ "$f" = /* ]] || f="$CALLER/$f"
+    run lake env lean "$f" ;;
+  build) build "$@" ;;
+  audit)
+    m="$1"; shift; build "$m" >&2
+    t="$(mktemp --suffix=.lean)"; trap 'rm -f "$t"' EXIT
+    { echo "import $m"; for x in "$@"; do echo "#print axioms $x"; done; } > "$t"
+    run lake env lean "$t" ;;
+  gate)
+    build "$@"
+    files=(ConvexRoofs); if [ $# -gt 0 ]; then files=(); for m in "$@"; do files+=("${m//.//}.lean"); done; fi
+    if grep -rnE '(^|[^[:alnum:]_.])(sorry|admit|native_decide)([^[:alnum:]_]|$)|^[[:space:]]*axiom[[:space:]]' "${files[@]}" --include=*.lean; then
+      echo "gate: not clean" >&2; exit 1; fi
+    echo "gate: clean" ;;
+  *) sed -n '2,9p' "$0"; exit 2 ;;
+esac

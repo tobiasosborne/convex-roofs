@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+# Land finished work of one track: commit exactly the named paths on main and push. One landing at a time.
+#   bin/land -m "message" path [path ...]
+# Never `git add -A`, never commit a path of another track. Untracked, new and deleted paths are fine.
+set -euo pipefail
+cd "$(git rev-parse --show-toplevel)"
+[ "${1:-}" = "-m" ] && [ $# -ge 3 ] || { sed -n '2,4p' "$0"; exit 2; }
+msg="$2"; shift 2
+for p in "$@"; do case "$p" in .|./|/|-*|.claude*) echo "land: name the paths, not '$p'" >&2; exit 2 ;; esac; done
+exec 9>"$(git rev-parse --git-dir)/roofs-land.lock"; flock 9
+[ "$(git branch --show-current)" = main ] || { echo "land: not on main" >&2; exit 1; }
+big="$(git ls-files -z -com --exclude-standard -- "$@" | sort -zu | xargs -0 -r -I{} find {} -maxdepth 0 -type f -size +5M 2>/dev/null | head -5 || true)"
+[ -z "$big" ] || { echo "land: larger than 5 MB, ask the lead: $big" >&2; exit 1; }
+git add -A -- "$@"
+if git diff --cached --quiet -- "$@"; then echo "land: nothing to commit"; exit 0; fi
+git commit -q -m "$msg
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>" -- "$@"
+git push -q origin main || { git pull -q --no-rebase origin main && git push -q origin main; }
+git log --oneline -1
