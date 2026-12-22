@@ -1,0 +1,57 @@
+# question: sector weights, the numbers of T_N(S) and M_N on a sector, and their distance (node bo-sectors)
+# command (from the repository root): nice -n 10 bin/light -- .venv/bin/python -B test/bo-sectors/check_bo-sectors.py
+# parameters: in the lines below; no random numbers; 'exact' = rational arithmetic, the rest double precision
+# commit: 0008836 (this script is newer than that commit); python 3.12.3, numpy 2.3.5
+# every assertion passed; output follows
+(1) exact
+  2x2, N=1..10: one copy of U^A x U^B per type, no other pair of labels; Pr(type) = d/D_N; all exact
+  2x3, N=1..10: one copy of U^A x U^B per type, no other pair of labels; Pr(type) = d/D_N; all exact
+  polynomial form of d with its constant: exact for 2x2, 2x3, 3x3, 3x4, 4x4, N=1..8
+(2) dense matrices, two qubits
+  N=1: |T_N(1)-I| = 6.3e-15, |T_N(S) - closed formula on sectors| = 3.0e-15, |M_N - log2(f)/N on sectors| = 0.0e+00; |T_N(S)-M_N| = 0.480898 bits
+  N=2: |T_N(1)-I| = 7.2e-15, |T_N(S) - closed formula on sectors| = 3.5e-15, |M_N - log2(f)/N on sectors| = 0.0e+00; |T_N(S)-M_N| = 0.649213 bits
+  N=3: |T_N(1)-I| = 7.8e-15, |T_N(S) - closed formula on sectors| = 4.9e-15, |M_N - log2(f)/N on sectors| = 4.5e-17; |T_N(S)-M_N| = 0.438820 bits
+  N=4: |T_N(1)-I| = 1.4e-14, |T_N(S) - closed formula on sectors| = 9.3e-15, |M_N - log2(f)/N on sectors| = 8.3e-17; |T_N(S)-M_N| = 0.485087 bits
+  N=2, type (2, 0): ln2 * t = 173/540 exactly, t = 0.462197 bits
+  N=2, type (1, 1): ln2 * t = 9/20 exactly, t = 0.649213 bits
+(3) two qubits: largest distance between the distribution functions of j/N and of 6(1-2t)^2 on [0,1/2]
+  N=10: 0.4231  (times N: 4.23)
+  N=100: 0.0577  (times N: 5.77)
+  N=400: 0.0149  (times N: 5.94)
+(4) closed formula
+  mean over the sectors = Page's mean entropy, exact, seven pairs (a,b) up to 4x6, N=0..8
+  against quadrature, 2x2, 2x3, 2x5, N=1..10, every sector: largest error 3.3e-16 nats
+  against quadrature, 3x3, 3x4, N=1,2,3,5, every sector: largest error 2.2e-16 nats
+  bounds: ((a-1)/2) log2 N - c <= N (t - m) <= kappa log2 N + c, every sector
+    2x2, N=1..400: kappa = 1.5; N(t-m) - ((a-1)/2) log2 N >= -0.859; N(t-m) - kappa log2 N <= 0.481; |N(t-m) - Lambda| <= 4.80; proved c = 35.9; least N(t-m) = 0.481 > 0
+    2x3, N=1..200: kappa = 2; N(t-m) - ((a-1)/2) log2 N >= -0.438; N(t-m) - kappa log2 N <= 0.649; |N(t-m) - Lambda| <= 6.72; proved c = 56.8; least N(t-m) = 0.649 > 0
+    2x5, N=1..200: kappa = 4; N(t-m) - ((a-1)/2) log2 N >= 0.018; N(t-m) - kappa log2 N <= 0.787; |N(t-m) - Lambda| <= 10.65; proved c = 103.8; least N(t-m) = 0.787 > 0
+    3x3, N=1..40: kappa = 4; N(t-m) - ((a-1)/2) log2 N >= -1.283; N(t-m) - kappa log2 N <= 0.955; |N(t-m) - Lambda| <= 15.16; proved c = 97.3; least N(t-m) = 0.955 > 0
+    3x4, N=1..40: kappa = 6; N(t-m) - ((a-1)/2) log2 N >= -0.390; N(t-m) - kappa log2 N <= 1.111; |N(t-m) - Lambda| <= 19.33; proved c = 135.0; least N(t-m) = 1.111 > 0
+    4x4, N=1..20: kappa = 9; N(t-m) - ((a-1)/2) log2 N >= -0.383; N(t-m) - kappa log2 N <= 1.331; |N(t-m) - Lambda| <= 27.50; proved c = 200.0; least N(t-m) = 1.331 > 0
+  two qubits, in bits: max over sectors of t - m (= |T_N(S)-M_N|), min, and N/log2 N times each
+    N=2: max 0.64921 at (1, 1), min 0.46220 at (2, 0); scaled 1.298, 0.924
+    N=10: max 0.30803 at (5, 5), min 0.12962 at (7, 3); scaled 0.927, 0.390
+    N=50: max 0.11989 at (50, 0), min 0.04167 at (36, 14); scaled 1.062, 0.369
+    N=100: max 0.07246 at (50, 50), min 0.02516 at (71, 29); scaled 1.091, 0.379
+    N=200: max 0.04344 at (100, 100), min 0.01491 at (142, 58); scaled 1.137, 0.390
+    N=400: max 0.02539 at (200, 200), min 0.00866 at (283, 117); scaled 1.175, 0.401
+  slope of N(t-m) against log2 N between N and 2N (N=24000): sector, slope, coefficient in the node
+    2x2 singlet: 1.4997, 1.5
+    2x2 one row: 1.0014, 1
+    2x2 (3N/4,N/4): 0.4999, 0.5
+    2x5 one row: 4.0107, 4
+    3x3 staircase (3,2,1)/6: 0.9992, 1
+    3x3 rectangle: 3.9985, 4
+    3x4 one row: 6.0192, 6
+(circle) real states cos(u/2)|00> + sin(u/2)|11>, u uniform
+  N=2, j=0: circle 7/8, sphere of all two-qubit states 9/10
+  N=2, j=1: circle 1/8, sphere of all two-qubit states 1/10
+  type probabilities: closed sum = direct mean, N=1..10; they add to one exactly
+  mean entropy given the occupation n, digamma formula against the midpoint rule: error 8.0e-14 nats
+    N=2: max over n of (mean entropy - b_n) = 0.79775 at n=1, min 0.47716 at n=0; times N/log2 N: 1.596, 0.954
+    N=10: max over n of (mean entropy - b_n) = 0.34773 at n=5, min 0.21896 at n=0; times N/log2 N: 1.047, 0.659
+    N=50: max over n of (mean entropy - b_n) = 0.11305 at n=25, min 0.06875 at n=1; times N/log2 N: 1.002, 0.609
+    N=100: max over n of (mean entropy - b_n) = 0.06631 at n=50, min 0.03939 at n=2; times N/log2 N: 0.998, 0.593
+    N=200: max over n of (mean entropy - b_n) = 0.03810 at n=100, min 0.02218 at n=4; times N/log2 N: 0.997, 0.580
+    N=400: max over n of (mean entropy - b_n) = 0.02153 at n=200, min 0.01234 at n=6; times N/log2 N: 0.997, 0.571

@@ -1,0 +1,238 @@
+\nodehead{bo-sectors}{The entropy on a permutation sector: two numbers, and how far apart they are}{draft}
+  {\texttt{bo-schur}, the decomposition before Statement~1; \texttt{bo-rate}, Statement~1, steps $\langle1\rangle3$
+   ($\langle2\rangle1$) and $\langle1\rangle4$, and Eq.~\eqref{eq:bor-rate}; \texttt{fd-fock}, Eq.~\eqref{eq:fdf-moment};
+   \texttt{bo-toeplitz}, Statement~2 (comparison only); \texttt{in-schmidt} (Christandl--Doran--Kousidis--Walter 2014,
+   Cor.~5.16); Matsumoto--Hayashi, Sec.~III~A, Eqs.~(C1)--(C2) and the display after them;
+   Christandl--Schuch--Winter 2009, Eq.~(10); Keyl--Werner 2001, Eq.~(10).
+   Circle: \texttt{rb-formation}, Statements~1 and~3}
+
+Give Alice and Bob two copies of a uniformly random pure state of two qubits. Alice's two qubits are in the singlet with
+probability $1/10$ and in the triplet with probability $9/10$. The reason is a count: two bosons with four orbitals have
+a space of dimension $10$, of which one vector is singlet on both sides and $3\times3$ are triplet on both sides. This
+node does the count for all $N$ and all dimensions, and then compares the two energy operators we have for the
+entanglement entropy. Both are constant on each such sector. The two constants differ by at most order $\log N/N$, with
+a sharp coefficient.
+
+\hyp{H1}{$A,B$ have dimensions $2\le a\le b$ (exchange the names otherwise), $V=A\otimes B$, $N\ge1$, and
+$D_N=\binom{N+ab-1}N=\dim\Sym^NV$. $\nu$ is the uniform law on the rays $P$ of $V$, $S(P)$ the entropy in bits of Alice's state
+$\Tr_BP$, and $x_1\ge\dots\ge x_a$ the eigenvalues of that state (the Schmidt weights). $T_N(S)=D_N\int S(P)P^{\otimes N}\dd\nu$ and
+$M_N$ are formed on all of $V$.}
+
+\paragraph{Sectors.} (Dictionary; \texttt{bo-schur}.) Alice's $N$ halves have a \emph{permutation type}: a list
+$\lambda_1\ge\dots\ge\lambda_a\ge0$ of integers with sum $N$, which says how her state changes when her halves are permuted.
+For qubits it is the total spin: $\lambda=(N-j,j)$ is spin $N/2-j$. In general
+$A^{\otimes N}=\bigoplus_\lambda U^A_\lambda\otimes[\lambda]$, where a common unitary on all the halves acts on $U^A_\lambda$ only, and
+permutations act on $[\lambda]$ only, irreducibly. Put $f_\lambda=\dim[\lambda]$. The \emph{sector} $Q_\lambda\subset\Sym^NV$ is the subspace on
+which Alice's type is $\lambda$, and $d_\lambda=\dim Q_\lambda$. For $N=2$ qubits: $f_\lambda=1$ for both types, $d_{(2,0)}=9$, $d_{(1,1)}=1$.
+
+\paragraph{What is already accepted.} That $Q_\lambda$ is one copy of $U^A_\lambda\otimes U^B_\lambda$ (so Bob's type equals
+Alice's), and that an operator commuting with all $U\otimes W$ is a number on it (\texttt{bo-rate}, Statement~1, step $\langle2\rangle1$);
+that $M_N$ is the number $m_\lambda=\frac1N\log_2f_\lambda$ there (definition, \texttt{bo-schur}). Statement~1 is a short consequence. Statements~3 and~4 are what this node adds.
+
+\begin{statement}[1. Weights and numbers]
+Assume \usehyp{H1}. Draw $P$ from $\nu$ and measure Alice's type on $P^{\otimes N}$.
+\[
+ \Pr(\lambda)=\frac{d_\lambda}{D_N},\quad d_\lambda=\dim U^A_\lambda\dim U^B_\lambda;\qquad
+ T_N(S)=\sum_\lambda t_\lambda Q_\lambda,\quad t_\lambda=\E[S(P)\mid\lambda];\qquad
+ M_N=\sum_\lambda m_\lambda Q_\lambda
+\]
+($Q_\lambda$ also denotes the projector). All $\lambda$ with at most $a$ rows occur. Hence for every $\rho$ on $V$ the two level problems are
+$\min\sum_\lambda t_\lambda q_\lambda$ and $\min\sum_\lambda m_\lambda q_\lambda$ over the same set: the sector weights $q_\lambda=\Tr(Q_\lambda\Gamma)$ of the states
+$\Gamma$ on $\Sym^NV$ with $\Gamma^{(1)}=\rho$. The formula for $T_N$ holds for every bounded cost that depends on the Schmidt weights only. For
+two qubits $\Pr(N-j,j)=(N-2j+1)^2/\binom{N+3}3$.
+\end{statement}
+\begin{proof}
+\step{1}{1} $Q_\lambda\cong U^A_\lambda\otimes U^B_\lambda$, and every $\lambda$ with at most $a$ rows occurs.
+\pf The first part is \texttt{bo-rate}, step $\langle2\rangle1$, with $B$ for $B_0$. For the second, $U^A_\lambda$ and $U^B_\lambda$ are nonzero for
+such $\lambda$ (dimension formula, \eqref{eq:bos-weyl} below), and the permutations act on $[\lambda]$ by real orthogonal matrices, so $\sum_i\ket i\ket i\in[\lambda]\otimes[\lambda]$ is
+invariant.
+\step{1}{2} The probability.
+\pf $\Pr(\lambda)=\int\Tr(Q_\lambda P^{\otimes N})\dd\nu=\Tr Q_\lambda/D_N$ by \eqref{eq:fdf-moment}.
+\step{1}{3} The number $t_\lambda$.
+\pf $S$ and $\nu$ do not change under $P\mapsto(U\otimes W)P(U\otimes W)^\dagger$, so $T_N(S)$ commutes with $(U\otimes W)^{\otimes N}$ and is a
+number on $Q_\lambda$ (\texttt{bo-rate}, step $\langle2\rangle1$). Its trace there is $D_N\int S(P)\Tr(Q_\lambda P^{\otimes N})\dd\nu=D_N\,\E[S\,1_\lambda]=d_\lambda\E[S\mid\lambda]$.
+\qedstep{1} \pf The levels are $\min\Tr(T_N(S)\Gamma)$ and $\min\Tr(M_N\Gamma)$. Two qubits: spin $N/2-j$ has dimension $N-2j+1$ on each side.
+\end{proof}
+
+\begin{statement}[2. The count becomes the Schmidt density]
+Assume \usehyp{H1} and put $l_i=\lambda_i+a-i$, so $l_1>\dots>l_a\ge0$. Then
+\begin{equation}\label{eq:bos-weyl}
+ d_\lambda=\frac{\prod_{i<j}(l_i-l_j)^2\,\prod_{i=1}^a\prod_{u=1}^{b-a}(l_i+u)}{\prod_{i=1}^a(a-i)!\,(b-i)!},
+\end{equation}
+and as $N\to\infty$ the law of $\lambda/N$ converges weakly to the law on $x_1\ge\dots\ge x_a\ge0$, $\sum x_i=1$, with density
+\[
+ w(x)=\frac{(ab-1)!}{\prod_{i=1}^a(a-i)!\,(b-i)!}\ \prod_{i<j}(x_i-x_j)^2\prod_ix_i^{\,b-a}\qquad\text{with respect to }\dd x_1\cdots\dd x_{a-1}.
+\]
+This is the law of the Schmidt weights of a uniformly random $P$ (\texttt{in-schmidt}). Two qubits: $6(1-2t)^2$ for the smaller weight $t\in[0,\frac12]$.
+\end{statement}
+\begin{proof}
+\step{1}{1} \eqref{eq:bos-weyl}.
+\pf Weyl's dimension formula (Christandl--Schuch--Winter, Eq.~(10)): $\dim U_\lambda$ for dimension $d$ is
+$\prod_{i<j\le d}(\lambda_i-\lambda_j+j-i)/(j-i)$. For $A$ the numerator is $\prod_{i<j}(l_i-l_j)$. For $B$ put $\lambda_j=0$ for $j>a$: the pairs
+$i\le a<j$ give $l_i+(j-a)$, and pairs beyond $a$ cancel. The denominators are $\prod_{i\le a}(a-i)!$ and $\prod_{i\le a}(b-i)!$.
+\step{1}{2} The limit.
+\pf \eqref{eq:bos-weyl} is a polynomial in $l$ of degree $a(a-1)+a(b-a)=ab-a$, so with the constant of \eqref{eq:bos-weyl} its value is
+$N^{ab-a}\big[\prod(x_i-x_j)^2\prod x_i^{b-a}+O(1/N)\big]/\prod(a-i)!(b-i)!$ at $x=\lambda/N$, uniformly. There are at most $(N+1)^{a-1}$ types, one for each
+integer point $(\lambda_1,\dots,\lambda_{a-1})$ of $N$ times a convex body, and $D_N=N^{ab-1}(1+O(1/N))/(ab-1)!$. So $\sum_\lambda(d_\lambda/D_N)g(\lambda/N)$, $g$ continuous, is a Riemann sum
+for $\int gw$. With $g=1$, $\int w=1$.
+\qedstep{1} \pf $w$ is a probability density proportional to that of \texttt{in-schmidt}, so it is that density. (\texttt{in-schmidt} also follows: for fixed $P$,
+$\lambda/N\to x$ in probability by Keyl--Werner, Eq.~(10), so by bounded convergence the limit law of $\lambda/N$ is the law of $x$.)
+\end{proof}
+\noindent The limit has a name, the Duistermaat--Heckman measure of the unitaries of $A$ on the pure states (Christandl et al., Eqs.~(6.1)--(6.2)); the theorem of that
+name is not used here. The constant agrees with the draft \texttt{an-smoothed-ef}, Statement~1, for two qubits: both give $\nu\{t\le\epsilon\}=6\epsilon(1+O(\epsilon))$.
+
+\begin{statement}[3. The mean entropy given the type is a finite sum]
+Assume \usehyp{H1}. Put $M=N+ab$, $v_i=\lambda_i+b-i+1$, $H_n=\sum_{k\le n}1/k$ and $\eta(v)=vH_v$. For distinct numbers let
+$h[y_1,\dots,y_k]=\sum_jh(y_j)\prod_{i\ne j}(y_j-y_i)^{-1}$, so $h[y]=h(y)$ and $h[y,z]=\frac{h(y)-h(z)}{y-z}$ (divided differences). Then
+\begin{equation}\label{eq:bos-t}
+ (\ln2)\,t_\lambda=H_M-\frac1M\Big[\binom a2+\sum_{\emptyset\ne K\subseteq\{1,\dots,a\}}\eta[v_K]\Big],\qquad v_K=(v_i)_{i\in K}.
+\end{equation}
+In particular $(\ln2)t_\lambda$ is rational. Two qubits, with $v_1=N-j+2$, $v_2=j+1$:
+\[
+ (\ln2)\,t_{(N-j,j)}=H_{N+4}-\frac1{N+4}\Big[1+v_1H_{v_1}+v_2H_{v_2}+\frac{v_1H_{v_1}-v_2H_{v_2}}{v_1-v_2}\Big].
+\]
+At $N=2$ this is $\frac{173}{540}$ for the triplet and $\frac9{20}$ for the singlet, with mean $\frac9{10}\cdot\frac{173}{540}+\frac1{10}\cdot\frac9{20}=\frac13$.
+\end{statement}
+\begin{proof}
+\step{1}{1} Given $\lambda$, the Schmidt weights have density proportional to
+$\det[x_i^{l_j}]\,\det[x_i^{a-j}]\,\prod_ix_i^{b-a}$.
+\pf Given $x$, the type has probability $\Tr\Pi^A_\lambda(\Tr_BP)^{\otimes N}=f_\lambda\det[x_i^{l_j}]/\prod_{i<j}(x_i-x_j)$ (Matsumoto--Hayashi, display after (C2); it is
+Weyl's character formula). Multiply by $w$ and use $\prod_{i<j}(x_i-x_j)=\det[x_i^{a-j}]$. The product is symmetric in the $x_i$, so we drop their order.
+\step{1}{2} Let $s$ have density $s^{M-1}e^{-s}/(M-1)!$, independent of $x$. Then $y=sx$ has density on $(0,\infty)^a$ proportional to
+$\det[y_i^{l_j}]\det[y_i^{a-j}]\prod_iy_i^{b-a}e^{-y_i}$, and
+$M(\ln2)t_\lambda=\E[s\ln s]-\E\sum_iy_i\ln y_i$.
+\pf The polynomial in step $\langle1\rangle1$ is homogeneous of degree $\sum l_i+\binom a2+a(b-a)=M-a$, and $\dd y=s^{a-1}\dd s\,\dd x$. Moreover
+$\sum y_i\ln y_i=s\ln s-s\,(\ln2)S$ and $\E s=M$.
+\step{1}{3} For real $q>0$, with $c=b-a$ and $h_q(l)=\Gamma(l+c+1+q)/\Gamma(l+c+1)$,
+\[
+ G(q):=\E\sum_iy_i^q=\sum_jh_q(l_j)\prod_{i\ne j}\Big(1+\frac q{l_j-l_i}\Big)=\sum_{K\ne\emptyset}q^{\abs K-1}h_q[l_K].
+\]
+\pf Expanding determinants, $\int\det[y_i^{p_j}]\det[y_i^{a-j}]\prod y_i^ce^{-y_i}\dd y=a!\det[\Gamma(p_j+c+1+a-k)]_{jk}=a!\prod_j\Gamma(p_j+c+1)\prod_{i<j}(p_i-p_j)$: after
+dividing row $j$ by $\Gamma(p_j+c+1)$, column $k$ is a polynomial in $p_j$ of degree $a-k$ with leading coefficient one. Also
+$\sum_iy_i^q\det[y_i^{l_j}]$ is the sum over $j$ of the determinants with $l_j$ replaced by $l_j+q$. The quotient of the two integrals is the first sum.
+Multiply out its product over the subsets $K\ni j$ of indices used, and sum over $j\in K$ first.
+\step{1}{4} $\E\sum y_i\ln y_i=G'(1)=\binom a2+\sum_K\chi[v_K]$ with $\chi(v)=v(H_v-\gamma)$, $\gamma$ Euler's constant.
+\pf $h_1(l)=l+c+1=v$ is linear, so $h_1[l_K]=1$ for $\abs K=2$ and $0$ for $\abs K\ge3$. The derivative of $q^{\abs K-1}$ therefore contributes one for each pair.
+The derivative of $h_q$ at $q=1$ is $v\,\Gamma'(v+1)/\Gamma(v+1)=\chi(v)$ (for integer $n$, $\Gamma'(n+1)/\Gamma(n+1)=H_n-\gamma$).
+\qedstep{1} \pf $\E[s\ln s]=M(H_M-\gamma)$ in the same way. The terms with $\gamma$ cancel because $\sum v_i+\binom a2=M$. Insert in step $\langle1\rangle2$ and divide by $M$.
+\end{proof}
+
+\begin{statement}[4. The two operators differ by order $\log N/N$, exactly]
+Assume \usehyp{H1} and put
+\[
+ \kappa=(a-1)\max\Big\{b-1,\ \frac{a+1}2\Big\},\qquad c_{ab}=\frac{2ab\,(1+\ln(1+ab))+2^a}{\ln2}.
+\]
+For every $N\ge1$ and every sector,
+\begin{equation}\label{eq:bos-gap}
+ \frac{a-1}2\,\frac{\log_2N}N-\frac{c_{ab}}N\ \le\ t_\lambda-m_\lambda\ \le\ \kappa\,\frac{\log_2N}N+\frac{c_{ab}}N .
+\end{equation}
+Both coefficients are attained, up to $O(1/N)$: the left one on types whose rows are fixed distinct positive fractions of $N$, the right one on $\lambda=(N)$ if
+$b-1\ge\frac{a+1}2$ and on types with all rows equal up to one if $b-1\le\frac{a+1}2$. So
+$\norm{T_N(S)-M_N}_{\rm op}=\kappa\log_2N/N+O_{a,b}(1/N)$; for two qubits $\kappa=\frac32$, reached at the smallest spin.
+Consequently, for every state $\rho$ on $A\otimes B$, with $L_N^T(\rho)=\min_{\Gamma^{(1)}=\rho}\Tr(T_N(S)\Gamma)$ and $T_N(S)$ formed on all of $A\otimes B$,
+\begin{equation}\label{eq:bos-levels}
+ -\kappa\frac{\log_2N}N-\frac{c_{ab}}N\ \le\ \EF(\rho)-L_N^T(\rho)\ \le\ \big[\EF(\rho)-L_N^S(\rho)\big]-\frac{a-1}2\frac{\log_2N}N+\frac{c_{ab}}N ,
+\end{equation}
+and the bracket is $O(\log N/N)$, uniformly in $\rho$, by \eqref{eq:bor-rate}.
+\end{statement}
+\begin{proof}
+Work in nats. Put $c=b-a$, $\langle l\rangle=\max(l,1)$ and
+$\Lambda=(ab-\tfrac12)\ln N-(c+\tfrac12)\sum_j\ln\langle l_j\rangle-\sum_{i<j}\big[\ln l_i+\ln(l_i-l_j)\big]$.
+\step{1}{1} $-ab\ln(ab)-2^a\le N(\ln2)(t_\lambda-m_\lambda)-\Lambda\le ab(1+\ln(1+ab))+2^a$.
+\step{2}{1} Four elementary bounds.
+(i) $\ln n\le H_n-\gamma\le\ln n+\frac1{2n}$.
+(ii) $\ln n!=n\ln n-n+\frac12\ln\langle n\rangle+s_n$ with $0\le s_n\le1$, $n\ge0$.
+(iii) $\ln l_i-\ln2\le\chi[v_i,v_j]\le\ln l_i+\ln(c+2)+1$ for $i<j$.
+(iv) $\abs{\chi[v_K]}\le1$ for $\abs K\ge3$.
+\pf (i) $H_n-\ln n$ decreases to $\gamma$, and $H_n-\ln n-\frac1{2n}$ increases to $\gamma$ because $\int_n^{n+1}\frac{\dd x}x\le\frac12(\frac1n+\frac1{n+1})$. (ii) By the same inequality
+$s_n$ decreases for $n\ge1$, from $s_1=1$ to $\frac12\ln2\pi$ (Stirling); $s_0=0$. (iii) $\chi(v+1)-\chi(v)=H_v-\gamma+1$, so $\chi[v_i,v_j]$ is the mean of $H_v-\gamma+1$ over the integers
+$v_j\le v<v_i$. By (i) it is at most $H_{v_i}-\frac1{v_i}-\gamma+1\le\ln v_i+1$, and $v_i=l_i+c+1\le(c+2)l_i$. It is at least one plus the mean of $\ln v$ over $1\le v<v_i$, which is at least
+$\ln(v_i-1)-1$ since $n!\ge(n/e)^n$, and $v_i-1\ge v_i/2$, $v_i\ge l_i$. (iv) $vH_v=\sum_{n\ge1}\big[\frac vn-1+\frac n{n+v}\big]$, and on three or more points only the last term counts:
+$\chi[v_K]=(-1)^{\abs K-1}\sum_nn\prod_{i\in K}(n+v_i)^{-1}$, of size at most $\sum_n(n+1)^{-2}<1$.
+\step{2}{2} Assemble.
+\pf By \eqref{eq:bos-t} (with $\chi$ for $\eta$, $H_M-\gamma$ for $H_M$),
+$N(\ln2)t_\lambda=M(H_M-\gamma)-\sum_j\chi(v_j)-\sum_{i<j}\chi[v_i,v_j]-R-\binom a2-ab(\ln2)t_\lambda$, where $\abs R\le2^a-1-a-\binom a2$ by (iv) and
+$0\le(\ln2)t_\lambda\le\ln a$. By (ii), $f_\lambda=N!\prod_{i<j}(l_i-l_j)/\prod l_j!$ (\texttt{bo-rate}, step $\langle1\rangle4$) and $\sum l_j=N+\binom a2$,
+\[
+ \ln f_\lambda=N\ln N-\sum_jl_j\ln l_j+\tfrac12\ln N-\tfrac12\sum_j\ln\langle l_j\rangle+\sum_{i<j}\ln(l_i-l_j)+\tbinom a2+e,\qquad -a\le e\le1 .
+\]
+Since $\frac{\dd}{\dd x}x\ln x=1+\ln x$ and $M\le(1+ab)N$, $v_j\le(c+2)\langle l_j\rangle$, bound (i) gives
+\[
+ \begin{gathered}
+ ab(1+\ln N)\le M(H_M-\gamma)-N\ln N\le ab(1+\ln N+\ln(1+ab))+\tfrac12,\\
+ (c+1)\ln\langle l_j\rangle\le\chi(v_j)-l_j\ln l_j\le(c+1)\big(1+\ln\langle l_j\rangle+\ln(c+2)\big)+\tfrac12 .
+ \end{gathered}
+\]
+Subtract, using (iii). The logarithms of $N$, $l_j$ and $l_i-l_j$ add up to $\Lambda$. The rest is at most
+$ab(1+\ln(1+ab))+\frac12+\binom a2\ln2+(2^a-1-a-\binom a2)-2\binom a2+a$, below the bound claimed. It is at least
+$ab-\frac a2-\big[a(c+1)+\binom a2\big](1+\ln(c+2))-(2^a-1-a-\binom a2)-2\binom a2-1-ab\ln a$. Here $a(c+1)+\binom a2=ab-\binom a2$ and $a(c+2)=ab-a(a-2)\le ab$, which gives the lower claim.
+\step{1}{2} $\frac{a-1}2\ln N-ab\ln a\le\Lambda\le\kappa\ln N+ab\ln a$.
+\pf Below: $\langle l_i\rangle$ and $l_i-l_j$ are at most $N+a-1\le aN$, and $a(c+\frac12)+a(a-1)=ab-\frac a2$.
+Above: put $L_j=\ln\langle l_j\rangle$. Then $\ln(l_i-l_j)\ge L_i-L_j-\ln2$: if $l_j\le l_i/2$ the difference is at least $l_i/2$, otherwise the right side is negative.
+Hence $\Lambda\le(ab-\frac12)\ln N+\sum_j(3j-a-b-\frac32)L_j+\binom a2\ln2$. With $L_{a+1}=0$ the sum is $\sum_r(L_r-L_{r+1})S_r$, $S_r=\frac32r^2-(a+b)r$, and
+$L_r\ge L_{r+1}$. As $S_r$ is convex in $r$, $S_r\le\max(S_1,S_a)=:-\sigma$, where $0<\sigma\le-S_a=ab-\frac{a^2}2$. So the sum is at most $-\sigma L_1\le-\sigma\ln(N/a)$, because $l_1\ge N/a$.
+Finally $ab-\frac12-\sigma=\kappa$ and $\sigma\ln a+\binom a2\ln2\le ab\ln a$.
+\step{1}{3} The coefficients are attained.
+\pf By step $\langle1\rangle1$ it is enough to evaluate $\Lambda$ up to $O(1)$. Distinct fractions: every $l_i$ and $l_i-l_j$ is of order $N$, giving $\frac{a-1}2\ln N$. $\lambda=(N)$: only $l_1$ and
+$l_1-l_j$ grow, giving $(ab-\frac12)-(c+\frac12)-2(a-1)=(a-1)(b-1)$. Equal rows: every $l_i$ is of order $N$ and the differences are bounded, giving $(ab-\frac12)-a(c+\frac12)-\binom a2=\frac{a^2-1}2$.
+\qedstep{1} \pf Steps $\langle1\rangle1$ and $\langle1\rangle2$ give \eqref{eq:bos-gap}, since $\ln(ab)$ and $\ln a$ are below $\ln(1+ab)$. The operators are diagonal in the same
+sectors (Statement~1), so the norm is the largest $\abs{t_\lambda-m_\lambda}$. For \eqref{eq:bos-levels}, \eqref{eq:bos-gap} is an operator inequality between $T_N(S)$ and $M_N$. Taking expectations
+in minimisers gives $L_N^S+\frac{a-1}2\frac{\log_2N}N-\frac{c_{ab}}N\le L_N^T\le L_N^S+\kappa\frac{\log_2N}N+\frac{c_{ab}}N$, and $L_N^S\le\EF$ (\texttt{bo-schur}, Statement~2).
+\end{proof}
+
+\begin{remark}[What this says, and what is open]
+For the entropy \eqref{eq:bos-levels} improves the general two-sided bound of \texttt{bo-toeplitz}, Statement~2, whose $b_N$ is at best of order $N^{-1/2}$ for a cost that is not constant; here
+$T_N$ is formed on all of $A\otimes B$, not on $\supp\rho$. \emph{Open:} whether $T_N(S)\ge M_N$ for every $N$. By \eqref{eq:bos-gap} it holds for large $N$, and it held in every sector computed.
+The constant $c_{ab}$ is far from sharp ($35.9$ for two qubits, where the computed excess is below $0.9$).
+\end{remark}
+
+\paragraph{On the circle.} Take the real states $P(\theta)$, $\cos\frac\theta2\ket{00}+\sin\frac\theta2\ket{11}$, with $\theta$ uniform. The symmetry behind Statement~1 is gone: local unitaries that map this circle to itself
+act on it in finitely many ways only. The space $\Sym^N$ of $\operatorname{span}\{\ket{00},\ket{11}\}$ has dimension $N+1$ with one vector for each occupation $n$, the number of pairs in $\ket{11}$. No type is a subspace of it; the
+occupation $n$ has type $(N-j,j)$ with probability $f_j/\binom Nn$ for $j\le n\le N-j$, where $f_j=f_{(N-j,j)}$, and $M_N$ becomes the diagonal matrix with entries $b_n=\frac1N\sum_jf_j\binom Nn^{-1}\log_2f_j$
+(\texttt{rb-formation}, Statement~3). So $n$ replaces the sector. Since $t=\sin^2\frac\theta2$ has density $1/(\pi\sqrt{t(1-t)})$ on $[0,1]$, integrating $\binom Nnt^n(1-t)^{N-n}$ gives
+\[
+ \Pr(n)=4^{-N}\binom{2n}n\binom{2N-2n}{N-n},\qquad \Pr(N-j,j)=f_j\sum_{n=j}^{N-j}\frac{\Pr(n)}{\binom Nn},
+\]
+which is not a ratio of dimensions: at $N=2$ the singlet has probability $\frac18$, against $\frac1{10}$ for all two-qubit states. As $N\to\infty$ the law of $j/N$ tends to that of the smaller Schmidt weight,
+now with density $2/(\pi\sqrt{t(1-t)})$ on $[0,\frac12]$ (Keyl--Werner, Eq.~(10), as in Statement~2): it is largest at the product states, where $6(1-2t)^2$ is largest too but stays finite. Given $n$, $t$ has density
+proportional to $t^{n-1/2}(1-t)^{N-n-1/2}$, so with $\psi=\Gamma'/\Gamma$ the entropy $f(\theta)$ of \texttt{rb-formation}, Statement~1, has mean
+\[
+ \E[f\mid n]=\frac1{\ln2}\Big[\psi(N+2)-\frac{(n+\frac12)\psi(n+\frac32)+(N-n+\frac12)\psi(N-n+\frac32)}{N+1}\Big]
+\]
+(differentiate the Beta integral), and $\E[f\mid j]$ is its average over $n$ given $j$. This is the circle's $t_\lambda$, and $b_n$ is its $m_\lambda$; but $\E[f\mid n]$ is a conditional mean, not the value of an operator on a sector. \emph{Numerical:} $\E[f\mid n]-b_n$ is positive
+for every $n$ at the six $N$ computed ($N=2,10,50,100,200,400$). At $N=400$ its largest value, at $n=N/2$, is $0.997\log_2N/N$ and its smallest $0.571\log_2N/N$. No rate is proved here for the circle.
+
+\paragraph{Check.} \texttt{test/bo-sectors/check\_bo-sectors.py}, output \texttt{runs/bo-sectors/check.txt}; all numbers here are from it. (1)~Exact, two qubits and $2\times3$, $N\le10$: the sectors by counting
+occupations, $\Pr(\lambda)=d_\lambda/D_N$ by rational integration. (2)~Two qubits, $N\le4$: $T_N(S)$ as a dense matrix by quadrature and $M_N$ from swaps of Alice's slots, neither assuming the sectors,
+agree with Statements~1 and~3 to $2\cdot10^{-14}$. (3)~The distribution functions of $j/N$ and of $6(1-2t)^2$ differ by at most $0.0577$ at $N=100$ and $0.0149$ at $N=400$. (4)~\eqref{eq:bos-t} agrees with quadrature on every sector tested
+($2\times2$, $2\times3$, $2\times5$ for $N\le10$; $3\times3$, $3\times4$ for $N=1,2,3,5$), and its mean over the sectors is exactly Page's mean entropy for seven pairs $(a,b)$ up to $4\times6$, $N\le8$. \eqref{eq:bos-gap} holds on every sector for two qubits up to $N=400$ and five
+other pairs at smaller $N$. For two qubits, in bits:
+\begin{center}
+\begin{tabular}{r|cccccc}
+$N$ & 2 & 10 & 50 & 100 & 200 & 400\\\hline
+$\norm{T_N(S)-M_N}_{\rm op}=\max_\lambda(t_\lambda-m_\lambda)$ & 0.64921 & 0.30803 & 0.11989 & 0.07246 & 0.04344 & 0.02539\\
+$\min_\lambda(t_\lambda-m_\lambda)$ & 0.46220 & 0.12962 & 0.04167 & 0.02516 & 0.01491 & 0.00866\\
+largest, times $N/\log_2N$ (limit $\frac32$) & 1.298 & 0.927 & 1.062 & 1.091 & 1.137 & 1.175
+\end{tabular}
+\end{center}
+The approach to $\frac32$ is slow because of the $O(1/N)$ term. Between $N=24000$ and $48000$, $N(t_\lambda-m_\lambda)$ grows by $1.4997$ per factor of two at spin zero, $1.0014$ at the largest spin and $0.4999$ at $\lambda=(\frac34N,\frac14N)$.
+
+\begin{remark}[Closest prior results]
+\emph{Statement~1.} The two halves are standard, and we do not claim them. The splitting of $\Sym^N(A\otimes B)$ is Matsumoto--Hayashi, Sec.~III~A. Christandl et al., Eqs.~(6.1)--(6.2), put the multiplicities of the types in $\Sym^N$ on the points $\lambda/N$ and quote the
+convergence to the Duistermaat--Heckman measure; weighting by dimension gives Statement~2. We did not find $\Pr(\lambda)=d_\lambda/D_N$ displayed in the sources read, but it is one line from them. Lahiry (2026), Theorem~5.4 and the text after
+Theorem~5.10, shows that for any unitarily invariant prior the best estimate of a function of the spectrum, in mean square, is its mean given the type; for the prior induced by $\nu$ and the entropy that is $t_\lambda$. \emph{Statement~3.} At $N=0$ the formula is Page's mean entropy
+(Hayden--Leung--Winter 2004, Lemma~II.4). Lahiry gives no formula for a given prior and type. We found none in a short search (two queries), which does not show that it is new. \emph{Statement~4.} Matsumoto--Hayashi, Eq.~(3), and \texttt{bo-rate}, step $\langle1\rangle4$, compare $m_\lambda$ with the entropy of
+$\lambda/N$, not with $t_\lambda$. Two unreviewed texts of this project come closer: \texttt{plan/drafts/astra-symplectic.md}, Statement~9, derives $\norm{T_N(S)-M_N}_{\rm op}\to0$ without a rate, and
+\texttt{explore/measures-on-cpn-2}, Sec.~10.1, Eq.~(7), derives an upper bound $T_N(S)\preceq M_N+O(\log N/N)$ from concavity of the entropy. Neither has the lower bound, the sharp coefficients or \eqref{eq:bos-t}.
+(The first text quotes Matsumoto--Hayashi, Eq.~(3), with numerator $a^2+a$. The paper has $d^2+2d$; the slip is the draft's.)
+\end{remark}
+
+\begin{remark}[Is this the natural form?]
+Statements~1 and~3, we think, yes: \eqref{eq:bos-t} has Page's formula as its case without particles. A derivation that adds one particle at a time might avoid the integral over $y$; we have not found it.
+In Statement~4 the natural object is $\Lambda$, where each row length and each difference of rows that grows with $N$ takes its share from $ab-\frac12$. The constant $c_{ab}$ is bookkeeping.
+\end{remark}
+
+\begin{remark}[References fetched]
+S.~Lahiry (2026), \emph{Classical Sufficiency in Quantum Statistical Experiments}, version~1. Folder:
+\texttt{refs/}\allowbreak\texttt{lahiry-2026-classical-sufficiency-2609.29348/}; read: abstract, Secs.~5.2.1 and~5.3 to Theorem~5.10.
+\end{remark}
