@@ -232,7 +232,7 @@ law is $\ln(1/\Pr(E))=mA/\tau$. By symmetry of $E$ every ray has the same law $\
 \[
   \ln\frac1{\Pr(E)}-m\int\ln u\,\dd\mu_E=\int\ln\frac{1/\Pr(E)}{\prod_ju(P_j)}\,\dd\mathcal Q=D(\mathcal Q\Vert\mu_E^{\otimes m})\ge0 ,
 \]
-where $\int\ln u\,\dd\mu_E=D(\mu_E\Vert q_\tau\nu)$ is finite because $u\ln u$ is bounded. The mean of $\mu_E$ is the mean of $\bar P$ given $E$, an
+where $\int\ln u\,\dd\mu_E=D(\mu_E\Vert q_\tau\nu)$ is finite because $u\ln u$ is bounded, and the quotient is defined because $\mu_E$ gives the set $u=0$ measure zero, so $\mathcal Q$ gives measure zero to the samples with some $u(P_j)=0$. The mean of $\mu_E$ is the mean of $\bar P$ given $E$, an
 average of matrices within $\epsilon$ of $\rho$.
 \step{1}{4} Part (a), lower bounds, and part (c).
 \pf If $\Pr(E)=0$, $A=\infty$. Otherwise, by $\langle1\rangle3$, $A\ge\tau D(\mu_E\Vert q_\tau\nu)\ge J_\tau(\rho_E)$, which is at least the infimum. By $\langle1\rangle1$ and
@@ -326,7 +326,7 @@ $\tau_m\ln\frac1{\epsilon_m}\to0$: if $m_\rho=e^{\ii\varphi}$, then $E$ forces $
 $1-\cos\theta\ge2\theta^2/\pi^2$ the exponential inequality of step $\langle1\rangle3$ gives $\nu^{\otimes m}(E)\le(\tfrac e2\sqrt{\pi\epsilon/2})^m$, an extra price of
 $\tau_m[\tfrac12\ln\frac1{\epsilon_m}-1+\tfrac12\ln\frac8\pi]$. The factor $\tfrac12$, against $1$ on the sphere, is there because an arc has one real dimension.
 
-\emph{Statement~3.} For $\abs{m_\rho}<1$ and $\liminf m\epsilon_m^2>1-\abs{m_\rho}^2$ the limit at fixed $\tau$ is $\roof_{f,\tau}(m_\rho)-F_\tau$ with the smoothed roof of \texttt{rb-analysis}, Statement~2. In (a),
+\emph{Statement~3.} For $\abs{m_\rho}<1$, $\epsilon_m\to0$ and $\liminf m\epsilon_m^2>1-\abs{m_\rho}^2$ the limit at fixed $\tau>0$ is $\roof_{f,\tau}(m_\rho)-F_\tau$ with the smoothed roof of \texttt{rb-analysis}, Statement~2. In (a),
 $\abs{b_\tau}\le\frac2{1-\abs{m_\rho}}\big(\osc f+\tau\ln\frac\pi{\arccos((1+\abs{m_\rho})/2)}\big)$ takes the place of $c_\tau$, and $1-\abs{m_\rho}^2$ that of $1-\Tr\rho^2$. (The bound on
 the slope follows from step~1 of the proof there: with $K=b/\tau$, the function minimised is at least
 $\abs K(1-\abs{m_\rho})/2+\ln(\arccos(\tfrac{1+\abs{m_\rho}}2)/\pi)-\max f/\tau$, and at $K=0$ it is at most $-\min f/\tau$.) For $f=0$ the limit is
@@ -342,8 +342,8 @@ $-60^\circ$. On the schedule above (the window in the Bloch number) the price is
 The script \texttt{test/an-ldp/check\_an-ldp.py} (commands in its header) never samples the rare event. For $f=0$ on the sphere the probability is
 computed in rational arithmetic from the law of a sum of uniform heights. For $f=z^2$ on the sphere and $\cos^2\theta$ on the circle the sample is tilted to each height of the window,
 where the sum is typical, and its density there is a Fourier integral; the exponentially small factor is carried as a logarithm. The quadrature agrees with
-the exact values for $f=0$, and with importance sampling under a tilted law for $f\ne0$. The two counting bounds of Statement~2 are compared with direct sampling of $\nu^{\otimes m}$ in dimension $3$ and on the circle. The Lemma is tested on random states and ensembles. Every row satisfies the bounds
-of Statements~1 and~3. Output, \texttt{runs/an-ldp/check.txt}:
+the exact values for $f=0$, and with importance sampling under a tilted law for $f\ne0$. The two counting bounds of Statement~2 are compared with direct sampling of $\nu^{\otimes m}$ in dimension $3$ and on the circle. The Lemma is tested on random states and ensembles. The sphere rows satisfy the bounds of
+Statements~1(a), 1(c) and~3(a), the circle rows the lower bound of Statement~1(a); the other upper bounds of these two statements are not tested. Output, \texttt{runs/an-ldp/check.txt}:
 \begingroup
 \scriptsize\ttfamily\raggedright\obeylines\catcode`\_=12 \catcode`\^=12
 \InputIfFileExists{runs/an-ldp/check.txt}{}{%
@@ -384,7 +384,7 @@ before $\epsilon\to0$.
 At zero temperature, \emph{Dupuis, Laschos and Ramanan} (arXiv:1511.06928v4, Theorem~2.9) prove a large deviation principle for the empirical law of $n$ particles with
 density $\propto e^{-\beta_nH_n}$ and $\beta_n/n\to\infty$: the entropy drops out and the rate is the energy minus its minimum. Without interaction and with
 $\beta_n=m/\tau_m$ this is our sample, and the rate is $\int f\,\dd\mu-\min f$. Minimising it over the laws of a given mean gives the roof. So
-the limit for a window kept fixed while $m\to\infty$, followed by $\epsilon\to0$, follows from their theorem. Their reference measure may be any $\sigma$-finite measure without atoms on a Euclidean space, here $\nu$ on the rays inside the Hermitian matrices, with $V=f$ on the rays, $+\infty$ elsewhere, and $W=0$. Their Assumption~A is immediate, $\mathrm{C}'1$ holds with $\gamma(x)=\min f+\max(\norm x_2-1,0)$, and C2 holds by smearing a law over small caps. The theorem bounds the probability below by the least rate over an open event and above by the least rate over its closure. For the window the two agree, because a law of the closed window mixed with a
+the limit for a window kept fixed while $m\to\infty$, followed by $\epsilon\to0$, follows from their theorem. Their reference measure may be any $\sigma$-finite measure without atoms on a Euclidean space, here $\nu$ on the rays inside the Hermitian matrices, with $V=f$ on the rays, $+\infty$ elsewhere, and $W=0$. Their Assumption~A is immediate, $\mathrm{C}'1$ holds with $\gamma(x)=\min f+\max(\norm x_2-1,0)$, and C2 holds by smearing a law over small caps. With $\beta_m=m/\tau_m$, $L_m=\frac1m\sum_j\delta_{P_j}$ and $I(\mu)=\int f\,\dd\mu-\min f$ for laws $\mu$ on the rays, the theorem says, for an open event $G$ of empirical laws: the lower limit of $\beta_m^{-1}\ln\Pr(L_m\in G)$ is at least $-\inf_GI$, and the upper limit is at most $-\inf_{\overline G}I$. For the window the two agree, because a law of the closed window mixed with a
 little of a law of mean $\rho$ lies in the open one. So the price of a fixed window tends to $\min_{\norm{\sigma-\rho}_2\le\epsilon}\roof_f(\sigma)-\min f$, and the rare sample
 concentrates on the laws of least cost over the \emph{closed} window; the open one need not contain a cheapest law (it contains none in the example that opens this node). \emph{L\'eonard} (2012, Theorem~3.3) is the same passage in transport. The entropic (Schr\"odinger) problem, whose origin is the question what a
 rare sample looks like (his survey, 2014, Problem~6.1), tends to the Monge--Kantorovich problem with two given marginals as the fluctuations vanish; before the limit the first marginal is fixed and the second is taken along

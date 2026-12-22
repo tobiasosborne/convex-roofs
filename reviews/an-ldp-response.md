@@ -1,6 +1,10 @@
+> **Status, 2026-12-22 18:10 (wave wound up): draft.** Round 3 (GPT-6.2 Sol) is a REJECT with no blocker and one major, a sentence in "Closest prior results" that misstated the theorem of Dupuis, Laschos and Ramanan
+> (it spoke of the probability where the theorem bounds its scaled logarithm). No fault was found in Statements 1 to 4 or their proofs in that round. The sentence is corrected after the verdict, and no reader has seen the correction.
+> The lead decides: accept, or one more look at that paragraph.
+
 # an-ldp: author's response file (Opus 5.6, 2026-12-22)
 
-Status: draft, complete, not yet reviewed. No reviewer has seen it; the attack below is the author's own.
+Status: draft. The first part below was written by the author before any review; the attack in it is the author's own.
 
 ## What changed against the plan
 
@@ -62,3 +66,14 @@ By the orchestrator of the track `second-reader` (Claude Opus 5.6). Each finding
 | Major 5, two undefined quantities | right | relative entropy between two laws, before `J_τ`; the functions `I_0`, `I_1` |
 | Minors | applied: `v = 0` in the circle lemma, the hypothesis of the limit on the circle, Cramér and de Keijzer et al., positive sequences, the midpoint argument for the spread, "move towards" and what the sketch needs | |
 | Not applied | the explicit constant of 3(d) on the circle (the node refers to `rb-analysis`, Statement 3) and a finer description of which schedule tests which bound | |
+
+# Answer to round 3 (second reader, GPT-6.2 Sol), 2026-12-22
+
+| Finding | Verdict | What changed |
+|---|---|---|
+| Major, the theorem of Dupuis–Laschos–Ramanan | right (their Definition 2.4 and Theorem 2.9, read again) | the bounds are stated for `β_m^{-1} ln Pr` with `β_m = m/τ_m` |
+| Circle, Statement 3: `ε_m → 0` | right | hypothesis added, with `τ > 0` |
+| Which rows test which bounds | right | said in the paragraph on the check |
+| Zero set of the density `u` in Statement 3, step 1.3 | right | half a sentence added |
+| `dag.md` row, the old criterion | right | the row gives the two criteria of Statement 2 |
+| Not applied | the explicit bound for 3(d) on the circle; the rewording of the sketch on narrow windows; the wording on Csiszár, de Keijzer et al. (Corollary B.3(i) and the proof of (ii)) and Léonard (the hypothesis on the reference kernels) | open, all minor |
