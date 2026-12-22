@@ -23,7 +23,7 @@
   "share_of_ball": 0.0,
   "trouble": [],
   "links_seen_from_both_sides": true,
-  "seconds": 0.1,
+  "seconds": 0.0,
   "ends_paired": true,
   "partner": []
  },
@@ -37,7 +37,7 @@
   "share_of_ball": 0.0,
   "trouble": [],
   "links_seen_from_both_sides": true,
-  "seconds": 0.1,
+  "seconds": 0.0,
   "ends_paired": true,
   "partner": []
  },
@@ -54,7 +54,7 @@
   "share_of_ball": 0.10258091577277903,
   "trouble": [],
   "links_seen_from_both_sides": true,
-  "seconds": 14.1,
+  "seconds": 12.1,
   "ends_paired": true,
   "partner": [
    2,
@@ -77,7 +77,7 @@
   "share_of_ball": 0.059340067808866574,
   "trouble": [],
   "links_seen_from_both_sides": true,
-  "seconds": 13.1,
+  "seconds": 10.7,
   "ends_paired": true,
   "partner": [
    1,
@@ -98,7 +98,7 @@
   "share_of_ball": 0.018837253893476617,
   "trouble": [],
   "links_seen_from_both_sides": true,
-  "seconds": 14.0,
+  "seconds": 13.8,
   "ends_paired": true,
   "partner": [
    1,

@@ -11,7 +11,8 @@ ten       Statement 6(d): g10 + eps v for random quartics v. Every tetrahedron t
           predicts is solved for by Newton and its plane is tested on a grid of 40000 points.
 partners  Statement 1(b): the last plane at p touches at a second point q. Is it the last plane at q?
 arcs      The passage marked with a dagger after Statement 7, degree 5. Rank of the 10 and of the 9 conditions of its
-          exceptional cases (i) and (ii). Then planes with one contact of random costs: is the reduced fourth-order
+          exceptional cases (i) and (ii). Then candidate planes with one contact of random costs, found by the equations at one
+          point and kept when they lie under the cost at 20000 points (a test, not a proof): is the reduced fourth-order
           coefficient positive, and are the 6 equations of rank 6 in their 7 unknowns there?
 bound     Statement 3, step 3 and step 6: the inequalities for nu(j), in integers, up to j = 200.
 """
@@ -24,7 +25,7 @@ import numpy as np
 from scipy.optimize import minimize
 from scipy.spatial import ConvexHull
 
-from hull import Cost, fibonacci, frame, named, random_coefficients, random_cost, singleton_plane, softest, solve_contacts
+from hull import Cost, fibonacci, frame, named, random_coefficients, random_cost, singletons_on_circle, solve_contacts
 
 rng = np.random.default_rng(11)
 
@@ -221,28 +222,7 @@ def part_arcs():
             return np.array([t[0, 0], t[1, 0], t[0, 1], t[2, 0], t[1, 1], t[3, 0]])
         for _ in range(12):
             e = np.linalg.qr(rng.normal(size=(3, 3)))[0]
-            def at(a):
-                return np.cos(a) * e[0] + np.sin(a) * e[1]
-            a = np.linspace(0, 2 * np.pi, 181)
-            data = [softest(cost, at(x)) for x in a]
-            for i in range(180):
-                (_, k0, t0), (_, k1, t1) = data[i], data[i + 1]
-                if abs(k0 @ k1) < 0.9 or t0 * t1 * np.sign(k0 @ k1) > 0:
-                    continue
-                lo, hi = a[i], a[i + 1]
-                for _ in range(45):
-                    mid = (lo + hi) / 2
-                    _, k, t = softest(cost, at(mid))
-                    if t * np.sign(k @ k0) * t0 > 0:
-                        lo = mid
-                    else:
-                        hi = mid
-                p = at(lo)
-                b = singleton_plane(cost, p)
-                a0 = cost(p[None])[0] - p @ b
-                if (vals - grid @ b - a0).min() < -1e-9:
-                    continue
-                _, u, _ = softest(cost, p)
+            for p, a0, b, u in singletons_on_circle(cost, e, grid, vals):
                 t = taylor(lambda n: value(n) - a0 - n @ b, p, u)
                 quartic.append(t[4, 0] - t[2, 1] ** 2 / (4 * t[0, 2]))
                 x0, h = np.r_[0, 0, 0, a0, b], 1e-5
@@ -251,7 +231,7 @@ def part_arcs():
                 rank.append(np.linalg.svd(jac, compute_uv=False)[5])
     return {"degree": 5, "least singular value of the 10 conditions (500 random points)": min(ten),
             "least singular value of the 9 conditions (500 random points)": min(nine), "costs": 8,
-            "planes_with_one_contact": len(quartic), "largest_residual_of_the_six_equations": checked,
+            "candidate_planes_with_one_contact_that_passed_20000_points": len(quartic), "largest_residual_of_the_six_equations": checked,
             "least_reduced_quartic_coefficient": min(quartic), "least_sixth_singular_value": min(rank)}
 
 

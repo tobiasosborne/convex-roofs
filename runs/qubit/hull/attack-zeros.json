@@ -2,7 +2,7 @@
  "status": "numerical",
  "code": "src/qubit/hull/attack.py",
  "seed": 11,
- "base_commit": "e874ffa",
+ "base_commit": "1a646c9",
  "zeros": {
   "2,1": {
    "bound": 5,

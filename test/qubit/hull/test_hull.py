@@ -9,8 +9,8 @@ import numpy as np
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "src/qubit/hull"))
-from hull import (Cost, anatomy, fibonacci, minima, named, random_cost, roof, sampled_hull,  # noqa: E402
-                  singleton_plane, softest, tetrahedra)
+from hull import (Cost, anatomy, fibonacci, minima, named, random_cost, reduced, roof, sampled_hull,  # noqa: E402
+                  singleton_plane, singletons_on_circle, softest, solve_contacts, tetrahedra)
 
 GRID = fibonacci(2000) @ np.linalg.qr(np.random.default_rng(3).normal(size=(3, 3)))[0]
 
@@ -84,6 +84,48 @@ def test_roof_values():
     assert abs(lo - exact) < 1e-7 and abs(hi - exact) < 1e-7
 
 
+@pytest.mark.parametrize("r", [[0, 0, 0.998], [0, 0, -0.99999], [0.7, -0.5, 0.509]])
+def test_roof_near_the_rim(r):
+    """States outside the hull of the 200 starting points. The first with the cube is the second reader's input."""
+    r = np.array(r)
+    assert np.linalg.norm(r) < 1
+    lo, hi, pts, w = roof(named("cube"), r)
+    assert np.allclose(w @ pts, r, atol=1e-7) and abs(w.sum() - 1) < 1e-7
+    assert lo <= hi + 1e-9 and hi - lo < 1e-7 and hi <= 1 + 1e-9
+    lo, hi, _, _ = roof(Cost({(0, 0, 2): 1.0}), r)
+    assert abs(lo - r[2]**2) < 1e-7 and abs(hi - r[2]**2) < 1e-7
+    if r[0] == 0:                                            # on the axis of f_0, above the tetrahedron's base
+        exact = -(3 / 4)**1.5 * (1 - abs(r[2])) / (1 / 2)
+        lo, hi, _, _ = roof(named("wall:0"), r)
+        assert abs(lo - exact) < 1e-7 and abs(hi - exact) < 1e-7
+
+
+def test_roof_at_the_centre():
+    lo, hi, _, _ = roof(named("cube"), [0, 0, 0])
+    assert abs(lo - 1 / 3) < 1e-7 and abs(hi - 1 / 3) < 1e-7
+
+
+@pytest.mark.parametrize("name", ["wall:0", "wall:0.9", "wall:1.1"])
+def test_four_curves_of_triangles_end_at_a_tetrahedron(name):
+    """Open one contact of a tetrahedron: the plane then touches at exactly the other three."""
+    c = named(name)
+    v = c(GRID)
+    for t in tetrahedra(c, GRID, v):
+        for s in range(4):
+            open_at_s = np.linalg.solve(np.c_[np.ones(4), t["pts"]], -1e-3 * np.eye(4)[s])
+            _, a, b, res = solve_contacts(c, np.delete(t["pts"], s, 0), t["b"] + open_at_s[1:])
+            low = [x - a for _, x in minima(c, b, GRID, v)]
+            assert res < 1e-11 and low[0] > -1e-11 and sum(x < 1e-9 for x in low) == 3
+
+
+def test_one_point_contacts_without_following_a_curve():
+    """-z^2: by Statement 7 the planes with one contact are those of the equator."""
+    c = Cost({(0, 0, 2): -1.0})
+    e = np.linalg.qr(np.random.default_rng(4).normal(size=(3, 3)))[0]
+    found = singletons_on_circle(c, e, GRID, c(GRID))
+    assert len(found) == 2 and all(abs(p[2]) < 1e-8 for p, _, _, _ in found)
+
+
 @pytest.mark.parametrize("r", [[0.1, 0.05, 0.3], [0.6, 0.1, 0.3]])
 def test_a_latitude_becomes_a_rebit(r):
     """Statement 6(b) with a change v without the symmetry of the latitude; error of order eps."""
@@ -126,7 +168,9 @@ def test_sampled_hull_is_a_lower_bound_partition():
 
 
 @pytest.mark.parametrize("bad", [{(1, 0, 0): 1.0}, {(2, 0, 0): 1.0, (0, 2, 0): 1.0, (0, 0, 2): 1.0}, {},
-                                 {(9, 0, 0): 1.0}, {(2, 0, 0): float("nan")}, {(-1, 0, 2): 1.0}])
+                                 {(9, 0, 0): 1.0}, {(2, 0, 0): float("nan")}, {(-1, 0, 2): 1.0},
+                                 {(2.5, 0, 0): 1.0}, {(2, 0): 1.0}, {(2, 0, float("nan")): 1.0},
+                                 {(2, 0, 1): 0.1, (0, 2, 1): 0.1, (0, 0, 3): 0.1, (0, 1, 0): 3.0}])
 def test_refuses(bad):
     with pytest.raises(ValueError):
         Cost(bad)
@@ -135,3 +179,27 @@ def test_refuses(bad):
 def test_roof_refuses_a_pure_state():
     with pytest.raises(ValueError):
         roof(named("cube"), [0, 0, 1])
+
+
+def test_a_small_cost_is_not_affine():
+    c = Cost({(0, 0, 2): 1e-10})
+    assert c.size == 1e-10 and c([0, 0, 1])[0] == 1e-10
+    assert Cost({(0, 0, 2): 1e-10, (0, 0, 1): 1.0, (0, 0, 0): 5.0}).size == 1e-10
+    assert Cost({(2.0, 0, 0): 1.0}).exps.tolist() == [[2, 0, 0]]
+
+
+def test_reduction_modulo_the_sphere():
+    items = [((1, 2, 5), 0.3), ((0, 0, 4), -1.0), ((2, 0, 3), 0.7)]
+    low = reduced(items)
+    assert all(e[2] <= 1 for e in low)
+    a = sum(c * np.prod(GRID**np.array(e), axis=1) for e, c in items)
+    b = sum(float(c) * np.prod(GRID**np.array(e), axis=1) for e, c in low.items())
+    assert np.allclose(a, b, atol=1e-13)
+
+
+@pytest.mark.parametrize("scale", [1e-10, 1e6])
+def test_searches_refuse_a_cost_out_of_scale(scale):
+    c = Cost({(0, 0, 2): scale})
+    for search in (lambda: roof(c, [0, 0, 0.5]), lambda: tetrahedra(c, GRID, c(GRID)), lambda: anatomy(c)):
+        with pytest.raises(ValueError, match="rescale"):
+            search()

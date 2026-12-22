@@ -1,0 +1,74 @@
+[
+ {
+  "cost": "cubic seed 0",
+  "circle_seed": 0,
+  "tetrahedra": 1,
+  "ends_in_survey": 4,
+  "one_point_contacts_seen": 38,
+  "missed_curve_of_triangles": false,
+  "seconds": 19.4
+ },
+ {
+  "cost": "cubic seed 1",
+  "circle_seed": 1,
+  "tetrahedra": 1,
+  "ends_in_survey": 4,
+  "one_point_contacts_seen": 38,
+  "missed_curve_of_triangles": false,
+  "seconds": 19.6
+ },
+ {
+  "cost": "cubic seed 2",
+  "circle_seed": 2,
+  "tetrahedra": 0,
+  "ends_in_survey": 0,
+  "one_point_contacts_seen": 5,
+  "missed_curve_of_triangles": true,
+  "seconds": 9.3
+ },
+ {
+  "cost": "cubic seed 3",
+  "circle_seed": 3,
+  "tetrahedra": 0,
+  "ends_in_survey": 0,
+  "one_point_contacts_seen": 3,
+  "missed_curve_of_triangles": true,
+  "seconds": 6.3
+ },
+ {
+  "cost": "cubic seed 4",
+  "circle_seed": 4,
+  "tetrahedra": 0,
+  "ends_in_survey": 0,
+  "one_point_contacts_seen": 5,
+  "missed_curve_of_triangles": true,
+  "seconds": 7.3
+ },
+ {
+  "cost": "cubic seed 5",
+  "circle_seed": 5,
+  "tetrahedra": 0,
+  "ends_in_survey": 0,
+  "one_point_contacts_seen": 3,
+  "missed_curve_of_triangles": true,
+  "seconds": 6.7
+ },
+ {
+  "cost": "cubic seed 6",
+  "circle_seed": 6,
+  "tetrahedra": 0,
+  "ends_in_survey": 0,
+  "one_point_contacts_seen": 24,
+  "missed_curve_of_triangles": false,
+  "seconds": 7.3
+ },
+ {
+  "cost": "cubic seed 7",
+  "circle_seed": 7,
+  "tetrahedra": 0,
+  "ends_in_survey": 0,
+  "one_point_contacts_seen": 2,
+  "missed_curve_of_triangles": true,
+  "seconds": 0.7
+ }
+]

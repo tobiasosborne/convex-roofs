@@ -111,3 +111,34 @@ number.
    4.5 of Curry, Ghrist and Robinson.
 6. The paragraph after Statement 5 on costs `phi(z)` with `phi` convex.
 7. "At least seven tetrahedra", which uses one exact computation, the rank ten in `exact.py`.
+
+# Round 3 (second reader, GPT-6.2 Sol, 2026-12-22)
+
+Every finding was checked before it went in. The mathematical claims of majors 2, 3, 4 and 7 were recomputed in
+`scratch/second-reader-hull/claims.py`. No finding was found to be wrong. Two offers were not taken in full, and the last two
+rows say why.
+
+| Finding | Verdict | What changed |
+|---|---|---|
+| Dagger passage | Accepted by the reader | Step 4: absolute value, and the moving disc of radius `2 delta_0` that contains a fixed one of radius `delta_0`. QED: the sign of `u` is fixed by `u.u_0 > 0`. The note above the passage and the `status_note` now name the second reader. The rest of the text is unchanged |
+| Major 1, empty contact sets and affine costs | Right. The plane `min f - 1` has no contact | "Nonempty" in Statements 2 and 5(a) and in the last sentence of 1(a). "Nonzero gap" before Statement 3. The row of Statement 7 in the circle table treats the affine cost separately |
+| Major 2, entropy in 2x3 | Right. On 1000 random states of the support the smaller eigenvalue is `\|beta\|^2/2` to 3e-16. The entropy `h_2((1-z)/4)` is strictly concave in `z`. At the centre the poles cost 0.5 and the equator 0.811 | "Two qubits" added, and the counterexample in three sentences |
+| Major 3, four triangle branches at a tetrahedron | Right. With `k = 4` in Statement 6, step 4, the four values `m_i` are coordinates for the planes, and by step 3 a plane is under `f` exactly when all are nonnegative. Tested at the tetrahedra of `f_0`, `f_0.9`, `f_1.1` and at the regular one of `-xyz`: when one contact is opened, the plane touches at exactly the other three, for all four choices | The sketch after Statement 5 says what is proved and what is a guess. The count of ends after Statement 7 is conditional on the sketch. New test |
+| Major 4, prior work | Right. For `z^2` the hulls are discs. For `-(1-z)^(3/4)` the quotient at the north pole is `(1-z)^(-1/4)`, unbounded. Theorem 1.1 of Ranestad and Sturmfels read again in `refs/` | Both paragraphs rewritten |
+| Major 5, `roof` near the rim | Right, reproduced | The two ends of the diameter through `r` are among the starting points, so the first linear programme always has a solution. Its status is checked before its dual values are used. Tests with the reader's input, two more states near the rim, and the centre |
+| Major 6, validation of a cost | Right, reproduced both ways | Exponents that are not integers are refused. "Affine on the sphere" is decided exactly, by reducing with `z^2 = 1 - x^2 - y^2` in fractions, so `1e-10 z^2` is accepted. The searches have absolute tolerances. So `roof`, `tetrahedra` and `anatomy` refuse, with another message, a cost whose largest coefficient that is not affine is outside `1e-3` to `1e3`. Tests for each |
+| Major 7, two missing definitions | Right. The expansion of `-xyz` was checked in sympy | Points at infinity and their multiplicities are defined before B1 and used in Statement 3, step 3. Statement 4, step 5, multiplies out `-xyz` and no longer uses harmonic cubics |
+| Statement 3, `k = 1`; Rhie | Right. Rhie's abstract calls `n = 2` and `n = 3` known | Both added |
+| Statement 5, step 4 | Right | The affine costs are named for `D = 2` too, and the choice among the six turns is spelled out |
+| Statement 6(b) | Right | `epsilon` tends to 0 from above |
+| Statement 7, `-z^2` | Right | The planes are written out, with the reason why they are last planes, also on the rim |
+| Labels of the numerical results | Right | The cube: lower hulls of lifted corners. A finite `epsilon` was tried for `g_10` only. "299 candidate planes ... passed a test at 20000 points", also in `attack.py` and `attack-arcs.json` |
+| `exact.py` | Right | No `nsimplify`: the ten points are elements of the field, and vanishing and rank are computed there. The signs of `phi''` follow from inequalities between fractions |
+| Survey counts without a run file | Right | `survey.py direct:...` is a new search, with its output in `direct.json`. It gives the same counts as the first reviewer: 25 of 30 cubics, 10 of 10 quartics, quartic seed 22. The sentence that the numbers of tetrahedra agreed with the reviewer's own search has no run file and has left the node |
+| Elementary: implicit function theorem, affine independence, countably many solids | Right | One sentence each |
+| From the Book: values at the ten zeros | Right, and better | The interpolation by hand replaces the computed rank and shows that cubic `v` suffice. `exact.py` keeps the rank as a check, for cubics and quartics |
+| From the Book: the singleton curve without Sard's theorem | Right (the determinant is `24 (d - c^2/(4A))` times the shift) | Not put into the passage, whose accepted text was to be kept. One sentence in "Is this the natural form?" |
+| Sedykh, Table 2 | Not confirmed | The text could not be read: ResearchGate and Math-Net refuse automated access (403), the journal's page answers 402, and searches found no other copy. The present wording stays, and Table 2 is not cited. Nothing was added to `refs/` |
+
+**Numbers.** `exact.py`, all parts of `attack.py` and the whole survey were rerun with the changed code. No number quoted in
+the node changed. New files: `direct.json` and its parts `part-direct-*.json`. The suite has 38 tests.

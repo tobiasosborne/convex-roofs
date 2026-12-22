@@ -1,0 +1,56 @@
+[
+ {
+  "cost": "quartic seed 18",
+  "circle_seed": 18,
+  "tetrahedra": 0,
+  "ends_in_survey": 0,
+  "one_point_contacts_seen": 2,
+  "missed_curve_of_triangles": true,
+  "seconds": 0.4
+ },
+ {
+  "cost": "quartic seed 19",
+  "circle_seed": 19,
+  "tetrahedra": 1,
+  "ends_in_survey": 4,
+  "one_point_contacts_seen": 34,
+  "missed_curve_of_triangles": false,
+  "seconds": 16.8
+ },
+ {
+  "cost": "quartic seed 20",
+  "circle_seed": 20,
+  "tetrahedra": 0,
+  "ends_in_survey": 0,
+  "one_point_contacts_seen": 2,
+  "missed_curve_of_triangles": true,
+  "seconds": 0.5
+ },
+ {
+  "cost": "quartic seed 21",
+  "circle_seed": 21,
+  "tetrahedra": 0,
+  "ends_in_survey": 0,
+  "one_point_contacts_seen": 9,
+  "missed_curve_of_triangles": true,
+  "seconds": 6.4
+ },
+ {
+  "cost": "quartic seed 22",
+  "circle_seed": 22,
+  "tetrahedra": 1,
+  "ends_in_survey": 4,
+  "one_point_contacts_seen": 2,
+  "missed_curve_of_triangles": true,
+  "seconds": 12.0
+ },
+ {
+  "cost": "quartic seed 23",
+  "circle_seed": 23,
+  "tetrahedra": 1,
+  "ends_in_survey": 4,
+  "one_point_contacts_seen": 41,
+  "missed_curve_of_triangles": false,
+  "seconds": 20.6
+ }
+]

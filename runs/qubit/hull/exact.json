@@ -1,13 +1,16 @@
 {
  "code": "src/qubit/hull/exact.py",
- "base_commit": "908679e",
+ "base_commit": "c27a8d9",
  "seed": 5,
  "exact": {
   "g10_is_a_squared_modulus": true,
+  "the_ten_points_are_on_the_sphere_and_different": true,
   "g10_vanishes_at_ten_points": true,
+  "cubics_take_any_values_at_the_ten_zeros": true,
   "quartics_take_any_values_at_the_ten_zeros": true,
   "minus_xyz_about_a_threefold_axis": true,
   "tangent_height_root": true,
+  "phi_second_derivative": true,
   "phi_second_derivative_positive_at_both_ends": true
  },
  "numerical": {

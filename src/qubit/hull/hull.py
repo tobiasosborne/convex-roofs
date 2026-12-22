@@ -4,9 +4,14 @@ Library for the node qb-hull. A cost is a real polynomial in (x,y,z) on the unit
 {(i,j,k): coefficient}. The code finds the tetrahedra of the hull, follows the families of triangles
 that leave their faces, and follows the curves of one-point contacts between the ends of those
 families. Everything here is floating point: results are numerical, not certified.
-Domain: polynomials of degree 1 to 8 with finite real coefficients, not affine on the sphere.
+Domain: polynomials of degree 1 to 8 with finite real coefficients, not affine on the sphere (decided exactly).
+The searches use absolute tolerances. So tetrahedra, anatomy and roof also refuse a cost whose largest
+coefficient that is not affine (Cost.size) lies outside 1e-3 to 1e3: multiply such a cost by a number first.
 Tests: nice -n 10 bin/light -- .venv/bin/python -B -m pytest -p no:cacheprovider test/qubit/hull
 """
+from fractions import Fraction
+from math import comb
+
 import numpy as np
 from scipy.spatial import ConvexHull
 
@@ -15,19 +20,20 @@ class Cost:
     """Polynomial on the sphere with value, gradient, Hessian and third derivative in R^3."""
 
     def __init__(self, coeffs):
+        for e in coeffs:
+            if len(e) != 3 or not all(float(a).is_integer() for a in e):
+                raise ValueError("exponents must be three nonnegative integers of total degree 1 to 8")
         items = [(tuple(int(a) for a in e), float(c)) for e, c in coeffs.items() if c != 0]
         if not items or not all(np.isfinite(c) for _, c in items):
             raise ValueError("need finite real coefficients, not all zero")
         self.exps = np.array([e for e, _ in items])
         self.c = np.array([c for _, c in items])
-        if self.exps.min() < 0 or self.exps.shape[1] != 3 or not 1 <= self.exps.sum(1).max() <= 8:
+        if self.exps.min() < 0 or not 1 <= self.exps.sum(1).max() <= 8:
             raise ValueError("exponents must be three nonnegative integers of total degree 1 to 8")
         self.degree = int(self.exps.sum(1).max())
         self._tables = {}
-        p = fibonacci(400)
-        v = self(p)
-        a = np.c_[np.ones(len(p)), p]
-        if np.abs(a @ np.linalg.lstsq(a, v, rcond=None)[0] - v).max() < 1e-9 * (1 + np.abs(v).max()):
+        self.size = float(max((abs(c) for e, c in reduced(items).items() if sum(e) > 1), default=0))
+        if self.size == 0:
             raise ValueError("the cost is affine on the sphere: the whole sphere is one contact set")
 
     def _table(self, order):
@@ -65,6 +71,25 @@ class Cost:
         xx, yy, zz, xy, xz, yz = (self.d(n, o, pw) for o in
                                   ((2, 0, 0), (0, 2, 0), (0, 0, 2), (1, 1, 0), (1, 0, 1), (0, 1, 1)))
         return np.stack([np.stack([xx, xy, xz], -1), np.stack([xy, yy, yz], -1), np.stack([xz, yz, zz], -1)], -2)
+
+
+def reduced(items):
+    """The same function on the sphere in the basis x^i y^j z^k, k <= 1, by z^2 = 1 - x^2 - y^2.
+
+    Exact: a float is a fraction. The cost is affine on the sphere exactly when all terms of degree 2 or more vanish."""
+    out = {}
+    for (i, j, k), c in items:
+        m = k // 2
+        for a in range(m + 1):
+            for b in range(m - a + 1):
+                e = (i + 2 * a, j + 2 * b, k % 2)
+                out[e] = out.get(e, 0) + Fraction(c) * (-1) ** (a + b) * comb(m, a) * comb(m - a, b)
+    return out
+
+
+def check_size(cost):
+    if not 1e-3 <= cost.size <= 1e3:
+        raise ValueError("the tolerances are absolute: rescale the cost so that its size is between 1e-3 and 1e3")
 
 
 def fibonacci(count):
@@ -202,6 +227,7 @@ def sampled_hull(cost, grid):
 
 def tetrahedra(cost, grid, vals, spread=5.0, tol=1e-9):
     """Flat solids of the hull: contact sets of at least four points not in a plane."""
+    check_size(cost)
     sim, slopes = sampled_hull(cost, grid)
     h = np.sqrt(4 * np.pi / len(grid))
     q = grid[sim]
@@ -334,8 +360,8 @@ def singleton_plane(cost, p):
     return g - (g @ p) * p - w * p
 
 
-def follow_singletons(cost, p, b, grid, vals, step=0.03, limit=1500):
-    """Follow f'''+f' = 0 (along the softest direction) from the end of a triangle family."""
+def follow_singletons(cost, p, b, grid, vals, step=0.03, limit=1500, trail=None):
+    """Follow f'''+f' = 0 (along the softest direction) from the end of a triangle family. A list trail gets the points."""
     def h(q, k0):
         w, k, t = softest(cost, q)
         return t if k @ k0 > 0 else -t
@@ -370,10 +396,48 @@ def follow_singletons(cost, p, b, grid, vals, step=0.03, limit=1500):
         k = softest(cost, q)[1]
         k0 = k if k @ k0 > 0 else -k
         p, tan = q, nt
+        if trail is not None:
+            trail.append(p)
         v, x = height(p)
         if it > 2 and v < 0:
             return p, x
     return None
+
+
+def singletons_on_circle(cost, e, grid, vals):
+    """Candidate one-point contacts on the great circle through the rows e[0], e[1], without following any curve.
+
+    Where f''' + f' along the softest direction changes sign, the plane with zero curvature there is kept when it
+    lies under the cost on the grid (tolerance 1e-9). Returns (p, a, b, softest direction)."""
+    def at(a):
+        return np.cos(a) * e[0] + np.sin(a) * e[1]
+    a, out = np.linspace(0, 2 * np.pi, 181), []
+    data = [softest(cost, at(x)) for x in a]
+    for i in range(180):
+        (_, k0, t0), (_, k1, t1) = data[i], data[i + 1]
+        if abs(k0 @ k1) < 0.9 or t0 * t1 * np.sign(k0 @ k1) > 0:
+            continue
+        lo, hi = a[i], a[i + 1]
+        for _ in range(45):
+            mid = (lo + hi) / 2
+            _, k, t = softest(cost, at(mid))
+            if t * np.sign(k @ k0) * t0 > 0:
+                lo = mid
+            else:
+                hi = mid
+        p = at(lo)
+        b = singleton_plane(cost, p)
+        a0 = cost(p[None])[0] - p @ b
+        if (vals - grid @ b - a0).min() >= -1e-9:
+            out.append((p, a0, b, softest(cost, p)[1]))
+    return out
+
+
+def open_triangle(cost, p, q):
+    """Three contacts near the end of a triangle family where two contacts merge at p, q being the third."""
+    k = softest(cost, p)[1]
+    tri = np.array([unit(p + 0.03 * k), unit(p - 0.03 * k), q])
+    return solve_contacts(cost, tri, singleton_plane(cost, p), (np.r_[k, -k, np.zeros(6)], 0.06))
 
 
 def unit(v):
@@ -431,10 +495,7 @@ def anatomy(cost, count=2000, seed=0, singletons=True):
         j = nearest(*r)
         if j is None:                                 # an end no tetrahedron led to: open a triangle there
             p, q = r
-            k = softest(cost, p)[1]
-            tri = np.array([unit(p + 0.03 * k), unit(p - 0.03 * k), q])
-            tri, _, b, res = solve_contacts(cost, tri, singleton_plane(cost, p),
-                                            (np.r_[k, -k, np.zeros(6)], 0.06))
+            tri, _, b, res = open_triangle(cost, p, q)
             if res > 1e-10:
                 trouble.append(("loose end", res))
                 continue
@@ -479,17 +540,22 @@ def roof(cost, r, grid=None, tol=1e-9, rounds=60):
     """R_f(r) for |r| < 1 by cutting planes: the best affine function under f, with its contacts.
 
     The linear programme sees finitely many sphere points; after each round the lowest points of the gap are
-    added. Returns (lower, upper, points, weights): the shifted plane and a law on sphere points of mean r.
+    added. It starts from 200 points and the two ends of the diameter through r, whose hull contains r.
+    Returns (lower, upper, points, weights): the shifted plane and a law on sphere points of mean r.
     """
     from scipy.optimize import linprog
     r = np.asarray(r, float)
     if r.shape != (3,) or not np.linalg.norm(r) < 1:
         raise ValueError("the state must be an interior point of the ball")
+    check_size(cost)
     fine = fibonacci(2000) if grid is None else grid
     vals = cost(fine)
-    pts = fibonacci(200)
+    axis = unit(r) if r.any() else np.array([0.0, 0.0, 1.0])
+    pts = np.vstack([axis, -axis, fibonacci(200)])
     for _ in range(rounds):
         s = linprog(cost(pts), A_eq=np.vstack([np.ones(len(pts)), pts.T]), b_eq=np.r_[1, r], method="highs")
+        if s.status != 0:
+            raise RuntimeError(f"the linear programme failed: {s.message}")
         a, b = s.eqlin.marginals[0], s.eqlin.marginals[1:]
         m = minima(cost, b, fine, vals)
         low = m[0][1] - a

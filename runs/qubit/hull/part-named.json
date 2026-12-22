@@ -12,7 +12,7 @@
   "share_of_ball": 0.07753062591868952,
   "trouble": [],
   "links_seen_from_both_sides": true,
-  "seconds": 9.3
+  "seconds": 10.9
  },
  {
   "cost": "wall:0.9",
@@ -27,7 +27,7 @@
   "share_of_ball": 0.18709364714870855,
   "trouble": [],
   "links_seen_from_both_sides": true,
-  "seconds": 11.0
+  "seconds": 9.4
  },
  {
   "cost": "wall:1.1",
@@ -43,7 +43,7 @@
   "share_of_ball": 0.1750118123183349,
   "trouble": [],
   "links_seen_from_both_sides": true,
-  "seconds": 13.8
+  "seconds": 9.2
  },
  {
   "cost": "xyz",
@@ -61,6 +61,6 @@
   "share_of_ball": 0.12274999172757506,
   "trouble": [],
   "links_seen_from_both_sides": true,
-  "seconds": 14.8
+  "seconds": 13.6
  }
 ]

@@ -2,7 +2,7 @@
  "status": "numerical",
  "code": "src/qubit/hull/attack.py",
  "seed": 11,
- "base_commit": "e874ffa",
+ "base_commit": "1a646c9",
  "jets": {
   "degree 4, 5 points: least": 0.00021031691670347864,
   "degree 4, 5 points, 4 on a circle: least": 1.1271802835335763e-06,

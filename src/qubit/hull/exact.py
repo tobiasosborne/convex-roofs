@@ -1,12 +1,13 @@
 """Do the closed forms of qb-hull hold exactly, and how are the ten and the eight contacts cut?
 
 Command: nice -n 10 bin/light -- .venv/bin/python -B src/qubit/hull/exact.py
-Writes runs/qubit/hull/exact.json. Entries under "exact" are proved identities in sympy (algebraic numbers);
-entries under "numerical" are floating point (seed 5).
+Writes runs/qubit/hull/exact.json. Entries under "exact" are proved: identities in sympy, arithmetic in the field
+Q(sqrt 13, sqrt 3), inequalities between fractions. No floating-point number enters them. Entries under "numerical" are floating point (seed 5).
 """
 import json
 import subprocess
 from collections import Counter
+from fractions import Fraction
 from pathlib import Path
 
 import numpy as np
@@ -38,12 +39,24 @@ for r, sg in ((R(1, 2), -1), ((s13 - 1) / 4, -1), ((s13 + 1) / 4, 1)):
         n = [2 * r / (1 + r**2) * sg * sp.cos(2 * sp.pi * k / 3), 2 * r / (1 + r**2) * sg * sp.sin(2 * sp.pi * k / 3),
              (1 - r**2) / (1 + r**2)]
         zeros.append(tuple(sp.radsimp(sp.simplify(c)) for c in n))
-out["g10_vanishes_at_ten_points"] = all(sp.simplify(g10.subs(dict(zip((x, y, z), n)))) == 0 for n in zeros)
-mons = [x**i * y**j * z**k for k in (0, 1) for i in range(5) for j in range(5) if i + j + k <= 4]
-rows = [[sp.nsimplify(sp.radsimp(sp.expand(m.subs(dict(zip((x, y, z), n)))))) for m in mons] for n in zeros]
 K = sp.QQ.algebraic_field(s13, s3)
-out["quartics_take_any_values_at_the_ten_zeros"] = int(
-    DomainMatrix([[K.from_sympy(e) for e in row] for row in rows], (10, len(mons)), K).rank()) == 10
+inK = [[K.from_sympy(a) for a in n] for n in zeros]
+
+
+def at(terms, n):
+    v = K.zero
+    for (i, j, k), a in terms:
+        v += K.from_sympy(a) * n[0]**i * n[1]**j * n[2]**k
+    return v
+
+
+out["the_ten_points_are_on_the_sphere_and_different"] = len({tuple(n) for n in inK}) == 10 and all(
+    n[0]**2 + n[1]**2 + n[2]**2 == K.one for n in inK)
+out["g10_vanishes_at_ten_points"] = all(at(sp.Poly(g10, x, y, z).terms(), n) == K.zero for n in inK)
+for d, name in ((3, "cubics"), (4, "quartics")):
+    mons = [(i, j, k) for k in (0, 1) for i in range(d + 1) for j in range(d + 1) if i + j + k <= d]
+    rows = [[at([(m, sp.S(1))], n) for m in mons] for n in inK]
+    out[f"{name}_take_any_values_at_the_ten_zeros"] = int(DomainMatrix(rows, (10, len(mons)), K).rank()) == 10
 
 # -xyz about the axis c = (1,1,1)/sqrt3
 c = sp.Matrix([1, 1, 1]) / s3
@@ -57,8 +70,18 @@ ts = -(1 + 2 * sp.sqrt(6)) / 6
 phi = (3 * t - 5 * t**3) / (6 * s3) - (1 - t**2)**R(3, 2) / (3 * sp.sqrt(6))
 gap = (phi.subs(t, ts) - phi.subs(t, -1)) - sp.diff(phi, t).subs(t, ts) * (ts + 1)
 out["tangent_height_root"] = sp.expand(36 * ts**2 + 12 * ts - 23) == 0 and sp.simplify(gap) == 0
-out["phi_second_derivative_positive_at_both_ends"] = bool(
-    sp.diff(phi, t, 2).subs(t, ts).evalf(30) > 0 and sp.diff(phi, t, 2).subs(t, -R(1, 3)).evalf(30) > 0)
+# phi'' at t = -s is 5 s/sqrt3 - (2 s^2 - 1)/(sqrt6 sqrt(1 - s^2)). At s = 1/3 both terms are positive. At s = -ts, with
+# fractions: 49/20 > sqrt6 > 22/9 bounds s, then the first term is above 14/5 and the second below 5/2.
+s = sp.Symbol("s", positive=True)
+out["phi_second_derivative"] = sp.simplify(sp.diff(phi, t, 2).subs(t, -s) - 5 * s / s3
+                                           + (2 * s**2 - 1) / (sp.sqrt(6) * sp.sqrt(1 - s**2))) == 0
+F = Fraction
+lo6, hi6 = F(22, 9), F(49, 20)
+lo, hi = (1 + 2 * lo6) / 6, (1 + 2 * hi6) / 6
+out["phi_second_derivative_positive_at_both_ends"] = (
+    2 * F(1, 9) < 1 and lo6**2 < 6 < hi6**2 and lo > F(98, 100) and hi < F(984, 1000)
+    and 1 - hi**2 > F(17, 100)**2 and (5 * lo)**2 > 3 * F(14, 5)**2
+    and 2 * hi**2 - 1 < 1 and 6 * F(17, 100)**2 * F(5, 2)**2 > 1)
 assert all(out.values()), out
 
 rng = np.random.default_rng(5)

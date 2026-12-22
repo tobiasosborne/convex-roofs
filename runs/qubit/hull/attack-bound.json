@@ -2,7 +2,7 @@
  "status": "exact integers",
  "code": "src/qubit/hull/attack.py",
  "seed": 11,
- "base_commit": "7dca938",
+ "base_commit": "1a646c9",
  "bound": {
   "pairs": true,
   "real_factors": true,
