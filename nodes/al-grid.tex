@@ -1,4 +1,4 @@
-\nodehead{al-grid}{A grid of rays brackets the roof}{draft}
+\nodehead{al-grid}{A grid of rays brackets the roof}{accepted}
   {Dictionary entries on support, pure states, distance, oscillation and modulus, ensemble measures,
   convex roof, witness, certified interval; \texttt{rf-duality}, Statement~1(b),(c) (a law of mean
   $\sigma$ lives on the rays of $\supp\sigma$; the roof is attained) and Statement~3(d) (only in the
@@ -22,7 +22,8 @@ $V$. (For $r=1$ there is one ray and everything is trivial.)}
 \hyp{H3}{A \emph{grid} is a finite set $G=\{P_1,\dots,P_n\}$ of rays of $V$; write $f_i=f(P_i)$
 and $M_G=\max_if_i$. A number $h\ge0$ is a \emph{covering radius} of $G$ if every ray $P$ of $V$
 has $\operatorname{dist}(P,P_i)\le h$ for some $i$. (The least such $h$ exists; any larger number is
-also a covering radius.)}
+also a covering radius. Radii above $1$ are replaced by $1$, the
+largest distance.)}
 
 \paragraph{The grid programme and its dual.} The grid programme at $\rho$ is
 \[
@@ -81,8 +82,10 @@ $\abs{\sin s}$. For a qubit it runs once around a great circle of the Bloch sphe
 Necessarily $\kappa_f\ge0$: the curve returns to the same ray at $s=\pi$, so the derivative of the
 function at $s=\pi$ equals that at $s=0$ and its second derivative cannot be negative throughout.}
 
-So the width of the bracket is $O(m_f(h))$ for every continuous cost, $O(h)$ for a Lipschitz cost
-and $O(h^2)$ for a cost that is twice differentiable along great circles. As $h\to0$ the constant
+So the width of the bracket is $O(m_f(h))$ for every continuous cost (this uses $h=O(m_f(h))$ for a
+nonconstant cost: a chain of $\lceil(\pi/2)/\arcsin h\rceil$ steps of size at most $h$ joins any two rays,
+so $\osc f$ is at most that many times $m_f(h)$; a constant cost has $b_*=0$), $O(h)$ for a Lipschitz cost
+and $O(h^2)$ for a cost satisfying H4. As $h\to0$ the constant
 $b_*$ has limit superior at most $(\max f-\roof_f(\rho))/\lambda_{\min}\le\osc f/\lambda_{\min}$; the
 last is the bound that \texttt{rf-duality}, Statement~3(d), proves for the optimal witnesses of the
 roof itself, $\norm{MI_V-H}_{\rm op}\le\osc f/\lambda_{\min}$, and shows to be sharp.
@@ -127,7 +130,9 @@ Statement~3(a).
 \end{itemize}
 Nothing else needs certification: $L$ is a valid lower bound for every $H$, optimal or not, and the
 cover $\{Q_j\}$ may differ from the grid of the programme. Statement~2 is only the guarantee that,
-when $h^2<\lambda_{\min}$ and $H$ is the optimal dual, $L$ is within $m_f(h)+hb_*$ of $U$.
+when $h^2<\lambda_{\min}$, $H$ is the optimal dual, the cover is the grid itself and $b=\osc y_H$, $L$ is
+within $m_f(h)+hb_*$ of $U$. With $b=\sqrt2\,\norm{H-(\Tr H/r)I_V}_2$, which is at most
+$\sqrt{r/2}\,\osc y_H$, the term $hb_*$ is multiplied by at most $\sqrt{r/2}$.
 
 \begin{statement}[4. A grid with a proved covering radius, for every $r$]
 Fix an orthonormal basis of $V$ and $\delta>0$, and let $A=\lceil1/\delta\rceil$. For each
@@ -137,8 +142,8 @@ at most $r(2A+1)^{2r-2}$ rays and covering radius $h=\delta\sqrt{(r-1)/2}$. More
 box of side $\delta'$ in the real and imaginary parts of the coordinates $u_j$ ($j\ne k$) of chart
 $k$ has centre $u^c$, every ray $u$ in the box with $\abs{u_j}\le1$ is within
 $\delta'\sqrt{(r-1)/2}$ of the ray of $u^c$; boxes covering the square $[-1,1]^{2r-2}$ of each chart
-cover all rays. In the fixed basis the grid rays have Gaussian-rational vectors, so their projectors
-have Gaussian-rational entries in that basis.
+cover all rays. If $\delta$ is rational, the grid rays have Gaussian-rational
+vectors in the fixed basis, so their projectors have Gaussian-rational entries in that basis.
 \end{statement}
 
 \begin{statement}[5. The hypothesis $h^2<\lambda_{\min}$ cannot be dropped]
@@ -153,7 +158,7 @@ $h^2=\lambda_{\min}$, the denominator vanishes, and for $f=y_Z^2$ the gap $U-\ro
 $\osc f$, the largest gap any upper bound $U\le\max f$ can have.
 
 What fails here is the formula, not a theorem: for $h^2>\lambda_{\min}$ the denominator is negative
-and the ``lower end'' is not a lower bound. Statement~3(a) needs no condition on $h$ and stays valid.
+and the ``lower end'' need not be a lower bound. Statement~3(a) needs no condition on $h$ and stays valid.
 \end{statement}
 
 \begin{proof}
@@ -326,8 +331,10 @@ Everything is on $V=\supp\rho$: the grid consists of rays of $V$, the covering r
 among rays of $V$, and $\lambda_{\min}$ is the least eigenvalue on $V$. Nothing is lost, since every
 ensemble of $\rho$ uses only rays of $V$ (\texttt{rf-duality}, first statement). A grid of the ambient
 space does not do: generically none of its rays lies in $V$ (the programme is then infeasible), and in
-the ambient space the least eigenvalue is $0$, so H3's condition fails. In practice one needs an exact
-basis of $V$ (exact kernel of a rational $\rho$). If $\rho$ is full rank but nearly singular, the
+the ambient space the least eigenvalue is $0$, so $h^2<\lambda_{\min}$ fails. In practice one needs an exact
+basis of $V$ (exact kernel of a rational $\rho$). The basis in Statement~4 must be orthonormal, and an
+orthonormal basis of $V$ can need square roots even when $\rho$ is rational (example: $V$ spanned by
+$(1,1,0)$ and $(0,0,1)$); the exact check must then carry them. If $\rho$ is full rank but nearly singular, the
 constant $1/(\lambda_{\min}-h^2)$ is large. One option is to run the programme at a nearby state
 $\rho'$ of smaller support or larger least eigenvalue and pay
 $K_f\norm{\sqrt{\rho'}-\sqrt\rho}_2$ on each end, with $K_f=\osc f+\operatorname{Lip}(f)$, by
@@ -338,7 +345,7 @@ this needs $f$ Lipschitz).
 \begin{remark}[Cheap improvements, and what is not established]
 Compared with the plan's form, the node gains four things at no cost: $\osc f$ becomes $M_G-U$; for
 an actual dual matrix one uses its actual steepness $\osc y_H$ (Statement~3) rather than the a priori
-$b_*$; for costs that are twice differentiable along great circles the error is $O(h^2)$, not $O(h)$
+$b_*$; for a cost satisfying H4 the error is $O(h^2)$, not $O(h)$
 (Statement~2(d)); and the certifying cover can be finer only where it matters. Indeed, Statement~3
 lets the cover $\{Q_j\}$ be chosen after $H$ is known, so a branch-and-bound over the boxes of
 Statement~4 refines only the boxes where $f(Q_j)-y_H(Q_j)$ is within the error of its least value.
@@ -353,15 +360,17 @@ the bound on $b_*$ is not shown sharp); (ii) whether some bound on $U-\roof_f(\r
 $0$ with $h$, uniformly in $\lambda_{\min}$, holds for every feasible grid programme (Statement~5
 only shows that the formula of Statement~2 fails, at $h=1/\sqrt2$); (iii) for $r\ge3$, whether the
 sufficient condition $\lambda_{\rm low}(\sigma)>h^2$ of Statement~1 is close to necessary.
-The number of rays needed for covering radius $h$ grows like $h^{-(2r-2)}$, the real dimension of the
-set of rays; Statement~4 gives $r(2\lceil h^{-1}\sqrt{(r-1)/2}\,\rceil+1)^{2r-2}$. No claim is made
+Every grid with covering radius $h\le1$ has at least $h^{-(2r-2)}$ rays: the rays within $h$ of a fixed
+one have probability $h^{2r-2}$ under $\nu$ (for a uniformly random ray $\Tr(PP_i)\ge1-h^2$ has
+probability $(h^2)^{r-1}$), and these sets must cover everything. Statement~4 gives, up to a factor
+depending on $r$, the same power: $r(2\lceil h^{-1}\sqrt{(r-1)/2}\,\rceil+1)^{2r-2}$ rays suffice. No claim is made
 about speed in $r$.
 \end{remark}
 
 \begin{remark}[Closest prior results]
 Carrijo, Cardoso and Avelar (2021; arXiv:2007.13818, local copy in \texttt{refs/}),
-p.~3, Eq.~(4), and p.~4, Eqs.~(5)--(6), write the dual of the roof as a linear semi-infinite
-programme, list discretisation among the solution methods (p.~3, Sec.~III.B), and use a central
+p.~2, Eq.~(4), p.~3, Eq.~(5), and p.~4, Eq.~(6), write the dual of the roof as a linear semi-infinite
+programme (finitely many unknowns, infinitely many linear inequalities), list discretisation among the solution methods (p.~3, Sec.~III.B), and use a central
 cutting-plane algorithm that returns lower bounds at dual-feasible points; feasibility of a dual
 point there requires the global minimum of the adjusted cost over all rays (Step~2 of their
 algorithm, p.~4), which they compute by a numerical global search (MATLAB's GlobalSearch).
@@ -410,7 +419,7 @@ $\kappa_f=16$ from $(y^2)''=2y'^2+2yy''$ with $\abs{y'}\le\osc y_A$, $\abs{y''}\
   \InputIfFileExists{../runs/al-grid/al-grid-summary.txt}{}{%
     \input{../../runs/al-grid/al-grid-summary.txt}}}
 \par\endgroup
-\noindent The fitted orders confirm the proved rates: the widths $\roof_f-L$ of Statements~2(c) and 3(a)
+\noindent The fitted orders are consistent with the proved rates: the widths $\roof_f-L$ of Statements~2(c) and 3(a)
 decrease like $h$, and those of 2(d) and the smooth form of 3(a) like $h^2$. The grid value $U$
 converges much faster than any proved lower end (fitted orders between about $3$ and $4$; the
 optimal ensembles here lie on a circle of the Bloch sphere, which a grid approaches at distance of

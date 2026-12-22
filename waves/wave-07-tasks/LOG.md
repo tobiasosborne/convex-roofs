@@ -5,7 +5,7 @@ All delegates: Claude Opus 5.6 through `delegate_task`, shared checkout.
 | sent | job | effort | result | landed |
 |---|---|---|---|---|
 | 09:35 | review `rf-fisher` r2 (final) | high | running | |
-| 09:35 | review `al-grid` r1 | high | running | |
+| 09:35 | review `al-grid` r1 | high | ACCEPT 09:38; two sentences false as written, neither used in a proof | accepted, minors applied |
 | 09:35 | review `bo-toeplitz` r1 | high | running | |
 | 09:35 | review `al-entropic` r1 | high | running | |
 | 09:35 | review `al-flow` r1 | high | running | |
