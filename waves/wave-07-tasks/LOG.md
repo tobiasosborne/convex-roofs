@@ -46,3 +46,5 @@ All delegates: Claude Opus 5.6 through `delegate_task`, shared checkout.
 | 10:17 | review `an-smoothed-ef` r1 (fresh reviewer; stays draft) | high | running | |
 | 10:17 | author: `al-race`, revision after r1 (fresh worker) | high | running | |
 | 10:19 | review `qb-hull` r1 (vital; fresh reviewer; stays draft) | high | running | |
+| 10:21 | author: `fd-field`, the assembly of the central theorem (no new mathematics) | high | running | |
+| 10:21 | author: `bo-holevo` and `bo-dictionary` | high | running | |
