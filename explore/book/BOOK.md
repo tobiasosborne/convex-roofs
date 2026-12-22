@@ -3,15 +3,16 @@ title: "Short proofs about convex roofs"
 subtitle: "One definition and nine theorems, with short proofs"
 pagetitle: "Short proofs about roofs"
 docnumber: "CR 11"
-version: "0.2"
+version: "0.3"
 date: "2026-12-22 (notes; nothing here is accepted)"
 ---
 
 A mixed state can be prepared by drawing pure states at random, in many ways. If each pure state has a
 cost, the *convex roof* is the least average cost over all preparations. This document collects the
 shortest proofs we found about it in one afternoon. They were written by Claude Opus 5.6 and
-refereed by another copy of the same model (`reviews/book-notes.md`; its corrections are applied). **No node of the project depends on them, none is accepted,
-and no literature search was made.** Where we recall a source without having opened it, we say so. The
+refereed by another copy of the same model (`reviews/book-notes.md`; its corrections are applied). **No node of the project depends on them and none is accepted.** A first literature search of one hour
+(`prior-work-A.md`, `prior-work-B.md`) found several of them in print, and we say so at each place. "Not found" below means not
+found in that search. The
 details, the numerical tests and the failed attempts are in the topic files of `explore/book/`.
 
 ## The definition
@@ -85,6 +86,11 @@ conditions. If $s\ge2$, then $s^2>3$ and $\sigma$ could be moved both ways. So $
 multiple of $\sigma$ that leaves a positive matrix. The rank drops by one and the means of the rest are unchanged.
 Repeat. ∎
 
+*Known.* The decomposition into states with two given means is in Léka and Petz (2013, proof of Theorem 3.1) and in Weis and
+Shirokov (arXiv:2003.14302, Corollary 11), with the same argument about faces. The count $r$ follows from Fillmore's theorem on
+matrices of trace zero. For two arbitrary continuous functions we found no source. A paper of Crabb and Jaworowski (2009) on
+theorems of Kakutani and Dyson must be read before anything is claimed.
+
 ## Two urns
 
 Let the cost be a sum of squares, $f=\sum_k\langle A_k\rangle^2$. (Every cost of degree two in $|\psi\rangle\langle\psi|$ is one, up to a
@@ -127,7 +133,7 @@ $(|y_+\rangle^{\otimes N}+|y_-\rangle^{\otimes N})/\sqrt2$, $N\ge3$, has density
 roof over complex amplitudes.
 
 *Known.* The nearest condensate is the idea of Jeronimo, Wu and Xu (arXiv:2608.02590). The rotation in step 2 replaces their
-estimate.
+estimate. We did not find the second inequality in print.
 
 ## Coins
 
@@ -169,10 +175,11 @@ $F(\Phi)=\langle\Phi|\Psi\rangle=F^*(\Psi)$. Let $\sigma$ be the covariance of $
 $|\mathbb E\langle\Phi|\Psi\rangle|\le\sqrt{\operatorname{Fid}(\rho,\sigma)}$, so $\sqrt{\operatorname{Fid}}\ge S_{F^*}(\rho)$, while
 $R_F(\sigma)\le\mathbb E F(\Phi)=S_{F^*}(\rho)$. ∎
 
-*Two cases (recalled, not checked in the literature).* Let $F=\|\psi\|^2$ on product vectors and $+\infty$ elsewhere: the
-greatest fidelity of $\rho$ with a separable state is the concave roof of the greatest overlap with a product state
-(Streltsov, Kampermann and Bruß). Let $F=\langle A\rangle$: $\operatorname{Fid}(\rho,\sigma)\le\operatorname{tr}(\rho A^{-1})\operatorname{tr}(\sigma A)$, the inequality behind
-Alberti's formula.
+*Known.* Up to normalisation this is a theorem of Streltsov, Kampermann and Bruß (arXiv:1006.3077, Appendix A, Theorem 2): the greatest
+fidelity of $\rho$ with a member of a convex set is a concave roof. Apply it to the set $R_F\le1$. Their case is $F=\|\psi\|^2$ on product
+vectors and $+\infty$ elsewhere: the greatest fidelity of $\rho$ with a separable state is the concave roof of the greatest overlap with a
+product state. For $F=\langle A\rangle$, $A>0$, one gets
+$\operatorname{Fid}(\rho,\sigma)\le\operatorname{tr}(\rho A^{-1})\operatorname{tr}(\sigma A)$, the easy half of Alberti's formula.
 
 **The slope.** *Let $\rho$ have full rank, let $F$ be differentiable, and let $\Psi$ be an optimal preparation. Then
 $\|\nabla R_F(\rho)\|^2=\mathbb E\,\|\nabla F(\Psi)\|^2$, the slope of $R_F$ being taken over all
@@ -183,7 +190,7 @@ $4R_F(\rho)^2$ from the right side.)
 vanishes at $\Psi$, so $\nabla F(\Psi)=2H\Psi$ and $\mathbb E\|\nabla F(\Psi)\|^2=4\operatorname{tr}H^2\rho$. The values of $\Psi$ span the
 space, so this fixes $H$. A convex function with one supporting plane is differentiable, so $R_F$ has the slope of
 $\sigma\mapsto\operatorname{tr}H\sigma$. And $4\operatorname{tr}H^2\rho$ is the squared slope of
-$\sigma\mapsto\operatorname{tr}H\sigma$ at $\rho$ along $\sigma=LL^\dagger$, $\rho=KK^\dagger$, with distance $\|L-K\|_2$. ∎
+$\sigma\mapsto\operatorname{tr}H\sigma$ at $\rho$ along $\sigma=LL^\dagger$, $\rho=KK^\dagger$, with distance $\|L-K\|_2$. ∎ We did not find this formula in print.
 
 ## Formation has no steep places
 
@@ -207,8 +214,11 @@ $2\max_p(\operatorname{Var}_p\ln\tfrac1p)^{1/2}$ nats, which exceeds $\ln m$ for
 
 *Two qubits.* The exact constant is $1.9123$ bits, twice the maximum of $z/\cosh z$, in bits.
 
-*Known.* Winter's bound (arXiv:1507.07775, Corollary 4, opened) has $\log_2m$ times a larger distance, plus an entropy term. A
-later and stronger bound is recalled (Wilde, 2020) and must be read before anything here is called an improvement.
+*Known.* The best uniform bound we found is Wilde's (arXiv:1909.01755, Corollary 2): $\delta\log_2(m-1)+h(\delta)$, where $\delta$ may be
+read as $\sin A$. It is better than ours at large distance. With the constant proved here, ours is smaller only up to
+$\sin A=0.17,\,0.28,\,0.31$ for $m=2,10,1000$; with $\log_2m+1$, up to $0.50,\,0.73,\,0.77$. A bound without remainder, proportional
+to the angle and also proved along a great circle, is in Liu, Kanitschar, Arqand and Tan (arXiv:2210.04874, Theorem 1) for a conditional
+entropy. It gives one for $E_F$ with $2\log_2m$ in place of our constant, for $m\ge5$.
 
 ## Inscribed discs and four vertices
 
@@ -286,4 +296,4 @@ version.
   $\sum_k\varphi(\langle A_k\rangle)$? If it holds for all $N$ and all observables, then $\varphi''$ must be convex (`urns.md`).
 
 - Section 2 with $r$ states: known for $r=2$; a sketch for $r=3$; no counterexample in 130 random cases.
-- Prior work for Sections 2, 3, 5 and 6 has not been searched.
+- Prior work: Crabb and Jaworowski (2009) for Section 2; one search only for the slope formula of Section 5.

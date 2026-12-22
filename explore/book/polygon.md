@@ -103,6 +103,9 @@ product vectors to `5e-9`.
 
 ## Theorem 2. In dimension two, any number of forms: the determinant is free
 
+**`known` (added after the literature search, 22 December 2026).** This is Hildebrand, arXiv:quant-ph/0612064, Theorem 6.2 and
+Corollary 6.4, which are more general and give the concave roof too; see `prior-work-B.md`, Section 4. The proof below is kept.
+
 **Statement.** Let `F(x) = |q(x)|` (Euclidean norm), where `q: C^2 -> C^m` or `q: R^2 -> R^m` is
 homogeneous quadratic, and let `M` be the quadratic form on Hermitian (real symmetric) matrices
 with `F(x)^2 = M(x x^dagger)`. Then `R_F(rho) = sqrt( M(rho) + 4 l det rho )`, with `l` the largest

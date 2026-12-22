@@ -1,4 +1,4 @@
-# Jensen fails for bosons, and what is left of it
+# Only squares: which convex functions respect the roof
 
 Notes, 22 December 2026. Nothing here is an accepted node. Marks: `proved here`, `numerical`, `guess`.
 Notation as in `bosons.md`: `G` is a state of `N` bosons of density `rho`, `Abar = (A_1 + ... + A_N)/N`,
@@ -8,10 +8,10 @@ The guess of `bosons.md` was: for all convex `phi_k`, with `f = sum_k phi_k(<A_k
 
     sum_k < phi_k(Abar_k) >_G  >=  R_f(rho).                                      (J)
 
-It is **false**, already for two bosons on a qubit and `phi(x) = |x|`. It can hold for all `N` only if `phi''` is
-convex as well as `phi`. Whether that is enough is the open question.
+It is **false**. Theorem 1 breaks it with two bosons and `|x|`. Theorem 2 says that nothing but the square survives
+all `N`: also `x^4`, `e^x` and `|x|^3` fail. So Theorem 1 of `bosons.md` is already the full truth on the qubit.
 
-## Theorem 1 (the counterexample)
+## Theorem 1 (two bosons and the modulus)
 
 **Statement** (`proved here`). Let `t >= 1` and `f = |<tX+Y>| + |<tX-Y>| + |<tX+Z>| + |<tX-Z>|`. Then `f >= 2` on every pure
 qubit state, so its roof is at least 2. The two-boson state `G = (|+-> + |-+>)/sqrt2` has `sum_k <|Abar_k|>_G = 4/sqrt(1+t^2)`.
@@ -26,126 +26,125 @@ for each `k`. The eigenvalues of `Abar_k` are `0, s, -s` with `s = sqrt(1+t^2)`,
 "not 0" with probability `sin^2 e`, while a unit vector orthogonal to `x` moves by order `e`.
 
 **Sharp.** The density is `I/2` and the poles `±y` have `f = 2`, so the roof is exactly 2. One boson cannot
-fail (Jensen for each member of an ensemble). On the qubit two observables cannot fail either (`balanced.md`), so
-some third observable is needed; I use four for symmetry. Three also do: `3|x| + |cx+sy| + |cx+sz|` with `c = cos e`, `s = sin e` is at
-least `s`, and the pair gives `2 s^2`, which is less for `s < 1/2`.
+fail (Jensen for each member of an ensemble). On the complex qubit two observables cannot fail (`balanced.md`). Three can:
+`3|x| + |cx+sy| + |cx+sz|` with `c = cos e`, `s = sin e` is at least `s`, and the pair gives `2 s^2 < s` for `s < 1/2`.
 
 **Every even `N`** (`proved here`). Take the state with `Xbar = 0`. Its density is `I/2`. The eigenvalues of `Abar_k` are `s m/j`, `j = N/2`,
-`m` an integer, so `|m| <= m^2`, and `<J_y^2> = <J_z^2> = j(j+1)/2` gives
-
-    sum_k < |Abar_k| >_G  <=  (N+2)/sqrt(1+t^2) ,
-
-which is below 2 once `1 + t^2 > (N/2+1)^2`. No finite `N` saves the guess.
+`m` an integer, so `|m| <= m^2`, and `<J_y^2> = <J_z^2> = j(j+1)/2` gives `sum_k <|Abar_k|>_G <= (N+2)/sqrt(1+t^2)`, below 2 for large `t`.
 
 **On the circle.** `G = (|00> - |11>)/sqrt2` is real. For the two real observables `tX ± Z` the cost is `2 max(t|x|,|z|) >= 2t/sqrt(1+t^2)`
-on the circle, and `G` gives `2/sqrt(1+t^2)`. The ratio is `t`. (On the circle (J) already fails for two squares, see `bosons.md`.)
+on the circle, and `G` gives `2/sqrt(1+t^2)`. The ratio is `t`. (With real states (J) already fails for two squares, see `bosons.md`.)
 
-## Theorem 2 (the fourth derivative must be nonnegative)
+## Theorem 2 (only squares)
 
-**Statement** (`proved here`). Let `phi` be convex and four times differentiable with continuous derivatives on the line. If (J) holds
-with all `phi_k = phi`, for all `N` and all finite families of qubit observables, then `phi'''' >= 0`.
+**Statement** (`proved here`; the numbers below agree). Let `phi` be convex on the line and grow at most exponentially. If (J) holds with all
+`phi_k = phi`, for all `N` and all finite families of qubit observables, then `phi(x) = p x^2 + q x + r` with `p >= 0`.
 
-**Proof.** Suppose `phi''''(a) < 0`. If `phi''(a)` were 0, `phi''` would have its minimum 0 at `a`, and `phi''''(a) >= 0`. So `phi''(a) > 0`.
-Take `N = 2j` even, `G` the state with `Xbar = 0`, a step `h > 0`, and the observables
+The converse is Theorem 1 of `bosons.md`, in every dimension.
 
-    a + jh (cos e X ± sin e Y),   a + jh (cos e X ± sin e Z),   and L copies of a + jh X.
+**Proof.** *Smoothing.* (J) passes to averages of translates of `phi` (shift the `A_k` by constants) and to limits. So let `phi` be smooth. Fix `a` with
+`b = phi''(a) > 0`, and put `c = phi'''(a)`, `d = phi''''(a)`. I show that (J) forces `3 b d >= 4 c^2`.
 
-Subtract the affine part of `phi` at `a`; it adds the same to both sides. So let `phi(a) = phi'(a) = 0`.
-- *Bosons.* The averages have eigenvalues `a + hm`. The copies cost 0. In each other term `m = ±1` has probability `e^2 j(j+1)/4` each,
-  up to `O(e^4)`, and larger `|m|` has `O(e^4)`. The total is `e^2 j(j+1) [phi(a+h) + phi(a-h)] + O(e^4)`.
-- *Unit vectors.* The copies cost at least `L k x^2` for some `k > 0`, since `phi''(a) > 0` and `phi` is convex. For `L` large this absorbs all terms in `x^3`
-  and `|x| e^2`. What is left is `e^2 j^2 h^2 phi''(a) (y^2+z^2)`, so `f >= e^2 j^2 h^2 phi''(a) - O(e^4)` everywhere.
+*The family.* Let `N = 2j`, `P = J_x`, `Y = J_y/j`, `Z = J_z/j`, and let `Y_1 = Y`, `Y_2`, `Y_3` be the components along three axes at 120 degrees in the `(y,z)`
+plane. For small `h > 0` take the twelve terms
 
-Let `e -> 0`. Then (J) forces, before subtracting,
+    phi(a + h(Y+P)) + phi(a + h(Y-P)) + 2 phi(a - hY) + 2 sum_{i=2,3} [ phi(a + h Y_i) + phi(a - h Y_i) ].
 
-    (1 + 1/j) [ phi(a+h) + phi(a-h) - 2 phi(a) ]  >=  h^2 phi''(a).
+*Unit vectors.* `P` is the number `jx`. By convexity the first two terms are at least `2 phi(a+hy)`, so `f` is at least `F = 2 sum_i [phi(a+hy_i) + phi(a-hy_i)]`. On the circle
+`y^2+z^2 = 1` the odd orders of `F` cancel, and `sum y_i^2 = 3/2`, `sum y_i^4 = 9/8` are constant, so `F = const + o(h^4)` there. As `j -> infinity`, `min f` tends to the
+minimum of `F` on the circle: if `x` stays away from 0, then `|P| -> infinity` and the first two terms go to infinity.
 
-Let `j -> infinity`, then expand in `h`: the first surviving term is `h^4 phi''''(a)/12`, so `phi''''(a) >= 0`. QED
+*Bosons.* On states with a few units of `P` the spin becomes a particle on a circle: `P -> p = -i d/dtheta`, `Y -> C = cos theta`, `Z -> sin theta`. The terms without `P`
+add up to `F` again. What the bosons pay above `F` is `D = phi(a+h(C+p)) + phi(a+h(C-p)) - 2 phi(a+hC)`. Expand, using
+`(C+p)^3 + (C-p)^3 - 2C^3 = 2(Cp^2 + pCp + p^2 C) = 6pCp + 2C`:
 
-**The idea in a sentence.** At a sharp value of one average the bosons see a second difference of `phi` where the
-condensates see its second derivative.
+    D = b h^2 p^2 + (c h^3/3)(3pCp + C) + (d h^4/24)[ (C+p)^4 + (C-p)^4 - 2C^4 ] + ...
 
-**What it kills and what it leaves.** Killed: `|x|`, the hinge `(x)_+`, `(x)_+^2`, `sqrt(1+x^2)`, `log(1+e^x)`, `|x|^p` for `1 <= p < 2` and `2 < p < 3`
-(for the nonsmooth ones use the displayed inequality at a suitable `a`). Left: `x^2`, `e^x`, `|x|^p` for `p >= 3`, even powers, `(x)_+^3`.
-The proof uses observables of any size. For one fixed `phi` on a bounded interval that contains all spectra it does not apply.
+Take the wave function `1 + h k C`, normalised. The three terms have means `b k^2/2`, `c k/3`, `d/24` times `h^4`, up to `o(h^4)`; the last
+because `||(C ± p)^2 1||^2 = <C^4> + <sin^2>`. With `k = -c/(3b)` the total is
+
+    h^4 ( d/24 - c^2/(18 b) ) ,
+
+which is negative if `3bd < 4c^2`. Fix such a small `h`, then take `j` large: the bosons are below `min f`, hence below the roof. This contradicts (J).
+
+*The end.* So `3 phi'' phi'''' >= 4 (phi''')^2` where `phi'' > 0`. This says exactly that `g = (phi'')^(-1/3)` is concave there. At a finite end of an interval of positivity `phi'' -> 0`, so
+`g -> infinity`, which a concave function cannot do. So `phi'' > 0` on the whole line or nowhere, and a positive concave function on the whole line is constant. QED
+
+*The two limits.* (i) `j -> infinity` for a fixed wave function: the matrix elements of `P, Y, Z` between fixed eigenvectors of `J_x` converge to those of `p, cos, sin`, and all exponential moments of
+`P ± Y` in the fixed state are bounded uniformly in `j` (compare the exponentials entry by entry with those of the particle on a circle). (ii) `h -> 0`: Taylor's formula on `|s| <= 1`, exponential moments
+beyond. This is the only use of the growth hypothesis; I do not know whether it can be dropped.
+
+**The idea in a sentence.** The unit vectors see a flat valley, `p = 0` with `theta` free; the bosons see in it the small potential `(c h^3/3) cos theta`, left over because `cos theta` and `p` do not commute, and
+a particle on a circle always gains energy from a potential of mean zero.
+
+**What it says for degree `k`.** `x^4` fails. So for a cost of degree four, drawing four particles with replacement does *not* put the bosons above the roof. The neat statement about two urns belongs to degree two.
+What remains is the two-sided `O(1/N)` of `bosons.md`, sketched there.
+
+**Sharp.** The number `4/3` is what this family gives; I do not claim it is the best. Any number above 1 would do for the last step. `e^x` has `phi'' phi'''' = (phi''')^2`, so it fails, but narrowly.
+
+**On the circle.** The proof uses all three axes: `y^2 + z^2` constant is what makes the valley flat.
 
 ## Theorem 3 (what is true: one ensemble for all squares)
 
 **Statement** (`proved here`, given Theorem 1 of `bosons.md`). For every `N`-boson state `G` of density `rho` there is one
 ensemble of `rho` with `E <A>_Psi^2 <= <Abar^2>_G` for all Hermitian `A` at once.
 
-So (J) holds for every convex quadratic function of any number of averages, jointly, with an ensemble that does not depend on the function.
-
 **Proof.** Let `q_G(A) = <Abar^2>_G`. The quadratic forms `A -> E <A>_Psi^2 + (nonnegative form)`, over all ensembles, are a closed convex set.
 If `q_G` were outside it, a linear functional would separate them. It must be nonnegative on nonnegative forms, so
 it is `q -> sum_k q(A_k)`, and `sum_k <Abar_k^2>_G < min E sum_k <A_k>_Psi^2`, against Theorem 1 there. QED
 
 **For two bosons the ensemble is a coin toss** (`proved here`). Every pure state of two bosons is `G = sum_i sqrt(l_i) e_i e_i` in a
-suitable orthonormal basis (Takagi; `rho = diag(l)`). Toss signs: `Psi = sum_i ± sqrt(l_i) e_i`. Then with `A_ij = R_ij + i I_ij`
+suitable orthonormal basis (Takagi), and `rho = diag(l)`. Toss signs: `Psi = sum_i ± sqrt(l_i) e_i`. Then with `A_ij = R_ij + i I_ij`
 
     <Abar^2>_G - E<A>_Psi^2 = Var_l(A_ii) + sum_{i<j} [ I_ij^2 (sqrt l_i - sqrt l_j)^2/2 + R_ij^2 ( (sqrt l_i + sqrt l_j)^2/2 - 4 l_i l_j ) ],
 
-`Var_l` the variance of the diagonal under the weights `l`. All terms are nonnegative: the last bracket is at least `2p - 4p^2` with `p = sqrt(l_i l_j) <= 1/2`. This proves Theorem 1 of
-`bosons.md` for `N = 2` by exhibiting the ensemble (mix the ensembles if `G` is mixed), without duality.
-It is the primal proof asked for there, for `N = 2` only. For `N >= 3` I have no recipe.
+`Var_l` the variance of the diagonal under the weights `l`. All terms are nonnegative: the last bracket is at least `2p - 4p^2` with `p = sqrt(l_i l_j) <= 1/2`.
+This is the primal proof that `bosons.md` asks for, for `N = 2` (mix the ensembles if `G` is mixed). For `N >= 3` I have no recipe.
 
 **On the circle.** `rho = diag(l_1,l_2)`, `Psi = (sqrt l_1, ± sqrt l_2)`: the chord perpendicular to the axis of `rho`.
 
-## Theorem 4 (the smallest case where the new condition suffices)
+## Theorem 4 (at fixed N more can survive)
 
 **Statement** (`proved here`). Two bosons on a qubit with density `I/2`: (J) holds whenever all `phi_k` and `phi_k''` are convex.
 
-This is the setting of Theorem 1, so there the condition on `phi''` is what makes the difference.
+This is the setting of Theorem 1, so there the condition on `phi''` makes the difference. By Theorem 2 it cannot suffice for all `N`.
 
-**Proof.** Take the ensemble of Theorem 3 and replace it by the even mixture of itself and its antipodes (Bloch vector `v -> -v`). The density is still `I/2`
-and the second moments of `v` are the same. Write `A = a + b n.sigma`, `Y = n.v`, and let `g(y) = [phi(a+by) + phi(a-by)]/2`. Then `g` is even and `g''` is
+**Proof.** Replace the ensemble of Theorem 3 by the even mixture of itself and its antipodes (Bloch vector `v -> -v`). The density is still `I/2`
+and the second moments of `v` are the same. Write `A = a + b n.sigma`, `Y = n.v`, and let `g(y) = [phi(a+by) + phi(a-by)]/2`. Then `g''` is
 even and convex, so it grows with `|y|`. Hence `g'(y)/y` grows for `y > 0`, that is, `g` is a convex function of `y^2`, and `g(y) <= (1-y^2) g(0) + y^2 g(1)` on
-`[-1,1]`. Now `E phi(<A>) = E g(Y) <= g(0) + E Y^2 (g(1)-g(0))`. The average of `n.sigma` over the bosons has eigenvalues `-1, 0, 1` and mean zero, so
+`[-1,1]`. So `E phi(<A>) = E g(Y) <= g(0) + E Y^2 (g(1)-g(0))`. The average of `n.sigma` over the bosons has eigenvalues `-1, 0, 1` and mean zero, so
 `<phi(Abar)>_G = g(0) + M (g(1)-g(0))`, with `M` its second moment. Finally `E Y^2 <= M` and `g(1) >= g(0)`. QED
-
-## The open question
-
-**Guess.** (J) holds, for all `N` and all dimensions, whenever every `phi_k` and `phi_k''` is convex.
-
-Equivalently (by the separation argument of Theorem 3): every `G` has one ensemble of its density with
-`E phi(<A>_Psi) <= <phi(Abar)>_G` for all `A` and all such `phi`. Up to limits these `phi` are sums, with nonnegative weights, of affine functions,
-`x^2`, `(x-c)_+^3` and `(c-x)_+^3`. So only squares and cubic hinges need to be tested.
-
-- *Degree `k`, drawing `k` with replacement.* The guess contains `phi(x) = x^k`, `k` even: `sum_k <Abar^k> >= R_f`. By the sketch in `bosons.md`,
-  the level without replacement is within `O(1/N)`. So this would be the degree-`k` form of the two urns. It is **open** for `k = 4`, except as in Theorem 4.
-- *Why the old proof stops.* The nearest condensate `u^N` controls `[X] = <u^N|X|Psi>/<u^N|Psi>` only through `|[e^{itAbar}]| <= 1`. That gives the sign of `[(Abar-<A>_u)^2]`
-  and not that of a fourth power. For `N = 4` on the qubit the vector with overlaps `1 - 2z^2 - z^4` along `u + z v` has `u^N` nearest at least along the real, imaginary and
-  diagonal lines I checked by hand, and `[cosh(sX)]` falls below 1. So more than nearness is needed.
-- *Two bosons.* The coin toss of Theorem 3 seems to work for the whole class (`numerical`, below), and for squared hinges it does not. A proof of that is the natural next step.
 
 ## Known before
 
-Theorem 1 of `bosons.md` is used as proved there. The Takagi form of a symmetric matrix is classical. I made no search for (J) or for its failure elsewhere.
+Theorem 1 of `bosons.md` is used as proved there. The Takagi form of a symmetric matrix is classical, and so is the limit of a large spin near `J_x = 0` as a particle on a circle (recalled, not checked).
+I made no search for (J) or for its failure elsewhere.
 
 ## Checked how
 
-Scripts in `scratch/book-urns/`, floating point, fixed seeds.
-- `cx.py`: Theorem 1 at `t = 1.5, 2, 3, 10`: bosons `2.2188, 1.7889, 1.2649, 0.3980`, least `f` over 400000 points `2`. `even.py`: `N = 2, 4, 6, 10` at `t = N/2+1`: below the stated
-  bound and below 2.
-- `smooth.py`: Theorem 2 for `sqrt(1+x^2)`, `h = 1`, 20 copies, tilts `0.02` and `0.05`: at `N = 20` the bosons are below the least `f` by `0.0033` and `0.0121`; at `N = 6` the
-  (0.02) example does not violate, as the displayed inequality predicts (`(1+1/3) 0.828 > 1`).
+Scripts in `scratch/book-urns/`, floating point. In all of them "violation" is `min f` over unit vectors minus the lowest eigenvalue of the sum of operators; positive means (J) fails.
+The minimum over unit vectors is taken on a grid.
+- `cx.py`: Theorem 1 at `t = 1.5, 2, 3, 10`: bosons `2.2188, 1.7889, 1.2649, 0.3980`, least `f` over 400000 points `2`. `even.py`: `N = 2, 4, 6, 10` at `t = N/2+1`, below the stated bound and below 2.
+- `only.py`, Theorem 2, the family above. Particle on a circle, violation divided by `h^4`, at `h = 0.05`, against `(4c^2/b - 3d)/72`: `x^4` at `a = 1`: `1.6640` against `1.6667`; `e^x`: `0.0139` against `0.0139`;
+  `|x|^3` at 1: `0.3336` against `0.3333`; `cosh` at 2: `0.0375` against `0.0375`.
+  Actual bosons, `h = 0.8`: `x^4`, `N = 328`: `36.6937` against `min f = 36.8832`; `|x|^3`, `N = 556`: `23.4576` against `23.5200`.
+  ONLY2_LINE
+- `cubic.py`: an earlier family with squares and the cubic hinge `(x)_+^3`, `N = 240`: bosons `21.1668`, `min f = 21.3120`.
 - `two.py`: the identity in Theorem 3 to `3e-15` for 400 random cases, `r = 2..5`.
-- `signs2.py`: the coin toss for `N = 2`. Qubit, a grid over `rho`, `A` and `c`: least slack `-0.045, -0.028, -0.013, 0, 0` for `(x-c)_+^p`, `p = 2, 2.5, 2.8, 3, 3.5`. For `r = 2, 3, 4`, 4000 random cases and 8 local searches
-  each for the cubic hinge, `(x-c)^4` and exponentials: no violation beyond rounding.
-- `seesaw.py`: search for a violation on the qubit over `G`, directions and weights at once (squares and `p`-hinges).
-  SEESAW_LINE
-- Why the 2600 tests of `bosons.md` missed it: `NOT EXAMINED`; the violation needs one average nearly sharp and other axes tilted slightly from it, which random choices rarely give.
+- `signs.py`, `signs2.py`: for `N = 2` the coin toss gave no violation for the cubic hinge, `(x-c)^4` and exponentials (`r = 2, 3, 4`, random and local searches; for the qubit cubic hinge also a grid). It fails for
+  `(x-c)_+^p`, `p = 2, 2.5, 2.8`.
+- `seesaw.py`: a search over `G`, directions and weights on the qubit. It finds violations for hinges and squared hinges, and none for cubic hinges at `N = 2, 3, 4, 6, 10`. **A warning**: this looked like
+  good evidence that convex `phi''` suffices, and it is false. The failures for smooth `phi` that I found need `N` in the tens or hundreds. The 2600 passed tests of `bosons.md` had `N <= 6`.
 
 ## Rejected formulations
 
-- *All convex functions.* False, Theorem 1.
-- *Joint convex functions.* False, since sums are a special case. Joint convex quadratics are fine, Theorem 3.
-- *Bounding `phi` below by quadratics.* `phi(Abar) >= q(Abar)` is true, but one `q` per observable has to serve all pure states at once, and this loses.
+- *(J) for all convex functions, or jointly convex ones.* False, Theorems 1 and 2.
+- *(J) when `phi''` is convex.* My first repair: a sharp `Xbar` and a small tilt show that `phi'''' >= 0` is needed, and small `N` agrees. False by Theorem 2.
 - *Taking a particle away.* For one `A` the average over `N-1` of the particles is spread more than the average over `N`. So energies fall when a state can be extended to more bosons, and
-  for those that extend for ever (J) is trivial. The states that break (J) are those that do not extend, and the step says nothing about them.
+  for those that extend for ever (J) is trivial. The states that break (J) do not extend, and the step says nothing about them.
 
 ## Loose ends
 
-- The guess above; first the coin toss for `N = 2`, then `x^4` for `N = 3` or 4.
-- Odd `N >= 3` in Theorem 1 (the same tilt should work at `m = 1/2`; not written out).
-- How large the failure can be for Lipschitz `phi` and observables of norm 1, as a function of `N`.
+- For fixed `N`, which `phi` satisfy (J)? For `N = 2` a natural guess is: `phi` and `phi''` convex, with the coin toss as the ensemble. Proved only at density `I/2` on the qubit.
+- The error in (J) for a fixed smooth `phi` and observables of norm 1. In the family above the observables have norm of order `N`, so nothing here excludes a good bound.
+- The growth hypothesis in Theorem 2, and the two limits written out with all constants if this is to become a node.
