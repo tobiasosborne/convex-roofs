@@ -3,14 +3,14 @@ title: "Short proofs about convex roofs"
 subtitle: "One definition and a dozen theorems, with short proofs"
 pagetitle: "Short proofs about roofs"
 docnumber: "CR 11"
-version: "0.6"
+version: "0.7"
 date: "2026-12-22 (notes; nothing here is accepted)"
 ---
 
 A mixed state can be prepared by drawing pure states at random, in many ways. If each pure state has a
 cost, the *convex roof* is the least average cost over all preparations. This document collects the
 shortest proofs we found about it in one afternoon. They were written by Claude Opus 5.6 and
-refereed twice by another copy of the same model (`reviews/book-notes.md`, `reviews/book-notes-r2.md`; the corrections are applied). Section 7 had its own referee (`reviews/book-copies.md`). The paragraphs *Chords* and *Two bosons on a qubit* in Section 3 came last and have no referee's report. **No node of the project depends on them and none is accepted.** A first literature search of one hour
+refereed twice by another copy of the same model (`reviews/book-notes.md`, `reviews/book-notes-r2.md`; the corrections are applied). Section 7 had its own referee (`reviews/book-copies.md`). The paragraphs *Chords* and *Two bosons on a qubit* in Section 3 and *Does only the density matter?* in Section 7 came last and have no referee's report. **No node of the project depends on them and none is accepted.** A first literature search of one hour
 (`prior-work-A.md`, `prior-work-B.md`) found several of them in print, and we say so at each place. "Not found" below means not
 found in that search. The
 details, the numerical tests and the failed attempts are in the topic files of `explore/book/`.
@@ -134,6 +134,10 @@ $$\operatorname{Var}_G(\bar A)=\Bigl(1+\frac{2}{N(1-|r|^2)}\Bigr)\operatorname{V
 $\bar X^2+\bar Y^2+\bar Z^2=1+2/N$ and $\operatorname{tr}C=1-|r|^2+2/N$. Draw a random line through $r$, along an eigenvector of $C$ with probability eigenvalue over trace. It
 meets the sphere in two points. Go to one of them, with the probabilities that have mean $r$. The variance along the line is the product of the two segments of the
 chord, and that is $1-|r|^2$ for every chord through $r$ (Euclid). So the ensemble has covariance matrix $(1-|r|^2)\,C/\operatorname{tr}C$. ∎
+
+*Consequence.* The covariance matrices of preparations of $r$ are exactly the matrices $P\ge0$ with $\operatorname{tr}P=1-|r|^2$. So for a quadratic cost
+$f(v)=v\cdot Kv+k\cdot v$ on the sphere, $R_f(r)=f(r)+(1-|r|^2)\,\lambda_{\min}(K)$, and one chord along the lowest eigenvector of $K$ is optimal. This is
+T. J. Osborne's formula for mixtures of rank two (quant-ph/0203087, Theorem 1).
 
 *Two bosons on a qubit.* For $N=2$ there is one preparation with $\mathbb E\,\varphi(\langle A\rangle_\Psi)\le\langle\varphi(\bar A)\rangle_G$ for all $A$ and
 all $\varphi$ for which $\varphi$ and $\varphi''$ are convex, for example $x^4$ and $e^x$ (`ensemble.md`, Theorem 2). By the next theorem this cannot hold for every $N$.
@@ -282,6 +286,29 @@ $E_C<E_F$ (Fukuda and Wolf, arXiv:0704.1092, Proposition 4). How large $n$ must 
 mixture $\rho^{\otimes n}$ is itself a state of density $\rho$. The closest in form is Shirokov (quant-ph/0308168, Theorem 2), with ensembles in place of one
 pure state. We did not find the statement in print, in a dozen searches (`reviews/book-copies.md`, which also refereed the proof).
 
+**Does only the density matter?** (Sketch, not refereed.) Let $E_*(\rho)$ be the least entanglement per pair of a pure state of many pairs with density
+$\rho$, an infimum. The block construction above gives $E_*\le E_C$. We believe that $E_*=E_C$: *the entanglement cost of $\rho$ is the least entanglement per
+pair of a pure state with density $\rho$.* The theorem of this section would be a corollary.
+
+*Sketch.* Let $\chi$ be a pure state of $n$ pairs with density $\rho$ and $e=E(\chi)/n$. We want $E_C(\rho)\le e$. Both sides are convex, so we may
+mix in a little of another state and assume that $\rho$ has distinct eigenvalues. Let $v$ be many copies of $\chi$, $M$ pairs in all.
+
+1. *Fluctuations are cheap.* Up to a small error $v$ has Schmidt rank $2^{M(e+\delta)}$. For a one-pair observable $A$ let
+$\hat A=M^{-1/2}\sum_k(A_k-\operatorname{tr}\rho A)$. Then $e^{i\hat A}$ is a product over the pairs of factors $1+O(M^{-1/2})$. Multiply out and keep the terms with at
+most $C\sqrt M$ nontrivial factors. The rest is tiny, there are $2^{O(\sqrt M\log M)}$ terms, and each multiplies the Schmidt rank by $2^{O(\sqrt M)}$ at most.
+So superpositions of a fixed number of vectors $e^{i\hat A}v$ still cost at most $M(e+\delta)+o(M)$.
+2. *The fluctuations of $v$ and of $\rho^{\otimes M}$ have the same algebra.* The commutator $[\hat A,\hat B]=\frac1M\sum_k[A,B]_k$ tends to the number
+$\operatorname{tr}\rho[A,B]$ in both, because both have density $\rho$. By the central limit theorem the $\hat A$ become positions and momenta of the same few
+oscillators, and Gaussian random numbers for the $A$ that commute with $\rho$. Only the state differs. Finitely many cheap operators change the state of the oscillators into
+the one of $\rho^{\otimes M}$. The random numbers are first confined to a small window by a cheap operator, and then spread as in $\rho^{\otimes M}$ by adding $O(\sqrt M)$
+pairs in eigenvectors of $\rho$, in random numbers.
+3. *Nothing else can be seen.* Permute the pairs at random, which costs nothing. The state is then fixed by the expectations of symmetric operators, and these are
+polynomials in the sums $\sum_kA_k$. So we have a mixture of cheap vectors close to $\rho^{\otimes M}$, and $E_F$ per pair is continuous.
+
+What is not written out is the passage from the limit in step 2 to closeness in trace norm in step 3. `density.md` has another version of the argument, by highest weights. It
+proves that $E_*$ is the greatest function $G$ with $G\le E$ on pure states and $G(\omega)\ge n\,G(\rho)$ for all states $\omega$ of $n$ pairs with density $\rho$, and that
+$E_*=E_C$ for the antisymmetric states. Two web searches did not find the statement in print; no paper was read for it.
+
 ## Inscribed discs and four vertices
 
 For real amplitudes a state is a point $x$ of the unit disc and a cost is a function $f(\theta)$ on its rim.
@@ -358,7 +385,6 @@ version.
 
 - In Section 3, which convex functions work at a fixed number $N\ge3$ of bosons, and how large is the error for the others? Is there a construction like the chords in
   dimension three and more?
-- Let $E_*(\rho)$ be the least entanglement per pair of pure states with density $\rho$. Then $E_*\le E_C\le E_F$, and $E_*<E_F$ exactly when $E_C<E_F$.
-  Is $E_*=E_C$? This holds exactly when $E_C(\omega)\ge n\,E_C(\rho)$ for every state $\omega$ of $n$ pairs with density $\rho$.
+- Is $E_*=E_C$ (Section 7)? This holds exactly when $E_C(\omega)\ge n\,E_C(\rho)$ for every state $\omega$ of $n$ pairs with density $\rho$. The sketch needs a hostile referee.
 - Section 2 with $r$ states: known for $r=2$; a sketch for $r=3$; no counterexample in 130 random cases.
 - Prior work: Crabb and Jaworowski (2009) for Section 2; one search only for the slope formula of Section 5.
