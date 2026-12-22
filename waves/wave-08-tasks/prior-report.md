@@ -6,7 +6,7 @@ Nothing below is a claim of novelty. "Not found" means not found by the searches
 | Item | For node | Status |
 |---|---|---|
 | 1 two costs constant | `bk-twocosts` | searching (reader at work) |
-| 2 cost as a function of the density | `bk-density` | **in print**, checked at the source; three more papers being read |
+| 2 cost as a function of the density | `bk-density` | **in print** (three independent papers of 15 and 16 December 2026), checked at the source |
 | 3 one pure state decides | `bk-onepure` | searching (same reader) |
 | 4 bosons, squares, chords | `bk-urns`, `bk-chords` | searching (reader at work); first hints below |
 | 5 slope formula, flow | `bk-pairing` | draft |
@@ -21,10 +21,19 @@ Opened and read by the reader and by the orchestrator (statements, and the main 
 - Corollary 4, part 2: `E_C(tau_m) >= E_C(rho_1 ⊗ ... ⊗ rho_m)`. This is also in `density.md` for `E_*`.
 - Their proof is two pages and uses no fluctuations and no Young diagrams: hide `k = alpha N` blocks of `tau_m` at random places among copies of `rho`; the purified distance to `rho^{⊗N}` is at most `c alpha` (Lemma 3); the cost changes by at most the *square* of the
   distance times `N log d` (Lemma 2, for states made exactly from Bell pairs); divide by `alpha` and let `alpha -> 0`.
-- They name two more independent papers with the same inequality: L. Schmitt, "A marginal bound on entanglement cost and classical capacity", arXiv:2612.24962, and G. Mazzola, R. Renner, D. Sutter, "Replica entanglement equals entanglement cost", arXiv:2612.25104.
-  A fourth, M. Parentin, R. Ganardi, "All about entanglement cost", arXiv:2612.27193, has the consequence for catalysts. These three are being read now. Schmitt's title suggests that your goal 3 (Holevo capacity) is also covered.
-- *Suggestion:* stop the long proof. `bk-density` can be an `input` with a short proof after theirs, credited; or the fluctuation proof only if it gives something they do not have. `E_C < E_F` if and only if one pure state is cheaper (`bk-onepure`) is a corollary
-  as well; whether anyone states it is open here. Nothing should be called ours before all four papers are read.
+- **G. Mazzola, R. Renner, D. Sutter, "Replica entanglement equals entanglement cost", arXiv:2612.25104v1**, statements read. Theorem 3.1: `E_C(rho) = lim (1/n) min H(A^n)` over all states of `n` pairs, mixed ones included, whose one-pair
+  states are all `rho`. Theorem 2.2: `E^inf(rho_12) >= E^inf(rho_1 ⊗ rho_2)` for every `E` with three listed properties, among them the relative entropy of entanglement. Corollary 3.5 is the average-marginal form, Corollary 3.6 the approximate one.
+  Proposition 3.2: if the state must also be invariant under permutations of the pairs, the same limit is `E_F(rho)`. This contains our remark that cheap states are never symmetric for large `n`, except for our error term. Corollary 3.3: so the two can differ.
+  Their proof builds a cheap "decorrelation channel" from raising operators and Young diagrams; it is the closest to the two sketches of ours.
+- **L. Schmitt, "A marginal bound on entanglement cost and classical capacity", arXiv:2612.24962v1**, statements and the proof of the main theorem read. Theorem 1.1: `E_C(omega) >= E_C(rho_1 ⊗ rho_2)`. **This is the shortest proof, one page:** Pomeransky's argument
+  works for `E_C` (Lemma 1.2: additivity on `rho_1 ⊗ rho_2` gives superadditivity for all couplings); then take two copies of `omega` and regroup, so that both marginals are `rho_1 ⊗ rho_2`, where additivity is automatic.
+  The regrouping is the one in `density.md`, Section 1. *Goal 3 is there too:* Theorem 2.1, `C(N) = max over rho of [H(N(rho)) - E_C(V rho V^dagger)]`, `V` the isometry of the channel.
+- M. Parentin, R. Ganardi, "All about entanglement cost", arXiv:2612.27193v1, Theorem 2 (correlated catalysts do not lower the cost), abstract and introduction read.
+- *Additivity on different states* (open in `density.md`): Schmitt, Section 2.1, deduces that `E_C(rho_1 ⊗ rho_2) < E_C(rho_1) + E_C(rho_2)` occurs, from a preprint of J. Wang (hexagonmath.org 2612.00345). We have not read that one. Another preprint of the
+  same author, which he also uses, is labelled there as mainly AI-generated and checked by no human. Do not cite the non-additivity as established.
+- **What is left to us.** (1) *One pure* state, with only the *average* fixed, instead of mixed states with all marginals fixed. The step is the block construction and `E_C(chi) = E(chi)`: a corollary. (2) `bk-onepure`: a corollary of the same papers. Its own proof is still elementary and uses no limit theorem;
+  whether anyone states it with one pure state is still being searched. (3) The universal property ("greatest extensive function below `E`"): not seen so far.
+- *Suggestion to the track:* stop the long proof. Make the theorem an `input` with these sources, or write Schmitt's one-page proof with credit. All four papers are preprints of 15 and 16 December 2026, none refereed, so a check of one proof by us, or in Lean, has value.
 
 ## For track `formation`
 
