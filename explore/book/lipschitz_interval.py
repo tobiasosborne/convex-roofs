@@ -59,7 +59,7 @@ if __name__ == "__main__":
     print("(A) m = 2..74:", "all certified" if not bad else f"FAILED {bad}", "with", tot, "intervals")
     ok, n = check(Bf, 0.0595703125, 1.0)          # 0.0595703125 = 61/1024 < 0.06
     print("(B) q in [0.0596, 1]:", "certified" if ok else "FAILED", "with", n, "intervals")
-    # the test must be able to fail: the constant ln(m)+ln(2)*0.9 is false at m = 3 (excess 0.9334 bits)
+    # control for (A) only: at this c the inequality with ln 3 + 0.9 ln 2 is false, so the checker must refuse it
     C, L, B = iv.mpf(best_c(3)), iv.log(iv.mpf(2)), ((iv.log(iv.mpf(3))+iv.mpf('0.9')*iv.log(iv.mpf(2)))**2/4).a
     g = lambda l, h: (lambda s, t: s is not None and t is not None and s + t < B)(xK2(l, h, -C), xK2(1-h, 1-l, L-C))
     print("control, constant log2(3)+0.9 (must fail):", check(g, 0.0, 1.0)[0])

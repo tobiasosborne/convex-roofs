@@ -19,8 +19,8 @@ Prior work: `prior-work-B.md`, Section 1. Wilde's bound (arXiv:1909.01755, Corol
 and for no m, n can log₂ m + 1 be replaced by log₂ m (see Sharp).
 
 There is no remainder term. The proof below has three steps. Step 3 by hand gives log₂ m + 2/ln 2 = log₂ m + 2.89;
-the constant 1 needs the argument under "One bit", which uses floating-point values of explicit one-variable formulas, so its
-status is `proved here` up to those evaluations.
+the constant 1 needs the argument under "One bit", which ends in 74 one-variable inequalities checked with interval arithmetic
+(`lipschitz_interval.py`) and again in integer arithmetic (`lipschitz_check.py`).
 
 **Proof.** For a vector ψ of any length with Schmidt coefficients s_i, put p_i = s_i²/|ψ|² and
 G_c(ψ) = |ψ|² (S(p) − c), S in nats, c a real number. G_c is C¹, and its gradient has the Schmidt
@@ -108,14 +108,14 @@ l − c = 1 − s < 1 could be moved apart with gain, since p(l−c)² is convex
 (q, (1−q)/(m−1), …) with q > 1/m. The derivative in q is (l₁ − l₂)(l₁ + l₂ − 2c − 2), so the maximum is at the uniform
 vector or at the larger root of q(1−q) = (m−1)e^{−2c−2}. For c equal to the entropy at the steepest pure state this root is
 that state. Hence Λ = π_m exactly when |ln m − c| ≤ π_m/2 at this c.
-*m ≤ 74.* Two evaluations for each m (30 digits, not interval arithmetic). The largest excess over log₂ m is 0.9334, at m = 3.
+*m ≤ 74.* One inequality in q for each m, `lipschitz_interval.py` (A). The largest excess over log₂ m is 0.9334, at m = 3.
 *m ≥ 75.* Put M = ln 2m, c = M/2 − ln 2, v = mq = e^s, w = ln((1−1/m)/(1−q)) ≥ 0. The claim Λ ≤ M is
 q s (M − s) ≥ (1−q) w (M + w).
 (a) If q ≤ 0.06: with δ = (v−1)/(m−1), the right side is at most (v−1)(M+δ)/m, from −u ln u ≤ 1−u and
 u ln²u ≤ (1−u)² for u = 1−δ. Since s/(1−e^{−s}) ≥ 1 + s/2, it is enough that s(M−2−s)/2 ≥ δ. Here M − s = ln(2/q) ≥ 3.5 and
 δ ≤ s e^s/(m−1) ≤ 0.061 s, so it holds.
 (b) If q ≥ 0.06: with a = ln(2/q) and b = −ln(1−q) ≥ w it is enough that M ≥ (q a² + (1−q) b²)/(q a − (1−q) b). The right side
-is at most 4.87 on [0.06, 1] (`numerical`, grid of 2·10⁶ points, decreasing in q), and M ≥ ln 150 = 5.01. ∎
+is at most 4.87 on [0.06, 1] (first seen on a grid; what is needed, at most ln 150, is `lipschitz_interval.py` (B)), and M ≥ ln 150 = 5.01. ∎
 
 ## On the circle
 
@@ -168,5 +168,5 @@ Scripts in `scratch/book-lipschitz/`, all `numerical`.
 ## Loose ends
 
 - The exact constant for m ≥ 47 and n < 2m, for example m = n = 47.
-- A proof by hand of one bit for m < 75, and interval arithmetic for the numbers used.
+- A proof by hand of one bit for m < 75.
 - The best bound at each finite distance: the theorem is exact in the limit A → 0, and at A = π/2 the truth is log₂ m.

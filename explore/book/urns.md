@@ -52,7 +52,7 @@ plane. For small `h > 0` take the twelve terms
 
 *Unit vectors.* `P` is the number `jx`. By convexity the first two terms are at least `2 phi(a+hy)`, so `f` is at least `F = 2 sum_i [phi(a+hy_i) + phi(a-hy_i)]`. On the circle
 `y^2+z^2 = 1` the odd orders of `F` cancel, and `sum y_i^2 = 3/2`, `sum y_i^4 = 9/8` are constant, so `F = const + o(h^4)` there. As `j -> infinity`, `min f` tends to the
-minimum of `F` on the circle: if `x` stays away from 0, then `|P| -> infinity` and the first two terms go to infinity.
+minimum of `F` on the circle: at a minimiser `f` is bounded, and `phi` is convex and not affine, so `jx` stays bounded and `x -> 0`; and `f >= F`.
 
 *Bosons.* On states with a few units of `P` the spin becomes a particle on a circle: `P -> p = -i d/dtheta`, `Y -> C = cos theta`, `Z -> sin theta`. The terms without `P`
 add up to `F` again. What the bosons pay above `F` is `D = phi(a+h(C+p)) + phi(a+h(C-p)) - 2 phi(a+hC)`. Expand, using
@@ -70,9 +70,14 @@ which is negative if `3bd < 4c^2`. Fix such a small `h`, then take `j` large: th
 *The end.* So `3 phi'' phi'''' >= 4 (phi''')^2` where `phi'' > 0`. This says exactly that `g = (phi'')^(-1/3)` is concave there. At a finite end of an interval of positivity `phi'' -> 0`, so
 `g -> infinity`, which a concave function cannot do. So `phi'' > 0` on the whole line or nowhere, and a positive concave function on the whole line is constant. QED
 
-*The two limits.* (i) `j -> infinity` for a fixed wave function: the matrix elements of `P, Y, Z` between fixed eigenvectors of `J_x` converge to those of `p, cos, sin`, and all exponential moments of
-`P ± Y` in the fixed state are bounded uniformly in `j` (compare the exponentials entry by entry with those of the particle on a circle). (ii) `h -> 0`: Taylor's formula on `|s| <= 1`, exponential moments
-beyond. This is the only use of the growth hypothesis; I do not know whether it can be dropped.
+*The two limits* (text of the second referee, `reviews/book-notes-r2.md`, G1). Take `j` an integer, `S_j = P ± Y`, `S = p ± C`. (i) In the eigenbasis of `P` the matrix of `S_j` is tridiagonal and its entries converge, so all moments of
+`S_j` in a fixed state on `|m| ≤ 1` converge to those of `S`. The off-diagonal entries of `Y` are at most `λ/2`, `λ = 1 + 1/(2j)`. Comparing the exponential
+series entry by entry, `<e^{κS_j}>` is at most a constant times the largest entry, `|m|,|m'| ≤ 1`, of `e^{|κ|(p+λC)}` or of its mirror image `p → −p`. This is finite, uniformly in `j`: `p + λC` is `p` conjugated by
+`e^{−iλ sin θ}`, whose Fourier coefficients fall faster than any exponential. So the distributions of `S_j` converge weakly with all
+exponential moments, and `<φ(a+hS_j)> → <φ(a+hS)>` for every continuous `φ` of exponential growth. For the terms in `Y_i` alone, which are bounded, this is immediate.
+(ii) Let `μ_h` be the distribution of `S` in the state `1 + hkC`, normalised. Its exponential moments are bounded uniformly for small `h`. On `|s| ≤ 1/h` Taylor's
+formula to fourth order has error at most `const·h⁵|s|⁵`; the part `|s| > 1/h` contributes less than any power of `h`. So
+`<φ(a+hS)> = Σ_{i≤4} φ^{(i)}(a) h^i <S^i>/i! + O(h⁵)`, and the moments are those computed above.
 
 **The idea in a sentence.** The unit vectors see a flat valley, `p = 0` with `theta` free; the bosons see in it the small potential `(c h^3/3) cos theta`, left over because `cos theta` and `p` do not commute, and
 a particle on a circle always gains energy from a potential of mean zero.

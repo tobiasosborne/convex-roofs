@@ -3,14 +3,14 @@ title: "Short proofs about convex roofs"
 subtitle: "One definition and a dozen theorems, with short proofs"
 pagetitle: "Short proofs about roofs"
 docnumber: "CR 11"
-version: "0.4"
+version: "0.5"
 date: "2026-12-22 (notes; nothing here is accepted)"
 ---
 
 A mixed state can be prepared by drawing pure states at random, in many ways. If each pure state has a
 cost, the *convex roof* is the least average cost over all preparations. This document collects the
 shortest proofs we found about it in one afternoon. They were written by Claude Opus 5.6 and
-refereed by another copy of the same model (`reviews/book-notes.md`; its corrections are applied). **No node of the project depends on them and none is accepted.** A first literature search of one hour
+refereed twice by another copy of the same model (`reviews/book-notes.md`, `reviews/book-notes-r2.md`; the corrections are applied). **No node of the project depends on them and none is accepted.** A first literature search of one hour
 (`prior-work-A.md`, `prior-work-B.md`) found several of them in print, and we say so at each place. "Not found" below means not
 found in that search. The
 details, the numerical tests and the failed attempts are in the topic files of `explore/book/`.
@@ -86,8 +86,8 @@ conditions. If $s\ge2$, then $s^2>3$ and $\sigma$ could be moved both ways. So $
 multiple of $\sigma$ that leaves a positive matrix. The rank drops by one and the means of the rest are unchanged.
 Repeat. ∎
 
-*Known.* The decomposition into states with two given means is in Léka and Petz (2013, proof of Theorem 3.1) and in Weis and
-Shirokov (arXiv:2003.14302, Corollary 11), with the same argument about faces. The count $r$ follows from Fillmore's theorem on
+*Known.* The decomposition into states with two given means is in Léka and Petz (2013, proof of Theorem 3.1), who lower the
+rank step by step, and in Weis and Shirokov (arXiv:2003.14302, Corollary 11), by the argument about faces used here. The count $r$ follows from Fillmore's theorem on
 matrices of trace zero. For two arbitrary continuous functions we found no source. A paper of Crabb and Jaworowski (2009) on
 theorems of Kakutani and Dyson must be read before anything is claimed.
 
@@ -121,19 +121,20 @@ with no dimension in it. The numerator is the largest average variance of a prep
 **One ensemble for all squares.** *For every $N$-boson state $G$ of density $\rho$ there is one preparation $\Psi$ of $\rho$ by unit vectors
 with $\mathbb E\langle A\rangle_\Psi^2\le\langle\bar A^2\rangle_G$ for all observables $A$ at once.*
 
-*Proof.* The quadratic forms $A\mapsto\mathbb E\langle A\rangle_\Psi^2+(\text{a nonnegative form})$, over all preparations, are a closed convex set. If
+*Proof.* The quadratic forms $A\mapsto\mathbb E\langle A\rangle_\Psi^2+(\text{a nonnegative form})$, over all preparations by unit
+vectors, are a closed convex set, since these preparations form a compact set. If
 $A\mapsto\langle\bar A^2\rangle_G$ were outside, a linear functional would separate it. That functional is bounded below on the
 nonnegative forms, so it is nonnegative there and has the form $q\mapsto\sum_kq(A_k)$. This contradicts the theorem for $\sum_k\langle A_k\rangle^2$. ∎
 
 **Only squares.** *Let $\varphi$ be convex on the line and grow at most exponentially. Suppose no bosons, in any number, get below the roof
 of $\sum_k\varphi(\langle A_k\rangle)$ when $\langle\bar A_k^2\rangle$ is replaced by $\langle\varphi(\bar A_k)\rangle$, for all finite families of
-qubit observables. Then $\varphi$ is quadratic.*
+qubit observables. Then $\varphi$ is a polynomial of degree at most two.*
 
-*Idea of the proof* (`urns.md`, Theorem 2; two limits there are only outlined). Near $J_x=0$ a large spin is a particle on a circle. A
+*Idea of the proof* (whole proof: `urns.md`, Theorem 2). Near $J_x=0$ a large spin is a particle on a circle. A
 suitable family $A_k$ is constant along the circle for condensates, but the bosons see a small potential $\cos\theta$, left over because
-position and momentum do not commute, and a particle on a circle always gains energy from it. Working this out gives
-$3\varphi''\varphi''''\ge4(\varphi''')^2$, which says that $(\varphi'')^{-1/3}$ is concave. A positive concave function on the whole line is
-constant. ∎
+position and momentum do not commute, and a particle on a circle lowers its energy in such a potential. For smooth $\varphi$ this puts the
+bosons below the roof unless $3\varphi''\varphi''''\ge4(\varphi''')^2$ wherever $\varphi''>0$. That says that $(\varphi'')^{-1/3}$ is concave there. It
+cannot become infinite at a finite point, so $\varphi''>0$ everywhere or nowhere, and a positive concave function on the whole line is constant. ∎
 
 *Sharp.* One qubit, $N$ even, $f=\langle Z\rangle^2$, $\rho=1/2$: an urn with $N/2$ balls of each colour. With replacement the mean product is
 $0$, the roof. Without, it is $-1/(N-1)$.
@@ -143,7 +144,7 @@ $(|y_+\rangle^{\otimes N}+|y_-\rangle^{\otimes N})/\sqrt2$, $N\ge3$, has density
 roof over complex amplitudes.
 
 *Known.* The nearest condensate is the idea of Jeronimo, Wu and Xu (arXiv:2608.02590). The rotation in step 2 replaces their
-estimate. We did not find the second inequality in print.
+estimate. We did not find the second inequality in print. For *One ensemble* and *Only squares* no search was made.
 
 ## Coins
 
@@ -186,7 +187,7 @@ $|\mathbb E\langle\Phi|\Psi\rangle|\le\sqrt{\operatorname{Fid}(\rho,\sigma)}$, s
 $R_F(\sigma)\le\mathbb E F(\Phi)=S_{F^*}(\rho)$. ∎
 
 *Known.* Up to normalisation this is a theorem of Streltsov, Kampermann and Bruß (arXiv:1006.3077, Appendix A, Theorem 2): the greatest
-fidelity of $\rho$ with a member of a convex set is a concave roof. Apply it to the set $R_F\le1$. Their case is $F=\|\psi\|^2$ on product
+fidelity of $\rho$ with a member of a convex set is a concave roof. Regula (arXiv:1707.06298, Proposition 23) restates it with gauges. Apply it to the set $R_F\le1$. Their case is $F=\|\psi\|^2$ on product
 vectors and $+\infty$ elsewhere: the greatest fidelity of $\rho$ with a separable state is the concave roof of the greatest overlap with a
 product state. For $F=\langle A\rangle$, $A>0$, one gets
 $\operatorname{Fid}(\rho,\sigma)\le\operatorname{tr}(\rho A^{-1})\operatorname{tr}(\sigma A)$, the easy half of Alberti's formula.
@@ -217,18 +218,55 @@ $$g'^2+4g^2\le\Lambda^2 .$$
 So $2g/\Lambda$ is the sine of an angle that turns with speed at most $2$. After the arc $A$, $g$ has changed by at most
 $\Lambda\sin A$. It remains to
 choose $c$. With $c=\tfrac12\ln m-1$ an elementary inequality gives $\Lambda\le\ln m+2$, that is the constant $\log_2m+2.89$. The better choice of $c$ gives
-$\Lambda\le\ln m+\ln2$. For this the greatest value over $p$ is reduced by hand to one variable, by hand to finitely many cases, and these are
-checked with interval arithmetic (`lipschitz.md`, `lipschitz_interval.py`, 11 seconds).
+$\Lambda\le\ln m+\ln2$. For this the greatest value over $p$ is reduced by hand to one variable, and then to 74 inequalities in one variable, one for each
+$m\le74$ and one for all $m\ge75$. These are checked with interval arithmetic (`lipschitz_interval.py`), and again by a second program in
+integer arithmetic (`lipschitz_check.py`).
 *Not enough.* Between nearby pure states with the same Schmidt bases the slope of $E_F$ reaches
 $2\max_p(\operatorname{Var}_p\ln\tfrac1p)^{1/2}$ nats, which exceeds $\ln m$ for every $m\ge2$ (`lipschitz.md`). ∎
 
 *Two qubits.* The exact constant is $1.9123$ bits, twice the maximum of $z/\cosh z$, in bits.
 
-*Known.* The best uniform bound we found is Wilde's (arXiv:1909.01755, Corollary 2): $\delta\log_2(m-1)+h(\delta)$, where $\delta$ may be
-read as $\sin A$. It is better than ours at large distance; ours is smaller up to $\sin A=0.50,\,0.73,\,0.77$ for
+*Known.* The best uniform bound we found is Wilde's (arXiv:1909.01755, Corollary 2): $\delta\log_2(m-1)+h(\delta)$ for
+$\delta\le1-1/m$, where by our reading of the proof $\delta$ may be $\sin A$. It is better than ours at large distance; ours is smaller up to $\sin A=0.50,\,0.73,\,0.77$ for
 $m=2,10,1000$. A bound without remainder, proportional
 to the angle and also proved along a great circle, is in Liu, Kanitschar, Arqand and Tan (arXiv:2210.04874, Theorem 1) for a conditional
-entropy. It gives one for $E_F$ with $2\log_2m$ in place of our constant, for $m\ge5$.
+entropy. From it we infer one for $E_F$ with $2\log_2m$ in place of our constant, for $m\ge5$.
+
+## One pure state decides
+
+(This section was added last and has not been refereed yet.)
+
+The *entanglement cost* is $E_C(\rho)=\lim_n\frac1nE_F(\rho^{\otimes n})$, which is also the infimum over $n$. It can be smaller than $E_F$
+(Hastings). The *density* of a state of $n$ pairs is the average of its $n$ one-pair reduced states.
+
+**Theorem.** *$E_C(\rho)<E_F(\rho)$ if and only if, for some $n$, a single pure state of $n$ pairs with density $\rho$ has entanglement
+below $n\,E_F(\rho)$.*
+
+On the left are mixtures that reproduce all of $\rho^{\otimes n}$, for $n\to\infty$. On the right there are no copies, no mixture and no limit.
+
+*Proof.* Let $V$ be the support of $\rho$ and $F(\chi)=\|\chi\|^2E(\chi/\|\chi\|)$, $E$ the entanglement.
+
+*If the costs are equal, no pure state is cheaper.* Now $E_F(\rho^{\otimes n})=n\,E_F(\rho)$ for all $n$. Let $H$ on $V$ and $M$ on $V^{\otimes n}$
+be the best quadratic forms below $F$ for $\rho$ and $\rho^{\otimes n}$. A product of $n$ independent optimal vectors for $\rho$ is optimal for
+$\rho^{\otimes n}$, so $F-M\ge0$ vanishes there together with its gradient. For unit vectors
+$\nabla F(\psi\otimes\varphi)=\nabla F(\psi)\otimes\varphi+\psi\otimes\nabla F(\varphi)$, so $M$ and $\sum_kH_k$ agree on these products, which span
+$V^{\otimes n}$. Hence $M=\sum_kH_k$. If $\chi$ has density $\rho$, then $E(\chi)\ge\langle M\rangle_\chi=n\operatorname{tr}H\rho=n\,E_F(\rho)$.
+
+*If copies are cheaper, some pure state is.* Let $E_F(\rho^{\otimes m})<m\,E_F(\rho)$, with an optimal preparation by states $\chi_i$ of
+probability $p_i$ and density $\rho_i$. For large $N$ take $\lfloor p_iN\rfloor$ blocks in the state $\chi_i$. Their one-pair states add up to
+$mN\rho-D$, where $D\ge0$ has an integer trace $t$ that stays bounded. With $r$ the rank of $\rho$, the matrix $D+r\rho$ is a sum of $t+r$
+projectors on unit vectors. Put $t+r$ further pairs in these states. The product of everything is a pure state of $mN+r$ pairs with density
+exactly $\rho$, and its entanglement is at most $N\,E_F(\rho^{\otimes m})$ plus a constant. ∎
+
+*The idea.* Where formation is additive, the supporting plane for $n$ pairs is the sum of the one-pair planes, and a sum of one-pair observables
+sees only the density. In the language of bosons and lattices: formation is mean-field theory, and mean field is exact if and only if no correlated pure state
+of the same density has lower energy.
+
+*Consequence.* A pure state that is symmetric under exchange of its $n$ pairs has entanglement at least $n\,E_F(\rho)-O(\log n)$ for $\rho$ of full rank, and
+$n\,E_F(\rho)-o(n)$ always (`formation.md`). So when additivity fails, states of density $\rho$ that save a fixed amount per pair are never symmetric for large $n$.
+
+*Known.* The first half is in substance Pomeransky's (quant-ph/0305056), as in the accepted node `mc-ladder`, Statement 3a. The second half and the
+statement at a fixed $\rho$ are being checked against the literature.
 
 ## Inscribed discs and four vertices
 
@@ -266,7 +304,8 @@ disappear from $x_k^2$, so the cost is always $|\sum_ks_ke^{2it_k}|$. Turn the s
 is too long, turn all others against it. ∎
 
 With $T=\sigma_y\otimes\sigma_y$, two qubits are separable exactly when their four sticks close. The step to $E_F$ needs one more line,
-because these vectors have equal $F$ and not equal length. Let $C=s_1-s_2-s_3-s_4>0$. Choose a unitary $W$ so that $Y=VW$ has
+because these vectors have equal $F$ and not equal length. Let $\rho=VV^\dagger$ have trace one, $V$ with four columns, and let
+$C=s_1-s_2-s_3-s_4>0$. Choose a unitary $W$ so that $Y=VW$ has
 $Y^{T}TY=D=\operatorname{diag}(s_1,-s_2,-s_3,-s_4)$. The real symmetric matrix $D-C\operatorname{Re}Y^\dagger Y$ has trace zero, so it has
 zero diagonal in some real orthonormal basis. That basis gives a preparation by states of concurrence exactly $C$. If the sticks close,
 random signs already give concurrence $0$.
@@ -304,5 +343,7 @@ version.
 ## Open
 
 - In Section 3, which convex functions work at a fixed number of bosons, and how large is the error for the others?
+- Let $E_*(\rho)$ be the least entanglement per pair of pure states with density $\rho$. Then $E_*\le E_C\le E_F$, and $E_*<E_F$ exactly when $E_C<E_F$.
+  Is $E_*=E_C$?
 - Section 2 with $r$ states: known for $r=2$; a sketch for $r=3$; no counterexample in 130 random cases.
 - Prior work: Crabb and Jaworowski (2009) for Section 2; one search only for the slope formula of Section 5.
