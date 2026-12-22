@@ -1,0 +1,11 @@
+{
+ "status": "numerical",
+ "code": "src/qubit/hull/attack.py",
+ "seed": 11,
+ "base_commit": "e874ffa",
+ "partners": {
+  "points_with_a_partner": 117,
+  "points_set_aside": 33,
+  "largest_difference_of_slopes": 1.1836424344693625e-07
+ }
+}

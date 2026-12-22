@@ -1,0 +1,51 @@
+{
+ "status": "numerical",
+ "code": "src/qubit/hull/attack.py",
+ "seed": 11,
+ "base_commit": "e874ffa",
+ "zeros": {
+  "2,1": {
+   "bound": 5,
+   "tries": 300,
+   "largest_seen": 5,
+   "histogram": {
+    "1": 206,
+    "3": 90,
+    "5": 4
+   }
+  },
+  "3,1": {
+   "bound": 10,
+   "tries": 100,
+   "largest_seen": 4,
+   "histogram": {
+    "2": 79,
+    "3": 1,
+    "4": 20
+   }
+  },
+  "2,2": {
+   "bound": 8,
+   "tries": 100,
+   "largest_seen": 4,
+   "histogram": {
+    "0": 15,
+    "2": 57,
+    "3": 1,
+    "4": 27
+   }
+  },
+  "3,2": {
+   "bound": 13,
+   "tries": 40,
+   "largest_seen": 5,
+   "histogram": {
+    "1": 12,
+    "2": 2,
+    "3": 17,
+    "4": 2,
+    "5": 7
+   }
+  }
+ }
+}

@@ -1,0 +1,198 @@
+[
+ {
+  "cost": "cubic seed 12",
+  "tetrahedra": 1,
+  "corners": [
+   4
+  ],
+  "families_found_from_loose_ends": 0,
+  "ends": 4,
+  "triple_ends": 0,
+  "share_of_ball": 0.04819508664744444,
+  "trouble": [],
+  "links_seen_from_both_sides": true,
+  "seconds": 5.8,
+  "ends_paired": true,
+  "partner": [
+   3,
+   2,
+   1,
+   0
+  ]
+ },
+ {
+  "cost": "cubic seed 13",
+  "tetrahedra": 1,
+  "corners": [
+   4
+  ],
+  "families_found_from_loose_ends": 0,
+  "ends": 4,
+  "triple_ends": 0,
+  "share_of_ball": 0.06864905144393786,
+  "trouble": [],
+  "links_seen_from_both_sides": true,
+  "seconds": 7.2,
+  "ends_paired": true,
+  "partner": [
+   2,
+   3,
+   0,
+   1
+  ]
+ },
+ {
+  "cost": "cubic seed 14",
+  "tetrahedra": 0,
+  "corners": [],
+  "families_found_from_loose_ends": 0,
+  "ends": 0,
+  "triple_ends": 0,
+  "share_of_ball": 0.0,
+  "trouble": [],
+  "links_seen_from_both_sides": true,
+  "seconds": 0.1,
+  "ends_paired": true,
+  "partner": []
+ },
+ {
+  "cost": "cubic seed 15",
+  "tetrahedra": 1,
+  "corners": [
+   4
+  ],
+  "families_found_from_loose_ends": 0,
+  "ends": 4,
+  "triple_ends": 0,
+  "share_of_ball": 0.06184153796173136,
+  "trouble": [],
+  "links_seen_from_both_sides": true,
+  "seconds": 8.0,
+  "ends_paired": true,
+  "partner": [
+   2,
+   3,
+   0,
+   1
+  ]
+ },
+ {
+  "cost": "cubic seed 16",
+  "tetrahedra": 0,
+  "corners": [],
+  "families_found_from_loose_ends": 0,
+  "ends": 0,
+  "triple_ends": 0,
+  "share_of_ball": 0.0,
+  "trouble": [],
+  "links_seen_from_both_sides": true,
+  "seconds": 0.0,
+  "ends_paired": true,
+  "partner": []
+ },
+ {
+  "cost": "cubic seed 17",
+  "tetrahedra": 0,
+  "corners": [],
+  "families_found_from_loose_ends": 0,
+  "ends": 0,
+  "triple_ends": 0,
+  "share_of_ball": 0.0,
+  "trouble": [],
+  "links_seen_from_both_sides": true,
+  "seconds": 0.1,
+  "ends_paired": true,
+  "partner": []
+ },
+ {
+  "cost": "cubic seed 18",
+  "tetrahedra": 0,
+  "corners": [],
+  "families_found_from_loose_ends": 0,
+  "ends": 0,
+  "triple_ends": 0,
+  "share_of_ball": 0.0,
+  "trouble": [],
+  "links_seen_from_both_sides": true,
+  "seconds": 0.0,
+  "ends_paired": true,
+  "partner": []
+ },
+ {
+  "cost": "cubic seed 19",
+  "tetrahedra": 0,
+  "corners": [],
+  "families_found_from_loose_ends": 0,
+  "ends": 0,
+  "triple_ends": 0,
+  "share_of_ball": 0.0,
+  "trouble": [],
+  "links_seen_from_both_sides": true,
+  "seconds": 0.1,
+  "ends_paired": true,
+  "partner": []
+ },
+ {
+  "cost": "cubic seed 20",
+  "tetrahedra": 1,
+  "corners": [
+   4
+  ],
+  "families_found_from_loose_ends": 0,
+  "ends": 4,
+  "triple_ends": 0,
+  "share_of_ball": 0.043882318111187125,
+  "trouble": [],
+  "links_seen_from_both_sides": true,
+  "seconds": 9.9,
+  "ends_paired": true,
+  "partner": [
+   3,
+   2,
+   1,
+   0
+  ]
+ },
+ {
+  "cost": "cubic seed 21",
+  "tetrahedra": 0,
+  "corners": [],
+  "families_found_from_loose_ends": 0,
+  "ends": 0,
+  "triple_ends": 0,
+  "share_of_ball": 0.0,
+  "trouble": [],
+  "links_seen_from_both_sides": true,
+  "seconds": 0.1,
+  "ends_paired": true,
+  "partner": []
+ },
+ {
+  "cost": "cubic seed 22",
+  "tetrahedra": 0,
+  "corners": [],
+  "families_found_from_loose_ends": 0,
+  "ends": 0,
+  "triple_ends": 0,
+  "share_of_ball": 0.0,
+  "trouble": [],
+  "links_seen_from_both_sides": true,
+  "seconds": 0.1,
+  "ends_paired": true,
+  "partner": []
+ },
+ {
+  "cost": "cubic seed 23",
+  "tetrahedra": 0,
+  "corners": [],
+  "families_found_from_loose_ends": 0,
+  "ends": 0,
+  "triple_ends": 0,
+  "share_of_ball": 0.0,
+  "trouble": [],
+  "links_seen_from_both_sides": true,
+  "seconds": 0.1,
+  "ends_paired": true,
+  "partner": []
+ }
+]

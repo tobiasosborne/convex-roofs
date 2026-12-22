@@ -21,7 +21,7 @@ All delegates: Claude Opus 5.6 through `delegate_task`, shared checkout.
 | 09:39 | finisher: `bo-rate` minors; `al-entropic` revision after r1 | high | both delivered | `bo-rate` finished; `al-entropic` r2 sent; 09:47 |
 | 09:39 | review `bo-locc` r1 | high | FIX NEEDED, three majors, no theorem false | revision sent; 09:53 |
 | 09:44 | finisher: minors of `qb-moments`, `qb-formation`, `bo-lastparticle-sharp` | high | delivered; no accepted statement false | landed; merge of the sharpening left to the advisor; 09:54 |
-| 09:44 | author: `qb-hull` (vital; stays draft) | high | running | |
+| 09:44 | author: `qb-hull` (vital; stays draft) | high | draft, seven statements, 22 tests | draft; r1 sent; 10:19 |
 | 09:46 | review `bo-toeplitz` r2 (final; same reviewer) | high | ACCEPT (final) | accepted; five minors applied; 09:49 |
 | 09:46 | author: `al-copies`, ruling on the synthetic spectra, default run | high | done; default path gives three of seven rows | draft; r3 review sent; 09:53 |
 | 09:47 | review `al-entropic` r2 (final; same reviewer) | high | ACCEPT (final) | accepted; five minors applied, example check added; 09:50 |
@@ -40,8 +40,9 @@ All delegates: Claude Opus 5.6 through `delegate_task`, shared checkout.
 | 10:06 | review `qb-cooling` r1 (fresh reviewer; stays draft) | high | FIX NEEDED, three majors, no statement false | sent to the author; 10:13 |
 | 10:08 | author: `an-smoothed-ef` (formation at the maximally mixed state, smoothed) | high | draft, three statements with proofs; the claimed expansion holds | draft; r1 sent; 10:17 |
 | 10:08 | reader: the five unread `in-*` rows and `in-prior` | high | all five become inputs; two index entries corrected; 16 links repaired | landed 10:14 |
-| 10:11 | review `an-ldp` r1 (fresh reviewer; stays draft) | high | running | |
+| 10:11 | review `an-ldp` r1 (fresh reviewer; stays draft) | high | ACCEPT; nine minors applied | draft, waits for another provider; 10:19 |
 | 10:13 | author: `qb-cooling`, revision after r1 (same worker) | high | running | |
 | 10:15 | author: `mc-free`, minors of the last round (same worker) | high | done; 51 passages marked †, 36 tests | draft, waits for another provider; 10:19 |
 | 10:17 | review `an-smoothed-ef` r1 (fresh reviewer; stays draft) | high | running | |
 | 10:17 | author: `al-race`, revision after r1 (fresh worker) | high | running | |
+| 10:19 | review `qb-hull` r1 (vital; fresh reviewer; stays draft) | high | running | |

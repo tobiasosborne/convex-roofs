@@ -1,0 +1,35 @@
+{
+ "code": "src/qubit/hull/exact.py",
+ "base_commit": "908679e",
+ "seed": 5,
+ "exact": {
+  "g10_is_a_squared_modulus": true,
+  "g10_vanishes_at_ten_points": true,
+  "quartics_take_any_values_at_the_ten_zeros": true,
+  "minus_xyz_about_a_threefold_axis": true,
+  "tangent_height_root": true,
+  "phi_second_derivative_positive_at_both_ends": true
+ },
+ "numerical": {
+  "tetrahedra_from_ten_contacts": {
+   "8": 2,
+   "9": 3,
+   "10": 110,
+   "11": 314,
+   "12": 853,
+   "13": 1212,
+   "14": 1032,
+   "15": 377,
+   "16": 83,
+   "17": 14
+  },
+  "tetrahedra_from_the_cube": {
+   "5": 86,
+   "6": 3914
+  },
+  "tetrahedra_from_five_contacts": {
+   "2": 502,
+   "3": 498
+  }
+ }
+}

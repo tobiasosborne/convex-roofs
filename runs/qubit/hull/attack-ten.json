@@ -1,0 +1,84 @@
+{
+ "status": "numerical",
+ "code": "src/qubit/hull/attack.py",
+ "seed": 11,
+ "base_commit": "e874ffa",
+ "ten": {
+  "eps": 1e-06,
+  "costs": [
+   {
+    "predicted": 13,
+    "found": 13,
+    "lowest_gap_on_grid": 7.739750978010718e-07,
+    "largest_move": 0.001116523909352162
+   },
+   {
+    "predicted": 15,
+    "found": 15,
+    "lowest_gap_on_grid": 7.707608674823208e-07,
+    "largest_move": 0.0004326824854757985
+   },
+   {
+    "predicted": 11,
+    "found": 11,
+    "lowest_gap_on_grid": 7.745306288935791e-07,
+    "largest_move": 0.0013655992229907282
+   },
+   {
+    "predicted": 13,
+    "found": 13,
+    "lowest_gap_on_grid": 7.704858067696337e-07,
+    "largest_move": 0.0015833510262478717
+   },
+   {
+    "predicted": 13,
+    "found": 13,
+    "lowest_gap_on_grid": 7.758390241468242e-07,
+    "largest_move": 0.0011977948802460421
+   },
+   {
+    "predicted": 14,
+    "found": 14,
+    "lowest_gap_on_grid": 7.795203648444478e-07,
+    "largest_move": 0.0017579726137144874
+   },
+   {
+    "predicted": 14,
+    "found": 14,
+    "lowest_gap_on_grid": 7.791259696432279e-07,
+    "largest_move": 0.0014052414966943569
+   },
+   {
+    "predicted": 14,
+    "found": 14,
+    "lowest_gap_on_grid": 7.790329634254682e-07,
+    "largest_move": 0.0008014096823416827
+   },
+   {
+    "predicted": 13,
+    "found": 13,
+    "lowest_gap_on_grid": 7.813109659609643e-07,
+    "largest_move": 0.0014050909436327129
+   },
+   {
+    "predicted": 14,
+    "found": 14,
+    "lowest_gap_on_grid": 7.689310943870431e-07,
+    "largest_move": 0.001170733762650648
+   },
+   {
+    "predicted": 15,
+    "found": 15,
+    "lowest_gap_on_grid": 7.6723651357883e-07,
+    "largest_move": 0.00041079739325494105
+   },
+   {
+    "predicted": 13,
+    "found": 13,
+    "lowest_gap_on_grid": 7.70635942105525e-07,
+    "largest_move": 0.0003425862302934627
+   }
+  ],
+  "all_found": true
+ }
+}

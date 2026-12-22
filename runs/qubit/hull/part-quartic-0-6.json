@@ -1,0 +1,121 @@
+[
+ {
+  "cost": "quartic seed 0",
+  "tetrahedra": 1,
+  "corners": [
+   4
+  ],
+  "families_found_from_loose_ends": 0,
+  "ends": 4,
+  "triple_ends": 0,
+  "share_of_ball": 0.03728461258543403,
+  "trouble": [],
+  "links_seen_from_both_sides": true,
+  "seconds": 4.8,
+  "ends_paired": true,
+  "partner": [
+   1,
+   0,
+   3,
+   2
+  ]
+ },
+ {
+  "cost": "quartic seed 1",
+  "tetrahedra": 3,
+  "corners": [
+   4,
+   4,
+   4
+  ],
+  "families_found_from_loose_ends": 0,
+  "ends": 8,
+  "triple_ends": 0,
+  "share_of_ball": 0.07277114023274668,
+  "trouble": [],
+  "links_seen_from_both_sides": true,
+  "seconds": 15.2,
+  "ends_paired": true,
+  "partner": [
+   3,
+   2,
+   1,
+   0,
+   7,
+   6,
+   5,
+   4
+  ]
+ },
+ {
+  "cost": "quartic seed 2",
+  "tetrahedra": 0,
+  "corners": [],
+  "families_found_from_loose_ends": 0,
+  "ends": 0,
+  "triple_ends": 0,
+  "share_of_ball": 0.0,
+  "trouble": [],
+  "links_seen_from_both_sides": true,
+  "seconds": 0.1,
+  "ends_paired": true,
+  "partner": []
+ },
+ {
+  "cost": "quartic seed 3",
+  "tetrahedra": 0,
+  "corners": [],
+  "families_found_from_loose_ends": 0,
+  "ends": 0,
+  "triple_ends": 0,
+  "share_of_ball": 0.0,
+  "trouble": [],
+  "links_seen_from_both_sides": true,
+  "seconds": 0.1,
+  "ends_paired": true,
+  "partner": []
+ },
+ {
+  "cost": "quartic seed 4",
+  "tetrahedra": 2,
+  "corners": [
+   4,
+   4
+  ],
+  "families_found_from_loose_ends": 0,
+  "ends": 4,
+  "triple_ends": 0,
+  "share_of_ball": 0.0906473780087075,
+  "trouble": [],
+  "links_seen_from_both_sides": true,
+  "seconds": 18.8,
+  "ends_paired": true,
+  "partner": [
+   2,
+   3,
+   0,
+   1
+  ]
+ },
+ {
+  "cost": "quartic seed 5",
+  "tetrahedra": 1,
+  "corners": [
+   4
+  ],
+  "families_found_from_loose_ends": 0,
+  "ends": 4,
+  "triple_ends": 0,
+  "share_of_ball": 0.07980452353109163,
+  "trouble": [],
+  "links_seen_from_both_sides": true,
+  "seconds": 14.6,
+  "ends_paired": true,
+  "partner": [
+   2,
+   3,
+   0,
+   1
+  ]
+ }
+]

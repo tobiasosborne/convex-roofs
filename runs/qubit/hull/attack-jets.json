@@ -1,0 +1,16 @@
+{
+ "status": "numerical",
+ "code": "src/qubit/hull/attack.py",
+ "seed": 11,
+ "base_commit": "e874ffa",
+ "jets": {
+  "degree 4, 5 points: least": 0.00021031691670347864,
+  "degree 4, 5 points, 4 on a circle: least": 1.1271802835335763e-06,
+  "degree 4, 5 on a circle: largest": 7.534328311454645e-16,
+  "degree 4, 4 on a circle: least": 4.352090359548238e-06,
+  "degree 3, 4 on a circle: largest": 6.621256980879885e-16,
+  "degree 3, rank at five zeros of |H|^2": {
+   "15": 20
+  }
+ }
+}
