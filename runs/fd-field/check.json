@@ -1,7 +1,7 @@
 {
  "script": "test/fd-field/check_fd-field.py",
  "command": "nice -n 10 bin/light -- .venv/bin/python -B test/fd-field/check_fd-field.py",
- "commit": "274523f",
+ "commit": "6994d13",
  "status": "numerical unless a block says exact",
  "tolerance": 2e-06,
  "seed": 20261222,

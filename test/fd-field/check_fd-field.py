@@ -155,6 +155,7 @@ for N in (3, 5, 9):
 assert worst < 1e-12
 out["symbol_error"] = worst
 
+lines.append("beta below is the constant xi_{N,k} of the node, simple is (1 + 1/sqrt 2)(r - 1)k/N.")
 # ---- the three parts ------------------------------------------------------------------------------
 targets = [("sq", 0.0, 0.0), ("sq", 0.4, 0.5), ("c3", 0.0, 0.0), ("c3", 0.6, 0.2), ("sq", 0.6, 0.8), ("c3", 0.6, 0.8)]
 for cost, z, x in targets:

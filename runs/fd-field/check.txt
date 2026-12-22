@@ -1,5 +1,6 @@
 command: nice -n 10 bin/light -- .venv/bin/python -B test/fd-field/check_fd-field.py
 
+beta below is the constant xi_{N,k} of the node, simple is (1 + 1/sqrt 2)(r - 1)k/N.
 sq: z = 0.0, x = 0.0, roof = 0.0000000, spread of K_2 = 2.000000
    N   condensates    level        shortfall    beta*spread  simple*spread  t/(N-1)
    2    0.0000000  -1.0000000    1.0000000     1.66667      2.00000      1.00000
@@ -88,4 +89,4 @@ largest shortfall/bound: {'sq': 0.5999999999999999, 'c3': 0.3750000041120865}
 largest bracket of a level: 2.05e-08
 largest |condensate minimum - roof|: 9.98e-08
 semidefinite programmes: 84, called inaccurate by the solver: 55
-commit 274523f
+commit 6994d13
