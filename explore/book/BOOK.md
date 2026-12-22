@@ -3,14 +3,14 @@ title: "Short proofs about convex roofs"
 subtitle: "One definition and a dozen theorems, with short proofs"
 pagetitle: "Short proofs about roofs"
 docnumber: "CR 11"
-version: "0.7"
+version: "0.8"
 date: "2026-12-22 (notes; nothing here is accepted)"
 ---
 
 A mixed state can be prepared by drawing pure states at random, in many ways. If each pure state has a
 cost, the *convex roof* is the least average cost over all preparations. This document collects the
 shortest proofs we found about it in one afternoon. They were written by Claude Opus 5.6 and
-refereed twice by another copy of the same model (`reviews/book-notes.md`, `reviews/book-notes-r2.md`; the corrections are applied). Section 7 had its own referee (`reviews/book-copies.md`). The paragraphs *Chords* and *Two bosons on a qubit* in Section 3 and *Does only the density matter?* in Section 7 came last and have no referee's report. **No node of the project depends on them and none is accepted.** A first literature search of one hour
+refereed twice by another copy of the same model (`reviews/book-notes.md`, `reviews/book-notes-r2.md`; the corrections are applied). Section 7 had its own referee (`reviews/book-copies.md`). The paragraphs *Chords* and *Two bosons on a qubit* in Section 3 came last and have no referee's report. A second search on the evening of 22 December found two of the main statements in print, at the end of Section 2 and in Section 7. **No node of the project depends on them and none is accepted.** A first literature search of one hour
 (`prior-work-A.md`, `prior-work-B.md`) found several of them in print, and we say so at each place. "Not found" below means not
 found in that search. The
 details, the numerical tests and the failed attempts are in the topic files of `explore/book/`.
@@ -88,8 +88,9 @@ Repeat. ∎
 
 *Known.* The decomposition into states with two given means is in Léka and Petz (2013, proof of Theorem 3.1), who lower the
 rank step by step, and in Weis and Shirokov (arXiv:2003.14302, Corollary 11), by the argument about faces used here. The count $r$ follows from Fillmore's theorem on
-matrices of trace zero. For two arbitrary continuous functions we found no source. A paper of Crabb and Jaworowski (2009) on
-theorems of Kakutani and Dyson must be read before anything is claimed.
+matrices of trace zero. For two arbitrary continuous functions the theorem is a corollary of Kumar and Wolf (arXiv:2607.23066, July 2026, Theorem 1): if $r$ is prime, then $r$ pure
+states suffice. A state of any rank can be regarded as a limit of states whose rank is the next prime, so fewer than $2r$ suffice. What we did not find in print is the proof
+above, the quaternionic case, and $r$ states when $r$ is not prime. A paper of Crabb and Jaworowski (2009) is still unread.
 
 ## Two urns
 
@@ -160,7 +161,8 @@ $(|y_+\rangle^{\otimes N}+|y_-\rangle^{\otimes N})/\sqrt2$, $N\ge3$, has density
 roof over complex amplitudes.
 
 *Known.* The nearest condensate is the idea of Jeronimo, Wu and Xu (arXiv:2608.02590). The rotation in step 2 replaces their
-estimate. We did not find the second inequality in print. For *One ensemble*, *Chords* and *Only squares* no search was made.
+estimate. The second inequality is a short corollary of their Lemma 3.3; we did not find it stated. Which covariance matrices occur in *Chords* is known (Fialkow and Nie, arXiv:0908.3230,
+Theorem 4.7). We did not find *One ensemble*, the equality in *Chords* and *Only squares* in print.
 
 ## Coins
 
@@ -286,28 +288,19 @@ $E_C<E_F$ (Fukuda and Wolf, arXiv:0704.1092, Proposition 4). How large $n$ must 
 mixture $\rho^{\otimes n}$ is itself a state of density $\rho$. The closest in form is Shirokov (quant-ph/0308168, Theorem 2), with ensembles in place of one
 pure state. We did not find the statement in print, in a dozen searches (`reviews/book-copies.md`, which also refereed the proof).
 
-**Does only the density matter?** (Sketch, not refereed.) Let $E_*(\rho)$ be the least entanglement per pair of a pure state of many pairs with density
-$\rho$, an infimum. The block construction above gives $E_*\le E_C$. We believe that $E_*=E_C$: *the entanglement cost of $\rho$ is the least entanglement per
-pair of a pure state with density $\rho$.* The theorem of this section would be a corollary.
+**Only the density matters.** *The entanglement cost of $\rho$ is the least entanglement per pair (an infimum) of a pure state of many pairs with density $\rho$.*
 
-*Sketch.* Let $\chi$ be a pure state of $n$ pairs with density $\rho$ and $e=E(\chi)/n$. We want $E_C(\rho)\le e$. Both sides are convex, so we may
-mix in a little of another state and assume that $\rho$ has distinct eigenvalues. Let $v$ be many copies of $\chi$, $M$ pairs in all.
+This is a corollary of a theorem that several groups posted in the week of 15 December 2026: *a state $\omega$ of two pairs with one-pair states $\rho_1$ and $\rho_2$ has
+$E_C(\omega)\ge E_C(\rho_1\otimes\rho_2)$* (Schmitt, arXiv:2612.24962; Mazzola, Renner and Sutter, arXiv:2612.25104; Wyderka and others, arXiv:2612.27106; Lami and others, arXiv:2612.29274; none is refereed yet).
 
-1. *Fluctuations are cheap.* Up to a small error $v$ has Schmidt rank $2^{M(e+\delta)}$. For a one-pair observable $A$ let
-$\hat A=M^{-1/2}\sum_k(A_k-\operatorname{tr}\rho A)$. Then $e^{i\hat A}$ is a product over the pairs of factors $1+O(M^{-1/2})$. Multiply out and keep the terms with at
-most $C\sqrt M$ nontrivial factors. The rest is tiny, there are $2^{O(\sqrt M\log M)}$ terms, and each multiplies the Schmidt rank by $2^{O(\sqrt M)}$ at most.
-So superpositions of a fixed number of vectors $e^{i\hat A}v$ still cost at most $M(e+\delta)+o(M)$.
-2. *The fluctuations of $v$ and of $\rho^{\otimes M}$ have the same algebra.* The commutator $[\hat A,\hat B]=\frac1M\sum_k[A,B]_k$ tends to the number
-$\operatorname{tr}\rho[A,B]$ in both, because both have density $\rho$. By the central limit theorem the $\hat A$ become positions and momenta of the same few
-oscillators, and Gaussian random numbers for the $A$ that commute with $\rho$. Only the state differs. Finitely many cheap operators change the state of the oscillators into
-the one of $\rho^{\otimes M}$. The random numbers are first confined to a small window by a cheap operator, and then spread as in $\rho^{\otimes M}$ by adding $O(\sqrt M)$
-pairs in eigenvectors of $\rho$, in random numbers.
-3. *Nothing else can be seen.* Permute the pairs at random, which costs nothing. The state is then fixed by the expectations of symmetric operators, and these are
-polynomials in the sums $\sum_kA_k$. So we have a mixture of cheap vectors close to $\rho^{\otimes M}$, and $E_F$ per pair is continuous.
+*The corollary.* Let $\chi$ be a pure state of $n$ pairs with density $\rho$. Permute its pairs at random. The mixture costs at most $E(\chi)$, because $E_C$ is convex, and all its one-pair states
+are $\rho$. By the theorem it costs at least $n\,E_C(\rho)$. So $E(\chi)\ge n\,E_C(\rho)$. The block construction above gives the other direction. ∎
 
-What is not written out is the passage from the limit in step 2 to closeness in trace norm in step 3. `density.md` has another version of the argument, by highest weights. It
-proves that $E_*$ is the greatest function $G$ with $G\le E$ on pure states and $G(\omega)\ge n\,G(\rho)$ for all states $\omega$ of $n$ pairs with density $\rho$, and that
-$E_*=E_C$ for the antisymmetric states. Two web searches did not find the statement in print; no paper was read for it.
+*The idea of the theorem, after Schmitt.* If the cost is additive on a product $\sigma_1\otimes\sigma_2$, then no correlated state with these one-pair states is cheaper. (This is Pomeransky's
+argument, carried from $E_F$ to $E_C$.) Now take two copies of $\omega$ and exchange their second pairs. Both groups are then in the state $\rho_1\otimes\rho_2$, and on two equal states the
+cost is additive. So $2E_C(\omega)\ge2E_C(\rho_1\otimes\rho_2)$.
+
+The theorem of this section is then a corollary as well. Its own proof needs no limit. We had sketched the statement by a longer route before we found these papers (`density.md`).
 
 ## Inscribed discs and four vertices
 
@@ -385,6 +378,5 @@ version.
 
 - In Section 3, which convex functions work at a fixed number $N\ge3$ of bosons, and how large is the error for the others? Is there a construction like the chords in
   dimension three and more?
-- Is $E_*=E_C$ (Section 7)? This holds exactly when $E_C(\omega)\ge n\,E_C(\rho)$ for every state $\omega$ of $n$ pairs with density $\rho$. The sketch needs a hostile referee.
-- Section 2 with $r$ states: known for $r=2$; a sketch for $r=3$; no counterexample in 130 random cases.
-- Prior work: Crabb and Jaworowski (2009) for Section 2; one search only for the slope formula of Section 5.
+- Section 2 with $r$ states: known for $r$ prime. No counterexample in 130 random cases for other $r$.
+- Prior work: Crabb and Jaworowski (2009) for Section 2. The searches are in `explore/prior-art/wave-08.md`.
