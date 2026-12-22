@@ -1,7 +1,7 @@
 {
   "command": "src/al-copies/gate_report.py",
   "width": 0.2,
-  "commit": "15cabf9",
+  "commit": "a74691b",
   "uncommitted_source": true,
   "designs": [
     {
@@ -17,16 +17,13 @@
       "native_error": 0.0006651071123633739,
       "archived_operator_error": 0.0006651071123633737,
       "arithmetic_ok": true,
-      "loss_ok": false,
+      "loss_ok": true,
       "mean_atom_loss": 0.017652388912127864,
       "largest_ray_loss": 0.018742537344573987,
       "largest_offlaw_loss": 1.4429038285404734,
-      "without_offlaw": {
-        "method": "trace polynomial",
-        "degree": 8,
-        "same_nodes": true
-      },
-      "seconds": 4.33103421099986
+      "warning": "the polynomial alone loses 1.44 bits on a synthetic spectrum of this kind (broad, or one large probability and equal remaining ones); the field is ignored in this number",
+      "accepted": true,
+      "seconds": 4.032987482999488
     },
     {
       "rank": 6,
@@ -41,16 +38,13 @@
       "native_error": 0.0011643927950652044,
       "archived_operator_error": 0.0011643927950652035,
       "arithmetic_ok": true,
-      "loss_ok": false,
+      "loss_ok": true,
       "mean_atom_loss": 0.019895399302480538,
       "largest_ray_loss": 0.023030762553911815,
       "largest_offlaw_loss": 2.3012252872314978,
-      "without_offlaw": {
-        "method": "trace polynomial",
-        "degree": 8,
-        "same_nodes": true
-      },
-      "seconds": 32.28434982900035
+      "warning": "the polynomial alone loses 2.3 bits on a synthetic spectrum of this kind (broad, or one large probability and equal remaining ones); the field is ignored in this number",
+      "accepted": true,
+      "seconds": 36.85505400999955
     },
     {
       "rank": 8,
@@ -64,16 +58,13 @@
       "native_error": 2.636374234766279e-05,
       "archived_operator_error": 2.6363742347662808e-05,
       "arithmetic_ok": true,
-      "loss_ok": false,
+      "loss_ok": true,
       "mean_atom_loss": 0.03674367327301658,
       "largest_ray_loss": 0.038597952891480145,
       "largest_offlaw_loss": 1.7266327440124403,
-      "without_offlaw": {
-        "method": "trace polynomial",
-        "degree": 6,
-        "same_nodes": true
-      },
-      "seconds": 21.682822497000416
+      "warning": "the polynomial alone loses 1.73 bits on a synthetic spectrum of this kind (broad, or one large probability and equal remaining ones); the field is ignored in this number",
+      "accepted": true,
+      "seconds": 29.12265569200008
     },
     {
       "rank": 12,
@@ -86,16 +77,13 @@
       "native_error": 4.532310946413079e-07,
       "archived_operator_error": 4.5323109464130806e-07,
       "arithmetic_ok": true,
-      "loss_ok": false,
+      "loss_ok": true,
       "mean_atom_loss": 0.09423859996658812,
       "largest_ray_loss": 0.10317666692194132,
       "largest_offlaw_loss": 1.1185157871414804,
-      "without_offlaw": {
-        "method": "trace polynomial",
-        "degree": 4,
-        "same_nodes": true
-      },
-      "seconds": 3.629066567999871
+      "warning": "the polynomial alone loses 1.12 bits on a synthetic spectrum of this kind (broad, or one large probability and equal remaining ones); the field is ignored in this number",
+      "accepted": true,
+      "seconds": 3.8958633800002644
     },
     {
       "rank": 16,
@@ -108,16 +96,13 @@
       "native_error": 1.1369574037082498e-06,
       "archived_operator_error": 1.1369574037082532e-06,
       "arithmetic_ok": true,
-      "loss_ok": false,
+      "loss_ok": true,
       "mean_atom_loss": 0.10059445952736154,
       "largest_ray_loss": 0.11176701723615158,
       "largest_offlaw_loss": 2.010367171355927,
-      "without_offlaw": {
-        "method": "trace polynomial",
-        "degree": 4,
-        "same_nodes": true
-      },
-      "seconds": 43.20830631100034
+      "warning": "the polynomial alone loses 2.01 bits on a synthetic spectrum of this kind (broad, or one large probability and equal remaining ones); the field is ignored in this number",
+      "accepted": true,
+      "seconds": 38.65436093399967
     },
     {
       "rank": 32,
@@ -133,12 +118,9 @@
       "mean_atom_loss": 0.40057359226296146,
       "largest_ray_loss": 0.40952515888437835,
       "largest_offlaw_loss": 2.1542185627261685,
-      "without_offlaw": {
-        "method": "top Schmidt weight and tail",
-        "degree": null,
-        "same_nodes": false
-      },
-      "seconds": 0.2736150010005076
+      "warning": "the polynomial alone loses 2.15 bits on a synthetic spectrum of this kind (broad, or one large probability and equal remaining ones); the field is ignored in this number",
+      "accepted": false,
+      "seconds": 0.3616741199994067
     },
     {
       "rank": 64,
@@ -154,12 +136,9 @@
       "mean_atom_loss": 0.5290871530374562,
       "largest_ray_loss": 0.5635875384597601,
       "largest_offlaw_loss": 2.8977284581598957,
-      "without_offlaw": {
-        "method": "top Schmidt weight and tail",
-        "degree": null,
-        "same_nodes": false
-      },
-      "seconds": 1.8665059009999823
+      "warning": "the polynomial alone loses 2.9 bits on a synthetic spectrum of this kind (broad, or one large probability and equal remaining ones); the field is ignored in this number",
+      "accepted": false,
+      "seconds": 1.502861820000362
     }
   ],
   "default_path": [
@@ -168,70 +147,95 @@
       "case": "5:8:8,12",
       "method": "trace polynomial",
       "degree": 8,
-      "guard": 0.001,
-      "L": 3.446833736087981,
+      "guard": 0.0,
+      "L": 3.463193650178606,
       "frontier_L": 3.4631936501785865,
       "frontier_method": "dense",
       "U": 3.4987699113015354,
-      "width": 0.051936175213554314,
-      "relative": 0.014844124229430726,
-      "reproduces": false
+      "width": 0.03557626112292933,
+      "relative": 0.010168219695731588,
+      "difference": 1.9539925233402755e-14,
+      "agreeing_decimals": 13,
+      "reproduces": true,
+      "warning": "the polynomial alone loses 1.44 bits on a synthetic spectrum of this kind (broad, or one large probability and equal remaining ones); the field is ignored in this number",
+      "frontier_program": "pricing.py",
+      "frontier_program_has_gate": true
     },
     {
       "rank": 6,
       "case": "6:8:8,10",
       "method": "trace polynomial",
       "degree": 8,
-      "guard": 0.001,
-      "L": 3.410759031715868,
+      "guard": 0.0,
+      "L": 3.4278984539336412,
       "frontier_L": 3.427898453933628,
       "frontier_method": "dense",
       "U": 3.473514009377202,
-      "width": 0.06275497766133409,
-      "relative": 0.018066712122628233,
-      "reproduces": false
+      "width": 0.04561555544356066,
+      "relative": 0.01313239426137783,
+      "difference": 1.3322676295501878e-14,
+      "agreeing_decimals": 13,
+      "reproduces": true,
+      "warning": "the polynomial alone loses 2.3 bits on a synthetic spectrum of this kind (broad, or one large probability and equal remaining ones); the field is ignored in this number",
+      "frontier_program": "pricing.py",
+      "frontier_program_has_gate": true
     },
     {
       "rank": 8,
       "case": "8:6:8",
-      "method": "top Schmidt weight and tail",
-      "degree": null,
-      "guard": null,
-      "L": 1.584950072591803,
+      "method": "trace polynomial",
+      "degree": 6,
+      "guard": 0.0,
+      "L": 3.350101591382802,
       "frontier_L": 3.3686472499726277,
       "frontier_method": "packed",
       "U": 3.432344058948009,
-      "width": 1.847393986356206,
-      "relative": 0.5382310032527509,
-      "reproduces": false
+      "width": 0.08224246756520737,
+      "relative": 0.02396102085127624,
+      "difference": -0.01854565858982582,
+      "agreeing_decimals": 1,
+      "reproduces": false,
+      "warning": "the polynomial alone loses 1.73 bits on a synthetic spectrum of this kind (broad, or one large probability and equal remaining ones); the field is ignored in this number",
+      "frontier_program": "stream.py",
+      "frontier_program_has_gate": false
     },
     {
       "rank": 12,
       "case": "12:4:5",
-      "method": "top Schmidt weight and tail",
-      "degree": null,
-      "guard": null,
-      "L": 1.5373251394152894,
+      "method": "trace polynomial",
+      "degree": 4,
+      "guard": 0.0,
+      "L": 3.1777504189936048,
       "frontier_L": 3.1777504189936088,
       "frontier_method": "dense",
       "U": 3.3824151660386303,
-      "width": 1.845090026623341,
-      "relative": 0.545494842013805,
-      "reproduces": false
+      "width": 0.20466474704502557,
+      "relative": 0.06050846421810542,
+      "difference": -3.9968028886505635e-15,
+      "agreeing_decimals": 14,
+      "reproduces": true,
+      "warning": "the polynomial alone loses 1.12 bits on a synthetic spectrum of this kind (broad, or one large probability and equal remaining ones); the field is ignored in this number",
+      "frontier_program": "pricing.py",
+      "frontier_program_has_gate": true
     },
     {
       "rank": 16,
-      "case": "16:4:5",
-      "method": "top Schmidt weight and tail",
-      "degree": null,
-      "guard": null,
-      "L": 1.3752111368298314,
+      "case": "16:4:4",
+      "method": "trace polynomial",
+      "degree": 4,
+      "guard": 0.0,
+      "L": 2.9256534071299356,
       "frontier_L": 3.0669246542267192,
       "frontier_method": "packed",
       "U": 3.3235323106271877,
-      "width": 1.9483211737973563,
-      "relative": 0.5862200188538821,
-      "reproduces": false
+      "width": 0.3978789034972521,
+      "relative": 0.1197156718546142,
+      "difference": -0.14127124709678363,
+      "agreeing_decimals": 0,
+      "reproduces": false,
+      "warning": "the polynomial alone loses 2.01 bits on a synthetic spectrum of this kind (broad, or one large probability and equal remaining ones); the field is ignored in this number",
+      "frontier_program": "stream.py",
+      "frontier_program_has_gate": false
     },
     {
       "rank": 32,
@@ -245,7 +249,12 @@
       "U": 3.14174848445039,
       "width": 2.182073638591006,
       "relative": 0.694541160564205,
-      "reproduces": false
+      "difference": -1.4153545635884024,
+      "agreeing_decimals": 0,
+      "reproduces": false,
+      "warning": null,
+      "frontier_program": "cubic.py",
+      "frontier_program_has_gate": false
     },
     {
       "rank": 64,
@@ -259,7 +268,12 @@
       "U": 2.8321669965558702,
       "width": 2.3507303840974125,
       "relative": 0.8300112200149493,
-      "reproduces": false
+      "difference": -0.8983630662268729,
+      "agreeing_decimals": 0,
+      "reproduces": false,
+      "warning": null,
+      "frontier_program": "ppt.py, then purity.py",
+      "frontier_program_has_gate": false
     }
   ]
 }

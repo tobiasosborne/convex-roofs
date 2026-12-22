@@ -42,3 +42,33 @@ method back on, because the review's premise that the loss tests "work" is false
 - **Remaining clause of G.** The noisy-state table now says that its widths come from unrounded
   endpoints.
 - **Not done.** The packed runs at ranks 8 and 16 were not replayed; `stream.py` is unchanged.
+
+## Round 3, after the ruling: the synthetic spectra warn
+
+The list above is the state before the ruling. Where the two differ, this section holds.
+
+- **Condition of the ruling, checked first: it is true.** No passed gate enters the validity of an
+  endpoint. In `pricing.run` the gate hands on only the nodes and the operator built from them.
+  (a) The interpolant lies below the entropy for any distinct positive nodes (al-lower, Statement
+  16); `entropy_coeff` refuses others. (b) The native error `er` is subtracted in full in
+  `spectral_floor`, whatever its size. (c) The support-frame allowance uses the gradient of the
+  entropy, so it does not depend on the coefficients. (d) The support ceiling computed for the gate
+  is used only to choose synthetic spectra. The fallback bound is separate. New test: the same nodes
+  with and without the gate give identical floors, and a design refused for its native error still
+  gives a floor below the price of 400 sampled rays.
+- **Rule changed.** Atoms, low-price rays and the computed arithmetic error can refuse. The
+  synthetic spectra give a one-sentence warning, and the loss is recorded in `screened.json`.
+- **Ill-conditioned designs are still refused**, by the test's own spectrum and by the native error.
+  One change of outcome: the *guarded* degree-eight design of that test (native error 6e-7, 13 bits
+  lost on the synthetic spectrum) is now accepted with a warning. Its endpoint would be valid and
+  might be weak.
+- **Default path, width .2, all seven inputs.** Reproduced: ranks 5 and 6 to 13 decimals, rank 12 to
+  14. Not reproduced: rank 8 gives 3.35010 (table 3.36864), rank 16 gives 2.92565 (3.06692), rank 32
+  gives .95967 (2.37502), rank 64 gives .48143 (1.37979).
+- **Programs behind the other rows:** ranks 8 and 16 `stream.py` with a refitted field, rank 32
+  `cubic.py`, rank 64 `ppt.py` then `purity.py`. None contains the gate; the node says so.
+- **Rank 16 was asked for four copies, not five.** `pricing.py` stores the matrix densely; at five
+  copies one copy of it takes 3.8 GB.
+- `screened.json` was written in one run of about three minutes on a loaded machine. Its rows carry
+  different commit marks because others committed meanwhile; the source did not change during it.
+- **Not done.** The four other programs were not rerun.

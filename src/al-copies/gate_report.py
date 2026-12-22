@@ -1,18 +1,18 @@
 """Question: which test of the gate decides each frontier design, and does the default path of
-pricing.py reproduce the frontier table? Two decisions are recorded for each design: the gate as
-implemented, and the same gate without the synthetic off-law spectra (a diagnostic, used nowhere).
+pricing.py reproduce the frontier table, and to how many decimals?
 Reads levels.json, frontier.json and screened.json; computes no endpoint; writes gate.json.
 Command: bin/light -- .venv/bin/python -B src/al-copies/gate_report.py [ranks]
 Named ranks are recomputed and the other designs kept, so that the work can be split."""
-import json,sys,time
-import numpy as np
+import json,math,sys,time
 from common import OUT,Support
 from frontier import law
 from cuts import native
 from pricing import gate_inputs,git
-from safeguard import check,select
+from safeguard import check
 
 WIDTH=.2
+# Which program computes the table's row; only pricing.py contains the gate.
+PROGRAM={"dense":"pricing.py","packed":"stream.py","cubic":"cubic.py","retuned ppt-bands-hartree_L":"ppt.py, then purity.py"}
 def read(name):return json.loads((OUT/(name+".json")).read_text())
 
 def design(r,k,rec):
@@ -21,14 +21,11 @@ def design(r,k,rec):
     trials,offlaw,cap=gate_inputs(r,sp,w);nodes=rec["nodes"]
     full=check(nodes,spec,masses,trials,WIDTH,offlaw)
     er=native(g,w,nodes)[2]
-    none=np.empty((0,20))
-    rays=select(spec,masses,trials,nodes,WIDTH,lambda ns:er if ns==nodes else native(g,w,ns)[2],none)
     return dict(rank=r,degree=k,nodes=nodes,support_ceiling=cap,native_error=er,
                 archived_operator_error=rec["levels"][0]["operator_error"],
                 arithmetic_ok=bool(er<=WIDTH/4),loss_ok=full["ok"],mean_atom_loss=full["mean_atom_loss"],
                 largest_ray_loss=full["largest_ray_loss"],largest_offlaw_loss=full["largest_offlaw_loss"],
-                without_offlaw=dict(method=rays["method"],degree=rays["trials"][-1].get("degree") if rays["nodes"] else None,
-                                    same_nodes=rays["nodes"]==nodes),
+                warning=full["warning"],accepted=bool(full["ok"] and er<=WIDTH/4),
                 seconds=time.perf_counter()-start)
 
 if __name__=="__main__":
@@ -40,7 +37,7 @@ if __name__=="__main__":
         rec=next(x for x in levels if (x["rank"],x["degree"])==(r,k))
         rows.append(design(r,k,rec));print(rows[-1],flush=True)
     rows.sort(key=lambda x:x["rank"])
-    done={x["rank"]:x for x in read("screened")["rows"] if x["width"]==WIDTH}
+    done={x["rank"]:x for x in (read("screened")["rows"] if (OUT/"screened.json").exists() else []) if x["width"]==WIDTH}
     table=[]
     for x in read("frontier"):
         s=done.get(x["rank"])
@@ -48,7 +45,10 @@ if __name__=="__main__":
         best=max([y["L"] for y in s["levels"]] or [s["L"]]);w=x["U"]-best
         table.append(dict(rank=x["rank"],case=s["case"],method=s["screen"]["method"],degree=s["degree"] if s["levels"] else None,
             guard=s["screen"]["trials"][-1]["guard"] if s["levels"] else None,L=best,frontier_L=x["L"],
-            frontier_method=x["method"],U=x["U"],width=w,relative=w/x["U"],reproduces=bool(abs(best-x["L"])<1e-6)))
+            frontier_method=x["method"],U=x["U"],width=w,relative=w/x["U"],difference=best-x["L"],
+            agreeing_decimals=max(0,min(15,math.floor(-math.log10(max(abs(best-x["L"]),1e-15))))),
+            reproduces=bool(abs(best-x["L"])<1e-6),warning=s["screen"]["trials"][-1].get("warning") if s["levels"] else None,
+            frontier_program=PROGRAM[x["method"]],frontier_program_has_gate=PROGRAM[x["method"]]=="pricing.py"))
     (OUT/"gate.json").write_text(json.dumps(dict(command="src/al-copies/gate_report.py",width=WIDTH,
         commit=git("rev-parse","--short","HEAD"),uncommitted_source=bool(git("status","--porcelain","--","src/al-copies","src/al-lower")),
         designs=rows,default_path=table),indent=2,allow_nan=False)+"\n")

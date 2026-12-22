@@ -13,7 +13,7 @@ A condensate is a product ray $z^{\otimes N}$ in $\operatorname{Sym}^N V$, the s
 
 ## Validated intervals at local dimension 20
 
-On the seven matched draws, absolute gold extends through rank 6, relative gold through rank 8 and relative silver through rank 16. The two higher-rank intervals remain wide. Each row is one named input, not a population estimate or a universal rank cutoff. Endpoints are validated in binary64 under the stated rounding model and rounded outward to five decimals. Widths are computed from unrounded endpoints and rounded up. Percentages use unrounded endpoints. The side is the largest symmetric space in the winning certificate, before any partial-transpose tightening. The rows come from the archived designs. The budgeted default path does not reproduce them (see the preflight below). [All endpoints and winning methods](../runs/al-copies/frontier.json)
+On the seven matched draws, absolute gold extends through rank 6, relative gold through rank 8 and relative silver through rank 16. The two higher-rank intervals remain wide. Each row is one named input, not a population estimate or a universal rank cutoff. Endpoints are validated in binary64 under the stated rounding model and rounded outward to five decimals. Widths are computed from unrounded endpoints and rounded up. Percentages use unrounded endpoints. The side is the largest symmetric space in the winning certificate, before any partial-transpose tightening. The default path of `pricing.py` reproduces the rows at ranks 5, 6 and 12. The other four rows come from other programs, named in the preflight section below. [All endpoints and winning methods](../runs/al-copies/frontier.json)
 
 | Support rank | Validated lower | Validated upper | Width, bits | Relative width | Winning polynomial / copies | Side |
 |---:|---:|---:|---:|---:|:---|---:|
@@ -230,33 +230,37 @@ Degree four misses even relative gold on **every** law in this table. At rank 32
 
 **Weakly entangled stress test (numerical).** Give one Schmidt probability the value $1-t$ and the remaining 19 the values $it/190$, $1\le i\le19$. For degree eight a high-precision construction gives on-law losses $5.78\,10^{-5}$, $5.78\,10^{-7}$, $5.78\,10^{-9}$ at $t=.01,10^{-4},10^{-6}$. At $10^{-6}$ binary64 quadrature places the largest node a few ulps from the atom; even evaluating the resulting exact interpolant at 145-digit precision gives **10,035 bits** of loss. Snapping the node to the observed dominant probability restores the small on-law loss. The off-law test spectrum $(.4,.6/19,\ldots,.6/19)$ loses about $1.2\,10^{33}$ bits. With .001 mass on a 64-point Chebyshev grid in the $x\,d\mu$ design, the binary nodes at $t=10^{-6}$ give $1.74\,10^{-5}$ bits on the atom and .0217 bits on that other spectrum. At $t=.01,10^{-4},10^{-6}$ that guarded degree-eight design loses about **13.0, .0506, .0217 bits**, respectively, on the same off-law spectrum. Even the exact unguarded nodes give maximum coefficient magnitudes about $1.65\cdot10^{16},1.63\cdot10^{26},1.63\cdot10^{36}$. A good fit at the atoms can therefore give a vacuous matrix allowance even if every node is correctly placed. Replay the loss with higher precision before fitting the field, then try global and guarded node sets on trial pricing rays. A small on-law loss alone supplies no bound on the worst ray. [Stress test and implementation](../src/al-copies/nodes.py)
 
-**Preflight before any elevation.** The budgeted entry point `pricing.py` tests the proposed nodes, a guarded version, and smaller degrees, in two stages. The *loss tests* need no copy matrix. They compare with the whole width budget the polynomial's loss on the individual atoms, on low-price trial rays, and on synthetic spectra: a fixed set of broad and near-product spectra, restricted to the validated support ceiling, and five more spectra with one large probability up to that ceiling and equal remaining ones. A design that passes has its operator built at its own degree. The *arithmetic test* compares the coefficient error computed during that assembly, the same number that is later subtracted from the endpoint, with a quarter of the budget. Nothing is forecast. An earlier version used a forecast that was $10^4$ to $10^8$ times too large at ranks 5 to 16 (review F, round 2). Passing the gate predicts usefulness only: every accepted field still goes through the full residual check. When all candidates fail, the implementation evaluates the independent support bound from the largest Schmidt weight and the least possible entropy in the remaining tail.
+**Preflight before any elevation.** The budgeted entry point `pricing.py` tests the proposed nodes, a guarded version, and smaller degrees. Three tests can refuse a design. The polynomial's mean loss at the atoms, its loss on each atom and its loss on each of 16 low-price trial rays must not exceed the width budget; they need no copy matrix. Then the operator is built at its own degree, and the coefficient error computed during that assembly must not exceed a quarter of the budget. Nothing is forecast. An earlier version used a forecast that was $10^4$ to $10^8$ times too large at ranks 5 to 16 (review F, round 2). If every design is refused, the program evaluates the independent support bound from the largest Schmidt weight and the least possible entropy in the remaining tail.
 
-**The gate still refuses every design tested here (open).** The designs are the winning ones at ranks 5 to 16, and the quadratics at ranks 32 and 64. At budget .2 the arithmetic test accepts all seven. The synthetic spectra refuse all seven. All losses in this table are numerical, in bits.
+A fourth test only warns. It evaluates the loss on synthetic spectra: a fixed set of broad and near-product ones below the validated support ceiling, and five with one large probability up to that ceiling and equal remaining ones. The warning says how many bits the polynomial alone loses there. It ignores the field, while an endpoint depends on the price $\sum_ip(s_i)-y_W(z)$, so a large loss there need not harm the endpoint. As a refusal this test had rejected every design in the next table.
 
-| Rank, degree | Native coefficient error | Mean loss at the atoms | Largest loss, trial rays | Largest loss, synthetic spectra |
-|:---|---:|---:|---:|---:|
-| 5, 8 | $6.7\cdot10^{-4}$ | .0177 | .0187 | 1.443 |
-| 6, 8 | $1.2\cdot10^{-3}$ | .0199 | .0230 | 2.301 |
-| 8, 6 | $2.6\cdot10^{-5}$ | .0367 | .0386 | 1.727 |
-| 12, 4 | $4.5\cdot10^{-7}$ | .0942 | .1032 | 1.119 |
-| 16, 4 | $1.1\cdot10^{-6}$ | .1006 | .1118 | 2.010 |
-| 32, 2 | $2.0\cdot10^{-8}$ | .4006 | .4095 | 2.154 |
-| 64, 2 | $5.7\cdot10^{-8}$ | .5291 | .5636 | 2.898 |
+The gate only chooses which polynomial is tried. The interpolant is a lower bound on the entropy for any distinct positive nodes, the full computed coefficient error is subtracted whatever its size, and the support-frame allowance uses the gradient of the entropy, not of the polynomial. An endpoint therefore has the same validation whether or not the gate passed, was refused or was skipped.
 
-The default path was run once on each frontier case. It reproduces no row of the frontier table:
+At budget .2 the gate accepts the table's own nodes at ranks 5 to 16 on the first attempt, each with a warning. At ranks 32 and 64 it refuses the quadratics, because they lose more than .2 bit at the atoms. The losses below are numerical, in bits.
 
-| Rank | Default path at budget .2 | Validated lower | Width | Frontier lower |
-|---:|:---|---:|---:|---:|
-| 5 | guarded degree 8, 12 copies | 3.44683 | .05194 | 3.46319 |
-| 6 | guarded degree 8, 10 copies | 3.41075 | .06276 | 3.42789 |
-| 8 | fallback support bound | 1.58495 | 1.84740 | 3.36864 |
-| 12 | fallback support bound | 1.53732 | 1.84510 | 3.17775 |
-| 16 | fallback support bound | 1.37521 | 1.94833 | 3.06692 |
-| 32 | fallback support bound | .95967 | 2.18208 | 2.37502 |
-| 64 | fallback support bound | .48143 | 2.35074 | 1.37979 |
+| Rank, degree | Native coefficient error | Mean loss at the atoms | Largest loss, trial rays | Synthetic spectra (warning only) | Gate |
+|:---|---:|---:|---:|---:|:---|
+| 5, 8 | $6.7\cdot10^{-4}$ | .0177 | .0187 | 1.443 | accepts |
+| 6, 8 | $1.2\cdot10^{-3}$ | .0199 | .0230 | 2.301 | accepts |
+| 8, 6 | $2.6\cdot10^{-5}$ | .0367 | .0386 | 1.727 | accepts |
+| 12, 4 | $4.5\cdot10^{-7}$ | .0942 | .1032 | 1.119 | accepts |
+| 16, 4 | $1.1\cdot10^{-6}$ | .1006 | .1118 | 2.010 | accepts |
+| 32, 2 | $2.0\cdot10^{-8}$ | .4006 | .4095 | 2.154 | refuses |
+| 64, 2 | $5.7\cdot10^{-8}$ | .5291 | .5636 | 2.898 | refuses |
 
-The two degree-eight rows keep relative gold (1.48% and 1.81% of $U$) and lose absolute gold. The reason for the refusals is that a synthetic spectrum is charged its loss, while an endpoint depends on the price $\sum_ip(s_i)-y_W(z)$. A large loss at a spectrum is harmless when the field is small on every ray that has it, or when no ray of the support has it. The validated spectral floors of the table's own designs show that one of these holds for them. With the synthetic spectra left out, the first proposal, with the table's own nodes, passes at ranks 5, 6, 8, 12 and 16. At ranks 32 and 64 the atoms alone exceed .2, as they should. Even then `pricing.py` alone would not give the whole table: ranks 8 and 16 use a refitted field and the packed check, rank 32 the cubic, and rank 64 the retuned quadratic, and none of those programs contains the gate. Whether to change the loss tests is not decided here. Until then the table's dense rows are replayed with `--archived`. [Tests of each design and the comparison](../runs/al-copies/gate.json) · [Default runs](../runs/al-copies/screened.json)
+**What the default path reproduces.** It was run once on each input at budget .2. It gives three of the seven rows.
+
+| Rank | Default path | Validated lower | Width | Row of the frontier table | Program that computes that row |
+|---:|:---|---:|---:|:---|:---|
+| 5 | degree 8, 12 copies | 3.46319 | .03558 | reproduced to 13 decimals | `pricing.py` |
+| 6 | degree 8, 10 copies | 3.42789 | .04562 | reproduced to 13 decimals | `pricing.py` |
+| 8 | degree 6, 8 copies | 3.35010 | .08225 | not reproduced (3.36864) | `stream.py`, refitted field |
+| 12 | degree 4, 5 copies | 3.17775 | .20467 | reproduced to 14 decimals | `pricing.py` |
+| 16 | degree 4, 4 copies | 2.92565 | .39788 | not reproduced (3.06692) | `stream.py`, refitted field, 5 copies |
+| 32 | fallback support bound | .95967 | 2.18208 | not reproduced (2.37502) | `cubic.py` |
+| 64 | fallback support bound | .48143 | 2.35074 | not reproduced (1.37979) | `ppt.py`, then `purity.py` |
+
+The programs `stream.py`, `cubic.py`, `ppt.py` and `purity.py` do not contain the gate. At rank 8 the default path is silver, not gold: it uses the original field instead of the refitted one. At rank 16 it was run at four copies only and is not silver, because `pricing.py` stores the matrix densely and the side 15,504 at five copies does not fit the memory limit. [Tests of each design and the comparison](../runs/al-copies/gate.json) · [Default runs](../runs/al-copies/screened.json)
 
 Geometric-bin chords are another option if the bins themselves are priced. With a dominant probability of .99 or higher the stress data already warrant routing away from unguarded degree eight. At .95–.98, test the design as above and offer the full-space fields in [al-noise](al-noise.md) when there is a known dominant density component. The largest Schmidt probability of an atom and the largest eigenvalue of the mixed input are different diagnostics. No universal crossover follows from either. [Preflight](../src/al-copies/safeguard.py) · [Budgeted pricing](../src/al-copies/pricing.py)
 
@@ -352,7 +356,7 @@ The stored preparations remove the need to rerun the primal search. To regenerat
 |---|---|
 | Optimal atom losses and stress tests | `src/al-copies/nodes.py` |
 | Degrees four through eight at small and intermediate sides | `src/al-copies/pricing.py --archived --cases 5:6:6,10 5:8:8,12 6:6:6,9 6:8:8,10 8:4:4,6 8:6:6,7 12:4:4 12:4:5 16:4:4` |
-| Default path with the gate, then its record (rank by rank if wished) | `src/al-copies/pricing.py --cases 5:8:8,12 6:8:8,10 8:6:8 12:4:5 16:4:5 32:2:2,3 64:2:2`, then `src/al-copies/gate_report.py` |
+| Default path with the gate, then its record (rank by rank if wished) | `src/al-copies/pricing.py --cases 5:8:8,12 6:8:8,10 8:6:8 12:4:5 16:4:4 32:2:2,3 64:2:2`, then `src/al-copies/gate_report.py` |
 | Rank 32 and 64 quadratics | `src/al-copies/pricing.py --archived --cases 32:2:2 32:2:3 64:2:2` |
 | Fixed-order field fit | `src/al-copies/refit.py d:r:k:N:iterations`, with inputs and iteration counts in [the refit record](../runs/al-copies/refit.json) |
 | Partial transpose and star | `src/al-copies/ppt.py r:k:N:band`; all trial vectors are generated with fixed seeds. Individual cuts use `src/al-copies/cuts.py r:k:N`. |
@@ -385,7 +389,7 @@ For the empirical Schmidt measure the optimal pointwise polynomial comes from a 
 
 ## For the coder, now
 
-1. Replay a primal preparation and compute its marginal spectra. Run Gaussian quadrature for $x\,d\mu$ before allocating a copy matrix. If the measured optimal atom loss alone already exceeds the target width, move to a higher degree or another minorant. Before any lift build the operator at the polynomial's own degree and compare its computed coefficient error with the budget. Test the loss at the atoms and at low-price rays. A large loss at a synthetic spectrum is a warning, not a reason to refuse: used as a refusal it rejects every winning design at ranks 5 to 16. On failure try guarded nodes or a lower degree, then evaluate the top-weight-plus-tail bound. At tiny tail scales also replay the atom loss at high precision. A close node in binary64 can still give a very poor polynomial.
+1. Replay a primal preparation and compute its marginal spectra. Run Gaussian quadrature for $x\,d\mu$ before allocating a copy matrix. If the measured optimal atom loss alone already exceeds the target width, move to a higher degree or another minorant. Before any lift build the operator at the polynomial's own degree and compare its computed coefficient error with the budget. Test the loss at the atoms and at low-price rays. A large loss at a synthetic spectrum is a warning, not a reason to refuse: used as a refusal it rejected every winning design at ranks 5 to 16. On failure try guarded nodes or a lower degree, then evaluate the top-weight-plus-tail bound. At tiny tail scales also replay the atom loss at high precision. A close node in binary64 can still give a very poor polynomial.
 2. Fit $W$ against the **same polynomial and copy order** used for the price. Use the one-body marginal to generate trial supergradients, retain the best checked field, and elevate it by one copy. With a fixed polynomial and field, validated improvements on elevation identify a genuine loss at the earlier order. Local pure minimization supplies upper prices and distinguishes a poor field from ample room in the relaxation.
 3. Estimate $D_N$ and the sizes of both the native and correction matrices before choosing a backend. Use full shifted Cholesky when it fits, packed block columns for the next order, and a checked correction band, PPT or star test at much larger sides. Retain every earlier endpoint. For a degree-two price, recover the implied purity cap and retune the scalar tangent essentially for free. A binary split on the support is an optional additional competitor; it gave zero increase on both tested rank-8 and rank-12 root floors.
 4. For a dominant pure component, extract Schmidt axes for a trial field, evaluate its mean on the **full input**, and validate its Schmidt-distribution conjugate. On the white-noise family also build the finite diagonal-phase preparation. For other pure costs, supply a verified polynomial comparison, its amplitude modulus for the basis allowance and a primal cost evaluator; for a trace polynomial the reference can compute its own conservative modulus. The homogeneous Tsallis-2 example exercises both endpoints.

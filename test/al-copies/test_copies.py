@@ -255,11 +255,14 @@ def test_preflight_routes_ill_conditioned_and_off_law_candidates():
     assert check(raw,tail,one,tail,.05,none)['ok']
     assert not first['ok'] and first['arithmetic']==errors[0]>1
     assert route['trials'][-1]['ok'] and route['trials'][-1]['guard']==.001 and errors[-1]<1e-5
-    guarded=check(radau(tiny,one,4,.001),tiny,one,tiny,.05,off)
-    assert not guarded['ok'] and guarded['largest_offlaw_loss']>12
-    # With the off-law spectrum every design is refused, and before any operator is built.
-    count=len(errors);route=select(tiny,one,tiny,nodes,.05,native_error,off)
-    assert route['method']=='top Schmidt weight and tail' and len(errors)==count
+    # A synthetic spectrum refuses nothing. The guarded design loses 13 bits there: it warns.
+    with pytest.warns(UserWarning,match="polynomial alone loses 13 bits.*field is ignored"):
+        route=select(tiny,one,tiny,nodes,.05,native_error,off)
+    first,last=route['trials'][0],route['trials'][-1]
+    assert not first['ok'] and last['ok'] and last['guard']==.001
+    assert last['largest_offlaw_loss']>12 and last['warning']
+    # The same spectrum as a trial ray does refuse.
+    assert not check(route['nodes'],tiny,one,off,.05,none)['ok']
     uniform=np.full((1,3),1/3)
     assert check([1/3],uniform,one,uniform,.05,uniform)['ok']
     assert select(uniform,one,uniform,[1/3],.05,lambda ns:0.,uniform)['nodes']==[1/3]
@@ -269,21 +272,37 @@ def test_preflight_routes_ill_conditioned_and_off_law_candidates():
 
 @pytest.mark.parametrize("r,k",[(5,8),(12,4)])
 def test_native_error_accepts_winning_designs(r,k):
-    """The arithmetic stage, the atoms and the low-price rays accept the archived nodes.
-    The synthetic off-law spectra still refuse them: the open part of review finding R2-M1."""
+    """The whole gate accepts the archived nodes at once, and records the synthetic loss as a warning."""
     import json
     from common import OUT
     from frontier import law
     from cuts import native
     from pricing import gate_inputs
-    from safeguard import check,select
+    from safeguard import select
     rec=next(x for x in json.loads((OUT/"levels.json").read_text()) if (x["rank"],x["degree"])==(r,k))
     g,w,z,mass,spec=law(r);trials,off,_=gate_inputs(r,Support(g,w),w)
-    route=select(spec,mass,trials,rec["nodes"],.2,lambda ns:native(g,w,ns)[2],np.empty((0,20)))
+    with pytest.warns(UserWarning,match="field is ignored"):
+        route=select(spec,mass,trials,rec["nodes"],.2,lambda ns:native(g,w,ns)[2],off)
     assert route["nodes"]==rec["nodes"] and len(route["trials"])==1
     assert np.isclose(route["trials"][0]["arithmetic"],rec["levels"][0]["operator_error"],rtol=1e-6)
-    refused=check(rec["nodes"],spec,mass,trials,.2,off)
-    assert not refused["ok"] and refused["largest_offlaw_loss"]>1
+    assert route["trials"][0]["largest_offlaw_loss"]>1 and route["trials"][0]["warning"]
+
+def test_gate_does_not_enter_the_validity_of_an_endpoint():
+    from cuts import native
+    from pricing import run
+    # Same nodes with and without the gate: the same floors, bit by bit.
+    with pytest.warns(UserWarning):gated=run(5,6,[6],.2)
+    free=run(5,6,[6],None)
+    assert gated["nodes"]==free["nodes"] and gated["levels"]==free["levels"]
+    # A design that the gate refuses still gives a true, here useless, floor.
+    rng=np.random.default_rng(7);g=normal(rng,(20,20,2));a=normal(rng,(2,2));w=(a+a.conj().T)/2
+    tail=np.array([np.r_[.95,.05*np.arange(1,20)/190]]);raw=radau(tail,np.ones(1),4)
+    sp,op,er,occ=native(g,w,raw.tolist());assert er>1
+    lo=spectral_floor(op,er)["lo"]
+    z=normal(rng,(400,2));z/=np.linalg.norm(z,axis=1)[:,None]
+    s=np.linalg.svd((z@sp.v.T).reshape(-1,20,20),compute_uv=False)**2
+    price=-np.sum(s*np.log2(np.maximum(s,1e-300)),axis=1)-np.sum(z.conj()*(z@w.T),axis=1).real
+    assert np.isfinite(lo) and lo<=min(price)
 
 def test_recorded_gate_covers_every_even_degree_winner():
     import json
@@ -291,7 +310,7 @@ def test_recorded_gate_covers_every_even_degree_winner():
     rows={x["rank"]:x for x in json.loads((OUT/"gate.json").read_text())["designs"]}
     assert set(rows)=={5,6,8,12,16,32,64}
     assert all(x["arithmetic_ok"] and x["native_error"]<=.2/4 for x in rows.values())
-    assert all(rows[r]["without_offlaw"]["same_nodes"] for r in (5,6,8,12,16))
+    assert all(rows[r]["accepted"]==(r<=16) and rows[r]["warning"] for r in rows)
 
 def test_pricing_refuses_a_copy_order_below_the_degree():
     from pricing import run
