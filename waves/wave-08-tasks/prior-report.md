@@ -84,6 +84,30 @@ For a positive `P` of rank at most `n`, `n` prime, and a continuous map `f` from
 **`bk-chords`.** *Which covariance matrices occur* is **known**: Fialkow and Nie, arXiv:0908.3230, Theorem 4.7(a), on spheres of every dimension; Tóth and Pitrik, Theorem S1, for the qubit roof. Also Usha Devi et al., quant-ph/0601035 (separability of two symmetric qubits).
 The equality with `1 + 2/(N(1-|r|^2))` was not found; it follows from that theorem and the total spin. The proof by random chords is ours.
 
+## For the lead: texts for `BOOK.md` (credits only)
+
+1. *Two costs at once:* "For complex states and one or two costs this is a corollary of a theorem of N. Kumar and M. M. Wolf (arXiv:2607.23066, Theorem 1), who use the topology of flag manifolds; for one cost it goes back to H. Yamabe and Z. Yujobo (1950). The general form for a compact set, the four costs over the quaternions and the proof by Brouwer we did not find in print."
+2. *Two expectation values, `r` states:* replace the credit to Fillmore by "T. Damm and H. Faßbender, arXiv:1910.08813, Proposition 13(b)".
+3. *The density decides (Section 7):* "That correlated pairs cannot be cheaper than `n E_C(rho)` was shown in December 2026 by five groups at about the same time: L. Schmitt (arXiv:2612.24962), G. Mazzola, R. Renner and D. Sutter (2612.25104), N. Wyderka et al. (2612.27106), M. Parentin and R. Ganardi (2612.27193), L. Lami et al. (2612.29274). The statement with
+   one pure state follows from theirs and the construction above."
+4. *Two urns:* "The nearest condensate and its second-order condition are Lemma 3.3 of F. G. Jeronimo, P. Wu and J. Xu (arXiv:2608.02590); the inequality follows from it by counting equal pairs. For commuting squares and real one-particle terms it is the classical mean-field bound (M. Lewin, arXiv:1510.04407, Eq. (3.3)). We did not find the general inequality in print."
+5. *Fisher bound for bosons:* replace the constant `1-2/N` by `(1-1/N)^2`, for every permutation-invariant state, and credit G. Tóth and J. Pitrik, arXiv:2605.03022, Theorem 2 and its proof.
+6. *Covariance matrices of preparations:* "known: L. Fialkow and J. Nie, arXiv:0908.3230, Theorem 4.7(a), on spheres of every dimension; for the roof of a qubit G. Tóth and J. Pitrik, arXiv:2605.03022, Theorem S1."
+7. *Lipschitz bound:* cite M. S. Tan and E. Y.-Z. Tan, arXiv:2610.25299, Corollary 2, for the method and the leading term; D. Reeb and M. M. Wolf, arXiv:1304.0036, Theorem 8, for `pi_m`; M. E. Shirokov, arXiv:2201.11477, after Proposition 28, in place of "by our reading of the proof".
+8. *Coins:* "a corollary of two known facts" with G. Vidal, W. Dür and J. I. Cirac, quant-ph/0112131, Eqs. (16), (19), and C. H. Bennett et al., quant-ph/9511030, Eq. (8).
+9. *Slope and flow:* the wording is in `wave-08.md`, item 5.
+
+## What only a library copy can settle
+
+1. **M. C. Crabb, J. Jaworowski, "Theorems of Kakutani and Dyson revisited", J. Fixed Point Theory Appl. 5 (2009) 227-236, doi 10.1007/s11784-008-0099-9.** The theorem on complex frames and the complex version of Dyson's theorem. How many real functions, how many orthogonal vectors, only prime dimensions or all, functions of vectors or of lines.
+   It may settle `r` states for two costs and composite `r`.
+2. The same authors, "Aspects of the Borsuk-Ulam theorem", J. Fixed Point Theory Appl. 13 (2013) 459-488, doi 10.1007/s11784-013-0130-7: does it restate that theorem.
+3. P. A. Fillmore, "On similarity and the diagonal of a matrix", Amer. Math. Monthly 76 (1969) 167-169: is the unitary statement there.
+4. E. H. Lieb, "The classical limit of quantum spin systems", Commun. Math. Phys. 31 (1973) 327-340, doi 10.1007/BF01646493: an inequality for a single square without error.
+5. F. Trimborn, R. F. Werner, D. Witthaut, J. Phys. A 49 (2016) 135302, doi 10.1088/1751-8113/49/13/135302: one-sided bounds on the ground energy.
+6. The journal version of Fannes and Vandenplas (J. Phys. A, 2006): does Theorem 2 stand there.
+7. M. Gelbrich, Math. Nachr. 147 (1990) 185-203 (low priority, cited through arXiv:2112.09959); C.-T. Yang, Ann. of Math. 60 (1954) 262-282 (low priority).
+
 ## Takeover
 
 Brief for readers `scratch/prior-08/BRIEF.md`, their notes `scratch/prior-08/item-<k>.md`, quotation check `python3 -I scratch/prior-08/check.py FILE` (untracked). Evidence `explore/prior-art/wave-08.md`.
