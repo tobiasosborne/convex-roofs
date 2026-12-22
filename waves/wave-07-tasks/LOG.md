@@ -16,7 +16,7 @@ All delegates: Claude Opus 5.6 through `delegate_task`, shared checkout.
 | 09:37 | author: finish `qb-bosons` (level run of about 40 min approved, in parts) | high | delivered: draft complete, 40 tests | draft; r1 review sent; 09:55 |
 | 09:37 | author: `al-copies`, the safeguard (R2-M1) and the screened frontier run | high | half mended; second false claim found | draft; follow-up sent; 09:46 |
 | 09:37 | author: `al-noise`, revision after r1 | high | done; no end of the tables changed, 21 tests | draft; r2 sent; 09:57 |
-| 09:37 | review `al-race` r1 | high | running | |
+| 09:37 | review `al-race` r1 | high | FIX NEEDED, five majors, no interval wrong | sent to a fresh author; 10:17 |
 | 09:39 | review `sh-series`, then `an-fieldfit`, r1 | high | FIX NEEDED (two majors outside the proofs); ACCEPT | `an-fieldfit` accepted; `sh-series` revision sent; 09:49 |
 | 09:39 | finisher: `bo-rate` minors; `al-entropic` revision after r1 | high | both delivered | `bo-rate` finished; `al-entropic` r2 sent; 09:47 |
 | 09:39 | review `bo-locc` r1 | high | FIX NEEDED, three majors, no theorem false | revision sent; 09:53 |
@@ -44,3 +44,4 @@ All delegates: Claude Opus 5.6 through `delegate_task`, shared checkout.
 | 10:13 | author: `qb-cooling`, revision after r1 (same worker) | high | running | |
 | 10:15 | author: `mc-free`, minors of the last round (same worker) | high | running | |
 | 10:17 | review `an-smoothed-ef` r1 (fresh reviewer; stays draft) | high | running | |
+| 10:17 | author: `al-race`, revision after r1 (fresh worker) | high | running | |
