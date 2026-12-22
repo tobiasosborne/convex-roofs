@@ -14,9 +14,11 @@ In: drafts of the general case that wait for a review (`rf-fisher` r2, `al-grid`
 `al-entropic`, `al-flow`, `bo-rate`, `sh-series`, `bo-locc`, `an-fieldfit`), the unfinished wave-3 drafts
 (`an-curvature`, `an-ldp`, `co-level`, `co-grid`, `co-interval`), and `mc-free` (Part 1 wording, Part 2 review).
 
-Out, until the user says otherwise: the qubit (`qb-*`, paused on the user's word 2026-12-09) and the algorithm
-strand (`al-copies`, `al-noise`, `al-race`; "do not restart without the user's word",
-`waves/algorithm-01-report.md`). Nothing is published; no artifact is republished.
+Also in, from 09:36 (the user, asked whether to restart the qubit and the algorithm strands: "yes"): the qubit
+(`qb-setup` and `qb-symmetry` r2, `qb-bosons`, then the nodes not started, `waves/wave-05-report.md`) and the
+algorithm strand (`al-copies`, `al-noise`, `al-race`, in the order of `waves/algorithm-01-report.md`).
+
+Nothing is published; no artifact is republished.
 
 ## Who may accept what
 
