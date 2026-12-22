@@ -9,7 +9,7 @@ seeing the earlier reviews; the orchestrator reads it, appends it to `reviews/<i
 |---|---|---|
 | `fd-field` ★ | Sol xhigh | running |
 | `qb-hull` (vital, †) | Sol xhigh | running |
-| `qb-cooling` | Sol xhigh | running |
+| `qb-cooling` | Sol xhigh | r3 FIX NEEDED: all statements stand; three faults in the solver code, one wrong sentence on Weed; repair running (Opus 5.6) |
 | `an-ldp`, `an-smoothed-ef`, `bo-locc` †, `al-noise` †, `al-race` ‡, `bo-sectors`, `qb-bosons`, `mc-free`, `bo-twoqubit`, `bo-omega`, `bo-holevo`, `bo-dictionary` ★ | – | waiting, in this order |
 
 Next step: file the finished reviews, repair, start the next in the list; never more than three delegates.
