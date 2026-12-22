@@ -1,0 +1,41 @@
+command: nice -n 10 bin/light -- .venv/bin/python -B test/bo-omega/check_bo-omega.py
+commit: f68cea2 (working tree)
+
+(1) exact expressions compared in 40-digit arithmetic at s = 1/7, 3/5, 9/10 (largest difference)
+  g_t       5.2e-172
+  g_phi     0.0e+00
+  g_tphi    0.0e+00
+  g_tt      1.7e-170
+  g_phiphi  6.5e-173
+  F' = s A/(v ln2): 6.5e-173
+  F'' = (A-v)/(v^3 ln2): 1.3e-172
+  omega^2 closed form: 2.1e-171
+
+(2) numerical: sphere curvatures by finite differences; period of the classical motion (amplitude 1e-4 in t)
+  s=0.3: along the circle 1.391187 vs (1-s^2)F'' = 1.391187;  across 2.833882 vs F'/s = 2.833882;  2 sqrt(product) = 3.971126, omega = 3.971126
+        2 pi / period = 3.971123
+  s=0.6: along the circle 0.538508 vs (1-s^2)F'' = 0.538508;  across 1.981203 vs F'/s = 1.981203;  2 sqrt(product) = 2.065811, omega = 2.065811
+        2 pi / period = 2.065811
+  s=0.9: along the circle 0.103448 vs (1-s^2)F'' = 0.103448;  across 1.546143 vs F'/s = 1.546143;  2 sqrt(product) = 0.799864, omega = 0.799864
+        2 pi / period = 0.799864
+
+(3) numerical
+  s=0.3: grid minimum -0.09691642 at t=0.0230, phi=0.0000; F(s)-sF'(s) = -0.09691645, t_* = 0.0230
+  s=0.6: grid minimum -0.24423753 at t=0.9000, phi=0.0000; F(s)-sF'(s) = -0.24423753, t_* = 0.1000
+  s=0.9: grid minimum -0.39414016 at t=0.2820, phi=0.0000; F(s)-sF'(s) = -0.39414016, t_* = 0.2821
+  s=1e-02: omega = 13.770342,  (2/ln2)(ln(2/s) - 1/2) = 13.845017
+  s=1e-04: omega = 27.094347,  (2/ln2)(ln(2/s) - 1/2) = 27.132730
+  s=1e-06: omega = 40.394559,  (2/ln2)(ln(2/s) - 1/2) = 40.420442
+  s=1-1e-02: omega/sqrt(1-s^2) = 1.681556,  2/(sqrt3 ln2) = 1.665881
+  s=1-1e-04: omega/sqrt(1-s^2) = 1.666036,  2/(sqrt3 ln2) = 1.665881
+  s=0.6: omega = 2.065811125; width of the quantised quadratic part, N Var t = 0.172627864; condensate 0.0900
+
+(4) numerical, not proved: s = 0.6, matrix of N(M_N - b dGamma(X)/N)
+      N    (E2+E3-E0-E1)/2   E1-E0
+     64    0.949074          1.30e-02
+    256    1.904741          0.00e+00
+   1024    2.027367          0.00e+00
+   2048    2.046716          0.00e+00
+  omega(0.6) = 2.065811
+
+all assertions passed
