@@ -1,0 +1,3 @@
+LISTS (the lemma): random states of rank r in dimension 3 and 4, random ensembles, k >= r
+  300 cases: largest error in mean and norms 2.2e-15; (excess cost) k/(K osc f) at most 0.708 <= 1
+  part 'lists': all checks passed

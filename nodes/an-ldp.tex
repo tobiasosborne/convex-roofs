@@ -1,102 +1,423 @@
 \nodehead{an-ldp}{Rare sample means are priced by the roof}{draft}
-  {\texttt{rf-duality}, Statement~1(c) (finite optimal ensemble), Statement~3 (optimal $H$ with
-  $\Tr(HP)\le f(P)$, $\Tr(H\rho)=\roof_f(\rho)$); \texttt{rf-continuity} (continuity of $\roof_f$).
-  Dictionary: $\nu$, $\operatorname{dist}$, $m_f$, $\osc$, $\roof_\tau$, $D(\cdot\Vert\cdot)$}
+  {\texttt{rf-duality}, Statement~1(a)--(d) and Statement~3 (optimal witness with $e(H)=0$);
+  \texttt{rf-continuity} (continuity of $\roof_f$); \texttt{al-entropic}, Statement~1(a) (caps) and
+  Statement~3(a) (cooling); \texttt{an-fieldfit}, Statement~1(i)--(iii) (gap identity, fitted field,
+  size of the field). For ``On the circle'': \texttt{rb-analysis}, Statements~1--3; \texttt{rb-closed}, Statement~1.
+  Prior work: Csisz\'ar 1984, Thms.~1 and~4, Eqs.~(2.10), (2.11), (2.19); de Keijzer et al.\ 2025, Cor.~B.3;
+  Dupuis--Laschos--Ramanan, Thm.~2.9; L\'eonard 2012, Thm.~3.3}
 
-\section*{Unfinished}
-Stopped by the orchestrator at about 11:55Z (wave paused). What exists below is the statement and
-the proof plan, worked out but not yet written as a Lamport proof. Missing, exactly:
-(1) the structured proof of Statements~1--3 (all steps are listed in the plan below, each with its
-argument; none is written out); (2) the check script \texttt{test/an-ldp/check\_an-ldp.py} and its
-output in \texttt{runs/an-ldp/} (not started); (3) the compile test in \texttt{scratch/an-ldp/}
-(not run); (4) the prior-work remark (Cram\'er/Sanov, Csisz\'ar's conditional limit theorem,
-L\'eonard's Schr\"odinger problem) with local copies in \texttt{refs/} (nothing fetched);
-(5) the remark on rays drawn from a space larger than $\supp\rho$ (sketch only).
-Nothing here is checked; the node is \textbf{draft, unfinished}.
+Draw $m$ rays of a qubit at random, independently, and prefer cheap ones: with the cost $f=z^2$, the squared
+height on the Bloch sphere, let a ray have probability density proportional to $e^{-z^2/\tau}$. For small $\tau$ every
+ray lies near the equator, and so does the mean of the sample. How likely is it that the mean lies at height
+$\tfrac12$ on the axis instead? The sample is then itself an ensemble of a state $\rho$ of height about
+$\tfrac12$, and no ensemble of that state costs less than its convex roof, $\roof_f(\rho)=\tfrac14$. So every such
+sample has $\frac1m\sum_jz_j^2\ge\tfrac14$, up to the size of the window, and its density is at most $e^{-m/(4\tau)}$ times a
+normalisation. This node shows that the bound is right to leading order:
+the exponent of the rare event, in units of $m/\tau$, is the roof (minus the least cost), when $\tau\to0$ and the
+window closes, but not too fast. It finds exactly how fast the window may close. At a fixed temperature the price is
+not the roof but the smoothed roof.
 
-\hyp{H1}{$\rho$ has rank $r\ge2$ on $V=\supp\rho$, least eigenvalue $\lambda_{\min}$; all rays are rays of $V$.}
-\hyp{H2}{$f$ is a real continuous cost on the rays of $V$ with modulus $m_f$.}
+Here $m$ counts independent classical draws of a ray. It does not count bosons or copies of $\rho$, and nothing
+here concerns the entanglement cost.
 
-\paragraph{Local notation.} $\tau>0$; $q_\tau=e^{-f/\tau}\nu/Z_0$, $Z_0=\int e^{-f/\tau}\dd\nu$;
-$F_\tau=-\tau\ln Z_0$. For Hermitian $W$: $Z_W=\int e^{(y_W-f)/\tau}\dd\nu$,
-$p_W=e^{(y_W-f)/\tau}/Z_W$, $\Phi_\tau(W)=\Tr(W\rho)-\tau\ln Z_W$; $W^0$ is the traceless part.
-$P_1,\dots,P_m$ independent with law $q_\tau$, $\bar P=\frac1m\sum_jP_j$,
-$E=\{\norm{\bar P-\rho}_2<\epsilon\}$. Cap $B_h(Q)=\{\operatorname{dist}(P,Q)\le h\}$,
-$\kappa(h)=h^2(1-r\lambda_{\min})/[r\lambda_{\min}(1-h^2)]$ for $h^2\le r\lambda_{\min}$, $h<1$.
-Here $m$ counts independent classical draws of a ray: not bosons, not copies of $\rho$, and the
-statement is not about the entanglement cost.
+\hyp{H1}{$U$ is a complex Hilbert space of dimension $d\ge2$ and $\nu$ is the invariant law on its rays. $\rho$ is a
+state on $U$ of rank $r\le d$, and $\lambda_{\min}$ is its least eigenvalue on $\supp\rho$. ``Full rank'' means $r=d$, that is
+$U=\supp\rho$.}
+\hyp{H2}{$f$ is a real continuous cost on the rays of $U$, with a modulus of continuity $m_f$ (dictionary).}
 
-\begin{statement}[1. Finite-$m$ bounds (planned)]
-For all $m\ge1$, $\tau>0$, $\epsilon>0$ and admissible $h$:
-(a) $-\frac\tau m\ln q_\tau^{\otimes m}(E)\ge\roof_f(\rho)-\min f-\epsilon\,\osc f/\lambda_{\min}
--m_f(h)-2(r-1)\tau\ln(1/h)$.
-(b) If $m\epsilon^2>1-\Tr\rho^2$:
-$-\frac\tau m\ln q_\tau^{\otimes m}(E)\le\roof_f(\rho)-\min f+m_f(h)+\kappa(h)\osc f+2(r-1)\tau\ln(1/h)
-+\epsilon c_\tau+\frac\tau m\ln\frac1{1-(1-\Tr\rho^2)/(m\epsilon^2)}$,
-with $c_\tau=\frac{2(r-1)}{\sqrt r\lambda_{\min}}\big[\osc f+2(r-1)\tau\ln\frac{4(r-1)}{r\lambda_{\min}}\big]$.
-(c) At fixed $\tau$ the limit along $\epsilon_m\to0$, $\liminf m\epsilon_m^2>1-\Tr\rho^2$ is
-$\roof_\tau(\rho)-F_\tau$ (smoothed roof minus smoothed unconstrained minimum). For $f=0$ this is
-$\tau\min_{\mu\in\mathcal M(\rho)}D(\mu\Vert\nu)>0$ whenever $\rho\ne I/r$, while
-$\roof_0(\rho)-\min0=0$: the fixed-$\tau$ counterexample.
+\paragraph{Local notation.} For $\tau>0$ let $q_\tau=e^{(F_\tau-f)/\tau}$ with $F_\tau=-\tau\ln\int e^{-f/\tau}\dd\nu$, so that
+$q_\tau\nu$ is a probability law. The rays $P_1,\dots,P_m$ are independent with law $q_\tau\nu$, $\bar P=\frac1m\sum_jP_j$, and
+\[
+  E=\{\norm{\bar P-\rho}_2<\epsilon\},\qquad
+  A=A_m(\tau,\epsilon)=-\frac\tau m\ln\Pr(E)\in[0,\infty].
+\]
+We call $A$ the \emph{price} of the window $E$. $\nu^{\otimes m}(E)$ is the probability of the same event when the rays are
+drawn from $\nu$. $B_h(Q)=\{P:\operatorname{dist}(P,Q)\le h\}$ is a cap; by \texttt{al-entropic}, Statement~1(a),
+$\nu(B_h(Q))=h^{2(d-1)}$ for $0<h\le1$. For two rays, $\norm{P-Q}_2^2=2-2\Tr PQ$, so
+$\norm{P-Q}_2=\sqrt2\operatorname{dist}(P,Q)$. $\ln^+x=\max(\ln x,0)$. The roof of a state of $U$ is the same with ensembles on
+$U$ or on the support of the state (\texttt{rf-duality}, Statement~1(b)). Finally
+\begin{equation}\label{eq:ldp-F}
+  \min f\ \le\ F_\tau\ \le\ \min f+m_f(h)+2(d-1)\tau\ln\tfrac1h\qquad(0<h\le1),
+\end{equation}
+since $e^{-f/\tau}\le e^{-\min f/\tau}$ everywhere and $f\le\min f+m_f(h)$ on the cap of radius $h$ about a minimiser. So
+$F_\tau\to\min f$ as $\tau\to0$.
+
+\begin{statement}[Lemma: equal weights]
+Let $\sigma$ be a state of rank $r_\sigma$ and $k\ge r_\sigma$ an integer. There are rays $Q_1,\dots,Q_k$ of $\supp\sigma$ with
+\[
+  \frac1k\sum_{j=1}^kQ_j=\sigma,\qquad
+  \frac1k\sum_{j=1}^kf(Q_j)\le\roof_f(\sigma)+\frac{r_\sigma(r_\sigma+1)}k\,\osc f .
+\]
 \end{statement}
 
-\begin{statement}[2. The schedule (planned)]
-$\tau_m\to0$, $\epsilon_m\to0$ and $\liminf m\epsilon_m^2>1-\Tr\rho^2$ (in particular
-$m\epsilon_m^2\to\infty$) suffice for $-\frac{\tau_m}m\ln\Pr(E_m)\to\roof_f(\rho)-\min f$; no
-relation between $\tau_m$ and $\epsilon_m$ is needed. Some relation between $\epsilon_m$, $\tau_m$, $m$
-is necessary: for every $m,\tau,\epsilon$,
-$q_\tau^{\otimes m}(E)\le e^{\osc f/\tau}(2m^2\epsilon^2)^{r-1}$, so convergence forces
-$\limsup 2(r-1)\frac{\tau_m}m\ln\frac1{\epsilon_m}\le\roof_f(\rho)-\min f$ (for $f=0$, $\rho=I/r$:
-$\frac{\tau_m}m\ln\frac1{\epsilon_m}\to0$). Between the two conditions: open.
+\begin{proof}
+\step{1}{1} Choice of the first rays.
+\pf Let $\sum_{i=1}^np_iR_i$ be an optimal ensemble of $\sigma$ on its support with $n\le r_\sigma^2+1$
+(\texttt{rf-duality}, Statement~1(c)). Put $n_i=\lfloor(k-r_\sigma)p_i\rfloor$ and use the ray $R_i$ $n_i$ times. The number of rays left is
+$K=k-\sum_in_i=r_\sigma+\sum_i[(k-r_\sigma)p_i-n_i]$, so $r_\sigma\le K<r_\sigma+n$, hence $K\le r_\sigma^2+r_\sigma$.
+\step{1}{2} The other $K$ rays make the mean exact.
+\pf The matrix $T=k\sigma-\sum_in_iR_i=r_\sigma\sigma+\sum_i[(k-r_\sigma)p_i-n_i]R_i$ is positive, lives on $\supp\sigma$ and has trace
+$K$. Let $T=\sum_{a=1}^{r_\sigma}t_a\ket{e_a}\bra{e_a}$ be its spectral form, $\omega=e^{2\pi\ii/K}$ and
+$\psi_j=K^{-1/2}\sum_a\sqrt{t_a}\,\omega^{ja}e_a$ for $j=1,\dots,K$. Then $\norm{\psi_j}^2=\Tr T/K=1$, and
+$\sum_j\ket{\psi_j}\bra{\psi_j}=T$, because $\frac1K\sum_j\omega^{j(a-b)}$ is $1$ for $a=b$ and $0$ for $0<\abs{a-b}<r_\sigma\le K$. Use the
+rays of the $\psi_j$.
+\step{1}{3} The cost.
+\pf $k\roof_f(\sigma)=\sum_in_if(R_i)+\sum_i(kp_i-n_i)f(R_i)$, and the numbers $kp_i-n_i\ge0$ add up to $K$. So
+$\sum_jf(Q_j)-k\roof_f(\sigma)=\sum_jf(P_{\psi_j})-\sum_i(kp_i-n_i)f(R_i)\le K\max f-K\min f$. Use step $\langle1\rangle1$.
+\qedstep{1} \pf Steps $\langle1\rangle1$--$\langle1\rangle3$.
+\end{proof}
+
+\begin{statement}[1: bounds at every sample size]
+Assume H1--H2, $\tau>0$, $\epsilon>0$, $m\ge1$.
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+\item (\emph{A sample pays at least the roof of its mean.})
+\[
+  A\ \ge\ \inf_{\norm{\sigma-\rho}_2<\epsilon}\roof_f(\sigma)\ -\ F_\tau\ +\ \frac\tau m\ln\frac1{\nu^{\otimes m}(E)} ,
+\]
+the infimum over states $\sigma$ of $U$. The last term is nonnegative. At full rank the infimum is at least
+$\roof_f(\rho)-\sqrt{1-1/d}\;\epsilon\,\osc f/\lambda_{\min}$.
+\item (\emph{Any rank.}) For $m\ge r$ and $0<h<\min(1,\epsilon/\sqrt2)$,
+\[
+  A\ \le\ \roof_f(\rho)-F_\tau+\frac{r(r+1)}m\osc f+m_f(h)+2(d-1)\tau\ln\frac1h .
+\]
+\item (\emph{Full rank.}) Let $r=d$, let $K$ be an integer with $d\le K\le m$ and let $0<h\le\lambda_{\min}/\sqrt2$. Then
+\[
+  A\le\roof_f(\rho)-F_\tau+\Big[\frac{\sqrt2h}{\lambda_{\min}}+\frac{d(d+1)}K\Big]\osc f+m_f(h)
+   +2(d-1)\tau\Big[\ln\frac1h+\frac{2K}m\ln^+\frac{2\sqrt2Kh}{m\epsilon}\Big].
+\]
+\end{enumerate}
 \end{statement}
 
-\begin{statement}[3. Conditional cost (planned)]
-On $E$ the empirical cost $\frac1m\sum_jf(P_j)$ is at least $\roof_f(\bar P)$, and conditionally on $E$
-it exceeds $\roof_f(\rho)+\delta$ with probability at most
-$\exp[-\frac m\tau(\delta-\kappa_\tau(h)-\epsilon c_\tau)]/(1-(1-\Tr\rho^2)/(m\epsilon^2))$,
-$\kappa_\tau(h)=m_f(h)+\kappa(h)\osc f+2(r-1)\tau\ln(1/h)$.
+The difference between (b) and (c) is where the width $\epsilon$ of the window enters. In (b) every ray pays for it, $\tau\ln(1/\epsilon)$ each. In (c) only
+the last $2K$ rays pay, and $K$ need not grow with $m$.
+
+\begin{proof}
+\step{1}{1} Part (a), the inequality.
+\pf The empirical law $\frac1m\sum_j\delta_{P_j}$ is an ensemble of its mean $\bar P$, so $\frac1m\sum_jf(P_j)\ge\roof_f(\bar P)$ by the
+definition of the roof. On $E$ this is at least the infimum $R_*$ in (a). The density of the sample with respect to $\nu^{\otimes m}$ is
+$\prod_jq_\tau(P_j)=\exp\{\frac m\tau(F_\tau-\frac1m\sum_jf(P_j))\}$, on $E$ at most $e^{-\frac m\tau(R_*-F_\tau)}$. Integrate over $E$:
+$\Pr(E)\le e^{-\frac m\tau(R_*-F_\tau)}\,\nu^{\otimes m}(E)$.
+\step{1}{2} Part (a), full rank.
+\pf Let $H$ be an optimal witness with $e(H)=0$ (\texttt{rf-duality}, Statement~3, with $V=U$): $\Tr(HP)\le f(P)$ and
+$\Tr(H\rho)=\roof_f(\rho)$. Averaging over an optimal ensemble of $\sigma$, $\roof_f(\sigma)\ge\Tr(H\sigma)$. Put
+$D=\max f\cdot I-H\ge0$. Then $\lambda_{\min}\Tr D\le\Tr(\rho D)=\max f-\roof_f(\rho)\le\osc f$. The traceless part $D^0=D-(\Tr D/d)I$ has
+$\norm{D^0}_2^2=\norm D_2^2-(\Tr D)^2/d\le(1-1/d)(\Tr D)^2$. Since $\sigma-\rho$ is traceless,
+$\Tr(H(\sigma-\rho))=-\Tr(D^0(\sigma-\rho))\ge-\norm{D^0}_2\norm{\sigma-\rho}_2$.
+\step{1}{3} A sample that follows a list. Let $Q_1,\dots,Q_k$ be rays and $0<h\le1$. With probability at least
+\[
+  \exp\Big\{-\frac k\tau\Big[\frac1k\sum_jf(Q_j)+m_f(h)-F_\tau+2(d-1)\tau\ln\frac1h\Big]\Big\}
+\]
+$k$ independent rays of law $q_\tau\nu$ satisfy $\operatorname{dist}(P_j,Q_j)\le h$ for every $j$, and then
+$\norm{\sum_jP_j-\sum_jQ_j}_2\le\sqrt2hk$.
+\pf On $B_h(Q_j)$ the density $q_\tau$ is at least $e^{(F_\tau-f(Q_j)-m_f(h))/\tau}$, and the cap has $\nu$-mass $h^{2(d-1)}$. Multiply over
+$j$. The last claim is the triangle inequality with $\norm{P_j-Q_j}_2=\sqrt2\operatorname{dist}(P_j,Q_j)$.
+\step{1}{4} Part (b).
+\pf Take the list of the Lemma for $\sigma=\rho$ and $k=m$. If the sample follows it, $\norm{\bar P-\rho}_2\le\sqrt2h<\epsilon$. Use
+step $\langle1\rangle3$.
+\step{1}{5} Part (c): steering. Write $\lambda=\lambda_{\min}$. Let $k\ge K$ and let $X$ be a traceless Hermitian matrix with
+$\norm X_2\le\sqrt2hK$. For every $0<h'\le h$, with probability at least $e^{-ka(h')/\tau}$,
+$\norm{X+\sum_{j=1}^k(P_j-\rho)}_2\le\sqrt2h'k$, where
+\[
+  a(h')=\roof_f(\rho)-F_\tau+\Big[\frac{\sqrt2h}\lambda+\frac{d(d+1)}K\Big]\osc f+m_f(h)+2(d-1)\tau\ln\frac1{h'} .
+\]
+\step{2}{1} $\sigma=\rho-X/k$ is a state, and $\roof_f(\sigma)\le\roof_f(\rho)+(\sqrt2h/\lambda)\osc f$.
+\pf Its trace is $1$. With $c=\sqrt2h/\lambda\le1$, $\norm{X/k}_{\rm op}\le\norm{X}_2/K\le c\lambda$, and $\rho\ge\lambda I$, so
+$X/k\le c\rho$ and $\sigma\ge(1-c)\rho\ge0$. Hence $\sigma=(1-c)\rho+c\,\omega$ with a state $\omega$, and by convexity of the roof
+(\texttt{rf-duality}, Statement~1(d)) $\roof_f(\sigma)\le(1-c)\roof_f(\rho)+c\max f$.
+\step{2}{2} Conclusion.
+\pf The Lemma applies to $\sigma$, since $k\ge K\ge d$, and gives a list with $\sum_jQ_j=k\sigma=k\rho-X$ and mean cost at most
+$\roof_f(\sigma)+d(d+1)\osc f/K$. If the sample follows it within $h'$, then $\norm{X+\sum_j(P_j-\rho)}_2=\norm{\sum_j(P_j-Q_j)}_2\le\sqrt2h'k$. Use step
+$\langle1\rangle3$ with $h'$, and $m_f(h')\le m_f(h)$.
+\step{1}{6} Part (c): the blocks.
+\pf Cut the $m$ rays into consecutive blocks of $K$ rays, the last one of $K_*$ rays with $K\le K_*<2K$. Let $X_i$ be the sum of
+$P_j-\rho$ over the first $i$ blocks, $X_0=0$. Use step $\langle1\rangle5$ with $h'=h$ for all blocks but the last, and with
+$h'=h_*=\min(h,\,m\epsilon/(2\sqrt2K))$ for the last. After each block but the last, $\norm{X_i}_2\le\sqrt2hK$, so the step applies to the
+next block whatever the earlier rays were. After the last block the sum is at most $\sqrt2h_*K_*\le m\epsilon K_*/(2K)<m\epsilon$, which
+is the event $E$. The probabilities multiply: the probability that the remaining blocks reach $E$ from a given $X$ is a
+measurable function of $X$ by Fubini's theorem, and by induction from the last block backwards it is at least the product of the bounds
+for those blocks, for every $X$ with $\norm X_2\le\sqrt2hK$. Hence
+$mA\le(m-K_*)a(h)+K_*a(h_*)=ma(h)+K_*\cdot2(d-1)\tau\ln(h/h_*)$. Finally $K_*<2K$ and $\ln(h/h_*)=\ln^+(2\sqrt2Kh/(m\epsilon))$.
+\qedstep{1} \pf Steps $\langle1\rangle1$--$\langle1\rangle6$.
+\end{proof}
+
+\begin{statement}[2: at zero temperature the price is the roof]
+Assume H1--H2. Let $m\to\infty$ and let $\tau_m\to0$ and $\epsilon_m\to0$.
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+\item If $\rho$ has full rank, then
+\[
+  -\frac{\tau_m}m\ln\Pr\{\norm{\bar P-\rho}_2<\epsilon_m\}\ \longrightarrow\ \roof_f(\rho)-\min f
+  \qquad\Longleftrightarrow\qquad \frac{\tau_m}m\ln\frac1{\epsilon_m}\longrightarrow0 .
+\]
+\item If the rays are drawn from a space $U$ larger than $\supp\rho$, the same limit holds if and only if
+$\tau_m\ln\frac1{\epsilon_m}\to0$.
+\end{enumerate}
+In general, with $o(1)\to0$, the price is at least $\roof_f(\rho)-\min f+2(d-1)\frac{\tau_m}m\ln\frac1{\epsilon_m}-o(1)$ in case (a) and at
+least $\roof_f(\rho)-\min f+\tau_m\ln\frac1{\epsilon_m}-o(1)$ in case (b).
 \end{statement}
 
-\paragraph{Proof plan (each item an intended step; not yet written out).}
-(i) Exact identity for every $W$: $\prod_j\frac{\dd q_\tau}{\dd p_W}(P_j)
-=\exp\{-\frac m\tau[\Phi_\tau(W)-F_\tau+\Tr(W^0(\bar P-\rho))]\}$; on $E$,
-$\abs{\Tr(W^0(\bar P-\rho))}\le\epsilon\norm{W^0}_2$.
-(ii) Upper bound on the probability: integrate (i) against $p_W^{\otimes m}$ with $W=H$ optimal
-(rf-duality St.~3): $Z_H\le1$ so $\Phi_\tau(H)\ge\roof_f(\rho)$; $\norm{H^0}_2\le\osc f/\lambda_{\min}$
-from $0\le D=\max f\,I-H$, $\lambda_{\min}\Tr D\le\Tr(\rho D)\le\osc f$, $\norm D_2\le\Tr D$.
-(iii) $F_\tau\le\min f+m_f(h)+2(r-1)\tau\ln(1/h)$ by the cap around a minimiser, cap mass $h^{2(r-1)}$
-(exponentials normalised are uniform on the simplex).
-(iv) Fitted field: $\Phi_\tau$ is continuous, invariant under $W\mapsto W+cI$, and for traceless $W$
-$\Phi_\tau(W)\le-\norm W_{\rm op}\frac{r\lambda_{\min}}{2(r-1)}+\max f+2(r-1)\tau\ln\frac{4(r-1)}{r\lambda_{\min}}$
-(cap of radius $h=r\lambda_{\min}/(4(r-1))$ about a top eigenray; $\Tr((w_{\max}-W)\rho)\ge\lambda_{\min}rw_{\max}
-\ge\lambda_{\min}\frac r{r-1}\norm W_{\rm op}$); with $\Phi_\tau(0)\ge\min f$ a maximiser $W_\tau$ exists
-in a ball; zero derivative gives mean of $p_{W_\tau}\nu$ equal to $\rho$; $\norm{W^0_\tau}_2\le c_\tau$.
-(v) Gibbs inequality: for $\mu=g\nu\in\mathcal M(\rho)$,
-$\int f\dd\mu+\tau D(\mu\Vert\nu)-\Phi_\tau(W)=\tau D(\mu\Vert p_W\nu)\ge0$; hence
-$\Phi_\tau(W_\tau)=\roof_\tau(\rho)$.
-(vi) Smeared law: $\rho^-=(\rho-h^2I/r)/(1-h^2)\ge(1-\kappa)\rho$; mix an optimal ensemble of $\rho$
-(weight $1-\kappa$) with a spectral ensemble of the remainder, replace each atom by its cap law (mean
-$(1-h^2)Q+h^2I/r$): mean exactly $\rho$, cost $\le\roof_f+m_f(h)+\kappa\osc f$, density
-$\le h^{-2(r-1)}$. So $\roof_\tau(\rho)\le\roof_f(\rho)+\kappa_\tau(h)$.
-(vii) Lower bound on the probability: integrate (i) with $W=W_\tau$ over $E$; Chebyshev:
-$p_{W_\tau}^{\otimes m}(E)\ge1-(1-\Tr\rho^2)/(m\epsilon^2)$.
-(viii) Necessity: condition on $P_1..P_{m-1}$; $P_m$ must lie within $m\epsilon$ (Hilbert--Schmidt)
-of a fixed matrix, a set inside a cap of radius $\sqrt2m\epsilon$ since $\norm{P-P'}_2=\sqrt2\operatorname{dist}$;
-density of $q_\tau$ is at most $e^{\osc f/\tau}$.
-(ix) Statement~3: $q_\tau^{\otimes m}(\sum f(P_j)\ge m a)\le e^{-ma/\tau}Z_0^{-m}$, divide by (vii).
+In particular every window $\epsilon_m\ge c/\sqrt m$ with $c>0$ is wide enough in case (a), whatever the rate of cooling. In case (b)
+a power $\epsilon_m=m^{-a}$, $a>0$, is wide enough only if $\tau_m\ln m\to0$.
 
-\paragraph{Check (planned, not run).} Qubit, $f=y_Z^2$, $\rho$ of Bloch height $s=\tfrac12$ (roof $s^2$,
-rf-duality opening), importance sampling under $p_{W_\tau}$ (height from a truncated Gaussian,
-azimuth uniform), schedule $\epsilon_m=m^{-1/4}$, $\tau_m\downarrow0$, validated against naive Monte Carlo
-at small $m$; $f=0$ at fixed $\tau$: limit $\tau(ks-\ln(\sinh k/k))$ with $\coth k-1/k=s$.
+\begin{proof}
+\step{1}{1} The conditions suffice.
+\pf For (b), use Statement~1(b) with $h=\epsilon_m/2$ (once $\epsilon_m<1$) and $F_{\tau_m}\ge\min f$: the price is at most
+$\roof_f(\rho)-\min f+r(r+1)\osc f/m+m_f(\epsilon_m/2)+2(d-1)\tau_m\ln(2/\epsilon_m)$. For (a), fix $K\ge d$ and $h\le\lambda_{\min}/\sqrt2$ in
+Statement~1(c). As $m\to\infty$, $\tau_m\ln(1/h)\to0$ and
+$\frac{K\tau_m}m\ln^+\frac{2\sqrt2Kh}{m\epsilon_m}\le\frac{K\tau_m}m\big(\ln^+(2\sqrt2Kh)+\ln\frac1{\epsilon_m}\big)\to0$ (once $\epsilon_m\le1$). So the upper limit of the price is at most
+$\roof_f(\rho)-\min f+[\sqrt2h/\lambda_{\min}+d(d+1)/K]\osc f+m_f(h)$. Now let $K\to\infty$ and $h\to0$. The lower bound is Statement~1(a):
+$F_{\tau_m}\to\min f$ by \eqref{eq:ldp-F}, and the infimum tends to $\roof_f(\rho)$ by continuity of the roof
+(\texttt{rf-continuity}).
+\step{1}{2} In case (a), $\nu^{\otimes m}(E)\le(\sqrt2m\epsilon)^{2(d-1)}$.
+\pf Fix $P_1,\dots,P_{m-1}$. On $E$, $P_m$ is within $m\epsilon$, in $\norm\cdot_2$, of the fixed matrix $m\rho-\sum_{j<m}P_j$. Two such rays are at
+distance $\norm\cdot_2<2m\epsilon$, that is $\operatorname{dist}<\sqrt2m\epsilon$, so all of them lie in one cap of radius $\sqrt2m\epsilon$. If this
+is at most $1$ the cap has mass $(\sqrt2m\epsilon)^{2(d-1)}$; otherwise the bound exceeds $1$. (The bound holds at any rank.)
+\step{1}{3} In case (b), $\nu^{\otimes m}(E)\le(e(d-1)\epsilon)^m$.
+\pf Let $u\in U$ be a unit vector with $\rho u=0$ and $t_j=\Tr(P_uP_j)$. On $E$, $\frac1m\sum_jt_j=\Tr(P_u(\bar P-\rho))<\epsilon$, as
+$\norm{P_u}_2=1$. By \texttt{al-entropic}, Statement~1(a), $1-t_j$ has distribution function $s^{d-1}$, so $t_j$ has density
+$(d-1)(1-t)^{d-2}\le d-1$ on $[0,1]$. For $s>0$, $\nu^{\otimes m}(E)\le e^{sm\epsilon}\big(\int e^{-st}\dd\nu\big)^m\le(e^{s\epsilon}(d-1)/s)^m$. Take
+$s=1/\epsilon$.
+\step{1}{4} The last sentence, and necessity.
+\pf Insert $\langle1\rangle2$ and $\langle1\rangle3$ into Statement~1(a); the infimum and $F_{\tau_m}$ converge as in
+$\langle1\rangle1$. The last term is at least $2(d-1)\frac{\tau_m}m[\ln\frac1{\epsilon_m}-\ln(\sqrt2m)]$ in case (a) and at least
+$\tau_m[\ln\frac1{\epsilon_m}-1-\ln(d-1)]$ in case (b), and $\tau_m\ln(m)/m\to0$, $\tau_m\to0$. If the limit holds, the nonnegative quantities
+$\frac{\tau_m}m\ln\frac1{\epsilon_m}$, respectively $\tau_m\ln\frac1{\epsilon_m}$, must therefore tend to $0$.
+\qedstep{1} \pf Steps $\langle1\rangle1$--$\langle1\rangle4$.
+\end{proof}
+
+At a fixed temperature the entropy of the rays counts too. For every state $\sigma$ of $U$ put
+\[
+  J_\tau(\sigma)=\tau\min_{\mu\in\mathcal M(\sigma)}D(\mu\Vert q_\tau\nu)=\roof_\tau(\sigma)-F_\tau ,
+\]
+where $\roof_\tau$ is the smoothed roof with $\nu$ on the rays of $U$. The two forms agree because
+$\tau D(\mu\Vert q_\tau\nu)=\int f\,\dd\mu+\tau D(\mu\Vert\nu)-F_\tau$ (\texttt{an-fieldfit}, Statement~1(i) with $W=0$); both are $+\infty$ when $\sigma$ is
+not of full rank on $U$ (its Statement~1(iv)).
+
+\begin{statement}[3: at a fixed temperature the price is the smoothed roof]
+Assume H1--H2 with $\rho$ of full rank. Let $W_\tau$ be the fitted field and $p_\tau\nu$ the optimal law of $\roof_\tau(\rho)$, and
+\[
+  c_\tau=\frac{\sqrt d}{\lambda_{\min}}\Big(\osc f+(d-1)\tau\ln\frac2{\lambda_{\min}}\Big).
+\]
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+\item For all $m\ge1$ and $\epsilon>0$,
+$\ A\ \ge\ \inf_{\norm{\sigma-\rho}_2<\epsilon}J_\tau(\sigma)\ \ge\ J_\tau(\rho)-\epsilon c_\tau$. If $m\epsilon^2>1-\Tr\rho^2$, then
+\[
+  A\ \le\ J_\tau(\rho)+\epsilon c_\tau+\frac\tau m\ln\frac1{1-(1-\Tr\rho^2)/(m\epsilon^2)} .
+\]
+\item If $\tau$ is fixed, $\epsilon_m\to0$ and $\liminf m\epsilon_m^2>1-\Tr\rho^2$, then $A_m(\tau,\epsilon_m)\to J_\tau(\rho)=\roof_\tau(\rho)-F_\tau$. This is
+not $\roof_f(\rho)-\min f$ in general: for $f=0$ and $\rho\ne I/d$ it is $\tau\min_{\mathcal M(\rho)}D(\mu\Vert\nu)>0$, while $\roof_0(\rho)-\min0=0$.
+\item Let $\mu_E$ be the law of the first ray $P_1$, given $E$. Then
+$\ \tau D(\mu_E\Vert p_\tau\nu)\le A-J_\tau(\rho)+\epsilon c_\tau$. Under (b) the law of one ray of a rare sample tends, in relative entropy, to
+the optimal law of the smoothed roof.
+\item For $0<h<1$ with $h^2\le d\lambda_{\min}$ and $\kappa(h)=h^2(1-d\lambda_{\min})/[d\lambda_{\min}(1-h^2)]$,
+\[
+  \abs{J_\tau(\rho)-(\roof_f(\rho)-\min f)}\le m_f(h)+\kappa(h)\osc f+2(d-1)\tau\ln\tfrac1h .
+\]
+\end{enumerate}
+\end{statement}
+
+\begin{proof}
+\step{1}{1} For every state $\sigma$ and $\mu\in\mathcal M(\sigma)$,
+$\tau D(\mu\Vert q_\tau\nu)=J_\tau(\rho)+\Tr(W_\tau(\sigma-\rho))+\tau D(\mu\Vert p_\tau\nu)$.
+\pf Apply the gap identity (\texttt{an-fieldfit}, Statement~1(i)) at the state $\sigma$ with the field $W_\tau$, and subtract $F_\tau$. The value at $\sigma$ of the smoothed dual function of $W_\tau$ is
+$\Tr(W_\tau\sigma)-\Lambda_\tau(W_\tau)$, and at $\rho$ it is $\roof_\tau(\rho)$ (its Statement~1(ii)).
+\step{1}{2} If $\norm{\sigma-\rho}_2\le\epsilon$, then $\abs{\Tr(W_\tau(\sigma-\rho))}\le\epsilon c_\tau$.
+\pf $\sigma-\rho$ is traceless, so only the traceless part $W^0$ of $W_\tau$ matters. Its $d$ eigenvalues have mean zero and lie in an interval of length
+$s(W_\tau)$, so $\norm{W^0}_2^2\le d\,s(W_\tau)^2/4$, and $s(W_\tau)\le\frac2{\lambda_{\min}}(\osc f+(d-1)\tau\ln\frac2{\lambda_{\min}})$
+(\texttt{an-fieldfit}, Statement~1(iii)).
+\step{1}{3} If $\Pr(E)>0$, then $\tau D(\mu_E\Vert q_\tau\nu)\le A$, and the mean $\rho_E$ of $\mu_E$ has $\norm{\rho_E-\rho}_2<\epsilon$. (This is
+Csisz\'ar's argument, his Eqs.~(2.10)--(2.11).)
+\pf The conditional law $\mathcal Q$ of the sample given $E$ has density $1/\Pr(E)$ on $E$ with respect to $(q_\tau\nu)^{\otimes m}$, so its relative entropy to that
+law is $\ln(1/\Pr(E))=mA/\tau$. By symmetry of $E$ every ray has the same law $\mu_E=u\,q_\tau\nu$ given $E$, with $u\le1/\Pr(E)$. Now
+\[
+  \ln\frac1{\Pr(E)}-m\int\ln u\,\dd\mu_E=\int\ln\frac{1/\Pr(E)}{\prod_ju(P_j)}\,\dd\mathcal Q=D(\mathcal Q\Vert\mu_E^{\otimes m})\ge0 ,
+\]
+where $\int\ln u\,\dd\mu_E=D(\mu_E\Vert q_\tau\nu)$ is finite because $u\ln u$ is bounded. The mean of $\mu_E$ is the mean of $\bar P$ given $E$, an
+average of matrices within $\epsilon$ of $\rho$.
+\step{1}{4} Part (a), lower bounds, and part (c).
+\pf If $\Pr(E)=0$, $A=\infty$. Otherwise, by $\langle1\rangle3$, $A\ge\tau D(\mu_E\Vert q_\tau\nu)\ge J_\tau(\rho_E)$, which is at least the infimum. By $\langle1\rangle1$ and
+$\langle1\rangle2$, $J_\tau(\sigma)\ge J_\tau(\rho)-\epsilon c_\tau$ in the window, and with $\mu=\mu_E$ they give
+$A\ge J_\tau(\rho)-\epsilon c_\tau+\tau D(\mu_E\Vert p_\tau\nu)$.
+\step{1}{5} Part (a), upper bound.
+\pf Let $\Pr'$ be the probability when the rays are drawn from $p_\tau\nu$, whose mean is $\rho$. Step $\langle1\rangle1$ is the average of the
+pointwise identity $\tau\ln(p_\tau/q_\tau)(P)=J_\tau(\rho)+\Tr(W_\tau(P-\rho))$. Hence
+\[
+  \Pr(E)=\int_E\exp\Big\{-\frac m\tau\big[J_\tau(\rho)+\Tr(W_\tau(\bar P-\rho))\big]\Big\}\dd{\Pr}'\ \ge\
+  e^{-\frac m\tau[J_\tau(\rho)+\epsilon c_\tau]}\,{\Pr}'(E).
+\]
+The mean of $\norm{\bar P-\rho}_2^2$ under $\Pr'$ is $(1-\Tr\rho^2)/m$, by independence and $\Tr P^2=1$. By Chebyshev's inequality
+$\Pr'(E)\ge1-(1-\Tr\rho^2)/(m\epsilon^2)$.
+\step{1}{6} Part (b).
+\pf Take limits in (a). For $f=0$, $F_\tau=0$ and $J_\tau(\rho)=\tau\min D(\mu\Vert\nu)$, which is attained (\texttt{an-fieldfit}, Statement~1(ii)) and vanishes only if
+$\nu\in\mathcal M(\rho)$, that is $\rho=I/d$.
+\step{1}{7} Part (d).
+\pf $J_\tau(\rho)-(\roof_f(\rho)-\min f)=(\roof_\tau(\rho)-\roof_f(\rho))-(F_\tau-\min f)$. Both brackets lie between $0$ and the right-hand side, by
+\texttt{al-entropic}, Statement~3(a), and by \eqref{eq:ldp-F}.
+\qedstep{1} \pf Steps $\langle1\rangle1$--$\langle1\rangle7$.
+\end{proof}
+
+\begin{statement}[4: what a rare sample looks like]
+Assume H1--H2.
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+\item If $\Pr(E)>0$, then for every $\delta\ge0$, given $E$, the mean cost $\frac1m\sum_jf(P_j)$ exceeds $F_\tau+A+\delta$ with probability at most
+$e^{-m\delta/\tau}$, and it is never less than $\inf_{\norm{\sigma-\rho}_2<\epsilon}\roof_f(\sigma)$.
+\item Let $m\to\infty$, $\tau_m\to0$, $\epsilon_m\to0$ with the condition of Statement~2(a), or 2(b). Then for every $\delta>0$, with conditional
+probability tending to $1$ given $E$, the mean cost of the sample is within $\delta$ of $\roof_f(\rho)$, and for a given continuous $g$ the
+average $\frac1m\sum_jg(P_j)$ is within $\delta$ of the interval between the least and the largest value of $\int g\,\dd\mu$ over the optimal
+laws $\mu$ of $\roof_f(\rho)$. If the optimal law is unique, the average of $g$ over the sample tends to its average under that law.
+\end{enumerate}
+\end{statement}
+
+\begin{proof}
+\step{1}{1} Part (a).
+\pf Where $\frac1m\sum_jf(P_j)\ge F_\tau+A+\delta$, the density of the sample is at most $e^{-\frac m\tau(A+\delta)}=\Pr(E)\,e^{-m\delta/\tau}$, so this event has at most that
+probability. Divide by $\Pr(E)$. The last clause is step $\langle1\rangle1$ of Statement~1.
+\step{1}{2} In (b), the mean cost tends to $\roof_f(\rho)$.
+\pf By Statement~2, $F_{\tau_m}+A_m\to\roof_f(\rho)$, and the infimum in (a) tends to $\roof_f(\rho)$ (\texttt{rf-continuity}). Also $m/\tau_m\to\infty$. ($A_m$ is finite for large $m$ by Statement~1(b), so $\Pr(E)>0$.)
+\step{1}{3} For every $\delta>0$ there is $\theta>0$ such that every law $\mu$ on the rays of $U$ whose mean is within $\theta$ of $\rho$ and whose cost is within
+$\theta$ of $\roof_f(\rho)$ has $\int g\,\dd\mu$ within $\delta$ of the interval in (b).
+\pf The triples $(\int P\,\dd\mu,\int f\,\dd\mu,\int g\,\dd\mu)$, over all laws $\mu$, form a compact set, namely the convex hull of the points
+$(P,f(P),g(P))$: the proof of \texttt{rf-duality}, Statement~1(a), steps $\langle1\rangle1$--$\langle1\rangle3$, applies unchanged with one more real coordinate. If the claim failed for some
+$\delta$, a sequence of triples would converge to a triple $(\rho,\roof_f(\rho),\gamma)$ of the set with $\gamma$ at distance at least $\delta$ from the
+interval. The law that realises it has mean $\rho$ and cost $\roof_f(\rho)$, so it is optimal and $\gamma$ is in the interval, a contradiction.
+\step{1}{4} Conclusion of (b). \pf Apply $\langle1\rangle3$ to the empirical law of the sample: on $E$ its mean is within $\epsilon_m$ of $\rho$, and
+its cost is controlled by $\langle1\rangle2$. If the optimal law is unique the interval is a point.
+\qedstep{1} \pf Steps $\langle1\rangle1$--$\langle1\rangle4$.
+\end{proof}
+
+\paragraph{One example in numbers.}
+Take the qubit, $f=z^2$, $\tau=0.1$, and draw $m=100$ rays. (All numbers of this paragraph are floating point and stand in \texttt{runs/an-ldp/sphere.txt}.) The
+height of one ray has mean $0$ and spread $0.224$; the mean of $100$ heights has spread about $0.022$. Ask that the mean
+of the sample be the state $\rho$ of height $s=\tfrac12$, within $\epsilon=0.05$. The roof is $\roof_f(\rho)=s^2=\tfrac14$ (opening of
+\texttt{rf-duality}) and $\min f=0$. Computed by quadrature, the probability is $e^{-192.6}\approx10^{-83.6}$, a price of
+$0.1926$. The roof says $\tfrac14$. The difference is mostly the window: $\epsilon=0.05$ is a distance $\sqrt2\,\epsilon\approx0.071$ in the Bloch vector,
+the mean need only reach height $0.43$, and the least smoothed price in the window is $0.1848$ (Statement~3(a)). At $\rho$ itself
+the smoothed price is $J_\tau(\rho)=0.2513$. What does the rare sample look like? Its mean sits near the cheap edge of the window, at height 0.432 on
+average, and each of its rays has nearly the fitted law with mean height $0.43$, whose spread is still $0.219$: the relative entropy between the two is
+at most $0.078$ (Csisz\'ar's Eq.~(2.19), computed from the price). So the whole sample has moved up. It does not consist of many ordinary rays and a few near the
+pole. As $\tau\to0$ and the window closes, the heights gather at $\tfrac12$, the circle that carries every optimal ensemble of $\rho$ (Statement~4(b)).
+
+On the schedule $\tau_m=\tfrac12m^{-1/4}$, $\epsilon_m=m^{-1/2}$ the price climbs to $\tfrac14$: $0.067$, $0.121$, $0.174$, $0.209$ at
+$m=16,64,256,1024$. For $f=0$ at $\tau=1$ the limit for the same $\rho$ is $J_1=0.4086$, not $0$: this is $\kappa s-\ln(\sinh\kappa/\kappa)$ with
+$\coth\kappa-1/\kappa=s$ (\texttt{an-fieldfit}, ``One qubit''). For a linear cost $f=\alpha z$, $\alpha>0$, the roof is $\alpha s$ and $\min f=-\alpha$, so the
+zero-temperature price is $\alpha(1+s)$, the cost of moving the sample up from the south pole, where it sits.
+
+\paragraph{On the circle.}
+For the rebit (dictionary, ``The rebit'') the rays are the real rays only, points $u_j=(\cos\theta_j,\sin\theta_j)$ of a circle, drawn with density proportional to $e^{-f/\tau}$
+with respect to $\dd\theta/2\pi$. Write $m_\rho$ for the Bloch number of the state, since $m$ counts the draws, $\bar u$ for the mean of the sample
+read as a Bloch number, and $E=\{\abs{\bar u-m_\rho}<\epsilon\}$. The roof is the rebit roof. The statements hold with the same proofs and these constants;
+$m_f^{\rm ang}$ is the modulus in the angle, and an arc of half-width $h$ has mass $h/\pi$ and chords at most $h$ from its centre.
+
+\emph{Lemma.} For $k\ge2$ there are $k$ points of the circle with mean exactly $m_\sigma$ and mean cost at most $\roof_f(m_\sigma)+5\osc f/k$. An optimal law
+has at most four atoms (\texttt{rb-analysis}, Statement~1, step~1), so rounding with $n_i=\lfloor(k-2)p_i\rfloor$ leaves $2\le K\le5$ points, which must
+add up to a vector $v=2m_\sigma+\sum_i[(k-2)p_i-n_i]u_i$ of length at most $K$. Two unit vectors add up to any vector of length at most $2$; for larger $K$ take one
+unit vector along $v$ and repeat with the rest, whose length is at most $K-1$.
+
+\emph{Statement~1.} (a) reads the same, and $\nu^{\otimes m}(E)\le m\epsilon/2$ when $m\epsilon\le1$, because the last point lies on an arc of half-width at
+most $\arcsin(m\epsilon)\le\pi m\epsilon/2$. (b) For $m\ge2$ and $0<h<\min(\epsilon,\pi)$,
+$A\le\roof_f(m_\rho)-F_\tau+\frac5m\osc f+m_f^{\rm ang}(h)+\tau\ln\frac\pi h$. (c) For $\abs{m_\rho}<1$, $0<h\le1-\abs{m_\rho}$ and an integer $2\le K\le m$,
+\[
+  A\le\roof_f(m_\rho)-F_\tau+\Big[\frac h{1-\abs{m_\rho}}+\frac5K\Big]\osc f+m_f^{\rm ang}(h)+\tau\ln\frac\pi h+\frac{2K\tau}m\ln^+\frac{2Kh}{m\epsilon}.
+\]
+The distance $1-\abs{m_\rho}$ to the rim replaces $\lambda_{\min}$ in the steering step.
+
+\emph{Statement~2.} For a mixed rebit, $\abs{m_\rho}<1$, the price tends to $\roof_f(m_\rho)-\min f$ exactly when $\frac{\tau_m}m\ln\frac1{\epsilon_m}\to0$. For a pure one it does so exactly when
+$\tau_m\ln\frac1{\epsilon_m}\to0$: if $m_\rho=e^{\ii\varphi}$, then $E$ forces $\frac1m\sum_j(1-\cos(\theta_j-\varphi))<\epsilon$, and with
+$1-\cos\theta\ge2\theta^2/\pi^2$ the exponential inequality of step $\langle1\rangle3$ gives $\nu^{\otimes m}(E)\le(\tfrac e2\sqrt{\pi\epsilon/2})^m$, an extra price of
+$\tau_m[\tfrac12\ln\frac1{\epsilon_m}-1+\tfrac12\ln\frac8\pi]$. The factor $\tfrac12$, against $1$ on the sphere, is there because an arc has one real dimension.
+
+\emph{Statement~3.} The limit at fixed $\tau$ is $\roof_{f,\tau}(m_\rho)-F_\tau$ with the smoothed roof of \texttt{rb-analysis}, Statement~2. In (a),
+$\abs{b_\tau}\le\frac2{1-\abs{m_\rho}}\big(\osc f+\tau\ln\frac\pi{\arccos((1+\abs{m_\rho})/2)}\big)$ takes the place of $c_\tau$, and $1-\abs{m_\rho}^2$ that of $1-\Tr\rho^2$. (The bound on
+the slope follows from step~1 of the proof there: with $K=b/\tau$, the function minimised is at least
+$\abs K(1-\abs{m_\rho})/2+\ln(\arccos(\tfrac{1+\abs{m_\rho}}2)/\pi)-\max f/\tau$, and at $K=0$ it is at most $-\min f/\tau$.) For $f=0$ the limit is
+$\tau(k\abs{m_\rho}-\ln I_0(k))$ with $I_1(k)/I_0(k)=\abs{m_\rho}$. In (d) use \texttt{rb-analysis}, Statement~3.
+
+\emph{Statement~4} reads the same, and here the example is sharper than on the sphere. Take $f=\cos^2\theta$ and $m_\rho=\tfrac12$. The roof is again $\tfrac14$, and the
+only optimal law is half on each of the angles $\pm60^\circ$, the ends of the chord through $\tfrac12$ (\texttt{rb-closed}, Statement~1, with
+$\widehat f_2=\tfrac14$). So points that individually prefer $\pm90^\circ$ and are found, against the odds, to have mean $\tfrac12$ sit half near $60^\circ$ and half near
+$-60^\circ$. On the schedule above (the window in the Bloch number) the price is $0.099$, $0.135$, $0.177$, $0.206$ at $m=16,64,256,1024$
+(\texttt{runs/an-ldp/circle.txt}).
+
+\paragraph{Check (numerical).}
+The script \texttt{test/an-ldp/check\_an-ldp.py} (commands in its header) never samples the rare event. For $f=0$ on the sphere the probability is
+computed in rational arithmetic from the law of a sum of uniform heights. For $f=z^2$ on the sphere and $\cos^2\theta$ on the circle the sample is tilted to each height of the window,
+where the sum is typical, and its density there is a Fourier integral; the exponentially small factor is carried as a logarithm. The quadrature agrees with
+the exact values for $f=0$, and with importance sampling under a tilted law for $f\ne0$. The two counting bounds of Statement~2 are compared with direct sampling of $\nu^{\otimes m}$ in dimension $3$ and on the circle. The Lemma is tested on random states and ensembles. Every row satisfies the bounds
+of Statements~1 and~3. Output, \texttt{runs/an-ldp/check.txt}:
+\begingroup
+\scriptsize\ttfamily\raggedright\obeylines\catcode`\_=12 \catcode`\^=12
+\InputIfFileExists{runs/an-ldp/check.txt}{}{%
+  \InputIfFileExists{../runs/an-ldp/check.txt}{}{%
+    \InputIfFileExists{../../runs/an-ldp/check.txt}{}{(output file not found)}}}
+\par\endgroup
+
+\begin{remark}[What is not established]
+(1) \emph{Windows that close too fast.} If $\frac{\tau_m}m\ln\frac1{\epsilon_m}\to c>0$ at full rank, Statement~2 gives only the lower bound
+$\roof_f(\rho)-\min f+2(d-1)c$. One expects $\roof_f(\rho)-\min f+(d^2-1)c$: states near $\rho$ have $d^2-1$ real coordinates, and a mean of many rays should
+have a bounded positive density in them. This is a sketch. The exact values for $f=0$ on the qubit approach $3c$ and not $2c$ (the price minus $J_\tau(\rho)$, divided by $\frac{\tau_m}m\ln\frac1{\epsilon_m}$, is $2.87$ at $m=128$).
+(2) \emph{Fixed temperature.} The window condition of Statement~3(b) is what Chebyshev's inequality needs; it is not claimed to be necessary, and
+steering as in Statement~1(c) should weaken it.
+(3) The bounds are explicit but not sharp at finite $m$: in the check the upper bounds exceed the price by far.
+(4) Statement~4(b) does not say which optimal law a rare sample selects when there are several. For the smoothed problem this is the open selection question of \texttt{al-entropic}.
+\end{remark}
+
+\begin{remark}[Rays drawn from a larger space]
+Statement~2(b) is this case, and it is proved. The limit is again $\roof_f(\rho)-\min f$, with the minimum over the rays of the larger space $U$: the roof does not see $U$, the
+normalisation does. The window must be wider, because every ray of the sample has to come close to $\supp\rho$, not only the mean. At a fixed temperature the price tends to $+\infty$ as
+$\epsilon_m\to0$, by Statement~1(a) and step $\langle1\rangle3$ of Statement~2. This matches $\roof_\tau(\rho)=+\infty$ in \texttt{an-fieldfit}, Statement~1(iv). A
+real subset of the rays is a different matter: drawing from the circle gives the rebit roof, which can be larger than the qubit roof.
+\end{remark}
+
+\begin{remark}[Closest prior results]
+The principle is old, and most of Statement~3 is known. \emph{Cram\'er} (1938, Theorem~6; read in the translation arXiv:1802.05988) gives the exponential
+rate for sums of real random variables; the form in $\R^n$ is quoted as Theorem~4.3 of L\'eonard (2012).
+\emph{Sanov's theorem} says that the empirical law of a sample from $Q$ is close to $\mu$ with probability about $e^{-mD(\mu\Vert Q)}$; it was read here only as
+quoted by L\'eonard (2014, Informal statement~6.2) and by Csisz\'ar. \emph{Csisz\'ar} (1984) proves for convex sets of laws the bound
+$\Pr\le e^{-m\inf D}$ at every $m$ (Theorem~1, Eq.~(2.16)), the relative-entropy bound for one member of the conditioned sample (Eq.~(2.19)), and the
+rate and the limiting conditional law for sample means of a statistic in a fixed convex set (Theorem~4, Eqs.~(2.34)--(2.36)). Applied to the statistic $P$ and
+the window, these are the first inequality of Statement~3(a), the bound behind 3(c), and the limit for a fixed window.
+\emph{De Keijzer, Ruibal Ortigueira, Tse, Visser and Kokkelmans} (arXiv:2511.22976v2, Corollary~B.3) state it for quantum states: pure states drawn
+independently from a law $\mu_0$ have mean near $\rho$ with rate $\min_{\mathcal M(\rho)}D(\mu\Vert\mu_0)$. With $\mu_0=q_\tau\nu$ this is $J_\tau(\rho)/\tau$, with $m\to\infty$
+before $\epsilon\to0$.
+
+At zero temperature, \emph{Dupuis, Laschos and Ramanan} (arXiv:1511.06928v4, Theorem~2.9) prove a large deviation principle for the empirical law of $n$ particles with
+density $\propto e^{-\beta_nH_n}$ and $\beta_n/n\to\infty$: the entropy drops out and the rate is the energy minus its minimum. Without interaction and with
+$\beta_n=m/\tau_m$ this is our sample, and the rate is $\int f\,\dd\mu-\min f$. Minimising it over the laws of a given mean gives the roof. So
+the limit for a window kept fixed while $m\to\infty$, followed by $\epsilon\to0$, should follow from their theorem; we have not checked each of their hypotheses
+for rays. \emph{L\'eonard} (2012, Theorem~3.3) is the same passage in transport: the entropic (Schr\"odinger) problem with two fixed marginals, whose origin is the question what a
+rare sample looks like (his survey, 2014, Problem~6.1), tends to the Monge--Kantorovich problem as the fluctuations vanish. There the constraint is a
+pair of marginals, here it is a mean.
+
+What this node adds, as far as these sources go: the reading of the convex roof as that rate; the one-line lower bound from the definition of
+the roof (Statement~1(a)); the joint limit with a closing window and the exact condition on the window, at full rank and in a larger space
+(Statement~2); and bounds at every $m$ with constants in $d$, $r$, $\lambda_{\min}$. The search was not exhaustive (two web searches and the sources above).
+\end{remark}
+
+\begin{remark}[Where the earlier plan of this node changed]
+The plan proved the zero-temperature limit by tilting and Chebyshev's inequality, needed $\liminf m\epsilon_m^2>1-\Tr\rho^2$, and left open what
+happens for narrower windows. Its statements were true, but Statement~2(a) replaces its condition by a necessary and sufficient one, with an elementary proof that uses neither the
+smoothed roof nor a fitted field. The case of a larger space, a sketch there, is Statement~2(b); the condition $m\epsilon_m^2\to\infty$ does not suffice for it
+($\tau_m=1/\ln m$, $\epsilon_m=m^{-1/4}$ gives a price at least $\tfrac14$ above the roof value in the limit).
+\end{remark}
 
 \begin{remark}[Is this the natural form?]
-Planned answer: the fixed-$\tau$ rate is the smoothed roof minus the smoothed unconstrained
-minimum, $\roof_\tau(\rho)-F_\tau=\tau\min_{\mu\in\mathcal M(\rho)}D(\mu\Vert q_\tau)$; cooling sends
-both terms to their unsmoothed values. That is the natural statement; the schedule only has to keep
-the window $\epsilon_m$ from being exponentially small in $m/\tau_m$.
+For the zero-temperature statement, yes. A sample is an ensemble of its own mean, so it pays at least the roof, and a
+list of rays that attains the roof can be followed at a cost that vanishes with $\tau$. The roof enters through its definition, and duality is not
+used except for the constant in Statement~1(a). At a fixed temperature the natural form is Statement~3 with
+$J_\tau(\rho)=\tau\min_{\mathcal M(\rho)}D(\mu\Vert q_\tau\nu)$, a special case of known theorems. A single statement for both would be the upper
+bound of Statement~1(c) with $J_\tau$ in place of the roof and an error uniform in $\tau$ down to $0$; we did not need it.
 \end{remark}
 
 \begin{remark}[Proposed dictionary entries]
-$q_\tau$ (the unconstrained Gibbs law $\propto e^{-f/\tau}\nu$) and $F_\tau=-\tau\ln\int e^{-f/\tau}\dd\nu$.
+None is necessary: $q_\tau$, $F_\tau$, $J_\tau$ and the price $A$ are local. If another node needs them: $F_\tau=-\tau\ln\int e^{-f/\tau}\dd\nu$, the smoothed minimum of
+$f$ (it is $-\Lambda_\tau(0)$ in \texttt{an-fieldfit}).
+\end{remark}
+
+\begin{remark}[References fetched]
+{\raggedright In \texttt{refs/}: \texttt{csiszar-\allowbreak{}1984-\allowbreak{}sanov-\allowbreak{}conditional-\allowbreak{}limit} (Ann.\ Probab.\ 12, 768--793; a scan without text layer, pp.~768--776 read);
+\texttt{leonard-\allowbreak{}2012-\allowbreak{}schrodinger-\allowbreak{}to-\allowbreak{}monge-\allowbreak{}kantorovich-\allowbreak{}1011.2564} (Sections~1--4 in part, Theorems~3.3 and~4.3);
+\texttt{leonard-\allowbreak{}2014-\allowbreak{}schrodinger-\allowbreak{}survey-\allowbreak{}1308.0215} (Section~6);
+\texttt{cramer-\allowbreak{}1938-\allowbreak{}theoreme-\allowbreak{}limite-\allowbreak{}translation-\allowbreak{}1802.05988} (Theorem~6);
+\texttt{dupuis-\allowbreak{}2015-\allowbreak{}gibbs-\allowbreak{}ldp-\allowbreak{}1511.06928} (Sections~1, 2.3);
+\texttt{dekeijzer-\allowbreak{}2025-\allowbreak{}dpi-\allowbreak{}unraveling-\allowbreak{}2511.22976} (Appendix~B);
+\texttt{touchette-\allowbreak{}2009-\allowbreak{}large-\allowbreak{}deviation-\allowbreak{}stat-\allowbreak{}mech-\allowbreak{}0804.0327} (Section~IV, background, not cited for a result). Sanov's paper was not read.\par}
 \end{remark}

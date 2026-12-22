@@ -1,0 +1,4 @@
+IMPORTANCE SAMPLING under a tilted law (seed 20261222), one qubit, f = z^2, against the quadrature
+  m = 16: ln Pr = -4.2774 +- 0.0016, quadrature -4.2756
+  m = 64: ln Pr = -43.9328 +- 0.0056, quadrature -43.9371
+  part 'mc': all checks passed

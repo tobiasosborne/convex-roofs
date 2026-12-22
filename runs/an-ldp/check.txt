@@ -1,0 +1,75 @@
+test/an-ldp/check_an-ldp.py at commit 059e29b (node files uncommitted); numerical except EXACT
+EXACT (rational arithmetic, one qubit, f = 0, rho at Bloch height s)
+Fixed temperature tau = 1, s = 1/2, window eps = sqrt2/8 (Bloch radius 1/4) and one of order m^(-1/2):
+  J_1 = 0.408639 (kappa = 1.796756), formula kappa s - ln(sinh kappa/kappa) = 0.408639; the roof reading would be 0
+     m   Bloch radius   price      lower St.3   upper St.3   nu^m(E)
+     4     0.25000    0.807337     0.09558         inf    exp(-3.229)
+    16     0.25000    0.258052     0.09558     2.57472    exp(-4.129)
+    16     0.37500    0.135016     0.02355     3.55314    exp(-2.160)
+    64     0.25000    0.142070     0.09558     2.49132    exp(-9.092)
+    64     0.18750    0.205084     0.15106     1.97456    exp(-13.125)
+   256     0.25000    0.109512     0.09558     2.48827    exp(-28.035)
+   256     0.09375    0.280789     0.26128     1.19001    exp(-71.882)
+Too narrow a window (Statement 2, full rank): tau_m = 1/ln m, eps_m = exp(-c m/tau_m), c = 0.1;
+  proved: liminf price >= 2(d-1)c = 0.2. Expected from the dimension d^2-1 = 3: 0.3.
+  m =    8  tau = 0.4809  (tau/m)ln(1/eps) = 0.1384  price = 0.38095  price - J_tau = 0.18443  ratio to c = 1.332
+  m =   16  tau = 0.3607  (tau/m)ln(1/eps) = 0.1038  price = 0.34878  price - J_tau = 0.20139  ratio to c = 1.940
+  m =   32  tau = 0.2885  (tau/m)ln(1/eps) = 0.1038  price = 0.37573  price - J_tau = 0.25782  ratio to c = 2.484
+  m =   64  tau = 0.2404  (tau/m)ln(1/eps) = 0.1038  price = 0.38339  price - J_tau = 0.28513  ratio to c = 2.747
+  m =  128  tau = 0.2061  (tau/m)ln(1/eps) = 0.1001  price = 0.37157  price - J_tau = 0.28735  ratio to c = 2.871
+Pure target rho = |0><0| on the qubit (r = 1 < d = 2): tau_m = 1/ln m, eps_m = 1/m (Bloch radius);
+  tau ln(1/eps) = 1 does not vanish though (tau/m)ln(1/eps) does. Proved: price >= tau(ln(1/eps)-1).
+  m =    8  tau = 0.4809  price = 1.10288   lower bound 0.68577   (roof reading: 0)
+  m =   32  tau = 0.2885  price = 0.96692   lower bound 0.81146   (roof reading: 0)
+  m =  128  tau = 0.2061  price = 0.94997   lower bound 0.86533   (roof reading: 0)
+  m =  256  tau = 0.1803  price = 0.95117   lower bound 0.88216   (roof reading: 0)
+Same with the window eps_m = exp(-sqrt(ln m)) (Bloch radius), so tau ln(1/eps) -> 0 slowly:
+  m =    8  price = 0.75803   lower bound 0.37924
+  m =   32  price = 0.48962   lower bound 0.34862
+  m =  128  price = 0.39968   lower bound 0.31931
+  m =  256  price = 0.37359   lower bound 0.30682
+  part 'exact': all checks passed
+SPHERE (one qubit, quadrature): f = z^2, rho at height s = 1/2, R_f = 1/4, min f = 0
+  f = 0 against the exact values: ln Pr = -4.128829666 / -4.128829666 (m=16), -9.092473186 / -9.092473186 (m=64)
+  schedule tau_m = m^(-1/4)/2, eps_m = m^(-1/2). Bounds: St.1(a) with the exact uniform
+  probability nu^m(E); St.3 (least J_tau in the window, and the upper bound); St.1(c) minimised over
+  K and h. F = F_tau.
+     m    tau     eps      ln Pr       price     St1a     St3low   St3up    St1c    J_tau    F_tau
+  (m = 16 with a finer and wider Fourier grid: ln Pr changes by 3.0e-14)
+     16  0.2500  0.2500      -4.276  0.06681  -0.14513  0.02245   2.4304   2.4008  0.273660 0.20465
+     64  0.1768  0.1250     -43.937  0.12136  -0.03175  0.10645   1.2277   1.6927  0.259376 0.17465
+    256  0.1250  0.0625    -357.036  0.17433   0.06041  0.17063   0.6988   1.3042  0.253085 0.14507
+   1024  0.0884  0.0312   -2421.624  0.20903   0.11996  0.20819   0.4601   1.0278  0.250798 0.11789
+  The worked example: m = 100, tau = 0.1, eps = 0.05.
+  typical height: mean 0, spread 0.2236, mean cost 0.0500; ln Pr = -192.597 (log10 = -83.64); price = 0.19260; least J_tau in the window 0.18484
+  given the event the mean height is 0.4315; lower edge of the window 0.4293; the fitted law of the edge has spread 0.2190; relative entropy of one ray to it at most (price - J_edge)/tau = 0.0776
+  the fitted law of rho itself: field 1.01608 Z, mean height 0.5000, spread 0.2144, mean cost 0.2960; J_tau = 0.251334, F_tau = 0.12721, R_tau = 0.37854
+  part 'sphere': all checks passed
+CIRCLE (one rebit, quadrature): f = cos^2 theta, Bloch number 1/2, R_f = 1/4, min f = 0
+  schedule tau_m = m^(-1/4)/2, eps_m = m^(-1/2) in the Bloch number
+     m    tau     eps      ln Pr       price    lower (a)   J_tau
+  (m = 16 with a finer and wider Fourier grid: ln Pr changes by 6.0e-07)
+     16  0.2500  0.2500      -6.343  0.09910   -0.18407   0.214292
+     64  0.1768  0.1250     -48.994  0.13533   -0.06906   0.218325
+    256  0.1250  0.0625    -361.488  0.17651    0.02180   0.226164
+   1024  0.0884  0.0312   -2390.116  0.20631    0.08519   0.233615
+  f = 0, tau = 1: J = k/2 - ln I_0(k) = 0.268281 at k = 1.159320; solver 0.268281; price at m = 64, eps = 1/8: 0.19481
+  importance sampling, m = 16: ln Pr = -6.3488 +- 0.0043, quadrature -6.3425
+  part 'circle': all checks passed
+IMPORTANCE SAMPLING under a tilted law (seed 20261222), one qubit, f = z^2, against the quadrature
+  m = 16: ln Pr = -4.2774 +- 0.0016, quadrature -4.2756
+  m = 64: ln Pr = -43.9328 +- 0.0056, quadrature -43.9371
+  part 'mc': all checks passed
+LISTS (the lemma): random states of rank r in dimension 3 and 4, random ensembles, k >= r
+  300 cases: largest error in mean and norms 2.2e-15; (excess cost) k/(K osc f) at most 0.708 <= 1
+  part 'lists': all checks passed
+COUNTING BOUNDS of Statement 2 by direct sampling of nu^m (seed 20261222, 4e6 samples each)
+  d = 3, m = 2, spectrum [1, 0, 0], eps = 0.2: nu^m(E) = 4.15e-05 <= 1.02e-01
+  d = 3, m = 2, spectrum [0.5, 0.5, 0.0], eps = 0.15: nu^m(E) = 6.43e-05 <= 3.24e-02
+  d = 3, m = 3, spectrum [0.333, 0.333, 0.333], eps = 0.12: nu^m(E) = 1.85e-04 <= 6.72e-02
+  d = 3, m = 3, spectrum [0.5, 0.3, 0.2], eps = 0.1: nu^m(E) = 5.00e-06 <= 3.24e-02
+  circle, m = 2, |m_rho| = 1.0, eps = 0.05: nu^m(E) = 2.84e-03 <= 1.45e-01
+  circle, m = 4, |m_rho| = 1.0, eps = 0.1: nu^m(E) = 5.99e-04 <= 8.42e-02
+  circle, m = 2, |m_rho| = 0.5, eps = 0.1: nu^m(E) = 7.42e-03 <= 1.00e-01
+  circle, m = 3, |m_rho| = 0.5, eps = 0.05: nu^m(E) = 3.07e-03 <= 7.50e-02
+  part 'attack': all checks passed

@@ -1,0 +1,16 @@
+SPHERE (one qubit, quadrature): f = z^2, rho at height s = 1/2, R_f = 1/4, min f = 0
+  f = 0 against the exact values: ln Pr = -4.128829666 / -4.128829666 (m=16), -9.092473186 / -9.092473186 (m=64)
+  schedule tau_m = m^(-1/4)/2, eps_m = m^(-1/2). Bounds: St.1(a) with the exact uniform
+  probability nu^m(E); St.3 (least J_tau in the window, and the upper bound); St.1(c) minimised over
+  K and h. F = F_tau.
+     m    tau     eps      ln Pr       price     St1a     St3low   St3up    St1c    J_tau    F_tau
+  (m = 16 with a finer and wider Fourier grid: ln Pr changes by 3.0e-14)
+     16  0.2500  0.2500      -4.276  0.06681  -0.14513  0.02245   2.4304   2.4008  0.273660 0.20465
+     64  0.1768  0.1250     -43.937  0.12136  -0.03175  0.10645   1.2277   1.6927  0.259376 0.17465
+    256  0.1250  0.0625    -357.036  0.17433   0.06041  0.17063   0.6988   1.3042  0.253085 0.14507
+   1024  0.0884  0.0312   -2421.624  0.20903   0.11996  0.20819   0.4601   1.0278  0.250798 0.11789
+  The worked example: m = 100, tau = 0.1, eps = 0.05.
+  typical height: mean 0, spread 0.2236, mean cost 0.0500; ln Pr = -192.597 (log10 = -83.64); price = 0.19260; least J_tau in the window 0.18484
+  given the event the mean height is 0.4315; lower edge of the window 0.4293; the fitted law of the edge has spread 0.2190; relative entropy of one ray to it at most (price - J_edge)/tau = 0.0776
+  the fitted law of rho itself: field 1.01608 Z, mean height 0.5000, spread 0.2144, mean cost 0.2960; J_tau = 0.251334, F_tau = 0.12721, R_tau = 0.37854
+  part 'sphere': all checks passed

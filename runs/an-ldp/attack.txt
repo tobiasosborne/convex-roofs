@@ -1,0 +1,10 @@
+COUNTING BOUNDS of Statement 2 by direct sampling of nu^m (seed 20261222, 4e6 samples each)
+  d = 3, m = 2, spectrum [1, 0, 0], eps = 0.2: nu^m(E) = 4.15e-05 <= 1.02e-01
+  d = 3, m = 2, spectrum [0.5, 0.5, 0.0], eps = 0.15: nu^m(E) = 6.43e-05 <= 3.24e-02
+  d = 3, m = 3, spectrum [0.333, 0.333, 0.333], eps = 0.12: nu^m(E) = 1.85e-04 <= 6.72e-02
+  d = 3, m = 3, spectrum [0.5, 0.3, 0.2], eps = 0.1: nu^m(E) = 5.00e-06 <= 3.24e-02
+  circle, m = 2, |m_rho| = 1.0, eps = 0.05: nu^m(E) = 2.84e-03 <= 1.45e-01
+  circle, m = 4, |m_rho| = 1.0, eps = 0.1: nu^m(E) = 5.99e-04 <= 8.42e-02
+  circle, m = 2, |m_rho| = 0.5, eps = 0.1: nu^m(E) = 7.42e-03 <= 1.00e-01
+  circle, m = 3, |m_rho| = 0.5, eps = 0.05: nu^m(E) = 3.07e-03 <= 7.50e-02
+  part 'attack': all checks passed

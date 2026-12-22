@@ -1,0 +1,11 @@
+CIRCLE (one rebit, quadrature): f = cos^2 theta, Bloch number 1/2, R_f = 1/4, min f = 0
+  schedule tau_m = m^(-1/4)/2, eps_m = m^(-1/2) in the Bloch number
+     m    tau     eps      ln Pr       price    lower (a)   J_tau
+  (m = 16 with a finer and wider Fourier grid: ln Pr changes by 6.0e-07)
+     16  0.2500  0.2500      -6.343  0.09910   -0.18407   0.214292
+     64  0.1768  0.1250     -48.994  0.13533   -0.06906   0.218325
+    256  0.1250  0.0625    -361.488  0.17651    0.02180   0.226164
+   1024  0.0884  0.0312   -2390.116  0.20631    0.08519   0.233615
+  f = 0, tau = 1: J = k/2 - ln I_0(k) = 0.268281 at k = 1.159320; solver 0.268281; price at m = 64, eps = 1/8: 0.19481
+  importance sampling, m = 16: ln Pr = -6.3488 +- 0.0043, quadrature -6.3425
+  part 'circle': all checks passed

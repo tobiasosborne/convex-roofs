@@ -29,7 +29,7 @@ All delegates: Claude Opus 5.6 through `delegate_task`, shared checkout.
 | 09:49 | author: `sh-series`, revision after r1 | high | done; a factor two in the review corrected | draft; r2 sent; 09:56 |
 | 09:49 | author: `mc-free` Part 2, revision after r1 (same worker as Part 1) | high | done; one sign in a test corrected by the orchestrator, 36 tests | draft; last round sent; 10:00 |
 | 09:49 | review `an-curvature` r1 | high | ACCEPT; M1–M4 applied, M5 and M6 (new mathematics) left out | accepted 10:00 |
-| 09:50 | author: `an-ldp`, finish the planned node | high | running | |
+| 09:50 | author: `an-ldp`, finish the planned node | high | draft, four statements with proofs, sharper than planned | draft; r1 sent; 10:11 |
 | 09:53 | review `al-copies` r3 (final; fresh reviewer) | high | ACCEPT; minors applied, one uncaught error fixed, 21 tests | accepted 10:01 |
 | 09:53 | author: `bo-locc`, revision after r1 | high | done; exact example at N = 3, scripts rerun | draft; r2 sent; 10:04 |
 | 09:55 | review `qb-bosons` r1 | high | ACCEPT; the node stays draft (new proofs of the day by the same model); nine minors | minors applied; draft; 10:04 |
@@ -40,3 +40,4 @@ All delegates: Claude Opus 5.6 through `delegate_task`, shared checkout.
 | 10:06 | review `qb-cooling` r1 (fresh reviewer; stays draft) | high | running | |
 | 10:08 | author: `an-smoothed-ef` (formation at the maximally mixed state, smoothed) | high | running | |
 | 10:08 | reader: the five unread `in-*` rows and `in-prior` | high | running | |
+| 10:11 | review `an-ldp` r1 (fresh reviewer; stays draft) | high | running | |

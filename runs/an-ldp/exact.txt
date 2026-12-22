@@ -1,0 +1,30 @@
+EXACT (rational arithmetic, one qubit, f = 0, rho at Bloch height s)
+Fixed temperature tau = 1, s = 1/2, window eps = sqrt2/8 (Bloch radius 1/4) and one of order m^(-1/2):
+  J_1 = 0.408639 (kappa = 1.796756), formula kappa s - ln(sinh kappa/kappa) = 0.408639; the roof reading would be 0
+     m   Bloch radius   price      lower St.3   upper St.3   nu^m(E)
+     4     0.25000    0.807337     0.09558         inf    exp(-3.229)
+    16     0.25000    0.258052     0.09558     2.57472    exp(-4.129)
+    16     0.37500    0.135016     0.02355     3.55314    exp(-2.160)
+    64     0.25000    0.142070     0.09558     2.49132    exp(-9.092)
+    64     0.18750    0.205084     0.15106     1.97456    exp(-13.125)
+   256     0.25000    0.109512     0.09558     2.48827    exp(-28.035)
+   256     0.09375    0.280789     0.26128     1.19001    exp(-71.882)
+Too narrow a window (Statement 2, full rank): tau_m = 1/ln m, eps_m = exp(-c m/tau_m), c = 0.1;
+  proved: liminf price >= 2(d-1)c = 0.2. Expected from the dimension d^2-1 = 3: 0.3.
+  m =    8  tau = 0.4809  (tau/m)ln(1/eps) = 0.1384  price = 0.38095  price - J_tau = 0.18443  ratio to c = 1.332
+  m =   16  tau = 0.3607  (tau/m)ln(1/eps) = 0.1038  price = 0.34878  price - J_tau = 0.20139  ratio to c = 1.940
+  m =   32  tau = 0.2885  (tau/m)ln(1/eps) = 0.1038  price = 0.37573  price - J_tau = 0.25782  ratio to c = 2.484
+  m =   64  tau = 0.2404  (tau/m)ln(1/eps) = 0.1038  price = 0.38339  price - J_tau = 0.28513  ratio to c = 2.747
+  m =  128  tau = 0.2061  (tau/m)ln(1/eps) = 0.1001  price = 0.37157  price - J_tau = 0.28735  ratio to c = 2.871
+Pure target rho = |0><0| on the qubit (r = 1 < d = 2): tau_m = 1/ln m, eps_m = 1/m (Bloch radius);
+  tau ln(1/eps) = 1 does not vanish though (tau/m)ln(1/eps) does. Proved: price >= tau(ln(1/eps)-1).
+  m =    8  tau = 0.4809  price = 1.10288   lower bound 0.68577   (roof reading: 0)
+  m =   32  tau = 0.2885  price = 0.96692   lower bound 0.81146   (roof reading: 0)
+  m =  128  tau = 0.2061  price = 0.94997   lower bound 0.86533   (roof reading: 0)
+  m =  256  tau = 0.1803  price = 0.95117   lower bound 0.88216   (roof reading: 0)
+Same with the window eps_m = exp(-sqrt(ln m)) (Bloch radius), so tau ln(1/eps) -> 0 slowly:
+  m =    8  price = 0.75803   lower bound 0.37924
+  m =   32  price = 0.48962   lower bound 0.34862
+  m =  128  price = 0.39968   lower bound 0.31931
+  m =  256  price = 0.37359   lower bound 0.30682
+  part 'exact': all checks passed
