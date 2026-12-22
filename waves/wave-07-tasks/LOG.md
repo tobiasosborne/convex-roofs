@@ -11,7 +11,7 @@ All delegates: Claude Opus 5.6 through `delegate_task`, shared checkout.
 | 09:35 | review `al-flow` r1 | high | ACCEPT | accepted; minors applied, M4 left out as new mathematics; 09:43 |
 | 09:35 | review `bo-rate` r1 | high | ACCEPT 09:39; order `log N/N` confirmed from both sides; seven minors | accepted; minors with a finisher |
 | 09:35 | review `mc-free` Part 2 r1, at commit c30e031 | xhigh | running | |
-| 09:35 | author: `mc-free` Part 1, wording after r1 | high | running | |
+| 09:35 | author: `mc-free` Part 1, wording after r1 | high | revised; two sentences of the review corrected | draft; r2 due after Part 2; 09:44 |
 | 09:37 | review `qb-setup` and `qb-symmetry` r2 (final) | high | ACCEPT, ACCEPT (final) | both accepted; minors applied; 09:44 |
 | 09:37 | author: finish `qb-bosons` (level run of about 40 min approved, in parts) | high | running | |
 | 09:37 | author: `al-copies`, the safeguard (R2-M1) and the screened frontier run | high | running | |

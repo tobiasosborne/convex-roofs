@@ -2,8 +2,8 @@
 id: "mc-free"
 title: "When a random support can be read by a measurement"
 status: "draft"
-status_note: "Research draft, not yet reviewed"
-depends: "[mc-edge]{.node} (unreviewed at the time of writing), [mc-meanfield]{.node}, [mc-ladder]{.node}, [mc-largen]{.node}, [in-ecost]{.node}"
+status_note: "Research draft. Part 1 (Statements 1–9, 2a, 4a, 5a) revised after its first review, the revision not yet reviewed. Part 2 not yet accepted"
+depends: "[mc-edge]{.node} (accepted since; unreviewed when this was written), [mc-meanfield]{.node}, [mc-ladder]{.node}, [mc-largen]{.node}, [in-ecost]{.node}"
 source: "nodes/mc-free.md"
 ---
 
@@ -19,13 +19,25 @@ approximately 0.045876 and 0.066987, respectively
 ([numerical thresholds](../runs/mc-free/words.json)).
 Whether any saving survives at a fraction
 where the conjugate Bell input lowers the minimum entropy remains open.
-These are draft results awaiting independent review.
+These are draft results. The first review of Part 1 found no false
+statement; the text revised after it has not been reviewed again.
 
-The reason is a way of reading the input. If Alice can get her output by
-measuring the support and preparing a state from the answer, one can
-condition on that answer and pay for one site at a time. In the limit
-there is an explicit measurement on a tree of words. A second construction
-works directly on the original finite-dimensional support.
+The mechanism is the known one. In the first range the random support is
+*entanglement breaking*: tracing out Bob can be replaced by a measurement
+of the support followed by the preparation of a state that depends only on
+the answer. [Vidal–Dür–Cirac](../refs/vidal-2001-entanglement-cost-mixed-quant-ph-0112131/paper.pdf)
+(2002) showed that every state on such a support has $E_C=E_F$: one
+conditions on the answer and pays for one site at a time. That random
+supports of a small enough positive fraction are of this kind can also
+be drawn, without a value for the fraction, from work of
+[Aubrun–Szarek–Ye](https://arxiv.org/abs/1106.2264) on random states
+(see the end of the section on Statement 4). What is added here is
+an explicit fraction, and the fact that the formation, and with it the
+cost, has a deterministic positive limit.
+
+On the larger range the measurement exists only in the limit model. It
+acts on a tree of words, and there the known partial-transpose threshold
+of Fukuda–Nechita is also the exact threshold for measuring and preparing.
 
 ## A trace as the prescribed average
 
@@ -44,7 +56,9 @@ All almost sure statements concern this product of uniform laws.
 A Hermitian matrix called a field $K$ asks Alice to price her output with the matrix
 $K+z(K)I$, where $z(K)=\log_2\operatorname{Tr}2^{-K}$.
 Equivalently this matrix is $-\log_2 q$ for a strictly positive density
-matrix $q$. The infimum of these bills on an output $\sigma$ is its entropy.
+matrix $q$.
+
+The infimum of these bills on an output $\sigma$ is its entropy.
 Indeed diagonalise $\sigma$, use scalar concavity of log on each diagonal
 entry of $q$, then the classical relative entropy inequality. Conversely
 $q=(1-\eta)\sigma+\eta I/d$ for $0<\eta<1$, $d=\dim\sigma$, overprices
@@ -59,13 +73,17 @@ that the trace of an alternating product is zero when each letter has
 trace zero. For instance $\operatorname{tr}(p a p b)=
 t^2\operatorname{tr}_k(ab)+t(1-t)\operatorname{tr}_k(a)\operatorname{tr}_k(b)$.
 The limiting rule is used in [mc-edge]{.node}, Statement 5 (unreviewed at the
-time of writing). Specifically, [Collins–Male, Theorem 1.4](../refs/collins-2011-strong-haar-1105.4345/paper.pdf)
+time of writing).
+
+Specifically, [Collins–Male, Theorem 1.4](../refs/collins-2011-strong-haar-1105.4345/paper.pdf)
 gives almost sure convergence of traces and norms for polynomials in a
 Haar unitary and deterministic matrices already having both limits.
 Use Alice's units and a projection onto $\lfloor D_m/k\rfloor$ whole Bob
 labels. The two deterministic block types both persist, so both limits
 exist. For example, each polynomial norm is the larger of the two
-fixed $k$ by $k$ block norms. Conjugating this projection by the Haar unitary makes it free from
+fixed $k$ by $k$ block norms.
+
+Conjugating this projection by the Haar unitary makes it free from
 Alice in the limit, by expanding the centred alternating words. Adding the
 remaining fewer than $k$ columns changes each normalised trace by $o(1)$
 by telescoping. Conjugation of the entries has the same law, and the limits
@@ -85,7 +103,9 @@ operator-norm closure of the tensor polynomials, including adjoints and
 identity (a unital C*-algebra, like the diagonal matrices on a bit).
 The trace is faithful, meaning that $\tau_n(x^*x)=0$ forces $x=0$. An operator killing the unit vector kills every
 word vector by commuting with right multiplication, which is bounded by
-the same argument. For Hermitian $K$ on $n$ Alice letters set
+the same argument.
+
+For Hermitian $K$ on $n$ Alice letters set
 $C_K=T^{\otimes n}(K)+z(K)I$, extending the tensor rule linearly.
 The finite version uses $T_a=W_m^*(a\otimes I)W_m$. Denote its
 normalised input trace on $n$ sites by $\tau_{n,m}$. In finite
@@ -102,8 +122,12 @@ for example the expectation in a unit vector. On a diagonal bit it is
 just a probability of heads. Its Alice output is the density matrix
 $\sigma_\omega$ satisfying
 $\operatorname{Tr}(\sigma_\omega K)=\omega(T^{\otimes n}(K))$.
-Positivity follows from compression, or by testing on word vectors and
-taking finite matrix limits.
+It is positive for the following reason. Let $K\ge0$. In the finite
+models $T^{\otimes n}(K)$ is a compression of $K\otimes I\ge0$, hence
+positive. In the word space the number $\langle x,T^{\otimes n}(K)x\rangle$
+for a polynomial $x$ is a limit of such nonnegative numbers, and these
+vectors $x$ are dense. So $T^{\otimes n}(K)\ge0$ there too, and $\omega$ is
+nonnegative on it.
 
 ::: {.statement title="1. The limiting preparation and its price"}
 Under [H1]{.usehyp}, almost surely at each fixed $n$, $F_n$ tends to
@@ -113,15 +137,49 @@ $$
 $$
 Finite probability lists of states suffice for the infimum. Allowing
 probability measures with the same average on each observable gives the
-same value. A pure state would mean a rule admitting no nontrivial probability
-split, like a definite bit. Finite lists here can use arbitrary states
-whose weighted sum is the trace.
+same value. The states $\omega_i$ need not be pure (*pure* means admitting no
+nontrivial probability split, like a definite bit). Mixed ones do no harm:
+the output $\sigma_\omega$ is linear in $\omega$, so by concavity of the
+entropy splitting a mixed state can only lower the bill.
 The price supremum is unchanged even on allowing square-integrable prices,
 as specified below, and is attained there. This is the $f_n$ of
 [mc-edge]{.node}, Statement 5 (unreviewed at the time of writing).
 :::
 
 ::: proof
+::: {.step #positive-parts}
+Traces of polynomials in the letters still converge after taking positive
+parts, any fixed number of times.
+
+::: pf
+Write $\|x\|_{2}=\sqrt{\tau(x^*x)}$ for the normalised trace length in any
+of the models, finite or limiting. Then
+$|\tau(x)|\le\|x\|_2$ and $\|axb\|_2\le\|a\|\,\|x\|_2\|b\|$.
+For Hermitian $x,y$ also
+$$
+ \|x_+-y_+\|_2\le\|x-y\|_2 .
+$$
+Indeed write $x=x_+-x_-$ with $x_+x_-=0$, and the same for $y$. In
+$\|x-y\|_2^2=\|(x_+-y_+)-(x_--y_-)\|_2^2$ the cross term is
+$2\tau(x_+y_-)+2\tau(y_+x_-)\ge0$.
+
+Call a choice of one Hermitian element $x$ in every model *tame* if there
+is an $R$ such that for every $0<\epsilon\le1$ some Hermitian polynomial
+$Q$ in the letters, the same in all models, satisfies
+$\|x\|,\|Q\|\le R$ and $\|x-Q\|_2\le\epsilon$ in all models at once.
+Hermitian polynomials are tame. Real linear combinations of tame choices
+are tame. So is the positive part. Take a real polynomial $g$ with
+$|g(s)-s_+|\le\epsilon$ for $|s|\le R$. Then $\|g(Q)\|\le R+1$ and
+$$
+ \|x_+-g(Q)\|_2\le\|x_+-Q_+\|_2+\|Q_+-g(Q)\|_2\le2\epsilon .
+$$
+In the trace of a product of $l$ tame choices replace the factors one at a
+time by their polynomials. By the first two inequalities this costs at
+most $l(1+R)^{l-1}\epsilon$, with $R$ the largest bound, uniformly in $m$.
+The trace of the polynomials converges. Let $\epsilon$ tend to zero.
+:::
+:::
+
 ::: {.step #net-lower}
 An almost optimal price can be built inside $\mathcal A_n$.
 
@@ -159,9 +217,14 @@ $b/2$ times the drop in squared distance to $H_*$. Summing and
 using monotonicity gives the stated estimate since $B(H_*)=v_m$.
 
 Each fixed iterate passes to the trace model in every polynomial trace.
-Indeed the norms obey $\|H_{a+1}\|\le2\|H_a\|+L+1/(\gamma s)$,
-and $x_+=\max(x,0)$ is uniformly polynomially approximable on bounded
-intervals. So in the limit subtract $\sum_i(H_a-C_i)_+$ to meet every
+Indeed the norms obey $\|H_{a+1}\|\le2\|H_a\|+L+1/(\gamma s)$
+uniformly in $m$. The iterate $H_a$ is made from the prices $C_i$ by
+finitely many linear combinations and positive parts, so the first step
+applies to it and to the $(H_a-C_i)_+$. The limiting iterate lies in
+$\mathcal A_n$, which contains continuous functions of its Hermitian
+elements.
+
+So in the limit subtract $\sum_i(H_a-C_i)_+$ to meet every
 listed constraint. Since $x-\gamma x^2/2\le1/(2\gamma)$ on $x\ge0$,
 this leaves trace at least
 $\limsup_m F_n-\gamma s^3L^2/(2a)-s/(2\gamma)$.
@@ -212,8 +275,12 @@ constraints still bound every finite split.
 
 For attainment take exact finite supporting prices at the flat mean,
 as in [mc-edge]{.node}, Statement 1 (unreviewed at the time of writing).
-On a contact vector $v$ of output $\sigma_v$ the price acts as
-$J^*((-\log_2\sigma_v)\otimes I)Jv$, where $J=W_m^{\otimes n}$
+Call an atom $v$ of an optimal preparation a *contact vector* of the
+optimal price $H$: there the price meets the entropy bill,
+$\langle v,Hv\rangle=S(\sigma_v)$ with $\sigma_v$ the output of $v$.
+Everywhere else it lies on or below the bill, so on a contact vector the
+two also agree to first order and the price acts as
+$Hv=J^*((-\log_2\sigma_v)\otimes I)Jv$, where $J=W_m^{\otimes n}$
 and the log may be set to zero on the kernel. Equality of values gives
 the radial component, equality of derivatives along unit vectors the
 rest, since $x^2\log x^2$ has derivative zero at zero
@@ -237,11 +304,18 @@ adjoint description this means $T_a=\int\operatorname{Tr}(aP)M(dP)$,
 where $P$ ranges over pure output projectors and the positive input
 effects $M$ sum to identity. Mixed outputs can be split into pure ones.
 
-::: {.statement title="2. The price test can use a measurement outside the algebra"}
+::: {.statement title="2. Known: a measurement pays for one site at a time"}
 If $T$ on the one-site word Hilbert space admits such a measurement, then
 $f_n=n f_1$ for every $n$. In finite dimensions the analogous hypothesis
 on a support gives $E_F=E_C$ for every state on it, even additivity of
 formation with every finite partner.
+
+The finite assertion is the Theorem of
+[Vidal–Dür–Cirac, Eq. (12), proof Eqs. (13)–(21)](../refs/vidal-2001-entanglement-cost-mixed-quant-ph-0112131/paper.pdf),
+restated as [Zhao–Chen, Lemma 3](../refs/zhao-2019-eb-1901.04389/paper.pdf).
+The limiting assertion is the same proof on the word space, read for
+prices. The one point to notice is that the measurement may act on the
+Hilbert space of words without belonging to $\mathcal A_1$.
 :::
 
 ::: proof
@@ -292,37 +366,59 @@ range for actual cost.
 
 ## The empty word and its children
 
-::: {.statement title="3. Additivity through the partial-transpose threshold"}
-Under [H1]{.usehyp} put
+::: {.statement number="2a" title="The limit model is a space of words"}
+Let $E$ be the space of traceless $k$ by $k$ matrices with inner product
+$\operatorname{tr}_k(x^*y)$, of dimension $k^2-1$, and put
+$c=\sqrt{t(1-t)}$. The one-site word Hilbert space is
 $$
- t_{\rm P}=\frac{1-\sqrt{1-k^{-2}}}{2}.
+ \mathbb C\,\Omega\ \oplus\ E\ \oplus\ E\otimes E\ \oplus\
+ E\otimes E\otimes E\ \oplus\cdots ,
 $$
-The one-site map on the word Hilbert space admits a measurement as in
-Statement 2 **if and only if** $t\le t_{\rm P}$. Consequently
-$f_n=n f_1$ simultaneously for every $n$ and
-$f_*:=\inf_n f_n/n=f_1$ throughout this interval.
-The threshold concerns the measurement. No converse for additivity is asserted.
-
-The same number appears in [Fukuda–Nechita, Theorem 10.1](../refs/fukuda-2014-additivity-rates-1411.6881/paper.pdf).
-They test positivity after transposing one set of indices of the channel
-matrix. A product of positive matrices passes this test because transpose
-preserves positivity, whereas a Bell projector fails. Here there is an
-explicit measurement on the limit Hilbert space all the way to equality.
+the Fock space over $E$ without any symmetrisation: a vector is a
+superposition of words, and the order of the letters counts. The empty
+word $\Omega$ gives the trace, $\tau(x)=\langle\Omega,x\Omega\rangle$.
+For traceless Hermitian $a$ the operator $T_a$ prepends the letter $a$,
+removes the first letter, or multiplies it. For a letter $x$ and a
+nonempty word $w$,
+$$\begin{aligned}
+ T_a\,\Omega&=\sqrt t\;a,\\
+ T_a\,x&=c\;a\otimes x+t\,(ax)_0+\sqrt t\,\operatorname{tr}_k(ax)\,\Omega,\\
+ T_a\,(x\otimes w)&=c\;a\otimes x\otimes w+t\,(ax)_0\otimes w
+   +c\,\operatorname{tr}_k(ax)\,w ,
+\end{aligned}$$
+where $(y)_0=y-\operatorname{tr}_k(y)I$ removes the scalar part.
 :::
 
+For a qubit the letters are the three Pauli matrices. Every word $w$ has
+the three children $Xw,Yw,Zw$, and the words form a tree.
+
+```
+            empty word
+          /     |      \
+        X       Y       Z
+      / | \   / | \   / | \
+    XX YX ZX XY YY ZY XZ YZ ZZ      (new letters are put in front)
+```
+
+For instance $T_X\Omega=\sqrt t\,X$ and $T_XX=c\,XX+\sqrt t\,\Omega$, while
+$T_XY=c\,XY+it\,Z$ since the Pauli matrices satisfy $XY=iZ$. A step up or
+down the tree has amplitude $c$, except that the steps at the empty word have
+amplitude $\sqrt t$. The measurement of Statement 3 acts on one parent and
+its children at a time.
+
 ::: proof
-::: {.step #words}
-The space is a stack of word lengths. Its alphabet $E$ consists of
-traceless $k$ by $k$ complex matrices with inner product
-$\operatorname{tr}_k(x^*y)$, for a qubit the three Pauli letters.
+::: {.step #word-vectors}
 Writing $q=(p-tI)/\sqrt{t(1-t)}$, the empty word is $p$ and a nonempty
 word is
 $$
  x_1\otimes\cdots\otimes x_l
  \longleftrightarrow t^{-1/2}p x_1 q x_2 q\cdots q x_l p .
 $$
-These are isometric copies of $E^{\otimes l}$, orthogonal across lengths.
-Indeed expand the two outside $p$'s as $tI+\sqrt{t(1-t)}q$.
+These are isometric copies of $E^{\otimes l}$, orthogonal across lengths,
+and they span.
+
+::: pf
+Expand the two outside $p$'s as $tI+cq$.
 Alternating centred words have inner product zero unless the letter
 types and lengths match, in which case the inner products multiply.
 To see this, at the meeting of the two words split the product of adjacent
@@ -331,15 +427,76 @@ by freeness, and the scalar shortens both words. Unlike types already give
 zero. The outside factors thus give $t^2$ before the corner trace and word
 normalisations. The words span by expanding internal $p$'s and centring
 Alice letters, using that products of $q$'s reduce to $I,q$.
+:::
+:::
 
-For traceless Hermitian $a$, $T_a$ inserts $a$ at the front with coefficient
-$\sqrt{t}$ on the empty word and $c=\sqrt{t(1-t)}$ on all other words.
-It also deletes the first letter by the adjoint operation. At fixed
-positive length it acts as $tL_a$ on the first letter, where
-$L_a x=ax-\operatorname{tr}_k(ax)I$. Indeed expand $p a p x_1$ at the
-middle $p$, split $ax_1$ into its two parts and use
-$pq=\sqrt{(1-t)/t}\,p$. This gives all three terms. The identity
-letter acts as identity.
+::: {.step .qed}
+On the empty word, $T_ap=pap$ is $\sqrt t$ times the word $a$. On a longer
+word expand $p\,a\,p\,x_1$ at the middle $p=tI+cq$. The part $cq$
+prepends $a$ with coefficient $c$. The part $tI$ leaves $t\,p\,(ax_1)$.
+Split $ax_1$ into its centred part, which gives $t(ax_1)_0$ in front, and
+its scalar $\operatorname{tr}_k(ax_1)$. The scalar meets the next letter:
+$pq=\sqrt{(1-t)/t}\,p$ and $t\sqrt{(1-t)/t}=c$, which removes $x_1$ with
+coefficient $c$. If $x_1$ was the only letter it meets $p$ instead, and the
+normalisation $t^{-1/2}$ of the word leaves $\sqrt t$.
+:::
+:::
+
+::: {.statement title="3. On the space of words, measuring and preparing is possible exactly up to the partial-transpose threshold"}
+Under [H1]{.usehyp} put
+$$
+ t_{\rm P}=\frac{1-\sqrt{1-k^{-2}}}{2},\qquad
+ D=I+\sum_{i=1}^{k^2-1} a_i\otimes T_{a_i},
+$$
+with $a_1,\ldots,a_{k^2-1}$ an orthonormal Hermitian basis of $E$. For the
+one-site map on the word Hilbert space the following are equivalent.
+
+(i) It admits a measurement as in Statement 2.
+
+(ii) $D\ge0$.
+
+(iii) $t\le t_{\rm P}$.
+
+Consequently $f_n=n f_1$ simultaneously for every $n$ and
+$f_*:=\inf_n f_n/n=f_1$ throughout this interval.
+The threshold concerns the measurement. No converse for additivity is asserted.
+:::
+
+**What is old here.** In matrix units $D=k\sum_{ij}e_{ij}\otimes T(e_{ji})$.
+Without the interchange of $i$ and $j$ in $T$ this is $T$ applied to half of
+an unnormalised maximally entangled pair, the *Choi matrix* of the map. The
+interchange is a *partial transpose*. A mixture of products of positive
+matrices stays positive under it, whereas a Bell projector does not, and a
+map with $D\ge0$ is called PPT. For the random supports at finite $m$ this
+$D$ is $k$ times the matrix $C^\Gamma$ of
+[Fukuda–Nechita, Eq. (5.2)](../refs/fukuda-2014-additivity-rates-ppt-1411.6881/paper.pdf).
+Their Theorem 10.1 says that its least eigenvalue has almost surely a
+positive limit for $t<t_{\rm P}$ and a negative one for $t>t_{\rm P}$.
+The limit is given by their Eq. (10.2). Put $s=(k+1)/(2k)$ and
+$\varphi^-(s,t)=s+t-2st-2\sqrt{st(1-s)(1-t)}$ (Eq. (2.28)). For $t<s$ the
+limit for $D$ is
+$$
+ k\,(2\varphi^-(s,t)-1)=1-2t-2\sqrt{(k^2-1)t(1-t)} .
+$$
+So "(i) only if (iii)" is their theorem moved to the limit. The chain of
+words at the end of the proof below is a short separate argument for it.
+What we have not found in print is the other half, an explicit measurement
+for the limiting map all the way to the same threshold (the search is
+recorded under "Closest prior results").
+
+**What it does not say.** This is an equivalence for the limiting map. It
+does not say that a random support of large finite size is entanglement
+breaking up to $t_{\rm P}$. For large $k$ a cited result says that this
+fails; see the end of the section on Statement 4.
+
+::: proof
+::: {.step #words}
+We work on the words of Statement 2a. For a letter $x\in E$ write
+$L_a x=(ax)_0=ax-\operatorname{tr}_k(ax)I$. In these terms $T_a$ inserts $a$
+at the front with coefficient $\sqrt t$ on the empty word and
+$c=\sqrt{t(1-t)}$ on all other words, deletes the first letter by the
+adjoint operation, and acts at fixed positive length as $tL_a$ on the
+first letter. The identity letter acts as identity.
 :::
 
 ::: {.step #local-effect}
@@ -418,13 +575,12 @@ operations of the first step. Statement 2 applies.
 :::
 
 ::: {.step .qed}
-For necessity let $a_1,\ldots,a_h$ be an orthonormal Hermitian basis of
-$E$, $h=k^2-1$. Any such measurement forces
-$$
- D=I+\sum_i a_i\otimes T_{a_i}\ge0,
-$$
-since the integrand is $kP\otimes M_P$ (or the corresponding measure).
-Write $l_i$ for prepending $a_i$. The operator
+The steps so far show that (iii) gives (i). Next, (i) gives (ii).
+Indeed $T(e_{ji})=\int P_{ij}\,M(dP)$, so $D=k\int P\otimes M(dP)$ is an
+integral of products of positive matrices.
+
+It remains to see that $D\ge0$ fails for $t>t_{\rm P}$. Put $h=k^2-1$ and
+write $l_i$ for prepending $a_i$. The operator
 $U=h^{-1/2}\sum_i a_i\otimes l_i$ is an isometry, since
 $\sum_i a_i^2=hI$. In fact $\sum_i a_i\otimes a_i=k\,\mathrm{Swap}-I$
 by completeness in matrix entries, which also gives the sum of squares.
@@ -438,8 +594,8 @@ $U^j$, $1\le j\le r$, are orthonormal. On them $D$ has diagonal
 $1-2t$ and consecutive off-diagonal $\sqrt h\,c$, all other entries
 zero. Alternating equal amplitudes give
 $1-2t-2(1-1/r)\sqrt h\,c$, negative for large $r$ whenever
-$t>t_{\rm P}$. This proves necessity without assuming a finite random
-channel is entanglement breaking at the threshold.
+$t>t_{\rm P}$. So (ii) gives (iii). No finite random channel was assumed
+to be entanglement breaking at the threshold.
 :::
 :::
 
@@ -458,7 +614,29 @@ $$
  E_C(\alpha_m)\longrightarrow f_1,\qquad
  \sup_{n\ge1}|F_n/n-f_1|\longrightarrow0 .
 $$
-Here $f_1>0$. Optimality of the finite-support threshold is open.
+Here $f_1>0$. The largest fraction with either property is open.
+:::
+
+**Old and new.** Once the support is certified entanglement breaking, the
+statement on cost is the Theorem of Vidal–Dür–Cirac, Statement 2. The
+certificate is an eigenvalue test. For $k>2$ it is the criterion of
+[Nechita, Proposition 7.1, Eq. (5)](../refs/nechita-2018-unbalanced-1802.00067/paper.pdf),
+who derives it from the entanglement-breaking threshold $1/(k+1)$ of the
+depolarising channel (quoted there from M. and P. Horodecki 1999, which we
+have not read). The eigenvalue itself comes from known limit laws. Added
+here are the explicit fraction, the measurement along three axes for a
+qubit, and the limit $f_1$ from Statement 1.
+
+::: remark
+**Between the two fractions.** By Fukuda–Nechita, Theorem 10.1, almost
+surely the finite supports are PPT in all sufficiently large dimensions for
+$t<t_{\rm P}$, and are not for $t>t_{\rm P}$, where they therefore cannot
+be entanglement breaking either. (At $t=t_{\rm P}$ their limit is zero and
+decides nothing.) So for $t_{\rm F}<t<t_{\rm P}$ the supports are PPT, and
+Statement 4 does not say whether they are entanglement breaking. We know of
+no proof that PPT alone gives additivity of formation.^[A curiosity:
+$t_{\rm P}$ at $k=3$ and $t_{\rm L}$ at $k=2$ are the same number,
+$(3-2\sqrt2)/6$.]
 :::
 
 ::: proof
@@ -470,20 +648,35 @@ Use the input density $M_P=k[(k+1)T_P-I]$ against uniform $P$,
 then prepare $P$. The second moment in Statement 3 gives both
 normalisation and the required map. This version only requires positivity
 after testing the output against each ray. For comparison,
-[Nechita, Proposition 7.1, Eq. (5), and Corollary 7.4](../refs/nechita-2018-unbalanced-1802.00067/paper.pdf)
-uses a positive matrix before that test and gives a sufficient bound
-for unitarily invariant matrices with a specified limiting law.
+[Nechita, Proposition 7.1, Eq. (5)](../refs/nechita-2018-unbalanced-1802.00067/paper.pdf)
+asks for a positive matrix before that test, a slightly stronger
+hypothesis, and Corollary 7.4 there applies it to unitarily invariant
+matrices with a specified limiting law.
 
 The smallest eigenvalue on the support tends almost surely, uniformly in
 $P$, to
 $$
  x_-(t)=\frac{(\sqrt{1-t}-\sqrt{(k-1)t})^2}{k}\quad(0<t<1/k).
 $$
-Indeed use the norm of the compression of $I-P$ and subtract from one.
-The free two-projection law in [Fukuda–Nechita, Proposition 2.9,
-Eqs. (2.27)–(2.28)](../refs/fukuda-2014-additivity-rates-1411.6881/paper.pdf)
-has top support point $1-x_-(t)$ and no atom above it. Faithfulness
-identifies this with the limiting norm. Apply the whole-label
+Here is the law behind this. Let $q$ be a projection of normalised trace
+$s$ and $p$ an independently and uniformly rotated projection of trace $t$.
+As the size grows the eigenvalues of $pqp$ on the range of $p$ settle into
+a fixed distribution, the one of [Fukuda–Nechita, Proposition 2.9,
+Eq. (2.27)](../refs/fukuda-2014-additivity-rates-ppt-1411.6881/paper.pdf)
+with the kernel of $p$ left out. It fills the interval between
+$\varphi^\pm(s,t)=s+t-2st\pm2\sqrt{st(1-s)(1-t)}$ of Eq. (2.28).
+In addition there is an atom at $1$ when the two ranges are forced to
+meet ($s+t>1$), and one at $0$ when the range of $p$ is forced to meet the
+kernel of $q$ ($t>s$).
+
+For $q=P\otimes I$ we have $s=1/k$, and for $t<1/k$ there is no atom.
+The lower end is $\varphi^-(1/k,t)=x_-(t)$. To get the extreme eigenvalue
+and not only the distribution, use the norm of the compression of
+$I-P$ and subtract from one. Its law has top point $1-x_-(t)$ and
+no atom there. Faithfulness
+identifies this with the limiting norm.
+
+Apply the whole-label
 Collins–Male argument of Statement 1, bracketing the norm with ranks
 rounded both down and up by inclusion. Finite nets suffice since
 $\|T_P-T_{P'}\|\le\|P-P'\|$. Solving $x_->1/(k+1)$ gives precisely
@@ -521,9 +714,15 @@ compression by $p$ preserves their freeness and multiplies the cumulant
 of order $j$ of each by $t^{j-1}$. Thus the corner sum has the law of
 $t$ times $b_t^{\boxplus 3/t}$, since cumulants add for free variables
 and scale homogeneously. Equivalently one can first sum the three
-projections and then compress. [Fukuda–Nechita, Proposition 2.9,
-Eq. (2.29)](../refs/fukuda-2014-additivity-rates-1411.6881/paper.pdf)
-gives its upper edge for $0<t<1/2$ as
+projections and then compress.
+
+The distribution $b_t^{\boxplus r}$ is again explicit: for integer $r$ it is
+the limiting eigenvalue law of a sum of $r$ independently rotated
+projections of trace $t$, and [Fukuda–Nechita, Proposition 2.9,
+Eq. (2.29)](../refs/fukuda-2014-additivity-rates-ppt-1411.6881/paper.pdf)
+gives it for all real $r\ge1$. An atom at the top value $r$ requires
+$r(1-t)<1$, which does not happen at $r=3/t$, $0<t<1/2$. With the factor
+$t$ the upper edge there is
 $$
  u(t)=t(\sqrt{3-t}+\sqrt{1-t})^2
 $$
@@ -555,13 +754,23 @@ $x_-(t)>0$, so $f_1\ge-\log_2(1-(k-1)x_-(t))>0$.
 The finite conclusion below $t_{\rm F}$ also excludes a strict
 violation of the minimum there. Apply the first conditional-entropy
 inequality in Statement 2 with each local minimum in place of its price.
-In fact even the larger range $t\le t_{\rm P}$ misses the example of
-a strict limiting Bell-input violation. Here is a direct check.
+In fact even the larger range $t\le t_{\rm P}$ misses the known example of
+a strict limiting violation. That example does not use two copies of the
+same support. It uses the conjugate pair $V\otimes\overline V$, where
+$\overline V$ has complex conjugate entries, and the Bell vector on the two
+inputs.
+
+::: {.statement number="4a" title="The conjugate Bell input does not violate additivity of the minimum up to the partial-transpose threshold"}
+Under [H1]{.usehyp} let $0<t\le t_{\rm P}$. Almost surely, as
+$m\to\infty$, the entropy of the output of the Bell vector on
+$V\otimes\overline V$ has a limit strictly larger than twice the limit of
+the one-copy minimum entropy on $V$.
+:::
 
 ::: proof
 ::: {.step #bell-comparison}
 Use natural logarithms just for this comparison. By
-[Belinschi–Collins–Nechita, Theorems 5.2 and 6.2, Eqs. (6) and (57)](../refs/belinschi-2013-one-bit-1305.1567/paper.pdf),
+[Belinschi–Collins–Nechita, Theorems 5.2 and 6.2, Eqs. (6) and (57)](../refs/belinschi-2012-almost-one-bit-1305.1567/paper.pdf),
 the minimum one-site spectrum has one large entry
 $a=1/k+(1-2/k)t+2\sqrt{(k-1)t(1-t)}/k$ and otherwise equal entries.
 The Bell spectrum has one large entry $t+(1-t)/k^2$ and otherwise
@@ -582,6 +791,48 @@ whereas the Bell deficit is below $t/2$.
 
 The proof on the larger interval of Statement 3 gives no uniformity
 in $n$ at finite $m$.
+
+**How far finite supports are entanglement breaking.** (Added in the
+revision, not yet reviewed.) This paragraph rests on
+[Aubrun–Szarek–Ye, §7.2](https://arxiv.org/abs/1106.2264), which carries
+their Theorem 2.3 over from equal to unequal dimensions with an outline of
+the proof. We have read the statement and the outline and have not checked
+them. Take a uniformly random unit vector on
+$\mathbb C^k\otimes\mathbb C^{D_m}\otimes\mathbb C^m$ and trace out
+$\mathbb C^m$. They state that the resulting state on
+$\mathbb C^k\otimes\mathbb C^{D_m}$ passes from typically entangled to typically
+a mixture of products (*separable*) around a value $m=s_0(k,D_m)$, that
+$s_0\ge c_0\,kD_m\min(k,D_m)$ with an absolute constant $c_0>0$, and that for
+bounded $k$ one has $s_0\le C_kD_m$.
+
+Our question is the same one. A finite support is entanglement breaking
+exactly when the Choi matrix of its map, on
+$\mathbb C^k\otimes\mathbb C^{D_m}$, is a mixture of products. A Haar isometry is
+a matrix of independent complex Gaussians times the inverse square root of
+its Gram matrix. So this Choi matrix is
+$(I\otimes g)\,GG^*\,(I\otimes g)$, where $G$ is a $kD_m$ by $m$ Gaussian
+matrix and $g$ an invertible matrix on $\mathbb C^{D_m}$ (for $k=D_m$ this is
+[Nechita–Park, Eq. (9)](https://arxiv.org/abs/2403.03667)). Multiplying by
+$I\otimes g$ and its inverse keeps mixtures of products, and
+$GG^*/\operatorname{Tr}GG^*$ is their random state. With $D_m/(km)\to t$ this
+gives two things.
+
+- At fixed $k$ there is some positive fraction below which the supports are
+  entanglement breaking with probability tending to one. So the fact behind
+  Statement 4 was known in this form, without a value for the fraction.
+- For $t>1/(c_0k^3)$ the probability that the support is entanglement
+  breaking tends to zero.
+
+For small $t$ the first point is what Statement 4 makes explicit, with
+$t_{\rm L}$ close to $1/(4k^3)$ for large $k$. The second says that the power
+$k^{-3}$ cannot be improved by this mechanism.
+
+Since $t_{\rm P}\ge1/(4k^2)$, for $k>4/c_0$ there are fractions between
+$1/(c_0k^3)$ and $t_{\rm P}$. There the finite supports are PPT and typically *not* entanglement breaking, although the limiting map
+is. This is no contradiction. The measurement on words asks for the first
+letter and whether the word is empty. These questions are not in the algebra
+generated by the letters, so convergence of polynomials does not carry
+them back to a finite support.
 
 ## What to test at the other fractions
 
@@ -606,6 +857,8 @@ $$
  \sqrt{n e_\eta}\right)_+^2-n e_\eta\right]_+
 $$
 for every $\eta$, strictly positive for sufficiently small $\eta$.
+The right side is at most $R_K^2/(n^2\log_2(k/\eta))$. It certifies the
+sign of a gap and is a poor guide to its size.
 :::
 
 ::: proof
@@ -648,8 +901,8 @@ $a>0$, with fixed net and iteration count independent of $m$.
 Choose $\eta$ small first, then $a$ small. The trace of the positive
 defect changes by at most $n\tau_{1,m}|A_m-Y|$, because the trace of
 positive part is the maximum pairing against an effect $0\le M\le I$.
-For the approximants the trace converges by polynomial approximation,
-including the positive parts. Their deterministic limits therefore specify
+For the approximants the trace converges, including the positive parts,
+by the first step of Statement 1. Their deterministic limits therefore specify
 $R_K$. The same event works for every field by continuity, or by taking
 a countable dense list and using the Lipschitz bound in $C_K$.
 :::
@@ -703,9 +956,13 @@ the sums of this one price attain the block optima.
 ::: proof
 ::: {.step #bounded-contacts}
 By Statement 4's lower-edge calculation every one-site output has
-smallest eigenvalue at least $x_-(t)/2$ eventually. On an optimal
-finite ensemble with effects $M_i$ and output logarithms
-$K_i=-\log_2\sigma_i$, contact gives
+smallest eigenvalue at least $x_-(t)/2$ eventually. Take an optimal
+finite preparation with atoms $v_i$, outputs $\sigma_i$, and effects $M_i$,
+the weighted projectors on the $v_i$ times the input dimension, so that
+$\sum_iM_i=I$. Each $v_i$ is a contact vector as in the last step of
+Statement 1: the optimal price and the entropy bill agree there, and
+$A_mv_i=T_{K_i}v_i$ with $K_i=-\log_2\sigma_i$. Hence
+$A_mM_i=T_{K_i}M_i$, and summing gives
 $A_m=\sum_i T_{K_i}M_i$. Expand in Alice matrix units $e_{ab}$.
 Each $\sum_i(K_i)_{ab}M_i$ has norm at most
 $\log_2(2/x_-(t))$ by Cauchy–Schwarz on the lists $M_i^{1/2}v$ and
@@ -713,17 +970,28 @@ $M_i^{1/2}w$ for unit vectors $v,w$. Hence
 $\|A_m\|\le C=k^2\log_2(2/x_-(t))$ eventually.
 :::
 ::: {.step #bounded-approximation}
-Use the price approximants in Statement 5 and clip their eigenvalues
-to $[-C,C]$. This at most doubles their mean absolute error against
-$A_m$. Indeed the trace of the amount clipped is bounded by the trace
-norm of the difference by testing against the upper minus the lower
-spectral projection. The clipped approximants $Y_{jm}$ still pass to
-the word model in all joint trace moments for each fixed index $j$,
-by continuous polynomial approximation. Choose the errors tending
-to zero with $j$. Their limiting operators $Y_j$ are Cauchy in trace
+The prices $A_m$ are limits of approximants that pass to the word model
+and obey the same bound $C$.
+
+::: pf
+Statement 5 supplies feasible prices $Y$, built from the letters by finitely
+many linear combinations and positive parts, with
+$\tau_{1,m}|A_m-Y|$ as small as we like, uniformly in large $m$.
+
+They may exceed the bound $C$, so clip: replace each eigenvalue of $Y$
+above $C$ by $C$ and each below $-C$ by $-C$. This at most doubles the
+error. Let $Q$ be the spectral projection of $Y$ above $C$ minus the one
+below $-C$. Since $-C\le A_m\le C$, the trace of the amount clipped is at
+most $\tau_{1,m}((Y-A_m)Q)\le\tau_{1,m}|Y-A_m|$.
+
+Clipping is $x\mapsto x-(x-C)_++(-x-C)_+$. So the first step of
+Statement 1 applies, and for each fixed $j$ the clipped approximants
+$Y_{jm}$ pass to the word model in all joint trace moments. Choose the
+errors tending to zero with $j$. Their limiting operators $Y_j$ are Cauchy in trace
 length because for bounded differences
 $\tau((Y_j-Y_l)^2)\le2C\tau|Y_j-Y_l|$ and the latter absolute moment
 passes to the limit as well.
+:::
 :::
 ::: {.step .qed}
 On each word vector the same Cauchy property follows by bounded right
@@ -757,9 +1025,9 @@ compressed diagonal effects. It extends the product-field check of
 
 ## What the symmetry actually fixes
 
-::: {.statement title="6. Alice rotations and permutations exhaust the price symmetries"}
-On $\mathcal A_n$, for $0<t<1$, the trace-preserving automorphisms
-carrying the whole set $\{C_K\}$ onto itself are independent conjugations
+::: {.statement title="6. Alice rotations and permutations exhaust the complex-linear price symmetries"}
+On $\mathcal A_n$, for $0<t<1$, the complex-linear trace-preserving
+automorphisms carrying the whole set $\{C_K\}$ onto itself are independent conjugations
 of the Alice letters by unitaries, followed by a permutation of the sites.
 An automorphism here is an invertible complex-linear change of observables
 preserving products, adjoints and identity, as in changing the basis of
@@ -767,6 +1035,8 @@ a qubit. The fixed algebra is the norm closure of linear combinations of
 words averaged over these operations. Even for one site it contains two
 noncommuting observables. In particular it is strictly larger than the
 algebra of functions of Bob's compressed partial trace.
+There is one more symmetry, which is not complex-linear: complex conjugation
+of all letters. It does not change these conclusions.
 :::
 
 ::: proof
@@ -794,7 +1064,7 @@ Preservation of both trace inner products forces $R$ to preserve each
 weight $j$ separately since the numbers $t^j$ are distinct. On weight
 one the alternating third moment also preserves commutators. Indeed
 $\tau(T_a T_b T_c)=t^2\operatorname{tr}_k(abc)$ for traceless letters
-by the word action of Statement 3. Mixed-site triples have zero trace.
+by the word action of Statement 2a. Mixed-site triples have zero trace.
 Subtract the formula in the opposite order of the first two letters and
 pair with all weight-one tests. Since the commutator $[a,b]=ab-ba$
 stays in weight one, $R[a,b]=[Ra,Rb]$ there.
@@ -844,7 +1114,16 @@ three orthogonal Pauli letters on a two-dimensional subspace, rescaled
 to unit length. Their triple trace in order is nonzero. Prepend two
 copies of the first letter. The forward coefficient is nonzero and
 the reversed coefficient vanishes because the last two letters differ.
-Thus $B,C$ do not commute. An optimal price might still be a function
+Thus $B,C$ do not commute.
+
+Complex conjugation sends $T_a$ to $T_{\bar a}$ and complex coefficients to
+their conjugates. It preserves products and adjoints. The trace of a word is
+a real polynomial in traces $\operatorname{tr}_k$ of products of its letters,
+so it goes to its complex conjugate, and Hermitian elements keep their
+trace. Since $z(\overline K)=z(K)$, the price $C_K$ goes to
+$C_{\overline K}$. The matrices $\bar a_i$ again form a Hermitian orthonormal
+basis, so $B$ and $C$ are unchanged. Any other conjugate-linear symmetry of
+this kind is this one followed by a complex-linear one. An optimal price might still be a function
 of $B$, but averaging cannot justify that restriction.
 :::
 :::
@@ -861,7 +1140,10 @@ $$
  d b_t^{\boxplus k^2}(y)\right).
 $$
 Here $0\log 0=0$ and the law is the explicit one of
-[Fukuda–Nechita, Proposition 2.9, Eq. (2.29)](../refs/fukuda-2014-additivity-rates-1411.6881/paper.pdf).
+[Fukuda–Nechita, Proposition 2.9, Eq. (2.29)](../refs/fukuda-2014-additivity-rates-ppt-1411.6881/paper.pdf).
+At finite $m$ this is the known bound of formation from below by
+$S(B)-S(AB)$, the *coherent information*. Only its value in the limit is
+computed here.
 :::
 
 ::: proof
@@ -976,6 +1258,10 @@ of Eq. (20)](../refs/hayden-2004-generic-quant-ph-0407049/paper.pdf)
 already study high formation on random subspaces and ask about additivity
 for random states (final question 3). The minimum over one copy bounds
 formation from below. It provides no equality with cost on its own.
+Their Table I is for $d_A=d$, $d_B=d\log d$ and rank $d^2/(\log d)^6$, so both
+dimensions grow. There the entry "$E_f\ (=E_c)$" carries a star on the
+equality, their mark for statements that assume the additivity conjecture
+for formation (§V.B).
 [Matsumoto–Shimono–Winter, Theorem 1, Eq. (7), and Eq. (19)](../refs/matsumoto-2002-additivity-holevo-eof-quant-ph-0206148/paper.pdf)
 identify the channel optimisation and discuss symmetry.
 [Audenaert–Braunstein, Proposition 1 and Lemma 1, Eqs. (7)–(9)](../refs/audenaert-2003-strong-superadditivity-quant-ph-0303045/paper.pdf)
@@ -994,15 +1280,44 @@ argument is separate, as in [mc-meanfield]{.node}, Statement 7.
 [Collins–Fukuda–Nechita, Theorems 3.1 and 3.4](../refs/collins-2011-entropy-input-1111.6269/paper.pdf)
 and [Fukuda–Nechita, Theorem 5.2](../refs/fukuda-2012-well-behaved-inputs-1212.1630/paper.pdf)
 compare prescribed classes of input sequences for conjugate channels.
-[Belinschi–Collins–Nechita, Theorems 5.2 and 6.2](../refs/belinschi-2013-one-bit-1305.1567/paper.pdf)
+[Belinschi–Collins–Nechita, Theorems 5.2 and 6.2](../refs/belinschi-2012-almost-one-bit-1305.1567/paper.pdf)
 compute the one-copy minimum and the Bell output, and
-[Fukuda–Nechita, Proposition 4.4 and Theorem 10.1](../refs/fukuda-2014-additivity-rates-1411.6881/paper.pdf)
+[Fukuda–Nechita, Proposition 4.4 and Theorem 10.1](../refs/fukuda-2014-additivity-rates-ppt-1411.6881/paper.pdf)
 give uniform lower bounds on minima and the partial-transpose threshold.
+The closest statement on additivity in this very regime is
+[Fukuda–Nechita, Theorem 8.4 with Remark 10.2](../refs/fukuda-2014-additivity-rates-ppt-1411.6881/paper.pdf).
+For $t$ of order $k^{-2}$ or smaller the same random channels are almost
+additive for the minimum output Rényi entropies of every order $p\in[0,2]$:
+the minimum on any number of identical copies, divided by that number, is
+almost surely at least $1-o(1)$ times the one-copy minimum, as $k\to\infty$
+after the large dimension. This includes the von Neumann entropy $p=1$. It
+concerns the minimum. Formation and cost at the flat state are not
+treated.
+
+For separability of random states with both dimensions large or one fixed
+see [Aubrun–Szarek–Ye, Theorem 2.3 and §7.2](https://arxiv.org/abs/1106.2264),
+and for random channels with equal input and output dimension $d$
+[Nechita–Park, Proposition 2.5](https://arxiv.org/abs/2403.03667), who collect
+from earlier work a PPT threshold at environment dimension $4d^2$ and an
+entanglement-breaking threshold between $C_1d^3$ and $C_2d^3(\log d)^2$. In
+that regime the two are far apart. That is why Statement 3 must be read as
+a statement on the limiting map at fixed $k$.
+
 The additions proposed here are an explicit measurement on the free
-word space up to that threshold, a finite-support interval for actual
+word space up to the partial-transpose threshold, an explicit
+finite-support interval for actual
 cost, and the limiting trace and price arguments. Neither interval is
 evidence of equality at a fraction where the Bell input violates
 additivity of the minimum.
+
+*What was searched.* For a prior form of "(iii) gives (i)" in Statement 3 and
+for formation of random flat states: three web searches on 2026-12-22
+(entanglement-breaking and PPT thresholds of random channels;
+entanglement-breaking random subspaces; additivity of formation for random
+states), the papers named in this section, and the survey of
+[Collins–Nechita, §4](../refs/collins-2015-random-matrix-survey-1509.04689/paper.pdf),
+whose thresholds are for random states. Nothing was found. This is a short
+search and no proof of novelty.
 
 ## On the house disc
 
@@ -1016,7 +1331,12 @@ The actual two-outcome measurement gives Statement 2 directly.
 Conjugations preserving the diagonal need only permute the two letters
 on this algebra, whose invariant observables are scalar at one site.
 The injection of Alice matrices used in Statement 6 fails. There is no
-free word tree, random fraction or measurement threshold. The sphere
+free word tree, random fraction or measurement threshold. The matrix of
+Statement 3 is $D=I+Z\otimes Z$, with eigenvalues $0$ and $2$. So the map is
+PPT, with nothing to spare, and it is entanglement breaking. In
+Statement 4a the Bell vector on two logical bits gives Alice
+$(|00\rangle\langle00|+|11\rangle\langle11|)/2$, one bit, against a one-copy
+minimum of zero. The sphere
 integral of a diagonal bill is the average with uniform squared
 amplitudes on the probability simplex, uniform on $[0,1]$ for one bit.
 Statement 8 gives its optimised cold limit zero at the centre.
@@ -1197,11 +1517,18 @@ the identities used in the proof.
 
 ## Is this the natural form?
 
-The measurement on one parent and its children makes the positive
+Statement 3 is the natural one: on the space of words, entanglement breaking
+and PPT are the same condition. With the words of Statement 2a one picture
+shows why. The measurement on one parent and its children makes the positive
 result a two-by-two determinant. The alternating chain that obstructs
-it gives the very same determinant. This explains why the threshold
-occurs in the deterministic problem. It leaves open whether the
+it gives the very same determinant. It leaves open whether the
 entropy inequality itself has a wider range.
+
+Statement 2 is the theorem of Vidal–Dür–Cirac and is best read as such.
+Statement 5a would read well directly after Statement 1, so that
+additivity up to $t_{\rm P}$ says that the sums of one bounded price are
+optimal. It stays where it is because its proof uses the eigenvalue edge of
+Statement 4 and because Part 2 cites the numbers.
 
 ## Unresolved / failed
 
@@ -1211,15 +1538,20 @@ entropy inequality itself has a wider range.
 - For $t_{\rm F}<t\le t_{\rm P}$ every fixed block is additive in
   the limit. The measurement acts on the word Hilbert space, and the
   proof does not transfer it to finite matrices uniformly in block
-  length. Equality of the actual cost limit with $f_*$ remains open
-  there and above. Concentration controls fluctuations only.
+  length. Statement 4 leaves equality of the actual cost limit with $f_*$
+  open there and above. Concentration controls fluctuations only. For
+  large $k$ the gap cannot be closed by showing the finite supports
+  entanglement breaking up to $t_{\rm P}$: by the last paragraphs on
+  Statement 4, typically they are not. (Statement 13 of Part 2 treats a
+  part of this interval for $k\ge3$ by another measurement, not yet reviewed.)
 - The one-site optimal price has no closed formula here. The invariant
   algebra is noncommutative. The sphere integral alone does not remove
   its optimisation. Statement 5 gives a computable trace obstruction
   at any fixed field, with no identified violating field.
-- Review priorities are the word normalisation at the empty parent,
-  the cancellation in the first moment of $Q_P$, the distinction between
-  the two measurement spaces, and the uniform clipping in Statement 5.
+- New in this revision and not yet reviewed: the first step of
+  Statement 1 (positive parts), the paragraph on complex conjugation in
+  Statement 6, and the last paragraphs on Statement 4, which rest on an
+  outline of proof in Aubrun–Szarek–Ye.
 
 ## Proposed dictionary entries
 
@@ -1236,6 +1568,12 @@ Each new directory contains `abstract.txt`, `paper.pdf` and
 - [Hayden–Leung–Winter, *Aspects of generic entanglement*, quant-ph/0407049](../refs/hayden-2004-generic-quant-ph-0407049/paper.pdf).
 - [Nechita, *On the separability of unitarily invariant random quantum states*, 1802.00067](../refs/nechita-2018-unbalanced-1802.00067/paper.pdf).
 - [Zhao–Chen, *Additivity of entanglement of formation via entanglement-breaking space*, 1901.04389](../refs/zhao-2019-eb-1901.04389/paper.pdf).
+
+Read for the revision, fetched into `scratch/mc-free-r2/dl/` and not yet
+in `refs/`:
+
+- [Aubrun–Szarek–Ye, *Entanglement thresholds for random induced states*, 1106.2264](https://arxiv.org/abs/1106.2264).
+- [Nechita–Park, *Random covariant quantum channels*, 2403.03667](https://arxiv.org/abs/2403.03667).
 
 ## Part 2
 
