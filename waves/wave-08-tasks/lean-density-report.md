@@ -28,22 +28,63 @@ For the entropy `δ(s) = h_2(s) + 2 s log|α|`.
    So `E_F(σ^{⊗N}) ≤ n E_F(ρ^{⊗N}) + n N δ(s)`, and `E_C(σ) ≤ n E_C(ρ) + n δ(ct²)`.
 5. `E_C` is convex (Donald, Horodecki, Rudolph; proved here for every additive cost) and `R = (σ + t ω)/(1+t)`. So `(1+t) n E_C(ρ) ≤ n E_C(ρ) + n δ(ct²) + t F(χ)`. Divide by `t`, let `t → 0`: `n E_C(ρ) ≤ F(χ)`.
 
-## State
+## State at the wind-up, 22 December 2026, evening
 
-| File | Content | State |
-|---|---|---|
-| `Density/Sites`, `Cost`, `Attain`, `Product`, `UnitSum` | sites, reduced matrices, additive costs, weak Schur-Horn | proved |
-| `Density/Least.lean` | `E_*`, the block construction `eStar_mix_le` | proved |
-| `Density/Formation.lean` | `E_* ≤ E_C ≤ E_F`; "if copies are cheaper, some pure state is"; `E_*` convex; mixtures never beat one vector | proved |
-| `Density/Limit.lean` | `E_C` is the limit of `E_F(ρ^{⊗n})/n` | proved |
-| `Density/Block.lean` | blocks of sites as sites, reduced matrices of blocks | proved |
-| `Density/Entropy*.lean` | the entropy instance, continuity, first order bound | proved (delegate `entropy`) |
-| `Coins.lean` | Section 4, all statements | proved (delegate `coins`) |
-| `Density/Mixed.lean` | `PartCost`, the properties (h0) to (h3) | definition |
-| `Density/EntropyParts.lean` | (h0) to (h3) for the entropy of Alice's part | to do |
-| `Density/Kraus.lean` | steps 2 and 3 | to do |
-| `Density/Perturb.lean` | step 4 | to do |
-| `Density/Main.lean` | steps 1 and 5, `E_* = E_C` | to do |
-| `Density/Pure`, `Universal`, `Correlation` | value on pure states, greatest extensive function, correlations never help | to do |
+No reviewer has compared any statement with the text. So nothing here is accepted, and the node [ln-density] is a draft. "Proved" below means: Lean checks it, no `sorry`, only the three standard axioms.
 
-No reviewer has compared any statement with the text yet.
+**Proved and reviewed:** nothing.
+
+**Proved, not yet reviewed:**
+
+| File in `lean/ConvexRoofs/` | Content |
+|---|---|
+| `Density/Sites`, `Cost`, `Attain`, `Product`, `UnitSum`, `Block` | sites, reduced matrices, additive costs, weak Schur and Horn, blocks as sites |
+| `Density/Least`, `Formation`, `Limit` | `E_*`, the block construction, `E_* ≤ E_C ≤ E_F`, `E_C` as a limit, "if copies are cheaper, some pure state is" (targets 2, 3) |
+| `Density/Pure`, `Universal` | value on pure states, `E_*` is the greatest extensive function below the cost (target 2) |
+| `Density/Correlation` | correlations never help, `E_*` is subadditive on products and additive on equal copies (target 2, last sentence) |
+| `Density/Entropy`, `EntropyCost`, `EntropyContinuous` | the entropy of entanglement as an instance (target 4) |
+| `Density/EntropyTangent` | the entropy to first order, from above, and its additivity (part of the first half of `bk-onepure`) |
+| `Coins` | Section 4 of `BOOK.md` (target 6) |
+| `Density/Convex` | `E_C` is convex (used in step 5) |
+| `Density/Mixed`, `EntropyParts` | (h0) to (h3) for the entropy of Alice's part, `aliceEntropy` |
+| `Density/Kraus` | steps 2 and 3, `exists_kraus` |
+| `Density/Noise` | `N` refreshments cost at most `N δ(q)`, the counting part of step 4 |
+
+**Missing:**
+
+1. **`E_* = E_C`.** Steps 1, 5 and the end of step 4. No step of the plan failed. Until they are written, Lean has only `E_* ≤ E_C`.
+2. The first half of `bk-onepure`.
+3. That the least mean in `Coins.coins` is attained. The text says "least"; Lean has an infimum.
+4. The review.
+
+## Next steps for a successor
+
+**1. Review first.** A fresh reviewer reads the definitions (`Sites`, `Cost`, `Least.eStar`, `Formation`, `Block`, `Mixed`, `EntropyCost`, `Universal.Extensive`) and the statements listed in `nodes/ln-density.md` against the text. Points to look at: `bound` in `AdditiveCost`; infima of real numbers are 0 for empty sets in Lean (`exists_attainable` says the set is not empty); `Extensive` ranges over finite sets in `Type`.
+
+**2. `Density/Perturb.lean`** (end of step 4). A skeleton is in `scratch/ln-density/Perturb.lean`. It contains `sorry` and has not been run through Lean, so its written parts are unchecked too. The target:
+
+```lean
+theorem PartCost.roof_perturbed_le (G : PartCost F) (hρ : ρ ∈ states ι) (hq : 0 < q) (hq1 : q ≤ 1)
+    (K : Fin m → Matrix (I → ι) (I → ι) ℂ) (hσ : ∑ a, K a * tpow I ρ * (K a)ᴴ = σ)
+    (hK : ∀ i X, site i (∑ a, K a * tprod (Function.update (fun _ => ρ) i X) * (K a)ᴴ) =
+      ((1 - q : ℝ) : ℂ) • X + (q : ℂ) • (X.trace • ρ)) :
+    roof (F.block I).cost (tpow S σ) ≤ Fintype.card I * (roof F.cost (tpow S ρ) + Fintype.card S * G.δ q)
+```
+
+`hσ` and `hK` are the two conclusions of `exists_kraus`, with `q = c t²`. The idea: regard `S × I` as `|I|` rows of `|S|` sites. `L a = ⊗_s K_(a s)`. For a row `i` the linear map `θ ↦` (row `i` after all `L a`, the other rows in `ρ^{⊗S}`) agrees with `noisyAll q ρ` on product matrices, so everywhere (`linearMap_eq_of_tprod`). Four gaps:
+   (a) `I` empty. (b) The vectors `L a (ψ_{x_1} ⊗ … ⊗ ψ_{x_n})` prepare `σ^{⊗S}`: `cov_mulVec`, `flipMat_tprod_tprod`, `hsum`. (c) For fixed `i` and `x_i = k` the sum of `h` over all other labels is at most `F(ψ_k) + |S| δ(q) |ψ_k|²`: `sum_h_le`, `sum_proj_prod`, `h_noisyAll_le`, `G.pure`. (d) The sum over `i` and `k`: `Finset.sum_fiberwise`.
+
+**3. `Density/Main.lean`** (steps 1 and 5). Needed: the mean of `proj` over the cyclic shifts of `Fin n`, all its reduced matrices are the density; `(F.block I).eCost (tpow I ρ) = |I| * F.eCost ρ`, by `tendsto_copies` along the multiples of `|I|`; `(F.block I).eCost ω ≤ F.cost χ`, by `eCost_le_formation` and convexity of the roof; `eCost_mix_le` for `F.block I`; `δ(c t²)/t → 0` from `δ_small`. Conclusion: `F.eStar ρ = F.eCost ρ` for every `F` with a `PartCost`, then for `entanglement α β` by `aliceEntropy α β`.
+
+**4. The first half of `bk-onepure`.** The first order bound is `entanglement_le_tangent`. From `lean-core` it needs duality (`exists_re_trace_mul_eq_roof`, for positive definite `ρ`) and best preparations (`exists_optimal`). A singular `ρ` has to be restricted to its support first. If `E_* = E_C` is done, this half is a corollary of it, and this route is not needed.
+
+## Remarks
+
+- `ConvexRoofs.site` and `ConvexRoofs.site_conjTranspose` are defined in `Density/` and also, with another meaning, in `Urns/Symmetric.lean`. No file can import both. One of the tracks should put its names in a namespace of its own.
+- `Noise.lean` and `EntropyParts.lean` had two lemma names in common. Those in `Noise.lean` are now private.
+
+## Proposed text for files of the lead
+
+- `BOOK.md`, Section 4, after the proof: "Lean: `Coins.coins`, `Coins.roof_coinCost` ([ln-density]{.node}, not yet reviewed)."
+- `BOOK.md`, Section 7, after "*If copies are cheaper, some pure state is.*": "Lean: `exists_vector_of_eCost_lt` ([ln-density]{.node}, not yet reviewed). The converse is not formalised." After "**Only the density matters.**": "In Lean only the inequality that the least entanglement per pair is at most $E_C(\rho)$ is proved (`eStar_le_eCost`)."
+- `nodes/main.tex`, `dictionary.tex`, `CLAUDE.md`: nothing.
