@@ -1,7 +1,7 @@
-"""Node bk-twocosts, Statements 3 and 4: r pure states with d equal mean values, and d+1 observables that fail.
+"""Node bk-twocosts, Statements 3 and 2: r pure states with d equal mean values, and d+1 observables that fail.
 
 Question: does the greedy proof of Statement 3 run as an algorithm over R, C and H (d = 1, 2, 4), and do the
-d+1 observables of Statement 4 have the two properties the proof uses?
+d+1 observables of Statement 2 have the two properties the proof uses?
 Command: bin/light -- .venv/bin/pytest test/bk-twocosts
 
 Numbers a + b i + c j + e k are stored as 2 x 2 complex blocks for H, as 1 x 1 blocks for R and C. So a vector of
@@ -99,7 +99,7 @@ def balanced_mixture(rho, obs, d):
 
 
 def failing_observables(rho, d):
-    """Statement 4: rho^(-1/2) s_a rho^(-1/2) with s_a the d+1 Pauli matrices of the first two levels (rho > 0)."""
+    """Statement 2: rho^(-1/2) s_a rho^(-1/2) with s_a the d+1 Pauli matrices of the first two levels (rho > 0)."""
     b, n = block(d), rho.shape[0] // block(d)
     w, u = np.linalg.eigh(rho)
     inv = u @ np.diag(w ** -0.5) @ u.conj().T
