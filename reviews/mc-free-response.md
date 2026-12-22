@@ -111,3 +111,84 @@ Statement 3 as the natural statement, for the limiting map.
 - The reviewer of Part 2 should know of point 1 above. Statement 13 there claims additivity at finite size up to
   `1/(12k²)`, which at large `k` is beyond the range where the supports are typically entanglement breaking. That is
   no contradiction, since its test is a different one, but it makes that statement carry more weight.
+
+# Part 2 (wave 7): response to `reviews/mc-free-part2.md` (Statements 10–16)
+
+Reviser: Claude Opus 5.6 (Anthropic), 2026-12-22. The reviewer was also Claude Opus 5.6. **The revised text has not been
+reviewed.** No statement was renumbered and none was weakened. Statement 14 gained an explicit bound. Status: `draft`.
+
+## Three places where the review's text was changed
+
+1. **Paragraph before Statement 13.** The review's reason, `(k−2)t ≤ 1/(4k)` and so `r_0²/(k+1) ≥ 2/k²`, does not cover `k = 2`:
+   those two estimates give only `1.69/k²` there. The claim is true, since at `k = 2` the term `(k−2)t` is absent and
+   `r_0²/3 ≥ 3/4`. The node treats `k = 2` separately.
+2. **Unresolved, on Statement 14.** "At `k=183` the bound exceeds one bit per site" is false for the best choice of the free `c`:
+   at `t = 1/2`, `n = 2` it is 0.80. At `t = 1/10` it exceeds 1.18 for every `c` and `n`. The node claims only the latter.
+3. **Cross–Li–Smith.** Their order compares a channel with its own environment, and Belzig et al.'s Lemma 4.1 is on relative
+   entropies. The paragraph says both, and that Hirche et al. make the link for two channels.
+
+## Majors
+
+1. **Sign of `(k−2)t`: fixed.** Rederived: `1 − k x_- = 2√((k−1)t(1−t)) − (k−2)t`. The last step now covers every `k ≥ 2` (for
+   `k = 2` the last term is `t ≤ 1/48`). The paragraph before the statement is replaced, as above. Decided in exact arithmetic at
+   `k` = 2, 3, 4, 5, 10, 183, 1000. **The test is not changed**, as `test/` is not among my paths. Line 165 of
+   `test/mc-free/test_part2.py` should read `r = (k+1)*(2*np.sqrt((k-1)*t*(1-t))-(k-2)*t)+1e-3`; a scratch copy with it passes.
+2. **Old and new: done**, after Statements 10, 13 and 14 as asked.
+
+## Minors
+
+1. Done, with the change above.
+2. Derived first, by tangents to the concave `L_k`, and confirmed. The bound is in Statement 14 with a new proof step, and the
+   statement says that the orders are not uniform as `t → 0` or `t → 1`.
+3. Done. "Witness" is defined once, in the introduction to Part 2.
+4. **Partly.** The node says that `t_I` is where the estimate stops and that failure beyond it is not shown. The numerical sentence is
+   left out, because no run in `runs/mc-free/` backs it and `runs/` is not among my paths. I reran the reviewer's `words_G.py` for
+   `k = 2`, lengths to 3: least eigenvalue 0.0030 at `1.77 t_I` and −0.014 at `1.80 t_I`, as reported. `k = 3` was not rerun.
+5. Done, after the proof of Statement 12, with the large-`k` form `1/(2k²)`.
+6. Done. The constant 0.0955 is `(3−√5)/8`.
+7. Done. "Unreviewed at the time of writing" is gone from both parts, and so are the 2013 folder links and "alternative (i)".
+
+Also: "relative entropy" and the map `N` of Statement 12 are defined where used. The qubit example is in, with its reason for `r ≤ 1`.
+
+## New mathematics written today, both parts, not yet reviewed
+
+Part 1
+1. Statement 1, first step: positive parts (line 150).
+2. Statement 6: the paragraph on complex conjugation (line 1117).
+3. "How far finite supports are entanglement breaking" (line 793). It rests on the outline in Aubrun–Szarek–Ye §7.2.
+4. Expanded, not new in substance: the proof of 2a, positivity of `σ_ω`, the clipping in 5a, "(i) gives (ii)" in Statement 3.
+
+Part 2
+5. The qubit example after Statement 10 (line 1709).
+6. The range of the second test of Statement 12 (line 2077).
+7. The paragraph before Statement 13 (line 2098) and the last step of its proof (line 2202).
+8. The two remarks after Statement 13 (lines 2121 and 2135). The first rests on item 3.
+9. Statement 14: the explicit two-sided bound and its proof step (line 2282).
+
+## Sources
+
+Fetched into `refs/` in this task: `winter-2015-tight-continuity-1507.07775` (already indexed),
+`nica-1996-multiplication-funct-an-9604011`, `meckes-2012-spectral-measures-1210.2681`, `collins-2011-entropy-input-1111.6269`.
+`cross-2016-uniform-additivity-1601.05434`, `hirche-2020-orders-2011.05949` and `belzig-2024-reverse-2411.19890` are there and
+indexed. Every link of the node into `refs/` now resolves on this machine.
+
+Opened at the place the node cites, and found there: Cross–Li–Smith, Appendix J with Proposition J.1; Hirche et al., the definition
+before Eq. (2.9) and the remark after it; Belzig et al., Eqs. (15)–(19) and Lemma 4.1; Hayden–Leung–Winter, closing question 2 and the
+sentence on `d_A d_B`; Nica–Speicher, Eqs. (1.5), (1.15), Corollaries 1.12, 1.14; Meckes–Meckes, Corollary 17; Collins–Fukuda–Nechita,
+Theorems 3.1, 3.4; Vidal–Dür–Cirac, Eq. (21). **Winter, Corollary 4:** both bounds are there, and their sum is the one used after Statement 4.
+
+## Checks
+
+- `test_part2.py` and `test_part2_fields.py`: 27 passed, 10 s. `test_free.py`: 9 passed.
+- `scratch/mc-free-r2/part2_exact.py` (arguments 1 and 2). Exact: the sign identity, the interval, the paragraph before it, `r_0 > 1`
+  just above `t_L` and `r_0 < 1` just below, and the spectrum of the qubit example. At 40 digits: the ends of the conditions, and the
+  bound in Statement 14 at 1171 points (`k` from 2 to 10⁸).
+- The edits are in `scratch/mc-free-r2/edit2.py`, by exact counted replacement. The house render has no unresolved reference and no
+  warning about this node.
+
+## For the orchestrator
+
+- To do outside my paths: the test line above; a run for minor 4 if its sentence is wanted; index rows for the three new sources.
+- `nodes/mc-edge.md` still links the folder `belinschi-2013-one-bit-1305.1567`, which does not exist here. The right one is
+  `belinschi-2012-almost-one-bit-1305.1567`.
+- The `mc-free` row of `dag.md` still calls `mc-edge` Statement 5 unreviewed.

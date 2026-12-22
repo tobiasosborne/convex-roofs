@@ -162,7 +162,7 @@ def test_linear_covariance(k):
     from scipy.linalg import block_diag
     base = words.letters(k)
     t = 1/(12*k*k)
-    r = (k+1)*((k-2)*t+2*np.sqrt((k-1)*t*(1-t)))+1e-3
+    r = (k+1)*(2*np.sqrt((k-1)*t*(1-t))-(k-2)*t)+1e-3
     h = k*k-1
     V = np.vstack((np.sqrt(1-t)*np.kron(np.eye(k).reshape(k*k, 1)/np.sqrt(k), np.eye(k)),
                    np.sqrt(t)*np.eye(k)))

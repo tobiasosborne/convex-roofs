@@ -2,8 +2,8 @@
 id: "mc-free"
 title: "When a random support can be read by a measurement"
 status: "draft"
-status_note: "Research draft. Part 1 (Statements 1–9, 2a, 4a, 5a) revised after its first review, the revision not yet reviewed. Part 2 not yet accepted"
-depends: "[mc-edge]{.node} (accepted since; unreviewed when this was written), [mc-meanfield]{.node}, [mc-ladder]{.node}, [mc-largen]{.node}, [in-ecost]{.node}"
+status_note: "Research draft. Both parts revised after their first reviews (Statements 1–16, 2a, 4a, 5a). The revisions are not yet reviewed"
+depends: "[mc-edge]{.node}, [mc-meanfield]{.node}, [mc-ladder]{.node}, [mc-largen]{.node}, [in-ecost]{.node}"
 source: "nodes/mc-free.md"
 ---
 
@@ -19,8 +19,8 @@ approximately 0.045876 and 0.066987, respectively
 ([numerical thresholds](../runs/mc-free/words.json)).
 Whether any saving survives at a fraction
 where the conjugate Bell input lowers the minimum entropy remains open.
-These are draft results. The first review of Part 1 found no false
-statement; the text revised after it has not been reviewed again.
+These are draft results. The first reviews of the two parts found no
+false statement; the text revised after them has not been reviewed again.
 
 The mechanism is the known one. In the first range the random support is
 *entanglement breaking*: tracing out Bob can be replaced by a measurement
@@ -30,7 +30,7 @@ the answer. [Vidal–Dür–Cirac](../refs/vidal-2001-entanglement-cost-mixed-qu
 conditions on the answer and pays for one site at a time. That random
 supports of a small enough positive fraction are of this kind can also
 be drawn, without a value for the fraction, from work of
-[Aubrun–Szarek–Ye](https://arxiv.org/abs/1106.2264) on random states
+[Aubrun–Szarek–Ye](../refs/aubrun-2011-entanglement-thresholds-1106.2264/paper.pdf) on random states
 (see the end of the section on Statement 4). What is added here is
 an explicit fraction, and the fact that the formation, and with it the
 cost, has a deterministic positive limit.
@@ -65,15 +65,14 @@ $q=(1-\eta)\sigma+\eta I/d$ for $0<\eta<1$, $d=\dim\sigma$, overprices
 by at most $e_\eta=-\log_2(1-\eta)$ and its price is bounded by
 $L=\log_2(d/\eta)$. A finite list covering the prices to operator-norm
 error $\delta$ (a $\delta$-net) adds at most $\delta$ more. These are the bounds in [mc-edge]{.node},
-Statement 1 (unreviewed at the time of writing).
+Statement 1.
 
 Use a projection $p$ of trace $t$ and Alice's $k$ by $k$ matrices with
 trace $\operatorname{tr}_k=\operatorname{Tr}/k$. They are *free*, meaning
 that the trace of an alternating product is zero when each letter has
 trace zero. For instance $\operatorname{tr}(p a p b)=
 t^2\operatorname{tr}_k(ab)+t(1-t)\operatorname{tr}_k(a)\operatorname{tr}_k(b)$.
-The limiting rule is used in [mc-edge]{.node}, Statement 5 (unreviewed at the
-time of writing).
+The limiting rule is used in [mc-edge]{.node}, Statement 5.
 
 Specifically, [Collins–Male, Theorem 1.4](../refs/collins-2011-strong-haar-1105.4345/paper.pdf)
 gives almost sure convergence of traces and norms for polynomials in a
@@ -143,7 +142,7 @@ the output $\sigma_\omega$ is linear in $\omega$, so by concavity of the
 entropy splitting a mixed state can only lower the bill.
 The price supremum is unchanged even on allowing square-integrable prices,
 as specified below, and is attained there. This is the $f_n$ of
-[mc-edge]{.node}, Statement 5 (unreviewed at the time of writing).
+[mc-edge]{.node}, Statement 5.
 :::
 
 ::: proof
@@ -194,8 +193,7 @@ $$
 gives
 $\tau_{n,m} H_a-\frac\gamma2\sum_i\tau_{n,m} (H_a-C_i)_+^2
 \ge v_m-\gamma s^3L^2/(2a)$ for $a\ge1$.
-This is the positive-penalty step in [mc-edge]{.node}, Statement 5
-(unreviewed at the time of writing). For clarity, group an optimal
+This is the positive-penalty step in [mc-edge]{.node}, Statement 5. For clarity, group an optimal
 net preparation by cheapest field and multiply its weighted projectors
 by the input dimension. The resulting effects $M_i$ sum to identity
 and $(C_i-H_*)M_i=0$ at the optimal net price, since a positive
@@ -274,7 +272,7 @@ $\|x_-\|_{2,\tau_n}$ is at most the approximation error. Thus the enlarged
 constraints still bound every finite split.
 
 For attainment take exact finite supporting prices at the flat mean,
-as in [mc-edge]{.node}, Statement 1 (unreviewed at the time of writing).
+as in [mc-edge]{.node}, Statement 1.
 Call an atom $v$ of an optimal preparation a *contact vector* of the
 optimal price $H$: there the price meets the entropy bill,
 $\langle v,Hv\rangle=S(\sigma_v)$ with $\sigma_v$ the output of $v$.
@@ -794,7 +792,7 @@ in $n$ at finite $m$.
 
 **How far finite supports are entanglement breaking.** (Added in the
 revision, not yet reviewed.) This paragraph rests on
-[Aubrun–Szarek–Ye, §7.2](https://arxiv.org/abs/1106.2264), which carries
+[Aubrun–Szarek–Ye, §7.2](../refs/aubrun-2011-entanglement-thresholds-1106.2264/paper.pdf), which carries
 their Theorem 2.3 over from equal to unequal dimensions with an outline of
 the proof. We have read the statement and the outline and have not checked
 them. Take a uniformly random unit vector on
@@ -812,7 +810,7 @@ a matrix of independent complex Gaussians times the inverse square root of
 its Gram matrix. So this Choi matrix is
 $(I\otimes g)\,GG^*\,(I\otimes g)$, where $G$ is a $kD_m$ by $m$ Gaussian
 matrix and $g$ an invertible matrix on $\mathbb C^{D_m}$ (for $k=D_m$ this is
-[Nechita–Park, Eq. (9)](https://arxiv.org/abs/2403.03667)). Multiplying by
+[Nechita–Park, Eq. (9)](../refs/nechita-2024-random-covariant-channels-2403.03667/paper.pdf)). Multiplying by
 $I\otimes g$ and its inverse keeps mixtures of products, and
 $GG^*/\operatorname{Tr}GG^*$ is their random state. With $D_m/(km)\to t$ this
 gives two things.
@@ -849,7 +847,7 @@ Under [H1]{.usehyp}, for fixed $n$, $r_K$ has a deterministic limit
 $R_K$ for each fixed $K$, simultaneously almost surely.
 Then $f_n=n f_1$ if and only if $R_K=0$ for every $K$.
 An equivalent condition is the bounded-price net hypothesis H3 of
-[mc-edge]{.node}, Statement 9 (unreviewed at the time of writing),
+[mc-edge]{.node}, Statement 9,
 with $n$ in place of two. In particular any single $R_K>0$ would imply
 $$
  \liminf_m (E_F-E_C)(\alpha_m)
@@ -917,7 +915,7 @@ approximation error to zero gives $f_n\ge n f_1$. Product preparations
 give equality. The same proof works directly under the bounded-price
 net hypothesis. Solving the estimate for $\Delta$ and using
 $E_C\le F_n/n$ gives the gap claim, the transfer in [mc-edge]{.node},
-Statement 6 (unreviewed at the time of writing).
+Statement 6.
 :::
 
 ::: {.step .qed}
@@ -1021,7 +1019,7 @@ entropy by scalar concavity on the diagonal. Summing over past histories
 leaves the original marginal of each unmeasured input. This proves the
 operator test by evaluating on vectors. It uses no commutation of
 compressed diagonal effects. It extends the product-field check of
-[mc-edge]{.node}, Statement 9 (unreviewed at the time of writing).
+[mc-edge]{.node}, Statement 9.
 
 ## What the symmetry actually fixes
 
@@ -1153,7 +1151,7 @@ into blocks of any fixed length and a bounded remainder. Since
 $0\le F_n/n\le\log_2 k$, bounded convergence and subadditivity of
 the means give $\mathbb E E_C=\inf_n a_{m,n}$. At fixed $n$, Statement 1
 gives $a_{m,n}\to f_n/n$, hence $\limsup_m\mathbb E E_C\le f_*$.
-By [mc-edge]{.node}, Statement 13 (unreviewed at the time of writing),
+By [mc-edge]{.node}, Statement 13,
 the cost differs from its mean by $o(1)$ almost surely. Indeed the
 two-sided probability bound at any $v>0$ is
 $2\exp[-kmD_m v^2/(12J_k^2)]$ with
@@ -1177,8 +1175,7 @@ for $0\le i,j<k$. Summing their conjugations on the matrix units gives
 $k I_A\otimes R_B=\sum_{ij}u_{ij}P_m u_{ij}^*$.
 Their trace orthogonality gives free rotated projections in the limit
 by precisely the alternating-word argument of Statement 4. This is the
-twirl calculation of [mc-edge]{.node}, Statement 14 (unreviewed at the
-time of writing). Polynomial approximation of $x\log x$ on $[0,k]$
+twirl calculation of [mc-edge]{.node}, Statement 14. Polynomial approximation of $x\log x$ on $[0,k]$
 and $m/D_m\to1/(kt)$ give the integral. The bound only uses an additive
 entropy difference and can be zero.
 :::
@@ -1295,9 +1292,9 @@ concerns the minimum. Formation and cost at the flat state are not
 treated.
 
 For separability of random states with both dimensions large or one fixed
-see [Aubrun–Szarek–Ye, Theorem 2.3 and §7.2](https://arxiv.org/abs/1106.2264),
+see [Aubrun–Szarek–Ye, Theorem 2.3 and §7.2](../refs/aubrun-2011-entanglement-thresholds-1106.2264/paper.pdf),
 and for random channels with equal input and output dimension $d$
-[Nechita–Park, Proposition 2.5](https://arxiv.org/abs/2403.03667), who collect
+[Nechita–Park, Proposition 2.5](../refs/nechita-2024-random-covariant-channels-2403.03667/paper.pdf), who collect
 from earlier work a PPT threshold at environment dimension $4d^2$ and an
 entanglement-breaking threshold between $C_1d^3$ and $C_2d^3(\log d)^2$. In
 that regime the two are far apart. That is why Statement 3 must be read as
@@ -1543,15 +1540,18 @@ Statement 4 and because Part 2 cites the numbers.
   large $k$ the gap cannot be closed by showing the finite supports
   entanglement breaking up to $t_{\rm P}$: by the last paragraphs on
   Statement 4, typically they are not. (Statement 13 of Part 2 treats a
-  part of this interval for $k\ge3$ by another measurement, not yet reviewed.)
+  part of this interval for $k\ge3$ by another measurement.)
 - The one-site optimal price has no closed formula here. The invariant
   algebra is noncommutative. The sphere integral alone does not remove
   its optimisation. Statement 5 gives a computable trace obstruction
   at any fixed field, with no identified violating field.
-- New in this revision and not yet reviewed: the first step of
+- New in this revision and not yet reviewed. In Part 1: the first step of
   Statement 1 (positive parts), the paragraph on complex conjugation in
   Statement 6, and the last paragraphs on Statement 4, which rest on an
-  outline of proof in Aubrun–Szarek–Ye.
+  outline of proof in Aubrun–Szarek–Ye. In Part 2: the qubit example after
+  Statement 10, the range of the second test after Statement 12, the
+  paragraph before Statement 13, the last step of its proof and the two
+  remarks after it, and the explicit bound on $f_1$ in Statement 14.
 
 ## Proposed dictionary entries
 
@@ -1562,18 +1562,17 @@ positive-defect trace for the sum of the exact one-site prices.
 
 ## References fetched
 
-Each new directory contains `abstract.txt`, `paper.pdf` and
-`paper.txt` from the indicated arXiv copy.
+Each directory contains `paper.pdf` and `paper.txt` from the indicated
+arXiv copy.
 
 - [Hayden–Leung–Winter, *Aspects of generic entanglement*, quant-ph/0407049](../refs/hayden-2004-generic-quant-ph-0407049/paper.pdf).
 - [Nechita, *On the separability of unitarily invariant random quantum states*, 1802.00067](../refs/nechita-2018-unbalanced-1802.00067/paper.pdf).
 - [Zhao–Chen, *Additivity of entanglement of formation via entanglement-breaking space*, 1901.04389](../refs/zhao-2019-eb-1901.04389/paper.pdf).
 
-Read for the revision, fetched into `scratch/mc-free-r2/dl/` and not yet
-in `refs/`:
+Read for the revision:
 
-- [Aubrun–Szarek–Ye, *Entanglement thresholds for random induced states*, 1106.2264](https://arxiv.org/abs/1106.2264).
-- [Nechita–Park, *Random covariant quantum channels*, 2403.03667](https://arxiv.org/abs/2403.03667).
+- [Aubrun–Szarek–Ye, *Entanglement thresholds for random induced states*, 1106.2264](../refs/aubrun-2011-entanglement-thresholds-1106.2264/paper.pdf).
+- [Nechita–Park, *Random covariant quantum channels*, 2403.03667](../refs/nechita-2024-random-covariant-channels-2403.03667/paper.pdf).
 
 ## Part 2
 
@@ -1595,7 +1594,9 @@ with two exact implementations. These are draft results.
 This interval still ends before the Bell violations of the minimum.
 At $k=183$ and $t=1/10,1/2$ we can exclude the entropy fields of both
 the Bell input and its two-dimensional improvement as witnesses for
-a formation gap. The decision for all fields there remains open.
+a **two-copy** formation gap. A *witness* here is a field $K$ on two sites
+with $R_K>0$ in the sense of Statement 5. The decision for all fields there
+remains open.
 
 ### Reading correlations
 
@@ -1606,9 +1607,23 @@ one bit for two copies of a fair classical bit. For a classical record
 $L$ the difference $S(R)-I(L:R)$ is the average entropy given the record,
 by diagonalising its blocks.
 [Belzig–Gao–Smith–Wu, Eqs. (15)–(19), Lemma 4.1](../refs/belzig-2024-reverse-2411.19890/paper.pdf)
-compare channels by differentiating relative entropy twice. Here is a
-sufficient matrix test, including the reference, which lets the
-reconstruction use **negative eigenvalues**.
+compare channels by differentiating relative entropy twice. (The *relative
+entropy* of two density matrices is
+$\operatorname{Tr}\rho(\log_2\rho-\log_2\sigma)$. Mutual information is
+the relative entropy of a joint state to the product of its marginals.)
+
+Three things here are known. For a channel compared with its own
+environment, the order is the *informational degradability* of
+[Cross–Li–Smith, Appendix J](../refs/cross-2016-uniform-additivity-1601.05434/paper.pdf),
+as Hirche et al. remark after their Eq. (2.9). Cross, Li and Smith use it to
+exchange one site at a time and prove that another quantity, the coherent
+information, is additive (Proposition J.1). The step from second
+derivatives to relative entropies is Lemma 4.1, (ii) $\Rightarrow$ (i), of
+Belzig et al. The entropy inequality it feeds is that of
+[Vidal–Dür–Cirac, Eq. (21)](../refs/vidal-2001-entanglement-cost-mixed-quant-ph-0112131/paper.pdf).
+What we add is the test: a finite block matrix whose positivity gives the
+order against a *measurement*, for every reference, even when the
+reconstruction $D_l$ is not a state because it has **negative eigenvalues**.
 
 ::: {.statement title="10. A second moment that pays for the other sites"}
 On a finite input let $T$ be the adjoint of a channel to Alice.
@@ -1690,6 +1705,24 @@ finite length and take a finite combination preserving the mass, first
 and second moments, by compactness of the convex hull as in Statement 2.
 :::
 :::
+
+**The smallest example.** (Added in the revision, not yet reviewed.) For a
+qubit input let
+$T(a)=\tfrac{1-\lambda}2\operatorname{Tr}(a)I+\lambda a$ with
+$0<\lambda\le1$, which shrinks the Bloch sphere by $\lambda$. Measure a
+uniform ray, $M_P=2P$, and take $D_P=I/2+r(P-I/2)$ with $r=3\lambda$.
+For the three Pauli matrices $\sigma_i$ this gives
+$$
+ G_{ij}=\Big(1-\frac{r^2}3\Big)\delta_{ij}I
+        +\frac r3(\sigma_i\sigma_j-\delta_{ij}I).
+$$
+The block matrix $[\sigma_i\sigma_j]$ is a column of three unitaries times
+its adjoint, with eigenvalues $3$ and $0$. So the least eigenvalue of $G$ is
+$1-r/3-r^2/3$. The measurement knows at least as much as the output about
+every reference for $r\le(\sqrt{13}-1)/2\approx1.303$. The channel can be
+written as measuring and preparing only for $r\le1$: sending half of a Bell
+pair through it gives a state whose partial transpose has the eigenvalue
+$(1-r)/4$.
 
 ### The fraction reached by the comparison
 
@@ -1894,7 +1927,7 @@ The blocks of $G$ are therefore positive. Sum over suffix lengths as
 in Statement 3 and compress to arbitrary finite lengths, including the
 parent contribution on the final level. Statement 10 gives additivity,
 Statement 5 gives the zero defects and Statement 5a applies since
-$t_{\rm I}<1/k$. The Bell comparison after Statement 4 still applies,
+$t_{\rm I}<1/k$. The Bell comparison of Statement 4a still applies,
 since its bounds only used $t\le1/(2k^2)$.
 :::
 :::
@@ -1903,11 +1936,12 @@ since its bounds only used $t\le1/(2k^2)$.
 
 For the conjugate input trial the large output probability and its
 optimised improvement come from
-[Belinschi–Collins–Nechita, Theorem 6.2](../refs/belinschi-2013-one-bit-1305.1567/paper.pdf)
-and [mc-edge]{.node}, Statement 14 (unreviewed at the time of writing).
+[Belinschi–Collins–Nechita, Theorem 6.2](../refs/belinschi-2012-almost-one-bit-1305.1567/paper.pdf)
+and [mc-edge]{.node}, Statement 14.
 The first is $t+(1-t)/k^2$ and the second is larger. Here we can
-exclude the **entropy bills of both trials** from witnessing binding
-at the two large-$k$ examples. The estimates use the measurement of a
+exclude the **entropy bills of both trials** as witnesses for a two-copy
+formation gap at the two large-$k$ examples. The same field on two sites of
+a longer block is not discussed. The estimates use the measurement of a
 letter on the other word. They make no assumption on the form of the
 optimal price.
 
@@ -1946,8 +1980,9 @@ Use a basis in which the ray is $\sum_i\sqrt{\lambda_i}|ii\rangle$,
 by singular value decomposition. Measure the second input by the
 effects $kN(Q)$ against the uniform independent phases of
 $q=k^{-1/2}\sum_i e^{i\theta_i}|i\rangle$, $Q=|q\rangle\langle q|$.
-Here $N$ is any positive unital map from second-site matrices to
-operators on the second word space. These effects have mean identity.
+Here $N$ is any linear map from second-site matrices to operators on the
+second word space that takes positive matrices to positive operators and
+$I$ to $I$. These effects have mean identity.
 Use the first-site field $-aP_q$, where $P_q$ projects onto
 $\sum_i\sqrt{\lambda_i}e^{-i\theta_i}|i\rangle$.
 By cancelling phases,
@@ -1966,7 +2001,7 @@ $$
 ::: {.step #p12-letter}
 Take for $N$ the normalised trace on the empty word and compressed
 left multiplication on the first letter of each nonempty word,
-with identity on the suffix. This is positive and unital, by evaluating
+with identity on the suffix. This has the two required properties, by evaluating
 on matrices $v$ with the inner product $\operatorname{tr}_k(v^*v)$.
 Write $P=\rho_1\otimes I/k+\sum_i A_i\otimes a_i$ where
 $\rho_1=\operatorname{Tr}_2P$ and $a_i$ are the traceless basis of
@@ -2013,7 +2048,7 @@ eigenvalue $p$ on $P$ and equal other eigenvalues has entropy field
 $b=\log_2((d-1)p/(1-p))$. Thus these half-lines include the fields
 for both trial outputs above. At $t=1/10$ the improvement is important
 for the minimum comparison, as explained in [mc-edge]{.node},
-Statement 14 (unreviewed at the time of writing).
+Statement 14.
 :::
 
 ::: {.step .qed}
@@ -2039,6 +2074,13 @@ $2ck\cdot ck/(k+1)=1$. This proves the last assertion.
 :::
 :::
 
+**Range of the second test.** Its condition reads
+$2\sqrt{(k-1)t(1-t)}-(k-2)t\le\sqrt{2/(k+1)}$. For a qubit this is
+$t\le(1-1/\sqrt3)/2\approx0.211$, for a qutrit $t\le0.0860$, in both cases
+more than twice $t_{\rm I}$. For large $k$ the two sides balance at
+$t\approx1/(2k^2)$, the leading order of $t_{\rm I}$, so there the test
+gains little over Statement 11.
+
 The sign result at large $k$ also covers a neighbourhood in field
 space. If the scalar before the positive part is $-\delta<0$, every
 perturbation of norm at most $\delta/2$ keeps the test valid. Compression
@@ -2053,10 +2095,13 @@ Statement 4 when $k\ge3$. This time use a measurement built **in**
 the algebra. Matrix entries of the second-moment test can then be
 carried back to a finite random support. The following interval lies
 below $t_{\rm P}$, independently of the extension in Statement 11.
-Indeed for $t_{\rm P}\le t<1/k$ the first two terms of the
-condition below sum to at least
-$1-1/k^2+\sqrt{1-2/k^2}>1$, by using
-$r_0\ge2(k+1)\sqrt{(k-1)t(1-t)}$.
+Indeed for $t_{\rm P}\le t<1/k$ the first two terms of the condition below
+already sum to at least one. If $4(k^2-2)t\ge1$, the second alone does.
+Otherwise use $1-kx_-(t)=2\sqrt{(k-1)t(1-t)}-(k-2)t$ and
+$t(1-t)\ge t_{\rm P}(1-t_{\rm P})=1/(4k^2)$. The second term is then at least
+$\sqrt{1-2/k^2}\ge1-2/k^2$. For $k\ge3$ also $(k-2)t\le1/(4k)$, so the first
+is at least $(k+1)(\sqrt{k-1}-1/4)^2/k^2\ge2/k^2$. For $k=2$ the term
+$(k-2)t$ is absent and the first is at least $3/4$.
 
 ::: {.statement title="13. A finite-support comparison uniform in the number of copies"}
 Under [H1]{.usehyp}, suppose $0<t<1/k$. Set
@@ -2070,6 +2115,27 @@ $$
 In particular this holds on $0<t\le1/(12k^2)$ for every $k\ge3$,
 strictly extending $t_{\rm F}$ there. Throughout the sufficient range
 $E_C(\alpha_m)\to f_1$ and $\sup_n |F_n/n-f_1|\to0$ almost surely.
+:::
+
+::: remark
+**Against entanglement breaking.** For $t>t_{\rm L}$ one has $r_0>1$, so
+$D_P$ in the proof has a negative eigenvalue and the proof does not present
+the channel as a measurement followed by a preparation. The theorem of
+Vidal–Dür–Cirac is therefore not what is applied. No step uses that the
+finite support is entanglement breaking, or that it has positive partial
+transpose. By the outline in
+[Aubrun–Szarek–Ye, §7.2](../refs/aubrun-2011-entanglement-thresholds-1106.2264/paper.pdf)
+(not checked by us), for large $k$ the supports are typically not
+entanglement breaking once $t>1/(c_0k^3)$, as explained after Statement 4.
+That includes most of this interval. The example after Statement 10 shows
+on one qubit how both can hold.
+:::
+
+::: remark
+**What is gained over Statement 4** is a power of $k$: $t_{\rm L}$ is close to
+$1/(4k^3)$ for large $k$, against $1/(12k^2)$ here. The number $1/12$ has no
+meaning of its own. With $t=c/k^2$ and $k\to\infty$ the condition becomes
+$4c+2\sqrt c<1$, that is $c<(3-\sqrt5)/8\approx0.0955$.
 :::
 
 ::: proof
@@ -2133,19 +2199,15 @@ the claims on cost follow from Statement 1.
 :::
 
 ::: {.step .qed}
-For the explicit interval, use
-$r_0=(k+1)((k-2)t+2\sqrt{(k-1)t(1-t)})$.
-Squaring the upper bound obtained by putting $t=1/(12k^2)$ and
-$1-t\le1$ gives
+For the explicit interval,
 $$
- \frac{r_0^2}{k+1}
- \le\frac13+\frac{1-1/k}{6\sqrt{3k}}+\frac1{144k}
- \le\frac13+\frac1{27}+\frac1{432}.
+ r_0=(k+1)\big(2\sqrt{(k-1)t(1-t)}-(k-2)t\big)\le2(k+1)\sqrt{(k-1)t}.
 $$
-For the cross term use $(k+1)(k-2)\le k(k-1)$ and maximise
-$(1-1/k)/\sqrt k$ at $k=3$. Thus $r_0<\sqrt{k+1}$, the middle term
-in the condition is at most $1/\sqrt3$ and the last at most
-$(1+\sqrt{k+1})/(12k^2)\le1/36$. The sum is below one.
+For $k\ge2$ and $t\le1/(12k^2)$ this gives $r_0^2/(k+1)\le4(k^2-1)t<1/3$,
+hence $r_0<\sqrt{k+1}$. The middle term of the condition is at most
+$1/\sqrt3$. For $k\ge3$ the last is at most
+$(1+\sqrt{k+1})/(12k^2)\le1/36$. For $k=2$ it is $t\le1/48$. The sum is
+below $0.94$.
 Finally $(k+1)(1+\sqrt{1-1/k})^2>12$ for $k\ge3$ gives the strict
 improvement over $t_{\rm F}$.
 :::
@@ -2153,8 +2215,7 @@ improvement over $t_{\rm F}$.
 
 ### How close is the price to a scalar at large Alice dimension?
 
-The one-copy sandwich from [mc-edge]{.node}, Statement 8 (unreviewed
-at the time of writing), is already enough to bound every defect in
+The one-copy sandwich from [mc-edge]{.node}, Statement 8, is already enough to bound every defect in
 a second limit, $k\to\infty$ after $m\to\infty$. The extra ingredient
 is a tail bound on the **price**, since the sandwich itself controls
 only its trace.
@@ -2175,15 +2236,34 @@ $$
  \frac{R_K}{n}\le\frac{D^2}{4(c-\ell)}
                  +\frac{2^{-n(M-c)}}{n e\ln 2}.
 $$
-Here $e$ is the base of natural logarithms. In particular
+Here $e$ is the base of natural logarithms. If $t+1/k<1$, then
+$$
+ -(a-t)\log_2\frac{a(k-1)}{1-a}-\frac{1-t}{(k-1)\ln2}
+ \ \le\ f_1-(1-t)M-h_2(t)\ \le\
+ \frac{1-t}k\Big[\log_2\frac{1-t}{t(k-1)}\Big]_+ ,
+$$
+where $a-t=\big(1-2t+2\sqrt{(k-1)t(1-t)}\big)/k$. In particular
+$f_1\le(1-t)M+h_2(t)$ as soon as $t\ge1/k$. As $k\to\infty$ at fixed $t$,
 $f_1=(1-t)M+h_2(t)+O_t(M/\sqrt k)$, $D=O_t(M/k^{1/4})$, and
-$\sup_{n\ge2,K} R_K/n=O_t(M/\sqrt k+k^{-t})$.
+$\sup_{n\ge2,K} R_K/n=O_t(M/\sqrt k+k^{-t})$. These orders are not uniform
+as $t\to0$ or $t\to1$.
 :::
+
+**Old and new.** Both bounds on $f_1$ are known, the lower one from
+Belinschi–Collins–Nechita, Theorem 5.2, and the upper one from
+[mc-edge]{.node}, Statement 8. What is noted here is that they meet at leading
+order. This bears on question 2 at the end of
+[Hayden–Leung–Winter](../refs/hayden-2004-generic-quant-ph-0407049/paper.pdf),
+the behaviour of the formation of random states between nearly maximal and
+nearly zero. Their approximations hold "other than when $s$ is almost exactly
+equal to $d_Ad_B$", where $s$ is the rank, and a fixed fraction $t$ lies in
+the excepted range. The answer here is only for the uniform state on a random
+support, with Bob's dimension sent to infinity before Alice's.
 
 ::: proof
 ::: {.step #p14-sandwich}
 The minimum $m_1$ tends almost surely to $\ell$ by
-[Belinschi–Collins–Nechita, Theorem 5.2 and Eq. (6)](../refs/belinschi-2013-one-bit-1305.1567/paper.pdf).
+[Belinschi–Collins–Nechita, Theorem 5.2 and Eq. (6)](../refs/belinschi-2012-almost-one-bit-1305.1567/paper.pdf).
 For the upper bound project the vectors $v$ of a product basis onto
 the support and use weights $\|P_m v\|^2/D_m$. This has the flat mean.
 For fixed $v$, $x=\|P_m v\|^2$ tends in probability to $t$ by the
@@ -2196,9 +2276,23 @@ the coordinate of $v$ has vanishing effect. The cross term uses one
 Bob column and tends to zero as well. Thus the mean bill tends to
 $U$ in expectation, by exchangeability and boundedness of the
 entropy and of $km x/D_m$ for large $m$. Statement 1 gives the
-one-copy sandwich. For fixed $t$, both arguments $a,u$ equal
-$t+O_t(1/\sqrt k)$, so the claimed approximations follow by
-differentiation on a closed interval inside $(0,1)$ for large $k$.
+one-copy sandwich.
+:::
+
+::: {.step #p14-explicit}
+For the explicit bounds, $L_k$ is concave with derivative
+$L_k'(p)=\log_2\frac{1-p}{p(k-1)}$, so it lies below its tangents. Also
+$$
+ L_k(t)=(1-t)M+h_2(t)-(1-t)\log_2\frac k{k-1},\qquad
+ 0\le\log_2\frac k{k-1}\le\frac1{(k-1)\ln2}.
+$$
+The tangent at $t$ gives $U\le L_k(t)+(u-t)L_k'(t)$ with $u-t=(1-t)/k$, the
+upper bound. If $t+1/k<1$ then $a<1$, and the tangent at $a$ gives
+$\ell\ge L_k(t)+(a-t)L_k'(a)$, the lower bound. The value of $a-t$ is the
+square multiplied out. For $t\ge1/k$ the argument of the last logarithm is
+at most one. At fixed $t$ the numbers $a,u$ equal $t+O_t(1/\sqrt k)$ and
+stay in a closed interval inside $(0,1)$ for large $k$, which gives the
+orders of $f_1$, of $U-\ell$ and of $D$.
 :::
 
 ::: {.step #p14-tail}
@@ -2441,15 +2535,18 @@ For the stated intervals the information comparison has a direct
 meaning. Ask how much of the remaining output the record predicts.
 The preparation of Alice from the record in Statement 2 is sufficient
 for that comparison. Statement 11 separates the two conditions within
-this very model. For the larger fractions the question remains
+this very model. The value $t_{\rm I}$ is where this estimate stops. We do not
+show that the test itself fails beyond it. For the larger fractions the question remains
 whether one can charge the correlations against the two prices without
 a single measurement that works for every reference.
 
 ### Unresolved / failed
 
-- This gives alternative (i) on a larger interval. Above $t_{\rm I}$
-  there is no decision for all fields here. Statements 12 and 14
-  exclude specific witnesses or bound their size. The general
+- This gives additivity on a larger interval. Above $t_{\rm I}$
+  there is no decision for all fields here. Statement 12 excludes specific
+  two-site fields. Statement 14 bounds all defects, but only usefully at very
+  large $k$: at $k=183$ and $t=1/10$ it exceeds one bit per site for every
+  choice of $c$ and every $n$. The general
   fixed-$k$ question at the Bell violations of the minimum is open.
   The numerical bounds alone do not decide between the alternatives.
 - The extension beyond $t_{\rm P}$ works on words. The measurement
@@ -2458,7 +2555,7 @@ a single measurement that works for every reference.
   density for that reason. Outside the finite sufficient ranges, even
   where $f_*=f_1$, what is missing is still
   $\liminf_m\inf_n\mathbb E[F_n/n]\ge f_1$. The uniform tail in
-  [mc-edge]{.node}, Statement 13 (unreviewed at the time of writing),
+  [mc-edge]{.node}, Statement 13,
   controls fluctuations around these means. The deterministic array
   of Statement 7 already has zero fluctuations and violates the
   proposed inference from fixed lengths.
@@ -2476,7 +2573,8 @@ information with a measurement. It is not asserted optimal.
 
 ### References fetched
 
-Each new directory contains `paper.pdf`, `paper.txt` and `abstract.txt`.
+Each new directory contains `paper.pdf` and `paper.txt`.
 
+- [Cross–Li–Smith, *Uniform additivity in classical and quantum information*, 1601.05434](../refs/cross-2016-uniform-additivity-1601.05434/paper.pdf).
 - [Hirche–Rouzé–Stilck França, *On contraction coefficients, partial orders and approximation of capacities for quantum channels*, 2011.05949](../refs/hirche-2020-orders-2011.05949/paper.pdf).
 - [Belzig–Gao–Smith–Wu, *Reverse-type Data Processing Inequality*, 2411.19890](../refs/belzig-2024-reverse-2411.19890/paper.pdf).

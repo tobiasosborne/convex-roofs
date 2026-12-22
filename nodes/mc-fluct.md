@@ -407,13 +407,13 @@ a_*=\begin{cases}
 1,&t+u\ge1.
 \end{cases}
 $$
-This computes the limiting minimum by an explicit spectral vector. [Random subspaces, §5](../refs/belinschi-2010-random-subspaces-1008.3099/paper.pdf) · [Almost one bit, Thms. 2.4 and 5.2](../refs/belinschi-2013-one-bit-1305.1567/paper.pdf)
+This computes the limiting minimum by an explicit spectral vector. [Random subspaces, §5](../refs/belinschi-2011-eigenvectors-random-subspace-1008.3099/paper.pdf) · [Almost one bit, Thms. 2.4 and 5.2](../refs/belinschi-2012-almost-one-bit-1305.1567/paper.pdf)
 
 :::
 
 ::: {.step #p8-s2}
 
-Pair an orthonormal basis $v_i$ of $V_m$ with its conjugate in $\overline{V_m}$ in the unit vector $\sum_i v_i\otimes\bar v_i/\sqrt{D_m}$. Its Alice probabilities converge almost surely to $\gamma=(t+(1-t)/k^2,(1-t)/k^2,\ldots,(1-t)/k^2)$. Thus $2S(x_*)-S(\gamma)$ is the limiting saving of this **test vector** below two one-use minima. At fixed $t$ and then $k\to\infty$ the saving tends to $h_2(t)$, hence to one bit at $t=1/2$. Theorem 6.3 reports a positive saving first at $k=183$ for this limiting Bell test; its threshold analysis uses a numerical study of the explicit scalar function. Other vectors, ensembles and simultaneous limits are separate questions. [Collins–Nechita I, Thm. 6.5](../refs/collins-2009-random-channels-i-0905.2313/paper.pdf) · [Collins–Nechita II, Thm. 5.2](../refs/collins-2009-random-channels-ii-0906.1877/paper.pdf) · [Belinschi–Collins–Nechita, Thms. 6.2–6.3 and Eq. (58)](../refs/belinschi-2013-one-bit-1305.1567/paper.pdf)
+Pair an orthonormal basis $v_i$ of $V_m$ with its conjugate in $\overline{V_m}$ in the unit vector $\sum_i v_i\otimes\bar v_i/\sqrt{D_m}$. Its Alice probabilities converge almost surely to $\gamma=(t+(1-t)/k^2,(1-t)/k^2,\ldots,(1-t)/k^2)$. Thus $2S(x_*)-S(\gamma)$ is the limiting saving of this **test vector** below two one-use minima. At fixed $t$ and then $k\to\infty$ the saving tends to $h_2(t)$, hence to one bit at $t=1/2$. Theorem 6.3 reports a positive saving first at $k=183$ for this limiting Bell test; its threshold analysis uses a numerical study of the explicit scalar function. Other vectors, ensembles and simultaneous limits are separate questions. [Collins–Nechita I, Thm. 6.5](../refs/collins-2009-random-channels-i-0905.2313/paper.pdf) · [Collins–Nechita II, Thm. 5.2](../refs/collins-2009-random-channels-ii-0906.1877/paper.pdf) · [Belinschi–Collins–Nechita, Thms. 6.2–6.3 and Eq. (58)](../refs/belinschi-2012-almost-one-bit-1305.1567/paper.pdf)
 
 :::
 
@@ -519,4 +519,4 @@ Each of the following new directories under `refs/` contains `paper.pdf`, `paper
 - [Kahn–Guţă, finite-dimensional normality](../refs/kahn-2008-local-normality-0804.3876/paper.pdf), Theorems 4.3–4.4.
 - [Collins–Nechita, Random quantum channels I](../refs/collins-2009-random-channels-i-0905.2313/paper.pdf), Theorem 6.5.
 - [Collins–Nechita, Random quantum channels II](../refs/collins-2009-random-channels-ii-0906.1877/paper.pdf), Theorem 5.2.
-- [Belinschi–Collins–Nechita, random subspaces](../refs/belinschi-2010-random-subspaces-1008.3099/paper.pdf), Eq. (18), Theorem 5.2. Their *Almost one bit violation* and the other cited papers already had local copies.
+- [Belinschi–Collins–Nechita, random subspaces](../refs/belinschi-2011-eigenvectors-random-subspace-1008.3099/paper.pdf), Eq. (18), Theorem 5.2. Their *Almost one bit violation* and the other cited papers already had local copies.
