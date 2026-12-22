@@ -1,0 +1,11 @@
+numerical, seed 7, part c
+(c) members cost 0.3322, 0.9791, overlap 0.7967, fidelity of Bob's states 0.8481, E_F of this preparation 0.6556
+n  worst product - n mu | pairs: weighted mean, largest of (cost - n mu - h(q)), weight with cost > n mu + 1 + .01
+2  0.6468 | 0.1952 -0.7562 0.0000
+3  0.9703 | 0.1433 -0.4851 0.0000
+4  1.2937 | 0.2579 -0.4807 0.0000
+5  1.6171 | 0.2293 -0.2066 0.0000
+6  1.9405 | 0.3311 -0.2511 0.0000
+7  2.2639 | 0.3066 -0.0414 0.0000
+8  2.5873 | 0.4009 -0.0942 0.0000
+9  2.9108 | 0.3747 0.0527 0.0000

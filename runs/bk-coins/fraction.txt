@@ -1,0 +1,14 @@
+numerical, seed 3. largest E(Phi)-xE(psi) in 20000 random cases: 0.9999  bound 1.6
+pure state on the rim, sin(theta)=0.8, E = 0.72193 , x = 1/2, budget n x E
+n lower=(xnE-1.6)/(nE) upper=min_R (sqrt f_R + sqrt(e/R))^2
+100 0.4778 0.9599
+1000 0.4978 0.6025
+10000 0.4998 0.5303
+100000 0.5 0.5098
+1000000 0.5 0.5033
+mixed state on the disc, |x-coordinate| s=0.8, any z; x = 1/2; upper=(2exp(-k(s-s')^2/16)+sqrt(e/(nR)))^2, k=floor(delta n), E(s')=R/(1-delta)
+1000 0.4978 1
+10000 0.4998 0.9805
+100000 0.5 0.682
+1000000 0.5 0.5785
+10000000 0.5 0.5358

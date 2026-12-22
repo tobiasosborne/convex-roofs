@@ -1,0 +1,2 @@
+numerical, seed 7, part b
+(b) least S(tau)+X/t-S(Phi): 1.92e-04; largest E X^2/bound: 0.034

@@ -1,0 +1,8 @@
+numerical, seed 7, part d
+(d) half |00>, half Bell, with a readable label: excess c_n - n/2; lower bound 1/pi = 0.3183 in the limit
+n=1 excess <= 0.500
+n=2 excess <= 0.756
+n=4 excess <= 0.785
+n=8 excess <= 0.766
+n=16 excess <= 0.734
+n=30 excess <= 0.715

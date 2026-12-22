@@ -1,0 +1,2 @@
+numerical, seed 7, part a
+(a) circle, 60 random costs of degree 4: largest distance from the state to the hull of the level set at the least worst cost: 1.1e-04 (grid step 3.1e-04)

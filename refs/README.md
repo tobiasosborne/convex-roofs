@@ -619,3 +619,4 @@ unless a review says so.
 | `yang-2008-conditional-entanglement-0804.3683` | Yang, Dong; Horodecki, Michal; Wang, Z. D., "An additive and operational entanglement measure: conditional entanglement of mutual information", arXiv:0804.3683 | `explore/prior-art/wave-08-item-2.md` | what was read is said there |
 | `tabachnikov-2018-frieze-four-vertex-1805.12065` | S. Tabachnikov, "A four vertex theorem for frieze patterns?", arXiv:1805.12065v2 | `bk-vertices` | Section 1 |
 | `petrunin-2021-moon-puddle-2107.08455` | A. Petrunin, S. Zamora Barrera, "Moon in a puddle and the four-vertex theorem", arXiv:2107.08455v1 | `bk-vertices` | Key lemma, Theorem 2 |
+| `lami-2021-no-second-law-2111.02438` | L. Lami, B. Regula, "No second law of entanglement manipulation after all", Nature Physics 19, 184 (2023), arXiv:2111.02438 | `bk-coins` | Section "Strong converses and error-rate trade-offs", Conjecture S19 |
