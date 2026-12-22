@@ -121,7 +121,7 @@ kept.
 - **The polynomial floor** above, for states of low rank.
 - **Pure states plus noise.** A field of low rank, priced on the whole space; for a single pure
   state the price reduces to a problem in the Schmidt probabilities alone (a reduction to Schmidt
-  form of the same kind is in Eisert, Brandão and Audenaert, Example 3).
+  form of the same kind is in Eisert, Brandão and Audenaert, Example 4, Eqs. (50)–(53)).
 
 The first five are in [al-lower]{.node}, **accepted**; the last is [al-copies]{.node} and
 [al-noise]{.node}, accepted in wave 7.

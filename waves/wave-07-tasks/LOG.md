@@ -38,3 +38,5 @@ All delegates: Claude Opus 5.6 through `delegate_task`, shared checkout.
 | 10:00 | review `mc-free`, both parts, last round (the Part 2 reviewer) | high | running | |
 | 10:04 | review `bo-locc` r2 (final; same reviewer) | high | ACCEPT except three passages, marked † | accepted 10:07 |
 | 10:06 | review `qb-cooling` r1 (fresh reviewer; stays draft) | high | running | |
+| 10:08 | author: `an-smoothed-ef` (formation at the maximally mixed state, smoothed) | high | running | |
+| 10:08 | reader: the five unread `in-*` rows and `in-prior` | high | running | |
