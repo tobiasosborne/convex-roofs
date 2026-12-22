@@ -10,7 +10,7 @@ Orchestrator: Claude Opus 5.6. Kept current; a successor starts here. Nothing be
 | `bk-density` | draft, `nodes/bk-density.md`. Schmitt's proof for `n` pairs, constant explicit, every step checked by the author and, separately, by the referee of the notes. One review, not vital |
 | `bk-onepure` | draft, `nodes/bk-onepure.md`. Elementary, no limit, a statement at each fixed `n`. Read in full by the orchestrator. One review, not vital |
 | Referee of `explore/book/density.md`, Sections 1 and 3 | done, `reviews/book-density.md`; corrections D1 to D12 |
-| Hostile check of the printed proof, and costs for which the statement fails | delegate running, will write `explore/density-attack/attack.md` |
+| Hostile check of the printed proof, and costs for which the statement fails | delegate, see "Wind-up" |
 | Third route (Young diagrams, no central limit theorem) | complete by hand only, not written out, not needed. Sketch below |
 
 ## What `bk-density` says
@@ -52,7 +52,7 @@ I checked the five steps of "Target 5" in `lean-density-report.md` by hand, line
 >
 > *$E_*(\rho)$.* The infimum of $E(\chi)/n$ over $n\ge1$ and pure states $\chi$ of $n$ pairs with density $\rho$. It equals $E_C(\rho)$ (in print; [bk-density]).
 
-**`explore/book/density.md`**: corrections D1 to D12 with exact texts are in `reviews/book-density.md`. The false or outdated sentences (D2, D3, D7, D10, D12) are being corrected by this track. `copies.md`, "Loose ends", first item, is outdated in the same way.
+**`explore/book/density.md`**: corrections D1 to D12 with exact texts are in `reviews/book-density.md`. All but D6 to D9 in their long form are applied (22 December); D7 and D8 only enlarge true sentences and are left to the lead. `copies.md`, "Loose ends", first item, is corrected.
 
 **`summary/`**: one sentence: "The entanglement cost of a state is the least entanglement per pair of a pure state of many pairs with that average one-pair state. This follows from five preprints of December 2026; the project's node has the shortest of their proofs and is under review."
 
@@ -66,18 +66,16 @@ No central limit theorem and no fluctuations, only laws of large numbers on the 
 4. *Any diagram.* `H_λ ⊗ H_c ⊂ H_{λ+c}` with products of columns `u_1∧...∧u_j`. So `ηM` extra pairs reach every typical `Λ`.
 5. Permute the pairs, rotate by `Q(W)`. The mixture is `σ^{⊗M'}` up to the change of the law in 1 under a shift by `j`, which is `o(1)`. Continuity of `E_F` and of `E_C` finishes.
 
-## Delegates
+## Wind-up, 22 December 2026, about 18:00 (order of the user)
 
-| Task | State |
-|---|---|
-| referee of the notes | done |
-| writer of `bk-onepure` | done |
-| hunt for a counterexample, now: failing costs and a hostile check | running |
-| review of `bk-density` | see the last lines |
-| review of `bk-onepure` | see the last lines |
+- **Accepted:** nothing.
+- **Draft, no completed review:** `bk-density`, `bk-onepure`. Both landed, tests pass (9 and 15).
+- **Failed:** nothing among the nodes. The older sketch in `explore/book/density.md`, Section 2, has a false step (step 4) and is marked so.
+- **Reviews** (GPT-6.2 Sol, round 1) were asked to hand in what they have. What arrived is in `reviews/bk-density.md` and `reviews/bk-onepure.md`; a file that says "incomplete" does not count as the review.
+- **Hunt for failing costs:** asked to hand in `explore/density-attack/attack.md`.
 
-## Next steps
+## Next steps for a successor
 
-1. Reviews to `reviews/bk-density.md`, `reviews/bk-onepure.md`; repair; then status in `dag.md` and in the front matter.
-2. Corrections in `explore/book/density.md`.
-3. Land the hunter's note; use it in Statement 5's section if it holds up.
+1. If a review is missing or incomplete, give the node to a fresh reviewer (one review, not vital). Then repair, and set the status in `dag.md` and in the front matter.
+2. In `bk-density` the parts with least independent reading are Statement 4c (dual form), Statement 5 (the four properties) and Statement 6 (attainment on the circle). They were written on 22 December and only the author has checked them. Schmitt's part has had two readers.
+3. Lean: `lean-density` has the plan. Nothing in it waits for this track.
