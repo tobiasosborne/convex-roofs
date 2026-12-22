@@ -29,4 +29,4 @@ All delegates: Claude Opus 5.6 through `delegate_task`, shared checkout.
 | 09:49 | author: `sh-series`, revision after r1 | high | running | |
 | 09:49 | author: `mc-free` Part 2, revision after r1 (same worker as Part 1) | high | running | |
 | 09:49 | review `an-curvature` r1 | high | running | |
-| 09:50 | review `an-ldp` r1 | high | running | |
+| 09:50 | author: `an-ldp`, finish the planned node | high | running | |
