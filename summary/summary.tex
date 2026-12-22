@@ -213,7 +213,7 @@ major issues in the second; \texttt{reviews/bo-hbar.md}, \texttt{reviews/rf-widt
 Accepted in the general case and the algorithm (\texttt{waves/wave-07.md}; the reviews are in \texttt{reviews/}):
 \begin{itemize}[leftmargin=2em]
 \item \texttt{al-grid}. On a finite grid of rays the roof becomes a linear programme with value $U$ above
-it. If the covering radius $h$ satisfies $h^2<\lambda_{\min}$, then $U-m_f(h)-h\operatorname{osc}f/(\lambda_{\min}-h^2)\le R_f\le U$;
+it. If the covering radius $h$ satisfies $h^2<\lambda_{\min}$, then \[U-m_f(h)-\frac{h\operatorname{osc}f}{\lambda_{\min}-h^2}\le R_f\le U;\]
 without that condition the naive lower end can lie above the roof.
 \item \texttt{bo-toeplitz}. Levels built from positive densities bracket the roof of every continuous
 cost from both sides, with explicit errors that go to zero.
@@ -257,7 +257,7 @@ on $\lambda_{\min}$. The best constant is open (numerically near $1.08$ where th
 \end{itemize}
 
 \subsection*{Wave 5: the qubit}
-Draft: \texttt{qb-bosons} (complete, not accepted). Being written on 22 December: \texttt{qb-hull}, \texttt{qb-cooling}. Not started: \texttt{qb-symplectic}, \texttt{qb-table}. Accepted:
+Draft: \texttt{qb-bosons} (complete; reviewed once, by the model that wrote its new proofs, so not accepted). Being written on 22 December: \texttt{qb-hull}, \texttt{qb-cooling}. Not started: \texttt{qb-symplectic}, \texttt{qb-table}. Accepted:
 \begin{itemize}
 \item \texttt{qb-setup} (accepted in wave~7): states fill a ball, pure states are its sphere, a preparation is a law on
 the sphere with the state as its mean, and at most four points are needed. The support of a state of rank two of any system is
