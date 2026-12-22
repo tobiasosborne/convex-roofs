@@ -6,11 +6,25 @@ Nothing below is a claim of novelty. "Not found" means not found by the searches
 | Item | For node | Status |
 |---|---|---|
 | 1 two costs constant | `bk-twocosts` | searching (reader at work) |
-| 2 cost as a function of the density | `bk-density` | searching (reader at work) |
+| 2 cost as a function of the density | `bk-density` | **in print**, checked at the source; three more papers being read |
 | 3 one pure state decides | `bk-onepure` | searching (same reader) |
 | 4 bosons, squares, chords | `bk-urns`, `bk-chords` | searching (reader at work); first hints below |
 | 5 slope formula, flow | `bk-pairing` | draft |
 | 6 Lipschitz bound, coins | `bk-steep`, `bk-coins` | draft |
+
+## For track `density`: the main claim is in print (16 December 2026). Read this first
+
+**N. Wyderka, R. Brinster, H. Kampermann, D. Bruß, T. V. Kondra, "Correlations do not decrease entanglement cost", arXiv:2612.27106v1** (local: `refs/wyderka-2026-correlations-do-not-decrease-cost-2612.27106`).
+Opened and read by the reader and by the orchestrator (statements, and the main text of the proof; Appendix B not yet checked).
+- Theorem 1: if all `m` pair marginals of `tau_m` equal `rho`, then `E_C(tau_m) >= m E_C(rho)`. Corollary 4, part 1, Eq. (22): `E_C(tau_m) >= m E_C(average marginal)`, for any `tau_m`.
+- For a pure state `chi` of `n` pairs `E_C(chi) = E(chi)`. So Corollary 4 gives `E(chi) >= n E_C(rho)` for every pure `chi` of density `rho`, that is `E_* >= E_C`. The other direction is our block construction. **Together `E_* = E_C`.** Our claim is a corollary.
+- Corollary 4, part 2: `E_C(tau_m) >= E_C(rho_1 ⊗ ... ⊗ rho_m)`. This is also in `density.md` for `E_*`.
+- Their proof is two pages and uses no fluctuations and no Young diagrams: hide `k = alpha N` blocks of `tau_m` at random places among copies of `rho`; the purified distance to `rho^{⊗N}` is at most `c alpha` (Lemma 3); the cost changes by at most the *square* of the
+  distance times `N log d` (Lemma 2, for states made exactly from Bell pairs); divide by `alpha` and let `alpha -> 0`.
+- They name two more independent papers with the same inequality: L. Schmitt, "A marginal bound on entanglement cost and classical capacity", arXiv:2612.24962, and G. Mazzola, R. Renner, D. Sutter, "Replica entanglement equals entanglement cost", arXiv:2612.25104.
+  A fourth, M. Parentin, R. Ganardi, "All about entanglement cost", arXiv:2612.27193, has the consequence for catalysts. These three are being read now. Schmitt's title suggests that your goal 3 (Holevo capacity) is also covered.
+- *Suggestion:* stop the long proof. `bk-density` can be an `input` with a short proof after theirs, credited; or the fluctuation proof only if it gives something they do not have. `E_C < E_F` if and only if one pure state is cheaper (`bk-onepure`) is a corollary
+  as well; whether anyone states it is open here. Nothing should be called ours before all four papers are read.
 
 ## For track `formation`
 
@@ -36,9 +50,6 @@ That the flow commutes with the roof, and the slope formula, we did not find in 
 - The set of covariance matrices `{P >= 0, tr P = 1 - |r|^2}` is said to be in Tóth, arXiv:2605.03022, Theorem S1.
 - `R_f <= sum <Abar^2>`: a special case with commuting observables is said to be in Lewin, arXiv:1510.04407, Lemmas 3.2, 3.3.
 
-## For track `density`
-
-Nothing yet.
 
 ## Takeover
 
