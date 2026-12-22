@@ -19,8 +19,23 @@ a state is a matrix `G` on configurations `Fin N → ι`.
 
 ## State
 
-- `Urns/Symmetric.lean`: landed, gate clean.
+| File | Content | State |
+|---|---|---|
+| `Urns/Symmetric.lean` | the interface above | landed, gate clean |
+| `Urns/Spin.lean` | `IsSymm.sum_avg_pauli_sq`, `IsBose.sum_mean_avg_pauli_sq`: `X̄² + Ȳ² + Z̄² = 1 + 2/N` | landed, gate clean |
+| `Urns/SqCost.lean` | `sqCost A`: the cost `∑ k, ⟨A k⟩²`, homogeneous and continuous | landed, gate clean |
+| `Urns/Pairs.lean` | `withReplacement_eq` (the two draws), `bosonLevel_le_roof` (`L_N ≤ R_f`), `le_bosonLevel` (the gap, given a lower bound with replacement) | landed, gate clean |
+| `Urns/Nearest.lean` | condensates span, the nearest condensate, first variation | landed, gate clean |
 
-## Running
+Lean statements not yet read by a fresh reviewer.
 
-(nothing yet)
+## Running (delegates, Opus 5.6)
+
+- A: `Urns/Chords.lean` (chord ensemble, covariances, rank-two formula), work in `scratch/ln-urns-A/`.
+- B: `Urns/Squares.lean` (second variation, operator inequality, `R_f ≤` with replacement; needs duality from `lean-core`), work in `scratch/ln-urns-B/`.
+- C: `Urns/ThreePoint.lean`, `Urns/TwoBosons.lean`, work in `scratch/ln-urns-C/`.
+- The orchestrator: `Urns/OneEnsemble.lean` (one ensemble for all squares, by separation), work in `scratch/ln-urns/`.
+
+## Next
+
+`Urns/TwoUrns.lean` (both inequalities and the gap in one statement), `nodes/ln-urns.md`, a fresh reviewer of the statements.
