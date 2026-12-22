@@ -1,6 +1,7 @@
 # Prior work for the Book nodes of wave 8
 
-Literature notes, begun 2026-12-22, track `prior`. Not a node, nothing here is accepted. It continues `explore/book/prior-work-A.md` and `prior-work-B.md`.
+Literature notes, begun 2026-12-22, track `prior`.
+The readers' full notes are `wave-08-item-1.md`, `wave-08-item-2.md` (items 2 and 3) and `wave-08-item-4.md`. Not a node, nothing here is accepted. It continues `explore/book/prior-work-A.md` and `prior-work-B.md`.
 
 Flags. **[read]** the statement was read in the full text under `refs/` (statements, not proofs, unless said). **[2]** the quotation was found in the file by a second reader.
 **[inference]** our own short argument from printed results, checked by nobody else. "Not found" means not found by the searches listed, and nothing more.
@@ -18,6 +19,8 @@ Quotations are verbatim from `paper.txt`; `l.` is the line there. Formulas garbl
 | 2a | `E_C(omega) >= n E_C(rho)` for every `omega` of density `rho` | **known** (five preprints, 15 to 17 December 2026) | Wyderka et al., arXiv:2612.27106, Cor. 4, Eq. (22) |
 | 2b | `E_* = E_C` | **corollary of** the same | same; Mazzola, Renner, Sutter, arXiv:2612.25104, Thm 3.1 |
 | 2c | Holevo capacity with a constraint | known in substance | Schmitt, arXiv:2612.24962, Thm 2.1; Lami et al., arXiv:2612.29274, Cor. 10 |
+| 3a | one pure state of density `rho` below `n E_F(rho)` forces `E_C < E_F` | **corollary of** 2a, one line; the sentence not found | Mazzola, Renner, Sutter, Cor. 3.5; relatives below |
+| 3b | the same at the same `n`: then `E_F(rho^n) < n E_F(rho)` | not found for `n >= 3`; `n = 2` corollary of | Pomeransky, quant-ph/0305056, Sec. IV |
 | 4a | `R_f(rho) <= sum <Abar_k^2>` | not found as stated; **short corollary of** a printed lemma [inference] | Jeronimo, Wu, Xu, arXiv:2608.02590, Lemma 3.3 |
 | 4b | the gap, order `1/(N-1)` | not found with `R_f(rho)` in it; worst case known in substance | same, Prop. 3.5; Lewin, arXiv:1510.04407, Eq. (3.3) |
 | 4c | covariance matrices of preparations of `r` | **known** | Fialkow and Nie, arXiv:0908.3230, Thm 4.7(a); Tóth and Pitrik, arXiv:2605.03022, Thm S1 |
@@ -29,7 +32,6 @@ Quotations are verbatim from `paper.txt`; `l.` is the line there. Formulas garbl
 | 6b | the greatest slope `pi_m` along pure states | **known** | Reeb and Wolf, arXiv:1304.0036, Thm 8 |
 | 6c | coins | known in substance, all parts | Vidal, Dür, Cirac, quant-ph/0112131; Bennett et al., quant-ph/9511030 |
 
-Item 3: reader at work.
 
 ## 1. Two costs at once (`bk-twocosts`)
 
@@ -78,6 +80,28 @@ connected level sets, equal-entanglement decompositions, belief splitting. Not o
   "has been recently claimed to fail". Reported, not known.
 - *When the cost is the formation.* G. Adesso, K. Fang, arXiv:2612.26557v1 (16 December), Theorem 1 **[abstract and statement read]**: `E_C = E_F` for every state of a qubit and a qudit. G. Zhen, X. Wang, arXiv:2612.35180v1 (21 December), Theorem 1 and Corollaries 3, 4 **[statements read; the proof of Theorem 1 is
   in a supplement and was not checked]**: `E_F` is strongly superadditive as soon as one of the two marginals has rank at most two, or only vectors of Schmidt rank at most two in its support; so `E_C = E_F` for **every state of rank two**, in any dimension (l. 23 f.): "including every rank-two state, entanglement cost equals".
+
+**More, from the second pass of the reader.** Regularised relative entropy: the same marginal bound is said to be in arXiv:2605.16500 (May 2026) **[one reader]**. The inequality with the product of the marginals at *one* block, for the constrained capacity, is
+"assumption A" of M. E. Shirokov, quant-ph/0402178, Eq. (12) **[read]**: `chi(omega_H x omega_K) >= chi(omega)`; no proof and no counterexample was found. Lami et al., Corollary 10 with Eqs. (74)-(76) **[read, with proof]**, settle it in the limit: correlated codewords with mean input `rho` never beat the regularised value.
+Normal approximation or a central limit theorem used for entanglement was not found, but two of these queries came back empty for no visible reason, so this says little.
+
+## 3. One pure state decides (`bk-onepure`)
+
+**The hard half is a corollary since December 2026.** If `chi` is pure with density `rho` and `E(chi) < n E_F(rho)`, then `n E_C(rho) <= E_C(chi) = E(chi) < n E_F(rho)` by item 2 [inference, one line]. The converse is the elementary block construction. The sentence itself was not found.
+**What stays ours** is the version at fixed `n`: the same `chi` shows `E_F(rho^n) < n E_F(rho)` for the product of `n` copies, and the route through `E_C` loses that. For `n = 2` it follows from Pomeransky (mix `chi` with its exchanged copy). For `n >= 3` it was not found.
+
+*Older relatives.*
+- A. A. Pomeransky, quant-ph/0305056, Section IV, Eqs. (33), (34) **[passages read; 2]**: if `E_F` is additive on `rho_1 x rho_2`, then `E_F(omega) >= E_F(rho_1) + E_F(rho_2)` for every `omega` with these marginals. It is local: (l. 382) "additivity for its reduced density matrices ρ1 and ρ2 only and does not require the additivity for all states."
+  Newer papers quote it for all states at once.
+- P. W. Shor, quant-ph/0305035, Section 6 **[one reader]**: the same argument starting from one pure state of two pairs, stated for all states.
+- M. E. Shirokov, quant-ph/0308168, Theorem 2 **[one reader]**: an equivalence at two fixed average states, with ensembles in place of one state.
+- A. M. Polloreno, arXiv:2611.33129 (November 2026), Lemma 12 (l. 588) and Appendix G **[statement read; proof by one reader]**: for another cost (visible compression) additivity on `sigma_1 x sigma_2` gives the bound for every state with these marginals, by the tangent-plane argument of `copies.md`; it is used backwards, one witness gives
+  `F(sigma^2) < 2F(sigma)`.
+In all of these there are two systems, and each marginal is fixed, not only the average.
+*That the theorem is not empty:* M. Fukuda, M. M. Wolf, arXiv:0704.1092, Proposition 4 **[one reader]**: a non-additive pair `rho_1, rho_2` gives one state, their direct sum with equal weights, that is not additive with itself.
+
+*Searches for items 2 and 3* (reader): arXiv listing on the entanglement cost with marginals, superadditivity, permutations, de Finetti, convex split, broadcast regularisation, asymptotic normality; the web on catalytic and marginal transformations, coordination, constrained capacity, constant composition codes; titles of the papers
+citing Pomeransky (44), Holevo and Shirokov (66), Shirokov (1), Ganardi et al. (25) and others. The papers citing arXiv:2605.04879 and 0901.1280 could not be listed.
 
 ## 4. Bosons, squares, chords (`bk-urns`, `bk-chords`)
 

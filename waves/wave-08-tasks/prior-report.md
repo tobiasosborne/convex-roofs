@@ -7,7 +7,7 @@ Nothing below is a claim of novelty. "Not found" means not found by the searches
 |---|---|---|
 | 1 two costs constant | `bk-twocosts` | complex case **a corollary of a paper of July 2026**, checked at the source |
 | 2 cost as a function of the density | `bk-density` | **in print** (five preprints of 15 to 17 December 2026), checked at the source |
-| 3 one pure state decides | `bk-onepure` | searching (same reader) |
+| 3 one pure state decides | `bk-onepure` | hard half **a corollary of item 2**; the version at the same `n` not found for `n >= 3` |
 | 4 bosons, squares, chords | `bk-urns`, `bk-chords` | checked at the source: the inequality is a short corollary of a printed lemma, the chord set is **known**, the rest not found |
 | 5 slope formula, flow | `bk-pairing` | draft |
 | 6 Lipschitz bound, coins | `bk-steep`, `bk-coins` | draft |
@@ -29,10 +29,10 @@ Opened and read by the reader and by the orchestrator (statements, and the main 
   works for `E_C` (Lemma 1.2: additivity on `rho_1 ⊗ rho_2` gives superadditivity for all couplings); then take two copies of `omega` and regroup, so that both marginals are `rho_1 ⊗ rho_2`, where additivity is automatic.
   The regrouping is the one in `density.md`, Section 1. *Goal 3 is there too:* Theorem 2.1, `C(N) = max over rho of [H(N(rho)) - E_C(V rho V^dagger)]`, `V` the isometry of the channel.
 - M. Parentin, R. Ganardi, "All about entanglement cost", arXiv:2612.27193v1, Theorem 2 (correlated catalysts do not lower the cost), abstract and introduction read.
-- *Additivity on different states* (open in `density.md`): Schmitt, Section 2.1, deduces that `E_C(rho_1 ⊗ rho_2) < E_C(rho_1) + E_C(rho_2)` occurs, from a preprint of J. Wang (hexagonmath.org 2612.00345). We have not read that one. Another preprint of the
+- *Additivity on different states and superadditivity with the separate states* (both open in `density.md`; equivalent by Parentin and Ganardi, Corollary S3.17): Schmitt, Section 2.1, deduces that `E_C(rho_1 ⊗ rho_2) < E_C(rho_1) + E_C(rho_2)` occurs, from a preprint of J. Wang (hexagonmath.org 2612.00345). We have not read that one. Another preprint of the
   same author, which he also uses, is labelled there as mainly AI-generated and checked by no human. Do not cite the non-additivity as established.
-- **What is left to us.** (1) *One pure* state, with only the *average* fixed, instead of mixed states with all marginals fixed. The step is the block construction and `E_C(chi) = E(chi)`: a corollary. (2) `bk-onepure`: a corollary of the same papers. Its own proof is still elementary and uses no limit theorem;
-  whether anyone states it with one pure state is still being searched. (3) The universal property ("greatest extensive function below `E`"): not seen so far.
+- **What is left to us.** (1) *One pure* state, with only the *average* fixed, instead of mixed states with all marginals fixed. The step is the block construction and `E_C(chi) = E(chi)`: a corollary. (2) `bk-onepure`: the hard half is one line from the same papers. **What stays ours is the version at the same `n`:** one pure state of `n` pairs of density `rho` below `n E_F(rho)` gives `E_F(rho^{⊗n}) < n E_F(rho)`. Not found for `n >= 3`; for `n = 2` it follows from
+  Pomeransky, quant-ph/0305056, Section IV. State the node in this form and credit Pomeransky, Shor (quant-ph/0305035, Section 6), Shirokov (quant-ph/0308168, Theorem 2) and Polloreno (arXiv:2611.33129, Lemma 12, same proof for another cost). (3) The universal property ("greatest extensive function below `E`"): not seen so far.
 - **A fifth one:** L. Lami, Y. Li, B. Regula, X. Wang, C. Zhu, arXiv:2612.29274v1 (17 December), Theorem 1, by convex splitting; Corollary 10 is the constrained capacity (goal 3). It lists the other four as concurrent.
 - **Two that say when nothing can be gained by many pairs (statements read, proofs not checked).** Adesso and Fang, arXiv:2612.26557v1 (16 December), Theorem 1: `E_C = E_F` for every state of a qubit and a qudit. Zhen and Wang, arXiv:2612.35180v1 (21 December), Theorem 1, Corollaries 3 and 4: `E_F` is strongly
   superadditive if one marginal has rank at most two, or only Schmidt rank at most two in its support; so `E_C = E_F` for **every state of rank two**. For `bk-onepure` and for numerics: an example with `E_C < E_F` needs rank three and a vector of Schmidt rank three in the support.
@@ -110,5 +110,5 @@ The equality with `1 + 2/(N(1-|r|^2))` was not found; it follows from that theor
 
 ## Takeover
 
-Brief for readers `scratch/prior-08/BRIEF.md`, their notes `scratch/prior-08/item-<k>.md`, quotation check `python3 -I scratch/prior-08/check.py FILE` (untracked). Evidence `explore/prior-art/wave-08.md`.
-Still to do: item 3; second reading of 5 and 6; rows in `refs/README.md`; update of `nodes/nv-novelty.md` (with Jeronimo, Wu, Xu).
+Full notes of the readers: `explore/prior-art/wave-08-item-1.md`, `-2.md`, `-4.md`. Brief for readers `scratch/prior-08/BRIEF.md`, their notes `scratch/prior-08/item-<k>.md`, quotation check `python3 -I scratch/prior-08/check.py FILE` (untracked). Evidence `explore/prior-art/wave-08.md`.
+Still to do: take in the review of the deductions, `scratch/prior-08/review-sol/review.md`.
