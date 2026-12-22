@@ -229,6 +229,8 @@ For a single function the exact number can be smaller than the class allows. [bk
 | $x^4$ | $N\le2$ (Statement 4) | every even $N\ge8$ ([bk-urns]{.node}, 6(a)) |
 | all $\varphi$ with $m\le\varphi''\le M$ | $N\le2/(M/m-1)$ | every even $N$ above |
 
+For $x^4$ and $3\le N\le7$ the question is open. A numerical search found no failure there, but it was narrow, and its random part also missed the failures at $N=9$ and $10$ that states near a sharp axis show (`runs/bk-urns/quartic-note.md`).
+
 ## Two bosons
 
 ::: {.statement title="4. Two bosons on a qubit"}
