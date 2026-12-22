@@ -26,8 +26,7 @@ runs is the head at the time of the run; the code was landed after it, in c52af1
 
 ## Open
 
-- (M) Is there, in every dimension, one preparation with `Var_G(Abar) >= (1+2/N) Var<A>` for all `A`? True for `d = 2`. At `d = 3` numerically consistent in 12 random states and two searches for a
-  minimum (least margin 1.6669 against 1.6667 at `N = 3`), with solver warnings and three crashed runs. No proof.
+- (M) Is there, in every dimension, one preparation with `Var_G(Abar) >= (1+2/N) Var<A>` for all `A`? True for `d = 2`. Open for `d >= 3`, see below.
 - Whether `x^4` works at `N = 3` to `7` (no failure found, weak evidence, see below). Odd `N >= 9` only numerically.
 - Odd `N` in the window of `bk-chords`, Statement 3: `1 + 2/N` suffices, and failure is shown only above `1 + 2N/(N^2-1)`.
 - Whether the power `3/2` in `bk-urns`, Statement 5(b), is the best.
@@ -37,7 +36,9 @@ runs is the head at the time of the run; the code was landed after it, in c52af1
 - **`x^4` at small `N`** (`runs/bk-urns/quartic-note.md`; its code is untracked in `scratch/bk-urns-quartic/`, and part of the numbers come from versions that were not kept). Numerical, nothing proved. No failure found at `N = 3` to `7`.
   The search was narrow: no random starts at `N = 5` and `6`, and the random search missed the failures at `N = 9` and `10`, so its silence is weak evidence. At `N = 10` failure was found again by a linear programme on states
   near the sharp axis (ratio `1.040`, limit of the second-order criterion `1.042`). Many programmes did not converge. Guess of the delegate, without proof: `x^4` holds exactly for `N <= 7`.
-- **The conjecture (M)**: the delegate was still writing its note when this was landed; it will be `runs/bk-urns/margin-note.md`.
+- **The conjecture (M)** (`runs/bk-urns/margin-note.md`; code untracked in `scratch/bk-urns-margin/`). Still open for `d >= 3`. Proofs by hand, no referee, for: mixtures of states with sharp occupation numbers in one basis (this contains
+  `N = 1`), mixtures of condensates, pure states of two bosons. The orchestrator followed the algebra of these three; that is not a review. The note also reduces (M) to a statement (T1) without `N`; this reduction was not checked, and (T1) has no test for `d >= 3`.
+  Numerical: 9 descents over `G` (8 at `d = 3`, 1 at `d = 4`) found no counterexample. Least margins agree with `1+2/N` to solver accuracy. The `d = 4` run was cut off, one `d = 3` run stopped early for an unknown reason, and the dual bounds are not certified.
 
 ## What failed on the way
 
@@ -73,3 +74,4 @@ which is linear algebra and a limit.
 2. Send `nodes/bk-chords.md` to one fresh reviewer. Steps to attack: Statement 5 and Statement 3(b).
 3. Render both nodes once with `print/` (not done).
 4. After acceptance, apply the texts above.
+5. For (M): debug `scratch/bk-urns-margin/frames.py` and test (T1), first at `rho = 1/3`.
