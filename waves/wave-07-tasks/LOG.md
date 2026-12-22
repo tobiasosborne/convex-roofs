@@ -18,5 +18,5 @@ All delegates: Claude Opus 5.6 through `delegate_task`, shared checkout.
 | 09:37 | author: `al-noise`, revision after r1 | high | running | |
 | 09:37 | review `al-race` r1 | high | running | |
 | 09:39 | review `sh-series`, then `an-fieldfit`, r1 | high | running | |
-| 09:42 | finisher: `bo-rate` minors; `al-entropic` revision after r1 | high | running | |
-| 09:42 | review `bo-locc` r1 | high | running | |
+| 09:39 | finisher: `bo-rate` minors; `al-entropic` revision after r1 | high | running | |
+| 09:39 | review `bo-locc` r1 | high | running | |
