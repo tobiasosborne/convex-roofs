@@ -1,9 +1,9 @@
 \nodehead{an-ldp}{Rare sample means are priced by the roof}{draft}
   {\texttt{rf-duality}, Statement~1(a)--(d) and Statement~3 (optimal witness with $e(H)=0$);
   \texttt{rf-continuity} (continuity of $\roof_f$); \texttt{al-entropic}, Statement~1(a) (caps) and
-  Statement~3(a) (cooling); \texttt{an-fieldfit}, Statement~1(i)--(iii) (gap identity, fitted field,
+  Statement~3(a) (cooling); \texttt{an-fieldfit}, Statement~1(i)--(iv) (gap identity, fitted field,
   size of the field). For ``On the circle'': \texttt{rb-analysis}, Statements~1--3; \texttt{rb-closed}, Statement~1.
-  Prior work: Csisz\'ar 1984, Thms.~1 and~4, Eqs.~(2.10), (2.11), (2.19); de Keijzer et al.\ 2025, Cor.~B.3;
+  Prior work: Csisz\'ar 1984, Thms.~1 and~4, Eqs.~(2.10), (2.11), (2.19), (2.37); de Keijzer et al.\ 2025, Cor.~B.3;
   Dupuis--Laschos--Ramanan, Thm.~2.9; L\'eonard 2012, Thm.~3.3}
 
 Draw $m$ rays of a qubit at random, independently, and prefer cheap ones: with the cost $f=z^2$, the squared
@@ -141,7 +141,7 @@ $mA\le(m-K_*)a(h)+K_*a(h_*)=ma(h)+K_*\cdot2(d-1)\tau\ln(h/h_*)$. Finally $K_*<2K
 \end{proof}
 
 \begin{statement}[2: at zero temperature the price is the roof]
-Assume H1--H2. Let $m\to\infty$ and let $\tau_m\to0$ and $\epsilon_m\to0$.
+Assume H1--H2 and fix $f$ and $\rho$. Let $m\to\infty$, and let $\tau_m\to0$ and $\epsilon_m\to0$ be any sequences. Both equivalences hold for every continuous cost, constant ones included.
 \begin{enumerate}[label=(\alph*),leftmargin=2em]
 \item If $\rho$ has full rank, then
 \[
@@ -155,7 +155,7 @@ In general, with $o(1)\to0$, the price is at least $\roof_f(\rho)-\min f+2(d-1)\
 least $\roof_f(\rho)-\min f+\tau_m\ln\frac1{\epsilon_m}-o(1)$ in case (b).
 \end{statement}
 
-In particular every window $\epsilon_m\ge c/\sqrt m$ with $c>0$ is wide enough in case (a), whatever the rate of cooling. In case (b)
+In particular every window $\epsilon_m\ge e^{-cm}$ with $c>0$, and so every power of $m$, is wide enough in case (a), whatever the rate of cooling. In case (b)
 a power $\epsilon_m=m^{-a}$, $a>0$, is wide enough only if $\tau_m\ln m\to0$.
 
 \begin{proof}
@@ -263,7 +263,7 @@ $e^{-m\delta/\tau}$, and it is never less than $\inf_{\norm{\sigma-\rho}_2<\epsi
 \item Let $m\to\infty$, $\tau_m\to0$, $\epsilon_m\to0$ with the condition of Statement~2(a), or 2(b). Then for every $\delta>0$, with conditional
 probability tending to $1$ given $E$, the mean cost of the sample is within $\delta$ of $\roof_f(\rho)$, and for a given continuous $g$ the
 average $\frac1m\sum_jg(P_j)$ is within $\delta$ of the interval between the least and the largest value of $\int g\,\dd\mu$ over the optimal
-laws $\mu$ of $\roof_f(\rho)$. If the optimal law is unique, the average of $g$ over the sample tends to its average under that law.
+laws $\mu$ of $\roof_f(\rho)$. If the optimal law is unique, the average of $g$ over the sample tends to its average under that law, in probability given $E$.
 \end{enumerate}
 \end{statement}
 
@@ -312,7 +312,7 @@ has at most four atoms (\texttt{rb-analysis}, Statement~1, step~1), so rounding 
 add up to a vector $v=2m_\sigma+\sum_i[(k-2)p_i-n_i]u_i$ of length at most $K$. Two unit vectors add up to any vector of length at most $2$; for larger $K$ take one
 unit vector along $v$ and repeat with the rest, whose length is at most $K-1$.
 
-\emph{Statement~1.} (a) reads the same, and $\nu^{\otimes m}(E)\le m\epsilon/2$ when $m\epsilon\le1$, because the last point lies on an arc of half-width at
+\emph{Statement~1.} (a) reads the same, with $\epsilon\osc f/(1-\abs{m_\rho})$ as the loss from the window (a plane below $f$ that touches the roof at $m_\rho$ has slope at most $\osc f/(1-\abs{m_\rho})$), and $\nu^{\otimes m}(E)\le m\epsilon/2$ when $m\epsilon\le1$, because the last point lies on an arc of half-width at
 most $\arcsin(m\epsilon)\le\pi m\epsilon/2$. (b) For $m\ge2$ and $0<h<\min(\epsilon,\pi)$,
 $A\le\roof_f(m_\rho)-F_\tau+\frac5m\osc f+m_f^{\rm ang}(h)+\tau\ln\frac\pi h$. (c) For $\abs{m_\rho}<1$, $0<h\le1-\abs{m_\rho}$ and an integer $2\le K\le m$,
 \[
@@ -353,7 +353,7 @@ of Statements~1 and~3. Output, \texttt{runs/an-ldp/check.txt}:
 \begin{remark}[What is not established]
 (1) \emph{Windows that close too fast.} If $\frac{\tau_m}m\ln\frac1{\epsilon_m}\to c>0$ at full rank, Statement~2 gives only the lower bound
 $\roof_f(\rho)-\min f+2(d-1)c$. One expects $\roof_f(\rho)-\min f+(d^2-1)c$: states near $\rho$ have $d^2-1$ real coordinates, and a mean of many rays should
-have a bounded positive density in them. This is a sketch. The exact values for $f=0$ on the qubit approach $3c$ and not $2c$ (the price minus $J_\tau(\rho)$, divided by $\frac{\tau_m}m\ln\frac1{\epsilon_m}$, is $2.87$ at $m=128$).
+have a bounded positive density in them. This is a sketch. The exact values for $f=0$ on the qubit approach $3c$ and not $2c$ (the price minus $J_\tau(\rho)$, divided by $\frac{\tau_m}m\ln\frac1{\epsilon_m}$, is $2.87$ at $m=128$, computed in the run with the Bloch radius $\sqrt2\,\epsilon_m$ in place of $\epsilon_m$, which makes no difference in the limit).
 (2) \emph{Fixed temperature.} The window condition of Statement~3(b) is what Chebyshev's inequality needs; it is not claimed to be necessary, and
 steering as in Statement~1(c) should weaken it.
 (3) The bounds are explicit but not sharp at finite $m$: in the check the upper bounds exceed the price by far.
@@ -362,7 +362,7 @@ steering as in Statement~1(c) should weaken it.
 
 \begin{remark}[Rays drawn from a larger space]
 Statement~2(b) is this case, and it is proved. The limit is again $\roof_f(\rho)-\min f$, with the minimum over the rays of the larger space $U$: the roof does not see $U$, the
-normalisation does. The window must be wider, because every ray of the sample has to come close to $\supp\rho$, not only the mean. At a fixed temperature the price tends to $+\infty$ as
+normalisation does. The window must be wider, because the weight of the rays outside $\supp\rho$ is nonnegative and must be of order $\epsilon$ on average, so almost all rays, and not only their mean, have to come close to $\supp\rho$. At a fixed temperature the price tends to $+\infty$ as
 $\epsilon_m\to0$, by Statement~1(a) and step $\langle1\rangle3$ of Statement~2. This matches $\roof_\tau(\rho)=+\infty$ in \texttt{an-fieldfit}, Statement~1(iv). A
 real subset of the rays is a different matter: drawing from the circle gives the rebit roof, which can be larger than the qubit roof.
 \end{remark}
@@ -373,7 +373,7 @@ rate for sums of real random variables; the form in $\R^n$ is quoted as Theorem~
 \emph{Sanov's theorem} says that the empirical law of a sample from $Q$ is close to $\mu$ with probability about $e^{-mD(\mu\Vert Q)}$; it was read here only as
 quoted by L\'eonard (2014, Informal statement~6.2) and by Csisz\'ar. \emph{Csisz\'ar} (1984) proves for convex sets of laws the bound
 $\Pr\le e^{-m\inf D}$ at every $m$ (Theorem~1, Eq.~(2.16)), the relative-entropy bound for one member of the conditioned sample (Eq.~(2.19)), and the
-rate and the limiting conditional law for sample means of a statistic in a fixed convex set (Theorem~4, Eqs.~(2.34)--(2.36)). Applied to the statistic $P$ and
+rate and the limiting conditional law for sample means of a statistic in a fixed convex set (Theorem~4, Eqs.~(2.34)--(2.36)), together with (2.19) for sample means, Eq.~(2.37). (Theorem~4 is printed with ``support'' where Theorem~3, on which its proof rests, has ``convex hull of the support''; we need the second.). Applied to the statistic $P$ and
 the window, these are the first inequality of Statement~3(a), the bound behind 3(c), and the limit for a fixed window.
 \emph{De Keijzer, Ruibal Ortigueira, Tse, Visser and Kokkelmans} (arXiv:2511.22976v2, Corollary~B.3) state it for quantum states: pure states drawn
 independently from a law $\mu_0$ have mean near $\rho$ with rate $\min_{\mathcal M(\rho)}D(\mu\Vert\mu_0)$. With $\mu_0=q_\tau\nu$ this is $J_\tau(\rho)/\tau$, with $m\to\infty$
@@ -382,8 +382,7 @@ before $\epsilon\to0$.
 At zero temperature, \emph{Dupuis, Laschos and Ramanan} (arXiv:1511.06928v4, Theorem~2.9) prove a large deviation principle for the empirical law of $n$ particles with
 density $\propto e^{-\beta_nH_n}$ and $\beta_n/n\to\infty$: the entropy drops out and the rate is the energy minus its minimum. Without interaction and with
 $\beta_n=m/\tau_m$ this is our sample, and the rate is $\int f\,\dd\mu-\min f$. Minimising it over the laws of a given mean gives the roof. So
-the limit for a window kept fixed while $m\to\infty$, followed by $\epsilon\to0$, should follow from their theorem; we have not checked each of their hypotheses
-for rays. \emph{L\'eonard} (2012, Theorem~3.3) is the same passage in transport: the entropic (Schr\"odinger) problem with two fixed marginals, whose origin is the question what a
+the limit for a window kept fixed while $m\to\infty$, followed by $\epsilon\to0$, follows from their theorem. Their reference measure may be any $\sigma$-finite measure without atoms on a Euclidean space, here $\nu$ on the rays inside the Hermitian matrices, with $V=f$ on the rays, $+\infty$ elsewhere, and $W=0$. Their Assumption~A is immediate, C$'$1 holds with $\gamma(x)=\min f+\max(\norm x_2-1,0)$, and C2 holds by smearing a law over small caps. For a fixed window the concentration of the rare sample on the laws of least cost in the window follows in the same way. \emph{L\'eonard} (2012, Theorem~3.3) is the same passage in transport: the entropic (Schr\"odinger) problem with two fixed marginals, whose origin is the question what a
 rare sample looks like (his survey, 2014, Problem~6.1), tends to the Monge--Kantorovich problem as the fluctuations vanish. There the constraint is a
 pair of marginals, here it is a mean.
 
@@ -413,7 +412,7 @@ $f$ (it is $-\Lambda_\tau(0)$ in \texttt{an-fieldfit}).
 \end{remark}
 
 \begin{remark}[References fetched]
-{\raggedright In \texttt{refs/}: \texttt{csiszar-\allowbreak{}1984-\allowbreak{}sanov-\allowbreak{}conditional-\allowbreak{}limit} (Ann.\ Probab.\ 12, 768--793; a scan without text layer, pp.~768--776 read);
+{\raggedright In \texttt{refs/}: \texttt{csiszar-\allowbreak{}1984-\allowbreak{}sanov-\allowbreak{}conditional-\allowbreak{}limit} (Ann.\ Probab.\ 12, 768--793; a scan without text layer, pp.~768--777 and 789--791 read);
 \texttt{leonard-\allowbreak{}2012-\allowbreak{}schrodinger-\allowbreak{}to-\allowbreak{}monge-\allowbreak{}kantorovich-\allowbreak{}1011.2564} (Sections~1--4 in part, Theorems~3.3 and~4.3);
 \texttt{leonard-\allowbreak{}2014-\allowbreak{}schrodinger-\allowbreak{}survey-\allowbreak{}1308.0215} (Section~6);
 \texttt{cramer-\allowbreak{}1938-\allowbreak{}theoreme-\allowbreak{}limite-\allowbreak{}translation-\allowbreak{}1802.05988} (Theorem~6);
