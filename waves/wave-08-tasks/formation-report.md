@@ -1,32 +1,49 @@
-# Track `formation`: report
+# Track `formation`: report at the wind-up
 
-Orchestrator: Claude Opus 5.6. Started 2026-12-22. **Nothing is accepted yet.** Status words are those of `CLAUDE.md`.
+Orchestrator: Claude Opus 5.6. 2026-12-22, stopped at about 18:15 on the user's order. Status words are those of `CLAUDE.md`.
 
-## Found on the first day (all `draft`, hand proofs in `nodes/bk-steep.md`, no referee yet)
-1. **Speed limit.** Along any joint preparation the formation `e` obeys `e' <= 2 sqrt(Vhat(e))`. For `m = 2`: with `E_F = h(sin^2 theta)`, `|theta(rho) - theta(sigma)| <= arccos F`,
-   attained by pure states on the rebit circle at every distance. So for `m = 2` this is the exact modulus of continuity. For `m >= 3` the bound is exact at small distance if `m <= 46`.
-2. **Best constant.** `Lambda_m = min_c max_p 2 sqrt(sum p (ln 1/p - c)^2)` should be the best constant in every `m x n`, `n >= m` (the notes had this only for `m <= 46` or `n >= 2m`). For `m >= 47` this needs
-   inequality (C) of `src/bk-steep/SPEC.md`: numerical so far.
-3. **`E_C`.** `|E_C(rho) - E_C(sigma)| <= C(d) sin A` with a constant that depends only on `d`, and the same for `E_F(rho^n)/n` uniformly in `n`. New ingredients: a coupling by filters, and
-   `E Z^2 <= arccosh(d)^2` for the surprisal of `S(A|C)`. Operator statements tested numerically (`scratch/bk-steep/coupling.py`).
+## Accepted
+Nothing.
 
-4. **Trace norm.** `|E_C(rho) - E_C(sigma)| <= 2 arccosh(d) sqrt(eps(2-eps))` nats, no remainder (Winter's coupling and the arccosh bound); also `S(A|C)` with quantum `C` is Lipschitz in the angle.
-5. **Fraction.** Expected: paying a fraction `x` gives fidelity exactly `x` for pure states; for mixed states this needs a strong converse for the cost, which seems open in print.
+## Draft
+**`nodes/bk-steep.md`** (six statements, proofs written; round 1 by GPT-6.2 Sol was asked to hand in by 18:10; no completed review yet)
+1. Speed limit: `|T_m(E_F(rho)) - T_m(E_F(sigma))| <= arccos F`.
+2. For `m = 2`, with `E_F = h(sin^2 theta)`: `|theta(rho) - theta(sigma)| <= arccos F`, attained at every distance by pure states on the rebit circle. For `3 <= m <= 46` the bound of 1 is exact at small distance only.
+3. `|Delta E_F| <= Lambda_m sin A`, with `ln m < Lambda_m <= ln 2m` (nats).
+4. `Lambda_m` is the best constant for every `n >= m >= 2`.
+5. `|E_C(rho) - E_C(sigma)| <= C_d 2 sin(A/2)`, `C_d = 2(2+sqrt 2)(ln d + arccosh d)` nats, and the same for `E_F(rho^n)/n`, uniformly in `n`.
+6. `|E_C(rho) - E_C(sigma)| <= 2 arccosh(d) sqrt(eps(2-eps))` nats in trace norm.
 
-`nodes/bk-steep.md` is a complete draft. (A), (B), (C) are certified by both programs and agree (`test/bk-steep/`, 66 tests). So statement 2 above no longer rests on numerics; it still has no referee.
+Certificates: the one-variable inequalities (A), (B), (C) of `src/bk-steep/SPEC.md` are certified by `src/bk-steep/intervals/` and `src/bk-steep/exact/`, which share no code and agree (`test/bk-steep/`, 66 tests passed).
+Both rest on hand steps listed in their README files; I read these, a referee has not. The operator lemmas of 5 and 6 were tested in floating point only (`scratch/bk-steep/coupling.py`, `condent.py`).
 
-## Running
-- node `bk-coins` (author, Opus 5.6 xhigh): `nodes/bk-coins.md`.
-- review of `bk-steep`, round 1 (GPT-6.2 Sol xhigh): `reviews/bk-steep.md`.
+**`nodes/bk-coins.md`** (eight statements; no referee; its author has not reread it as a whole; its first paragraph lists what is missing)
+- Proofs written, no draft node used: coins count words; the gap `1/2 log N + O(1)`; every state is a mixture of pure states of one price; `c_n/n -> E_C`; `c_n <= n E_F + 1 + eps_n`.
+- Paying the fraction `x` of the cost gives fidelity tending to `x`: proof written for pure states and Schmidt spans. For other mixed states it is conditional on the draft `bk-density`, 1(b) and 3(c).
+- The upper bound of Statement 6 is conditional on `bk-steep`, 3.
 
-## Next, in this order
-1. Done: certificates in the node.
-2. Running: review of `bk-steep` by GPT-6.2 Sol (`reviews/bk-steep.md`); weakest places to look at: the filter lemma, step 4 of Statement 5, the reduction to two values, (C).
-3. Review of `bk-coins` by a fresh reviewer.
-4. `dag.md` rows of both nodes; proposed text for `BOOK.md` ("Formation has no steep places") in this file.
-5. For the lead: Statements 5 and 6 of `bk-steep` (the cost) could become a node of their own.
+## Failed or not reached
+- Winter's coupling gives only order `sqrt A` in the angle for `E_C`. The filter coupling replaced it.
+- For `m >= 3` at intermediate distance the exact modulus is not known. A linear program agrees with the pure states within its grid error of about 1e-2 (`scratch/bk-steep/modulus.py`): numerical.
+- `C_d` in Statement 5 is not sharp. The best constant for `E_C` was not found.
 
-## For other tracks (draft results, not refereed)
-- `density`, `lean-density`: `bk-steep`, Statement 5: `|E_F(rho^n) - E_F(sigma^n)| <= n C_d 2 sin(A/2)` for every `n`, with `C_d` depending only on `d = min(dim A, dim B)` of one pair. Proof by a coupling
-  `T` with `T T+ <= rho`, `T+ T <= sigma`, `|T - sqrt(sigma)|_2 <= (2 + sqrt 2) 2 sin(A/2)`, and `E cosh Y <= d` for the surprisal `Y` of `S(A|C)`. It may replace "continuity of `E_F` per pair" where one copy is exchanged at a time.
-- `prior`: we did not find in print a bound for `E_C` linear in the angle, nor the speed limit (Statement 1), nor the best constant (Statement 4). Worth a search.
+## Next step for a successor, in this order
+1. A complete review of `bk-steep`, then of `bk-coins`, one fresh reviewer each. Weakest places in `bk-steep`: the lemma on filters, step 4 of Statement 5, the reduction to two values, the hand steps of (C). In `bk-coins`: 5(b) and 7, whose constants have no numerical check.
+2. Does Theorem 5 of Parentin and Ganardi, arXiv:2612.27193 (the same number `x`, with a catalyst) imply Statement 8 of `bk-coins`? Not checked. Until then do not call Statement 8 new.
+3. Reread `bk-coins` as a whole and run the house renderer on both nodes (not done).
+4. The nodes cite scripts in `scratch/bk-steep/` and `scratch/bk-coins/`, which are untracked. Move the ones worth keeping to `src/`.
+5. Perhaps give Statements 5 and 6 of `bk-steep` a node of their own.
+
+## For other tracks
+- `density`, `lean-density`: Statement 5 of `bk-steep` is linear in the angle for every `n`, with a constant that depends only on `d` of one pair. Draft.
+- `prior`: we did not find Statements 1, 2, 4, 5 of `bk-steep` in print; the search was short. The exchange of one copy at a time, with Winter's modulus, is in arXiv:2612.29274, proof of Theorem 11, after Eq. (85).
+- Code: in mpmath, `mpf(x.a)` rounds an interval endpoint to nearest, not outward. Program 1 had this and it was fixed; other `iv` code of the repo was not checked.
+
+## Proposed text for `BOOK.md`, section "Formation has no steep places" (all of it `draft`)
+> Let `cos A` be the root fidelity of two states of an `m x n` system, `m <= n`. Then `|E_F(rho) - E_F(sigma)| <= Lambda_m sin A`, where `Lambda_m = min_c max_p 2 (sum_i p_i (ln(1/p_i) - c)^2)^(1/2)` nats and `ln m < Lambda_m <= ln 2m`. No smaller constant works, for any `n >= m`.
+> For a qubit and any partner write `E_F = h(sin^2 theta)` with `0 <= theta <= pi/4`. Then `|theta(rho) - theta(sigma)| <= A`, and pure states on the rebit circle attain this at every distance.
+> The cost obeys `|E_C(rho) - E_C(sigma)| <= C_d 2 sin(A/2)` with `C_d = 2(2+sqrt 2)(ln d + arccosh d)` nats, `d = m`. This constant is not the best one.
+> Status: draft (`bk-steep`). One-variable inequalities certified by two programs; hand proofs not refereed.
+
+And for the section on copies:
+> `rho^{⊗n}` is a mixture of pure states that all have the same entanglement `c_n`, with `c_n <= n E_F(rho) + 1 + eps_n`, `eps_n -> 0`, and `c_n/n -> E_C(rho)`. Who pays only the fraction `x` of the cost reaches a fidelity that tends to `x`; this is proved in draft for pure states and for states on a Schmidt span, and otherwise given `bk-density`. Status: draft (`bk-coins`), not refereed.
