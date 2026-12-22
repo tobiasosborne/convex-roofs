@@ -18,25 +18,27 @@ Lemmas: `cov_apply`, `cov_eq_mul`, `cov_col`, `cov_posSemidef`, `cov_comp_equiv`
 `isCost_normSq`, `isCost_expval`, `continuous_normSq`, `continuous_expval`, `IsCost.map_zero`, `IsCost.exists_bound`,
 `roof_le_of_bound` and `roof_le` (upper bound from one preparation, labels in any finite type), `le_roof` (lower bound), `exists_cost_lt`.
 
-## State (2026-12-22, 18:00)
+## State at the wind-up (2026-12-22, 18:10)
 
-All files landed, gate clean, axioms `propext`, `Classical.choice`, `Quot.sound` only. Statements in words: `nodes/ln-core.md`.
+All files are landed, `gate` clean, axioms of the main theorems `propext`, `Classical.choice`, `Quot.sound` only. Statements in words: `nodes/ln-core.md`. Nothing is half done.
 
-| File | Main theorems | State |
+| File | Main theorems | Lean statement reviewed (Sol, round 1) |
 |---|---|---|
-| `Basic.lean` | `cov`, `IsCost`, `roof` | landed |
-| `Core/Roof.lean` | `exists_mulVec_eq_of_cov_eq`, `roof_mul_mul_conjTranspose`, `convexOn_roof`, `roof_vecMulVec`, `le_roof_of_subadditive` | landed |
-| `Core/Attained.lean` | `exists_optimal` (at most `r^2` members), `continuousOn_roof` | landed |
-| `Core/EqualMeans.lean` | `convex_numericalRange`, `exists_unitary_diag_eq_zero`, `exists_mixture_equal_means` | landed |
-| `Core/Duality.lean` | `exists_lt_re_trace_mul`, `isLUB_roof`, `exists_re_trace_mul_eq_roof` (positive definite), `sum_eq_roof_iff` | landed |
-| `Core/Pairing.lean` | `isGreatest_rootFid`, `exists_partner`, `isGreatest_rootFid_sq_div_roof` | landed |
-| `Core/Brouwer.lean` | `brouwer_closedBall` (plane) | landed |
-| `Core/Crossings.lean` | `exists_small_shift_no_crossing`, `ae_no_crossing` | landed |
-| `Core/TwoCosts.lean` | `exists_cov_eq_two_costs`, no topological hypothesis | landed |
-| `Core/Mixtures.lean` | `roof_eq_sInf_mixtures` (the usual definition), `exists_mixture_two_costs` | landed |
-| `Core/Lipschitz.lean` | `abs(R_F(rho) - R_F(sigma)) <= Lambda sin A` | delegated, running |
+| `Basic.lean` | `cov`, `IsCost`, `roof` | yes |
+| `Core/Roof.lean` | `exists_mulVec_eq_of_cov_eq`, `roof_mul_mul_conjTranspose`, `convexOn_roof`, `roof_vecMulVec`, `le_roof_of_subadditive` | yes |
+| `Core/Attained.lean` | `exists_optimal` (at most `r^2` members), `continuousOn_roof` | yes |
+| `Core/EqualMeans.lean` | `convex_numericalRange`, `exists_unitary_diag_eq_zero`, `exists_mixture_equal_means` | yes |
+| `Core/Duality.lean` | `exists_lt_re_trace_mul`, `isLUB_roof`, `exists_re_trace_mul_eq_roof` (positive definite), `sum_eq_roof_iff` | yes |
+| `Core/Pairing.lean` | `isGreatest_rootFid`, `exists_partner`, `isGreatest_rootFid_sq_div_roof` | yes |
+| `Core/Brouwer.lean` | `brouwer_closedBall` (plane) | yes |
+| `Core/Crossings.lean` | `exists_small_shift_no_crossing`, `ae_no_crossing` | yes |
+| `Core/TwoCosts.lean` | `exists_cov_eq_two_costs`, no topological hypothesis | yes |
+| `Core/Mixtures.lean` | `roof_eq_sInf_mixtures` (the usual definition), `exists_mixture_two_costs` | yes |
+| `Core/ThreeCosts.lean` | `no_three_costs` | yes, briefly |
+| `Core/Lipschitz.lean` | `abs_roof_sub_roof_le`, `abs_roof_sub_roof_le_of_fderiv`, `sub_le_mul_sin` | **no** |
 
-Review: `reviews/ln-core.md`, being asked for. `nodes/ln-core.md` is a draft until then.
+**Review.** `reviews/ln-core.md`, round 1, GPT-6.2 Sol: FIX NEEDED. No Lean statement was found wrong. The two blockers and two major issues are about the text of the node (nonempty index set and positive `sigma` in Statement 11; the dual on the circle
+is a supremum on the rim, not a maximum; Euclidean length; estimates in the proof of Statement 8). All are repaired in `nodes/ln-core.md`, and no reader has seen the repairs. So the node is `draft`, not `accepted`.
 
 Rule for names: helper lemmas that another track may also need (`expval_add`, `isCompact_normSq_eq_one`, ...) are `private` in our files, so nothing clashes.
 **Clash between the two other tracks:** `ConvexRoofs.site`, `site_add`, `site_smul`, `density`, `trace_proj` are defined both in `Urns/Symmetric.lean` and in `Density/Sites.lean`.
@@ -53,6 +55,10 @@ Proved in Lean (`exists_cov_eq_two_costs`). It needs neither the connectedness o
 
 The number of costs is the codimension of degeneracy less one: 1 for real symmetric, 2 for complex Hermitian, 4 for quaternionic matrices (codimensions 2, 3, 5). Only the complex case is formalised. The number of members in Lean is at most `r^2`.
 
-## Next steps
+## Next steps for a successor
 
-Review; then the slope formula, "What a roof is" and "Sticks" (BOOK Sections 5, 9, 10) would be the natural continuation. They are not in the task.
+1. Round 2 of the review of `nodes/ln-core.md`: the repairs, and Statement 12 against `Core/Lipschitz.lean`. If it says ACCEPT, the row in `dag.md` becomes `accepted`.
+2. For the bound on `E_F` ("Formation has no steep places"): `Core/Lipschitz.lean` asks for a tangent from above of length at most `Lambda` at unit vectors. `entanglement_le_tangent` in `Density/EntropyTangent.lean` gives the tangent, also at vanishing Schmidt
+   coefficients (tried in `scratch/ln-core/lipschitz/Use.lean`, untracked). Missing is the bound on its length: `normSq (entropyTangent psi) <= Lambda^2`, or the same for the entropy less a constant `c`.
+3. Not in the task, natural next: the slope formula (BOOK Section 5), "What a roof is" and "Sticks" (Sections 10, 9), costs with the value infinity in Statement 11.
+4. One small file of shared lemmas (`expval_add`, `expval_sub`, `continuous_expval_prod`, `isCompact_normSq_eq_one`) would remove the private copies in three tracks.
