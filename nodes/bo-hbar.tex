@@ -2,7 +2,7 @@
   {Dictionary entries on pure states, distance, mode operators, counting notation $(N)_k$,
   condensate, symbol, second quantisation, variance, lift of a measure, Hessian at a contact (its
   chart), Toeplitz operator and Berezin transform, and effective Planck constant. Node \texttt{fd-fock}
-  for the symbols only. Literature, read locally: Lieb--Solovej 2015, \S2 and eq.~(10); Lieb--Solovej
+  for the symbols only. Literature, read locally: Lieb--Solovej 2015, \S\S2 and~5, eq.~(10); Lieb--Solovej
   2012, eq.~(2) and Appendix~A; Nam--Seiringer 2015, eqs.~(7)--(8) and the three identities after (8).
   For the paragraphs on the circle and on the sphere: dictionary, ``The rebit'' and ``The qubit'';
   \texttt{rb-bosons}, H1 and Statement~1; \texttt{rb-symplectic}, Statement~1}
@@ -380,7 +380,7 @@ e^{\varsigma^2/(2N)}N^{-2}\E[(J)_M(\varsigma^4/16+(J(J-1))^2/4)]$;
 $\norm{a^m(1-\Phi_M)\psi}^2\le\sum_j(j)_M(Mj/N)^2\psi_j^2\le e^{\varsigma^2/(2N)}M^2N^{-2}\E[(J)_MJ^2]$, with
 $J=J_\varsigma$. Since $x-x_0=a^m(\Phi_M-1)\psi+a^m(\psi-\psi^\infty)$,
 $\norm{x-x_0}\le e^{\varsigma^2/(4N)}\Xi_M(\varsigma)/N$; likewise $\norm{y-y_0}\le e^{\varsigma'^2/(4N)}\Xi_L(\varsigma')/N$.
-Finally $|\ip{\alpha_v}{\alpha_{v'}}|^2=e^{-\varsigma-\varsigma'+2\operatorname{Re}\ip v{v'}}=e^{-\norm{v-v'}^2}$. The two
+Finally, the bound at $m=n=0$ gives convergence of the inner product, hence of its squared modulus, and $|\ip{\alpha_v}{\alpha_{v'}}|^2=e^{-\varsigma-\varsigma'+2\operatorname{Re}\ip v{v'}}=e^{-\norm{v-v'}^2}$. The two
 vanishing cases: for $v=v'=0$ both states are the vacuum (item 1), so both sides are $0$ for $M+L\ge1$ and
 $1$ for $m=n=0$; for $m=n=0$ and $v=v'$ both sides equal $1$. One lowering operator: by Statement~2 the
 mean of $\tilde a_k=\sqrt N\,\dG(\ket{z_*}\bra{e_k})/N$ in a condensate is
@@ -485,7 +485,7 @@ the contraction to an oscillator is treated only here.
 \begin{remark}[What is known and what is new]
 Nothing in this node is a new theorem. The condensates $z^{\otimes N}$ are the coherent states of the
 symmetric representations of the unitary group, with resolution of the identity
-$D_N\int\ket{z;N}\bra{z;N}\dd\nu=I$ (Lieb--Solovej 2015, \S2 and eq.~(10), whose $N$, $M$ are our $r$,
+$D_N\int\ket{z;N}\bra{z;N}\dd\nu=I$ (Lieb--Solovej 2015, \S\S2 and~5, eq.~(10), whose $N$, $M$ are our $r$,
 $N$; for a qubit, the Bloch coherent states with the factor $(2J+1)/4\pi$, $2J=N$, of Lieb--Solovej
 2012, eq.~(2)). Lieb--Solovej 2012, Appendix~A, shows for one transverse mode that Bloch coherent states
 with parameter rescaled by $(2/J)^{1/2}$ converge to Glauber coherent states, in the matrix elements of
@@ -588,7 +588,7 @@ Each symbol below was chosen to avoid an existing entry; the clash it avoids is 
 
 \paragraph{References used (all read locally).}
 E.~H.~Lieb, J.~P.~Solovej, \emph{Proof of the Wehrl-type entropy conjecture for symmetric SU(N)
-coherent states}, arXiv:1506.07633 (\texttt{refs/lieb-2015-wehrl-1506.07633/}): \S2, eq.~(10).
+coherent states}, arXiv:1506.07633 (\texttt{refs/lieb-2015-wehrl-1506.07633/}): \S\S2 and~5, eq.~(10).
 E.~H.~Lieb, J.~P.~Solovej, \emph{Proof of an entropy conjecture for Bloch coherent spin states and its
 generalizations}, arXiv:1208.3632 (\texttt{refs/lieb-2012-bloch-coherent-1208.3632/}): eq.~(2), Appendix~A.
 P.~T.~Nam, R.~Seiringer, \emph{Collective excitations of Bose gases in the mean-field regime}, Arch.\

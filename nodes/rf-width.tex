@@ -341,14 +341,14 @@ more than $10^{-6}$. Its output,
     \input{../../runs/rf-width/circle.txt}}}
 \par\endgroup
 \noindent The width is $2$ at every sampled point of the hexagon and falls off outside it, to $0.784$ at
-$\abs m=0.9$ on the real axis, where the lower bound $1-\abs m$ gives $0.1$ and the middle bound $0.4$.
+$\abs m=0.9$ on the real axis, where the lower bound $1-\abs m$ gives $0.1$ and the grid middle bound $0.4$.
 Outside the hexagon both bounds fall well below the width: the single number $a_f$ does not determine $w_f$.
 There is no separate paragraph on the sphere: the qubit is H1 with $r=2$, and the examples above the
 circle paragraph are already on the sphere. Two sphere nodes give more. For $f=n_z^2$, \texttt{rb-beyond},
 Statement~1, applied to $f$ and to $-f$, gives both roofs at every Bloch vector $\mathbf r$, from the least and
 the largest eigenvalue of the quadratic form ($0$ and $1$): $\roof_f=r_z^2$, $-\roof_{-f}=r_z^2+1-\abs{\mathbf r}^2$, so
 $w_f(\mathbf r)=1-\abs{\mathbf r}^2$. For a cost of degree at most three, such as the cost $n_xn_z+\tfrac12n_y^3$ of the
-Check, \texttt{qb-moments}, Statement~2, gives both roofs exactly by one three-copy programme; this node
+Check, \texttt{qb-moments}, Statement~2, gives each of the two roofs exactly by its own three-copy programme (apply it to $f$ and to $-f$); this node
 does not use it.
 
 \begin{remark}[What is and is not established]
@@ -407,7 +407,7 @@ writes only to the untracked folder \texttt{scratch/rf-width/check-output/}), wo
 regular grid of rays: heights $z=-1+0.01k$ ($k=0,\dots,200$) times $64$ equally spaced azimuths. For
 three costs (the squared height $y_Z^2$, the bump $f_{0.2}$ at the south pole, and the non-symmetric
 $f=n_xn_z+\tfrac12n_y^3$) it computes $a_f$ on the grid by a linear programme, a lower bound
-$a_{\rm grid}\le a_f$, and a certified upper bound $a_{\rm cert}$: for the grid-optimal residual $g$, its
+$a_{\rm grid}\le a_f$, and a covering upper bound $a_{\rm cert}$ (``cert'' means proved by covering, up to rounding; it is not exact arithmetic): for the grid-optimal residual $g$, its
 extremes on a second, finer set of rays (Bloch angles $\theta_i=\pi i/4000$, $\phi_j=2\pi j/8000$), which comes
 within geodesic distance $h=\pi/4000$ of every ray, widened by $h$ times a Lipschitz bound for $g$ (the
 gradient bound $2$, $1/(2\delta)$ or $\tfrac32$ of the cost, plus the length of the Bloch vector of the
