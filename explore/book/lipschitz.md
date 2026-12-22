@@ -5,6 +5,11 @@ Notes, 22 December 2026. Nothing here is accepted. Unless marked otherwise every
 F(ρ,σ) = tr|√ρ√σ| is the root fidelity, and P(ρ,σ) = √(1 − F²), the sine of the angle arccos F. On pure
 states P is √(1 − |⟨ψ|φ⟩|²). The systems are m × n with m ≤ n. ln is natural, log₂ gives bits.
 
+**Added 16:36.** The floating-point evaluations under "One bit" (m = 2 to 74, and part (b) for m >= 75) have been replaced by
+interval arithmetic: `lipschitz_interval.py` in this directory, 3217 and 129 intervals, all certified, with a control that must fail and does.
+So the constant log₂ m + 1 now rests on the hand reduction below and on that computation. Other values in this file are still floating point.
+Prior work: `prior-work-B.md`, Section 1. Wilde's bound (arXiv:1909.01755, Corollary 2) is δ log₂(m−1) + h₂(δ), and it is better than ours at large distance.
+
 ## Theorem
 
 **Statement.** For all states of an m × n system, 2 ≤ m ≤ n,

@@ -128,7 +128,9 @@ The minimum over unit vectors is taken on a grid.
 - `only.py`, Theorem 2, the family above. Particle on a circle, violation divided by `h^4`, at `h = 0.05`, against `(4c^2/b - 3d)/72`: `x^4` at `a = 1`: `1.6640` against `1.6667`; `e^x`: `0.0139` against `0.0139`;
   `|x|^3` at 1: `0.3336` against `0.3333`; `cosh` at 2: `0.0375` against `0.0375`.
   Actual bosons, `h = 0.8`: `x^4`, `N = 328`: `36.6937` against `min f = 36.8832`; `|x|^3`, `N = 556`: `23.4576` against `23.5200`.
-  ONLY2_LINE
+  `only2.py`: over a coarse grid of `h` and tilt, `x^4` first fails at `N = 80` (not at 40 or 60).
+  `expo.py`: `e^x`, `h = 0.8`: no failure at `N = 800`; at `N = 2000` the bosons have `13.99498` against `min f = 13.99804`. (`J_x` cut at `|m| <= 20` and `26`, same digits. The `exp`
+  part of `only2.py`, and the `exp` and `cosh` finite-`N` lines of `only.py`, are spoiled by rounding, truncation or too small an `N`, and are not used.)
 - `cubic.py`: an earlier family with squares and the cubic hinge `(x)_+^3`, `N = 240`: bosons `21.1668`, `min f = 21.3120`.
 - `two.py`: the identity in Theorem 3 to `3e-15` for 400 random cases, `r = 2..5`.
 - `signs.py`, `signs2.py`: for `N = 2` the coin toss gave no violation for the cubic hinge, `(x-c)^4` and exponentials (`r = 2, 3, 4`, random and local searches; for the qubit cubic hinge also a grid). It fails for

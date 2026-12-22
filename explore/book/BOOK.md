@@ -1,9 +1,9 @@
 ---
 title: "Short proofs about convex roofs"
-subtitle: "One definition and nine theorems, with short proofs"
+subtitle: "One definition and a dozen theorems, with short proofs"
 pagetitle: "Short proofs about roofs"
 docnumber: "CR 11"
-version: "0.3"
+version: "0.4"
 date: "2026-12-22 (notes; nothing here is accepted)"
 ---
 
@@ -125,6 +125,16 @@ with $\mathbb E\langle A\rangle_\Psi^2\le\langle\bar A^2\rangle_G$ for all obser
 $A\mapsto\langle\bar A^2\rangle_G$ were outside, a linear functional would separate it. That functional is bounded below on the
 nonnegative forms, so it is nonnegative there and has the form $q\mapsto\sum_kq(A_k)$. This contradicts the theorem for $\sum_k\langle A_k\rangle^2$. ∎
 
+**Only squares.** *Let $\varphi$ be convex on the line and grow at most exponentially. Suppose no bosons, in any number, get below the roof
+of $\sum_k\varphi(\langle A_k\rangle)$ when $\langle\bar A_k^2\rangle$ is replaced by $\langle\varphi(\bar A_k)\rangle$, for all finite families of
+qubit observables. Then $\varphi$ is quadratic.*
+
+*Idea of the proof* (`urns.md`, Theorem 2; two limits there are only outlined). Near $J_x=0$ a large spin is a particle on a circle. A
+suitable family $A_k$ is constant along the circle for condensates, but the bosons see a small potential $\cos\theta$, left over because
+position and momentum do not commute, and a particle on a circle always gains energy from it. Working this out gives
+$3\varphi''\varphi''''\ge4(\varphi''')^2$, which says that $(\varphi'')^{-1/3}$ is concave. A positive concave function on the whole line is
+constant. ∎
+
 *Sharp.* One qubit, $N$ even, $f=\langle Z\rangle^2$, $\rho=1/2$: an urn with $N/2$ balls of each colour. With replacement the mean product is
 $0$, the roof. Without, it is $-1/(N-1)$.
 
@@ -196,10 +206,7 @@ $\sigma\mapsto\operatorname{tr}H\sigma$ at $\rho$ along $\sigma=LL^\dagger$, $\r
 
 Let $\sin A=\sqrt{1-\operatorname{Fid}(\rho,\sigma)}$, and let the systems be $m\times n$ with $m\le n$.
 
-**Theorem.** $|E_F(\rho)-E_F(\sigma)|\le(\log_2m+2/\ln2)\,\sin A$ *bits, and for $m\ge2$ the constant $\log_2m$ is not enough.*
-
-*Numerical.* The constant $\log_2m+1$ also suffices; this uses floating-point values of explicit functions of one variable
-(`lipschitz.md`). By hand we have $2/\ln2=2.89$.
+**Theorem.** *For $m\ge2$,* $|E_F(\rho)-E_F(\sigma)|\le(\log_2m+1)\,\sin A$ *bits, and the constant $\log_2m$ is not enough.*
 
 *Proof.* Let $G(\psi)=\|\psi\|^2(S(p)-c)$, with $p$ the Schmidt probabilities of $\psi$, $S$ in nats and $c$ a constant. Its gradient has
 length at most $\Lambda\|\psi\|$, $\Lambda=\max_p2\big(\sum_ip_i(\ln\tfrac1{p_i}-c)^2\big)^{1/2}$.
@@ -208,15 +215,18 @@ unit vectors at angle $A$. Follow the great circle from one to the other and let
 homogeneous of degree two, its gradient has component $2g$ along the vector and $g'$ along the motion, so
 $$g'^2+4g^2\le\Lambda^2 .$$
 So $2g/\Lambda$ is the sine of an angle that turns with speed at most $2$. After the arc $A$, $g$ has changed by at most
-$\Lambda\sin A$. For $c=\tfrac12\ln m-1$ an elementary inequality gives $\Lambda\le\ln m+2$ (`lipschitz.md`).
+$\Lambda\sin A$. It remains to
+choose $c$. With $c=\tfrac12\ln m-1$ an elementary inequality gives $\Lambda\le\ln m+2$, that is the constant $\log_2m+2.89$. The better choice of $c$ gives
+$\Lambda\le\ln m+\ln2$. For this the greatest value over $p$ is reduced by hand to one variable, by hand to finitely many cases, and these are
+checked with interval arithmetic (`lipschitz.md`, `lipschitz_interval.py`, 11 seconds).
 *Not enough.* Between nearby pure states with the same Schmidt bases the slope of $E_F$ reaches
 $2\max_p(\operatorname{Var}_p\ln\tfrac1p)^{1/2}$ nats, which exceeds $\ln m$ for every $m\ge2$ (`lipschitz.md`). ∎
 
 *Two qubits.* The exact constant is $1.9123$ bits, twice the maximum of $z/\cosh z$, in bits.
 
 *Known.* The best uniform bound we found is Wilde's (arXiv:1909.01755, Corollary 2): $\delta\log_2(m-1)+h(\delta)$, where $\delta$ may be
-read as $\sin A$. It is better than ours at large distance. With the constant proved here, ours is smaller only up to
-$\sin A=0.17,\,0.28,\,0.31$ for $m=2,10,1000$; with $\log_2m+1$, up to $0.50,\,0.73,\,0.77$. A bound without remainder, proportional
+read as $\sin A$. It is better than ours at large distance; ours is smaller up to $\sin A=0.50,\,0.73,\,0.77$ for
+$m=2,10,1000$. A bound without remainder, proportional
 to the angle and also proved along a great circle, is in Liu, Kanitschar, Arqand and Tan (arXiv:2210.04874, Theorem 1) for a conditional
 entropy. It gives one for $E_F$ with $2\log_2m$ in place of our constant, for $m\ge5$.
 
@@ -284,16 +294,15 @@ version.
 - *The best quadratic form below the cost always exists.* It can fail at states without full rank.
 - *Section 3 for all convex functions, $\sum_k\varphi_k(\langle A_k\rangle)$, instead of squares.* It passed about 2,600 random tests and is
   false. Take two bosons on a qubit in the state $(|{+}{-}\rangle+|{-}{+}\rangle)/\sqrt2$, the four observables $tX\pm Y$, $tX\pm Z$ and
-  $\varphi=|\cdot|$. With replacement the mean cost is $4/\sqrt{1+t^2}$, which is small for large $t$. The roof is $2$ (`urns.md`). For at most
-  two observables it is true, by Section 2 and Jensen's inequality.
+  $\varphi=|\cdot|$. With replacement the mean cost is $4/\sqrt{1+t^2}$, which is small for large $t$. The roof is $2$ (`urns.md`). Small numbers of
+  bosons mislead: for $\varphi=x^4$ the first failure we found is at $N=80$, for $e^x$ at $N=2000$. For at most two observables it is
+  true for every convex $\varphi$, by Section 2 and Jensen's inequality.
 - *Every average between the convex and the concave roof is reached with $r$ states.* Not for the cost $xyz$ at the centre of the Bloch ball.
 - *A random Gaussian preparation is within a constant factor of the best.* It can be infinitely worse. Against the
   dearest preparation, for costs $|\psi^{T}T\psi|$ and rank $r$, the sharp factor is $\int_0^{\pi/2}\sin^r t\,dt$ (`hunt.md`).
 
 ## Open
 
-- In Section 3, let $\varphi$ be convex with $\varphi''$ convex, for example $e^x$ or $x^4$. Does the second inequality hold for
-  $\sum_k\varphi(\langle A_k\rangle)$? If it holds for all $N$ and all observables, then $\varphi''$ must be convex (`urns.md`).
-
+- In Section 3, which convex functions work at a fixed number of bosons, and how large is the error for the others?
 - Section 2 with $r$ states: known for $r=2$; a sketch for $r=3$; no counterexample in 130 random cases.
 - Prior work: Crabb and Jaworowski (2009) for Section 2; one search only for the slope formula of Section 5.

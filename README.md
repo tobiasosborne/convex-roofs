@@ -58,7 +58,7 @@ here has been refereed by a person. Counted from the status cells of `dag.md`: 6
 | [`print/out/manycopy-paper.pdf`](print/out/manycopy-paper.pdf) | Many copies read as a ladder of sites: mean field, where it fails, how stable it is |
 | [`print/out/rebit-paper.pdf`](print/out/rebit-paper.pdf) | The rebit in full, every statement tied to its node |
 | [`print/out/artifacts/`](print/out/artifacts/) | Single-file HTML to open in a browser: `rebit-site.html` (front page, with the film), `rebit-roof.html`, `rebit-bosons.html`, `rebit-cooling.html` (interactive), `rebit-summary.html`, `rebit-paper.html`, `algorithm-summary.html`, `manycopy-explainer.html` (interactive), `manycopy-paper.html` |
-| [`print/out/book-notes.pdf`](print/out/book-notes.pdf) | Short proofs about convex roofs (22 December 2026): one definition and nine theorems. Notes; nothing in it is accepted |
+| [`print/out/book-notes.pdf`](print/out/book-notes.pdf) | Short proofs about convex roofs (22 December 2026): one definition and a dozen theorems. Notes; nothing in it is accepted |
 | [`print/out/rebit-film.mp4`](print/out/rebit-film.mp4) | The film |
 | [`summary/summary.pdf`](summary/summary.pdf) | The state of the whole project in plain language, and what is already known |
 | [`explore/prior-art/LEDGER.md`](explore/prior-art/LEDGER.md) | What of the synthesis is already in print, by six readers and the advisor's check; the readers' reports beside it |
