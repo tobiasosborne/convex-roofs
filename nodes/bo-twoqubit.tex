@@ -3,13 +3,13 @@
   minima; \texttt{bo-schur}, Statement~1; \texttt{bo-formation}, Statement~1, ``Why $d_A\le d_B$ is no loss'' and
   ``Two-qubit check'' (the type $(N-j,j)$ is total spin $N/2-j$); \texttt{bo-twobody}, Statement~2;
   \texttt{rf-flat}, Statements~1--2 (Wootters' formula, \texttt{in-wootters});
-  for the comparison of rates \texttt{bo-rate}, Statement~1; for the circle \texttt{rb-formation}, Statements~1 and~3}
+  for comparison \texttt{bo-rate}, Statement~1 with step $\langle1\rangle4$, and \texttt{rb-bosons}, Statement~9; for the circle \texttt{rb-formation}, Statements~1 and~3}
 
 Two pairs of qubits, each pair shared by Alice and Bob, are in the same pure state with $2\times2$ coefficient
 matrix $Z$. How likely is it that Alice's two halves form a singlet, the antisymmetric state
 $(\ket{01}-\ket{10})/\sqrt2$? The answer is $|\det Z|^2=c^2/4$, with $c$ the concurrence, and then Bob's halves form a singlet
 too. For two qubits the entropy of a pure state is a function of $c$ alone. This node shows that the same is true of the
-$N$-boson observable $M_N$ that replaces the entropy: it is a function of the number of singlet pairs. It then says in what
+$N$-boson observable $M_N$ that replaces the entropy: it is a function of one operator, the sum over all pairs of the projector onto a singlet of Alice's halves. It then says in what
 sense formation is the least energy of that one interaction, and where this stops being true.
 
 \paragraph{What is already there.} The value $\log_2f_j$ of $NM_N$ on the sector $(N-j,j)$, with
@@ -18,8 +18,10 @@ $f_j=\binom Nj-\binom N{j-1}$, is the definition of $M_N$ (\texttt{bo-schur}). T
 $c_{N,n}=\sum_{j\le\min(n,N-n)}f_j\log_2f_j/\binom Nn$, and the field $\dG(X)$ joins neighbours with entry $\sqrt{(n+1)(N-n)}$: this is
 \texttt{bo-formation}, ``Two-qubit check'', and \texttt{rb-formation}, Statement~3 (there $b_n=c_{N,n}/N$). So the tridiagonal
 problem of the session is accepted and is not proved again here. Wootters' formula with all optimal ensembles is \texttt{rf-flat}.
-\texttt{sh-series} gives, for each cut of the entropy series, a finite-body operator that is scalar on the sectors. New here are the pair operator, $M_N$ as an
-explicit function of it, and the comparison of the two level problems.
+\texttt{sh-series} gives, for each cut of the entropy series, a finite-body operator that is scalar on the sectors. That $\frac1N\log_2f^\lambda$ is the entropy of $\lambda/N$ up to order $\log N/N$ is \texttt{bo-rate}, Statement~1, step
+$\langle1\rangle4$, for every $d_A$ (and, at each occupation, \texttt{rb-bosons}, Statement~9); for a qubit it is
+$h_2(j/N)-\frac1N\log_2f_j\le\frac2N\log_2(N+2)$. New here are the pair operator, $M_N$ as an explicit function of it,
+the form of that comparison with $N+1$ in place of $N$, in which the difference is never negative, and the comparison of the two level problems.
 
 \hyp{H1}{$A=B=\C^2$, $N\ge1$. The bosons are whole pairs, with modes $a_{ij}$ for $\ket i_A\ket j_B$. The \emph{pair annihilator} is
 $D=a_{00}a_{11}-a_{01}a_{10}$. $Q_j$ projects onto the part of $\Sym^N(A\otimes B)$ where Alice's halves have
@@ -28,12 +30,14 @@ type $(N-j,j)$, $0\le j\le N/2$. $F(c)=h_2\big(\tfrac{1-\sqrt{1-c^2}}2\big)$ for
 The least pair energy at density $\rho$ is
 \[ t_N(\rho)=\min_{\Gamma\text{ on }\Sym^NV,\ \Gamma^{(1)}=\rho}\ \frac{4\Tr(D^\dagger D\,\Gamma)}{N(N-1)} . \]}
 
-\begin{statement}[1. The yield is a function of the number of singlet pairs]
+\begin{statement}[1. The yield is a function of one pair operator]
 Under \usehyp{H1}, on $\Sym^N(A\otimes B)$, let $S_{ik}$ be the operator that exchanges Alice's halves of pairs $i$ and $k$ and $J_A$ her total spin. Then
 \begin{equation}\label{eq:btq-pair}
  D^\dagger D=\sum_{i<k}(I-S_{ik})=\tfrac N2\big(\tfrac N2+1\big)-J_A^2=\sum_jj(N-j+1)\,Q_j .
 \end{equation}
-So $\tfrac12D^\dagger D$ counts the pairs of bosons whose Alice halves form a singlet; these are the pairs whose Bob halves do.
+So $\tfrac12D^\dagger D=\sum_{i<k}\tfrac12(I-S_{ik})$ is the sum over pairs of the projector onto a singlet of Alice's
+halves, and its mean is the sum over pairs of the probability of finding that singlet; the same holds with Bob's halves.
+It is not a count: the projectors of two pairs that share a boson do not commute, and at $N=3$, $j=1$ the eigenvalue is $\tfrac32$.
 On a condensate $D\ket{z;N}=\sqrt{N(N-1)}\,\det Z\,\ket{z;N-2}$, so $4D^\dagger D/(N(N-1))$ has the symbol $c(P_z)^2$.
 The numbers $j(N-j+1)$ are distinct, and
 \begin{equation}\label{eq:btq-function}
@@ -45,13 +49,14 @@ The numbers $j(N-j+1)$ are distinct, and
 \end{statement}
 
 \begin{proof}
+For $N=1$ all three expressions in \eqref{eq:btq-pair} vanish; let $N\ge2$.
 \step{1}{1} Let $s=(\ket{01}-\ket{10})/\sqrt2$ and $\Psi\in\Sym^N(A\otimes B)$. Then
 $D\Psi=\sqrt{N(N-1)}\,\bra{s_As_B}_{12}\Psi$: remove the first two bosons in a singlet on each side.
 \pf On symmetric vectors $a_ua_v\Psi=\sqrt{N(N-1)}\,\bra{u\otimes v}_{12}\Psi$. As a vector of two pairs,
 $s_A\otimes s_B=\frac12\big(\ket{00}\ket{11}+\ket{11}\ket{00}-\ket{01}\ket{10}-\ket{10}\ket{01}\big)$, each ket being one pair $AB$.
 The first two terms have the same contraction with $\Psi$, and so do the last two.
 
-\step{1}{2} The first equality of \eqref{eq:btq-pair}, and the counting.
+\step{1}{2} The first equality of \eqref{eq:btq-pair}, for Alice's halves and for Bob's.
 \pf Let $P^A_{ik}=(I-S_{ik})/2$ and $P^B_{ik}$ be the singlet projectors of pairs $i,k$. By $\langle1\rangle1$ and symmetry
 $\norm{D\Psi}^2=N(N-1)\bra\Psi P^A_{12}P^B_{12}\ket\Psi=2\sum_{i<k}\bra\Psi P^A_{ik}P^B_{ik}\ket\Psi$. Exchanging both halves of $i$ and $k$
 fixes $\Psi$, so exchanging Alice's or Bob's has the same effect on it and $P^B_{ik}\Psi=P^A_{ik}\Psi$. Hence
@@ -137,9 +142,12 @@ most $G'(\kappa^2-\delta)\,\delta=O(1/N)$. The order of the error of $L_N^S$ is 
 \item[(i)] If $d_A=2$ and $d_B\ge2$ is arbitrary, \eqref{eq:btq-function} and \eqref{eq:btq-large} hold with $D^\dagger D$ replaced by the two-body
 operator $\sum_{i<k}(I-S_{ik})$. Twice its average over pairs has the symbol $c^2:=2(1-\Tr\sigma^2)$, and every law $\mu$ of mean $\rho$ gives
 $\EF(\rho)\le F\big(\sqrt{\int c^2\dd\mu}\big)$.
-\item[(ii)] For $d_A=2$, $d_B=3$ the last conclusion of Statement~3 fails. Let
+\item[(ii)] For $d_A=2$, $d_B=3$ formation is not $F$ of the square root of the least pair energy in the limit. Let $t_N(\rho)$ now be the least mean,
+over $\Gamma$ on $\Sym^NV$ with $\Gamma^{(1)}=\rho$, of twice the average over pairs of $I-S_{ik}$; then
+$t_N(\rho)\to\roof_{c^2}(\rho)$ (\texttt{bo-twobody}, Statement~2). Let
 $\rho=\frac12P_\Phi+\frac12P_{02}$ with $\Phi=(\ket{00}+\ket{11})/\sqrt2$. Then
-$\roof_c(\rho)=\roof_{c^2}(\rho)=\frac12$ and $F(\frac12)<\EF(\rho)=\frac12<F(\sqrt{1/2})$.
+$\roof_c(\rho)=\roof_{c^2}(\rho)=\frac12$ and $F(\frac12)<\EF(\rho)=\frac12<F(\sqrt{1/2})$,
+so $\lim_NF(\sqrt{t_N(\rho)})=F(\sqrt{1/2})$ lies strictly above $\EF(\rho)$.
 \item[(iii)] For $d_A,d_B\ge3$, $M_6$ is not a function of any two-body operator that commutes with the local unitaries $u\otimes v$.
 \end{enumerate}
 \end{statement}
@@ -158,13 +166,16 @@ preparation in the definition of $\rho$ attains $\frac12$ for all three. The str
 $G$ is strictly concave with the same end values.
 
 \step{1}{3} (iii).
-\pf On two bosons, $\Sym^2(A\otimes B)$ is the sum of two parts, both sides symmetric or both sides antisymmetric. They are
-irreducible and inequivalent under local unitaries, so an invariant pair operator is a combination of $I$ and $S_{12}$ (average it over the
-local unitaries if only its sum over pairs is invariant). On $N$ bosons it is $\alpha I+\beta\sum_{i<k}S_{ik}$. Let $E_{ab}$ be the sum over Alice's halves of
+\pf On two bosons, $\Sym^2(A\otimes B)$ is the sum of two parts, both sides symmetric or both sides antisymmetric. No proper nonzero subspace of either part is mapped into itself by all $u\otimes v$, and the two actions are not related by a change of basis.
+So a pair operator that commutes with the local unitaries is a number on each part (the kernel argument of \texttt{bo-schur}, Statement~1, step
+$\langle1\rangle1$), that is, a combination of $I$ and $S_{12}$. If only the sum over pairs is invariant, average the pair operator over the local
+unitaries: the sum does not change. One-body terms and constants are included, since $\sum_iA_i=\frac1{N-1}\sum_{i<k}(A_i+A_k)$. On $N$ bosons the
+operator is therefore $\alpha I+\beta\sum_{i<k}S_{ik}$. The sum $\sum_{i<k}S_{ik}$ commutes with all permutations of Alice's halves and with every
+$u^{\otimes N}$, so it is a number on each of her blocks $U_\lambda^A\otimes[\lambda]$, and one vector is enough to find it. Let $E_{ab}$ be the sum over Alice's halves of
 $\ket a\bra b$. Then $\sum_{a,b}E_{ab}E_{ba}=d_AN+2\sum_{i<k}S_{ik}$. In $U_\lambda^A$ take the vector with $\lambda_a$ halves in state $a$ that every $E_{ab}$ with $a<b$ kills (the highest-weight
 vector). There $E_{ab}E_{ba}$ gives $\lambda_a-\lambda_b$ for $a<b$, $0$ for $a>b$ and $\lambda_a^2$ for $a=b$, so on the sector
 $\sum_{i<k}S_{ik}=\frac12\big(\sum_a\lambda_a^2+\sum_{a<b}(\lambda_a-\lambda_b)-d_AN\big)$. For $d_A=3$ this is
-$\frac12(18+6-18)=3$ for both $(4,1,1)$ and $(3,3)$, and a further row of length $0$ adds $N$ and subtracts $N$ in the bracket. But $f^\lambda=10$ and $5$. Both sectors occur when $d_A,d_B\ge3$.
+$\frac12(18+6-18)=3$ for both $(4,1,1)$ and $(3,3)$, and a further row of length $0$ adds $N$ and subtracts $N$ in the bracket. But $f^\lambda=10$ and $5$. For $N\le5$ the value of $\sum_{i<k}S_{ik}$ still determines $f^\lambda$ (enumeration), so $6$ is the least such $N$. Both sectors occur when $d_A,d_B\ge3$.
 \qedstep{1} \pf Steps $\langle1\rangle1$--$\langle1\rangle3$.
 \end{proof}
 
@@ -184,8 +195,7 @@ $|x|^2-t_N\le1/(N-1)$. The least pair energy is
 \]
 over the probabilities $p_n$ allowed in \texttt{rb-formation}, Statement~3 (same field, same tridiagonal
 matrices, only the diagonal is changed). The diagonal of $M_N$ is not the function \eqref{eq:btq-function} of
-$n(N-n)$. It is the mean of that function over the sectors, which have probabilities $f_j/\binom Nn$ and mean pair number
-$\sum_jf_jj(N-j+1)/\binom Nn=n(N-n)$. For $N=2$ and $\rho_s=(I+sX)/2$ the energy is $2p_1$ and the constraint
+$n(N-n)$. It is the mean of that function over the sectors, which have probabilities $f_j/\binom Nn$ and the mean of $j(N-j+1)$ over them is $\sum_jf_jj(N-j+1)/\binom Nn=n(N-n)$. For $N=2$ and $\rho_s=(I+sX)/2$ the energy is $2p_1$ and the constraint
 $s\le\sqrt{2p_1}(\sqrt{p_0}+\sqrt{p_2})\le2\sqrt{p_1(1-p_1)}$, with equality for $p_0=p_2$. So $t_2=1-\sqrt{1-s^2}\le s^2$.
 At $s=0.8$ (numerical, from \texttt{runs/bo-twoqubit/check.txt}; $\EF=0.721928$):
 \[
@@ -203,7 +213,8 @@ Not established: the best constant in \eqref{eq:btq-large} and in $\kappa^2-t_N$
 $\EF=F(\sqrt{\lim t_N})$, the last with the convergence only indicated. All three hold. ``$\EF$ from the least pair energy'' holds in the limit and for two qubits only. The large-$N$ function, the ordering $L_N^S\le F(\sqrt{t_N})\le\EF$, the rate and
 Statement~4 are not in it.
 \emph{Prior.} $c^2$ as the expectation of $4P_-\otimes P_-$ on two copies is Mintert, Ku\'s and Buchleitner (quant-ph/0411127), Eq.~(2) with the choice
-$A=4P_-\otimes P_-$ named after it. The search over symmetric extensions for a two-copy cost is T\'oth, Moroder and G\"uhne (2015), Eq.~(10). Observables
+$A=4P_-\otimes P_-$ named after it. T\'oth, Moroder and G\"uhne (2015), Eq.~(10), write the roof of a polynomial cost as a minimum over symmetric, fully separable $N$-copy states with
+first marginal $\rho$, and relax separability to positive partial transposes; $t_N$ drops separability altogether. Observables
 that are scalar on the sectors are van Cleemput, G\"uhne and Rico (2026), Eq.~(15). The sector structure is Matsumoto and
 Hayashi (\texttt{in-mh}). The value $j(N-j+1)$ is the textbook spectrum of total spin. Two short web searches found no source for $M_N$ as
 a function of $D^\dagger D$ or for \eqref{eq:btq-energy}; this is not a claim that none exists.
@@ -214,13 +225,15 @@ multiplicities $(N-2j+1)^2$ as integer matrices on $\Sym^N(\C^4)$, $N\le6$; \eqr
 $f_j/\binom Nn$ from the exchange operators on Alice's $2^N$ strings, $N\le6$, which gives the tridiagonal matrix directly; the mean $n(N-n)$ for $N\le60$. Numerical: \eqref{eq:btq-large} for
 $N\le400$; the chain \eqref{eq:btq-energy} for $\rho_s$ at four values of $s$ and $N\le512$; the bound on $t(K_2)$ on 4000 random rays; the numbers of Statement~4(ii).
 
-\begin{remark}[Proposed dictionary entries; reference fetched]
-\emph{Pair annihilator} $D=a_{00}a_{11}-a_{01}a_{10}$; \emph{least pair energy} $t_N(\rho)$; $X_N=2\sqrt{D^\dagger D}/(N+1)$. Fetched:
-Mintert--Ku\'s--Buchleitner, quant-ph/0411127v2 (\texttt{refs/}, folder \texttt{mintert-2005}\dots).
+\begin{remark}[Proposed dictionary entries]
+\emph{Pair annihilator} $D=a_{00}a_{11}-a_{01}a_{10}$; \emph{least pair energy} $t_N(\rho)$; $X_N=2\sqrt{D^\dagger D}/(N+1)$.
 \end{remark}
 
 \begin{remark}[Is this the natural form?]
-I think \eqref{eq:btq-pair} is: the pair annihilator, the exchange of halves and the total spin are one operator, and one identity on two bosons proves it. The shift
+For every $d_A$ the yield is, up to order $\log N/N$, the entropy of the normalised row lengths $\lambda/N$ (\texttt{bo-rate}). A pair operator
+invariant under local unitaries reads one number from $\lambda$. For a qubit $\lambda=(N-j,j)$ has only one free number, so the pair operator
+is enough; for $d_A\ge3$ it is not.
+I think \eqref{eq:btq-pair} is natural: the pair annihilator, the exchange of halves and the total spin are one operator, and one identity on two bosons proves it. The shift
 $N\to N+1$ in \eqref{eq:btq-function} makes $f_j$ a binomial coefficient times $\sqrt{1-X_N^2}$ and gives \eqref{eq:btq-large} a definite sign. The session's
 normalisation $4D^\dagger D/(N(N-1))$ is right for the symbol, but its largest eigenvalue exceeds $1$, so $F$ of its root is not defined. A proof
 of the lower bound $\EF\ge F(\kappa)$ by an operator inequality between $D^\dagger D$ and the field of the witness $K_c$ of \texttt{rf-flat}, without
