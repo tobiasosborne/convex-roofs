@@ -1,0 +1,329 @@
+---
+id: "bk-twocosts"
+title: "Two costs at once"
+status: "draft"
+depends: "The dictionary, Preparations. No node. Outside linear algebra the proof uses Brouwer's fixed point theorem and nothing else."
+source: "nodes/bk-twocosts.md"
+---
+
+Let $f$ and $g$ be two continuous functions on the pure states of a finite-dimensional system. Every mixed state is a mixture of pure states on which $f$ is constant and $g$ is constant. For complex states this is a corollary of a printed theorem: N. Kumar and M. M. Wolf, arXiv:2607.23066 (July 2026), Theorem 1. Their proof uses the cohomology of flag manifolds, and it gives fewer states than the proof below ([bk-rstates]{.node}). This node has a short proof from Brouwer's fixed point theorem. The same proof gives a general form for compact sets (Statement 1), four functions for quaternionic states and one for real states (Statement 3). Statement 4 shows that these numbers cannot be raised, at any mixed state. Statement 5 is the case of expectation values, where the rank is enough states; it is known for complex states.
+
+If $f$ is an entanglement measure and $g$ is an energy $\langle H\rangle$, the constant value of $g$ is $\operatorname{tr}\rho H$. So every state is a mixture of pure states of equal energy and equal entanglement.
+
+## Setting
+
+::: {.hyp #H0}
+
+$\mathbb K$ is $\mathbb R$, $\mathbb C$ or the quaternions $\mathbb H$, and $d=1,2,4$ is the number of real parameters in one entry. Vectors of $\mathbb K^n$ are columns, and scalars act from the right. A *state* is a Hermitian matrix $\rho\ge0$ over $\mathbb K$ with trace 1. A *pure state* is $\psi\psi^*$ with $\psi^*\psi=1$. The pure states of $\mathbb K^n$ form a compact set $P(\mathbb K^n)$ in the real vector space of Hermitian matrices. For a Hermitian matrix $A$ over $\mathbb K$ the mean value $\langle A\rangle_\psi=\psi^*A\psi$ is real, and $\langle A\rangle_\rho=\operatorname{Re}\operatorname{tr}A\rho$.
+
+:::
+
+Two facts from linear algebra hold for all three. A Hermitian matrix has an orthonormal basis of eigenvectors with real eigenvalues. Every real linear function of a Hermitian matrix $\rho$ is $\operatorname{Re}\operatorname{tr}A\rho$ for one Hermitian matrix $A$. The quaternions are included because the proof does not notice the difference. A reader may take $\mathbb K=\mathbb C$, $d=2$ throughout.
+
+A *preparation* of $\rho$ is a finite family of pure states $\psi_i$ with weights $p_i>0$, $\sum_ip_i=1$ and $\sum_ip_i\,\psi_i\psi_i^*=\rho$. All its members lie in the support of $\rho$. The convex hull of a set is written $\operatorname{conv}$.
+
+## The general form
+
+Let $E$ be a finite-dimensional real vector space. An *affine function* on $E$ is a linear function plus a constant. For a set $S\subset E$ and an integer $k\ge1$ say that $S$ *has no holes of dimension below $k$* if for $j=0,\dots,k-1$ every continuous map from the sphere $S^j$ to $S$ extends to a continuous map from the ball $B^{j+1}$ to $S$. For $k=1$ this says that $S$ is path connected. For $k=2$ it says in addition that every loop in $S$ can be filled by a disc. (The literature says that $S$ is $(k-1)$-connected.)
+
+::: {.hyp #H1}
+
+$X\subset E$ is compact and not empty, $k\ge1$, and for every affine function $h$ on $E$ the set $\{x\in X: h(x)\le0\}$ is empty or has no holes of dimension below $k$.
+
+:::
+
+::: {.statement title="1. Some fibre has the point in its hull"}
+
+Assume [H1]{.usehyp}. Let $F:X\to\mathbb R^k$ be continuous and let $\rho\in\operatorname{conv}X$. Then there is a value $c\in\mathbb R^k$ with $\rho\in\operatorname{conv}\{x\in X:F(x)=c\}$.
+
+:::
+
+::: proof
+
+The idea: if every value could be cut off from $\rho$ by a hyperplane, one could choose a point on the wrong side of each hyperplane, continuously, because half-space sections have no small holes. Brouwer's theorem then gives a point that is on both sides.
+
+::: {.step #s1}
+
+Let $D\subset\mathbb R^k$ be a simplex that contains $F(X)$. Suppose the statement fails for $\rho$. Then there are affine functions $h_c$ on $E$, for $c\in D$, such that $(c,x)\mapsto h_c(x)$ is continuous on $D\times X$, $h_c(\rho)=0$ for every $c$, and $h_c(x)>0$ whenever $F(x)=c$.
+
+::: pf
+
+Fix $c\in D$. The set $\{F=c\}$ is compact, so its convex hull is compact, and by assumption the hull does not contain $\rho$. A hyperplane separates them: there is an affine $g^c$ with $g^c(\rho)=0$ and $g^c>0$ on $\{F=c\}$. If $\{F=c\}$ is empty take $g^c=0$. The set $F(\{x\in X:g^c(x)\le0\})$ is compact and does not contain $c$. Let $U_c$ be its complement in $D$. This is an open neighbourhood of $c$, and $g^c>0$ on $\{F=c'\}$ for every $c'\in U_c$. Finitely many of these sets, $U_{c_1},\dots,U_{c_m}$, cover $D$. Choose continuous functions $\lambda_i\ge0$ on $D$ with $\sum_i\lambda_i=1$ and $\lambda_i=0$ outside $U_{c_i}$. Put $h_c=\sum_i\lambda_i(c)\,g^{c_i}$. It is affine and vanishes at $\rho$, and it is continuous in $(c,x)$. If $F(x)=c$, then every $i$ with $\lambda_i(c)>0$ has $c\in U_{c_i}$ and hence $g^{c_i}(x)>0$. So $h_c(x)>0$.
+
+:::
+:::
+
+::: {.step #s2}
+
+There is $\delta>0$ with $h_{F(x)}(x)\ge\delta$ for all $x\in X$.
+
+::: pf
+
+The function $x\mapsto h_{F(x)}(x)$ is continuous on the compact set $X$, and it is positive by @s1.
+
+:::
+:::
+
+::: {.step #s3}
+
+Let $\varepsilon=\delta/(2k+1)$. The simplex $D$ can be cut into finitely many simplices, meeting along common faces, such that $|h_c(x)-h_{c'}(x)|\le\varepsilon$ for all $x\in X$ whenever $c$ and $c'$ lie in one of them.
+
+::: pf
+
+The function $(c,x)\mapsto h_c(x)$ is uniformly continuous on the compact set $D\times X$. Repeated barycentric subdivision makes the simplices as small as one likes.
+
+:::
+:::
+
+::: {.step #s4}
+
+There is a continuous map $s:D\to X$ with $h_c(s(c))\le2k\varepsilon<\delta$ for every $c\in D$.
+
+::: pf
+
+Build $s$ on the vertices of the subdivision, then on the edges, and so on, keeping $h_c(s(c))\le2j\varepsilon$ for every $c$ in a simplex of dimension $j$.
+
+*Vertices.* Let $v$ be a vertex. The point $\rho$ is an average of points of $X$, and the average of $h_v$ over them is $h_v(\rho)=0$. So one of them has $h_v\le0$. Call it $s(v)$.
+
+*From $j$ to $j+1$, where $j+1\le k$.* Let $\tau$ be a simplex of dimension $j+1$ and $v$ one of its vertices. The map $s$ is already defined and continuous on the boundary of $\tau$, which is a sphere $S^j$. A boundary point $c$ lies in a face of dimension at most $j$, so $h_c(s(c))\le2j\varepsilon$. Both $c$ and $v$ lie in $\tau$, so $h_v(s(c))\le(2j+1)\varepsilon$ by @s3. Hence $s$ maps the boundary of $\tau$ into the set $\{x\in X:h_v(x)\le(2j+1)\varepsilon\}$. This set is not empty, and $j\le k-1$, so by [H1]{.usehyp} the map extends to $\tau$ with values in the same set. For $c\in\tau$ this gives $h_c(s(c))\le h_v(s(c))+\varepsilon\le(2j+2)\varepsilon$.
+
+The extensions over different simplices of the same dimension agree on common faces, so the result is continuous. At $j=k$ the map $s$ is defined on $D$.
+
+:::
+:::
+
+::: {.step .qed}
+
+The map $c\mapsto F(s(c))$ is a continuous map from the simplex $D$ to itself. By Brouwer's theorem it has a fixed point $c$. Put $x=s(c)$. Then $F(x)=c$, so $h_c(x)\ge\delta$ by @s2, and $h_c(x)<\delta$ by @s4. This is a contradiction.
+
+:::
+:::
+
+The hypothesis cannot be dropped. Let $X=\{-1,1\}\subset\mathbb R$, $k=1$, $F(x)=x$ and $\rho=0$. The whole of $X$ is a half-space section, for a constant $h$, and it is not path connected. The fibres are the two points, and neither hull contains $0$.
+
+*Example.* Let $X$ be the unit sphere $S^k$ in $\mathbb R^{k+1}$, $k\ge1$. Its proper half-space sections are single points and caps, which are balls, and the sphere itself has no holes of dimension below $k$. So for every continuous $F:S^k\to\mathbb R^k$ every point of the ball is an average of points of the sphere with equal $F$.
+
+## Half-spaces of pure states have no small holes
+
+::: {.statement title="2. Half-space sections"}
+
+Assume [H0]{.usehyp}. Let $A$ be a Hermitian matrix over $\mathbb K$ and $S=\{\psi\in P(\mathbb K^n):\langle A\rangle_\psi\le0\}$. Then $S$ is empty or has no holes of dimension below $d$. In other words, $X=P(\mathbb K^n)$ satisfies [H1]{.usehyp} with $k=d$.
+
+:::
+
+::: proof
+
+::: {.step #p2-s1}
+
+Let $W$ be the span of the eigenvectors of $A$ with eigenvalue at most $0$, and let $S$ be not empty. Then $W\ne0$, $P(W)\subset S$, and there is a continuous family of maps $\theta_t:S\to S$, $0\le t\le1$, with $\theta_0$ the identity and $\theta_1(S)\subset P(W)$.
+
+::: pf
+
+Write a unit vector as $\psi=u+v$ with $u\in W$ and $v$ orthogonal to $W$. Then $\langle A\rangle_\psi=u^*Au+v^*Av$ with $u^*Au\le0$, and $v^*Av>0$ unless $v=0$. If $\psi\in S$, then $u\ne0$, since otherwise $v=\psi\neq0$ and $\langle A\rangle_\psi>0$. So $W\ne0$. Let $\theta_t(\psi)$ be the pure state of the vector $u+v(1-t)$, divided by its norm. Before the division its mean is $u^*Au+(1-t)^2v^*Av\le u^*Au+v^*Av\le0$, so $\theta_t(\psi)\in S$. A scalar factor on the right of $\psi$ multiplies $u$ and $v$ alike, so $\theta_t$ is well defined on pure states.
+
+:::
+:::
+
+::: {.step #p2-s2}
+
+Let $m=\dim W$ and $0\le j<d$. Every continuous map $\varphi:S^j\to P(W)$ extends to a continuous map $B^{j+1}\to P(W)$.
+
+::: pf
+
+If $m=1$, then $P(W)$ is a point. Let $m\ge2$ and identify $W$ with $\mathbb K^m$.
+
+::: {.step #p2-s2-1}
+
+The map $\varphi$ can be deformed within $P(W)$ to a map $\varphi'$ that is Lipschitz as a map to Hermitian matrices.
+
+::: pf
+
+By Weierstrass's theorem the entries of the matrix $\varphi(x)$ are uniform limits of polynomials in $x\in S^j\subset\mathbb R^{j+1}$. Let $\Phi(x)$ be a Hermitian matrix with polynomial entries and $\|\Phi(x)-\varphi(x)\|<1/4$ for all $x$. For a Hermitian matrix at distance less than $1/4$ from a pure state, the largest eigenvalue is above $3/4$ and the others are below $1/4$. The projection $\pi$ to the eigenvector of the largest eigenvalue is a smooth function of such a matrix. The matrices $(1-t)\varphi(x)+t\Phi(x)$ are all of this kind, so $\pi((1-t)\varphi(x)+t\Phi(x))$ deforms $\varphi$ to $\varphi'=\pi\circ\Phi$, which is smooth on the compact sphere.
+
+:::
+:::
+
+::: {.step #p2-s2-2}
+
+There is a unit vector $\eta\in\mathbb K^m$ that is not orthogonal to any of the pure states $\varphi'(x)$, $x\in S^j$.
+
+::: pf
+
+Let $\eta$ be uniformly distributed on the unit sphere of $\mathbb K^m$. For a fixed unit vector $\chi$ the $d$ real components of $\eta^*\chi$ are distributed like $d$ of the $dm$ coordinates of a uniformly random point of the unit sphere of $\mathbb R^{dm}$. Since $m\ge2$, there is a constant $C_1$ with $\Pr(|\eta^*\chi|\le a)\le C_1a^d$ for all $a>0$.
+
+Let $L$ be a Lipschitz constant of $\varphi'$, in operator norm. For unit vectors $\psi,\chi$ the operator norm of $\psi\psi^*-\chi\chi^*$ is $t=(1-|\psi^*\chi|^2)^{1/2}$. If the scalar factor of $\psi$ is chosen such that $\psi^*\chi\ge0$, then $|\psi-\chi|^2=2(1-|\psi^*\chi|)\le2t^2$.
+
+Cover $S^j$ by at most $C_2N^j$ balls of radius $1/N$, with centres $y$, and let $\varphi'(y)=\chi_y\chi_y^*$. If $\eta$ is orthogonal to $\varphi'(x)$ for some $x$ in the ball around $y$, then $|\eta^*\chi_y|\le\sqrt2L/N$. The probability that this happens for one of the balls at least is at most $C_2N^j\,C_1(\sqrt2L/N)^d$. It tends to $0$ as $N\to\infty$, since $j<d$. So almost every $\eta$ will do.
+
+:::
+:::
+
+::: {.step #p2-s2-3}
+
+With $\eta$ as in @p2-s2-2, the map $\varphi'$ can be deformed within $P(W)$ to the constant map with value $\eta\eta^*$.
+
+::: pf
+
+Every $\varphi'(x)$ is the pure state of exactly one vector $\eta+w(x)$ with $w(x)$ orthogonal to $\eta$, and $w$ is continuous. Take the pure states of $\eta+w(x)(1-t)$, $0\le t\le1$, divided by the norm.
+
+:::
+:::
+
+::: {.step .qed}
+
+By @p2-s2-1 and @p2-s2-3 the map $\varphi$ can be deformed to a constant. Use the deformation parameter as the distance from the boundary of the ball: this is an extension of $\varphi$ to $B^{j+1}$.
+
+:::
+
+:::
+:::
+
+::: {.step .qed}
+
+Let $j<d$ and let $\varphi:S^j\to S$ be continuous. By @p2-s1 the maps $\theta_t\circ\varphi$ deform it within $S$ to a map into $P(W)$. By @p2-s2 that map extends to a ball. Put the deformation into a shell around the ball. The result is an extension of $\varphi$ to a ball with values in $S$. Finally, every affine function on the Hermitian matrices equals $\psi\psi^*\mapsto\langle A\rangle_\psi$ on pure states for some $A$, because a constant $a$ is $\langle a\,1\rangle_\psi$.
+
+:::
+:::
+
+## The theorem
+
+::: {.statement title="3. One, two or four functions constant at once"}
+
+Assume [H0]{.usehyp}. Let $\rho$ be a state of rank $r$ over $\mathbb K$, and let $f_1,\dots,f_d$ be continuous real functions on the pure states of the support of $\rho$. Then $\rho$ has a preparation on which every $f_i$ is constant, with at most $r+d\,r(r-1)/2$ members.
+
+:::
+
+::: proof
+
+::: {.step #p3-s1}
+
+There is $c\in\mathbb R^d$ such that $\rho$ is in the convex hull of the pure states $\psi$ of its support with $(f_1,\dots,f_d)(\psi)=c$.
+
+::: pf
+
+The support of $\rho$ is a copy of $\mathbb K^r$. Take $E$ the space of Hermitian matrices on it, $X=P(\mathbb K^r)$ and $F=(f_1,\dots,f_d)$. The convex hull of $X$ contains $\rho$, by the spectral decomposition. By Statement 2 [H1]{.usehyp} holds with $k=d$. Apply Statement 1.
+
+:::
+:::
+
+::: {.step .qed}
+
+The Hermitian $r\times r$ matrices of trace 1 form an affine space of dimension $r+d\,r(r-1)/2-1$. By Carathéodory's theorem a point in the hull of a set in this space is an average of at most $r+d\,r(r-1)/2$ points of the set.
+
+:::
+:::
+
+*The constant value.* If $f$ is constant on a preparation, the constant is the mean of $f$ over it. So it lies between the least and the greatest mean of $f$ over all preparations of $\rho$, the convex roof and the concave roof of $f$ at $\rho$. Within this interval the theorem does not say where. For an expectation value it is $\langle A\rangle_\rho$.
+
+*The number of states.* The bound $r+d\,r(r-1)/2$ is what Carathéodory's theorem gives and is not meant to be good. For $\mathbb K=\mathbb C$ fewer than $2r$ states are enough, and $r$ if $r$ is a prime power: [bk-rstates]{.node}.
+
+::: {.statement title="4. One function more is too many, at every mixed state"}
+
+Assume [H0]{.usehyp}. Let $\rho$ be a state of rank $r\ge2$. There are $d+1$ Hermitian matrices $A_0,\dots,A_d$ such that no preparation of $\rho$ has all of $\langle A_0\rangle,\dots,\langle A_d\rangle$ constant.
+
+:::
+
+::: proof
+
+::: {.step #p4-s1}
+
+On $\mathbb K^2$ let $\sigma_0=\begin{pmatrix}1&0\\0&-1\end{pmatrix}$ and $\sigma_a=\begin{pmatrix}0&u_a\\\bar u_a&0\end{pmatrix}$, $a=1,\dots,d$, where $u_a$ runs through the units $1$; $1,i$; $1,i,j,k$. For every $\varphi\in\mathbb K^2$, $\sum_{a=0}^d(\varphi^*\sigma_a\varphi)^2=(\varphi^*\varphi)^2$.
+
+::: pf
+
+Let $\varphi=(x,y)$. Then $\varphi^*\sigma_0\varphi=|x|^2-|y|^2$ and $\varphi^*\sigma_a\varphi=2\operatorname{Re}(\bar xu_ay)=2\operatorname{Re}(u_ay\bar x)$. As $u_a$ runs through the units, these are, up to sign, twice the real components of $y\bar x$. Their squares add up to $4|x|^2|y|^2$, and $(|x|^2-|y|^2)^2+4|x|^2|y|^2=(|x|^2+|y|^2)^2$.
+
+:::
+:::
+
+::: {.step #p4-s2}
+
+The definition. Choose an orthonormal basis of the support of $\rho$ and let $P$ be the map from $\mathbb K^r$ to $\mathbb K^2$ that keeps the first two components. Work on the support, where $\rho$ is invertible, and put $A_a=\rho^{-1/2}P^*\sigma_aP\rho^{-1/2}$. Extend $A_a$ by zero to the rest of $\mathbb K^n$. Then $\langle A_a\rangle_\rho=\operatorname{Re}\operatorname{tr}P^*\sigma_aP=\operatorname{Re}\operatorname{tr}\sigma_a=0$ for every $a$.
+
+:::
+
+::: {.step .qed}
+
+Suppose a preparation $(p_i,\psi_i)$ of $\rho$ has all $\langle A_a\rangle$ constant. The constants are $\langle A_a\rangle_\rho=0$. Put $\varphi_i=P\rho^{-1/2}\psi_i$. Then $\varphi_i^*\sigma_a\varphi_i=\langle A_a\rangle_{\psi_i}=0$ for all $a$, so $\varphi_i=0$ by @p4-s1. But $\sum_ip_i\varphi_i\varphi_i^*=P\rho^{-1/2}\rho\rho^{-1/2}P^*=PP^*=1$. This is a contradiction.
+
+:::
+:::
+
+## Expectation values: the rank is enough
+
+::: {.statement title="5. Mean values"}
+
+Assume [H0]{.usehyp}. Let $\rho$ be a state of rank $r$ and $A_1,\dots,A_k$ Hermitian matrices with $k\le d$. Then $\rho$ has a preparation with $r$ members, each with $\langle A_i\rangle_\psi=\langle A_i\rangle_\rho$ for $i=1,\dots,k$. The first member may be any pure state in the support of $\rho$ with these mean values.
+
+:::
+
+::: proof
+
+Call a state *balanced* if its mean values of $A_1,\dots,A_k$ are those of $\rho$.
+
+::: {.step #p5-s1}
+
+There is a balanced pure state in the support of $\rho$.
+
+::: pf
+
+The balanced states on the support form a compact convex set that contains $\rho$. Let $\sigma$ be an extreme point of it, of rank $s$. The Hermitian matrices on the support of $\sigma$ form a real vector space of dimension $s+d\,s(s-1)/2$. The conditions $\operatorname{Re}\operatorname{tr}\Delta=0$ and $\operatorname{Re}\operatorname{tr}A_i\Delta=0$ are $k+1\le d+1$ linear equations for such a matrix $\Delta$. If $s\ge2$, the dimension is at least $2+d$, so there is a solution $\Delta\ne0$. For small $t>0$ both $\sigma+t\Delta$ and $\sigma-t\Delta$ are balanced states, and $\sigma$ is their mean. So $\sigma$ is not extreme. Hence $s=1$.
+
+:::
+:::
+
+::: {.step #p5-s2}
+
+If $\sigma=\psi\psi^*$ is a balanced pure state in the support of $\rho$ and $r\ge2$, then there is $p\in(0,1)$ such that $\rho-p\sigma$ is positive and has rank $r-1$, and $(\rho-p\sigma)/(1-p)$ is a balanced state.
+
+::: pf
+
+On the support, $\rho-p\sigma=\rho^{1/2}(1-p\,\chi\chi^*)\rho^{1/2}$ with $\chi=\rho^{-1/2}\psi$. Take $p=1/(\chi^*\chi)$. Then $1-p\chi\chi^*$ is a projection of rank $r-1$. The trace of $\rho-p\sigma$ is $1-p$, and it is positive because the matrix is positive and not zero. The mean values are balanced by linearity.
+
+:::
+:::
+
+::: {.step .qed}
+
+Apply @p5-s1 and @p5-s2 $r-1$ times. The rest is a balanced state of rank 1. Each member lies in the support of $\rho$, and the first may be any balanced pure state there.
+
+:::
+:::
+
+The rank is also needed: fewer than $r$ pure states give a state of rank less than $r$.
+
+## What it says on the circle
+
+Let $\mathbb K=\mathbb R$ and $n=2$. The pure states of a rebit are the points of a circle, the states are the points of the disc, and $d=1$: one function.
+
+*The theorem.* Let $f$ be a continuous function on the circle and $\rho$ a point inside. Some chord through $\rho$ has the same value of $f$ at both ends. *Proof.* Turn a chord about $\rho$ by half a turn. The difference of the values at its two ends changes its sign, so it vanishes on the way. This is Statement 3 for two levels, and two states are enough.
+
+*An example, with all values.* Let $f=\cos2\theta$ and $\rho=(a,b)$. The set $\{f=c\}$ consists of the four corners $(\pm\sqrt{(1+c)/2},\pm\sqrt{(1-c)/2})$ of a rectangle. The rectangle contains $(a,b)$ exactly when
+$$
+ 2a^2-1\;\le\;c\;\le\;1-2b^2 .
+$$
+So the constant value of $f$ is not determined by $\rho$. It takes every value of an interval of length $2(1-a^2-b^2)$, from the vertical chord through $\rho$ to the horizontal one. The ends of the interval are the convex roof $2x^2-1$ and the concave roof $1-2y^2$ of $f$ at $\rho$.
+
+*One function more.* The two functions $\cos\theta$ and $\sin\theta$ are constant together only on a single point. So no point inside the disc has a preparation with both constant. This is Statement 4 for $\rho=1/2$; for other $\rho$ of rank 2 too, since the two functions determine the point.
+
+*The qubit.* Here $\mathbb K=\mathbb C$, $d=2$. The chords through a point $\rho$ inside the Bloch ball are labelled by a direction $\mathbf u\in S^2$ up to sign. Let $e(\mathbf u)$ be the end of the chord in direction $\mathbf u$. For $F=(f,g)$ the map $\mathbf u\mapsto F(e(\mathbf u))-F(e(-\mathbf u))$ is odd, so it has a zero by the theorem of Borsuk and Ulam. Two pure states are enough. The same argument with $S^4$ is the quaternionic case of two levels. For three levels and more no such family of chords is available, and Statement 1 takes its place.
+
+## Is this the natural form?
+
+Statement 1 is the natural form of the first theorem: it names the one property of pure states that is used. The number of functions is the least dimension of a hole in a half-space of pure states, and the smallest hole is the sphere of pure states of a two-level block. Statement 3 says nothing about the number of states beyond Carathéodory's bound. The better count belongs to another node, since it needs another proof. Statement 5 is elementary, and its proof is independent of the rest. We tried to deduce Statement 3 from Statement 5 by approximation and did not succeed: a level set of a general function has no faces.
+
+## Prior work
+
+- **Two continuous functions, complex states.** N. Kumar, M. M. Wolf, "The Ruskai-Audenaert conjecture & equipartitions of positive operators", arXiv:2607.23066v1, Theorem 1: if $P\ge0$ has rank at most $rn$ with $n$ prime, then $P$ is a sum of $n$ positive operators of rank at most $r$ with equal values of $k$ continuous functions, for $k\le2$ if $r=1$. For a state whose rank $r$ is a prime this gives $r$ pure states. For other ranks regard the state as a limit of states whose rank is the next prime. So Statement 3 for $\mathbb K=\mathbb C$ is a corollary, with fewer states.
+- **One continuous function.** H. Yamabe, Z. Yujobo, Osaka Math. J. 2 (1950) 19–22: a continuous real function on the sphere of $\mathbb R^n$ takes one value on some orthonormal basis. Applied to $t\mapsto f(\rho^{1/2}t)$ this gives Statement 3 with $r$ states for one function, over $\mathbb R$, and over $\mathbb C$ and $\mathbb H$ too.
+- **Mean values.** T. Damm, H. Faßbender, arXiv:1910.08813, Proposition 13(b): two Hermitian complex matrices of trace zero have zero diagonal in a common orthonormal basis. Applied to $\rho^{1/2}(A_i-\langle A_i\rangle_\rho)\rho^{1/2}$ this is Statement 5 for $\mathbb K=\mathbb C$. The decomposition into pure states with two given mean values, without the count, is in Z. Léka, D. Petz (2013), proof of Theorem 3.1, and in S. Weis, M. E. Shirokov, arXiv:2003.14302, Corollary 11; their Remark 1 has the failure of three mean values at the centre of the Bloch ball.
+- **Not read.** M. C. Crabb, J. Jaworowski, "Theorems of Kakutani and Dyson revisited", J. Fixed Point Theory Appl. 5 (2009) 227–236. Its abstract announces a complex analogue of Dyson's theorem.
+- We did not find in print: Statement 1, the case of four functions over the quaternions, Statement 4 for every mixed state, and the proof by Brouwer's theorem. The searches are listed in `explore/prior-art/wave-08.md`, Section 1.
+
+## Checked how
+
+- Statements 1 to 4: by proof. The first version of the argument is in `explore/book/BOOK.md`, "Two costs at once", which two readers have checked; the version here is written anew, with the general form.
+- Statement 5 as an algorithm (numerical): `src/bk-twocosts/balanced.py` carries out the proof on 15 random states for each of $\mathbb R,\mathbb C,\mathbb H$, with $n=3,4,5$ and random ranks, $k=d$. It returns exactly $r$ pure states each time, with sum equal to $\rho$ to $10^{-9}$ and mean values equal to $10^{-7}$.
+- Statement 4 (numerical): for the matrices $A_a$ at random $\rho$ of rank 2, 3, 4 over the three number systems, all $\langle A_a\rangle_\rho$ vanish to $10^{-9}$, and the identity of its first step holds at random pure states.
+- The interval of values on the circle (numerical): 200 random points $(a,b,c)$ against a linear program.
+- Command: `bin/light -- .venv/bin/pytest test/bk-twocosts` (7 tests).
