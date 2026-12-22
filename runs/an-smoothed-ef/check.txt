@@ -1,0 +1,71 @@
+Check of an-smoothed-ef. Commit e874ffa; numerical unless marked exact.
+1. Total mass of Statement 1 (exact, sympy): (M/pi^k) int_D J dB
+   equals 1 for 2x2, 2x3, 2x4, 2x5, 2x6 and 3x3
+2. Random pure states (Gaussian amplitudes, 400000 draws, seed 20261222) against the formula
+   2x2 tau=0.1: Z formula 0.129618, sample 0.129689, difference +0.22 standard errors
+   2x3 tau=0.15: Z formula 0.083798, sample 0.083752, difference -0.28 standard errors
+   2x4 tau=0.2: Z formula 0.096178, sample 0.096104, difference -0.62 standard errors
+   3x3 tau=0.25: Z formula 0.084255, sample 0.084404, difference +1.62 standard errors
+3. Expansion at I/(ab). e = R/tau - k ell + ln M; the node predicts e*ell -> k*c1,
+   c1 = 1 + gamma - H_{b-1} - (a-2)/(2(b-1)); and the bounds of Statement 2(b) on Z/(M delta^k)
+   2x2: k=1, M=6, ln M=1.791759, k*c1=+0.577216
+     log10 tau=     -1.47  Z/(M delta^k)=0.87742441  e*ell=+0.653822  [R/tau - k L - k ln L]=-1.272553
+     log10 tau=     -3.34  Z/(M delta^k)=0.94632644  e*ell=+0.551677  [R/tau - k L - k ln L]=-1.474891
+     log10 tau=     -7.38  Z/(M delta^k)=0.97216412  e*ell=+0.564613  [R/tau - k L - k ln L]=-1.601261
+     log10 tau=    -15.77  Z/(M delta^k)=0.98582278  e*ell=+0.571147  [R/tau - k L - k ln L]=-1.680725
+     log10 tau=    -32.84  Z/(M delta^k)=0.99284776  e*ell=+0.574235  [R/tau - k L - k ln L]=-1.728249
+     log10 tau=   -171.12  Z/(M delta^k)=0.99855947  e*ell=+0.576628  [R/tau - k L - k ln L]=-1.775226
+     log10 tau=  -1733.58  Z/(M delta^k)=0.99985572  e*ell=+0.577157  [R/tau - k L - k ln L]=-1.789540
+   2x3: k=2, M=60, ln M=4.094345, k*c1=+0.154431
+     log10 tau=     -1.47  Z/(M delta^k)=0.95517007  e*ell=+0.229329  [R/tau - k L - k ln L]=-3.271594
+     log10 tau=     -3.34  Z/(M delta^k)=0.99675694  e*ell=+0.032483  [R/tau - k L - k ln L]=-3.567695
+     log10 tau=     -7.38  Z/(M delta^k)=0.99513634  e*ell=+0.097511  [R/tau - k L - k ln L]=-3.764933
+     log10 tau=    -15.77  Z/(M delta^k)=0.99682212  e*ell=+0.127318  [R/tau - k L - k ln L]=-3.897651
+     log10 tau=    -32.84  Z/(M delta^k)=0.99823676  e*ell=+0.141184  [R/tau - k L - k ln L]=-3.979914
+     log10 tau=   -171.12  Z/(M delta^k)=0.99962050  e*ell=+0.151829  [R/tau - k L - k ln L]=-4.063781
+     log10 tau=  -1733.58  Z/(M delta^k)=0.99996146  e*ell=+0.154172  [R/tau - k L - k ln L]=-4.090155
+   2x4: k=3, M=840, ln M=6.733402, k*c1=-0.768353
+     log10 tau=     -1.47  Z/(M delta^k)=1.18402211  e*ell=-0.844586  [R/tau - k L - k ln L]=-5.736993
+     log10 tau=     -3.34  Z/(M delta^k)=1.11417515  e*ell=-1.081144  [R/tau - k L - k ln L]=-6.056415
+     log10 tau=     -7.38  Z/(M delta^k)=1.04659848  e*ell=-0.910907  [R/tau - k L - k ln L]=-6.292144
+     log10 tau=    -15.77  Z/(M delta^k)=1.02111733  e*ell=-0.835898  [R/tau - k L - k ln L]=-6.464033
+     log10 tau=    -32.84  Z/(M delta^k)=1.01006627  e*ell=-0.801276  [R/tau - k L - k ln L]=-6.574420
+     log10 tau=   -171.12  Z/(M delta^k)=1.00193890  e*ell=-0.774809  [R/tau - k L - k ln L]=-6.690063
+     log10 tau=  -1733.58  Z/(M delta^k)=1.00019227  e*ell=-0.768996  [R/tau - k L - k ln L]=-6.727367
+   3x3: k=4, M=10080, ln M=9.218309, k*c1=-0.691137
+     log10 tau=     -1.47  Z/(M delta^k)=1.16969497  e*ell=-0.783715  [R/tau - k L - k ln L]=-7.821283
+     log10 tau=     -3.34  Z/(M delta^k)=1.11523513  e*ell=-1.090653  [R/tau - k L - k ln L]=-8.280572
+     log10 tau=     -7.38  Z/(M delta^k)=1.04463465  e*ell=-0.873344  [R/tau - k L - k ln L]=-8.612904
+     log10 tau=    -15.77  Z/(M delta^k)=1.01962712  e*ell=-0.777480  [R/tau - k L - k ln L]=-8.850724
+     log10 tau=    -32.84  Z/(M delta^k)=1.00920744  e*ell=-0.733225  [R/tau - k L - k ln L]=-9.002143
+     log10 tau=   -171.12  Z/(M delta^k)=1.00175001  e*ell=-0.699391  [R/tau - k L - k ln L]=-9.159689
+     log10 tau=  -1733.58  Z/(M delta^k)=1.00017300  e*ell=-0.691959  [R/tau - k L - k ln L]=-9.210179
+4. Two qubits at I/4: Z = 6 int_0^{1/2} (1-2x)^2 exp(-h/tau) dx, R against tau*ell - tau ln 6 + gamma tau/ell
+   tau=1e-02: ell=6.472775, R/tau=4.769374, expansion 4.770192
+   tau=1e-04: ell=11.667115, R/tau=9.922901, expansion 9.924829
+   tau=1e-08: ell=21.488184, R/tau=19.722744, expansion 19.723286
+   tau=1e-16: ell=40.543743, R/tau=38.766073, expansion 38.766220
+   tau=1e-32: ell=78.039944, R/tau=76.255542, expansion 76.255581
+   in bits, tau=1e-4: R/tau=10.321628; rule delta ln(1/delta) = tau ln 2: 10.321628
+5. Other states of two qubits (Statement 3): (R(rho) - R(I/4))/tau against its limit
+   product state, s=0.3: 0.312221 0.279663 0.277867 0.277734  limit 0.277734
+   product state, s=0.8: 3.000190 2.631986 2.607119 2.605273  limit 2.605261
+   (1-p)I/4 + p Phi, p=-0.2: 0.565706 0.613966 0.616679 0.616878  limit 0.616880
+   (1-p)I/4 + p Phi, p=0.1: 0.105279 0.135954 0.138659 0.138866  limit 0.138867
+   (1-p)I/4 + p Phi, p=0.3: 0.916018 1.678486 1.957014 1.995468  limit 1.995732
+   (columns: tau = 1e-1, 1e-2, 1e-3, 1e-5)
+6. The logical rebit and the logical qubit on span{|00>,|11>} at the centre
+   rebit: coefficient 0.5, constant -0.120782, predicted e*ell -> 0.481755
+     ell=10: e*ell=+0.470735
+     ell=40: e*ell=+0.479190
+     ell=400: e*ell=+0.481502
+     ell=4000: e*ell=+0.481730
+   qubit: coefficient 1.0, constant -0.693147, predicted e*ell -> 0.577216
+     ell=10: e*ell=+0.549764
+     ell=40: e*ell=+0.571147
+     ell=400: e*ell=+0.576628
+     ell=4000: e*ell=+0.577157
+   rebit, tau=1e-3: Z by equally spaced angles 0.0112239803, by the integral over x 0.0112239803
+   rebit at m=0.5: (R(m)-R(0))/tau = 0.139777 0.131246 0.130842  limit 0.130812
+   rebit at m=0.9: (R(m)-R(0))/tau = 0.537987 0.496727 0.494779  limit 0.494632
+All checks passed.

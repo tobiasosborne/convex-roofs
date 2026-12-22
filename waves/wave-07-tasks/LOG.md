@@ -38,8 +38,9 @@ All delegates: Claude Opus 5.6 through `delegate_task`, shared checkout.
 | 10:00 | review `mc-free`, both parts, last round (the Part 2 reviewer) | high | ACCEPT; node stays draft; seven minors | minors sent to the author; 10:15 |
 | 10:04 | review `bo-locc` r2 (final; same reviewer) | high | ACCEPT except three passages, marked † | accepted 10:07 |
 | 10:06 | review `qb-cooling` r1 (fresh reviewer; stays draft) | high | FIX NEEDED, three majors, no statement false | sent to the author; 10:13 |
-| 10:08 | author: `an-smoothed-ef` (formation at the maximally mixed state, smoothed) | high | running | |
+| 10:08 | author: `an-smoothed-ef` (formation at the maximally mixed state, smoothed) | high | draft, three statements with proofs; the claimed expansion holds | draft; r1 sent; 10:17 |
 | 10:08 | reader: the five unread `in-*` rows and `in-prior` | high | all five become inputs; two index entries corrected; 16 links repaired | landed 10:14 |
 | 10:11 | review `an-ldp` r1 (fresh reviewer; stays draft) | high | running | |
 | 10:13 | author: `qb-cooling`, revision after r1 (same worker) | high | running | |
 | 10:15 | author: `mc-free`, minors of the last round (same worker) | high | running | |
+| 10:17 | review `an-smoothed-ef` r1 (fresh reviewer; stays draft) | high | running | |

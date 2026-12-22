@@ -1,0 +1,330 @@
+\nodehead{an-smoothed-ef}{The smoothed entanglement of formation near temperature zero}{draft}
+  {\texttt{al-entropic}, Statement~1(a) with its proof (Gaussian amplitudes, caps), Statement~2(a),(b) (Gibbs
+  inequality; the optimal law exists and is unique) and, for comparison only, Statement~4(b);
+  \texttt{an-fieldfit}, Eq.~(1) (overlap law) and ``One qubit''. For ``On the circle'':
+  \texttt{rb-formation}, Statement~1; \texttt{rb-analysis}, Statements~2 and~4. Dictionary entries on bipartite orbitals,
+  the invariant measure $\nu$, the regularised roof. One cited formula, used only to rewrite a constant:
+  Hayden--Leung--Winter 2004, Lemma~II.4}
+
+Take two qubits in the maximally mixed state $I/4$. A uniformly random product state prepares it, so its
+entanglement of formation is $0$. Now charge $\tau$ times the relative entropy of the preparation to the
+uniform law $\nu$ on all pure states. An exact mixture of product states costs $+\infty$, and the best law
+is $e^{-E/\tau}\nu$ up to its normalisation, with $E$ the entanglement entropy: it allows a little
+entanglement. If $x$ is the smaller Schmidt weight, $x$ has density $6(1-2x)^2$ on $[0,\tfrac12]$ under
+$\nu$ and $E\approx x\ln(1/x)$, so the typical $x$ is the number $\delta$ with
+$\delta\ln(1/\delta)=\tau$. The price is
+\[
+  \roof_\tau(I/4)=\tau\ln\frac1\delta-\tau\ln6+O\Big(\frac\tau{\ln(1/\tau)}\Big)
+  =\tau\ln\frac1\tau+\tau\ln\ln\frac1\tau-\tau\ln6+o(\tau).
+\]
+The double logarithm is there because the entropy rises from a product state like $x\ln(1/x)$ and not like
+$x$. The node proves this for all dimensions and then for every state: the first two terms are the same, up to $O(\tau)$,
+at exactly those states that have a whole neighbourhood of separable states.
+
+\hyp{H1}{$A,B$ have dimensions $2\le a\le b$, $\nu$ is the uniform law on the rays of $A\otimes B$, and
+$E(P)=-\Tr\sigma\ln\sigma$ is the entropy of $\sigma=\Tr_BP$, \emph{in nats}. Put $k=(a-1)(b-1)$ and
+$M=\dfrac{(ab-1)!}{(a-1)!\,(b-1)!}$.}
+\hyp{H2}{$0<\tau\le1/e$, and $\delta\in(0,1/e]$ is the solution of $\delta\ln(1/\delta)=\tau$ (unique, since
+$x\ln(1/x)$ increases on $(0,1/e]$). Put $\ell=\ln(1/\delta)\ge1$, so $\tau=\delta\ell$.}
+
+\noindent\emph{Conventions.} $\roof_\tau(\rho)=\min_{\mu\in\mathcal M(\rho)}\{\int E\,\dd\mu+\tau D(\mu\Vert\nu)\}$
+with $\nu$ the uniform law of the whole space $A\otimes B$, also when $\rho$ is not of full rank (then
+$\roof_\tau(\rho)=+\infty$, \texttt{an-fieldfit}, Statement~1(iv)). $Z(\tau)=\int e^{-E/\tau}\dd\nu$ and
+$p_\tau=e^{-E/\tau}/Z(\tau)$. $X$ is the set of product rays $u\otimes v$ and $\pi$ the law on $X$ of independent uniform rays $u,v$.
+$h(x)=-x\ln x-(1-x)\ln(1-x)$. $\gamma=0.577\ldots$ is Euler's constant, $H_n=\sum_{j\le n}1/j$, and
+$\psi(t)=\Gamma'(t)/\Gamma(t)$, so $\psi(n+1)=H_n-\gamma$.
+\emph{Bits.} The dictionary's entropy is $E/\ln2$. Since $\int(E/\ln2)\dd\mu+\tau D=\frac1{\ln2}\{\int
+E\dd\mu+(\tau\ln2)D\}$, every statement holds for the cost in bits, with $\roof_\tau/\tau$ unchanged in
+form, if $\delta$ is taken from $\delta\ln(1/\delta)=\tau\ln2$. In the expansion in $\ln(1/\tau)$ this replaces $\ln M$ by $\ln(M(\ln2)^k)$.
+
+\paragraph{The shape of the set of pure states around the product states.} A ray $P$ whose largest Schmidt
+weight $1-x$ is simple can be written in one way as
+\begin{equation}\label{eq:asef-chart}
+  \psi=\sqrt{1-x}\;u\otimes v+\beta,\qquad \beta\in u^\perp\otimes v^\perp,\quad \norm\beta^2=x,
+\end{equation}
+with rays $u,v$ and $\beta$ fixed by $\psi$ up to the common phases (Schmidt decomposition). The part $\beta$ is a
+vector of $\C^{a-1}\otimes\C^{b-1}=\C^k$: a pure state of a system with one level less on each side, of
+size $\sqrt x$. Let $t_1\ge\dots\ge t_{a-1}\ge0$ be the squared singular values of $\beta$
+($\sum_it_i=x$) and $\Omega=\{\beta:t_1<1-x\}$. $\Omega$ contains all $\beta$ with $x<\tfrac12$.
+
+\begin{statement}[1: integration around the product states]
+Assume H1. For every bounded measurable $F$ on rays, with $\psi$ as in \eqref{eq:asef-chart} and $\dd\beta$ Lebesgue measure on
+$u^\perp\otimes v^\perp\cong\C^k$,
+\[
+  \int F\,\dd\nu=\frac M{\pi^k}\int_X\dd\pi(u,v)\int_{\Omega}F(\psi)\,J(\beta)\,\dd\beta,\qquad
+  J(\beta)=(1-x)^{b-a}\prod_{i=1}^{a-1}(1-x-t_i)^2 .
+\]
+In particular $\nu\{x\le\epsilon\}=\binom{ab-1}{k}\binom{a+b-2}{a-1}\,\epsilon^k\,(1+O(\epsilon))$. Moreover
+$(1-2x)_+^{a+b-2}\le J\le1$ on $\Omega$, and $E=h(x)+x\,S(\hat\beta)$, where $S(\hat\beta)\in[0,\ln(a-1)]$ is
+the entanglement entropy of the unit vector $\hat\beta=\beta/\sqrt x$.
+\end{statement}
+
+\begin{proof}
+\step{1}{1} \emph{The volume of the rays of $\C^{n+1}$.} Measure the length of a curve of rays by the part of $\dot\psi$
+orthogonal to $\psi$ ($\psi$ a unit representative). The volume of this metric is $\pi^n/n!$ times the uniform law, and in the chart
+$w\mapsto\text{ray of }(\sqrt{1-\norm w^2},w)$, $w$ in the unit ball of $\C^n$, it is Lebesgue measure.
+\pf By \texttt{al-entropic}, Statement~1(a), step $\langle2\rangle2$ of its proof, the squared moduli of the last $n$ amplitudes of a uniform ray are uniform on the
+simplex $\{y_i\ge0,\sum y_i\le1\}$; their phases relative to the first amplitude are uniform and independent. Since
+$\dd^2w_j=\tfrac12\dd\abs{w_j}^2\dd\arg w_j$, $w$ is uniform in the unit ball, whose volume is $\pi^n/n!$. The uniform
+law and the metric volume are both invariant under unitaries, which move any ray to any other, so
+they are proportional; at $w=0$ the chart preserves lengths to first order, which fixes the factor.
+\step{1}{2} \emph{The chart.} Up to a $\nu$-null set, \eqref{eq:asef-chart} is a bijection between rays and
+$\{(u,v,\beta):\beta\in\Omega\}$.
+\pf For $\beta\in\Omega$ the Schmidt weights of $\psi$ are $1-x>t_1\ge\dots\ge t_{a-1}$, so $u,v$ are the simple top
+Schmidt vectors and are determined by the ray. Conversely a ray with simple largest weight has this
+form. The largest weight is multiple only if the discriminant of the characteristic polynomial of $ZZ^\dagger$ vanishes, a
+polynomial in the real coordinates of $Z$ which is not identically zero; its zero set is null.
+\step{1}{3} \emph{The volume element is $J$ times the product of the volume elements of $u$, $v$ and $\dd\beta$.}
+\pf Choose locally smooth orthonormal frames of $A$ and $B$ whose first vectors are $u$ and $v$, so that $\beta$ is a
+$(a-1)\times(b-1)$ matrix of coordinates. The tangent space at $\psi$ (vectors modulo $\psi$) is the orthogonal sum of
+$T_1=u^\perp\otimes v\oplus u\otimes v^\perp$ and $T_2=(\C\,u\otimes v\oplus u^\perp\otimes v^\perp)$ modulo $\psi$.
+Moving $\beta$ in a fixed frame gives vectors in $T_2$ only, with volume $\dd\beta$ by step $\langle1\rangle1$ for $n=k$. Moving the frames, with
+$\alpha\in u^\perp$, $\eta\in v^\perp$ the components of $\dot u,\dot v$ orthogonal to $u,v$, gives in
+$T_1$ the matrix entries
+\[
+  \sqrt{1-x}\,\alpha-\beta\bar\eta\quad(\text{on }u^\perp\otimes v),\qquad
+  \sqrt{1-x}\,\eta^T-\alpha^\dagger\beta\quad(\text{on }u\otimes v^\perp),
+\]
+where $\beta$ is read as a matrix, because the first frame vector enters the derivative of $e_i$ with coefficient $-\ip\alpha{e_i}$. Further terms lie in $T_2$. So
+the derivative is block triangular, and its determinant is that of the block $(\alpha,\eta)\to T_1$ times that of the block
+$\dd\beta\to T_2$. In singular bases of $\beta$ the
+first block splits into the pairs $(\alpha_i,\bar\eta_i)\mapsto(\sqrt{1-x}\,\alpha_i-\sqrt{t_i}\,\bar\eta_i,\ \sqrt{1-x}\,\bar\eta_i-\sqrt{t_i}\,\alpha_i)$
+(second entry conjugated), a complex-linear map of determinant $1-x-t_i$, hence of real determinant
+$(1-x-t_i)^2$, and $b-a$ further coordinates of $\eta$ multiplied by $\sqrt{1-x}$, real determinant $1-x$ each. The product is $J$.
+\step{1}{4} \emph{The constant and the rest.}
+\pf By step $\langle1\rangle1$ the constant is
+$\frac{(ab-1)!}{\pi^{ab-1}}\cdot\frac{\pi^{a-1}}{(a-1)!}\cdot\frac{\pi^{b-1}}{(b-1)!}=\frac M{\pi^k}$, since
+$ab-1-(a-1)-(b-1)=k$. The ball $\norm\beta^2\le\epsilon$ has volume $\pi^k\epsilon^k/k!$ and $J=1+O(x)$; and
+$M/k!=\binom{ab-1}k\binom{a+b-2}{a-1}$. Each factor of $J$ is at most $1$, and at least $1-2x$ when $x\le\frac12$, since $t_i\le x$; there are
+$b-a+2(a-1)=a+b-2$ of them. The Schmidt weights of $\psi$ are $1-x$ and $x$ times those of
+$\hat\beta$, which gives $E=h(x)+xS(\hat\beta)$.
+\qedstep{1} \pf Steps $\langle1\rangle1$--$\langle1\rangle4$.
+\end{proof}
+
+\begin{statement}[2: the maximally mixed state]
+Assume H1--H2.
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+\item $\roof_\tau(I/(ab))=-\tau\ln Z(\tau)$, attained only by $p_\tau\nu$.
+\item $1-\dfrac{C}{\ell}\ \le\ \dfrac{Z(\tau)}{M\delta^k}\ \le\ 1+\dfrac{3k(k+1)}\ell+(2\ell)^k\exp\Big(-\dfrac{e^{\ell/(k+1)}}{2\ell}\Big)$
+with $C=k\big(1+\ln(a-1)\big)+\tfrac1e+\tfrac2e\,k(a+b-2)$.
+\item As $\tau\to0$, with an $O$ depending on $a,b$ only,
+\[
+  \roof_\tau\big(\tfrac I{ab}\big)=k\tau\ln\frac1\delta-\tau\ln M+\frac{k\,c_1\,\tau}{\ell}+O\Big(\frac\tau{\ell^2}\Big),\qquad
+  c_1=1+\gamma-H_{b-1}-\frac{a-2}{2(b-1)} .
+\]
+\item In terms of $\tau$ alone,
+\[
+  \roof_\tau\big(\tfrac I{ab}\big)=k\tau\ln\frac1\tau+k\tau\ln\ln\frac1\tau-\tau\ln\frac{(ab-1)!}{(a-1)!\,(b-1)!}
+    +O\Big(\tau\,\frac{\ln\ln(1/\tau)}{\ln(1/\tau)}\Big).
+\]
+\end{enumerate}
+\end{statement}
+
+\begin{proof}
+\step{1}{1} Part (a).
+\pf $E$ and $\nu$ are invariant under $U\otimes V$, so the mean of $p_\tau\nu$ commutes with all $U\otimes V$. Commuting with the diagonal ones makes it
+diagonal in a product basis, and commuting with permutations of each basis makes the entries equal, so it is $I/(ab)$. Now
+\texttt{al-entropic}, Statement~2(a) with $W=0$.
+\step{1}{2} \emph{Scaling.} With $\sigma$ the uniform law of unit vectors $\hat\beta\in\C^k$ and $x=\delta y$,
+\[
+  \frac{Z(\tau)}{M\delta^k}=\int\dd\sigma(\hat\beta)\int_{\beta\in\Omega}\frac{y^{k-1}}{(k-1)!}\,J\,e^{-E/\tau}\,\dd y,\qquad
+  \frac{x\ln(1/x)}\tau=y-\frac{y\ln y}\ell .
+\]
+\pf Statement~1 and $\dd\beta=\frac{\pi^k}{(k-1)!}x^{k-1}\dd x\,\dd\sigma$ (the ball has volume $\pi^kx^k/k!$). For the last formula, $\ln(1/x)=\ell-\ln y$ and $\tau=\delta\ell$.
+\step{1}{3} \emph{Lower bound in (b).}
+\pf Since $(1-x)\ln\frac1{1-x}\le x$, $E\le x\ln\frac1x+x(1+\ln(a-1))$. With $-y\ln y\le1/e$,
+$E/\tau\le y+t$, $t=\big[(1+\ln(a-1))y+\frac1e\big]/\ell\ge0$. By Statement~1 and Bernoulli's inequality $J\ge q:=\max(0,1-2(a+b-2)x)$ for $x<\frac12$, and
+$q=0$ for $x\ge\tfrac12$. As $0\le q\le1$, $e^{-t}q\ge(1-t)q\ge1-t-(1-q)\ge1-t-2(a+b-2)\delta y$ for every $y>0$. Integrate against
+$y^{k-1}e^{-y}/(k-1)!$ over $y>0$, which has mass $1$ and mean $k$, and use $\delta=e^{-\ell}\le1/(e\ell)$.
+\step{1}{4} \emph{Upper bound in (b).}
+\pf $J\le1$. Put $Y=\delta^{-1/(k+1)}=e^{\ell/(k+1)}$. For $y\le Y$ use $E\ge h(x)\ge x\ln\frac1x$ and $\ln y\le\ell/(k+1)$.
+For $y\le1$ the integrand is at most $\frac{y^{k-1}}{(k-1)!}e^{-y}$. For $1\le y\le Y$ use $e^s\le1+se^s$ with $s=y\ln y/\ell\le y/(k+1)$, and $\ln y\le y/e$:
+$e^{-y+s}\le e^{-y}+\frac{y^2}{e\ell}e^{-ky/(k+1)}$. The second term contributes at most
+\[
+  \frac1{e\ell}\int_0^\infty\frac{y^{k+1}}{(k-1)!}e^{-\frac{ky}{k+1}}\dd y=\frac{k(k+1)}{e\ell}\Big(1+\frac1k\Big)^{k+2}\le\frac{8k(k+1)}{e\ell}\le\frac{3k(k+1)}\ell ,
+\]
+because $(k+2)\ln(1+\frac1k)$ decreases in $k$ (its derivative is at most $\frac1k-\frac{k+2}{k(k+1)}<0$). For $y>Y$ use that the entropy is at least $-\ln$ of the largest weight:
+$E\ge-\ln(1-x)\ge x$, so $E/\tau\ge y/\ell$, and
+$\int_Y^\infty\frac{y^{k-1}}{(k-1)!}e^{-y/\ell}\dd y\le e^{-Y/(2\ell)}\int_0^\infty\frac{y^{k-1}}{(k-1)!}e^{-y/(2\ell)}\dd y=(2\ell)^ke^{-Y/(2\ell)}$.
+\step{1}{5} \emph{One term further.} Let $\kappa>0$, $s_1\ge0$, $x_0\in[\frac12,1]$, $0\le s\le s_1$ and let $\omega\ge0$ be a bounded function on $(0,x_0)$ with $\omega(x)=1+O(x)$. Suppose
+$h(x)+sx\ge x$ on $(0,x_0)$. Then
+\begin{equation}\label{eq:asef-one}
+  \int_0^{x_0}x^{\kappa-1}\omega(x)\,e^{-(h(x)+sx)/\tau}\dd x=\Gamma(\kappa)\,\delta^\kappa\Big[1-\frac{\kappa\,(1+s-\psi(\kappa+1))}\ell+O(\ell^{-2})\Big],
+\end{equation}
+where the $O$ depends only on $\kappa$, $s_1$, $\sup\omega$ and the constant in $\omega=1+O(x)$.
+\pf Put $x=\delta y$. The part $y>Y=e^{\ell/(\kappa+1)}$ is $O(\ell^{-2})$ relative to $\delta^\kappa$, as in step $\langle1\rangle4$. For $y\le Y$, $x\le\delta^{\kappa/(\kappa+1)}$. Since $0\le x-(1-x)\ln\frac1{1-x}\le x^2$,
+$(h(x)+sx)/\tau=y-z-\epsilon$ with $z=y(\ln y-1-s)/\ell\le y/(\kappa+1)$ and $0\le\epsilon\le x^2/\tau=xy/\ell\le y\,\delta^{\kappa/(\kappa+1)}$. For small $\delta$, $e^{z+\epsilon}$ is therefore at most
+$e^{cy}$ with a fixed $c<1$, and $e^{z+\epsilon}=1+z+O\big((z^2+\epsilon)e^{cy}\big)$. Integration against $y^{\kappa-1}e^{-y}$ gives $\int z\,y^{\kappa-1}e^{-y}\dd y=[\Gamma'(\kappa+1)-(1+s)\Gamma(\kappa+1)]/\ell$ with
+errors $O(\ell^{-2})$; $\epsilon$ and $\omega-1$ contribute $O(\delta)$, and extending the integral from $Y$ to $\infty$ costs $O(e^{-Y/2})$.
+\step{1}{6} Part (c).
+\pf Apply step $\langle1\rangle5$ for each $\hat\beta$ with $\kappa=k$, $s=S(\hat\beta)$, $\omega=J$ and $x_0=1/(1+\hat t_1)$, $\hat t_1$ the largest weight of
+$\hat\beta$ ($E\ge x$ by step $\langle1\rangle4$), and average over $\hat\beta$:
+$-\ln\frac{Z}{M\delta^k}=\frac k\ell\big(1+\bar S-\psi(k+1)\big)+O(\ell^{-2})$, with $\bar S$ the mean entanglement entropy of a uniform pure state of
+$\C^{a-1}\otimes\C^{b-1}$. Page's formula (Hayden--Leung--Winter 2004, Lemma~II.4, with their factor $1/\ln2$ removed) is
+$\bar S=H_k-H_{b-1}-\frac{a-2}{2(b-1)}$. With $\psi(k+1)=H_k-\gamma$ the harmonic number $H_k$ cancels. For $a=2$, $\bar S=0$ and nothing is cited.
+\step{1}{7} Part (d).
+\pf With $L=\ln(1/\tau)$, $\ell=L+\ln\ell$, so $\ell\ge L$ and $0\le\ell-L-\ln L=\ln\big(1+\frac{\ln\ell}L\big)\le\frac{\ln\ell}L$. Insert this into (c).
+\qedstep{1} \pf Steps $\langle1\rangle1$--$\langle1\rangle7$.
+\end{proof}
+
+So $k$ is the complex codimension of the product states, $\ln(1/\delta)$ carries both logarithms, and $M$ is $k!$ times the
+constant in the volume of a thin tube around the product states: $M=6$ for two qubits, $60$ for $2\times3$, $10080$ for $3\times3$.
+
+\begin{statement}[3: every state]
+Assume H1--H2. For a state $\rho$ of $A\otimes B$ put
+\[
+  D_X(\rho)=\sup_W\Big\{\Tr(W\rho)-\ln\int_Xe^{y_W}\,\dd\pi\Big\}\in[0,\infty]\qquad(W\text{ Hermitian}).
+\]
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+\item $\roof_\tau(\rho)\ge\roof_\tau(I/(ab))$ for every $\tau$, with equality only at $\rho=I/(ab)$.
+\item $D_X(\rho)<\infty$ exactly when $\rho$ is an interior point of the set of separable states. Then
+$D_X(\rho)$ is the least relative entropy $D(\mu\Vert\pi)$ of a law $\mu$ on product rays with mean $\rho$, and the least value is attained at
+a law $e^{y_W}\pi/\int e^{y_W}\dd\pi$.
+\item $\displaystyle\lim_{\tau\to0}\frac{\roof_\tau(\rho)-\roof_\tau(I/(ab))}\tau=D_X(\rho)$ for every state $\rho$.
+\end{enumerate}
+Hence $\roof_\tau(\rho)=k\tau\ln\frac1\tau+k\tau\ln\ln\frac1\tau+O(\tau)$ holds if and only if $\rho$ is interior to the separable states, and
+then the constant of order $\tau$ is $D_X(\rho)-\ln M$.
+\end{statement}
+
+\begin{proof}
+\step{1}{1} Part (a), and $D_X\ge0$.
+\pf \texttt{al-entropic}, Statement~2(a) with $W=0$: any law of mean $\rho$ costs at least $-\tau\ln Z(\tau)$, with
+equality only for $p_\tau\nu$, whose mean is $I/(ab)$. (If $\rho$ lacks full rank the left side is $+\infty$.) $W=0$ gives $D_X\ge0$.
+\step{1}{2} If $\rho$ is not interior, $D_X(\rho)=\infty$.
+\pf The separable states are a closed convex set in the space of trace-one Hermitian matrices, so there is a $W$, not a multiple of $I$, with $y_W\le c:=\Tr(W\rho)$
+on $X$ (a supporting or separating plane). As $t\to\infty$, $\int_Xe^{t(y_W-c)}\dd\pi\to\pi\{y_W=c\}$. This is $0$: $\bra{u\otimes v}(W-c)\ket{u\otimes v}$ is a polynomial in the
+amplitudes of $u,v$, and if it vanished identically then, by polarisation in $u$ and in $v$, $W=cI$; and the zero set of a nonzero polynomial is
+null. So $\Tr(tW\rho)-\ln\int e^{y_{tW}}\dd\pi\to\infty$.
+\step{1}{3} If $\rho$ is interior, the supremum is finite and attained, and part (b) holds.
+\pf Let the ball of radius $\epsilon$ (in $\norm\cdot_2$) around $\rho$ consist of separable states. For traceless $W$ with $\norm W_2=1$, $\rho+\epsilon W$ is a mixture of product
+rays, so $\max_Xy_W\ge\Tr(W\rho)+\epsilon$. On all $(u',v')$ in some product of caps around the maximiser, of a radius that depends only on $\epsilon$,
+$y_W\ge\Tr(W\rho)+\epsilon/2$; its $\pi$-mass $m>0$ does not depend on $W$. So for $t\ge0$ the
+functional at $tW$ is at most $-t\epsilon/2+\ln(1/m)$. It is continuous, unchanged by $W\mapsto W+cI$, and $0$ at $W=0$, so it has a maximiser $W$. There its derivative
+vanishes: the law $\mu_W=e^{y_W}\pi/\int e^{y_W}\dd\pi$ has mean $\rho$. For any law $\mu=g\pi$ on $X$ with mean $\rho$ and finite relative entropy,
+$D(\mu\Vert\pi)=\Tr(W\rho)-\ln\int e^{y_W}\dd\pi+D(\mu\Vert\mu_W)$, and the last term is nonnegative and zero for $\mu=\mu_W$.
+With step $\langle1\rangle2$ this is (b).
+\step{1}{4} \emph{Lower bound in (c):} $\liminf_{\tau\to0}\ge D_X(\rho)$ for every $\rho$.
+\pf Let $W$ be Hermitian. \texttt{al-entropic}, Statement~2(a) with the field $\tau W$ gives
+$\roof_\tau(\rho)\ge\tau\Tr(W\rho)-\tau\ln\int e^{y_W-E/\tau}\dd\nu=\roof_\tau(I/(ab))+\tau\big[\Tr(W\rho)-\ln\int e^{y_W}p_\tau\dd\nu\big]$. In the chart \eqref{eq:asef-chart},
+$\operatorname{dist}(P,P_{u\otimes v})=\sqrt x$, so $y_W(P)-y_W(u\otimes v)$ is at most a constant times $\sqrt x$. Under $p_\tau\nu$ the pair $(u,v)$ has law $\pi$
+(Statement~1; $E$ and $J$ depend on $\beta$ only through its singular values), and $x\to0$ in mean, because
+$\int x\,p_\tau\dd\nu\le\int E\,p_\tau\dd\nu\le\roof_\tau(I/(ab))\to0$. So $\int e^{y_W}p_\tau\dd\nu\to\int_Xe^{y_W}\dd\pi$. Take the supremum over $W$.
+\step{1}{5} \emph{Upper bound in (c)} for interior $\rho$.
+\step{2}{1} For a bounded probability density $g$ on $(X,\pi)$ let $\mu_g$ be the law with density $g(u,v)\,p_\tau$ relative to $\nu$. Then
+$\int E\,\dd\mu_g+\tau D(\mu_g\Vert\nu)=\roof_\tau(I/(ab))+\tau\int g\ln g\,\dd\pi$.
+\pf By Statement~1, under $p_\tau\nu$ the singular values of $\beta$, hence $E$ and $p_\tau$, are independent of $(u,v)$. So $\int E\dd\mu_g=\int Ep_\tau\dd\nu$ and
+$D(\mu_g\Vert\nu)=\int g\ln g\,\dd\pi+\int p_\tau\ln p_\tau\,\dd\nu$.
+\step{2}{2} If $\theta=\int g\,P_{u\otimes v}\dd\pi$, the mean of $\mu_g$ is
+$\Xi(\theta)=(1-\bar x)\theta+\frac{\bar x}k\big(I-\theta_A\otimes I-I\otimes\theta_B+\theta\big)$, with $\bar x=\int xp_\tau\dd\nu$ and $\theta_A,\theta_B$ the reduced states.
+\pf Fix $(u,v)$. The weight $J(\beta)e^{-E/\tau}$ is unchanged by $\beta\mapsto-\beta$, so the cross terms of $\ket\psi\bra\psi$ average to zero, and by $\beta\mapsto(U\otimes V)\beta$ with $U,V$ unitaries of
+$u^\perp,v^\perp$, so $\ket\beta\bra\beta$ averages to $\bar x/k$ times the projector $(I-P_u)\otimes(I-P_v)$, as in step $\langle1\rangle1$ of Statement~2.
+Expand the product and integrate against $g\,\dd\pi$.
+\step{2}{3} Conclusion.
+\pf $\Xi$ is a linear map on the Hermitian matrices that preserves the trace and tends to the identity as $\bar x\to0$. For small $\tau$ it is invertible, and $\rho_\tau=\Xi^{-1}(\rho)\to\rho$ is interior. Let $g$ be the
+density of the law of step $\langle1\rangle3$ for $\rho_\tau$. It is bounded, $\mu_g$ has mean $\rho$, and $\int g\ln g\,\dd\pi=D_X(\rho_\tau)$. So
+$\roof_\tau(\rho)\le\roof_\tau(I/(ab))+\tau D_X(\rho_\tau)$. $D_X$ is a supremum of affine functions, hence convex, and finite in the interior, hence continuous there:
+$D_X(\rho_\tau)\to D_X(\rho)$.
+\qedstep{1} \pf Part (c): steps $\langle1\rangle4$, $\langle1\rangle5$, and for the other states step $\langle1\rangle2$. The last sentence follows with Statement~2(d).
+\end{proof}
+
+\emph{Which states are interior?} $I/(ab)$ is: for traceless $W\ne0$, $y_W$ has $\pi$-mean $0$ and is not zero on all of $X$ (polarisation), so its maximum over $X$ exceeds
+$\Tr(W)/(ab)$, and no plane supports the separable states there. So is every product state
+$\rho_A\otimes\rho_B$ of full rank: $T\mapsto(\sqrt{\rho_A}\otimes\sqrt{\rho_B})\,T\,(\sqrt{\rho_A}\otimes\sqrt{\rho_B})$ is an invertible linear map of the cone of
+unnormalised separable matrices onto itself, and it takes $I$ to $\rho_A\otimes\rho_B$. For these $D_X(\rho_A\otimes\rho_B)=D(\rho_A)+D(\rho_B)$, the sum of the least relative
+entropies of a law on the rays of $A$ (of $B$) with mean $\rho_A$ ($\rho_B$), the case $f=0$ of \texttt{an-fieldfit}: the product of the two optimal laws has the form of (b), with
+$W=W_A\otimes I+I\otimes W_B$. This settles, as a special case, the guess of \texttt{explore/symplectic-2/opus-a.md} (after its Statement~L3) for Gibbs laws $e^{y_W-E/\tau}\nu$ with a
+fixed local $W$: their means tend to such product states, and the two terms persist.
+
+\paragraph{Two qubits by hand.} Here $a=b=2$, $k=1$, $M=3!=6$. The orthogonal complements $u^\perp,v^\perp$ are single rays, $\beta$ is one complex number with $\abs\beta^2=x$, and $J=(1-2x)^2$. So
+\[
+  Z(\tau)=6\int_0^{1/2}(1-2x)^2e^{-h(x)/\tau}\dd x,\qquad
+  \roof_\tau(I/4)=\tau\ln\frac1\delta-\tau\ln6+\frac{\gamma\,\tau}{\ln(1/\delta)}+O\Big(\frac\tau{\ln^2(1/\delta)}\Big),
+\]
+since $c_1=1+\gamma-H_1=\gamma$. To see the leading term at once, put $x=\delta y$: the exponent is $y(1-\ln y/\ell)+y/\ell+\dots\to y$ and $Z\approx6\delta\int_0^\infty e^{-y}\dd y$. For other states write
+$\mathsf h(s)=\kappa s-\ln(\sinh\kappa/\kappa)$ with $\coth\kappa-1/\kappa=s\in(0,1)$ and $\mathsf h(0)=0$, the price at $f=0$ of a qubit with Bloch vector of length $s$ (\texttt{an-fieldfit}, ``One qubit''). Two qubits
+with Bloch vectors of lengths $s,s'<1$ in a product state have $D_X=\mathsf h(s)+\mathsf h(s')$. For the mixture of noise and a Bell state, $\Phi=\ket{\Phi^+}\bra{\Phi^+}$ with $\ket{\Phi^+}=(\ket{00}+\ket{11})/\sqrt2$,
+\[
+  \rho=(1-p)\tfrac I4+p\,\Phi,\quad -\tfrac13<p<\tfrac13:\qquad D_X(\rho)=\mathsf h(3\abs p).
+\]
+Indeed $\rho$ commutes with all $U\otimes\bar U$, which preserve $\pi$; the functional in $D_X$ is concave in $W$, so $W$ may be averaged over this group and is then $w\Phi$ up to a multiple of $I$. On a product ray
+$\bra{u\otimes v}\Phi\ket{u\otimes v}=\theta/2$ with $\theta=\abs{\sum_iu_iv_i}^2$ uniform on $[0,1]$ (overlap law), and $\Tr(\Phi\rho)=(1+3p)/4$. With $\kappa=w/4$ the functional is $3p\kappa-\ln(\sinh\kappa/\kappa)$. It
+tends to infinity as $p\to\frac13$, the point beyond which $\rho$ is entangled.
+
+\paragraph{On the circle.} The logical rebit of \texttt{rb-formation}, Statement~1, has the pure states $\cos\frac\theta2\ket{00}+\sin\frac\theta2\ket{11}$, the reference law $\dd\theta/2\pi$ and the cost
+$f(\theta)=h(x)$ (nats) with $x=\sin^2\frac\theta2$. Only two pure states are product states, $\theta=0$ and $\theta=\pi$; the centre $m=0$ is their equal mixture. The cost is invariant under $\theta\mapsto-\theta$ and
+$\theta\mapsto\theta+\pi$, so at the centre the fitted slope is $0$ (\texttt{rb-analysis}, Statement~2). With $\dd x=\sqrt{x(1-x)}\,\dd\theta$ and the four equal quarters of the circle,
+\[
+  Z(\tau)=\int e^{-f/\tau}\frac{\dd\theta}{2\pi}=\frac2\pi\int_0^{1/2}\frac{e^{-h(x)/\tau}}{\sqrt{x(1-x)}}\,\dd x ,
+\]
+and \eqref{eq:asef-one} with $\kappa=\frac12$, $s=0$ ($h(x)\ge-\ln(1-x)\ge x$ for $x\le\frac12$) and $\psi(\tfrac32)=2-\gamma-2\ln2$ gives
+\[
+  \roof_\tau(0)=\tfrac12\tau\ln\frac1\delta-\tau\ln\frac2{\sqrt\pi}+\frac{(\gamma+2\ln2-1)\,\tau}{2\ln(1/\delta)}+O\Big(\frac\tau{\ln^2(1/\delta)}\Big)
+  =\tfrac12\tau\ln\frac1\tau+\tfrac12\tau\ln\ln\frac1\tau-\tau\ln\frac2{\sqrt\pi}+o(\tau).
+\]
+So $k$ becomes $\frac12$, half the one real direction in which a point of the circle can be left, and the double logarithm survives with the same coefficient. The number of contacts enters only the constant. With the cost in bits, as in \texttt{rb-formation}, the constant $\ln\frac2{\sqrt\pi}$ becomes
+$\ln\big(2\sqrt{\ln2/\pi}\big)$. This case is
+outside \texttt{rb-analysis}, Statement~4, whose wells rise like $c\abs t^d$; here $f\approx\frac{t^2}4\ln\frac4{t^2}$. On the full Bloch sphere of span$\{\ket{00},\ket{11}\}$, $x$ is uniform on $[0,1]$ under the uniform law, so
+$Z=2\int_0^{1/2}e^{-h/\tau}\dd x$, $k=1$ and $\roof_\tau(0)=\tau\ln\frac1\delta-\tau\ln2+\frac{\gamma\tau}{\ln(1/\delta)}+\dots$; the variety of all product states of two qubits has the same codimension $1$ and changes only $2$ into $6$.
+
+\emph{Off the centre}, at real $m$ with $\abs m<1$ (the separable states of the disc, the diameter between the two contacts), Statement~3 reads
+\[
+  \roof_\tau(m)=\roof_\tau(0)+\tau\big[\ln2-h(\tfrac{1+m}2)\big]+o(\tau).
+\]
+The bracket is the relative entropy of the weights $\frac{1\pm m}2$ to $(\frac12,\frac12)$. The proof is the same with $X=\{0,\pi\}$: from below use the slope $\tau w$ (real) and the supremum over $w$ of
+$wm-\ln\cosh w$; from above give the right and left half circles the weights $\frac{1\pm m'}2$, $m'=m/\int\abs{\cos\theta}\,p_\tau\frac{\dd\theta}{2\pi}$, which makes the mean exactly $m$. States with $\operatorname{Im}m\ne0$ are entangled, and $\roof_\tau$ stays above
+$\EF>0$ there.
+
+\paragraph{Against the general bounds.} \texttt{al-entropic}, Statement~4(b), applies at $\rho=I/(ab)$ with $H=0$: there $\kappa(h)=0$ in its notation, and its lower bound $-\tau\ln Z$ is exact. In its upper bound take caps of squared radius $\delta$. The squared distance of $P$ to the nearest product ray is $x$, so the
+cost terms are at most $\max\{E:x\le\delta\}+\delta\ln a=O(\tau)$, the entropy term is $(ab-1)\tau\ln(1/\delta)$, and
+\[
+  \roof_\tau(I/(ab))\le(ab-1)\big[\tau\ln\tfrac1\tau+\tau\ln\ln\tfrac1\tau\big]+O(\tau).
+\]
+The form is right, double logarithm included, and the coefficient is too large by the factor $(ab-1)/k$ ($3$ for two qubits). The bound smears an ensemble over caps, which pays for all $ab-1$ complex directions. The $a+b-2$ directions along
+the product states cost nothing. The heuristic of \texttt{al-entropic} (half the number of rising real directions) gives $k$ for the first term; the second term is what a rise $x\ln(1/x)$ adds to it.
+
+\paragraph{Check (numerical).} \texttt{test/an-smoothed-ef/check\_an-smoothed-ef.py} (command in its header, a few seconds) verifies in exact arithmetic that the formula of Statement~1 has total mass one for $2\times b$, $b\le6$, and $3\times3$;
+compares it with random pure states; evaluates $Z$ by quadrature in $\ln y$ against Statement~2(b),(c) for $2\times2$, $2\times3$, $2\times4$, $3\times3$; and checks the conversion to bits, Statement~3 on five states of two qubits, and
+the formulas on the circle. Its output is \texttt{runs/an-smoothed-ef/check.txt}:
+\begingroup
+\scriptsize\ttfamily\raggedright\obeylines\catcode`\_=12 \catcode`\^=12
+\InputIfFileExists{runs/an-smoothed-ef/check.txt}{}{%
+  \InputIfFileExists{../runs/an-smoothed-ef/check.txt}{}{%
+    \InputIfFileExists{../../runs/an-smoothed-ef/check.txt}{}{(output file not found)}}}
+\par\endgroup
+
+\begin{remark}[What is not established here]
+Nothing is said about the excess $\roof_\tau-\EF$ at entangled states, nor about its order at separable states of full rank on the boundary of the separable set, except that there it exceeds $k\tau\ln(1/\delta)$ by more than any multiple of
+$\tau$. No rate is given in Statement~3(c). The constants in Statement~2(b) are not sharp, and for small $\ell$ the last term of its upper bound is large. The node is new text of one day, written by one model (Opus 5.6), and has not been
+reviewed. The expansion is slow in practice: the corrections fall like $1/\ln(1/\tau)$, and like $\ln\ln(1/\tau)/\ln(1/\tau)$ if $\delta$ is replaced by $\tau$.
+\end{remark}
+
+\begin{remark}[Closest prior results]
+\emph{The claim.} Statement~2(d) without its constant is the row of \texttt{dag.md}; \texttt{plan/drafts/neon-verify-2.md}, V2, has a derivation with the constants $6,60,1680\cdot3!$ for three pairs of dimensions. The closed form of $M$, the scale $\delta$, the bounds (b), the
+term $c_1$ and Statement~3 are added here.
+\emph{The Schmidt law.} Integrating out everything but the Schmidt weights, Statement~1 gives the density $\propto\prod_is_i^{b-a}\prod_{i<j}(s_i-s_j)^2$ of Christandl et al.\ (2014), Cor.~5.16 (by induction on $a$, since $\hat\beta$ is a uniform pure state of
+dimensions $a-1,b-1$). They state it up to normalisation; it is not used here.
+\emph{The partition function.} Facchi, Florio, Parisi, Pascazio and Yuasa (2013), Eq.~(7), study $\int e^{-\beta N^2(\ln N-S)}\dd\nu$ for $a=b=N\to\infty$ by a saddle point. Positive $\beta$ favours entangled states; near the separable states ($\beta<0$) their
+Eqs.~(24)--(30) have one large Schmidt weight $\mu$ and a volume $\propto e^{N^2\ln(1-\mu)}=x^{N^2}$, which agrees with the exponent $k=(N-1)^2$ to leading order. Here the dimensions are
+fixed and the temperature goes to zero.
+\emph{Laplace's method on a manifold of minimisers.} De Bortoli and Desolneux (2021), in the discussion before their Theorem~3, report Hwang's theorem (1980, not read by us) for costs whose second derivative across the manifold is invertible. $E$ has no such second
+derivative at a product state, which is where the second logarithm comes from.
+\emph{Product-state ensembles of largest entropy.} Zapatrin (2005), Eqs.~(16)--(19) and Section~3.2, has the law $e^{y_W}\pi$ of Statement~3(b) and argues, for equal dimensions, that it exists for every state with a neighbourhood of separable states (``robustly
+separable''). Step $\langle1\rangle3$ gives a proof with a bound, step $\langle1\rangle2$ the converse; what is added is that its relative entropy is the constant of order $\tau$ of the smoothed formation roof.
+\emph{Other smoothings.} Shirokov (2026, arXiv:2609.30246 and 2610.35797; abstracts read) smooths $\EF$ by a trace-norm penalty and by a trace-norm ball, not by an entropy of the ensemble.
+Two short web searches found no earlier form of Statements~2 or~3; no claim of priority is made.
+\end{remark}
+
+\begin{remark}[Proposed dictionary entries]
+$X$, the product rays, with $\pi$ the law of independent uniform $u,v$; the \emph{entropic scale} $\delta(\tau)$, $\delta\ln(1/\delta)=\tau$, $\delta\le1/e$. The row \texttt{in-schmidt} is not needed by this node.
+\end{remark}
+
+\begin{remark}[References fetched]
+\texttt{refs/facchi-2013-entropy-driven-transitions-1302.3383} (read, except the figures). Already local and read at the places cited: the folders of \texttt{refs/} that begin with \texttt{hayden-2004-generic}, \texttt{christandl-2014}, \texttt{debortoli-2021} and
+\texttt{zapatrin-2005}.
+\end{remark}
+
+\begin{remark}[Is this the natural form?]
+The natural variable is $\delta$, not $\tau$: with it one logarithm is left, the constant is a volume, and the corrections are a series in $1/\ln(1/\delta)$. The double logarithm is the price of writing $\delta$ in terms of $\tau$. The natural statement is
+Statement~3: \emph{at small temperature the smoothed roof of the entropy at a state with a neighbourhood of separable states is the free energy of leaving the product states, the same for all of them, plus $\tau$ times the least relative entropy of a preparation by product states}. The maximally mixed state
+is the case where the second part vanishes. The same proof should work for any cost that vanishes on one orbit of a group and is invariant under it; this is not carried out.
+\end{remark}
