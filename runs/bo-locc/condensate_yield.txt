@@ -1,0 +1,21 @@
+# condensate_yield.py: node bo-locc, concavity of y_N(tau) = tr(M_N P^N) (numerical scan)
+# command: bin/light -- .venv/bin/python -B test/bo-locc/condensate_yield.py --write ; commit 2c91826
+[qubit] N = 3: max |y_3(p) - (2/3) p(1-p)| = 5.6e-17
+[qubit] N, largest y_N''(p) on 1001 points, where, scale of rounding error
+      3  -1.3333e+00  p = 0.001  1e-14
+      4  -1.6887e+00  p = 0.500  5e-14
+      5  -2.3219e+00  p = 0.500  1e-13
+      6  -2.4881e+00  p = 0.500  3e-13
+      8  -2.8899e+00  p = 0.500  9e-13
+     12  -3.2520e+00  p = 0.500  4e-12
+     20  -3.5052e+00  p = 0.500  2e-11
+     40  -3.6808e+00  p = 0.500  2e-10
+     60  -3.7373e+00  p = 0.500  8e-10
+[qubit] N = 3..60: values of N with largest y_N'' > 0: []; largest over all N: -1.333e+00
+[d = 3] seed 20261222, 20000 pairs of eigenvalue triples: least y((x+x')/2) - (y(x)+y(x'))/2
+    N =  3: +1.653e-08
+    N =  4: +4.340e-08
+    N =  5: +5.377e-08
+    N =  6: +8.095e-08
+    N =  8: +1.441e-07
+    N = 12: +2.950e-07

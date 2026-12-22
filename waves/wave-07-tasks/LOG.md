@@ -31,8 +31,9 @@ All delegates: Claude Opus 5.6 through `delegate_task`, shared checkout.
 | 09:49 | review `an-curvature` r1 | high | ACCEPT; M1–M4 applied, M5 and M6 (new mathematics) left out | accepted 10:00 |
 | 09:50 | author: `an-ldp`, finish the planned node | high | running | |
 | 09:53 | review `al-copies` r3 (final; fresh reviewer) | high | ACCEPT; minors applied, one uncaught error fixed, 21 tests | accepted 10:01 |
-| 09:53 | author: `bo-locc`, revision after r1 | high | running | |
-| 09:55 | review `qb-bosons` r1 | high | running | |
+| 09:53 | author: `bo-locc`, revision after r1 | high | done; exact example at N = 3, scripts rerun | draft; r2 sent; 10:04 |
+| 09:55 | review `qb-bosons` r1 | high | ACCEPT; the node stays draft (new proofs of the day by the same model); nine minors | minors with the next landing; 10:04 |
 | 09:56 | review `sh-series` r2 (final; same reviewer) | high | ACCEPT; two minors applied | accepted 10:00 |
 | 09:57 | review `al-noise` r2 (final; fresh reviewer) | high | running | |
 | 10:00 | review `mc-free`, both parts, last round (the Part 2 reviewer) | high | running | |
+| 10:04 | review `bo-locc` r2 (final; same reviewer) | high | running | |

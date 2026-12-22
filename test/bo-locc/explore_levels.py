@@ -12,9 +12,10 @@ unitaries, H a random Hermitian matrix of operator norm 1, t uniform in [0.1, 0.
 Sanity check: local unitaries leave L_N^S unchanged.
 
 Command (from the repository root; a run of several minutes, not part of the 2-minute check):
-  bin/light -- .venv/bin/python test/bo-locc/explore_levels.py
-Output: runs/bo-locc/levels.txt (overwritten).
+  bin/light -- .venv/bin/python -B test/bo-locc/explore_levels.py [--write]
+Prints; with --write also writes runs/bo-locc/levels.txt and the instances violation_N*_trial*.npz there.
 """
+import argparse
 import os
 import subprocess
 import sys
@@ -97,15 +98,16 @@ def certify(L, row):
     return up, low, t
 
 
-def main():
+def main(write=False):
     t0 = time.time()
-    os.makedirs("runs/bo-locc", exist_ok=True)
+    if write:
+        os.makedirs("runs/bo-locc", exist_ok=True)
     try:
         com = subprocess.check_output(["git", "rev-parse", "--short", "HEAD"], text=True).strip()
     except Exception:
         com = "unknown"
     out("# explore_levels.py: finite-N monotonicity of L_N^S under one local Kraus map (two qubits)")
-    out(f"# command: bin/light -- .venv/bin/python test/bo-locc/explore_levels.py ; commit {com}")
+    out(f"# command: bin/light -- .venv/bin/python -B test/bo-locc/explore_levels.py --write ; commit {com}")
     out("# numerical (SDP, floating point, not certified); solver SCS eps=1e-9 unless stated")
     out("# columns: N, trial, map kind, party, outcomes, L(rho), sum_x p_x L(rho_x), difference, "
         "E_F(rho), solver statuses")
@@ -122,8 +124,9 @@ def main():
                 out(f"# N={N} trial {rows[i][0]}: duality check: L(rho) <= {up:.8f} (mixing weight "
                     f"t = {t:.1e}); sum_x p_x L(rho_x) >= {low:.8f}; violation margin "
                     f"{low - up:+.3e}")
-                np.savez(f"runs/bo-locc/violation_N{N}_trial{rows[i][0]}.npz", rho=rows[i][9],
-                         kraus=np.array(rows[i][10]), party=rows[i][11])
+                if write:
+                    np.savez(f"runs/bo-locc/violation_N{N}_trial{rows[i][0]}.npz", rho=rows[i][9],
+                             kraus=np.array(rows[i][10]), party=rows[i][11])
         weak = np.array([r[6] for r in rows if r[1] == "weak"])
         out(f"# N={N}: trials={len(rows)}, min difference = {diffs.min():+.3e}, "
             f"min over weak maps = {weak.min():+.3e}, trials with difference < -1e-6: "
@@ -146,9 +149,12 @@ def main():
         out(f"# N={N}: SCS vs Clarabel max |difference| on 3 states = {worst_cross:.2e}; "
             f"local-unitary invariance max |difference| = {worst_lu:.2e}")
     out(f"# runtime {time.time() - t0:.1f} s")
-    with open("runs/bo-locc/levels.txt", "w") as fh:
-        fh.write("\n".join(OUT) + "\n")
+    if write:
+        with open("runs/bo-locc/levels.txt", "w") as fh:
+            fh.write("\n".join(OUT) + "\n")
 
 
 if __name__ == "__main__":
-    main()
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--write", action="store_true", help="also write the output files in runs/bo-locc/")
+    main(ap.parse_args().write)

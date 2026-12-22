@@ -17,11 +17,18 @@ Question.
   (E) Statement 5 in floating point, N = 2, A = B = C^2: a linear relation sum_j c_j P_j^(x)2 = 0
       among condensates is respected by the one-particle rule for K = sqrt(c) * unitary, and is
       violated for K = diag(a, b) (x) I, a != b.
+  (F) Statement 5 for orbitals in V = span{|00>, |11>}, N = 2, 3: which filters k of Alice respect every
+      linear relation among the condensates of V?  Expected: k^dag k with equal diagonal entries (a coin
+      toss, measuring X) or with one zero diagonal entry (measuring Z), and no other.  The same for the
+      real rays of V only (the circle).
+  (G) The circle paragraph: q, the angle map, p, the mean, the formation inequality, the mean concurrence
+      and the posterior weight, from the closed formulas and from the matrices.
 
 Command (from the repository root):
-  bin/light -- .venv/bin/python test/bo-locc/check_bo-locc.py
-Output: runs/bo-locc/check.txt (overwritten).  Seeds are fixed below.  Runtime: well under 2 min.
+  bin/light -- .venv/bin/python -B test/bo-locc/check_bo-locc.py [--write]
+Prints; with --write also writes runs/bo-locc/check.txt.  Seeds are fixed below.  Runtime: well under 2 min.
 """
+import argparse
 import os
 import subprocess
 import sys
@@ -469,17 +476,129 @@ def part_E(seed=99, N=2):
         f"K = diag(0.9, 0.4) (x) I: {d_diag:.3e}")
 
 
+# ------------------------------------------------------------------ (F) Statement 5 on a support V
+E00, E11 = np.eye(4, dtype=complex)[0], np.eye(4, dtype=complex)[3]
+
+
+def npow(v, N):
+    o = v
+    for _ in range(N - 1):
+        o = np.kron(o, v)
+    return o
+
+
+def relation_defect(kh, zs, N):
+    """zs: unit vectors of C^4. Largest norm of sum_j c_j L(P_j^N) over unit c with sum_j c_j P_j^N = 0,
+    relative to the norm of the images; also the dimension of the span of the condensates."""
+    cond = np.array([np.outer(npow(z, N), npow(z, N).conj()).ravel() for z in zs]).T
+    img = []
+    for z in zs:
+        y = kh @ z
+        q = np.linalg.norm(y) ** 2
+        v = npow(y / np.sqrt(q), N)
+        img.append(q * np.outer(v, v.conj()).ravel())
+    img = np.array(img).T
+    _, sv, Vh = np.linalg.svd(cond, full_matrices=True)
+    rank = int((sv > 1e-10 * sv[0]).sum())
+    null = Vh[rank:].conj().T
+    return np.linalg.norm(img @ null, 2) / np.linalg.norm(img, 2), rank
+
+
+def part_F(seed=515):
+    rng = np.random.default_rng(seed)
+    plus = np.array([[1, 1], [1, 1]], dtype=complex) / 2
+    th = 0.7
+    U = np.array([[np.cos(th), -np.sin(th)], [np.sin(th), np.cos(th)]], dtype=complex)
+    H = np.array([[1, 1], [1, -1]], dtype=complex) / np.sqrt(2)
+    filters = [("sqrt(0.3) unitary (coin toss)", np.sqrt(0.3) * U), ("|0><0| (measure Z)", np.diag([1.0, 0]) + 0j),
+               ("|+><+| (measure X)", plus), ("diag(0.8,0.6) (weak)", np.diag([0.8, 0.6]) + 0j),
+               ("H diag(0.8,0.6) H (weak, X basis)", H @ np.diag([0.8, 0.6]) @ H),
+               ("U diag(0.8,0.6) U^T (weak, tilted)", U @ np.diag([0.8, 0.6]) @ U.T)]
+    out(f"(F) Statement 5, seed={seed}: largest relative image of a linear relation among condensates "
+        f"(zero = the rule is linear)")
+    out("    columns: k; diagonal of k^dag k; then N=2, N=3 on complex rays of V=span{|00>,|11>}; "
+        "N=2, N=3 on its real rays; N=2 on all of A(x)B")
+    n = 40
+    cz = rng.normal(size=(n, 2)) + 1j * rng.normal(size=(n, 2))
+    rz = rng.normal(size=(n, 2))
+    onV = [[c[0] * E00 + c[1] * E11 for c in (zz / np.linalg.norm(zz, axis=1)[:, None])] for zz in (cz, rz)]
+    full = rng.normal(size=(120, 4)) + 1j * rng.normal(size=(120, 4))
+    full = list(full / np.linalg.norm(full, axis=1)[:, None])
+    for name, k in filters:
+        kh = np.kron(k, I2)
+        ds = [relation_defect(kh, zs, N) for zs in onV for N in (2, 3)] + [relation_defect(kh, full, 2)]
+        assert [r for _, r in ds] == [9, 16, 5, 7, 100]     # (N+1)^2 complex, 2N+1 real, 10^2 on A(x)B
+        f = np.diag(k.conj().T @ k).real
+        out(f"    {name:36s} ({f[0]:.2f}, {f[1]:.2f})  " + "  ".join(f"{d:.1e}" for d, _ in ds))
+
+
+# ------------------------------------------------------------------ (G) the circle
+def part_G(seed=616, trials=2000):
+    rng = np.random.default_rng(seed)
+    e = dict(q=0.0, angle=0.0, p=0.0, mean=0.0, ef=0.0, conc=0.0, post=0.0)
+    slack = np.inf
+
+    def F(s):
+        return h2((1 + np.sqrt(max(0.0, 1 - s * s))) / 2)
+
+    def bloch(r):                       # z + i x of a 4x4 matrix supported on span{|00>,|11>}
+        assert abs(np.trace(r) - r[0, 0] - r[3, 3]) < 1e-12
+        return complex(((r[0, 0] - r[3, 3]) / np.trace(r)).real, (2 * r[0, 3] / np.trace(r)).real)
+    for _ in range(trials):
+        vt = rng.uniform(0, np.pi / 2)
+        a = np.cos(2 * vt)
+        r = np.sqrt(1 - a * a)
+        K = {1: np.kron(np.diag([np.cos(vt), np.sin(vt)]), np.eye(2)),
+             -1: np.kron(np.diag([np.sin(vt), np.cos(vt)]), np.eye(2))}
+        k = int(rng.integers(1, 5))
+        th, w = rng.uniform(0, 2 * np.pi, k), rng.dirichlet(np.ones(k))
+        zs = [(np.cos(t / 2) * E00 + np.sin(t / 2) * E11).real for t in th]
+        rho = sum(wi * np.outer(z, z) for wi, z in zip(w, zs))
+        m = bloch(rho)
+        z, x = m.real, m.imag
+        tot = conc = 0.0
+        for s in (1, -1):
+            for t, v in zip(th, zs):
+                y = K[s] @ v
+                q = y @ y
+                e["q"] = max(e["q"], abs(q - (1 + s * a * np.cos(t)) / 2))
+                if q > 1e-6:
+                    e["angle"] = max(e["angle"], abs(bloch(np.outer(y, y)) - (np.cos(t) + s * a + 1j * r * np.sin(t))
+                                                     / (1 + s * a * np.cos(t))))
+            rx = K[s] @ rho @ K[s]
+            p = np.trace(rx)
+            e["p"] = max(e["p"], abs(p - (1 + s * a * z) / 2))
+            if p < 1e-6:
+                continue
+            ms = (z + s * a + 1j * r * x) / (1 + s * a * z)
+            e["mean"] = max(e["mean"], abs(bloch(rx) - ms))
+            e["ef"] = max(e["ef"], abs(formation(rx / p) - F(abs(ms.imag))))
+            tot += p * F(abs(ms.imag))
+            conc += p * abs(ms.imag)
+        slack = min(slack, F(abs(x)) - tot)
+        e["conc"] = max(e["conc"], abs(conc - r * abs(x)))
+        rec = rng.choice([1, -1], size=4)
+        np_ = int((rec == 1).sum())
+        phys = np.array([np.prod([v @ K[s] @ K[s] @ v for s in rec]) for v in zs])
+        form = (1 + a * np.cos(th)) ** np_ * (1 - a * np.cos(th)) ** (4 - np_) / 16
+        e["post"] = max(e["post"], np.abs(phys - form).max())
+    out(f"(G) the circle, seed={seed}, {trials} random real laws of 1..4 angles and filter angles: largest errors")
+    out("    " + ", ".join(f"{k}: {v:.1e}" for k, v in e.items()))
+    out(f"    least F(|x|) - sum p F(|x_pm|) = {slack:+.1e}")
+
+
 if __name__ == "__main__":
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--write", action="store_true", help="also write runs/bo-locc/check.txt")
+    args = ap.parse_args()
     t0 = time.time()
     out("# check_bo-locc.py: node bo-locc, smallest cases")
-    out(f"# command: bin/light -- .venv/bin/python test/bo-locc/check_bo-locc.py ; commit {commit()}")
+    out(f"# command: bin/light -- .venv/bin/python -B test/bo-locc/check_bo-locc.py --write ; commit {commit()}")
     out(f"# numerical parts use float64, tolerance {TOL:g} for counting violations; part (C) is exact")
-    part_A()
-    part_B()
-    part_C()
-    part_D()
-    part_E()
+    for part in (part_A, part_B, part_C, part_D, part_E, part_F, part_G):
+        part()
     out(f"# runtime {time.time() - t0:.1f} s")
-    os.makedirs("runs/bo-locc", exist_ok=True)
-    with open("runs/bo-locc/check.txt", "w") as fh:
-        fh.write("\n".join(OUT) + "\n")
+    if args.write:
+        os.makedirs("runs/bo-locc", exist_ok=True)
+        with open("runs/bo-locc/check.txt", "w") as fh:
+            fh.write("\n".join(OUT) + "\n")

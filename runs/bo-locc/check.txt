@@ -1,5 +1,5 @@
 # check_bo-locc.py: node bo-locc, smallest cases
-# command: bin/light -- .venv/bin/python test/bo-locc/check_bo-locc.py ; commit 4be612f
+# command: bin/light -- .venv/bin/python -B test/bo-locc/check_bo-locc.py --write ; commit 2c91826
 # numerical parts use float64, tolerance 1e-09 for counting violations; part (C) is exact
 (A1) one local Kraus map: seed=20261208, trials=2000, rank uniform in 1..4, outcomes uniform in 2..4, party uniform in (Alice, Bob)
      min over trials of E_F(rho) - sum_x p_x E_F(rho_x) = 0.000e+00; violations below -1e-09: 0
@@ -28,4 +28,15 @@
 (D) Statement 4(b), N=3, whole pairs (64-dim), seed=4242, law of 3 random rays, random 2-outcome map, every k=1..3 and every record: max entry error = 2.220e-16
 (E) Statement 5, N=2, A=B=C^2, seed=99: 120 condensates, null combination with |sum c_j P_j^(x)2| = 7.95e-16 (|c| = 1)
     image under the one-particle rule: K = sqrt(0.3) U (x) I: 2.58e-16;  K = diag(0.9, 0.4) (x) I: 4.510e-02
-# runtime 22.1 s
+(F) Statement 5, seed=515: largest relative image of a linear relation among condensates (zero = the rule is linear)
+    columns: k; diagonal of k^dag k; then N=2, N=3 on complex rays of V=span{|00>,|11>}; N=2, N=3 on its real rays; N=2 on all of A(x)B
+    sqrt(0.3) unitary (coin toss)        (0.30, 0.30)  6.3e-16  7.5e-16  8.0e-16  7.2e-16  5.3e-16
+    |0><0| (measure Z)                   (1.00, 0.00)  6.4e-16  7.0e-16  8.5e-16  6.2e-16  3.9e-02
+    |+><+| (measure X)                   (0.50, 0.50)  6.3e-16  8.0e-16  7.9e-16  8.0e-16  5.0e-02
+    diag(0.8,0.6) (weak)                 (0.64, 0.36)  3.9e-02  3.9e-02  4.7e-02  4.3e-02  2.0e-02
+    H diag(0.8,0.6) H (weak, X basis)    (0.50, 0.50)  6.6e-16  9.5e-16  8.5e-16  7.5e-16  2.4e-02
+    U diag(0.8,0.6) U^T (weak, tilted)   (0.52, 0.48)  8.3e-03  8.5e-03  9.2e-03  8.6e-03  2.4e-02
+(G) the circle, seed=616, 2000 random real laws of 1..4 angles and filter angles: largest errors
+    q: 3.3e-16, angle: 8.2e-13, p: 4.4e-16, mean: 8.2e-13, ef: 2.9e-08, conc: 3.3e-16, post: 1.3e-15
+    least F(|x|) - sum p F(|x_pm|) = +5.1e-10
+# runtime 52.6 s

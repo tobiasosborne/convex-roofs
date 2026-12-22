@@ -11,9 +11,10 @@ with a mixture of condensates) gives an upper bound on L(rho); a dual matrix W, 
 eigenvalue of M - Lambda*(W), gives a lower bound on each L(rho_x). Floating point, not certified.
 
 Command (from the repository root):
-  bin/light -- .venv/bin/python test/bo-locc/verify_violation.py
-Output: runs/bo-locc/violation_check.txt (overwritten).
+  bin/light -- .venv/bin/python -B test/bo-locc/verify_violation.py [--write]
+Prints; with --write also writes runs/bo-locc/violation_check.txt.
 """
+import argparse
 import glob
 import itertools
 import os
@@ -102,10 +103,10 @@ def lower(M, O, rho):
     return np.trace(Wv @ rho).real + np.linalg.eigvalsh((M - Lv + (M - Lv).conj().T) / 2)[0]
 
 
-def main():
+def main(write=False):
     M, O = setup()
     lines = ["# verify_violation.py: independent re-check of finite-N violations (node bo-locc)",
-             "# command: bin/light -- .venv/bin/python test/bo-locc/verify_violation.py ; commit "
+             "# command: bin/light -- .venv/bin/python -B test/bo-locc/verify_violation.py --write ; commit "
              + subprocess.check_output(["git", "rev-parse", "--short", "HEAD"], text=True).strip(),
              "# M_3 = (I - Alice symmetriser)/3, occupation basis, Clarabel; floating point, not certified"]
     for f in sorted(glob.glob("runs/bo-locc/violation_N3_trial*.npz")):
@@ -125,9 +126,12 @@ def main():
                      f"p = {np.round(ps, 4).tolist()}, L_3(rho) <= {up:.8f} (t = {t:.1e}), "
                      f"sum_x p_x L_3(rho_x) >= {low:.8f}, margin {low - up:+.3e}")
     print("\n".join(lines))
-    with open("runs/bo-locc/violation_check.txt", "w") as fh:
-        fh.write("\n".join(lines) + "\n")
+    if write:
+        with open("runs/bo-locc/violation_check.txt", "w") as fh:
+            fh.write("\n".join(lines) + "\n")
 
 
 if __name__ == "__main__":
-    main()
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--write", action="store_true", help="also write the output files in runs/bo-locc/")
+    main(ap.parse_args().write)
