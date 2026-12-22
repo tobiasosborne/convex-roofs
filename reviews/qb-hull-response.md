@@ -1,3 +1,8 @@
+> **Open, 2026-12-22 18:05, not repaired (wave wound up).** Round 4 (GPT-6.2 Sol) is a final REJECT, for the solver `src/qubit/hull/hull.py` only; it says that the repaired mathematics holds, and round 3 accepted the passage marked †.
+> Still wrong in the code: (1) a cost written with large multiples of `x²+y²+z²−1` passes the scale check and gives a false roof (evaluate the reduced polynomial instead); (2) near the rim `roof` can return a
+> lower end above the exact value (by 1.6e-8 in the example) and can drop an atom of small weight, so its two numbers are estimates and not bounds; (3) a mean of length about 1e-200 crashes it; (4) some fractional or huge exponents pass the check.
+> Still to do in the text: the four minors of round 4 (end count, Ranestad–Sturmfels and Uhlmann, survey wording, points at infinity).
+
 # qb-hull: answers to the review, the author's own attacks, and what is open
 
 *Erratum (orchestrator, after round 2): under Major 1 below, the remark that the entropy does not satisfy H2 at the product state is wrong; on the sphere it does (`reviews/qb-hull.md`, round 2, minor 1). The node is corrected.*
