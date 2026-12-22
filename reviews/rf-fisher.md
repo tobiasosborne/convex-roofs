@@ -53,3 +53,159 @@ C. On the circle (`check2.py`). `F_Q/4 = (a_z x - a_x z)^2` of `rb-closed` State
 D. Prior art, read locally by number. Toth and Pitrik (2026) v3: Theorem 1 and Eq. (2), the proof display and Eq. (3), Theorem 2 and Eqs. (5), (6) with the spectral sentence after Eq. (6), Table I lines (a) and (c) with caption, Eq. (A3), SM2 Eqs. (S39) to (S42), SM3 Eq. (S48) and the definition after it, Eqs. (S49), (S50), SM4 Eqs. (S60) to (S80). Constants compared in `check2.py`: full rank, their noise-gap bound is `t/N` against the node's `t/(N-1)` (at `N=2`: `0.5 t` against `1.0 t`), and their `F_Q` bound is `F_Q/(4N)`; in my rank-deficient example `t_ambient = 1.6695`, `t_V = 1.0000`, so at `N=2` their spectral bound `0.8348` still beats the node's `1.0000`, while for `A_V = 0` the node's `t_V = 0` is exact and theirs is not: neither constant dominates, which is what the repaired remark should say. Yu (2013): Eqs. (1), (4), (8), (13), (14) read in `refs/yu-2013-qfi-convex-roof-variance-1302.5311/paper.txt`; Eq. (4) is all ranks. Toth and Petz (2013) (`refs/toth-2013-variance-qfi-extremal-1109.2831/`): Theorem 1 (variance is its own concave roof), Theorem 2 (rank 2, zero-diagonal `A`), Conjecture 1, located by number. Toth, Moroder and Guhne (2015): Observation 1, Eq. (7), and Eq. (10) located by number; the node cites Eq. (7) correctly for Statement 2(a). I did not read `session/`, per the brief. The attack `reviews/rf-fisher-attack.md` and response `reviews/rf-fisher-response.md` were read after judging the statements; findings 1 to 6 there are all correctly applied in the present text (the `bo-lift` Statement 3 citation, the H2 space convention, the `[A_V,rho]` edge case, the `min{Var,t}` line, the `A_V - (i/2)L` remark, the real/complex qutrit distinction, which my item B Example check confirms: for a jointly real qutrit the `sqrt(rho)` vector is symmetric with marginals `rho` and value `I_WY = 0.712223 < F_Q/4 = 0.932304`; for a random complex qutrit `||F Psi - Psi|| = 0.684`, not symmetric).
 
 Unverified, stated plainly: the author's SDP numbers in the Check paragraph (including monotonicity of `L_N^pol` as numbers, the PPT relaxation values, and "minimum over all two-particle states equals `L_2^pol`") were not rerun, for the environment reason above; none of them is used in any proof, and the node marks them numerical and the PPT question open, which is the right strength.
+
+## Round 2
+
+Reviewer: Claude Opus 5.6 (a different model from the author, same family and provider), 2026-12-22. Final round.
+
+Verdict: **ACCEPT**, with minors 1–4 to be applied before the status changes. Every numbered statement is true
+and proved, given the accepted nodes it cites, and both round-1 majors are resolved in substance. Minors 1 and 2
+correct two sentences that are false about what a source contains. I count them as minor because no statement,
+proof or number depends on them, the node nowhere uses the word "new", and the exact replacement text is below.
+
+Order of reading: the round-1 review and the author's response were on my screen before I had finished judging the
+statements, so the judgement was not blind. The derivations and scripts under "Checked" are my own.
+
+### Blockers
+
+None.
+
+### Major issues
+
+None.
+
+### Round-1 findings
+
+| Finding | Resolved? |
+|---|---|
+| Major 1, weights on the chord | Yes. Re-derived: ends at `y_± = a_0 ± sqrt(\|a\|² − F_Q/4)`, weights as displayed, equal exactly when `Tr(ρA) = a_0`, spread `\|a\|²(1 − \|m\|²)`. `rb-closed` Statement 4 and the paragraph after its H1 say what is cited. At `(0.2, 0.3)`, `A = Z`: 0.6048, 0.3952. |
+| Major 2, what Tóth and Pitrik have | Yes for 2(b), 3(b) and Table I(c). Two sentences about the 2022 paper are still false (minors 1, 2). |
+| Minors and nits | All applied; the declined "headline" form is a fair decision. The `dag.md` dependencies remain for the orchestrator. |
+
+### The rewritten "Closest prior results", against the local sources
+
+Right, by equation number:
+- **2209.09925:** Observation 1 and Eq. (64); Eq. (63); the Cauchy–Schwarz proof, Eqs. (65)–(71); Observation 2, Eq. (72);
+  Example 1, Eqs. (73)–(77) (2 against 1); Eqs. (61)–(62); Eqs. (1), (3), (4) as the lead quotes them.
+- **2605.03022:** Eq. (3) and the display before it; "arbitrary local dimension"; the sentence after (S42); `D_N(ρ)` after
+  (S48); Eq. (6) with (S62)–(S63); (S61), (S74); (S77)–(S80); Table I(c) with (S40), (S76); Table II(b) with (S100);
+  Theorem 2 restricted to the ground-state marginal.
+- **The re-reading of (S67)–(S73) for every `ρ`** is correct; I give a short proof below.
+- **The comparison of constants** is correct, including the example `diag(0.6, 0.4, 0)`: at `ε = 0.1`, `F_Q/4 = 1.0004`.
+
+### Minor issues, with replacement text
+
+1. **False: "was not found in their Sections 4–5".** The PPT relaxation of the *whole* `Sep(ρ,ρ)` is in Section 5 of the
+   2022 paper: just before Observation 5, Eq. (134), they define `D_GMPC,PPT(ρ,σ)²` by optimising over PPT states
+   instead of separable ones. With `σ = ρ` and one observable this is the relaxation of Remark (4). Replace
+   "`partial transposition, with equality for two qubits; the relaxation of the whole $\Sep(\rho,\rho)$ in Remark~(4) was not found in their Sections~4--5, the parts read.`" by
+   ```tex
+   partial transposition, with equality for two qubits. The relaxation of the whole
+   $\Sep(\rho,\rho)$ in Remark~(4) is theirs too: it is their $D_{\rm GMPC,PPT}(\rho,\sigma)^2$,
+   introduced just before Observation~5, Eq.~(134), at $\sigma=\rho$ with one observable. Whether
+   it equals $\FQ/4$ for $d\ge3$ was not found in their Sections~4--5.
+   ```
+
+2. **False: "(Tóth and Pitrik 2022, Eq. (81), has only the inequality)".** Their Example 5, Eqs. (113)–(116), also in
+   Section 5, has the strict drop with numbers: for a qubit with `|r| = 1/2` and `H = σ_z ⊥ r`, `1 − √3/2 ≈ 0.1340` over
+   all couplings against `1/4` over separable ones. That is Statement 2(d) at `s = 1/2`. Observation 9 with
+   Eqs. (158)–(161) adds that all optimal couplings are entangled when `F_Q/4` exceeds the skew information. In the
+   list "Not found in the sources read", replace "`an explicit entangled coupling below $\FQ/4$ as in Statement~2(d) (T\'oth and Pitrik 2022, Eq.~(81), has only the inequality);`" by
+   ```tex
+   the explicit vector $\Psi$ of Statement~2(d) with its value for every $s$ (the strict drop itself is
+   in print: T\'oth and Pitrik 2022, Example~5, Eqs.~(113)--(116), have $1-\sqrt3/2$ over all couplings
+   against $1/4$ over separable ones, which is Statement~2(d) at $s=\tfrac12$, and their
+   Observation~9, Eqs.~(158)--(161), says that all optimal couplings are entangled when $\FQ/4$
+   exceeds the skew information);
+   ```
+   and, in the same list, "`T\'oth and Pitrik 2022, Sections~4--5;`" by "`T\'oth and Pitrik 2022, Sections~4--5 and Section~7 up to Eq.~(161);`".
+
+3. **The symmetric form is older than 2022.** Tóth and Petz (2013), which the node lists as read, has it in Eq. (67): four
+   times the variance roof is `2 inf ⟨(A⊗1 − 1⊗A)²⟩` over symmetric separable states with marginal `ρ` (the roof is their
+   Eq. (50)). Eqs. (69)–(71) are the symmetric PPT relaxations, and Table I tests them against `F_Q` for `d = 2, 3, 4`.
+   After "`their Eq.~(63) is the same minimum over symmetric separable states`" insert
+   ```tex
+   , already in T\'oth and Petz (2013), Eq.~(67), for four times the roof of the variance (their
+   Eq.~(50)), which Yu then identified with $\FQ$; their Eqs.~(69)--(71) and Table~I relax it to
+   symmetric states that stay positive under partial transposition and find agreement with $\FQ$
+   numerically for $d=2,3,4$
+   ```
+
+4. **Statement 2(b) is not called old where the reader meets it.** The boxed display, the head, and the paragraph after the
+   proof ("and yet the least value of `K_A` is the same over the larger set") carry no credit. It comes only in the remark,
+   some 200 source lines later. Three edits:
+   - title: `\begin{statement}[2: separable couplings; (b) is T\'oth and Pitrik (2022), Observation~1]`
+   - head, after "`T\'oth--Moroder--G\"uhne (2015), Observation~1, Eq.~(7)`": add "`; T\'oth--Pitrik (2022), Observation~1, Eq.~(64) (Statement~2(b); reproved here)`"
+   - after "`at least as costly as the optimum.`": add "`This equality is T\'oth and Pitrik's (2022, Observation~1, Eq.~(64)), who call the minimum over couplings a quantum Wasserstein self-distance; the proof above is given to keep the node self-contained and because (c) needs it.`"
+
+   Elsewhere, for the orchestrator: `nodes/nv-novelty.md`, table row `rf-fisher`, credits 2(b) only to the 2026 paper and
+   still lists "the bosonic constant `t/(N−1)`" without its restriction to rank-deficient `ρ`. The `dag.md` row names the
+   2022 paper without saying that the displayed minimum is its result. `summary/summary.tex` does not state 2(b).
+
+5. **The lead reaches Statement 4 as well.** Step ⟨1⟩1 makes every qubit pair jointly real, so the quoted De Palma–Trevisan
+   result plus the node's Example would give Statement 4 too. After "`real pair in every dimension, and it agrees with the value $1-\sqrt{1-s^2}$ of Statement~2(d).`" add
+   ```tex
+   Since a rotation makes every qubit pair jointly real (Statement~4, step $\langle1\rangle1$), it would
+   also give Statement~4; the proof of Statement~4 here does not use it.
+   ```
+
+6. Statement 4, last sentence: "a factor that runs from `1/2` at the centre" describes the reciprocal. Replace
+   "`divided by $1+2\sqrt{\det\rho}$, a factor that runs from $\tfrac12$ at the centre of the ball to $1$ on the sphere.`" by
+   "`divided by $1+2\sqrt{\det\rho}$, which runs from $2$ at the centre of the ball to $1$ on the sphere.`"
+
+7. Nits.
+   - Steps ⟨1⟩4 and ⟨1⟩5 of Statement 4 lack the `\pf` that separates claim from justification.
+   - "Checked numerically on 2000 random states" rests on a script in untracked `scratch/`; move it to `test/rf-fisher/`.
+   - `check_rf-fisher.py` overwrites its tracked output on every run; the wave-5 script's `--write-runs` switch is better.
+   - The classical spread `(a_z² + a_x²)(1 − |m|²)` is the `L = 1` case of Tóth and Pitrik (2026), Eq. (A3).
+
+### The two standards
+
+**Elementary:** met. Carathéodory's theorem, the partial transpose and the skew information are defined where used.
+
+**From the Book:** the lower line of 3(b) has a better bound with a five-line proof, which also removes the need to re-read
+(S67)–(S73). This is a suggestion for the advisor. It is my derivation, reviewed by nobody, and it is not a condition of
+acceptance. For any permutation-invariant `Γ` with marginal `ρ`, bosonic or not,
+
+`n(Γ) ≥ (1 − 1/N) F_Q(ρ,A)/4`.
+
+Proof. Let `G = A_1 − (1/(N−1)) Σ_{i≥2} A_i`, so `Tr(ΓG) = 0`. Expanding,
+`V := Tr(ΓG²) = (N/(N−1)) (Tr(ρA²) − Tr(A⊗A Γ^(2))) = (N/(N−1)) n(Γ)`. With the dictionary's `L`,
+`F_Q = Tr(ρL²) = i Tr(ρ[A,L]) = i Tr(Γ[G,L_1])`, because the other terms of `G` commute with `L_1`. By Cauchy–Schwarz
+`F_Q ≤ 2 sqrt(V) sqrt(Tr(ΓL_1²)) = 2 sqrt(V F_Q)`, so `F_Q ≤ 4V`. ∎
+
+It needs no property of Fisher information under partial trace. The value of the bound is Tóth and Pitrik's (Eq. (6)).
+
+### Checked
+
+- **Statement 4, by hand, every step:** the reduction to `A = X`; `K_X = 2 − 2J_x²`; the `J_x` eigenvectors and the entries of
+  `J_z`; `z² ≤ 2(1−q)u`, hence `(u−1)² ≤ 1 − |r|²`; monotonicity of `g`; the bound `z²/u_*`; attainment (`p_±`, norm, all three
+  means); the trace identity for the skew information. No error.
+- **Statements 1–3, by hand, every step,** with the cited statements of `rf-ratio`, `bo-lift` (1, 3), `bo-twobody` and
+  `bo-gap` opened. They say what is used, including full mass on eigenrays, uniqueness for simple spectrum, `e(W) = 0`,
+  labelled-tensor `t(K_2)`, and "some" replaceable by "every" witness.
+- **Author's scripts, which round 1 could not run.** `check_rf-fisher.py`: 130 `[ok]`, output identical to
+  `runs/rf-fisher/check_rf-fisher.txt` except the commit hash. `check_rf-fisher_w5.py`: all pass, identical except the commit
+  hash and the command line. The first script overwrote its tracked output when I ran it. I restored the committed
+  content, and `git status` shows `runs/rf-fisher/` unchanged.
+- **Numbers in the Check paragraph against `runs/`, all agree:** `ω_*` value 0.124332376510 and weight 0.134; 0.17278 against
+  0.29957; `λ_low` −0.147, −0.090, −0.063; 0.240, 0.305, …, 0.344 at `s = 0.8`; 0.0198 to 0.00047 at `s = 0.2`; PPT
+  −0.9e-7 and −2.8e-7; `4.4e-9`.
+- **My `check_r2.py`** (seed 424242; imports nothing from `src/` or `test/`; level minima by the dual in the field `W`, no SDP).
+  Statement 4 on 12 random qubits: largest error 2.7e-15. Its attaining vector at 9 points, including the rim, the
+  centre and `z = 0`: 3.3e-16. Statement 3(b), both lines and monotonicity, and the re-read `(1 − 1/N)F_Q/4`, at
+  `N = 2, 3, 4, 5, 8`: hold. Statement 2: 60 random couplings, none below `F_Q/4`; `ω_*` for a double eigenvalue has value
+  `F_Q/4` and antisymmetric weight 0.148.
+- **That script prints one FAIL, and it is mine, not the node's.** In a nearly commuting case at `N = 8` the drop is about 6e-8,
+  under my cutoff of 1e-7. `strict_r2.py` settles it in 40-digit arithmetic: a bosonic state with the exact marginal has
+  `n(Γ) = 0.00175723397 < F_Q/4 = 0.00175728683`, so Statement 3(c) holds there.
+- **The inequality above:** 200 random bosonic states of qubits and qutrits, largest ratio 0.776 (≤ 1 required).
+- **Remark (1), numerical only** (`gap_r2.py`): `(N−1)(F_Q/4 − L_N)` for `N = 40, 80, 160` is 0.00042, 0.00041, 0.00041 at `s = 0.2`;
+  0.0418, 0.0408, 0.0404 at `s = 0.6`; 0.199, 0.167, 0.163 at `s = 0.8`. It appears to level off at a positive value, which
+  supports exact order `1/N` at these three states, `s = 0.2` included. At `s = 0.95` it is still falling at `N = 160`.
+- The node compiles alone: no errors, undefined references or overfull boxes.
+
+Commands: `nice -n 10 bin/light -- .venv/bin/python -B scratch/review-rf-fisher-r2/<script>.py`, outputs beside the scripts.
+
+Not checked: arXiv:2605.03027 and De Palma–Trevisan (not in `refs/`); the qutrit PPT question, still open; Sections 6 and 8–10
+of the 2022 paper, beyond a keyword search; the replacement texts above, which I have not compiled.

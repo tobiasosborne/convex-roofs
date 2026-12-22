@@ -46,7 +46,7 @@ Two draft nodes are added here because the survey found prior art for them:
 
 | Node | Closest prior result (local copy) | What was not found in these sources |
 |---|---|---|
-| `rf-fisher` (draft) | Statement 2(b): Tóth–Pitrik 2026, Eq. (3) with Eq. (2) (the same minimum over separable and over symmetric separable two-particle states); Statement 3(b): Tóth–Pitrik, Eq. (6), Eqs. (S74), (S77) (two-sided bound and monotone chain for the same cost, over all $N$-particle states with the marginal) | The split of Statement 1; the minimisers of Statement 2(c); the bosonic constant $t/(N-1)$ and strictness in 3(b)–(c); Statement 4 |
+| `rf-fisher` | Statement 2(b): Tóth–Pitrik 2022, Observation 1, Eq. (64), and again Tóth–Pitrik 2026, Eq. (3) with Eq. (2) (the same minimum over separable and over symmetric separable two-particle states; the symmetric form already in Tóth–Petz 2013, Eq. (67)); the strict drop of Statement 2(d) at $s=1/2$: Tóth–Pitrik 2022, Example 5, Eqs. (113)–(116); Statement 3(b): Tóth–Pitrik, Eq. (6), Eqs. (S74), (S77) (two-sided bound and monotone chain for the same cost, over all $N$-particle states with the marginal) | The split of Statement 1; the minimisers of Statement 2(c); the bosonic constant $t/(N-1)$, which is the better one only for some rank-deficient $\rho$, and strictness in 3(b)–(c); in Statement 4, the attainment by a two-boson state and the closed form |
 | `fd-fock` | unchanged (Aschieri–Ruba–Solovej, see below) | The two-species Fock space of all degrees was not found by reader B (level 0) |
 
 :::

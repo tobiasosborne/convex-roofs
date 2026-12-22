@@ -1,4 +1,4 @@
-\nodehead{rf-fisher}{The Fisher roof is the least noise inside the condensates}{draft}
+\nodehead{rf-fisher}{The Fisher roof is the least noise inside the condensates}{accepted}
   {\texttt{rf-ratio}, Statements ``A ratio and all its optimal preparations'' (the optimal
    laws; cited below as its Statement~1) and ``Variance and Fisher information'' (the value
    $\FQ/4$; its Statement~2); \texttt{bo-lift}, Statement~1 (level ordering) and Statement~3
@@ -9,7 +9,8 @@
    Dictionary entries on mixtures of condensates, marginals,
    second quantisation, variance, Fisher information, two-copy observable, level minima.
    Yu (2013), Eqs.~(4), (13)--(14) (input \texttt{in-yu});
-   T\'oth--Moroder--G\"uhne (2015), Observation~1, Eq.~(7)}
+   T\'oth--Moroder--G\"uhne (2015), Observation~1, Eq.~(7); T\'oth--Pitrik (2022), Observation~1,
+   Eq.~(64) (Statement~2(b); reproved here)}
 
 Prepare $N$ qubits all in the same pure state $P$, drawn at random from a law $\mu$, and
 measure the collective observable $\dG(\sigma_x)/N$, the mean of the $N$ outcomes of
@@ -134,7 +135,7 @@ same preparation makes the classical spread as large as possible. At the other e
 ensemble (his Eqs.~(13)--(14)), rebuilt in step $\langle1\rangle5$, removes the spread
 altogether.
 
-\begin{statement}[2: separable couplings]
+\begin{statement}[2: separable couplings; (b) is T\'oth and Pitrik (2022), Observation~1]
 Assume H1--H3.
 \begin{enumerate}
 \item[(a)] The states $\Gamma_2[\mu]$, $\mu\in\mathcal M(\rho)$, are exactly the states of
@@ -251,7 +252,9 @@ So the answer to ``is separable with both marginals $\rho$ the same as $\Gamma_2
 no, already for every mixed $\rho$; and yet the least value of $K_A$ is the same over the
 larger set. The reason is step $\langle1\rangle3$: an unequal pair $P\otimes Q$ pays the
 average of two variances plus a penalty for unequal means, and the two marginal laws are each
-at least as costly as the optimum.
+at least as costly as the optimum. This equality is T\'oth and Pitrik's (2022, Observation~1,
+Eq.~(64)), who call the minimum over couplings a quantum Wasserstein self-distance; the proof above is
+given to keep the node self-contained and because (c) needs it.
 
 \begin{statement}[3: all bosonic states]
 Assume H1--H2 and $N\ge2$. Let $\Gamma$ be any state on $\Sym^N\mathcal H$ with
@@ -455,7 +458,11 @@ footnote [23]). Statement~2(a) is that fact in this notation.
 Statement~2(b) is in print. T\'oth and Pitrik (2022, arXiv:2209.09925; Quantum~7, 1143, 2023),
 Observation~1, Eq.~(64), state $\FQ(\rho,H)=\min2\Tr[(H\otimes I-I\otimes H)^2\omega]$ over
 separable $\omega$ with both marginals $\rho$, which is $\min_{\Sep(\rho,\rho)}\Tr(K_A\omega)=\FQ/4$;
-their Eq.~(63) is the same minimum over symmetric separable states. Their proof,
+their Eq.~(63) is the same minimum over symmetric separable states, already in T\'oth and Petz (2013),
+Eq.~(67), for four times the roof of the variance (their
+Eq.~(50)), which Yu then identified with $\FQ$; their Eqs.~(69)--(71) and Table~I relax it to
+symmetric states that stay positive under partial transposition and find agreement with $\FQ$
+numerically for $d=2,3,4$. Their proof,
 Eqs.~(65)--(71), bounds $\langle H\otimes H\rangle$ by the Cauchy--Schwarz inequality where steps
 $\langle1\rangle3$--$\langle1\rangle4$ above complete a square and apply the roof to both
 marginal laws. Their Observation~2, Eq.~(72), is the largest end of Statement~1(c) in
@@ -463,8 +470,10 @@ two-copy form (symmetric separable states), and their Example~1, Eqs.~(73)--(77)
 the largest value over all separable couplings can exceed the variance (for $\rho=I/2$: $2$
 against $1$), while by Observation~1 the least value cannot fall below $\FQ/4$. Their
 Eqs.~(61)--(62) relax symmetric separable states to symmetric states that stay positive under
-partial transposition, with equality for two qubits; the relaxation of the whole
-$\Sep(\rho,\rho)$ in Remark~(4) was not found in their Sections~4--5, the parts read.
+partial transposition, with equality for two qubits. The relaxation of the whole
+$\Sep(\rho,\rho)$ in Remark~(4) is theirs too: it is their $D_{\rm GMPC,PPT}(\rho,\sigma)^2$,
+introduced just before Observation~5, Eq.~(134), at $\sigma=\rho$ with one observable. Whether
+it equals $\FQ/4$ for $d\ge3$ was not found in their Sections~4--5.
 
 T\'oth and Pitrik (2026, arXiv:2605.03022v3) work with the same cost at a fixed one-particle
 state. Since $\Tr(K_A\omega)=\Tr(\rho A^2)-\Tr((A\otimes A)\omega)$ when both marginals of
@@ -512,14 +521,18 @@ states $\omega$ with marginals $\rho^T$ and $\rho$ is the Wigner--Yanase skew in
 $\rho$ and $A$ both real this is the least $\Tr(K_A\omega)$ over all two-particle states with both
 marginals $\rho$; with the Example it would give $L_2^{\rm pol}=I_{\rm WY}$ for every jointly
 real pair in every dimension, and it agrees with the value $1-\sqrt{1-s^2}$ of Statement~2(d).
+Since a rotation makes every qubit pair jointly real (Statement~4, step $\langle1\rangle1$), it would
+also give Statement~4; the proof of Statement~4 here does not use it.
 
 Not found in the sources read (Yu 2013; T\'oth and Petz 2013; T\'oth, Moroder and G\"uhne 2015;
-T\'oth and Pitrik 2022, Sections~4--5; T\'oth and Pitrik 2026, main text, SM2--SM4 and SM6; a
+T\'oth and Pitrik 2022, Sections~4--5 and Section~7 up to Eq.~(161); T\'oth and Pitrik 2026, main text, SM2--SM4 and SM6; a
 partial search, \texttt{explore/prior-art/LEDGER.md}): the split of Statement~1(a) with its exact
 $1/N$ and its form for all bosonic states in Statement~3(a); the full set of minimisers in
-Statement~2(c), with the minimiser $\omega_*$ that is not supported on $\Sym^2V$; an explicit entangled
-coupling below $\FQ/4$ as in Statement~2(d) (T\'oth and Pitrik 2022, Eq.~(81), has only the
-inequality); in Statement~3(b), a lower constant taken from the compression $A_V$, which is the
+Statement~2(c), with the minimiser $\omega_*$ that is not supported on $\Sym^2V$; the explicit vector $\Psi$ of Statement~2(d) with its value for every $s$ (the strict drop itself is
+in print: T\'oth and Pitrik 2022, Example~5, Eqs.~(113)--(116), have $1-\sqrt3/2$ over all couplings
+against $1/4$ over separable ones, which is Statement~2(d) at $s=\tfrac12$, and their
+Observation~9, Eqs.~(158)--(161), says that all optimal couplings are entangled when $\FQ/4$
+exceeds the skew information); in Statement~3(b), a lower constant taken from the compression $A_V$, which is the
 smaller one for some rank-deficient $\rho$ as above, and the largest-noise line over all
 bosonic states, above $\Var_\rho(A)$; the criterion for strictness in Statement~3(c), with the
 case $[A,\rho]\ne0$ and no drop; the balanced-qubit values of Statement~3(d); and, in
@@ -618,14 +631,13 @@ circle and on the whole sphere.
 $\mathbf r\in\R^3$, $\abs{\mathbf r}\le1$; $A=a_0I+\mathbf a\cdot\boldsymbol\sigma$ with $a_0\in\R$,
 $\mathbf a\in\R^3$ (every qubit state and every Hermitian $2\times2$ matrix).}
 
-\begin{statement}[4: two bosons of a qubit (wave 5; the node is not yet accepted)]
+\begin{statement}[4: two bosons of a qubit]
 Assume H4. Then $\FQ(\rho,A)/4=\abs{\mathbf a\times\mathbf r}^2$ and
 \[
  L_2^{\rm pol}(\Var(A);\rho)=\frac{\abs{\mathbf a\times\mathbf r}^2}{1+\sqrt{1-\abs{\mathbf r}^2}}
  =\Tr(\rho A^2)-\Tr(\sqrt\rho A\sqrt\rho A).
 \]
-The least two-boson noise is the Fisher roof divided by $1+2\sqrt{\det\rho}$, a factor that
-runs from $\tfrac12$ at the centre of the ball to $1$ on the sphere.
+The least two-boson noise is the Fisher roof divided by $1+2\sqrt{\det\rho}$, which runs from $2$ at the centre of the ball to $1$ on the sphere.
 \end{statement}
 
 \begin{proof}
@@ -648,7 +660,7 @@ $e_\pm=(1,\pm\sqrt2,1)/2$ and $e_0=(1,0,-1)/\sqrt2$ are eigenvectors of $J_x$ wi
 $\pm1,0$; $J_z=\operatorname{diag}(1,0,-1)$ has $\bra{e_\pm}J_z\ket{e_0}=1/\sqrt2$ and all other
 entries between them zero; $J_y$ is purely imaginary there.
 \pf Direct multiplication; $J_x$ has entries $1/\sqrt2$ next to the diagonal and $J_y=-\ii[J_z,J_x]$.
-\step{1}{4} Lower bound. Let $p_\pm,w$ be the weights of $\Gamma$ on $e_\pm,e_0$. Then
+\step{1}{4} Lower bound. \pf Let $p_\pm,w$ be the weights of $\Gamma$ on $e_\pm,e_0$. Then
 $\Tr(K_X\Gamma)=2w$, $x=p_+-p_-$ and
 $\abs z=\sqrt2\abs{\operatorname{Re}(\Gamma_{+0}+\Gamma_{-0})}\le\sqrt{2w}\,(\sqrt{p_+}+\sqrt{p_-})$, since
 positivity bounds $\abs{\Gamma_{\pm0}}$ by $\sqrt{p_\pm w}$. Put $q=1-w=p_++p_-$ and
@@ -661,7 +673,7 @@ $(1-x^2/u^2)/2\ge0$ on $u\ge\abs x$, and $u_*\ge1\ge\abs x$; so $q=g(u)\le g(u_*
 \[
  \Tr(K_X\Gamma)=2-2q\ge2-u_*-\frac{x^2}{u_*}=\frac{1-(u_*-1)^2-x^2}{u_*}=\frac{z^2}{1+\sqrt{1-\abs{\mathbf r}^2}} .
 \]
-\step{1}{5} Attained. With $u=u_*$, $q=g(u_*)=(u_*+x^2/u_*)/2$ and $p_\pm=(q\pm x)/2$. These are
+\step{1}{5} Attained. \pf With $u=u_*$, $q=g(u_*)=(u_*+x^2/u_*)/2$ and $p_\pm=(q\pm x)/2$. These are
 nonnegative, since $q\ge\abs x$ by the arithmetic--geometric mean inequality. And $q\le1$: $g$
 is increasing on $[\abs x,\infty)$, $\abs x\le u_*\le\bar u=1+\sqrt{1-x^2}$, and $g(\bar u)=1$
 because $\bar u^2+x^2=2+2\sqrt{1-x^2}=2\bar u$. If $z=0$ then $\abs{\mathbf r}=\abs x$, $u_*=\bar u$

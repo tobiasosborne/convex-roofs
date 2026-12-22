@@ -1,11 +1,11 @@
-\nodehead{al-flow}{Cooling at a fixed average by reweighting}{draft}
+\nodehead{al-flow}{Cooling at a fixed average by reweighting}{accepted}
   {Dictionary entries on states, the invariant measure $\nu$, ensemble measures, witnesses, covariance $C_\mu$,
   regularised roof, Gibbs density, search temperature.
   \texttt{rf-duality}, Statement~3(c) (the dual formula $\roof_f(\rho)=\max_W\{\Tr(W\rho)+e(W)\}$), Statement~3(d)
   (the bound $0\le MI_V-H\le(\osc f/\lambda_{\min})I_V$, for comparison only) and Statement~4 (one optimal
   witness for a differentiable cost, used only in Statement~2(e)).
-  For ``On the circle'': \texttt{rb-analysis}, Statements~2, 3 and~5. Cross-reference only:
-  \texttt{al-entropic} (draft, not yet reviewed), Statement~1(a). Prior work: Wainwright--Jordan Sec.~3.5, Prop.~2, Eqs.~(3.41a,b), Thm.~1;
+  For ``On the circle'': \texttt{rb-analysis}, Statements~1, 2, 3 and~5, and \texttt{rb-real}, Statement~1. Cross-reference only:
+  \texttt{al-entropic} (a draft; nothing here depends on it), Statement~1(a). Prior work: Wainwright--Jordan Sec.~3.5, Prop.~3.1 with Eqs.~(3.41a,b), Thm.~3.3; Brody--Hughston Eqs.~(11)--(13), (16);
   Eberle--Niethammer--Schlichting Eqs.~(1.1)--(1.3), Thm.~3.4, Thm.~4.8}
 
 Take a qubit, the cost $f(P)=\Tr(ZP)^2$ (the squared height on the Bloch sphere) and a mixed state
@@ -17,17 +17,6 @@ whose laws are the optimal preparations, and the mean cost falls to the roof $z_
 which the mean cost falls is the variance of what the prediction misses. This node proves that
 picture for every continuous cost and every rank, gives the path as an ordinary differential
 equation for a matrix, and bounds the error made by stopping it.
-
-\begin{remark}[Unfinished (wave 5, paused 2026-12-09)]
-Done: the author's own attack (every step rechecked; every citation checked against the accepted node
-or the local source by number), the fixes listed in the author's response
-(\texttt{reviews/al-flow-response.md}), ``On the circle'' and ``On the sphere'', and the check rerun (it passes; \texttt{runs/al-flow/check.txt}).
-Not done: no review by another provider yet; the transfer of the bounds to the circle stated in ``On
-the circle'' (one real dimension, $\tau\ln(\pi/2h)$) is part of this draft and unreviewed; of the
-wave-3 attacker's independent scripts in \texttt{scratch/attack-al-flow/}, only the cap check and the
-rank-three non-smooth cost were rerun (identical output), the rank-four and the generic qutrit runs were
-not. Resume: send the node to a reviewer of another provider.
-\end{remark}
 
 \hyp{H1}{$\rho$ is a density matrix with support $V$, rank $r\ge2$ and least eigenvalue
 $\lambda_{\min}$ on $V$. Rays, the invariant measure $\nu$, laws and fields all live on $V$; in
@@ -70,7 +59,7 @@ constant $\nu$-almost everywhere, then $W$ is a multiple of $I_V$.
 \pf Draw $z=g/\norm g$ with $g$ a standard complex Gaussian vector in an orthonormal basis whose first
 vector spans $Q$ (dictionary, invariant measure). Then $x_i=\abs{g_i}^2$ are independent
 exponential variables of mean one, and $\operatorname{dist}(P_z,Q)^2=1-\Tr(QP_z)=S/(x_1+S)$ with
-$S=x_2+\dots+x_r$. For $0\le u<1$ put $c=u/(1-u)$; the event $S/(x_1+S)\le u$ is $S\le cx_1$, whose
+$S=x_2+\dots+x_r$. For $0<u<1$ (the case $h=0$ is a point, of measure zero) put $c=u/(1-u)$; the event $S/(x_1+S)\le u$ is $S\le cx_1$, whose
 probability given $S$ is $e^{-S/c}$. Hence the probability is
 $\E e^{-S/c}=(1+1/c)^{-(r-1)}=u^{r-1}$. Put $u=h^2$; the case $h=1$ is the whole space. An open set
 containing a ray contains a cap around it.
@@ -306,11 +295,10 @@ same path is generated exactly by entropic proximal steps of any size $b$: from 
 $e^{-bf}$ and refit the mean. What stopping at $\beta$ costs: the exact error is the tail integral of
 Statement~2(a), which needs the future of the path and so is not itself computable; Statement~2(b) gives
 the computable certificate $\mathcal G(\beta)$, which needs a lower bound on the global minimum $e(W_\beta)$
-of $g_{W_\beta}$ over rays (for a qubit a one-dimensional problem; in general as hard as the roof's
-certificate problem); and Statement~2(c),(d) give the a priori rate $E(\beta)=O\big((r-1)\tau\ln(1/\tau)\big)$
+of $g_{W_\beta}$ over rays (for a qubit a one-dimensional problem; in general a global minimisation over rays); and Statement~2(c),(d) give the a priori rate $E(\beta)=O\big((r-1)\tau\ln(1/\tau)\big)$
 for Lipschitz costs, with constants depending on $r$, $\lambda_{\min}$, $\osc f$ and $\operatorname{Lip}(f)$.
 The covariance $C_\beta$ need not stay well conditioned as $\beta\to\infty$: in the qubit check below its
-least eigenvalue falls like $1/\beta$ (the law concentrates on a circle), so the equation becomes stiff.
+least eigenvalue falls like $1/\beta$ (the law concentrates on a circle), so the equation becomes stiff (explicit integration steps must shrink).
 \end{remark}
 
 \begin{remark}[What stays a guess: transport instead of reweighting]
@@ -328,10 +316,12 @@ solutions, unique and positive, for a differentiable $f$ on rays with the $r^2-1
 solutions converge to $p_\beta$, and at what rate; (3) that some cooling schedule $\tau(t)\to0$ drives the
 mean cost to $\roof_f(\rho)$ at a stated rate. What would be needed: for (1), an existence theory for this
 nonlocal, nonlinear equation, e.g.\ by the implicit scheme of minimising
-$h\,\mathcal F(p)+(\text{squared transport distance to }p^{\rm old})$ at fixed mean, as
-Eberle--Niethammer--Schlichting do on the line with one scalar mean constraint (their Eqs.~(1.1)--(1.3),
-Thm.~3.4); for (2), an inequality $\int\abs v^2p\,\dd\nu\ge\kappa(\tau)\,[\mathcal F(p)-\mathcal F(p_\beta)]$
-(a constrained logarithmic Sobolev inequality), which gives decay $e^{-\kappa t}$ as in their Thm.~4.8,
+$h\,\mathcal F(p)+(\text{squared transport distance to }p^{\rm old})$ (the least
+mean squared distance moved when $p^{\rm old}\nu$ is rearranged into $p\,\nu$) at fixed mean, as
+Eberle--Niethammer--Schlichting do on the line with one scalar mean constraint (their Eqs.~(1.1)--(1.3), scheme (3.3), Thm.~3.4); for (2), an inequality $\int\abs v^2p\,\dd\nu\ge\kappa(\tau)\,[\mathcal F(p)-\mathcal F(p_\beta)]$
+(a constrained logarithmic Sobolev inequality), which would follow from the ordinary
+inequality for all densities proportional to $e^{(y_A-f)/\tau}$ with one constant, by the argument of their Lem.~4.6,
+and which gives decay $e^{-\kappa t}$ as in their Thm.~4.8,
 where the rate is the inverse of such a constant; when $f$ has separated low-cost regions $\kappa(\tau)$ is
 expected to be exponentially small in $1/\tau$, so no useful uniform rate should be expected without
 structure; for (3), (2) with explicit dependence of $\kappa$ on $\tau$. The reweighting path of this node
@@ -350,9 +340,9 @@ the roof would give the limit without a rate.
 \end{remark}
 
 \begin{remark}[Closest prior results]
-For a family $e^{\langle\theta,\phi\rangle}$ with base measure, Wainwright--Jordan, Sec.~3.5, Prop.~2,
+For a family $e^{\langle\theta,\phi\rangle}$ with base measure, Wainwright--Jordan, Sec.~3.5, Prop.~3.1,
 Eqs.~(3.41a,b), state that the derivatives of the log-partition function are the mean and covariance of
-the statistic $\phi$, and Thm.~1 that in a minimal family every interior mean is attained. With base measure
+the statistic $\phi$, and Thm.~3.3 that in a minimal family every interior mean is attained. With base measure
 $e^{-\beta f}\nu$ and statistic $P$ this is Statement~1(a)'s existence (the interior of the set of means is
 the set of full-rank states on $V$); the node proves it directly with the quantitative growth bound of step
 $\langle1\rangle2$. Brody--Hughston, Eqs.~(11)--(13) and (16), give the $\beta=0$ law on rays with prescribed
@@ -380,16 +370,30 @@ falls at the rate of the residual mean square, strictly unless $f$ is affine, an
 integral of that rate. Its Statement~3 gives the rate $O(\tau\log(1/\tau))$ for Lipschitz costs, through
 the regularised value rather than through a certificate. What the circle does not have is
 Statement~1(e) as a variational statement, the certificate $\mathcal G$ of Statement~2(b),(c), and the
-field bound of Statement~2(d). The proofs here carry over line by line to the circle (real symmetric
-$W$; the top eigenvector of a real $K$ is real, so the cap of Statement~1, step $\langle1\rangle2$, stays
-on the circle), with one change: the set of pure rebits within distance $h$ of a given one is an arc of
-half-angle $2\arcsin h$, of measure $2\arcsin(h)/\pi\ge2h/\pi$, so $2(r-1)\tau\ln(1/h)$ becomes
-$\tau\ln(\pi/2h)$ in Statement~2(c),(d): one real dimension instead of $2(r-1)$. (This transfer is part of
-the present draft and is not yet reviewed.) The opening example on the circle: the cost $\cos^2\theta$
+field bound of Statement~2(d). The proofs here carry over to the circle with real symmetric $W$ in place of Hermitian $W$, with two changes.
+First, the duality (\texttt{rf-duality}, Statements~3(c) and~4) is replaced by the supporting plane of
+\texttt{rb-analysis}, Statement~1 (first step of its proof), and the uniqueness of its slope for a
+differentiable cost (last step of its proof). Second, the cap: a pure rebit at Bloch angle $t$ from a given one is
+at distance $\abs{\sin(t/2)}$, so those within distance $h$ form an arc of half-angle $2\arcsin h$ and measure
+$2\arcsin(h)/\pi\ge2h/\pi$. (The top eigenvector of a real symmetric $K$ is real, so the cap of Statement~1, step
+$\langle1\rangle2$, is centred on the circle.) Write the mean as $m$ and the field as the slope $b_\tau$ of
+\texttt{rb-analysis}, Statement~2, so that $\lambda_{\min}=(1-\abs m)/2$ and $s(W_\beta)=2\abs{b_\tau}$. Then, for
+$0<h\le1$,
+\[
+ \mathcal G(\beta)\le m_f(h)+2\abs{b_\tau}h+\tau\ln\frac{\pi}{2h},\qquad
+ 2\abs{b_\tau}\le B_\circ(\tau)=\frac{2}{\lambda_{\min}}
+   \Big[\osc f+m_f(\lambda_{\min}/2)+\tau\ln\frac{\pi}{\lambda_{\min}}\Big],
+\]
+and for Lipschitz $f$, with $L=\operatorname{Lip}(f)+B_\circ(\tau)$ and $\tau\le L$,
+$E(\beta)\le\tau[1+\ln(\pi L/2\tau)]$: one real dimension instead of $2(r-1)$. The leading term $\tau\ln(1/\tau)$ is
+that of \texttt{rb-analysis}, Statement~3, for Lipschitz costs. (An arc of angular half-width $h'$ has measure $h'/\pi$
+there, and $h'=2h$ to first order.) For twice differentiable costs that Statement has the smaller
+$\tfrac12\tau\ln(1/\tau)$.
+The opening example on the circle: the cost $\cos^2\theta$
 (the squared $z$-coordinate) at a rebit mean $m=z_0+\ii x_0$ inside the disc has rebit roof $z_0^2$, since
 $2z_0\cos\theta-z_0^2\le\cos^2\theta$ with equality at the two rim points of height $z_0$, whose chord
-passes through $m$. The circle's path is not the sphere's path restricted to the circle (the circle has
-$\nu$-measure zero on the sphere), and in general the rebit roof can exceed the qubit roof
+passes through $m$. The circle's path is not the sphere's path restricted to the circle: the two means are fitted against
+different reference laws, so the fields differ. In general the rebit roof can exceed the qubit roof
 (\texttt{rb-real}, Statement~1); for this cost both roofs are $z_0^2$. Numerically (check below) the excess
 behaves the same way on both: $\beta E(\beta)\to\tfrac12$. On the circle the two contacts each rise in one
 direction; on the sphere the contact circle rises in one direction.
@@ -406,7 +410,7 @@ depends on one.
 \paragraph{Check (numerical).}
 The script \texttt{test/al-flow/check\_al-flow.py} (its header gives the exact command, under
 \texttt{bin/light}; with the flag \texttt{-{}-write-runs} it writes to \texttt{runs/al-flow/}, otherwise to
-\texttt{scratch/al-flow/}; about 95\,s, deterministic) takes one
+\texttt{scratch/al-flow/}; one to three minutes, deterministic) takes one
 qubit, $f=\Tr(ZP)^2$ and $\rho$ with Bloch vector $(0.3,0.2,0.4)$, so $\roof_f(\rho)=0.16$ exactly
 (\texttt{rf-duality}, opening example) and $\lambda_{\min}\approx0.2307$. Integrals over the sphere use composite
 Gauss--Legendre panels in the height (refined at height $0.4$) and the trapezoid rule in the angle (57\,344
@@ -420,7 +424,7 @@ $\int_\beta^\infty V$ to $1.2\cdot10^{-11}$ at every checkpoint (the tail beyond
 $10^5\,V(10^5)$), and the tail-free differences $E(\beta_i)-E(\beta_{i+1})=\int_{\beta_i}^{\beta_{i+1}}V$
 agree to $1.9\cdot10^{-12}$; $E(\beta)=\Var_{p_\beta\nu}(\Tr(ZP))$ holds to $6\cdot10^{-15}$. The excess falls
 from $0.1907$ at $\beta=0.5$ to $5.0\cdot10^{-5}$ at $\beta=10^4$, with $\beta E(\beta)\to0.49999$, i.e.\
-$E\approx1/(2\beta)$. The certificate $\mathcal G(\beta)$ is about $2E(\beta)$ at large $\beta$
+$E\approx1/(2\beta)$. The certificate $\mathcal G(\beta)$ is about $2E(\beta)$ at large $\beta$ (for this mean; for a mean on the $z$-axis the two agree to leading order)
 ($1.02\cdot10^{-4}$ at $\beta=10^4$), the a priori bound of Statement~2(c) is $2.2\cdot10^{-3}$ there, the spread
 $s(W_\beta)$ (at most $8.5$, below $B(\tau)$ in every row) tends to $1.6=s(0.8\,Z)$, the spread of the unique
 optimal witness $2z_0Z$ (Statement~2(e)), and the least eigenvalue of $C_\beta$ is $5.0\cdot10^{-5}$ at
