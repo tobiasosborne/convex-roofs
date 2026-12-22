@@ -35,6 +35,8 @@ $F$ is a continuous cost.
 
 Infima of real numbers in Lean have the value $0$ when the set is empty or not bounded below. Under H1 and H2 neither happens: a positive semidefinite matrix has a preparation (`exists_cov_eq`), and a continuous cost satisfies $|F(\psi)|\le C\|\psi\|^2$ (`IsCost.exists_bound`).
 
+With weights and unit vectors the definition is the usual one: for $\operatorname{tr}\rho=1$, $R_F(\rho)$ is the infimum of $\sum_kp_kF(u_k)$ over all mixtures $\rho=\sum_kp_k|u_k\rangle\langle u_k|$, with $p_k>0$, $\sum_kp_k=1$ and unit vectors $u_k$. `roof_eq_sInf_mixtures` in `Core/Mixtures.lean`.
+
 ## The theorems
 
 **1. Preparations** (`Core/Roof.lean`). If the family $\psi$ prepares $KK^\dagger$, there is a family $\Xi$ that prepares the identity, with $K\Xi_k=\psi_k$, and with further members that $K$ sends to zero. `exists_mulVec_eq_of_cov_eq`. Conversely $K\Xi$ prepares $KK^\dagger$. `cov_mulVec`.
@@ -53,7 +55,7 @@ Infima of real numbers in Lean have the value $0$ when the set is empty or not b
 $$R_F(\rho)=\sup\{\operatorname{tr}W\rho\;:\;W=W^\dagger,\ \langle\psi|W|\psi\rangle\le F(\psi)\text{ for all }\psi\}.$$
 `isLUB_roof`, `roof_eq_sSup`. If $\rho$ is positive definite the supremum is attained. `exists_re_trace_mul_eq_roof`. If $W$ attains it, a preparation of $\rho$ is optimal exactly when $\langle\psi_k|W|\psi_k\rangle=F(\psi_k)$ for every member. `sum_eq_roof_iff`. At singular $\rho$ the supremum need not be attained. That is Statement 6 of [rf-duality]{.node} and is not formalised.
 
-**8. Two costs at once** (`Core/TwoCosts.lean`). Let $f$ and $g$ be continuous costs. Under H1 there are numbers $a$, $b$ and a preparation of $\rho$ by $r^2$ vectors, some possibly zero, with $f(\psi_k)=a\|\psi_k\|^2$ and $g(\psi_k)=b\|\psi_k\|^2$ for every $k$. `exists_cov_eq_two_costs`. So every mixed state is a mixture of pure states on which $f$ is constant and $g$ is constant. There is no topological hypothesis: Brouwer's theorem in the plane, which Mathlib lacks, is proved in `Core/Brouwer.lean` (`brouwer_closedBall`, `exists_fixedPoint_of_bounded`).
+**8. Two costs at once** (`Core/TwoCosts.lean`). Let $f$ and $g$ be continuous costs. Under H1 there are numbers $a$, $b$ and a preparation of $\rho$ by $r^2$ vectors, some possibly zero, with $f(\psi_k)=a\|\psi_k\|^2$ and $g(\psi_k)=b\|\psi_k\|^2$ for every $k$. `exists_cov_eq_two_costs`. So every mixed state of rank $r$ is a mixture of at most $r^2$ pure states on which $f$ is constant and $g$ is constant. `exists_mixture_two_costs` in `Core/Mixtures.lean`. There is no topological hypothesis: Brouwer's theorem in the plane, which Mathlib lacks, is proved in `Core/Brouwer.lean` (`brouwer_closedBall`, `exists_fixedPoint_of_bounded`).
 
 **9. No crossings** (`Core/Crossings.lean`), used in 8. Let $H(c)$ be Hermitian matrices that depend differentiably on two real parameters $c$. For every $\varepsilon>0$ there is one Hermitian $X$ with entries below $\varepsilon$ such that no $H(c)+X$, for any $c$, has a degenerate eigenvalue. `exists_small_shift_no_crossing`. In the natural parametrisation of Hermitian matrices by $\mathbb R^{n^2}$, almost every $X$ will do. `ae_no_crossing`.
 

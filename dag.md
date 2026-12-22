@@ -165,7 +165,7 @@ rows are kept so that old references resolve; their content lives in the row nam
 | bk-chords | On a qubit one ensemble of random chords with `Var_G(Ā) = (1 + 2/(N(1−\|r\|²))) Var⟨A⟩`; two bosons and convex `φ, φ''`; three and more | bk-urns, qb-setup | open (proof in `ensemble.md`, checked by the lead) | track `urns` | — |
 | bk-steep | The formation has a speed limit: `\|T_m(E_F(ρ)) − T_m(E_F(σ))\| ≤ arccos F`, exact for `m = 2`; the best constant `Λ_m` in `\|ΔE_F\| ≤ Λ_m sin A`, `ln m < Λ_m ≤ ln 2m`, for every `n ≥ m`; `E_C` is Lipschitz in the angle with a constant that depends only on the local dimension | rf-continuity, rb-formation | draft (`nodes/bk-steep.md`; one-variable inequalities certified by two programs without shared code, `src/bk-steep/`; not refereed) | track `formation` (Opus 5.6) | — |
 | bk-coins | `N E(s) − log(N+1) ≤ min E log C(N,K) ≤ N E(s)`; flat preparations of `ρ^{⊗n}` | rb-formation, mc-ladder | open (notes) | track `formation` | — |
-| ln-core | Lean: definition, preparations, equal means, duality, pairing | — | open | track `lean-core` | — |
+| ln-core | Lean: definition, preparations, filters, convexity, best preparation, equal means, duality, two costs at once (with Brouwer in the plane), pairing | — | draft | track `lean-core`, Claude Opus 5.6 | in review |
 | ln-urns | Lean: symmetric space, chords, two urns | ln-core | open | track `lean-urns` | — |
 | ln-density | Lean: additive costs, `E_*`, blocks, entropy of entanglement, coins | ln-core | open | track `lean-density` | — |
 | **Standing** | | | | | |

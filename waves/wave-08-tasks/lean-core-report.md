@@ -33,11 +33,14 @@ All files landed, gate clean, axioms `propext`, `Classical.choice`, `Quot.sound`
 | `Core/Brouwer.lean` | `brouwer_closedBall` (plane) | landed |
 | `Core/Crossings.lean` | `exists_small_shift_no_crossing`, `ae_no_crossing` | landed |
 | `Core/TwoCosts.lean` | `exists_cov_eq_two_costs`, no topological hypothesis | landed |
+| `Core/Mixtures.lean` | `roof_eq_sInf_mixtures` (the usual definition), `exists_mixture_two_costs` | landed |
 | `Core/Lipschitz.lean` | `abs(R_F(rho) - R_F(sigma)) <= Lambda sin A` | delegated, running |
 
 Review: `reviews/ln-core.md`, being asked for. `nodes/ln-core.md` is a draft until then.
 
 Rule for names: helper lemmas that another track may also need (`expval_add`, `isCompact_normSq_eq_one`, ...) are `private` in our files, so nothing clashes.
+**Clash between the two other tracks:** `ConvexRoofs.site`, `site_add`, `site_smul`, `density`, `trace_proj` are defined both in `Urns/Symmetric.lean` and in `Density/Sites.lean`.
+Each track builds, but no file can import both. One of the two should move to its own sub-namespace, for example `ConvexRoofs.Urns`.
 
 ## For the track `costs`: a shorter proof of "two costs at once"
 
