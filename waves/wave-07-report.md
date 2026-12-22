@@ -1,7 +1,7 @@
 # Wave 7: report
 
 22 December 2026. Orchestrator: Claude Opus 5.6. Brief: [`wave-07.md`](wave-07.md); dispatch log:
-[`wave-07-tasks/LOG.md`](wave-07-tasks/LOG.md). State of this text: 10:12, with work still running.
+[`wave-07-tasks/LOG.md`](wave-07-tasks/LOG.md). State of this text: 10:38, with work still running.
 
 ## What the wave was
 
@@ -33,24 +33,39 @@ as "not yet accepted", or it was left out and stands as a proposal in the review
 
 ## Drafts with new proofs, for a reader of another provider
 
-| Node | State |
-|---|---|
-| `mc-free` | both parts revised after r1; the passages are listed at the end of `reviews/mc-free-response.md` |
-| `qb-bosons` | complete; r1 ACCEPT; the new parts are 3(d), 4(b), 4(c), 5(b), 5(c); the review opens with a table |
-| `qb-cooling` | first draft: rate, constant and selection rule of the penalised roof on the sphere |
-| `an-ldp` | first complete draft: the roof as the price of a rare sample mean |
+All were written by Opus 5.6 and read by another instance of it. None is accepted.
+
+| Node | Reviews | What is in it; where to start reading |
+|---|---|---|
+| `fd-field` ★ | r1 FIX NEEDED, repaired | The central theorem as one statement in three parts, with explicit constants, assembled from accepted nodes. Start: the statement, step ⟨1⟩3, the constants of the corollary |
+| `qb-hull` (vital) | r1 FIX NEEDED, r2 ACCEPT | The roof as the lower hull over the sphere; at most `(k−1)²` contacts for degree `k ≥ 5`; for almost every polynomial cost one optimal law per state. Start: the passage marked †, steps 2 to 4 |
+| `qb-cooling` | r1 FIX NEEDED, r2 ACCEPT | Rate, constant and selection rule as the temperature goes to zero; the conjecture of `al-entropic` at rank two. Start: Statement 3, step ⟨1⟩4 |
+| `an-ldp` | r1 ACCEPT | The roof as the price of a rare sample mean. Start: Statement 2 |
+| `an-smoothed-ef` | r1 FIX NEEDED, repaired | The smoothed formation near temperature zero; the double logarithm. Start: Statement 1, step ⟨1⟩3; Statement 3 |
+| `qb-bosons` | r1 ACCEPT | The new parts are 3(d), 4(b), 4(c), 5(b), 5(c); the review opens with a table |
+| `mc-free` | r2 ACCEPT | 51 passages marked †; the list is at the end of `reviews/mc-free-response.md` |
+| `bo-holevo` | r1 ACCEPT | A known identity, and the finite-`N` levels as upper bounds on the Holevo quantity |
+| `bo-dictionary` ★ | r1 FIX NEEDED, repaired | Question C: 17 rows, each marked theorem, identity, analogy or open |
 
 ## For the advisor
 
-1. **A second provider for the marked passages and the four drafts above.** This is the largest debt of the wave. The
-   order I would read them in: `qb-cooling` Statement 3, `an-ldp` Statement 2, `bo-locc` †, `al-noise` †, `qb-bosons`, `mc-free`.
-2. **`bo-lastparticle-sharp`** is printed in the collection after its node; merging the two texts is
+1. **A second provider for the drafts above and the marked passages in accepted nodes.** This is the largest debt of the wave. The
+   order I would read them in: `fd-field`, `qb-hull` †, `qb-cooling` Statement 3, `an-ldp` Statement 2, `an-smoothed-ef`, `bo-locc` †,
+   `al-noise` †, `qb-bosons`, `mc-free`, then the two dictionary nodes.
+2. **`fd-field`, the form of the statement.** The reviewer would show only the simple constant `(1+1/√2)(r−1)k/N` and move the
+   finer `ξ_{N,k}` to a remark. Not done; it is a question of taste in the headline theorem.
+3. **A prior result we had missed.** Jeronimo, Wu and Xu (arXiv:2608.02590), Theorem 4.1, bound the `k`-particle state of `N` bosons
+   at order `1/N` for every `k`, with a better power of the rank and the density not prescribed. What is ours is the exact
+   density. It is now credited in `fd-field` and in the accepted `bo-lastparticle-sharp`; `nv-novelty` (a draft) should be updated.
+4. **`bo-lastparticle-sharp`** is printed in the collection after its node; merging the two texts is
    described in `reviews/bo-lastparticle-sharp-response.md` and not done.
-3. **Proposals in the reviews** (the table above): each says what is proved there and by whom it was read. None is in a node.
-4. **`mc-free`, finite supports.** Two sentences of its first review were wrong: at large output dimension a random
+5. **Proposals in the reviews** (the first table): each says what is proved there and by whom it was read. None is in a node.
+6. **`mc-free`, finite supports.** Two sentences of its first review were wrong: at large output dimension a random
    support is typically not entanglement breaking. The node now says so, on the strength of an outline in
    Aubrun–Szarek–Ye §7.2.
-5. **`al-noise`.** A rescaled search step would raise the lower end at ground weight 0.90 by about 0.0086 bit.
+7. **`al-noise`.** A rescaled search step would raise the lower end at ground weight 0.90 by about 0.0086 bit.
+8. **The session's table did not survive in six places** (`bo-dictionary`, last paragraph). The operation on bosons that row 11(b) used
+   to ask for cannot exist exactly; an approximate version is open.
 
 ## Machine
 

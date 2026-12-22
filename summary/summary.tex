@@ -82,7 +82,7 @@ the user's decision, so for the nodes accepted that day and written by Opus~5.5 
 author's provider; the rows say so.
 
 On 22 December 2026 \texttt{dag.md} has, counted by status cells, 60
-\texttt{accepted} rows, 10 \texttt{draft}, 28 \texttt{open}, 15 \texttt{input}, 9 merged into other
+\texttt{accepted} rows, 13 \texttt{draft}, 25 \texttt{open}, 15 \texttt{input}, 9 merged into other
 rows, and two others (\texttt{rb-numerics}, code, \texttt{done}; \texttt{sy-dh}, both candidates
 decided and the wish open). The 60 accepted nodes are 27 of the general case (\texttt{fd-}, \texttt{rf-}, \texttt{bo-}, \texttt{sh-},
 \texttt{sy-}, \texttt{an-}), 9 of the algorithm (\texttt{al-}), 12 of the rebit (\texttt{rb-}), 4 of
@@ -207,7 +207,10 @@ Wave~3 was paused at quota before any independent review completed. Wave~5 (2026
 13 December 2026 \texttt{bo-hbar} and \texttt{rf-width} were accepted in their second round
 (reviewer Muse, after a first round by GPT-6.2 Astra that found a blocker in the first and two
 major issues in the second; \texttt{reviews/bo-hbar.md}, \texttt{reviews/rf-width.md}). Most of the others were accepted in wave~7 (below). Still drafts, and nothing in them counts as proved:
-\texttt{an-ldp} (the roof as the price of a rare sample mean), \texttt{an-smoothed-ef} (the penalised formation near temperature zero), \texttt{co-level} and \texttt{nv-novelty} (the record of prior work).
+\texttt{an-ldp} (the roof as the price of a rare sample mean), \texttt{an-smoothed-ef} (the penalised formation near temperature zero), \texttt{co-level} and \texttt{nv-novelty} (the record of prior work). On 22 December
+three more drafts were written and reviewed once, by the model that wrote them: \texttt{fd-field} (the central theorem as one statement:
+over mixtures of condensates the least energy at density $\rho$ is the roof, and over all states of $N$ bosons it falls short by at most a constant over $N$;
+assembled from accepted nodes), \texttt{bo-holevo} (the best Holevo quantity at a fixed average input) and \texttt{bo-dictionary} (question~C, row by row).
 
 \subsection*{Wave 7: reviews of the drafts (22 December 2026)}
 Accepted in the general case and the algorithm (\texttt{waves/wave-07.md}; the reviews are in \texttt{reviews/}):
@@ -263,7 +266,8 @@ on $\lambda_{\min}$. The best constant is open (numerically near $1.08$ where th
 \end{itemize}
 
 \subsection*{Wave 5: the qubit}
-Draft: \texttt{qb-bosons} (complete; reviewed once, by the model that wrote its new proofs, so not accepted). \texttt{qb-cooling} (written 22 December: how the penalised roof on the sphere approaches the roof, and which cheapest preparation survives; under review), \texttt{qb-hull} (which contact sets occur on the sphere, and what is generic; written the same day, under review). Not started: \texttt{qb-symplectic}, \texttt{qb-table}. Accepted:
+Draft: \texttt{qb-bosons} (complete; reviewed once, by the model that wrote its new proofs, so not accepted). \texttt{qb-cooling} (written 22 December: how the penalised roof on the sphere approaches the roof, and which cheapest preparation survives) and \texttt{qb-hull}
+(which contact sets occur on the sphere, and what is generic; written the same day), each reviewed twice by the model that wrote it, so not accepted. Not started: \texttt{qb-symplectic}, \texttt{qb-table}. Accepted:
 \begin{itemize}
 \item \texttt{qb-setup} (accepted in wave~7): states fill a ball, pure states are its sphere, a preparation is a law on
 the sphere with the state as its mean, and at most four points are needed. The support of a state of rank two of any system is
@@ -697,14 +701,14 @@ moment hierarchy is open.
 \end{itemize}
 
 \paragraph{General case.}
-The drafts named above await a review, the remaining \texttt{open} nodes in \texttt{dag.md} await proofs
-or code ports, and the assembly (\texttt{fd-field}) and the views (\texttt{fd-views}) remain open;
+The drafts named above await a review by another model, the remaining \texttt{open} nodes in \texttt{dag.md} await proofs
+or code ports, and the views (\texttt{fd-views}) remain open;
 \texttt{overview/overview.pdf} is a first overview, not that node. The standing advisor questions
 remain open: whether any non-artificial proof step uses the Duistermaat--Heckman theorem
 (\texttt{sy-dh}; the remaining candidate is the orbit integral for rank exceeding~$1$), how to
 classify ray-by-ray saturated roofs (\texttt{rf-class}), average-case certified algorithms
-(\texttt{al-average}), general multi-well bosonic fluctuations (\texttt{bo-fluct}), and the full
-bosonic--Shannon dictionary (\texttt{bo-dictionary}).
+(\texttt{al-average}), general multi-well bosonic fluctuations (\texttt{bo-fluct}), and the open rows of the
+bosonic--Shannon dictionary (\texttt{bo-dictionary}, a draft).
 
 \paragraph{The algorithm.} A proved interval of width within the user's ``gold'' standard for a
 generic full-rank state at $d=20$: the interval of \texttt{al-fast} above is far wider, and neither
