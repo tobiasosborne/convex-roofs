@@ -13,6 +13,7 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "src/qubit/bosons"))
+import levels
 from twomode import (COSTS, axis_level_exact, bloch_of, closest_mixture_distance, collective,
                      condensate, cost_operator, dicke_isometry, hamiltonian, level_bracket,
                      marginal, partial_transpose_first, roof, rounding_errors, second_quantise,
@@ -155,6 +156,56 @@ def test_perp_exact_on_axis_and_not_off_it():
     assert roof("perp", [0.3, 0, 0]) - b["upper"] > 0.04
 
 
+def test_perp_two_boson_level_in_closed_form():
+    h = hamiltonian(cost_operator("perp"), 2)
+    for _ in range(6):
+        r = RNG.uniform(0, 0.97) * unit(RNG.normal(size=3))
+        want = (r[0] ** 2 + r[1] ** 2) / (1 + np.sqrt(1 - r @ r))
+        b = level_bracket(h, r)
+        assert b["lower"] - 1e-8 <= want <= b["upper"] + 1e-8
+
+
+@pytest.mark.parametrize("n", [2, 3, 5, 8])
+def test_perp_contact_moves_two_bosons(n):
+    # <z' z' z^(n-2)| H_n |z^n> has modulus r_perp^2 / binom(n, 2); a one-body field gives zero
+    p = np.array([0.6, 0, 0.8])
+    z = spinor(p)
+    perp = np.array([-np.conj(z[1]), np.conj(z[0])])
+    roots = np.exp(2j * np.pi * np.arange(n + 1) / (n + 1))
+
+    def power(u):
+        return np.array([np.sqrt(comb(n, j)) * u[0] ** (n - j) * u[1] ** j for j in range(n + 1)])
+
+    pair = sum(power(z + e * perp) * e ** -2 for e in roots) / (n + 1) / comb(n, 2)
+    v = condensate(p, n)
+    h = hamiltonian(cost_operator("perp"), n)
+    assert abs(abs(np.vdot(pair, h @ v)) - 0.36 / comb(n, 2)) < 1e-12
+    for op in collective(n):
+        assert abs(np.vdot(pair, op @ v)) < 1e-12
+
+
+@pytest.mark.parametrize("n", [3, 6])
+def test_perp_is_below_its_roof_off_the_axis(n):
+    b = level_bracket(hamiltonian(cost_operator("perp"), n), [0.6, 0, 0.1])
+    assert roof("perp", [0.6, 0, 0.1]) - b["upper"] > 1e-3
+
+
+def test_cube_gap_bound_on_the_cone():
+    # gap <= (3N-2)(1+r_z)/(4(N-1)(N-2)) with equality on the axis when 4 divides N: exact rationals
+    for n in range(3, 41):
+        for i in range(-20, 11):
+            rz = Fraction(i, 20)
+            gap = (3 * rz - 1) / 4 - axis_level_exact("cube", n, rz)
+            bound = Fraction(3 * n - 2, 4 * (n - 1) * (n - 2)) * (1 + rz)
+            assert 0 <= gap <= bound
+            if n % 4 == 0:
+                assert gap == bound
+    for n in (4, 7):
+        rz, rho = -0.1, 0.4
+        b = level_bracket(hamiltonian(cost_operator("cube"), n), [rho, 0, rz])
+        assert (3 * rz - 1) / 4 - b["lower"] <= (3 * n - 2) * (1 + rz) / (4 * (n - 1) * (n - 2)) + 1e-8
+
+
 @pytest.mark.parametrize("n", [3, 4, 5, 6, 8])
 def test_cube_axis_levels(n):
     kk = cost_operator("cube")
@@ -213,12 +264,28 @@ def test_circular_condensates_round_exactly():
     assert errors[2] > 0.1
 
 
+@pytest.mark.parametrize("n", [2, 3, 6])
+def test_cat_split_error_is_one_minus_the_mean_square_height(n):
+    p, m = condensate([0, 1, 0], n), condensate([0, -1, 0], n)
+    state = 0.5 * (np.outer(p, p.conj()) + np.outer(m, m.conj()))
+    cats = [(0.5, (p + s * m) / np.linalg.norm(p + s * m)) for s in (1, -1)]
+    errors, _, _, (pts, w, _) = rounding_errors(state, [2], nu=64, decomposition=cats)
+    assert errors[2] >= 1 - w @ pts[:, 1] ** 2 - 1e-10 > 1e-3
+
+
 def test_partial_transpose_sees_the_dicke_pair():
     g = np.zeros((3, 3))
     g[1, 1] = 1
     assert np.linalg.eigvalsh(partial_transpose_first(g))[0] < -0.4
     c = condensate(unit(RNG.normal(size=3)), 3)
     assert np.linalg.eigvalsh(partial_transpose_first(np.outer(c, c.conj())))[0] > -1e-12
+
+
+# The run.
+
+def test_level_run_covers_every_bracket_once():
+    todo = levels.tasks()
+    assert len(todo) == len({(name, tuple(r), n) for name, r, n in todo}) == 279
 
 
 # Refusals.

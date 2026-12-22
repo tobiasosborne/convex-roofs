@@ -13,7 +13,7 @@ All delegates: Claude Opus 5.6 through `delegate_task`, shared checkout.
 | 09:35 | review `mc-free` Part 2 r1, at commit c30e031 | xhigh | FIX NEEDED, two majors, no statement false | revision sent; 09:49 |
 | 09:35 | author: `mc-free` Part 1, wording after r1 | high | revised; two sentences of the review corrected | draft; r2 due after Part 2; 09:44 |
 | 09:37 | review `qb-setup` and `qb-symmetry` r2 (final) | high | ACCEPT, ACCEPT (final) | both accepted; minors applied; 09:44 |
-| 09:37 | author: finish `qb-bosons` (level run of about 40 min approved, in parts) | high | running | |
+| 09:37 | author: finish `qb-bosons` (level run of about 40 min approved, in parts) | high | delivered: draft complete, 40 tests | draft; r1 review sent; 09:55 |
 | 09:37 | author: `al-copies`, the safeguard (R2-M1) and the screened frontier run | high | half mended; second false claim found | draft; follow-up sent; 09:46 |
 | 09:37 | author: `al-noise`, revision after r1 | high | running | |
 | 09:37 | review `al-race` r1 | high | running | |
@@ -32,3 +32,4 @@ All delegates: Claude Opus 5.6 through `delegate_task`, shared checkout.
 | 09:50 | author: `an-ldp`, finish the planned node | high | running | |
 | 09:53 | review `al-copies` r3 (final; fresh reviewer) | high | running | |
 | 09:53 | author: `bo-locc`, revision after r1 | high | running | |
+| 09:55 | review `qb-bosons` r1 | high | running | |
