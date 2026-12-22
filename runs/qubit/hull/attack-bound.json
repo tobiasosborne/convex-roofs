@@ -1,0 +1,12 @@
+{
+ "status": "exact integers",
+ "code": "src/qubit/hull/attack.py",
+ "seed": 11,
+ "base_commit": "7dca938",
+ "bound": {
+  "pairs": true,
+  "real_factors": true,
+  "sums": true,
+  "old_bound_fails_to_drop_at_4": true
+ }
+}

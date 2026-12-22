@@ -1,7 +1,7 @@
 {
  "status": "numerical",
  "code": "src/qubit/hull/survey.py",
- "base_commit": "e874ffa",
+ "base_commit": "7dca938",
  "grid": 2000,
  "random_costs": "independent standard normal coefficients on x^i y^j z^k, k<=1, i+j+k<=degree; seed as named",
  "summary": {
@@ -12,7 +12,8 @@
     "0": 30,
     "1": 18
    },
-   "ends_paired": 48,
+   "ends_found_joined_in_pairs": 48,
+   "costs_with_no_end_found": 30,
    "largest_share_of_ball": 0.11166432543383321
   },
   "quartic": {
@@ -24,10 +25,12 @@
     "2": 2,
     "3": 1
    },
-   "ends_paired": 24,
+   "ends_found_joined_in_pairs": 24,
+   "costs_with_no_end_found": 10,
    "largest_share_of_ball": 0.10258091577277903
   }
  },
+ "note_on_ends": "only the ends found; most curves of triangles that touch no tetrahedron are missed",
  "rows": [
   {
    "cost": "cubic seed 0",

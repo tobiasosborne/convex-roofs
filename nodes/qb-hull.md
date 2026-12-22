@@ -2,12 +2,12 @@
 id: "qb-hull"
 title: "Which pure states share a plane"
 status: "draft"
-status_note: "New mathematics of 2026-12-22, not yet reviewed."
-depends: "[qb-setup]{.node}, Statement 1. [rf-duality]{.node}, Statement 3. [rb-beyond]{.node}, Statement 1. [rb-toeplitz]{.node}, Statement 1. [rb-shape]{.node}, Statements 1–3, 5, 8 and 9, for comparison. Fulton, Algebraic Curves, §5.3, Corollary 1, and §5.4, Theorem 2. Curry, Ghrist and Robinson, Lemma 4.1 and Theorem 4.5."
+status_note: "New mathematics of 2026-12-22. Revised after a first review by the author's own model; no other model has read it."
+depends: "[qb-setup]{.node}, Statement 1. [rf-duality]{.node}, Statement 3. [qb-formation]{.node}, Statement 2, for an example. [rb-toeplitz]{.node}, Statement 1. [rb-shape]{.node}, Statements 1–3, 5, 8 and 9, for comparison. Fulton, Algebraic Curves, §5.3, Corollary 1, and §5.4, Theorem 2. Khavinson and Neumann, Theorem 1. Curry, Ghrist and Robinson, Lemma 4.1 and Theorem 4.5."
 source: "nodes/qb-hull.md"
 ---
 
-Write a price on every point of the sphere and push a flat floor up from below until it touches the graph. The pure states it touches are the ones to mix. On the circle the floor touches at two points, or at the corners of a polygon, and the degree of the cost limits the corners. On the sphere it can touch along a whole latitude, or at five points for a cubic, or at ten for a quartic. For almost every cost these are accidents. Then the floor touches at two, three or four points, and each state has exactly one cheapest preparation. Change a cost that touches along a latitude by a little, and to first order the roof on the disc inside that latitude is the roof of a rebit.
+Write a price on every point of the sphere and push a flat floor up from below until it touches the graph. The pure states it touches are the ones to mix. On the circle the floor touches at two points, or at the corners of a polygon, and the degree of the cost limits the corners. On the sphere it can touch along a whole latitude, or at five points for a cubic, or at ten for a quartic. For almost every polynomial cost these accidents do not happen. Then the floor touches at no more than four points, four of them never in one plane, and each state has exactly one cheapest preparation. Change a cost that touches along a latitude by a little, and to first order the roof on the disc inside that latitude is the roof of a rebit.
 
 ::: {.hyp #H1}
 
@@ -40,7 +40,7 @@ $$
 f(\mathbf p)+\nabla f(\mathbf p)\cdot\mathbf n-u\,(1-\mathbf p\cdot\mathbf n),\qquad u\ge u(\mathbf p),\qquad
 u(\mathbf p)=\sup_{\mathbf n\ne\mathbf p}\frac{f(\mathbf p)+\nabla f(\mathbf p)\cdot\mathbf n-f(\mathbf n)}{1-\mathbf p\cdot\mathbf n}<\infty .
 $$ {#eq-hull-slope}
-For $u>u(\mathbf p)$ the plane touches only at $\mathbf p$. Write $\ell_{\mathbf p}$ for the plane with $u=u(\mathbf p)$, and $\mathcal T$ for the set of all planes $\ell_{\mathbf p}$. **Every state of the closed ball lies in $\operatorname{conv}C(\ell)$ for exactly one $\ell\in\mathcal T$.** In particular a pure state belongs to at most one contact set with more than one point, so two different pieces never share a corner, an edge or a face.
+For $u>u(\mathbf p)$ the plane touches only at $\mathbf p$. Write $\ell_{\mathbf p}$ for the plane with $u=u(\mathbf p)$, and $\mathcal T$ for the set of all planes $\ell_{\mathbf p}$. **Every state of the closed ball lies in $\operatorname{conv}C(\ell)$ for exactly one $\ell\in\mathcal T$.** In particular a pure state belongs to at most one contact set with more than one point, so two different pieces never share a corner, an edge or a face. For this last sentence it is enough that $f$ is differentiable.
 
 :::
 
@@ -75,6 +75,8 @@ A plane under $f$ with at least two contacts is $\ell_{\mathbf p}$ for each of i
 ::: pf
 
 By step $\langle1\rangle2$ it is in the family of $\mathbf p$ with $u\ge u(\mathbf p)$. A second contact makes the quotient equal to $u$ there, so $u\le u(\mathbf p)$.
+
+If $f$ is only differentiable, two different planes under $f$ through a common contact $\mathbf p$ still have the same value and gradient there. So they differ by a multiple of $1-\mathbf p\cdot\mathbf n$, and the lower one is strictly below $f$ away from $\mathbf p$. Hence $\mathbf p$ is in at most one contact set with a second point.
 
 :::
 :::
@@ -132,17 +134,17 @@ On the circle a gap $f-\ell\ge0$ of degree $k$ has at most $k$ zeros ([rb-toepli
 
 ::: {.statement title="3. Curves come from a squared factor, and the isolated contacts are few"}
 
-Let $g\in\mathcal P_k$ be nonnegative and not identically zero on the sphere, $k\ge1$. Then $g=F^2h$ on the sphere, where $F$ and $h$ are real polynomials, $\deg F\le a$ and $\deg h\le k-2a$ for some integer $a\ge0$ with $2a\le k$. The factor $h$ is nonnegative with finitely many zeros, and $F$ has infinitely many zeros or is the constant $1$ (when $a=0$). The number of zeros of $h$ is at most
+Let $g\in\mathcal P_k$ be nonnegative and not identically zero on the sphere, $k\ge1$. Then $g=F^2h$ on the sphere, where $F$ and $h$ are real polynomials, $\deg F\le a$ and $\deg h\le k-2a$ for some integer $a\ge0$ with $2a\le k$. The factor $h$ is nonnegative with finitely many zeros, and $F$ has infinitely many zeros or is the constant $1$ (when $a=0$). The number of zeros of $h$ is at most $\nu(k-2a)$, where
 $$
-\nu(j)=(j-1)^2+1\quad\text{for }j=k-2a\ge1,\qquad \nu(0)=0 .
+\nu(0)=0,\qquad \nu(j)=(j-1)^2+1\ \ (1\le j\le4),\qquad \nu(j)=(j-1)^2\ \ (j\ge5).
 $$
-Hence a contact set of a cost in $\mathcal P_k$ is the zero set of $F$ together with at most $\nu(k-2a)$ further points, unless it is the whole sphere. For small degree:
+Hence a contact set of a cost in $\mathcal P_k$ is the zero set of $F$ together with at most $\nu(k-2a)$ further points, unless it is the whole sphere. A finite contact set has at most $\nu(k)$ points, which is $2,5,10$ for $k=2,3,4$ and $(k-1)^2$ for $k\ge5$. For small degree:
 
 - $k=2$. At most two points, or a circle.
 - $k=3$. At most five points, or a circle and at most one further point.
 - $k=4$. At most ten points, or a circle and at most two further points, or the zero set of one quadratic polynomial.
 
-The bounds two, five and ten are attained: by $-z^2$, by
+The bounds two, five and ten are attained. We do not know whether $(k-1)^2$ is, for any $k\ge5$. Two, five and ten are attained by $-z^2$, by
 $$
 g_5=x^2+y^2-\operatorname{Re}w^3\ \ge0,
 $$
@@ -153,10 +155,11 @@ $$ {#eq-hull-ten}
 
 :::
 
-The proof turns the sphere into the plane and counts the points where two curves meet. Two facts about plane curves over the complex numbers are used. A *curve* is the zero set of a polynomial in two complex variables, of degree $n$ say, completed by its points at infinity. Its *multiplicity* at a point is the order to which the polynomial vanishes there.
+The proof turns the sphere into the plane and counts the points where two curves meet. Two facts about plane curves over the complex numbers are used, and one about rational functions. A *curve* is the zero set of a polynomial in two complex variables, of degree $n$ say, completed by its points at infinity. Its *multiplicity* at a point is the order to which the polynomial vanishes there.
 
 - **B1** (Bézout; Fulton, §5.3, Corollary 1). If curves of degrees $m$ and $n$ have no common factor, the products of their multiplicities, summed over all common points, are at most $mn$.
 - **B2** (Fulton, §5.4, Theorem 2). For a curve of degree $n$ whose polynomial does not factor, the numbers $m_P(m_P-1)/2$, summed over its points, are at most $(n-1)(n-2)/2$.
+- **B3** (Khavinson and Neumann, Theorem 1). Let $p,q$ be polynomials in one variable without common factor, and let the larger of their degrees be $n>1$. Then $\bar\zeta=p(\zeta)/q(\zeta)$ has at most $5n-5$ solutions $\zeta\in\mathbb C$.
 
 ::: proof
 
@@ -184,11 +187,13 @@ $H\mapsto H^\sigma$ exchanges the two degrees and keeps products, so it permutes
 
 ::: {.step #p3-s3}
 
-A pair $H,H^\sigma$ has at most $b^2+c^2$ zeros on the sphere. This is at most $\nu(b+c)$.
+A pair $H,H^\sigma$ has at most $b^2+c^2$ zeros on the sphere, and at most $\nu(b+c)$.
 
 ::: pf
 
-At a zero of $H$ on the sphere, $H^\sigma$ vanishes too. The curve $H=0$ has degree $b+c$. At infinity it has multiplicity at least $c$ at the point in the direction of the $\zeta$ axis, and at least $b$ at the one in the direction of the $\eta$ axis, because no power of $\zeta$ above $b$ and no power of $\eta$ above $c$ occurs. For $H^\sigma$ the two are exchanged. B1 gives at most $(b+c)^2-2bc=b^2+c^2$ common points elsewhere. If $b$ or $c$ is zero, the other is $1$, since a polynomial in one variable splits into linear factors, and the count is $1=\nu(1)$. If both are at least one, $b^2+c^2=(b+c)^2-2bc\le(b+c)^2-2(b+c-1)=\nu(b+c)$.
+At a zero of $H$ on the sphere, $H^\sigma$ vanishes too. The curve $H=0$ has degree $b+c$. At infinity it has multiplicity at least $c$ at the point in the direction of the $\zeta$ axis, and at least $b$ at the one in the direction of the $\eta$ axis, because no power of $\zeta$ above $b$ and no power of $\eta$ above $c$ occurs. For $H^\sigma$ the two are exchanged. B1 gives at most $(b+c)^2-2bc=b^2+c^2$ common points elsewhere. 
+
+Put $j=b+c$. If $b$ or $c$ is zero, the other is $1$, since a polynomial in one variable splits into linear factors, and the count is $1=\nu(1)$. If $b,c\ge2$, then $(b-2)(c-2)\ge0$ gives $bc\ge2(j-2)$. So $b^2+c^2\le j^2-4(j-2)$, which is at most $(j-1)^2$ because $2j\ge7$. If one of them is $1$, exchange $H$ and $H^\sigma$ if necessary, so that the degrees are $(n,1)$ with $n=j-1$. For $j\le4$ the count is $n^2+1=\nu(j)$. For $j\ge5$ write $H=\eta\,q(\zeta)-p(\zeta)$. By step $\langle1\rangle2$, $H$ contains $\zeta^n\eta$, so $\deg q=n$, and $\deg p\le n$. A common factor of $p$ and $q$ would be a factor of $H$, so there is none. At a zero on the sphere $\bar\zeta q(\zeta)=p(\zeta)$, and $q(\zeta)\ne0$, since otherwise $p(\zeta)=0$ as well. The south pole, $\zeta=\infty$, is not a zero by the choice in step $\langle1\rangle1$. So B3 bounds the number by $5n-5=5j-10$. This is at most $(j-1)^2$, because $j^2-7j+11\ge1$ for $j\ge5$.
 
 :::
 :::
@@ -221,7 +226,7 @@ $g=F^2h$ with the stated bound on the zeros of $h$.
 
 ::: pf
 
-Let $F$ be the product of the factors of step $\langle1\rangle5$, each to half its power, divided by the power $(1+|\zeta|^2)^a$, with $a$ its degree in $\zeta$. Let $h$ be what remains, divided by $(1+|\zeta|^2)^{k-2a}$. Both are real polynomials of the stated degrees by step $\langle1\rangle1$. $h\ge0$ where $F\ne0$. The zeros of $F$ contain no open set of the sphere, so $h\ge0$ everywhere by continuity. The zeros of $h$ lie on factors of the two finite kinds. By steps $\langle1\rangle3$ and $\langle1\rangle4$ they number at most a sum of terms $\nu(j_i)$ with $j_i\ge1$ and $\sum j_i\le k-2a$, since $(a-1)^2<\nu(a)$. Finally $\nu(i)+\nu(j)\le\nu(i+j)$ for $i,j\ge1$, the difference being $2ij-2\cdot1\ge0$.
+Let $F$ be the product of the factors of step $\langle1\rangle5$, each to half its power, divided by the power $(1+|\zeta|^2)^a$, with $a$ its degree in $\zeta$. Let $h$ be what remains, divided by $(1+|\zeta|^2)^{k-2a}$. Both are real polynomials of the stated degrees by step $\langle1\rangle1$. $h\ge0$ where $F\ne0$. The zeros of $F$ contain no open set of the sphere, so $h\ge0$ everywhere by continuity. The zeros of $h$ lie on factors of the two finite kinds. By steps $\langle1\rangle3$ and $\langle1\rangle4$ they number at most a sum of terms $\nu(j_i)$ with $j_i\ge1$ and $\sum j_i=k-2a$, since a real factor of degree $j$ has at most $(j-1)^2\le\nu(j)$. Finally $\nu(i)+\nu(j)\le\nu(i+j)$ for $i,j\ge1$. For $i+j\le4$ the cases are $1+1\le2$, $1+2\le5$, $1+5\le10$ and $2+2\le10$. For $i+j\ge5$, $\nu(i)+\nu(j)\le(i-1)^2+(j-1)^2+2=(i+j-1)^2-(2ij-3)$, and $2ij>3$.
 
 :::
 :::
@@ -234,7 +239,7 @@ The lists for $k\le4$, and the examples.
 
 If $a=1$, $F$ is affine with infinitely many zeros, so they form a circle, and $h$ has degree $k-2$ with at most $\nu(k-2)$ zeros. If $a=2$ and $k=4$, $h$ is a positive constant. For $a=0$ the bound is $\nu(k)=2,5,10$.
 
-With $\varrho=|w|$ and $w=\varrho e^{i\varphi}$, $g_5=\varrho^2(1-\varrho\cos3\varphi)$. It vanishes for $\varrho=0$ and for $\varrho=\cos3\varphi=1$.
+With $\varrho=|w|$ and $w=\varrho e^{i\varphi}$, $g_5=\varrho^2(1-\varrho\cos3\varphi)$. It vanishes for $\varrho=0$ and for $\varrho=\cos3\varphi=1$. In the variable $\zeta$, $(1+|\zeta|^2)^3g_5=4\,|\zeta^2-\bar\zeta|^2$: one pair of degrees $(2,1)$ and $(1,2)$, with the zeros $0$, the three cube roots of $1$, and the south pole.
 
 For $g_{10}$ put $\alpha=\cos(\vartheta/2)$ and $\beta=e^{i\varphi}\sin(\vartheta/2)$, so $z=\alpha^2-|\beta|^2$ and $w=2\alpha\beta$. Then
 $$
@@ -257,7 +262,7 @@ Steps $\langle1\rangle1$ to $\langle1\rangle7$, applied to $g=f-\ell$.
 :::
 :::
 
-We do not know whether $\nu(k)$ is attained for $k\ge5$. The list for $k=3$ says what can occur, not that every number of points from one to five does.
+For $k\ge5$ the largest number of points in a finite contact set lies between $5k-10$ and $(k-1)^2$. The lower number comes from one pair of degrees $(k-1,1)$ and $(1,k-1)$: Khavinson and Neumann (§6) report that Rhie has shown the bound in B3 to be attained for every $n>1$. We have not read Rhie's paper, and nothing else here uses it. The list for $k=3$ says what can occur, not that every number of points from one to five does.
 
 ## A cost with a threefold axis
 
@@ -440,9 +445,9 @@ Steps $\langle1\rangle3$ to $\langle1\rangle5$. One optimal law for each interio
 :::
 :::
 
-What "almost every" does not say. A class of costs with a symmetry is itself a set of volume zero, and there the exceptions can be the rule. If $f$ depends on $z$ only, every contact set is a union of latitudes and poles. The entropy of a rank-two state whose support has a single product state is of this kind, and there the optimal laws are those on a latitude ([qb-formation]{.node}, Statement 2).
+What "almost every" does not say. A class of costs with a symmetry is itself a set of volume zero, and there the exceptions can be the rule. Let $f=\phi(z)$ with $\phi$ convex and $f$ as in [H2]{.usehyp}. The tangent line of $\phi$ at $s$, $|s|<1$, is a plane under $f$ that touches along the whole latitude $z=s$. By Statement 1(b) it is $\ell_{\mathbf p}$ for every $\mathbf p$ on that latitude. At a pole the gradient of $f$ along the sphere is zero, so $\ell_{\mathbf p}$ depends on $z$ only there too. So the contact set of every plane in $\mathcal T$ is a union of latitudes and poles. If $\phi$ is strictly convex, the optimal laws of every interior state are the laws on its own latitude with the right mean. Convexity matters: for $f=-z^2$ the plane $2(a_1x+a_2y)-a_1^2-a_2^2-1$ with $a_1^2+a_2^2<1$ has the gap $(x-a_1)^2+(y-a_2)^2$ and touches at two points. The entropy of a rank-two state whose support has a single product state is a strictly convex function of the height along one axis. It is not twice differentiable at the product state, but the tangent lines at $|s|<1$ need no more than a derivative, and the optimal laws of an interior state are again those on its latitude ([qb-formation]{.node}, Statement 2).
 
-*Sketch, not proved here.* Counting equations also suggests the rest of the picture for almost every smooth cost. The planes with $k$ nondegenerate contacts form a set of dimension $4-k$ (Statement 6(c) proves this near each of them), the planes with one contact in $\mathcal T$ form curves, and these curves and the curves of triangles end at isolated planes with two contacts, one of them degenerate.
+*Sketch, not proved here.* Counting equations also suggests the rest of the picture for almost every smooth cost. The planes with $k$ nondegenerate contacts form a set of dimension $4-k$ (Statement 6(c) proves this near each of them), the planes with one contact in $\mathcal T$ form curves (for polynomials of degree at least 5 there is a proof, marked † after Statement 7), and these curves and the curves of triangles end at isolated planes with two contacts, one of them degenerate.
 
 ## A small change of the cost
 
@@ -462,7 +467,7 @@ $$
 R_{z^2+\varepsilon v}(\mathbf r)=r_z^2+\varepsilon\,R^{\mathbb R}_{v_{r_z}}(m)+o(\varepsilon)\qquad(|r_z|<1).
 $$
 
-(c) Let $f$ satisfy [H2]{.usehyp} and let $C$ consist of $k\le4$ affinely independent nondegenerate contacts. For every $v$ that is small enough together with its first two derivatives, the planes near $\ell_0$ that lie under $f+v$ and touch it at $k$ points form a continuously differentiable surface of dimension $4-k$: one plane for $k=4$, a curve for $k=3$, a surface for $k=2$, a solid region for $k=1$. So a nondegenerate tetrahedron survives every small change of the cost.
+(c) Let $f$ satisfy [H2]{.usehyp} and let $C$ consist of $k\le4$ affinely independent nondegenerate contacts. For every $v$ satisfying [H2]{.usehyp} that is small enough together with its first two derivatives, the planes near $\ell_0$ that lie under $f+v$ and touch it at $k$ points form a continuously differentiable surface of dimension $4-k$: one plane for $k=4$, a curve for $k=3$, a surface for $k=2$, a solid region for $k=1$. So a nondegenerate tetrahedron survives every small change of the cost.
 
 (d) Let $f$ and $v$ satisfy [H2]{.usehyp} and let $C$ be finite with all contacts nondegenerate. Let four points of $C$, not in a plane, and an affine $\lambda$ be such that $\lambda=v$ at the four points and $\lambda<v$ at the other points of $C$. Then for all small $\varepsilon>0$ the cost $f+\varepsilon v$ has a contact set of four points that tend to the given four as $\varepsilon\downarrow0$.
 
@@ -557,8 +562,9 @@ $$
 $$ {#eq-hull-count}
 Suppose in particular that no plane has more than four contacts, that $\mathcal T_4$ consists of $v_4$ planes, and that $\mathcal T_3$ and $\mathcal T_1$ consist of $a_3$ and $a_1$ open arcs and any number of closed curves. Then
 $$
-a_3=a_1+2v_4 .
-$$
+a_3=a_1+2v_4,\qquad \chi(\mathcal T_2)=1+a_1+a_3-v_4=1+2a_1+v_4 .
+$$ {#eq-hull-arcs}
+For almost every $f\in\mathcal P_D$ with $D\ge5$ the sets have this form, by the passage marked † below. For smaller degree and for other costs this is part of the sketch after Statement 5.
 
 :::
 
@@ -581,7 +587,7 @@ The two sums and @eq-hull-count.
 
 ::: pf
 
-The second rule for the ball gives $1=\int_{\mathcal T}1\,d\chi=\chi(\mathcal T)$. For the sphere it gives $2=\int_{\mathcal T}\chi(C(\ell))\,d\chi$. If the contact sets are finite, these read $\sum_k\chi(\mathcal T_k)=1$ and $\sum_kk\,\chi(\mathcal T_k)=2$. Subtract twice the first from the second. In the last case $\chi(\mathcal T_1)=-a_1$, $\chi(\mathcal T_3)=-a_3$, $\chi(\mathcal T_4)=v_4$, and the sum is $a_1-a_3+2v_4$.
+The second rule for the ball gives $1=\int_{\mathcal T}1\,d\chi=\chi(\mathcal T)$. For the sphere it gives $2=\int_{\mathcal T}\chi(C(\ell))\,d\chi$. If the contact sets are finite, these read $\sum_k\chi(\mathcal T_k)=1$ and $\sum_kk\,\chi(\mathcal T_k)=2$. Subtract twice the first from the second. In the last case $\chi(\mathcal T_1)=-a_1$, $\chi(\mathcal T_3)=-a_3$, $\chi(\mathcal T_4)=v_4$, and the sum is $a_1-a_3+2v_4$. The first equation then reads $-a_1+\chi(\mathcal T_2)-a_3+v_4=1$.
 
 :::
 :::
@@ -607,9 +613,87 @@ Steps $\langle1\rangle1$ to $\langle1\rangle3$.
 :::
 :::
 
+† *Proved here for degree at least 5; written by the reviewer, checked by the author, both the same model. The steps below are the reviewer's argument with the details filled in by the author.*
+
+::: {.statement title="† The arcs of Statement 7, for degree at least 5"}
+
+Let $D\ge5$. For almost every $f\in\mathcal P_D$, no plane in $\mathcal T$ has more than four contacts, $\mathcal T_4$ is finite, and $\mathcal T_3$ and $\mathcal T_1$ are finite unions of open arcs and closed curves.
+
+:::
+
+::: proof
+
+::: {.step #p8-s1}
+
+$\mathcal T_4$ and $\mathcal T_3$.
+
+::: pf
+
+By Statement 5(a) there are at most four contacts, and four are never in one plane. So $\mathcal T_4$ is finite by Statement 7. Let $\ell_0\in\mathcal T_3$. Its contacts are nondegenerate by Statement 5(b). By step $\langle1\rangle3$ of Statement 6, a plane under $f$ near $\ell_0$ has all its contacts in small discs around the three old ones, at most one in each. So the planes of $\mathcal T_3$ near $\ell_0$ are those with $m_1=m_2=m_3=0$, and by Statement 6(c) with $v=0$ they form a curve. $\mathcal T_3$ is described by polynomials, inequalities and quantifiers, so it has finitely many connected pieces. A connected set that is a curve near each of its points is an open arc or a closed curve.
+
+:::
+:::
+
+::: {.step #p8-s2}
+
+Let $\mathbf p$ be the only contact of $\ell_{\mathbf p}$, and $g=f-\ell_{\mathbf p}$. There is a tangent direction $\mathbf u$ at $\mathbf p$ such that $(\mathbf p,\mathbf u,\ell_{\mathbf p})$ solves the six equations: $g=0$, the gradient of $g$ is zero ($2$), the second derivative of $g$ applied to $\mathbf u$ is zero ($2$), and the third derivative along the great circle in the direction $\mathbf u$ is zero. For almost every $f$ the solutions $(\mathbf p,\mathbf u,\ell)$ of these equations form a smooth curve.
+
+::: pf
+
+Suppose the second derivative of $g$ at $\mathbf p$ were positive in every direction. Then $g\ge\delta(1-\mathbf p\cdot\mathbf n)$ near $\mathbf p$ for some $\delta>0$, and for smaller $\delta$ also elsewhere, as $g$ is positive there. So the plane with $u=u(\mathbf p)-\delta$ would be under $f$, against the definition of $u(\mathbf p)$. As $g\ge0$, the second derivative then has a direction $\mathbf u$ in its kernel, and the third derivative along $\mathbf u$ vanishes, as in Statement 5, step $\langle1\rangle5$.
+
+The unknowns are $\mathbf p$ ($2$), the angle of $\mathbf u$ and $\ell$ ($4$), seven in all. For fixed unknowns the six equations are affine in $f$ with linear part onto $\mathbb R^6$, since degree three prescribes all derivatives up to order three at a point. So the set $Z$ of all $(f,\mathbf p,\mathbf u,\ell)$ that solve them is a smooth surface of dimension $\dim\mathcal P_D+1$ in $\mathcal P_D\times\mathbb R^7$ (locally in $\mathbf p$ and $\mathbf u$). Consider the projection of $Z$ to $\mathcal P_D$. By Sard's theorem, for almost every $f$ its derivative is onto at every point of $Z$ over $f$. At such a point, every change $\delta f$ comes with a change $\delta\xi$ of the seven unknowns that together keep the equations. So the derivative of the equations in the unknowns has in its range the range of the derivative in $f$, which is $\mathbb R^6$. The implicit function theorem gives a smooth curve of solutions for this $f$. Countably many neighbourhoods cover all $\mathbf p,\mathbf u$ and $\ell$.
+
+:::
+:::
+
+::: {.step #p8-s3}
+
+Let $s=\mathbf n\cdot\mathbf u$ and $y=\mathbf n\cdot(\mathbf p\times\mathbf u)$, coordinates of the sphere near $\mathbf p$. In them, at a solution of the six equations,
+$$
+g=Ay^2+c\,s^2y+d\,s^4+\text{(terms }s^iy^j\text{ with }i+2j\ge5).
+$$
+For almost every $f$, every $\ell_{\mathbf p}$ with $\mathbf p$ as its only contact has $A>0$ and $d-c^2/(4A)>0$.
+
+::: pf
+
+The six equations remove the terms $1,s,y,s^2,sy$ and $s^3$. On the great circle $y=0$, so the last one is indeed the coefficient of $s^3$. The other terms not displayed have $i+2j\ge5$. Now let $\ell=\ell_{\mathbf p}$, so $g\ge0$.
+
+*(i) $A=0$.* Then $g$ begins with its terms of order three, which change sign with $(s,y)$, so they are zero. These are $1+2+3+4=10$ equations for the six unknowns $\mathbf p,\ell$, with linear part onto, since degree three prescribes these derivatives. By Statement 5, step $\langle1\rangle2$, this happens for almost no $f$.
+
+*(ii) $A>0$ and $d-c^2/(4A)\le0$.* Let $\alpha=-c/(2A)$. On the curve $y=\alpha s^2$, $g=(d-c^2/(4A))s^4+e\,s^5+O(s^6)$ with $e=b_{12}\alpha^2+b_{31}\alpha+b_{50}$, where $b_{ij}$ is the coefficient of $s^iy^j$. As $g\ge0$, both coefficients vanish. This gives, beside the first six equations,
+$$
+2A\alpha+c=0,\qquad A\alpha^2+c\alpha+d=0,\qquad b_{12}\alpha^2+b_{31}\alpha+b_{50}=0 .
+$$
+For fixed $\mathbf p,\mathbf u,\alpha$ they are affine in $f$ and $\ell$. The nine equations are independent. The seventh contains $c$, the eighth $d$ and the ninth $b_{50}$, each with coefficient $1$ and absent from the equations before it. And degree five prescribes all derivatives up to order five. There are $8$ unknowns, the seven and $\alpha$. By Statement 5, step $\langle1\rangle2$, this happens for almost no $f$.
+
+:::
+:::
+
+::: {.step #p8-s4}
+
+For almost every $f$, let $\ell_0=\ell_{\mathbf p_0}\in\mathcal T_1$, with direction $\mathbf u_0$. Every solution $(\mathbf p,\mathbf u,\ell)$ of the six equations near $(\mathbf p_0,\mathbf u_0,\ell_0)$ has $\ell=\ell_{\mathbf p}\in\mathcal T_1$.
+
+::: pf
+
+The numbers $A$ and $d-c^2/(4A)$ at the solution are close to those at $\mathbf p_0$, hence above a common positive bound. So $Ay^2+cs^2y+ds^4\ge\kappa(y^2+s^4)$ with one $\kappa>0$ for all solutions near the given one. By Taylor's formula to order four, with a remainder of order five, the other terms are at most $K(|s|+|y|^{1/2})^5$ with one $K$, for $|s|,|y|$ below a fixed bound. And $y^2+s^4\ge\frac18(|s|+|y|^{1/2})^4$. So there is one disc size on which $g=f-\ell$ is positive except at $\mathbf p$, for all these solutions. Outside the disc, $f-\ell_0$ has a positive minimum, and $f-\ell$ is close to it. So $\ell$ is under $f$ and touches only at $\mathbf p$. For $\delta>0$ the plane with $u$ smaller by $\delta$ has the second derivative $-\delta$ along $\mathbf u$ in its gap, so it is not under $f$. Hence $\ell=\ell_{\mathbf p}$.
+
+:::
+:::
+
+::: {.step .qed}
+
+::: pf
+
+Step $\langle1\rangle1$ treats $\mathcal T_4$ and $\mathcal T_3$. For $\mathcal T_1$, send $\ell\in\mathcal T_1$ to its contact $\mathbf p$ and its direction $\mathbf u$, which is unique up to sign, because $A>0$. Both depend continuously on $\ell$: a limit of contacts is a contact of the limit, and a limit of kernel directions is a kernel direction. Changing the sign of $\mathbf u$ keeps the six equations. So near each of its points $\mathcal T_1$ is, by steps $\langle1\rangle2$ and $\langle1\rangle4$, the same as a piece of the smooth curve of solutions. It is described by polynomials, inequalities and quantifiers, and the end of step $\langle1\rangle1$ applies.
+
+:::
+:::
+:::
+
 For $f=z^2$ the planes are $2sz-s^2$ with $-1\le s\le1$, a closed interval. The two ends touch at a pole and the others along a circle, so the second integral is $1+1+0\cdot(-1)=2$. For $f=-z^2$ the planes form a closed disc. Its interior has two contacts for each plane and its rim one, and $2\cdot1+1\cdot0=2$.
 
-The identity $a_3=a_1+2v_4$ relates the solids to the curves of one-point contacts. It does not bound them. On the circle the one-point contacts are isolated and are counted by the degree, which gives the bound. On the sphere they come in curves, and we know no sharp bound on the number of solids in terms of the degree. We only know that it is finite, at least three for some cubics near $f_1$, at least five for $-xyz$, and at least seven for some quartics (up to 15 were seen numerically).
+The two equations of @eq-hull-arcs say different things. In the picture of the sketch, an arc of triangles ends at a face of a tetrahedron or where an arc of one-point contacts ends. A tetrahedron has four faces and an arc two ends, so $2a_3=4v_4+2a_1$. This is a count of ends and does not feel the sphere. The sphere is in the second equation. Neither bounds the number of solids. On the circle the one-point contacts are isolated and are counted by the degree, which gives the bound. On the sphere they come in curves, and we know no sharp bound on the number of solids in terms of the degree. We only know that it is finite, at least three for some cubics near $f_1$, at least five for $-xyz$, and at least seven for some quartics (up to 15 were seen numerically).
 
 ## What was computed
 
@@ -621,16 +705,18 @@ The identity $a_3=a_1+2v_4$ relates the solids to the curves of one-point contac
 
 *The code against closed forms.* The solver takes the lower hull of the graph over 2000 points, solves for the contacts by Newton's method, and follows the curves of triangles and of one-point contacts. It reproduces the two tetrahedra of $f_0$ and $f_{0.9}$ at the heights $\pm t_a$, three tetrahedra for $f_{1.1}$, and five for $-xyz$, with a curve of triangles from the regular one to each of the other four. For these four symmetric costs the tetrahedra fill 0.078, 0.187, 0.175 and 0.123 of the ball (`survey.json`).
 
-*Random costs* (`survey.json`). The coefficients are independent standard normal numbers on the monomials $x^iy^jz^k$ with $k\le1$. In the last column, the ends of the curves of triangles were joined in pairs by curves of one-point contacts, as $a_3=a_1+2v_4$ requires.
+*Random costs* (`survey.json`). The coefficients are independent standard normal numbers on the monomials $x^iy^jz^k$ with $k\le1$. In the last column, the ends of the curves of triangles that the code found were joined in pairs by curves of one-point contacts, as the first equation of @eq-hull-arcs requires.
 
-| Degree | Costs | With 0, 1, 2, 3 tetrahedra | Largest share of the ball in tetrahedra | Ends joined in pairs |
+| Degree | Costs | With 0, 1, 2, 3 tetrahedra | Largest share of the ball in tetrahedra | Ends found, joined in pairs |
 |:-------|:------|:--------------|:--------------|:--------------|
 | 3 | 48 | 30, 18, 0, 0 | 0.112 | in all 48 |
 | 4 | 24 | 10, 11, 2, 1 | 0.103 | in all 24 |
 
-A tetrahedron with two corners closer than about 0.4 is missed unless a curve of triangles leads to it. A curve of triangles that touches no tetrahedron is found only when a curve of one-point contacts leads to it, which happened once (degree 4, seed 17). So for the costs with no tetrahedron found, "joined in pairs" says nothing, and the numbers of tetrahedra are lower counts. The code also needed two corrections on the quartics, a wider tolerance for matching ends and the search from unmatched ends, before all of them paired.
+A tetrahedron with two corners closer than about 0.4 is missed unless a curve of triangles leads to it, so the numbers of tetrahedra are lower counts. A curve of triangles that touches no tetrahedron is found only when a curve of one-point contacts leads to it, and most are missed. The reviewer searched the same costs for one-point contacts directly, without following curves (`reviews/qb-hull.md`, numerical). The numbers of tetrahedra agreed for every cost. But 25 of the 30 cubics and all 10 quartics without a tetrahedron had such curves of triangles, and so did one quartic with a tetrahedron (seed 22). The last column therefore speaks only of the ends that this code found. The code also needed two corrections on the quartics, a wider tolerance for matching ends and the search from unmatched ends, before all the ends it found were paired.
 
 *Cutting many contacts* (`exact.json`, `attack-ten.json`). For 4000 random quartic $v$ the ten points of $g_{10}$ were cut into 8 to 17 tetrahedra, most often 13, and the cube into 5 (86 times) or 6 (3914 times). For 1000 random $v$ the five points of $g_5$ were cut into 2 (502 times) or 3 (498 times). For 12 random quartics $v$ and $\varepsilon=10^{-6}$ every tetrahedron so predicted for $g_{10}+\varepsilon v$ was then found by solving for its contacts, and its plane lay under the cost at 40000 points. The largest number was 15.
+
+*One-point contacts in degree 5* (`attack-arcs.json`). For 8 random costs, 299 planes with one contact were found, on random great circles. At each the six equations of the passage marked † had rank six in their seven unknowns, and the number $d-c^2/(4A)$ of its step $\langle1\rangle3$ was at least 0.55. The nine and the ten conditions of its two exceptional cases had full rank at 500 random points.
 
 *The first-order law* @eq-hull-first is tested on a latitude of $z^2$ against an independent rebit roof.
 
@@ -646,10 +732,12 @@ A tetrahedron with two corners closer than about 0.4 is missed unless a curve of
 | Statement 3 | [rb-toeplitz]{.node}, Statement 1: at most $k$ contacts, for every $k$, attained by $\cos k\theta$. A curve of contacts does not exist. |
 | Statement 4 | [rb-shape]{.node}, Statement 5: a square opens into two triangles. The five points of $g_5$ play the part of the square, but they open in two different ways on the two sides. |
 | Statement 5(a) | True on the circle, by the same proof with $8$ equations against $7$ unknowns for four contacts ($D\ge4$) and at most $D$ contacts for $D\le3$: for almost every trigonometric polynomial of degree at most $D$, $D\ge2$, the pieces are chords and triangles and every state has one optimal law. |
+| Statement 5(b) | Stronger: for almost every trigonometric polynomial of degree at most $D$, $D\ge4$, all contacts in sets of two or more points are nondegenerate, by $6$ equations against $5$ unknowns for a pair. |
 | Statement 6(a), (d) | True with the same proofs. Statement 6(d) is the step in [rb-shape]{.node}, Statement 2, that cuts the $k$-gon of $\cos k\theta$ into $k-2$ triangles. Statement 6(b) has no analogue. |
+| Statement 6(c) | True with the same proof for $k\le3$, with dimension $3-k$: a triangle survives a small change, and chords form curves. |
 | Statement 7 | The circle has $\chi=0$, so $\int\chi(C)\,d\chi=0$ and $\chi(\mathcal T)=1$. All contact sets are finite and $\sum(k-2)\chi(\mathcal T_k)=-2$. With finitely many singletons and polygons this is $\#\mathcal T_1=2+\sum_j(r_j-2)$, [rb-shape]{.node}, Statement 9. |
 
-Two sharp counts of the rebit have no analogue that we know. The first is the bound $k$ on the contacts of one plane: on the sphere $\nu(k)=(k-1)^2+1$ is a bound for finite contact sets, attained for $k\le4$, and open beyond. The second is the bound $\sum_j(r_j-2)\le k-2$ on all polygons together. On the sphere nothing sharp is known to us about the number of solids for any $k\ge3$. (For $k=2$ there are none, by Statement 3.)
+Two sharp counts of the rebit have no analogue that we know. The first is the bound $k$ on the contacts of one plane: on the sphere a finite contact set has at most $\nu(k)$ points, attained for $k\le4$, and for $k\ge5$ we do not know whether the bound $(k-1)^2$ is attained. The second is the bound $\sum_j(r_j-2)\le k-2$ on all polygons together. On the sphere nothing sharp is known to us about the number of solids for any $k\ge3$. (For $k=2$ and a cost that is not affine there are none, by Statement 3.)
 
 ## Prior work
 
@@ -657,9 +745,9 @@ Two sharp counts of the rebit have no analogue that we know. The first is the bo
 
 **Tetrahedra in the Bloch ball.** Lohmayer, Osterloh, Siewert and Uhlmann, quant-ph/0606071, Fig. 2 and the section "Convex roofs", found for the three-tangle on the span of the GHZ and W states two simplices on the threefold axis with a family of triangles between them. That is the picture of Statement 4(b) for another cost. Osterloh, arXiv:2501.07084, Fig. 1, describes the whole ball for the square root of the three-tangle: five tetrahedra, families of triangles, and chords elsewhere. There the outer tetrahedra share faces with the inner one. Statement 1(b) does not forbid it, because that cost is not differentiable at its zeros. The zeros of a polynomial tangle in a Bloch sphere, and the polytope they span, are in Osterloh, Siewert and Uhlmann, arXiv:0710.5909, and in Osterloh, arXiv:1609.08537, Fig. 1. The same Fig. 1 of arXiv:2501.07084 and its §II rest on a property called zero-state locking. We have not checked that argument and use nothing from it.
 
-**Hulls of varieties.** Ranestad and Sturmfels, arXiv:1004.3018, Theorem 1.1, describe the boundary of the convex hull of a smooth compact real variety by the planes tangent at $k$ points, assuming that only finitely many planes are tangent at infinitely many points. The graph of $z^2$ over the sphere violates that assumption, by Statement 6(b) in the most interesting way.
+**Hulls of varieties.** Ranestad and Sturmfels, arXiv:1004.3018, Theorem 1.1, describe the boundary of the convex hull of a smooth compact real variety by the planes tangent at $k$ points, assuming that only finitely many planes are tangent at infinitely many points. The graph of $z^2$ over the sphere violates that assumption: each plane $2sz-s^2$ touches it along a circle.
 
-**Zeros.** The bound $b^2+c^2$ of Statement 3 with $c=1$ is $n^2+1$ for the equation $\bar\zeta=r(\zeta)$ with $r$ rational of degree $n$. Khavinson and Neumann, math/0401188, attribute it to Witt for gravitational lenses, and improve it to $5n-5$ (Theorem 1). For $n=2$ and $n=3$ the two agree, and give five and ten. The equation solved for $g_{10}$ is of the type of a lens with three equal masses at the corners of a triangle. For larger $n$ their bound is smaller, so $\nu(k)$, $k\ge5$, cannot be reached by a pair of degrees $(k-1,1)$.
+**Zeros.** The bound $b^2+c^2$ of Statement 3 with $c=1$ is $n^2+1$ for the equation $\bar\zeta=r(\zeta)$ with $r$ rational of degree $n$. Khavinson and Neumann, math/0401188, attribute it to Witt for gravitational lenses, and improve it to $5n-5$ (Theorem 1). For $n=2$ and $n=3$ the two agree, and give five and ten. The equation solved for $g_{10}$ is of the type of a lens with three equal masses at the corners of a triangle. For larger $n$ their bound is smaller. It is B3 above, and it is the reason why $\nu(k)$ is $(k-1)^2$ and not $(k-1)^2+1$ for $k\ge5$.
 
 **Counting.** Ghomi, arXiv:1501.07626, Lemma 2.2 and Notes 2.5 and 2.6, has the tree and Umehara's equality for the circle, as recorded in [rb-shape]{.node}. The Euler integral is taken from Curry, Ghrist and Robinson, arXiv:1202.0275. Relations between the numbers of strata of supporting planes of generic hypersurfaces are the subject of papers by Sedykh, which we have not been able to read here. Statement 7 may be a special case of known relations.
 
@@ -667,7 +755,7 @@ We have not found Statements 5, 6(b) and 7 for roofs. The methods are standard, 
 
 ## Is this the natural form?
 
-Statement 1 is. It says that a roof is a partition of the ball by the planes under one graph, and it contains the partner of each pure state (@eq-hull-slope). The list of contact sets is not a natural object, since Statement 2 shows that there is no list without a hypothesis. What is natural is the answer to "for almost every cost", and it is short: one cheapest preparation for every state. Statement 7 is the natural form of the count. It explains why the circle has a tree and the sphere has none. The space $\mathcal T$ always has Euler number one, and the pure states above it have the Euler number of the circle, $0$, or of the sphere, $2$. The bound $\nu(k)$ is probably not the final form for $k\ge5$. A proof that uses positivity more directly than B1 and B2 would be better.
+Statement 1 is. It says that a roof is a partition of the ball by the planes under one graph, and it contains the partner of each pure state (@eq-hull-slope). The list of contact sets is not a natural object, since Statement 2 shows that there is no list without a hypothesis. What is natural is the answer to "for almost every cost", and it is short: one cheapest preparation for every state. Statement 7 is the natural form of the count. On the circle it gives back the count of the tree. The space $\mathcal T$ always has Euler number one, and the pure states above it have the Euler number of the circle, $0$, or of the sphere, $2$. For $k\ge5$ we do not know the sharp bound in Statement 3. A proof that uses positivity more directly than B1 and B2 would be better.
 
 ## Proposed dictionary entries
 

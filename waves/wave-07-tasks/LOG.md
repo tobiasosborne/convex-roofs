@@ -49,6 +49,7 @@ All delegates: Claude Opus 5.6 through `delegate_task`, shared checkout.
 | 10:21 | author: `fd-field`, the assembly of the central theorem (no new mathematics) | high | draft, four pages; one theorem in three parts, constants explicit, no mismatch between accepted nodes | draft; r1 sent; 10:30 |
 | 10:21 | author: `bo-holevo` and `bo-dictionary` | high | both drafts; the identity is known, 16 rows in the table, six of the session's rows did not survive as stated | drafts; r1 sent; 10:30 |
 | 10:23 | review `qb-cooling` r2 (same reviewer, new passages only; stays draft) | high | ACCEPT, three minors, applied | stays draft until another provider reads it; 10:25 |
-| 10:29 | author: `qb-hull`, revision after r1 (same worker) | high | running | |
+| 10:29 | author: `qb-hull`, revision after r1 (same worker) | high | all majors and minors in; sharper bound in Statement 3; the arcs proved for degree 5 and up (marked †); 22 tests | draft; r2 sent; 10:34 |
 | 10:30 | review `fd-field` r1 (fresh reviewer; stays draft) | high | running | |
 | 10:30 | review `bo-holevo` and `bo-dictionary` r1 (fresh reviewer; stay drafts) | high | running | |
+| 10:34 | review `qb-hull` r2 (same reviewer, new passages only; stays draft) | high | running | |

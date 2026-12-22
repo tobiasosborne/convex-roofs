@@ -1,0 +1,16 @@
+{
+ "status": "numerical",
+ "code": "src/qubit/hull/attack.py",
+ "seed": 11,
+ "base_commit": "7dca938",
+ "arcs": {
+  "degree": 5,
+  "least singular value of the 10 conditions (500 random points)": 0.7295227637941131,
+  "least singular value of the 9 conditions (500 random points)": 0.3221164373612618,
+  "costs": 8,
+  "planes_with_one_contact": 299,
+  "largest_residual_of_the_six_equations": 7.161334920251572e-14,
+  "least_reduced_quartic_coefficient": 0.5486623070621727,
+  "least_sixth_singular_value": 0.3423845452307337
+ }
+}

@@ -4,6 +4,8 @@ Command (one part; the parts are independent, then merge):
   nice -n 10 bin/light -- .venv/bin/python -B src/qubit/hull/survey.py PART
   PART: named | cubic:FROM:TO | quartic:FROM:TO | merge
 Writes runs/qubit/hull/PART.json (floating point: numerical). merge collects them in survey.json.
+"Ends" are the ends of the curves of triangles that the code found. A curve that touches no tetrahedron is found only
+from the end of a curve of one-point contacts, and most such curves are missed (reviews/qb-hull.md, round 1, Major 3).
 """
 import glob
 import json
@@ -50,12 +52,14 @@ def main(part):
                 n = [x["tetrahedra"] for x in good]
                 summary[kind] = {"costs": len(r), "without_trouble": len(good),
                                  "histogram": {str(k): n.count(k) for k in sorted(set(n))},
-                                 "ends_paired": sum(bool(x.get("ends_paired")) for x in good),
+                                 "ends_found_joined_in_pairs": sum(bool(x.get("ends_paired")) for x in good),
+                                 "costs_with_no_end_found": sum(x["ends"] == 0 for x in good),
                                  "largest_share_of_ball": max(x["share_of_ball"] for x in good)}
         (OUT / "survey.json").write_text(json.dumps({
             "status": "numerical", "code": "src/qubit/hull/survey.py", "base_commit": head, "grid": 2000,
             "random_costs": "independent standard normal coefficients on x^i y^j z^k, k<=1, i+j+k<=degree; seed as named",
-            "summary": summary, "rows": rows}, indent=1))
+            "summary": summary, "note_on_ends": "only the ends found; most curves of triangles that touch no tetrahedron are missed",
+            "rows": rows}, indent=1))
         print(json.dumps(summary, indent=1))
         return
     kind, *arg = part.split(":")

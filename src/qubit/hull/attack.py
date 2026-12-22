@@ -10,6 +10,10 @@ jets      Statement 5: value and gradient at 5 points from degree 4: least singu
 ten       Statement 6(d): g10 + eps v for random quartics v. Every tetrahedron that the cut of the ten points
           predicts is solved for by Newton and its plane is tested on a grid of 40000 points.
 partners  Statement 1(b): the last plane at p touches at a second point q. Is it the last plane at q?
+arcs      The passage marked with a dagger after Statement 7, degree 5. Rank of the 10 and of the 9 conditions of its
+          exceptional cases (i) and (ii). Then planes with one contact of random costs: is the reduced fourth-order
+          coefficient positive, and are the 6 equations of rank 6 in their 7 unknowns there?
+bound     Statement 3, step 3 and step 6: the inequalities for nu(j), in integers, up to j = 200.
 """
 import json
 import subprocess
@@ -20,7 +24,7 @@ import numpy as np
 from scipy.optimize import minimize
 from scipy.spatial import ConvexHull
 
-from hull import Cost, fibonacci, frame, named, random_coefficients, random_cost, solve_contacts
+from hull import Cost, fibonacci, frame, named, random_coefficients, random_cost, singleton_plane, softest, solve_contacts
 
 rng = np.random.default_rng(11)
 
@@ -168,10 +172,106 @@ def part_partners():
     return {"points_with_a_partner": len(diff), "points_set_aside": near, "largest_difference_of_slopes": max(diff)}
 
 
+def taylor(fun, p, u, m=20, rad=0.2):
+    """Coefficients c[i, j] of s^i y^j of fun at p, s = n.u, y = n.(p x u): Cauchy's formula on two circles."""
+    e = rad * np.exp(2j * np.pi * np.arange(m) / m)
+    s, y = np.meshgrid(e, e, indexing="ij")
+    n = s[..., None] * u + y[..., None] * np.cross(p, u) + np.sqrt(1 - s * s - y * y)[..., None] * p
+    c = np.fft.fft2(fun(n), axes=(0, 1)) / m ** 2
+    k = np.arange(6)
+    return np.real(c[:6, :6] / (rad ** (k[:, None] + k)).reshape((6, 6) + (1,) * (c.ndim - 2)))
+
+
+def part_arcs():
+    ex = np.array([(i, j, k) for k in (0, 1) for i in range(6) for j in range(6) if i + j + k <= 5])
+
+    def basis(n):
+        return n[..., 0, None] ** ex[:, 0] * n[..., 1, None] ** ex[:, 1] * n[..., 2, None] ** ex[:, 2]
+
+    def pair():
+        p, u = np.linalg.qr(rng.normal(size=(3, 3)))[0][:2]
+        return p, u
+    ten, nine = [], []
+    for _ in range(500):
+        t, al = taylor(basis, *pair()), rng.normal()
+        ten.append(np.linalg.svd([t[i, j] for i in range(4) for j in range(4 - i)], compute_uv=False)[9])
+        nine.append(np.linalg.svd([t[0, 0], t[1, 0], t[0, 1], t[2, 0], t[1, 1], t[3, 0], 2 * al * t[0, 2] + t[2, 1],
+                                   al ** 2 * t[0, 2] + al * t[2, 1] + t[4, 0],
+                                   al ** 2 * t[1, 2] + al * t[3, 1] + t[5, 0]], compute_uv=False)[8])
+    grid = fibonacci(20000)
+    quartic, rank, checked = [], [], 0
+    for seed in range(8):
+        cost = random_cost(5, 200 + seed)
+        c = np.array([x for _, x in sorted(random_coefficients(5, np.random.default_rng(200 + seed)).items())])
+        order = np.array(sorted(map(tuple, ex)))
+        vals = cost(grid)
+
+        def value(n):
+            return (n[..., 0, None] ** order[:, 0] * n[..., 1, None] ** order[:, 1] * n[..., 2, None] ** order[:, 2]) @ c
+
+        def six(x, p, u):
+            """The 6 equations near (p, u): x = shift of p (2), angle of u, the affine function (4)."""
+            v = np.cross(p, u)
+            q = p + x[0] * u + x[1] * v
+            q /= np.linalg.norm(q)
+            w = np.cos(x[2]) * u + np.sin(x[2]) * v
+            w -= (w @ q) * q
+            w /= np.linalg.norm(w)
+            t = taylor(lambda n: value(n) - x[3] - n @ x[4:], q, w)
+            return np.array([t[0, 0], t[1, 0], t[0, 1], t[2, 0], t[1, 1], t[3, 0]])
+        for _ in range(12):
+            e = np.linalg.qr(rng.normal(size=(3, 3)))[0]
+            def at(a):
+                return np.cos(a) * e[0] + np.sin(a) * e[1]
+            a = np.linspace(0, 2 * np.pi, 181)
+            data = [softest(cost, at(x)) for x in a]
+            for i in range(180):
+                (_, k0, t0), (_, k1, t1) = data[i], data[i + 1]
+                if abs(k0 @ k1) < 0.9 or t0 * t1 * np.sign(k0 @ k1) > 0:
+                    continue
+                lo, hi = a[i], a[i + 1]
+                for _ in range(45):
+                    mid = (lo + hi) / 2
+                    _, k, t = softest(cost, at(mid))
+                    if t * np.sign(k @ k0) * t0 > 0:
+                        lo = mid
+                    else:
+                        hi = mid
+                p = at(lo)
+                b = singleton_plane(cost, p)
+                a0 = cost(p[None])[0] - p @ b
+                if (vals - grid @ b - a0).min() < -1e-9:
+                    continue
+                _, u, _ = softest(cost, p)
+                t = taylor(lambda n: value(n) - a0 - n @ b, p, u)
+                quartic.append(t[4, 0] - t[2, 1] ** 2 / (4 * t[0, 2]))
+                x0, h = np.r_[0, 0, 0, a0, b], 1e-5
+                checked = max(checked, np.abs(six(x0, p, u)).max())
+                jac = np.array([(six(x0 + h * d, p, u) - six(x0 - h * d, p, u)) / (2 * h) for d in np.eye(7)])
+                rank.append(np.linalg.svd(jac, compute_uv=False)[5])
+    return {"degree": 5, "least singular value of the 10 conditions (500 random points)": min(ten),
+            "least singular value of the 9 conditions (500 random points)": min(nine), "costs": 8,
+            "planes_with_one_contact": len(quartic), "largest_residual_of_the_six_equations": checked,
+            "least_reduced_quartic_coefficient": min(quartic), "least_sixth_singular_value": min(rank)}
+
+
+def part_bound():
+    def nu(j):
+        return 0 if j == 0 else (j - 1) ** 2 + (j <= 4)
+    def pair(b, c):
+        n = max(b, c)
+        return 1 if min(b, c) == 0 else min(b * b + c * c, 5 * n - 5 if min(b, c) == 1 and n > 1 else b * b + c * c)
+    return {"pairs": all(pair(b, j - b) <= nu(j) for j in range(2, 201) for b in range(1, j)),
+            "real_factors": all((j - 1) ** 2 <= nu(j) for j in range(1, 201)),
+            "sums": all(nu(i) + nu(j) <= nu(i + j) for i in range(1, 201) for j in range(1, 201)),
+            "old_bound_fails_to_drop_at_4": pair(3, 1) == nu(4) == 10}
+
+
 if __name__ == "__main__":
     part = sys.argv[1]
-    res = {"status": "numerical", "code": "src/qubit/hull/attack.py", "seed": 11,
+    res = {"status": "exact integers" if part == "bound" else "numerical", "code": "src/qubit/hull/attack.py", "seed": 11,
            "base_commit": subprocess.run(["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True).stdout.strip(),
-           part: {"zeros": part_zeros, "jets": part_jets, "ten": part_ten, "partners": part_partners}[part]()}
+           part: {"zeros": part_zeros, "jets": part_jets, "ten": part_ten, "partners": part_partners,
+                  "arcs": part_arcs, "bound": part_bound}[part]()}
     Path(f"runs/qubit/hull/attack-{part}.json").write_text(json.dumps(res, indent=1))
     print(json.dumps(res, indent=1))
