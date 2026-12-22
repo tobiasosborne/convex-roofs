@@ -1,0 +1,133 @@
+{
+ "script": "test/sh-series/levels.py",
+ "command": "bin/light -- .venv/bin/python -B test/sh-series/levels.py",
+ "commit": "901ec85",
+ "status": "numerical",
+ "seed": null,
+ "s": 0.8,
+ "E_F": 0.7219280948873624,
+ "tolerance": 1e-06,
+ "cut_level": "L_N^pol(S_{N-1} o Tr_B; rho_s)",
+ "schur_level": "L_N^S(rho_s)",
+ "rows": [
+  {
+   "N": 2,
+   "matrix_size": 3,
+   "schur": {
+    "level": 0.0,
+    "cone_value": 0.0,
+    "gap_to_EF": 0.7219280948873624,
+    "rb_formation_value": 0.0
+   },
+   "cut": {
+    "level": 0.2885390081777927,
+    "cone_value": 0.2885390080263676,
+    "gap_to_EF": 0.4333890867095697
+   }
+  },
+  {
+   "N": 3,
+   "matrix_size": 4,
+   "schur": {
+    "level": 0.08128157290637236,
+    "cone_value": 0.08128157290602431,
+    "gap_to_EF": 0.64064652198099,
+    "rb_formation_value": 0.08128157290252278
+   },
+   "cut": {
+    "level": 0.4397419580537931,
+    "cone_value": 0.43974195803183846,
+    "gap_to_EF": 0.2821861368335693
+   }
+  },
+  {
+   "N": 4,
+   "matrix_size": 5,
+   "schur": {
+    "level": 0.1401773976976938,
+    "cone_value": 0.14017739769465232,
+    "gap_to_EF": 0.5817506971896687,
+    "rb_formation_value": 0.14017739769581125
+   },
+   "cut": {
+    "level": 0.5178083263535224,
+    "cone_value": 0.5178083263355157,
+    "gap_to_EF": 0.20411976853384006
+   }
+  },
+  {
+   "N": 8,
+   "matrix_size": 9,
+   "schur": {
+    "level": 0.316288703382279,
+    "cone_value": 0.31628870334860587,
+    "gap_to_EF": 0.40563939150508344,
+    "rb_formation_value": 0.3162887030135562
+   },
+   "cut": {
+    "level": 0.6330550053517048,
+    "cone_value": 0.6330550052397296,
+    "gap_to_EF": 0.08887308953565765
+   }
+  },
+  {
+   "N": 16,
+   "matrix_size": 17,
+   "schur": {
+    "level": 0.4676072036438156,
+    "cone_value": 0.4676072036037159,
+    "gap_to_EF": 0.25432089124354684,
+    "rb_formation_value": 0.46760720344070245
+   },
+   "cut": {
+    "level": 0.6859096527704083,
+    "cone_value": 0.6859096525903106,
+    "gap_to_EF": 0.03601844211695415
+   }
+  },
+  {
+   "N": 32,
+   "matrix_size": 33,
+   "schur": {
+    "level": 0.574026214333831,
+    "cone_value": 0.5740262141498613,
+    "gap_to_EF": 0.14790188055353137,
+    "rb_formation_value": 0.5740262134710348
+   },
+   "cut": {
+    "level": 0.7081029766340656,
+    "cone_value": 0.7081029765931279,
+    "gap_to_EF": 0.013825118253296798
+   }
+  },
+  {
+   "N": 48,
+   "matrix_size": 49,
+   "schur": {
+    "level": 0.6168196847857964,
+    "cone_value": 0.6168196847470098,
+    "gap_to_EF": 0.10510841010156602,
+    "rb_formation_value": 0.6168196843390532
+   },
+   "cut": {
+    "level": 0.7137909747999038,
+    "cone_value": 0.713790974754573,
+    "gap_to_EF": 0.008137120087458594
+   }
+  },
+  {
+   "N": 96,
+   "matrix_size": 97,
+   "schur": {
+    "level": 0.6646843188193199,
+    "cone_value": 0.6646843187401499,
+    "gap_to_EF": 0.05724377606804254
+   },
+   "cut": {
+    "level": 0.718296666053593,
+    "cone_value": 0.7182966659198069,
+    "gap_to_EF": 0.0036314288337694345
+   }
+  }
+ ]
+}

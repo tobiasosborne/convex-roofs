@@ -26,10 +26,11 @@ All delegates: Claude Opus 5.6 through `delegate_task`, shared checkout.
 | 09:46 | author: `al-copies`, ruling on the synthetic spectra, default run | high | done; default path gives three of seven rows | draft; r3 review sent; 09:53 |
 | 09:47 | review `al-entropic` r2 (final; same reviewer) | high | ACCEPT (final) | accepted; five minors applied, example check added; 09:50 |
 | 09:47 | author: `qb-cooling` (stays draft) | high | running | |
-| 09:49 | author: `sh-series`, revision after r1 | high | running | |
+| 09:49 | author: `sh-series`, revision after r1 | high | done; a factor two in the review corrected | draft; r2 sent; 09:56 |
 | 09:49 | author: `mc-free` Part 2, revision after r1 (same worker as Part 1) | high | running | |
 | 09:49 | review `an-curvature` r1 | high | running | |
 | 09:50 | author: `an-ldp`, finish the planned node | high | running | |
 | 09:53 | review `al-copies` r3 (final; fresh reviewer) | high | running | |
 | 09:53 | author: `bo-locc`, revision after r1 | high | running | |
 | 09:55 | review `qb-bosons` r1 | high | running | |
+| 09:56 | review `sh-series` r2 (final; same reviewer) | high | running | |

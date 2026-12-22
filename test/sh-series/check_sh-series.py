@@ -8,7 +8,9 @@ Questions.
      Hermitian with condensate symbol S_L(Tr_B P) (L = 1, 2, 3), and are its eigenvalues on
      Sym^{L+1}(C^4) the sector values v_lambda with multiplicities d_lambda?
  (3) Sector values v_lambda (exact rationals times 1/ln2) for two qubits, L <= 20; spread
-     Delta_L = max v - min v; also three and four rows (numbers for the remark).
+     Delta_L = max v - min v; every L <= 20 for at most three and at most four rows, by two
+     independent character formulas; every diagram with at most 12 boxes, any number of rows
+     (where v_lambda first turns negative, and Delta_L against the crude (1/ln2) sum 2^j/j).
  (4) Chebyshev cut S*_L: is 0 <= S - S*_L <= k/(ln2 L(L+1)) (grid and random states)?
  (5) Best uniform polynomial approximation of h_2 on [0,1] (linear programme on a grid,
      numerical) against the proved bounds 1/(8 ln2 (2L+1)(2L+2)) <= E_L <= 1/(2 ln2 L(L-1)).
@@ -16,8 +18,12 @@ Questions.
  (7) Statement 4: along z(s) ~ |00> + s|Phi+>, S / (s^q log2(1/s)) stays bounded away from 0.
  (8) Sector values of the representative of the Chebyshev cut S*_L at level L (two and three
      rows, L <= 14; 60-digit arithmetic), for the remark on its spread.
+ (9) The paragraph "On the circle": the closed form and degree of S_L(theta); the diagonal
+     entries b_n (exact rationals against sums over words, and against K_L built from swaps);
+     the Fourier coefficients of the cost; the tail tau_L, its bounds and the best error; the
+     Chebyshev cut as the Fourier partial sum minus a constant.
 Exact command (from the repository root):
-    bin/light -- .venv/bin/python test/sh-series/check_sh-series.py
+    bin/light -- .venv/bin/python -B test/sh-series/check_sh-series.py
 Output: runs/sh-series/check_sh-series.txt (seed 20261208).
 """
 import itertools
@@ -72,13 +78,18 @@ def part1(rng):
     states = [haar(rng, 4) for _ in range(2000)]
     spectra = [schmidt(z) for z in states]
     t = np.linspace(0, 0.5, 400001)[1:]
+    x = np.concatenate([np.logspace(-6, -1, 20001), np.linspace(0.1, 1, 20001)])
+    worst = max(((L + 0.5) * (-x * np.log(x) - sum(x * (1 - x) ** j / j for j in range(1, L + 1))).max(), L)
+                for L in range(1, 61))
+    assert worst[0] <= cstar + 1e-12
+    out(f"max over L<=60 and x on a grid of (L+1/2) T_L(x) = {worst[0]:.6f} (at L={worst[1]}) <= c*")
     out("L  min(S-S_L)  max(S-S_L)[random]  sup_t(S-S_L)  bound (k-1)/((L+1)ln2)  sharp bound  L*ln2*sup_t")
     for L in range(1, 21):
         errs = [entropy_bits(x) - S_L(x, L) for x in spectra]
         e_t = (-(t * np.log2(t) + (1 - t) * np.log2(1 - t))
                - sum((t * (1 - t) ** j + (1 - t) * t ** j) / j for j in range(1, L + 1)) / LN2)
         bound = 1 / ((L + 1) * LN2)
-        sharp = (cstar / L + 0.5 ** (L + 1) / (L + 1)) / LN2
+        sharp = (cstar / (L + 0.5) + 0.5 ** (L + 1) / (L + 1)) / LN2
         assert min(errs) >= -1e-12 and max(errs) <= bound + 1e-12
         assert e_t.min() >= -1e-12 and e_t.max() <= min(bound, sharp) + 1e-12
         out(f"{L:2d}  {min(errs):.2e}  {max(errs):.6f}  {e_t.max():.6f}  {bound:.6f}  {sharp:.6f}  "
@@ -211,6 +222,30 @@ def chi_two_row(n, q, l):
     return psi(q) - psi(q - 1)
 
 
+def chi_frobenius(lam, l):
+    """Character of an l-cycle from Frobenius' formula: the coefficient of x^(lam+delta) in
+    prod_{i<j}(x_i-x_j) * p_l * p_1^(n-l), summed over the terms of the first factor."""
+    n, k = sum(lam), len(lam)
+
+    def words(a):       # coefficient of x^a in p_1^(n-l)
+        if min(a) < 0:
+            return 0
+        c, left = 1, sum(a)
+        for m in a:
+            c *= comb(left, m)
+            left -= m
+        return c
+
+    tot = 0
+    for w in itertools.permutations(range(k)):
+        a = [lam[i] - i + w[i] for i in range(k)]
+        if min(a) < 0:
+            continue
+        sign = (-1) ** sum(w[i] > w[j] for i in range(k) for j in range(i + 1, k))
+        tot += sign * sum(words(a[:i] + [a[i] - l] + a[i + 1:]) for i in range(k))
+    return tot
+
+
 def partitions(n, rows, top=None):
     top = n if top is None else top
     if n == 0:
@@ -223,12 +258,13 @@ def partitions(n, rows, top=None):
             yield (p,) + rest
 
 
-def v_lambda_ln2(lam):
-    """ln2 * v_lambda as an exact rational."""
+def v_lambda_ln2(lam, chi=None):
+    """ln2 * v_lambda as an exact rational (chi: the character formula, rim hooks by default)."""
+    chi = chi or chi_cycle
     n = sum(lam)
     L = n - 1
     f = flam(lam)
-    ch = [None] + [Fraction(chi_cycle(lam, l), f) for l in range(1, n + 1)]
+    ch = [None] + [Fraction(chi(lam, l), f) for l in range(1, n + 1)]
     return sum(sum(comb(j, i) * (-1) ** i * ch[i + 1] for i in range(j + 1)) / j
                for j in range(1, L + 1))
 
@@ -267,10 +303,37 @@ def part3(rng):
     out("checked: two independent character formulas agree exactly; "
         "sum_lambda f^lambda s_lambda(x) v_lambda = S_L(x) at 3 random spectra per L")
     for rows in (3, 4):
-        out(f"{rows} rows (d_A = {rows}): L, min v, max v (bits), maximising lambda")
-        for L in (1, 2, 4, 8, 12, 16, 20):
-            vals = [(float(v_lambda_ln2(l)) / LN2, l) for l in partitions(L + 1, rows)]
-            out(f"  L={L:2d}  min {min(vals)[0]:.4f}  max {max(vals)[0]:.4f}  {max(vals)[1]}")
+        out(f"at most {rows} rows (d_A = {rows}): L, min v, max v (bits), maximising lambda, log2 d_A = {np.log2(rows):.4f}")
+        top = (Fraction(-1), None, None)
+        prev = None
+        rises = []
+        for L in range(1, 21):
+            vals = [(v_lambda_ln2(l), l) for l in partitions(L + 1, rows)]
+            for v, l in vals:
+                assert v == v_lambda_ln2(l, chi_frobenius)
+                assert (v == 0) if l == (L + 1,) else (v > 0)
+            m = max(vals)
+            top = max(top, (m[0], L, m[1]))
+            if prev is not None and m[0] > prev:
+                rises.append(L)
+            prev = m[0]
+            out(f"  L={L:2d}  min {float(min(vals)[0]) / LN2:.4f}  max {float(m[0]) / LN2:.4f}  {m[1]}")
+        out(f"  largest: {float(top[0]) / LN2:.4f} (ln2*v = {top[0]}) at L={top[1]}, lambda={top[2]}; "
+            f"the maximum rises from L-1 to L at L = {rises}")
+    out("asserted there: rim-hook and Frobenius characters agree exactly; v_lambda = 0 at lambda=(L+1), > 0 elsewhere")
+    out("every diagram with L+1 boxes: L, number of diagrams, min ln2*v, attained at, max ln2*v, attained at, "
+        "crude = sum_{j<=L} 2^j/j, spread minus crude")
+    for L in range(1, 12):
+        vals = [(v_lambda_ln2(l), l) for l in partitions(L + 1, L + 1)]
+        crude = sum(Fraction(2 ** j, j) for j in range(1, L + 1))
+        lo, hi = min(vals), max(vals)
+        assert hi == (crude, (1,) * (L + 1)) and max(abs(v) for v, _ in vals) <= crude
+        out(f"  L={L:2d}  {len(vals):3d}  {lo[0]}  {lo[1]}  {hi[0]}  (1^{L + 1})  {float(crude):.4f}  {hi[0] - lo[0] - crude}")
+    neg = [(v, l) for v, l in vals if v < 0]
+    out(f"negative values at L=11 (12 boxes): " + "; ".join(f"ln2*v = {v} = {float(v):.6f}, v = {float(v) / LN2:.6f} bits at {l}" for v, l in neg))
+    for v, l in neg:
+        assert v == v_lambda_ln2(l, chi_frobenius)
+    out("  confirmed by the Frobenius characters")
     return vtable
 
 
@@ -394,6 +457,113 @@ def part8():
                 f"max|coefficient of Tr sigma^l| {float(max(abs(c) for c in coef)):.4g}")
 
 
+# ---------------------------------------------------------------- (9) the circle
+def b_words(N, n, L):
+    """ln2 * (diagonal entry at occupation n of the Hamiltonian of S_L), by running over the words."""
+    tot = Fraction(0)
+    words = list(itertools.combinations(range(N), n))
+    for w in words:
+        ones = set(w)
+        for j in range(1, L + 1):
+            if all((i in ones) != (0 in ones) for i in range(1, j + 1)):
+                tot += Fraction(1, j)
+    return tot / len(words)
+
+
+def b_sum(N, n, L):
+    """The same entry as the finite sum over j."""
+    return sum((n * Fraction(comb(N - n, j)) + (N - n) * Fraction(comb(n, j))) / (N * comb(N - 1, j) * j)
+               for j in range(1, L + 1))
+
+
+def kap(m):
+    return sum((Fraction(1, i) for i in range(1, m + 1)), Fraction(0))
+
+
+def b_closed(N, n):
+    """The closed form at L = N-1."""
+    t = kap(N - 1)
+    if n > 0:
+        t -= Fraction(n, N) * kap(n - 1)
+    if n < N:
+        t -= Fraction(N - n, N) * kap(N - n - 1)
+    return t
+
+
+def part9():
+    out("\n== (9) on the circle: pure rebits cos(theta/2)|00> + sin(theta/2)|11> ==")
+    M = 4096
+    th = 2 * np.pi * np.arange(M) / M
+    c = np.cos(th)
+    p = (1 + c) / 2
+    worst, degs = 0, []
+    for L in range(1, 21):
+        S = np.sin(th) ** 2 / (4 * LN2) * sum(((1 + c) ** (j - 1) + (1 - c) ** (j - 1)) / (j * 2 ** (j - 1))
+                                             for j in range(1, L + 1))
+        S0 = sum((p * (1 - p) ** j + (1 - p) * p ** j) / j for j in range(1, L + 1)) / LN2
+        worst = max(worst, np.abs(S - S0).max())
+        assert np.abs(np.fft.rfft(S0)[1::2]).max() / M < 1e-14
+        # exact degree: S0*ln2 as a polynomial in cos(theta), rational coefficients
+        P = np.zeros(L + 2, dtype=object) + Fraction(0)
+        for j in range(1, L + 1):
+            for i in range(0, j, 2):
+                q = Fraction(2 * comb(j - 1, i), 4 * j * 2 ** (j - 1))
+                P[i] += q
+                P[i + 2] -= q
+        degs.append(max(i for i in range(L + 2) if P[i] != 0))
+        assert degs[-1] == 2 * ((L + 1) // 2)
+    assert worst < 1e-13
+    out(f"closed form of S_L(theta) against the spectrum, L<=20: {worst:.1e}; odd frequencies vanish; "
+        f"exact degree in cos(theta), L=1..20: {degs}")
+    for N in range(2, 11):
+        for n in range(N + 1):
+            for L in range(1, N):
+                assert b_words(N, n, L) == b_sum(N, n, L)
+    for N in range(2, 61):
+        for n in range(N + 1):
+            assert b_sum(N, n, N - 1) == b_closed(N, n)
+    out("entries b_n: words = finite sum (N<=10, every L<N); finite sum = closed form at L=N-1 (N<=60), exact")
+    dev = 0
+    for L, N in ((1, 2), (2, 3), (3, 4), (1, 3), (2, 4)):
+        H, _ = build_K(L, N)
+        V = np.zeros((4 ** N, N + 1))
+        for w in itertools.product((0, 1), repeat=N):
+            V[int("".join(str(3 * a) for a in w), 4), sum(w)] = 1
+        V /= np.linalg.norm(V, axis=0)
+        dev = max(dev, np.abs(V.T @ H @ V - np.diag([float(b_sum(N, n, L)) / LN2 for n in range(N + 1)])).max())
+    assert dev < 1e-12
+    out(f"swap-built Hamiltonian on span(|00>,|11>), (L,N) = (1,2),(2,3),(3,4),(1,3),(2,4): max deviation from diag(b_n) {dev:.1e}")
+    M = 2 ** 18
+    f = h2((1 + np.cos(2 * np.pi * np.arange(M) / M)) / 2)
+    F = np.fft.rfft(f).real / M
+    dev = max([abs(F[0] - (2 - 1 / LN2))] + [abs(F[l] + 1 / (LN2 * l * (l * l - 1))) for l in range(2, 41, 2)]
+              + [abs(F[l]) for l in range(1, 41, 2)])
+    assert dev < 1e-13
+    out(f"Fourier coefficients of the cost, |l|<=40: max deviation {dev:.1e}")
+    out("tau_L = max|f - f_L| (f_L the Fourier partial sum), bound = (1/(2ln2(e+1)(e+2)))(1+2/(e+3)), e=2 floor(L/2)")
+    out("L  tau_2L/4  E_L(grid LP)  tau_L  bound  1/(2ln2 L(L-1))")
+
+    def tau(L):      # the discarded coefficients all have one sign; sum of 2/((l-1)l(l+1))/ln2, even l > L
+        head = sum(2 / ((l - 1) * l * (l + 1)) for l in range(2, L + 1, 2))
+        return (2 * LN2 - 1 - head) / LN2
+
+    tt = 2 * np.pi * np.arange(4096) / 4096
+    ft = h2((1 + np.cos(tt)) / 2)
+    for L in (1, 2, 3, 4, 6, 8, 10, 14, 20):
+        fL = (2 - 1 / LN2) - sum(2 * np.cos(l * tt) / (l * (l * l - 1)) for l in range(2, L + 1, 2)) / LN2
+        t = tau(L)
+        assert abs(np.abs(fL - ft).max() - t) < 1e-10
+        # the Chebyshev cut is the partial sum minus 1/(ln2 L(L+1))
+        assert np.abs(q_star((1 + np.cos(tt)) / 2, L) + q_star((1 - np.cos(tt)) / 2, L) - (fL - 1 / (LN2 * L * (L + 1)))).max() < 1e-10
+        e = 2 * (L // 2)
+        bound = (1 + 2 / (e + 3)) / (2 * LN2 * (e + 1) * (e + 2))
+        E = best_uniform(L)
+        weak = 1 / (2 * LN2 * L * (L - 1)) if L > 1 else float("inf")
+        assert tau(2 * L) / 4 <= E <= t + 1e-9 and t <= bound < weak
+        out(f"{L:2d}  {tau(2 * L) / 4:.6f}  {E:.6f}  {t:.6f}  {bound:.6f}  {weak:.6f}")
+    out("asserted: max|f-f_L| on 4096 angles = tau_L; S*_L = f_L - 1/(ln2 L(L+1)); tau_2L/4 <= E_L <= tau_L <= bound < 1/(2ln2 L(L-1))")
+
+
 def main():
     rng = np.random.default_rng(SEED)
     try:
@@ -401,7 +571,7 @@ def main():
                              text=True, cwd=os.path.dirname(__file__)).stdout.strip()
     except OSError:
         rev = "unknown"
-    out("# sh-series check, two qubits. Command: bin/light -- .venv/bin/python test/sh-series/check_sh-series.py")
+    out("# sh-series check. Command: bin/light -- .venv/bin/python -B test/sh-series/check_sh-series.py")
     out(f"# seed {SEED}; git {rev}; all assertions passed if this file is complete (last line 'ALL CHECKS PASSED')")
     part1(rng)
     vtable = part3(rng)
@@ -409,6 +579,7 @@ def main():
     part456(rng)
     part7()
     part8()
+    part9()
     out("\nALL CHECKS PASSED")
     with open(OUT, "w") as fh:
         fh.write("\n".join(lines) + "\n")

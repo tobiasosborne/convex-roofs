@@ -1,0 +1,8 @@
+# second reading of the proposed addition in reviews/sh-series.md; the claims are not accepted
+# bin/light -- .venv/bin/python -B test/sh-series/check_addition.py; git fb5d02a
+A, the summation identity: exact, 2<=n<=60, 1<=m<=n
+A, g(alpha) = mean over all orderings: exact, all 43 partitions of n=2..7
+A, ln2 S_L = E g(alpha): exact, 90 rational spectra with up to 4 eigenvalues, L<=8 (4 eigenvalues: L<=6)
+A, H <= g <= H+(k-1)/n: all 28627 partitions of n=2..30; for k>=2 the smallest margins are 0.01694 below and 0.01409 above
+B, closed form for lambda=(n-q,q), v>0 for q>=1, v=0 at q=0, spread <= 1+5/(2n ln2) for n>=3, 2/ln2 at n=2: exact for n=L+1<=60; smallest slack in the bound 0.02394 bits
+ALL CHECKS PASSED

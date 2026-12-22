@@ -6,7 +6,11 @@
   Statement (the uniform bound $\abs{\roof_f-\roof_g}\le\norm{f-g}_\infty$);
   \texttt{bo-schur}, proof of the first statement, step $\langle1\rangle1$ (Schur's lemma on a
   single type); \texttt{bo-lastparticle}, Statement ``Polynomial energy at the prescribed
-  density'' with its corollary. Prior work: Ekert et al.\ (2002), Eq.~(4);
+  density'' with its corollary, and Statement~4 (\texttt{nodes/bo-lastparticle-sharp.tex});
+  \texttt{bo-formation}, paragraph ``Why $d_A\le d_B$ is no loss'';
+  \texttt{rb-formation}, Statement~2, and Statement~3 for the paragraph on the circle.
+  Prior work: van Cleemput--G\"uhne--Rico (2026), Eqs.~(13), (15), (17), (22);
+  Ekert et al.\ (2002), Eq.~(4);
   Jiao--Venkat--Han--Weissman (2015), Lemma~18, Eqs.~(211), (213)}
 
 \providecommand{\shsr}{\operatorname{sr}}
@@ -43,7 +47,7 @@ Under \usehyp{H1}--\usehyp{H2}, let $\sigma$ have rank $k$ and support projector
    &\le\frac{\Tr[\Pi_\sigma(I-\sigma)^{L+1}]}{(L+1)\ln2}\le\frac{k-1}{(L+1)\ln2},
    \label{eq:sh-crude}\\
  S(\sigma)-S_L(\sigma)
-   &\le\frac1{\ln2}\Big(\frac{(k-1)c_*}{L}+\frac{(1-1/k)^{L+1}}{L+1}\Big),
+   &\le\frac1{\ln2}\Big(\frac{(k-1)c_*}{L+\frac12}+\frac{(1-1/k)^{L+1}}{L+1}\Big),
    \label{eq:sh-sharp}
 \end{align}
 and, for each fixed $k\le d_A$,
@@ -74,21 +78,23 @@ step $\langle1\rangle1$.
 $\sum_{x_i>0}(1-x_i)^{L+1}/((L+1)\ln2)$, and this sum is $\Tr[\Pi_\sigma(I-\sigma)^{L+1}]$.
 Since $0\le1-x_i\le1$, $(1-x_i)^{L+1}\le1-x_i$, and $\sum_{x_i>0}(1-x_i)=k-1$.
 
-\step{1}{4} $T_L(x)\le xE_1(Lx)\le c_*/L$ for $0<x\le1$.
-\pf Put $y=1-x$. If $y=0$ then $T_L=0$. Otherwise $u\mapsto y^u/u$ decreases, so
-$y^j/j\le\int_{j-1}^jy^u\,\dd u/u$ and
-$\sum_{j>L}y^j/j\le\int_L^\infty e^{-u\ln(1/y)}\dd u/u=E_1(L\ln(1/y))$. Since
-$\ln(1/y)\ge x$ and $E_1$ decreases, this is at most $E_1(Lx)$. Finally
-$xE_1(Lx)=(Lx)E_1(Lx)/L\le c_*/L$.
+\step{1}{4} $T_L(x)\le xE_1\big((L+\tfrac12)x\big)\le c_*/(L+\tfrac12)$ for $0<x\le1$.
+\pf Put $y=1-x$. If $y=0$ then $T_L=0$. Otherwise $u\mapsto y^u/u$ is convex on $u>0$ (its
+logarithm $u\ln y-\ln u$ is), so its value at $j$ is at most its mean over
+$[j-\frac12,j+\frac12]$, and
+$\sum_{j>L}y^j/j\le\int_{L+1/2}^\infty e^{-u\ln(1/y)}\,\dd u/u=E_1\big((L+\tfrac12)\ln(1/y)\big)$.
+Since $\ln(1/y)\ge x$ and $E_1$ decreases, this is at most $E_1((L+\tfrac12)x)$. Finally
+$xE_1((L+\tfrac12)x)\le c_*/(L+\tfrac12)$ by the definition of $c_*$.
 
 \step{1}{5} Equation~\eqref{eq:sh-sharp}.
 \pf The largest eigenvalue satisfies $x_1\ge1/k$, so $T_L(x_1)\le(1-1/k)^{L+1}/(L+1)$ by step
-$\langle1\rangle1$. Each of the other $k-1$ positive eigenvalues contributes at most $c_*/L$ by
+$\langle1\rangle1$. Each of the other $k-1$ positive eigenvalues contributes at most
+$c_*/(L+\tfrac12)$ by
 step $\langle1\rangle4$. Use step $\langle1\rangle2$.
 
 \step{1}{6} Equation~\eqref{eq:sh-limit}.
 \pf Upper bound: for rank $j\le k$ the right side of \eqref{eq:sh-sharp} only grows with $j$,
-and $L(1-1/k)^{L+1}/(L+1)\to0$. Lower bound: fix $a>0$ and $L>(k-1)a$, and take $\sigma$
+$L/(L+\frac12)\to1$ and $L(1-1/k)^{L+1}/(L+1)\to0$. Lower bound: fix $a>0$ and $L>(k-1)a$, and take $\sigma$
 with eigenvalues $a/L$ ($k-1$ times) and $1-(k-1)a/L$ (possible since $k\le d_A$). The
 reverse comparison $y^j/j\ge\int_j^{j+1}y^u\,\dd u/u$ gives
 $T_L(a/L)\ge(a/L)\,E_1\big((L+1)\ln\tfrac1{1-a/L}\big)$, and
@@ -108,6 +114,8 @@ Bob factors in place. Put
  Y_L=\sum_{j=1}^L\frac1j\,(I-F_{01})(I-F_{02})\cdots(I-F_{0j}),\qquad
  K_L=\frac1{\ln2}\,\Pi^{(L+1)}Y_L\,\Pi^{(L+1)}\Big|_{\Sym^{L+1}V}.
 \]
+Here $\Pi^{(L+1)}$ is the projector onto $\Sym^{L+1}V$; in part (c), $\Pi^{(N)}$ is the
+projector onto $\Sym^N(A\otimes B)$.
 \begin{enumerate}
 \item[(a)] For every unit $z\in A\otimes B$ and $1\le j\le L$,
  $\bra{z^{\otimes(j+1)}}(I-F_{01})\cdots(I-F_{0j})\ket{z^{\otimes(j+1)}}=\Tr[\sigma(I-\sigma)^j]$.
@@ -133,7 +141,9 @@ Bob factors in place. Put
  compressed to $\Sym^{L+1}V'$, for any subspace $V'\subseteq A\otimes B$, lies in
  $[\min_\lambda v_\lambda,\max_\lambda v_\lambda]$. Write $\Delta_L(d_A)$ for this spread
  $\max_\lambda v_\lambda-\min_\lambda v_\lambda$ over $\lambda$ with $L+1$ boxes and at most
- $d_A$ rows.
+ $d_A$ rows. Alice's and Bob's types agree on $\Sym^N(A\otimes B)$ (\texttt{bo-formation},
+ ``Why $d_A\le d_B$ is no loss''), so $Q_\lambda=0$ when $\lambda$ has more than
+ $\min(d_A,d_B)$ rows, and the spectrum just named has spread at most $\Delta_L(\min(d_A,d_B))$.
 \end{enumerate}
 \end{statement}
 So the finite-body entropy is a function of Alice's Young diagram, exactly like the dictionary's
@@ -232,11 +242,11 @@ $S_L\circ\Tr_B$ on $\Sym^NV_\rho$, and $L_N^{\rm pol}=L_N^{\rm pol}(S_L\circ\Tr_
 \begin{equation}\label{eq:sh-levels}
  \begin{gathered}
   L_N^{\rm pol}\le L_{N+1}^{\rm pol}\le\EF(\rho)
-   \le L_N^{\rm pol}+\varepsilon_L+\frac b2\,\Delta_L(d_A), \\
-  b=\min\{2(x+\sqrt x),\,6(L+1)x\},\quad x=\frac{rL}{N-1},
+   \le L_N^{\rm pol}+\varepsilon_L+\frac b2\,\Delta_L\big(\min(d_A,d_B)\big), \\
+  b=\min\Big\{2,\ 2(x+\sqrt x),\ 6(L+1)x,\ (2+\sqrt2)\frac{(r-1)(L+1)}N\Big\},\quad x=\frac{rL}{N-1},
  \end{gathered}
 \end{equation}
-the second entry of $b$ only for $N\ge L+2$. For two qubits ($d_A=2$, $\shsr_V\le2$), the
+the third entry of $b$ only for $N\ge L+2$. For two qubits ($d_A=2$, $\shsr_V\le2$), the
 values of $\Delta_L(2)$ for $L\le20$ are in \texttt{runs/sh-series/check\_sh-series.txt}.
 \end{statement}
 
@@ -255,10 +265,11 @@ $V_\rho$.
 
 \step{1}{3} The last inequality in \eqref{eq:sh-levels}.
 \pf \texttt{bo-lastparticle}, Statement ``Polynomial energy at the prescribed density'' and its
-corollary, with $k=L+1$ and $V=V_\rho$ of dimension $r$, give
+corollary and Statement~4 (\texttt{nodes/bo-lastparticle-sharp.tex}), with $k=L+1$ and
+$V=V_\rho$ of dimension $r$, give
 $\roof_{S_L\circ\Tr_B}(\rho)-L_N^{\rm pol}\le\frac b2(\lambda_{\max}-\lambda_{\rm low})(K)$ for
 the representative $K$ on $\Sym^{L+1}V_\rho$, with $x=r(k-1)/(N-1)$. By the second statement,
-part (c), that spread is at most $\Delta_L(d_A)$. Add step $\langle1\rangle1$.
+part (c), that spread is at most $\Delta_L(\min(d_A,d_B))$. Add step $\langle1\rangle1$.
 \qedstep{1} \pf Steps $\langle1\rangle1$--$\langle1\rangle3$.
 \end{proof}
 
@@ -322,6 +333,12 @@ $t$ approximating $h_2(t)$.
   \varepsilon_L^*(V)\ge E_L(h_2)\ge\frac1{8\ln2\,(2L+1)(2L+2)},
   \qquad E_L(h_2)\le\frac1{2\ln2\,L(L-1)}\ \ (L\ge2).
  \]
+ The upper bound is the one with the shortest proof. \texttt{rb-formation}, Statement~2, gives
+ a sharper one for every $L\ge1$: with $\bar L=2\lfloor L/2\rfloor$,
+ \begin{equation}\label{eq:sh-tau}
+  E_L(h_2)\le\tau_L:=\frac1{\ln2}\int_0^1\frac{u^{\bar L}(1-u)}{1+u}\,\dd u
+   \le\frac1{2\ln2\,(\bar L+1)(\bar L+2)}\Big(1+\frac2{\bar L+3}\Big).
+ \end{equation}
 \item[(ii)] For every $V$, with $T_m$ the Chebyshev polynomials ($T_m(\cos\theta)=\cos m\theta$)
  and $\beta_1=\ln2-\tfrac34$, $\beta_m=\frac1{(m-1)m(m+1)}$ for $m\ge2$, the cost
  \[
@@ -383,6 +400,12 @@ $\shsr_V\eta_L$ centres the error.
 most $L$ in $x$. Its error is at most $\frac2{\ln2}\sum_{m>L,\,m\text{ even}}\beta_m$. As
 $\beta$ decreases, $\beta_m\le\frac12(\beta_{m-1}+\beta_m)$, so this is at most
 $\frac1{\ln2}\sum_{m\ge L}\beta_m=\frac1{2\ln2\,(L-1)L}$.
+For \eqref{eq:sh-tau}: \texttt{rb-formation}, Statement~2, bounds by its $T_L=\tau_L$ the least
+uniform error of a trigonometric polynomial of degree at most $L$ approximating
+$h_2(\sin^2(\theta/2))$. The two problems are the same. A polynomial of degree at most $L$ in
+$x=(1-\cos\theta)/2$ is such a trigonometric polynomial; conversely, averaging one over
+$\theta\mapsto-\theta$ does not increase its error and leaves a polynomial of degree at most $L$
+in $\cos\theta$.
 
 \step{1}{5} $E_L(h_2)\ge\frac1{8\ln2\,(2L+1)(2L+2)}$.
 \step{2}{1} A functional that kills cosine polynomials of degree at most $L$ and has norm at most $4$.
@@ -413,31 +436,106 @@ $4\max_{[0,1]}\abs{h_2-p}\ge\abs{\Phi(G-P)}=\abs{\Phi(G)}$.
 two-qubit summary use $\shsr_V\le2$.
 \end{proof}
 
+\paragraph{On the circle.}
+Take the pure rebits $\cos(\theta/2)\ket{00}+\sin(\theta/2)\ket{11}$ (dictionary, ``The rebit'').
+Alice's spectrum is $\frac12(1\pm\cos\theta)$ and the entropy is $f(\theta)=h_2(\sin^2(\theta/2))$.
+
+\emph{First statement.} Since $x(1-x)=\frac14\sin^2\theta$ at both eigenvalues,
+\[
+ S_L(\theta)=\frac{\sin^2\theta}{4\ln2}\sum_{j=1}^L\frac{(1+\cos\theta)^{j-1}+(1-\cos\theta)^{j-1}}{j\,2^{j-1}},
+\]
+for instance $S_1=(1-\cos2\theta)/(4\ln2)$. The sum is even in $\cos\theta$ with nonnegative
+coefficients, so $S_L$ is a trigonometric polynomial of degree exactly
+$2\lfloor(L+1)/2\rfloor$ with even frequencies only. The statement reads
+$0\le f-S_L\le1/((L+1)\ln2)$, with $L\max_\theta(f-S_L)\to c_*/\ln2$.
+
+\emph{Second and third.} Let $N\ge L+1$ bosons occupy $\ket{00},\ket{11}$, $n$ of them in
+$\ket{11}$. This state $\ket n$ is the equal superposition of $\ket w_A\ket w_B$ over the words
+$w\in\{0,1\}^N$ with $n$ ones. For $n\ne n'$ Bob's words are orthogonal, so the Hamiltonian of $S_L$ is
+diagonal in $n$, and in $\ket n$ Alice holds a uniformly random word. A cycle of her letters
+has as its expectation the probability that these letters agree. By inclusion and exclusion,
+$(I-F_{01})\cdots(I-F_{0j})$ has the probability that none of the letters $1,\dots,j$ equals
+letter~$0$. So the diagonal entries are
+\[
+ b_n=\frac1{\ln2}\sum_{j=1}^L\frac1j\Big[\frac nN\frac{\binom{N-n}j}{\binom{N-1}j}
+     +\frac{N-n}N\frac{\binom nj}{\binom{N-1}j}\Big].
+\]
+At $L=N-1$, with $\kappa_m=\sum_{i=1}^m1/i$, this is
+\[
+ b_n=\frac1{\ln2}\Big(\kappa_{N-1}-\frac nN\,\kappa_{n-1}-\frac{N-n}N\,\kappa_{N-n-1}\Big)
+\]
+(a term with $n=0$ or $n=N$ in front is absent), because
+$\sum_{j\ge1}\frac1j\binom{N-m}j/\binom{N-1}j=\kappa_{N-1}-\kappa_{m-1}$ for $1\le m\le N$. This
+is clear at $m=1$. By Pascal's rule and $j\binom{N-1}j=(N-1)\binom{N-2}{j-1}$, passing from $m$ to
+$m+1$ lowers the left side by $\frac1{N-1}\sum_{i\ge0}\binom{N-m-1}i/\binom{N-2}i=\frac1m$. Indeed,
+shuffle $N-2$ cards of which $m-1$ are marked. The $i$th term is the probability that the first $i$
+cards are unmarked, so the sum is the mean position of the first marked card (position $N-1$ if
+there is none), which is $(N-1)/m$.
+
+The level is the least $\sum_np_nb_n$ over occupation probabilities under the two constraints of
+\texttt{rb-formation}, Statement~3, whose $b_n$ is the Schur yield instead.
+
+On $\rho_s$ at $s=0.8$, where $\EF=0.72193$, the two levels at the same matrix size $N+1$ are
+(numerical, \texttt{runs/sh-series/levels.json}):
+\begin{center}
+\begin{tabular}{rcc}
+ $N$ & Schur level $L_N^S$ & cut entropy, $L_N^{\rm pol}(S_{N-1}\circ\Tr_B)$\\\hline
+ $4$ & $0.14018$ & $0.51781$\\
+ $8$ & $0.31629$ & $0.63306$\\
+ $16$ & $0.46761$ & $0.68591$\\
+ $48$ & $0.61682$ & $0.71379$\\
+ $96$ & $0.66468$ & $0.71830$\\
+\end{tabular}
+\end{center}
+Both are lower bounds on $\EF$. At every size computed ($N=2,3,4,8,16,32,48,96$) the cut entropy is
+the closer one.
+
+\emph{Fourth.} The entries of $P(\theta)$ have degree $1$ in $\cos\theta,\sin\theta$, so a
+polynomial cost of degree $D$ is a trigonometric polynomial of degree at most $D$. By
+\texttt{rb-formation}, Statement~2, $\hat f_\ell=-1/(\abs\ell(\ell^2-1)\ln2)$ at every even
+$\ell\ne0$. Infinitely many Fourier coefficients are nonzero, so $f$ is no trigonometric polynomial.
+
+\emph{Fifth.} Part~(i) is \texttt{rb-formation}, Statement~2: the least uniform error at degree
+$L$ lies between $\tau_{2L}/4$ and $\tau_L$ of \eqref{eq:sh-tau}. In part~(ii) the odd cosines of the
+two eigenvalues cancel, and $S_L^\star(\theta)=f_L(\theta)-1/(\ln2\,L(L+1))$ with $f_L$ the
+Fourier partial sum $\sum_{\abs\ell\le L}\hat f_\ell e^{\ii\ell\theta}$. The Chebyshev cut is the
+truncated Fourier series, lowered by a constant so that it stays below the entropy.
+
 \paragraph{Check.}
 The script \texttt{test/sh-series/check\_sh-series.py}, run from the repository root as
-\[\texttt{bin/light -{}- .venv/bin/python test/sh-series/check\_sh-series.py}\]
-(about half a minute, seed $20261208$), writes \texttt{runs/sh-series/check\_sh-series.txt};
+\[\texttt{bin/light -{}- .venv/bin/python -B test/sh-series/check\_sh-series.py}\]
+(under half a minute, seed $20261208$), writes \texttt{runs/sh-series/check\_sh-series.txt};
 all its assertions pass.
 (1) On $2000$ Haar-random two-qubit pure states and on a grid of $4\cdot10^5$ populations $t$,
 $0\le S-S_L\le$ both \eqref{eq:sh-crude} and \eqref{eq:sh-sharp} for every $L\le20$. The
 worst case over $t$, times $L\ln2$, rises from $0.193$ at $L=1$ to $0.272$ at $L=20$, towards
 $c_*=0.28149$ (computed there), as \eqref{eq:sh-limit} predicts with $k=2$; the crude bound
-is loose by a factor of about $3.5$ at $L=20$.
+is loose by a factor of about $3.5$ at $L=20$. On a grid of $x$, $(L+\frac12)T_L(x)\le c_*$ for $L\le60$.
 (2) $K_L$ built from swap matrices on $(\C^4)^{\otimes(L+1)}$, $L=1,2,3$, is Hermitian to
 $6\cdot10^{-17}$, its symbol matches $S_L$ on $200$ random rays to $2\cdot10^{-15}$, and its
 eigenvalues on $\Sym^{L+1}\C^4$ are the $v_\lambda$ with multiplicity
 $\dim U_\lambda^A\dim U_\lambda^B$, to $2\cdot10^{-15}$; at $(L,N)=(1,3),(2,4),(1,4)$ the
 Hamiltonian $\Pi^{(N)}(Y_L\otimes I)\Pi^{(N)}/\ln2$ has eigenvalues $w_\lambda$.
 (3) The $v_\lambda\ln2$ are computed exactly in rationals by two independent character formulas
-(rim hooks; fixed subsets for two rows), which agree, and
+(rim hooks; fixed subsets for two rows, Frobenius' coefficient formula for three and four rows),
+which agree, for every $L\le20$ and at most four rows, and
 $\sum_\lambda f^\lambda s_\lambda(x)v_\lambda=S_L(x)$ at random spectra. For two qubits
-$\min_\lambda v_\lambda=0$ and $\Delta_L(2)$ falls from $2.885$ ($L=1$) to $1.099$ ($L=20$).
+$\min_\lambda v_\lambda=0$ and $\Delta_L(2)$ falls from $2.885$ ($L=1$) to $1.099$ ($L=20$). All diagrams with at most $12$ boxes are listed too.
 (4) The Chebyshev cut obeys $0\le-x\log_2x-q_L(x)\le1/(\ln2L(L+1))$ on a grid and the two-qubit
 bound of (ii), $L\le20$.
 (5) A linear programme on $6001$ points (numerical, a slight underestimate of $E_L$) gives
 $L^2E_L(h_2)=0.3251$ bits $=0.2253$ nats at $L=20$, inside the proved bounds of (i).
 (7) Along $\ket{00}+s\ket{\Phi^+}$, $S/(s^2\log_2(1/s))$ stays near $1$ for $s$ from $10^{-1}$ to
 $10^{-5}$ ($q=2$ there), as step $\langle1\rangle2$ of the fourth proof requires.
+(9) For the paragraph on the circle: the closed form of $S_L(\theta)$ and its degree, $L\le20$; the
+entries $b_n$ in rationals against sums over words ($N\le10$, every $L<N$), their closed form
+at $L=N-1$ ($N\le60$), and the operator built from swaps ($N\le4$); the Fourier coefficients up to
+$\abs\ell=40$; and $\tau_{2L}/4\le E_L\le\tau_L$ with the bound of \eqref{eq:sh-tau}, against the linear
+programme, at nine values of $L\le20$ (at $L=20$ that bound is $0.00170$, against $0.00190$ from the
+shorter proof).
+A second script, \texttt{test/sh-series/levels.py}, computes the table of levels twice (a cone
+programme from above, its dual from below; agreement within $10^{-6}$) and reproduces the $L_N^S$ of
+\texttt{rb-formation} wherever that node lists $N$.
 
 \begin{remark}[What is known, and what this node adds]
 That the cyclic shift of $k$ copies has expectation $\Tr\rho^k$ in $\rho^{\otimes k}$ is
@@ -449,21 +547,35 @@ $\lim_nn^2E_n[-x\ln x]_{[0,1]}=\nu_1(2)/2$ with $\nu_1(2)\approx0.453$ (their Eq
 computed numerically; they attribute the lemma to Ibragimov 1946, Thm.~9$\delta$, which we
 have not read). Our linear programme for $h_2$
 (two endpoint singularities) gives $0.2253$ nats at $L=20$, consistent with that limit.
-New here, as far as the sources read go: the product form $(I-F_{01})\cdots(I-F_{0j})$ that
-reads $\Tr[\sigma(I-\sigma)^j]$ directly; the sector form \eqref{eq:sh-sector}, which makes the
-polynomial level of the cut entropy a Schur-type level; the sharp constant $c_*(k-1)$; the
-qualitative obstruction on any $V$ holding a product and an entangled vector; and the
-explicit $1/L^2$ bounds transported to the entropy of entanglement on rays.
+Van Cleemput, G\"uhne and Rico (2026, arXiv:2610.37785), Eqs.~(10), (13) and (15), read any symmetric
+polynomial of the entanglement spectrum by a combination $\sum_\lambda(c_\lambda/f^\lambda)\Pi_\lambda$ of
+Alice's type projectors. Their Eq.~(17) minimises it over states on the symmetric subspace with first
+marginal $\rho$ (and positive partial transposes), and their Eq.~(22) maximises over all symmetric
+polynomials of degree at most $k$ below the chosen measure, for instance the entropy. So the sector
+form \eqref{eq:sh-sector} and the levels of
+\eqref{eq:sh-levels} are theirs in kind, and the cut entropy $S_L$ is one explicit polynomial admissible
+in their Eq.~(22) at $k=L+1$. On the circle, \texttt{rb-formation}, Statement~2, has the Fourier
+series of $h_2$, the lower bound of the fifth statement, part~(i), and a sharper upper bound.
+Not found in the sources read: the product form $(I-F_{01})\cdots(I-F_{0j})$, which reads
+$\Tr[\sigma(I-\sigma)^j]$ directly; the character formula for the $w_\lambda$ of the cut entropy; the sharp
+constant $c_*(k-1)$; the obstruction on any $V$ holding a product and an entangled vector; and the
+explicit error of the Chebyshev cut for every $V$.
 \end{remark}
 
 \begin{remark}[What is not established]
-(1) For $d_A\ge3$ the only proved bound on $\Delta_L(d_A)$ is the crude
-$\frac1{\ln2}\sum_{j\le L}2^j/j$, which makes \eqref{eq:sh-levels} useful only for
-$N\gg2^L$. Numerically (exact rationals, $d_A\le4$, $L\le20$, in the run file) every
-$v_\lambda\ge0$, the minimum $0$ sits at $\lambda=(L+1)$, and $\max_\lambda v_\lambda$ is below
-$6.9$; for $L\ge8$ it decreases with $L$, reaching $1.10$, $1.86$, $2.50$ at $L=20$ for
-$d_A=2,3,4$, above $\log_2d_A$ and approaching it. Neither the nonnegativity nor a bound of order
-$\log_2d_A$ is proved. (2) The Chebyshev cut has the better symbol, but the sector values of its level-$L$
+(1) The only bound on the spread proved here for every $L$ is crude: with
+$C_L=\frac1{\ln2}\sum_{j\le L}2^j/j$, $\abs{v_\lambda}\le C_L$ gives $\Delta_L(d_A)\le2C_L$, which
+makes \eqref{eq:sh-levels} useful only for $N\gg2^L$. The value $C_L$ is attained when $d_A\ge L+1$: on the
+single column $\lambda=(1^{L+1})$ every swap acts as $-1$. In exact rationals (run file, part~3),
+for $d_A\le4$ and every $L\le20$, all $v_\lambda\ge0$, with the value $0$ only at $\lambda=(L+1)$; the
+largest value is $9.618$, at $L=3$ and $\lambda=(1,1,1,1)$, and at $L=20$ the maxima are $1.10$, $1.86$,
+$2.50$ for $d_A=2,3,4$, above $\log_2d_A$. The maximum is not monotone in $L$: for $d_A=4$ it rises
+from $2.883$ at $L=10$ to $3.034$ at $L=11$. Nonnegativity fails for more rows:
+$v_\lambda\ln2=-19109/5544$ at $\lambda=(2,2,2,2,2,2)$, $L=11$, the only negative value among the diagrams
+with at most $12$ boxes. So $\Delta_{11}(12)>C_{11}$. A bound of order $\log_2d_A$ at fixed $d_A$ is
+not proved. For two qubits a closed formula for the $v_\lambda$ is proposed in
+\texttt{reviews/sh-series.md} and is not yet accepted.
+(2) The Chebyshev cut has the better symbol, but the sector values of its level-$L$
 representative (run file, part~8, two and three rows, $L\le14$) reach $-264.6$ and $485.6$ at
 $L=14$, and the largest coefficient of a $\Tr\sigma^l$ in $q_L$ grows from $1.9$ at $L=2$ to
 $4.3\cdot10^6$ at $L=14$: its level gap
@@ -472,10 +584,12 @@ representative of $S_L^\star$ has a small spread is open. (3) The constant in
 part~(i) of the fifth statement is a factor of about $7$ below the true one (the run file), and the upper bound in
 (ii) is not sharp. (4) Whether $S\circ\Tr_B$ can be a non-constant polynomial cost on a space $V$
 all of whose vectors are entangled is open; the fourth proof needs a product vector. The
-expected answer is ``only if the Schmidt spectrum is constant on $V$''. (5) Optimising $L$
-against $N$ in \eqref{eq:sh-levels} with bounded $\Delta_L$ would give an error of order
-$N^{-1/3}$; this node does not compare it with the Schur route of \texttt{bo-formation}
-and claims no rate.
+expected answer is ``only if the Schmidt spectrum is constant on $V$''. (5) With bounded $\Delta_L$ and
+$r\ge2$, the choice $L\approx\sqrt{N/(r-1)}$ in \eqref{eq:sh-levels} gives an error of order
+$\sqrt{(r-1)/N}$.
+The Schur level has a better proved rate: \texttt{bo-rate}, Statement~1, gives $\EF-L_N^S=O(\log N/N)$
+with no $\lambda_{\min}$. Whether the levels of the cut entropy also reach order $\log N/N$ or better
+is not proved; the table on the circle is numerical and shows no rate.
 \end{remark}
 
 \paragraph{Proposed dictionary entries.}
@@ -486,12 +600,12 @@ $s_L$, which clashes with the symbol $s_N$; \emph{Chebyshev cut} $S_L^\star$ (fi
 $\chi_\lambda(\pi)$, the trace of $\pi$ on $[\lambda]$, extended linearly; and $w_\lambda$, the
 sector value of a combination of Alice permutations, Equation~\eqref{eq:sh-sector}.
 \emph{Best uniform error} $\varepsilon_L^*(V)$ and $E_L(h)$. Local to this node: $E_1$, $c_*$,
-$T_L(x)$, $\beta_m$, $\Delta_L(d_A)$, the Fej\'er kernel $F_n$ and $\Phi$.
+$T_L(x)$, $\beta_m$, $\tau_L$, $\kappa_m$, $C_L$, $\Delta_L(d_A)$, the Fej\'er kernel $F_n$ and $\Phi$.
 
 \paragraph{References fetched.}
 \begin{itemize}
 \item \texttt{refs/ekert-2002-direct-estimations-quant-ph-0203016}\\ Ekert, Alves, Oi, Horodecki,
-Horodecki, Kwek, Phys.\ Rev.\ Lett.\ 88, 217901 (2002); Eq.~(4) read.
+Horodecki, Kwek, Phys.\ Rev.\ Lett.\ 88, 217901 (2002); arXiv v1, Eq.~(4) read (fetched again on 2026-12-22).
 \item \texttt{refs/jiao-2015-minimax-functionals-1406.6956}\\ Jiao, Venkat, Han, Weissman, arXiv
 v5; Lemma~18, Eqs.~(211)--(213) read.
 \end{itemize}
@@ -504,7 +618,7 @@ $\sum_\lambda w_\lambda Q_\lambda$. The Schur yield $N^{-1}\log_2f^\lambda$, the
 the Chebyshev cut are three choices of that function. The question this node really poses is
 then a single one: which function of $\lambda$ at level $N$ minimises the sum of the symbol error
 (how far $\sum_\lambda f^\lambda s_\lambda w_\lambda$ is from the entropy) and the level gap (which
-grows with the spread of $w$)? The cut series wins on spread (numerically) and loses on symbol
+grows with the spread of $w$)? The cut series wins on spread (numerically, for at most four rows) and loses on symbol
 order; the Chebyshev cut does the reverse. The obstruction of the fourth statement is the
 reason some trade-off is forced: the entropy itself is no function of $\lambda$ at any finite
 level, because near a product vector it behaves like $u\log(1/u)$, and no rational function does.
