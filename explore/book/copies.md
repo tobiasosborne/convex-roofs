@@ -125,7 +125,7 @@ matrix, so `E(Phi) <= x E(psi) + 3`: the block has two Schmidt probabilities of 
   `E_F(rho^{⊗n}) = tr H_n rho^{⊗n} = n E_F(rho)` at once. (`proved here`.) The budget `4 tr H_n^2 rho^{⊗n}` is then `4 n Var + 4 n^2 E_F^2`, `Var` the variance of `H` in `rho`. True, and only a corollary; Section 1 is its better form.
 
 ## Loose ends
-- Is `E_* = E_C`, that is, does the density alone fix the asymptotic cost also when additivity fails? Not known to me. At fixed `rho` this holds exactly when
+- Is `E_* = E_C`, that is, does the density alone fix the asymptotic cost also when additivity fails? Yes: in print since December 2026, see `nodes/bk-density.md`. At fixed `rho` this holds exactly when
   `E_C(omega) >= n E_C(rho)` for all states `omega` of `n` pairs with density `rho` (`reviews/book-copies.md`).
 - The size of `c_n - E_F(rho^{⊗n})`: bounded in the example above, at most of order `sqrt(n ln n)` when `E_F` is additive at `rho`.
 - Not examined: seed (d), a constant for the continuity of `E_C` by exchanging one copy at a time (the gradient bound for `n` pairs gives only `n log d` per step, so it needs another idea), and seed (e).
