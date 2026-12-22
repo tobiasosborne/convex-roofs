@@ -20,3 +20,5 @@ All delegates: Claude Opus 5.6 through `delegate_task`, shared checkout.
 | 09:39 | review `sh-series`, then `an-fieldfit`, r1 | high | running | |
 | 09:39 | finisher: `bo-rate` minors; `al-entropic` revision after r1 | high | running | |
 | 09:39 | review `bo-locc` r1 | high | running | |
+| 09:44 | finisher: minors of `qb-moments`, `qb-formation`, `bo-lastparticle-sharp` | high | running | |
+| 09:44 | author: `qb-hull` (vital; stays draft) | high | running | |
