@@ -18,7 +18,38 @@ Lemmas: `cov_apply`, `cov_eq_mul`, `cov_col`, `cov_posSemidef`, `cov_comp_equiv`
 `isCost_normSq`, `isCost_expval`, `continuous_normSq`, `continuous_expval`, `IsCost.map_zero`, `IsCost.exists_bound`,
 `roof_le_of_bound` and `roof_le` (upper bound from one preparation, labels in any finite type), `le_roof` (lower bound), `exists_cost_lt`.
 
-## State
+## State (2026-12-22, 18:00)
 
-- `ConvexRoofs.Basic`: landed, gate clean.
-- Next: `Core/Roof.lean` (item 1), `Core/EqualMeans.lean` (2), `Core/Duality.lean` (3), `Core/Pairing.lean` (4), `Core/TwoCosts.lean` (5).
+All files landed, gate clean, axioms `propext`, `Classical.choice`, `Quot.sound` only. Statements in words: `nodes/ln-core.md`.
+
+| File | Main theorems | State |
+|---|---|---|
+| `Basic.lean` | `cov`, `IsCost`, `roof` | landed |
+| `Core/Roof.lean` | `exists_mulVec_eq_of_cov_eq`, `roof_mul_mul_conjTranspose`, `convexOn_roof`, `roof_vecMulVec`, `le_roof_of_subadditive` | landed |
+| `Core/Attained.lean` | `exists_optimal` (at most `r^2` members), `continuousOn_roof` | landed |
+| `Core/EqualMeans.lean` | `convex_numericalRange`, `exists_unitary_diag_eq_zero`, `exists_mixture_equal_means` | landed |
+| `Core/Duality.lean` | `exists_lt_re_trace_mul`, `isLUB_roof`, `exists_re_trace_mul_eq_roof` (positive definite), `sum_eq_roof_iff` | landed |
+| `Core/Pairing.lean` | `isGreatest_rootFid`, `exists_partner`, `isGreatest_rootFid_sq_div_roof` | landed |
+| `Core/Brouwer.lean` | `brouwer_closedBall` (plane) | landed |
+| `Core/Crossings.lean` | `exists_small_shift_no_crossing`, `ae_no_crossing` | landed |
+| `Core/TwoCosts.lean` | `exists_cov_eq_two_costs`, no topological hypothesis | landed |
+| `Core/Lipschitz.lean` | `abs(R_F(rho) - R_F(sigma)) <= Lambda sin A` | delegated, running |
+
+Review: `reviews/ln-core.md`, being asked for. `nodes/ln-core.md` is a draft until then.
+
+Rule for names: helper lemmas that another track may also need (`expval_add`, `isCompact_normSq_eq_one`, ...) are `private` in our files, so nothing clashes.
+
+## For the track `costs`: a shorter proof of "two costs at once"
+
+Proved in Lean (`exists_cov_eq_two_costs`). It needs neither the connectedness of half-spaces nor simple connectedness, and it explains the count. Full text in `nodes/ln-core.md`, "The proof of Statement 8". In short:
+
+1. Let `G_c = |f + i g - c|`, a continuous cost for each complex `c`. The claim is that `R_{G_c}(rho) = 0` for some `c`. Suppose not.
+2. By duality there is a Hermitian `W_c` with `<W_c> <= G_c` and `tr W_c rho > 0`. The good `W` for a given `c` form a convex set and a slightly lowered one serves nearby `c`, so `c -> W_c` can be chosen smooth.
+3. Degenerate Hermitian matrices have codimension three, `c` has two parameters: a small constant shift `X` removes all degeneracies of `W_c + X`. Its top eigenvector is then continuous in `c` up to a phase.
+4. Brouwer in the plane: for some `c` the top eigenvector has `f + i g = c`. There `G_c = 0`, so `<W_c> <= 0` on the top eigenvector, while the top eigenvalue is at least `tr (W_c + X) rho / tr rho > 0`. Contradiction for small `X`.
+
+The number of costs is the codimension of degeneracy less one: 1 for real symmetric, 2 for complex Hermitian, 4 for quaternionic matrices (codimensions 2, 3, 5). Only the complex case is formalised. The number of members in Lean is at most `r^2`.
+
+## Next steps
+
+Review; then the slope formula, "What a roof is" and "Sticks" (BOOK Sections 5, 9, 10) would be the natural continuation. They are not in the task.
