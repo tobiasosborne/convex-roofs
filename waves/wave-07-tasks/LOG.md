@@ -25,7 +25,7 @@ All delegates: Claude Opus 5.6 through `delegate_task`, shared checkout.
 | 09:46 | review `bo-toeplitz` r2 (final; same reviewer) | high | ACCEPT (final) | accepted; five minors applied; 09:49 |
 | 09:46 | author: `al-copies`, ruling on the synthetic spectra, default run | high | done; default path gives three of seven rows | draft; r3 review sent; 09:53 |
 | 09:47 | review `al-entropic` r2 (final; same reviewer) | high | ACCEPT (final) | accepted; five minors applied, example check added; 09:50 |
-| 09:47 | author: `qb-cooling` (stays draft) | high | running | |
+| 09:47 | author: `qb-cooling` (stays draft) | high | draft, six statements with proofs, 15 tests | draft; r1 sent; 10:06 |
 | 09:49 | author: `sh-series`, revision after r1 | high | done; a factor two in the review corrected | draft; r2 sent; 09:56 |
 | 09:49 | author: `mc-free` Part 2, revision after r1 (same worker as Part 1) | high | done; one sign in a test corrected by the orchestrator, 36 tests | draft; last round sent; 10:00 |
 | 09:49 | review `an-curvature` r1 | high | ACCEPT; M1–M4 applied, M5 and M6 (new mathematics) left out | accepted 10:00 |
@@ -37,3 +37,4 @@ All delegates: Claude Opus 5.6 through `delegate_task`, shared checkout.
 | 09:57 | review `al-noise` r2 (final; fresh reviewer) | high | running | |
 | 10:00 | review `mc-free`, both parts, last round (the Part 2 reviewer) | high | running | |
 | 10:04 | review `bo-locc` r2 (final; same reviewer) | high | running | |
+| 10:06 | review `qb-cooling` r1 (fresh reviewer; stays draft) | high | running | |

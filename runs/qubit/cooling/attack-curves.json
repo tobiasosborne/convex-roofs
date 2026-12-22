@@ -1,0 +1,32 @@
+{
+ "command": "src/qubit/cooling/attack.py curves",
+ "commit": "908679e",
+ "rows": [
+  {
+   "example": "non-planar curve",
+   "tau": 0.01,
+   "D": 0.2158870369057011,
+   "error": -0.0007710743596955894,
+   "slope_error": 0.03144935981079067
+  },
+  {
+   "example": "non-planar curve",
+   "tau": 0.001,
+   "D": 0.2158870369057011,
+   "error": -7.8982770159719e-05,
+   "slope_error": 0.0033876276702895503
+  },
+  {
+   "example": "two circles, mean inside",
+   "tau": 0.001,
+   "D": -0.3519400093342462,
+   "error": -0.0028806468033071297
+  },
+  {
+   "example": "two circles, mean inside",
+   "tau": 1e-05,
+   "D": -0.3519400093342462,
+   "error": -2.8350817280475837e-05
+  }
+ ]
+}
