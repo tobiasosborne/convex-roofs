@@ -9,8 +9,8 @@ Nothing below is a claim of novelty. "Not found" means not found by the searches
 | 2 cost as a function of the density | `bk-density` | **in print** (five preprints of 15 to 17 December 2026), checked at the source |
 | 3 one pure state decides | `bk-onepure` | hard half **a corollary of item 2**; the version at the same `n` not found for `n >= 3` |
 | 4 bosons, squares, chords | `bk-urns`, `bk-chords` | checked at the source: the inequality is a short corollary of a printed lemma, the chord set is **known**, the rest not found |
-| 5 slope formula, flow | `bk-pairing` | draft |
-| 6 Lipschitz bound, coins | `bk-steep`, `bk-coins` | draft |
+| 5 slope formula, flow | `bk-pairing` | reviewed: not found for roofs; the ingredients are partly in print |
+| 6 Lipschitz bound, coins | `bk-steep`, `bk-coins` | reviewed: a slightly weaker bound is a corollary of a paper of October 2026; coins with `log2(N+1)` a corollary, with half a logarithm not found |
 
 ## For track `density`: the main claim is in print (16 December 2026). Read this first
 
@@ -29,8 +29,8 @@ Opened and read by the reader and by the orchestrator (statements, and the main 
   works for `E_C` (Lemma 1.2: additivity on `rho_1 ⊗ rho_2` gives superadditivity for all couplings); then take two copies of `omega` and regroup, so that both marginals are `rho_1 ⊗ rho_2`, where additivity is automatic.
   The regrouping is the one in `density.md`, Section 1. *Goal 3 is there too:* Theorem 2.1, `C(N) = max over rho of [H(N(rho)) - E_C(V rho V^dagger)]`, `V` the isometry of the channel.
 - M. Parentin, R. Ganardi, "All about entanglement cost", arXiv:2612.27193v1, Theorem 2 (correlated catalysts do not lower the cost), abstract and introduction read.
-- *Additivity on different states and superadditivity with the separate states* (both open in `density.md`; equivalent by Parentin and Ganardi, Corollary S3.17): Schmitt, Section 2.1, deduces that `E_C(rho_1 ⊗ rho_2) < E_C(rho_1) + E_C(rho_2)` occurs, from a preprint of J. Wang (hexagonmath.org 2612.00345). We have not read that one. Another preprint of the
-  same author, which he also uses, is labelled there as mainly AI-generated and checked by no human. Do not cite the non-additivity as established.
+- *Additivity on different states and superadditivity with the separate states* (both open in `density.md`; equivalent by Parentin and Ganardi, Corollary S3.17): Schmitt, Section 2.1, deduces that `E_C(rho_1 ⊗ rho_2) < E_C(rho_1) + E_C(rho_2)` occurs, from a preprint of J. Wang (hexagonmath.org 2612.00345). We have not read that one. It is unrefereed and made with much help of a
+  language model. Do not cite the non-additivity as established.
 - **What is left to us.** (1) *One pure* state, with only the *average* fixed, instead of mixed states with all marginals fixed. The step is the block construction and `E_C(chi) = E(chi)`: a corollary. (2) `bk-onepure`: the hard half is one line from the same papers. **What stays ours is the version at the same `n`:** one pure state of `n` pairs of density `rho` below `n E_F(rho)` gives `E_F(rho^{⊗n}) < n E_F(rho)`. Not found for `n >= 3`; for `n = 2` it follows from
   Pomeransky, quant-ph/0305056, Section IV. State the node in this form and credit Pomeransky, Shor (quant-ph/0305035, Section 6), Shirokov (quant-ph/0308168, Theorem 2) and Polloreno (arXiv:2611.33129, Lemma 12, same proof for another cost). (3) The universal property ("greatest extensive function below `E`"): not seen so far.
 - **A fifth one:** L. Lami, Y. Li, B. Regula, X. Wang, C. Zhu, arXiv:2612.29274v1 (17 December), Theorem 1, by convex splitting; Corollary 10 is the constrained capacity (goal 3). It lists the other four as concurrent.
@@ -45,16 +45,17 @@ Opened and read by the reader and by the orchestrator (statements, and the main 
 in print; please check it, it is four lines in `wave-08.md`, 6a) it gives `|E_F(rho) - E_F(sigma)| <= 2 A log2(sqrt m + sqrt(m-1)) < (log2 m + 2) A`. So the leading term `log2 m` and the missing remainder are not ours alone.
 Ours keeps: up to one bit in the constant, the sine, the statement for `E_F`. The great-circle method is Sekatski et al. (2009.01784), Liu et al. (2210.04874), Tan and Tan: credit it.
 The constant `pi_m` and its maximiser are **known**: `pi_m = 2 sqrt(N(m))`, Reeb and Wolf, arXiv:1304.0036, Theorem 8. Cite it, do not reprove it.
-Wilde's bound with `delta = sqrt(1 - Fid)` is printed: Shirokov, arXiv:2201.11477, after Proposition 28.
+Wilde's bound with `delta = sqrt(1 - Fid)`, for `delta <= 1 - 1/d`, is printed: Shirokov, arXiv:2201.11477, after Proposition 28.
 **Goal 3, `E_C`.** Tan and Tan's first bound in the last line of Winter's proof of his Corollary 4 gives (our inference) `|E_C(rho) - E_C(sigma)| <= 2 arccos(1 - T) log2(m + sqrt(m^2 - 1))`, `T` the trace distance. Dimension-only and without entropy term, but like `sqrt T`.
-Winter's coupling cannot give a bound linear in the angle: for commuting states it loses a square root.
+The angle of Winter's coupling alone cannot give a bound linear in `T` or in the angle: for commuting states it loses a square root. The reviewer (Sol) checked both deductions, for `E_F` and for `E_C`.
 
 **`bk-coins`.** Known in substance. The lower bound is Vidal, Dür, Cirac, quant-ph/0112131, Eqs. (16), (19), repeated; also Liu, Ding, Tong, arXiv:1809.05475, Section 4.1, with the same chain rule. The logarithm for the count is Bennett et al., quant-ph/9511030, after Eq. (8).
-Write "a corollary of two known facts"; the joined two-sided inequality we did not find displayed.
+Write "a corollary of two known facts" for the inequality with loss at most `log2(N+1)`; displayed we did not find it. **The uniform bound with half a logarithm, `(1/2) log2(12(N+1))`, is not in these sources** and stays yours.
 
 ## For track `costs`
 
-**`bk-pairing`.** Pairing: credits as in `prior-work-B.md`. The flow on the costs is a case of Liero, Mielke, Savaré, arXiv:1508.07941, Theorem 8.11; the lifting lemma is Gelbrich's bound with its case of equality (arXiv:2112.09959, Theorems 1 and 2).
+**`bk-pairing`.** Pairing: credits as in `prior-work-B.md`. For bounded Lipschitz costs the flow on pure states is a case of Liero, Mielke, Savaré, arXiv:1508.07941, Theorem 8.11. The lifting lemma is printed for *real* vectors, centred covariances and, for balls onto balls, a positive definite centre (arXiv:2112.09959, Theorems 1, 2, Proposition 1).
+Our complex form with singular `rho` needs its own short proof: keep it in the node (one is in `wave-08.md`, item 5).
 That the flow commutes with the roof, and the slope formula, we did not find in print. Wording proposed in `wave-08.md`, item 5.
 **`bk-twocosts`: the complex theorem is a corollary of a printed one.** N. Kumar and M. M. Wolf, "The Ruskai-Audenaert conjecture & equipartitions of positive operators", arXiv:2607.23066v1 (25 July 2026), Theorem 1, opened by the reader and by the orchestrator.
 For a positive `P` of rank at most `n`, `n` prime, and a continuous map `f` from Hermitian matrices to the plane, `P` is a sum of `n` positive matrices of rank at most one with equal `f` (their remark (i): "r = 1 and n prime leads to k <= 2").
@@ -79,7 +80,7 @@ For a positive `P` of rank at most `n`, `n` prime, and a continuous map `f` from
   `<Abar^2> <= tr(A^2 rho) - (1-1/N)^2 F(rho,A)/4`. Ours has `1-2/N`, which is weaker. Four lines: let `G = A_1 - (1/(N-1)) sum_{n>=2} A_n`. Tracing out all but the first particle gives `F(rho,A) <= F(G) <= 4 <G^2> = (4N/(N-1)) (tr(A^2 rho) - C)`, `C` the mean over unequal pairs;
   and `<Abar^2> = tr(A^2 rho)/N + (1-1/N) C`. Checked by two of us.
 - *Only squares; two bosons on a qubit:* not found. The weakest search of all; write "we did not find it in print".
-- *A lead, not a claim:* Nam and Seiringer, arXiv:1402.1153 (2014), say they cannot show that `H_N - N e_H` is bounded below when the Hartree minimiser is degenerate. For bounded interactions of positive type our inequality would give it. The infinite-dimensional case is not written out. Ask an expert first.
+- *A lead, not a claim:* Nam and Seiringer, arXiv:1402.1153 (2014), say they cannot show that `H_N - N e_H` is bounded below when the Hartree minimiser is degenerate. For bounded continuous interactions of positive type our inequality gives it; the step to infinite dimension is sketched in the review (`wave-08.md`, item 4). Their interactions are more general. Ask an expert first.
 
 **`bk-chords`.** *Which covariance matrices occur* is **known**: Fialkow and Nie, arXiv:0908.3230, Theorem 4.7(a), on spheres of every dimension; Tóth and Pitrik, Theorem S1, for the qubit roof. Also Usha Devi et al., quant-ph/0601035 (separability of two symmetric qubits).
 The equality with `1 + 2/(N(1-|r|^2))` was not found; it follows from that theorem and the total spin. The proof by random chords is ours.
@@ -93,8 +94,8 @@ The equality with `1 + 2/(N(1-|r|^2))` was not found; it follows from that theor
 4. *Two urns:* "The nearest condensate and its second-order condition are Lemma 3.3 of F. G. Jeronimo, P. Wu and J. Xu (arXiv:2608.02590); the inequality follows from it by counting equal pairs. For commuting squares and real one-particle terms it is the classical mean-field bound (M. Lewin, arXiv:1510.04407, Eq. (3.3)). We did not find the general inequality in print."
 5. *Fisher bound for bosons:* replace the constant `1-2/N` by `(1-1/N)^2`, for every permutation-invariant state, and credit G. Tóth and J. Pitrik, arXiv:2605.03022, Theorem 2 and its proof.
 6. *Covariance matrices of preparations:* "known: L. Fialkow and J. Nie, arXiv:0908.3230, Theorem 4.7(a), on spheres of every dimension; for the roof of a qubit G. Tóth and J. Pitrik, arXiv:2605.03022, Theorem S1."
-7. *Lipschitz bound:* cite M. S. Tan and E. Y.-Z. Tan, arXiv:2610.25299, Corollary 2, for the method and the leading term; D. Reeb and M. M. Wolf, arXiv:1304.0036, Theorem 8, for `pi_m`; M. E. Shirokov, arXiv:2201.11477, after Proposition 28, in place of "by our reading of the proof".
-8. *Coins:* "a corollary of two known facts" with G. Vidal, W. Dür and J. I. Cirac, quant-ph/0112131, Eqs. (16), (19), and C. H. Bennett et al., quant-ph/9511030, Eq. (8).
+7. *Lipschitz bound:* cite M. S. Tan and E. Y.-Z. Tan, arXiv:2610.25299, Corollary 2, for the method and the leading term; D. Reeb and M. M. Wolf, arXiv:1304.0036, Theorem 8, for `pi_m`; M. E. Shirokov, arXiv:2201.11477, after Proposition 28 (range `delta <= 1 - 1/d`), in place of "by our reading of the proof".
+8. *Coins, loss `log2(N+1)`:* "a corollary of two known facts" with G. Vidal, W. Dür and J. I. Cirac, quant-ph/0112131, Eqs. (16), (19), and C. H. Bennett et al., quant-ph/9511030, Eq. (8).
 9. *Slope and flow:* the wording is in `wave-08.md`, item 5.
 
 ## What only a library copy can settle
@@ -111,4 +112,4 @@ The equality with `1 + 2/(N(1-|r|^2))` was not found; it follows from that theor
 ## Takeover
 
 Full notes of the readers: `explore/prior-art/wave-08-item-1.md`, `-2.md`, `-4.md`. Brief for readers `scratch/prior-08/BRIEF.md`, their notes `scratch/prior-08/item-<k>.md`, quotation check `python3 -I scratch/prior-08/check.py FILE` (untracked). Evidence `explore/prior-art/wave-08.md`.
-Still to do: take in the review of the deductions, `scratch/prior-08/review-sol/review.md`.
+The review by GPT-6.2 Sol (48 claims, corrections taken in) is `explore/prior-art/wave-08-review.md`. Nothing is left open in this track except the library list.
