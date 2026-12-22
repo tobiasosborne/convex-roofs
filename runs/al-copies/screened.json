@@ -1,0 +1,486 @@
+{
+  "command": "src/al-copies/pricing.py --width W --cases CASE",
+  "d": 20,
+  "law_seed": "20281210+rank",
+  "node_seed": "20281210+rank",
+  "trial_ray_seed": 92583,
+  "rows": [
+    {
+      "case": "5:8:8,12",
+      "width": 0.2,
+      "commit": "0995b8f",
+      "uncommitted_source": true,
+      "rank": 5,
+      "degree": 8,
+      "screen": {
+        "method": "trace polynomial",
+        "nodes": [
+          0.0413596794444692,
+          0.14341166474021266,
+          0.25931356034353026,
+          0.9389593999961661
+        ],
+        "trials": [
+          {
+            "ok": false,
+            "mean_atom_loss": 0.017652388912127864,
+            "largest_test_loss": 1.4429038285404734,
+            "largest_ray_loss": 0.018742537344573987,
+            "largest_offlaw_loss": 1.4429038285404734,
+            "degree": 8,
+            "nodes": [
+              0.021218952587788702,
+              0.0787261516719049,
+              0.14809256540081606,
+              0.20207675673768385
+            ],
+            "guard": 0.0
+          },
+          {
+            "ok": true,
+            "mean_atom_loss": 0.04270073411630546,
+            "largest_test_loss": 0.04647528094800194,
+            "largest_ray_loss": 0.04647528094800194,
+            "largest_offlaw_loss": 0.004154556952262173,
+            "degree": 8,
+            "nodes": [
+              0.0413596794444692,
+              0.14341166474021266,
+              0.25931356034353026,
+              0.9389593999961661
+            ],
+            "guard": 0.001,
+            "arithmetic": 5.766327009914091e-06
+          }
+        ]
+      },
+      "nodes": [
+        0.0413596794444692,
+        0.14341166474021266,
+        0.25931356034353026,
+        0.9389593999961661
+      ],
+      "loss": 0.04270073411630573,
+      "trial_pol": -0.04541543388756297,
+      "trial_entropy": -3.958559258165906e-08,
+      "trace": 3.4987699075889953,
+      "levels": [
+        {
+          "level": 8,
+          "side": 495,
+          "L": 3.440758469478387,
+          "lo": -0.05801142348140134,
+          "hi": -0.05799979060453145,
+          "shift": -0.05800565694002175,
+          "factor_error": 2.1436967721650788e-10,
+          "operator_error": 5.766327009914091e-06
+        },
+        {
+          "level": 12,
+          "side": 1820,
+          "L": 3.446833736087981,
+          "lo": -0.05193615687180735,
+          "hi": -0.051924521437802976,
+          "shift": -0.051930387819522576,
+          "factor_error": 2.7205750252975338e-09,
+          "operator_error": 5.766331709755614e-06
+        }
+      ],
+      "seconds": 8.099030506000418
+    },
+    {
+      "case": "6:8:8,10",
+      "width": 0.2,
+      "commit": "0181d36",
+      "uncommitted_source": true,
+      "rank": 6,
+      "degree": 8,
+      "screen": {
+        "method": "trace polynomial",
+        "nodes": [
+          0.041487805015203105,
+          0.14378669805181366,
+          0.26017342724189674,
+          0.9389899011545455
+        ],
+        "trials": [
+          {
+            "ok": false,
+            "mean_atom_loss": 0.019895399302480538,
+            "largest_test_loss": 2.3012252872314978,
+            "largest_ray_loss": 0.023030762553911815,
+            "largest_offlaw_loss": 2.3012252872314978,
+            "degree": 8,
+            "nodes": [
+              0.02190769473991081,
+              0.08450733990920725,
+              0.1624454106683827,
+              0.22473143337495344
+            ],
+            "guard": 0.0
+          },
+          {
+            "ok": true,
+            "mean_atom_loss": 0.04292554665109577,
+            "largest_test_loss": 0.0491569737273315,
+            "largest_ray_loss": 0.0491569737273315,
+            "largest_offlaw_loss": 0.02913291350008923,
+            "degree": 8,
+            "nodes": [
+              0.041487805015203105,
+              0.14378669805181366,
+              0.26017342724189674,
+              0.9389899011545455
+            ],
+            "guard": 0.001,
+            "arithmetic": 1.4443737134261082e-05
+          }
+        ]
+      },
+      "nodes": [
+        0.041487805015203105,
+        0.14378669805181366,
+        0.26017342724189674,
+        0.9389899011545455
+      ],
+      "loss": 0.04292554665109598,
+      "trial_pol": -0.04559674803350111,
+      "trial_entropy": -2.35229178358054e-08,
+      "trace": 3.473514005566022,
+      "levels": [
+        {
+          "level": 8,
+          "side": 1287,
+          "L": 3.406243499050451,
+          "lo": -0.06727048853850197,
+          "hi": -0.0672414991895803,
+          "shift": -0.06725604296795445,
+          "factor_error": 1.8334132479663324e-09,
+          "operator_error": 1.4443737134261082e-05
+        },
+        {
+          "level": 10,
+          "side": 3003,
+          "L": 3.410759031715868,
+          "lo": -0.06275495587308517,
+          "hi": -0.06272595859580475,
+          "shift": -0.0627405024741176,
+          "factor_error": 9.656404787277688e-09,
+          "operator_error": 1.4443742562788425e-05
+        }
+      ],
+      "seconds": 47.74721007300013
+    },
+    {
+      "case": "8:6:8",
+      "width": 0.2,
+      "commit": "0181d36",
+      "uncommitted_source": true,
+      "rank": 8,
+      "degree": 6,
+      "screen": {
+        "method": "top Schmidt weight and tail",
+        "nodes": null,
+        "trials": [
+          {
+            "ok": false,
+            "mean_atom_loss": 0.03674367327301658,
+            "largest_test_loss": 1.7266327440124403,
+            "largest_ray_loss": 0.038597952891480145,
+            "largest_offlaw_loss": 1.7266327440124403,
+            "degree": 6,
+            "nodes": [
+              0.034638480746632686,
+              0.1254432320304397,
+              0.20589470783602754
+            ],
+            "guard": 0.0
+          },
+          {
+            "ok": false,
+            "mean_atom_loss": 0.07264269934078131,
+            "largest_test_loss": 0.37220308369933397,
+            "largest_ray_loss": 0.07270469109779129,
+            "largest_offlaw_loss": 0.37220308369933397,
+            "degree": 6,
+            "nodes": [
+              0.05152410153875196,
+              0.1709929790985839,
+              0.8565800281945829
+            ],
+            "guard": 0.001
+          },
+          {
+            "ok": false,
+            "mean_atom_loss": 0.08481382492055173,
+            "largest_test_loss": 0.8626646539119257,
+            "largest_ray_loss": 0.08435912630194625,
+            "largest_offlaw_loss": 0.8626646539119257,
+            "degree": 4,
+            "nodes": [
+              0.055003665903212595,
+              0.1748170632513258
+            ],
+            "guard": 0.0
+          },
+          {
+            "ok": false,
+            "mean_atom_loss": 0.10170301824966733,
+            "largest_test_loss": 0.3300128188072738,
+            "largest_ray_loss": 0.10993320728099239,
+            "largest_offlaw_loss": 0.3300128188072738,
+            "degree": 4,
+            "nodes": [
+              0.07374247303646413,
+              0.2079102643895795
+            ],
+            "guard": 0.001
+          },
+          {
+            "ok": false,
+            "mean_atom_loss": 0.3133349344325618,
+            "largest_test_loss": 0.8785482135764333,
+            "largest_ray_loss": 0.3236415113785105,
+            "largest_offlaw_loss": 0.8785482135764333,
+            "degree": 2,
+            "nodes": [
+              0.11510248448798954
+            ],
+            "guard": 0.0
+          },
+          {
+            "ok": false,
+            "mean_atom_loss": 0.31334296473636875,
+            "largest_test_loss": 0.877721411173983,
+            "largest_ray_loss": 0.3240679239085519,
+            "largest_offlaw_loss": 0.877721411173983,
+            "degree": 2,
+            "nodes": [
+              0.11548738200350155
+            ],
+            "guard": 0.001
+          }
+        ]
+      },
+      "L": 1.584950072591803,
+      "levels": [],
+      "seconds": 1.6264137610005491
+    },
+    {
+      "case": "12:4:5",
+      "width": 0.2,
+      "commit": "0181d36",
+      "uncommitted_source": true,
+      "rank": 12,
+      "degree": 4,
+      "screen": {
+        "method": "top Schmidt weight and tail",
+        "nodes": null,
+        "trials": [
+          {
+            "ok": false,
+            "mean_atom_loss": 0.09423859996658812,
+            "largest_test_loss": 1.1185157871414804,
+            "largest_ray_loss": 0.10317666692194132,
+            "largest_offlaw_loss": 1.1185157871414804,
+            "degree": 4,
+            "nodes": [
+              0.06377111367501336,
+              0.20236655299353598
+            ],
+            "guard": 0.0
+          },
+          {
+            "ok": false,
+            "mean_atom_loss": 0.10245420835833088,
+            "largest_test_loss": 0.8008141870422171,
+            "largest_ray_loss": 0.11305397282041159,
+            "largest_offlaw_loss": 0.8008141870422171,
+            "degree": 4,
+            "nodes": [
+              0.07409830455224034,
+              0.210301901010566
+            ],
+            "guard": 0.001
+          },
+          {
+            "ok": false,
+            "mean_atom_loss": 0.31968796673725947,
+            "largest_test_loss": 1.128699803140711,
+            "largest_ray_loss": 0.3214201655908876,
+            "largest_offlaw_loss": 1.128699803140711,
+            "degree": 2,
+            "nodes": [
+              0.11968156119531487
+            ],
+            "guard": 0.0
+          },
+          {
+            "ok": false,
+            "mean_atom_loss": 0.3196952202333649,
+            "largest_test_loss": 1.1266750049960113,
+            "largest_ray_loss": 0.3219913424500744,
+            "largest_offlaw_loss": 1.1266750049960113,
+            "degree": 2,
+            "nodes": [
+              0.12006187963411954
+            ],
+            "guard": 0.001
+          }
+        ]
+      },
+      "L": 1.5373251394152894,
+      "levels": [],
+      "seconds": 1.7381250509997699
+    },
+    {
+      "case": "16:4:5",
+      "width": 0.2,
+      "commit": "0181d36",
+      "uncommitted_source": true,
+      "rank": 16,
+      "degree": 4,
+      "screen": {
+        "method": "top Schmidt weight and tail",
+        "nodes": null,
+        "trials": [
+          {
+            "ok": false,
+            "mean_atom_loss": 0.10059445952736154,
+            "largest_test_loss": 2.010367171355927,
+            "largest_ray_loss": 0.11176701723615158,
+            "largest_offlaw_loss": 2.010367171355927,
+            "degree": 4,
+            "nodes": [
+              0.06281203301357333,
+              0.21857350061537778
+            ],
+            "guard": 0.0
+          },
+          {
+            "ok": false,
+            "mean_atom_loss": 0.1049572446979053,
+            "largest_test_loss": 1.548265006586154,
+            "largest_ray_loss": 0.11871659327730423,
+            "largest_offlaw_loss": 1.548265006586154,
+            "degree": 4,
+            "nodes": [
+              0.07440047142167545,
+              0.2193753823158715
+            ],
+            "guard": 0.001
+          },
+          {
+            "ok": false,
+            "mean_atom_loss": 0.33596756983895204,
+            "largest_test_loss": 1.3899598965380957,
+            "largest_ray_loss": 0.3443163674424777,
+            "largest_offlaw_loss": 1.3899598965380957,
+            "degree": 2,
+            "nodes": [
+              0.1260820903193385
+            ],
+            "guard": 0.0
+          },
+          {
+            "ok": false,
+            "mean_atom_loss": 0.3359738892311231,
+            "largest_test_loss": 1.3868831550758678,
+            "largest_ray_loss": 0.3450369067552522,
+            "largest_offlaw_loss": 1.3868831550758678,
+            "degree": 2,
+            "nodes": [
+              0.12645600822901912
+            ],
+            "guard": 0.001
+          }
+        ]
+      },
+      "L": 1.3752111368298314,
+      "levels": [],
+      "seconds": 1.7662750009994852
+    },
+    {
+      "case": "32:2:2,3",
+      "width": 0.2,
+      "commit": "0181d36",
+      "uncommitted_source": true,
+      "rank": 32,
+      "degree": 2,
+      "screen": {
+        "method": "top Schmidt weight and tail",
+        "nodes": null,
+        "trials": [
+          {
+            "ok": false,
+            "mean_atom_loss": 0.4005735922629611,
+            "largest_test_loss": 2.154218562726169,
+            "largest_ray_loss": 0.4095251588843779,
+            "largest_offlaw_loss": 2.154218562726169,
+            "degree": 2,
+            "nodes": [
+              0.14956298894253459
+            ],
+            "guard": 0.0
+          },
+          {
+            "ok": false,
+            "mean_atom_loss": 0.40057754011514557,
+            "largest_test_loss": 2.1488189595431995,
+            "largest_ray_loss": 0.41035803228832635,
+            "largest_offlaw_loss": 2.1488189595431995,
+            "degree": 2,
+            "nodes": [
+              0.14991342595359206
+            ],
+            "guard": 0.001
+          }
+        ]
+      },
+      "L": 0.9596748458593839,
+      "levels": [],
+      "seconds": 0.3567986540001584
+    },
+    {
+      "case": "64:2:2",
+      "width": 0.2,
+      "commit": "0181d36",
+      "uncommitted_source": true,
+      "rank": 64,
+      "degree": 2,
+      "screen": {
+        "method": "top Schmidt weight and tail",
+        "nodes": null,
+        "trials": [
+          {
+            "ok": false,
+            "mean_atom_loss": 0.5290871530374562,
+            "largest_test_loss": 2.8977284581598957,
+            "largest_ray_loss": 0.5635875384597601,
+            "largest_offlaw_loss": 2.8977284581598957,
+            "degree": 2,
+            "nodes": [
+              0.20263006651809456
+            ],
+            "guard": 0.0
+          },
+          {
+            "ok": false,
+            "mean_atom_loss": 0.5290887035727372,
+            "largest_test_loss": 2.8914614098720453,
+            "largest_ray_loss": 0.5646618580998035,
+            "largest_offlaw_loss": 2.8914614098720453,
+            "degree": 2,
+            "nodes": [
+              0.20292743645157651
+            ],
+            "guard": 0.001
+          }
+        ]
+      },
+      "L": 0.48143661245845765,
+      "levels": [],
+      "seconds": 0.28461822799999936
+    }
+  ]
+}

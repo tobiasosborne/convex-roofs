@@ -238,19 +238,64 @@ def test_exact_copy_budget_and_fitted_noise_replay():
 
 
 def test_preflight_routes_ill_conditioned_and_off_law_candidates():
-    from safeguard import check,select,forecast
-    from nodes import radau
-    tiny=np.array([np.r_[.99,.01*np.arange(1,20)/190]])
-    off=np.array([np.r_[.4,np.full(19,.6/19)]])
-    nodes=radau(tiny,np.ones(1),4)
-    raw=check(nodes,tiny,np.ones(1),tiny,.05,forecast(20,2,8,8),off)
-    assert not raw['ok']
-    guarded=check(radau(tiny,np.ones(1),4,.001),tiny,np.ones(1),tiny,.05,np.zeros(8),off)
-    assert not guarded['ok'] and guarded['largest_test_loss']>12
-    route=select(tiny,np.ones(1),tiny,nodes,.05,forecast(20,2,8,8),off)
-    assert route['method']=='top Schmidt weight and tail'
+    from safeguard import check,select
+    from cuts import native
+    rng=np.random.default_rng(7);g=normal(rng,(20,20,2));w=np.zeros((2,2),complex)
+    tiny=np.array([np.r_[.99,.01*np.arange(1,20)/190]]);one=np.ones(1)
+    off=np.array([np.r_[.4,np.full(19,.6/19)]]);none=np.empty((0,20))
+    nodes=radau(tiny,one,4);errors=[]
+    def native_error(ns):
+        errors.append(native(g,w,ns)[2]);return errors[-1]
+    # Coefficients near 1e16: refused by its own spectrum, and by the native error alone.
+    assert not check(nodes,tiny,one,tiny,.05,none)['ok']
+    assert native(g,w,nodes.tolist())[2]>1e3
+    # At tail .05 the loss tests pass, so only the error computed for the operator refuses it.
+    tail=np.array([np.r_[.95,.05*np.arange(1,20)/190]]);raw=radau(tail,one,4)
+    route=select(tail,one,tail,raw,.05,native_error,none);first=route['trials'][0]
+    assert check(raw,tail,one,tail,.05,none)['ok']
+    assert not first['ok'] and first['arithmetic']==errors[0]>1
+    assert route['trials'][-1]['ok'] and route['trials'][-1]['guard']==.001 and errors[-1]<1e-5
+    guarded=check(radau(tiny,one,4,.001),tiny,one,tiny,.05,off)
+    assert not guarded['ok'] and guarded['largest_offlaw_loss']>12
+    # With the off-law spectrum every design is refused, and before any operator is built.
+    count=len(errors);route=select(tiny,one,tiny,nodes,.05,native_error,off)
+    assert route['method']=='top Schmidt weight and tail' and len(errors)==count
     uniform=np.full((1,3),1/3)
-    assert check([1/3],uniform,np.ones(1),uniform,.05,[0,0],uniform)['ok']
+    assert check([1/3],uniform,one,uniform,.05,uniform)['ok']
+    assert select(uniform,one,uniform,[1/3],.05,lambda ns:0.,uniform)['nodes']==[1/3]
+    for bad in (float('nan'),float('inf'),.0126):
+        assert select(uniform,one,uniform,[1/3],.05,lambda ns:bad,uniform)['nodes'] is None
+    with pytest.raises(ValueError):check([1/3],uniform,one,uniform,0.,uniform)
+
+@pytest.mark.parametrize("r,k",[(5,8),(12,4)])
+def test_native_error_accepts_winning_designs(r,k):
+    """The arithmetic stage, the atoms and the low-price rays accept the archived nodes.
+    The synthetic off-law spectra still refuse them: the open part of review finding R2-M1."""
+    import json
+    from common import OUT
+    from frontier import law
+    from cuts import native
+    from pricing import gate_inputs
+    from safeguard import check,select
+    rec=next(x for x in json.loads((OUT/"levels.json").read_text()) if (x["rank"],x["degree"])==(r,k))
+    g,w,z,mass,spec=law(r);trials,off,_=gate_inputs(r,Support(g,w),w)
+    route=select(spec,mass,trials,rec["nodes"],.2,lambda ns:native(g,w,ns)[2],np.empty((0,20)))
+    assert route["nodes"]==rec["nodes"] and len(route["trials"])==1
+    assert np.isclose(route["trials"][0]["arithmetic"],rec["levels"][0]["operator_error"],rtol=1e-6)
+    refused=check(rec["nodes"],spec,mass,trials,.2,off)
+    assert not refused["ok"] and refused["largest_offlaw_loss"]>1
+
+def test_recorded_gate_covers_every_even_degree_winner():
+    import json
+    from common import OUT
+    rows={x["rank"]:x for x in json.loads((OUT/"gate.json").read_text())["designs"]}
+    assert set(rows)=={5,6,8,12,16,32,64}
+    assert all(x["arithmetic_ok"] and x["native_error"]<=.2/4 for x in rows.values())
+    assert all(rows[r]["without_offlaw"]["same_nodes"] for r in (5,6,8,12,16))
+
+def test_pricing_refuses_a_copy_order_below_the_degree():
+    from pricing import run
+    with pytest.raises(ValueError):run(5,8,[6])
 
 def test_purity_chords_and_noisy_isotropic_branches():
     from purity import chord

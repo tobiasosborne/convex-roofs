@@ -1,0 +1,265 @@
+{
+  "command": "src/al-copies/gate_report.py",
+  "width": 0.2,
+  "commit": "15cabf9",
+  "uncommitted_source": true,
+  "designs": [
+    {
+      "rank": 5,
+      "degree": 8,
+      "nodes": [
+        0.021218952587788702,
+        0.0787261516719049,
+        0.14809256540081606,
+        0.20207675673768385
+      ],
+      "support_ceiling": 0.28025923034865297,
+      "native_error": 0.0006651071123633739,
+      "archived_operator_error": 0.0006651071123633737,
+      "arithmetic_ok": true,
+      "loss_ok": false,
+      "mean_atom_loss": 0.017652388912127864,
+      "largest_ray_loss": 0.018742537344573987,
+      "largest_offlaw_loss": 1.4429038285404734,
+      "without_offlaw": {
+        "method": "trace polynomial",
+        "degree": 8,
+        "same_nodes": true
+      },
+      "seconds": 4.33103421099986
+    },
+    {
+      "rank": 6,
+      "degree": 8,
+      "nodes": [
+        0.02190769473991081,
+        0.08450733990920725,
+        0.1624454106683827,
+        0.22473143337495344
+      ],
+      "support_ceiling": 0.3135447781551518,
+      "native_error": 0.0011643927950652044,
+      "archived_operator_error": 0.0011643927950652035,
+      "arithmetic_ok": true,
+      "loss_ok": false,
+      "mean_atom_loss": 0.019895399302480538,
+      "largest_ray_loss": 0.023030762553911815,
+      "largest_offlaw_loss": 2.3012252872314978,
+      "without_offlaw": {
+        "method": "trace polynomial",
+        "degree": 8,
+        "same_nodes": true
+      },
+      "seconds": 32.28434982900035
+    },
+    {
+      "rank": 8,
+      "degree": 6,
+      "nodes": [
+        0.034638480746632686,
+        0.1254432320304397,
+        0.20589470783602754
+      ],
+      "support_ceiling": 0.3343112500077256,
+      "native_error": 2.636374234766279e-05,
+      "archived_operator_error": 2.6363742347662808e-05,
+      "arithmetic_ok": true,
+      "loss_ok": false,
+      "mean_atom_loss": 0.03674367327301658,
+      "largest_ray_loss": 0.038597952891480145,
+      "largest_offlaw_loss": 1.7266327440124403,
+      "without_offlaw": {
+        "method": "trace polynomial",
+        "degree": 6,
+        "same_nodes": true
+      },
+      "seconds": 21.682822497000416
+    },
+    {
+      "rank": 12,
+      "degree": 4,
+      "nodes": [
+        0.06377111367501336,
+        0.20236655299353598
+      ],
+      "support_ceiling": 0.3916914245444612,
+      "native_error": 4.532310946413079e-07,
+      "archived_operator_error": 4.5323109464130806e-07,
+      "arithmetic_ok": true,
+      "loss_ok": false,
+      "mean_atom_loss": 0.09423859996658812,
+      "largest_ray_loss": 0.10317666692194132,
+      "largest_offlaw_loss": 1.1185157871414804,
+      "without_offlaw": {
+        "method": "trace polynomial",
+        "degree": 4,
+        "same_nodes": true
+      },
+      "seconds": 3.629066567999871
+    },
+    {
+      "rank": 16,
+      "degree": 4,
+      "nodes": [
+        0.06281203301357333,
+        0.21857350061537778
+      ],
+      "support_ceiling": 0.44855246641132823,
+      "native_error": 1.1369574037082498e-06,
+      "archived_operator_error": 1.1369574037082532e-06,
+      "arithmetic_ok": true,
+      "loss_ok": false,
+      "mean_atom_loss": 0.10059445952736154,
+      "largest_ray_loss": 0.11176701723615158,
+      "largest_offlaw_loss": 2.010367171355927,
+      "without_offlaw": {
+        "method": "trace polynomial",
+        "degree": 4,
+        "same_nodes": true
+      },
+      "seconds": 43.20830631100034
+    },
+    {
+      "rank": 32,
+      "degree": 2,
+      "nodes": [
+        0.14956298894253464
+      ],
+      "support_ceiling": 0.6176644207697765,
+      "native_error": 1.9897971892904762e-08,
+      "archived_operator_error": 1.9897971892904756e-08,
+      "arithmetic_ok": true,
+      "loss_ok": false,
+      "mean_atom_loss": 0.40057359226296146,
+      "largest_ray_loss": 0.40952515888437835,
+      "largest_offlaw_loss": 2.1542185627261685,
+      "without_offlaw": {
+        "method": "top Schmidt weight and tail",
+        "degree": null,
+        "same_nodes": false
+      },
+      "seconds": 0.2736150010005076
+    },
+    {
+      "rank": 64,
+      "degree": 2,
+      "nodes": [
+        0.20263006651809456
+      ],
+      "support_ceiling": 0.8960357294834463,
+      "native_error": 5.6814951630663295e-08,
+      "archived_operator_error": 5.681495163066322e-08,
+      "arithmetic_ok": true,
+      "loss_ok": false,
+      "mean_atom_loss": 0.5290871530374562,
+      "largest_ray_loss": 0.5635875384597601,
+      "largest_offlaw_loss": 2.8977284581598957,
+      "without_offlaw": {
+        "method": "top Schmidt weight and tail",
+        "degree": null,
+        "same_nodes": false
+      },
+      "seconds": 1.8665059009999823
+    }
+  ],
+  "default_path": [
+    {
+      "rank": 5,
+      "case": "5:8:8,12",
+      "method": "trace polynomial",
+      "degree": 8,
+      "guard": 0.001,
+      "L": 3.446833736087981,
+      "frontier_L": 3.4631936501785865,
+      "frontier_method": "dense",
+      "U": 3.4987699113015354,
+      "width": 0.051936175213554314,
+      "relative": 0.014844124229430726,
+      "reproduces": false
+    },
+    {
+      "rank": 6,
+      "case": "6:8:8,10",
+      "method": "trace polynomial",
+      "degree": 8,
+      "guard": 0.001,
+      "L": 3.410759031715868,
+      "frontier_L": 3.427898453933628,
+      "frontier_method": "dense",
+      "U": 3.473514009377202,
+      "width": 0.06275497766133409,
+      "relative": 0.018066712122628233,
+      "reproduces": false
+    },
+    {
+      "rank": 8,
+      "case": "8:6:8",
+      "method": "top Schmidt weight and tail",
+      "degree": null,
+      "guard": null,
+      "L": 1.584950072591803,
+      "frontier_L": 3.3686472499726277,
+      "frontier_method": "packed",
+      "U": 3.432344058948009,
+      "width": 1.847393986356206,
+      "relative": 0.5382310032527509,
+      "reproduces": false
+    },
+    {
+      "rank": 12,
+      "case": "12:4:5",
+      "method": "top Schmidt weight and tail",
+      "degree": null,
+      "guard": null,
+      "L": 1.5373251394152894,
+      "frontier_L": 3.1777504189936088,
+      "frontier_method": "dense",
+      "U": 3.3824151660386303,
+      "width": 1.845090026623341,
+      "relative": 0.545494842013805,
+      "reproduces": false
+    },
+    {
+      "rank": 16,
+      "case": "16:4:5",
+      "method": "top Schmidt weight and tail",
+      "degree": null,
+      "guard": null,
+      "L": 1.3752111368298314,
+      "frontier_L": 3.0669246542267192,
+      "frontier_method": "packed",
+      "U": 3.3235323106271877,
+      "width": 1.9483211737973563,
+      "relative": 0.5862200188538821,
+      "reproduces": false
+    },
+    {
+      "rank": 32,
+      "case": "32:2:2,3",
+      "method": "top Schmidt weight and tail",
+      "degree": null,
+      "guard": null,
+      "L": 0.9596748458593839,
+      "frontier_L": 2.3750294094477864,
+      "frontier_method": "cubic",
+      "U": 3.14174848445039,
+      "width": 2.182073638591006,
+      "relative": 0.694541160564205,
+      "reproduces": false
+    },
+    {
+      "rank": 64,
+      "case": "64:2:2",
+      "method": "top Schmidt weight and tail",
+      "degree": null,
+      "guard": null,
+      "L": 0.48143661245845765,
+      "frontier_L": 1.3797996786853306,
+      "frontier_method": "retuned ppt-bands-hartree_L",
+      "U": 2.8321669965558702,
+      "width": 2.3507303840974125,
+      "relative": 0.8300112200149493,
+      "reproduces": false
+    }
+  ]
+}
