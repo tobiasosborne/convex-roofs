@@ -109,3 +109,11 @@ def test_refusals():
         C.extension(omega, 2, 3, 0.1)                        # wrong size
     with pytest.raises(ValueError):
         C.extension(np.kron(*[C.random_state(2, rng) for _ in range(2)]), 2, 2, 0.0)   # t = 0
+    with pytest.raises(ValueError):
+        C.extension(omega, 2, 2, -0.1/np.sqrt(c))            # t negative
+    for bad in (np.diag([.8, .2, .2, .8]), np.diag([.55, -.05, -.05, .55]), np.array([[.25, .1, 0, 0], [0, .25, 0, 0], [0, 0, .25, 0], [0, 0, 0, .25]])):
+        with pytest.raises(ValueError):
+            C.extension(bad.astype(complex), 2, 2, 0.1)      # trace two; not positive; not Hermitian
+    for bad in (np.zeros(4), np.ones(3), np.ones(1), np.array([1j, 0])):
+        with pytest.raises(ValueError):
+            C.circle_gap(bad)

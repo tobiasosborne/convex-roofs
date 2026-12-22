@@ -1,7 +1,8 @@
 """Question: do the identities and inequalities in the proof of nodes/bk-density.md hold on random states, and is the inequality
 of Statement 4 respected on the circle?  Floating point, seeds fixed.
 Command: bin/light -- .venv/bin/python src/bk-density/check.py        (writes runs/bk-density/check.json)
-Domain: n pairs of local dimensions (da, db), full-rank one-pair states; anything else is refused with ValueError.
+Domain of `extension`: a density matrix of n systems of dimension D whose one-system states have eigenvalues at least 1e-9, and t > 0 with
+0 < c t^2 <= 1/2.  Domain of `circle_gap`: a nonzero real vector of length 2^n, n >= 1.  Other input is refused with ValueError.
 """
 import json, subprocess
 import numpy as np
@@ -42,6 +43,10 @@ def extension(omega, D, n, t):
     """sigma-hat of @eq-bk-density-extension for a state of n systems of dimension D.  Factors: S_1..S_n, Q_1..Q_n."""
     if omega.shape != (D**n, D**n):
         raise ValueError("wrong size")
+    if np.abs(omega - omega.conj().T).max() > 1e-10 or abs(np.trace(omega) - 1) > 1e-10 or np.linalg.eigvalsh(omega)[0] < -1e-10:
+        raise ValueError("not a density matrix")
+    if not t > 0:
+        raise ValueError("need t > 0")
     rhos = [ptrace(omega, [D]*n, [k]) for k in range(n)]
     if min(np.linalg.eigvalsh(r)[0] for r in rhos) < 1e-9:
         raise ValueError("one-pair states must have full rank")
@@ -140,7 +145,10 @@ def check_second_order(rng, frac):
                 err_complete=float(complete))
 
 def circle_gap(c):
-    n = int(np.log2(len(c))); c = c/np.linalg.norm(c); w = np.arange(len(c))
+    c = np.asarray(c); n = int(round(np.log2(max(len(c), 1))))
+    if n < 1 or len(c) != 2**n or np.iscomplexobj(c) or not np.isfinite(c).all() or not np.linalg.norm(c) > 0:
+        raise ValueError("needs a nonzero real vector of length 2^n, n >= 1")
+    c = c/np.linalg.norm(c); w = np.arange(len(c))
     s = abs(sum((c[w ^ (1 << k)]*c).sum() for k in range(n))/n)
     p = c**2; p = p[p > 1e-300]
     return float(-(p*np.log2(p)).sum() - n*h((1 + np.sqrt(max(0., 1 - s*s)))/2))

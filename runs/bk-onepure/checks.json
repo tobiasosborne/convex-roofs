@@ -1,7 +1,7 @@
 {
   "command": "bin/light -- .venv/bin/python -B src/bk-onepure/onepure.py",
   "seed": 20261222,
-  "commit": "5ab1b5d",
+  "commit": "7504178",
   "status": "numerical, double precision",
   "gradient": {
     "trials": 2000,
@@ -14,8 +14,8 @@
     "trials": 600,
     "of_copies": 300,
     "density_error": 3.885780586188048e-16,
-    "unit_error": 1.4876988529977098e-14,
-    "outside_V": 1.6091054089879256e-15,
+    "unit_error": 2.4424906541753444e-15,
+    "outside_V": 1.1325499295668598e-15,
     "wrong_count": 0,
     "t_above_bound": 0,
     "least_slack": 0.017526976662452398,

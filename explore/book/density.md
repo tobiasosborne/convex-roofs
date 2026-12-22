@@ -27,7 +27,7 @@ Call a function `G` of bipartite states *extensive* if `G(omega) >= n G(rho)` fo
   With extensivity, `E_*(rho^{⊗n}) = n E_*(rho)`.
 - *Correlations never help*: `E_*(omega_12) >= E_*(rho_1⊗rho_2)` if `omega_12` has reduced states `rho_1, rho_2`, also of different type. Take copies of a pure `chi` with density `omega_12`, and pair site `k` of type 1
   in one copy with site `l` of type 2 in a different copy, all `(k,l)` equally often. The pure state is only regrouped; its density is now `rho_1⊗rho_2`.
-- So superadditivity of `E_*` with the individual reduced states is the same as additivity on `rho⊗sigma`. Both are reported to fail for `E_C`, and so for `E_*`: J. Wang, arXiv:2612.01377, Theorem 1,
+- So superadditivity of `E_*` with the individual reduced states is the same as additivity on `rho⊗sigma`. Both are reported to fail for `E_C`, and so for `E_*`: J. Wang, hexagon:2612.01377, Theorem 1,
   a preprint whose proof we have not checked. The equivalence itself is in Parentin and Ganardi, arXiv:2612.27193, Corollary S3.17, and at fixed states in Schmitt, arXiv:2612.24962, Lemma 1.2. The infimum of `E_*` over the states on a subspace `V` is
   `inf_n min E(V^{⊗n})/n`, the regularised minimum output entropy of a channel. So if `E_*` were additive, this number would be additive for two different channels. The seed's "greatest convex superadditive function" needs the same additivity and is false if Wang's result holds; "extensive" is the right word.
 - Continuity among states of the same support: if `rho >= (1-t) sigma` then `E_*(rho) <= (1-t) E_*(sigma) + t log d`, by convexity. Across a change of rank this says nothing.

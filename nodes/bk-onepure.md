@@ -2,11 +2,11 @@
 id: "bk-onepure"
 title: "One pure state decides whether copies are cheaper"
 status: "draft"
-depends: "Dictionary entries on states, ensembles, roofs and formation. [rf-duality]{.node}, Statements 1 and 3. [in-ecost]{.node}. For Statement 5 only: [bo-schur]{.node}, Statement 1; [bo-formation]{.node}; [bo-rate]{.node}, first statement. For Statement 6 only: [rb-formation]{.node}, Statement 1. For the remark on examples only: [mc-meanfield]{.node}, Statement 4."
+depends: "Dictionary entries on states, ensembles, roofs and formation. [rf-duality]{.node}, Statements 1 and 3. [in-ecost]{.node}. For Statement 5 only: [bo-schur]{.node}, Statement 1; [bo-formation]{.node}; [bo-rate]{.node}, first statement. For Statement 6 only: [rb-formation]{.node}, Statement 1. For the remarks only: [mc-meanfield]{.node}, Statement 4, and [mc-ladder]{.node}, Statement 3a."
 source: "nodes/bk-onepure.md"
 ---
 
-Alice and Bob want many copies of a mixed state $\rho$ of one pair. They can prepare the copies one at a time. This costs the entanglement of formation $E_F(\rho)$ per copy. They can also prepare blocks of $n$ copies from pure states that are entangled across the copies. The cost per copy is then $E_F(\rho^{\otimes n})/n$, and for some states this is lower. Its limit is the entanglement cost $E_C(\rho)$.
+Alice and Bob want many copies of a mixed state $\rho$ of one pair. If they mix pure states one pair at a time, the least mean entanglement per pair is the entanglement of formation $E_F(\rho)$. They can also mix pure states of blocks of $n$ pairs that are entangled across the pairs. The least mean entanglement per pair is then $E_F(\rho^{\otimes n})/n$, and for some states this is lower. Its limit is the entanglement cost $E_C(\rho)$, the number of Bell pairs per copy needed to make many copies.
 
 To decide whether blocks help one seems to need all mixtures that reproduce $\rho^{\otimes n}$, for all $n$. This node shows that single vectors suffice. Blocks help if and only if there is one pure state of some number $n$ of pairs whose reduced one-pair states average to $\rho$ and whose entanglement is below $nE_F(\rho)$. Such a vector need not have anything else in common with $\rho^{\otimes n}$.
 
@@ -209,7 +209,7 @@ If $\omega$ has density $\rho$ and $w\,|\chi\rangle\langle\chi|\le\omega$ for a 
 
 ::: pf
 
-The reduced states satisfy $w\chi_k\le\omega_k\le\sum_j\omega_j=n\rho$. So $\chi_k$ lives on $V$, that is, $P^{(k)}\chi=\chi$ for each $k$. The product of the commuting projectors $P^{(k)}$ is $P^{\otimes n}$, hence $P^{\otimes n}\chi=\chi$.
+This step uses only [H1]{.usehyp}. The reduced states satisfy $w\chi_k\le\omega_k\le\sum_j\omega_j=n\rho$. So $\chi_k$ lives on $V$, and $|(1-P^{(k)})\chi|^2=\operatorname{Tr}(1-P)\chi_k=0$, that is, $P^{(k)}\chi=\chi$ for each $k$. The product of the commuting projectors $P^{(k)}$ is $P^{\otimes n}$, hence $P^{\otimes n}\chi=\chi$.
 
 :::
 :::
@@ -247,7 +247,7 @@ It is a product: $\lfloor p_iN\rfloor$ blocks of $m$ pairs in the state $\chi_i$
 $$
 N>\frac{\big(m(K-1)+R\big)\log_2d}{\delta}.
 $$ {#eq-N}
-The smallest choice is $R=r$, with $mN+r$ pairs. By taking $r\le R<r+m$ one gets such a state for every sufficiently large number $n$ of pairs. As $N\to\infty$ the saving per pair $E_F(\rho)-E(X)/n$ is at least $\delta/m-o(1)$.
+The smallest choice is $R=r$, with $mN+r$ pairs. By taking $r\le R<r+m$ one gets such a state for every sufficiently large number $n$ of pairs. For fixed $R$, or for $r\le R<r+m$, the saving per pair $E_F(\rho)-E(X)/n$ is at least $\delta/m-o(1)$ as $N\to\infty$.
 
 :::
 
@@ -428,7 +428,7 @@ If the inequality holds for all $\omega$, then $E_*=E_C$.
 
 ::: pf
 
-Apply it to a pure $\omega=|\chi\rangle\langle\chi|$. The only preparation of $\omega^{\otimes k}$ is $\chi^{\otimes k}$, so $E_C(\omega)=E(\chi)$ and $E(\chi)\ge nE_C(\rho)$. Hence $E_*\ge E_C$. The other inequality is Statement 3(a).
+Apply it to a pure $\omega=|\chi\rangle\langle\chi|$. Every member of a preparation of $\omega^{\otimes k}$ is $\chi^{\otimes k}$ up to a phase, so $E_C(\omega)=E(\chi)$ and $E(\chi)\ge nE_C(\rho)$. Hence $E_*\ge E_C$. The other inequality is Statement 3(a).
 
 :::
 :::
@@ -471,13 +471,13 @@ The two equalities say that the formation of a mixture with a common label is th
 
 Another route is Brandão, Horodecki, Plenio and Virmani, Eq. (13): $E_C(\rho)=\frac12E_C(\rho_1\otimes\rho_2)$, which is at most $\frac12E_F(\rho_1\otimes\rho_2)=E_F(\rho)-\frac12\Delta$.
 
-By Statement 2 with $m=2$ and $\delta\ge\Delta/2$ there is then one pure state of $2N+r$ pairs with density exactly $\rho$ and a saving. We have not computed one. The channels in Hastings' theorem are random and of large, unspecified size.
+By Statement 2 with $m=2$ and $\delta\ge\Delta/2$ there is then one pure state of $2N+r$ pairs with density exactly $\rho$ and a saving. We have not computed one. Hastings' theorem is an existence statement for large dimensions, and we have not evaluated them.
 
 *Where not to look.* Zhen and Wang (arXiv:2612.35180, Theorem 1 and Corollary 4) state that $E_C(\rho)=E_F(\rho)$ if $\rho$ has rank at most two, or if every vector of $V$ has Schmidt rank at most two. Adesso and Fang (arXiv:2612.26557, Theorem 1) state it for every state of a qubit and a system of any finite dimension. Both are preprints. We read the statements and did not check the proofs. If they are right, a cheaper pure state needs $r\ge3$ and a vector of Schmidt rank at least three in $V$.
 
 ## Symmetric states
 
-::: {.statement #st-symmetric title="5. Cheap states of density ρ are not symmetric"}
+::: {.statement #st-symmetric title="5. Symmetric vectors save at most $\kappa_n$ bits"}
 
 Assume [H1]{.usehyp}. Put $a=\dim A$, let $b_0$ be the rank of $\operatorname{Tr}_A\rho$, $q=ab_0$, and
 $$
@@ -525,7 +525,7 @@ Part (b).
 
 ::: pf
 
-Take $\chi$ of $n_0$ pairs from Statement 3(b), item 4, and $\epsilon=E_F(\rho)-E(\chi)/n_0$. The powers $\chi^{\otimes k}$ have density $\rho$ and entanglement $kn_0(E_F(\rho)-\epsilon)$. Compare with (a). The number $\kappa_n$ grows like $\log n$.
+Take $\chi$ of $n_0$ pairs from Statement 3(b), item 4, and $\epsilon=E_F(\rho)-E(\chi)/n_0$. The powers $\chi^{\otimes k}$ have density $\rho$ and entanglement $kn_0(E_F(\rho)-\epsilon)$. Compare with (a). The number $\kappa_n$ is $O(\log n)$ at fixed dimensions.
 
 :::
 :::
@@ -586,7 +586,7 @@ The $k$th letter has conditional entropy, given the letters before it, at least 
 
 ::: pf
 
-Let $u$ be the word of the first $k-1$ letters, with probability $p(u)$, and let $p(0|u),p(1|u)$ be the probabilities of the next letter. Write $v$ for the remaining letters. By the Cauchy–Schwarz inequality in $v$,
+Let $u$ be the word of the first $k-1$ letters, with probability $p(u)>0$ (words of probability zero are left out), and let $p(0|u),p(1|u)$ be the probabilities of the next letter. Write $v$ for the remaining letters. By the Cauchy–Schwarz inequality in $v$,
 $$
 |c_k|=\Big|\sum_u\sum_va_{u0v}\overline{a_{u1v}}\Big|\le\sum_up(u)\sqrt{p(0|u)\,p(1|u)} .
 $$
@@ -605,7 +605,7 @@ The entropy of the word is the sum of the conditional entropies of its letters. 
 :::
 :::
 
-*The supporting form.* For $0<x<1$ it is $H=\big(F(x)-xF'(x)\big)I+F'(x)X$. Statement 1(a) says that every vector of $n$ pairs with mean $\bar x$ of the $n$ values $\operatorname{Tr}X\chi_k$ has $E(\chi)\ge n\big[F(x)+F'(x)(\bar x-x)\big]$. This is the tangent at $x$ to the bound $nF(|\bar x|)$.
+*The supporting form.* For $0<x<1$ it is $H=\big(F(x)-xF'(x)\big)I+F'(x)X$. Statement 1(a) says that every vector of $V^{\otimes n}$ with mean $\bar x$ of the $n$ values $\operatorname{Tr}X\chi_k$ has $E(\chi)\ge n\big[F(x)+F'(x)(\bar x-x)\big]$. This is the tangent at $x$ to the bound $nF(|\bar x|)$.
 
 *Pure states that attain it.* Let $\psi_\pm$ be the two ends $(\pm\sqrt{1-x^2},x)$ of the horizontal chord through $(z,x)$. Both have entanglement $F(|x|)$. If $\rho$ is the mixture of $\psi_+$ and $\psi_-$ with rational weights $j/n$ and $1-j/n$, then $\psi_+^{\otimes j}\otimes\psi_-^{\otimes(n-j)}$ is one pure state with density exactly $\rho$ and entanglement exactly $nF(|x|)$. For irrational weights Statement 2 with $m=1$, $K=2$, $R=r=2$ gives $N+2$ pairs. The two rounding errors are both zero or add up to one, so $t\le1$, at most three pairs repair the density, and $E(X)\le N\,F(|x|)+3$.
 
@@ -619,7 +619,7 @@ The entropy of the word is the sum of the conditional entropies of its letters. 
 
 ## Is this the natural form?
 
-The equivalence in Statement 3(b) is the short form: on the left there are mixtures that reproduce all of $\rho^{\otimes n}$ for $n\to\infty$, on the right one vector and its average one-pair state. The finite forms, Statements 1 and 2, say more, and they are the ones to use. The more natural statement is $E_*=E_C$: the entanglement cost of $\rho$ is the least entanglement per pair of a pure state of density $\rho$. It answers "how much" where the theorem answers "whether", and the theorem is a corollary. It follows from the December preprints and Statement 2, and it is the subject of [bk-density]{.node}. What it does not give is Statement 1 at a fixed $n$, because additivity at one $n$ is not known to imply $E_C(\rho)=E_F(\rho)$.
+The equivalence in Statement 3(b) is the short form: on the left there are mixtures that reproduce all of $\rho^{\otimes n}$ for $n\to\infty$, on the right one vector and its average one-pair state. The finite forms, Statements 1 and 2, say more, and they are the ones to use. The more natural statement is $E_*=E_C$: the entanglement cost of $\rho$ is the infimum of $E(\chi)/n$ over pure states $\chi$ of density $\rho$. The infimum need not be attained. For $\rho=p|00\rangle\langle00|+(1-p)|11\rangle\langle11|$ with $p$ irrational it is zero, but a vector on the span without entanglement is a single word, and its density has rational entries. It answers "how much" where the theorem answers "whether", and the theorem is a corollary. It follows from the December preprints and Statement 2, and it is the subject of [bk-density]{.node}. What it does not give is Statement 1 at a fixed $n$, because additivity at one $n$ is not known to imply $E_C(\rho)=E_F(\rho)$.
 
 In the two halves of the proof the logarithm enters only through Statement 0. Additivity of $E$ on products is not enough for Statement 0(b), since that gives the derivative of $F$ at a product only along products. Statement 2 uses only that the cost is additive on products and bounded. Another proof of Statement 1(a) is in [mc-ladder]{.node}, Statement 3a, by comparison with the sum of the one-site entropies. That statement says that additivity at $n$ holds exactly when $E(\chi)\ge\sum_k\langle H^{(k)}\rangle_\chi$ on all of $V^{\otimes n}$. A vector that violates this has some density on $V$, in general not $\rho$. The theorem says that the density can be taken to be $\rho$, at the price of more pairs.
 
@@ -638,8 +638,8 @@ All five are dated 15 to 17 December 2026 and are not refereed. What is left to 
 **The older results.**
 
 - **Pomeransky** (quant-ph/0305056), theorem of Section IV: for a state $\sigma$ of two pairs with reduced states $\rho_1,\rho_2$, additivity $E_F(\rho_1\otimes\rho_2)=E_F(\rho_1)+E_F(\rho_2)$, his Eq. (33), implies $E_F(\sigma)\ge E_F(\rho_1)+E_F(\rho_2)$, Eq. (34). His proof uses the same steps as ours: optimal products (39), the projection on the supports (42)–(43), the stationarity condition (31), and the form $H_1\otimes1+1\otimes H_2$ (46). Statement 1 is his theorem, for $n$ pairs in place of two and with the average of the reduced states in place of each of them. Statement 1 is not a result of ours.
-- **Shor** (quant-ph/0305035), Section 6, has the same implication independently, with a sum of two linear functions, Eqs. (17)–(18). His Theorem 1 is about all states at once.
-- **Polloreno** (arXiv:2611.33129), Lemma 12, Eq. (23), is the analogous implication for two systems and another additive cost, that of compressing pure signals with a classical label. We read the statement.
+- **Shor** (quant-ph/0305035), Section 6, proves the implication for all states at once. He starts from one pure state and its two reduced states and uses the sum of two linear functions, Eqs. (17)–(19).
+- **Polloreno** (arXiv:2611.33129), Lemma 12, Eq. (23), is the analogous implication for two systems and another additive cost, that of compressing pure signals with a classical label. His Appendix G has the projected derivative rule at singular matrices. We read the statement and not the proof.
 - **Holevo and Shirokov** (quant-ph/0306196), Theorem 1: for two fixed channels, additivity of the capacity under every constraint on the average input is equivalent to superadditivity of the roof of the output entropy, (iv), Eq. (10), at all states of the joint input. The supports are fixed there, and all densities are quantified over.
 - **Shirokov** (quant-ph/0308168), Theorem 2, is the closest in form among the older results. For two fixed channels and two fixed input states, additivity of the capacity constrained to these two states holds if and only if the least mean output entropy, over all ensembles whose average has these two reduced states, is the sum of the two separate minima. His Corollary 6 applies this to partial traces, that is, to formation. The comparison is with ensembles, not with one pure state, and there is one copy of each system, not $n$. With ensembles the converse direction is immediate, as noted after Statement 3.
 - **Audenaert and Braunstein** (quant-ph/0303045), Lemma 1 and Theorem 1, and **Matsumoto, Shimono and Winter** (quant-ph/0206148), Theorem 4 and the text after it, treat the inequalities for all states at once. The latter note that superadditivity for pure states suffices.
@@ -647,13 +647,13 @@ All five are dated 15 to 17 December 2026 and are not refereed. What is left to 
 - **Fukuda and Wolf** (arXiv:0704.1092), Proposition 4, and **Brandão, Horodecki, Plenio and Virmani** (quant-ph/0702136), Proposition 1 and Eq. (13), are used above for one state with a saving.
 - In this repository, [mc-ladder]{.node}, Statement 3a, is Statement 1(a) with its converse.
 
-We did not find Statement 2, or a sentence that names one pure state of prescribed average density, in print. This rests on about a dozen searches by the referee of the notes (`reviews/book-copies.md`), on the survey `explore/prior-art/wave-08.md`, and on the papers above. It is not a complete survey.
+The cited works give bounds at fixed one-pair states and formulas for the asymptotic cost. In the sources we checked we did not find the construction of Statement 2, which turns a finite preparation into one pure state with exactly the same average one-pair state, an explicit number of pairs and a bounded extra entanglement. This rests on about a dozen searches by the referee of the notes (`reviews/book-copies.md`), on the survey `explore/prior-art/wave-08.md`, and on the papers above. It is not a complete survey.
 
 ## Checked how
 
-The proof was written from `explore/book/copies.md`, Section 1, and its referee's report `reviews/book-copies.md`, with the corrections of that report. No reviewer has seen this node yet.
+The proof was written from `explore/book/copies.md`, Section 1, and its referee's report `reviews/book-copies.md`, with the corrections of that report. Review round 1 (`reviews/bk-onepure.md`, GPT-6.2 Sol) found no blocker and three major issues: the rounding of the block counts and the input checks in the code, wording that took an infimum for a minimum, and a claim on prior art that was too broad. They are repaired here. No reviewer has seen the repairs.
 
-The script `src/bk-onepure/onepure.py` writes `runs/bk-onepure/checks.json` (seed 20261222). Command: `bin/light -- .venv/bin/python -B src/bk-onepure/onepure.py`. All numbers are numerical, in double precision.
+The script `src/bk-onepure/onepure.py` writes `runs/bk-onepure/checks.json` (seed 20261222). Command: `bin/light -- .venv/bin/python -B src/bk-onepure/onepure.py`. All numbers are numerical, in double precision. The `commit` in the file is the commit the working copy was based on.
 
 | Check | Cases | Result |
 |---|---|---|
@@ -661,12 +661,12 @@ The script `src/bk-onepure/onepure.py` writes `runs/bk-onepure/checks.json` (see
 | Gradient, Statement 0(a), against central differences of step $10^{-5}$ in full-rank directions | the same 2000 | largest error $3.5\cdot10^{-9}$ |
 | Statement 2: density of $X$ | 600 random preparations, $m=1,2$, $r\le3$, up to 398 pairs, 300 of them preparations of $\rho^{\otimes m}$ | largest error in an entry $3.9\cdot10^{-16}$ |
 | Statement 2: number of pairs is $mN+R$, and $t\le m(K-1)$ | the same 600 | no exception |
-| Statement 2: extra vectors are unit vectors in $V$ | the same 600 | errors at most $1.5\cdot10^{-14}$ and $1.6\cdot10^{-15}$ |
+| Statement 2: extra vectors are unit vectors in $V$ | the same 600 | errors at most $2.5\cdot10^{-15}$ and $1.2\cdot10^{-15}$ |
 | Statement 2: right side minus left side of @eq-block | the same 600 | least value $0.018$ |
 | Statement 6: $E(\chi)-\sum_kF(2\lvert c_k\rvert)$ | 5000 pure states for each $n=2,\dots,5$, half of them near products of chord ends | least value $-3.6\cdot10^{-15}$ |
 | Statement 6: $\sum_kF(2\lvert c_k\rvert)-nF(s)$ | the same 20000 | least value $-2.7\cdot10^{-15}$ |
 
-The tests in `test/bk-onepure/` (`bin/light -- .venv/bin/pytest test/bk-onepure`, about one second) compare with exact values (Bell pair, product states, chord ends, the example of Statement 1, step $\langle1\rangle3$). For up to six pairs of qubits they build the whole vector $X$ and trace it directly, with code that shares nothing with the script. They also check that the code refuses a matrix of wrong trace, of too large rank or not positive, weights that are not positive or do not add to one, vectors that are not unit vectors, and $R<r$.
+The tests in `test/bk-onepure/` (`bin/light -- .venv/bin/pytest test/bk-onepure`, about one second) compare with exact values (Bell pair, product states, chord ends, the example of Statement 1, step $\langle1\rangle3$). For up to six pairs of qubits they build the whole vector $X$ and trace it directly, with code that shares nothing with the script. They also check that the code refuses a matrix of wrong trace, of too large rank or not positive, weights that are not positive, do not add to one or do not match the members, a density whose rank double precision does not settle, vectors that are not unit vectors, and $R<r$.
 
 **Not checked numerically.** No example with $E_C<E_F$ was computed, so no cheaper pure state has been seen. Statement 1 was not tested here beyond the circle, where nothing is saved.
 

@@ -7,10 +7,10 @@ Orchestrator: Claude Opus 5.6. Kept current; a successor starts here. Nothing be
 | Item | Status |
 |---|---|
 | `E_* = E_C` | **in print** as a corollary (five preprints of 15 to 17 December 2026, unrefereed). Not ours |
-| `bk-density` | draft, `nodes/bk-density.md`. Schmitt's proof for `n` pairs, constant explicit, every step checked by the author and, separately, by the referee of the notes. One review, not vital |
-| `bk-onepure` | draft, `nodes/bk-onepure.md`. Elementary, no limit, a statement at each fixed `n`. Read in full by the orchestrator. One review, not vital |
+| `bk-density` | draft, round 1 FIX NEEDED (no blocker), repaired. Schmitt's proof for `n` pairs, constant explicit, not vital |
+| `bk-onepure` | draft, round 1 FIX NEEDED (no blocker), repaired. Elementary, no limit, a statement at each fixed `n`, not vital |
 | Referee of `explore/book/density.md`, Sections 1 and 3 | done, `reviews/book-density.md`; corrections D1 to D12 |
-| Hostile check of the printed proof, and costs for which the statement fails | delegate, see "Wind-up" |
+| Hostile check of the printed proof, and costs for which the statement fails | done, `explore/density-attack/attack.md`, not reviewed |
 | Third route (Young diagrams, no central limit theorem) | complete by hand only, not written out, not needed. Sketch below |
 
 ## What `bk-density` says
@@ -66,16 +66,19 @@ No central limit theorem and no fluctuations, only laws of large numbers on the 
 4. *Any diagram.* `H_λ ⊗ H_c ⊂ H_{λ+c}` with products of columns `u_1∧...∧u_j`. So `ηM` extra pairs reach every typical `Λ`.
 5. Permute the pairs, rotate by `Q(W)`. The mixture is `σ^{⊗M'}` up to the change of the law in 1 under a shift by `j`, which is `o(1)`. Continuity of `E_F` and of `E_C` finishes.
 
-## Wind-up, 22 December 2026, about 18:00 (order of the user)
+## Wind-up, 22 December 2026 (order of the user)
 
 - **Accepted:** nothing.
-- **Draft, no completed review:** `bk-density`, `bk-onepure`. Both landed, tests pass (9 and 15).
-- **Failed:** nothing among the nodes. The older sketch in `explore/book/density.md`, Section 2, has a false step (step 4) and is marked so.
-- **Reviews** (GPT-6.2 Sol, round 1) were asked to hand in what they have. What arrived is in `reviews/bk-density.md` and `reviews/bk-onepure.md`; a file that says "incomplete" does not count as the review.
-- **Hunt for failing costs:** asked to hand in `explore/density-attack/attack.md`.
+- **Draft:** `bk-density`, `bk-onepure`. Each had its round 1 by GPT-6.2 Sol: **FIX NEEDED, no blocker, three major issues each** (`reviews/bk-density.md`, `reviews/bk-onepure.md`). Both reviewers checked every proof step.
+  All six major issues are repaired, most minor ones too. The repairs have not been seen by a reviewer, so both stay `draft`. Tests pass (26 together), both scripts were run again after the repair, both files render.
+  - `bk-density`: conventions for blocks and near-optimal preparations in Statement 5; the supporting plane in Statement 4c written out; the checking script now refuses input that is not a state.
+  - `bk-onepure`: block counts by exact floors, stricter input checks; infimum in place of "least"; the claim on prior art narrowed to the construction of Statement 2.
+- **Failed:** no node. The older sketch in `explore/book/density.md`, Section 2, has a false step (step 4) and is marked so.
+- **Notes, not reviewed:** `explore/density-attack/attack.md`. Its result: the statement "copies cost the least pure state of the same density" holds for the entropy and fails for the Rényi entropies of every other order (proofs written there, nobody has checked them). It also has a second independent check of Schmitt's Lemma 1.2 and Theorem 1.1: no gap.
+- **Not done:** the note on the third route (sketch below only). D7 and D8 of `reviews/book-density.md` (they enlarge true sentences). Minor points of the reviews left open: the shorter two-pair example in `bk-onepure`, the elementary expansion of the logarithm in its Statement 0, the sharper remainder in `bk-density`, Statement 2, and definitions of a channel and of the logarithmic negativity.
 
 ## Next steps for a successor
 
-1. If a review is missing or incomplete, give the node to a fresh reviewer (one review, not vital). Then repair, and set the status in `dag.md` and in the front matter.
-2. In `bk-density` the parts with least independent reading are Statement 4c (dual form), Statement 5 (the four properties) and Statement 6 (attainment on the circle). They were written on 22 December and only the author has checked them. Schmitt's part has had two readers.
+1. Round 2 for both nodes: a fresh reviewer reads the repairs only (Statement 4c, Statement 5 and the exact-cost example in `bk-density`; the code, opening and prior-art paragraphs in `bk-onepure`). If nothing major is left, set `accepted` in `dag.md` and in the front matter.
+2. A reader for `explore/density-attack/attack.md`, F1 and F2, if the Rényi result is wanted in `BOOK.md`.
 3. Lean: `lean-density` has the plan. Nothing in it waits for this track.

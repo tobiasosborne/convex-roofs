@@ -2,19 +2,19 @@
 id: "bk-density"
 title: "The entanglement cost sees only the density"
 status: "draft"
-depends: "[bk-onepure]{.node}, Statement 2 (for the upper bound in Statement 4 only) and Statement 6 (for the circle only). [rb-formation]{.node}, Statement 1 (for the circle only)."
+depends: "[bk-onepure]{.node}, Statement 2 (for the upper bound in Statement 4 only) and Statement 6 (for the circle only). [rb-formation]{.node}, Statements 1 and 4 (for the circle only). [rf-duality]{.node}, Statement 1(c) (finite optimal preparations)."
 source: "nodes/bk-density.md"
 ---
 
 Alice and Bob want many copies of a mixed state $\rho$. Suppose the customer checks only one pair at a time, or only the average over the pairs. Then they may deliver any state of $n$ pairs whose average one-pair state is $\rho$, with any correlations between the pairs. In the limit of many copies this freedom saves nothing.
 
-**Status and credit.** The inequality is in print, in five preprints of 15 to 17 December 2026, none of them refereed: L. Schmitt (arXiv:2612.24962, Theorem 1.1), G. Mazzola, R. Renner and D. Sutter (arXiv:2612.25104, Theorems 2.2 and 3.1, Corollary 3.5), N. Wyderka, R. Brinster, H. Kampermann, D. Bruß and T. V. Kondra (arXiv:2612.27106, Theorem 1 and Corollary 4), M. Parentin and R. Ganardi (arXiv:2612.27193, Corollary S3.17), and L. Lami, Y. Li, B. Regula, X. Wang and C. Zhu (arXiv:2612.29274, Theorem 1). Statements 2 and 3 below and their proof are Schmitt's. The argument goes back to Pomeransky (quant-ph/0305056, Section IV). We write it for $n$ pairs, with the constant explicit, and we checked every step. Statement 4, with *one pure* state on one side and the greatest function on the other, is a short corollary that we did not find in print. Statement 5 lists the properties of a cost that the same proof needs.
+**Status and credit.** The inequality is in print, in five preprints of 15 to 17 December 2026, none of them refereed: L. Schmitt (arXiv:2612.24962, Theorem 1.1), G. Mazzola, R. Renner and D. Sutter (arXiv:2612.25104, Theorems 2.2 and 3.1, Corollary 3.5), N. Wyderka, R. Brinster, H. Kampermann, D. Bruß and T. V. Kondra (arXiv:2612.27106, Theorem 1 and Corollary 4), M. Parentin and R. Ganardi (arXiv:2612.27193, Corollary S3.17), and L. Lami, Y. Li, B. Regula, X. Wang and C. Zhu (arXiv:2612.29274, Theorem 1). Statements 2 and 3 below and their proof are Schmitt's. The argument goes back to Pomeransky (quant-ph/0305056, Section IV), who proves the implication of Statement 3a for $E_F$ in place of $E_C$. The step to $E_C$ and the regrouping are Schmitt's Lemma 1.2 and Theorem 1.1. The cyclic regrouping of $n$ pairs is also in Corollary S3.17 of Parentin and Ganardi and in Corollary 4 of Wyderka and others. We write it for $n$ pairs, with the constant explicit, and we checked every step. Statement 4, with *one pure* state on one side and the greatest function on the other, is a short corollary that we did not find in print. Statement 5 lists the properties of a cost that the same proof needs.
 
 ## The setting
 
 ::: {.hyp #H1}
 
-A *pair* is a space $A\otimes B$ of finite dimension. Alice holds all the $A$s and Bob all the $B$s. Different pairs may have different spaces. For pairs $A_k\otimes B_k$ put $d=\min(\max_k\dim A_k,\max_k\dim B_k)$. For a pure state $\chi$ of some pairs $E(\chi)$ is the entropy of Alice's reduced state. Logarithms have base two, $S$ is the entropy of a density matrix and $h(x)=-x\log x-(1-x)\log(1-x)$.
+A *pair* is a space $A\otimes B$ of finite dimension. Alice holds all the $A$s and Bob all the $B$s. Different pairs may have different spaces. For pairs $A_k\otimes B_k$ put $d=\min(\max_k\dim A_k,\max_k\dim B_k)$. For a pure state $\chi$ of some pairs $E(\chi)$ is the entropy of Alice's reduced state. Logarithms have base two, $S(\tau)=-\operatorname{tr}\tau\log\tau$ is the entropy of a density matrix, with $0\log0=0$, and $h(x)=-x\log x-(1-x)\log(1-x)$.
 
 For a mixed state $\omega$ of some pairs $E_F(\omega)$ is the least mean $\sum_ip_iE(\psi_i)$ over all mixtures $\omega=\sum_ip_i|\psi_i\rangle\langle\psi_i|$ of pure states, and
 $$
@@ -176,7 +176,7 @@ Let $\{(p^k_x,\psi^k_x)\}_x$ be an optimal preparation of $\rho_k^{\otimes N}$. 
 
 ::: pf
 
-$\varphi_k^{\otimes N}$ purifies $\rho_k^{\otimes N}$, and every preparation of a state is obtained by a measurement on its purifying system (Schrödinger; Hughston, Jozsa and Wootters). Explicitly the element for $x$ is the transpose of $p^k_x\,\tau^{-1/2}|\psi^k_x\rangle\langle\psi^k_x|\tau^{-1/2}$ with $\tau=\rho_k^{\otimes N}$. These add up to $1$.
+$\varphi_k^{\otimes N}$ purifies $\rho_k^{\otimes N}$, and every preparation of a state is obtained by a measurement on its purifying system (Schrödinger; Hughston, Jozsa and Wootters). A measurement is a set of positive matrices $M_x$ with sum $1$. Here $M_x$ is the transpose of $p^k_x\,\tau^{-1/2}|\psi^k_x\rangle\langle\psi^k_x|\tau^{-1/2}$ with $\tau=\rho_k^{\otimes N}$. The pairs are left in the state $\tau^{1/2}M_x^T\tau^{1/2}=p^k_x|\psi^k_x\rangle\langle\psi^k_x|$, not normalised. A finite optimal preparation exists because the entanglement is continuous ([rf-duality]{.node}, Statement 1(c)).
 
 :::
 :::
@@ -225,7 +225,7 @@ by the inequality of Araki and Lieb, $S(A'')\le S(A''A')+S(A')$. Mixing two stat
 
 ::: pf
 
-Insert $\langle1\rangle5$ and $\langle1\rangle4$ in @eq-bk-density-columns and use $\sum_yp^k_yE(\psi^k_y)=E_F(\rho_k^{\otimes N})$. This is @eq-bk-density-second with $\max_k\dim A_k$ in place of $d$. The entanglement of a pure state is also the entropy of Bob's part, so the same holds with $\max_k\dim B_k$. Take the smaller one. For the last claim divide by $N$ and let $N\to\infty$.
+Insert $\langle1\rangle5$ and $\langle1\rangle4$ in @eq-bk-density-columns and use $\sum_yp^k_yE(\psi^k_y)=E_F(\rho_k^{\otimes N})$. This is @eq-bk-density-second with $\max_k\dim A_k$ in place of $d$. The entanglement of a pure state is also the entropy of Bob's part, so the same holds with $\max_k\dim B_k$. Take the smaller one. For the last claim divide by $N$ and let $N\to\infty$ at fixed $t$.
 
 :::
 :::
@@ -358,7 +358,9 @@ The first sentence is Statements 3c and 1a. For the second let $\chi$ be pure wi
 
 ::: pf
 
-A vector $\chi$ of density $\sigma$ lies in $V^{\otimes n}$ if and only if $\sigma$ lives on $V$, because each one-pair state of $\chi$ is at most $n\sigma$. For such $\chi$ the mean of $H^{(1)}+\dots+H^{(n)}$ is $n\operatorname{tr}H\sigma$. So the condition on $H$ says that $\operatorname{tr}H\sigma\le E_*(\sigma)$ for all states $\sigma$ on $V$. By (a) the right side is $E_C(\sigma)$, and $\sigma=\rho$ gives "at least" in @eq-bk-density-dual. For "at most": $E_C$ is a finite convex function on the states on $V$ (Statement 1b), and $\rho$ is an interior point of this set, since it has full rank on $V$. So there is an affine function below $E_C$ that touches it at $\rho$. On states every affine function is of the form $\sigma\mapsto\operatorname{tr}H\sigma$.
+A vector $\chi$ of density $\sigma$ lies in $V^{\otimes n}$ if and only if $\sigma$ lives on $V$, because each one-pair state of $\chi$ is at most $n\sigma$. For such $\chi$ the mean of $H^{(1)}+\dots+H^{(n)}$ is $n\operatorname{tr}H\sigma$. So the condition on $H$ says that $\operatorname{tr}H\sigma\le E_*(\sigma)$ for all states $\sigma$ on $V$. By (a) the right side is $E_C(\sigma)$, and $\sigma=\rho$ gives "at least" in @eq-bk-density-dual. For "at most": $E_C$ is a finite convex function on the states on $V$ (Statement 1b), and $\rho$ is an interior point of this set, since it has full rank on $V$. So there is an affine function below $E_C$ that touches it at $\rho$, by the next paragraph. On states every affine function is of the form $\sigma\mapsto\operatorname{tr}H\sigma$, and this $H$ attains the maximum.
+
+The supporting plane. Let $F$ be $E_C$ on the states on $V$, $0\le F\le M$, and let $\mathcal C$ be the closure of the convex set of points $(\sigma,u)$ with $u\ge F(\sigma)$. Let the ball of radius $a$ around $\rho$, in the space of Hermitian matrices on $V$ of trace one, consist of states. For $\sigma=\rho+sv$ with $|v|=1$ and $0<s<a$, the state $\rho$ is the mixture of $\sigma$ and $\rho-av$ with weights $\frac a{a+s}$ and $\frac s{a+s}$. Convexity gives $F(\sigma)\ge F(\rho)-sM/a$. So the points $(\rho,F(\rho)-\eta)$, $\eta>0$, are not in $\mathcal C$. Separate each of them from $\mathcal C$ by a plane, with a unit normal, and let $\eta\to0$ along a sequence for which the normals converge. The limit is a plane through $(\rho,F(\rho))$ with $\mathcal C$ on one side. Its normal has a nonnegative $u$ component, because $u$ is not bounded above in $\mathcal C$. The component is not zero, because then the plane would bound the states on one side of $\rho$, and $\rho$ is an interior point. So the plane is the graph of an affine function.
 
 :::
 :::
@@ -392,6 +394,8 @@ Let $K$ be a finite-dimensional space. For every $n$ let $f_n\ge0$ be a function
 (h3) Let $\theta'$ arise from $\theta$ by replacing $m$ of the systems by fresh ones, independent of the rest and in any joint state. Then $h((1-\varepsilon)\theta+\varepsilon\theta')\le h(\theta)+\delta_m(\varepsilon)$. Here $\delta_m$ depends on $m$ but not on $n$ or $\theta$, and $\delta_m(\varepsilon)/\sqrt\varepsilon\to0$ as $\varepsilon\to0$.
 
 (h4) $f(\psi\otimes\psi')=f(\psi)+f(\psi')$, permutations of the systems do not change $f$, and $f$ is bounded on one system.
+
+A *block* of $m$ systems is $K^{\otimes m}$ with its given factors. On several blocks $h$ and $f$ are those of the underlying list of systems $K$. In Statements 3c and 4 the blocks have a common size. In Statement 4b, $G$ is a family of functions on the states of $K^{\otimes s}$, $s\ge1$, and it is extensive if $G(\omega)\ge n\,G(\bar\omega)$ for all $m,n\ge1$ and every state $\omega$ of $n$ blocks of size $m$, with $\bar\omega$ the average state of one block.
 
 Let $R_f(\omega)$ be the infimum of the mean cost over the finite preparations of $\omega$, and $C_f(\omega)=\lim_N\frac1NR_f(\omega^{\otimes N})$. Then Statements 1, 3 and 4 hold with $f,R_f,C_f$ in the place of $E,E_F,E_C$. In particular
 $$
@@ -428,25 +432,25 @@ Step $\langle1\rangle1$ of its proof does not mention the cost. In step $\langle
 
 ::: pf
 
-In the proof of Statement 3a the subtracted term is now $\frac nt\delta_m(ct^2)$. It tends to zero as $t\to0$ by (h3). The regrouping in Statement 3b uses groups of $n$ systems. The proofs of Statements 3c and 4 use only Statements 1 and 3 and the bound in (h4) for the extra systems. In Statement 4b the functions $G$ are now defined on the states of $K^{\otimes n}$ for all $n$.
+Take $N\to\infty$ at fixed $t$, then $t\to0$. In the proof of Statement 3a the subtracted term is now $\frac nt\delta_m(ct^2)$ for blocks of size $m$. It tends to zero as $t\to0$ by (h3). The regrouping in Statement 3b uses blocks of $n$ systems and only permutes the underlying systems. For the upper bound in Statement 4a fix $\eta>0$ and take a finite preparation of $\rho^{\otimes q}$ whose mean cost is at most $R_f(\rho^{\otimes q})+\eta$. The number of extra blocks stays bounded as $L\to\infty$, and each costs at most $m\sup f_1$. So the infimum is at most $\frac1q(R_f(\rho^{\otimes q})+\eta)$. Let $\eta\to0$ and take the infimum over $q$. The rest of the proofs uses only Statements 1 and 3. The argument for the supporting plane needs only a bounded convex function.
 
 :::
 :::
 :::
 
-*Sums of output entropies.* Let $\mathcal N_1,\dots,\mathcal N_J$ be channels from $K$ to matrices of sizes $d_1,\dots,d_J$, and $w_j\ge0$. Take $h(\omega)=\sum_jw_j\,S(\mathcal N_j^{\otimes n}(\omega))$. The four properties hold with $\delta_m(\varepsilon)=\sum_jw_j\bigl(h(\varepsilon)+2\varepsilon m\log d_j\bigr)$, where $h(\varepsilon)$ is the binary entropy, by the argument of Statement 2, step $\langle1\rangle5$, for each output. The channel $\operatorname{tr}_B$ gives the entanglement. Three parties with the cost $S(A)+S(B)+S(C)$ are covered. If $\mathcal N$ removes all off-diagonal matrix elements in a fixed basis, $f$ is the entropy of the squared amplitudes and $R_f$ is called the coherence of formation. For a single channel with the isometry $U$ into output and environment, $C_f(\rho)=E_C(U\rho U^\dagger)$, and Statement 5 is only Statement 4 on the range of $U$. For several channels we do not see such a reduction.
+*Sums of output entropies.* Let $\mathcal N_1,\dots,\mathcal N_J$ be channels from $K$ to matrices of sizes $d_1,\dots,d_J$, and $w_j\ge0$. Take $h(\omega)=\sum_jw_j\,S(\mathcal N_j^{\otimes n}(\omega))$. The four properties hold with $\delta_m(\varepsilon)=\sum_jw_j\bigl(h(\varepsilon)+2\varepsilon m\log d_j\bigr)$, where $h(\varepsilon)$ is the binary entropy, by the argument of Statement 2, step $\langle1\rangle5$, for each output. The channel $\operatorname{tr}_B$ gives the entanglement. Three parties with the cost $S(A)+S(B)+S(C)$ are covered. If $\mathcal N$ removes all off-diagonal matrix elements in a fixed basis, $f$ is the entropy of the squared amplitudes and $R_f$ is called the coherence of formation. For a single channel with the isometry $U$ into output and environment, $C_f(\rho)=E_C(U\rho U^\dagger)$, and Statement 5 follows from Statements 1, 3 and 4 on the range of $U$. For several channels we do not see such a reduction.
 
 *Least entropies.* Measure every system in a basis of its own and let $h(\omega)$ be the least entropy of the outcomes over all choices of the $n$ bases. A minimum of concave functions is concave. (h2) and (h4) hold because the bases are chosen system by system, and (h3) holds with the bases that are best for $\theta$.
 
-*Where it stops.* The logarithm of the rank of Alice's state satisfies (h1), (h2) and (h4), but not (h3). An admixture of any weight $\varepsilon>0$ can double the rank. This is the cost of exact preparation, and there the analogous statement fails (Ganardi, arXiv:2605.04879, Propositions 1 and 2, for the exact cost, in which the most expensive member of a preparation counts and not the mean).
+*Where it stops.* The logarithm of the rank of Alice's state satisfies (h1), (h2) and (h4), but not (h3). Replacing Alice's state $|0\rangle$ by $|1\rangle$ with probability $\varepsilon$ raises it by one bit for every $0<\varepsilon<1$. The cost of exact preparation charges the most expensive member of a preparation by this logarithm, per copy and in the limit of many copies. There the analogous statement fails (Ganardi, arXiv:2605.04879, Propositions 1 and 2 and Eq. (12)). An example is $\rho^*=\frac12(|\Phi\rangle\langle\Phi|+|22\rangle\langle22|)$ with $\Phi=(|00\rangle+|11\rangle)/\sqrt2$. If Alice and Bob project every pair on the levels $0,1$, a preparation of $\rho^{*\otimes n}$ becomes one of $\Phi^{\otimes n}$, and no Schmidt rank goes up. So some member has Schmidt rank at least $2^n$, and the exact cost is one bit per copy. But $\Phi\otimes|22\rangle$ is a pure state of two pairs with density $\rho^*$ and Schmidt rank two, half a bit per pair. For other costs that fail, among them the Rényi entropies of every order except one, see the unreviewed notes `explore/density-attack/attack.md`.
 
-*Relation to print.* Mazzola, Renner and Sutter, Theorem 2.2, prove (b) for every regularised measure that is convex, monotone under local operations and classical messages, subadditive, equal to $\log D$ on a maximally entangled state of Schmidt rank $D$, and continuous in a strong local sense (their Assumptions 1 to 3). Among their examples (Example 2.1) are the relative entropy of entanglement and a squashed entanglement, which are not given as roofs. Conversely a sum over several channels, or an entropy sum for three parties, is in general not an entanglement measure of two parties. So neither statement contains the other. We did not find Statement 5 in print.
+*Relation to print.* Mazzola, Renner and Sutter, Theorem 2.2, prove (b) for every regularised measure that is convex, monotone under local operations and classical messages, subadditive, equal to $\log D$ on a maximally entangled state of Schmidt rank $D$, and continuous in a strong local sense (their Assumptions 1 to 3). Among their examples (Example 2.1) are the relative entropy of entanglement and the classical squashed entanglement, which are not given as roofs. Their assumptions are on the measure before the limit of many copies. Conversely a sum over several channels, or an entropy sum for three parties, is in general not an entanglement measure of two parties. So neither statement contains the other. We did not find Statement 5 in print.
 
-*Classical capacity.* This is Schmitt's Theorem 2.1, also Corollary 10 of Lami and others. For a channel $\mathcal N$ with isometry $U$ consider all ensembles of pure inputs for $n$ uses whose average state has density $\rho$. The Holevo quantity of such an ensemble is the entropy of the mean output minus the mean output entropy. Subadditivity and concavity bound the first term by $n\,S(\mathcal N(\rho))$. Statement 4 and convexity bound the second from below by $n\,E_C(U\rho U^\dagger)$. The value $S(\mathcal N(\rho))-E_C(U\rho U^\dagger)$ per use is approached by ensembles with average $\rho^{\otimes n}$. So the best rate at a prescribed average input is this number, and the capacity is its maximum over $\rho$.
+*Classical capacity.* This is Schmitt's Theorem 2.1, also Corollary 10 of Lami and others. For a channel $\mathcal N$ with isometry $U$ consider all ensembles of pure inputs for $n$ uses whose average state has density $\rho$. The Holevo quantity of such an ensemble is the entropy of the mean output minus the mean output entropy. Subadditivity and concavity bound the first term by $n\,S(\mathcal N(\rho))$. Statement 4 and convexity bound the second from below by $n\,E_C(U\rho U^\dagger)$. The value $S(\mathcal N(\rho))-E_C(U\rho U^\dagger)$ per use is approached by ensembles with average $\rho^{\otimes n}$. So this number is the best Holevo quantity per use, in the limit of many uses, at a prescribed average input. By the coding theorem of Holevo, Schumacher and Westmoreland the capacity is its maximum over $\rho$.
 
 ## On the circle
 
-Let the support be the span of $|00\rangle$ and $|11\rangle$. A state $\rho$ on it is a point $(x,z)$ of the disc for real $\rho$, with $x=2\rho_{01}$. Then $E_F(\rho)=F(|x|)$ with $F(s)=h\bigl(\frac{1+\sqrt{1-s^2}}2\bigr)$, and $E_F$ is additive on this span ([rb-formation]{.node}, after Vidal, Dür and Cirac), so $E_C(\rho)=F(|x|)$.
+Let the support be the span of $|00\rangle$ and $|11\rangle$. A state $\rho$ on it is a point $(x,z)$ of the disc for real $\rho$, with $x=2\rho_{01}$. Then $E_F(\rho)=F(|x|)$ with $F(s)=h\bigl(\frac{1+\sqrt{1-s^2}}2\bigr)$, and $E_F$ is additive on this span ([rb-formation]{.node}, Statement 4, after Vidal, Dür and Cirac), so $E_C(\rho)=F(|x|)$.
 
 A pure state of $n$ pairs is $\chi=\sum_wc_w|w\rangle|w\rangle$ over the words $w\in\{0,1\}^n$, and $E(\chi)$ is the entropy $H(|c|^2)$ of the probabilities $|c_w|^2$. For real $c_w$ the coordinate $x$ of its density is
 $$
@@ -483,7 +487,7 @@ Every factor is an end of the chord.
 
 ::: pf
 
-$F$ is strictly convex and strictly increasing, and $\frac1n\sum_kc_k=x/2$. Equality in $\frac1n\sum_kF(2|c_k|)\ge F(\frac1n\sum_k2|c_k|)\ge F(|x|)$ forces all $|c_k|$ to be equal and $\frac1n\sum_k|c_k|=|\frac1n\sum_kc_k|$. So $c_k=x/2$ for every $k$. A unit vector of $V$ with this entry has $x$ as its first coordinate, a vanishing imaginary part, and so $z=\pm\sqrt{1-x^2}$.
+$F$ is strictly convex and strictly increasing, and $\frac1n\sum_kc_k=x/2$. Equality in $\frac1n\sum_kF(2|c_k|)\ge F(\frac1n\sum_k2|c_k|)\ge F(|x|)$ forces all $|c_k|$ to be equal and $\frac1n\sum_k|c_k|=|\frac1n\sum_kc_k|$. So $c_k=x/2$ for every $k$. For $x=0$ this says that all $c_k$ vanish, and the ends are $|00\rangle$ and $|11\rangle$. A unit vector of $V$ with this entry has $x$ as its first coordinate, a vanishing imaginary part, and so $z=\pm\sqrt{1-x^2}$.
 
 :::
 :::
@@ -502,7 +506,7 @@ Conversely a product of $j$ upper and $n-j$ lower ends has entanglement $n\,F(|x
 
 We think that @eq-bk-density-pure is. It defines the cost of a mixed state by pure states and a linear constraint, as the roof does, with a pure state of many pairs in the place of an ensemble. The formula has no copies and no error to be sent to zero. The universal property says the same without any limit. The form printed by the five groups, Statement 3b, is stronger for unequal pairs and is the one to use when the pairs have different tasks. The proof has one idea and three elementary inequalities for the entropy.
 
-Statement 3b is not the additivity $E_C(\rho_1\otimes\rho_2)=E_C(\rho_1)+E_C(\rho_2)$. For different states that is reported to fail (J. Wang, arXiv:2612.01377, Theorem 1, a preprint whose proof we have not checked).
+Statement 3b is not the additivity $E_C(\rho_1\otimes\rho_2)=E_C(\rho_1)+E_C(\rho_2)$. For different states that is reported to fail (J. Wang, hexagon:2612.01377, Theorem 1, a preprint whose proof we have not checked).
 
 :::
 
@@ -510,13 +514,13 @@ Statement 3b is not the additivity $E_C(\rho_1\otimes\rho_2)=E_C(\rho_1)+E_C(\rh
 
 The vanishing error matters, see the end of the section on other costs. The theorem does not hold for every additive entanglement measure: Wyderka and others, Eq. (8), give two pairs whose logarithmic negativity is $1$, while the two one-pair values add up to $2\log\frac32$.
 
-There is no rate. The bound @eq-bk-density-limit is used only for $t\to0$, and $c$ grows like a power of the inverse of the smallest eigenvalue of $R$.
+There is no rate. The bound @eq-bk-density-limit is used only for $t\to0$, and $c\le2\lambda^{-3}$ with $\lambda$ the smallest nonzero eigenvalue of $R$. Indeed $c=\operatorname{tr}X^\dagger X$ for $X=R^{-1/2}\Delta R^{-1}$, and $\operatorname{tr}\Delta^2\le\operatorname{tr}\omega^2+\operatorname{tr}R^2\le2$.
 
 :::
 
 ## Checked how
 
-By hand, every step, against Schmitt's text (his Lemma 1.2, Eqs. (6) to (29), and the proof of Theorem 1.1). A second reader, Claude Opus 5.6, went through the same proof independently for `reviews/book-density.md` and found no error. We did not check the proofs of the other four preprints. No reviewer has seen this node yet.
+By hand, every step, against Schmitt's text (his Lemma 1.2, Eqs. (6) to (29), and the proof of Theorem 1.1). A second reader, Claude Opus 5.6, went through the same proof independently for `reviews/book-density.md` and found no error. We did not check the proofs of the other four preprints. Review round 1 (`reviews/bk-density.md`, GPT-6.2 Sol) found no blocker and three major issues: the conventions for blocks in Statement 5, the supporting plane in Statement 4c, and the domain of the checking script. They are repaired here. No reviewer has seen the repairs.
 
 Numerically by `src/bk-density/check.py`, which writes `runs/bk-density/check.json` (floating point, seed 20261222). Command: `bin/light -- .venv/bin/python src/bk-density/check.py`.
 
@@ -530,4 +534,4 @@ Numerically by `src/bk-density/check.py`, which writes `runs/bk-density/check.js
 | the inequality @eq-bk-density-circle | 4000 random $c$ for each $n\le7$ | $H(\lvert c\rvert^2)-nF(\lvert x\rvert)\ge-4.6\cdot10^{-15}$ |
 | equality at products of chord ends | $n\le7$, 15 chords, all proportions | to $3.6\cdot10^{-15}$ |
 
-The tests `test/bk-density/` (`bin/light -- .venv/bin/pytest test/bk-density`) compare the code with exact values and check that it refuses input outside its domain. No example with $E_C<E_F$ was computed. The limit $N\to\infty$ was not tested.
+The tests `test/bk-density/` (`bin/light -- .venv/bin/pytest test/bk-density`) compare the code with exact values and with an independent partial trace. They check that it refuses input of the wrong shape, trace or sign, of deficient rank, and with a step $t$ that is too long or not positive. No example with $E_C<E_F$ was computed. The limit $N\to\infty$ was not tested.

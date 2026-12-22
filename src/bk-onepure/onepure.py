@@ -8,12 +8,14 @@ Vectors of n pairs have axes A1 B1 A2 B2 ... ; a coefficient matrix has Alice's 
 """
 import json
 import subprocess
+from fractions import Fraction
 from pathlib import Path
 
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[2]
-TOL = 1e-9
+TOL = 1e-9        # tolerance for traces, norms and positivity
+ZERO = 1e-13      # eigenvalues below this (relative to the trace) count as zero; between ZERO and TOL a rank is refused
 
 
 def entropy(p):
@@ -69,7 +71,7 @@ def unit_projectors(G, s):
     mu, e = np.linalg.eigh((G + G.conj().T) / 2)
     if mu[0] < -TOL * s:
         raise ValueError("matrix not positive")
-    keep = mu > TOL * s
+    keep = mu > ZERO * s
     if keep.sum() > s:
         raise ValueError("rank exceeds the number of projectors")
     mu, e = mu[keep], e[:, keep]
@@ -79,9 +81,15 @@ def unit_projectors(G, s):
 
 def one_pure_state(p, chis, a, b, m, N, R=None):
     """The product state of Statement 2. chis: unit vectors of m pairs, weights p > 0.
-    Returns the counts of the blocks, the extra one-pair vectors (columns) and the bookkeeping."""
+    Returns the counts of the blocks, the extra one-pair vectors (columns) and the bookkeeping.
+    The weights are divided by their sum and the counts floor(p_i N) are taken in exact rational arithmetic.
+    Refused: a density with an eigenvalue between ZERO and TOL, whose rank double precision does not settle."""
     p = np.asarray(p, float)
     D = a * b
+    if p.ndim != 1 or len(p) != len(chis) or not np.isfinite(p).all():
+        raise ValueError("needs one finite weight for each member")
+    if not all(isinstance(k, (int, np.integer)) for k in (m, N)) or not (R is None or isinstance(R, (int, np.integer))):
+        raise ValueError("m, N and R must be integers")
     if (p <= 0).any() or abs(p.sum() - 1) > TOL:
         raise ValueError("weights must be positive with sum one")
     if any(abs(np.vdot(x, x).real - 1) > TOL for x in chis):
@@ -91,13 +99,17 @@ def one_pure_state(p, chis, a, b, m, N, R=None):
     rhos = [density(x, D, m) for x in chis]
     rho = sum(q * x for q, x in zip(p, rhos))
     lam = np.linalg.eigvalsh(rho)
+    if ((lam > ZERO) & (lam < TOL)).any():
+        raise ValueError("rank of the density not resolved")
     r = int((lam > TOL).sum())
     R = r if R is None else R
     if R < r:
         raise ValueError("R must be at least the rank of the density")
-    counts = np.floor(p * N + 1e-12).astype(int)
+    exact = [Fraction(float(q)) for q in p]
+    exact = [q * int(N) / sum(exact) for q in exact]
+    counts = np.array([q.numerator // q.denominator for q in exact])
     t = m * (N - int(counts.sum()))
-    rem = m * sum((q * N - c) * x for q, c, x in zip(p, counts, rhos))
+    rem = m * sum(float(q - int(c)) * x for q, c, x in zip(exact, counts, rhos))
     extra = unit_projectors(rem + R * rho, t + R)
     cost_mean = sum(q * cost(coefficient_matrix(x, a, b, m)) for q, x in zip(p, chis))
     E = sum(c * cost(coefficient_matrix(x, a, b, m)) for c, x in zip(counts, chis))

@@ -145,3 +145,21 @@ def test_stored_run():
     assert z["construction"]["wrong_count"] == 0 and z["construction"]["density_error"] < 1e-13
     assert z["gradient"]["product_rule_error"] < 1e-11
     assert min(v["least_E_minus_sum"] for v in z["house"]["by_pairs"].values()) > -1e-12
+
+
+def test_counts_are_exact_floors():
+    # Found by the reviewer: a floor with an upward bias of 1e-12 returned [1, 1] here.
+    x = [np.array([1., 0, 0, 0]), np.array([0., 0, 0, 1])]
+    z = op.one_pure_state([0.5 - 2.0**-43, 0.5 + 2.0**-43], x, 2, 2, 1, 2)
+    assert list(z["counts"]) == [0, 1] and z["t"] == 1 and z["pairs"] == 4
+    np.testing.assert_allclose(z["density"], z["rho"], atol=1e-14)
+    # three equal weights: exact normalisation gives one block each
+    z = op.one_pure_state([1/3, 1/3, 1/3], [x[0], x[1], np.array([0., 1, 0, 0])], 2, 2, 1, 3)
+    assert list(z["counts"]) == [1, 1, 1] and z["t"] == 0
+
+
+def test_refuses_mismatch_and_unresolved_rank():
+    x = [np.array([1., 0, 0, 0]), np.array([0., 0, 0, 1])]
+    for p, N, m in (([1.], 2, 1), ([1 - 2.0**-32, 2.0**-32], 2, 1), ([.5, .5], 2.5, 1), ([np.nan, 1.], 2, 1)):
+        with pytest.raises(ValueError):
+            op.one_pure_state(p, x, 2, 2, m, N)
