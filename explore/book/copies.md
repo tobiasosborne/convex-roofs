@@ -18,13 +18,15 @@ and for unit vectors `grad F(psi⊗phi) = grad F(psi)⊗phi + psi⊗grad F(phi)`
 
 *If the costs are equal, no pure state is cheaper.* Now `E_F(rho^{⊗n}) = n E_F(rho)` for all `n`. Let `H` on `V` and `M` on `V^{⊗n}`
 be best quadratic forms below `F` for `rho` and `rho^{⊗n}`; they exist, since these states have full rank there. Let `Psi_1, ..., Psi_n` be independent
-optimal unit vectors for `rho`. Then `Psi_1⊗...⊗Psi_n` is optimal for `rho^{⊗n}`, so `F - M >= 0` vanishes there, and so does its gradient:
-`M(Psi_1⊗...⊗Psi_n) = (1/2) grad F = (H_1 + ... + H_n)(Psi_1⊗...⊗Psi_n)`, with `H_k` the form `H` on pair `k`. The values of `Psi` span `V`,
+optimal unit vectors for `rho`. Then `Psi_1⊗...⊗Psi_n` is optimal for `rho^{⊗n}`, so `F - M`, which is nonnegative on `V^{⊗n}`, vanishes there, and so does its gradient along `V^{⊗n}`. Let `P` be the projector on `V`. For one pair this says
+`H Psi = (1/2) P grad F(Psi)`, and for `n` pairs `M(Psi_1⊗...⊗Psi_n) = (1/2) P^{⊗n} grad F(Psi_1⊗...⊗Psi_n)`. By the rule for products, and since `P Psi_k = Psi_k`, the right side is
+`(H_1 + ... + H_n)(Psi_1⊗...⊗Psi_n)`, with `H_k` the form `H` on pair `k`. The values of `Psi` span `V`,
 so `M = H_1 + ... + H_n`. If `chi` has density `rho`, all its reduced states live on `V`, and `E(chi) >= <M>_chi = n tr H rho = n E_F(rho)`.
+This used additivity only at this `n`: a pure state of `n` pairs of density `rho` below `n E_F(rho)` already shows `E_F(rho^{⊗n}) < n E_F(rho)`.
+The converse changes the number of pairs, from `m` to `mN + r`.
 
-*If copies are cheaper, some pure state is.* Take `m` with `E_F(rho^{⊗m}) < m E_F(rho)` and an optimal preparation, `chi_i` with probability `p_i`
-and density `rho_i`. For large `N` take `floor(p_i N)` blocks in the state `chi_i`. Their one-pair states add up to `m N rho - D`, where
-`D = m sum_i (p_i N - floor(p_i N)) rho_i >= 0` has bounded integer trace `t`. The matrix `D + r rho` has rank at most `r` and trace `t + r`, so it is a sum of
+*If copies are cheaper, some pure state is.* Take `m` with `E_F(rho^{⊗m}) < m E_F(rho)` and an optimal preparation with finitely many members (Carathéodory), `chi_i` with probability `p_i > 0` and density `rho_i`; `rho_i` lives on `V`, since `p_i rho_i <= rho`. For large `N` take `floor(p_i N)` blocks in the state `chi_i`. Their one-pair states add up to `m N rho - D`, where
+`D = m sum_i (p_i N - floor(p_i N)) rho_i >= 0` has bounded integer trace `t`. The matrix `D + r rho` is positive, has rank at most `r <= t + r` and trace `t + r`, so it is a sum of
 `t + r` projectors on unit vectors of `V` (Schur and Horn). Put `t + r` further pairs in these pure states. The product of everything is a pure state of
 `m N + r` pairs with density exactly `rho` and entanglement at most `N E_F(rho^{⊗m}) + (t + r) log d`, below `(m N + r) E_F(rho)` for large `N`. QED
 
@@ -44,18 +46,20 @@ or complex, symmetric or not, with average Bloch vector `(x, z)` in the disc has
 
 **Sharp.** Let `E_*(rho)` be the infimum of `E(chi)/n` over all `n` and all pure `chi` of density `rho`. The second half of the proof gives `E_* <= E_C <= E_F`, and the theorem says that
 `E_* < E_F` exactly when `E_C < E_F`. The sizes of the two savings are not compared: whether `E_* < E_C` can happen is open. "Pure" is not needed: when the costs are equal, `E_F >= n E_F(rho)` also
-for mixed states of `n` pairs of density `rho`, by averaging `<M>`. The theorem is not empty: states with `E_C < E_F` exist (Hastings, through Shor's equivalence; recalled, not checked).
+for mixed states of `n` pairs of density `rho`, by averaging `<M>`. The theorem is not empty. Hastings' counterexample and Shor's equivalence give states with `E_F(rho_1⊗rho_2) < E_F(rho_1) + E_F(rho_2)`. For the
+flagged mixture `rho = (rho_1⊕rho_2)/2` this gives `E_F(rho⊗rho) < 2 E_F(rho)` (Fukuda and Wolf, arXiv:0704.1092, Proposition 4 and Eq. (27)), so `E_C(rho) < E_F(rho)`.
 
-**Known before.** The first half is not new in substance: additivity at a product gives the sum of the planes (Pomeransky, quant-ph/0305056, as used in the accepted
-`mc-ladder`, Statement 3a, which has the criterion "`sum H_k <= E` on `V^{⊗n}`" at fixed `rho` and `n`; for the proof by differentiability see there). Universal additivity and universal strong
-superadditivity are equivalent (same paper, abstract opened; Audenaert and Braunstein, quant-ph/0303045). What I did not find in this repo is the second half, and so the
-form "one pure state with the right density". No literature search was made.
+**Known before.** The first half is Pomeransky's theorem (quant-ph/0305056, Section IV, Eqs. (33)-(34), with (46) for the sum of the planes): if `E_F` is additive at
+`rho_1⊗rho_2`, it is strongly superadditive at every state with these two reduced states. Here it is used for `n` pairs, and with the average of the reduced states in place of each of them.
+Holevo and Shirokov have a related equivalence for two fixed channels (quant-ph/0306196, Theorem 1), and Shirokov one at two fixed average states (quant-ph/0308168, Theorem 2).
+There the comparison is with mixtures. For mixtures the converse is immediate, because `rho^{⊗n}` is itself a state of density `rho`. What we did not find in print is that a single pure state suffices.
 
 **Checked how.** `scratch/book-copies/density.py` (floating point): the gradient rule holds to `1e-15`, with a factor of low Schmidt rank. For 8 random full-rank
 two-qubit `rho`, `H` the slope of Wootters' formula, the least `E(chi) - <H_1 + H_2>` over pure states of two pairs (40 starts) is zero within `2e-9`.
 This only tests the first half in a case where nothing is saved. A first run with nearly singular `rho` gave a wrong `H` by finite differences (it already failed for one pair)
 and was replaced. `more.py`: on span{|00>,|11>}, 4000 pure states of 2 to 6 pairs, never below `n E(s)` beyond rounding, `s` twice the off-diagonal entry of the density; the
-remainder `D` is positive and the density comes out exact. No example with a saving was computed.
+remainder `D` is positive and the density comes out exact. No example with a saving was computed. For two qubits additivity is claimed as a theorem
+by Dong et al. (arXiv:2611.40180, Theorem 1 and Eq. (6), a preprint), so no saving can be expected there.
 
 ## 2. Flat preparations
 
@@ -121,6 +125,7 @@ matrix, so `E(Phi) <= x E(psi) + 3`: the block has two Schmidt probabilities of 
   `E_F(rho^{⊗n}) = tr H_n rho^{⊗n} = n E_F(rho)` at once. (`proved here`.) The budget `4 tr H_n^2 rho^{⊗n}` is then `4 n Var + 4 n^2 E_F^2`, `Var` the variance of `H` in `rho`. True, and only a corollary; Section 1 is its better form.
 
 ## Loose ends
-- Is `E_* = E_C`, that is, does the density alone fix the asymptotic cost also when additivity fails? Not known to me.
+- Is `E_* = E_C`, that is, does the density alone fix the asymptotic cost also when additivity fails? Not known to me. At fixed `rho` this holds exactly when
+  `E_C(omega) >= n E_C(rho)` for all states `omega` of `n` pairs with density `rho` (`reviews/book-copies.md`).
 - The size of `c_n - E_F(rho^{⊗n})`: bounded in the example above, at most of order `sqrt(n ln n)` when `E_F` is additive at `rho`.
 - Not examined: seed (d), a constant for the continuity of `E_C` by exchanging one copy at a time (the gradient bound for `n` pairs gives only `n log d` per step, so it needs another idea), and seed (e).

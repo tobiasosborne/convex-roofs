@@ -3,14 +3,14 @@ title: "Short proofs about convex roofs"
 subtitle: "One definition and a dozen theorems, with short proofs"
 pagetitle: "Short proofs about roofs"
 docnumber: "CR 11"
-version: "0.5"
+version: "0.6"
 date: "2026-12-22 (notes; nothing here is accepted)"
 ---
 
 A mixed state can be prepared by drawing pure states at random, in many ways. If each pure state has a
 cost, the *convex roof* is the least average cost over all preparations. This document collects the
 shortest proofs we found about it in one afternoon. They were written by Claude Opus 5.6 and
-refereed twice by another copy of the same model (`reviews/book-notes.md`, `reviews/book-notes-r2.md`; the corrections are applied). **No node of the project depends on them and none is accepted.** A first literature search of one hour
+refereed twice by another copy of the same model (`reviews/book-notes.md`, `reviews/book-notes-r2.md`; the corrections are applied). Section 7 had its own referee (`reviews/book-copies.md`). The paragraphs *Chords* and *Two bosons on a qubit* in Section 3 came last and have no referee's report. **No node of the project depends on them and none is accepted.** A first literature search of one hour
 (`prior-work-A.md`, `prior-work-B.md`) found several of them in print, and we say so at each place. "Not found" below means not
 found in that search. The
 details, the numerical tests and the failed attempts are in the topic files of `explore/book/`.
@@ -126,6 +126,18 @@ vectors, are a closed convex set, since these preparations form a compact set. I
 $A\mapsto\langle\bar A^2\rangle_G$ were outside, a linear functional would separate it. That functional is bounded below on the
 nonnegative forms, so it is nonnegative there and has the form $q\mapsto\sum_kq(A_k)$. This contradicts the theorem for $\sum_k\langle A_k\rangle^2$. ∎
 
+**Chords.** On a qubit one can write this ensemble down, and the inequality becomes an equality. *Let $G$ be a state of $N$ bosons on a qubit whose
+density $\rho$ has Bloch vector $r$, $|r|<1$. There is one preparation $\Psi$ of $\rho$ with*
+$$\operatorname{Var}_G(\bar A)=\Bigl(1+\frac{2}{N(1-|r|^2)}\Bigr)\operatorname{Var}\langle A\rangle_\Psi\quad\text{for all }A\text{ at once.}$$
+
+*Proof.* Let $C$ be the covariance matrix of the averaged Pauli matrices $\bar X,\bar Y,\bar Z$ in $G$. The total spin is $N/2$, so
+$\bar X^2+\bar Y^2+\bar Z^2=1+2/N$ and $\operatorname{tr}C=1-|r|^2+2/N$. Draw a random line through $r$, along an eigenvector of $C$ with probability eigenvalue over trace. It
+meets the sphere in two points. Go to one of them, with the probabilities that have mean $r$. The variance along the line is the product of the two segments of the
+chord, and that is $1-|r|^2$ for every chord through $r$ (Euclid). So the ensemble has covariance matrix $(1-|r|^2)\,C/\operatorname{tr}C$. ∎
+
+*Two bosons on a qubit.* For $N=2$ there is one preparation with $\mathbb E\,\varphi(\langle A\rangle_\Psi)\le\langle\varphi(\bar A)\rangle_G$ for all $A$ and
+all $\varphi$ for which $\varphi$ and $\varphi''$ are convex, for example $x^4$ and $e^x$ (`ensemble.md`, Theorem 2). By the next theorem this cannot hold for every $N$.
+
 **Only squares.** *Let $\varphi$ be convex on the line and grow at most exponentially. Suppose no bosons, in any number, get below the roof
 of $\sum_k\varphi(\langle A_k\rangle)$ when $\langle\bar A_k^2\rangle$ is replaced by $\langle\varphi(\bar A_k)\rangle$, for all finite families of
 qubit observables. Then $\varphi$ is a polynomial of degree at most two.*
@@ -144,7 +156,7 @@ $(|y_+\rangle^{\otimes N}+|y_-\rangle^{\otimes N})/\sqrt2$, $N\ge3$, has density
 roof over complex amplitudes.
 
 *Known.* The nearest condensate is the idea of Jeronimo, Wu and Xu (arXiv:2608.02590). The rotation in step 2 replaces their
-estimate. We did not find the second inequality in print. For *One ensemble* and *Only squares* no search was made.
+estimate. We did not find the second inequality in print. For *One ensemble*, *Chords* and *Only squares* no search was made.
 
 ## Coins
 
@@ -234,8 +246,6 @@ entropy. From it we infer one for $E_F$ with $2\log_2m$ in place of our constant
 
 ## One pure state decides
 
-(This section was added last and has not been refereed yet.)
-
 The *entanglement cost* is $E_C(\rho)=\lim_n\frac1nE_F(\rho^{\otimes n})$, which is also the infimum over $n$. It can be smaller than $E_F$
 (Hastings). The *density* of a state of $n$ pairs is the average of its $n$ one-pair reduced states.
 
@@ -248,14 +258,14 @@ On the left are mixtures that reproduce all of $\rho^{\otimes n}$, for $n\to\inf
 
 *If the costs are equal, no pure state is cheaper.* Now $E_F(\rho^{\otimes n})=n\,E_F(\rho)$ for all $n$. Let $H$ on $V$ and $M$ on $V^{\otimes n}$
 be the best quadratic forms below $F$ for $\rho$ and $\rho^{\otimes n}$. A product of $n$ independent optimal vectors for $\rho$ is optimal for
-$\rho^{\otimes n}$, so $F-M\ge0$ vanishes there together with its gradient. For unit vectors
-$\nabla F(\psi\otimes\varphi)=\nabla F(\psi)\otimes\varphi+\psi\otimes\nabla F(\varphi)$, so $M$ and $\sum_kH_k$ agree on these products, which span
-$V^{\otimes n}$. Hence $M=\sum_kH_k$. If $\chi$ has density $\rho$, then $E(\chi)\ge\langle M\rangle_\chi=n\operatorname{tr}H\rho=n\,E_F(\rho)$.
+$\rho^{\otimes n}$, so $F-M\ge0$ vanishes there together with its gradient along $V^{\otimes n}$. For unit vectors
+$\nabla F(\psi\otimes\varphi)=\nabla F(\psi)\otimes\varphi+\psi\otimes\nabla F(\varphi)$, and the factors lie in $V$. Projecting on $V^{\otimes n}$, we see
+that $M$ and $\sum_kH_k$ agree on these products, which span $V^{\otimes n}$. Hence $M=\sum_kH_k$. If $\chi$ has density $\rho$, then $E(\chi)\ge\langle M\rangle_\chi=n\operatorname{tr}H\rho=n\,E_F(\rho)$.
 
-*If copies are cheaper, some pure state is.* Let $E_F(\rho^{\otimes m})<m\,E_F(\rho)$, with an optimal preparation by states $\chi_i$ of
-probability $p_i$ and density $\rho_i$. For large $N$ take $\lfloor p_iN\rfloor$ blocks in the state $\chi_i$. Their one-pair states add up to
-$mN\rho-D$, where $D\ge0$ has an integer trace $t$ that stays bounded. With $r$ the rank of $\rho$, the matrix $D+r\rho$ is a sum of $t+r$
-projectors on unit vectors. Put $t+r$ further pairs in these states. The product of everything is a pure state of $mN+r$ pairs with density
+*If copies are cheaper, some pure state is.* Let $E_F(\rho^{\otimes m})<m\,E_F(\rho)$, with an optimal preparation by finitely many
+states $\chi_i$ of probability $p_i$ and density $\rho_i$, which lives on $V$. For large $N$ take $\lfloor p_iN\rfloor$ blocks in the state $\chi_i$. Their one-pair states add up to
+$mN\rho-D$, where $D\ge0$ has an integer trace $t$ that stays bounded. With $r$ the rank of $\rho$, the matrix $D+r\rho$ is positive,
+with rank at most $t+r$ and trace $t+r$, so it is a sum of $t+r$ projectors on unit vectors (Schur and Horn). Put $t+r$ further pairs in these states. The product of everything is a pure state of $mN+r$ pairs with density
 exactly $\rho$, and its entanglement is at most $N\,E_F(\rho^{\otimes m})$ plus a constant. ∎
 
 *The idea.* Where formation is additive, the supporting plane for $n$ pairs is the sum of the one-pair planes, and a sum of one-pair observables
@@ -265,8 +275,12 @@ of the same density has lower energy.
 *Consequence.* A pure state that is symmetric under exchange of its $n$ pairs has entanglement at least $n\,E_F(\rho)-O(\log n)$ for $\rho$ of full rank, and
 $n\,E_F(\rho)-o(n)$ always (`formation.md`). So when additivity fails, states of density $\rho$ that save a fixed amount per pair are never symmetric for large $n$.
 
-*Known.* The first half is in substance Pomeransky's (quant-ph/0305056), as in the accepted node `mc-ladder`, Statement 3a. The second half and the
-statement at a fixed $\rho$ are being checked against the literature.
+*Not empty.* Hastings and Shor give two states whose formation is not additive, and a locally flagged mixture of the two is one state with
+$E_C<E_F$ (Fukuda and Wolf, arXiv:0704.1092, Proposition 4). How large $n$ must be is not controlled.
+
+*Known.* The first half is Pomeransky's theorem (quant-ph/0305056, Section IV). In the second half the content is the word *pure*: the
+mixture $\rho^{\otimes n}$ is itself a state of density $\rho$. The closest in form is Shirokov (quant-ph/0308168, Theorem 2), with ensembles in place of one
+pure state. We did not find the statement in print, in a dozen searches (`reviews/book-copies.md`, which also refereed the proof).
 
 ## Inscribed discs and four vertices
 
@@ -342,8 +356,9 @@ version.
 
 ## Open
 
-- In Section 3, which convex functions work at a fixed number of bosons, and how large is the error for the others?
+- In Section 3, which convex functions work at a fixed number $N\ge3$ of bosons, and how large is the error for the others? Is there a construction like the chords in
+  dimension three and more?
 - Let $E_*(\rho)$ be the least entanglement per pair of pure states with density $\rho$. Then $E_*\le E_C\le E_F$, and $E_*<E_F$ exactly when $E_C<E_F$.
-  Is $E_*=E_C$?
+  Is $E_*=E_C$? This holds exactly when $E_C(\omega)\ge n\,E_C(\rho)$ for every state $\omega$ of $n$ pairs with density $\rho$.
 - Section 2 with $r$ states: known for $r=2$; a sketch for $r=3$; no counterexample in 130 random cases.
 - Prior work: Crabb and Jaworowski (2009) for Section 2; one search only for the slope formula of Section 5.
