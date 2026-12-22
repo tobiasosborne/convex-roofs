@@ -67,3 +67,21 @@ def test_circle_cos_two_theta():
         pts = np.array([[x, y], [x, -y], [-x, y], [-x, -y]]).T
         res = linprog(np.zeros(4), A_eq=np.vstack([pts, np.ones(4)]), b_eq=[a, b, 1], bounds=[(0, None)] * 4)
         assert (res.status == 0) == (2 * a * a - 1 <= c <= 1 - 2 * b * b)
+
+
+def test_refuses_an_undecided_rank():
+    """The reviewer's example: rank two with an eigenvalue 2e-10."""
+    with pytest.raises(ValueError):
+        balanced_mixture(np.diag([1 - 2e-10, 2e-10]).astype(complex), [np.diag([1.0, -1.0]).astype(complex)], 1)
+
+
+def test_small_observables_are_not_ignored():
+    """The reviewer's example: rho = I/2 and 1e-11 diag(1, -1); both members must have mean value zero."""
+    a = 1e-11 * np.diag([1.0, -1.0]).astype(complex)
+    for _, s in balanced_mixture(np.eye(2, dtype=complex) / 2, [a], 1):
+        assert abs(mean(a, s, 1)) < 1e-17
+
+
+def test_refuses_too_many_observables():
+    with pytest.raises(ValueError):
+        balanced_mixture(np.eye(2, dtype=complex) / 2, [np.diag([1.0, -1.0]), np.array([[0, 1.0], [1, 0]])], 1)

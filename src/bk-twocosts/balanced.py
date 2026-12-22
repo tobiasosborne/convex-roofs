@@ -4,6 +4,10 @@ Question: does the greedy proof of Statement 3 run as an algorithm over R, C and
 d+1 observables of Statement 2 have the two properties the proof uses?
 Command: bin/light -- .venv/bin/pytest test/bk-twocosts
 
+Domain: floating point. The rank of rho is read off with a threshold, so balanced_mixture refuses a state with an
+eigenvalue between 1e-12 and LEAST = 1e-6, and an observable of norm zero; it checks its own output and raises if a
+member is not pure, a mean value is off, or the sum is not rho.
+
 Numbers a + b i + c j + e k are stored as 2 x 2 complex blocks for H, as 1 x 1 blocks for R and C. So a vector of
 K^n is an array of shape (b n, b) and a Hermitian matrix over K a Hermitian array of shape (b n, b n), b = 1 or 2.
 """
@@ -15,6 +19,9 @@ UNITS = {
     2: [np.ones((1, 1), complex), 1j * np.ones((1, 1), complex)],
     4: [I2, np.array([[1j, 0], [0, -1j]]), np.array([[0, 1], [-1, 0]], complex), np.array([[0, 1j], [1j, 0]])],
 }
+
+
+LEAST = 1e-6
 
 
 def block(d):
@@ -83,6 +90,18 @@ def extreme(rho, obs, d):
 
 def balanced_mixture(rho, obs, d):
     """Statement 3: weights and pure states with the mean values of rho, taken greedily."""
+    eig = np.linalg.eigvalsh(rho)
+    if not np.allclose(rho, rho.conj().T) or eig[0] < -1e-12 or abs(mean(np.eye(len(rho)), rho, d) - 1) > 1e-9:
+        raise ValueError("rho is not a state")
+    if np.any((eig > 1e-12) & (eig < LEAST)):
+        raise ValueError("an eigenvalue of rho is too small for its rank to be decided")
+    if len(obs) > d:
+        raise ValueError("at most d observables")
+    rank, target = int(np.sum(eig >= LEAST)) // block(d), rho
+    norms = [np.linalg.norm(a, 2) for a in obs]
+    if obs and min(norms) == 0:
+        raise ValueError("an observable is zero")
+    obs = [a / s for a, s in zip(obs, norms)]
     rest, out = rho.copy(), []
     while mean(np.eye(len(rho)), rest, d) > 1e-9:
         weight = mean(np.eye(len(rho)), rest, d)
@@ -95,6 +114,11 @@ def balanced_mixture(rho, obs, d):
         out.append((p, sigma))
         rest = rest - p * sigma
         rest = (rest + rest.conj().T) / 2
+    if len(out) != rank or np.linalg.norm(sum(p * s for p, s in out) - target) > 1e-8:
+        raise ArithmeticError("the members do not add up to rho")
+    for _, s in out:
+        if np.linalg.norm(s @ s - s) > 1e-7 or any(abs(mean(a, s, d) - mean(a, target, d)) > 1e-7 for a in obs):
+            raise ArithmeticError("a member is not pure or not balanced")
     return out
 
 
