@@ -617,3 +617,5 @@ unless a review says so.
 | `wu-2026-entanglement-help-nature-2610.40585` | Wu, Peixue, "Classical communication over quantum channels: does entanglement help in nature?", arXiv:2610.40585 | `explore/prior-art/wave-08-item-2.md` | what was read is said there |
 | `yamagata-2013-local-asymptotic-normality-1210.3749` | Yamagata, Koichi; Fujiwara, Akio; Gill, Richard D., "Quantum local asymptotic normality based on a new quantum likelihood ratio", arXiv:1210.3749 | `explore/prior-art/wave-08-item-2.md` | what was read is said there |
 | `yang-2008-conditional-entanglement-0804.3683` | Yang, Dong; Horodecki, Michal; Wang, Z. D., "An additive and operational entanglement measure: conditional entanglement of mutual information", arXiv:0804.3683 | `explore/prior-art/wave-08-item-2.md` | what was read is said there |
+| `tabachnikov-2018-frieze-four-vertex-1805.12065` | S. Tabachnikov, "A four vertex theorem for frieze patterns?", arXiv:1805.12065v2 | `bk-vertices` | Section 1 |
+| `petrunin-2021-moon-puddle-2107.08455` | A. Petrunin, S. Zamora Barrera, "Moon in a puddle and the four-vertex theorem", arXiv:2107.08455v1 | `bk-vertices` | Key lemma, Theorem 2 |
