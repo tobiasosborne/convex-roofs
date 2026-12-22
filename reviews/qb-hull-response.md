@@ -1,5 +1,7 @@
 # qb-hull: answers to the review, the author's own attacks, and what is open
 
+*Erratum (orchestrator, after round 2): under Major 1 below, the remark that the entropy does not satisfy H2 at the product state is wrong; on the sphere it does (`reviews/qb-hull.md`, round 2, minor 1). The node is corrected.*
+
 ## Answers to review round 1 (2026-12-22)
 
 The reviewer is the author's own model. Each point was re-derived before it went in.

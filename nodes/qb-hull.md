@@ -2,7 +2,7 @@
 id: "qb-hull"
 title: "Which pure states share a plane"
 status: "draft"
-status_note: "New mathematics of 2026-12-22. Revised after a first review by the author's own model; no other model has read it."
+status_note: "New mathematics of 2026-12-22. Reviewed twice by another instance of the author's model, which accepts it; no other model has read it."
 depends: "[qb-setup]{.node}, Statement 1. [rf-duality]{.node}, Statement 3. [qb-formation]{.node}, Statement 2, for an example. [rb-toeplitz]{.node}, Statement 1. [rb-shape]{.node}, Statements 1–3, 5, 8 and 9, for comparison. Fulton, Algebraic Curves, §5.3, Corollary 1, and §5.4, Theorem 2. Khavinson and Neumann, Theorem 1. Curry, Ghrist and Robinson, Lemma 4.1 and Theorem 4.5."
 source: "nodes/qb-hull.md"
 ---
@@ -144,7 +144,7 @@ Hence a contact set of a cost in $\mathcal P_k$ is the zero set of $F$ together 
 - $k=3$. At most five points, or a circle and at most one further point.
 - $k=4$. At most ten points, or a circle and at most two further points, or the zero set of one quadratic polynomial.
 
-The bounds two, five and ten are attained. We do not know whether $(k-1)^2$ is, for any $k\ge5$. Two, five and ten are attained by $-z^2$, by
+We do not know whether $(k-1)^2$ is attained for any $k\ge5$. The bounds two, five and ten are attained, by $-z^2$, by
 $$
 g_5=x^2+y^2-\operatorname{Re}w^3\ \ge0,
 $$
@@ -262,7 +262,7 @@ Steps $\langle1\rangle1$ to $\langle1\rangle7$, applied to $g=f-\ell$.
 :::
 :::
 
-For $k\ge5$ the largest number of points in a finite contact set lies between $5k-10$ and $(k-1)^2$. The lower number comes from one pair of degrees $(k-1,1)$ and $(1,k-1)$: Khavinson and Neumann (§6) report that Rhie has shown the bound in B3 to be attained for every $n>1$. We have not read Rhie's paper, and nothing else here uses it. The list for $k=3$ says what can occur, not that every number of points from one to five does.
+For $k\ge5$ the largest number of points in a finite contact set lies between $5k-10$ and $(k-1)^2$. For the lower number let $m=k-2\ge3$ and $H=\eta\,\zeta(\zeta^m-A)-(1+\varepsilon)\zeta^m+\varepsilon A$ with small $A,\varepsilon>0$. The cost $|H|^2/(1+|\zeta|^2)^k$ has degree $k$. On the rays $\zeta^m=\sigma t^m$, $\sigma=\pm1$, $t>0$, the condition $H=0$ is $P_\sigma(t)=t^2(\sigma t^m-A)-(1+\varepsilon)\sigma t^m+\varepsilon A=0$. For $\varepsilon=0$ and $t>0$ it says $\sigma(t^m-t^{m-2})=A$. This has one solution for $\sigma=1$, beyond $t=1$, and two for $\sigma=-1$ if $A$ is less than the maximum of $t^{m-2}-t^m$ on $[0,1]$. $P_\sigma$ changes sign at each, so for small $\varepsilon$ there are still solutions near them. Two more lie near $0$, one for each sign: $P_\sigma(0)=\varepsilon A>0$ and $P_\sigma(2\sqrt\varepsilon)=-3\varepsilon A+O(\varepsilon^{3/2})<0$. Each of the five gives $m$ points, together $5m=5k-10$. By B3 there are no others, as the degree is $n=m+1$. That B3 is attained for every $n>1$ is due to Rhie, as Khavinson and Neumann report (§6). We have not read Rhie's paper. The list for $k=3$ says what can occur, not that every number of points from one to five does.
 
 ## A cost with a threefold axis
 
@@ -445,9 +445,9 @@ Steps $\langle1\rangle3$ to $\langle1\rangle5$. One optimal law for each interio
 :::
 :::
 
-What "almost every" does not say. A class of costs with a symmetry is itself a set of volume zero, and there the exceptions can be the rule. Let $f=\phi(z)$ with $\phi$ convex and $f$ as in [H2]{.usehyp}. The tangent line of $\phi$ at $s$, $|s|<1$, is a plane under $f$ that touches along the whole latitude $z=s$. By Statement 1(b) it is $\ell_{\mathbf p}$ for every $\mathbf p$ on that latitude. At a pole the gradient of $f$ along the sphere is zero, so $\ell_{\mathbf p}$ depends on $z$ only there too. So the contact set of every plane in $\mathcal T$ is a union of latitudes and poles. If $\phi$ is strictly convex, the optimal laws of every interior state are the laws on its own latitude with the right mean. Convexity matters: for $f=-z^2$ the plane $2(a_1x+a_2y)-a_1^2-a_2^2-1$ with $a_1^2+a_2^2<1$ has the gap $(x-a_1)^2+(y-a_2)^2$ and touches at two points. The entropy of a rank-two state whose support has a single product state is a strictly convex function of the height along one axis. It is not twice differentiable at the product state, but the tangent lines at $|s|<1$ need no more than a derivative, and the optimal laws of an interior state are again those on its latitude ([qb-formation]{.node}, Statement 2).
+What "almost every" does not say. A class of costs with a symmetry is itself a set of volume zero, and there the exceptions can be the rule. Let $f=\phi(z)$ with $\phi$ convex and $f$ as in [H2]{.usehyp}. The tangent line of $\phi$ at $s$, $|s|<1$, is a plane under $f$ that touches along the whole latitude $z=s$. By Statement 1(b) it is $\ell_{\mathbf p}$ for every $\mathbf p$ on that latitude. At a pole the gradient of $f$ along the sphere is zero, so $\ell_{\mathbf p}$ depends on $z$ only there too. So the contact set of every plane in $\mathcal T$ is a union of latitudes and poles. If $\phi$ is strictly convex, the optimal laws of every interior state are the laws on its own latitude with the right mean. Convexity matters: for $f=-z^2$ the plane $2(a_1x+a_2y)-a_1^2-a_2^2-1$ with $a_1^2+a_2^2<1$ has the gap $(x-a_1)^2+(y-a_2)^2$ and touches at two points. The entropy of a rank-two state whose support has a single product state is a strictly convex function of the height along one axis. As a function of the height its second derivative is infinite at the product state. On the sphere it is like $\varrho^4\log(1/\varrho)$ at distance $\varrho$ from that state, so [H2]{.usehyp} holds, and the optimal laws of an interior state are those on its latitude ([qb-formation]{.node}, Statement 2).
 
-*Sketch, not proved here.* Counting equations also suggests the rest of the picture for almost every smooth cost. The planes with $k$ nondegenerate contacts form a set of dimension $4-k$ (Statement 6(c) proves this near each of them), the planes with one contact in $\mathcal T$ form curves (for polynomials of degree at least 5 there is a proof, marked † after Statement 7), and these curves and the curves of triangles end at isolated planes with two contacts, one of them degenerate.
+*Sketch, not proved here.* Counting equations also suggests the rest of the picture for almost every smooth cost. The planes with $k$ nondegenerate contacts form a set of dimension $4-k$ (Statement 6(c) proves this near each of them), the planes with one contact in $\mathcal T$ form curves (for polynomials of degree at least 5 an argument is given in the passage marked † after Statement 7), and these curves and the curves of triangles end at isolated planes with two contacts, one of them degenerate.
 
 ## A small change of the cost
 
@@ -613,7 +613,7 @@ Steps $\langle1\rangle1$ to $\langle1\rangle3$.
 :::
 :::
 
-† *Proved here for degree at least 5; written by the reviewer, checked by the author, both the same model. The steps below are the reviewer's argument with the details filled in by the author.*
+† *An argument for degree at least 5, in a draft: written by the reviewer, completed by the author, both the same model. No other model has read it.*
 
 ::: {.statement title="† The arcs of Statement 7, for degree at least 5"}
 
@@ -642,7 +642,7 @@ Let $\mathbf p$ be the only contact of $\ell_{\mathbf p}$, and $g=f-\ell_{\mathb
 
 Suppose the second derivative of $g$ at $\mathbf p$ were positive in every direction. Then $g\ge\delta(1-\mathbf p\cdot\mathbf n)$ near $\mathbf p$ for some $\delta>0$, and for smaller $\delta$ also elsewhere, as $g$ is positive there. So the plane with $u=u(\mathbf p)-\delta$ would be under $f$, against the definition of $u(\mathbf p)$. As $g\ge0$, the second derivative then has a direction $\mathbf u$ in its kernel, and the third derivative along $\mathbf u$ vanishes, as in Statement 5, step $\langle1\rangle5$.
 
-The unknowns are $\mathbf p$ ($2$), the angle of $\mathbf u$ and $\ell$ ($4$), seven in all. For fixed unknowns the six equations are affine in $f$ with linear part onto $\mathbb R^6$, since degree three prescribes all derivatives up to order three at a point. So the set $Z$ of all $(f,\mathbf p,\mathbf u,\ell)$ that solve them is a smooth surface of dimension $\dim\mathcal P_D+1$ in $\mathcal P_D\times\mathbb R^7$ (locally in $\mathbf p$ and $\mathbf u$). Consider the projection of $Z$ to $\mathcal P_D$. By Sard's theorem, for almost every $f$ its derivative is onto at every point of $Z$ over $f$. At such a point, every change $\delta f$ comes with a change $\delta\xi$ of the seven unknowns that together keep the equations. So the derivative of the equations in the unknowns has in its range the range of the derivative in $f$, which is $\mathbb R^6$. The implicit function theorem gives a smooth curve of solutions for this $f$. Countably many neighbourhoods cover all $\mathbf p,\mathbf u$ and $\ell$.
+The unknowns are $\mathbf p$ ($2$), the angle of $\mathbf u$ and $\ell$ ($4$), seven in all. For fixed unknowns the six equations are affine in $f$ with linear part onto $\mathbb R^6$, since degree three prescribes all derivatives up to order three at a point. So the set $Z$ of all $(f,\mathbf p,\mathbf u,\ell)$ that solve them is a smooth surface of dimension $\dim\mathcal P_D+1$ in $\mathcal P_D\times\mathbb R^7$ (locally in $\mathbf p$ and $\mathbf u$). Consider the projection of $Z$ to $\mathcal P_D$. Sard's theorem says that for a smooth map the images of the points where its derivative is not onto form a set of volume zero. By Sard's theorem, for almost every $f$ its derivative is onto at every point of $Z$ over $f$. At such a point, every change $\delta f$ comes with a change $\delta\xi$ of the seven unknowns that together keep the equations. So the derivative of the equations in the unknowns has in its range the range of the derivative in $f$, which is $\mathbb R^6$. The implicit function theorem gives a smooth curve of solutions for this $f$. Countably many neighbourhoods cover all $\mathbf p,\mathbf u$ and $\ell$.
 
 :::
 :::
@@ -716,7 +716,7 @@ A tetrahedron with two corners closer than about 0.4 is missed unless a curve of
 
 *Cutting many contacts* (`exact.json`, `attack-ten.json`). For 4000 random quartic $v$ the ten points of $g_{10}$ were cut into 8 to 17 tetrahedra, most often 13, and the cube into 5 (86 times) or 6 (3914 times). For 1000 random $v$ the five points of $g_5$ were cut into 2 (502 times) or 3 (498 times). For 12 random quartics $v$ and $\varepsilon=10^{-6}$ every tetrahedron so predicted for $g_{10}+\varepsilon v$ was then found by solving for its contacts, and its plane lay under the cost at 40000 points. The largest number was 15.
 
-*One-point contacts in degree 5* (`attack-arcs.json`). For 8 random costs, 299 planes with one contact were found, on random great circles. At each the six equations of the passage marked † had rank six in their seven unknowns, and the number $d-c^2/(4A)$ of its step $\langle1\rangle3$ was at least 0.55. The nine and the ten conditions of its two exceptional cases had full rank at 500 random points.
+*One-point contacts in degree 5* (`attack-arcs.json`). For 8 random costs, 299 planes with one contact were found, on random great circles. At each the six equations of the passage marked † had rank six in their seven unknowns, and the number $d-c^2/(4A)$ of its step $\langle1\rangle3$ was at least 0.54. The nine and the ten conditions of its two exceptional cases had full rank at 500 random points.
 
 *The first-order law* @eq-hull-first is tested on a latitude of $z^2$ against an independent rebit roof.
 

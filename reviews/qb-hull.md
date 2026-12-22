@@ -127,3 +127,79 @@ Scripts in `scratch/review-qb-hull/`, nothing imported from `src/` or `test/`. R
 **Not checked.** The 22 tests were not repeated. Sedykh's papers. The argument in Osterloh 2025 on zero-state locking (the node uses nothing from it). Osterloh, arXiv:1609.08537, only by a search for its Fig. 1; Osterloh, Siewert and Uhlmann, arXiv:0710.5909, not opened.
 
 **For the next reader, from another provider.** Most worth a second pair of eyes: Statement 3, steps 2 to 4; Statement 5, step 4; Statement 6(d), step 5; Major 2; and the offered argument, if it is taken.
+
+---
+
+# Review of qb-hull — round 2
+Reviewer: Claude Opus 5.6, the author's own model. Last round by this model. The node stays `draft`.
+
+Verdict: ACCEPT, with the repairs below. Minor issues only. One of them removes a wrong remark about the entropy, and one replaces a borrowed claim by a proof.
+
+| New passage | How it was checked | Result |
+|---|---|---|
+| Statement 3 with $\nu(j)=(j-1)^2$ for $j\ge5$ | Re-derived: all cases of step 3, the sums of step 6 | Holds |
+| B3 and its hypotheses | Read at the source (Theorem 1; §5 proves it for the finite plane) | Quoted and used correctly |
+| Between $5k-10$ and $(k-1)^2$ | Own construction, proved below; exact root counts for $k=5,\dots,12$ | Holds, and Rhie is not needed |
+| † arcs, steps 1 to 4 and QED | Each step re-derived from the author's text | Holds |
+| Costs of $z$ only, with the poles | Re-derived | Holds |
+| The entropy example | Expansion at the product state; 60-digit check (numerical) | Conclusion right, remark on differentiability wrong (Minor 1) |
+| Paragraph after Statement 7, second equation | Re-derived | Holds |
+| Two new circle rows | Re-derived | Hold |
+
+## Blockers
+
+None.
+
+## Major issues
+
+None.
+
+## Minor issues and nits
+
+1. **The entropy with one product state does satisfy H2.** "It is not twice differentiable at the product state" is true of the entropy as a function of the height, whose second derivative grows like a logarithm. It is false of the cost on the sphere, which is what H2 speaks of. There $c=k(1-z)$ vanishes like the square of the distance $\varrho$, so the entropy behaves like $\varrho^4\log(1/\varrho)$ and its first and second derivatives tend to $0$. (With two product states $c$ vanishes like $\varrho$ and H2 does fail.) Replace "It is not twice differentiable at the product state, but the tangent lines at $|s|<1$ need no more than a derivative, and the optimal laws of an interior state are again those on its latitude" by:
+
+> As a function of the height its second derivative is infinite at the product state. On the sphere it is like $\varrho^4\log(1/\varrho)$ at distance $\varrho$ from that state, so [H2]{.usehyp} holds, and the optimal laws of an interior state are those on its latitude
+
+   In `reviews/qb-hull-response.md`, Major 1, the words "and that the entropy does not satisfy H2 at the product state" are wrong for the same reason.
+
+2. **The lower number $5k-10$ can be proved in the node.** Replace the text from "For $k\ge5$ the largest number" to "nothing else here uses it." by:
+
+> For $k\ge5$ the largest number of points in a finite contact set lies between $5k-10$ and $(k-1)^2$. For the lower number let $m=k-2\ge3$ and $H=\eta\,\zeta(\zeta^m-A)-(1+\varepsilon)\zeta^m+\varepsilon A$ with small $A,\varepsilon>0$. The cost $|H|^2/(1+|\zeta|^2)^k$ has degree $k$. On the rays $\zeta^m=\sigma t^m$, $\sigma=\pm1$, $t>0$, the condition $H=0$ is $P_\sigma(t)=t^2(\sigma t^m-A)-(1+\varepsilon)\sigma t^m+\varepsilon A=0$. For $\varepsilon=0$ and $t>0$ it says $\sigma(t^m-t^{m-2})=A$. This has one solution for $\sigma=1$, beyond $t=1$, and two for $\sigma=-1$ if $A$ is less than the maximum of $t^{m-2}-t^m$ on $[0,1]$. $P_\sigma$ changes sign at each, so for small $\varepsilon$ there are still solutions near them. Two more lie near $0$, one for each sign: $P_\sigma(0)=\varepsilon A>0$ and $P_\sigma(2\sqrt\varepsilon)=-3\varepsilon A+O(\varepsilon^{3/2})<0$. Each of the five gives $m$ points, together $5m=5k-10$. By B3 there are no others, as the degree is $n=m+1$. That B3 is attained for every $n>1$ is due to Rhie, as Khavinson and Neumann report (§6). We have not read Rhie's paper.
+
+3. **"Proved here"** in the line marked † breaks Rule 1 of `CLAUDE.md` while the node is a draft. Replace the line by:
+
+> † *An argument for degree at least 5, in a draft: written by the reviewer, completed by the author, both the same model. No other model has read it.*
+
+   In the sketch after Statement 5, for "there is a proof, marked † after Statement 7" write "an argument is given in the passage marked † after Statement 7".
+
+4. **Sard's theorem** is used by name only. After "Consider the projection of $Z$ to $\mathcal P_D$." add: "Sard's theorem says that for a smooth map the images of the points where its derivative is not onto form a set of volume zero."
+
+5. **A rounding.** "was at least 0.55" (one-point contacts in degree 5): `attack-arcs.json` has 0.5487. Write "at least 0.54".
+
+6. **A doubled phrase** in Statement 3. Replace "The bounds two, five and ten are attained. We do not know whether $(k-1)^2$ is, for any $k\ge5$. Two, five and ten are attained by $-z^2$, by" by "We do not know whether $(k-1)^2$ is attained for any $k\ge5$. The bounds two, five and ten are attained, by $-z^2$, by".
+
+## The points of the task
+
+**Statement 3.** For the degrees $(n,1)$: $\deg q=n$ because $H$ contains $\zeta^n\eta$; $p,q$ have no common factor because $H$ does not factor; $q\ne0$ at a zero; the south pole is excluded by the turn of step 1, and B3 counts the finite plane only, which is what is needed. $5j-10\le(j-1)^2$ holds from $j=5$ on and fails at $j=4$, so the change of formula is in the right place. In step 6, $(i-1)^2+(j-1)^2+2=(i+j-1)^2-(2ij-3)$ is right, and the four small cases are complete. A finite contact set has $a=0$, so the bound is $\nu(k)$. The use of steps 3 and 4 in Statement 5 for degree 3 is not affected.
+
+**The passage marked †, as if by a stranger.**
+
+- *Step 1.* The planes of $\mathcal T_3$ near $\ell_0$ are exactly the curve of 6(c). A set described by polynomials has finitely many connected pieces, so there are finitely many arcs and closed curves.
+- *Step 2.* The equations are onto in $f$ alone, so $Z$ is smooth of dimension $\dim\mathcal P_D+7-6$. At a regular value the range of the derivative in the unknowns contains the range of the derivative in $f$, which is $\mathbb R^6$. So the rank is $6$ of $7$ and the solutions form a curve. Everything is smooth, as Sard needs when the dimension drops by one.
+- *The coefficient of $s^3$.* The curve $y=0$ is the great circle and $s=\sin t$ on it. With the lower terms zero, the third derivative in $t$ is $6$ times the coefficient of $s^3$.
+- *Step 3.* For $A=0$: $10$ equations, $6$ unknowns, correct. For $A>0$: along $y=\alpha s^2$ exactly the terms $s^5$, $s^3y$ and $sy^2$ contribute at order five, so $e$ is complete. The equations 7, 8 and 9 contain $c$, $d$ and $b_{50}$ with coefficient one, and none of these occurs earlier. $c$ occurs again in equation 8, which does no harm. So for every fixed $(\mathbf p,\mathbf u,\ell,\alpha)$ the linear part in $f$ is onto $\mathbb R^9$. That $\alpha$ multiplies coefficients of $f$ is allowed, because Statement 5, step 2, asks for affine dependence on $f$ only at fixed unknowns. Nine equations, eight unknowns.
+- *Step 4.* $(a+b)^4\le8(a^4+b^4)$ gives the factor $\frac18$. All other terms have weight $i+2j\ge5$, and $|y|\le|y|^{1/2}$ for $|y|\le1$ takes care of the remainder. The constants depend only on bounds that hold for all nearby solutions, so the disc size is common.
+- *The sign of the slope.* Lowering $u$ by $\delta$ raises the plane by $\delta(1-\mathbf p\cdot\mathbf n)$, so the gap gets second derivative $-\delta$ along $\mathbf u$. Hence $\ell=\ell_{\mathbf p}$. Correct.
+- *QED.* The contact is unique and the kernel direction is unique up to sign, so $\ell\mapsto(\mathbf p,\mathbf u)$ is continuous once the sign near $\mathbf u_0$ is chosen. Its inverse is the projection to $\ell$. So $\mathcal T_1$ is near each point the image of a piece of the curve, one to one and continuous in both directions. That is enough for arcs, closed curves and the Euler number.
+
+**Costs of $z$ only.** At the poles the gap of $\ell_{\mathbf p}$ depends on $z$ only, so its zero set is a union of latitudes and poles. The two-point example is right.
+
+**After Statement 7 and the circle table.** $\chi(\mathcal T_2)=1+a_1+a_3-v_4=1+2a_1+v_4$ follows from the first sum. The count of ends is right in the picture it assumes, and the text says that it assumes it. On the circle a degenerate contact with a second contact gives $4+2=6$ equations for $2+3=5$ unknowns. They are independent from degree $4$ on (degree $3$ prescribes three derivatives at one point, one more factor clears the other).
+
+## Checked
+
+`scratch/review-qb-hull/round2.py`, imports nothing from `src/`. Exact root counts (sympy) for the polynomials $P_\sigma$ with rational $A,\varepsilon$: $2$ roots for $\sigma=1$ and $3$ for $\sigma=-1$ for each $k=5,\dots,12$, that is $15,20,\dots,50$ points. The points are zeros of $H$ within $10^{-15}$ (numerical). For the entropy with $k=\frac12$, the two second derivatives on the sphere fall from $3\cdot10^{-2}$ and $10^{-2}$ at distance $0.1$ to $10^{-9}$ and $5\cdot10^{-10}$ at distance $10^{-5}$, while the second derivative in the height grows from $2.1$ to $8.7$ (numerical). The numbers quoted from `attack-arcs.json` agree except Minor 5.
+
+**Not checked.** The suite was not rerun. The code of `attack-arcs.json` was not read, only its output. Sedykh and Rhie are unread.
+
+**For the next reader, from another provider.** First the passage marked †, steps 2 to 4, which two instances of one model wrote and checked. Then Statement 3, steps 2 to 4, with the construction of Minor 2 if it is taken. Then Statement 5, step 4, and Statement 6(d), step 5.
