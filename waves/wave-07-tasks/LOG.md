@@ -53,3 +53,5 @@ All delegates: Claude Opus 5.6 through `delegate_task`, shared checkout.
 | 10:30 | review `fd-field` r1 (fresh reviewer; stays draft) | high | FIX NEEDED: every inequality right, two false sentences in the statement, one missing prior result, four undefined notions, eleven minors; all repairs were exact texts and are applied | stays draft; 10:36 |
 | 10:30 | review `bo-holevo` and `bo-dictionary` r1 (fresh reviewer; stay drafts) | high | bo-holevo ACCEPT, six minors; bo-dictionary FIX NEEDED, five majors; all repairs were exact texts and are applied | stay drafts; 10:37 |
 | 10:34 | review `qb-hull` r2 (same reviewer, new passages only; stays draft) | high | ACCEPT with minor repairs; a short proof of the lower number of contacts replaces the citation | stays draft; 10:37 |
+| 10:38 | author: `bo-twoqubit` and `bo-omega` | high | running | |
+| 10:38 | author: `bo-sectors` | high | running | |
