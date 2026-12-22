@@ -19,7 +19,7 @@ $\delta\ln(1/\delta)=\tau$. The price is
 \]
 The double logarithm is there because the entropy rises from a product state like $x\ln(1/x)$ and not like
 $x$. The node proves this for all dimensions and then for every state: the first two terms are the same, up to $O(\tau)$,
-at exactly those states that have a whole neighbourhood of separable states.
+at exactly those states of full rank for which every nearby state is separable.
 
 \hyp{H1}{$A,B$ have dimensions $2\le a\le b$, $\nu$ is the uniform law on the rays of $A\otimes B$, and
 $E(P)=-\Tr\sigma\ln\sigma$ is the entropy of $\sigma=\Tr_BP$, \emph{in nats}. Put $k=(a-1)(b-1)$ and
@@ -30,7 +30,7 @@ $x\ln(1/x)$ increases on $(0,1/e]$). Put $\ell=\ln(1/\delta)\ge1$, so $\tau=\del
 \noindent\emph{Conventions.} $\roof_\tau(\rho)=\min_{\mu\in\mathcal M(\rho)}\{\int E\,\dd\mu+\tau D(\mu\Vert\nu)\}$
 with $\nu$ the uniform law of the whole space $A\otimes B$, also when $\rho$ is not of full rank (then
 $\roof_\tau(\rho)=+\infty$, \texttt{an-fieldfit}, Statement~1(iv)). $Z(\tau)=\int e^{-E/\tau}\dd\nu$ and
-$p_\tau=e^{-E/\tau}/Z(\tau)$. $X$ is the set of product rays $u\otimes v$ and $\pi$ the law on $X$ of independent uniform rays $u,v$.
+$p_\tau=e^{-E/\tau}/Z(\tau)$. $X$ is the set of product rays $u\otimes v$ and $\nu_X$ the law on $X$ of independent uniform rays $u,v$.
 $h(x)=-x\ln x-(1-x)\ln(1-x)$. $\gamma=0.577\ldots$ is Euler's constant, $H_n=\sum_{j\le n}1/j$, and
 $\psi(t)=\Gamma'(t)/\Gamma(t)$, so $\psi(n+1)=H_n-\gamma$.
 \emph{Bits.} The dictionary's entropy is $E/\ln2$. Since $\int(E/\ln2)\dd\mu+\tau D=\frac1{\ln2}\{\int
@@ -51,7 +51,7 @@ size $\sqrt x$. Let $t_1\ge\dots\ge t_{a-1}\ge0$ be the squared singular values 
 Assume H1. For every bounded measurable $F$ on rays, with $\psi$ as in \eqref{eq:asef-chart} and $\dd\beta$ Lebesgue measure on
 $u^\perp\otimes v^\perp\cong\C^k$,
 \[
-  \int F\,\dd\nu=\frac M{\pi^k}\int_X\dd\pi(u,v)\int_{\Omega}F(\psi)\,J(\beta)\,\dd\beta,\qquad
+  \int F\,\dd\nu=\frac M{\pi^k}\int_X\dd\nu_X(u,v)\int_{\Omega}F(\psi)\,J(\beta)\,\dd\beta,\qquad
   J(\beta)=(1-x)^{b-a}\prod_{i=1}^{a-1}(1-x-t_i)^2 .
 \]
 In particular $\nu\{x\le\epsilon\}=\binom{ab-1}{k}\binom{a+b-2}{a-1}\,\epsilon^k\,(1+O(\epsilon))$. Moreover
@@ -173,13 +173,14 @@ constant in the volume of a thin tube around the product states: $M=6$ for two q
 \begin{statement}[3: every state]
 Assume H1--H2. For a state $\rho$ of $A\otimes B$ put
 \[
-  D_X(\rho)=\sup_W\Big\{\Tr(W\rho)-\ln\int_Xe^{y_W}\,\dd\pi\Big\}\in[0,\infty]\qquad(W\text{ Hermitian}).
+  D_X(\rho)=\sup_W\Big\{\Tr(W\rho)-\ln\int_Xe^{y_W}\,\dd\nu_X\Big\}\in[0,\infty]\qquad(W\text{ Hermitian}).
 \]
 \begin{enumerate}[label=(\alph*),leftmargin=2em]
 \item $\roof_\tau(\rho)\ge\roof_\tau(I/(ab))$ for every $\tau$, with equality only at $\rho=I/(ab)$.
-\item $D_X(\rho)<\infty$ exactly when $\rho$ is an interior point of the set of separable states. Then
-$D_X(\rho)$ is the least relative entropy $D(\mu\Vert\pi)$ of a law $\mu$ on product rays with mean $\rho$, and the least value is attained at
-a law $e^{y_W}\pi/\int e^{y_W}\dd\pi$.
+\item $D_X(\rho)<\infty$ exactly when $\rho$ is an interior point of the set of separable states in the space of Hermitian matrices of trace one; equivalently, when $\rho$ has
+full rank and every state near $\rho$ is separable. (``Interior'' has this meaning throughout.) If so,
+$D_X(\rho)$ is the least relative entropy $D(\mu\Vert\nu_X)$ of a law $\mu$ on product rays with mean $\rho$, and the least value is attained at
+a law $e^{y_W}\nu_X/\int e^{y_W}\dd\nu_X$. If $\rho$ is not interior, no law on product rays with mean $\rho$ has finite relative entropy to $\nu_X$.
 \item $\displaystyle\lim_{\tau\to0}\frac{\roof_\tau(\rho)-\roof_\tau(I/(ab))}\tau=D_X(\rho)$ for every state $\rho$.
 \end{enumerate}
 Hence $\roof_\tau(\rho)=k\tau\ln\frac1\tau+k\tau\ln\ln\frac1\tau+O(\tau)$ holds if and only if $\rho$ is interior to the separable states, and
@@ -191,43 +192,45 @@ then the constant of order $\tau$ is $D_X(\rho)-\ln M$.
 \pf \texttt{al-entropic}, Statement~2(a) with $W=0$: any law of mean $\rho$ costs at least $-\tau\ln Z(\tau)$, with
 equality only for $p_\tau\nu$, whose mean is $I/(ab)$. (If $\rho$ lacks full rank the left side is $+\infty$.) $W=0$ gives $D_X\ge0$.
 \step{1}{2} If $\rho$ is not interior, $D_X(\rho)=\infty$.
-\pf The separable states are a closed convex set in the space of trace-one Hermitian matrices, so there is a $W$, not a multiple of $I$, with $y_W\le c:=\Tr(W\rho)$
-on $X$ (a supporting or separating plane). As $t\to\infty$, $\int_Xe^{t(y_W-c)}\dd\pi\to\pi\{y_W=c\}$. This is $0$: $\bra{u\otimes v}(W-c)\ket{u\otimes v}$ is a polynomial in the
-amplitudes of $u,v$, and if it vanished identically then, by polarisation in $u$ and in $v$, $W=cI$; and the zero set of a nonzero polynomial is
-null. So $\Tr(tW\rho)-\ln\int e^{y_{tW}}\dd\pi\to\infty$.
+\pf The two descriptions of ``interior'' agree: near a state of full rank every Hermitian matrix of trace one is a state, and a state of lower rank has matrices with a negative
+eigenvalue arbitrarily near. The separable states are a closed convex set in the space of trace-one Hermitian matrices, so there is a $W$, not a multiple of $I$, with $y_W\le c:=\Tr(W\rho)$
+on $X$ (a supporting or separating plane). As $t\to\infty$, $\int_Xe^{t(y_W-c)}\dd\nu_X\to\nu_X\{y_W=c\}$. This is $0$: $\bra{u\otimes v}(W-c)\ket{u\otimes v}$ is a polynomial in the
+amplitudes of $u,v$, and if it vanished identically then, by polarisation in $u$ and in $v$ (a Hermitian form that vanishes on all vectors is zero), $W=cI$; and the zero set of a nonzero polynomial is
+null. So $\Tr(tW\rho)-\ln\int e^{y_{tW}}\dd\nu_X\to\infty$.
 \step{1}{3} If $\rho$ is interior, the supremum is finite and attained, and part (b) holds.
 \pf Let the ball of radius $\epsilon$ (in $\norm\cdot_2$) around $\rho$ consist of separable states. For traceless $W$ with $\norm W_2=1$, $\rho+\epsilon W$ is a mixture of product
 rays, so $\max_Xy_W\ge\Tr(W\rho)+\epsilon$. On all $(u',v')$ in some product of caps around the maximiser, of a radius that depends only on $\epsilon$,
-$y_W\ge\Tr(W\rho)+\epsilon/2$; its $\pi$-mass $m>0$ does not depend on $W$. So for $t\ge0$ the
+$y_W\ge\Tr(W\rho)+\epsilon/2$; its $\nu_X$-mass $m>0$ does not depend on $W$. So for $t\ge0$ the
 functional at $tW$ is at most $-t\epsilon/2+\ln(1/m)$. It is continuous, unchanged by $W\mapsto W+cI$, and $0$ at $W=0$, so it has a maximiser $W$. There its derivative
-vanishes: the law $\mu_W=e^{y_W}\pi/\int e^{y_W}\dd\pi$ has mean $\rho$. For any law $\mu=g\pi$ on $X$ with mean $\rho$ and finite relative entropy,
-$D(\mu\Vert\pi)=\Tr(W\rho)-\ln\int e^{y_W}\dd\pi+D(\mu\Vert\mu_W)$, and the last term is nonnegative and zero for $\mu=\mu_W$.
-With step $\langle1\rangle2$ this is (b).
+vanishes: the law $\mu_W=e^{y_W}\nu_X/\int e^{y_W}\dd\nu_X$ has mean $\rho$. For any law $\mu=g\nu_X$ on $X$ with mean $\rho$ and finite relative entropy,
+$D(\mu\Vert\nu_X)=\Tr(W\rho)-\ln\int e^{y_W}\dd\nu_X+D(\mu\Vert\mu_W)$, and the last term is nonnegative and zero for $\mu=\mu_W$.
+For any $\rho$, a law $\mu$ on $X$ with mean $\rho$ has $D(\mu\Vert\nu_X)\ge\Tr(W\rho)-\ln\int e^{y_W}\dd\nu_X$ for every $W$, so $D(\mu\Vert\nu_X)\ge D_X(\rho)$, which is $+\infty$ if $\rho$ is not
+interior. With step $\langle1\rangle2$ this is (b).
 \step{1}{4} \emph{Lower bound in (c):} $\liminf_{\tau\to0}\ge D_X(\rho)$ for every $\rho$.
-\pf Let $W$ be Hermitian. \texttt{al-entropic}, Statement~2(a) with the field $\tau W$ gives
+\pf If $\rho$ lacks full rank the left side is $+\infty$; let $\rho$ have full rank. Let $W$ be Hermitian. \texttt{al-entropic}, Statement~2(a) with the field $\tau W$ gives
 $\roof_\tau(\rho)\ge\tau\Tr(W\rho)-\tau\ln\int e^{y_W-E/\tau}\dd\nu=\roof_\tau(I/(ab))+\tau\big[\Tr(W\rho)-\ln\int e^{y_W}p_\tau\dd\nu\big]$. In the chart \eqref{eq:asef-chart},
-$\operatorname{dist}(P,P_{u\otimes v})=\sqrt x$, so $y_W(P)-y_W(u\otimes v)$ is at most a constant times $\sqrt x$. Under $p_\tau\nu$ the pair $(u,v)$ has law $\pi$
+$\operatorname{dist}(P,P_{u\otimes v})=\sqrt x$, so $y_W(P)-y_W(u\otimes v)$ is at most a constant times $\sqrt x$. Under $p_\tau\nu$ the pair $(u,v)$ has law $\nu_X$
 (Statement~1; $E$ and $J$ depend on $\beta$ only through its singular values), and $x\to0$ in mean, because
-$\int x\,p_\tau\dd\nu\le\int E\,p_\tau\dd\nu\le\roof_\tau(I/(ab))\to0$. So $\int e^{y_W}p_\tau\dd\nu\to\int_Xe^{y_W}\dd\pi$. Take the supremum over $W$.
+$\int x\,p_\tau\dd\nu\le\int E\,p_\tau\dd\nu\le\roof_\tau(I/(ab))\to0$. So $\int e^{y_W}p_\tau\dd\nu\to\int_Xe^{y_W}\dd\nu_X$. Take the supremum over $W$.
 \step{1}{5} \emph{Upper bound in (c)} for interior $\rho$.
-\step{2}{1} For a bounded probability density $g$ on $(X,\pi)$ let $\mu_g$ be the law with density $g(u,v)\,p_\tau$ relative to $\nu$. Then
-$\int E\,\dd\mu_g+\tau D(\mu_g\Vert\nu)=\roof_\tau(I/(ab))+\tau\int g\ln g\,\dd\pi$.
+\step{2}{1} For a bounded probability density $g$ on $(X,\nu_X)$ let $\mu_g$ be the law with density $g(u,v)\,p_\tau$ relative to $\nu$. Then
+$\int E\,\dd\mu_g+\tau D(\mu_g\Vert\nu)=\roof_\tau(I/(ab))+\tau\int g\ln g\,\dd\nu_X$.
 \pf By Statement~1, under $p_\tau\nu$ the singular values of $\beta$, hence $E$ and $p_\tau$, are independent of $(u,v)$. So $\int E\dd\mu_g=\int Ep_\tau\dd\nu$ and
-$D(\mu_g\Vert\nu)=\int g\ln g\,\dd\pi+\int p_\tau\ln p_\tau\,\dd\nu$.
-\step{2}{2} If $\theta=\int g\,P_{u\otimes v}\dd\pi$, the mean of $\mu_g$ is
+$D(\mu_g\Vert\nu)=\int g\ln g\,\dd\nu_X+\int p_\tau\ln p_\tau\,\dd\nu$.
+\step{2}{2} If $\theta=\int g\,P_{u\otimes v}\dd\nu_X$, the mean of $\mu_g$ is
 $\Xi(\theta)=(1-\bar x)\theta+\frac{\bar x}k\big(I-\theta_A\otimes I-I\otimes\theta_B+\theta\big)$, with $\bar x=\int xp_\tau\dd\nu$ and $\theta_A,\theta_B$ the reduced states.
 \pf Fix $(u,v)$. The weight $J(\beta)e^{-E/\tau}$ is unchanged by $\beta\mapsto-\beta$, so the cross terms of $\ket\psi\bra\psi$ average to zero, and by $\beta\mapsto(U\otimes V)\beta$ with $U,V$ unitaries of
 $u^\perp,v^\perp$, so $\ket\beta\bra\beta$ averages to $\bar x/k$ times the projector $(I-P_u)\otimes(I-P_v)$, as in step $\langle1\rangle1$ of Statement~2.
-Expand the product and integrate against $g\,\dd\pi$.
+Expand the product and integrate against $g\,\dd\nu_X$.
 \step{2}{3} Conclusion.
 \pf $\Xi$ is a linear map on the Hermitian matrices that preserves the trace and tends to the identity as $\bar x\to0$. For small $\tau$ it is invertible, and $\rho_\tau=\Xi^{-1}(\rho)\to\rho$ is interior. Let $g$ be the
-density of the law of step $\langle1\rangle3$ for $\rho_\tau$. It is bounded, $\mu_g$ has mean $\rho$, and $\int g\ln g\,\dd\pi=D_X(\rho_\tau)$. So
+density of the law of step $\langle1\rangle3$ for $\rho_\tau$. It is bounded, $\mu_g$ has mean $\rho$, and $\int g\ln g\,\dd\nu_X=D_X(\rho_\tau)$. So
 $\roof_\tau(\rho)\le\roof_\tau(I/(ab))+\tau D_X(\rho_\tau)$. $D_X$ is a supremum of affine functions, hence convex, and finite in the interior, hence continuous there:
 $D_X(\rho_\tau)\to D_X(\rho)$.
 \qedstep{1} \pf Part (c): steps $\langle1\rangle4$, $\langle1\rangle5$, and for the other states step $\langle1\rangle2$. The last sentence follows with Statement~2(d).
 \end{proof}
 
-\emph{Which states are interior?} $I/(ab)$ is: for traceless $W\ne0$, $y_W$ has $\pi$-mean $0$ and is not zero on all of $X$ (polarisation), so its maximum over $X$ exceeds
+\emph{Which states are interior?} $I/(ab)$ is: for traceless $W\ne0$, $y_W$ has $\nu_X$-mean $0$ and is not zero on all of $X$ (polarisation), so its maximum over $X$ exceeds
 $\Tr(W)/(ab)$, and no plane supports the separable states there. So is every product state
 $\rho_A\otimes\rho_B$ of full rank: $T\mapsto(\sqrt{\rho_A}\otimes\sqrt{\rho_B})\,T\,(\sqrt{\rho_A}\otimes\sqrt{\rho_B})$ is an invertible linear map of the cone of
 unnormalised separable matrices onto itself, and it takes $I$ to $\rho_A\otimes\rho_B$. For these $D_X(\rho_A\otimes\rho_B)=D(\rho_A)+D(\rho_B)$, the sum of the least relative
@@ -246,9 +249,10 @@ with Bloch vectors of lengths $s,s'<1$ in a product state have $D_X=\mathsf h(s)
 \[
   \rho=(1-p)\tfrac I4+p\,\Phi,\quad -\tfrac13<p<\tfrac13:\qquad D_X(\rho)=\mathsf h(3\abs p).
 \]
-Indeed $\rho$ commutes with all $U\otimes\bar U$, which preserve $\pi$; the functional in $D_X$ is concave in $W$, so $W$ may be averaged over this group and is then $w\Phi$ up to a multiple of $I$. On a product ray
+Indeed $\rho$ commutes with all $U\otimes\bar U$, which preserve $\nu_X$; the functional in $D_X$ is concave in $W$, so $W$ may be averaged over this group and is then $w\Phi$ up to a multiple of $I$. On a product ray
 $\bra{u\otimes v}\Phi\ket{u\otimes v}=\theta/2$ with $\theta=\abs{\sum_iu_iv_i}^2$ uniform on $[0,1]$ (overlap law), and $\Tr(\Phi\rho)=(1+3p)/4$. With $\kappa=w/4$ the functional is $3p\kappa-\ln(\sinh\kappa/\kappa)$. It
-tends to infinity as $p\to\frac13$, the point beyond which $\rho$ is entangled.
+tends to infinity as $p\to\frac13$, the point beyond which $\rho$ is entangled, and as $p\to-\frac13$, where $\rho$ loses full rank. At $p=-\frac13$, $\rho=(I-\Phi)/3$ and every nearby
+\emph{state} is separable (its partial transpose has least eigenvalue $\frac16$; Horodecki et al.\ 1996, Theorem~3), but $\roof_\tau(\rho)=+\infty$: full rank cannot be dropped in Statement~3.
 
 \paragraph{On the circle.} The logical rebit of \texttt{rb-formation}, Statement~1, has the pure states $\cos\frac\theta2\ket{00}+\sin\frac\theta2\ket{11}$, the reference law $\dd\theta/2\pi$ and the cost
 $f(\theta)=h(x)$ (nats) with $x=\sin^2\frac\theta2$. Only two pure states are product states, $\theta=0$ and $\theta=\pi$; the centre $m=0$ is their equal mixture. The cost is invariant under $\theta\mapsto-\theta$ and
@@ -266,7 +270,7 @@ $\ln\big(2\sqrt{\ln2/\pi}\big)$. This case is
 outside \texttt{rb-analysis}, Statement~4, whose wells rise like $c\abs t^d$; here $f\approx\frac{t^2}4\ln\frac4{t^2}$. On the full Bloch sphere of span$\{\ket{00},\ket{11}\}$, $x$ is uniform on $[0,1]$ under the uniform law, so
 $Z=2\int_0^{1/2}e^{-h/\tau}\dd x$, $k=1$ and $\roof_\tau(0)=\tau\ln\frac1\delta-\tau\ln2+\frac{\gamma\tau}{\ln(1/\delta)}+\dots$; the variety of all product states of two qubits has the same codimension $1$ and changes only $2$ into $6$.
 
-\emph{Off the centre}, at real $m$ with $\abs m<1$ (the separable states of the disc, the diameter between the two contacts), Statement~3 reads
+\emph{Off the centre}, at real $m$ with $\abs m<1$ (the separable states of the disc, the diameter between the two contacts), the analogue of Statement~3, with ``interior'' taken within that diameter, reads
 \[
   \roof_\tau(m)=\roof_\tau(0)+\tau\big[\ln2-h(\tfrac{1+m}2)\big]+o(\tau).
 \]
@@ -294,8 +298,8 @@ the formulas on the circle. Its output is \texttt{runs/an-smoothed-ef/check.txt}
 
 \begin{remark}[What is not established here]
 Nothing is said about the excess $\roof_\tau-\EF$ at entangled states, nor about its order at separable states of full rank on the boundary of the separable set, except that there it exceeds $k\tau\ln(1/\delta)$ by more than any multiple of
-$\tau$. No rate is given in Statement~3(c). The constants in Statement~2(b) are not sharp, and for small $\ell$ the last term of its upper bound is large. The node is new text of one day, written by one model (Opus 5.6), and has not been
-reviewed. The expansion is slow in practice: the corrections fall like $1/\ln(1/\tau)$, and like $\ln\ln(1/\tau)/\ln(1/\tau)$ if $\delta$ is replaced by $\tau$.
+$\tau$. No rate is given in Statement~3(c). The constants in Statement~2(b) are not sharp, and for small $\ell$ the last term of its upper bound is large. The node is new text of one day. It was written by Opus 5.6 and read once by
+another instance of the same model (\texttt{reviews/an-smoothed-ef.md}: no error in a formula, a constant or a proof step; its repairs of wording are in the text). It stays a draft until a different model has read it. The expansion is slow in practice: the corrections fall like $1/\ln(1/\tau)$, and like $\ln\ln(1/\tau)/\ln(1/\tau)$ if $\delta$ is replaced by $\tau$.
 \end{remark}
 
 \begin{remark}[Closest prior results]
@@ -308,14 +312,15 @@ Eqs.~(24)--(30) have one large Schmidt weight $\mu$ and a volume $\propto e^{N^2
 fixed and the temperature goes to zero.
 \emph{Laplace's method on a manifold of minimisers.} De Bortoli and Desolneux (2021), in the discussion before their Theorem~3, report Hwang's theorem (1980, not read by us) for costs whose second derivative across the manifold is invertible. $E$ has no such second
 derivative at a product state, which is where the second logarithm comes from.
-\emph{Product-state ensembles of largest entropy.} Zapatrin (2005), Eqs.~(16)--(19) and Section~3.2, has the law $e^{y_W}\pi$ of Statement~3(b) and argues, for equal dimensions, that it exists for every state with a neighbourhood of separable states (``robustly
-separable''). Step $\langle1\rangle3$ gives a proof with a bound, step $\langle1\rangle2$ the converse; what is added is that its relative entropy is the constant of order $\tau$ of the smoothed formation roof.
+\emph{Product-state ensembles of largest entropy.} Zapatrin (2005), Eqs.~(16)--(19) and Section~3.2, has the law $e^{y_W}\nu_X$ of Statement~3(b) and argues, for equal dimensions, that it exists for every state with a neighbourhood of separable states (``robustly
+separable''). He also states the converse (there, Introduction; and part~I, arXiv:quant-ph/0503173, Eq.~(22)) without an argument for it. His neighbourhood is taken in the space of self-adjoint operators, as here. Steps $\langle1\rangle2$ and $\langle1\rangle3$ prove the two
+directions; what is added is that its relative entropy is the constant of order $\tau$ of the smoothed formation roof.
 \emph{Other smoothings.} Shirokov (2026, arXiv:2609.30246 and 2610.35797; abstracts read) smooths $\EF$ by a trace-norm penalty and by a trace-norm ball, not by an entropy of the ensemble.
 Two short web searches found no earlier form of Statements~2 or~3; no claim of priority is made.
 \end{remark}
 
 \begin{remark}[Proposed dictionary entries]
-$X$, the product rays, with $\pi$ the law of independent uniform $u,v$; the \emph{entropic scale} $\delta(\tau)$, $\delta\ln(1/\delta)=\tau$, $\delta\le1/e$. The row \texttt{in-schmidt} is not needed by this node.
+$X$, the product rays, with $\nu_X$ the law of independent uniform $u,v$; the \emph{entropic scale} $\delta(\tau)$, $\delta\ln(1/\delta)=\tau$, $\delta\le1/e$. The row \texttt{in-schmidt} is not needed by this node.
 \end{remark}
 
 \begin{remark}[References fetched]
@@ -325,6 +330,6 @@ $X$, the product rays, with $\pi$ the law of independent uniform $u,v$; the \emp
 
 \begin{remark}[Is this the natural form?]
 The natural variable is $\delta$, not $\tau$: with it one logarithm is left, the constant is a volume, and the corrections are a series in $1/\ln(1/\delta)$. The double logarithm is the price of writing $\delta$ in terms of $\tau$. The natural statement is
-Statement~3: \emph{at small temperature the smoothed roof of the entropy at a state with a neighbourhood of separable states is the free energy of leaving the product states, the same for all of them, plus $\tau$ times the least relative entropy of a preparation by product states}. The maximally mixed state
+Statement~3: \emph{at small temperature the smoothed roof of the entropy at a state of full rank with only separable states near it is the free energy of leaving the product states, the same for all of them, plus $\tau$ times the least relative entropy of a preparation by product states}. The maximally mixed state
 is the case where the second part vanishes. The same proof should work for any cost that vanishes on one orbit of a group and is invariant under it; this is not carried out.
 \end{remark}

@@ -1,4 +1,4 @@
-Check of an-smoothed-ef. Commit e874ffa; numerical unless marked exact.
+Check of an-smoothed-ef. Commit 4688380; numerical unless marked exact.
 1. Total mass of Statement 1 (exact, sympy): (M/pi^k) int_D J dB
    equals 1 for 2x2, 2x3, 2x4, 2x5, 2x6 and 3x3
 2. Random pure states (Gaussian amplitudes, 400000 draws, seed 20261222) against the formula

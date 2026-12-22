@@ -2,8 +2,8 @@
 id: "qb-cooling"
 title: "Cooling the sphere"
 status: "draft"
-status_note: "(written 2026-12-22; not yet reviewed)"
-depends: "[qb-setup]{.node}, Statement 1. [rf-duality]{.node}, Statement 3 with 3(a). [al-flow]{.node}, Statements 1(a)–(d) and 2(b), (d), (e). [rb-analysis]{.node}, Statements 2–5 (for the comparison with the circle). Dictionary sections “The qubit” and “Entropic regularisation”. [al-entropic]{.node} is cited for comparison and for two examples outside the theorem; no proof here uses it."
+status_note: "(written 2026-12-22; revised the same day after one review by another instance of the author's model; not yet read by another provider)"
+depends: "[qb-setup]{.node}, Statement 1. [rf-duality]{.node}, Statement 3 with 3(a). [al-flow]{.node}, Statements 1(a), (c), (d) and 2(b), (e). [an-fieldfit]{.node}, Statements 1(ii), (iii) and 2. [al-entropic]{.node}, Statements 3(a) with its proof and 3(e)(i), for Statement 2. [rb-analysis]{.node}, step ⟨1⟩1 of Statement 1 and Statements 2 and 3, for Statement 7. Dictionary sections “The qubit” and “Entropic regularisation”."
 source: "nodes/qb-cooling.md"
 ---
 
@@ -61,18 +61,18 @@ Part (a), the law and its price.
 
 ::: pf
 
-This is [al-flow]{.node}, Statement 1(a), at rank two. A traceless Hermitian $2\times2$ matrix is $K=\mathbf k\cdot\boldsymbol\sigma$, and $\operatorname{Tr}(KP(\mathbf n))=\mathbf k\cdot\mathbf n$. The field of that statement at $\beta=1/\tau$ is $K(\beta)=\beta\,\mathbf b_\tau\cdot\boldsymbol\sigma$.
+This is [al-flow]{.node}, Statement 1(a), or [an-fieldfit]{.node}, Statement 1(ii), at rank two. A traceless Hermitian $2\times2$ matrix is $K=\mathbf k\cdot\boldsymbol\sigma$, and $\operatorname{Tr}(KP(\mathbf n))=\mathbf k\cdot\mathbf n$. The field of that statement at $\beta=1/\tau$ is $K(\beta)=\beta\,\mathbf b_\tau\cdot\boldsymbol\sigma$.
 
 :::
 :::
 
 ::: {.step #s2}
 
-Part (a), the derivatives in $\mathbf r$.
+Part (a), the derivatives in $\mathbf r$, and one fact for (c).
 
 ::: pf
 
-The mean of the density with slope $\mathbf b$ is a smooth function of $\mathbf b$ with derivative $\operatorname{Cov}(\mathbf n)/\tau$ (differentiate under the integral). The covariance is positive definite, because the density is positive and no nonzero linear function is constant on the sphere. By the implicit function theorem $\mathbf b_\tau$ is smooth in $\mathbf r$ with $d\mathbf r=\operatorname{Cov}(\mathbf n)\,d\mathbf b_\tau/\tau$. Differentiate $\mathbf b_\tau\cdot\mathbf r-\tau\log Z_\tau$. The derivative of $\tau\log Z_\tau$ in $\mathbf b$ is the mean, which is $\mathbf r$, so the terms in $d\mathbf b_\tau$ cancel and $\mathbf b_\tau$ is left.
+The derivatives are [an-fieldfit]{.node}, Statement 2, at rank two. A step $\boldsymbol\delta$ of the mean is the matrix $\frac12\boldsymbol\delta\cdot\boldsymbol\sigma$, and in the inner product $\operatorname{Tr}(XY)$ the covariance of that node is half of $\operatorname{Cov}(\mathbf n)$, so its second derivative is $\tau\,\boldsymbol\delta\cdot\operatorname{Cov}(\mathbf n)^{-1}\boldsymbol\delta$. For (c): the mean of the density with slope $\mathbf b$ has derivative $\operatorname{Cov}(\mathbf n)/\tau$ in $\mathbf b$ (differentiate under the integral). This is positive definite, because the density is positive and no nonzero linear function is constant on the sphere.
 
 :::
 :::
@@ -83,7 +83,7 @@ Part (b).
 
 ::: pf
 
-Under $\nu$ the height $t=\mathbf n\cdot\mathbf r/\rho$ is uniform on $[-1,1]$ (Archimedes; [al-flow]{.node}, Lemma (i): the cap $t\ge\cos\theta$ has measure $\sin^2(\theta/2)=(1-\cos\theta)/2$). So $\int e^{kt}d\nu=\sinh k/k$. The mean of $e^{kt}k/\sinh k$ points along $\mathbf r$ by rotation about that axis, and its length is $\frac{d}{dk}\log(\sinh k/k)=\coth k-1/k$. This increases strictly, since its derivative is the variance of $t$, from $0$ at $k=0$ to $1$ as $k\to\infty$. So $k$ exists and is unique. For the cost $f$ take $\mathbf b_\tau=\mathbf d+\tau k\,\mathbf r/\rho$ in (a). The constant $c$ and the slope $\mathbf d$ cancel in the density.
+Under $\nu$ the height $t=\mathbf n\cdot\mathbf r/\rho$ is uniform on $[-1,1]$ (Archimedes; [al-flow]{.node}, Lemma (i): the cap $t\ge\cos\theta$ has measure $\sin^2(\theta/2)=(1-\cos\theta)/2$). So $\int e^{kt}d\nu=\sinh k/k$. The mean of $e^{kt}k/\sinh k$ points along $\mathbf r$ by rotation about that axis, and its length is $\frac{d}{dk}\log(\sinh k/k)=\coth k-1/k$. This increases strictly, since its derivative is the variance of $t$, from $0$ at $k=0$ to $1$ as $k\to\infty$. So $k$ exists and is unique. For the cost $f$ take $\mathbf b_\tau=\mathbf d+\tau k\,\mathbf r/\rho$ in (a). The constant $c$ and the slope $\mathbf d$ cancel in the density. For $f=0$ this is the paragraph “One qubit” of [an-fieldfit]{.node}.
 
 :::
 :::
@@ -98,11 +98,11 @@ For (c), the law with slope $(0,0,b)$ is unchanged by rotations about the $z$-ax
 :::
 :::
 
-**What the reweighting path says on the sphere.** With $\beta=1/\tau$, [al-flow]{.node}, Statement 1(c), (d), becomes $\partial_\beta p=-p\,(f-\Pi f)$, where $\Pi f=c+\mathbf d\cdot\mathbf n$ is the best fit of $f$ by an affine function of the Bloch vector in mean square under the current law. The mean cost falls at the rate $\int(f-\Pi f)^2p\,d\nu$. Its Statement 2(b) is a test one can compute: the excess mean cost is at most $\int f\,p_\tau d\nu-[\mathbf b_\tau\cdot\mathbf r+\min_{\mathbf n}(f-\mathbf b_\tau\cdot\mathbf n)]$. Its Statement 2(d) bounds the slope, with $\lambda_{\min}=(1-|\mathbf r|)/2$ and $s(W_\beta)=2|\mathbf b_\tau|$:
+**What the reweighting path says on the sphere.** With $\beta=1/\tau$, [al-flow]{.node}, Statement 1(c), (d), becomes $\partial_\beta p=-p\,(f-\Pi f)$, where $\Pi f=c+\mathbf d\cdot\mathbf n$ is the best fit of $f$ by an affine function of the Bloch vector in mean square under the current law. The mean cost falls at the rate $\int(f-\Pi f)^2p\,d\nu$. Its Statement 2(b) is a test one can compute: the excess mean cost is at most $\int f\,p_\tau d\nu-[\mathbf b_\tau\cdot\mathbf r+\min_{\mathbf n}(f-\mathbf b_\tau\cdot\mathbf n)]$. The slope stays bounded: [an-fieldfit]{.node}, Statement 1(iii), with $\lambda_{\min}=(1-|\mathbf r|)/2$ and spread $2|\mathbf b_\tau|$, gives
 $$
-|\mathbf b_\tau|\le\frac{2}{1-|\mathbf r|}\Big[\operatorname{osc}f+m_f\big(\tfrac{1-|\mathbf r|}4\big)+2\tau\log\frac4{1-|\mathbf r|}\Big],
+|\mathbf b_\tau|\le\frac2{1-|\mathbf r|}\Big[\operatorname{osc}f+\tau\log\frac4{1-|\mathbf r|}\Big].
 $$
-where $m_f$ is a modulus of continuity of $f$ in the distance $|\mathbf n-\mathbf n'|/2$. Its Statement 2(e) says that every weak limit of $p_\tau\nu$ as $\tau\to0$ is a cheapest law. (Weak convergence means that the average of every continuous function converges.)
+Statement 2(e) of [al-flow]{.node} says that every weak limit of $p_\tau\nu$ as $\tau\to0$ is a cheapest law. (Weak convergence means that the average of every continuous function converges.)
 
 ## A bound for every cost
 
@@ -120,26 +120,28 @@ For a Lipschitz cost, $h=\tau$ gives $2\tau\log(1/\tau)+O(\tau)$. Both coefficie
 
 :::
 
+**What is old here.** The first display is [al-entropic]{.node}, Statement 3(a), at rank two. The Lipschitz rate and the example that shows its coefficient $2$ to be sharp are its Statement 3(d) and (e)(i). The rate $\tau\log(1/\tau)$ for smooth costs, with other constants, and the matching lower bound at isolated nondegenerate contacts are its Statement 4(c), (d). What is added is the second display, with explicit constants.
+
 ::: proof
 
 ::: {.step #p2-s1}
 
-A blurred law with mean $\mathbf r$.
+The first display.
 
 ::: pf
 
-The uniform law on the cap of angular radius $h$ about $\mathbf q$ has height $\mathbf n\cdot\mathbf q$ uniform on $[\cos h,1]$, so its mean is $\frac{1+\cos h}2\,\mathbf q=s\,\mathbf q$. Its density relative to $\nu$ is $1/\sin^2(h/2)$ on the cap. Take a cheapest law at $\mathbf r$. If $\mathbf r\ne0$, mix in the point mass at $\mathbf r/|\mathbf r|$ with weight $c=\frac{|\mathbf r|(1-s)}{s(1-|\mathbf r|)}$. This lies in $[0,1]$ because $s\ge|\mathbf r|$, it moves the mean to $\mathbf r/s$, and it raises the cost by at most $c\operatorname{osc}f$. Now replace every point by the uniform law on its cap. The mean becomes $\mathbf r$.
+It is [al-entropic]{.node}, Statement 3(a), in angles. The distance of that node is $\sin(\text{angle}/2)$, so its cap radius is $\sin(h/2)$ and $1-\sin^2(h/2)=s$. Also $r\lambda_{\min}=1-|\mathbf r|$, so its condition on the radius is $s\ge|\mathbf r|$ and its $\kappa$ is the fraction beside $\operatorname{osc}f$. The idea is to move the mean from $\mathbf r$ out to $\mathbf r/s$ by mixing in a little of another law, and then to replace every point by the uniform law on its cap of angle $h$, which multiplies the mean by $s$. The density of the result is at most $1/\sin^2(h/2)$.
 
 :::
 :::
 
 ::: {.step #p2-s2}
 
-Its cost and its entropy.
+For two derivatives the modulus may be replaced by $Mh^2/4$.
 
 ::: pf
 
-Blurring changes the cost by at most $m_f^{\rm ang}(h)$. For the second form pair opposite directions in the cap: if $f(t)$ is the cost along a great circle through $\mathbf q$, then $f(t)+f(-t)-2f(0)\le Mt^2$. So the change is at most $\frac M2\,\mathbb E\,t^2$, where $t$ has density proportional to $\sin t$ on $[0,h]$. That density is $t$ times the decreasing function $\sin t/t$, so $\mathbb E\,t^2$ is at most its value $h^2/2$ for the density proportional to $t$. The density of the blurred law is at most $1/\sin^2(h/2)$, hence $D\le2\log(1/\sin(h/2))$. Insert the law in the minimum. The two lower inequalities hold because $p_\tau\nu$ has mean $\mathbf r$ and $D\ge0$.
+In that proof (step $\langle2\rangle3$) the modulus only bounds the change of cost when a point $\mathbf q$ is replaced by the uniform law on its cap. Pair opposite directions in the cap: if $f(t)$ is the cost along a great circle through $\mathbf q$, then $f(t)+f(-t)-2f(0)\le Mt^2$. So the change is at most $\frac M2\,\mathbb E\,t^2$, where $t$ has density proportional to $\sin t$ on $[0,h]$. That density is $t$ times the decreasing function $\sin t/t$, so $\mathbb E\,t^2$ is at most its value $h^2/2$ for the density proportional to $t$.
 
 :::
 :::
@@ -161,7 +163,7 @@ The coefficients cannot be lowered.
 
 ::: pf
 
-For twice differentiable costs this is Statement 4 (one unit for isolated nondegenerate contacts). For Lipschitz costs take the angle to the nearer pole, $f=\min(t,\pi-t)$, at $\mathbf r=0$, where $R_f=0$. The symmetry $\mathbf n\mapsto-\mathbf n$ gives $\mathbf b_\tau=0$, so $R_{f,\tau}(0)=-\tau\log\int e^{-f/\tau}d\nu$, and $\int e^{-f/\tau}d\nu=\int_0^{\pi/2}\sin t\,e^{-t/\tau}dt\le\tau^2$. Hence $R_{f,\tau}(0)\ge2\tau\log(1/\tau)$.
+For twice differentiable costs this is Statement 4, whose proof uses only the first display. For Lipschitz costs it is [al-entropic]{.node}, Statement 3(e)(i): the distance to the nearer pole at $\mathbf r=0$.
 
 :::
 :::
@@ -191,10 +193,18 @@ $\mathbf r$ lies in the relative interior of the convex hull of the support of $
 
 ::: {.hyp #H5}
 
-(Only if $E\ne\mathbb R^3$, that is, if the support of $\kappa$ lies in a plane.) $f$ is twice continuously differentiable, and for every $\mathbf e\perp E$ and every $B$,
+(Only if $E\ne\mathbb R^3$, that is, if the support of $\kappa$ lies in a plane.) For $|\mathbf d|<1$ let $\varphi_{\mathbf d}(\mathbf n)=(\mathbf n+\mathbf d)/|\mathbf n+\mathbf d|$, a small push of the sphere towards $\mathbf d$. Across $E$ the mean is nearly right, and small pushes are cheap:
+
+(i) for every $\mathbf e\perp E$ and every $B$,
 $$
-\sup_{\boldsymbol\beta\in E,\,|\boldsymbol\beta|\le B}\Big|\int\mathbf e\cdot(\mathbf n-\mathbf r)\,e^{\boldsymbol\beta\cdot\mathbf n}\,d\kappa_\tau\Big|=o(\sqrt\tau).
+\sup_{\boldsymbol\beta\in E,\,|\boldsymbol\beta|\le B}\Big|\int\mathbf e\cdot(\mathbf n-\mathbf r)\,e^{\boldsymbol\beta\cdot\mathbf n}\,d\kappa_\tau\Big|=o(\sqrt\tau);
 $$
+
+(ii) if $\mathbf d_\tau\perp E$, $\mathbf d_\tau=o(\sqrt\tau)$ and $\boldsymbol\beta_\tau\in E$ stays bounded, then
+$$
+\limsup_{\tau\to0}\frac1\tau\int(g\circ\varphi_{\mathbf d_\tau}-g)\,e^{\boldsymbol\beta_\tau\cdot\mathbf n}\,d\kappa_\tau\le0 .
+$$
+Condition (ii) holds for every twice continuously differentiable $f$ (Statement 3, step $\langle2\rangle3$).
 
 :::
 
@@ -229,7 +239,7 @@ $$
 \int f\,p_\tau d\nu-R_f(\mathbf r)=\alpha\,\tau+o(\tau),\qquad D(p_\tau\nu\Vert\nu)=\alpha L+D^*-\alpha+o(1).
 $$
 
-(e) Suppose $\tilde f\ge f$ is another continuous cost with $R_{\tilde f}(\mathbf r)=R_f(\mathbf r)$ that satisfies [H1]{.usehyp}–[H5]{.usehyp} with the same $y$, the same $\alpha$ and the same $\kappa$, and that $f$ satisfies [H1]{.usehyp}–[H4]{.usehyp}. Then (c), apart from its last sentence, holds for $f$.
+(e) Suppose $\tilde f\ge f$ is another continuous cost with $R_{\tilde f}(\mathbf r)=R_f(\mathbf r)$ that satisfies [H1]{.usehyp}–[H5]{.usehyp} with the same $y$, the same $\alpha$ and the same $\kappa$, and that $f$ satisfies [H1]{.usehyp}–[H4]{.usehyp} with this $y$, $\alpha$ and $\kappa$. Then (c), apart from its last sentence, holds for $f$.
 
 :::
 
@@ -254,7 +264,7 @@ Part (b).
 
 ::: pf
 
-Put $\Lambda(\boldsymbol\beta)=\log\int e^{\boldsymbol\beta\cdot(\mathbf n-\mathbf r)}d\kappa$ for $\boldsymbol\beta\in E$. There is $\delta>0$ with $\kappa\{\mathbf u\cdot(\mathbf n-\mathbf r)\ge\delta\}\ge\delta$ for every unit $\mathbf u\in E$. If not, some unit vectors $\mathbf u_k\to\mathbf u$ have $\kappa\{\mathbf u_k\cdot(\mathbf n-\mathbf r)\ge1/k\}<1/k$, so $\kappa\{\mathbf u\cdot(\mathbf n-\mathbf r)>\eta\}=0$ for each $\eta>0$, and the support lies in the half-space $\mathbf u\cdot(\mathbf n-\mathbf r)\le0$. By [H4]{.usehyp} it then lies in $\mathbf u\cdot(\mathbf n-\mathbf r)=0$, which contradicts $\mathbf u\in E$. Hence $\Lambda(\boldsymbol\beta)\ge\delta|\boldsymbol\beta|+\log\delta$ and $\Lambda$ has a minimum on $E$. Its second derivative in direction $\mathbf u$ is the variance of $\mathbf u\cdot\mathbf n$ under $e^{\boldsymbol\beta\cdot\mathbf n}\kappa/\text{const}$, positive for $\mathbf u\in E$, $\mathbf u\neq0$, because the support spans the directions of $E$. So there is one critical point $\boldsymbol\beta^*$. There the mean minus $\mathbf r$ is orthogonal to $E$. It also lies in $E$, so it is zero.
+$E\ne\{0\}$, since a footprint at one point would force $|\mathbf r|=1$. Put $\Lambda(\boldsymbol\beta)=\log\int e^{\boldsymbol\beta\cdot(\mathbf n-\mathbf r)}d\kappa$ for $\boldsymbol\beta\in E$. There is $\delta>0$ with $\kappa\{\mathbf u\cdot(\mathbf n-\mathbf r)\ge\delta\}\ge\delta$ for every unit $\mathbf u\in E$. If not, some unit vectors $\mathbf u_k\to\mathbf u$ have $\kappa\{\mathbf u_k\cdot(\mathbf n-\mathbf r)\ge1/k\}<1/k$, so $\kappa\{\mathbf u\cdot(\mathbf n-\mathbf r)>\eta\}=0$ for each $\eta>0$, and the support lies in the half-space $\mathbf u\cdot(\mathbf n-\mathbf r)\le0$. By [H4]{.usehyp} it then lies in $\mathbf u\cdot(\mathbf n-\mathbf r)=0$, which contradicts $\mathbf u\in E$. Hence $\Lambda(\boldsymbol\beta)\ge\delta|\boldsymbol\beta|+\log\delta$ and $\Lambda$ has a minimum on $E$. Its second derivative in direction $\mathbf u$ is the variance of $\mathbf u\cdot\mathbf n$ under $e^{\boldsymbol\beta\cdot\mathbf n}\kappa/\text{const}$, positive for $\mathbf u\in E$, $\mathbf u\neq0$, because the support spans the directions of $E$. So there is one critical point $\boldsymbol\beta^*$. There the mean minus $\mathbf r$ is orthogonal to $E$. It also lies in $E$, so it is zero.
 
 For any $\mu$ of mean $\mathbf r$ with a density relative to $\kappa$, $D(\mu\Vert\kappa)=D(\mu\Vert\mu^*)+\int\log\frac{d\mu^*}{d\kappa}d\mu=D(\mu\Vert\mu^*)-\Lambda(\boldsymbol\beta^*)$, and $D(\mu\Vert\mu^*)\ge0$ with equality only at $\mu^*$. The argument of step $\langle1\rangle1$, with $\kappa$ for $\kappa_\tau$, gives $D^*\ge-\log\int e^{\boldsymbol\beta\cdot(\mathbf n-\mathbf r)}d\kappa$ for all $\boldsymbol\beta\in\mathbb R^3$, with equality at $\boldsymbol\beta^*$.
 
@@ -280,7 +290,7 @@ The trial laws: tilt inside $E$, push across $E$.
 
 ::: pf
 
-For $|\mathbf d|<1$ let $\varphi_{\mathbf d}(\mathbf n)=(\mathbf n+\mathbf d)/|\mathbf n+\mathbf d|$. It is a smooth bijection of the sphere with smooth inverse, because each ray from the origin meets the shifted sphere, which contains the origin, exactly once. For $\boldsymbol\beta\in E$ let $q_{\tau,\boldsymbol\beta}$ be the probability law proportional to $e^{\boldsymbol\beta\cdot\mathbf n}\kappa_\tau$, and for $\mathbf d\perp E$ let $\mu_{\tau,\boldsymbol\beta,\mathbf d}$ be the law of $\varphi_{\mathbf d}(\mathbf n)$ when $\mathbf n$ has law $q_{\tau,\boldsymbol\beta}$. If $E=\mathbb R^3$ there is no $\mathbf d$.
+The map $\varphi_{\mathbf d}$ of [H5]{.usehyp} is a smooth bijection of the sphere with smooth inverse, because each ray from the origin meets the shifted sphere, which contains the origin, exactly once. For $\boldsymbol\beta\in E$ let $q_{\tau,\boldsymbol\beta}$ be the probability law proportional to $e^{\boldsymbol\beta\cdot\mathbf n}\kappa_\tau$, and for $\mathbf d\perp E$ let $\mu_{\tau,\boldsymbol\beta,\mathbf d}$ be the law of $\varphi_{\mathbf d}(\mathbf n)$ when $\mathbf n$ has law $q_{\tau,\boldsymbol\beta}$. If $E=\mathbb R^3$ there is no $\mathbf d$.
 
 :::
 
@@ -294,7 +304,7 @@ Let $G_\tau(\boldsymbol\beta,\mathbf d)\in\mathbb R^3$ be the mean minus $\mathb
 
 $G_0(\boldsymbol\beta^*,0)=0$ by (b). Its derivative there is $T(\mathbf u,\mathbf e)=C\mathbf u+M\mathbf e$ for $\mathbf u\in E$, $\mathbf e\perp E$, with $C=\operatorname{Cov}_{\mu^*}(\mathbf n)$, whose range is in $E$, and $M\mathbf e=\mathbf e-\int(\mathbf n\cdot\mathbf e)\mathbf n\,d\mu^*$, because $\frac{d}{dt}\varphi_{t\mathbf e}(\mathbf n)|_{t=0}=\mathbf e-(\mathbf n\cdot\mathbf e)\mathbf n$. $T$ is invertible. Suppose $C\mathbf u+M\mathbf e=0$. The product with $\mathbf e$ gives $|\mathbf e|^2-\int(\mathbf n\cdot\mathbf e)^2d\mu^*=0$. If $\mathbf e\neq0$, $\mu^*$ is carried by $\pm\mathbf e/|\mathbf e|$. If it charges both points, $\mathbf e\in E$, a contradiction. If it charges one, $|\mathbf r|=1$, a contradiction. So $\mathbf e=0$, then $C\mathbf u=0$, and $\mathbf u=0$ because $C$ is positive definite on $E$.
 
-Choose a closed ball $\mathcal B$ about $(\boldsymbol\beta^*,0)$ on which, for all small $\tau$, the derivative of $G_\tau$ differs from $T$ by at most $1/(2\Vert T^{-1}\Vert)$. Then $x\mapsto x-T^{-1}G_\tau(x)$ shrinks distances on $\mathcal B$ by a factor $\frac12$. Since $G_\tau(\boldsymbol\beta^*,0)\to0$, it has one fixed point $x_\tau\in\mathcal B$, a zero of $G_\tau$, and $|x-x_\tau|\le2\Vert T^{-1}\Vert\,|G_\tau(x)|$ for all $x\in\mathcal B$. In particular $x_\tau\to(\boldsymbol\beta^*,0)$. The same argument for the $E$-component of $G_\tau(\boldsymbol\beta,0)$, whose derivative tends to $C$ on $E$, gives $\hat{\boldsymbol\beta}_\tau\to\boldsymbol\beta^*$ for which $G_\tau(\hat{\boldsymbol\beta}_\tau,0)$ is orthogonal to $E$. By [H5]{.usehyp} that vector is $o(\sqrt\tau)$. Take $x=(\hat{\boldsymbol\beta}_\tau,0)$ and write $x_\tau=(\boldsymbol\beta_\tau,\mathbf d_\tau)$. Then $|\mathbf d_\tau|\le|x-x_\tau|=o(\sqrt\tau)$.
+Choose a closed ball $\mathcal B$ about $(\boldsymbol\beta^*,0)$ on which, for all small $\tau$, the derivative of $G_\tau$ differs from $T$ by at most $1/(2\Vert T^{-1}\Vert)$. Then $x\mapsto x-T^{-1}G_\tau(x)$ shrinks distances on $\mathcal B$ by a factor $\frac12$. Since $G_\tau(\boldsymbol\beta^*,0)\to0$, it has one fixed point $x_\tau\in\mathcal B$, a zero of $G_\tau$, and $|x-x_\tau|\le2\Vert T^{-1}\Vert\,|G_\tau(x)|$ for all $x\in\mathcal B$. In particular $x_\tau\to(\boldsymbol\beta^*,0)$. The same argument for the $E$-component of $G_\tau(\boldsymbol\beta,0)$, whose derivative tends to $C$ on $E$, gives $\hat{\boldsymbol\beta}_\tau\to\boldsymbol\beta^*$ for which $G_\tau(\hat{\boldsymbol\beta}_\tau,0)$ is orthogonal to $E$. By [H5]{.usehyp}(i) that vector is $o(\sqrt\tau)$. Take $x=(\hat{\boldsymbol\beta}_\tau,0)$ and write $x_\tau=(\boldsymbol\beta_\tau,\mathbf d_\tau)$. Then $|\mathbf d_\tau|\le|x-x_\tau|=o(\sqrt\tau)$.
 
 :::
 :::
@@ -312,15 +322,15 @@ $e^{\boldsymbol\beta\cdot\mathbf n}$ is bounded above and below, so take $\bolds
 
 ::: {.step #p3-s4-3}
 
-The push costs nothing in the limit.
+For a twice continuously differentiable $f$ the push costs nothing in the limit: [H5]{.usehyp}(ii) holds.
 
 ::: pf
 
-Only $E\ne\mathbb R^3$ matters, so $f$, and hence $g$, is twice continuously differentiable. Let $M_g>0$ bound its second derivative along unit-speed great circles. Along one of them $0\le g(t)\le g(0)+g'(0)t+\frac12M_gt^2$ for all $t$, hence $|g'(0)|\le\sqrt{2M_g\,g(0)}$. The angle between $\mathbf n$ and $\varphi_{\mathbf d}(\mathbf n)$ is at most $2|\mathbf d|$, since its sine is at most $|\mathbf d|$ and it is acute. So
+The gap $g$ is twice continuously differentiable too. Let $M_g>0$ bound its second derivative along unit-speed great circles. Along one of them $0\le g(t)\le g(0)+g'(0)t+\frac12M_gt^2$ for all $t$, hence $|g'(0)|\le\sqrt{2M_g\,g(0)}$. The angle between $\mathbf n$ and $\varphi_{\mathbf d}(\mathbf n)$ is at most $2|\mathbf d|$, since its sine is at most $|\mathbf d|$ (law of sines in the triangle with corners $0$, $\mathbf n$, $\mathbf n+\mathbf d$) and it is acute ($\mathbf n\cdot(\mathbf n+\mathbf d)\ge1-|\mathbf d|>0$). So
 $$
 g(\varphi_{\mathbf d}(\mathbf n))-g(\mathbf n)\le2|\mathbf d|\sqrt{2M_g\,g(\mathbf n)}+2M_g|\mathbf d|^2 .
 $$
-Integrate over $q_{\tau,\boldsymbol\beta_\tau}$ and use $\int\sqrt g\,dq\le(\int g\,dq)^{1/2}$ and step $\langle2\rangle2$. The result, divided by $\tau$, is at most a constant times $|\mathbf d_\tau|/\sqrt\tau+|\mathbf d_\tau|^2/\tau$, which tends to $0$.
+Integrate over $q_{\tau,\boldsymbol\beta_\tau}$, whose normalising constant stays between positive bounds, and use $\int\sqrt g\,dq\le(\int g\,dq)^{1/2}$ and step $\langle2\rangle2$. The result, divided by $\tau$, is at most a constant times $|\mathbf d_\tau|/\sqrt\tau+|\mathbf d_\tau|^2/\tau$, which tends to $0$.
 
 :::
 :::
@@ -335,7 +345,7 @@ Write $q=q_{\tau,\boldsymbol\beta_\tau}$ and $\varphi=\varphi_{\mathbf d_\tau}$,
 $$
 D(\mu_\tau\Vert\kappa_\tau)=\int\boldsymbol\beta_\tau\cdot\mathbf n\,dq-\log\int e^{\boldsymbol\beta_\tau\cdot\mathbf n}d\kappa_\tau-\int\log J\,dq+\frac1\tau\int(g\circ\varphi-g)\,dq .
 $$
-The first two terms tend to $\boldsymbol\beta^*\cdot\mathbf r-\log\int e^{\boldsymbol\beta^*\cdot\mathbf n}d\kappa=D^*$, the third to $0$, and the last has $\limsup\le0$ by step $\langle2\rangle3$.
+The first two terms tend to $\boldsymbol\beta^*\cdot\mathbf r-\log\int e^{\boldsymbol\beta^*\cdot\mathbf n}d\kappa=D^*$, the third to $0$, and the last has $\limsup\le0$ by [H5]{.usehyp}(ii).
 
 :::
 :::
@@ -379,7 +389,11 @@ $R_{f,\tau}\le R_{\tilde f,\tau}$ because $f\le\tilde f$. So the excess of $f$ o
 
 ::: {.hyp #H6}
 
-$f$ is twice continuously differentiable, and the contact set of a supporting plane at $\mathbf r$ consists of finitely many points $\mathbf q_1,\dots,\mathbf q_N$. At each, the $2\times2$ matrix $G_j$ of second derivatives of the gap along unit-speed great circles through $\mathbf q_j$ is positive definite. Put
+The contact set of a supporting plane at $\mathbf r$ consists of finitely many points $\mathbf q_1,\dots,\mathbf q_N$. Near $\mathbf q_j$ write $\mathbf n=\cos|v|\,\mathbf q_j+\frac{\sin|v|}{|v|}v$ with $v$ in the tangent plane, so that $|v|$ is the angle to $\mathbf q_j$. At each contact there is a positive definite $2\times2$ matrix $G_j$ with
+$$
+g(\mathbf n)=\tfrac12\,v\cdot G_jv+o(|v|^2)\qquad(v\to0).
+$$
+This holds if $f$ is twice differentiable at $\mathbf q_j$ and the matrix $G_j$ of second derivatives of the gap along unit-speed great circles through $\mathbf q_j$ is positive definite (Taylor's formula; the gap and its first derivative vanish at $\mathbf q_j$). The second derivatives need not be continuous, and away from the contacts $f$ is only continuous. Put
 $$
 A_j=\frac1{2\sqrt{\det G_j}} .
 $$
@@ -396,7 +410,7 @@ It is unique. As $\tau\to0$, $p_\tau\nu\to\sum_jw^*_j\delta_{\mathbf q_j}$ weakl
 $$
 R_{f,\tau}(\mathbf r)=R_f(\mathbf r)+\tau\log\frac1\tau+\tau H_A(w^*)+o(\tau),\qquad \int f\,p_\tau d\nu=R_f(\mathbf r)+\tau+o(\tau).
 $$
-$w^*_j>0$ exactly for the contacts that some cheapest law charges, and on those $w_j^*=A_je^{\boldsymbol\beta\cdot\mathbf q_j}/\text{const}$ for some $\boldsymbol\beta$. If every contact is charged by some cheapest law and $f$ is three times continuously differentiable, the error $o(\tau)$ in the price is $O(\tau^{3/2})$.
+$w^*_j>0$ exactly for the contacts that some cheapest law charges, and on those $w_j^*=A_je^{\boldsymbol\beta\cdot\mathbf q_j}/\text{const}$ for some $\boldsymbol\beta$. If every contact is charged by some cheapest law and the remainder in [H6]{.usehyp} is $O(|v|^3)$, as it is when $f$ is three times continuously differentiable near the contacts, the error $o(\tau)$ in the price is $O(\tau^{3/2})$.
 
 :::
 
@@ -408,7 +422,7 @@ The footprint is $\sum_jA_j\delta_{\mathbf q_j}$, with $\alpha=1$.
 
 ::: pf
 
-Near $\mathbf q_j$ write $\mathbf n=\cos|v|\,\mathbf q_j+\frac{\sin|v|}{|v|}v$ with $v$ in the tangent plane. The area element is $\frac{\sin|v|}{|v|}dv$, and $g=\frac12v\cdot G_jv+o(|v|^2)$. On a small disc $|v|\le\delta$, $g\ge c|v|^2$ with $c>0$, and outside the discs $g$ has a positive minimum. Substitute $v=\sqrt\tau\,w$. For continuous $\psi$,
+In the coordinates of [H6]{.usehyp} the area element is $\frac{\sin|v|}{|v|}dv$. On a small disc $|v|\le\delta$, $g\ge c|v|^2$ with $c>0$, because $G_j$ is positive definite. Outside the discs the continuous function $g$ has a positive minimum. Substitute $v=\sqrt\tau\,w$. For continuous $\psi$,
 $$
 \frac1\tau\int_{|v|\le\delta}\psi\,e^{-g/\tau}d\nu=\frac1{4\pi}\int_{|w|\le\delta/\sqrt\tau}\psi\,e^{-g/\tau}\frac{\sin|v|}{|v|}\,dw\ \longrightarrow\ \frac{\psi(\mathbf q_j)}{4\pi}\int_{\mathbb R^2}e^{-\frac12w\cdot G_jw}dw=\psi(\mathbf q_j)A_j,
 $$
@@ -423,7 +437,13 @@ by dominated convergence with the bound $\text{const}\cdot e^{-c|w|^2}$.
 
 ::: pf
 
-Let $\mathbf e\perp E$. Then $\mathbf e\cdot(\mathbf q_j-\mathbf r)=0$ for all $j$, so near $\mathbf q_j$, $\mathbf e\cdot(\mathbf n-\mathbf r)=\sqrt\tau\,\mathbf e\cdot w+O(\tau|w|^2)$. In the substitution of step $\langle1\rangle1$ the integral in [H5]{.usehyp} becomes $\sqrt\tau$ times a quantity that tends to $\frac{1}{4\pi}\sum_je^{\boldsymbol\beta\cdot\mathbf q_j}\int\mathbf e\cdot w\,e^{-\frac12w\cdot G_jw}dw=0$, uniformly for bounded $\boldsymbol\beta$, by the same bound times $1+|w|^2$.
+Condition (i). Let $\mathbf e\perp E$. Then $\mathbf e\cdot(\mathbf q_j-\mathbf r)=0$ for all $j$, so near $\mathbf q_j$, $\mathbf e\cdot(\mathbf n-\mathbf r)=\sqrt\tau\,\mathbf e\cdot w+O(\tau|w|^2)$. In the substitution of step $\langle1\rangle1$ the integral in [H5]{.usehyp} becomes $\sqrt\tau$ times a quantity that tends to $\frac{1}{4\pi}\sum_je^{\boldsymbol\beta\cdot\mathbf q_j}\int\mathbf e\cdot w\,e^{-\frac12w\cdot G_jw}dw=0$, uniformly for bounded $\boldsymbol\beta$, by the same bound times $1+|w|^2$.
+
+Condition (ii). Write $d=|\mathbf d_\tau|=o(\sqrt\tau)$. Take a contact, let $v$ be the coordinate of $\mathbf n$ with $|v|\le\delta$, and $v'$ that of $\varphi_{\mathbf d_\tau}(\mathbf n)$. The map $\varphi_{\mathbf d}$ is smooth in $(\mathbf n,\mathbf d)$ and is the identity at $\mathbf d=0$, so $|v'-v|\le Cd$. Let $\omega(t)$ be the supremum of $|g-\frac12v\cdot G_jv|/|v|^2$ over $0<|v|\le t$. It does not decrease with $t$, it tends to $0$ as $t\to0$ by [H6]{.usehyp}, and it is bounded for small $t$. Then
+$$
+|g(\varphi_{\mathbf d_\tau}(\mathbf n))-g(\mathbf n)|\le C'\big(|v|\,d+d^2\big)+2\,\omega(|v|+Cd)\,(|v|+Cd)^2 .
+$$
+Integrate against $e^{\boldsymbol\beta_\tau\cdot\mathbf n}\kappa_\tau$ over the disc and put $v=\sqrt\tau\,w$. The first part gives $O(\sqrt\tau\,d+d^2)=o(\tau)$. The second gives at most $\tau$ times a constant times $\int\omega(\sqrt\tau|w|+Cd)\,(|w|+1)^2e^{-c|w|^2}dw$ for small $\tau$, which is $o(\tau)$ by dominated convergence. Outside the discs $\kappa_\tau$ has exponentially small mass and $g$ is bounded.
 
 :::
 :::
@@ -445,7 +465,7 @@ The theorem when all $w_j^*>0$.
 
 ::: pf
 
-Then $\mathbf r$ is a mixture of all the contacts with positive weights, hence in the relative interior of their hull: this is [H4]{.usehyp}. By steps $\langle1\rangle1$ and $\langle1\rangle2$ Statement 3(b), (c), (d) applies. A law with a density relative to $\sum A_j\delta_{\mathbf q_j}$ is a weight vector, and $D(w\Vert\kappa)=H_A(w)$.
+Then $\mathbf r$ is a mixture of all the contacts with positive weights, hence in the relative interior of their hull: this is [H4]{.usehyp}. Steps $\langle1\rangle1$ and $\langle1\rangle2$ give [H3]{.usehyp} and, if $E\ne\mathbb R^3$, [H5]{.usehyp}. So Statement 3(b), (c), (d) applies. A law with a density relative to $\sum A_j\delta_{\mathbf q_j}$ is a weight vector, and $D(w\Vert\kappa)=H_A(w)$.
 
 :::
 :::
@@ -456,7 +476,7 @@ The theorem when some $w_j^*=0$.
 
 ::: pf
 
-Let $J$ be the set of $j$ with $w^*_j>0$. Choose a twice continuously differentiable $\chi\ge0$ that vanishes near $\mathbf q_j$ for $j\in J$ and is positive at the other contacts, and put $\tilde f=f+\chi$. Then $y\le f\le\tilde f$, the weights $w^*$ give a law of $\tilde f$-cost $R_f(\mathbf r)$, so $R_{\tilde f}(\mathbf r)=R_f(\mathbf r)=y(\mathbf r)$, and the contacts of $\tilde f$ are the $\mathbf q_j$ with $j\in J$, with the same $G_j$. By step $\langle1\rangle3$ every $w\in\mathcal W$ lives on $J$, so $w^*$ also belongs to $\tilde f$. By step $\langle1\rangle4$ and $R_{f,\tau}\le R_{\tilde f,\tau}$, $\limsup D(p_\tau\nu\Vert\kappa_\tau)\le H_A(w^*)$, with $\kappa_\tau$ the measure of $f$.
+Let $J$ be the set of $j$ with $w^*_j>0$. Choose a continuous $\chi\ge0$ that vanishes near $\mathbf q_j$ for $j\in J$ and is positive at the other contacts, and put $\tilde f=f+\chi$. Then $y\le f\le\tilde f$, the weights $w^*$ give a law of $\tilde f$-cost $R_f(\mathbf r)$, so $R_{\tilde f}(\mathbf r)=R_f(\mathbf r)=y(\mathbf r)$, and the contacts of $\tilde f$ are the $\mathbf q_j$ with $j\in J$, with the same expansions. So $\tilde f$ satisfies [H6]{.usehyp}. By step $\langle1\rangle3$ every $w\in\mathcal W$ lives on $J$, so $w^*$ also belongs to $\tilde f$. By step $\langle1\rangle4$ and $R_{f,\tau}\le R_{\tilde f,\tau}$, $\limsup D(p_\tau\nu\Vert\kappa_\tau)\le H_A(w^*)$, with $\kappa_\tau$ the measure of $f$.
 
 For the other direction divide the sphere into the sets $S_j$ of points nearest to $\mathbf q_j$, and let $w_j(\tau)=p_\tau\nu(S_j)$. By Jensen's inequality on each $S_j$, $D(p_\tau\nu\Vert\kappa_\tau)\ge\sum_jw_j(\tau)\log\frac{w_j(\tau)}{\kappa_\tau(S_j)}$, and $\kappa_\tau(S_j)\to A_j$ by step $\langle1\rangle1$. Along any sequence $\tau_n\to0$ choose a subsequence on which $w(\tau_n)\to w$. The mass outside each neighbourhood of the contacts tends to $0$, because the mean cost tends to $R_f(\mathbf r)$ (Statement 2) and $g$ is bounded below there. So $p_{\tau_n}\nu\to\sum_jw_j\delta_{\mathbf q_j}$, $w\in\mathcal W$, and $\liminf D(p_{\tau_n}\nu\Vert\kappa_{\tau_n})\ge H_A(w)\ge H_A(w^*)$. With the upper bound, $H_A(w)=H_A(w^*)$ and $w=w^*$. As the sequence was arbitrary, the price and the law converge as claimed, and Statement 3(d) gives the mean cost.
 
@@ -465,13 +485,13 @@ For the other direction divide the sphere into the sets $S_j$ of points nearest 
 
 ::: {.step .qed}
 
-The error term for three derivatives.
+The error term.
 
 ::: pf
 
-Now $g=\frac12v\cdot G_jv+O(|v|^3)$, so in step $\langle1\rangle1$ the integrand changes by $O(\sqrt\tau\,(1+|w|^3)e^{-c|w|^2})$ for smooth $\psi$, and $\int\psi\,d\kappa_\tau=\int\psi\,d\kappa+O(\sqrt\tau)$, uniformly for $\psi$ in a bounded set of continuously differentiable functions. In step $\langle1\rangle2$ the leading integral vanishes and the correction is $O(\sqrt\tau)$ of it, so the integral in [H5]{.usehyp} is $O(\tau)$.
+Now $g=\frac12v\cdot G_jv+O(|v|^3)$, so $\omega(t)=O(t)$ in step $\langle1\rangle2$, and in step $\langle1\rangle1$ the integrand changes by $O(\sqrt\tau\,(1+|w|^3)e^{-c|w|^2})$ for smooth $\psi$, and $\int\psi\,d\kappa_\tau=\int\psi\,d\kappa+O(\sqrt\tau)$, uniformly for $\psi$ in a bounded set of continuously differentiable functions. In step $\langle1\rangle2$ the leading integral vanishes and the correction is $O(\sqrt\tau)$ of it, so the integral in [H5]{.usehyp}(i) is $O(\tau)$.
 
-Follow this through the proof of Statement 3. The lower bound at $\boldsymbol\beta^*$ is $D^*+O(\sqrt\tau)$. In step $\langle2\rangle1$, $|\hat{\boldsymbol\beta}_\tau-\boldsymbol\beta^*|$ and $|\boldsymbol\beta_\tau-\boldsymbol\beta^*|$ are $O(\sqrt\tau)$ and $\mathbf d_\tau=O(\tau)$. In the last display of step $\langle1\rangle4$ there the first two terms are $D^*+O(\sqrt\tau)$, the third is $O(\tau)$, and the last is at most a constant times $|\mathbf d_\tau|/\sqrt\tau+|\mathbf d_\tau|^2/\tau=O(\sqrt\tau)$. So $D(p_\tau\nu\Vert\kappa_\tau)=D^*+O(\sqrt\tau)$. Multiply by $\tau$.
+Follow this through the proof of Statement 3. The lower bound at $\boldsymbol\beta^*$ is $D^*+O(\sqrt\tau)$. In step $\langle2\rangle1$, $|\hat{\boldsymbol\beta}_\tau-\boldsymbol\beta^*|$ and $|\boldsymbol\beta_\tau-\boldsymbol\beta^*|$ are $O(\sqrt\tau)$ and $\mathbf d_\tau=O(\tau)$. In the last display of step $\langle1\rangle4$ there the first two terms are $D^*+O(\sqrt\tau)$, the third is $O(\tau)$, and the last is $O(\sqrt\tau)$ by the two bounds in step $\langle1\rangle2$ here, with $d=O(\tau)$ and $\omega(t)=O(t)$. So $D(p_\tau\nu\Vert\kappa_\tau)=D^*+O(\sqrt\tau)$. Multiply by $\tau$.
 
 :::
 :::
@@ -530,7 +550,7 @@ Part (a) when $F$ is empty or $E=\mathbb R^3$.
 
 ::: pf
 
-If $E=\mathbb R^3$, Statement 3 applies. If $E\ne\mathbb R^3$, then $\Gamma$ lies in a plane, so it is one circle. For $\mathbf e\perp E$, $\mathbf e\cdot(\mathbf c(\ell)-\mathbf r)=0$, so $\mathbf e\cdot(\mathbf n-\mathbf r)=t\,\mathbf e\cdot\mathbf m(\ell)+O(t^2)$. After $t=\sqrt\tau\,u$ the integral in [H5]{.usehyp} is $\sqrt\tau$ times a quantity that tends to $\frac1{4\pi}\int_\Gamma\mathbf e\cdot\mathbf m\,e^{\boldsymbol\beta\cdot\mathbf c}\int u\,e^{-\frac12\gamma u^2}du\,d\ell=0$, uniformly for bounded $\boldsymbol\beta$. Statement 3(b)–(d) applies.
+If $E=\mathbb R^3$, Statement 3 applies. If $E\ne\mathbb R^3$, then $\Gamma$ lies in a plane, so it is one circle. For $\mathbf e\perp E$, $\mathbf e\cdot(\mathbf c(\ell)-\mathbf r)=0$, so $\mathbf e\cdot(\mathbf n-\mathbf r)=t\,\mathbf e\cdot\mathbf m(\ell)+O(t^2)$. After $t=\sqrt\tau\,u$ the integral in [H5]{.usehyp}(i) is $\sqrt\tau$ times a quantity that tends to $\frac1{4\pi}\int_\Gamma\mathbf e\cdot\mathbf m\,e^{\boldsymbol\beta\cdot\mathbf c}\int u\,e^{-\frac12\gamma u^2}du\,d\ell=0$, uniformly for bounded $\boldsymbol\beta$. Condition (ii) holds because $f$ is twice continuously differentiable. Statement 3(b)–(d) applies.
 
 :::
 :::
@@ -626,9 +646,10 @@ On a face, say $\mathbf r=(0.2,0.3,0.5)$, the law is forced: weights $0.2,0.3,0.
 ## What is not covered
 
 - **A mean on the edge of the hull of a contact curve.** [H4]{.usehyp} fails and the rate can change. For $f=(n_z^2-\frac14)^2$ at $\mathbf r=(\frac{\sqrt3}2,0,0)$ the contacts are two circles on which the gap rises in one direction, but the only cheapest law sits on two points, and the law must narrow along the circles as well. [al-entropic]{.node} derives $\frac34\tau\log(1/\tau)$ after its Statement 4. The check below sees the slope $0.7502$ (numerical). A count of rising directions alone would give $\frac12$, which is false here. For isolated nondegenerate contacts this cannot happen: Statement 4 has no hypothesis on where $\mathbf r$ lies.
-- **Contact sets of different dimension that must share the weight.** For $f=n_z^2(1-n_z)$ the contacts are the equator and the north pole. In the open equatorial disc Statement 5 applies: the pole gets nothing and the rate is $\frac12$. At $(0,0,s)$ with $0<s<1$ every cheapest law puts weight at least $s$ on the pole, and [H4]{.usehyp} fails. The check sees the slope $0.7000$ at $s=0.4$ and weight $0.4000$ on the pole (numerical), as in the similar example of [al-entropic]{.node} after Statement 4 (draft), whose coefficient is $\frac12+\frac s2$. On the circle [rb-analysis]{.node}, Statement 4, settles wells of different orders by two successive choices. On the sphere the analogue is open.
-- **Degenerate contacts.** If a footprint exists, Statement 3(a), (b) hold as they stand, and (c) holds if the footprint does not lie in a plane. If it does, [H5]{.usehyp} has to be checked, and it can fail. Take $f=(n_z-h+n_y^2)^2+n_y^4$ with $0<h<1$, at $\mathbf r=(0,0,h)$. The contacts are the two points $(\pm\sqrt{1-h^2},0,h)$. Scale $n_z-h=\sqrt\tau\,u$ and $n_y=\tau^{1/4}v$: the exponent is $\alpha=\frac34$, the footprint has equal weights, and $D^*=-\log\kappa(S^2)$. But in the scaled well, whose density is proportional to $e^{-(u+v^2)^2-v^4}$, the mean of $u$ is $-\mathbb E v^2<0$. Use (a) with $\boldsymbol\beta=\lambda\mathbf e_z/\sqrt\tau$: the lower bound tends to $D^*-\log\mathbb E\,e^{\lambda u}$, which exceeds $D^*$ for small $\lambda>0$. So the expansion of Statement 3(c) is false there: the excess is larger by at least a fixed multiple of $\tau$. For $h=0.4$ the constant is $0.6752$ against $D^*=0.5835$ (numerical).
-- **No footprint.** The remark “Why continuity alone leaves the selection undecided” of [rb-analysis]{.node} builds a continuous cost on the circle for which the law does not converge. We expect the same on the sphere, with cap areas for arc lengths, and have not written it out.
+- **Contact sets of different dimension that must share the weight.** For $f=n_z^2(1-n_z)$ the contacts are the equator and the north pole. In the open equatorial disc Statement 5 applies: the pole gets nothing and the rate is $\frac12$. At $(0,0,s)$ with $0<s<1$ every cheapest law puts weight exactly $s$ on the pole, and [H4]{.usehyp} fails. The check sees the slope $0.7000$ at $s=0.4$ and weight $0.4000$ on the pole (numerical), as in the similar example of [al-entropic]{.node} after Statement 4, whose coefficient is $\frac12+\frac s2$. On the circle [rb-analysis]{.node}, Statement 4, settles wells of different orders by two successive choices. On the sphere the analogue is open.
+- **Degenerate contacts.** If a footprint exists, Statement 3(a), (b) hold as they stand, and (c) holds if the footprint does not lie in a plane. If it does, [H5]{.usehyp} has to be checked, and its condition (i) can fail. Take $f=(n_z-h+n_y^2)^2+n_y^4$ with $0<h<1$, at $\mathbf r=(0,0,h)$. The contacts are the two points $(\pm\sqrt{1-h^2},0,h)$. Scale $n_z-h=\sqrt\tau\,u$ and $n_y=\tau^{1/4}v$: the exponent is $\alpha=\frac34$, the footprint has equal weights, and $D^*=-\log\kappa(S^2)$. But in the scaled well, whose density is proportional to $e^{-(u+v^2)^2-v^4}$, the mean of $u$ is $-\mathbb E v^2<0$. Use (a) with $\boldsymbol\beta=\lambda\mathbf e_z/\sqrt\tau$: the lower bound tends to $D^*-\log\mathbb E\,e^{\lambda u}$, which exceeds $D^*$ for small $\lambda>0$. So the expansion of Statement 3(c) is false there: the excess is larger by at least a fixed multiple of $\tau$. For $h=0.4$ the best $\lambda$ gives $D^*-\min_\lambda\log\mathbb E\,e^{\lambda u}=0.67517$, against $D^*=0.58346$. The solver finds $0.67512$ at $\tau=10^{-7}$ (numerical). That this lower bound is attained in the limit is not proved.
+- **Contact curves that cross.** Then [H7]{.usehyp} fails, and [H3]{.usehyp} can fail even for a polynomial. For $f=n_x^2n_y^2$ at the centre the contacts are two great circles that cross at the poles, and $\mathbf b_\tau=0$ by symmetry. At height $t$ put $a=(1-t^2)^2/(4\tau)$. The average of $e^{-f/\tau}$ over the azimuth is $e^{-a/2}I_0(a/2)$, with $I_0$ as in Statement 5(b). For large $a$ it is $(1+O(1/a))/\sqrt{\pi a}$, where $1/\sqrt{\pi a}=2\sqrt\tau/(\sqrt\pi(1-t^2))$. Integrating over the heights gives $\int e^{-f/\tau}d\nu=\sqrt\tau\,(\frac L{2\sqrt\pi}+O(1))$, where the logarithm comes from $\sqrt\tau\ll1-|t|\ll1$. So no power of $\tau$ gives a finite nonzero limit. At a fixed distance from the poles the mass is only $O(\sqrt\tau)$, so the law tends to one half on each pole, and the excess is $\frac12\tau L-\tau\log L+O(\tau)$. The check below finds the slope of the mass over $\sqrt\tau$ in $L$ to be $0.28209$, and $1/(2\sqrt\pi)=0.28209$ (numerical). A general theorem for crossings is open.
+- **No footprint for a continuous cost.** The remark “Why continuity alone leaves the selection undecided” of [rb-analysis]{.node} builds a continuous cost on the circle for which the law does not converge. We expect the same on the sphere, with cap areas for arc lengths, and have not written it out.
 - The curvature of the roof across a chord ([rb-analysis]{.node}, Statement 6) and any rank above two.
 
 ## On the circle
@@ -641,17 +662,62 @@ The rebit is the great circle with the uniform law $d\theta/2\pi$ as reference, 
 | blurring by angle $h$ | mean times $\sin h/h$, entropy $\log(\pi/h)$ (Statement 3) | mean times $\cos^2(h/2)$, entropy $2\log(1/\sin(h/2))$ |
 | bound, Lipschitz cost | $\tau\log(1/\tau)$ | $2\tau\log(1/\tau)$ |
 | bound, twice differentiable cost | $\frac12\tau\log(1/\tau)$ | $\tau\log(1/\tau)$ |
-| isolated quadratic contacts | $\alpha=\frac12$, $A_j=(2\pi g''_j)^{-1/2}$ (Statement 4) | $\alpha=1$, $A_j=\frac12(\det G_j)^{-1/2}$ |
+| isolated quadratic contacts | $\alpha=\frac12$, $A_j=(2\pi g''_j)^{-1/2}$ (Statement 4; here Statement 7) | $\alpha=1$, $A_j=\frac12(\det G_j)^{-1/2}$ |
 | curve of contacts | only an arc or the whole circle, $\alpha=0$ | $\alpha=\frac12$, density $(8\pi\gamma)^{-1/2}$ |
 | mean cost above the roof | $\alpha\tau$ | $\alpha\tau$ |
 
 For a nonaffine trigonometric polynomial the circle has finitely many contacts, so its rate at quadratic contacts is always $\frac12$. A polynomial on the sphere can have a contact circle, and at nondegenerate contacts the rate is $1$ or $\frac12$ according to which it has.
 
-Statement 3 and its proof hold on the circle with the plane in place of space: nothing in the construction of the map $\varphi_{\mathbf d}$, of the matrix $M$ or of the bound on the push uses the dimension, and Statement 1(a) is replaced by [rb-analysis]{.node}, Statement 2. With $\kappa=\sum_jA_j\delta_{\theta_j}$ and $\alpha=\frac12$, the argument of Statement 4 then gives, for a twice continuously differentiable cost with finitely many quadratic contacts and at **every** interior mean,
+::: {.statement title="7. The circle, at every interior mean"}
+
+Let $f$ be a continuous cost on the circle, $\nu=d\theta/2\pi$ and $|m|<1$. Suppose the contact set of a supporting plane at $m$ consists of finitely many points $u_j=u(\theta_j)$, $u(\theta)=(\cos\theta,\sin\theta)$, and that $g(\theta)=\frac12\gamma_j(\theta-\theta_j)^2+o((\theta-\theta_j)^2)$ near each, with $\gamma_j>0$. (For a cost twice differentiable at $\theta_j$, $\gamma_j=g''(\theta_j)$.) Put $A_j=(2\pi\gamma_j)^{-1/2}$, and let $w^*$ minimise $\sum_jw_j\log(w_j/A_j)$ over the weights $w_j\ge0$ with $\sum_jw_j=1$ and $\sum_jw_ju_j=m$. Then the fitted law converges weakly to $\sum_jw_j^*\delta_{\theta_j}$ and
 $$
 R_{f,\tau}(m)=R_f(m)+\tfrac12\tau\log\frac1\tau+\tau\sum_jw^*_j\log\frac{w^*_j}{A_j}+o(\tau).
 $$
-For a chord with two unequal wells the check below finds the difference $-3.2\times10^{-6}$ at $\tau=10^{-5}$ (numerical). [rb-analysis]{.node}, Statement 4, states the expansion only for a mean inside a contact polygon and gives convergence of the law alone on a chord or an open side. On the other hand it allows wells of any order and of different orders, which Statement 4 here does not. In its language our [H3]{.usehyp}, [H4]{.usehyp} say that the wells of the largest order can prepare $m$ by themselves, and then its first choice puts all the weight on them. The square for $\cos4\theta$ is the octahedron's counterpart: four corners, a one-parameter family of cheapest laws at the centre, equal wells, and the product formula for the weights. The octahedron's three pairs are coupled by the one number $t$ and the weights are not a product.
+
+:::
+
+::: proof
+
+::: {.step #p7-s1}
+
+Statement 3 holds on the circle, with the plane for space.
+
+::: pf
+
+The fitted law, its uniqueness and its price are [rb-analysis]{.node}, Statement 2. The supporting plane, and the rule that the cheapest laws are those carried by the contacts, are in its Statement 1, step $\langle1\rangle1$. With these in place of Statement 1(a) and [H2]{.usehyp}, parts (a), (b), (e) and steps $\langle1\rangle1$–$\langle1\rangle3$ are unchanged. For (d) use the direct argument given there in brackets. $E$ is now a line or the plane. In step $\langle1\rangle4$ the map $\varphi_{\mathbf d}$ takes the circle to itself when $\mathbf d$ is in the plane. The derivative $T$ and the proof that it is invertible are unchanged: if $\mathbf e\ne0$, $\mu^*$ would sit on $\pm\mathbf e/|\mathbf e|$, which $\mathbf e\perp E$ and $|m|<1$ exclude. $J$ is the factor by which $\varphi_{\mathbf d}$ changes arc length, and again $|\log J|\le\text{const}\cdot|\mathbf d|$.
+
+:::
+:::
+
+::: {.step #p7-s2}
+
+The footprint is $\sum_jA_j\delta_{\theta_j}$ with $\alpha=\frac12$, and [H5]{.usehyp} holds if $E$ is a line and $m$ is in the hull of the contacts.
+
+::: pf
+
+Put $\theta=\theta_j+\sqrt\tau\,w$. Near a contact $g\ge c(\theta-\theta_j)^2$ with $c>0$, and elsewhere $g$ is bounded below, so by dominated convergence
+$$
+\tau^{-1/2}\int\psi\,e^{-g/\tau}d\nu\ \longrightarrow\ \sum_j\frac{\psi(\theta_j)}{2\pi}\int_{\mathbb R}e^{-\frac12\gamma_jw^2}dw=\sum_jA_j\psi(\theta_j).
+$$
+For $\mathbf e\perp E$, $\mathbf e\cdot(u(\theta)-m)=\sqrt\tau\,w\,\mathbf e\cdot u'(\theta_j)+O(\tau w^2)$. The leading term is odd in $w$, so the integral in [H5]{.usehyp}(i) is $o(\sqrt\tau)$. Condition (ii) is proved as in Statement 4, step $\langle1\rangle2$, with $\theta-\theta_j$ for $v$ and $\gamma_j$ for $G_j$.
+
+:::
+:::
+
+::: {.step .qed}
+
+::: pf
+
+Steps $\langle1\rangle3$–$\langle1\rangle5$ of the proof of Statement 4 now apply, with arcs for the sets $S_j$. The one further input, that the mean cost tends to the roof, is [rb-analysis]{.node}, Statement 3.
+
+:::
+:::
+:::
+
+**What is new in it.** For $m$ inside a contact polygon Statement 7 is [rb-analysis]{.node}, Statement 4, for quadratic wells. On a chord and on an open side of a polygon that node gives the convergence of the law and not the price; the expansion of the price there is new here, and has the status of this node. The check below tests one chord and one open side.
+
+[rb-analysis]{.node}, Statement 4, on the other hand allows wells of any order and of different orders, which Statement 7 does not. In its language our [H3]{.usehyp}, [H4]{.usehyp} say that the wells of the largest order can prepare $m$ by themselves, and then its first choice puts all the weight on them. The square for $\cos4\theta$ is the octahedron's counterpart: four corners, a one-parameter family of cheapest laws at the centre, equal wells, and the product formula for the weights. The octahedron's three pairs are coupled by the one number $t$ and the weights are not a product.
 
 ## Prior work
 
@@ -661,11 +727,11 @@ For a chord with two unequal wells the check below finds the difference $-3.2\ti
 
 *Finite linear programmes.* Weed (arXiv:1806.01879), Theorem 1, bounds the distance of the entropically penalised value from the optimum exponentially in $1/\tau$, because a finite programme has a gap between its best and second-best vertices. A sphere has none, and the approach is of order $\tau\log(1/\tau)$.
 
-*In this repository.* [al-entropic]{.node} derives the rate $(r-1)\tau\log(1/\tau)+O(\tau)$ at rank $r$ for isolated nondegenerate contacts (its Statement 4(c), (d)), and it states as an open conjecture, at every rank, that the limit law minimises $\sum w_j\log(w_j/a_j)$ with $a_j=(\det G_j)^{-1/2}$. Statement 4 proves this for the qubit and gives the constant of order $\tau$. We have not found the selection rule for a fixed mean in print. The search was short, and we make no claim of priority.
+*In this repository.* [al-entropic]{.node} derives the rate $(r-1)\tau\log(1/\tau)+O(\tau)$ at rank $r$ for isolated nondegenerate contacts (its Statement 4(c), (d)), and it states as an open conjecture, at every rank, that the limit law minimises $\sum w_j\log(w_j/a_j)$, where $a_j$ is the inverse square root of the determinant of the Hessian at the contact, for a continuous cost whose gap is twice differentiable near finitely many nondegenerate contacts. The Hessian there is taken in the dictionary's coordinate, in which the angle is $2\arctan|w|$, so it is $4G_j$, $a_j=A_j/2$, and the minimiser is the same. Statement 4 contains the whole conjecture at rank two, for every mean of full rank, and adds the constant of order $\tau$. The example with creases, Statement 5(b) there, is included. The proof has the status of this node, a draft. At rank above two the conjecture is open. We have not found the selection rule for a fixed mean in print. The search was short, and we make no claim of priority.
 
 ::: check
 
-**Numerical check.** `test/qubit/cooling/test_cooling.py` compares the solver of `src/qubit/cooling/cooling.py` first with closed forms. For affine costs at six random means the slope agrees with Statement 1(b) to $10^{-9}$ and the price to $10^{-10}$. The price of $n_z^2$ at the centre agrees with the error function to $10^{-12}$, and costs of the height agree with one-dimensional quadrature to $10^{-10}$, on the axis and off it. The derivatives of Statement 1(a) are compared with finite differences, and the bound of Statement 2 is tested at eight means and three temperatures for two costs with known roofs. The exact weights of the octahedron at two means are reproduced to $10^{-12}$.
+**Numerical check.** `test/qubit/cooling/test_cooling.py` compares the solver of `src/qubit/cooling/cooling.py` first with closed forms. For affine costs at six random means the slope agrees with Statement 1(b) to $10^{-9}$ and the price to $10^{-10}$. The price of $n_z^2$ at the centre agrees with the error function to $10^{-12}$, and costs of the height agree with one-dimensional quadrature to $10^{-10}$, on the axis and off it. The derivatives of Statement 1(a) are compared with finite differences, and the bound of Statement 2 is tested at eight means and three temperatures for two costs with known roofs. The exact weights of the octahedron at two means are reproduced to $10^{-12}$. Creased costs at two means and the circle on an open side are tested against Statements 4 and 7.
 
 The script `src/qubit/cooling/study.py` writes `runs/qubit/cooling/study.json`: the rescaled excess $(R_{f,\tau}-R_f)/\tau-\alpha\log(1/\tau)$ at $\tau=10^{-3},\dots,10^{-7}$ against $D^*$. The table shows the difference.
 
@@ -677,11 +743,16 @@ The script `src/qubit/cooling/study.py` writes `runs/qubit/cooling/study.json`: 
 | octahedron, on a face, $(0.2,0.3,0.5)$ | $1$ | $1.391151$ | $-4.1\times10^{-3}$ | $-8.9\times10^{-5}$ | $-1.6\times10^{-6}$ |
 | square in the plane $n_z=0.4$ | $1$ | $0.014862$ | $-2.1\times10^{-3}$ | $-2.1\times10^{-5}$ | $-2.1\times10^{-7}$ |
 | chord at height $0.4$ | $1$ | $0.873610$ | $-5.8\times10^{-4}$ | $-5.8\times10^{-6}$ | $-5.8\times10^{-8}$ |
+| creased, centre, $k=(8,8,16,16)$ | $1$ | $0.980829$ | $<10^{-9}$ | $<10^{-9}$ | $<10^{-9}$ |
+| creased, $(0.2,-0.1,0)$, $k=(8,32,4,16)$ | $1$ | $0.979512$ | $-1.1\times10^{-4}$ | $-1.1\times10^{-6}$ | $-1.1\times10^{-8}$ |
 | $n_z^2$ at $(\frac12,0,\frac12)$ | $\frac12$ | $0.488720$ | $3.1\times10^{-4}$ | $3.1\times10^{-6}$ | $3.1\times10^{-8}$ |
 | equator with uneven walls | $\frac12$ | $0.154266$ | $5.6\times10^{-4}$ | $5.7\times10^{-6}$ | $5.7\times10^{-8}$ |
 | equator and pole, mean in the disc | $\frac12$ | $0.212915$ | $-1.7\times10^{-3}$ | $-4.4\times10^{-5}$ | $-9.0\times10^{-7}$ |
+| circle, open side of a triangle | $\frac12$ | $0.660155$ | $-3.2\times10^{-3}$ | $-7.0\times10^{-5}$ | $-1.3\times10^{-6}$ |
 
-In each row the largest error of a weight, or of a second moment of the law on the circle, falls with $\tau$ as well. The mean cost above the roof, divided by $\tau$, is within $2\times10^{-6}$ of $\alpha$ at $\tau=10^{-7}$. The differences are of order $\tau$ in these smooth examples where all contacts are charged, better than the $O(\sqrt\tau)$ proved. "Square in a plane" and "chord" have wells with odd third-order terms and test the push across $E$. The solver refuses means with $|\mathbf r|\ge1-10^{-6}$, temperatures that are not positive, costs that are not finite and grids too coarse for the temperature, and the tests check the refusals.
+The largest error of a weight, or of a second moment of the law on a contact circle, falls with $\tau$ as well (in the creased example at the centre it is at rounding level throughout). The mean cost above the roof, divided by $\tau$, is within $2\times10^{-6}$ of $\alpha$ at $\tau=10^{-7}$. The differences are of order $\tau$ in the examples where all contacts are charged, better than the $O(\sqrt\tau)$ proved. "Square in a plane" and "chord" have wells with odd third-order terms and test the push across $E$.
+
+"Creased" is the cost $\min_jk_j\operatorname{dist}(\mathbf n,\mathbf q_j)^2$ of [al-entropic]{.node}, Statement 5(b), over the points $+x,-x,+y,-y$, where $\operatorname{dist}^2=(1-\mathbf n\cdot\mathbf q)/2$. So $G_j=\frac{k_j}2I$ and $A_j=1/k_j$. At the centre the pair $\pm x$ gets the weight $\frac23$, the value $k_y/(k_x+k_y)$ proved there. The $k_j$ are eight times the strengths used in that node and in its check, which only rescales $\tau$. In the last row three unequal wells lie on the circle and the mean is on the side that joins two of them. The third gets the weight $1.4\times10^{-7}$ at $\tau=10^{-7}$. On the circle with the chord of two unequal wells the difference is $-3.2\times10^{-6}$ at $\tau=10^{-5}$. The solver refuses means with $|\mathbf r|\ge1-10^{-6}$, temperatures that are not positive, costs that are not finite, grids too coarse for the temperature and wells wider than their patch, and the tests check the refusals.
 
 The table uses costs built around known contacts. `src/qubit/cooling/attack.py` takes 24 random polynomials of degree 4 at random means, finds the supporting plane and the contacts numerically, and compares. In 18 cases the contact set was resolved: ten with two contacts, seven with three, one with four. In the first 17 the contacts lie on a line or in a plane, so the push across $E$ is needed. The rescaled excess differs from $H_A(w^*)$ by at most $3.7\times10^{-4}$ at $\tau=10^{-4}$ and $3.6\times10^{-5}$ at $10^{-5}$. In the other 6 the search did not find the contact set, and they test nothing. The same script checks a contact curve that is not planar and a mean inside the hull of two contact circles, where the differences are $-7.9\times10^{-5}$ at $\tau=10^{-3}$ and $-2.8\times10^{-5}$ at $10^{-5}$. The output is in `runs/qubit/cooling/attack-*.json`.
 
@@ -691,7 +762,7 @@ All numbers are floating point; nothing is certified.
 
 ## Is this the natural form?
 
-Statement 3 is the natural form. Subtracting the supporting plane turns the priced problem into the projection of one measure, $e^{-g/\tau}\nu$, onto the laws of mean $\mathbf r$. Rescaling that measure gives the rate, its limit gives the selection, and the two examples differ only in what the limit is. In this form nothing refers to the sphere except the dimension count, and the same statement should hold for pure states of any rank, with $\alpha=r-1$ at isolated nondegenerate contacts. We have not checked the push across $E$ there and do not claim it. What is not yet natural is [H5]{.usehyp}. It asks for the mean across the plane of contacts to order $\sqrt\tau$, and the example with $\alpha=\frac34$ shows that something of the kind is needed. A better theorem would replace the footprint by the scaled well itself, a law on the contact set together with its normal directions, and minimise relative entropy there. That would also be the way into the cases listed under "What is not covered".
+Statement 3 is the natural form. Subtracting the supporting plane turns the priced problem into the projection of one measure, $e^{-g/\tau}\nu$, onto the laws of mean $\mathbf r$. Rescaling that measure gives the rate, its limit gives the selection, and the two examples differ only in what the limit is. In this form nothing refers to the sphere except the dimension count, and the same statement should hold for pure states of any rank, with $\alpha=r-1$ at isolated nondegenerate contacts. We have not checked the push across $E$ there and do not claim it. What is not yet natural is [H5]{.usehyp}. It asks for the mean across the plane of contacts to order $\sqrt\tau$ and for small pushes to be cheap, and the example with $\alpha=\frac34$ shows that something of the kind is needed. A better theorem would replace the footprint by the scaled well itself, a law on the contact set together with its normal directions, and minimise relative entropy there. That would also be the way into the cases listed under "What is not covered".
 
 ## Proposed dictionary entries
 

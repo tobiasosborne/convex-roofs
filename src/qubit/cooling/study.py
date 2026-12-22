@@ -152,12 +152,26 @@ def coupled(tau):
 
 from scipy.special import gamma  # noqa: E402
 
+
+
+def scaled_limit():
+    """-log int e^{lam u} over the scaled well (tau = 0), at the best lam: the lower bound in the node."""
+    Uu, Vv = np.meshgrid(12 * u1, 6 * u1, indexing="ij")
+    lw = np.log(np.outer(12 * w1, 6 * w1) * 2 / (4 * np.pi * R)) - (Uu + Vv**2)**2 - Vv**4
+    lam = 0.0
+    for _ in range(100):
+        q = np.exp(lw + lam * Uu)
+        mean = (q * Uu).sum() / q.sum()
+        lam -= mean / ((q * Uu**2).sum() / q.sum() - mean**2)
+    return float(-np.log(np.exp(lw + lam * Uu).sum()))
+
+
 naive = -np.log(2 / (4 * np.pi * R) * np.sqrt(np.pi) * 2 * gamma(1.25))
 res = []
 for tau in [1e-4, 1e-5, 1e-6, 1e-7, 1e-8]:
     full, free, lam = coupled(tau)
     res.append(dict(tau=tau, constant=full, free_energy_constant=free, lam=lam, error=full - naive))
-out["transverse_needed"] = dict(r=[0, 0, h], footprint_constant=float(naive), rows=res)
+out["transverse_needed"] = dict(r=[0, 0, h], footprint_constant=float(naive), scaled_well_bound=scaled_limit(), rows=res)
 
 # the circle: two nondegenerate contacts at height h, mean on the chord (new for rb-analysis, Statement 4)
 th0 = np.arccos(h)
@@ -171,6 +185,57 @@ for tau in [1e-2, 1e-3, 1e-4, 1e-5]:
     b, F, p = newton(P, np.full(len(th), -np.log(len(th))) - (P[:, 2] - h)**2 * (1 + 0.5 * P[:, 0]) / tau, np.array([0.3, 0, h]))
     res.append(dict(tau=tau, constant=float(-F - 0.5 * np.log(1 / tau)), error=float(-F - 0.5 * np.log(1 / tau) - Hc)))
 out["rebit_chord"] = dict(r=[0.3, 0, h], limit_constant=Hc, rows=res)
+
+# the circle, mean on the open side of a contact triangle: the third weight must vanish
+angles = np.array([0.3, 2.0, 4.1])
+corner = np.stack([np.cos(angles), np.sin(angles)], 1)
+wall = lambda t: 1 + 0.3 * np.sin(t)  # noqa: E731
+side = lambda t: wall(t) * np.prod([1 - np.cos(t - a) for a in angles], axis=0)  # noqa: E731
+gam = np.array([wall(a) * np.prod([1 - np.cos(a - b) for b in angles if b != a]) for a in angles])
+w2 = np.array([0.35, 0.65])
+m = w2 @ corner[:2]
+Hs = float((w2 * np.log(w2 * np.sqrt(2 * np.pi * gam[:2]))).sum())
+res = []
+for tau in [1e-3, 1e-4, 1e-5, 1e-6, 1e-7]:
+    th = 2 * np.pi * (np.arange(2**18) + 0.5) / 2**18
+    P = np.stack([np.cos(th), np.sin(th), 0 * th], 1)
+    G = side(th) / tau
+    keep = G < 200
+    P, G = P[keep], G[keep]
+    b, F, p = newton(P, -np.log(2**18) - G, np.array([*m, 0.0]))
+    third = float(p[np.argmax(P[:, :2] @ corner.T, axis=1) == 2].sum())
+    res.append(dict(tau=tau, constant=float(-F - 0.5 * np.log(1 / tau)), error=float(-F - 0.5 * np.log(1 / tau) - Hs),
+                    third_weight=third, mean_cost_over_tau=float(p @ G)))
+out["rebit_open_side"] = dict(r=[*m, 0.0], limit_constant=Hs, rows=res)
+
+# creased costs (al-entropic, Statement 5(b)): min k_j dist(., Q_j)^2 over +-x, +-y; dist^2 = (1 - n.q)/2.
+# G_j = (k_j/2) I, so A_j = 1/k_j. The strengths are eight times (1, 2) and those of its check D3, so that
+# every well fits in its patch; a common factor of k only rescales tau.
+FOUR = SIX[:4]
+
+
+def creased(k):
+    return lambda n: (np.asarray(k) * (1 - n @ FOUR.T) / 2).min(1)
+
+
+out["creased_centre"] = rows(creased([8, 8, 16, 16]), (0, 0, 0), FOUR, [1 / 8, 1 / 8, 1 / 16, 1 / 16], taus)
+k4 = 8 * np.array([1.0, 4.0, 0.5, 2.0])
+out["creased_inside"] = rows(creased(k4), (0.2, -0.1, 0), FOUR, 1 / k4, taus)
+
+# contact curves that cross: x^2 y^2 at the centre. The azimuth is integrated exactly:
+# int e^{-f/tau} dnu = int_0^1 e^{-A/2} I_0(A/2) dt with A = (1-t^2)^2/(4 tau).
+res = []
+for tau in [1e-5, 1e-7, 1e-9]:
+    cut = np.concatenate([[0], np.geomspace(1e-14, 1, 400)])  # in 1 - t
+    x, wq = np.polynomial.legendre.leggauss(20)
+    lo, hi = cut[:-1, None], cut[1:, None]
+    q = (lo + hi) / 2 + (hi - lo) / 2 * x
+    A = (q * (2 - q))**2 / (4 * tau)
+    I = ive(0, A / 2) * (hi - lo) / 2 * wq
+    res.append(dict(tau=tau, mass_over_root_tau=float(I.sum() / np.sqrt(tau)), pole_share=float(I[q < 0.05].sum() / I.sum()),
+                    mean_cost_over_tau=float((I * A * (1 - ive(1, A / 2) / ive(0, A / 2)) / 2).sum() / I.sum())))
+slope = [(res[i + 1]["mass_over_root_tau"] - res[i]["mass_over_root_tau"]) / np.log(100) for i in range(2)]
+out["crossing_circles"] = dict(r=[0, 0, 0], rows=res, slopes_in_L=slope, expected=float(1 / (2 * np.sqrt(np.pi))))
 
 out["_about"] = dict(command="nice -n 10 bin/light -- .venv/bin/python -B src/qubit/cooling/study.py",
                      commit=subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip(),

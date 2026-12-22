@@ -1,19 +1,75 @@
 # `qb-cooling`: what was tried against the first draft
 
-**Not yet reviewed.** Author: Claude Opus 5.6, 2026-12-22. There is no review to answer. This file lists the
-author's own attacks, what they changed, and where a reviewer should press. The node is a `draft`.
+Author: Claude Opus 5.6, 2026-12-22. First the answers to review round 1 (`reviews/qb-cooling.md`, another instance of
+the same model: FIX NEEDED, no numbered statement false), then the author's own attacks on the first draft, then one
+list of what the next reader must read. The node is a `draft`.
 
-## Where to press first
+# Answers to round 1
 
-1. **Statement 3(c), step ⟨1⟩4.** Everything else is Laplace's method or bookkeeping. The new step is the push
-   `φ_d(n) = (n+d)/|n+d|` that corrects the mean across the plane of the contacts. It needs `d = o(√τ)`; the two-stage
-   choice of `x_τ` in ⟨2⟩1 is there to get that from H5 although the error inside the plane is only `o(1)`.
-2. **Statement 4, step ⟨1⟩5** (contacts that get weight zero). The upper bound raises the cost away from the charged
-   contacts; the lower bound is a compactness argument on the weights.
-3. **The O(τ^{3/2}) error** (Statement 4, last step). The numbers show O(τ²) when every contact is charged; only
-   O(τ^{3/2}) is claimed.
-4. **"On the circle".** The expansion on a chord is claimed by the same proof, not written out line by line, with one
-   numerical check. It goes beyond the accepted `rb-analysis`, Statement 4.
+Every repair was re-derived before it went in. Where the text differs from the reviewer's, the reason is given.
+
+## Major 1: the conjecture of `al-entropic`. Accepted, with a different and stronger repair
+
+The objection is right: H6 asked for more than the conjecture does, so the claim was false as written. The reviewer's
+repair (raise the cost to a constant away from the charged contacts) is correct, and it needs continuous second
+derivatives near the contacts. That still leaves a gap to the conjecture, which only asks that they exist.
+
+What I did instead. Smoothness of the cost was used in one place only, to show that a push of size `o(√τ)` across the
+plane of the contacts costs `o(τ)`. At isolated contacts this follows directly from the second-order expansion of the gap.
+- H5 now has two conditions: (i) the old integral condition, (ii) small pushes are cheap. Statement 3, step ⟨2⟩3, shows
+  that (ii) holds for every twice continuously differentiable cost, so Statement 5 is unchanged.
+- H6 now asks only for a continuous cost with `g = ½ v·G_j v + o(|v|²)` at each contact, `G_j > 0`. A cost twice
+  differentiable at the contacts satisfies this.
+- Statement 4, step ⟨1⟩2, proves (ii) from H6. In step ⟨1⟩5 the added `χ` need only be continuous.
+- The clause on `O(τ^{3/2})` now asks for the remainder `O(|v|³)` at the contacts, not for three derivatives on the sphere.
+  So texts 1a–1e were not needed. 1f is adapted.
+
+**Which part of the conjecture is covered:** all of it at rank two, for every mean of full rank, including contacts that
+lose their weight, plus the constant of order `τ`. Nothing at rank above two. This also closes the reviewer's optional
+minor 8. The claim is as strong as the node, which is a draft.
+
+**Test on the creased example** (`al-entropic`, Statement 5(b), strengths times eight): at the centre the pair `±x` gets
+2/3, and price and weights agree to 1e-9. At `(0.2, −0.1, 0)` with the strengths `(1, 4, ½, 2)` of its check, times
+eight, the difference is −1.1e-6 at τ=1e-5 and −1.1e-8 at 1e-7.
+
+*A fault found by this test.* With the original strengths the difference stopped falling at 3e-6. The widest well reached
+the edge of its patch and its tail was cut off. `warm_patches` now refuses such wells, and the test suite checks the
+refusal. All other examples and the random attack were rerun with the guard: no number changed.
+
+## Major 2: old results. Accepted
+
+The conversions were checked by hand (cap radius `sin(h/2)`, `rλ_min = 1 − |r|`, `κ`, half the covariance, the field
+bound).
+- Statement 1: the derivatives are cited from `an-fieldfit`, Statement 2; the slope bound is replaced by its Statement 1(iii).
+- Statement 2: a paragraph "What is old here" follows it. I went further than text 2a: the proof of the first display and
+  the Lipschitz example are now citations of `al-entropic` 3(a) and 3(e)(i). Only the step to `Mh²/4` and the explicit
+  constant are proved here.
+- The header lists what is used. Since `al-entropic` is now used in Statement 2, "no proof here uses that node" (text 2e)
+  would be wrong and is not adopted. Statements 3 to 6 do not use it, except that Statement 4, step ⟨1⟩5, uses the first
+  display of Statement 2 (the mean cost tends to the roof).
+
+## Major 3: the circle. Statement 7, with a proof
+
+The statement is in the node with a structured proof. It lists every replacement, under the same weak hypothesis as H6.
+Checked: the reviewer's list of replacements is complete, and the cited places of `rb-analysis` (step ⟨1⟩1 of
+Statement 1, Statements 2 and 3) say what is needed. Numbers: the chord (−3.2e-6 at τ=1e-5), and new in `study.py` and
+the tests, the open side of a triangle with three unequal wells (−7.0e-5 at 1e-5, −1.3e-6 at 1e-7; the third weight falls
+to 1.4e-7).
+
+## Minor points
+
+1. Stale "(draft)": removed.
+2. "exactly `s`": done.
+3. Crossing contact curves: added to "What is not covered" with a short derivation. Rederived with the exact average
+   over the azimuth, `e^{−a/2} I_0(a/2)`. `study.py` finds the slope 0.28209 in `log(1/τ)`, and `1/(2√π) = 0.28209`.
+4. Statement 3(e), "with this `y`, `α` and `κ`": done.
+5. Law of sines and the acute angle: done.
+6. `E ≠ {0}`: done.
+7. The formula for the degenerate example: added. The bound is 0.67517, the solver has 0.67512 at τ=1e-7. The node says
+   that attainment is not proved.
+8. Closed, see major 1.
+
+# The author's attacks on the first draft
 
 ## The mistake of the first `al-entropic`, and why it is not repeated here
 
@@ -27,8 +83,7 @@ known from that node and its review were run against the statements:
 | `z²(1−z)` at `(0,0,0.4)` | H4 | 0.7000 | 0.5 |
 | `z²(1−z)` at `(0.3,0,0)` | none (Statement 5 with `F` = the pole) | constant agrees to 9e-7 at τ=1e-7 | 0.5 |
 
-The proofs do not use `al-entropic`. It is cited for the first coefficient above, for the form of the second, and for
-its conjecture, which Statement 4 proves for the qubit only.
+These examples are cited from `al-entropic`; no proof here rests on them.
 
 ## Attacks
 
@@ -60,5 +115,29 @@ trend said 0.700). The heights are now refined at scale τ near a pole and √τ
 
 ## For the orchestrator
 
-The `dag.md` row lists `qb-setup, rb-analysis`; the proofs also use `rf-duality` (3, 3(a)) and `al-flow` (1(a)–(d), 2).
-`refs/README.md` needs rows for the five folders named in the node's last section.
+- `dag.md`, depends: `qb-setup, rf-duality, al-flow, an-fieldfit, al-entropic, rb-analysis`.
+- `dag.md`, row: "for costs twice differentiable on the whole sphere" can become "for continuous costs twice
+  differentiable at the contacts, which is the whole conjecture of `al-entropic` at rank two (draft)". Add Statement 7.
+  The suite has 17 tests; the designed examples in the table are 12.
+- The remark after the conjecture in `al-entropic` could point here once this node is accepted.
+
+# What the next reader, from another provider, must read
+
+All in `nodes/qb-cooling.md`. Nobody but its author has read the passages marked **new**.
+
+1. **H5 and Statement 3 with its whole proof**, above all step ⟨1⟩4: the two-stage choice in ⟨2⟩1, ⟨2⟩2, ⟨2⟩3, and the
+   QED step, which now uses H5(ii). The split of H5 into (i) and (ii) is **new**.
+2. **H6 and Statement 4 with its whole proof.** **New:** the weak form of H6; step ⟨1⟩2, condition (ii); the continuous
+   `χ` in step ⟨1⟩5; the last step under a remainder `O(|v|³)`. Question: does the expansion alone carry every step?
+3. **"Prior work", "In this repository"**, against the conjecture in `nodes/al-entropic.tex` after Statement 5: is it the
+   same assertion at rank two (factor 4 in the Hessian, twice differentiable, zero weights)? **New.**
+4. **Statement 7 and its proof** (the circle). The statement is the reviewer's; the weak hypothesis and the written proof
+   are **new**. Question: does any step of Statements 3 and 4 use the sphere and is missing from the list?
+5. **Statement 2**: "What is old here", and steps ⟨1⟩1 and ⟨1⟩2, which now rest on the proof of `al-entropic` 3(a). **New
+   wording.**
+6. **Statement 1**, step ⟨1⟩2, and the slope bound in the paragraph after it: the conversions from `an-fieldfit`. **New
+   wording.**
+7. **Statement 5(a)**, steps ⟨1⟩1 to ⟨1⟩3, and **5(b)**. Read by one reviewer; 5(a) has no numerical check but the author's.
+8. **Statement 6**: the weights and the constant.
+9. **"What is not covered"**: contact curves that cross (**new**), and the degenerate contact with exponent ¾.
+10. The paragraph on **prior work** in print: the search was short, and Hwang (1980) is known only second-hand.

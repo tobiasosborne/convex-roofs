@@ -1,6 +1,6 @@
 {
  "command": "src/qubit/cooling/attack.py curves",
- "commit": "908679e",
+ "commit": "2a5030a",
  "rows": [
   {
    "example": "non-planar curve",

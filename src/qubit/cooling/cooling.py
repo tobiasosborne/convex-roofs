@@ -120,7 +120,8 @@ def warm_patches(gap, r, tau, contacts, reach=9.0, n=241):
 
     Patch: n = cos|v| q + sin|v| v/|v|, v = sqrt(tau) * (square grid of half-width `reach`), with the
     area factor sin|v|/|v| / 4 pi. Returns the rescaled price (R_tau - R_f)/tau, the field beta, the
-    weights of the patches and the mean of g/tau."""
+    weights of the patches and the mean of g/tau. Refuses a well so wide that g/tau < 20 somewhere on
+    the edge of its patch: the mass cut off there would not be negligible."""
     r, tau = _mean(r), _temperature(tau)
     if reach * np.sqrt(2 * tau) > 0.5:
         raise ValueError("patches too wide: use `warm` at this temperature")
@@ -135,6 +136,9 @@ def warm_patches(gap, r, tau, contacts, reach=9.0, n=241):
         u, w = frame(q)
         P = np.cos(rad)[:, None] * q + sinc[:, None] * (v1[:, None] * u + v2[:, None] * w)
         g = np.asarray(gap(P), float)
+        edge = np.maximum(np.abs(v1), np.abs(v2)) > (reach - 1e-9) * np.sqrt(tau)
+        if g[edge].min() < 20 * tau:
+            raise Unresolved("a well reaches the edge of its patch")
         Ps.append(P)
         G.append(g / tau)
         L.append(np.log(da * sinc) - g / tau)

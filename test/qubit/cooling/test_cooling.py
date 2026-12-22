@@ -155,6 +155,44 @@ def test_contact_circle_is_a_hot_rebit():
     assert abs(s["mean_gap"] - 0.5) < 1e-5
 
 
+def test_creased_costs():
+    """al-entropic, Statement 5(b): k = (1, 1, 2, 2) at the centre selects 2/3 on the pair +-x; and a mean off the centre."""
+    four = SIX[:4]
+    for k, r in (([8, 8, 16, 16], (0, 0, 0)), ([8, 32, 4, 16], (0.2, -0.1, 0))):
+        k = np.array(k, float)
+        g = lambda n: (k * (1 - n @ four.T) / 2).min(1)  # noqa: E731
+        u = 0.01  # k_j dist^2 at angle u is k_j u^2/4 to leading order, so G_j = (k_j/2) I and A_j = 1/k_j
+        for q, kj in zip(four, k):
+            t = c.frame(q)[0]
+            assert abs(g((np.cos(u) * q + np.sin(u) * t)[None])[0] / (kj * u * u / 4) - 1) < 1e-4
+            assert abs(c.laplace_weight(kj / 2 * np.eye(2)) - 1 / kj) < 1e-14
+        w, H = c.select_points(four, 1 / k, np.array(r))
+        if r == (0, 0, 0):
+            assert abs(w[0] + w[1] - 2 / 3) < 1e-12
+        s = c.warm_patches(g, r, 1e-6, four)
+        assert abs(s["excess"] - np.log(1e6) - H) < 1e-5 and np.abs(s["weights"] - w).max() < 1e-5
+        assert abs(s["mean_gap"] - 1) < 1e-5
+    with pytest.raises(c.Unresolved):  # wells too wide for their patches
+        c.warm_patches(lambda n: g(n) / 16, r, 1e-6, four)
+
+
+def test_circle_on_the_open_side_of_a_triangle():
+    """Statement 7: three unequal wells, mean on the side joining the first two."""
+    a = np.array([0.3, 2.0, 4.1])
+    g = lambda t: (1 + 0.3 * np.sin(t)) * np.prod([1 - np.cos(t - x) for x in a], axis=0)  # noqa: E731
+    e, w = 1e-4, np.array([0.35, 0.65])
+    gam = (g(a + e) + g(a - e) - 2 * g(a)) / e**2
+    H = (w * np.log(w * np.sqrt(2 * np.pi * gam[:2]))).sum()
+    n, tau = 2**17, 1e-5
+    t = 2 * np.pi * np.arange(n) / n
+    P = np.stack([np.cos(t), np.sin(t), 0 * t], 1)
+    r = np.array([w @ np.cos(a[:2]), w @ np.sin(a[:2]), 0])
+    _, F, p = c.newton(P, -np.log(n) - g(t) / tau, r)
+    assert abs(-F - 0.5 * np.log(1 / tau) - H) < 2e-4
+    third = p[np.argmin([np.abs(np.angle(np.exp(1j * (t - x)))) for x in a], 0) == 2].sum()
+    assert third < 1e-4
+
+
 # ------------------------------------------------------------ refusals
 def test_refusals():
     f = lambda n: n[:, 2] ** 2  # noqa: E731
