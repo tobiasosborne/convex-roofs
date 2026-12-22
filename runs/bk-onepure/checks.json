@@ -1,0 +1,55 @@
+{
+  "command": "bin/light -- .venv/bin/python -B src/bk-onepure/onepure.py",
+  "seed": 20261222,
+  "commit": "5ab1b5d",
+  "status": "numerical, double precision",
+  "gradient": {
+    "trials": 2000,
+    "rank_deficient": 1665,
+    "product_rule_error": 2.823763547702333e-13,
+    "finite_difference_error": 3.5109051221837717e-09,
+    "step": 1e-05
+  },
+  "construction": {
+    "trials": 600,
+    "of_copies": 300,
+    "density_error": 3.885780586188048e-16,
+    "unit_error": 1.4876988529977098e-14,
+    "outside_V": 1.6091054089879256e-15,
+    "wrong_count": 0,
+    "t_above_bound": 0,
+    "least_slack": 0.017526976662452398,
+    "largest_t": 16,
+    "largest_pairs": 398
+  },
+  "house": {
+    "by_pairs": {
+      "2": {
+        "trials": 5000,
+        "least_E_minus_sum": -2.8909772758383753e-15,
+        "least_sum_minus_nF": -2.220446049250313e-16
+      },
+      "3": {
+        "trials": 5000,
+        "least_E_minus_sum": -2.1094237467877974e-15,
+        "least_sum_minus_nF": -6.661338147750939e-16
+      },
+      "4": {
+        "trials": 5000,
+        "least_E_minus_sum": -2.220446049250313e-15,
+        "least_sum_minus_nF": -1.5543122344752192e-15
+      },
+      "5": {
+        "trials": 5000,
+        "least_E_minus_sum": -3.552713678800501e-15,
+        "least_sum_minus_nF": -2.6645352591003757e-15
+      }
+    },
+    "example": {
+      "amplitudes": "|00>,|01>,|10> each 1/sqrt3",
+      "E": 1.584962500721156,
+      "s": 0.6666666666666669,
+      "nF": 1.1000955191655153
+    }
+  }
+}

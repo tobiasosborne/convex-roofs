@@ -1,0 +1,90 @@
+{
+ "commit": "2ef2e98",
+ "code": "src/bk-density/check.py",
+ "seed": 20261222,
+ "kind": "numerical (floating point)",
+ "extension": {
+  "cases": 51,
+  "max_err_pairs": 1.2212455419673139e-15,
+  "max_err_column": 2.5535129573705276e-15,
+  "min_eig": 3.3117564233780304e-07,
+  "max_rel_err_c": 2.9332092310596636e-13
+ },
+ "second_order": {
+  "cases": 40,
+  "least_slack": 0.0024309530823246155,
+  "max_err_mix": 1.2212504939112171e-15,
+  "max_err_complete": 5.329070518200751e-15,
+  "by_eps": [
+   {
+    "eps": 0.5,
+    "max_over_formation": 1.405287306131137,
+    "allowed": 4.0
+   },
+   {
+    "eps": 0.1,
+    "max_over_formation": 0.46461076418607533,
+    "allowed": 1.3379911871785626
+   },
+   {
+    "eps": 0.01,
+    "max_over_formation": 0.06742365777540514,
+    "allowed": 0.20158627179182237
+   },
+   {
+    "eps": 0.001,
+    "max_over_formation": 0.007744055238951643,
+    "allowed": 0.026815515474922277
+   },
+   {
+    "eps": 0.0001,
+    "max_over_formation": 0.0009151139743317042,
+    "allowed": 0.0033460670566563197
+   }
+  ]
+ },
+ "circle": [
+  {
+   "n": 1,
+   "runs": 4000,
+   "least_gap": -4.522062969050478e-15,
+   "product_gap": 3.642919299551295e-16
+  },
+  {
+   "n": 2,
+   "runs": 4000,
+   "least_gap": 2.1308739392116288e-10,
+   "product_gap": 8.881784197001252e-16
+  },
+  {
+   "n": 3,
+   "runs": 4000,
+   "least_gap": 2.653425964580837e-06,
+   "product_gap": 1.3322676295501878e-15
+  },
+  {
+   "n": 4,
+   "runs": 4000,
+   "least_gap": 5.470857169638816e-05,
+   "product_gap": 1.3600232051658168e-15
+  },
+  {
+   "n": 5,
+   "runs": 4000,
+   "least_gap": 0.0025790593023405878,
+   "product_gap": 1.7763568394002505e-15
+  },
+  {
+   "n": 6,
+   "runs": 4000,
+   "least_gap": 0.01296336879907803,
+   "product_gap": 3.552713678800501e-15
+  },
+  {
+   "n": 7,
+   "runs": 4000,
+   "least_gap": 0.013923029462002677,
+   "product_gap": 3.1086244689504383e-15
+  }
+ ]
+}
