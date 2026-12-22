@@ -170,7 +170,12 @@ Under [H1]{.usehyp} let $\Lambda_m=2\max_e\sqrt{v_m(e)}$. Then
 $$
  |E_F(\rho)-E_F(\sigma)|\le\Lambda_m\,\sin A,\qquad \ln m<\Lambda_m\le\ln m+\ln2 .
 $$
-In bits: the constant $\log_2m+1$ is enough and $\log_2m$ is not a bound for $\Lambda_m$. The upper bound uses computation (A). Explicitly, $\Lambda_m=2\sqrt{V(q_+(c),c)}$ at the $c$ with $S(q_+(c))=c$ if $S(q_*)\ge c_*$, and $\Lambda_m=2(\ln m-c_*)$ if $S(q_*)<c_*$.
+In bits the constant $\log_2m+1$ is enough. The upper bound $\ln m+\ln2$ uses computation (A). Explicitly:
+
+- for $m\le46$, $\Lambda_m=2\sqrt{V(q_+(c),c)}$ at the $c$ with $S(q_+(c))=c$; this is $2\max_q\sqrt{q(1-q)}\,\ln\frac{(m-1)q}{1-q}$, the greatest slope along pure states;
+- for $m\ge47$, $\Lambda_m=2(\ln m-c_*)$.
+
+The case distinction is $S(q_*)\ge c_*$ against $S(q_*)<c_*$, and computation (B) decides it. As $m\to\infty$, $\Lambda_m-\ln m\to2-2q+\ln q=0.1792\ldots$, where $\frac12<q<1$ and $\ln(1-q)=-2q$. That is $0.2586$ bits.
 
 :::
 
@@ -229,6 +234,8 @@ $$
 
 ::: pf
 
+*The limit.* From $q_*u_*=(m-1)e^{-2c_*-2}$ one has $2(\ln m-c_*)-\ln m=2+\ln(q_*u_*)+\ln\frac m{m-1}$. Written out with $c=\frac12\ln\frac{m-1}{qu}-1$, the tie condition is $\ln m\,(-\ln u-2q+\ln\frac{m-1}m)+O(1)=0$, the $O(1)$ uniform for $q$ in compact parts of $(\frac12,1)$ (closed form in `src/bk-steep/exact/README.md`, (4)). The function $-\ln u-2q$ is negative at $q=\frac12$, increases on $(\frac12,1)$ and has one zero there. So $q_*$ tends to this zero, and $2+\ln(qu)=2+\ln q-2q$.
+
 [Steps 1 and 2](#p3-s1) give the first inequality, [step 3](#p3-s3) the lower bound. For $2\le m\le74$ the first half of (A) gives a $c$ with $M_c\le\frac14\ln^22m$, by [step 1 of Statement 2](#p2-s1).
 
 :::
@@ -237,7 +244,7 @@ $$
 
 ::: {.statement title="4. The constant is best possible in every dimension"}
 
-Under [H1]{.usehyp} no constant below $\Lambda_m$ satisfies $|E_F(\rho)-E_F(\sigma)|\le\Lambda\sin A$ for all states of the $m\times n$ system. This holds for every $n\ge m$. For the $m$ with $S(q_*)<c_*$ it uses computation (C), which covers all $m\ge47$.
+Under [H1]{.usehyp} no constant below $\Lambda_m$ satisfies $|E_F(\rho)-E_F(\sigma)|\le\Lambda\sin A$ for all states of the $m\times n$ system. This holds for every $n\ge m$. For $m\ge47$ it uses computation (C).
 
 :::
 
@@ -294,6 +301,13 @@ The remaining case is $S(q_*)<c_*$. By (B) then $m\ge47$. Take $w$ with $w\ln m+
 :::
 :::
 :::
+
+Certified values, in bits, cut after the last digit (`runs/bk-steep/intervals.json`):
+
+| $m$ | 2 | 3 | 4 | 8 | 16 | 46 | 47 | 100 | 1000 |
+|---|---|---|---|---|---|---|---|---|---|
+| $\Lambda_m$ | 1.9122 | 2.5184 | 2.9190 | 3.8458 | 4.7575 | 6.1563 | 6.1851 | 7.2070 | 10.4168 |
+| $\Lambda_m-\log_2m$ | 0.9122 | 0.9334 | 0.9190 | 0.8458 | 0.7575 | 0.6328 | 0.6305 | 0.5631 | 0.4510 |
 
 ## The entanglement cost
 
@@ -522,7 +536,9 @@ We did not find Statements 1, 2, 4, 5 in print. The search was short (`explore/b
 
 ## Checked how
 
-- (A), (B), (C): two programs, `src/bk-steep/intervals/` and `src/bk-steep/exact/`, that share no code. **Status: in progress.**
+- (A), (B), (C) are certified by two programs that share no code: `src/bk-steep/intervals/` (interval arithmetic, mpmath) and `src/bk-steep/exact/` (integers only). Tests: `test/bk-steep/`, 66 in all. Results: `runs/bk-steep/intervals.json`, `exact.json`; `test_agree.py` checks that all common enclosures meet.
+- (C) covers every $m\ge47$: one by one up to $1000$ (first program) and $400$ (second), and above that by a uniform argument in each program. The two uniform arguments are different, are partly by hand, and are written in the two README files. They also hold from $m=201$ and $m=67$ on, so the ranges overlap.
+- (B): $S(q_*)-c_*=0.00425\ldots$ at $m=46$ and $-0.00352\ldots$ at $m=47$.
 - `scratch/bk-steep/coupling.py`, floating point: the lemma on filters for 6000 random pairs in dimensions 2 to 6; $\mathbb Ee^{\pm Y}\le d$, the bound on $\mathbb EY^2$ and the gradient formula on random vectors.
 - `scratch/bk-steep/speed.py`, floating point: for two qubits with Wootters' formula, ranks 1 to 4, the largest value of $|\theta(\rho)-\theta(\sigma)|/A$ found by local search is $1.0000$.
 - `scratch/bk-steep/condent.py`, floating point: local search for the second claim of Statement 6. Largest slopes $2.04$ for $\dim A=2$ (bound $2.634$) and $2.66$ for $\dim A=3$ (bound $3.526$).
@@ -532,4 +548,3 @@ We did not find Statements 1, 2, 4, 5 in print. The search was short (`explore/b
 
 - The exact greatest change for $m\ge3$ at intermediate distance.
 - The best constant for the cost.
-- Statement 4 for $m\ge47$ rests on (C).

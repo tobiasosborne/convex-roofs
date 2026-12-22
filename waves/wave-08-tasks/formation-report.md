@@ -13,15 +13,15 @@ Orchestrator: Claude Opus 5.6. Started 2026-12-22. **Nothing is accepted yet.** 
 4. **Trace norm.** `|E_C(rho) - E_C(sigma)| <= 2 arccosh(d) sqrt(eps(2-eps))` nats, no remainder (Winter's coupling and the arccosh bound); also `S(A|C)` with quantum `C` is Lipschitz in the angle.
 5. **Fraction.** Expected: paying a fraction `x` gives fidelity exactly `x` for pure states; for mixed states this needs a strong converse for the cost, which seems open in print.
 
-`nodes/bk-steep.md` is a complete draft except for the computations (A), (B), (C).
+`nodes/bk-steep.md` is a complete draft. (A), (B), (C) are certified by both programs and agree (`test/bk-steep/`, 66 tests). So statement 2 above no longer rests on numerics; it still has no referee.
 
-## Running (three delegates, Opus 5.6)
-- certificate 1, intervals: `src/bk-steep/intervals/`; certificate 2, exact integers: `src/bk-steep/exact/`. They must share no code.
-- node `bk-coins` (author, effort xhigh): `nodes/bk-coins.md`.
+## Running
+- node `bk-coins` (author, Opus 5.6 xhigh): `nodes/bk-coins.md`.
+- review of `bk-steep`, round 1 (GPT-6.2 Sol xhigh): `reviews/bk-steep.md`.
 
 ## Next, in this order
-1. When the certificates are in: check the uniform argument in each README, put the numbers in the node, run the suite, land.
-2. Review of `bk-steep` by GPT-6.2 Sol (`reviews/bk-steep.md`); weakest places to look at: the filter lemma, step 4 of Statement 5, the reduction to two values, (C).
+1. Done: certificates in the node.
+2. Running: review of `bk-steep` by GPT-6.2 Sol (`reviews/bk-steep.md`); weakest places to look at: the filter lemma, step 4 of Statement 5, the reduction to two values, (C).
 3. Review of `bk-coins` by a fresh reviewer.
 4. `dag.md` rows of both nodes; proposed text for `BOOK.md` ("Formation has no steep places") in this file.
 5. For the lead: Statements 5 and 6 of `bk-steep` (the cost) could become a node of their own.

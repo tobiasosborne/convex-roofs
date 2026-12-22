@@ -163,7 +163,7 @@ rows are kept so that old references resolve; their content lives in the row nam
 | bk-vertices | Inscribed discs and four vertices on the circle; sticks | rb-setup, rb-toeplitz | open (notes) | track `costs` | — |
 | bk-urns | **Vital.** `L_N ≤ R_f ≤ Σ⟨Ā_k²⟩` for sums of squares; one ensemble for all squares; only squares for all `N` | rf-duality, bo-gap, fd-fock | open (proofs in `urns.md`, two Opus referees) | track `urns` | — |
 | bk-chords | On a qubit one ensemble of random chords with `Var_G(Ā) = (1 + 2/(N(1−\|r\|²))) Var⟨A⟩`; two bosons and convex `φ, φ''`; three and more | bk-urns, qb-setup | open (proof in `ensemble.md`, checked by the lead) | track `urns` | — |
-| bk-steep | `\|E_F(ρ) − E_F(σ)\| ≤ (log₂m + 1) sin A`; the best constant; the same question for `E_C` | bk-pairing, rf-continuity | open (proof in `formation.md`, `lipschitz.md`) | track `formation` | — |
+| bk-steep | The formation has a speed limit: `\|T_m(E_F(ρ)) − T_m(E_F(σ))\| ≤ arccos F`, exact for `m = 2`; the best constant `Λ_m` in `\|ΔE_F\| ≤ Λ_m sin A`, `ln m < Λ_m ≤ ln 2m`, for every `n ≥ m`; `E_C` is Lipschitz in the angle with a constant that depends only on the local dimension | rf-continuity, rb-formation | draft (`nodes/bk-steep.md`; one-variable inequalities certified by two programs without shared code, `src/bk-steep/`; not refereed) | track `formation` (Opus 5.6) | — |
 | bk-coins | `N E(s) − log(N+1) ≤ min E log C(N,K) ≤ N E(s)`; flat preparations of `ρ^{⊗n}` | rb-formation, mc-ladder | open (notes) | track `formation` | — |
 | ln-core | Lean: definition, preparations, equal means, duality, pairing | — | open | track `lean-core` | — |
 | ln-urns | Lean: symmetric space, chords, two urns | ln-core | open | track `lean-urns` | — |
