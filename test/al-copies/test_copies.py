@@ -266,6 +266,15 @@ def test_preflight_routes_ill_conditioned_and_off_law_candidates():
     uniform=np.full((1,3),1/3)
     assert check([1/3],uniform,one,uniform,.05,uniform)['ok']
     assert select(uniform,one,uniform,[1/3],.05,lambda ns:0.,uniform)['nodes']==[1/3]
+    # An unresolved quadrature rank is recorded as a refused trial; the search goes on.
+    import safeguard
+    real=safeguard.radau
+    def broken(*args):raise ArithmeticError("unresolved quadrature rank")
+    safeguard.radau=broken
+    try:route=select(uniform,one,uniform,[1/3],.05,lambda ns:1.,uniform)
+    finally:safeguard.radau=real
+    assert route['nodes'] is None
+    assert [t.get('reason') for t in route['trials']][1:]==["unresolved quadrature rank"]
     for bad in (float('nan'),float('inf'),.0126):
         assert select(uniform,one,uniform,[1/3],.05,lambda ns:bad,uniform)['nodes'] is None
     with pytest.raises(ValueError):check([1/3],uniform,one,uniform,0.,uniform)

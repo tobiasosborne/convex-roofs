@@ -45,7 +45,9 @@ def select(spec,mass,trials,nodes,width,native_error,offlaw=None):
     checked=[]
     for count in range(len(nodes),0,-1):
         for guard in (0.,.001):
-            ns=np.asarray(nodes) if count==len(nodes) and guard==0 else radau(spec,mass,count,guard)
+            try:ns=np.asarray(nodes) if count==len(nodes) and guard==0 else radau(spec,mass,count,guard)
+            except ArithmeticError as e:
+                checked.append(dict(ok=False,nodes=None,guard=guard,reason=str(e)));continue
             row=check(ns,spec,mass,trials,width,offlaw);row.update(nodes=ns.tolist(),guard=guard)
             checked.append(row)
             if not row['ok']:continue
