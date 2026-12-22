@@ -6,7 +6,7 @@ depends: "The dictionary (convex roof, root fidelity). [rf-continuity]{.node}, f
 source: "nodes/bk-steep.md"
 ---
 
-**What is missing.** No completed review. The hand proofs and the hand steps that turn the program output into the inequalities (A), (B), (C) have been read by no referee. The computations themselves were done by two programs without shared code, and these agree.
+**What is missing.** The first review (`reviews/bk-steep.md`, GPT-6.2 Sol, 22 December 2026) found no blocker and asks for corrections. Done since: the false sentence before the lemma on filters, the unproved sentence before Statement 6, the credits under "Prior work", and what is trusted in the first program. *Not done:* the derivative of the entropy where the rank changes ([step 2 of Statement 1](#p1-s2)) is used and not justified; the spaces in Statements 5 and 6, also $C$ and the auxiliary pair, are finite-dimensional, and the statements do not say so; the error of the logarithm and exponential in the first program is assumed; the minor points of the review are open. No second review has been made.
 
 Two states at root fidelity $\cos A$ have purifications at angle $A$. Prepare both states by the same measurement on the purifying system. The two preparations are then lists of vectors at angle $A$, and one can walk from one list to the other along a great circle. On the way the mean entanglement $e$ has a speed limit: it changes at most as fast as twice the spread of $\ln(1/p)$ over the Schmidt probabilities $p$, and that spread is bounded once $e$ is known. For qubits this limit is reached by pure states on the rebit circle, at every distance.
 
@@ -313,7 +313,7 @@ Certified values, in bits, cut after the last digit (`runs/bk-steep/intervals.js
 
 ## The entanglement cost
 
-The entanglement cost is $E_C(\rho)=\lim_n\frac1nE_F(\rho^{\otimes n})$. The bounds above, used for $n$ copies, get worse with $n$: the angle between $\rho^{\otimes n}$ and $\sigma^{\otimes n}$ grows like $\sqrt nA$. Winter exchanges one copy at a time and compares conditional entropies, which see only the dimension of one copy. For this he needs a joint state of two copies of the pair whose one half is $\rho$ and whose other half is $\sigma$. His joint state is close to a purification only in the square root of the distance. The next lemma gives one that is close in the angle.
+The entanglement cost is $E_C(\rho)=\lim_n\frac1nE_F(\rho^{\otimes n})$. The bounds above, used for $n$ copies, get worse with $n$: the angle between $\rho^{\otimes n}$ and $\sigma^{\otimes n}$ grows like $\sqrt nA$. Winter exchanges one copy at a time and compares conditional entropies, which see only the dimension of one copy. For this he needs a joint state of two copies of the pair whose one half is $\rho$ and whose other half is $\sigma$. His joint state is close to a purification only in the square root of the distance, and this cannot be avoided: for $\sigma=\frac12 I$ and $\rho=\operatorname{diag}(\frac12+s,\frac12-s)$ the angle is $s+O(s^3)$, but every joint state is at an angle at least $\arcsin\sqrt s$ from $|\sqrt\sigma\rangle$. The next lemma gives instead a vector $T$ whose two halves are at most $\rho$ and $\sigma$ and which is close to $\sqrt\sigma$ to first order in the angle. The two missing parts are filled in separately in the proof of Statement 5.
 
 For an operator $T$ on $AB$ let $\|T\|_2^2=\operatorname{tr}T^\dagger T$.
 
@@ -485,7 +485,7 @@ Put $\Gamma(T)=\Phi(T)-\|T\|_2^2\ln d$. By [steps 3 and 4](#p7-s3), $E_F(\rho\ot
 :::
 :::
 
-In the trace norm the best power is $\frac12$, and Winter's own coupling gives a better constant.
+In the trace norm Winter's own coupling gives a bound of order $\sqrt\varepsilon$. We do not know whether the power $\frac12$ is needed for $E_C$.
 
 ::: {.statement title="6. The cost in the trace norm, without remainder"}
 
@@ -520,7 +520,7 @@ As in [step 1 of Statement 5](#p7-s1) compare $\rho\otimes\Omega$ with $\sigma\o
 
 **On the circle.** Statements 5 and 6 say nothing better there: on $\operatorname{span}\{|00\rangle,|11\rangle\}$ the cost equals the formation ([rb-formation]{.node}), so Statement 2 is the exact answer for both.
 
-**How large the constant for the cost must be.** At least $\Lambda_m$ if $n\ge2m$. Put $\psi_1,\psi_2$ of Statement 4 on orthogonal supports of $B$. Then Bob can read which one he has, every superposition of words costs at least the average by concavity of Alice's entropy, and $E_F(\rho^{\otimes N})=N\,E_F(\rho)$. Step 1 of Statement 4 applies, with $E_C\le E_F$ at the second state. So the best constant for $E_C$ in the angle lies between $\ln m$ and $C_m\approx13.7\ln m$ for large $m$, and we do not know it.
+**How large the constant for the cost must be.** At least $\Lambda_m$ if $n\ge2m$. For $m\le46$ take the pure state of Statement 4. For $m\ge47$ put $\psi_1,\psi_2$ of Statement 4 on orthogonal supports of $B$. Then Bob can read which one he has, every superposition of words costs at least the average by concavity of Alice's entropy, and $E_F(\rho^{\otimes N})=N\,E_F(\rho)$. Step 1 of Statement 4 applies, with $E_C\le E_F$ at the second state. So the best constant for $E_C$ in the angle lies between $\ln m$ and $C_m\approx13.7\ln m$ for large $m$, and we do not know it.
 
 ## Is this the natural form?
 
@@ -529,16 +529,19 @@ Statement 1 is. The sine bound with $\log_2m+1$ is its shadow: it replaces the f
 ## Prior work
 
 - *Mechanism of Statement 1, step 3.* Nielsen (quant-ph/9908086) and Winter (arXiv:1507.07775, Corollary 4, proof read).
-- *Wilde*, arXiv:1909.01755, Corollary 2, Eqs. (26), (27), read: $|E_F(\rho)-E_F(\sigma)|\le\delta\log_2(m-1)+h(\delta)$ for $\frac12\|\rho-\sigma\|_1\le\varepsilon$, $\delta=\sqrt{\varepsilon(2-\varepsilon)}\le1-\frac1m$. By our reading of the proof $\delta$ may be $\sin A$. Against $(\log_2m+1)\sin A$ it is better at large distance; ours is smaller up to $\sin A=0.50,0.73,0.77$ for $m=2,10,1000$ (floating point). For $m=2$ Statement 2 is exact, so it is at least as good at every distance.
-- *Liu, Kanitschar, Arqand, Tan*, arXiv:2210.04874, Theorem 1, read: a bound proportional to the angle for $S(A|C)$ with $C$ classical, also proved on a great circle, with $2\ln\dim A$ for $\dim A\ge5$. They write that the extension to quantum $C$ is not direct and that numerical evidence is in favour. Statement 6 gives such a bound with the constant $2\operatorname{arccosh}(\dim A)$.
+- *Wilde*, arXiv:1909.01755, Corollary 2, Eqs. (26), (27), read: $|E_F(\rho)-E_F(\sigma)|\le\delta\log_2(m-1)+h(\delta)$ for $\frac12\|\rho-\sigma\|_1\le\varepsilon$, $\delta=\sqrt{\varepsilon(2-\varepsilon)}\le1-\frac1m$. One may take $\delta=\sin A$ (Shirokov, below). Against $(\log_2m+1)\sin A$ it is better at large distance; ours is smaller up to $\sin A=0.50,0.73,0.77$ for $m=2,10,1000$ (floating point). For $m=2$ Statement 2 is exact, so it is at least as good at every distance.
+- *Liu, Kanitschar, Arqand, Tan*, arXiv:2210.04874, Theorem 1, read: a bound proportional to the angle for $S(A|C)$ with $C$ classical, also proved on a great circle, with $2\ln\dim A$ for $\dim A\ge5$. They write that the extension to quantum $C$ is not direct and that numerical evidence is in favour.
+- *Tan and Tan*, arXiv:2610.25299, Corollary 1, Eq. (62), and Corollary 2, Eq. (69), read: for quantum $C$ the variance belonging to $S(A|C)$ is at most $\operatorname{arccosh}^2(\dim A)$, and $|S(A|C)_\omega-S(A|C)_{\omega'}|\le2\operatorname{arccosh}(\dim A)\arccos F(\omega,\omega')$. This is the second claim of Statement 6 with the angle in place of its sine. With Winter's proof it gives the first claim in the same weaker form. New here is at most the sine, and the bound on the second moment that is not centred.
+- *Shirokov*, arXiv:2201.11477, the remark after Proposition 28, read: Wilde's inequality holds with $\delta=\sin A$ (his $F$ is the square of ours).
+- *Two qubits.* Streltsov, Kampermann, Bruß, arXiv:1006.3077, Eq. (41), read: the greatest squared root fidelity of $\rho$ with a separable state is $\frac12(1+\sqrt{1-C^2})$, which is $\cos^2\theta(\rho)$ by Wootters' formula. So $\theta(\rho)$ is the angle from $\rho$ to the separable states, and the triangle inequality for angles gives Statement 2(iii) for $m=n=2$. Statement 2(iii) is more only for $n>2$.
 - *Reeb and Wolf*, arXiv:1304.0036, Theorem 8, read: the greatest variance of $\ln\frac1p$ in one vector, at $(q,\frac u{m-1},\dots)$, with the same equation for $q$. Here it is needed at fixed entropy and for mixtures.
 - *Cost.* Winter's Corollary 4 and Berta, Lami, Tomamichel, arXiv:2408.15226, Eq. (55), read: $|E_C(\rho)-E_C(\sigma)|\le\delta\log(d^2-1)+h(\delta)$ with $\delta=\sqrt{\varepsilon(2-\varepsilon)}$. Statement 6 is smaller for $\delta\le0.4$ and every $d$: the two constants differ by at most $2.22$ bits, largest at $d=2$, and $h(0.4)/0.4>2.42$. In terms of the angle these bounds are of order $\sqrt A$ up to a logarithm, since $\varepsilon$ can be as large as $\sin A$. Statement 5 is of order $A$. The proof of Theorem 11 of arXiv:2612.29274 (after its Eq. (85), read) uses Winter's bound for one copy at a time, with all other factors absorbed in a state $\zeta$, and gets the same modulus for the cost of $\rho\otimes\sigma$, uniformly in $\sigma$. This is the same exchange of one copy at a time as in Statement 5; its modulus is Winter's, not one linear in $A$.
 
-We did not find Statements 1, 2, 4, 5 in print. The search was short (`explore/book/prior-work-B.md` and two further searches).
+We did not find in print Statement 1, Statement 2 beyond two qubits, or Statements 4 and 5. The search was short (`explore/book/prior-work-B.md` and two further searches).
 
 ## Checked how
 
-- (A), (B), (C) are certified by two programs that share no code: `src/bk-steep/intervals/` (interval arithmetic, mpmath) and `src/bk-steep/exact/` (integers only). Tests: `test/bk-steep/`, 66 in all. Results: `runs/bk-steep/intervals.json`, `exact.json`; `test_agree.py` checks that all common enclosures meet.
+- (A), (B), (C) are checked by two programs that share no code: `src/bk-steep/exact/` (integers only, with proved error bounds for the logarithm and exponential) and `src/bk-steep/intervals/` (interval arithmetic, mpmath). The second assumes that mpmath's logarithm and exponential are right to $2^{-82}$, and its $\pi$ and one exponential in `iv_tie.py` are taken from mpmath without added slack. This is not proved, so by the rule of `CLAUDE.md` it is a strong check of the first and not a certificate of its own. Tests: `test/bk-steep/`, 66 in all. Results: `runs/bk-steep/intervals.json`, `exact.json`; `test_agree.py` checks that all common enclosures meet.
 - (C) covers every $m\ge47$: one by one up to $1000$ (first program) and $400$ (second), and above that by a uniform argument in each program. The two uniform arguments are different, are partly by hand, and are written in the two README files. They also hold from $m=201$ and $m=67$ on, so the ranges overlap.
 - (B): $S(q_*)-c_*=0.00425\ldots$ at $m=46$ and $-0.00352\ldots$ at $m=47$.
 - `scratch/bk-steep/coupling.py`, floating point: the lemma on filters for 6000 random pairs in dimensions 2 to 6; $\mathbb Ee^{\pm Y}\le d$, the bound on $\mathbb EY^2$ and the gradient formula on random vectors.

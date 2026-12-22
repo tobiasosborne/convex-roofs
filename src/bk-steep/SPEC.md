@@ -1,6 +1,6 @@
 # What has to be certified for `nodes/bk-steep.md`
 
-Two programs that share no code each certify (A), (B), (C). This file is all they have in common. `ln` is natural. Nothing here is proved until both agree.
+Two programs that share no code each certify (A), (B), (C). This file is all they have in common. `ln` is natural. Nothing here is proved until both agree. Both agree (22 December 2026); the interval program assumes the accuracy of mpmath's `log`, `exp` and `pi` (review `reviews/bk-steep.md`, issue 1).
 `m >= 2` integer, `u = 1 - q`, `S(q) = -q ln q - u ln(u/(m-1))`, `V(q,c) = q (-ln q - c)^2 + u (ln((m-1)/u) - c)^2`.
 
 **(A)** For each `m = 2..74` there is a rational `c` with `V(q,c) <= (ln 2m)^2 / 4` for all `q` in `[0,1]`. And for all `q` in `[0.0596, 1]`, with
