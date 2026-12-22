@@ -48,4 +48,4 @@ All delegates: Claude Opus 5.6 through `delegate_task`, shared checkout.
 | 10:19 | review `qb-hull` r1 (vital; fresh reviewer; stays draft) | high | running | |
 | 10:21 | author: `fd-field`, the assembly of the central theorem (no new mathematics) | high | running | |
 | 10:21 | author: `bo-holevo` and `bo-dictionary` | high | running | |
-| 10:23 | review `qb-cooling` r2 (same reviewer, new passages only; stays draft) | high | running | |
+| 10:23 | review `qb-cooling` r2 (same reviewer, new passages only; stays draft) | high | ACCEPT, three minors, applied | stays draft until another provider reads it; 10:25 |

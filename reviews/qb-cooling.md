@@ -214,3 +214,99 @@ match the files. I recomputed four of the constants independently: 0.693147, 0.9
 *Not checked.* The author's 15 tests were not rerun, as the task allowed, and I did not read the solver's code. No own
 numerics for Statement 5(a) or for the order `τ^{3/2}`. The proofs in the cited papers were not read. I opened
 `reviews/qb-cooling-response.md` only after judging the statements.
+
+# Review of qb-cooling — round 2
+Reviewer: Claude Opus 5.6 (the reviewer of round 1; an instance of the author's model)
+Verdict: ACCEPT (as a review by this model; the node stays `draft` until another provider has read it)
+
+Read: the changes since `cc57415` and what they rest on. The three major issues of round 1 are closed. No blocker, no
+major issue, three wording points. The author's repair of major 1 is stronger than mine: it reaches the conjecture's own
+hypothesis, which my text did not.
+
+## Blockers
+
+None.
+
+## Major issues
+
+None.
+
+## What is new, step by step
+
+**1. H5(i), (ii).** The split is sound. Condition (i) is used once, in Statement 3, step ⟨2⟩1, for $\mathbf d_\tau=o(\sqrt\tau)$.
+Condition (ii) is used once, in the QED sub-step of ⟨1⟩4, for the last term of $D(\mu_\tau\Vert\kappa_\tau)$. The arguments
+there meet its hypotheses: $\mathbf d_\tau\perp E$, $\mathbf d_\tau=o(\sqrt\tau)$, $\boldsymbol\beta_\tau\to\boldsymbol\beta^*$ in $E$.
+Condition (ii) is stated for the measure $e^{\boldsymbol\beta_\tau\cdot\mathbf n}\kappa_\tau$ and used for the normalised law; the
+mass stays between positive bounds, so a $\limsup\le0$ survives the division. No other step of Statement 3 uses a
+derivative of $f$. Step ⟨2⟩3 now proves (ii) for twice continuously differentiable costs from ⟨2⟩2, which needs H3 only.
+
+**2. H6 in the weak form.** The expansion carries every step.
+
+- *H6 itself.* Twice differentiable at $\mathbf q_j$ gives the expansion by Taylor's formula at a point; continuity of the second derivatives is not needed.
+- *Step ⟨1⟩1.* It needs $g\ge c|v|^2$ near the contacts and a positive minimum elsewhere. Both hold.
+- *Step ⟨1⟩2, (ii).* I re-derived the bound. With $|v'-v|\le Cd$ the quadratic forms differ by at most $C'(|v|d+d^2)$, and the two remainders are each at most $\omega(|v|+Cd)(|v|+Cd)^2$. After scaling, $Cd/\sqrt\tau\le1$ for small $\tau$, the integrand is at most a constant times $(|w|+1)^2e^{-c|w|^2}$, and it tends to $0$ at each $w$ because $\omega(t)\to0$. So the integral is $o(\tau)$, with absolute values, which is more than (ii) asks.
+- *Step ⟨1⟩5, continuous $\chi$.* $\chi$ vanishes *near* the charged contacts, so the expansions are the same ones, and $\tilde f=f+\chi$ is continuous with exactly those contacts. That is all of H6. The lower bound uses only Jensen's inequality and Statement 2, for a continuous cost.
+- *Last step, remainder $O(|v|^3)$.* Then $\omega(t)=O(t)$ and $d=O(\tau)$. The two parts of the bound are $O(\sqrt\tau\,\tau+\tau^2)$ and $O(\tau^{3/2})$. Divided by $\tau$ they are $O(\sqrt\tau)$, as claimed. In ⟨1⟩1, $|e^{-g/\tau}-e^{-w\cdot G_jw/2}|\le\text{const}\cdot\sqrt\tau\,|w|^3e^{-c|w|^2}$.
+
+*Own test of the weak form* (`scratch/review-qb-cooling/round2.py`, 7 s, nothing imported). Two contacts on a chord, with
+$g=|v|^2\big(1+0.8\,\frac{v_z}{|v|}\frac1{1+\log(1/|v|)}\big)$ near both. The remainder is $o(|v|^2)$, larger than any $|v|^{2+\epsilon}$, and odd
+across $E$. So the push is needed, and H5(i) holds only by a logarithm. The difference from the predicted constant is
+−4.6e-4 at τ = 1e-8, −2.8e-5 at 1e-32 and −1.7e-6 at 1e-128. It falls like $1/\log^2(1/\tau)$: the limit is the one
+claimed, and no power of $\tau$ can be promised without more than H6. The node promises none.
+
+**3. The conjecture of `al-entropic` at rank two.** Compared clause by clause:
+
+| Conjecture | Statement 4 at rank two |
+|---|---|
+| cost continuous (H2 there), gap of an optimal witness with $e(H)=0$ | H1, H2: $y$ is that witness |
+| $g_H$ twice differentiable near finitely many contacts | implies the expansion in H6 |
+| every contact nondegenerate, $G_i>0$ in the coordinate $w$ | the angle is $2\arctan\lvert w\rvert$, so to first order $v$ is $2w$ up to a rotation; $G_i=4G_j$ up to that rotation, still positive |
+| $a_i=(\det G_i)^{-1/2}$ | $(16\det G_j)^{-1/2}=A_j/2$; a common factor adds a constant to the functional on $\sum w_i=1$ |
+| $w$ minimises over all optimal laws, $w\ge0$ | the same set $\mathcal W$, zero weights allowed, step ⟨1⟩5 |
+| $\rho$ of rank $r$ on its support | $\lvert\mathbf r\rvert<1$ |
+| weak convergence of $p_\tau\nu$ | the same |
+
+"Statement 4 contains the whole conjecture at rank two" is right as a claim of this draft. The creased example of
+Statement 5(b) there is included, and its limit $k_y/(k_x+k_y)$ comes out.
+
+**4. Statement 7.** True, and the proof is complete. The two inputs of H2 are in `rb-analysis`, Statement 1, step ⟨1⟩1
+(second and third sub-steps). A push by $\mathbf d$ in the plane keeps the circle. $T$ maps $E\oplus E^\perp=\mathbb R^2$ to itself
+and is injective by the same pairing. The Gaussian integral gives $A_j=(2\pi\gamma_j)^{-1/2}$. The one place in Statement 4
+that used a result about the sphere is replaced by `rb-analysis`, Statement 3, which holds for every continuous cost. I
+found no further use of the sphere. "What is new in it" states the difference from `rb-analysis`, Statement 4, correctly.
+
+**5. What is old, and the conversions.** The paragraph is right against `al-entropic` 3(a), 3(d), 3(e)(i), 4(c), (d). The
+cap radius, the condition $s\ge|\mathbf r|$, $\kappa$ and the entropy term convert as stated. The $Mh^2/4$ step fits the cited proof,
+where the modulus enters only through the cap average. From `an-fieldfit`: $\operatorname{Tr}(W\Delta)=\mathbf b_\tau\cdot\boldsymbol\delta$; its
+covariance is $\frac12\operatorname{Cov}(\mathbf n)$, which gives $\tau\,\boldsymbol\delta\cdot\operatorname{Cov}(\mathbf n)^{-1}\boldsymbol\delta$; and the spread $2|\mathbf b_\tau|$ gives the slope bound.
+
+**6. Crossing curves.** Right. With $a=(1-t^2)^2/(4\tau)$ the azimuthal average is $e^{-a/2}I_0(a/2)$. The heights with
+$1-|t|\gtrsim\sqrt\tau$ give $\frac{2\sqrt\tau}{\sqrt\pi}\cdot\frac L4=\frac{\sqrt\tau L}{2\sqrt\pi}$ up to $O(\sqrt\tau)$. The relative error $O(1/a)$ also
+integrates to $O(\sqrt\tau)$, and the rest has $\nu$-mass $O(\sqrt\tau)$. The limit law and the excess follow.
+
+## Minor issues and nits
+
+1. **Statement 2, step ⟨1⟩2.** "In that proof (step ⟨2⟩3)" is ambiguous: the proof of `al-entropic`, Statement 3, has two steps with that number. Write "In that proof (step $\langle1\rangle3$, sub-step $\langle2\rangle3$)".
+2. **Header, `depends`.** Statement 1(b) uses the cap lemma of `al-flow`. Write "[al-flow]{.node}, Lemma (i) and Statements 1(a), (c), (d) and 2(b), (e)."
+3. **Statement 7, step ⟨1⟩1.** The sentence on (d) can go: Statement 7 says nothing about the mean cost. If it stays, add the missing half, since the brackets give only concavity: "For (d) use also that $\psi'(\beta)$ is the mean cost above the roof ([rb-analysis]{.node}, proof of Statement 5)."
+
+## The two standards
+
+**Elementary.** Nothing new is undefined. **From the Book.** H5(ii) isolates the one place where smoothness mattered, and
+Statement 4 now rests on the expansion alone, which is its natural hypothesis.
+
+## Checked
+
+By hand: the six items above. Numerically: the weak form of H6 on the example above; the constants of the two creased
+rows from a finite dual problem, 0.980829 and 0.979512, with weights ⅓, ⅓, ⅙, ⅙ at the centre. Compared with
+`runs/qubit/cooling/study.json`: the creased and open-side rows, the third weight 1.4e-7, the slope 0.28209 and the
+constants 0.67517, 0.58346, 0.67512. Not done: the suite was not rerun, the solver's code and its new guard were not read.
+
+## What a reader from another provider should still look at
+
+Both readings so far are by the author's model, so a shared blind spot is possible. In this order:
+
+1. **Statement 3, step ⟨1⟩4, whole.** In ⟨2⟩1: the uniform convergence of $G_\tau$ with first derivatives, and the passage from an error across $E$ to $\mathbf d_\tau=o(\sqrt\tau)$. Then the formula for $D(\mu_\tau\Vert\kappa_\tau)$ in the QED sub-step. Everything new rests on this.
+2. **Statement 4, step ⟨1⟩2 (ii) and step ⟨1⟩5**, and the comparison with the conjecture, since that is the headline claim.
+3. **Statement 5(a)**, with a numerical check of their own; there is none but the author's.
+4. **Prior work.** Neither reading searched beyond the six papers named in round 1. The place to look is Laplace asymptotics and entropic penalties under *moment* constraints, and low-temperature limits of exponential families. Hwang (1980) should be read in the original.

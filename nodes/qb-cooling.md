@@ -2,8 +2,8 @@
 id: "qb-cooling"
 title: "Cooling the sphere"
 status: "draft"
-status_note: "(written 2026-12-22; revised the same day after one review by another instance of the author's model; not yet read by another provider)"
-depends: "[qb-setup]{.node}, Statement 1. [rf-duality]{.node}, Statement 3 with 3(a). [al-flow]{.node}, Statements 1(a), (c), (d) and 2(b), (e). [an-fieldfit]{.node}, Statements 1(ii), (iii) and 2. [al-entropic]{.node}, Statements 3(a) with its proof and 3(e)(i), for Statement 2. [rb-analysis]{.node}, step ⟨1⟩1 of Statement 1 and Statements 2 and 3, for Statement 7. Dictionary sections “The qubit” and “Entropic regularisation”."
+status_note: "(written 2026-12-22; reviewed twice the same day by another instance of the author's model, which accepts it; not yet read by another provider)"
+depends: "[qb-setup]{.node}, Statement 1. [rf-duality]{.node}, Statement 3 with 3(a). [al-flow]{.node}, Lemma (i) and Statements 1(a), (c), (d) and 2(b), (e). [an-fieldfit]{.node}, Statements 1(ii), (iii) and 2. [al-entropic]{.node}, Statements 3(a) with its proof and 3(e)(i), for Statement 2. [rb-analysis]{.node}, step ⟨1⟩1 of Statement 1 and Statements 2 and 3, for Statement 7. Dictionary sections “The qubit” and “Entropic regularisation”."
 source: "nodes/qb-cooling.md"
 ---
 
@@ -141,7 +141,7 @@ For two derivatives the modulus may be replaced by $Mh^2/4$.
 
 ::: pf
 
-In that proof (step $\langle2\rangle3$) the modulus only bounds the change of cost when a point $\mathbf q$ is replaced by the uniform law on its cap. Pair opposite directions in the cap: if $f(t)$ is the cost along a great circle through $\mathbf q$, then $f(t)+f(-t)-2f(0)\le Mt^2$. So the change is at most $\frac M2\,\mathbb E\,t^2$, where $t$ has density proportional to $\sin t$ on $[0,h]$. That density is $t$ times the decreasing function $\sin t/t$, so $\mathbb E\,t^2$ is at most its value $h^2/2$ for the density proportional to $t$.
+In that proof (step $\langle1\rangle3$, sub-step $\langle2\rangle3$) the modulus only bounds the change of cost when a point $\mathbf q$ is replaced by the uniform law on its cap. Pair opposite directions in the cap: if $f(t)$ is the cost along a great circle through $\mathbf q$, then $f(t)+f(-t)-2f(0)\le Mt^2$. So the change is at most $\frac M2\,\mathbb E\,t^2$, where $t$ has density proportional to $\sin t$ on $[0,h]$. That density is $t$ times the decreasing function $\sin t/t$, so $\mathbb E\,t^2$ is at most its value $h^2/2$ for the density proportional to $t$.
 
 :::
 :::
@@ -685,7 +685,7 @@ Statement 3 holds on the circle, with the plane for space.
 
 ::: pf
 
-The fitted law, its uniqueness and its price are [rb-analysis]{.node}, Statement 2. The supporting plane, and the rule that the cheapest laws are those carried by the contacts, are in its Statement 1, step $\langle1\rangle1$. With these in place of Statement 1(a) and [H2]{.usehyp}, parts (a), (b), (e) and steps $\langle1\rangle1$–$\langle1\rangle3$ are unchanged. For (d) use the direct argument given there in brackets. $E$ is now a line or the plane. In step $\langle1\rangle4$ the map $\varphi_{\mathbf d}$ takes the circle to itself when $\mathbf d$ is in the plane. The derivative $T$ and the proof that it is invertible are unchanged: if $\mathbf e\ne0$, $\mu^*$ would sit on $\pm\mathbf e/|\mathbf e|$, which $\mathbf e\perp E$ and $|m|<1$ exclude. $J$ is the factor by which $\varphi_{\mathbf d}$ changes arc length, and again $|\log J|\le\text{const}\cdot|\mathbf d|$.
+The fitted law, its uniqueness and its price are [rb-analysis]{.node}, Statement 2. The supporting plane, and the rule that the cheapest laws are those carried by the contacts, are in its Statement 1, step $\langle1\rangle1$. With these in place of Statement 1(a) and [H2]{.usehyp}, parts (a), (b), (e) and steps $\langle1\rangle1$–$\langle1\rangle3$ are unchanged.  $E$ is now a line or the plane. In step $\langle1\rangle4$ the map $\varphi_{\mathbf d}$ takes the circle to itself when $\mathbf d$ is in the plane. The derivative $T$ and the proof that it is invertible are unchanged: if $\mathbf e\ne0$, $\mu^*$ would sit on $\pm\mathbf e/|\mathbf e|$, which $\mathbf e\perp E$ and $|m|<1$ exclude. $J$ is the factor by which $\varphi_{\mathbf d}$ changes arc length, and again $|\log J|\le\text{const}\cdot|\mathbf d|$.
 
 :::
 :::
