@@ -1,0 +1,16 @@
+bo-holevo check; numerical (floating point); bits
+script test/bo-holevo/check_bo-holevo.py, seed 20261222, tree at commit c4ff5a4
+(A) rank 1: 6 channels, chi between 0.000000 and 0.000000; search minus formula between -1.73e-08 and 1.11e-16
+(B) rank 1: 1062 random mixed ensembles, largest excess over the formula 2.28e-14
+(A) rank 2: 6 channels, chi between 0.055814 and 0.912249; search minus formula between -1.42e-08 and -9.83e-12
+(B) rank 2: 1056 random mixed ensembles, largest excess over the formula -3.54e-03
+(A) rank 3: 6 channels, chi between 0.242302 and 0.621151; search minus formula between -6.70e-09 and -1.14e-10
+(B) rank 3: 1056 random mixed ensembles, largest excess over the formula -3.12e-02
+(C) dephasing channel, seven real averages: largest |search - closed form| 1.06e-10
+(C) at z=0, x=1/2: F = 0.3545789027, chi = 1 - F = 0.6454210973, chord pair directly 0.6454210973
+(D) s=0.5: 1 - L_3 = 0.96816950 (closed form), limit 1 - F = 0.64542110
+(D) s=1.0: 1 - L_3 = 0.83333333 (closed form), limit 1 - F = 0.00000000
+(D) s=0.5: 1 - L_8 = 0.86023114 (duality in the field)
+(D) s=0.5: 1 - L_64 = 0.70095120 (duality in the field)
+(D) s=0.5: 1 - L_512 = 0.65543799 (duality in the field)
+all assertions passed

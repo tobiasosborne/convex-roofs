@@ -1,0 +1,133 @@
+\nodehead{bo-holevo}{The best signals at a fixed average input}{draft (not yet reviewed)}
+  {\texttt{rf-duality}, Statements~1, 3 and 5; \texttt{rf-continuity} (first statement);
+   \texttt{bo-schur}, Statement~2; \texttt{bo-formation}, Statement (Eq.~\eqref{eq:bof-limit});
+   \texttt{bo-rate}, Statement ``Finite bounds at every state''; \texttt{rb-formation}, Statement~1 (example).
+   Input \texttt{in-msw}: Matsumoto--Shimono--Winter (arXiv:quant-ph/0206148v4), Theorem~1, Eq.~(7), and its proof}
+
+A sender encodes a letter $i$, drawn with probability $p_i$, in a quantum state $\rho_i$. The state passes
+through a noisy channel $\mathcal T$, and the receiver has to find out $i$. The number that decides how well this
+can go is the \emph{Holevo quantity}
+\[
+ S\Big(\sum_ip_i\mathcal T(\rho_i)\Big)-\sum_ip_iS(\mathcal T(\rho_i)),
+\]
+the entropy of what the receiver sees before knowing the letter, less the mean entropy that is left when the
+letter is known. Fix the average input $\rho=\sum_ip_i\rho_i$. The first term is then fixed, and the second is a
+mean cost over the ways of mixing $\rho$: a roof problem. The roof is an entanglement
+of formation, because the noise of the channel is entanglement with its environment. \textbf{This is known}:
+it is Matsumoto, Shimono and Winter's proof of their Theorem~1. The node adds only the substitution of
+\texttt{bo-formation}.
+
+\hyp{H1}{$\mathcal T$ is a channel (a completely positive, trace-preserving linear map) from the matrices on a
+finite-dimensional space $H$ to those on $A$. It is written with an environment $B$ of finite dimension (Stinespring's
+theorem): $\mathcal T(\omega)=\Tr_B(J\omega J^\dagger)$ for an isometry $J:H\to A\otimes B$. So $A$, the
+dictionary's Alice, is the receiver.}
+\hyp{H2}{$\rho$ is a state on $H$ of rank $r\ge1$, not assumed to have full rank, and $\hat\rho=J\rho J^\dagger$.
+Signals $\rho_i$ may be mixed; ensembles are finite. $\chi_{\mathcal T}(\rho)$ is the supremum of the Holevo
+quantity over ensembles $(p_i,\rho_i)$ with $\sum_ip_i\rho_i=\rho$. All entropies are in bits.}
+
+\begin{statement}[1. The identity; known]
+Under \usehyp{H1}--\usehyp{H2}, every ensemble with average $\rho$ has Holevo quantity at most
+$S(\mathcal T(\rho))-\EF(\hat\rho)$, and some ensemble of at most $r^2$ pure signals attains it:
+\begin{equation}\label{eq:boh-identity}
+ \boxed{\ \chi_{\mathcal T}(\rho)=S(\mathcal T(\rho))-\EF(J\rho J^\dagger).\ }
+\end{equation}
+The best pure ensembles of $\rho$ are exactly the images under $J^\dagger$ of the optimal ensembles of
+$\EF(\hat\rho)$. The value does not depend on the choice of $J$ and $B$.
+\end{statement}
+
+\begin{proof}
+\step{1}{1} Pure ensembles of $\rho$ and pure ensembles of $\hat\rho$ correspond one to one through
+$P\mapsto JPJ^\dagger$, with the same weights, and $S(\mathcal T(P))$ is the entropy of entanglement of $JPJ^\dagger$.
+\pf $J$ is an isometry, so it carries an ensemble of $\rho$ to one of $\hat\rho$. Conversely, the rays of an ensemble of
+$\hat\rho$ lie in $\supp\hat\rho=J(\supp\rho)$ (\texttt{rf-duality}, Statement~1(b)), so each is $JPJ^\dagger$ for one ray
+$P$ of $\supp\rho$. The last claim is \usehyp{H1}: $\mathcal T(P)=\Tr_BJPJ^\dagger$.
+\step{1}{2} Upper bound: $\sum_ip_iS(\mathcal T(\rho_i))\ge\EF(\hat\rho)$ for every ensemble, mixed signals included.
+\pf Split each $\rho_i$ into pure states. By concavity of the entropy the mean output entropy does not increase. The
+result is a pure ensemble of $\rho$, whose mean output entropy is at least $\EF(\hat\rho)$ by step $\langle1\rangle1$ and
+the definition of $\EF$ as a roof.
+\step{1}{3} Attainment.
+\pf $\EF(\hat\rho)$ is attained by at most $r^2$ rays (\texttt{rf-duality}, Statement~5(b)). Pull them back by step
+$\langle1\rangle1$.
+\qedstep{1} \pf Subtract from $S(\mathcal T(\rho))$. The left side of \eqref{eq:boh-identity} is defined without $J$.
+\end{proof}
+
+\begin{statement}[2. The same number as a limit of ground energies]
+Under \usehyp{H1}--\usehyp{H2}, let $L_N^S(\hat\rho)$ be the dictionary's Schur level: the least mean yield $\Tr(M_N\Gamma)$
+of $N$ bosons, each a whole pair $AB$ with orbitals in $J(\supp\rho)$, at one-particle state $\hat\rho$; the receiver reads the
+permutation type of the $N$ halves in $A$. Then for every $N\ge1$
+\begin{equation}\label{eq:boh-level}
+ \chi_{\mathcal T}(\rho)\ \le\ S(\mathcal T(\rho))-L_N^S(\hat\rho)\ \le\ \chi_{\mathcal T}(\rho)+\varepsilon_N,
+ \qquad \chi_{\mathcal T}(\rho)=S(\mathcal T(\rho))-\lim_{N\to\infty}L_N^S(\hat\rho),
+\end{equation}
+where $\varepsilon_N$ is the right side of \eqref{eq:bor-rate} with $a=d_A$ and $q=d_Ad_B$. It is of order $\log N/N$ and
+depends on $N,d_A,d_B$ only, not on $\rho$. A finite level is thus an \emph{upper} bound on the Holevo quantity.
+Consequently, for the maximum $\chi^*(\mathcal T)=\max_\rho\chi_{\mathcal T}(\rho)$ over all average inputs,
+\begin{equation}\label{eq:boh-free}
+ \chi^*(\mathcal T)\ \le\ \max_{\Gamma\text{ on }\Sym^N(JH)}\big\{S(\Tr_B\Gamma^{(1)})-\Tr(M_N\Gamma)\big\}
+ \ \le\ \chi^*(\mathcal T)+\varepsilon_N .
+\end{equation}
+\end{statement}
+
+\begin{proof}
+\step{1}{1} \eqref{eq:boh-level}.
+\pf $0\le\EF(\hat\rho)-L_N^S(\hat\rho)$ is \eqref{eq:bo-schur-formation}, the limit is \eqref{eq:bof-limit}, and the bound
+is \eqref{eq:bor-rate}, whose right side increases with $q\le d_Ad_B$. Insert them in \eqref{eq:boh-identity}.
+\step{1}{2} \eqref{eq:boh-free}.
+\pf Group the states $\Gamma$ on $\Sym^N(JH)$ by $\Gamma^{(1)}=J\rho J^\dagger$. Such a $\Gamma$ lives on
+$\Sym^N(\supp\hat\rho)$, since the weight of each particle outside $\supp\hat\rho$ is $0$. So the maximum within the group is
+$S(\mathcal T(\rho))-L_N^S(\hat\rho)$. Maximise \eqref{eq:boh-level} over $\rho$; $\varepsilon_N$ does not depend on it. The
+maxima exist: $\chi_{\mathcal T}$ is continuous (see below), and the middle term maximises a continuous function on a compact set.
+\qedstep{1} \pf Steps $\langle1\rangle1$ and $\langle1\rangle2$.
+\end{proof}
+
+\paragraph{When the average input has less than full rank.} Nothing in the statements changes, because every object lives on
+$\supp\rho$: signals outside it are excluded by the average, and the orbitals fill $J(\supp\rho)$, not all of $J(H)$. For a
+pure $\rho$ only one signal is allowed, $\EF(\hat\rho)=S(\mathcal T(\rho))$ and $\chi_{\mathcal T}(\rho)=0$. The bosons then have
+one feasible state, the condensate, and \eqref{eq:boh-level} still exceeds $0$ at finite $N$ by the amount by which its yield falls short
+of its entropy. $\chi_{\mathcal T}$ is continuous also where the rank drops, since $S$ is and $\EF$ is
+(\texttt{rf-continuity}). What can fail at such a $\rho$ is the certificate. By \texttt{rf-duality}, Statement~3,
+$\chi_{\mathcal T}(\rho)=\min_H\{S(\mathcal T(\rho))-\Tr(H\rho)\}$ over Hermitian $H$ on $\supp\rho$ with
+$\Tr(HP)\le S(\mathcal T(P))$ for its rays. With $H$ on a larger space the infimum is the same but need not be attained
+(\texttt{rf-duality}, Statement~6).
+
+\paragraph{The smallest example, on the circle.} Let $H=\C^2$ and $J\ket i=\ket i_A\ket i_B$, with image
+$\operatorname{span}\{\ket{00},\ket{11}\}$. The environment copies the bit, and $\mathcal T$ deletes the off-diagonal entries
+(the completely dephasing channel). For a real average $\rho=\tfrac12(I+zZ+xX)$, $\hat\rho$ is the house example, so by \texttt{rb-formation},
+Statement~1, with $F(s)=h_2\big((1+\sqrt{1-s^2})/2\big)$,
+\[
+ \chi_{\mathcal T}(\rho)=h_2\Big(\frac{1+z}2\Big)-F(\abs x),
+\]
+attained by the two ends of the horizontal chord through $m=z+\ii x$. At the centre these are $\ket0,\ket1$, and one bit
+gets through. On the rim nothing does. At $z=0$, $x=\tfrac12$ the value is
+$1-F(\tfrac12)=0.6454210973$ bits. The levels at $N=3,8,64,512$ give the upper bounds
+$0.96816950$, $0.86023114$, $0.70095120$, $0.65543799$; at $N=3$ this is one minus the closed form in the opening of
+\texttt{bo-formation}. At the pure input $x=1$, where $\chi_{\mathcal T}=0$, the bound at $N=3$ is still $\tfrac56$.
+
+\paragraph{Check (numerical).} \texttt{test/bo-holevo/check\_bo-holevo.py} (command in its header, ten seconds) writes
+\texttt{runs/bo-holevo/check.txt}, the source of the numbers above. For $18$ random channels from $\C^3$ to $\C^2$ with two-dimensional
+environment and average inputs of rank $1$, $2$, $3$, a direct search over pure ensembles agrees with
+\eqref{eq:boh-identity}, $\EF$ from Wootters' formula, to $2\cdot10^{-8}$; no random ensemble of mixed signals exceeds it by
+more than $3\cdot10^{-14}$. For the dephasing channel the search agrees with the closed form to $2\cdot10^{-10}$ at seven
+averages.
+
+\begin{remark}[What is known, and what is not said]
+Matsumoto, Shimono and Winter's Theorem~1, Eq.~(7), is the maximum of \eqref{eq:boh-identity} over $\rho$. The form at a fixed
+average is the last sentence of its proof, and is not displayed there. Shirokov (arXiv:quant-ph/0411091v1), Eqs.~(3), (5) and~(6), displays it
+with the convex hull of the output entropy in place of $\EF$, and notes that it is continuous and concave in finite
+dimension. With a purification of $\hat\rho$ on a reference $R$, \eqref{eq:boh-identity} is also Koashi and Winter's identity
+(\texttt{sh-reference}, ``The finite-block identity'', one copy): $\chi_{\mathcal T}(\rho)=J(A|R)$, the most that a measurement on $R$ can tell about the output. Statement~2
+is a substitution; it was not looked for in the literature.
+
+$\chi^*(\mathcal T)$ is the capacity for \emph{product} signals. The classical capacity is
+$\lim_n\chi^*(\mathcal T^{\otimes n})/n$ (Matsumoto--Shimono--Winter, \S2, the display after Eq.~(2), citing Holevo and
+Schumacher--Westmoreland; those papers were not read). It needs a second limit, over the number $n$ of channel uses. Here
+$\varepsilon_N$ is useless at fixed $N$ as $n$ grows, because the dimensions in it are then $d_A^n$ and $d_B^n$. Nothing here
+says what a code or a decoder does to the bosons: they only carry the optimisation over signals.
+\end{remark}
+
+\begin{remark}[Is this the natural form?]
+Yes for \eqref{eq:boh-identity}: fixing the average turns ``choose the best signals'' into ``mix $\rho$ as cheaply as
+possible'', which is what a roof is. The bosonic reading is most natural in \eqref{eq:boh-free}, where the
+one-particle state is no longer prescribed. But the entropy there is not linear in $\Gamma$, so only the problem at a fixed
+average is a ground-state problem.
+\end{remark}

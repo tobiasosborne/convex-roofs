@@ -1,0 +1,146 @@
+\nodehead{bo-dictionary}{What the bosons say about quantum Shannon theory, row by row}{draft (not yet reviewed)}
+  {accepted nodes, named with their statements in each row; \texttt{bo-holevo} (a draft) in row 10;
+   \texttt{qb-cooling} (a draft), \texttt{bo-fluct}, \texttt{bo-omega}, \texttt{bo-doublet} (open) are named and carry nothing}
+
+A source draws one pure state $P$ of a pair $AB$ at random and hands out $N$ copies of that one draw. Seen as particles, the
+$N$ pairs are bosons, all in the orbital $P$. Quantum Shannon theory asks what such sources cost and yield;
+many-body theory asks for the least energy of $N$ bosons. This node lists which questions of the two are the same.
+It is question~C of the target, and it contains no new mathematics.
+
+\textbf{Marks.} \emph{Theorem}: an accepted node proves the sentence in the row. \emph{Identity}: the two sides are equal by a
+short computation in an accepted node, at every $N$. \emph{Analogy}: only the words correspond; the row says what would have to be proved.
+\emph{Open}: a definite statement is wanted and nobody here has proved it.
+Three whole numbers occur and are never the same: the number $N$ of bosons, the number $n$ of uses (copies of $\rho$,
+or channel uses), and the degree $\ell$ of a harmonic on the circle.
+
+\begin{center}
+\footnotesize
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}r p{0.255\textwidth} p{0.315\textwidth} p{0.105\textwidth} p{0.185\textwidth}@{}}
+\hline
+ & \raggedright Quantum Shannon theory & \raggedright $N$ bosons & \raggedright Mark & \raggedright On the circle \tabularnewline \hline
+1 & \raggedright ensemble of $\rho$ & \raggedright mixture of condensates with one-particle state $\rho$ & \raggedright identity & \raggedright \texttt{rb-setup} 1, 2; \texttt{rb-bosons} 1 \tabularnewline
+2 & \raggedright least mean cost, polynomial cost & \raggedright least energy of such mixtures; over all states, as $N\to\infty$ & \raggedright identity; theorem & \raggedright \texttt{rb-bosons} 2, 4, 7, 8 \tabularnewline
+3 & \raggedright entanglement of formation & \raggedright least mean Schur yield at one-particle state $\rho$, as $N\to\infty$ & \raggedright theorem & \raggedright \texttt{rb-formation} 1, 3; \texttt{rb-bosons} 9 \tabularnewline
+4 & \raggedright witness (best linear lower bound) & \raggedright one-body field that enforces $\Gamma^{(1)}=\rho$ & \raggedright theorem & \raggedright \texttt{rb-toeplitz} 3, 4; \texttt{rb-shape} 1 \tabularnewline
+5 & \raggedright entanglement of one pure state & \raggedright yield of the permutation-type measurement on a condensate & \raggedright theorem & \raggedright \texttt{rb-formation} 3 \tabularnewline
+6 & \raggedright cost and distillable entanglement of a source of $N$-blocks & \raggedright mean entropy of the condensates in it & \raggedright theorem & \raggedright no \texttt{rb-*}; \texttt{sh-rates-2}, ``On the circle'' \tabularnewline
+7 & \raggedright entanglement distillable from copies of $\rho$ & \raggedright not a least energy of this kind & \raggedright theorem (negative) & \raggedright no \texttt{rb-*}; \texttt{sh-rates-2} 5, 7 \tabularnewline
+8 & \raggedright entanglement cost of $\rho$ & \raggedright $N\to\infty$ first, then $n\to\infty$ & \raggedright theorem & \raggedright \texttt{rb-formation} 4; \texttt{bo-limits} 5 \tabularnewline
+9 & \raggedright failure of additivity & \raggedright energy saved by correlating $n$ sites & \raggedright theorem; the name is analogy & \raggedright \texttt{rb-formation} 4; \texttt{mc-ladder} 9 \tabularnewline
+10 & \raggedright best Holevo quantity at a fixed average input & \raggedright output entropy minus the energy of row 3 & \raggedright known identity; bosonic part a draft & \raggedright \texttt{bo-holevo}, example; \texttt{rb-formation} 1 \tabularnewline
+11 & \raggedright local operations & \raggedright (a) on the law of the orbital; (b) on the bosons & \raggedright (a) theorem; (b) open & \raggedright \texttt{rb-symplectic} 4, 6 \tabularnewline
+12 & \raggedright quantum Fisher information & \raggedright least noise inside the condensates & \raggedright theorem & \raggedright \texttt{rb-closed} 4 \tabularnewline
+13 & \raggedright smoothed roof, annealed search & \raggedright temperature of the gas & \raggedright analogy & \raggedright \texttt{rb-analysis} 2 to 5 \tabularnewline
+14 & \raggedright curvature of the roof & \raggedright excitation frequencies & \raggedright open & \raggedright \texttt{rb-analysis} 6; \texttt{rb-symplectic} 1 \tabularnewline
+15 & \raggedright $N$ copies of one signal & \raggedright coherent state with $\hbar=1/N$ & \raggedright identity & \raggedright \texttt{rb-symplectic} 1 (what is missing) \tabularnewline
+16 & \raggedright $n$ copies of a purification of $\rho$ & \raggedright a condensate of triples & \raggedright analogy; does not serve as one & \raggedright \texttt{rb-setup} 2 \tabularnewline
+\hline
+\end{tabular}
+\end{center}
+
+\paragraph{1. Ensembles.} \emph{A random choice of pure state, repeated $N$ times, is a gas whose particles all share one unknown
+orbital.} \texttt{fd-ensembles}, first statement (ensembles are measurements on a purification); \texttt{bo-lift}~1. \emph{Not said:} that every
+state of $N$ bosons is such a mixture (false: \texttt{bo-gap}, \texttt{rb-bosons}~4), or that one $N$ determines the law. A
+consistent family for all $N$ does, by the cited input \texttt{in-definetti}. Independent draws give $\rho^{\otimes N}$, which for mixed $\rho$ is not a
+state of bosons (\texttt{rf-fisher}~2).
+
+\paragraph{2. Polynomial costs.} \emph{The cheapest way to mix $\rho$ is the lowest energy of a gas of condensates with
+density $\rho$; a gas allowed to correlate can go lower, by an amount that vanishes as $N$ grows.} \texttt{bo-lift}~1 (identity);
+\texttt{bo-lastparticle}, ``Polynomial energy at the prescribed density'', and \texttt{bo-twobody} (limit, with rates). \emph{Not said:} equality at finite $N$. In \texttt{bo-gap} the roof is
+$0$ and the ground energy is $-1/(N-1)$ for even $N$, $-1/N$ for odd $N$.
+
+\paragraph{3. Formation.} \emph{Let Alice read only how her $N$ halves behave under permutations; the least mean entanglement
+per pair that this reading certifies, over all gases with density $\rho$, tends to the entanglement needed to mix $\rho$.}
+\texttt{bo-formation}; \texttt{bo-lastparticle}, first statement; \texttt{bo-rate} (the loss is zero for separable $\rho$ and of order $\log N/N$ otherwise).
+\emph{Not said:} equality at finite $N$ for an entangled $\rho$, or an interaction of fixed body order. The entropy is not a polynomial cost
+(\texttt{sh-series}, ``No polynomial cost is the entropy''), so formation is not a mean-field energy of row~2.
+
+\paragraph{4. Witnesses.} \emph{The price list that proves a mixture cheapest is the external field that holds the gas at
+density $\rho$.} \texttt{rf-duality}~3 and~4; \texttt{bo-lift}~2. \emph{Not said:} that the field chooses the mixture. It fixes the
+allowed orbitals, not their weights, and an allowed orbital may never be used (\texttt{rb-shape}~1). At finite $N$ the best field for all states
+differs in general from the one for condensates. ``Chemical potential'' is a name for this multiplier.
+
+\paragraph{5. One pure state.} \emph{From $N$ copies of an unknown pure state, a measurement that never asks which state it
+is extracts its entanglement, up to a loss per copy that vanishes.} \texttt{bo-schur}, first statement, with the input
+\texttt{in-mh}; \texttt{sh-rates-2}~1 for general blocks. \emph{Not said:} that the yield equals the entropy at finite $N$.
+
+\paragraph{6. Sources of blocks.} \emph{If every block of $N$ pairs shares one draw, then the entanglement needed per pair to make many blocks, and the entanglement
+got back from them, are both the mean entropy of the draw, up to an error that vanishes as $N$ grows.} \texttt{sh-rates-2}~1 to~3, with \texttt{in-matsumoto07} and
+\texttt{in-devetakwinter}; it replaces the rejected \texttt{sh-rates}. \emph{Not said:} the same for one growing block, where distillation sees
+the least entropy in the law and cost the largest (\texttt{sh-rates-2}~2).
+
+\paragraph{7. Copies of $\rho$.} \emph{When each pair is drawn afresh, what can be distilled is no longer the least mean of anything over mixtures of
+$\rho$.} \texttt{sh-rates-2}~5. On the disc it is $h_2\big(\tfrac{1+z}2\big)-h_2\big(\tfrac{1+\abs m}2\big)$ (\texttt{sh-rates-2}~7), below
+formation unless $x=0$ or $\abs m=1$. \emph{Not said:} that no other many-body problem gives it.
+
+\paragraph{8. Cost.} \emph{The price per copy of making many copies of $\rho$ is a ground energy only after two limits, taken in the right order.}
+$\EC(\rho)=\lim_n\frac1n\lim_NL_N^S(\rho^{\otimes n})$; the other order gives $0$ (\texttt{bo-limits}~2, with \texttt{in-ecost}). Taken
+together, $N$ must grow exponentially in $n$ (\texttt{bo-limits}~4). \emph{Not said:} that the cost is the energy of one gas of pairs: here a
+particle is a block of $n$ pairs.
+
+\paragraph{9. Additivity.} \emph{Preparing $n$ copies together can be cheaper than one by one, as a molecule can have less energy than its
+atoms.} \texttt{mc-ladder}~1, 3, 4: the saving per copy tends to $\EF-\EC$. \texttt{mc-meanfield}~4: it is
+positive for some states, given the cited theorems of Hastings and Shor. \texttt{mc-bosons}~3: it is a limiting energy difference of $N$ bosons on $n$ sites. \emph{Not
+said:} that copies are particles (they are sites), or that anything is bound in space. A theorem on binding would need a Hamiltonian with
+positions. On the disc the saving is zero. Parts of \texttt{mc-ladder}~6, 11, 12 and \texttt{mc-meanfield}~5 rest on preprints and are not used.
+
+\paragraph{10. Signals.} \emph{With the average input prescribed, the best signals for a noisy channel are the cheapest mixture of that average, the
+cost being the entropy the channel leaves.} The identity is known (\texttt{in-msw}; Shirokov, arXiv:quant-ph/0411091v1, Eq.~(5)). Its
+bosonic reading is the draft \texttt{bo-holevo} and is not marked theorem. \emph{Not said:} anything on the classical capacity at finite size. That needs a
+maximum over $\rho$ and a limit $n\to\infty$ over channel uses.
+
+\paragraph{11. Local operations.} (a) \emph{A local measurement updates the law of the orbital by Bayes' rule, and on average the
+entanglement of formation does not rise.} \texttt{bo-locc}~1 to~3. Measuring the bosons one by one gives multinomial counts, given the orbital (\texttt{bo-locc}~4). (b)
+\emph{Not said:} that a local operation is an operation on the gas. The one-particle rule extends to $N\ge2$ bosons on all of
+$A\otimes B$ only if each Kraus matrix is a multiple of an isometry (\texttt{bo-locc}~5, without its passages marked $\dagger$), and the finite levels
+are monotone only up to an error that vanishes (\texttt{bo-locc}~6). \emph{Wanted:} a quantum operation on $N$ bosons, built from local
+operations on the halves, that acts on the one-particle state as the given measurement and does not raise the mean Schur yield.
+
+\paragraph{12. Fisher information.} \emph{Of all gases of condensates with density $\rho$, the one whose particles fluctuate least about their common
+orbital has $\FQ(\rho,A)/4$ of noise per particle.} \texttt{rf-fisher}~1, with the input \texttt{in-yu}. \emph{Not said:} least total
+noise (this gas has the \emph{largest} variance of the sum), or a minimum over all bosonic states. That minimum is strictly lower for $N\ge2$ unless the restricted observable commutes with $\rho$
+(\texttt{rf-fisher}~3).
+
+\paragraph{13. Temperature.} \emph{Adding $\tau$ times an entropy to the mean cost blurs the best mixture, and $\tau\to0$ sharpens it
+again.} That is a theorem about laws: \texttt{an-fieldfit}~1, 2; \texttt{al-entropic}~3, 4 (\texttt{qb-cooling} is a
+draft). \emph{Not said:} that $\tau$ is the temperature of the bosons. The entropy is that of the law $\mu$, not of the
+$N$-particle state. For \emph{free} bosons ($f=0$) in a one-body field of order $1/N$, the thermal state is a mixture of condensates whose law tends to
+the Gibbs law (\texttt{bo-freebose}, ``Exact condensate preparation'' and ``Classical limit of the whole state'').
+\emph{To be proved:} for a cost $f\ne0$ and fixed $\tau$, the least value of
+$\Tr(H_N\Gamma)-\tau\big(S_{\ln}(\Gamma)-\ln D_N\big)$ over $\Gamma^{(1)}=\rho$ tends to $\roof_\tau(\rho)$, and
+the $k$-particle states of the minimisers tend to those of the Gibbs law. Here $S_{\ln}$ is the entropy in nats, $D_N=\dim\Sym^NV$.
+
+\paragraph{14. Fluctuations.} \emph{The wanted statement: how sharply the cost rises around the best orbitals sets the frequencies at which the gas
+vibrates.} \texttt{bo-fluct}, \texttt{bo-omega} and \texttt{bo-doublet} are open. The input \texttt{in-bogoliubov} covers two-body
+interactions; the body order of $M_N$ grows with $N$. What is accepted is the width of a condensate, not of a ground state (row~15). The circle can give the
+curvature of the roof (\texttt{rb-analysis}~6) but no frequency: it has no conjugate direction (\texttt{rb-symplectic}~1).
+
+\paragraph{15. Copies as a coherent state.} \emph{$N$ copies of one state behave like one classical point, blurred by an amount of order $1/N$ in variance.}
+\texttt{bo-hbar}~3 (variance $\Var_P(A)/N$) and~4 (overlaps). \emph{Not said:} anything about dynamics or energy.
+
+\paragraph{16. Copies of a purification.} \emph{$n$ copies of one pure state of $ABR$ are symmetric under exchange, so formally they are a condensate.} The
+entropy that matters is across $A^n:B^n$ after a measurement on labelled references, which the symmetry does not describe
+(\texttt{sh-reference}, research note, ``Answer to question (j)'': no). \emph{To be proved, for more than a name:} that $\EC$
+is the energy of an observable of these $n$ bosons alone. No candidate is known here.
+
+\paragraph{The session's table, tested.} \emph{Kept:} decompositions as mixtures of condensates (1), the dual formula (4), the Schur yield (5),
+Fisher noise with the restriction to condensates (12), the Holevo formula as a known identity (10).
+\emph{Not kept as stated:}
+``a convex roof is a bosonic ground-state energy'' holds for condensate mixtures, or in the limit, and is false at finite $N$ (2, 3);
+``pure-state cost $=$ Hartree energy'' fails for the entropy, whose operator $M_N$ has it only up to a vanishing error (3, 5);
+the field ``selecting the occupied phases'' selects candidates (4);
+``outcome of a local instrument $=$ flagged output mode'' survives as counting only (11);
+the ``excitation frequency determined by an entanglement cost'', with its doublets, is open (14);
+its third ``fluctuation experiment'', the width at temperature $\tau$, concerns the search and not the gas (13).
+The session also relates relative entropy, conditional mutual information, coherent information and entanglement-assisted capacity to
+bosons. No accepted node treats these, so they have no row.
+
+\begin{remark}[Is this the natural form?]
+One sentence is behind most of the table: \emph{one pure state is drawn, and all $N$ particles share the draw}. It gives rows
+1, 5, 6, 11(a), 12 and~15 directly. Rows 2, 3, 4 and~10 add that correlations between the particles save nothing in the limit.
+It is not behind rows 8 and~9, where a second number $n$ enters and the copies are sites, nor row~7, where nothing is shared.
+Rows 13 and~16 are only names, and so are ``binding'' in row~9 and ``chemical potential'' in row~4; rows 11(b) and~14 are questions. A shorter
+dictionary would keep rows 1, 3, 4 and~8 and derive or drop the rest. This node cannot be accepted before \texttt{bo-holevo}, unless row~10 is
+reduced to its citation.
+\end{remark}
