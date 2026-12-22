@@ -621,3 +621,5 @@ unless a review says so.
 | `petrunin-2021-moon-puddle-2107.08455` | A. Petrunin, S. Zamora Barrera, "Moon in a puddle and the four-vertex theorem", arXiv:2107.08455v1 | `bk-vertices` | Key lemma, Theorem 2 |
 | `lami-2021-no-second-law-2111.02438` | L. Lami, B. Regula, "No second law of entanglement manipulation after all", Nature Physics 19, 184 (2023), arXiv:2111.02438 | `bk-coins` | Section "Strong converses and error-rate trade-offs", Conjecture S19 |
 | `regula-2017-convex-geometry-resource-quantification-1707.06298` | Bartosz Regula, "Convex geometry of quantum resource quantification", arXiv:1707.06298 | `bk-pairing` | Prop. 23, Eq. (93) |
+| `beverland-2019-lower-bounds-non-clifford-1904.01124` | M. Beverland, E. Campbell, M. Howard, V. Kliuchnikov, "Lower bounds on the non-Clifford resources for quantum computations", arXiv:1904.01124v2 | `explore/density-attack` | Def. 2.2 (stabiliser nullity) |
+| `smolin-2005-entanglement-of-assistance-quant-ph-0505038` | J. A. Smolin, F. Verstraete, A. Winter, "Entanglement of assistance and multipartite state distillation", arXiv:quant-ph/0505038 | `explore/density-attack` | Theorem 1 |
