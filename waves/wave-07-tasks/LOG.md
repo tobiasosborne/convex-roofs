@@ -42,6 +42,6 @@ All delegates: Claude Opus 5.6 through `delegate_task`, shared checkout.
 | 10:08 | reader: the five unread `in-*` rows and `in-prior` | high | all five become inputs; two index entries corrected; 16 links repaired | landed 10:14 |
 | 10:11 | review `an-ldp` r1 (fresh reviewer; stays draft) | high | running | |
 | 10:13 | author: `qb-cooling`, revision after r1 (same worker) | high | running | |
-| 10:15 | author: `mc-free`, minors of the last round (same worker) | high | running | |
+| 10:15 | author: `mc-free`, minors of the last round (same worker) | high | done; 51 passages marked †, 36 tests | draft, waits for another provider; 10:19 |
 | 10:17 | review `an-smoothed-ef` r1 (fresh reviewer; stays draft) | high | running | |
 | 10:17 | author: `al-race`, revision after r1 (fresh worker) | high | running | |

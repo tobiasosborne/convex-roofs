@@ -192,3 +192,91 @@ Theorems 3.1, 3.4; Vidal–Dür–Cirac, Eq. (21). **Winter, Corollary 4:** both
 - `nodes/mc-edge.md` still links the folder `belinschi-2013-one-bit-1305.1567`, which does not exist here. The right one is
   `belinschi-2012-almost-one-bit-1305.1567`.
 - The `mc-free` row of `dag.md` still calls `mc-edge` Statement 5 unreviewed.
+
+# Round 2 (final): the seven minors of `reviews/mc-free-r2.md`
+
+Reviser: Claude Opus 5.6 (Anthropic), 2026-12-22. Verdict of round 2: ACCEPT, no majors. Status stays `draft`.
+
+1. **Statement 14, uniformity.** Rederived, then put in as written. `a − t` is `(cos θ + √(k−1) sin θ)/k`, between `−1/k` and `1/√k`; for
+   `a = 1` it is at most `1/k`; the entropy inequality needs `1/√k ≤ 1/2`, hence `k ≥ 4`.
+2. **Version (b), the direct proof.** Rederived, no gap found. The points asked for:
+   - *Uniform convergence of the largest eigenvalue.* It is the norm of the compressed `P⊗I`. For `t < 1−1/k` the law of two projections has
+     no atom at 1, so the limiting norm is its upper end. Rank rounding and finite nets work as in Statement 4, because the norm grows with
+     the support and `‖T_P − T_P'‖ ≤ ‖P − P'‖`.
+   - *The case `t ≥ 1−1/k`.* The review leaves it out. There the right side is at most `k` and the left tends to at least `k² − k + 1/k > k`.
+     So such supports are not entanglement breaking either. One sentence says this.
+   - *17 and 49.* Both are sharp: `t_N < t_P` exactly for `k ≥ 17` and `t_N < 1/(12k²)` exactly for `k ≥ 49`, in exact fractions for `k < 3000`.
+     The hand estimates cover all larger `k`.
+
+   The sentences the review lists are adjusted. The outline of Aubrun–Szarek–Ye now carries only the statement that small fractions were known.
+   Two sentences are mine: their §7.2 states the same power `k⁻³` with an unspecified constant, and the direct argument was not searched
+   for in print.
+3. Done as written. 4. Done as written. 5. Done; "these two fractions" became "the fractions `t_F` and `t_P`", since a third is now named before it.
+6. Done. The two labels "(Added in the revision …)" are replaced by the mark †.
+7. (i) is gone with 2(b); (ii) needs nothing.
+
+**Checks.** `scratch/mc-free-r2/r2_check.py`: the identity and the trace inequality on three random entanglement-breaking maps, the constants, the
+uniform bound at 72,000 points (`k` from 4 to 10⁸). Tests: 36 passed. House render: no unresolved reference, no warning about this node. The edits are in
+`scratch/mc-free-r2/edit3.py`.
+
+## Final list: every passage marked † in `nodes/mc-free.md`
+
+This list replaces the two earlier lists above. Line numbers are those of the file as left by this revision. **N** marks new mathematics or a
+newly written-out argument; the others are credits, definitions and explanation. Small changes of wording are not marked.
+
+**Read first, in this order:** the finite-support argument (N3); Statement 14 (N2); the positive-parts step (N1), which **carries Statements 1,
+5 and 5a** and through them 13 and 14; then the rest of the **N** lines.
+
+| Line | | Passage |
+|---:|---|---|
+| 37 |  | opening: the known mechanism, credits |
+| 50 |  | opening: the larger range |
+| 136 | **N** | positivity of `σ_ω` |
+| 151 | **N** | Statement 1: mixed states in a preparation |
+| 162 | **N1** | Statement 1, step on positive parts. **Carries 1, 5 and 5a** |
+| 231 | **N** | Statement 1, second step: the iterates pass to the limit |
+| 288 |  | Statement 1, last step: contact vectors |
+| 323 |  | Statement 2: whose theorem it is |
+| 380 | **N** | Statement 2a |
+| 402 | **N** | the qubit tree after 2a |
+| 444 | **N** | Statement 2a, last step of the proof |
+| 456 | **N** | Statement 3, now as an equivalence with `D ≥ 0` |
+| 475 |  | after Statement 3: what is old |
+| 497 |  | after Statement 3: what it does not say (uses `t_N`) |
+| 588 | **N** | Statement 3, last step: "(i) gives (ii)" |
+| 630 |  | after Statement 4: old and new |
+| 641 |  | after Statement 4: between the two fractions |
+| 671 |  | Statement 4: the law of two projections |
+| 682 | **N** | Statement 4: its use for the least eigenvalue |
+| 729 |  | Statement 4: the law `b_t^{⊞r}` |
+| 774 |  | Statement 4a, now a numbered statement (its proof is older) |
+| 805 |  | finite supports: the earlier result, an outline |
+| 817 | **N3** | finite supports: transfer of that result to ours |
+| 833 | **N3** | finite supports: the direct argument and `t_N` |
+| 860 | **N3** | finite supports: PPT and not entanglement breaking for `k ≥ 17` |
+| 867 |  | finite supports: why this is no contradiction |
+| 994 | **N** | Statement 5a, bound on the price through contact vectors |
+| 1008 | **N** | Statement 5a, step on bounded approximation (clipping) |
+| 1073 | **N** | Statement 6: complex conjugation, claim |
+| 1154 | **N** | Statement 6: complex conjugation, proof |
+| 1179 |  | Statement 7: the bound is known |
+| 1295 |  | closest results: Hayden–Leung–Winter, Table I |
+| 1321 |  | closest results: Fukuda–Nechita on minima |
+| 1331 |  | closest results: separability thresholds |
+| 1347 |  | closest results: the search |
+| 1368 | **N** | house disc: Statements 3 and 4a |
+| 1554 |  | natural form: Statement 3 |
+| 1561 |  | natural form: Statements 2 and 5a |
+| 1578 |  | unresolved: the gap between `t_F` and `t_P` (uses `t_N`) |
+| 1657 |  | before Statement 10: three known ingredients |
+| 1751 | **N** | after Statement 10: the qubit example |
+| 2118 | **N** | after Statement 12: range of the second test |
+| 2139 | **N** | before Statement 13: the range lies below `t_P` |
+| 2162 | **N** | remark on 13: against entanglement breaking (uses `t_N`) |
+| 2175 | **N** | remark on 13: what is gained |
+| 2242 | **N** | Statement 13, last step of the proof |
+| 2279 | **N2** | Statement 14: the explicit bound and the orders |
+| 2293 |  | after Statement 14: old and new |
+| 2324 | **N2** | Statement 14, step for the bound and the uniform orders |
+| 2586 |  | natural form, Part 2: what `t_I` is |
+| 2594 | **N** | unresolved, Part 2: what Statements 12 and 14 exclude |
