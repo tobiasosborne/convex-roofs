@@ -37,7 +37,7 @@ of boson, equal numbers of each and no pair that can annihilate (\texttt{fd-fock
 and the roof is its limit for many bosons (\texttt{bo-lift}, \texttt{bo-lastparticle},
 \texttt{bo-twobody}; for formation \texttt{bo-formation}; all accepted);
 \item the lowest energies of that Bose system are computable lower bounds (\texttt{bo-formation},
-\texttt{al-lower}, accepted; \texttt{al-copies}, draft).
+\texttt{al-lower}, \texttt{al-copies}, all accepted).
 \end{enumerate}
 The running example is the introduction's: two rebits in a state of rank two, supported on the
 span of $|00\rangle$ and $|11\rangle$, a state of one logical rebit (\texttt{rb-*}, twelve nodes,
@@ -75,17 +75,19 @@ the entanglement of formation and its relatives, told from four points of view: 
 convexity, many bosons, symplectic geometry, and analysis.
 
 \section*{Where things stand}
-A statement counts as proved only after it is written as a node and accepted by a reviewer from a
-different provider than its author; status lives in \texttt{dag.md}.
+A statement counts as proved only after it is written as a node and accepted by a reviewer that is a
+different model from its author; status lives in \texttt{dag.md}. Up to wave~6 the reviewer also came
+from a different provider. In wave~7 (22 December 2026) every worker and reviewer was Claude Opus~5.6, by
+the user's decision, so for the nodes accepted that day and written by Opus~5.5 the reviewer is of the
+author's provider; the rows say so.
 
-On 13 December 2026 \texttt{dag.md} has 125 rows, counted by their status cells: 46
-\texttt{accepted}, 21 \texttt{draft}, 36 \texttt{open}, 10 \texttt{input}, 9 merged into other
-rows, and three others (\texttt{rb-numerics}, code, \texttt{done}; \texttt{sy-dh}, both candidates
-decided and the wish open; one cross-reference row). One of the drafts, \texttt{sh-rates}, was
-rejected in its second round and restated as \texttt{sh-rates-2}, which is accepted. The 46
-accepted nodes are 20 of the general case (\texttt{fd-}, \texttt{rf-}, \texttt{bo-}, \texttt{sh-},
-\texttt{sy-}, \texttt{an-}), 4 of the algorithm (\texttt{al-}), 12 of the rebit (\texttt{rb-}), 2 of
-the qubit (\texttt{qb-}) and 8 of many copies (\texttt{mc-}). Nothing has been refereed by a person.
+On 22 December 2026 \texttt{dag.md} has, counted by status cells, 58
+\texttt{accepted} rows, 9 \texttt{draft}, 36 \texttt{open}, 10 \texttt{input}, 9 merged into other
+rows, and two others (\texttt{rb-numerics}, code, \texttt{done}; \texttt{sy-dh}, both candidates
+decided and the wish open). The 58 accepted nodes are 26 of the general case (\texttt{fd-}, \texttt{rf-}, \texttt{bo-}, \texttt{sh-},
+\texttt{sy-}, \texttt{an-}), 8 of the algorithm (\texttt{al-}), 12 of the rebit (\texttt{rb-}), 4 of
+the qubit (\texttt{qb-}) and 8 of many copies (\texttt{mc-}). One of the drafts, \texttt{sh-rates}, was
+rejected in its second round and restated as \texttt{sh-rates-2}, which is accepted. Nothing has been refereed by a person.
 
 \subsection*{Wave 2: general framework (accepted)}
 \begin{itemize}[leftmargin=2em]
@@ -204,14 +206,36 @@ Wave~3 was paused at quota before any independent review completed. Wave~5 (2026
 \texttt{sh-rates} in its second round and accepted its restatement \texttt{sh-rates-2}. On
 13 December 2026 \texttt{bo-hbar} and \texttt{rf-width} were accepted in their second round
 (reviewer Muse, after a first round by GPT-6.2 Astra that found a blocker in the first and two
-major issues in the second; \texttt{reviews/bo-hbar.md}, \texttt{reviews/rf-width.md}). The
-others are still drafts, and nothing in them counts as proved: \texttt{rf-fisher} (round~1 by
-Muse found fixes needed, none in a numbered statement; round~2 written, not yet re-reviewed),
-\texttt{al-grid}, \texttt{bo-toeplitz}, \texttt{al-entropic},
-\texttt{al-flow} (finished, not yet reviewed), \texttt{bo-rate}, \texttt{sh-series},
-\texttt{bo-locc}, \texttt{an-fieldfit}, \texttt{an-curvature}, \texttt{an-ldp}, \texttt{co-level}
-and \texttt{nv-novelty} (the record of prior work; it is being brought into line with
-\texttt{explore/prior-art/LEDGER.md}).
+major issues in the second; \texttt{reviews/bo-hbar.md}, \texttt{reviews/rf-width.md}). Most of the others were accepted in wave~7 (below). Still drafts, and nothing in them counts as proved:
+\texttt{bo-locc}, \texttt{an-ldp}, \texttt{co-level} and \texttt{nv-novelty} (the record of prior work).
+
+\subsection*{Wave 7: reviews of the drafts (22 December 2026)}
+Accepted in the general case and the algorithm (\texttt{waves/wave-07.md}; the reviews are in \texttt{reviews/}):
+\begin{itemize}[leftmargin=2em]
+\item \texttt{al-grid}. On a finite grid of rays the roof becomes a linear programme with value $U$ above
+it. If the covering radius $h$ satisfies $h^2<\lambda_{\min}$, then $U-m_f(h)-h\operatorname{osc}f/(\lambda_{\min}-h^2)\le R_f\le U$;
+without that condition the naive lower end can lie above the roof.
+\item \texttt{bo-toeplitz}. Levels built from positive densities bracket the roof of every continuous
+cost from both sides, with explicit errors that go to zero.
+\item \texttt{bo-rate}. The Schur level reaches the formation at rate $O(\log N/N)$ at every state, with no
+$\lambda_{\min}$ in the constant.
+\item \texttt{rf-fisher}. The variance of a collective observable in a mixture of condensates is the spread of
+the preparation plus a term of order $1/N$; the least such term is the quantum Fisher information over $4N$.
+\item \texttt{sh-series}. A finite power series replaces the entropy by a cost that finitely many bosons
+express exactly, with a sharp constant for the error; no finite-body cost is the entropy itself.
+\item \texttt{an-fieldfit}. The roof with an entropic penalty at temperature $\tau>0$ has one optimal law, a
+Gibbs law in a one-body field whose mean is exactly $\rho$; its second derivative is $\tau$ times the inverse of the
+covariance of that law.
+\item \texttt{an-curvature}. Every ensemble of a state of rank $r$ is wide in at least $r-1$ directions, so the smoothed roof has
+at least $r-1$ curvatures of order $\tau/\lambda_{\min}$. The sharp constant for $r\ge4$ is a conjecture.
+\item \texttt{al-entropic}. What the penalty costs, of order $\tau\ln(1/\tau)$, and which optimal law the
+Gibbs laws select as $\tau\to0$. Three of its examples have been read by one model only, and are marked so.
+\item \texttt{al-flow}. Cooling as a reweighting that keeps the mean exactly at $\rho$, as an ordinary differential
+equation for a matrix, with a bound on the error made by stopping it.
+\item \texttt{al-copies}. How far symmetric copies price the roof at $d=20$: intervals of width $0.036$, $0.046$ and
+$0.064$ bit at ranks 5, 6 and 8, wide at ranks 32 and 64, and $0.0066$, $0.0184$ and $0.0441$ bit for a random pure state
+with 1, 5 and 20 per cent white noise. They are validated in double precision, not certified.
+\end{itemize}
 
 \subsection*{Wave 5: verdicts on the wave-3 drafts}
 Accepted (each by a reviewer of another provider than its author):
@@ -233,10 +257,13 @@ on $\lambda_{\min}$. The best constant is open (numerically near $1.08$ where th
 \end{itemize}
 
 \subsection*{Wave 5: the qubit}
-Drafts not yet accepted: \texttt{qb-setup}, \texttt{qb-symmetry} (round~1 found fixes needed;
-revised, awaiting round~2), \texttt{qb-bosons} (unfinished). Not started: \texttt{qb-hull},
-\texttt{qb-symplectic}, \texttt{qb-cooling}, \texttt{qb-table}. Accepted:
+Draft: \texttt{qb-bosons} (complete, not accepted). Being written on 22 December: \texttt{qb-hull}, \texttt{qb-cooling}. Not started: \texttt{qb-symplectic}, \texttt{qb-table}. Accepted:
 \begin{itemize}
+\item \texttt{qb-setup} (accepted in wave~7): states fill a ball, pure states are its sphere, a preparation is a law on
+the sphere with the state as its mean, and at most four points are needed. The support of a state of rank two of any system is
+such a sphere.
+\item \texttt{qb-symmetry} (accepted in wave~7): invertible $2\times2$ matrices push the ball onto itself and take
+chords to chords, and the roof moves along. A local filter acts on the formation picture in this way.
 \item \texttt{qb-moments} (vital; Astra, reviewed by Opus): on the circle one positive Toeplitz matrix
 recognises the possible moments of a preparation at every degree; on the sphere its place is taken by
 the preparation's $2j$-boson state and its partial transpose. These two positivity tests are exact
@@ -464,8 +491,7 @@ table ``Nine matched draws''). The intervals are validated in double precision u
 rounding model, with code shared between search and replay; no independent checker exists, so
 they are numerical, not certified in the sense of rule~6 of \texttt{CLAUDE.md}.
 \end{itemize}
-Drafts, not accepted: \texttt{al-copies} (round~2 found one major), \texttt{al-noise} (round~1
-found fixes needed), \texttt{al-race} (not yet reviewed). The algorithm's lower end has the
+\texttt{al-copies} was accepted in wave~7 (above). Drafts, not accepted: \texttt{al-noise} (revised after round~1) and \texttt{al-race}. The algorithm's lower end has the
 architecture of T\'oth, Moroder and G\"uhne (2015) and van Cleemput, G\"uhne and Rico (2026): a
 polynomial under the cost, priced on symmetric copies with the marginal fixed (``What is already
 known'').
@@ -504,7 +530,7 @@ fractions is open.
 corrected statement that exponentially many bosons are needed for the \emph{least} distillation
 rate over sources to reach the cost, while a chosen source can do so at exponent zero.
 \end{itemize}
-Draft, not accepted: \texttt{mc-free} (Part~1 found fixes needed, Part~2 not reviewed).
+Draft, not accepted: \texttt{mc-free} (both parts reviewed once and revised in wave~7; it holds new proofs that one model only has read).
 
 \subsection*{Background: wave 1 and the main line of the plan}
 
@@ -665,7 +691,7 @@ moment hierarchy is open.
 \end{itemize}
 
 \paragraph{General case.}
-Fifteen drafts written in wave~3 await review (listed under ``Wave 3: general drafts'' above), the remaining \texttt{open} nodes in \texttt{dag.md} await proofs
+The drafts named above await a review, the remaining \texttt{open} nodes in \texttt{dag.md} await proofs
 or code ports, and the assembly (\texttt{fd-field}) and the views (\texttt{fd-views}) remain open;
 \texttt{overview/overview.pdf} is a first overview, not that node. The standing advisor questions
 remain open: whether any non-artificial proof step uses the Duistermaat--Heckman theorem
@@ -677,7 +703,7 @@ bosonic--Shannon dictionary (\texttt{bo-dictionary}).
 \paragraph{The algorithm.} A proved interval of width within the user's ``gold'' standard for a
 generic full-rank state at $d=20$: the interval of \texttt{al-fast} above is far wider, and neither
 end is converged. Fast certification at rank in the hundreds (\texttt{al-simplex}); the drafts
-\texttt{al-copies}, \texttt{al-noise} and \texttt{al-race}; an independent checker for the
+\texttt{al-noise} and \texttt{al-race}; an independent checker for the
 validated intervals.
 
 \paragraph{Many copies.} Whether the flat state on a Haar-random support binds, that is whether
