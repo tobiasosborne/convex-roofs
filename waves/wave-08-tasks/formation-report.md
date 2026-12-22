@@ -25,3 +25,8 @@ Orchestrator: Claude Opus 5.6. Started 2026-12-22. **Nothing is accepted yet.** 
 3. Review of `bk-coins` by a fresh reviewer.
 4. `dag.md` rows of both nodes; proposed text for `BOOK.md` ("Formation has no steep places") in this file.
 5. For the lead: Statements 5 and 6 of `bk-steep` (the cost) could become a node of their own.
+
+## For other tracks (draft results, not refereed)
+- `density`, `lean-density`: `bk-steep`, Statement 5: `|E_F(rho^n) - E_F(sigma^n)| <= n C_d 2 sin(A/2)` for every `n`, with `C_d` depending only on `d = min(dim A, dim B)` of one pair. Proof by a coupling
+  `T` with `T T+ <= rho`, `T+ T <= sigma`, `|T - sqrt(sigma)|_2 <= (2 + sqrt 2) 2 sin(A/2)`, and `E cosh Y <= d` for the surprisal `Y` of `S(A|C)`. It may replace "continuity of `E_F` per pair" where one copy is exchanged at a time.
+- `prior`: we did not find in print a bound for `E_C` linear in the angle, nor the speed limit (Statement 1), nor the best constant (Statement 4). Worth a search.
