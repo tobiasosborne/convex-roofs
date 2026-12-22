@@ -20,7 +20,7 @@ All delegates: Claude Opus 5.6 through `delegate_task`, shared checkout.
 | 09:39 | review `sh-series`, then `an-fieldfit`, r1 | high | FIX NEEDED (two majors outside the proofs); ACCEPT | `an-fieldfit` accepted; `sh-series` revision sent; 09:49 |
 | 09:39 | finisher: `bo-rate` minors; `al-entropic` revision after r1 | high | both delivered | `bo-rate` finished; `al-entropic` r2 sent; 09:47 |
 | 09:39 | review `bo-locc` r1 | high | FIX NEEDED, three majors, no theorem false | revision sent; 09:53 |
-| 09:44 | finisher: minors of `qb-moments`, `qb-formation`, `bo-lastparticle-sharp` | high | running | |
+| 09:44 | finisher: minors of `qb-moments`, `qb-formation`, `bo-lastparticle-sharp` | high | delivered; no accepted statement false | landed; merge of the sharpening left to the advisor; 09:54 |
 | 09:44 | author: `qb-hull` (vital; stays draft) | high | running | |
 | 09:46 | review `bo-toeplitz` r2 (final; same reviewer) | high | ACCEPT (final) | accepted; five minors applied; 09:49 |
 | 09:46 | author: `al-copies`, ruling on the synthetic spectra, default run | high | done; default path gives three of seven rows | draft; r3 review sent; 09:53 |

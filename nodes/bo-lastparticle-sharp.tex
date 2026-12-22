@@ -13,9 +13,11 @@ $\Sym^NV\subset V\otimes\Sym^MV$; the first factor is the particle we keep.}
 cost $f=s_k(K_k)$ with $K_k$ Hermitian on $\Sym^k V$, $1\le k\le N$.}
 
 \begin{statement}[4. Linear error for last-particle rounding]
-Under \usehyp{H1}, let $\Gamma$ be a trace-one state on $\Sym^N V$ and
-$\mu$ its last-particle rounding law. Every measurable pure decomposition
-of the conditional one-particle state gives, simultaneously for $1\le k\le N$,
+Under \usehyp{H1}, let $\Gamma$ be a trace-one state on $\Sym^N V$, and let
+$\mu$ be the law of the reported ray for any measurable pure decomposition
+of the conditional one-particle state (the remark on other decompositions in
+\texttt{bo-lastparticle}; $\mu$ depends on this choice). Then,
+simultaneously for $1\le k\le N$,
 \begin{equation}\label{eq:bolp-sharp}
   e_1=0,\qquad
   e_k=\norm{\Gamma^{(k)}-\Gamma_k[\mu]}_1
@@ -68,7 +70,9 @@ difference is positive semidefinite).
 $D_{N-k}\int R_z\,\dd\nu=\Gamma^{(k)}$. Inserting $H_z$ on the left gives
 $D_{N-k}\int H_zR_z\,\dd\nu=m\Gamma^{(k)}$. Indeed each term $I_iQ_{\ne i}$
 in step $\langle1\rangle1$, together with the $N-k$ measured slots, inserts
-$Q$ on $N-1$ slots on the left of $\Gamma$ before the partial trace. Its
+$Q$ on $N-1$ slots on the left of $\Gamma$ before the partial trace, since
+cycling inside the partial trace gives
+$R_z=\Tr_{N-k}[(I^{\otimes k}\otimes Q^{\otimes(N-k)})\Gamma]$. Its
 integral is the symmetric projector on those slots divided by $D_{N-1}$.
 That projector fixes $\Gamma$. The term $Q^{\otimes k}$ similarly inserts
 the symmetric projector on all $N$ slots divided by $D_N$. The adjoint gives
@@ -84,7 +88,9 @@ put $d=(k-1)\theta_N$. Then
  \Omega:=Z/m\ \ge\ m\Gamma^{(k)},\qquad \Omega\ \ge\ B/(1+d),\qquad
  \Tr\Omega=1 .
 \]
-\pf Under the joint law of \eqref{eq:bolp-mean}, the outcome density times
+\pf Another unit representative $e^{\ii\varphi}z$ multiplies $L_z$ by
+$e^{\ii(k-1)\varphi}$, so $L_zP_wL_z^\dagger$ and $B$ are well defined.
+Under the joint law of \eqref{eq:bolp-mean}, the outcome density times
 the conditional mean of $P_w$ is exactly $D_{N-1} C_1(z)\Gamma C_1(z)^\dagger$.
 Thus step $\langle1\rangle1$ gives $Z=c\,\E[L_zP_w L_z^\dagger]$ for every
 allowed decomposition. For $s=\Tr(P_wQ)$ this conditional mean also gives
@@ -111,8 +117,10 @@ the distance of two states is at most two. The dimension formula gives
 \[
  \frac{D_{N-k}}{D_N}
    =\prod_{j=1}^{r-1}\left(1-\frac{k}{N+j}\right)
-   \ge 1-\sum_{j=1}^{r-1}\frac{k}{N+j}\ge 1-u .
+   \ge 1-\sum_{j=1}^{r-1}\frac{k}{N+j}\ge 1-u ,
 \]
+where the first inequality uses that every $k/(N+j)$ lies in $[0,1]$, as
+$k\le N$.
 Thus $m\ge1-u^2\ge1/(1+u)$, where the second inequality uses
 $u+u^2\le1$. Also $d\le u$. By step $\langle1\rangle3$ the matrix
 $(1+u)\Omega$ exceeds both $\Gamma^{(k)}$ and $B$ in matrix order.
@@ -121,6 +129,50 @@ $\norm{\Gamma^{(k)}-B}_1\le2u$. Step $\langle1\rangle4$ adds at most
 $\sqrt2\,u$. Testing the resulting difference against $K_k-c'I$ as in
 \eqref{eq:bolp-energy} gives the energy assertion.
 \end{proof}
+
+\begin{remark}[The bound before simplification]
+With $m$ and $d=(k-1)\theta_N$ as in the proof, for every $1\le k\le N$,
+\begin{equation}\label{eq:bolp-sharp-raw}
+ e_k\le\min\!\left\{2,\;2\max\!\left\{\frac1m-1,\,(k-1)\theta_N\right\}
+   +\sqrt{2k(k-1)}\,\theta_N\right\},\qquad
+ m=\frac{D_{N-k}}{D_N}\left(1+\frac{(r-1)k}{N}\right).
+\end{equation}
+Indeed, if two states are both at most $t\Omega$ in matrix order and $\Omega$
+is a state, each differs from $t\Omega$ by a positive matrix of trace $t-1$, so
+their distance in full trace norm is at most $2(t-1)$. Step
+$\langle1\rangle3$ gives this for $\Gamma^{(k)}$ and $B$ with
+$t=\max\{1/m,1+d\}$, and step $\langle1\rangle4$ adds the last term. No case
+split on $u$ is needed; the last step of the proof only simplifies this bound,
+so it is never larger than \eqref{eq:bolp-sharp}. It may also be used for $b$
+in \eqref{eq:bolp-energy}. At $r=k=2$ and $N\ge3$ it equals $4/(N+1)$, about
+twice the value $2N/(N^2-1)$ of the balanced qubit occupation below, where
+\eqref{eq:bolp-sharp} gives $2(2+\sqrt2)/N$. At $N=100$, $k=3$, $r=2$ it is
+$0.074$ against $0.102$.
+\end{remark}
+
+\paragraph{On the circle.}
+At $r=2$ the statement is about laws on the whole sphere of qubit rays.
+\texttt{rb-bosons}, Statement~8, applies the first and third statements of
+\texttt{bo-lastparticle} there and gets an error $\epsilon_{N,k}$, a minimum of
+three entries. It can take $\min\{2,(2+\sqrt2)k/N\}$ instead, which was no larger
+than $\epsilon_{N,k}$ for all $2\le k\le N\le2000$ (numerical). For example at
+$N=100$, $k=2$ it is $0.068$ against $0.201$. For the harmonic and square
+extensions of that statement the gap between the roof and the level is then
+at most
+\[
+ \tfrac12\min\{2,(2+\sqrt2)k/N\}\,
+   \bigl(\lambda_{\max}(K_k)-\lambda_{\min}(K_k)\bigr),
+\]
+which is $O(k/N)$ uniformly in $k\le N$ for bounded $K_k$, where Statement~8
+says $O(1/N)$ at fixed $k$. Two cautions. The rounding law lives on the sphere
+and not on the circle: $z$ ranges over all complex rays, so a real input has
+complex conditional vectors. And the bound cannot hold for circle laws. The real
+state $\tfrac12\bigl((\ket+\bra+)^{\otimes N}+(\ket-\bra-)^{\otimes N}\bigr)$ of
+Statement~8, built on the circular modes $\ket\pm$, has
+$\norm{\Gamma^{(2)}-\Gamma_2[\mu]}_1\ge1$ for every circle law $\mu$ of mean
+$I/2$, while $2(2+\sqrt2)/N<1$ once $N\ge7$. On the circle the sharpening
+therefore improves the transfer of the cost (Statement~8, step
+$\langle1\rangle3$) and not the rounding by real condensates.
 
 \begin{remark}[Comparison with the accepted bounds]
 Chiribella (2010), Thm.~3, Eq.~(13), bounds the error when the measured
@@ -132,6 +184,10 @@ At $k=2$, the fixed-density statement \eqref{eq:bo-twobody-marginal} of
 closest ensemble with that mean by $\sqrt{r-1}/(N-1)$. The prescribed
 rounding can have larger error. For the opening two-qubit pair, $w$ is
 uniform, hence $e_2=4/3$, whereas the closest-ensemble radius is $1$.
+At every even $N$ the balanced qubit occupation has $e_2=2N/(N^2-1)$, which is
+$2N/(N+1)$ times that radius, a ratio that tends to $2$. The dependence on $r$
+is $r-1$ here and $\sqrt{r-1}$ there. Whether last-particle rounding itself
+needs $r-1$ at $k=2$ is open.
 \end{remark}
 
 \paragraph{Check.}
@@ -156,7 +212,10 @@ these states and their random mixtures in both dimensions, with numerical
 diagonalisation. For generic Haar vectors and three-mode occupations it
 instead records the change in trace norm on refining quadrature. Across the 1572 comparisons, the largest
 $Ne_k/((r-1)k)$ was 1.843 for the qubit Haar vector at $N=k=30$
-and 0.991 for the qutrit occupation $(10,10,10)$ at $k=29$.
+and 0.991 for the qutrit occupation $(10,10,10)$ at $k=29$. Both lie at
+$u=(r-1)k/N\ge1$, where the bound is the trivial value $2$. Over
+$u<2-\sqrt2$, where it says something, the maxima in the same file are 1.077
+for $r=2$ (balanced occupation, $N=12$, $k=7$) and 0.789 for $r=3$.
 
 \paragraph{Proposed dictionary entries.}
 The projectors $H_z$ and maps $L_z$ refer only to this proof.
@@ -169,8 +228,15 @@ error linear in $k(1-s)$ before averaging. The optimal coefficient in front
 of $(r-1)k/N$ is at least two. Indeed, for the balanced qubit occupation
 at even $k=N$, the probability that a condensate has exactly $N/2$
 particles in each mode is at most $\binom{N}{N/2}2^{-N}$. This tends to
-zero, since for $N=2a$ it equals $\prod_{j=1}^a(1-1/(2j))$.
+zero, since for $N=2a$ it equals $\prod_{j=1}^a(1-1/(2j))$ and
+$\sum_j1/(2j)$ diverges.
 Testing the marginal and any condensate mixture with the observable that
 is $+1$ on this occupation and $-1$ on its orthogonal complement gives
-$e_N\ge2(1-\binom{N}{N/2}2^{-N})$. Whether two suffices for all $k$ is open.
+$e_N\ge2(1-\binom{N}{N/2}2^{-N})$. This example lives at $u=(r-1)k/N=1$, where
+$\min\{2,Cu\}$ is already the cap. It shows $C\ge2$ for a bound of the form
+$\min\{2,Cu\}$ and says nothing for $u<2-\sqrt2$, where the statement has
+content. There the largest $Ne_k/((r-1)k)$ found is $1.077$, for the balanced
+qubit occupation at $N=12$, $k=7$ ($e_7=4582/7293$ exactly). The reviewer's
+adversarial search over pure qubit states with $N\le10$ found at most $1.067$.
+Whether two suffices for all $k$ is open.
 \end{remark}
