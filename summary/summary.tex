@@ -81,11 +81,11 @@ from a different provider. In wave~7 (22 December 2026) every worker and reviewe
 the user's decision, so for the nodes accepted that day and written by Opus~5.5 the reviewer is of the
 author's provider; the rows say so.
 
-On 22 December 2026 \texttt{dag.md} has, counted by status cells, 59
-\texttt{accepted} rows, 9 \texttt{draft}, 35 \texttt{open}, 10 \texttt{input}, 9 merged into other
+On 22 December 2026 \texttt{dag.md} has, counted by status cells, 60
+\texttt{accepted} rows, 8 \texttt{draft}, 35 \texttt{open}, 10 \texttt{input}, 9 merged into other
 rows, and two others (\texttt{rb-numerics}, code, \texttt{done}; \texttt{sy-dh}, both candidates
-decided and the wish open). The 59 accepted nodes are 27 of the general case (\texttt{fd-}, \texttt{rf-}, \texttt{bo-}, \texttt{sh-},
-\texttt{sy-}, \texttt{an-}), 8 of the algorithm (\texttt{al-}), 12 of the rebit (\texttt{rb-}), 4 of
+decided and the wish open). The 60 accepted nodes are 27 of the general case (\texttt{fd-}, \texttt{rf-}, \texttt{bo-}, \texttt{sh-},
+\texttt{sy-}, \texttt{an-}), 9 of the algorithm (\texttt{al-}), 12 of the rebit (\texttt{rb-}), 4 of
 the qubit (\texttt{qb-}) and 8 of many copies (\texttt{mc-}). One of the drafts, \texttt{sh-rates}, was
 rejected in its second round and restated as \texttt{sh-rates-2}, which is accepted. Nothing has been refereed by a person.
 
@@ -238,6 +238,9 @@ equation for a matrix, with a bound on the error made by stopping it.
 \item \texttt{al-copies}. How far symmetric copies price the roof at $d=20$: intervals of width $0.036$, $0.046$ and
 $0.064$ bit at ranks 5, 6 and 8, wide at ranks 32 and 64, and $0.0066$, $0.0184$ and $0.0441$ bit for a random pure state
 with 1, 5 and 20 per cent white noise. They are validated in double precision, not certified.
+\item \texttt{al-noise}. States with a few dominant components and a noisy remainder, priced on the whole space at $d=20$. One
+random pure signal is gold with up to 20 per cent white or local noise, two components at 1 per cent. For the one random thermal state tried, the
+row at ground weight $0.90$ rests on a formula marked in the node as not yet accepted. Again double precision, one draw per row.
 \end{itemize}
 
 \subsection*{Wave 5: verdicts on the wave-3 drafts}
@@ -494,7 +497,7 @@ table ``Nine matched draws''). The intervals are validated in double precision u
 rounding model, with code shared between search and replay; no independent checker exists, so
 they are numerical, not certified in the sense of rule~6 of \texttt{CLAUDE.md}.
 \end{itemize}
-\texttt{al-copies} was accepted in wave~7 (above). Drafts, not accepted: \texttt{al-noise} (revised after round~1) and \texttt{al-race}. The algorithm's lower end has the
+\texttt{al-copies} and \texttt{al-noise} were accepted in wave~7 (above). Draft, not accepted: \texttt{al-race}. The algorithm's lower end has the
 architecture of T\'oth, Moroder and G\"uhne (2015) and van Cleemput, G\"uhne and Rico (2026): a
 polynomial under the cost, priced on symmetric copies with the marginal fixed (``What is already
 known'').
@@ -705,8 +708,7 @@ bosonic--Shannon dictionary (\texttt{bo-dictionary}).
 
 \paragraph{The algorithm.} A proved interval of width within the user's ``gold'' standard for a
 generic full-rank state at $d=20$: the interval of \texttt{al-fast} above is far wider, and neither
-end is converged. Fast certification at rank in the hundreds (\texttt{al-simplex}); the drafts
-\texttt{al-noise} and \texttt{al-race}; an independent checker for the
+end is converged. Fast certification at rank in the hundreds (\texttt{al-simplex}); the draft \texttt{al-race}; an independent checker for the
 validated intervals.
 
 \paragraph{Many copies.} Whether the flat state on a Haar-random support binds, that is whether

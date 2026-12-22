@@ -34,7 +34,7 @@ All delegates: Claude Opus 5.6 through `delegate_task`, shared checkout.
 | 09:53 | author: `bo-locc`, revision after r1 | high | done; exact example at N = 3, scripts rerun | draft; r2 sent; 10:04 |
 | 09:55 | review `qb-bosons` r1 | high | ACCEPT; the node stays draft (new proofs of the day by the same model); nine minors | minors applied; draft; 10:04 |
 | 09:56 | review `sh-series` r2 (final; same reviewer) | high | ACCEPT; two minors applied | accepted 10:00 |
-| 09:57 | review `al-noise` r2 (final; fresh reviewer) | high | running | |
+| 09:57 | review `al-noise` r2 (final; fresh reviewer) | high | ACCEPT; five minors applied; form (c) of Statement 4 and two rows marked † | accepted 10:07 |
 | 10:00 | review `mc-free`, both parts, last round (the Part 2 reviewer) | high | running | |
 | 10:04 | review `bo-locc` r2 (final; same reviewer) | high | ACCEPT except three passages, marked † | accepted 10:07 |
 | 10:06 | review `qb-cooling` r1 (fresh reviewer; stays draft) | high | running | |

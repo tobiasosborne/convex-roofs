@@ -124,7 +124,7 @@ kept.
   form of the same kind is in Eisert, Brandão and Audenaert, Example 3).
 
 The first five are in [al-lower]{.node}, **accepted**; the last is [al-copies]{.node} and
-[al-noise]{.node}, **under review**.
+[al-noise]{.node}, accepted in wave 7.
 
 ![Twenty-five intervals at local dimension 20, each from one input. The bar is the interval on the axis of bits; its width is printed. Ochre: gold. Grey: silver. Open: wide. Rows without a dagger come from accepted nodes.](figures/board.svg){#fig-board}
 
@@ -217,12 +217,14 @@ floor ([al-lower]{.node}); the solver ([al-fast]{.node}); and the analysis of ty
 ([al-smoothed]{.node}), which proves that a narrow enough interval lets Newton's method finish at
 a cost almost independent of the tolerance, and does not yet prove a bound for typical inputs.
 
-**Under review.** [al-copies]{.node}, two rounds: no wrong number found, the lower ends at ranks
-5, 6 and 8 rebuilt independently; one fix is owed, because a new safety check is too cautious and
-the rows of @fig-board replay only from their stored settings. [al-noise]{.node}, one round:
-eleven preparations rebuilt, four fields attacked without a break, the preparation of @fig-open
-confirmed; two arguments have to be written into the node, and without one of them the thermal
-row at 0.90 is silver, not gold. [al-race]{.node}: not yet reviewed.
+**Accepted on 22 December 2026.** [al-copies]{.node}, three rounds: no wrong number found, the
+lower ends at ranks 5, 6 and 8 rebuilt independently; the default path reproduces the rows of
+@fig-board at ranks 5, 6 and 12, the others replay from programs the node names. [al-noise]{.node},
+two rounds: preparations and fields rebuilt with separate code and attacked without a break. The
+thermal rows at 0.90 and 0.50 rest on one formula that so far only the model that wrote it has read;
+without it the row at 0.90 is silver, not gold.
+
+**Under review.** [al-race]{.node}.
 
 **Arithmetic.** Interval ends are validated in double precision, rounded outward under a stated
 model of rounding error. That is not interval arithmetic throughout.
