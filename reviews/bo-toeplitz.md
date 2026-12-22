@@ -170,3 +170,60 @@ programmes with 3 flagged; 0.571, 0.659, 0.742; 0.15728 and 0.15628: all agree.
 
 **After judging:** I read `reviews/bo-toeplitz-attack.md` and `-response.md`. The attack found no false statement. Neither file
 notices M1, M2 or m1, all of which are in text added in answer to the attack.
+
+## Round 2
+Reviewer: Claude Opus 5.6 (the round-1 reviewer). Read: the change in 516c512, the sentences around it, the head, the
+opening, "On the sphere" and the closing remarks.
+Verdict: ACCEPT
+
+M1 and M2 are repaired, and the round-1 texts are in the right places. One old sentence now contradicts the circle paragraph (n1), and one
+of my own round-1 texts was imprecise (n2). No blockers, no majors.
+
+### Minor issues, with replacement text
+
+**n1. "On the sphere", last sentence: it still says that the circle lacks one half of the sandwich.** *Replace* "Unlike the
+circle, the sphere has both halves of the sandwich, because its condensates do make a measurement
+(\texttt{bo-lastparticle}, step `$\langle1\rangle1$` of the first proof)." *by* "On the sphere both halves of the sandwich hold for
+every continuous cost, because all condensates together make a measurement (\texttt{bo-lastparticle}, step
+`$\langle1\rangle1$` of the first proof); on the circle the left half, as a bound on the rebit roof, uses the harmonic
+extension above."
+
+**n2. The note after \eqref{eq:bot-poly} (my text m4).** The display has only one minimum, not two. At `k = 1` that minimum is
+zero, and the replacement would be worse. For `2 ≤ k < N` the replacement is valid and never larger, since
+`4rk(k−1)/(N−1) > 4(r−1)k/N` (both may be capped at 2). *Replace the sentence by* "By \texttt{bo-lastparticle-sharp}, Statement~4, for `$2\le k<N$` the
+minimum may be replaced by `$\min\{2,(2+\sqrt2)(r-1)k/N\}$`, which is never larger and is linear in `$k$` below its cap; at `$k=1$` the minimum is
+zero."
+
+**n3. The note on larger `V`.** True, and in the right place. The cost must live on the larger space too. *Replace* "and the
+operators formed on that `$V$`;" *by* "`$f$` a continuous cost on the rays of `$V$` and the operators formed on that `$V$`;".
+
+**n4. Circle paragraph, the equality of roofs.** Only one direction is argued. *Replace* "gives a circle law with Bloch
+number `$m$` and the same cost, so" *by* "gives a circle law with Bloch number `$m$` and the same cost, and a circle law is
+itself a sphere law, with the same cost since `$F=f$` there; so".
+
+**n5. Remark "What is established", on landing.** *Replace* "``Established'' means proved in this node, not yet reviewed."
+*by* "``Established'' means proved in this node.", and set the status in the head to `accepted`.
+
+**Optional.** The left half on the circle has a direct reading, worth one sentence after the display: "The left inequality is
+one experiment: measure `$\Gamma$` with all condensates and draw a point of the circle from `$\pi_u$` at the outcome; the law
+of that point has Bloch number `$Nm/(N+2)$` and cost `$\Tr(T_N(F)\Gamma)$`."
+
+### Checked
+- **Uniform-measure clause.** Right: `𝕋_N(c) = I` for the uniform measure, so the average is `D_aD_a† = diag(b_{N,j})`.
+- **`bo-lastparticle-sharp`, Statement 4.** It covers `1 ≤ k ≤ N` and may be used as `b` in (bolp-energy), whose right side is
+  `bκ`. So its use here is justified, with n2.
+- **The bracket, second derivation.** For feasible `Γ`, `Tr(T_N(F)Γ) = ∫F p_Γ dν = ∫f dλ`, where `λ = ∫π_u p_Γ dν` is a circle
+  law. Its Bloch number is the Husimi mean of `n_z + i n_x`, which is `Nm/(N+2)`. This gives the left half with no roof on the
+  sphere. For the upper half, last-particle rounding of `Γ` followed by `π_u` is a circle law of Bloch number `m` and cost at most
+  `Tr(T_N(F)Γ) + b_N`.
+- **The bracket, an example** (`scratch/review-bo-toeplitz/check_circle2.py`, new code, numerical levels). `f = cos 2θ`, so
+  `F = n_z² − n_x²`, with rebit roof `2z² − 1`, exact modulus `4h√(1−h²)` up to `h = 1/√2` and 2 beyond, and
+  `T_N(F) = 4(J_z² − J_x²)/((N+2)(N+3))`. By hand at `N = 1`: `T_1(F) = 0`, so the left half reads `2z²/9 − 1 ≤ 0`. At `N = 2`,
+  `m = 0`: the state `(|01⟩+|10⟩)/√2` gives the level `−1/5`, against the roof `−1`. For `N` = 1 to 24 and seven targets, up to
+  `|m| = 0.995`, all three inequalities hold; the smallest slack is 0.071. The direct form was confirmed to rounding on a random
+  real state at `N = 3`.
+- **Remaining sentences.** The head, the opening and "Is this the natural form?" say nothing that contradicts the circle
+  paragraph; only n1 does.
+- **Novelty.** The node calls nothing new outright; it says "not found in the sources read (a partial search)". I found nothing
+  against that in `explore/prior-art/`, `refs/README.md` or the reviews of `bo-rate`, `al-grid` and `rf-fisher`. I made no new
+  literature search.

@@ -1,4 +1,4 @@
-\nodehead{bo-toeplitz}{Every continuous cost: blur the state or blur the cost}{draft}
+\nodehead{bo-toeplitz}{Every continuous cost: blur the state or blur the cost}{accepted}
   {Dictionary entries on the Toeplitz operator, Husimi density, Berezin transform, level
    minima, error terms and last-particle rounding;
    \texttt{fd-fock}, Lemma on finite symbols, Eq.~(fdf-moment), and the Corollary on the
@@ -171,8 +171,7 @@ returns a law $\mu\in\mathcal M(\rho)$ with
  \int f\,\dd\mu\ \le\ \Tr(T_N(f)\Gamma)+b_N .
 \end{equation}
 The proofs of the lower side, of \eqref{eq:bot-round} and of the bound
-$b_N$ never use that $\rho$ has full rank on $V$. They hold on any space $V\supseteq\supp\rho$, with $r=\dim V$
-and the operators formed on that $V$; the level itself depends on this choice.
+$b_N$ never use that $\rho$ has full rank on $V$. They hold on any space $V\supseteq\supp\rho$, with $r=\dim V$, $f$ a continuous cost on the rays of $V$ and the operators formed on that $V$; the level itself depends on this choice.
 With the shifted marginal: if $(N+r)\lambda_{\min}\ge1$ (equivalently $\gamma_N\ge0$), then
 \begin{equation}\label{eq:bot-shifted}
  \roof_f(\rho)\ \le\ U_N(f;\rho)\ \le\ \roof_f(\rho)+\varepsilon_N+\tilde\eta_N\osc f ,
@@ -271,8 +270,9 @@ $\norm{B_Nf-f}_\infty\le a_k\kappa$ and
  -a_k\kappa\ \le\ \roof_f(\rho)-L_N^T(f;\rho)\ \le\
  \Big(a_k+\min\Big\{2,\ 2k(k-1)\theta_N+\frac{4rk(k-1)}{N-1}\Big\}\Big)\kappa .
 \end{equation}
-By \texttt{bo-lastparticle-sharp}, Statement~4, the second minimum may be replaced by
-$\min\{2,(2+\sqrt2)(r-1)k/N\}$, which is linear in $k$.
+By \texttt{bo-lastparticle-sharp}, Statement~4, for $2\le k<N$ the
+minimum may be replaced by $\min\{2,(2+\sqrt2)(r-1)k/N\}$, which is never larger and is linear in $k$ below its cap; at $k=1$ the
+minimum is zero.
 For $k=1$ the first bound is sharp as $N\to\infty$: for $W=\operatorname{diag}(1,-1,\dots,-1)$ the
 largest $\abs{\Tr(T_N(y_W)\Gamma)-\Tr(H_N\Gamma)}$ is $2(r-1)/(N+r)$, while $a_1\kappa=a_1$ has the
 leading term $2(r-1)/N$.
@@ -534,7 +534,7 @@ $F=\int f\,\dd\pi_u$, the harmonic extension of \texttt{rb-bosons}. Then $F=f$ o
 $\osc F=\osc f$; $F$ is continuous, also at the circle, because the mean of
 $\abs{e^{\ii\theta}-e^{\ii\varphi}}^2$ under $\pi_u$ is $2-2\operatorname{Re}(u\,e^{-\ii\varphi})$, which
 tends to zero as $u\to e^{\ii\varphi}$. Replacing each ray of a sphere law of mean $\rho$ by its
-$\pi_u$ gives a circle law with Bloch number $m$ and the same cost, so
+$\pi_u$ gives a circle law with Bloch number $m$ and the same cost, and a circle law is itself a sphere law, with the same cost since $F=f$ there; so
 $\roof_F(\rho)=\roof^{\R}_f(m)$ (\texttt{rb-bosons}, Statement~8, step $\langle1\rangle3$). For
 $\abs m<1$, Statements~1 and~2 with $r=2$ therefore read
 \[
@@ -545,7 +545,9 @@ $\abs m<1$, Statements~1 and~2 with $r=2$ therefore read
  \qquad(N\ge2),
  \end{gathered}
 \]
-with $\varepsilon_N$ and $\hat m_F$ formed from a modulus of $F$ on the sphere. This bounds the cost,
+with $\varepsilon_N$ and $\hat m_F$ formed from a modulus of $F$ on the sphere. The left inequality is
+one experiment: measure $\Gamma$ with all condensates and draw a point of the circle from $\pi_u$ at the outcome; the law
+of that point has Bloch number $Nm/(N+2)$ and cost $\Tr(T_N(F)\Gamma)$. This bounds the cost,
 not the state: last-particle rounding still leaves the circle. With
 $\ket\pm=(\ket0\pm\ii\ket1)/\sqrt2$, the eigenvectors of $Y$ (not of $X$), the real state
 $\frac12\big((\ket+\bra+)^{\otimes N}+(\ket-\bra-)^{\otimes N}\big)$ has marginal $I/2$, and every law on
@@ -553,9 +555,10 @@ the circle with this mean has a two-particle marginal at trace norm at least one
 
 \paragraph{On the sphere.} The qubit is this node's own check ($r=2$): $\theta_N=1/(N+1)$, the
 blurred state has Bloch vector $N\mathbf r/(N+2)$, the overlap of step $\langle1\rangle5$ has law
-$\mathrm{Beta}(N+1,1)$, and Statement~5 is a statement on the sphere. Unlike the circle, the sphere
-has both halves of the sandwich, because its condensates do make a measurement
-(\texttt{bo-lastparticle}, step $\langle1\rangle1$ of the first proof).
+$\mathrm{Beta}(N+1,1)$, and Statement~5 is a statement on the sphere. On the sphere both halves of the sandwich hold for
+every continuous cost, because all condensates together make a measurement (\texttt{bo-lastparticle}, step
+$\langle1\rangle1$ of the first proof); on the circle the left half, as a bound on the rebit roof, uses the harmonic
+extension above.
 
 \begin{remark}[What is established, what is not, and prior work]
 Established: the exact sandwich \eqref{eq:bot-sandwich} for every continuous cost and every
@@ -563,7 +566,7 @@ one-body state; the two-sided bound \eqref{eq:bot-twosided} with $b_N\to0$ unifo
 $\rho$ and with no $\lambda_{\min}$; the $\lambda_{\min}$ forms $\eta_N\osc f$ and
 \eqref{eq:bot-shifted}; order $1/N$ for polynomial costs; sharpness in order of both sides
 for Lipschitz costs over states of rank $r$; and (Statement~5) a full-rank state at which the
-lower side is of order $N^{-1/2}$. ``Established'' means proved in this node, not yet reviewed. Not established: whether the upper error is of
+lower side is of order $N^{-1/2}$. ``Established'' means proved in this node. Not established: whether the upper error is of
 order $1/N$, without $\lambda_{\min}$, for smooth non-polynomial costs (the polynomial
 statement and approximation by polynomials would give it, with constants growing with
 the degree; not done); the best uniform interpolation between $b_N$ and

@@ -1,6 +1,6 @@
-\nodehead{an-fieldfit}{The smoothed roof: a fitted field and its Gibbs law}{draft}
+\nodehead{an-fieldfit}{The smoothed roof: a fitted field and its Gibbs law}{accepted}
   {Dictionary entries on states, the invariant measure $\nu$, ensemble measures, witnesses,
-  covariance $C_\mu$, regularised roof $\roof_\tau$ and Gibbs density; no other node}
+  covariance $C_\mu$, regularised roof $\roof_\tau$ and Gibbs density; for ``On the circle'': \texttt{rb-analysis}, Statement~2; no other node}
 
 Take a qubit at $\rho=\tfrac12(I+sZ)$, $0\le s<1$, the cost $f=0$, and ask for the ensemble
 measure of $\rho$ that is as spread out as possible over the Bloch sphere: the one with the least
@@ -22,7 +22,7 @@ $\supp\rho=V$ and $\lambda_{\min}$ is its least eigenvalue.}
 D(\mu\Vert\nu)\}$ is the dictionary's regularised roof, with $D(\mu\Vert\nu)=\int p\ln p\,\dd\nu$ if
 $\mu=p\,\nu$ and $+\infty$ otherwise. When $\rho$ is not of full rank on $V$, $\nu$ is still the
 uniform law of $V$ (the dictionary's own convention puts $\nu$ on the rays of $\supp\rho$, which is
-the same problem on the smaller space; see Statement~1(iv)). For Hermitian $W$ on $V$ put
+the same problem on the smaller space; see Statement~1(iv)). At full rank on $V$ the two agree; only (iv) concerns the difference, and there $\roof_\tau$ means the version with $\nu$ on the rays of $V$. For Hermitian $W$ on $V$ put
 \[
   \Lambda_\tau(W)=\tau\ln\int e^{-g_W/\tau}\,\dd\nu,\qquad
   q_W=\frac{e^{-g_W/\tau}}{\int e^{-g_W/\tau}\dd\nu},\qquad
@@ -57,7 +57,7 @@ Assume H1--H2.
 \begin{equation}\label{eq:anf-gap}
   \int f\,\dd\mu+\tau D(\mu\Vert\nu)=\Phi_\tau(W)+\tau D(\mu\Vert q_W\nu)
 \end{equation}
-(both sides $+\infty$ when $\mu$ has no density). Hence $\roof_\tau(\rho)\ge\sup_W\Phi_\tau(W)$.
+(both sides $+\infty$ when $D(\mu\Vert\nu)=+\infty$). Hence $\roof_\tau(\rho)\ge\sup_W\Phi_\tau(W)$.
 \item (Existence, uniqueness, form.) Let $\rho$ have full rank. Then there is a Hermitian $W_\tau$
 whose Gibbs law has mean exactly $\rho$, and the Hermitian matrices with this property are exactly
 $W_\tau+cI$, $c\in\R$. The minimum defining $\roof_\tau(\rho)$ is attained at exactly one law, the
@@ -66,7 +66,7 @@ Gibbs law $p_\tau\nu$ with $p_\tau=q_{W_\tau}\propto e^{-(f-y_{W_\tau})/\tau}$, 
   \roof_\tau(\rho)=\Phi_\tau(W_\tau)=\max_{W}\Phi_\tau(W);
 \]
 the maximisers of $\Phi_\tau$ are exactly the fitted fields $W_\tau+cI$.
-\item (Size of the field.) The fitted field and the smoothed roof satisfy
+\item (Size of the field.) Let $\rho$ have full rank. The fitted field and the smoothed roof satisfy
 \[
   s(W_\tau)\le\frac2{\lambda_{\min}}\Big(\osc f+(r-1)\tau\ln\frac2{\lambda_{\min}}\Big),\qquad
   \roof_\tau(\rho)\le\max f+(r-1)\tau\ln\frac2{\lambda_{\min}} .
@@ -78,9 +78,8 @@ every state with least eigenvalue $\lambda=\lambda_{\rm low}(\rho)>0$,
   \roof_\tau(\rho)\ge\min f+\tau\Big(\ln\frac1{(r-1)\lambda}-1\Big),
 \]
 which tends to $+\infty$ as $\lambda\to0$. With the dictionary's convention ($\nu$ on the rays of
-$\supp\rho$) a state of a smaller face is treated by (i)--(iii) on its own support, where it has full
-rank; the smoothed roofs of different faces do not join continuously.
-\item (Temperature.) For $0<\tau_1<\tau_2$, writing $\mu_i$ for the minimiser at $\tau_i$,
+$\supp\rho$) a state of a smaller face is treated by (i)--(iii) on its own support, where it has full rank (on a support of dimension one, a pure state $P$, the only law is the point mass and the value is $f(P)$); the smoothed roofs of different faces do not join continuously.
+\item (Temperature.) Let $\rho$ have full rank and $0<\tau_1<\tau_2$. Then, writing $\mu_i$ for the minimiser at $\tau_i$,
 \[
   (\tau_2-\tau_1)\,D(\mu_2\Vert\nu)\le\roof_{\tau_2}(\rho)-\roof_{\tau_1}(\rho)\le(\tau_2-\tau_1)\,D(\mu_1\Vert\nu).
 \]
@@ -94,8 +93,7 @@ $\roof_\tau(\rho)$ does not depend on $\tau$.
 \begin{proof}
 \step{1}{1} The gap identity \eqref{eq:anf-gap} holds, and $D(\mu\Vert q_W\nu)\ge0$ with equality
 only for $\mu=q_W\nu$.
-\pf If $\mu$ has no density with respect to $\nu$, neither does it with respect to $q_W\nu$ (whose
-density is positive), and both sides are $+\infty$. Let $\mu=p\nu$ with $\int p\ln p\,\dd\nu<\infty$.
+\pf If $D(\mu\Vert\nu)=+\infty$ then also $D(\mu\Vert q_W\nu)=+\infty$, since $\ln q_W$ is bounded, and both sides are $+\infty$. Let $\mu=p\nu$ with $\int p\ln p\,\dd\nu<\infty$.
 Since $f$ and $y_W$ are continuous on the compact set of rays, $\ln q_W=(y_W-f-\Lambda_\tau(W))/\tau$
 is bounded, so $p\ln q_W$ is integrable and
 \[
@@ -242,11 +240,31 @@ $L(\kappa)=\coth\kappa-1/\kappa$ (the height is uniform on $[-1,1]$ under $\nu$,
 Then $\roof_\tau(\rho)=\tau\big(\kappa s-\ln(\sinh\kappa/\kappa)\big)$. In the unit directions
 $Z/\sqrt2$ and $X/\sqrt2,Y/\sqrt2$ the covariance is $L'(\kappa)/2$ and $L(\kappa)/(2\kappa)$ (use
 $\E n_z^2=L'+L^2=1-2L/\kappa$), so the curvatures are $2\tau/L'(\kappa)$ along the axis and
-$2\tau\kappa/L(\kappa)=2\tau\kappa/s$ across it. As $s\to1$, $\sinh\kappa=\tfrac12e^\kappa(1-e^{-2\kappa})$ and
+$2\tau\kappa/L(\kappa)=2\tau\kappa/s$ across it. At $s=0$ they are read as limits: $\kappa=0$, $L'(\kappa)=L(\kappa)/\kappa=1/3$, and all three curvatures are $6\tau$. As $s\to1$, $\sinh\kappa=\tfrac12e^\kappa(1-e^{-2\kappa})$ and
 $1-s=1/\kappa-(\coth\kappa-1)$ give $2\lambda_{\min}=1/\kappa$ and
 $\roof_\tau(\rho)=\tau(\ln(1/\lambda_{\min})-1)$ up to errors of order $\kappa e^{-2\kappa}$: the lower bound of
 Statement~1(iv) is attained in the limit, so it cannot be improved for $r=2$. The axial curvature
 grows like $\tau/(2\lambda_{\min}^2)$ and the two transverse ones like $\tau/\lambda_{\min}$.
+
+\paragraph{On the circle.}
+The rebit (dictionary, ``The rebit'') is not an instance of H1: its pure states are the real rays only, and its reference law
+is $\dd\theta/2\pi$ on the circle, which has $\nu$-mass zero on the sphere. The statement there is \texttt{rb-analysis},
+Statement~2, with the same proof. For $\abs m<1$ there is exactly one complex $b$ for which
+$p_\tau\propto e^{(\operatorname{Re}(\bar b\,e^{\ii\theta})-f)/\tau}$ has first Fourier coefficient $c_1=m$. It is the unique
+minimiser, and $b$ is the slope of the smoothed roof in $m$. The second derivative needs one more coefficient,
+$c_2=\int e^{2\ii\theta}p_\tau\,\dd\theta/2\pi$. The covariance of $(\cos\theta,\sin\theta)$ has trace $1-\abs m^2$ and
+eigenvalues $\tfrac12(1-\abs m^2\pm\abs{c_2-m^2})$, so the two curvatures of the smoothed roof in the coordinate $m$ are
+\[
+  \frac{2\tau}{1-\abs m^2\pm\abs{c_2-m^2}} .
+\]
+A step $\delta$ in $m$ is a matrix $\Delta$ with $\Tr\Delta^2=\abs\delta^2/2$, so per unit of $\Tr\Delta^2$, as in Statement~2,
+they are twice this, and again at least $2\tau$. For $f=0$ the law is the von Mises law, $\abs m=I_1(k)/I_0(k)$ and
+$\roof_\tau=\tau(k\abs m-\ln I_0(k))$. Towards the rim, with $\lambda=(1-\abs m)/2\to0$, $k\approx1/(4\lambda)$ and
+\[
+  \roof_\tau=\tau\Big(\tfrac12\ln\frac\pi{2\lambda}-\tfrac12+o(1)\Big),
+\]
+half the logarithm of the sphere, because an arc has one real dimension and a cap has two. So the lower bound of
+Statement~1(iv) is a statement about complex rays and is false on the circle.
 
 \paragraph{Check.} The script \texttt{test/an-fieldfit/check\_an-fieldfit.py} (command in its header)
 works on one qubit with a cost without symmetry and a mean of full rank, integrating over the Bloch
@@ -274,11 +292,11 @@ the factor~$2$ in the spread bound comes from the choice $h^2=\lambda_{\min}/2$.
 Statement~1 is the classical theory of exponential families, specialised. Read
 $e^{-f/\tau}\nu$ (normalised) as a base law on the rays and the real coordinates of $P$ in a basis of
 traceless matrices as the statistics; the family $q_W\nu$ is then an exponential family, minimal
-because no nonzero traceless $X$ has $y_X$ constant. Wainwright and Jordan (author edition), Prop.~2,
+because no nonzero traceless $X$ has $y_X$ constant. Wainwright and Jordan (2008), Prop.~3.1,
 Eqs.~(3.40)--(3.41b), give smoothness of the log-partition function and the mean and covariance as
-its first two derivatives (step $\langle1\rangle2$); Prop.~3 the injectivity of the mean map for a
-minimal family; Thm.~1 that the mean map is onto the interior of the set of achievable means (here
-the full-rank states); Thm.~2, Eqs.~(3.43)--(3.46), the conjugate duality, with the minimiser the
+its first two derivatives (step $\langle1\rangle2$); Prop.~3.2 the injectivity of the mean map for a
+minimal family; Thm.~3.3 that the mean map is onto the interior of the set of achievable means (here
+the full-rank states); Thm.~3.4, Eqs.~(3.43)--(3.46), the conjugate duality, with the minimiser the
 family member of matching mean. Statement~2 is the standard fact that the Hessians of a smooth
 strictly convex function and of its conjugate are inverse. What this node adds is the elementary
 proof in this setting (the gap identity \eqref{eq:anf-gap} replaces the general duality theorem and
@@ -301,8 +319,7 @@ the smoothed roofs of different faces do not join continuously (Statement~1(iv))
 
 \begin{remark}[References fetched]
 None. The exponential-family source was already in \texttt{refs/}, folder
-\texttt{wainwright-2008-}\allowbreak\texttt{exponential-families}, and was read there (author edition,
-Sections~3.5--3.6).
+\texttt{wainwright-2008-}\allowbreak\texttt{exponential-families}, and was read there (Sections~3.5--3.6).
 \end{remark}
 
 \begin{remark}[Is this the natural form?]
