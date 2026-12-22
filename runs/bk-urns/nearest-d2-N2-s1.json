@@ -1,0 +1,25 @@
+{
+ "node": "bk-urns",
+ "status": "numerical",
+ "d": 2,
+ "N": 2,
+ "seed": 1,
+ "pairs": 5,
+ "residual": 5.0542895569003226e-14,
+ "density_error": 1.984642994370996e-11,
+ "greedy_error_k": {
+  "1": 0.2919036704217368,
+  "10": 0.14771422174827512,
+  "50": 0.03817549652379711,
+  "200": 0.011609196829605995
+ },
+ "greedy_over_bound_max": 0.280478613312097,
+ "largest_overlap_on_4000_random_unit_vectors": 0.9999523191013535,
+ "window_min": 0.14735566012826934,
+ "window_max": 0.8526960675667329,
+ "observables": 300,
+ "statement5a_ratio_max": 0.2719713661984849,
+ "statement5b_ratio_max": 0.000458031021972832,
+ "commit": "7af5bb3",
+ "command": "bin/light -- .venv/bin/python src/bk-urns/nearest.py 2 2 1"
+}

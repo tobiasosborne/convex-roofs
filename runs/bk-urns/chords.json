@@ -1,0 +1,298 @@
+{
+ "node": "bk-chords",
+ "status": "numerical",
+ "seed": 1,
+ "statement1": {
+  "states": 360,
+  "N": [
+   1,
+   2,
+   3,
+   4,
+   7,
+   10
+  ],
+  "largest_deviation": 3.9968028886505635e-15
+ },
+ "statement2b": {
+  "cases": 10,
+  "sphere_points": 4000,
+  "lp_minus_formula_min": 0.0014911702532098836,
+  "lp_minus_formula_max": 0.006833286087359447
+ },
+ "statement4_inequality": {
+  "cases": 1000000,
+  "largest_relative_excess": -1.7403788146523955e-11
+ },
+ "statement4_states": {
+  "cases": 300,
+  "largest_excess": -1.6557550641796302e-07
+ },
+ "statement5": [
+  {
+   "N": 2,
+   "s": 0.1,
+   "r_y": -0.19769644989612267,
+   "bosons_Z2": 0.9901316439739609,
+   "least_E_Z2_in_lune_at_least": 0.8003133307652106,
+   "no_preparation": false
+  },
+  {
+   "N": 2,
+   "s": 0.03,
+   "r_y": -0.059937073220161285,
+   "bosons_Z2": 0.999101078754044,
+   "least_E_Z2_in_lune_at_least": 0.9400089510314066,
+   "no_preparation": false
+  },
+  {
+   "N": 2,
+   "s": 0.01,
+   "r_y": -0.01999766696829439,
+   "bosons_Z2": 0.9999000133316227,
+   "least_E_Z2_in_lune_at_least": 0.9800003331316834,
+   "no_preparation": false
+  },
+  {
+   "N": 2,
+   "s": 0.003,
+   "r_y": -0.005999937000733213,
+   "bosons_Z2": 0.999991000107999,
+   "least_E_Z2_in_lune_at_least": 0.9940000089995098,
+   "no_preparation": false
+  },
+  {
+   "N": 3,
+   "s": 0.1,
+   "r_y": -0.22904238091803694,
+   "bosons_Z2": 0.76474854683277,
+   "least_E_Z2_in_lune_at_least": 0.6410246487308188,
+   "no_preparation": false
+  },
+  {
+   "N": 3,
+   "s": 0.03,
+   "r_y": -0.06988174296833895,
+   "bosons_Z2": 0.7765802925614053,
+   "least_E_Z2_in_lune_at_least": 0.8174454709046008,
+   "no_preparation": true
+  },
+  {
+   "N": 3,
+   "s": 0.01,
+   "r_y": -0.023328945446158284,
+   "bosons_Z2": 0.7776444755483864,
+   "least_E_Z2_in_lune_at_least": 0.8653909592764668,
+   "no_preparation": true
+  },
+  {
+   "N": 3,
+   "s": 0.003,
+   "r_y": -0.006999881502435028,
+   "bosons_Z2": 0.777765778029773,
+   "least_E_Z2_in_lune_at_least": 0.8818739445131386,
+   "no_preparation": true
+  },
+  {
+   "N": 4,
+   "s": 0.1,
+   "r_y": -0.2908606917413818,
+   "bosons_Z2": 0.7283650643008995,
+   "least_E_Z2_in_lune_at_least": 0.7062112001723788,
+   "no_preparation": false
+  },
+  {
+   "N": 4,
+   "s": 0.03,
+   "r_y": -0.08974440855675378,
+   "bosons_Z2": 0.747982263597049,
+   "least_E_Z2_in_lune_at_least": 0.9101747729888373,
+   "no_preparation": true
+  },
+  {
+   "N": 4,
+   "s": 0.01,
+   "r_y": -0.02999050375098585,
+   "bosons_Z2": 0.7497750899636645,
+   "least_E_Z2_in_lune_at_least": 0.970006496998691,
+   "no_preparation": true
+  },
+  {
+   "N": 4,
+   "s": 0.003,
+   "r_y": -0.008999743509118245,
+   "bosons_Z2": 0.7499797507289734,
+   "least_E_Z2_in_lune_at_least": 0.9910001754927041,
+   "no_preparation": true
+  },
+  {
+   "N": 5,
+   "s": 0.1,
+   "r_y": -0.32582793565526985,
+   "bosons_Z2": 0.6527432328754663,
+   "least_E_Z2_in_lune_at_least": 0.6173468646791898,
+   "no_preparation": false
+  },
+  {
+   "N": 5,
+   "s": 0.03,
+   "r_y": -0.10159793137635167,
+   "bosons_Z2": 0.6774211511091829,
+   "least_E_Z2_in_lune_at_least": 0.8570544639233739,
+   "no_preparation": true
+  },
+  {
+   "N": 5,
+   "s": 0.01,
+   "r_y": -0.03398504173133786,
+   "bosons_Z2": 0.6797121631061662,
+   "least_E_Z2_in_lune_at_least": 0.9258716077752638,
+   "no_preparation": true
+  },
+  {
+   "N": 5,
+   "s": 0.003,
+   "r_y": -0.010199595920417831,
+   "bosons_Z2": 0.6799740813218514,
+   "least_E_Z2_in_lune_at_least": 0.9497877126736067,
+   "no_preparation": true
+  },
+  {
+   "N": 6,
+   "s": 0.1,
+   "r_y": -0.37714578793508946,
+   "bosons_Z2": 0.6296251639356473,
+   "least_E_Z2_in_lune_at_least": 0.6190574679097196,
+   "no_preparation": false
+  },
+  {
+   "N": 6,
+   "s": 0.03,
+   "r_y": -0.11933872887555132,
+   "bosons_Z2": 0.663092397581367,
+   "least_E_Z2_in_lune_at_least": 0.8805538017926658,
+   "no_preparation": true
+  },
+  {
+   "N": 6,
+   "s": 0.01,
+   "r_y": -0.03997535292068042,
+   "bosons_Z2": 0.6662669864055916,
+   "least_E_Z2_in_lune_at_least": 0.9600206492775101,
+   "no_preparation": true
+  },
+  {
+   "N": 6,
+   "s": 0.003,
+   "r_y": -0.011999334047632612,
+   "bosons_Z2": 0.6666306692584764,
+   "least_E_Z2_in_lune_at_least": 0.988000557957713,
+   "no_preparation": true
+  },
+  {
+   "N": 7,
+   "s": 0.1,
+   "r_y": -0.4110898064958676,
+   "bosons_Z2": 0.5882510805119401,
+   "least_E_Z2_in_lune_at_least": 0.5523142182748353,
+   "no_preparation": false
+  },
+  {
+   "N": 7,
+   "s": 0.03,
+   "r_y": -0.1319201664961732,
+   "bosons_Z2": 0.6282855076147017,
+   "least_E_Z2_in_lune_at_least": 0.8464028996341897,
+   "no_preparation": true
+  },
+  {
+   "N": 7,
+   "s": 0.01,
+   "r_y": -0.0442507264418841,
+   "bosons_Z2": 0.6321637708942266,
+   "least_E_Z2_in_lune_at_least": 0.9352082027892485,
+   "no_preparation": true
+  },
+  {
+   "N": 7,
+   "s": 0.003,
+   "r_y": -0.01328476873033783,
+   "bosons_Z2": 0.6326089836910391,
+   "least_E_Z2_in_lune_at_least": 0.9662953777361201,
+   "no_preparation": true
+  },
+  {
+   "N": 8,
+   "s": 0.1,
+   "r_y": -0.45510612545702434,
+   "bosons_Z2": 0.5698319019109267,
+   "least_E_Z2_in_lune_at_least": 0.5403123000508381,
+   "no_preparation": false
+  },
+  {
+   "N": 8,
+   "s": 0.03,
+   "r_y": -0.1486437042854945,
+   "bosons_Z2": 0.6194416799270751,
+   "least_E_Z2_in_lune_at_least": 0.8512224360720926,
+   "no_preparation": true
+  },
+  {
+   "N": 8,
+   "s": 0.01,
+   "r_y": -0.049949234078738865,
+   "bosons_Z2": 0.6243758321960745,
+   "least_E_Z2_in_lune_at_least": 0.9500457706648395,
+   "no_preparation": true
+  },
+  {
+   "N": 8,
+   "s": 0.003,
+   "r_y": -0.014998627664014965,
+   "bosons_Z2": 0.6249437567491704,
+   "least_E_Z2_in_lune_at_least": 0.9850012373475261,
+   "no_preparation": true
+  },
+  {
+   "N": 20,
+   "s": 0.1,
+   "r_y": -0.7468407738288944,
+   "bosons_Z2": 0.3740434810875635,
+   "least_E_Z2_in_lune_at_least": 0.2456407454307582,
+   "no_preparation": false
+  },
+  {
+   "N": 20,
+   "s": 0.03,
+   "r_y": -0.314627299777991,
+   "bosons_Z2": 0.5244574980480136,
+   "least_E_Z2_in_lune_at_least": 0.685089365666778,
+   "no_preparation": true
+  },
+  {
+   "N": 20,
+   "s": 0.01,
+   "r_y": -0.1093975800896104,
+   "bosons_Z2": 0.5469970170194195,
+   "least_E_Z2_in_lune_at_least": 0.8905914794230221,
+   "no_preparation": true
+  },
+  {
+   "N": 20,
+   "s": 0.003,
+   "r_y": -0.03298362629828381,
+   "bosons_Z2": 0.5497279295629206,
+   "least_E_Z2_in_lune_at_least": 0.9670160768472984,
+   "no_preparation": true
+  }
+ ],
+ "statement6": {
+  "sum_rule_d3_N4": 1.5,
+  "expected": 1.5,
+  "occupation_formula_deviation": 6.661338147750939e-16,
+  "phases_monte_carlo_deviation": 0.00028758135171926143,
+  "two_bosons_formula_deviation": 1.3322676295501878e-15
+ },
+ "commit": "9773559",
+ "command": "bin/light -- .venv/bin/python src/bk-urns/chords.py"
+}
