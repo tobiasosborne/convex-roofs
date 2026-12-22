@@ -141,7 +141,7 @@ $mA\le(m-K_*)a(h)+K_*a(h_*)=ma(h)+K_*\cdot2(d-1)\tau\ln(h/h_*)$. Finally $K_*<2K
 \end{proof}
 
 \begin{statement}[2: at zero temperature the price is the roof]
-Assume H1--H2 and fix $f$ and $\rho$. Let $m\to\infty$, and let $\tau_m\to0$ and $\epsilon_m\to0$ be any sequences. Both equivalences hold for every continuous cost, constant ones included.
+Assume H1--H2 and fix $f$ and $\rho$. Let $m\to\infty$, and let $\tau_m>0$ and $\epsilon_m>0$ be any sequences that tend to $0$. Both equivalences hold for every continuous cost, constant ones included.
 \begin{enumerate}[label=(\alph*),leftmargin=2em]
 \item If $\rho$ has full rank, then
 \[
@@ -184,7 +184,8 @@ $\frac{\tau_m}m\ln\frac1{\epsilon_m}$, respectively $\tau_m\ln\frac1{\epsilon_m}
 \qedstep{1} \pf Steps $\langle1\rangle1$--$\langle1\rangle4$.
 \end{proof}
 
-At a fixed temperature the entropy of the rays counts too. For every state $\sigma$ of $U$ put
+At a fixed temperature the entropy of the rays counts too. For two probability laws put $D(\mu\Vert Q)=\int u\ln u\,\dd Q$ if $\mu=uQ$ has a
+density $u$ ($0\ln0=0$), and $+\infty$ otherwise; it is $\ge0$ and vanishes only at $\mu=Q$ (relative entropy). For every state $\sigma$ of $U$ put
 \[
   J_\tau(\sigma)=\tau\min_{\mu\in\mathcal M(\sigma)}D(\mu\Vert q_\tau\nu)=\roof_\tau(\sigma)-F_\tau ,
 \]
@@ -205,7 +206,7 @@ $\ A\ \ge\ \inf_{\norm{\sigma-\rho}_2<\epsilon}J_\tau(\sigma)\ \ge\ J_\tau(\rho)
 \]
 \item If $\tau$ is fixed, $\epsilon_m\to0$ and $\liminf m\epsilon_m^2>1-\Tr\rho^2$, then $A_m(\tau,\epsilon_m)\to J_\tau(\rho)=\roof_\tau(\rho)-F_\tau$. This is
 not $\roof_f(\rho)-\min f$ in general: for $f=0$ and $\rho\ne I/d$ it is $\tau\min_{\mathcal M(\rho)}D(\mu\Vert\nu)>0$, while $\roof_0(\rho)-\min0=0$.
-\item Let $\mu_E$ be the law of the first ray $P_1$, given $E$. Then
+\item If $\Pr(E)>0$, let $\mu_E$ be the law of the first ray $P_1$, given $E$. Then
 $\ \tau D(\mu_E\Vert p_\tau\nu)\le A-J_\tau(\rho)+\epsilon c_\tau$. Under (b) the law of one ray of a rare sample tends, in relative entropy, to
 the optimal law of the smoothed roof.
 \item For $0<h<1$ with $h^2\le d\lambda_{\min}$ and $\kappa(h)=h^2(1-d\lambda_{\min})/[d\lambda_{\min}(1-h^2)]$,
@@ -222,7 +223,7 @@ $\tau D(\mu\Vert q_\tau\nu)=J_\tau(\rho)+\Tr(W_\tau(\sigma-\rho))+\tau D(\mu\Ver
 $\Tr(W_\tau\sigma)-\Lambda_\tau(W_\tau)$, and at $\rho$ it is $\roof_\tau(\rho)$ (its Statement~1(ii)).
 \step{1}{2} If $\norm{\sigma-\rho}_2\le\epsilon$, then $\abs{\Tr(W_\tau(\sigma-\rho))}\le\epsilon c_\tau$.
 \pf $\sigma-\rho$ is traceless, so only the traceless part $W^0$ of $W_\tau$ matters. Its $d$ eigenvalues have mean zero and lie in an interval of length
-$s(W_\tau)$, so $\norm{W^0}_2^2\le d\,s(W_\tau)^2/4$, and $s(W_\tau)\le\frac2{\lambda_{\min}}(\osc f+(d-1)\tau\ln\frac2{\lambda_{\min}})$
+$s(W_\tau)$. The mean minimises the sum of squared deviations, so replacing it by the midpoint of the interval gives $\norm{W^0}_2^2\le d\,s(W_\tau)^2/4$, and $s(W_\tau)\le\frac2{\lambda_{\min}}(\osc f+(d-1)\tau\ln\frac2{\lambda_{\min}})$
 (\texttt{an-fieldfit}, Statement~1(iii)).
 \step{1}{3} If $\Pr(E)>0$, then $\tau D(\mu_E\Vert q_\tau\nu)\le A$, and the mean $\rho_E$ of $\mu_E$ has $\norm{\rho_E-\rho}_2<\epsilon$. (This is
 Csisz\'ar's argument, his Eqs.~(2.10)--(2.11).)
@@ -310,7 +311,7 @@ $m_f^{\rm ang}$ is the modulus in the angle, and an arc of half-width $h$ has ma
 \emph{Lemma.} For $k\ge2$ there are $k$ points of the circle with mean exactly $m_\sigma$ and mean cost at most $\roof_f(m_\sigma)+5\osc f/k$. An optimal law
 has at most four atoms (\texttt{rb-analysis}, Statement~1, step~1), so rounding with $n_i=\lfloor(k-2)p_i\rfloor$ leaves $2\le K\le5$ points, which must
 add up to a vector $v=2m_\sigma+\sum_i[(k-2)p_i-n_i]u_i$ of length at most $K$. Two unit vectors add up to any vector of length at most $2$; for larger $K$ take one
-unit vector along $v$ and repeat with the rest, whose length is at most $K-1$.
+unit vector along $v$ (any one if $v=0$) and repeat with the rest, whose length is at most $K-1$.
 
 \emph{Statement~1.} (a) reads the same, with $\epsilon\osc f/(1-\abs{m_\rho})$ as the loss from the window (a plane below $f$ that touches the roof at $m_\rho$ has slope at most $\osc f/(1-\abs{m_\rho})$), and $\nu^{\otimes m}(E)\le m\epsilon/2$ when $m\epsilon\le1$, because the last point lies on an arc of half-width at
 most $\arcsin(m\epsilon)\le\pi m\epsilon/2$. (b) For $m\ge2$ and $0<h<\min(\epsilon,\pi)$,
@@ -325,11 +326,11 @@ $\tau_m\ln\frac1{\epsilon_m}\to0$: if $m_\rho=e^{\ii\varphi}$, then $E$ forces $
 $1-\cos\theta\ge2\theta^2/\pi^2$ the exponential inequality of step $\langle1\rangle3$ gives $\nu^{\otimes m}(E)\le(\tfrac e2\sqrt{\pi\epsilon/2})^m$, an extra price of
 $\tau_m[\tfrac12\ln\frac1{\epsilon_m}-1+\tfrac12\ln\frac8\pi]$. The factor $\tfrac12$, against $1$ on the sphere, is there because an arc has one real dimension.
 
-\emph{Statement~3.} The limit at fixed $\tau$ is $\roof_{f,\tau}(m_\rho)-F_\tau$ with the smoothed roof of \texttt{rb-analysis}, Statement~2. In (a),
+\emph{Statement~3.} For $\abs{m_\rho}<1$ and $\liminf m\epsilon_m^2>1-\abs{m_\rho}^2$ the limit at fixed $\tau$ is $\roof_{f,\tau}(m_\rho)-F_\tau$ with the smoothed roof of \texttt{rb-analysis}, Statement~2. In (a),
 $\abs{b_\tau}\le\frac2{1-\abs{m_\rho}}\big(\osc f+\tau\ln\frac\pi{\arccos((1+\abs{m_\rho})/2)}\big)$ takes the place of $c_\tau$, and $1-\abs{m_\rho}^2$ that of $1-\Tr\rho^2$. (The bound on
 the slope follows from step~1 of the proof there: with $K=b/\tau$, the function minimised is at least
 $\abs K(1-\abs{m_\rho})/2+\ln(\arccos(\tfrac{1+\abs{m_\rho}}2)/\pi)-\max f/\tau$, and at $K=0$ it is at most $-\min f/\tau$.) For $f=0$ the limit is
-$\tau(k\abs{m_\rho}-\ln I_0(k))$ with $I_1(k)/I_0(k)=\abs{m_\rho}$. In (d) use \texttt{rb-analysis}, Statement~3.
+$\tau(k\abs{m_\rho}-\ln I_0(k))$ with $I_1(k)/I_0(k)=\abs{m_\rho}$, where $I_j(k)=\int_0^{2\pi}e^{k\cos\theta}\cos(j\theta)\,\dd\theta/2\pi$. (c) needs $\Pr(E)>0$ here too. In (d) use \texttt{rb-analysis}, Statement~3.
 
 \emph{Statement~4} reads the same, and here the example is sharper than on the sphere. Take $f=\cos^2\theta$ and $m_\rho=\tfrac12$. The roof is again $\tfrac14$, and the
 only optimal law is half on each of the angles $\pm60^\circ$, the ends of the chord through $\tfrac12$ (\texttt{rb-closed}, Statement~1, with
@@ -353,7 +354,7 @@ of Statements~1 and~3. Output, \texttt{runs/an-ldp/check.txt}:
 \begin{remark}[What is not established]
 (1) \emph{Windows that close too fast.} If $\frac{\tau_m}m\ln\frac1{\epsilon_m}\to c>0$ at full rank, Statement~2 gives only the lower bound
 $\roof_f(\rho)-\min f+2(d-1)c$. One expects $\roof_f(\rho)-\min f+(d^2-1)c$: states near $\rho$ have $d^2-1$ real coordinates, and a mean of many rays should
-have a bounded positive density in them. This is a sketch. The exact values for $f=0$ on the qubit approach $3c$ and not $2c$ (the price minus $J_\tau(\rho)$, divided by $\frac{\tau_m}m\ln\frac1{\epsilon_m}$, is $2.87$ at $m=128$, computed in the run with the Bloch radius $\sqrt2\,\epsilon_m$ in place of $\epsilon_m$, which makes no difference in the limit).
+have a positive density in them. This is a sketch: one would need the density controlled on the scale $e^{o(m/\tau_m)}$, uniformly in $\tau_m$. The exact values for $f=0$ on the qubit move towards $3c$ and past $2c$ (the price minus $J_\tau(\rho)$, divided by $\frac{\tau_m}m\ln\frac1{\epsilon_m}$, is $2.87$ at $m=128$, computed in the run with the Bloch radius $\sqrt2\,\epsilon_m$ in place of $\epsilon_m$, which makes no difference in the limit).
 (2) \emph{Fixed temperature.} The window condition of Statement~3(b) is what Chebyshev's inequality needs; it is not claimed to be necessary, and
 steering as in Statement~1(c) should weaken it.
 (3) The bounds are explicit but not sharp at finite $m$: in the check the upper bounds exceed the price by far.
@@ -369,21 +370,25 @@ real subset of the rays is a different matter: drawing from the circle gives the
 
 \begin{remark}[Closest prior results]
 The principle is old, and most of Statement~3 is known. \emph{Cram\'er} (1938, Theorem~6; read in the translation arXiv:1802.05988) gives the exponential
-rate for sums of real random variables; the form in $\R^n$ is quoted as Theorem~4.3 of L\'eonard (2012).
+tail expansion for sums of real random variables under his Conditions A and B, in a stated range of deviations. The form in $\R^n$ is quoted as Theorem~4.3 of L\'eonard (2012), under
+an exponential moment condition that bounded variables satisfy.
 \emph{Sanov's theorem} says that the empirical law of a sample from $Q$ is close to $\mu$ with probability about $e^{-mD(\mu\Vert Q)}$; it was read here only as
-quoted by L\'eonard (2014, Informal statement~6.2) and by Csisz\'ar. \emph{Csisz\'ar} (1984) proves for convex sets of laws the bound
-$\Pr\le e^{-m\inf D}$ at every $m$ (Theorem~1, Eq.~(2.16)), the relative-entropy bound for one member of the conditioned sample (Eq.~(2.19)), and the
-rate and the limiting conditional law for sample means of a statistic in a fixed convex set (Theorem~4, Eqs.~(2.34)--(2.36)), together with (2.19) for sample means, Eq.~(2.37). (Theorem~4 is printed with ``support'' where Theorem~3, on which its proof rests, has ``convex hull of the support''; we need the second.). Applied to the statistic $P$ and
-the window, these are the first inequality of Statement~3(a), the bound behind 3(c), and the limit for a fixed window.
+quoted by L\'eonard (2014, Informal statement~6.2) and by Csisz\'ar. \emph{Csisz\'ar} (1984) proves the bound
+$\Pr\le e^{-m\inf D}$ at every $m$ for sets of laws closed under arbitrary mixtures, integrals included, as the laws with mean in a window are (Theorem~1, Eq.~(2.16), for his more general almost completely convex sets; finite convex combinations are not enough), the relative-entropy bound for one member of the conditioned sample (Eq.~(2.19)), and the
+rate and the limiting conditional law for sample means of a statistic in a fixed convex set (Theorem~4, Eqs.~(2.34)--(2.36)), together with (2.19) for sample means, Eq.~(2.37). (Theorem~4 is printed with ``support'' where Theorem~3, on which its proof rests, has ``convex hull of the support''; we need the second, and apply it to $P-I/d$ in the space of traceless Hermitian matrices.) Applied to the statistic $P$ and
+the window, these are the first inequality of Statement~3(a), the bound behind 3(c), and the limit for a fixed window. (His Eq.~(2.37) compares with the fitted law of the closed window; 3(c) compares with the one at $\rho$, by step $\langle1\rangle1$.)
 \emph{De Keijzer, Ruibal Ortigueira, Tse, Visser and Kokkelmans} (arXiv:2511.22976v2, Corollary~B.3) state it for quantum states: pure states drawn
-independently from a law $\mu_0$ have mean near $\rho$ with rate $\min_{\mathcal M(\rho)}D(\mu\Vert\mu_0)$. With $\mu_0=q_\tau\nu$ this is $J_\tau(\rho)/\tau$, with $m\to\infty$
+independently from a law $\mu_0$ have mean near $\rho$ with rate $\min_{\mathcal M(\rho)}D(\mu\Vert\mu_0)$, for full-rank $\rho$ and $\int P\,\dd\mu_0$, a target law of finite relative entropy, and a window in trace distance. With $\mu_0=q_\tau\nu$ this is $J_\tau(\rho)/\tau$, with $m\to\infty$
 before $\epsilon\to0$.
 
 At zero temperature, \emph{Dupuis, Laschos and Ramanan} (arXiv:1511.06928v4, Theorem~2.9) prove a large deviation principle for the empirical law of $n$ particles with
 density $\propto e^{-\beta_nH_n}$ and $\beta_n/n\to\infty$: the entropy drops out and the rate is the energy minus its minimum. Without interaction and with
 $\beta_n=m/\tau_m$ this is our sample, and the rate is $\int f\,\dd\mu-\min f$. Minimising it over the laws of a given mean gives the roof. So
-the limit for a window kept fixed while $m\to\infty$, followed by $\epsilon\to0$, follows from their theorem. Their reference measure may be any $\sigma$-finite measure without atoms on a Euclidean space, here $\nu$ on the rays inside the Hermitian matrices, with $V=f$ on the rays, $+\infty$ elsewhere, and $W=0$. Their Assumption~A is immediate, $\mathrm{C}'1$ holds with $\gamma(x)=\min f+\max(\norm x_2-1,0)$, and C2 holds by smearing a law over small caps. For a fixed window the concentration of the rare sample on the laws of least cost in the window follows in the same way. \emph{L\'eonard} (2012, Theorem~3.3) is the same passage in transport: the entropic (Schr\"odinger) problem with two fixed marginals, whose origin is the question what a
-rare sample looks like (his survey, 2014, Problem~6.1), tends to the Monge--Kantorovich problem as the fluctuations vanish. There the constraint is a
+the limit for a window kept fixed while $m\to\infty$, followed by $\epsilon\to0$, follows from their theorem. Their reference measure may be any $\sigma$-finite measure without atoms on a Euclidean space, here $\nu$ on the rays inside the Hermitian matrices, with $V=f$ on the rays, $+\infty$ elsewhere, and $W=0$. Their Assumption~A is immediate, $\mathrm{C}'1$ holds with $\gamma(x)=\min f+\max(\norm x_2-1,0)$, and C2 holds by smearing a law over small caps. The theorem bounds the probability below by the least rate over an open event and above by the least rate over its closure. For the window the two agree, because a law of the closed window mixed with a
+little of a law of mean $\rho$ lies in the open one. So the price of a fixed window tends to $\min_{\norm{\sigma-\rho}_2\le\epsilon}\roof_f(\sigma)-\min f$, and the rare sample
+concentrates on the laws of least cost over the \emph{closed} window; the open one need not contain a cheapest law (it contains none in the example that opens this node). \emph{L\'eonard} (2012, Theorem~3.3) is the same passage in transport. The entropic (Schr\"odinger) problem, whose origin is the question what a
+rare sample looks like (his survey, 2014, Problem~6.1), tends to the Monge--Kantorovich problem with two given marginals as the fluctuations vanish; before the limit the first marginal is fixed and the second is taken along
+a suitable sequence that converges to the given one. There the constraint is a
 pair of marginals, here it is a mean.
 
 What this node adds, as far as these sources go: the reading of the convex roof as that rate; the one-line lower bound from the definition of

@@ -48,3 +48,17 @@ Status: draft, complete, not yet reviewed. No reviewer has seen it; the attack b
 - Statement 4(b), step 1.3 (compactness with an extra coordinate; relies on the proof, not only the statement, of `rf-duality` 1(a)).
 - "On the circle": changed constants are derived in the text in one line each. The upper bounds 1(b), 1(c) there were not evaluated numerically.
 - The upper bounds are far from the price at the sizes computed (1.03 against 0.21 at m = 1024), so the numbers do not test their sharpness.
+
+# Answer to round 2 (second reader, GPT-6.2 Sol), 2026-12-22
+
+By the orchestrator of the track `second-reader` (Claude Opus 5.6). Each finding was checked first.
+
+| Finding | Verdict | What changed |
+|---|---|---|
+| Major 1, 3(c) when the window is empty | right (`d = 2`, `ρ = I/2`, `m = 1`, `ε = 1/2`) | hypothesis `Pr(E) > 0` in 3(c), also on the circle; the proof already used it |
+| Major 2, open and closed window at fixed `ε` | right | last remark: the limit is the least roof over the closed window, with the reason why the two infima agree |
+| Major 3, Csiszár's hypothesis | right (his Definition 2.3 and Theorem 1) | same remark: closed under arbitrary mixtures; Theorem 4 applied to `P − I/d`; Eq. (2.37) against 3(c) |
+| Major 4, Léonard's second marginal | right (his Corollary 3.2 and Theorem 3.3, read again) | same remark |
+| Major 5, two undefined quantities | right | relative entropy between two laws, before `J_τ`; the functions `I_0`, `I_1` |
+| Minors | applied: `v = 0` in the circle lemma, the hypothesis of the limit on the circle, Cramér and de Keijzer et al., positive sequences, the midpoint argument for the spread, "move towards" and what the sketch needs | |
+| Not applied | the explicit constant of 3(d) on the circle (the node refers to `rb-analysis`, Statement 3) and a finer description of which schedule tests which bound | |
