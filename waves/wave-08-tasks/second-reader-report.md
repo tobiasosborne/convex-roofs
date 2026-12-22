@@ -7,10 +7,13 @@ seeing the earlier reviews; the orchestrator reads it, appends it to `reviews/<i
 
 | Item | Reader | State |
 |---|---|---|
-| `fd-field` ★ | Sol xhigh | running |
-| `qb-hull` (vital, †) | Sol xhigh | running |
-| `qb-cooling` | Sol xhigh | r3 FIX NEEDED: all statements stand; three faults in the solver code, one wrong sentence on Weed; repair running (Opus 5.6) |
-| `an-ldp`, `an-smoothed-ef`, `bo-locc` †, `al-noise` †, `al-race` ‡, `bo-sectors`, `qb-bosons`, `mc-free`, `bo-twoqubit`, `bo-omega`, `bo-holevo`, `bo-dictionary` ★ | – | waiting, in this order |
+| `fd-field` ★ | Sol xhigh, r2 FIX NEEDED | no blocker, constants re-derived; six majors in the corollary, the circle paragraph and the prior work; repaired and landed. Next: r3 by a fresh Sol and a fresh Opus |
+| `qb-hull` (vital, †) | Sol xhigh, r3 FIX NEEDED | † accepted; seven majors (wording of 2 and 5(a), an example, prior work, two code faults, definitions); repair running (Opus 5.6) |
+| `qb-cooling` | Sol xhigh, r3 FIX NEEDED | all statements stand; three faults in the solver code, one wrong sentence on Weed; repair running (Opus 5.6) |
+| `an-ldp` | Sol xhigh | running |
+| `an-smoothed-ef`, `bo-locc` †, `al-noise` †, `al-race` ‡, `bo-sectors`, `qb-bosons`, `mc-free`, `bo-twoqubit`, `bo-omega`, `bo-holevo`, `bo-dictionary` ★ | – | waiting, in this order |
+
+For the track `prior`: Zeiss, "No Particle Left Behind", hexagon:2612.03079v2, Theorem 4 (exact density, positive partial transpose, all `k` at once), is in `refs/` and credited in `fd-field`.
 
 Next step: file the finished reviews, repair, start the next in the list; never more than three delegates.
 
