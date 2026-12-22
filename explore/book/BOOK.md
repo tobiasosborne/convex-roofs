@@ -1,0 +1,255 @@
+---
+title: "Short proofs about convex roofs"
+subtitle: "One definition and eight theorems, each with its whole proof"
+pagetitle: "Short proofs about roofs"
+docnumber: "CR 11"
+version: "0.1"
+date: "2026-12-22 (notes; nothing here is accepted)"
+---
+
+A mixed state can be prepared by drawing pure states at random, in many ways. If each pure state has a
+cost, the *convex roof* is the least average cost over all preparations. This document collects the
+shortest proofs we found about it in one afternoon. They were written by Claude Opus 5.6 and
+read by a second copy of the same model. **No node of the project depends on them, none is accepted,
+and no literature search was made.** Where we recall a source without having opened it, we say so. The
+details, the numerical tests and the failed attempts are in the topic files of `explore/book/`.
+
+## The definition
+
+Let $f$ be a continuous cost on pure states. Extend it to all vectors by
+$F(\psi)=\|\psi\|^2 f(\psi/\|\psi\|)$, so that $F(z\psi)=|z|^2F(\psi)$.
+
+**Definition.** For a positive matrix $\rho$, $\;R_F(\rho)=\min\{\,\mathbb E\,F(\Psi)\;:\;\mathbb E\,\Psi\Psi^\dagger=\rho\,\}$, over
+random vectors $\Psi$.
+
+The roof is the least expected cost of a random vector with given covariance. There are no weights and
+no normalisation. One lemma does the work of the unitary freedom of ensembles.
+
+**Lemma.** For any matrix $K$, the random vectors with covariance $KK^\dagger$ are exactly the
+$K\Xi$ with $\mathbb E\,\Xi\Xi^\dagger=1$.
+
+*Proof.* $K\Xi$ has covariance $KK^\dagger$. Conversely, let $\Psi$ have covariance $KK^\dagger$. It lies in the
+range of $K$. Put $\Xi=K^{+}\Psi+N$, where $K^{+}$ inverts $K$ on its range and $N$ is independent, centred, with
+covariance the projector onto $\ker K$. Then $K\Xi=\Psi$ and $\mathbb E\,\Xi\Xi^\dagger=1$. ∎
+
+*Two consequences.* Filters are a change of variables: $R_F(K\rho K^\dagger)=R_{F\circ K}(\rho)$ for every matrix $K$, invertible
+or not. And two states can be prepared together: if $\rho=KK^\dagger$ and $\sigma=LL^\dagger$, then every preparation
+$\Psi=K\Xi$ of $\rho$ has a partner $L\Xi$ that prepares $\sigma$, with $\mathbb E\langle \Psi|L\Xi\rangle=\operatorname{tr}K^\dagger L$, which can be
+made equal to the root fidelity $\operatorname{tr}|\sqrt\rho\sqrt\sigma|$.
+
+*On the circle.* For a random point $\Psi$ of the plane, read as a complex number, the Bloch vector is
+$\mathbb E\,\Psi^2$. In the chart $\Psi=(1,T)$ a state is the mean and the variance of a random number $T$, and
+Chebyshev's inequality is the value of a roof.
+
+## Two costs at once
+
+**Theorem.** *Let $f$ and $g$ be any two continuous functions on pure states. Every mixed state is a mixture of
+pure states on which $f$ is constant and $g$ is constant.*
+
+So every mixed state, of any number of parties, is a mixture of pure states that agree in two entanglement
+measures, whichever two are chosen. If $g$ is an energy $\langle H\rangle$, its constant is $\operatorname{tr}\rho H$: every state is
+a mixture of pure states of equal energy and equal entanglement.
+
+*Proof.* Put $F=(f,g)$ and let the triangle $D$ contain all its values.
+
+1. A nonempty half-space of pure states, $S=\{\langle A\rangle\le 0\}$, has no holes of dimension 0 or 1. Write $\psi=u+v$, $v$ in the
+span of the positive eigenvectors. Shrinking $v$ to $0$ stays in $S$ and ends in the pure states of a subspace, which
+form a connected and simply connected space.
+2. Suppose the theorem fails for $\rho$. Then for every $c\in D$ a plane separates $\rho$ from the compact set
+$\{F=c\}$: there is $h_c(\psi)=\langle H_c\rangle-\operatorname{tr}\rho H_c$ with $h_c>0$ on $\{F=c\}$. The same $H_c$ serves nearby $c$, and
+the good $H_c$ form a convex set, so a partition of unity makes $c\mapsto H_c$ continuous. By compactness
+$h_{F(\psi)}(\psi)\ge\delta>0$ for all $\psi$.
+3. There is a continuous $c\mapsto s(c)$ from $D$ to pure states with $h_c(s(c))<\delta$. Cut $D$ into small triangles. At
+each corner choose $s(c)$ with $h_c(s(c))\le0$, which exists because $h_c$ has mean $0$ in every preparation of $\rho$.
+Extend along edges and then over triangles inside slightly larger half-spaces, by step 1.
+4. The map $c\mapsto F(s(c))$ sends the triangle $D$ to itself. By Brouwer's theorem it has a fixed point $c$. The state
+$\psi=s(c)$ has $F(\psi)=c$, so $h_c(\psi)\ge\delta$ by step 2 and $h_c(\psi)<\delta$ by step 3. ∎
+
+*The idea.* If every value could be cut off by a plane, one could choose a state on the wrong side of
+each plane, continuously, because half-spaces of pure states have no small holes.
+
+*Sharp.* Three functions are too many: the three Bloch coordinates are constant together only on a pure
+state. Over real amplitudes the number is one, over quaternions four: the number of real parameters
+in an off-diagonal entry. For two levels the theorem follows from that of Borsuk and Ulam, applied to the chords
+through the state, and two pure states suffice.
+
+**For expectation values there is a count.** *A state of rank $r$ is a mixture of $r$ pure states, each with the same
+$\langle A\rangle$ and $\langle B\rangle$ as $\rho$.*
+
+*Proof.* The states on the support of $\rho$ with these two means form a compact convex set. Take an extreme point
+$\sigma$, of rank $s$. The Hermitian matrices on its support have $s^2$ parameters, and the means and the trace are three
+conditions. If $s\ge2$, then $s^2>3$ and $\sigma$ could be moved both ways. So $\sigma$ is pure. Subtract from $\rho$ the largest
+multiple of $\sigma$ that leaves a positive matrix. The rank drops by one and the means of the rest are unchanged.
+Repeat. ∎
+
+## Two urns
+
+Let the cost be a sum of squares, $f=\sum_k\langle A_k\rangle^2$. (Every cost of degree two in $|\psi\rangle\langle\psi|$ is one, up to a
+constant.) Take $N$ bosons in a state $G$ with one-particle density $\rho$, and let $\bar A_k$ be the average of $A_k$ over the particles. Draw
+two particles and measure $A_k$ on both. *With replacement* the mean product is $\langle\bar A_k^2\rangle$. *Without replacement* it is the
+two-particle energy of $f$; call its least value $L_N(\rho)$.
+
+**Theorem.** *Drawn with replacement, no bosons get below the roof. Drawn without replacement, the best bosons are at or
+below it:*
+$$L_N(\rho)\;\le\;R_f(\rho)\;\le\;\sum_k\langle\bar A_k^2\rangle_G\quad\text{for every }G\text{ of density }\rho .$$
+
+*Proof.* The first inequality: mixtures of condensates $u^{\otimes N}$ reach the roof. For the second, the roof is the largest
+$\operatorname{tr}W\rho$ (a supremum) over Hermitian $W$ with $\langle W\rangle_u\le f(u)$ for all $u$. Fix such a $W$. It is enough that
+$H=\sum_k\bar A_k^2-\bar W$ has no negative eigenvalue. Let $\Psi$ be its ground state, with energy $b$, and $u^{\otimes N}$ the condensate nearest
+to $\Psi$. Write $[X]=\langle u^{\otimes N}|X|\Psi\rangle/\langle u^{\otimes N}|\Psi\rangle$.
+
+1. Moving $u$ a little does not change the overlap to first order, so a one-particle operator sees only the
+condensate: $[\bar B]=\langle B\rangle_u$.
+2. Rotating $u$ by $e^{-itA/N}$ cannot increase the overlap. To second order in $t$ its squared modulus is multiplied by
+$1+t^2(\langle A\rangle_u^2-\operatorname{Re}[\bar A^2])$. So $\operatorname{Re}[\bar A^2]\ge\langle A\rangle_u^2$.
+
+Hence $b=\operatorname{Re}[H]\ge\sum_k\langle A_k\rangle_u^2-\langle W\rangle_u\ge0$. ∎
+
+*The gap.* The two ways of drawing differ only when the same particle is drawn twice. Counting those draws gives
+$$0\le R_f-L_N\le\frac{\operatorname{tr}(\rho\sum_kA_k^2)-R_f(\rho)}{N-1},$$
+with no dimension in it. The numerator is the largest average variance of a preparation.
+
+*Sharp.* One qubit, $f=\langle Z\rangle^2$, $\rho=1/2$: an urn with $N/2$ balls of each colour. With replacement the mean product is
+$0$, the roof. Without, it is $-1/(N-1)$.
+
+*Known.* The nearest condensate is the idea of Jeronimo, Wu and Xu (arXiv:2608.02590). The rotation in step 2 replaces their
+estimate.
+
+## Coins
+
+Let $h$ be the entropy of a coin in bits, and $E(s)=h\big(\tfrac12(1+\sqrt{1-s^2})\big)$, which is increasing and convex.
+Let $\rho$ be a state on the span of $|00\rangle$ and $|11\rangle$, and $s=2|\langle00|\rho|11\rangle|$.
+
+**Theorem.** *Let $N$ bosonic pairs have density $\rho$, and let $K$ be the number of pairs found in $|11\rangle$. Then*
+$$N\,E(s)-\log(N+1)\;\le\;\min\,\mathbb E\log\binom NK\;\le\;N\,E(s),\qquad E_F(\rho)=E(s).$$
+
+*Proof.* Measure every pair in the basis $|00\rangle,|11\rangle$. This gives a word $w$ of $N$ bits. Bosons make words with the same
+count equally likely, so $H(w)=H(K)+\mathbb E\log\binom NK$, and $0\le H(K)\le\log(N+1)$.
+*Below.* Read the bits in order. Given the earlier bits, the next pair has a density matrix with diagonal $(p,1-p)$ and
+off-diagonal entry $c$, $|c|\le\sqrt{p(1-p)}$. So its bit has entropy $h(p)\ge E(2|c|)$. The average of $c$ is
+$\langle00|\rho|11\rangle$. By convexity $H(w)\ge N\,E(s)$.
+*Above.* The two pure states with off-diagonal entry $\langle00|\rho|11\rangle$ prepare $\rho$. In the same mixture of their condensates, $w$
+is a sequence of $N$ independent coins, and $H(w)=N\,E(s)$ given the choice. The case $N=1$ is the formula for
+$E_F$. ∎
+
+*The idea.* The entropy of a coin sequence is the entropy of its count plus the logarithm of a binomial
+coefficient, and the count is worth only $\log(N+1)$. The number $\binom NK$ is the entanglement that Alice and Bob share once $K$ is known,
+so formation is what bosons cannot avoid sharing. The same argument with Young diagrams is in the accepted node
+`rb-formation`; what is new here is only that they are not needed.
+
+## Fidelity is the pairing
+
+For a cost $F>0$ put $F^*(\psi)=\max_\varphi|\langle\varphi|\psi\rangle|^2/F(\varphi)$. The value $+\infty$ is allowed for $F$. Let
+$S_{F^*}$ be the concave roof of $F^*$, the greatest average.
+
+**Theorem.** *For every $\rho$,* $\displaystyle\;\max_\sigma\frac{\operatorname{Fid}(\rho,\sigma)}{R_F(\sigma)}=S_{F^*}(\rho).$
+
+*Proof.* Let $\Phi$ be optimal for $\sigma$ and $\Psi$ its partner for $\rho$, as in Section 1. By Cauchy and Schwarz
+$$\sqrt{\operatorname{Fid}}=\mathbb E\langle\Phi|\Psi\rangle\le\mathbb E\sqrt{F(\Phi)F^*(\Psi)}\le\sqrt{R_F(\sigma)\,S_{F^*}(\rho)} .$$
+For equality start from $\Psi$ optimal for $S_{F^*}(\rho)$, and let $\Phi$ be the maximiser belonging to $\Psi$, scaled so that
+$F(\Phi)=\langle\Phi|\Psi\rangle=F^*(\Psi)$. ∎
+
+*Two cases (recalled, not checked in the literature).* Let $F=\|\psi\|^2$ on product vectors and $+\infty$ elsewhere: the
+greatest fidelity of $\rho$ with a separable state is the concave roof of the greatest overlap with a product state
+(Streltsov, Kampermann and Bruß). Let $F=\langle A\rangle$: $\operatorname{Fid}(\rho,\sigma)\le\operatorname{tr}(\rho A^{-1})\operatorname{tr}(\sigma A)$, the inequality behind
+Alberti's formula.
+
+**The slope.** *Let $\rho$ have full rank, let $F$ be differentiable, and let $\Psi$ be an optimal preparation. Then
+$\|\nabla R_F(\rho)\|^2=\mathbb E\,\|\nabla F(\Psi)\|^2$, the slope of $R_F$ being measured in the Bures distance.*
+
+*Proof.* Let $H$ be the best quadratic form below $F$, so $R_F(\rho)=\operatorname{tr}H\rho$. The function $F-\langle\cdot|H|\cdot\rangle$ is nonnegative and
+vanishes at $\Psi$, so $\nabla F(\Psi)=2H\Psi$ and $\mathbb E\|\nabla F(\Psi)\|^2=4\operatorname{tr}H^2\rho$. This is the squared slope of
+$\sigma\mapsto\operatorname{tr}H\sigma$ at $\rho$ along $\sigma=LL^\dagger$, $\rho=KK^\dagger$, with distance $\|L-K\|_2$. ∎
+
+## Formation has no steep places
+
+Let $\sin A=\sqrt{1-\operatorname{Fid}(\rho,\sigma)}$, and let the systems be $m\times n$ with $m\le n$.
+
+**Theorem.** $|E_F(\rho)-E_F(\sigma)|\le(\log_2m+1)\,\sin A$ *bits, and $\log_2m$ alone is not enough for any $m$.*
+
+*Status.* The proof below gives the constant $\log_2m+2/\ln2=\log_2m+2.89$ by hand. The constant $\log_2m+1$ also uses floating-point values of
+explicit functions of one variable (`lipschitz.md`).
+
+*Proof.* Let $G(\psi)=\|\psi\|^2(S(p)-c)$, with $p$ the Schmidt probabilities of $\psi$, $S$ in nats and $c$ a constant. Its gradient has
+length at most $\Lambda\|\psi\|$, $\Lambda=\max_p2\big(\sum_ip_i(\ln\tfrac1{p_i}-c)^2\big)^{1/2}$.
+Prepare $\rho$ optimally by vectors $\psi_k$, and $\sigma$ by their partners $\varphi_k$. The lists $(\psi_k)$ and $(\varphi_k)$ are two
+unit vectors at angle $A$. Follow the great circle from one to the other and let $g(\theta)$ be the total cost. Since $G$ is
+homogeneous of degree two, its gradient has component $2g$ along the vector and $g'$ along the motion, so
+$$g'^2+4g^2\le\Lambda^2 .$$
+So $2g/\Lambda$ is the sine of an angle that turns with speed at most $2$. After the arc $A$, $g$ has changed by at most
+$\Lambda\sin A$. For $c=\tfrac12\ln m-1$ an elementary inequality gives $\Lambda\le\ln m+2$. ∎
+
+*Two qubits.* The exact constant is $1.9123$ bits, twice the maximum of $z/\cosh z$, in bits.
+
+*Known.* Winter's bound (arXiv:1507.07775, Corollary 4, opened) has $\log_2m$ times a larger distance, plus an entropy term. A
+later and stronger bound is recalled (Wilde, 2020) and must be read before anything here is called an improvement.
+
+## Inscribed discs and four vertices
+
+For real amplitudes a state is a point $x$ of the unit disc and a cost is a function $f(\theta)$ on its rim.
+
+**Theorem.** *Add a constant to $f$ so that $f$ is the support function of an oval $O$. Then the roof at the centre is the
+radius of the largest disc in $O$. The roof at $x$ is the largest $r+c\cdot x$ over discs in $O$ with centre $c$ and
+radius $r$.*
+
+*Proof.* The roof at $x$ is the largest value at $x$ of an affine function below $f$ on the rim. The function
+$r+c\cdot(\cos\theta,\sin\theta)$ is the support function of the disc with centre $c$ and radius $r$, and one convex set lies in another
+exactly when its support function is nowhere larger. (That $r<0$ never wins is checked in `circle.md`.) ∎
+
+**Theorem.** *Between any two neighbouring members of an optimal preparation, $f'''+f'$ changes sign from minus to plus.
+So $f'''+f'$ changes sign at least four times, for every $f$ that is not affine.*
+
+*Proof.* In the chart $\psi=(1,t)$ put $\phi(t)=F(1,t)$. Then $\phi'''=8(f'''+f')/(1+t^2)^2$, because both sides vanish on
+$1,\cos\theta,\sin\theta$, that is on $1,t,t^2$. Let $q$ be the best affine function, a quadratic in $t$. Then $\phi-q$ is positive between the two
+members and vanishes there with its first derivative. So its second derivative has integral $0$ and is nonnegative at both ends.
+It must go down and come up again, and its third derivative is $\phi'''$. The members of the best preparation of the centre
+leave at least two arcs, and ups and downs alternate. (If the contacts fill an arc, see `circle.md`.) ∎
+
+*Known.* This is the four vertex theorem. The count of polygons that follows from it is Bose's (1932), as reported by Ghomi
+(arXiv:1501.07626, opened).
+
+## Sticks
+
+**Theorem** (Uhlmann 2000; Wootters 1998 for two qubits). *Let $F(\psi)=|\psi^{T}T\psi|$ with $T$ symmetric, $\rho=VV^\dagger$,
+and $s_1\ge s_2\ge\dots$ the singular values of $V^{T}TV$. Then $R_F(\rho)=\max(0,s_1-s_2-s_3-\cdots)$.*
+
+*Proof.* By Takagi's form and the lemma, $F(\Psi)=|\sum_ks_kx_k^2|$ with $\mathbb E\,xx^\dagger=1$. Its mean is at least
+$\mathbb E(s_1|x_1|^2-\sum_{k>1}s_k|x_k|^2)=s_1-s_2-\cdots$. Now take $x_k=\pm e^{it_k}$ with independent random signs. The signs
+disappear from $x_k^2$, so the cost is always $|\sum_ks_ke^{2it_k}|$. Turn the sticks $s_k$ so that they close to a polygon, or, if the first
+is too long, turn all others against it. ∎
+
+Two qubits are separable exactly when their four sticks close. The step to $E_F$ needs one more line, because these vectors have
+equal $F$ and not equal length. A real symmetric matrix of trace zero has an orthonormal basis in which its diagonal is
+zero, and that basis gives a preparation by states of equal concurrence (`polygon.md`).
+
+## What a roof is
+
+**Theorem.** *On the states, the roof is the only continuous convex function that equals $f$ on pure states and is
+straight in some direction at every mixed state.* (Straight: affine on a segment with the state inside it.)
+
+*Proof.* The roof has these properties: it is affine on the hull of an optimal preparation. Let $S$ be another such function, $\rho$ a
+state, and $\ell$ an affine function with $\ell\le S$ and equality at $\rho$, on the support of $\rho$. The set $\{S=\ell\}$ is compact and convex. An extreme
+point of it is pure, since at a mixed one $S-\ell$ would vanish on a whole segment. So $\rho$ is a mixture of pure states with
+$S=f=\ell$, and $S(\rho)$ is the average of $f$ over them, at least the roof. A convex function equal to $f$ on pure states is at most the
+roof. ∎
+
+*Known.* This is the local form of a characterisation of Uhlmann; the accepted node `an-equation` proves a stronger
+version.
+
+## What turned out false
+
+- *Random signs give states of equal concurrence.* They give vectors of equal $F$ but different length. This was
+  the orchestrator's error.
+- *The best quadratic form below the cost always exists.* Not at states without full rank.
+- *Section 3 for all convex functions, $\sum_k\varphi_k(\langle A_k\rangle)$, instead of squares.* It passed about 2,600 random tests and is
+  false. Take two bosons on a qubit in the state $(|{+}{-}\rangle+|{-}{+}\rangle)/\sqrt2$, the four observables $tX\pm Y$, $tX\pm Z$ and
+  $\varphi=|\cdot|$. With replacement the mean cost is $4/\sqrt{1+t^2}$, which is small for large $t$. The roof is $2$ (`urns.md`). For at most
+  two observables it is true, by Section 2 and Jensen's inequality.
+- *Every average between the convex and the concave roof is reached with $r$ states.* Not for the cost $xyz$ at the centre of the Bloch ball.
+- *A random Gaussian preparation is within a constant factor of the best.* It can be infinitely worse. Against the
+  dearest preparation, for $|\text{quadratic form}|$ and rank $r$, the sharp factor is $\int_0^{\pi/2}\sin^r t\,dt$ (`hunt.md`).
+
+## Open
+
+- Section 2 with $r$ states: known for $r=2$; a sketch for $r=3$; no counterexample in 130 random cases.
+- Prior work for Sections 2, 3, 5 and 6 has not been searched.

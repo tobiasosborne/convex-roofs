@@ -283,7 +283,9 @@ class Converter:
         self.path = Path(path)
         self.rel = str(self.path.resolve().relative_to(REPO)) if self.path.resolve().is_relative_to(REPO) \
             else str(self.path)
-        self.src = self.path.read_text()
+        # layout only: a row end that survives \raggedright, and loose line breaking
+        self.src = (self.path.read_text().replace("\\tabularnewline", "\\\\")
+                    .replace("\\begin{sloppypar}", "").replace("\\end{sloppypar}", ""))
         self.node_ids = node_ids if node_ids is not None else {r["id"] for r in read_dag()}
         self.kind = kind
         self.s = self.src

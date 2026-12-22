@@ -56,13 +56,14 @@ export const DOCS = {
 	'rebit-summary': { docnumber: 'CR 8', shorttitle: 'The rebit in brief', shape: 'working', src: 'rebit/summary.md' },
 	'algorithm-summary': { docnumber: 'CR 9', shorttitle: 'Certified intervals in brief', shape: 'working', src: 'algorithm/summary.md' },
 	'manycopy-paper': { docnumber: 'CR 10', shorttitle: 'Many copies as a lattice', shape: 'journal', src: 'manycopy/paper.md' },
+	'book-notes': { docnumber: 'CR 11', shorttitle: 'Short proofs about roofs', shape: 'working', src: 'explore/book/BOOK.md' },
 	// the test document of the native format (print/test/fixtures/native/); never built by --all
 	'native-fixture': { docnumber: 'CR 0', shorttitle: 'Native format fixture', shape: 'working', src: 'print/test/fixtures/native/fixture.md', test: true },
 	// the test document of the page-layout rules (print/test/fixtures/layout/); never built by --all
 	'layout-fixture': { docnumber: 'CR 0', shorttitle: 'Layout fixture', shape: 'journal', src: 'print/test/fixtures/layout/layout.md', test: true },
 };
 /** The documents `--all` builds, in order: the converted ones, then the native ones whose source exists. */
-export const ALL_DOCS = ['nodes', 'dictionary', 'summary', 'plan', 'overview', 'rebit-paper', 'rebit-summary', 'algorithm-summary', 'manycopy-paper'];
+export const ALL_DOCS = ['nodes', 'dictionary', 'summary', 'plan', 'overview', 'rebit-paper', 'rebit-summary', 'algorithm-summary', 'manycopy-paper', 'book-notes'];
 export const isNative = (name) => !!DOCS[name]?.src;
 
 export class FigureError extends Error {

@@ -7,7 +7,7 @@ import subprocess
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
-OPTIONAL = ["overview", "rebit-paper", "rebit-summary", "algorithm-summary", "manycopy-paper"]
+OPTIONAL = ["overview", "rebit-paper", "rebit-summary", "algorithm-summary", "manycopy-paper", "book-notes"]
 
 
 def listed(root: Path) -> list[str]:
