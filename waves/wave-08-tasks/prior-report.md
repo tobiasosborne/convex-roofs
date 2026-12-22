@@ -6,9 +6,9 @@ Nothing below is a claim of novelty. "Not found" means not found by the searches
 | Item | For node | Status |
 |---|---|---|
 | 1 two costs constant | `bk-twocosts` | complex case **a corollary of a paper of July 2026**, checked at the source |
-| 2 cost as a function of the density | `bk-density` | **in print** (three independent papers of 15 and 16 December 2026), checked at the source |
+| 2 cost as a function of the density | `bk-density` | **in print** (five preprints of 15 to 17 December 2026), checked at the source |
 | 3 one pure state decides | `bk-onepure` | searching (same reader) |
-| 4 bosons, squares, chords | `bk-urns`, `bk-chords` | searching (reader at work); first hints below |
+| 4 bosons, squares, chords | `bk-urns`, `bk-chords` | checked at the source: the inequality is a short corollary of a printed lemma, the chord set is **known**, the rest not found |
 | 5 slope formula, flow | `bk-pairing` | draft |
 | 6 Lipschitz bound, coins | `bk-steep`, `bk-coins` | draft |
 
@@ -33,6 +33,10 @@ Opened and read by the reader and by the orchestrator (statements, and the main 
   same author, which he also uses, is labelled there as mainly AI-generated and checked by no human. Do not cite the non-additivity as established.
 - **What is left to us.** (1) *One pure* state, with only the *average* fixed, instead of mixed states with all marginals fixed. The step is the block construction and `E_C(chi) = E(chi)`: a corollary. (2) `bk-onepure`: a corollary of the same papers. Its own proof is still elementary and uses no limit theorem;
   whether anyone states it with one pure state is still being searched. (3) The universal property ("greatest extensive function below `E`"): not seen so far.
+- **A fifth one:** L. Lami, Y. Li, B. Regula, X. Wang, C. Zhu, arXiv:2612.29274v1 (17 December), Theorem 1, by convex splitting; Corollary 10 is the constrained capacity (goal 3). It lists the other four as concurrent.
+- **Two that say when nothing can be gained by many pairs (statements read, proofs not checked).** Adesso and Fang, arXiv:2612.26557v1 (16 December), Theorem 1: `E_C = E_F` for every state of a qubit and a qudit. Zhen and Wang, arXiv:2612.35180v1 (21 December), Theorem 1, Corollaries 3 and 4: `E_F` is strongly
+  superadditive if one marginal has rank at most two, or only Schmidt rank at most two in its support; so `E_C = E_F` for **every state of rank two**. For `bk-onepure` and for numerics: an example with `E_C < E_F` needs rank three and a vector of Schmidt rank three in the support.
+- *Warning from the exact cost:* Ganardi, arXiv:2605.04879, Propositions 1, 2: with zero error the statement is false. A proof that would also work for exact Schmidt ranks is wrong.
 - *Suggestion to the track:* stop the long proof. Make the theorem an `input` with these sources, or write Schmitt's one-page proof with credit. All four papers are preprints of 15 and 16 December 2026, none refereed, so a check of one proof by us, or in Lean, has value.
 
 ## For track `formation`
@@ -64,13 +68,23 @@ For a positive `P` of rank at most `n`, `n` prime, and a continuous map `f` from
 - *Suggestion:* keep the node for its general form and its short proof, and say in the first paragraph that the complex case is a corollary of Kumar and Wolf. It should no longer count as a vital priority claim.
 - Crabb and Jaworowski (2009) is closed and no theorem number could be seen. See the list for the library.
 
-## For track `urns` (hints of the reader, not yet checked by a second one)
+## For track `urns`
 
-- The set of covariance matrices `{P >= 0, tr P = 1 - |r|^2}` is said to be in Tóth, arXiv:2605.03022, Theorem S1.
-- `R_f <= sum <Abar^2>`: a special case with commuting observables is said to be in Lewin, arXiv:1510.04407, Lemmas 3.2, 3.3.
+**`bk-urns`.**
+- *`R_f(rho) <= sum <Abar_k^2>`:* not found as stated, but a short corollary of Jeronimo, Wu, Xu, arXiv:2608.02590, Lemma 3.3 (three lines, in `wave-08.md`, item 4). Credit the nearest condensate and its second-order condition to them. For commuting squares and a real one-particle term it is the
+  classical mean-field bound: Lewin, arXiv:1510.04407, Lemmas 3.2, 3.3, Eq. (3.3). With one or two squares it is Cauchy-Schwarz, since the roof is then `sum <A_k>^2`: the content begins with three squares.
+- *One ensemble for all squares:* not found in dimension three or more. Do **not** use Fannes and Vandenplas, quant-ph/0605216, Theorem 2: it is about mixed products and false as printed from local dimension five on (our counterexample is in `wave-08.md`).
+- *The gap:* the rate `1/(N-1)` is known for the worst case (Jeronimo, Wu, Xu, Proposition 3.5). The form with `R_f(rho)` was not found.
+- ***The bound from above should be changed.*** The proof of Tóth and Pitrik, arXiv:2605.03022, Theorem 2 (SM4) gives, for every permutation-invariant state of density `rho`, bosons or not:
+  `<Abar^2> <= tr(A^2 rho) - (1-1/N)^2 F(rho,A)/4`. Ours has `1-2/N`, which is weaker. Four lines: let `G = A_1 - (1/(N-1)) sum_{n>=2} A_n`. Tracing out all but the first particle gives `F(rho,A) <= F(G) <= 4 <G^2> = (4N/(N-1)) (tr(A^2 rho) - C)`, `C` the mean over unequal pairs;
+  and `<Abar^2> = tr(A^2 rho)/N + (1-1/N) C`. Checked by two of us.
+- *Only squares; two bosons on a qubit:* not found. The weakest search of all; write "we did not find it in print".
+- *A lead, not a claim:* Nam and Seiringer, arXiv:1402.1153 (2014), say they cannot show that `H_N - N e_H` is bounded below when the Hartree minimiser is degenerate. For bounded interactions of positive type our inequality would give it. The infinite-dimensional case is not written out. Ask an expert first.
 
+**`bk-chords`.** *Which covariance matrices occur* is **known**: Fialkow and Nie, arXiv:0908.3230, Theorem 4.7(a), on spheres of every dimension; Tóth and Pitrik, Theorem S1, for the qubit roof. Also Usha Devi et al., quant-ph/0601035 (separability of two symmetric qubits).
+The equality with `1 + 2/(N(1-|r|^2))` was not found; it follows from that theorem and the total spin. The proof by random chords is ours.
 
 ## Takeover
 
 Brief for readers `scratch/prior-08/BRIEF.md`, their notes `scratch/prior-08/item-<k>.md`, quotation check `python3 -I scratch/prior-08/check.py FILE` (untracked). Evidence `explore/prior-art/wave-08.md`.
-Still to do: items 1 to 4; second reading of 5 and 6; rows in `refs/README.md`; update of `nodes/nv-novelty.md` (with Jeronimo, Wu, Xu).
+Still to do: item 3; second reading of 5 and 6; rows in `refs/README.md`; update of `nodes/nv-novelty.md` (with Jeronimo, Wu, Xu).

@@ -11,13 +11,112 @@ Quotations are verbatim from `paper.txt`; `l.` is the line there. Formulas garbl
 
 | Item | Statement | Verdict | Closest source |
 |---|---|---|---|
+| 1a | two costs constant on a preparation, complex states | **corollary of** a paper of July 2026, with fewer states | Kumar and Wolf, arXiv:2607.23066, Thm 1 |
+| 1b | the same with exactly `r` states, `r` prime; one cost, every `r` | **known** | the same, rank 1; Yamabe and Yujobo 1950, Theorem |
+| 1c | two costs, exactly `r` states, `r` composite; four costs over the quaternions; the general form for a compact set | not found, neither proof nor counterexample | |
+| 1d | two expectation values, `r` states | **corollary of** | Damm and Faßbender, arXiv:1910.08813, Prop. 13(b) |
+| 2a | `E_C(omega) >= n E_C(rho)` for every `omega` of density `rho` | **known** (five preprints, 15 to 17 December 2026) | Wyderka et al., arXiv:2612.27106, Cor. 4, Eq. (22) |
+| 2b | `E_* = E_C` | **corollary of** the same | same; Mazzola, Renner, Sutter, arXiv:2612.25104, Thm 3.1 |
+| 2c | Holevo capacity with a constraint | known in substance | Schmitt, arXiv:2612.24962, Thm 2.1; Lami et al., arXiv:2612.29274, Cor. 10 |
+| 4a | `R_f(rho) <= sum <Abar_k^2>` | not found as stated; **short corollary of** a printed lemma [inference] | Jeronimo, Wu, Xu, arXiv:2608.02590, Lemma 3.3 |
+| 4b | the gap, order `1/(N-1)` | not found with `R_f(rho)` in it; worst case known in substance | same, Prop. 3.5; Lewin, arXiv:1510.04407, Eq. (3.3) |
+| 4c | covariance matrices of preparations of `r` | **known** | Fialkow and Nie, arXiv:0908.3230, Thm 4.7(a); Tóth and Pitrik, arXiv:2605.03022, Thm S1 |
+| 4d | `Var_G(Abar) = (1 + 2/(N(1-abs(r)^2))) Var` for one ensemble | not found as stated; corollary of 4c and the total spin [inference] | same |
+| 4e | only squares; the theorem for two bosons | not found; weakest search | |
 | 5a | `Q_t` commutes with the roof | not found for roofs; both halves are in print | Liero, Mielke, Savaré, arXiv:1508.07941, Thm 8.11; Gelbrich's bound, arXiv:2112.09959, Thms 1 and 2 |
 | 5b | `norm(grad R)^2 = E norm(grad F)^2` | not found | same |
 | 6a | `abs(E_F(rho) - E_F(sigma)) <= (log2 m + 1) sin A` | not found as stated; `(log2 m + 2) A` is a corollary of a paper of October 2026 | Tan and Tan, arXiv:2610.25299, Cor. 2 |
 | 6b | the greatest slope `pi_m` along pure states | **known** | Reeb and Wolf, arXiv:1304.0036, Thm 8 |
 | 6c | coins | known in substance, all parts | Vidal, Dür, Cirac, quant-ph/0112131; Bennett et al., quant-ph/9511030 |
 
-Items 1 to 4: readers at work.
+Item 3: reader at work.
+
+## 1. Two costs at once (`bk-twocosts`)
+
+**The complex theorem.** N. Kumar, M. M. Wolf, "The Ruskai-Audenaert conjecture & equipartitions of positive operators", arXiv:2607.23066v1 (25 July 2026), Theorem 1 **[read, with proof; 2]**.
+For `P >= 0` on a finite-dimensional complex space, `f` continuous from the Hermitian matrices to `R^k`, `n` prime and `rank P <= r n`, there are positive `P_1..P_n` of rank at most `r` with sum `P` and equal `f`, if `r = n^a q`
+(`q` coprime to `n`) and `k <= 2(n^(a+1)-1)/(n-1)`. Quotation (l. 269): "(i) r = 1 and n prime leads to k ≤ 2." The case `n = 2` is done there with Borsuk-Ulam, as in `equal.md`.
+- *Exactly `r` states, `r` our rank, prime* [inference]: work on the support, `P = rho`, `f(P) = F(P/tr P)`. The parts are `rho^(1/2) Q_i rho^(1/2)` with orthogonal projectors `Q_i`, of trace at least `lambda_min(rho)`, so `f` extends continuously.
+- *Every rank* [inference, read by two of us]: `n` the smallest prime at least `r`, `rho` embedded in `C^n`, the theorem applied to `(1-eps) rho + eps tau`, then `eps -> 0` along a subsequence. The limit states with positive weight lie in the support.
+  So `n < 2r` states suffice (Bertrand).
+- The authors leave composite `n` open (l. 371 f.): "While we do not know to what extent the restriction to prime n in Cor.3 or the nonlinear case of Cor.4 is necessary, the following implication is an example".
+- Their Corollary 4 has what we do not have: equal *weights* and one continuous cost equal, for `N` prime and at least the rank.
+
+*Topology behind it.* S. Basu, B. Kundu, "The index of equidimensional flag manifolds", arXiv:2207.13302, Theorem A, Theorem 5.4, Theorem 1.1(a) **[read; 2]** (l. 79): "For every proper convex body C ⊂ Cpn , there exist p mutually orthogonal".
+Their earlier paper, arXiv:2103.02500, is weaker for us: for two functions it needs dimension `2p-1`. On other numbers it has (l. 914): "significantly weaker results for prime powers, and no results for non prime powers."
+
+**One cost.** H. Yamabe, Z. Yujobo, "On the continuous function defined on a sphere", Osaka Math. J. 2 (1950) 19-22, Theorem (l. 182) **[read, with proof; 2]**: a continuous real function on a sphere is equal at the points of some orthonormal basis, in every dimension.
+Applied to `t -> f(rho^(1/2) t)` normalised, it gives `r` states with one cost equal, for real, complex and quaternionic states [inference]. For complex bases it is Kumar and Wolf, Proposition 4.
+
+**Two expectation values.** T. Damm, H. Faßbender, arXiv:1910.08813, Proposition 13(b) **[read]** (l. 585): "(b) There exists a unitary matrix V ∈ Cn×n such that V ∗ AV and V ∗ BV are hollow,". Hollow means zero diagonal. They credit the case of
+one matrix to Fillmore 1969; C. de Seguins Pazzis, arXiv:1207.0631 (l. 58), credits to Fillmore plain similarity only. Fillmore was not seen.
+
+**Not found.** The hull of a fibre for a general compact set; four functions over the quaternions; two functions and `r` composite; the elementary proof by a partition of unity and Brouwer. The known counterexamples to Knaster's question use special point sets, not
+orthonormal bases (Karasev and Volovikov, arXiv:0905.2047, introduction read).
+**Library.** Crabb and Jaworowski 2009, see the end.
+*Searches* (reader, about 20 on the web, arXiv listing, two of 40 papers in Consensus, citing papers of Crabb-Jaworowski and Basu-Kundu): Kakutani and Dyson for unitary frames, flags and Borsuk-Ulam, hull of a level set, waist and central point, KKM, Knaster,
+connected level sets, equal-entanglement decompositions, belief splitting. Not opened: Kakutani 1942, Dyson 1951, Yang, Floyd 1955, Volovikov 1992, Makeev.
+
+## 2. The cost sees only the density (`bk-density`)
+
+**Known since mid December 2026.** Five preprints, none refereed; four of them cite each other as concurrent. Several state that a language model helped with the proofs.
+1. N. Wyderka, R. Brinster, H. Kampermann, D. Bruß, T. V. Kondra, arXiv:2612.27106v1 (16 December) **[read, with proofs, by two readers: no gap found; 2]**. Theorem 1, Eq. (7), all marginals equal; Corollary 4, Eq. (22): `E_C(tau_m) >= m E_C(average marginal)` for every `tau_m`; Eq. (23): the product of the
+   marginals costs no more, "i.e., any form of correlation can only increase the" cost (l. 248).
+2. G. Mazzola, R. Renner, D. Sutter, arXiv:2612.25104v1 (15 December) **[read: statements, part of the proofs; 2]**. Theorem 3.1, Eq. (121): `E_C(rho) = lim (1/n) min H(A^n)` over all states of `n` pairs whose one-pair states are all `rho`. Corollary 3.5, Eq. (144): the average marginal.
+   Theorem 2.2: the same for other regularised measures, the relative entropy of entanglement among them. Proposition 3.2: with permutation symmetry the limit is `E_F(rho)`.
+3. L. Schmitt, arXiv:2612.24962v1 (15 December) **[read, with proofs; 2]**. Theorem 1.1 (l. 38): "Every coupling ω of the states ρ1 and ρ2 satisfies" `E_C(omega) >= E_C(rho_1 x rho_2)`. The shortest proof: Pomeransky's argument for `E_C` (Lemma 1.2), then two copies regrouped.
+4. M. Parentin, R. Ganardi, arXiv:2612.27193v1 (16 December) **[read: main text]**. Theorem 2, for LOCC and for PPT operations. Corollary S3.17 (l. 2685): "In particular, EC,O is strongly superadditive if and only if it is additive on arbitrary tensor products."
+5. L. Lami, Y. Li, B. Regula, X. Wang, C. Zhu, arXiv:2612.29274v1 (17 December) **[read: statements]**. Theorem 1, the same by convex splitting; Theorem 4 for channels; Theorem 6: correlations can lower the strong converse exponent.
+
+*Why ours follows* [inference]. A pure `chi` of `n` pairs has `E_C(chi) = E(chi)`, so Corollary 4 of 1 gives `E(chi) >= n E_C(rho)`, that is `E_* >= E_C`. The other direction is our block construction (`copies.md`, Section 1).
+*What differs.* They allow mixed states and fix every marginal or the average. We ask for one pure state with an exactly prescribed average. This form was not found in print, and neither was the sentence that `E_C` is the greatest extensive function below `E`.
+*The Holevo side.* Schmitt, Theorem 2.1 **[read]**: the classical capacity is the maximum over one-use inputs `rho` of `H(N(rho)) - E_C(V rho V^dagger)`, `V` the isometry of the channel. Lami et al., Corollary 10, say the same with a product average.
+
+**Limits of the statement in print.**
+- *Exact cost.* R. Ganardi, arXiv:2605.04879, Propositions 1, 2 and Corollary 3 **[read by one reader]**: with zero error, two correlated copies can cost strictly less than two independent ones. So a proof must use the vanishing error.
+- *Different states.* Superadditivity with the separate costs on the right is equivalent to additivity on products. Its failure is reported by J. Wang, Hexagon preprints 2612.01377 and 2612.00345 **[statement read only]**, unrefereed, and said there to be mainly AI-generated. Lami et al. write (l. 87 f.) that it
+  "has been recently claimed to fail". Reported, not known.
+- *When the cost is the formation.* G. Adesso, K. Fang, arXiv:2612.26557v1 (16 December), Theorem 1 **[abstract and statement read]**: `E_C = E_F` for every state of a qubit and a qudit. G. Zhen, X. Wang, arXiv:2612.35180v1 (21 December), Theorem 1 and Corollaries 3, 4 **[statements read; the proof of Theorem 1 is
+  in a supplement and was not checked]**: `E_F` is strongly superadditive as soon as one of the two marginals has rank at most two, or only vectors of Schmidt rank at most two in its support; so `E_C = E_F` for **every state of rank two**, in any dimension (l. 23 f.): "including every rank-two state, entanglement cost equals".
+
+## 4. Bosons, squares, chords (`bk-urns`, `bk-chords`)
+
+**The inequality `R_f(rho) <= sum <Abar_k^2>`.** Not found as stated. F. G. Jeronimo, P. Wu, J. Xu, arXiv:2608.02590v1, Lemma 3.3 **[read, with proof; 2]** (l. 1375: "Lemma 3.3 (Complex-sphere argmax estimate)."): at the condensate `u^N` nearest to `Psi`, overlap `c`,
+the contraction of `Psi` with `N-2` copies of `u` is `c u^2 + zeta`, `zeta` in the symmetric square of the complement of `u`, and `abs(<v^2, zeta>) <= c/(N-1)` for unit `v` orthogonal to `u`.
+*From there to ours* [inference, checked by two of us and on random states]. Write `A u = a u + delta`. Counting equal and unequal pairs, `<u^N|Abar^2|Psi>/c = a^2 + Var_u(A)/N + ((N-1)/N) <delta^2, zeta>/c`, and the last term is at most `Var_u(A)/N` in modulus.
+So the real part lies between `a^2` and `a^2 + 2 Var_u(A)/N`. This is the step in our proof; duality in a one-particle field does the rest. They have the bound with an error and no density constraint, no replacement, no roof.
+
+*Known case.* M. Lewin, arXiv:1510.04407v1, Lemmas 3.2, 3.3 and Eq. (3.3) **[read, with proofs; 2]**, for commuting squares and a real one-particle operator that preserves positivity: `<H_N> >= N e_Hartree - N w(0)/(2(N-1))`. The last term is the energy of the equal pairs, so with
+these counted no bosons get below the Hartree energy. Quotation (l. 378): "We start with the well-known case of a positive-definite". The proof uses the square root of the density and does not reach operators that do not commute. The same lemma is in
+N. Rougerie, arXiv:2002.02678, Lemma 2.6.
+*One or two squares*: `R_f(rho)` is then `sum <A_k>_rho^2` (Tóth and Pitrik, arXiv:2605.03022v3, Eq. (S26c) **[read; 2]**), and the inequality is Cauchy-Schwarz. Content begins with three squares.
+*A lead.* P. T. Nam, R. Seiringer, arXiv:1402.1153v2 (l. 477 f.) **[passage read; 2]**, for degenerate Hartree minimisers: "we cannot / show that HN − N eH is bounded from below uniformly in N". For bounded `w` of positive type our inequality would give the bound `-N w(0)/(2(N-1))` [inference];
+the infinite-dimensional version with an unbounded one-particle operator is not written out, and later papers were looked through by title only. Ask an expert before saying anything.
+
+**One ensemble for all squares.** Not found in dimension three or more. For a qubit it follows from the chords.
+M. Fannes, C. Vandenplas, quant-ph/0605216v1, Theorem 2 **[read, with proof; 2]** (l. 95): "A symmetric state ω on Md (C) ⊗ Md (C) is exchangeable iff" `omega(B x B) >= 0` for all Hermitian `B`. This looks stronger but is about mixtures of *mixed* products, for which ours is empty. As printed it is false for local dimension five and more
+[inference, checked by two of us]: take the diagonal state with weights proportional to the 5 by 5 matrix with 1 on the diagonal, `(sqrt5-1)/2` between neighbours on the 5-cycle and 0 elsewhere. It is positive semidefinite, but the Horn form, nonnegative on nonnegative vectors, gives
+`10 - 5 sqrt5 < 0` on it. The proof assumes that one can always arrive at an invertible minimiser. Do not use it as a tool.
+
+**The gap.** Jeronimo, Wu, Xu, Proposition 3.5, Eq. (3.17) **[read by one reader]**, and Lewin (3.3) have the rate `1/(N-1)` with the worst case over all states. The form with `R_f(rho)` and the largest average variance of preparations of the given `rho` was not found.
+
+**The bound from above: a printed argument is better than ours.** Tóth and Pitrik, Theorem 2, Eq. (6), proof in SM4, Eqs. (S70)-(S73) **[read, with proof; 2]**: `F(rho,h) <= (4N/(N-1)) (tr(h^2 rho) - C_N)`, `C_N` the mean of `h x h` over unequal pairs, from `F <= 4 Var` and monotonicity
+under the partial trace. They state it for ground states of one model; the argument uses only invariance under permutations [inference, checked by two of us]. Hence for every permutation-invariant state of density `rho`
+
+    <Abar^2>  <=  tr(A^2 rho) - (1-1/N)^2 F(rho,A)/4 .
+
+`bosons.md`, Theorem 2, has `1-2/N` in place of `(1-1/N)^2`, which is weaker, and needs bosons. Replace it.
+
+**Covariance matrices.** L. Fialkow, J. Nie, arXiv:0908.3230v2, Theorem 4.7(a) **[read, with proof; 2]** (l. 1186): "Suppose q(x) is quadratic and S(q) is compact and nonempty." A list of moments up to degree two comes from a measure on the set `q = 0` if and only if its moment matrix is positive
+semidefinite and it annihilates `q`. With `q = 1-abs(x)^2` this says: the covariance matrices of laws on the sphere with mean `r` are exactly the `P >= 0` with `tr P = 1-abs(r)^2`, in every dimension of the sphere. For the qubit Tóth and Pitrik, Theorem S1, have the necessary conditions and the two extreme
+chords: (l. 710) "satisfies K ≥ 0 and Tr K = 1 − |⃗r|2". The engine in Fialkow and Nie is Sturm and Zhang, "On cones of nonnegative quadratic functions", Corollary 4 **[read by one reader]**.
+In other words it is in A. R. Usha Devi, M. S. Uma, R. Prabhu, A. K. Rajagopal, quant-ph/0601035: a symmetric state of two qubits is separable if and only if `T - s s^T >= 0` **[read by one reader]**.
+*The factor `1 + 2/(N(1-abs(r)^2))`*: not found as stated. The covariance matrix of the averaged Pauli matrices is positive semidefinite with trace `1-abs(r)^2+2/N`, by the total spin; rescale it and apply the theorem [inference]. Ours is the proof by random chords and the reading as one ensemble.
+
+**Only squares.** Not found, neither the theorem nor the theorem for two bosons. The statement has no standard name, so this search says little.
+
+*Searches* (reader, about 20 on the web and 15 in OpenAlex): Hartree energy as a lower bound, positive-definite interactions, rotating bosons, product states on the symmetric space, collective spin and coherent states, Berezin-Lieb, rank-one decompositions, moment problems on spheres,
+covariance matrices of ensembles, de Finetti with exact marginals, Jensen inequalities for collective spin. Not searched: Reznick, real Waring decompositions, Hall-Post bounds.
 
 ## 5. The flow and the slope (`bk-pairing`)
 
