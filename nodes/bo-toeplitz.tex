@@ -10,6 +10,7 @@
    Statement ``Polynomial energy at the prescribed density'' (step $\langle1\rangle2$ and
    Eq.~(bolp-fixed));
    \texttt{rf-duality}, Statement~1;
+   \texttt{bo-lastparticle-sharp}, Statement~4 (a remark in Statement~3 only);
    \texttt{rf-continuity}, Statement ``The roof is Lipschitz in the Bures distance'' (its part
    without H3).
    For ``On the circle'': \texttt{rb-bosons}, Statements~1, 3 and~8; \texttt{rb-toeplitz},
@@ -132,7 +133,8 @@ $\Gamma_N[\mu]$ is a state on $\Sym^NV$ with first marginal $\sigma$ (\texttt{bo
 Statement~1), and $\Tr(T_N(f)\Gamma_N[\mu])=\int s_N(T_N(f))\,\dd\mu=\roof_{B_Nf}(\sigma)$.
 
 \step{1}{5} Under the weight $w_Q(P)=D_N(\Tr PQ)^N$ the overlap $U=\Tr PQ$ has the law
-$\mathrm{Beta}(N+1,r-1)$, with $\E(1-U)=(r-1)/(N+r)=\theta_{N+1}$.
+$\mathrm{Beta}(N+1,r-1)$ (here $\mathrm{Beta}(a,b)$ is the law on $[0,1]$ with density proportional to
+$u^{a-1}(1-u)^{b-1}$, of mean $a/(a+b)$), with $\E(1-U)=(r-1)/(N+r)=\theta_{N+1}$.
 \pf By unitary invariance take $Q$ to be the first vector of an orthonormal basis and
 $P=P_z$, $z=g/\norm g$, with independent standard complex Gaussian amplitudes $g_i$.
 Then $\Tr PQ=X/(X+Y)$ with $X=\abs{g_1}^2$ of density $e^{-x}$ and $Y=\sum_{i\ge2}\abs{g_i}^2$
@@ -168,6 +170,9 @@ returns a law $\mu\in\mathcal M(\rho)$ with
 \begin{equation}\label{eq:bot-round}
  \int f\,\dd\mu\ \le\ \Tr(T_N(f)\Gamma)+b_N .
 \end{equation}
+The proofs of the lower side, of \eqref{eq:bot-round} and of the bound
+$b_N$ never use that $\rho$ has full rank on $V$. They hold on any space $V\supseteq\supp\rho$, with $r=\dim V$
+and the operators formed on that $V$; the level itself depends on this choice.
 With the shifted marginal: if $(N+r)\lambda_{\min}\ge1$ (equivalently $\gamma_N\ge0$), then
 \begin{equation}\label{eq:bot-shifted}
  \roof_f(\rho)\ \le\ U_N(f;\rho)\ \le\ \roof_f(\rho)+\varepsilon_N+\tilde\eta_N\osc f ,
@@ -208,8 +213,7 @@ lies between $\min f$ and $\max f$. Combine with the left side of \eqref{eq:bot-
 particle'' and step $\langle1\rangle2$ of its proof), measuring $M$ particles gives an outcome ray $z$ with law $p\,\nu$, where
 $p=\Tr S$ and $S(z)=D_M(I_V\otimes\bra{z;M})\Gamma(I_V\otimes\ket{z;M})$ is the
 unnormalised conditional state of the remaining particle; then a ray $w$ is drawn with
-$\E(P_w\mid z)=S(z)/p(z)$ (in that node $\Gamma$ is first split into pure components; given
-$z$, this is the same conditional law). By its Eq.~(bolp-mean) the law $\mu$ of $w$ lies in
+$\E(P_w\mid z)=S(z)/p(z)$ (in that node $\Gamma$ is first split into pure components; given $z$, the mean of $P_w$ is the same, and only this mean is used below). By its Eq.~(bolp-mean) the law $\mu$ of $w$ lies in
 $\mathcal M(\rho)$ and $\E\operatorname{dist}(P_w,P_z)^2=\theta_N$.
 
 \step{2}{2} With $\chi=\Tr(P_wP_z)\in[0,1]$, $\ \E[f(z)\,\chi]=(1-\theta_N)\Tr(T_N(f)\Gamma)$.
@@ -267,6 +271,8 @@ $\norm{B_Nf-f}_\infty\le a_k\kappa$ and
  -a_k\kappa\ \le\ \roof_f(\rho)-L_N^T(f;\rho)\ \le\
  \Big(a_k+\min\Big\{2,\ 2k(k-1)\theta_N+\frac{4rk(k-1)}{N-1}\Big\}\Big)\kappa .
 \end{equation}
+By \texttt{bo-lastparticle-sharp}, Statement~4, the second minimum may be replaced by
+$\min\{2,(2+\sqrt2)(r-1)k/N\}$, which is linear in $k$.
 For $k=1$ the first bound is sharp as $N\to\infty$: for $W=\operatorname{diag}(1,-1,\dots,-1)$ the
 largest $\abs{\Tr(T_N(y_W)\Gamma)-\Tr(H_N\Gamma)}$ is $2(r-1)/(N+r)$, while $a_1\kappa=a_1$ has the
 leading term $2(r-1)/N$.
@@ -316,8 +322,7 @@ $\rho_\delta=(1-\delta)Q_0+\delta I_V/r$. Then, with $U\sim\mathrm{Beta}(N+1,r-1
 \]
 which is the $\varepsilon_N$ of $f_+$ (here $G$ is Euler's gamma function; at $r=2$ the value is
 $2^{N+1}(N+1)!/(3\cdot5\cdots(2N+3))$). So the
-lower bound $-\varepsilon_N$, which holds for every $N\ge1$ by Statement~1 (the full
-\eqref{eq:bot-twosided} needs $N\ge2$), cannot be improved for any $r$ and any $N\ge1$, and
+lower bound $-\varepsilon_N$, which holds for every $N\ge1$ by Statement~1 (\eqref{eq:bot-twosided} is stated for $N\ge2$, the range of \texttt{bo-lastparticle}), cannot be improved for any $r$ and any $N\ge1$, and
 the upper bound $b_N=\theta_N+\sqrt{\theta_N}$ of $f_-$ is attained up to a factor tending
 to $G(r-\frac12)/(G(r-1)\sqrt{r-1})$ as $N\to\infty$ ($\sqrt\pi/2\approx0.886$ at
 $r=2$, tending to one as $r$ grows).
@@ -407,7 +412,8 @@ $\Pr(X\ge m+2)+\Pr(X\ge m+1)=2\Pr(X'\ge m+1)+q\Pr(X'=m)-\bar q\Pr(X'=m+1)$, and 
 cancel because $\Pr(X'=m)\,q=\binom{2m+1}m(q\bar q)^{m+1}=\Pr(X'=m+1)\,\bar q$.
 \step{1}{4} The bounds.
 \pf $a_m=\binom{2m}m4^{-m}=\prod_{i=1}^m\frac{2i-1}{2i}$, and $c_m=a_m\frac{2m+1}{2(m+1)}$. From
-$(2i-1)^2\ge(2i-2)2i$ and $(2i-1)^2\le(2i-1)(2i+1)$ the products telescope to
+$(2i-1)^2\ge(2i-2)2i$ for $i\ge2$ (keeping the factor $\frac14$ at $i=1$) and
+$(2i)^2\ge(2i-1)(2i+1)$ for $i\ge1$, the products telescope to
 $\frac1{4m}\le a_m^2\le\frac1{2m+1}$. Hence $c_m\ge\frac{2m+1}{4(m+1)\sqrt m}\ge\frac3{8\sqrt m}$ and
 $c_m\le\frac{\sqrt{2m+1}}{2(m+1)}\le\frac1{\sqrt{2m}}$ for $m\ge1$.
 \qedstep{1} \pf Steps $\langle1\rangle1$--$\langle1\rangle4$, with $\roof_{\abs{y_Z}}(I/2)=0$ by the
@@ -492,11 +498,9 @@ rising towards $\sqrt\pi/2$.
 needs the cost on the whole sphere: a cost given only on the circle fixes just one number per
 diagonal of an $N$-particle operator in the circular basis (\texttt{rb-bosons}, Statement~3). For a
 cost on the sphere the sandwich at a rebit target is the qubit one ($r=2$): the blurred state has
-Bloch number $Nm/(N+2)$, and the roofs are qubit roofs. For a linear cost
+Bloch number $Nm/(N+2)$, and the roofs are qubit roofs, equal to rebit roofs for the extension chosen below. For a linear cost
 $y_W$, $W=aI+(\operatorname{Re}b)Z+(\operatorname{Im}b)X$, Statement~4(i) reads
-$L_N^T(y_W;\rho)-\roof_{y_W}(\rho)=-2\operatorname{Re}(\bar b\,m)/(N+2)$, of either sign as $b$
-turns, and zero only at the centre. The circle separates the two halves of the sandwich (this
-reading is ours, not reviewed separately).
+$L_N^T(y_W;\rho)-\roof_{y_W}(\rho)=-2\operatorname{Re}(\bar b\,m)/(N+2)$, of either sign as $b$ turns, and zero for every $b$ only at the centre. The two halves of the sandwich behave differently on the circle.
 
 \emph{Blurring the cost has an exact circle form.} The lift of a real ensemble $\mu$ is
 $\Gamma_N[\mu]=D_a\,\mathbb T_N(c)\,D_a^\dagger$ with $c$ the Fourier coefficients of $\mu$
@@ -513,20 +517,39 @@ $(N+1)\times(N+1)$ Toeplitz matrix:
 \]
 Here the two meanings of ``Toeplitz'' meet.
 
-\emph{Blurring the state has no circle form for $N\ge2$.} Real condensates do not make a
+\emph{Blurring the state: choose the right cost on the sphere.} Real condensates do not make a
 measurement: for every positive measure $\mu$ on the circle,
 $\int\ket{\theta;N}\bra{\theta;N}\dd\mu=D_a\mathbb T_N(c)D_a^\dagger$ (\texttt{rb-bosons},
 Statement~1, without the normalisation $c_0=1$), and this is a multiple of $I$ only if
 $\mathbb T_N(c)$ is a multiple of $D_a^{-2}=\operatorname{diag}(1/b_{N,j})$, which is constant
 along its diagonal only for $N\le1$. (For the uniform measure the average is
-$\operatorname{diag}(b_{N,j})$; \texttt{runs/bo-toeplitz/check-exact.txt}.) So a real bosonic
-state measured with condensates gives rays off the circle, and the left side of the sandwich bounds
-a qubit roof at $Nm/(N+2)$, not the rebit roof. The same holds for the constructive upper side of
-Statement~2: last-particle rounding leaves the circle, and for the real state
-$\frac12\big((\ket+\bra+)^{\otimes N}+(\ket-\bra-)^{\otimes N}\big)$ with marginal $I/2$ every law on
-the circle has two-particle trace distance at least one from it (\texttt{rb-bosons},
-Statement~8). So for a rebit target Statement~2 brackets the qubit roof $\roof_f(\rho)$, which can
-lie strictly below the rebit roof (\texttt{rb-real}, Statement~1).
+$\operatorname{diag}(b_{N,j})$; \texttt{runs/bo-toeplitz/check-exact.txt}.) So a real bosonic state
+is measured with all condensates, the outcomes leave the circle, and for a general cost on the
+sphere Statements~1 and~2 speak of the qubit roof, which can lie strictly below the rebit roof
+(\texttt{rb-real}, Statement~1). One extension of the cost removes the difference. Let $f$ be any
+continuous cost on the circle. To a ray with Bloch vector $(n_x,n_y,n_z)$ assign $u=n_z+\ii n_x$ and
+the law $\pi_u$ on the circle with density $(1-\abs u^2)/\abs{e^{\ii\theta}-u}^2$ against
+$\dd\theta/2\pi$ (the point mass at $u$ if $\abs u=1$); its Bloch number is $u$. Put
+$F=\int f\,\dd\pi_u$, the harmonic extension of \texttt{rb-bosons}. Then $F=f$ on the circle and
+$\osc F=\osc f$; $F$ is continuous, also at the circle, because the mean of
+$\abs{e^{\ii\theta}-e^{\ii\varphi}}^2$ under $\pi_u$ is $2-2\operatorname{Re}(u\,e^{-\ii\varphi})$, which
+tends to zero as $u\to e^{\ii\varphi}$. Replacing each ray of a sphere law of mean $\rho$ by its
+$\pi_u$ gives a circle law with Bloch number $m$ and the same cost, so
+$\roof_F(\rho)=\roof^{\R}_f(m)$ (\texttt{rb-bosons}, Statement~8, step $\langle1\rangle3$). For
+$\abs m<1$, Statements~1 and~2 with $r=2$ therefore read
+\[
+ \begin{gathered}
+ \roof^{\R}_f\Big(\frac{Nm}{N+2}\Big)\ \le\ L_N^T(F;\rho)\ \le\ \roof^{\R}_f(m)+\varepsilon_N
+ \qquad(N\ge1),\\
+ \roof^{\R}_f(m)\ \le\ L_N^T(F;\rho)+\frac{\osc f}{N+1}+\hat m_F\Big(\frac1{N+1}\Big)
+ \qquad(N\ge2),
+ \end{gathered}
+\]
+with $\varepsilon_N$ and $\hat m_F$ formed from a modulus of $F$ on the sphere. This bounds the cost,
+not the state: last-particle rounding still leaves the circle. With
+$\ket\pm=(\ket0\pm\ii\ket1)/\sqrt2$, the eigenvectors of $Y$ (not of $X$), the real state
+$\frac12\big((\ket+\bra+)^{\otimes N}+(\ket-\bra-)^{\otimes N}\big)$ has marginal $I/2$, and every law on
+the circle with this mean has a two-particle marginal at trace norm at least one from it (\texttt{rb-bosons}, Statement~8).
 
 \paragraph{On the sphere.} The qubit is this node's own check ($r=2$): $\theta_N=1/(N+1)$, the
 blurred state has Bloch vector $N\mathbf r/(N+2)$, the overlap of step $\langle1\rangle5$ has law
