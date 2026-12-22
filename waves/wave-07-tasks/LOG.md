@@ -25,3 +25,4 @@ All delegates: Claude Opus 5.6 through `delegate_task`, shared checkout.
 | 09:46 | review `bo-toeplitz` r2 (final; same reviewer) | high | running | |
 | 09:46 | author: `al-copies`, ruling on the synthetic spectra, default run | high | running | |
 | 09:47 | review `al-entropic` r2 (final; same reviewer) | high | running | |
+| 09:47 | author: `qb-cooling` (stays draft) | high | running | |
