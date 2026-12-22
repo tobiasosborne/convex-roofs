@@ -63,7 +63,7 @@ Assume \usehyp{H1}--\usehyp{H2}.
   0\ \le\ \roof_f(\rho)-L_N^{\rm pol}(f;\rho)\ \le\ \xi_{N,k}\,\fdfspr_k(f)
    \ \le\ \Big(1+\tfrac1{\sqrt2}\Big)\frac{(r-1)\,k}{N}\,\fdfspr_k(f).
  \end{equation}
- For $k=2$ and $N\ge2$ there is a second bound, no larger than the first as soon as $N-1\ge\frac12\sqrt{r-1}$:
+ For $k=2$ and $N\ge2$ there is a second bound; its last expression is at most $\xi_{N,2}\,\fdfspr_2(f)$ as soon as $N-1\ge\frac12\sqrt{r-1}$:
  \begin{equation}\label{eq:fdfield-two}
   \roof_f(\rho)-L_N^{\rm pol}(f;\rho)\ \le\ \frac{t(K_2)}{N-1}\ \le\ \frac{\sqrt{r-1}}{2(N-1)}\,\fdfspr_2(f).
  \end{equation}
@@ -77,7 +77,7 @@ Assume \usehyp{H1}--\usehyp{H2}.
 \end{statement}
 
 \paragraph{At the edges.} At $r=1$ or $k=1$, $\xi_{N,k}=0$ and the level is the roof at every $N$. At $N=k\ge2$, $r\ge2$ the
-simple bound in \eqref{eq:fdfield-gap} says no more than that the shortfall is at most the spread. For large $N$,
+simple coefficient in \eqref{eq:fdfield-gap} is larger than $1$, and what remains is that the shortfall is at most the spread. For large $N$,
 $N\xi_{N,k}\to(r-1)\big(k-1+\sqrt{k(k-1)/2}\big)$; at $r=k=2$, $\xi_{N,2}=2/(N+1)$ for $N\ge3$. If $\rho$ is regarded as a state of
 a space $V'\supset V$, the level and the roof do not change, because a bosonic state of density $\rho$ lives on $\Sym^NV$. Compute $r$, the spread and the
 fields on $V$: on $V'$ the spread can be larger and a best field in \eqref{eq:fdfield-dual} need not exist (\texttt{bo-lift}, after Statement~3).
@@ -124,7 +124,9 @@ field $W_*$ exists by \texttt{rf-duality}, Statement~3, and loses $e(W_*)-\lambd
 \step{1}{5} The inequality \eqref{eq:fdfield-two}.
 \pf \texttt{bo-twobody}, Statement~2, for $N\ge2$. Its last factor is the least operator norm of $K_2-\frac12\dG(W)$ over fields. Adding $cI$ to $W$ subtracts
 $c$ from this operator, so the least norm is half the least spread, $\frac12\fdfspr_2(f)$. For the field $W_*$ alone, use step
-$\langle1\rangle2$ of its proof at fixed density.
+$\langle1\rangle2$ of its proof at fixed density. For the comparison put $a=\sqrt{r-1}$ and $n=N-1$; at $a=0$ both sides vanish. If
+$1\le a\le2n$, then $N\le2n\le2an$ and $a^2\le2an$, so $N+a^2\le4an$, that is $\frac a{2n}\le\frac{2a^2}{N+a^2}=2\theta_N$. Also
+$\frac a{2n}\le1$, and $\xi_{N,2}\ge\min\{1,2\theta_N\}$.
 
 \step{1}{6} Part (c).
 \pf The values are \texttt{bo-gap}, the statement ``The gap at both parities''. Both bounds are attained by \texttt{bo-twobody}, Statement~2: here
@@ -135,7 +137,9 @@ $t(Z\otimes Z)=1$, so \eqref{eq:fdfield-two} gives $\fdfspr_2(f)\ge2$, and $Z\ot
 $\xi_{N,k}=0$. For $N\to\infty$, $D_{N-k}/D_N=\prod_{j=1}^{r-1}(1-k/(N+j))=1-(r-1)k/N+O(N^{-2})$, so
 $1/m-1=O(N^{-2})$, while $N\theta_N\to r-1$. The case $r=k=2$ is in the remark cited in step $\langle1\rangle2$. For $V'\supset V$: a
 state of density $\rho$ gives each particle probability zero to be outside $V$ (\texttt{rf-duality}, Statement~1(b), as used in \texttt{bo-lift}
-after Statement~3).
+after Statement~3). The spread and $t(K_2)$ do not grow when $K_k$ is compressed to $V$: compress a best field of $V'$ with it, and the
+eigenvalues of a compression lie between the extreme ones; for $z\in V$ the coefficient matrix of the doubly orthogonal part of
+$K_2(z\otimes z)$ on $V$ is a compression of the one on $V'$, and its singular values do not sum to more.
 \qedstep{1} \pf Steps $\langle1\rangle1$ and $\langle1\rangle4$--$\langle1\rangle7$.
 \end{proof}
 
@@ -143,22 +147,25 @@ after Statement~3).
 Assume \usehyp{H1}, let $f$ be a real continuous cost on the pure states of $V$, and
 $\norm f_\infty=\max_P\abs{f(P)}$.
 \begin{enumerate}
-\item[(i)] For every polynomial cost $p$ of degree at most $k\le N$,
+\item[(i)] For every polynomial cost $p$ of degree at most $k$ and every $N\ge k$,
  \[
-  -\norm{f-p}_\infty\ \le\ \roof_f(\rho)-L_N^{\rm pol}(p;\rho)\ \le\ \norm{f-p}_\infty+\xi_{N,k}\,\fdfspr_k(p),
+  -\norm{f-p}_\infty\ \le\ \roof_f(\rho)-L_N^{\rm pol}(p;\rho)\ \le\ \norm{f-p}_\infty+\xi_{N,k}\,\fdfspr_k(p).
  \]
- and $p$ can be chosen with $\norm{f-p}_\infty$ as small as desired. If $0\le f-p\le\delta$ on all pure states, then
+ For every $\varepsilon>0$ there are a $k$ and a $p$ of degree at most $k$ with $\norm{f-p}_\infty<\varepsilon$; at a fixed degree the error
+ need not be small. If $0\le f-p\le\delta$ on all pure states, then
  $0\le\roof_f(\rho)-L_N^{\rm pol}(p;\rho)\le\delta+\xi_{N,k}\,\fdfspr_k(p)$.
 \item[(ii)] One choice needs no search. Let $T_N(f)=D_N\int f(P)P^{\otimes N}\dd\nu(P)$, with $\nu$ the uniform law on pure states. It
- is the Hamiltonian of a polynomial cost of degree at most $N$, namely $f$ averaged over a cap of radius about $N^{-1/2}$. Its level
+ is the Hamiltonian of a polynomial cost of degree at most $N$. Its value at $Q$ is the average of $f$ with the probability density
+ $D_N(\Tr PQ)^N$ in $P$, whose root mean square distance from $Q$ is $\sqrt{(r-1)/(N+r)}$. Its level
  $L_N^T(f;\rho)=\min_{\Gamma^{(1)}=\rho}\Tr(T_N(f)\Gamma)$ satisfies, for $N\ge2$,
  \[
   \abs{\roof_f(\rho)-L_N^T(f;\rho)}\le\hat m_f(\theta_N)+\theta_N\osc f\ \longrightarrow\ 0,
   \qquad\text{and}\qquad \le\operatorname{Lip}(f)\sqrt{\theta_N}+\theta_N\osc f
  \]
- if $\abs{f(P)-f(Q)}\le\operatorname{Lip}(f)\operatorname{dist}(P,Q)$, $\operatorname{dist}(P,Q)=\frac12\norm{P-Q}_1$. Here $\hat m_f(t)$ is the largest mean of $m_f(d)$ over random
+ if $\abs{f(P)-f(Q)}\le\operatorname{Lip}(f)\operatorname{dist}(P,Q)$, $\operatorname{dist}(P,Q)=\frac12\norm{P-Q}_1$. Here $\hat m_f(t)$ is the supremum of the mean of $m_f(d)$ over random
  $d\in[0,1]$ with $\E d^2\le t$, and $m_f$ is a modulus of continuity of $f$: a nondecreasing function on $[0,1]$, tending to $0$ at $0$,
- with $\abs{f(P)-f(Q)}\le m_f(\operatorname{dist}(P,Q))$. This level can lie on either side of the roof.
+ with $\abs{f(P)-f(Q)}\le m_f(\operatorname{dist}(P,Q))$. If $\rho\ne I_V/r$, this level lies above the roof for some costs and below it
+ for others; at $\rho=I_V/r$ it is never below.
 \item[(iii)] Let $V\subseteq A\otimes B$, $f(P)=S(\Tr_BP)$, the entropy of entanglement in bits, so that $\roof_f=\EF$, the entanglement of formation. Put
  $s=\min(d_A,d_B)$. When $V$ contains a product vector and an entangled one, $f$ is not a polynomial cost, so some approximation is
  needed. Three Hamiltonians give three proved rates, none depending on the eigenvalues of $\rho$.
@@ -169,9 +176,11 @@ $\norm f_\infty=\max_P\abs{f(P)}$.
    0\le\EF(\rho)-L_N^{\rm pol}(S_L\circ\Tr_B;\rho)\le\frac{2(s-1)}{\ln N}+\frac{(8+4\sqrt2)(r-1)}{\ln2\,\sqrt N}.
   \]
  \item \emph{The averaged entropy} $T_N(f)$: for $N\ge2$, $\ \abs{\EF(\rho)-L_N^T(f;\rho)}\le3\sqrt{2s\,\theta_N}+\theta_N\log_2s$.
- \item \emph{The Schur yield} $M_N$ (on two pairs Alice asks whether her two halves are symmetric or antisymmetric under exchange. For $N$ pairs she measures in the same way which
-  irreducible representation of the permutations her $N$ halves are in. If its dimension is $f^\lambda$, she and Bob are left with a maximally
-  entangled state of $\log_2f^\lambda$ bits, and $M_N$ is the observable with value $N^{-1}\log_2f^\lambda$; \texttt{bo-schur}): its level
+ \item \emph{The Schur yield} $M_N$. The exchanges of Alice's $N$ halves act on her space as a sum of blocks, each one a tensor product of a
+  factor $[\lambda]$ on which they act without any invariant subspace other than zero and the whole, and a factor on which they do nothing. She measures the
+  type $\lambda$ and tells Bob, and both discard all but their factors $[\lambda]$. There they hold a maximally entangled state of
+  $\log_2f^\lambda$ bits, $f^\lambda=\dim[\lambda]$, and $M_N$ is the observable with value $N^{-1}\log_2f^\lambda$. (For $N=2$ the types are
+  symmetric and antisymmetric, $f^\lambda=1$ for both, and the yield is zero.) This is \texttt{bo-schur}, Statement~1. Its level
   $L_N^S(\rho)=\min_{\Gamma^{(1)}=\rho}\Tr(M_N\Gamma)$ satisfies $0\le\EF(\rho)-L_N^S(\rho)\le C\log_2N/N$ for $N\ge2$, with $C$ explicit in $d_A$ and the
   rank of $\Tr_A\rho$. This order is exact at every fixed entangled $\rho$.
  \end{itemize}
@@ -183,9 +192,10 @@ $\norm f_\infty=\max_P\abs{f(P)}$.
 \pf $\abs{\roof_f-\roof_p}\le\norm{f-p}_\infty$ (\texttt{rf-continuity}, first statement, the part without its H3); add
 \eqref{eq:fdfield-gap} for $p$. If $0\le f-p\le\delta$, integrating over any preparation gives $\roof_p\le\roof_f\le\roof_p+\delta$. The polynomials are uniformly dense by \texttt{fd-fock}, Corollary.
 \step{1}{2} Part (ii).
-\pf \texttt{bo-toeplitz}, Statement~2, Eqs.~(bot-twosided)--(bot-mhat), stated there for $r\ge2$; at $r=1$ both sides vanish. An operator on
+\pf \texttt{bo-toeplitz}, Statement~2, Eqs.~(bot-twosided)--(bot-mhat), stated there for $r\ge2$ and for a modulus of at most $\osc f$: apply it with $\min\{m_f,\osc f\}$, whose
+averaged modulus is no larger. At $r=1$ both sides vanish. An operator on
 $\Sym^NV$ is the Hamiltonian of its own condensate expectation (\texttt{fd-fock}, Lemma on finite symbols), here $B_Nf$ (\texttt{bo-toeplitz},
-Statement~1). Both signs occur by its Statement~4(i).
+Statement~1). The signs are its Statement~4(i).
 \step{1}{3} Part (iii), the cut series.
 \pf The entropy is no polynomial by \texttt{sh-series}, Statement~4. By its Statement~1, $0\le f-S_L\circ\Tr_B\le(s-1)/((L+1)\ln2)$, and by its
 Statement~2 the cost $S_L\circ\Tr_B$ has a representative on $\Sym^{L+1}V$ with spectrum in $[-\Xi_L,\Xi_L]$,
@@ -198,8 +208,8 @@ $\log_2s$. Use (ii). The Schur yield is \texttt{bo-rate}, Statement~1, with the 
 \qedstep{1} \pf Steps $\langle1\rangle1$--$\langle1\rangle4$.
 \end{proof}
 
-The first rate is slow because the only bound on the spread of the cut series proved for all $L$ grows like $2^L/L$. A bounded spread would
-give order $\sqrt{(r-1)/N}$; this is open (\texttt{sh-series}, ``What is not established''). The third does not come from (i): $M_N$ acts on all $N$ particles at once
+The first rate is slow because the only bound on the spread of the cut series proved for all $L$ grows like $2^L/L$. For $r\ge2$ a bounded spread would
+give order $\sqrt{(r-1)/N}$, with $L$ of order $\sqrt{N/(r-1)}$; this is open (\texttt{sh-series}, ``What is not established''). The third does not come from (i): $M_N$ acts on all $N$ particles at once
 (\texttt{bo-schur}, Statement~1), so $k=N$ there, and $\xi_{N,N}=1$ for $N\ge3$, $r\ge2$.
 
 \paragraph{On the circle.}
@@ -210,16 +220,16 @@ $\roof_f(\rho)$ for the roof over all preparations; the latter, and the spread, 
 choice of $K_k$; $\roof_f(\rho)\le\roof^{\R}_f(m)$.
 
 \emph{(a)} The mixtures of real condensates are exactly the matrices $D_a\mathbb T_N(c)D_a^\dagger$ with $\mathbb T_N(c)\succeq0$, $c_0=1$, where
-$D_a=\operatorname{diag}\big(2^{-N/2}\binom Nj^{1/2}\big)$ in the basis of $Y$ (\texttt{rb-bosons}, Statement~1). Their least energy is
+$D_a=\operatorname{diag}\big(2^{-N/2}\binom Nj^{1/2}\big)$ in the basis of $Y$, ordered by the number of bosons with $Y=1$ and with the phases of \texttt{rb-bosons}, H1 (its Statement~1). Their least energy is
 $\min\{\sum_\ell\hat f_\ell c_\ell:\mathbb T_k(c)\succeq0,\,c_0=1,\,c_1=m\}=\roof^{\R}_f(m)$ at every $N\ge k$ (its Statement~2; \texttt{rb-toeplitz}, Statement~3).
 
 \emph{(b)} The level drops the condition that the rescaled matrix be constant along its diagonals, and keeps
-positivity and the density (\texttt{rb-bosons}, Statement~2). With $r=2$,
+positivity and the density (\texttt{rb-bosons}, Statement~2). On the rim of the disc $\rho$ is pure and the level and both roofs agree. Inside, $r=2$ and
 \[
  0\le\roof_f(\rho)-L_N^{\rm pol}\le\min\{1,(1+1/\sqrt2)\,k/N\}\;\fdfspr_k(f),
 \]
 and the limit is the roof over \emph{all} preparations. It is the real roof when $K_k$ is the
-harmonic extension of $f$ (each $\cos\ell\theta$, $\sin\ell\theta$ becomes the real, imaginary part of $(n_z+\ii n_x)^\ell$ on the Bloch sphere) and for a square (\texttt{rb-bosons}, Statement~8), not for every $K_k$: $I-Y\otimes Y$ costs $1$ on the whole
+harmonic extension of $f$ (each $\cos\ell\theta$, $\sin\ell\theta$ becomes the real, imaginary part of $(n_z+\ii n_x)^\ell$ on the Bloch sphere), and when $f=(a\cos\theta+b\sin\theta)^2$ and the cost of $K_2$ is $(an_z+bn_x)^2$ on the sphere (\texttt{rb-bosons}, Statement~8). It is not the real roof for every $K_k$: $I-Y\otimes Y$ costs $1$ on the whole
 circle, but the two eigenvectors of $Y$, mixed evenly, have density $I/2$ and energy $0$ at every $N\ge2$ (after its Statement~3). For $\cos k\theta$,
 $k\ge2$, the harmonic extension has the representative $2^{k-1}(\ket+\bra-)^{\otimes k}+\text{h.c.}$, $Y\ket\pm=\pm\ket\pm$, with eigenvalues $\pm2^{k-1}$ and otherwise $0$, while the cost
 stays in $[-1,1]$. At $N=k$ its level at $m=0$ is $-2^{k-1}$ and the roof is $-1$. For $k\ge3$ the shortfall $2^{k-1}-1$ exceeds $\osc f=2$, so
@@ -227,41 +237,44 @@ stays in $[-1,1]$. At $N=k$ its level at $m=0$ is $-2^{k-1}$ and the roof is $-1
 
 \emph{(c)} For $\cos^2\theta$ with $K_2=Z\otimes Z$ the roof is $z^2$, the shortfall is at most $(1-z^2)/(N-1)$, and $N$ times the shortfall tends to
 $1-z^2$ at every interior point of the disc (Statement~6), so the order $1/N$ is right for this $K_2$. Another $K_2$ with the same cost on the circle,
-$Z\otimes Z+(1-z^2)Y\otimes Y$, has no shortfall at the given $m$ at any $N$ (Statement~7.1). At $m=0$ the
-minimiser, rescaled, is a checkerboard (Statement~4). For the entropy on the span of $\ket{00},\ket{11}$ the Schur levels satisfy
+$Z\otimes Z+(1-z^2)Y\otimes Y$, has no shortfall at the given $m$ at any $N$ (Statement~7.1). For $K_2=Z\otimes Z$ at $m=0$ the
+minimiser, rescaled, is a checkerboard for odd $N$, and for even $N$ it is nonzero only where both indices are even (Statement~4). For the entropy on the span of $\ket{00},\ket{11}$ the Schur levels satisfy
 $0\le\EF-L_N^S\le N^{-1}\log_2D$, $D=(\lfloor\frac N2\rfloor+1)(N+1-\lfloor\frac N2\rfloor)$ (\texttt{rb-formation}, Statement~3).
 
 \paragraph{Check (numerical).}
 The script \texttt{test/fd-field/check\_fd-field.py} (output in \texttt{runs/fd-field/}) takes $\cos^2\theta$ with $Z\otimes Z$ and the harmonic
-$\cos3\theta$, at two interior states and one pure state each, for $N\le12$. The least energy over condensate mixtures agrees with the roof
+$\cos3\theta$, at two interior states and one pure state each, for $N\le12$. The least energy over condensate mixtures agrees with the roof over real preparations
 within $10^{-7}$ at every $N$. The levels do not decrease and obey the bounds. The solver called 55 of the 84 programmes inaccurate, so each level is also bounded from below by
 \eqref{eq:fdfield-dual} at an explicit field; the two agree within $2.1\times10^{-8}$. At $m=0$, $N=12$ both shortfalls are
 $0.09091$. For the square \eqref{eq:fdfield-two} gives $0.09091$ and \eqref{eq:fdfield-gap} gives $0.30769$; for the cubic \eqref{eq:fdfield-gap} gives $2.29665$.
 
 \begin{remark}[Closest prior results]
 As named in the cited nodes, which make the comparisons; the sources were not reopened for this node. Part (a): T\'oth, Moroder and G\"uhne (2015),
-Eq.~(10). Convergence for a polynomial cost, without a rate and with positive partial transposes added: van Cleemput, G\"uhne and Rico (arXiv:2610.37785), Result~1. The
+Eq.~(10). Convergence for a polynomial in the eigenvalues of the reduced state, without a rate and with positive partial transposes added: van Cleemput, G\"uhne and Rico (arXiv:2610.37785), Result~1. The
 variance, with an error of order $1/N$: T\'oth and Pitrik (arXiv:2605.03022v3), Eqs.~(S74)--(S77). Two modes and one quadratic cost, with the even case of (c):
 Benavides-Riveros, Wolff, Marques and Schilling (2020), Eqs.~(B9)--(B11). The constant in \eqref{eq:fdfield-two} without the density constraint: Jeronimo, Wu and Xu
 (arXiv:2608.02590), Prop.~3.5. The measurement behind the rounding: Chiribella (2010), Thm.~3, a quantum de~Finetti theorem. The classical counterpart: Cotar, Friesecke and Pass
 (arXiv:1307.6540), Theorems~1.2 and~2.6. For $k\ge3$ the closest result is Jeronimo, Wu and Xu, Theorem~4.1, Eq.~(4.1): the state of $k$ out of $N$ bosons is within
 $4k\sqrt{r-1}/N$, in half the trace norm, of a mixture of condensates whose mean is not prescribed. In a given field $W$ this yields
 $e(W)-\lambda_{\rm low}(G_N(W))\le\frac{4k\sqrt{r-1}}N(\lambda_{\max}-\lambda_{\rm low})(K_k-\dG(W)/k)$, with a better power of $r$ than step
-$\langle1\rangle3$. Because the mean is free, the spread there is that of $K_k$ minus the given field, which at the optimal field can grow like
-$\osc f/\lambda_{\min}$ (\texttt{rf-duality}, Statement~3(d)). The exact mean in step $\langle1\rangle2$ is what allows the least spread over all
+$\langle1\rangle3$. Because the mean is free, the spread there is that of $K_k$ minus the given field. At the optimal field the
+bound we have on it, $(\lambda_{\max}-\lambda_{\rm low})(K_k)+\osc f/\lambda_{\min}$, contains the least eigenvalue of $\rho$ (\texttt{rf-duality}, Statement~3(d)). The exact mean in step $\langle1\rangle2$ is what allows the least spread over all
 fields, with no eigenvalue of $\rho$. Navascu\'es, Owari and Plenio (arXiv:0906.2731), Theorem~2, keep the state of one of two parties exactly and change that of the other. In Berta,
 Borderi, Fawzi and Scholz (arXiv:1810.12197), Theorem~2.3, a linear constraint holds for every member of the mixture, which is a different condition.
-If the $N$-boson state also has positive partial transpose across every cut, Zeiss and Berta (arXiv:2612.25029), Corollary~3, state an error of order $N^{-4}$
-for two particles, again with the mean not prescribed. In partial searches, by the cited nodes and again on 2026-12-22, we did not find
-\eqref{eq:fdfield-gap}, at fixed density, for $k\ge3$. This
+Two results need the partial transpose. (Transpose the matrix indices of some of the
+particles in a product basis; the state is assumed to stay positive.) If this holds for one set of $\lfloor N/2\rfloor$ particles, Zeiss (preprint hexagon:2612.03079v2, 20 December
+2026), Theorem~4, gives one mixture of condensates that has the one-body density exactly and is within $C_rk(k-1)/N^4$ in trace norm for all $k\le N$ at once. With step
+$\langle1\rangle4$ this bounds the shortfall of the level restricted to such states by $\frac12C_r\frac{k(k-1)}{N^4}\fdfspr_k(f)$. If it holds for every set, Zeiss and Berta (arXiv:2612.25029), Corollary~3,
+find for two particles, the mean not prescribed, a worst error zero at $r=2$ and of order $N^{-4}$ at each fixed $r\ge3$. The levels here are over all bosonic states, where the order $1/N$
+cannot be improved, by part (c). For all bosonic states we did not find \eqref{eq:fdfield-gap}, at fixed density, for $k\ge3$ in the sources we read (searched last on 2026-12-22). This
 node adds only the assembly.
 \end{remark}
 
 \begin{remark}[What is not established]
 The best constant in \eqref{eq:fdfield-gap}, in particular whether $r-1$ can be replaced by a multiple of $\sqrt{r-1}$ for $k\ge3$, as it can when the density is not
-prescribed; whether $\sqrt{r-1}$ in \eqref{eq:fdfield-two} is attained for $r\ge3$ (\texttt{bo-twobody}); an error of order $1/N$ for
-smooth costs that are not polynomials (\texttt{bo-toeplitz}). The form \eqref{eq:fdfield-xi} rests on a remark of \texttt{bo-lastparticle-sharp} written in answer to its
-review and re-derived in \texttt{reviews/fd-field.md} by one model only, Claude Opus~5.6; the last bound in \eqref{eq:fdfield-gap} rests on the reviewed statement alone.
+prescribed; whether $\sqrt{r-1}$ in \eqref{eq:fdfield-two} is attained for $r\ge3$ (\texttt{bo-twobody}); an error of order $1/N$ for the levels $L_N^T$ of
+smooth costs that are not polynomials (\texttt{bo-toeplitz}). The finer constant \eqref{eq:fdfield-xi} is the remark ``The bound before simplification''
+of \texttt{bo-lastparticle-sharp}; the last bound in \eqref{eq:fdfield-gap} is its Statement~4.
 \end{remark}
 
 \begin{remark}[Is this the natural form?]
