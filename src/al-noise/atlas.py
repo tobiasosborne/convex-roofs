@@ -1,9 +1,9 @@
 """An atlas on a small subspace gives a field on the WHOLE physical space.
-One certified Schmidt test at each center, followed by a k by k Schur complement.
+One validated Schmidt test at each center, followed by a k by k Schur complement.
 """
 import sys,time,json,math
 import numpy as np
-from noise_data import OUT,ROOT,save,cols,signal,iv,low,high,norm,gamma,defect,mean,comp_means
+from noise_data import OUT,ROOT,save,save_field,cols,signal,iv,low,high,norm,gamma,defect,mean,comp_means
 from direct import spectral_models,log2_enclosed
 from directions import Tables
 
@@ -104,6 +104,7 @@ def run(k,c,m,steps=None):
         for local in (False,True):
             x=max(opts,key=lambda x:x[int(local)])
             rows.append(dict(local=local,noise=noise,L=x[int(local)],h0=x[3],scale=x[4],shift=x[5],pad=x[6]))
+    save_field(f"logical-atlas-{k}-{c}-{m}.npz",V=v,W=W,C=qc,P=P,sv=sv)
     save(f"atlas-{k}-{c}-{m}.json",dict(rows=rows,rank=k,c=c,m=m,centers=len(z),seconds=time.perf_counter()-start))
     print(k,c,m,[(a["local"],a["noise"],round(a["L"],4)) for a in rows],flush=True)
 if __name__=="__main__":

@@ -1,0 +1,18 @@
+{
+  "case": "field8",
+  "seed": 77,
+  "rows": [
+    {
+      "noise": 0.01,
+      "local": false,
+      "smallest_value_found": 0.03559313099235506,
+      "starts": 44
+    },
+    {
+      "noise": 0.2,
+      "local": true,
+      "smallest_value_found": 0.03559312884219423,
+      "starts": 44
+    }
+  ]
+}

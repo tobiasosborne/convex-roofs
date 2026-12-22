@@ -1,0 +1,12 @@
+{
+  "case": "thermal90",
+  "seed": 77,
+  "rows": [
+    {
+      "noise": null,
+      "local": null,
+      "smallest_value_found": 0.04490556342429164,
+      "starts": 40
+    }
+  ]
+}

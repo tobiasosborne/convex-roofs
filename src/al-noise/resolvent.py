@@ -1,4 +1,4 @@
-"""A polynomial matrix upper certificate for a low-rank full-space field.
+"""A validated polynomial matrix ceiling for a low-rank full-space field.
 The small polynomial lives on the field factor's columns, not on the ambient state.
 """
 import math,time

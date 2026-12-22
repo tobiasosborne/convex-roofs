@@ -1,8 +1,8 @@
-"""Lobatto odd degree on a compressed spectrum, with a certified truncation charge."""
+"""Lobatto odd degree on a compressed spectrum, with a proved truncation charge."""
 import json,sys,time,math
 import numpy as np
 from scipy.linalg import solve_sylvester
-from noise_data import ROOT,OUT,save,cols,entropy_law,iv,low,high,norm,gamma,defect,signal
+from noise_data import ROOT,OUT,save,save_field,cols,entropy_law,iv,low,high,norm,gamma,defect,signal
 from cubic import ceiling
 from operators import moment,lift,spectral_floor
 from nodes import radau
@@ -20,7 +20,7 @@ def odd_coeff(B,nodes):
     ans=iv.lu_solve(iv.matrix(M),iv.matrix(rhs))
     return np.array([low(ans[i]) for i in range(n)])
 
-def project_price(v,rho,z,m,degree,N,steps,basis_error,band=False):
+def project_price(v,rho,z,m,degree,N,steps,basis_error,band=False,keep=None):
     """rho is the nominal normalized logical density, in v coordinates."""
     start=time.perf_counter();D,k=v.shape;d=int(np.sqrt(D))
     amplitude=(z@v.T).reshape(-1,d,d);U,sv,Vh=np.linalg.svd(amplitude)
@@ -84,6 +84,7 @@ def project_price(v,rho,z,m,degree,N,steps,basis_error,band=False):
         bound['lo']=max([bound['lo']]+[r['lower'] for r in band_rows])
     L=np.vdot(rho,w).real+bound['lo']-(3.1*np.sqrt(d)+3*norm(w)+2)*basis_error-gamma(32*k*k+128)*(1+norm(rho)*norm(w))
     loss=float(np.sum(m[:,None]*(-p*np.log2(np.maximum(p,1e-300))-phi)))
+    if keep is not None:keep['W']=w
     return dict(rank=k,N=N,degree=degree,side=len(op),L=L,atom_loss=loss,seconds=time.perf_counter()-start,
                 nodes=nodes.tolist(),B=B,bands=band_rows,shift=bound['lo'])
 def cold_laws(k,degree,N,steps,band=0):
@@ -100,7 +101,7 @@ def cold_laws(k,degree,N,steps,band=0):
     print('cheap',k,degree,N,row['L'],row['seconds'],flush=True)
 def thermal(task):
     start=time.perf_counter();rec=np.load(OUT/'thermal-model.npz');h=rec['energies'];v=rec['frame'];D=len(v);d=int(np.sqrt(D))
-    vd=defect(v);old=json.loads((OUT/'thermal.json').read_text())['rows'];rows=[]
+    vd=defect(v);old=json.loads((OUT/'thermal.json').read_text())['rows'];rows=[];fields={}
     for k,j,n in task:
         for row in old[:4]:
             p,sq,sqe,_=probabilities(h,row['beta'])
@@ -109,13 +110,15 @@ def thermal(task):
             if mass<.1:continue
             R=np.diag(pk);a=v[:,:k]*np.sqrt(pk);f=mix(a,24);y=np.sqrt(pk)[:,None]*f
             m=np.sum(abs(y)**2,axis=0);z=(y/np.sqrt(m)).T
-            rec=project_price(v[:,:k],R,z,m,j,n,6,vd+1e-12+4*sqe/mass)
+            kept={};rec=project_price(v[:,:k],R,z,m,j,n,6,vd+1e-12+4*sqe/mass,keep=kept)
+            fields[f"W-{row['target']}-{k}-{j}-{n}"]=kept['W']
             # Semiconvexity, with a simple variance bound (useful for t tiny).
             C=high(2/iv.ln(2)*iv.sqrt(iv.ln(d)**2+4/iv.exp(2)))
             charge=high(C*(iv.sqrt(t)+(iv.pi/2-1)*t))
             L=low((1-ratio)*rec['L']-charge)
             rec.update(target=row['target'],tail=t,truncation_charge=charge,full_L=L)
             rows.append(rec);print('thermal',k,row['target'],t,L,flush=True)
+        save_field('logical-thermal-truncation.npz',**fields)
         save('thermal-truncation.json',dict(rows=rows,seconds=time.perf_counter()-start))
 if __name__=='__main__':
     if sys.argv[1]=='thermal':thermal([tuple(map(int,x.split(':'))) for x in sys.argv[2:]])

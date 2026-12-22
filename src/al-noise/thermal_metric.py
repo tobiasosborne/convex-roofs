@@ -1,14 +1,14 @@
-"""Use the actual Gibbs tail and its dominant support marginal in the transverse charge."""
+"""The thermal form (c) of Statement 4: price the remainder E on the actual Gibbs tail, and let a logical
+multiplier K use the fixed mean of the dominant block. Command: src/al-noise/thermal_metric.py <thermal coherent record>.json"""
 import json,sys,time,numpy as np
-from noise_data import OUT,save,iv,low,high,norm,gamma,defect,mm
-from coherent import transverse
+from noise_data import OUT,save,save_field,iv,low,high,norm,gamma,defect,mm
+from coherent import transverse,fitted_field
 from thermal import probabilities,mix
 from feature_metric import gram_symbol
 from operators import lift,spectral_floor
 from polynomial_price import occupations
 from moment_caps import weights
 from refit import optimize,field_matrix,remove_indices
-from scipy.linalg import solve_sylvester
 
 def powers(z,occ):return np.prod(z[:,None,:]**np.array(occ)[None,:,:],axis=2)*weights(occ)
 def run(file):
@@ -17,14 +17,12 @@ def run(file):
     target=float(file.split('-')[1]);row=next(q for q in json.loads((OUT/'thermal.json').read_text())['rows'] if q['target']==target)
     p,sq,se,_=probabilities(h,row['beta']);mu=sum(p[:k]);tail=sum(p[k:]);rho=np.diag(p[:k]/mu)
     b=v*(sq[:k]/np.linalg.norm(sq[:k]));y=b@mix(b,32)
-    mass=np.sum(abs(y)**2,axis=0);x=(y/np.sqrt(mass)).T;z=x@v.conj()
-    U,sv,Vh=np.linalg.svd(x.reshape(-1,20,20));gp=((U*(-sv*np.log2(np.maximum(sv*sv,1e-300)))[:,None,:])@Vh).reshape(len(x),-1)@v.conj()
-    S=(z.T*mass)@z.conj();rhs=(gp.T*mass)@z.conj();W=solve_sylvester(S,S,rhs+rhs.conj().T);W=(W+W.conj().T)/2
+    W,mass,z,_=fitted_field(v,y);S=(z.T*mass)@z.conj()
     mats,ers,L,ell=transverse(v,n);J=np.array(rec['fit']);M=sum(c*A for c,A in zip(J[1:],mats))
     Z,ze=mm(vv[:,k:].conj().T,M);me=sum(abs(c)*e for c,e in zip(J[1:],ers))+ze+defect(vv)*norm(M)
     w=(powers(z,occupations(k,n+1))[:,:,None]*powers(z,occupations(k,n))[:,None,:].conj()).reshape(len(z),-1)
     reg=1e-4;C0=Z@L;u=w@Z.T
-    C=((u.T*mass)@z.conj()+reg*C0)@np.linalg.inv(S+reg*np.eye(k));opts=[]
+    C=((u.T*mass)@z.conj()+reg*C0)@np.linalg.inv(S+reg*np.eye(k));opts=[];pieces=[]
     for blend in (0.,.75,1.):
         CC=blend*C+(1-blend)*C0;R=Z-CC@(L.T/ell)
         Rerr=me+gamma(64*(k+len(L))+128)*(1+norm(Z)+norm(CC)*norm(L)/ell)
@@ -45,10 +43,13 @@ def run(file):
             bound=-spectral_floor(base,er)['lo']-np.vdot(change,rho).real+1e-11*(1+norm(change))+4*se/mu*norm(change)
             cost=high(2*iv.sqrt(mu+1e-12)*(fbound*iv.sqrt(max(0.,bound))+ds))
             opts.append(dict(blend=blend,power=power,charge=cost,feature_bound=bound,residual=ds))
+            pieces.append(dict(C=CC,F=F,D=D,K=change))
     best=min(opts,key=lambda x:x['charge']);rows=[]
+    # C, F in the coordinates of the eigenvectors beyond the first k; K is k by k.
+    save_field('logical-metric-'+file[:-5]+'.npz',W=W,**pieces[opts.index(best)])
     for r in rec['rows']:
         # The nominal reference for T is the same literal V as in the priced
-        # scalar certificate, while the actual eigenvectors use the full polar.
+        # scalar inequality, while the actual eigenvectors use the full polar.
         e=r['logical_price']-2*defect(vv)*(1+norm(J*rec.get('top',1.)**np.arange(len(J)))+r['shift'])*2
         floor=low(iv.mpf(np.dot(p[:k],W.diagonal().real))+mu*e-r['shift']*tail-best['charge']
               -(gamma(64*len(p)+256)+4*se)*(1+norm(W)+abs(e)+r['shift'])-1e-10)

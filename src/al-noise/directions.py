@@ -1,7 +1,7 @@
 """Rigorous positive field pricing by covering only global maximizing directions."""
 import json,math,sys,time,itertools
 import numpy as np
-from noise_data import iv,low,high,norm,gamma,OUT,save,cols,signal,entropy_law,gradient_field,comp_means,mean
+from noise_data import iv,low,high,norm,gamma,OUT,save,save_field,cols,signal,entropy_law,gradient_field,comp_means,mean
 from direct import log2_enclosed
 from bounds import spec_error
 class Tables:
@@ -109,16 +109,18 @@ def chart(B,tab,budget,batch=192):
             boxes.extend([(i,y,hw,-b),(i,z,hw,-b)]);splits+=1
         push(boxes)
     return -heap[0][0],uid
-def direct(k,c,trans,shift,budget):
+def direct(k,c,trans,shift,budget,name=None):
     a,e,f=signal(k);B=gradient_field(a,f,c,trans);B/=np.linalg.norm(B,2)
     start=time.perf_counter();tab=Tables(shift)
     bound,count=cp2(B,tab,budget) if k==2 else chart(B,tab,budget)
     m=comp_means(B,a,e)
+    if name:save_field(f"logical-{name}.npz",B=B)
     return dict(k=k,c=c,trans=trans,shift=shift,budget=budget,cap=bound,count=count,seconds=time.perf_counter()-start,
                 endpoints=[dict(local=s,noise=p,L=low(iv.mpf(mean(m,p,s))/bound-shift)) for s in (False,True) for p in (0.,.01,.05,.2)])
 if __name__=="__main__":
     for case in sys.argv[1:]:
-        k,c,t,shift,budget=case.split(":");row=direct(int(k),float(c),float(t),float(shift),int(budget))
-        save("cover-"+case.replace(":","-")+".json",row)
+        k,c,t,shift,budget=case.split(":");name="cover-"+case.replace(":","-")
+        row=direct(int(k),float(c),float(t),float(shift),int(budget),name)
+        save(name+".json",row)
         print(case,row["cap"],[(x["noise"],round(x["L"],4)) for x in row["endpoints"][:4]],row["seconds"],flush=True)
 

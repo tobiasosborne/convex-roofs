@@ -1,0 +1,18 @@
+{
+  "case": "atlas2",
+  "seed": 77,
+  "rows": [
+    {
+      "noise": 0.01,
+      "local": false,
+      "smallest_value_found": 0.018689917565683167,
+      "starts": 38
+    },
+    {
+      "noise": 0.2,
+      "local": true,
+      "smallest_value_found": 0.059544100974722625,
+      "starts": 38
+    }
+  ]
+}

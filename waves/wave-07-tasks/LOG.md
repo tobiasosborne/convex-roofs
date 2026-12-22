@@ -15,7 +15,7 @@ All delegates: Claude Opus 5.6 through `delegate_task`, shared checkout.
 | 09:37 | review `qb-setup` and `qb-symmetry` r2 (final) | high | ACCEPT, ACCEPT (final) | both accepted; minors applied; 09:44 |
 | 09:37 | author: finish `qb-bosons` (level run of about 40 min approved, in parts) | high | delivered: draft complete, 40 tests | draft; r1 review sent; 09:55 |
 | 09:37 | author: `al-copies`, the safeguard (R2-M1) and the screened frontier run | high | half mended; second false claim found | draft; follow-up sent; 09:46 |
-| 09:37 | author: `al-noise`, revision after r1 | high | running | |
+| 09:37 | author: `al-noise`, revision after r1 | high | done; no end of the tables changed, 21 tests | draft; r2 sent; 09:57 |
 | 09:37 | review `al-race` r1 | high | running | |
 | 09:39 | review `sh-series`, then `an-fieldfit`, r1 | high | FIX NEEDED (two majors outside the proofs); ACCEPT | `an-fieldfit` accepted; `sh-series` revision sent; 09:49 |
 | 09:39 | finisher: `bo-rate` minors; `al-entropic` revision after r1 | high | both delivered | `bo-rate` finished; `al-entropic` r2 sent; 09:47 |
@@ -34,3 +34,4 @@ All delegates: Claude Opus 5.6 through `delegate_task`, shared checkout.
 | 09:53 | author: `bo-locc`, revision after r1 | high | running | |
 | 09:55 | review `qb-bosons` r1 | high | running | |
 | 09:56 | review `sh-series` r2 (final; same reviewer) | high | running | |
+| 09:57 | review `al-noise` r2 (final; fresh reviewer) | high | running | |

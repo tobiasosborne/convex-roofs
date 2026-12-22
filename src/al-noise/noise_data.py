@@ -10,6 +10,9 @@ from direct import spectral_models,log2_enclosed
 OUT=ROOT/"runs/al-noise"
 def save(name,value):
     (OUT/name).write_text(json.dumps(value,indent=2,allow_nan=False)+"\n")
+def save_field(name,**arrays):
+    """Keep the matrices behind a lower end, so that replay.py can price them without the search."""
+    np.savez_compressed(OUT/name,**arrays)
 def signal(r):
     g=fixture(r);a,e=prepare(g)
     file=ROOT/(f"runs/al-lower/caps-d20-r{r}.npz" if r in [2,3,4] else f"runs/al-copies/r{r}-law.npz")

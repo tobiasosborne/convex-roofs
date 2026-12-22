@@ -4,12 +4,22 @@ from math import comb,factorial,prod,sqrt
 import sys,time,json
 import numpy as np
 from scipy.optimize import linprog
-from noise_data import OUT,save,cols,signal,iv,low,high,norm,gamma,defect,comp_means,mean
+from noise_data import OUT,save,save_field,cols,signal,iv,low,high,norm,gamma,defect,comp_means,mean
 from atlas import field_means
 from resolvent import envelope,moments,highest
 from operators import spectral_floor
 from polynomial_price import occupations
 from refit import field_matrix,remove_indices
+
+def fitted_field(v,y):
+    """The logical field W fitted to the entropy gradients at the atoms y. A proposal: any
+    Hermitian W is allowed. Returns W, the atom weights, their logical rays and Schmidt weights."""
+    from scipy.linalg import solve_sylvester
+    d=int(np.sqrt(len(v)));m=np.sum(abs(y)**2,axis=0);x=(y/np.sqrt(m)).T;z=x@v.conj()
+    U,s,V=np.linalg.svd(x.reshape(-1,d,d));p=s*s
+    g=((U*(-s*np.log2(np.maximum(p,1e-300)))[:,None,:])@V).reshape(len(x),-1)@v.conj()
+    S=(z.T*m)@z.conj();rhs=(g.T*m)@z.conj();w=solve_sylvester(S,S,rhs+rhs.conj().T)
+    return (w+w.conj().T)/2,m,z,p
 
 def transverse(v,n):
     """Map coherent (n+1,n) monomials to (XX*)^j X, j=1..n."""
@@ -106,11 +116,7 @@ def run(k,n,degree,N,shifts,thermal_target=None,shrink=1.):
         p,sq,se,_=probabilities(h,row['beta']);a=vv*sq;ae=se+defect(vv)+gamma(32)*norm(a)
         v=vv[:,:k];b=v*(sq[:k]/np.linalg.norm(sq[:k]));y=b@mix(b,32)
     ve=defect(v)
-    m=np.sum(abs(y)**2,axis=0);x=(y/np.sqrt(m)).T;z=x@v.conj()
-    U,s,V=np.linalg.svd(x.reshape(-1,d,d));p=s*s
-    g=((U*(-s*np.log2(np.maximum(p,1e-300)))[:,None,:])@V).reshape(len(x),-1)@v.conj()
-    from scipy.linalg import solve_sylvester
-    S=(z.T*m)@z.conj();rhs=(g.T*m)@z.conj();w=solve_sylvester(S,S,rhs+rhs.conj().T);w=(w+w.conj().T)/2
+    w,m,z,p=fitted_field(v,y)
     pre=moments(v,degree,N);top=pre[0]
     occ=occupations(k,N);field=field_matrix(w,*remove_indices(occ),len(occ)).toarray()
     maps,ers,Lin,ell=transverse(v,n)
@@ -156,7 +162,9 @@ def run(k,n,degree,N,shifts,thermal_target=None,shrink=1.):
                 ans.append(dict(local=loc,noise=t,L=val,transverse=penalty,mass=occval))
         rows.append(dict(shift=shift,logical_price=e,branches=proof,endpoints=ans))
         print(k,n,shift,[round(q['L'],4) for q in ans[:4]],flush=True)
-    save((f'thermal-{thermal_target}-' if thermal_target is not None else '')+f'coherent-k{k}-s{n}-j{degree}-n{N}'+(f'-scale{shrink}' if shrink!=1 else '')+'.json',dict(rank=k,feature_order=n,N=N,degree=degree,shrink=shrink,fit=J.tolist(),feature_error=re,rows=rows,seconds=time.perf_counter()-start))
+    name=(f'thermal-{thermal_target}-' if thermal_target is not None else '')+f'coherent-k{k}-s{n}-j{degree}-n{N}'+(f'-scale{shrink}' if shrink!=1 else '')
+    save_field('logical-'+name+'.npz',W=w)
+    save(name+'.json',dict(rank=k,feature_order=n,N=N,degree=degree,shrink=shrink,fit=J.tolist(),feature_error=re,rows=rows,seconds=time.perf_counter()-start))
 if __name__=='__main__':
     for case in sys.argv[1:]:
         parts=case.split(':');k,n,j,N,shifts=parts[:5];run(*map(int,(k,n,j,N)),list(map(float,shifts.split(','))),float(parts[5]) if len(parts)>5 and parts[5]!="signal" else None,float(parts[6]) if len(parts)>6 else 1.)

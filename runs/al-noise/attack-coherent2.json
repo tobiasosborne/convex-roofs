@@ -1,0 +1,18 @@
+{
+  "case": "coherent2",
+  "seed": 77,
+  "rows": [
+    {
+      "noise": 0.01,
+      "local": false,
+      "smallest_value_found": 0.03450258246189675,
+      "starts": 38
+    },
+    {
+      "noise": 0.2,
+      "local": true,
+      "smallest_value_found": 0.06130044039436777,
+      "starts": 38
+    }
+  ]
+}

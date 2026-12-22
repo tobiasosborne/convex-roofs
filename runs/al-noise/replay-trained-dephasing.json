@@ -1,0 +1,31 @@
+{
+  "case": "trained-dephasing",
+  "largest_shortfall": 9.992007221626409e-14,
+  "rows": [
+    {
+      "noise": 0.01,
+      "local": false,
+      "kind": "dephasing",
+      "price": 0.009061314948463623,
+      "L": 3.443849616584834,
+      "stored": 3.443849616584934
+    },
+    {
+      "noise": 0.05,
+      "local": false,
+      "kind": "dephasing",
+      "price": 0.009061314948463623,
+      "L": 3.148573073796307,
+      "stored": 3.148573073796407
+    },
+    {
+      "noise": 0.2,
+      "local": false,
+      "kind": "dephasing",
+      "price": 0.009061314948463623,
+      "L": 2.147456463230703,
+      "stored": 2.1474564632308026
+    }
+  ],
+  "seconds": 17.195784202999675
+}

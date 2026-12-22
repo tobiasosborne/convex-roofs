@@ -1,7 +1,7 @@
 """One multiplier for all scalar branches. Recheck every branch after a fit."""
 import json,sys,time,numpy as np
-from scipy.linalg import solve_sylvester
-from noise_data import OUT,save,signal,gamma,norm,defect,comp_means,mean,iv,low
+from noise_data import OUT,save,save_field,signal,gamma,norm,defect,comp_means,mean,iv,low
+from coherent import fitted_field
 from atlas import field_means
 from resolvent import moments,highest
 from operators import spectral_floor
@@ -19,14 +19,11 @@ def run(name,shifts):
         b=v*(sq[:k]/np.linalg.norm(sq[:k]));y=b@mix(b,32)
     else:
         a,ae,f=signal(k);v=np.linalg.qr(a)[0];y=a@f
-    m=np.sum(abs(y)**2,axis=0);x=(y/np.sqrt(m)).T;z=x@v.conj()
-    U,s,V=np.linalg.svd(x.reshape(-1,d,d))
-    g=((U*(-s*np.log2(np.maximum(s*s,1e-300)))[:,None,:])@V).reshape(len(x),-1)@v.conj()
-    S=(z.T*m)@z.conj();rhs=(g.T*m)@z.conj();w=solve_sylvester(S,S,rhs+rhs.conj().T);w=(w+w.conj().T)/2
+    w=fitted_field(v,y)[0]
     b=v.conj().T@a;rho=b@b.conj().T;rho/=rho.trace().real
     top,mats,ers=moments(v,rec['degree'],N);occ=occupations(k,N);ix,wt=remove_indices(occ);side=len(occ)
     mat=lambda w:field_matrix(w,ix,wt,side).toarray()
-    J=np.asarray(rec['fit']);results=[]
+    J=np.asarray(rec['fit']);results=[];fields={}
     for r in rec['rows']:
         c=r['shift']
         if c not in shifts:continue
@@ -52,7 +49,7 @@ def run(name,shifts):
             val,frac=max(options)
             if val<=obj+1e-7:break
             change+=frac*inc
-        dw=mat(win)
+        dw=mat(win);fields[f'W{c}']=w+win
         shift=min(spectral_floor(op-dw,e+gamma(64*k+128)*np.sqrt(side)*(1+norm(win))+gamma(16)*(norm(op)+norm(dw)))['lo'] for op,e in zip(ops,err))
         ve=defect(vv) if thermal else defect(v)
         shift-=4*ve*(1+norm((J+np.r_[c,np.zeros(len(J)-1)])*top**np.arange(len(J))))
@@ -72,6 +69,7 @@ def run(name,shifts):
             end.append(dict(noise=t,local=loc,L=low(iv.mpf(base)+inc)))
         results.append(dict(shift=c,logical_price=shift,endpoints=end,trial=history))
         print(name,c,[round(q['L'],4) for q in end[:4]],flush=True)
+    save_field('logical-refit-'+name[:-5]+'.npz',**fields)
     save('refit-'+name,dict(source=name,rank=k,rows=results,seconds=time.perf_counter()-tic))
 if __name__=='__main__':
     for s in sys.argv[1:]:
