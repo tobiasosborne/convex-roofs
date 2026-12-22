@@ -236,3 +236,63 @@ operator without characters, and gives the spread for two qubits. Statement 5 co
   `rb-formation` 2–3, van Cleemput et al. Eqs. (10)–(22), Jiao et al. For `bo-rate` I used the bound as stated in `dag.md`.
 - **Not checked:** Ekert Eq. (4); the Chebyshev sector values beyond `L = 2`, except that the author's script reproduces them;
   the linear programme by a second method.
+
+## Round 2
+Reviewer: Claude Opus 5.6 (the round-1 reviewer; the reviser is another instance of the same model)
+Verdict: ACCEPT
+
+Read: the revision `4583f9a`, `reviews/sh-series-response.md`, the changed passages and what stands around them. Both majors of
+round 1 are repaired. No blocker and no major issue. The minors below are small and need no further round.
+
+**Two of my round-1 texts were wrong, and the reviser was right to depart from them.** The crude sum bounds `|v_λ|`, not the
+spread; and `L ≈ √N` does not give the order `√((r−1)/N)` that I wrote.
+
+### The departures
+1. **Spread, `Δ_L ≤ 2C_L`.** Right. `|v_λ| ≤ C_L` holds with values of both signs. At `L = 11`, `d_A = 12` the maximum is
+   `C_11` (`ln 2 · v = 1467392/3465`, single column) and the minimum is `−19109/(5544 ln 2)`, so the spread exceeds `C_11`. My
+   round-1 run has the same two values. The constant is used in two places only: Statement 2(c), where it bounds `|w_λ|` and is
+   right, and item (1). No proof uses it as a bound on the spread. "Useful only for `N ≫ 2^L`" still holds with the factor two.
+2. **`L ≈ √(N/(r−1))`.** Right for `r ≥ 2`: both `1/L` and `(r−1)L/N` are then of order `√((r−1)/N)`.
+3. **The proof for `b_n`.** Re-derived; correct. Distinct `n` give orthogonal words for Bob, so the operator, which acts on Alice
+   only, is diagonal. Inside one `n` Bob's words are orthonormal, so Alice holds a uniformly random word. A cycle fixes a word
+   exactly when its letters agree, and inclusion and exclusion gives the finite sum for every `N ≥ L + 1`. The induction holds for
+   `1 ≤ m ≤ N − 1`, including `m = 1` (no marked card, position `N − 1`), and the terms with `n = 0` or `n = N` in front are absent
+   as said. One fact is used without a reason (minor 2).
+4. **`L + 1/2`.** Consistent. It enters Eq. (sh-sharp) and steps ⟨1⟩4–⟨1⟩6; `L/(L+1/2) → 1` keeps the limit (sh-limit).
+   Statement 3 refers to (sh-sharp) by number. The remaining `c_*/ln 2` are limits of `L · max`, where the shift does not matter.
+   The run file has the new bound (0.451077 at `L = 1`).
+
+### The other questions
+- **Numbers.** All numbers in the changed text are those of `runs/sh-series/`: the maxima in item (1), the value and place of the
+  negative sector, the ten entries of the table, 0.00170 against 0.00190, and the ranges named in "Check".
+- **Levels at `s = 0.8`.** Called numerical in the table's heading and again in item (5), which adds that the table shows no rate.
+- **The proposed addition.** One sentence: a closed formula "is proposed in `reviews/sh-series.md` and is not yet accepted". It
+  says no more. The circle paragraph proves the summation identity itself, so it does not lean on the addition.
+- **Novelty.** Nothing that van Cleemput–Gühne–Rico or `rb-formation` contains is still called new. The sector form and the levels
+  are now "theirs in kind". The list that remains is headed "Not found in the sources read". A search of the local text of the paper finds no
+  swap product, power series or Chebyshev polynomial.
+- **Also new and checked:** Eq. (sh-tau) against `rb-formation`, Statement 2, and the equivalence of the two approximation problems;
+  `S_L^⋆ = f_L − 1/(ln 2 · L(L+1))` on the circle; the exact degree of `S_L(θ)`; Ekert et al., Eq. (4), now in `refs/`, which says what the
+  node cites; `bo-rate`, Statement 1, for item (5).
+
+### Minor issues
+1. **`C_L` clashes with the dictionary.** `C_N` is the Schur yield before division by `N`, and `bo-schur` uses `C_k`, `C_l` for it. In item (1) of
+   "What is not established" and in the list of local symbols replace every `C_L` by `\Xi_L`, and `C_{11}` by `\Xi_{11}`.
+2. **Mean position of the first marked card.** Replace "which is $(N-1)/m$." by
+
+   ```tex
+   which is $(N-1)/m$: the $m-1$ marked cards cut the $N-1-m$ unmarked ones into $m$ gaps of equal mean length
+   $(N-1-m)/m$, and the first marked card follows the first gap.
+   ```
+3. **(Optional.)** The reviser is right that `6(L+1)x` is never the smallest entry of `b`. It can be dropped together with the
+   sentence "the third entry of $b$ only for $N\ge L+2$".
+4. **For the orchestrator:** the `dag.md` row lists `fd-fock, bo-lastparticle, rb-formation`. The proofs also use `bo-lift`,
+   `rf-continuity`, `bo-schur` and `bo-formation`.
+
+### Checked
+- All three scripts rerun in `scratch/review-sh-series/rerun2/`: they pass, and the outputs equal `runs/sh-series/` except for the
+  commit.
+- The table of levels and the sector values agree with my own round-1 scripts, which share no code with the author's.
+- The node compiles alone (9 pages) with no error, undefined reference or overfull line.
+- **Not checked:** the proposed addition is still unreviewed by any model but this one, and the linear programme has no second
+  method.

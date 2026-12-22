@@ -1,4 +1,4 @@
-\nodehead{sh-series}{A finite-body entropy, and why none is exact}{draft}
+\nodehead{sh-series}{A finite-body entropy, and why none is exact}{accepted}
   {Dictionary entries on bipartite orbitals, polynomial costs, symbols, Schur sectors and level
   minima; \texttt{fd-fock}, Lemma on finite symbols (the symbol is a bijection onto
   $\mathcal P_N$, real symbols come from Hermitian operators);
@@ -470,7 +470,9 @@ is clear at $m=1$. By Pascal's rule and $j\binom{N-1}j=(N-1)\binom{N-2}{j-1}$, p
 $m+1$ lowers the left side by $\frac1{N-1}\sum_{i\ge0}\binom{N-m-1}i/\binom{N-2}i=\frac1m$. Indeed,
 shuffle $N-2$ cards of which $m-1$ are marked. The $i$th term is the probability that the first $i$
 cards are unmarked, so the sum is the mean position of the first marked card (position $N-1$ if
-there is none), which is $(N-1)/m$.
+there is none), which is $(N-1)/m$: the $m-1$ marked cards cut the $N-1-m$ unmarked ones into $m$ gaps of equal mean length
+$(N-1-m)/m$, and the first marked card follows the first gap.
+(This proof of the formula at $L=N-1$, and the finite sum above it, have been read by one model only, Claude Opus~5.6.)
 
 The level is the least $\sum_np_nb_n$ over occupation probabilities under the two constraints of
 \texttt{rb-formation}, Statement~3, whose $b_n$ is the Schur yield instead.
@@ -564,15 +566,15 @@ explicit error of the Chebyshev cut for every $V$.
 
 \begin{remark}[What is not established]
 (1) The only bound on the spread proved here for every $L$ is crude: with
-$C_L=\frac1{\ln2}\sum_{j\le L}2^j/j$, $\abs{v_\lambda}\le C_L$ gives $\Delta_L(d_A)\le2C_L$, which
-makes \eqref{eq:sh-levels} useful only for $N\gg2^L$. The value $C_L$ is attained when $d_A\ge L+1$: on the
+$\Xi_L=\frac1{\ln2}\sum_{j\le L}2^j/j$, $\abs{v_\lambda}\le \Xi_L$ gives $\Delta_L(d_A)\le2\Xi_L$, which
+makes \eqref{eq:sh-levels} useful only for $N\gg2^L$. The value $\Xi_L$ is attained when $d_A\ge L+1$: on the
 single column $\lambda=(1^{L+1})$ every swap acts as $-1$. In exact rationals (run file, part~3),
 for $d_A\le4$ and every $L\le20$, all $v_\lambda\ge0$, with the value $0$ only at $\lambda=(L+1)$; the
 largest value is $9.618$, at $L=3$ and $\lambda=(1,1,1,1)$, and at $L=20$ the maxima are $1.10$, $1.86$,
 $2.50$ for $d_A=2,3,4$, above $\log_2d_A$. The maximum is not monotone in $L$: for $d_A=4$ it rises
 from $2.883$ at $L=10$ to $3.034$ at $L=11$. Nonnegativity fails for more rows:
 $v_\lambda\ln2=-19109/5544$ at $\lambda=(2,2,2,2,2,2)$, $L=11$, the only negative value among the diagrams
-with at most $12$ boxes. So $\Delta_{11}(12)>C_{11}$. A bound of order $\log_2d_A$ at fixed $d_A$ is
+with at most $12$ boxes. So $\Delta_{11}(12)>\Xi_{11}$. A bound of order $\log_2d_A$ at fixed $d_A$ is
 not proved. For two qubits a closed formula for the $v_\lambda$ is proposed in
 \texttt{reviews/sh-series.md} and is not yet accepted.
 (2) The Chebyshev cut has the better symbol, but the sector values of its level-$L$
@@ -600,7 +602,7 @@ $s_L$, which clashes with the symbol $s_N$; \emph{Chebyshev cut} $S_L^\star$ (fi
 $\chi_\lambda(\pi)$, the trace of $\pi$ on $[\lambda]$, extended linearly; and $w_\lambda$, the
 sector value of a combination of Alice permutations, Equation~\eqref{eq:sh-sector}.
 \emph{Best uniform error} $\varepsilon_L^*(V)$ and $E_L(h)$. Local to this node: $E_1$, $c_*$,
-$T_L(x)$, $\beta_m$, $\tau_L$, $\kappa_m$, $C_L$, $\Delta_L(d_A)$, the Fej\'er kernel $F_n$ and $\Phi$.
+$T_L(x)$, $\beta_m$, $\tau_L$, $\kappa_m$, $\Xi_L$, $\Delta_L(d_A)$, the Fej\'er kernel $F_n$ and $\Phi$.
 
 \paragraph{References fetched.}
 \begin{itemize}

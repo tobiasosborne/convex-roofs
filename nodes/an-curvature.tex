@@ -1,15 +1,9 @@
-\nodehead{an-curvature}{No ensemble is narrow in many directions; the smoothed roof is nearly flat in $r-1$}{draft}
+\nodehead{an-curvature}{Every ensemble is wide in at least $r-1$ directions; the smoothed roof has $r-1$ small curvatures}{accepted}
   {Dictionary entries on states, ensemble measures, covariance $C_\mu$, regularised roof; \texttt{rf-duality}
   Statement ``Graph, witnesses and optimal laws'' of the accepted text (Statement~1(c)--(d) in its Book-pass
-  revision): convexity of the roof and an optimal finite ensemble; the second-derivative formula of \texttt{an-fieldfit} (a draft), used only as Hypothesis~H2}
-
-\paragraph{Unfinished.} Stopped at the orchestrator's pause. Missing: (a) a last proofread of
-step $\langle1\rangle2$ and of the paragraph ``In words'' after their final edits (both compile);
-(b) a proof of the conjecture $\lambda^{\downarrow}_{r-1}(C_\mu)\ge\lambda_{\min}/(r+1)$ for $r\ge4$.
-For (b), a probe (scratch/an-curvature/probe\_testform.py, not a check) found, for random
-subspaces $U$ of dimension $r-2$ and $r=3,4,5$, a positive semidefinite test form of trace one
-that vanishes on $U$ and is affine on rays, as the forms $Y_D$ are; this suggests a route, and is
-not a proof.
+  revision) and Statement~3(a): convexity of the roof, an optimal finite ensemble, contact sets;
+  \texttt{an-fieldfit}, Statement~2 (the second derivative of the smoothed roof), its paragraph ``One fact about $\nu$'' and its
+  one-qubit paragraph; for ``On the circle'': \texttt{rb-analysis}, Statements~1 and~2}
 
 At $I/2$ a qubit can be prepared from the two poles $\ket0,\ket1$. The height $n_z$ of the Bloch
 vector then has variance $1$ and the two horizontal coordinates have variance $0$: the ensemble is
@@ -19,19 +13,20 @@ uniform law. In the dictionary's normalisation (unit traceless directions $\sigm
 largest variance is at least $1/6$. This node shows that in rank $r$ every ensemble of $\rho$ has
 at least $r-1$ directions of variance at least $\lambda_{\min}/(r^2-r+1)$, and at least two
 directions (for $r\ge3$) of variance at least $\lambda_{\min}/(r+1)$; for a qutrit the latter is the
-sharp form of the former. It reads this through the second derivative of the smoothed roof: at
-temperature $\tau$ the smoothed roof has at least $r-1$ small curvatures, the trace at positive
-temperature of the $r-1$ flat directions of the roof itself.
+sharp form of the former. The count $r-1$ cannot be raised: the ensemble of
+the eigenvectors of $\rho$ has $r$ rays, so its covariance has rank $r-1$ and it is perfectly narrow in the other $r^2-r$
+directions. The second derivative of the smoothed roof turns widths into curvatures: at temperature $\tau$ at least $r-1$
+curvatures of the smoothed roof are of order $\tau$. The roof itself is exactly flat in at least $r-1$ directions
+(Statement~3, proved separately).
 
 \hyp{H1}{$V$ has dimension $r\ge2$, $\rho$ is a state of full rank on $V$ with least eigenvalue
 $\lambda_{\min}$ and eigenvalues $s_1,\dots,s_r$, and $\mu\in\mathcal M(\rho)$ is any ensemble
 measure. $C_\mu$ is the dictionary's covariance on traceless Hermitian matrices with
 $\langle X,Y\rangle=\Tr(XY)$; $\lambda_1^\downarrow(C_\mu)\ge\lambda_2^\downarrow(C_\mu)\ge\dots$ are its
 eigenvalues in decreasing order, $\lambda_k^\uparrow$ in increasing order.}
-\hyp{H2}{(Used only in Statement~2.) $f$ is a real continuous cost, $\tau>0$, and the conclusion of
-\texttt{an-fieldfit}, Statement~2, holds: $\roof_\tau$ is twice differentiable at $\rho$ with
-$D^2\roof_\tau(\rho)=\tau\,C_{p_\tau\nu}^{-1}$ on traceless directions, for a law $p_\tau\nu\in\mathcal M(\rho)$.
-\texttt{an-fieldfit} is a draft; until it is accepted Statement~2 is conditional on it.}
+\hyp{H2}{(Used only in Statement~2.) $f$ is a real continuous cost and $\tau>0$. By \texttt{an-fieldfit},
+Statement~2, $\roof_\tau$ is then twice differentiable at $\rho$ with $D^2\roof_\tau(\rho)=\tau\,C_{p_\tau\nu}^{-1}$ on
+traceless directions, where $p_\tau\nu\in\mathcal M(\rho)$ is the fitted Gibbs law and $C_{p_\tau\nu}$ is positive definite.}
 
 \noindent\emph{Local notation.} For a state $\sigma$ and Hermitian $X$, $\Var_\sigma(X)=\Tr(\sigma
 X^2)-\Tr(\sigma X)^2$ (the dictionary defines it for pure $\sigma$); $V_\rho$ is the quadratic form
@@ -218,7 +213,8 @@ Assume H1 and H2. Then, with the eigenvalues of $D^2\roof_\tau(\rho)$ in increas
   \lambda_k^\uparrow\big(D^2\roof_\tau(\rho)\big)\le\frac{(r+1)\,\tau}{\lambda_{\min}}\quad(k\le2,\ r\ge3).
 \]
 So a qutrit has two curvatures at most $4\tau/\lambda_{\min}$; a qubit has one at most
-$3\tau/(1-\Tr\rho^2)=3\tau/(2\det\rho)$. In every direction $D^2\roof_\tau(\rho)\ge\tau V_\rho^{-1}\ge2\tau$.
+$3\tau/(1-\Tr\rho^2)=3\tau/(2\det\rho)$. In every direction $D^2\roof_\tau(\rho)\ge\tau V_\rho^{-1}\ge2\tau$, and also
+$D^2\roof_\tau(\rho)\ge\tau/(1-\Tr\rho^2)$, which is the better bound near a pure state.
 The order $\tau/\lambda_{\min}$ is attained: for a qubit and $f=0$ the two curvatures across the
 Bloch vector are $\tau/(\lambda_{\min}s)$, $s=1-2\lambda_{\min}$ its length, up to a relative error
 exponentially small in $1/\lambda_{\min}$.
@@ -226,7 +222,7 @@ exponentially small in $1/\lambda_{\min}$.
 
 \begin{proof}
 \step{1}{1} The upper bounds.
-\pf By H2 the eigenvalues of $D^2\roof_\tau(\rho)$ are $\tau/\gamma$ for the eigenvalues $\gamma$ of
+\pf By \texttt{an-fieldfit}, Statement~2 (H2), the eigenvalues of $D^2\roof_\tau(\rho)$ are $\tau/\gamma$ for the eigenvalues $\gamma$ of
 $C=C_{p_\tau\nu}$, in reverse order, so $\lambda_k^\uparrow(D^2\roof_\tau)=\tau/\lambda_k^\downarrow(C)$.
 Apply Statement~1(iii)--(v).
 \step{1}{2} The lower bound.
@@ -235,7 +231,8 @@ eigenspace of $X$, so $X$ would be scalar, hence $0$. $C$ is positive definite, 
 H2. By Statement~1(i), $C\le V_\rho$, so $M=V_\rho^{-1/2}CV_\rho^{-1/2}$ has its eigenvalues in $(0,1]$;
 then $M^{-1}=V_\rho^{1/2}C^{-1}V_\rho^{1/2}$ has them in $[1,\infty)$, i.e.\ $C^{-1}\ge V_\rho^{-1}$. For a
 unit traceless $X$ with extreme eigenvalues $x_{\max},x_{\rm low}$,
-$\Var_\rho(X)\le\tfrac14(x_{\max}-x_{\rm low})^2\le\tfrac12$.
+$\Var_\rho(X)\le\tfrac14(x_{\max}-x_{\rm low})^2\le\tfrac12$. Finally the largest eigenvalue of $C\ge0$ is at most
+its trace, which is $1-\Tr\rho^2$ by Statement~1(i).
 \step{1}{3} The qubit example.
 \pf By \texttt{an-fieldfit} (its one-qubit paragraph), at $\rho=\tfrac12(I+sZ)$ and $f=0$ the
 transverse curvatures are $2\tau\kappa/s$ with $\coth\kappa-1/\kappa=s$, and
@@ -272,12 +269,39 @@ depend on the representation, and mixing representations shows that $\roof_f$ is
 passes a patch of dimension at least $r-1$ on which it is affine (Statement~3), so where it is twice
 differentiable at least $r-1$ of its curvatures vanish. At positive temperature nothing is exactly
 flat (every curvature is at least $2\tau$), but the fitted Gibbs law, like every ensemble of $\rho$,
-is wide in at least $r-1$ directions (Statement~1), and the curvature in a direction is $\tau$ divided
-by the width there. So at least $r-1$ curvatures of the smoothed roof are at most
+is wide in at least $r-1$ directions (Statement~1), and along an eigenvector of its covariance the curvature is $\tau$ divided
+by the variance there. So at least $r-1$ curvatures of the smoothed roof are at most
 $(r^2-r+1)\tau/\lambda_{\min}$, two of them (for $r\ge3$) at most $(r+1)\tau/\lambda_{\min}$, and they vanish
 linearly as the temperature goes to zero. The bounds do not depend on the cost; for a qubit and a
 qutrit and a constant cost they are attained at the maximally mixed state (there $p_\tau\nu=\nu$), and
-the order $\tau/\lambda_{\min}$ near the boundary is attained already for $f=0$.
+the order $\tau/\lambda_{\min}$ near the boundary is attained already for $f=0$. These are bounds at a fixed state: they
+are not uniform as $\lambda_{\min}\to0$, and they say how many curvatures are small, not that the directions in which they are small
+converge to those of Statement~3.
+
+\paragraph{On the circle.}
+For a rebit (dictionary, ``The rebit'') the rays are the points $e^{\ii\theta}$ of the circle, a state is its mean $m=c_1$,
+$\abs m<1$, with $\lambda_{\min}=\tfrac12(1-\abs m)$ and $\det\rho=\tfrac14(1-\abs m^2)$, and there are two directions, $Z/\sqrt2$ and
+$X/\sqrt2$. The rebit is not an instance of H1, since only real rays are allowed, but Statement~1(i) holds with the same proof. For a law
+with second coefficient $c_2$ the covariance $C_\mu$ in these directions has the two eigenvalues
+\[
+  \tfrac14\big(1-\abs m^2\pm\abs{c_2-m^2}\big),\qquad\text{so}\qquad
+  \lambda_1^\downarrow(C_\mu)\ge\tfrac14(1-\abs m^2)=\det\rho\ge\tfrac12\lambda_{\min}.
+\]
+(The covariance of $(\cos\theta,\sin\theta)$ has trace $1-\abs m^2$, and the difference of its eigenvalues is the modulus of
+$\E(e^{\ii\theta}-m)^2=c_2-m^2$; a unit direction halves it.) The first inequality is an equality exactly when $c_2=m^2$, and
+every $m$ has such a law: the density $(1-\abs m^2)/\abs{1-\bar me^{\ii\theta}}^2$ against $\dd\theta/2\pi$, whose coefficients are
+$c_\ell=m^\ell$ for $\ell\ge0$. The second is an equality only at $m=0$. The constants $\det\rho$ and $\tfrac12\lambda_{\min}$ replace the
+$\tfrac23\det\rho$ and $\tfrac13\lambda_{\min}$ of Statement~1(v), because the same total variance $1-\Tr\rho^2=2\det\rho$ is shared by two
+directions and not three. A law on two points has $\abs{c_2-m^2}=1-\abs m^2$: all its variance lies along the chord and none across it.
+
+For the smoothed roof, \texttt{rb-analysis}, Statement~2, gives in the coordinate $m$ the two curvatures
+$2\tau/(1-\abs m^2\pm\abs{c_2-m^2})$, with $c_2$ the second coefficient of the fitted law $p_\tau$. So one of them is at most
+$2\tau/(1-\abs m^2)$, for every cost. Per unit of $\Tr\Delta^2$, as in Statement~2, both numbers double, and the bound reads
+$\tau/\det\rho\le2\tau/\lambda_{\min}$. At $f=0$ and $m\ne0$ the smaller curvature is the one across $m$, equal to $\tau k/\abs m$ in the coordinate
+$m$, with $I_1(k)/I_0(k)=\abs m$; since $k\approx1/(4\lambda_{\min})$ at the rim (\texttt{an-fieldfit}, ``On the circle''), it is
+$\approx\tau/(2\lambda_{\min})$ per unit of $\Tr\Delta^2$, so the order $\tau/\lambda_{\min}$ is attained here too. Statement~3 becomes: through every
+interior $m$ passes a chord, or a polygon, on which the roof is affine, and where the roof has a second-order expansion its smaller
+curvature is zero (\texttt{rb-analysis}, Statement~1).
 
 \paragraph{Check.} The script \texttt{test/an-curvature/check\_an-curvature.py} (command in its
 header) tests Statement~1 on random ensembles of a qubit, a qutrit and rank four (Haar-random
@@ -337,6 +361,6 @@ eigenvalues, and the sharp statement is the existence of one that vanishes on an
 directions. The natural headline is therefore the conjectured
 $\lambda^\downarrow_{r-1}(C_\mu)\ge\lambda_{\min}/(r+1)$, with the uniform law extremal at $I/r$; the bound
 $\lambda_{\min}/(r^2-r+1)$ of the plan is a weaker shadow of it. For the curvature, ``$D^2\roof_\tau=\tau
-C^{-1}$ with $V_\rho\ge C$ and $C$ wide in $r-1$ directions'' is the right shape: the positive-temperature
-form of the $r-1$ flat directions of Statement~3.
+C^{-1}$ with $V_\rho\ge C$ and $C$ wide in $r-1$ directions'' is the right shape, the
+counterpart at positive temperature of the count $r-1$ in Statement~3.
 \end{remark}
