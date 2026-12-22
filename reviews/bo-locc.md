@@ -215,3 +215,107 @@ All my scripts are in `scratch/review-bo-locc/` and import nothing from `src/` o
 
 Not checked: a certified version of the author's three random violations (Statement 7 makes it unnecessary); whether an earlier paper has
 Statement 5 or 7; protocols outside Statement 3(c). `session/` was not read.
+
+## Round 2
+Reviewer: Claude Opus 5.6 (the round 1 reviewer). Version read: `bc1a93b`.
+Verdict: **ACCEPT** (final), for the node **without passages A–C below**, which must carry the mark given here. No blockers, no major issues.
+
+All three majors of round 1 are met. I found no error in passages A–C either. But they are mathematics written today by Opus 5.6,
+and no other model has read them. By `waves/wave-07.md` ("Who may accept what") my reading cannot accept them. It is
+also not independent: A, B and the formulas of C were proposed in my own round 1.
+
+### What is accepted, and what is only marked
+
+| | Passage | Origin | My reading |
+|---|---|---|---|
+| **A** | Statement 5, third paragraph ("If the orbitals range only over a subspace `V` …"); the two examples after it; the part of step ⟨1⟩6 from "For orbitals in `V`" on; the sentence "On a smaller support there are further cases …" after the proof | my round 1, checked and extended by the author | correct |
+| **B** | "At `N=3` the error term cannot be dropped: an exact example", and the sentences in the two remarks that rest on it | my round 1, recomputed by the author | correct |
+| **C** | "On the circle": the last paragraph (real rays) is a new proof by the author; the formulas before it specialise Statements 1–4 and 6 | author; formulas from my round 1 | correct |
+
+**The node can stand as accepted with A–C marked.** Statements 1–4, the first two paragraphs of Statement 5 and Statement 6 do not use
+them; these are the Opus 5.5 draft with small repairs, and I re-derived them in round 1. Without B, the failure at `N = 3` is
+still supported numerically (`levels.txt`, `violation_check.txt`). The open remark on mixtures of condensates is also new, but it
+claims only an implication from Statements 2 and 3 and a numerical scan, and says "open". It needs no mark.
+
+**The mark.** One paragraph directly after the header, before "Two qubits in the span of …":
+
+```latex
+\paragraph{Reading status.}
+Three passages, marked $\dagger$, were written on 2026-12-22 by Claude Opus 5.6 and have been read by no other model: the part
+of Statement~5 about a subspace $V$, with its examples and its part of step $\langle1\rangle6$; the exact example at $N=3$;
+and the paragraph ``On the circle''. They are \textbf{not yet accepted} and need a review by another model. Statements~1--4,
+the part of Statement~5 about all orbitals, and Statement~6 do not use them.
+```
+
+And the sign, at these places:
+- Statement 5: `$\dagger$ If the orbitals range only over a subspace` …; `$\dagger$ Two examples on` …
+- Step ⟨1⟩6: `$\dagger$ For orbitals in $V$, apply steps` …
+- After that proof: `$\dagger$ On a smaller support there are` …
+- `\paragraph{$\dagger$ At $N=3$ the error term cannot be dropped: an exact example.}` and `\paragraph{$\dagger$ On the circle.}`
+- First remark: `\textbf{It fails at $N=3$}$^\dagger$, by the exact example` …
+- Last remark: `which fails at $N=3$ (exact example after Statement~6, $\dagger$)`.
+
+In `dag.md`, "accepted" should be followed by: "except the passages marked † (Statement 5 on a support `V`, the exact example at
+`N = 3`, the circle), reviewed by the same model; they need a review by another model".
+
+### 1. The three majors
+**Major 1: met.** The first part of Statement 5 uses only a matrix `H → H'`, so it applies to `K_xJ`. On `span{|00>,|11>}`, `F_x` is
+diagonal because `<0|1> = 0` on Bob's side, and the two cases follow. `Z`: `F_0 = diag(1,0)`. `X`: `(k_±⊗I)(α|00>+β|11>) =
+|±>(α|0>±β|1>)/√2`, so `F_± = I/2`. Neither `k` is a multiple of an isometry of `A`, so by the second paragraph neither rule is
+linear on all of `A⊗B`. The table in part (F) agrees. The new title is right; the old one was false for the rank-one case.
+The new matrices `L_j` in step ⟨1⟩5 give the stated map, with trace `Tr(Γ(F⊗I))`.
+
+**Major 2: met, and the author is right.** My last sentence cited Statement 5, whose proof uses condensates of all complex rays. The new
+proof, re-derived:
+- For real unit `ζ` and real `u` with `v = (K_±J)^T u`, a linear extension makes `(v·ζ)^{2N}/(ζ·F_±ζ)^{N−1}` a real polynomial of degree
+  `2N` in `ζ` on the unit circle. Restoring lengths gives the displayed identity.
+- `K_±J` is real of rank 2 for `|a| < 1`, so some `u` gives `v ≠ 0`.
+- `ζ·F_±ζ` is positive definite, so it has no real linear factor and is irreducible. It can then divide the left side only by being
+  proportional to `ζ·ζ`, that is `a = 0`. This is excluded, and `N − 1 ≥ 1`. The proof is complete.
+
+By exact division: at `a = 1/3`, `N = 2, 3`, three choices of `v`, it never divides; at `a = 0` and `a = 1` it does. The formulas
+for `q_±`, the new point, `p_±`, `m_±` and the concurrence hold as symbolic identities, and `4u + 3u²` is right for `r = d_A = 2`.
+`K_± = √ρ(±a)` and the reading of `rb-symplectic`, Statements 2–4 and 6, are right.
+
+**Major 3: met for `N = 3`.** By my own code (sorting Alice's words by Bob's word, not the author's 64-dimensional routine) and by hand:
+`p_0 = 4/9`, `p_1 = 5/9`, `w = 1/2`, `χ = (|01>+√3|10>)/2`, `b = (0, 0, 1/24, 1/8)`, all at least `(n−1)/24`, mean of `n` equal to
+`3/2`, `L_3^S(ρ_0) = 1/48`, sum `1/108`. I also read `exact_n3.py`: the symmetriser acts on Alice's letters only, marginals are compared
+on all three pairs, both bounds are explicit, and `√(1−t²)` enters only through its square. The sentence on `N ≥ 3` ("is proposed …
+and is not yet accepted") claims nothing. "For `N ≥ 4` see the proposed proof named there" leans on it a little; see minor 4.
+
+### 2. The changed sentences
+Nothing is called proved, accepted or new that is not, once the mark is in place. `qb-symmetry` is cited as known and is accepted in
+`dag.md`. The Vidal range (25)–(28) is right.
+
+### 3. The numbers
+Every new or changed number matches its file: `exact_n3.txt`; part (F) of `check.txt` (below 1e-15; 3.9e-2 to 4.7e-2; 3.9e-2, 5.0e-2);
+part (G) (8.2e-13, 2.9e-8, no violation); `condensate_yield.txt` (`N = 3,…,60`, 1001 points); `levels.txt`; `violation_check.txt`.
+Parts (A)–(E) of `check.txt` are unchanged. I did not rerun the author's scripts, as agreed.
+
+### 4. The shorter step ⟨1⟩4 of my Statement 7
+**It is right.** Write `C(N,k)` for the binomial coefficient.
+- The part of `|n>` with one `1` at Alice has weight `C(N,n)·n·t^{2(n−1)}` out of `C(N,n)(1+t²)^n`.
+- `Σ_i|1_i>Σ_{J∌i}|1_J>` has squared length `(N−n+1)·C(N,n−1)`. For each `J` the overlap with `W` is `(N−n+1)/√N`, so the
+  symmetric share is `(N−n+1)/N` and type `(N−1,1)` has the share `(n−1)/N`.
+- The other sectors add nothing negative, because `M_N` commutes with Alice's number of `1`s. So the bound on `b_n` holds, and it is positive for
+  `n ≥ 2`, `N ≥ 3`, `t > 0`.
+
+I checked the weight for symbolic `t`, `N = 3,…,7`, all `n ≥ 1`. It is better than my argument by contradiction. Statement 7 stays a proposal
+read by one model only.
+
+### Minor issues (exact text; no further round)
+1. After Statement 6, "This is the only statement relating local operations …" is contradicted by the example below it. Replace "This is the only
+   statement" by `This is the only general statement`.
+2. Circle: "The numerators and denominators are affine in `$e^{\ii\theta}$`" → `are affine in $\cos\theta$ and $\sin\theta$`.
+3. Real rays: replace "would give, for a real `$v\ne0$`, a real polynomial `$p$` with" by `would give, for each real vector $u$ with
+   $v=(K_\pm J)^{\mathsf T}u\ne0$ (such $u$ exist, since $K_\pm J$ is real of rank two; $J$ as in Statement~5), a real polynomial $p$ with`.
+4. First remark: "For `$N\ge4$` see the proposed proof named there." → `For $N\ge4$ nothing is established here.`
+5. Closest prior results: "What this node adds:" → `What this node adds to these two papers:`.
+6. First remark: "(in general it is not linear; Statement~5 lists the exceptions)" repeats "in general" →
+   `(it is linear only in the cases listed there)`.
+7. The status in `\nodehead` changes from `draft` when the orchestrator lands this.
+
+### Checked
+`scratch/review-bo-locc/r2.py` (exact, own code, imports nothing from `src/` or `test/`; command in its header) covers the `N = 3` example, the circle
+identities, the real-ray division and the weight formula. The node compiles: 11 pages, two overfull lines below 3 pt.
+Not checked: whether an earlier paper has Statement 5 or the `N = 3` example; the concavity scan beyond `N = 40`, my own range in round 1.

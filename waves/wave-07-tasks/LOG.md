@@ -36,5 +36,5 @@ All delegates: Claude Opus 5.6 through `delegate_task`, shared checkout.
 | 09:56 | review `sh-series` r2 (final; same reviewer) | high | ACCEPT; two minors applied | accepted 10:00 |
 | 09:57 | review `al-noise` r2 (final; fresh reviewer) | high | running | |
 | 10:00 | review `mc-free`, both parts, last round (the Part 2 reviewer) | high | running | |
-| 10:04 | review `bo-locc` r2 (final; same reviewer) | high | running | |
+| 10:04 | review `bo-locc` r2 (final; same reviewer) | high | ACCEPT except three passages, marked † | accepted 10:07 |
 | 10:06 | review `qb-cooling` r1 (fresh reviewer; stays draft) | high | running | |

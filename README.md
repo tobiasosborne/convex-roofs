@@ -24,16 +24,17 @@ in print and where.
 [`session/`](session/README.md). The session is the direction. It is not a result. What is
 established is what [`dag.md`](dag.md) marks `accepted`: a statement with a written proof or a
 tested code node that a second model, from another provider where possible, has reviewed. Nothing
-here has been refereed by a person. Counted from the status cells of `dag.md`: 58 `accepted`, 9 `draft`, 36 `open`, 10 `input`, 9 merged into other rows, and two others (`rb-numerics`, code, `done`; `sy-dh`, both candidates decided and the wish open).
+here has been refereed by a person. Counted from the status cells of `dag.md`: 59 `accepted`, 9 `draft`, 35 `open`, 10 `input`, 9 merged into other rows, and two others (`rb-numerics`, code, `done`; `sy-dh`, both candidates decided and the wish open).
 
 - **The rebit (one real qubit) is finished.** Pure states are a circle, states a disc, and the
   roof is the lower hull of a curve drawn over the circle. Twelve accepted nodes (`nodes/rb-*.md`),
   a paper, a four-page summary, three interactive pages and a short film.
-- **The general case** has 26 accepted nodes: measures, duality, the lift to bosons, the limits
+- **The general case** has 27 accepted nodes: measures, duality, the lift to bosons, the limits
   for formation and cost, the equation the roof solves, and since wave 7 the rates of the levels, the
   smoothed roof and its curvature, and the Fisher roof.
 - **The qubit** (pure states a sphere, states a ball): four nodes accepted, `qb-bosons` a complete draft,
-  `qb-hull` and `qb-cooling` being written.
+  `qb-cooling` a first draft under review,
+  `qb-hull` being written.
 - **The algorithm** (`nodes/al-*`): eight accepted nodes and two drafts, `al-noise` and `al-race`. Intervals for the
   entanglement of formation at local dimension 20 are validated in double precision, not
   certified; for a generic full-rank state the interval is still wide.

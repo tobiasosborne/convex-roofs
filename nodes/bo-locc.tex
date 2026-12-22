@@ -1,4 +1,4 @@
-\nodehead{bo-locc}{A local measurement acts on preparation laws by Bayes' rule}{draft}
+\nodehead{bo-locc}{A local measurement acts on preparation laws by Bayes' rule}{accepted}
   {\texttt{rf-duality}, Statement~1 (attainment, convexity, equality on rays);
   \texttt{fd-ensembles}, Statement~1 (the reference measurement, used for the operational reading);
   \texttt{fd-fock}, Statement~1 (symbols of $N$-boson operators are the polynomials of degree $\le N$);
@@ -10,6 +10,12 @@
   Literature (read locally): Bennett--DiVincenzo--Smolin--Wootters 1996, Lemma with Eqs.~(6)--(7) and
   Theorem with Eqs.~(8)--(16); Vidal 1998, Eqs.~(11)--(12) (conditions C1, C2), Theorem~2 with
   Eqs.~(17)--(29), Lemma~1 and Theorem~3}
+
+\paragraph{Reading status.}
+Three passages, marked $\dagger$, were written on 2026-12-22 by Claude Opus 5.6 and have been read by no other model: the part
+of Statement~5 about a subspace $V$, with its examples and its part of step $\langle1\rangle6$; the exact example at $N=3$;
+and the paragraph ``On the circle''. They are \textbf{not yet accepted} and need a review by another model. Statements~1--4,
+the part of Statement~5 about all orbitals, and Statement~6 do not use them.
 
 Two qubits in the span of $\ket{00},\ket{11}$ form a logical qubit. Write a ray there as
 $\sqrt{1-t}\,\ket{00}+e^{\ii\phi}\sqrt t\,\ket{11}$. Alice measures her qubit weakly, with the two
@@ -343,7 +349,7 @@ $\Gamma_N[\mu]\mapsto(p_x\Gamma_N[\mu_x])_x$ on $N\ge2$ bosons is then a quantum
 when every $k_x$ is a multiple $\sqrt{c_x}\,u_x$ of an isometry: ``with probability $c_x$, apply
 $u_x$ to Alice's half of every boson and record $x$''.
 
-If the orbitals range only over a subspace $V\subseteq A\otimes B$ (the support of $\rho$), let
+$\dagger$ If the orbitals range only over a subspace $V\subseteq A\otimes B$ (the support of $\rho$), let
 $J:V\to A\otimes B$ be the inclusion. The first part applies to $K_xJ:V\to A'\otimes B$. The rule for an
 outcome $x$ that can occur is linear exactly when $F_x=J^\dagger(k_x^\dagger k_x\otimes I_B)J$ is a
 multiple of $I_V$ or has rank one, and the rank-one case does occur. On
@@ -351,7 +357,7 @@ $V=\mathrm{span}\{\ket{00},\ket{11}\}$, $F_x$ is diagonal with entries $(k_x^\da
 $(k_x^\dagger k_x)_{11}$. The rule is linear when these are equal or when one of them is zero, and
 in no other case.
 \end{statement}
-Two examples on $V=\mathrm{span}\{\ket{00},\ket{11}\}$. If Alice measures $Z$, $k_0=\ket0\bra0$, then
+$\dagger$ Two examples on $V=\mathrm{span}\{\ket{00},\ket{11}\}$. If Alice measures $Z$, $k_0=\ket0\bra0$, then
 $F_0=\mathrm{diag}(1,0)$ has rank one: outcome $0$ replaces every boson by $\ket{00}$, with probability
 $\Tr(\Gamma(\ket{00}\bra{00}\otimes I^{\otimes(N-1)}))$. If she measures $X$, $k_\pm=\ket\pm\bra\pm$ with
 $\ket\pm=(\ket0\pm\ket1)/\sqrt2$, then $F_\pm=I_V/2$: each outcome is a coin toss, followed by the
@@ -416,7 +422,7 @@ $\Tr(\Gamma(F\otimes I^{\otimes(N-1)}))\le\Tr\Gamma$ when $F\le I$.
 \pf For $k\ne0$, $F=k^\dagger k\otimes I_B$ has rank $\dim B\cdot\operatorname{rank}(k^\dagger k)\ge2$
 (an outcome with $k_x=0$ never occurs and can be dropped). So only
 $k^\dagger k=c\,I_A$ remains. The family $(\mathcal L_x)_x$, with the records $x$ kept, is linear
-exactly when each $\mathcal L_x$ is. For orbitals in $V$, apply steps
+exactly when each $\mathcal L_x$ is. $\dagger$ For orbitals in $V$, apply steps
 $\langle1\rangle1$--$\langle1\rangle5$ with $H$ replaced by $V$ and $K$ by $K_xJ$;
 $(K_xJ)^\dagger K_xJ=F_x$, and $F_x=0$ only if the outcome never occurs. For
 $V=\mathrm{span}\{\ket{00},\ket{11}\}$, $\bra{aa}(k_x^\dagger k_x\otimes I_B)\ket{bb}=(k_x^\dagger
@@ -426,7 +432,7 @@ or of rank one exactly in the two cases named.
 \end{proof}
 
 So, for orbitals ranging over all of $A\otimes B$, no measurement by Alice other than a random choice
-of local isometries acts on the bosons by the one-particle rule. On a smaller support there are
+of local isometries acts on the bosons by the one-particle rule. $\dagger$ On a smaller support there are
 further cases, and a weak measurement such as the opening example ($\cos^2\vartheta\ne\sin^2\vartheta$,
 both nonzero) is still excluded. Measuring each boson separately acts by the rule of Statement~4,
 with weight $\prod_yq_y^{n_y}$ in place of $q$.
@@ -456,11 +462,11 @@ spaces.
 L_N^S(\rho)+\varepsilon_N$, by step $\langle1\rangle1$ and Statement~3(b) (or (c)).
 \end{proof}
 
-This is the only statement relating local operations to the Bose ground-state problem in this node,
+This is the only general statement relating local operations to the Bose ground-state problem in this node,
 and it is a corollary: it passes through $\EF$ and says nothing about an operation on the bosons.
 \textbf{No theorem relating LOCC to the ground-state problem is claimed.}
 
-\paragraph{At $N=3$ the error term cannot be dropped: an exact example.}
+\paragraph{$\dagger$ At $N=3$ the error term cannot be dropped: an exact example.}
 Take two qubits, $\psi=(\ket{01}+\ket{10})/\sqrt2$ and
 $\rho=\tfrac23\ket{00}\bra{00}+\tfrac13\ket\psi\bra\psi$, and let Alice measure with
 $k_0=\mathrm{diag}(1/\sqrt3,1)$ and $k_1=\mathrm{diag}(\sqrt{2/3},0)$. Then
@@ -491,7 +497,7 @@ $p_0L_3^S(\rho_0)=\tfrac1{108}$.
 A proof that the inequality without the error term fails at every $N\ge3$ is proposed in
 \texttt{reviews/bo-locc.md} and is not yet accepted.
 
-\paragraph{On the circle.}
+\paragraph{$\dagger$ On the circle.}
 Take real orbitals $\cos(\theta/2)\ket{00}+\sin(\theta/2)\ket{11}$ and a law $\mu$ of the angle with mean
 $c_1(\mu)=m=z+\ii x$. Alice's filters are those of the opening example, $K_+=K_0$ and $K_-=K_1$ with
 $0\le\vartheta\le\pi/2$. Put $a=\cos2\vartheta$. Then
@@ -504,7 +510,7 @@ $0\le\vartheta\le\pi/2$. Put $a=\cos2\vartheta$. Then
 Indeed $K_+$ turns the amplitudes into $\cos\vartheta\cos(\theta/2)$ and $\sin\vartheta\sin(\theta/2)$; the
 sum of their squares is $q_+$, their difference of squares is $(\cos\theta+a)/2$, and twice their
 product is $\sin2\vartheta\,\sin\theta/2$. $K_-$ exchanges $\cos\vartheta$ and $\sin\vartheta$, which
-changes the sign of $a$. The numerators and denominators are affine in $e^{\ii\theta}$, so averaging
+changes the sign of $a$. The numerators and denominators are affine in $\cos\theta$ and $\sin\theta$, so averaging
 $q_\pm$ times the new point over $\mu$ puts $z+\ii x$ in place of $\cos\theta+\ii\sin\theta$.
 
 The new law is the image of $q_\pm\mu/p_\pm$ under the second map, and its mean is $m_\pm$
@@ -530,7 +536,7 @@ The one-particle rule is linear on real condensates, for $N\ge2$, only at $a=0$ 
 $a=\pm1$ (measuring $Z$). There it is linear by Statement~5. For $0<\abs a<1$ the argument of
 Statement~5 has to be repeated, since real condensates are fewer. Write a real ray as a real vector $\zeta\ne0$ of $\R^2$, proportional to $(\cos(\theta/2),\sin(\theta/2))$,
 and let $F_\pm=\mathrm{diag}(1\pm a,1\mp a)/2$. If the rule had a linear extension, the argument of step
-$\langle1\rangle2$ would give, for a real $v\ne0$, a real polynomial $p$ with
+$\langle1\rangle2$ would give, for each real vector $u$ with $v=(K_\pm J)^{\mathsf T}u\ne0$ (such $u$ exist, since $K_\pm J$ is real of rank two; $J$ as in Statement~5), a real polynomial $p$ with
 \[
  (v\cdot\zeta)^{2N}(\zeta\cdot\zeta)^{N-1}=p(\zeta)\,(\zeta\cdot F_\pm\zeta)^{N-1}\qquad(\zeta\in\R^2).
 \]
@@ -575,9 +581,9 @@ $2.9\cdot10^{-8}$ (it takes a square root near zero), and no violation of the in
 \begin{remark}[What is not established, and the natural Bose statement]
 Statement~6 is asymptotic and borrowed from $\EF$. The first candidate for a natural Bose statement
 is exactness at each $N$: \emph{for every local Kraus map, $\sum_xp_xL_N^S(\rho_x)\le L_N^S(\rho)$.}
-\textbf{It fails at $N=3$}, by the exact example after Statement~6, where the left side is $1/108$ and the
+\textbf{It fails at $N=3$}$^\dagger$, by the exact example after Statement~6, where the left side is $1/108$ and the
 right side $0$. The levels $L_N^S$ are lower bounds that converge to a monotone; at $N=3$ the level is
-not a monotone itself. For $N\ge4$ see the proposed proof named there. Random states rarely show the
+not a monotone itself. For $N\ge4$ nothing is established here. Random states rarely show the
 failure. The numerical search that first found it (\texttt{test/bo-locc/explore\_levels.py}, output
 \texttt{runs/bo-locc/levels.txt}; a semidefinite programme in floating point, states near random pure
 states) had four excesses among $40$ trials at $N=3$, the largest $2.637\cdot10^{-4}$, and none in six
@@ -596,7 +602,7 @@ What would be natural, and is \textbf{open}, is a statement that acts on the bos
 on the $N$ bosons, built from Alice's and Bob's local operations on all their halves at once, that
 realises a given local Kraus map on the one-particle density and does not increase the mean Schur
 yield on average. Statement~5 shows that the one-particle rule is in general not that operation
-(in general it is not linear; Statement~5 lists the exceptions), and Statement~4 shows that measuring each boson
+(it is linear only in the cases listed there), and Statement~4 shows that measuring each boson
 reweights by $q^n$ instead of $q$ and leaves the symmetric subspace. This is the operational
 question~C of \texttt{NORTHSTAR.md}; nothing here answers it.
 \end{remark}
@@ -611,7 +617,7 @@ unitarily invariant concave function of the reduced state, Eqs.~(17)--(19), sati
 conditions C1 and C2, Eqs.~(11)--(12), which are Statement~3(b) and the convexity used in
 3(c); his proof for mixed states, Eqs.~(25)--(28), is the finite-ensemble form of step $\langle1\rangle2$ of
 Statement~2. His Lemma~1 and Theorem~3 give a converse on pure states: every such monotone is, on
-pure states, a unitarily invariant concave function of the reduced state. What this node adds:
+pure states, a unitarily invariant concave function of the reduced state. What this node adds to these two papers:
 the map on laws for arbitrary (not only finite) laws as the adjoint of a Markov operator commuting
 with the barycentre (Statement~1); the equivalence of Statement~2 for any measurement with one
 matrix per outcome, which isolates the only place where locality enters; and the Bose statements
@@ -653,6 +659,5 @@ used in Statement~2; it enters only through (i). The Bose picture does not in ge
 (Statement~5, best read on the support $V$ of $\rho$, where the exceptions are); the honest bosonic
 analogue of Bayes' rule with one observation is Bayes' rule with $n$ observations (Statement~4).
 A Bose formulation of LOCC monotonicity, if there is one, should start there; it is not the exact
-inequality for the levels $L_N^S$ at fixed $N$, which fails at $N=3$ (exact example after
-Statement~6).
+inequality for the levels $L_N^S$ at fixed $N$, which fails at $N=3$ (exact example after Statement~6, $\dagger$).
 \end{remark}
