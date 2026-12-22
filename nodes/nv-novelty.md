@@ -85,6 +85,23 @@ Each item below was read by the author of this update in the local copy named, a
 - `bo-lastparticle`: exact barycentre by a repair is in van Cleemput–Gühne–Rico, Eq. (21), without a rate; the claim narrows to a law with exact mean and explicit rates.
 - The many-copy nodes (`mc-*`, `bo-limits`) still have no rows here. The leads are reader D's (`explore/prior-art/manycopy.md`), unverified; their remarks belong to part C of the wave.
 
+## Update of wave 8 (2026-12-22)
+
+Statements here were read in the local copies named. Nothing in this section has been reviewed.
+
+1. **Jeronimo, Wu and Xu 2026** (`refs/jeronimo-2026-argmax-definetti-2608.02590`, arXiv v1), for `bo-lastparticle`, `bo-lastparticle-sharp`, `bo-twobody` and `fd-field`.
+   - Theorem 4.1, Eq. (4.1) (announced as Theorem 1.3): for $3\le k\le N$ and $r\ge2$ the state of $k$ out of $N$ bosons is within $4k\sqrt{r-1}/N$, in half the trace norm, of a mixture of condensates. In the trace norm the constant is $8k\sqrt{r-1}/N$. The mean of the mixture is not prescribed.
+   - Its power of the rank is better than that of `bo-lastparticle-sharp`, and its constant is smaller from $r=7$ on. So order $1/N$ for every $k$ is not ours. What remains is the exact mean, for which no earlier bound with $k\ge3$ was found.
+   - Lemma 3.3 and Proposition 3.5, Eq. (3.17), are the case $k=2$ as an energy: a gap of order $1/(N-1)$ with the worst case over all states. The density is not prescribed.
+   - Both nodes carry this credit already. The row of `bo-lastparticle` in the summary table and its section below are to be read with it.
+2. **Sekatski et al. 2021** (`refs/sekatski-2020-diqkd-generalized-chsh-2009.01784`), the source missing in wave 3. Eq. (44) and Appendix B.1: the von Neumann entropy is Lipschitz in the angle between two states, with a constant that depends on the dimension. So the question under "Unresolved" has the answer yes, and
+   `rf-continuity` applies to $E_F$. Sharper forms are in print: the maximal variance of the surprisal in Reeb and Wolf (arXiv:1304.0036), Theorem 8, and conditional entropies in Tan and Tan (arXiv:2610.25299), Corollary 2.
+3. **Entanglement cost.** Five preprints of 15 to 17 December 2026 show that the cost of a state of $n$ pairs is at least $n$ times that of its average one-pair state (Wyderka et al., arXiv:2612.27106, Corollary 4; Mazzola, Renner and Sutter, arXiv:2612.25104, Corollary 3.5; Schmitt, arXiv:2612.24962; Parentin and Ganardi,
+   arXiv:2612.27193; Lami et al., arXiv:2612.29274, Theorem 1). Mazzola, Renner and Sutter, Proposition 3.2, also has the contrast with permutation-symmetric states, for which the limit is $E_F$. Any node that speaks of $E_F$ as a limit of energies of many pairs should cite them; `bo-formation` is the first.
+   Zhen and Wang (arXiv:2612.35180), Corollary 4, state $E_C=E_F$ for every state of rank two, and Adesso and Fang (arXiv:2612.26557) for every state of a qubit and a qudit. Their proofs were not checked here.
+4. **Upper end for bosons.** Tóth and Pitrik (arXiv:2605.03022), Theorem 2 with proof in SM4: the argument bounds the mean of $h\otimes h$ over unequal pairs of any permutation-invariant state of density $\varrho$ by $\langle h^2\rangle_\varrho-\frac{N-1}{N}F_Q/4$. They state it for ground states of one model.
+5. **The nodes `bk-*`** have their prior work in `explore/prior-art/wave-08.md`, one section per item, with quotations and searches.
+
 ## Corrections to the nodes' own prior-work remarks
 
 These are the findings that change what a node may claim. They are ordered by weight.
@@ -332,7 +349,7 @@ Classically, then, the exact mean comes for free: the empirical measure of the s
 
 **What `bo-lastparticle` adds.** A quantum de Finetti approximation whose law has mean exactly $\Gamma^{(1)}$, with explicit bounds that do not depend on $\lambda_{\min}$. The fixed-$k$ form $2k(k-1)\theta_N+\dots$ has the same $k(k-1)/N$ shape as the classical Diaconis–Freedman bound. CFP's Eq. (3.8) quotes it as $k(k-1)/N$ ([Reader]; Diaconis–Freedman itself could not be fetched: Project Euclid served a bot challenge, not the PDF).
 
-**Correction.** The node says "we know of no source for last-particle rounding itself, but searched only `refs/`". That stays true after this search: no quantum source with exact mean was found in CKMR, NOP, Lewin–Nam–Rougerie, Chiribella or Jeronimo–Wu–Xu. The remark should add the classical analogue (CFP Prop. 3.2, from Diaconis–Freedman Thm. 13) and NOP Thm. 2 as a third instance of the shifted mean. (Update of 2026-12-13: and van Cleemput–Gühne–Rico, Eq. (21), an exact-mean repair without a rate.)
+**Correction.** The node says "we know of no source for last-particle rounding itself, but searched only `refs/`". That stays true after this search: no quantum source with exact mean was found in CKMR, NOP, Lewin–Nam–Rougerie, Chiribella or Jeronimo–Wu–Xu. The remark should add the classical analogue (CFP Prop. 3.2, from Diaconis–Freedman Thm. 13) and NOP Thm. 2 as a third instance of the shifted mean. (Update of 2026-12-13: and van Cleemput–Gühne–Rico, Eq. (21), an exact-mean repair without a rate. Update of 2026-12-22: Jeronimo–Wu–Xu, Theorem 4.1, has order $1/N$ for every $k$ with a better power of the rank, without the exact mean.)
 
 ## Main line 5: `bo-formation`
 
@@ -493,11 +510,11 @@ Every fetch used the client name `generic-fetch/1.0` and no personal details.
 
 - Diaconis–Freedman 1980: Project Euclid served a bot challenge. It is cited only through CFP.
 - Hughston–Jozsa–Wootters 1993 and Cassinelli–De Vito–Levrero 1997: neither is on arXiv.
-- Sekatski et al. 2021: needed to settle the lead on Lipschitz entropy below.
+- Sekatski et al. 2021: needed to settle the lead on Lipschitz entropy below. (Fetched and read in wave 8, see the update.)
 
 ## Unresolved
 
-- **Entropy and `rf-continuity`.** Is $\psi\mapsto S(\operatorname{Tr}_B\psi)$ Lipschitz for $\operatorname{dist}$? If so, `rf-continuity` would cover $E_F$. The source to read is Sekatski et al. 2021, cited by Holevo–Shirokov 2609.12667, footnote 4.
+- **Entropy and `rf-continuity`.** Is $\psi\mapsto S(\operatorname{Tr}_B\psi)$ Lipschitz for $\operatorname{dist}$? If so, `rf-continuity` would cover $E_F$. The source to read is Sekatski et al. 2021, cited by Holevo–Shirokov 2609.12667, footnote 4. **Answered in wave 8: yes**, see the update, item 2.
 - **The qubit chain in `sy-count`.** Does its Haar conditional law equal Cantarella–Shonkwiler's standard measure? Plausible, not checked.
 - **Searches not yet made.** A targeted search for the ratio cost of `rf-ratio`, and for the exactness criterion of `bo-lift` in the RDMFT and sum-of-squares literature.
 - **The rest of the bosonic RDMFT literature.** Only two papers were read. The Gilbert and Lieb originals and the Levy–Lieb theory for bosons are still to be read. A further reader should check whether the large-$N$ limit of the ensemble functional is proved in general there. If it is, `fd-field` is affected.
