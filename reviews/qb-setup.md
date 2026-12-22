@@ -33,3 +33,45 @@ None. The support reduction and roof identity in Statement 3 hold for every cont
 - I read Halvorson, Theorem 1, Eq. (6) (measurement on events), Nielsen, Theorem 2, Eq. (2.2) (finite ensembles), Wootters 2018, Eqs. (7)–(10) (rays and weights), and Osborne, proof of Theorem 1 following Eq. (18) (the Bloch sphere of a rank-two support and its centre of mass), in the local copies. The attribution to these sources and to [fd-ensembles]{.node} is appropriate. The node claims the presentation and bookkeeping.
 - I reran the author’s `runs/qubit/qb-setup/check.py` with `bin/light -- .venv/bin/python -B`, redirecting only its final JSON write to `scratch/review-qb-setup/author-check.json`. All fields except the checkout commit matched the supplied run exactly. At seed 50921 the spectrum error was $4.44\times10^{-16}$, steering error $2.00\times10^{-15}$, support residual $1.59\times10^{-15}$ and coordinate-change error $1.44\times10^{-15}$. The explicit $2\times3$ search found $0.2499999999999999$. The smallest sampled larger-support values were $0.0186966285$ and $0.0471404464$.
 - Independent command from the repo root: `bin/light -- .venv/bin/python -B scratch/review-qb-setup/independent.py`. Seed 12641, 120 complex seven-outcome measurements and six-dimensional embeddings. Direct Born-rule contraction, isometric transport of a nonlinear cost, the spectrum and coordinate rotations agreed within $2.1\times10^{-15}$. A finite linear programme recovered the tetrahedron weights. Exact symbolic minors distinguished the two-, one-, all- and no-product examples. The script also checks the $y$-measurement and the two real-roof counterexamples. It imports no project code.
+
+## Round 2
+
+Reviewer: Claude Opus 5.6 (same family as the author, Opus 5.5), 2026-12-22. Final round.  
+Verdict: ACCEPT (five minors; the replacement texts below need no further review)
+
+I opened round 1 and the response together with the node, so this is not a blind review. The derivations below are my own. I did not use `scratch/review-qb-setup-r2/`.
+
+### Blockers
+
+None.
+
+### Major issues
+
+None. Statements 1–4 are true as stated and their proofs suffice.
+
+### Minor issues, with replacement text
+
+1. **A local unitary is not the only filter whose push is a rotation** ("What carries over", the sentence "A local unitary is the case in which the push is a rotation."). Read as a characterisation it is false. $\operatorname{diag}(2,1)\otimes\operatorname{diag}(\tfrac12,1)$ is not unitary, and it fixes $|00\rangle$ and $|11\rangle$, so its push on the sphere of span$\{|00\rangle,|11\rangle\}$ is the identity. Replace the sentence by: "For a local unitary the push is a rotation. Other filters can act as a rotation too: $\operatorname{diag}(2,1)\otimes\operatorname{diag}(\tfrac12,1)$ is the identity on span$\{|00\rangle,|11\rangle\}$."
+2. **"some line under the circle cost"** ("On the circle", first bullet). The object in [rb-real]{.node}, Statement 1, is an affine function $L(u)=a+\operatorname{Re}(\bar bu)$ of two coordinates, a plane over the disc and not a line. Replace "exactly when some line under the circle cost that touches the real roof at $m$ extends to a plane under the cost on the whole sphere, possibly tilted in $n_y$" by "exactly when some affine function of $(z,x)$ that is below the cost on the circle and equals the real roof at $m$ stays below the cost on the whole sphere after a multiple of $n_y$ is added to it". In the last sentence of the bullet replace "such a plane" by "such a function".
+3. **Statement 4(b) covers pure states, its proof cites a rank-two statement.** In step $\langle1\rangle3$ replace "so its rays lie in $V$ by Statement 3(b)" by "so its rays lie in $V$ ([rf-duality]{.node}, Statement 1(b), at any rank)".
+4. **Halvorson has the measures, not the roof** ("Prior work"). The paragraph after his Eq. (2) considers all measures with barycentre $\rho$. The infimum over them is Shirokov's Eq. (10). Replace "A preparation as a probability measure on pure states with barycentre $\rho$, and the roof as the infimum over such measures, are in Halvorson (the paragraph after his Eq. (2)) and in Shirokov" by "Measures with barycentre $\rho$ in place of finite ensembles are in Halvorson (the paragraph after his Eq. (2)). The roof as the infimum over such measures on pure states is in Shirokov". The rest of the sentence stays.
+5. **Osborne's paragraph** is the second after Eq. (18), "For the rank-2 density operator $\rho$, the state-space of the system …". Replace "the paragraph after Eq. (18)" by "the second paragraph after Eq. (18)".
+
+### Round-1 findings
+
+- **Major 1 (which effect is measured): resolved.** With $\Psi=\sum_a\sqrt{s_a}e_a\otimes e_a$ and $F$ on the partner, the first qubit is left in $\sqrt\rho\,F^{\mathsf T}\sqrt\rho$, transposed in the basis $e_a$. This is [fd-ensembles]{.node}, Statement 1, with $F=M^{\mathsf T}$. $P_{+y}$ on the partner of the Bell pair leaves $P_{-y}$. The phase $e^{-i\varphi}$ of the latitude example is right. Label identification, the a.s. condition for rays as labels, and rank one for the density only are all stated.
+- **Major 2 (products on a two-qubit plane): resolved.** One binary quadratic, so one, two or all; the empty case is given only for the larger system. Multiplicity is claimed only for $q_V\not\equiv0$.
+- **Major 3 (real against complex roofs): resolved.** The three bullets match [rb-real]{.node}, Statements 1, 2 and 3, by number and by hypothesis (interior mean; all real means at once with $n_y\to-n_y$ symmetry; symmetric quadratic). The general quadratic formula follows from [rb-beyond]{.node}, Statement 1, and [rb-real]{.node}, Statement 3, since the real roof sees only $y=0$. Only the wording in minor 2 is left.
+- **Major 4 (search gives upper bounds): resolved.** The text says upper bounds. The added exclusion test is sound: a common zero $(s,t)$ of all minors would put $(s^2,st,t^2)\ne0$ in the kernel of the coefficient matrix, so three independent rows exclude it.
+- **Minors: all applied.** Four points suffice by [rf-duality]{.node}, Statement 5(b), and the tetrahedron price needs all four.
+
+### The two standards
+
+**Elementary.** Nothing is used undefined. **From the Book.** Statement 3(b) is the node, and one identity proves it. I would not change the statements.
+
+### Checked
+
+- Every step of Statements 1–4 by hand, against [fd-ensembles]{.node}, Statement 1, and [rf-duality]{.node}, Statements 1 and 5. In 3(c), $P(O_W\mathbf n)=W^\dagger P(\mathbf n)W$ gives both formulas with the direction stated.
+- Independent script, no project imports: `nice -n 10 bin/light -- .venv/bin/python -B scratch/review-qb-r2/setup_check.py` (seed 4242). 200 random five-outcome measurements on the partner: event identity, rank, total and inverse formula to $3.1\times10^{-15}$. Rotation in 3(c) to $1.9\times10^{-15}$ on 100 unitaries. Exact symbolic minors of the four examples and of the real plane of "On the circle". On 300 random two-qubit planes the roots of $q_V$ are products and $c=|q_V|$, to $4.4\times10^{-16}$. Linear programmes for $z^2(1-y^2)$ give $0,0$ at the centre and $0.2500016$ against $0.0625$ at $(0,1/2)$. The general quadratic saving holds on 12 random cases to $1.8\times10^{-3}$, the size of the grid error. The filter of minor 1 has logical matrix $I$.
+- The author's `check.py`, rerun with only its output path changed, reproduces `runs/qubit/qb-setup/check.json` in every field except the commit. The numbers quoted in the node match the file (among them $2.0\times10^{-15}$, $1.6\times10^{-15}$, $0.105$, $0.229$, $3.8\times10^{-15}$, $0.0187$, $0.0471$).
+- Read locally: Shirokov, Eq. (10); Bohnet-Waldraff et al., Eqs. (7)–(8); Osborne, proof of Theorem 1; Halvorson around Eq. (2). Not read by me: Nielsen (quant-ph/9909020), Theorem 2, whose folder is missing from this checkout, and Wootters 2018 beyond locating Eqs. (7)–(10). Round 1 records both as read.

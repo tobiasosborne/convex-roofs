@@ -42,3 +42,52 @@ None. Both corrections to the brief are right. The transformed-cost identity hol
 - The circle references [rb-symplectic]{.node}, Statements 1 (area), 2 (distance and chords), 3 (rim boost), 4 (law and plane transport), and 6 (canonical rescalers), match. The real chart is $\tan(\theta/2)$ and the real canonical concurrence roof is $|x|$. [rb-setup]{.node}, Statement 1, specifies the real law domain.
 - I ran `bin/light -- .venv/bin/python -B -m pytest -q -p no:cacheprovider test/qubit/symmetry` from the repo root: **5 passed**. I reran the author’s `runs/qubit/qb-symmetry/check.py` under the same Python and limiter, redirecting only the final JSON write to `scratch/review-qb-symmetry/author-check.json`. Every field apart from the checkout commit matched the supplied run. With seed 77141 the relative distance error was $5.98\times10^{-14}$ in 60 trials, the two-point pole error $9.85\times10^{-14}$ in 40, and the largest pulled-back cost error $5.68\times10^{-14}$ over 24 quadratics. The concurrence-law and canonical-roof errors were $1.69\times10^{-8}$ and $1.67\times10^{-15}$. I called the production functions separately to reproduce major issues 3–4.
 - Independent command: `bin/light -- .venv/bin/python -B scratch/review-qb-symmetry/independent.py`. No project imports, seed 57613, 72 trials. A generalised-eigenvalue distance check agreed to $1.56\times10^{-15}$, triple matching to $2.86\times10^{-15}$. Two independent finite linear programmes per trial on corresponding 56-ray sets with a signed, non-polynomial cost agreed after scaling to $1.71\times10^{-12}$. Witness transport agreed to $1.43\times10^{-14}$. The two-column singular-value concurrence test and logical-filter identities agreed within $2.85\times10^{-14}$, the canonical trace formula within $2.67\times10^{-15}$ and the prescribed local realisations within $8.01\times10^{-15}$. The script also checks a continuous preparation, the common-zero chord, and a filter carrying its input plane to an orthogonal output plane.
+
+## Round 2
+
+Reviewer: Claude Opus 5.6 (same family as the author, Opus 5.5), 2026-12-22. Final round.  
+Verdict: ACCEPT (minors only; the replacement texts below need no further review)
+
+I derived Statements 1–7 from the node before reading round 1 and the response of this node. I did not use `scratch/review-qb-symmetry-r2/`.
+
+### Blockers
+
+None.
+
+### Major issues
+
+None. Statements 1–7 are true as stated.
+
+### Minor issues, with replacement text
+
+1. **Entropy and local filters** (after Statement 5). "Its extension of degree two, $\|\psi\|^2S(\psi)$, is not rescaled by a constant under a local filter" is false for a local unitary, or a multiple of one, which rescales it by a constant. Replace the sentence by: "Its extension of degree two, $\|\psi\|^2S(\psi)$, is in general not rescaled by a constant under a local filter. For $\operatorname{diag}(2,1)\otimes I$ with $S$ in bits the factor is $\tfrac52h_2(\tfrac45)\approx1.80$ at $(|00\rangle+|11\rangle)/\sqrt2$ and $\tfrac85/h_2(\tfrac15)\approx2.22$ at $(|00\rangle+2|11\rangle)/\sqrt5$, where $h_2$ is the binary entropy."
+2. **Order of push and reflection** (Statement 2, QED step). The proof reaches $F=K_S\circ\tau\circ K_W$, with $\tau$ the reflection $n_y\to-n_y$ in the middle. The statement puts it last. After "If $\det O=-1$, then $O$ followed by $n_y\to-n_y$ is a rotation." insert: "Write $\tau$ for this reflection, $\rho\mapsto\bar\rho$. Then $O=\tau K_W$ for a unitary $W$. Since $\overline{A\rho A^\dagger}=\bar A\bar\rho\bar A^\dagger$, $K_S\tau=\tau K_{\bar S}$, so $F=\tau K_{\bar SW}$, a push followed by the reflection."
+3. **$V'$ in Statement 6(c).** [H3]{.usehyp} sets $V'=KV$, while (c) starts from two planes and finds the filter. Replace "Suppose $V$ and $V'$ each have exactly two product points. A logical matrix $L$ (any invertible $2\times2$ matrix) multiplies" by "Here let $V$ and $V'$ be any two planes with exactly two product points each, with logical bases $U,U'$, and let $L$ be any invertible $2\times2$ matrix. It multiplies".
+4. **Hadamard** (after Statement 7). "is a push that rescales nothing" can be read as "keeps every cost". Replace by "is a push that does not rescale concurrence".
+5. **The first item of "Not claimed" can be settled** (optional; the present text is true but weaker than need be). Replace its first two sentences by: "Statement 6(c) also holds when $V$ and $V'$ each have exactly one product point. Let $a\otimes b$ be the product point of $V$, and complete $a$ and $b$ to bases $a,a'$ and $b,b'$. Then $V$ is spanned by $a\otimes b$ and some $w=\beta\,a\otimes b'+\gamma\,a'\otimes b+\alpha\,a'\otimes b'$. In these bases the coefficient matrix of $s\,a\otimes b+t\,w$ has determinant $\alpha st-\beta\gamma t^2$, so a double root at $t=0$ means $\alpha=0$ and $\beta\gamma\ne0$. Rescaling $a'$ and $b'$ gives $w=a\otimes b'+a'\otimes b$. So an invertible local filter carries span$\{|00\rangle,|01\rangle+|10\rangle\}$ onto $V$, and another carries it onto $V'$. On that plane upper triangular $A,B$ with $a_{11}b_{22}=a_{22}b_{11}$ give every invertible upper triangular logical matrix, and these are all the logical matrices that fix its product point." This was checked on 200 random pairs of such planes (error $2.3\times10^{-14}$). The final sentence of that section stays.
+
+### Round-1 findings
+
+- **Major 1 (laws without atoms): resolved.** The weighted image is defined on test functions and on events. $h=1$, the coordinates and $f$ give mass, mean and cost. $t_{A^{-1}}(K_A(P))\,t_A(P)=1$ gives the inverse.
+- **Major 2 (equal cost almost surely, zero cost): resolved.** The weight is positive and bounded, so null sets correspond, and $c_0=0$ is kept. Both examples are right.
+- **Major 3 (push and domain checks): resolved.** Scale, finiteness, the boundary refusal and the southern chart are in the code and in its regression tests.
+- **Major 4 (small form against all products): resolved.** The code separates nonzero, exactly zero and undecided, and the three cases are tested. Statement 6(a) gives multiplicities only for $q_V\not\equiv0$.
+- **Minors: all applied.** The circle bullets are correct, including $K_A^2=K_{\operatorname{diag}(4,1)}$ for $A=\operatorname{diag}(2,-1)$ and the restriction to real laws.
+
+### Attacks named in the brief
+
+- **Singular matrix.** Excluded by [H1]{.usehyp}, and needed: for $A=|0\rangle\langle0|$ the trace $t_A$ vanishes at the south pole and every other state goes to the north pole. No statement uses a singular $A$, and `push` refuses one.
+- **Matrix of determinant other than one.** $K_A$ does not change under $A\to\lambda A$, while $t_A$, $\kappa$ and $R_{A\cdot f}$ each gain $|\lambda|^2$, so every displayed identity is consistent. The constant in Statements 6 and 7 is the determinant's modulus, as it should be.
+- **Local filtering.** $KU=U'L$ with $V'=KV$. The filter is a push from the sphere of $V$ to the sphere of $KV$, not a map of one ball, and it is one ball only when $KV=V$. Statement 6 says this correctly, and so does [qb-setup]{.node}, "What carries over".
+
+### The two standards
+
+**Elementary.** The distance, the sheet and orientation are given by formulas. The group names are asides. **From the Book.** The boxed list identity is the natural form and its proof is one line. With minor 5, Statement 6(c) covers every plane that is not made of products only.
+
+### Checked
+
+- Every step by hand. For Statement 1 the chart map and the chord weight; for Statement 3 $\tanh s=|\mathbf r|$; for Statement 7 the trace formula.
+- Independent script, no project imports: `nice -n 10 bin/light -- .venv/bin/python -B scratch/review-qb-r2/symm_check.py` (seed 777). 300 random complex $A$, with scales from $10^{-3}$ to $10^3$: chord weight to $3.4\times10^{-16}$, chart to $5.6\times10^{-15}$, distance to a relative $5.7\times10^{-14}$. The numerical Jacobian determinant agrees with $|\det A|^4/t_A^4>0$, a direct check of orientation. Statement 3 to $2.7\times10^{-15}$. Statement 4 by two linear programmes on corresponding 3000-point sets, for a non-polynomial cost and 10 matrices with $|\det A|\ne1$, to a relative $3.8\times10^{-14}$. Statement 6(a) to $1.8\times10^{-14}$ and (b), with Wootters' formula, to $2.3\times10^{-8}$ (square roots of near-zero eigenvalues) on 100 random planes and filters. Statement 6(c), both orders of the product points, with $A$ and $B$ recovered by factorising, to $9.6\times10^{-14}$. Statement 7 against a linear programme to $9.5\times10^{-13}$. The heights $3/5$ and $0.4344$ of the uniform law.
+- `scratch/review-qb-r2/extra_check.py` (seed 99) gives the numbers of minors 1 and 5.
+- `test/qubit/symmetry`: 9 passed. The author's `check.py`, rerun in full with only its output path changed, reproduces `runs/qubit/qb-symmetry/check.json` in every field except the commit. The numbers quoted in the node match the file, among them $1.1\times10^{-13}$, $0.29$, $9.1\times10^{-9}$, $0.0068$, $7.1\times10^{-28}$ and $3.4\times10^{-15}$.
+- Read locally: Loustau, Theorems 8.28, 8.34, 8.36, Proposition 8.31 with Eq. (8.6), Corollary 9.46 and the identification after it; Verstraete, Dehaene and De Moor, Theorems 1 and 2, Eq. (2) and the line before it; Uhlmann (1999), Eqs. (2), (10), (11), (14), (45)–(52); Wootters, Eqs. (9)–(10). All are cited correctly.
