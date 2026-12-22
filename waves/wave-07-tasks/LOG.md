@@ -18,9 +18,10 @@ All delegates: Claude Opus 5.6 through `delegate_task`, shared checkout.
 | 09:37 | author: `al-noise`, revision after r1 | high | running | |
 | 09:37 | review `al-race` r1 | high | running | |
 | 09:39 | review `sh-series`, then `an-fieldfit`, r1 | high | running | |
-| 09:39 | finisher: `bo-rate` minors; `al-entropic` revision after r1 | high | running | |
+| 09:39 | finisher: `bo-rate` minors; `al-entropic` revision after r1 | high | both delivered | `bo-rate` finished; `al-entropic` r2 sent; 09:47 |
 | 09:39 | review `bo-locc` r1 | high | running | |
 | 09:44 | finisher: minors of `qb-moments`, `qb-formation`, `bo-lastparticle-sharp` | high | running | |
 | 09:44 | author: `qb-hull` (vital; stays draft) | high | running | |
 | 09:46 | review `bo-toeplitz` r2 (final; same reviewer) | high | running | |
 | 09:46 | author: `al-copies`, ruling on the synthetic spectra, default run | high | running | |
+| 09:47 | review `al-entropic` r2 (final; same reviewer) | high | running | |

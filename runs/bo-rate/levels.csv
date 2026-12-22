@@ -1,5 +1,5 @@
 # bin/light -- .venv/bin/python test/bo-rate/check_bo-rate.py
-# source_commit=ebc195b s=4/5 seed=none
+# source_commit=15cabf9 s=4/5 seed=none
 # integer log grid=2^80; proposal field root xtol=2e-14; dual padding=2e-11; maximum accepted certificate width=1e-9; endpoints rounded outward
 # Numerical fit N*gap=slope*log2(N)+intercept, N>=256: slope=0.4994951469 intercept=2.1490015192
 N,level_lo,level_hi,gap_lo,gap_hi,N_gap_over_log2N_lo,N_gap_over_log2N_hi

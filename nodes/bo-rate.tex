@@ -1,6 +1,7 @@
-\nodehead{bo-rate}{The logarithmic loss in the formation level}{draft}
+\nodehead{bo-rate}{The logarithmic loss in the formation level}{accepted}
   {\texttt{bo-lastparticle}, Statement~1; \texttt{bo-schur}, Statements~1--2;
-   \texttt{rf-duality}, Statement~1; \texttt{rf-flat}, Statement~2.
+   \texttt{rf-duality}, Statement~1; \texttt{rf-flat}, Statement~2;
+   \texttt{rb-formation}, Statements~1 and~3.
    Matsumoto--Hayashi, Lemma~1 and Eqs.~(3), (C1); Keyl--Werner, Eq.~(16)
    and the weight following it; Ruskai, Thms.~3 and~6}
 
@@ -37,7 +38,11 @@ multiplying $\log_2N/N$ is
    +\tfrac12 (a-1)(a+2)\big[1+\log_2(1+a/2)\big].
 \]
 Here $q\le a\min(d_B,ar)$. The estimate is uniform as $\lambda_{\min}$
-tends to zero.
+tends to zero. At a pure state the condensate is the only feasible preparation,
+so the gap is the exact deficit \eqref{eq:bo-schur-deficit} divided by $N$, at
+most $\delta_N^S$ (\texttt{bo-schur}, Statement~1). At a separable state the gap
+is zero because $0\le L_N^S\le\EF=0$; the upper bound in \eqref{eq:bor-rate} is
+not zero there.
 \end{statement}
 
 \begin{proof}
@@ -77,9 +82,10 @@ over the mean orbital entropy is at most
                 +\frac{q-1}{N+q-1}\log_2N .
 \]
 \pf The excess at $(z,w)$ is the relative entropy
-$D(\sigma_w\Vert T_{z,A})$. It is nonnegative, and discarding Bob can
-only decrease it (Ruskai, Thm.~3, Eq.~(16), and Thm.~6, Eq.~(32)).
-These inequalities extend to a singular first input by replacing $P_w$ with
+$D(\sigma_w\Vert T_{z,A})$, where
+$D(\sigma\Vert\tau)=\Tr\sigma(\log_2\sigma-\log_2\tau)$. It is nonnegative, and
+taking the partial trace of both arguments can only decrease it (Ruskai, Thm.~3, Eq.~(16), and Thm.~6,
+Eq.~(32)). These inequalities extend to a singular first input by replacing $P_w$ with
 $(1-\epsilon)P_w+\epsilon I/q$ and taking $\epsilon\downarrow0$, since
 $T_z$ is strictly positive and entropy is continuous in finite dimension. On the full pair the relative entropy of the pure input is
 \[
@@ -99,8 +105,8 @@ at most $H(\lambda/N)+e_N$.
 \pf In the separate Schur decompositions on $A$ and $B_0$, the vectors fixed
 by simultaneous permutations select the invariant lines in
 $[\lambda]\otimes[\mu]$. The permutation representations can be taken
-real orthogonal. An invariant tensor is therefore a matrix intertwining
-the two permutation actions. Between inequivalent irreducible actions
+real orthogonal (a standard fact, used only to make the two labels equal). An invariant tensor is
+therefore a matrix intertwining the two permutation actions. Between inequivalent irreducible actions
 this matrix vanishes, and for equal actions it is scalar, since its kernel and
 image are invariant, and one can subtract an eigenvalue in the equal case.
 This gives one copy of $U_\lambda^A\otimes U_\lambda^{B_0}$ for each diagram
@@ -108,8 +114,9 @@ present on both sides (Matsumoto--Hayashi, Eq.~(1), Lemma~1 and its proof).
 The measurement and prediction in step $\langle1\rangle1$ are unchanged
 as an observable by independent changes of basis on the two spaces.
 Indeed $z$ changes variables, and $T_{z,A}$ conjugates by Alice's change of basis.
-A matrix commuting with Alice's unitaries has zero blocks between
-inequivalent $U_\lambda^A$ and is identity on each such factor times
+A matrix commuting with Alice's unitaries has zero blocks between inequivalent $U_\lambda^A$
+(they are irreducible by the dictionary, and inequivalent because their highest
+weights $\lambda$ differ, Keyl--Werner, text following Eq.~(16)) and is identity on each such factor times
 a matrix on Bob's factor, by the same kernel argument applied to its
 matrix entries. Commutation with Bob's unitaries makes that matrix scalar.
 
@@ -185,7 +192,7 @@ The largest mass for $2k$ fair coins is
 $\prod_{i=1}^k(2i-1)/(2i)\le1/\sqrt{2k+1}$: square the product and
 use $(2i)^2\ge(2i-1)(2i+1)$. For $2k-1$ coins the largest mass is the
 same as for $2k$. Hence conditional entropy is at least
-$\tfrac12\log_2(J+1)$. Forgetting $J$ increases entropy, and
+$\tfrac12\log_2(J+1)$. Forgetting $J$ cannot decrease the entropy, and
 $\log_2(J+1)\ge (J/N)\log_2(N+1)$ by concavity. This gives the first
 bound since $\E J=Nv$. For the second, integrating $(1-v+vx)^N$
 over $0\le x\le1$ gives
@@ -322,6 +329,23 @@ $\tfrac12\log_2((N+1)2t_*)$ bits per block.
 \eqref{eq:bor-remainder}, hence \eqref{eq:bor-half}.
 \end{proof}
 
+\paragraph{On the circle.}
+Take a real state $\rho=(I+zZ+xX)/2$ on the span of $\ket{00},\ket{11}$ (\texttt{rb-formation}, H1), with
+$\EF(\rho)=F(\abs x)$ (\texttt{rb-formation}, Statement~1). Its distance to the separable states is
+$\Delta(\rho)=\abs x/2$. Dropping the off-diagonal entries gives a separable state at that distance. For
+the converse take $x\ge0$ (otherwise change the sign of $X$) and
+$O=X-\ket{01}\bra{01}-\ket{10}\bra{10}$, whose eigenvalues are $\pm1$. On a product vector
+$\alpha\otimes\beta$ its mean is at most
+$2\abs{\alpha_0\beta_1}\abs{\alpha_1\beta_0}-\abs{\alpha_0\beta_1}^2-\abs{\alpha_1\beta_0}^2\le0$,
+while $\Tr(O\rho)=x$, so $\frac12\norm{\rho-\xi}_1\ge\frac12\Tr(O(\rho-\xi))\ge x/2$ for every separable
+$\xi$. With $a=2$ and $q\le4$, Statement~1 reads
+\[
+ \frac{x^2}{8}\,\frac{\log_2(N+1)}N\le F(\abs x)-L_N^S(\rho)\le
+ \log_2\!\Big(1+\frac3N\Big)+\frac{3\log_2N}{N+3}+\frac{2\log_2(N+2)}N .
+\]
+On this disc \texttt{rb-formation}, Statement~3, already has the better upper bound $N^{-1}\log_2D$ with
+$D=(\lfloor N/2\rfloor+1)(N+1-\lfloor N/2\rfloor)$, of leading coefficient $2$ instead of $5$.
+
 \paragraph{Check.}
 At $s=4/5$ the exact formation is $\log_2 5-8/5$. The fair mixture of the
 two basis poles is at trace distance $s/2$. The Bell projector has
@@ -349,13 +373,22 @@ are in \texttt{runs/bo-rate/levels.csv}.
 Matsumoto--Hayashi, Eq.~(3), compare a single sector's log dimension with
 its row entropy. For copies of a pure state with distinct positive Schmidt
 weights, the discussion of Eq.~(8) and Appendices B--C give the logarithmic
-term of the mean yield. In \texttt{bo-formation}, Statement~1, comparing
-smaller blocks gives the convergence bound of order $(\log N/N)^{1/3}$ after
-minimisation at fixed marginal. Here \eqref{eq:bor-predict} compares one
+term of the mean yield. In \texttt{bo-formation}, Eq.~\eqref{eq:bof-rate} (the corollary on the uniform
+rate), comparing smaller blocks gives a
+bound of order $(\log N/N)^{1/3}$ after minimisation at fixed marginal. On the logical rebit,
+\texttt{rb-bosons},
+Statement~9, and \texttt{rb-formation}, Statement~3, have the order $\log N/N$ uniformly, with a matching
+lower bound at
+the Bell ray only. The order at every fixed entangled state was first derived in this project's second survey
+(\texttt{explore/measures-on-cpn-2}, \S10, unreviewed), by the sector comparison of step
+$\langle1\rangle4$ and the count
+of step $\langle1\rangle5$, with an upper constant that depends on $\lambda_{\min}(\rho)$. Predicting the
+retained pair removes that dependence. Here \eqref{eq:bor-predict} compares one
 linear observable with the entropy of an exact preparation at that marginal.
 The coefficient $1/2$ in \eqref{eq:bor-half} survives minimisation over all
-bosonic preparations. The general state-dependent leading coefficient and
-the constant term in \eqref{eq:bor-half} remain open here.
+bosonic preparations. The general state-dependent leading coefficient and the constant term
+in \eqref{eq:bor-half} remain open here. The constants in \eqref{eq:bor-remainder} are not
+uniform as $s\to0$ or $s\to1$.
 \end{remark}
 
 \begin{remark}[Proposed dictionary entries]
