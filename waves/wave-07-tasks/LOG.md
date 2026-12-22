@@ -57,3 +57,4 @@ All delegates: Claude Opus 5.6 through `delegate_task`, shared checkout.
 | 10:38 | author: `bo-sectors` | high | draft: weights, a finite formula for the mean entropy given the type, and the two entropy operators compared with a sharp order | draft; r1 sent; 10:48 |
 | 10:47 | review `bo-twoqubit` and `bo-omega` r1 (fresh reviewer; stay drafts) | high | bo-twoqubit FIX NEEDED, two majors of wording and credit, no formula wrong; bo-omega ACCEPT; all repairs were exact texts and are applied | stay drafts; 10:51 |
 | 10:48 | review `bo-sectors` r1 (fresh reviewer; stays draft) | high | ACCEPT, ten minors, all applied; a shorter formula for the mean entropy, now also tested exactly | stays draft; 10:53 |
+| 10:54 | reading: prior work for the drafts of the day → `explore/prior-art/wave-07.md` | high | running | |
