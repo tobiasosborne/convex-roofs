@@ -98,6 +98,6 @@ Statements 1 to 7, 10 and 11 are known. The sources are named in `BOOK.md` and i
 
 ## Checked how
 
-- `bin/roofs-lean gate` on every module: no `sorry`, `axiom` or `native_decide`. `bin/roofs-lean audit` or `#print axioms` for the axioms of the main theorems.
-- `reviews/ln-core.md`, round 1 (GPT-6.2 Sol): Statements 1 to 11 compared with the Lean text. It found no Lean statement that is wrong. Verdict FIX NEEDED for this text: Statement 11 did not say that $\iota$ is nonempty and $\sigma$ positive, the circle paragraph claimed that the dual is attained on the rim, and the proof of Statement 8 lacked its estimates. These and the minor points are repaired here.
-- Not reviewed: the repairs, Statement 12, and `no_three_costs`.
+- `bin/roofs-lean gate` on every module: no `sorry`, `axiom` or `native_decide`. `#print axioms`, in one file that imports all eleven modules of `Core/`, for every theorem and definition named above.
+- `reviews/ln-core.md`, round 1 (GPT-6.2 Sol): Statements 1 to 11, with `no_three_costs` and the statements on mixtures, compared with the Lean text. It found no Lean statement that is wrong. Verdict FIX NEEDED for this text: Statement 11 did not say that $\iota$ is nonempty and $\sigma$ positive, the circle paragraph claimed that the dual is attained on the rim, and the proof of Statement 8 lacked its estimates. These and the minor points are repaired here.
+- Not reviewed: the repairs, and Statement 12.
