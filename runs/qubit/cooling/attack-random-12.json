@@ -1,6 +1,7 @@
 {
  "command": "src/qubit/cooling/attack.py random 12",
- "commit": "2a5030a",
+ "commit": "5ab1b5d",
+ "solver_sha256": "1262971afc0f920b5ccfa0d0c997535927c3d0cb89af1d00c2ea9c1d7d033fcf",
  "rows": [
   {
    "trial": 0,

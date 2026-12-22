@@ -141,3 +141,44 @@ All in `nodes/qb-cooling.md`. Nobody but its author has read the passages marked
 8. **Statement 6**: the weights and the constant.
 9. **"What is not covered"**: contact curves that cross (**new**), and the degenerate contact with exponent ¾.
 10. The paragraph on **prior work** in print: the search was short, and Hwang (1980) is known only second-hand.
+
+# Round 3
+
+Answers to the second reader (GPT-6.2 Sol, `reviews/qb-cooling.md`, round 3), by Claude Opus 5.6, 2026-12-22. Every
+finding was checked before it was applied. No finding was rejected. Four are applied in a form other than the
+reviewer's, and the table says where.
+
+| Finding | Verdict | What changed |
+|---|---|---|
+| Major 1: overlapping patches count mass twice | Right, reproduced (8.5164 against 9.2095) | `warm_patches` refuses contacts at an angle of at most `2 * reach * sqrt(2 tau)`. Test with the reviewer's four contacts, and with a pair just inside and just outside the limit. The node states the limit. |
+| Major 2: `warm_band` drops points before the fit | Right, reproduced (187.4938 against 186.9760; mean height 0.7 refused as outside the hull) | No point is dropped. The fit is repeated on a rule with 3/2 as many points each way, and a change above 1e-6 in the price over τ, the mean of `g/τ` or a second moment is refused. The height 0.135 now gives the closed form to 1e-9. The height 0.7 does so with `heights=[0, 0.7]` and is refused with `[0]`. All of this is tested. |
+| Major 3: costs that are not finite | Right, reproduced | One check on every evaluated cost, in all three solvers and on the rotated grid of `warm`. Tests with NaN and infinity. |
+| Major 4: Weed's Theorem 1 | Right. The local copy says `cᵀx_η − min cᵀx ≤ Δ exp(−ηΔ/R₁ + (R₁+R_H)/R₁)` for `η ≥ (R₁+R_H)/Δ`: the linear cost at the penalised minimiser, with Δ over the vertices that are not optimal | The paragraph is rewritten. It compares with our mean cost, `ατ + o(τ)`. |
+| Statement 3, step ⟨1⟩4: transverse bound, ball map | Right | `e·Me = \|e\|² − (r·e)² ≥ (1−\|r\|²)\|e\|²` replaces the case distinction. The contraction maps the ball into itself, and the iteration is written out. Statement 7 uses the same bound. |
+| Statement 4, error term | Right | Reworded: divide by `√τ`, the odd integral vanishes, the error is `O(√τ)`. |
+| Statement 5(a), the strip is one-to-one | Right | The compactness argument is written out. |
+| "Warm at every temperature" after Statement 5 | Right. The coefficient `3π/8 = 1.17810` was checked by quadrature: 1.17793 at x = 0.05 | Now a statement about the limit `τ → 0` only, with the hot end as the counterexample. |
+| Contact sets on the circle; the two exponents; the edge example | Right | Table row, the sentence after the table and the sentence on Statement 4 changed. |
+| Rebit coordinates, `R_f^ℝ` | Right | The order `(z,x)` is stated, and the circle roof is written `R_f^ℝ` in Statement 7. |
+| Transport citations | Right, each checked in `refs/` | Hypotheses added for Carlier–Pegon–Tamanini, Nutz–Zhong, Aryan–Ghosal and Carlier–Malamut–Sylvestre. De March: what the theorem compares, and the reference densities in (5.7), which are constant for our `ν`. |
+| Scope of the numerics; `laplace_weight` | Right | The node says what the off-axis test does and that a narrow feature can escape every grid. `laplace_weight` refuses a matrix that is not symmetric and positive definite. Test with `diag(−1,−1)`. |
+| Opening example | Right | "A nonnegative price that vanishes exactly at the six corners". |
+| "From the Book": 3(d) by a supporting line | Good | Applied. The proof no longer differentiates and no longer cites `al-flow`. |
+
+Applied differently: Major 2 (a refusal and a list of heights, not a whole-sphere rule), Major 4 (own wording), the
+strip in 5(a) and the paragraph after Statement 5 (own wording).
+
+**Found on the way.** `warm_patches` had the same fault as Major 2. A mean that pulls the law to the edge of a patch gave
+a wrong price without a warning: for `g = n_y² + n_z²`, contacts `±x`, `r = (0,0,0.085)` and `τ = 1e-4` it returned
+82.5716, and the whole-sphere rule gives 82.1498. The solver now refuses when the fitted density at the edge is within
+`e^{-18}` of its maximum. Tested. `study.py` also dropped points with `g/τ ≥ 200` in the circle example with the open
+side; it no longer does.
+
+**Reruns.** `study.py` and the three runs of `attack.py` were repeated with the repaired solvers. No run was refused. All
+134 numbers of the attack files are identical. In `study.json` 47 of 991 numbers changed, by at most 7.4e-15. No number
+quoted in the node moves. The files now also hold the SHA-256 of `cooling.py`, because the commit they name is the one
+checked out during the run, before these repairs were committed. The comparison is
+`scratch/second-reader-cooling/compare.py`. The suite has 22 tests and passes in about 12 seconds.
+
+**Left for the orchestrator.** `status_note` in the head of the node still says that no other provider has read it. The
+task said not to touch the status.

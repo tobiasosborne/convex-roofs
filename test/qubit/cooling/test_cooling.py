@@ -204,8 +204,77 @@ def test_refusals():
     with pytest.raises(ValueError):
         c.warm(lambda n: n[:, 2] / 0, [0, 0, 0], 0.1, 20, 40)
     with pytest.raises(ValueError):
-        c.warm_patches(octa, [0, 0, 0], 0.1, SIX)  # patches would overlap
+        c.warm_patches(octa, [0, 0, 0], 0.1, SIX)  # patches too wide
     with pytest.raises(ValueError):
         c.select_points(SIX, A6, np.array([0.6, 0.6, 0]))  # outside the octahedron
     with pytest.raises(ValueError):
         c.laplace_weight(np.diag([1.0, 0.0]))
+    with pytest.raises(ValueError):
+        c.laplace_weight(np.diag([-1.0, -1.0]))  # positive determinant, but a maximum
+    with pytest.raises(ValueError):
+        c.warm_band(f, [0, 0, 0], 1e-4, [1.2])
+    with pytest.raises(ValueError):
+        c.warm_patches(f, [0, 0, 0], 1e-4, [[0, 0, 0.5]])
+
+
+# ------------------------------------------------------------ the domain of the cold solvers (review, round 3)
+def test_overlapping_patches_are_refused():
+    """Two pairs of contacts at distance 2e-5: the patches nearly coincide, and the sum over patches counted their mass twice."""
+    a, tau = 1e-5, 1e-4
+    q = np.array([[np.sin(a), 0, np.cos(a)], [-np.sin(a), 0, np.cos(a)]])
+    with pytest.raises(c.Unresolved, match="overlap"):
+        c.warm_patches(lambda n: 1 - (n @ np.vstack([q, -q]).T).max(1), [0, 0, 0], tau, np.vstack([q, -q]))
+    # one contact per pole: allowed, and the price at the centre is exact, -log int_0^1 e^{(z-1)/tau} dz
+    poles = np.array([[0, 0, 1.0], [0, 0, -1.0]])
+    s = c.warm_patches(lambda n: 1 - np.abs(n[:, 2]), [0, 0, 0], tau, poles)
+    assert abs(s["excess"] + np.log(tau)) < 1e-9
+    # just beyond twice the angle of the bounding caps the pair is accepted, just below it is refused
+    for factor, ok in ((1.01, True), (0.99, False)):
+        h = factor * 9 * np.sqrt(2 * tau)
+        pair = np.array([[np.sin(h), 0, np.cos(h)], [-np.sin(h), 0, np.cos(h)]])
+        g = lambda n: 1 - (n @ pair.T).max(1)  # noqa: E731
+        if ok:
+            assert np.allclose(c.warm_patches(g, pair.mean(0), tau, pair)["weights"], 0.5)
+        else:
+            with pytest.raises(c.Unresolved, match="overlap"):
+                c.warm_patches(g, pair.mean(0), tau, pair)
+
+
+def test_patches_refuse_a_tilt_that_reaches_their_edge():
+    two, g = SIX[:2], lambda n: n[:, 1] ** 2 + n[:, 2] ** 2
+    s, tau = c.warm(g, [0, 0, 0.02], 1e-4, 1200, 1200, check=False), 1e-4
+    assert abs(c.warm_patches(g, [0, 0, 0.02], tau, two)["excess"] - s["price"] / tau) < 1e-9
+    with pytest.raises(c.Unresolved, match="edge"):
+        c.warm_patches(g, [0, 0, 0.085], tau, two)
+
+
+def test_band_keeps_the_tilted_law():
+    """g = z^2 at mean height m: the height is Gaussian about m, and the price is m^2/tau - log(sqrt(pi tau)/2)."""
+    f, tau = lambda n: n[:, 2] ** 2, 1e-4  # noqa: E731
+    exact = lambda m: m * m / tau - np.log(np.sqrt(np.pi * tau) / 2)  # noqa: E731
+    assert abs(exact(0.135) - 186.9759524236) < 1e-9
+    for m, heights in ((0.135, [0]), (0.135, [0, 0.135]), (0.7, [0, 0.7])):
+        s = c.warm_band(f, [0, 0, m], tau, heights)
+        assert abs(s["excess"] - exact(m)) < 1e-9 and abs(tau * s["beta"][2] - 2 * m) < 1e-9
+    with pytest.raises(c.Unresolved):  # the rule is refined at 0 only and the law sits at 0.7
+        c.warm_band(f, [0, 0, 0.7], tau, [0])
+
+
+@pytest.mark.parametrize("bad", [np.nan, np.inf])
+def test_costs_that_are_not_finite_are_refused(bad):
+    near = lambda n: np.where(np.abs(n[:, 2]) < 0.001, bad, n[:, 2] ** 2)  # noqa: E731
+    cap = lambda n: np.where(np.abs(n[:, 2]) > 1 - 1e-7, bad, 1 - np.abs(n[:, 2]))  # noqa: E731
+    with pytest.raises(ValueError, match="finite"):
+        c.warm_band(near, [0, 0, 0], 1e-4, [0])
+    with pytest.raises(ValueError, match="finite"):
+        c.warm_patches(cap, [0, 0, 0], 1e-4, [[0, 0, 1], [0, 0, -1]])
+    with pytest.raises(ValueError, match="finite"):
+        c.warm(near, [0, 0, 0], 0.1)
+    seen = []
+
+    def second(n):  # finite on the first grid, not on the rotated one
+        seen.append(1)
+        return n[:, 2] if len(seen) == 1 else np.full(len(n), bad)
+
+    with pytest.raises(ValueError, match="finite"):
+        c.warm(second, [0, 0, 0], 0.5, 60, 120)

@@ -4,6 +4,7 @@ Command from the repository root (about half a minute):
   nice -n 10 bin/light -- .venv/bin/python -B src/qubit/cooling/study.py
 Writes runs/qubit/cooling/study.json. Deterministic, floating point; nothing is certified.
 """
+import hashlib
 import json
 import subprocess
 import sys
@@ -200,8 +201,6 @@ for tau in [1e-3, 1e-4, 1e-5, 1e-6, 1e-7]:
     th = 2 * np.pi * (np.arange(2**18) + 0.5) / 2**18
     P = np.stack([np.cos(th), np.sin(th), 0 * th], 1)
     G = side(th) / tau
-    keep = G < 200
-    P, G = P[keep], G[keep]
     b, F, p = newton(P, -np.log(2**18) - G, np.array([*m, 0.0]))
     third = float(p[np.argmax(P[:, :2] @ corner.T, axis=1) == 2].sum())
     res.append(dict(tau=tau, constant=float(-F - 0.5 * np.log(1 / tau)), error=float(-F - 0.5 * np.log(1 / tau) - Hs),
@@ -239,6 +238,7 @@ out["crossing_circles"] = dict(r=[0, 0, 0], rows=res, slopes_in_L=slope, expecte
 
 out["_about"] = dict(command="nice -n 10 bin/light -- .venv/bin/python -B src/qubit/cooling/study.py",
                      commit=subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip(),
+                     solver_sha256=hashlib.sha256(Path(__file__).with_name("cooling.py").read_bytes()).hexdigest(),
                      note="floating point; constant = (R_tau - R_f)/tau - alpha log(1/tau); costs and conventions in the script")
 path = ROOT / "runs/qubit/cooling/study.json"
 path.parent.mkdir(parents=True, exist_ok=True)

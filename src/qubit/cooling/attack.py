@@ -14,6 +14,7 @@ random SEED: 12 random polynomials of degree 4 with normal coefficients and rand
 curves: a contact curve that is not planar, and a mean inside the hull of two contact circles.
 Floating point; nothing is certified.
 """
+import hashlib
 import json
 import subprocess
 import sys
@@ -131,7 +132,8 @@ if __name__ == "__main__":
     name = "-".join(sys.argv[1:])
     rows = curves() if sys.argv[1] == "curves" else random_costs(int(sys.argv[2]))
     commit = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+    solver = hashlib.sha256(Path(__file__).with_name("cooling.py").read_bytes()).hexdigest()
     (ROOT / f"runs/qubit/cooling/attack-{name}.json").write_text(json.dumps(
-        dict(command=f"src/qubit/cooling/attack.py {' '.join(sys.argv[1:])}", commit=commit, rows=rows), indent=1))
+        dict(command=f"src/qubit/cooling/attack.py {' '.join(sys.argv[1:])}", commit=commit, solver_sha256=solver, rows=rows), indent=1))
     for row in rows:
         print(row)
