@@ -44,6 +44,9 @@ All were written by Opus 5.6 and read by another instance of it. None is accepte
 | `an-smoothed-ef` | r1 FIX NEEDED, repaired | The smoothed formation near temperature zero; the double logarithm. Start: Statement 1, step ⟨1⟩3; Statement 3 |
 | `qb-bosons` | r1 ACCEPT | The new parts are 3(d), 4(b), 4(c), 5(b), 5(c); the review opens with a table |
 | `mc-free` | r2 ACCEPT | 51 passages marked †; the list is at the end of `reviews/mc-free-response.md` |
+| `bo-sectors` | r1 ACCEPT | The averaged entropy and the Schur yield are one number each on every permutation sector; their distance is `κ log₂N/N`, sharp. Start: Statement 3; Statement 4, step ⟨1⟩2 |
+| `bo-twoqubit` | r1 FIX NEEDED, repaired | For two qubits the yield is a function of one pair operator, and Wootters' formula is the limit of its least energy; false for 2×3 |
+| `bo-omega` | r1 ACCEPT | The frequency at the two wells of `ρ_s`, a statement about a classical function; no energy gap is claimed |
 | `bo-holevo` | r1 ACCEPT | A known identity, and the finite-`N` levels as upper bounds on the Holevo quantity |
 | `bo-dictionary` ★ | r1 FIX NEEDED, repaired | Question C: 17 rows, each marked theorem, identity, analogy or open |
 
@@ -51,20 +54,24 @@ All were written by Opus 5.6 and read by another instance of it. None is accepte
 
 1. **A second provider for the drafts above and the marked passages in accepted nodes.** This is the largest debt of the wave. The
    order I would read them in: `fd-field`, `qb-hull` †, `qb-cooling` Statement 3, `an-ldp` Statement 2, `an-smoothed-ef`, `bo-locc` †,
-   `al-noise` †, `qb-bosons`, `mc-free`, then the two dictionary nodes.
+   `al-noise` †, `bo-sectors`, `qb-bosons`, `mc-free`, then `bo-twoqubit`, `bo-omega` and the two dictionary nodes.
 2. **`fd-field`, the form of the statement.** The reviewer would show only the simple constant `(1+1/√2)(r−1)k/N` and move the
    finer `ξ_{N,k}` to a remark. Not done; it is a question of taste in the headline theorem.
 3. **A prior result we had missed.** Jeronimo, Wu and Xu (arXiv:2608.02590), Theorem 4.1, bound the `k`-particle state of `N` bosons
    at order `1/N` for every `k`, with a better power of the rank and the density not prescribed. What is ours is the exact
    density. It is now credited in `fd-field` and in the accepted `bo-lastparticle-sharp`; `nv-novelty` (a draft) should be updated.
-4. **`bo-lastparticle-sharp`** is printed in the collection after its node; merging the two texts is
+4. **Prior work, searched again** ([`explore/prior-art/wave-07.md`](../explore/prior-art/wave-07.md)). No central statement of the day's
+   drafts was found in print. The example in `qb-hull` is Rhie's lens and is credited. Half of its Statement 7 is probably a case of
+   V. D. Sedykh, *On the topology of singularities of Maxwell sets*, Mosc. Math. J. 3 (2003) 1097–1112. **Only the abstract could be
+   had: a library copy would settle it.** The same holds for C.-R. Hwang, Ann. Probab. 8 (1980) 1177 (`qb-cooling`).
+5. **`bo-lastparticle-sharp`** is printed in the collection after its node; merging the two texts is
    described in `reviews/bo-lastparticle-sharp-response.md` and not done.
-5. **Proposals in the reviews** (the first table): each says what is proved there and by whom it was read. None is in a node.
-6. **`mc-free`, finite supports.** Two sentences of its first review were wrong: at large output dimension a random
+6. **Proposals in the reviews** (the first table): each says what is proved there and by whom it was read. None is in a node.
+7. **`mc-free`, finite supports.** Two sentences of its first review were wrong: at large output dimension a random
    support is typically not entanglement breaking. The node now says so, on the strength of an outline in
    Aubrun–Szarek–Ye §7.2.
-7. **`al-noise`.** A rescaled search step would raise the lower end at ground weight 0.90 by about 0.0086 bit.
-8. **The session's table did not survive in six places** (`bo-dictionary`, last paragraph). The operation on bosons that row 11(b) used
+8. **`al-noise`.** A rescaled search step would raise the lower end at ground weight 0.90 by about 0.0086 bit.
+9. **The session's table did not survive in six places** (`bo-dictionary`, last paragraph). The operation on bosons that row 11(b) used
    to ask for cannot exist exactly; an approximate version is open.
 
 ## Machine

@@ -242,10 +242,17 @@ The approach to $\frac32$ is slow because of the $O(1/N)$ term. Between $N=24000
 
 \begin{remark}[Closest prior results]
 \emph{Statement~1.} The two halves are standard, and we do not claim them. The splitting of $\Sym^N(A\otimes B)$ is Matsumoto--Hayashi, Sec.~III~A. Christandl et al., Eqs.~(6.1)--(6.2), put the multiplicities of the types in $\Sym^N$ on the points $\lambda/N$ and quote the
-convergence to the Duistermaat--Heckman measure; weighting by dimension gives Statement~2. We did not find $\Pr(\lambda)=d_\lambda/D_N$ displayed in the sources read, but it is one line from them. Lahiry (2026), Theorem~5.4, shows that for a unitarily invariant prior and a loss that depends on the spectrum only, measuring the
+convergence to the Duistermaat--Heckman measure; weighting by dimension gives Statement~2. We did not find $\Pr(\lambda)=d_\lambda/D_N$ stated as a probability in the sources read. It is the ratio of one term to the total in
+von Gersdorff (arXiv:2606.30941), Eqs.~(11) and~(19) at the identity permutation. Lahiry (2026), Theorem~5.4, shows that for a unitarily invariant prior and a loss that depends on the spectrum only, measuring the
 type loses nothing; for the squared error the best estimate is then the mean given the type (stated after Theorem~5.10's
 expansion for smooth functions; the entropy is not smooth at the boundary, but this step does not need it); for the prior induced by $\nu$ and the entropy that is $t_\lambda$. \emph{Statement~3.} At $N=0$ the formula is Page's mean entropy
-(Hayden--Leung--Winter 2004, Lemma~II.4). Lahiry gives no formula for a given prior and type. We found none in a short search (two queries), which does not show that it is new. \emph{Statement~4.} Matsumoto--Hayashi, Eq.~(3), and \texttt{bo-rate}, step $\langle1\rangle4$, compare $m_\lambda$ with the entropy of
+(Hayden--Leung--Winter 2004, Lemma~II.4). There the sum $G(q)$ of step $\langle1\rangle3$ is von Gersdorff's Eq.~(27), which he also continues to real $q$ and
+differentiates at $q=1$; Bianchi and Don\`a (arXiv:1904.08370), Eqs.~(A14)--(A20), do the same with Laguerre polynomials.
+Lahiry gives no formula for a given prior and type. The mean entropies ``at fixed spin'' in the literature are a different quantity:
+Bianchi, Don\`a and Kumar (arXiv:2405.00597), Eqs.~(43)--(47) and~(98)--(100), Patil et al.\ (arXiv:2305.11211), Eq.~(30), and
+Chakraborty, Hackl and Kieburg (arXiv:2512.22942) draw a random state \emph{inside} a sector of a spin system and cut the system in two.
+Here $P$ is random in $V$ and the type is measured on $N$ copies of it. We did not find \eqref{eq:bos-t}, or its two-qubit case, in
+these papers or in three further searches, which does not show that it is new. \emph{Statement~4.} Matsumoto--Hayashi, Eq.~(3), and \texttt{bo-rate}, step $\langle1\rangle4$, compare $m_\lambda$ with the entropy of
 $\lambda/N$, not with $t_\lambda$. Two unreviewed texts of this project come closer: \texttt{plan/drafts/astra-symplectic.md}, Statement~9, derives $\norm{T_N(S)-M_N}_{\rm op}\to0$ without a rate, and
 \texttt{explore/measures-on-cpn-2}, Sec.~10.1, Eq.~(7), derives an upper bound $T_N(S)\preceq M_N+O(\log N/N)$ from concavity of the entropy. Neither has the lower bound, the sharp coefficients or \eqref{eq:bos-t}.
 
