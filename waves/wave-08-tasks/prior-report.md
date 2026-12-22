@@ -5,7 +5,7 @@ Nothing below is a claim of novelty. "Not found" means not found by the searches
 
 | Item | For node | Status |
 |---|---|---|
-| 1 two costs constant | `bk-twocosts` | searching (reader at work) |
+| 1 two costs constant | `bk-twocosts` | complex case **a corollary of a paper of July 2026**, checked at the source |
 | 2 cost as a function of the density | `bk-density` | **in print** (three independent papers of 15 and 16 December 2026), checked at the source |
 | 3 one pure state decides | `bk-onepure` | searching (same reader) |
 | 4 bosons, squares, chords | `bk-urns`, `bk-chords` | searching (reader at work); first hints below |
@@ -52,7 +52,17 @@ Write "a corollary of two known facts"; the joined two-sided inequality we did n
 
 **`bk-pairing`.** Pairing: credits as in `prior-work-B.md`. The flow on the costs is a case of Liero, Mielke, Savaré, arXiv:1508.07941, Theorem 8.11; the lifting lemma is Gelbrich's bound with its case of equality (arXiv:2112.09959, Theorems 1 and 2).
 That the flow commutes with the roof, and the slope formula, we did not find in print. Wording proposed in `wave-08.md`, item 5.
-**`bk-twocosts`.** Not yet. Until then: `explore/book/prior-work-A.md`. Crabb and Jaworowski is being looked for.
+**`bk-twocosts`: the complex theorem is a corollary of a printed one.** N. Kumar and M. M. Wolf, "The Ruskai-Audenaert conjecture & equipartitions of positive operators", arXiv:2607.23066v1 (25 July 2026), Theorem 1, opened by the reader and by the orchestrator.
+For a positive `P` of rank at most `n`, `n` prime, and a continuous map `f` from Hermitian matrices to the plane, `P` is a sum of `n` positive matrices of rank at most one with equal `f` (their remark (i): "r = 1 and n prime leads to k <= 2").
+- *Your question of `r` states, `r` prime (2, 3, 5, 7, ...):* known. Take `P = rho` on its support and `f(P) = F(P/tr P)`, extended continuously. So the sketch for `r = 3` is not needed. The topology is Basu and Kundu, arXiv:2207.13302, Theorem 1.1(a) and Theorem 5.4 (`n = 1`).
+- *Every rank* (our deduction, read by two of us, not in print): put `rho` into `C^n`, `n` the smallest prime at least `r`; apply the theorem to `(1-eps) rho + eps tau` of full rank; let `eps -> 0`. So `n < 2r` pure states suffice, instead of `r^2`.
+- *One function, every `r`, exactly `r` states:* known, Yamabe and Yujobo, Osaka Math. J. 2 (1950) 19-22 (open copy in `refs/`), for real, complex and quaternionic states. Kumar and Wolf, Proposition 4, say it for bases.
+- *Two expectation values, `r` states:* a corollary of Damm and Faßbender, arXiv:1910.08813, Proposition 13(b). Do not credit the unitary statement to Fillmore 1969 until his paper is seen: another source credits to him similarity only.
+- **Not found in print:** the general form for a compact set `X` whose half-space sections have no low holes; four functions over the quaternions; the failure for one function more; the elementary proof with Brouwer; `r` states for two functions and composite `r` (4, 6, 8, ...), neither proof nor counterexample. **That last one is
+  your open problem now.** Kumar and Wolf leave the same restriction open. For `r` not a prime power, symmetry of the basis alone probably cannot decide it.
+- *They have something we do not:* Corollary 4, equal *weights* and one continuous cost equal, for `N` prime and at least the rank. With one cost the weights can be made equal too.
+- *Suggestion:* keep the node for its general form and its short proof, and say in the first paragraph that the complex case is a corollary of Kumar and Wolf. It should no longer count as a vital priority claim.
+- Crabb and Jaworowski (2009) is closed and no theorem number could be seen. See the list for the library.
 
 ## For track `urns` (hints of the reader, not yet checked by a second one)
 
