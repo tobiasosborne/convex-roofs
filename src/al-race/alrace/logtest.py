@@ -88,9 +88,13 @@ def optimise(state, iters=300, time_limit=60.0, Y0=None):
     return f, Z, hist
 
 
-def log_product(state, iters=300, time_limit=60.0):
+def log_product(state, iters=300, time_limit=60.0, Z=None):
+    """With Z given (a replay) nothing is optimised: Y = Z Z^dag is evaluated as it is."""
     t0 = time.perf_counter()
-    f, Z, hist = optimise(state, iters=iters, time_limit=time_limit)
+    if Z is None:
+        f, Z, hist = optimise(state, iters=iters, time_limit=time_limit)
+    else:
+        f, hist = None, [(0, None)]
     from .external import _roof
     roof = _roof()                                         # puts src/al-lower on the path
     from api import pack                                   # the prover's module
@@ -105,4 +109,5 @@ def log_product(state, iters=300, time_limit=60.0):
         source="Statement 3 of nodes/al-lower.md; Y found here by projected gradient ascent; "
                "value evaluated by src/al-lower/interface.py (the prover's checked evaluator)",
         search_value=f, iterations=len(hist) - 1, winner=out["lower_proof"].get("kind"),
-        numerics="the prover's: interval scalars, verified allowance for the factorisation"))
+        numerics="the prover's: interval scalars, verified allowance for the factorisation"),
+        payload=dict(kind="log", Z=Z))

@@ -140,7 +140,7 @@ def fit(M, dA, dB, b, c, iters=20, seed=433):
 
 
 def certify(rho, U, V, b, c, d, grid=(121, 96)):
-    """The proved value of one field (b, c) on axes (U, V)."""
+    """The validated value of one field (b, c) on axes (U, V)."""
     ln, *_ = _prover()
     K = ln.ceiling(b, c, *grid)
     M, dA, dB = _pieces(rho, U, V, d)
@@ -158,7 +158,7 @@ def certify(rho, U, V, b, c, d, grid=(121, 96)):
 
 
 def rankone_lower(state, ensemble=None, fit_iters=20, n_atoms=3, time_limit=120.0, beat=None):
-    """Member: best certified value over trial axes and fields."""
+    """Member: best validated value over trial axes and fields."""
     t0 = time.perf_counter()
     dA_, dB_ = state.dims
     if dA_ != dB_:
@@ -172,8 +172,8 @@ def rankone_lower(state, ensemble=None, fit_iters=20, n_atoms=3, time_limit=120.
         w, V = ensemble
         for i in np.argsort(-np.asarray(w))[:n_atoms]:
             cands.append((f"atom {int(i)} (weight {float(w[i]):.3g})", np.asarray(V[i]) / np.linalg.norm(V[i])))
-    best = (0.0, None)
-    tried = []
+    best, payload = (0.0, None), {}
+    tried, refused = [], []
     for label, psi in cands:
         if time.perf_counter() - t0 > time_limit:
             break
@@ -186,7 +186,8 @@ def rankone_lower(state, ensemble=None, fit_iters=20, n_atoms=3, time_limit=120.
         for b, c in props:
             try:
                 K = ln.ceiling(b, c, 15, 12)
-            except ValueError:
+            except (ValueError, ArithmeticError) as e:      # this field is refused, the next is tried
+                refused.append(repr(e)[:200])
                 continue
             scored.append((value(M, dA, dB, b, c) - K, b, c))
         scored.sort(key=lambda t: -t[0])
@@ -206,17 +207,20 @@ def rankone_lower(state, ensemble=None, fit_iters=20, n_atoms=3, time_limit=120.
                 continue
             try:
                 L, info = certify(rho, U, Vb, b, c, d)
-            except ValueError:
+            except (ValueError, ArithmeticError) as e:
+                refused.append(repr(e)[:200])
                 continue
             tried.append(dict(axes=label, L=L, **info))
             if L > best[0]:
                 best = (L, dict(axes=label, b=b.tolist(), c=c.tolist(), **info))
+                payload = dict(kind="rankone", U=U, V=Vb, b=np.array(b), c=np.array(c))
     return Result("rankone", max(0.0, best[0]), time=time.perf_counter() - t0, record=dict(
         statement="E_F >= <xi|rho|xi> - tr(rho_A C_A)/2 - tr(rho_B C_B)/2 - K (nodes/al-copies.md "
                   "Statement 9 and 'Two local penalties'), K the validated Schmidt-simplex ceiling",
         source="the prover's src/al-copies/local_noise.py (ceiling) and noise_fit.py (trial pricing), imported",
         numerics="ceiling validated by the prover's scalar enclosures; axes allowance and rounding ours",
-        best=best[1], tried=tried))
+        best=best[1], tried=tried, fields_refused=len(refused), refusals=sorted(set(refused))),
+        payload=payload)
 
 
 def white_noise_form(rho, tol=1e-10):

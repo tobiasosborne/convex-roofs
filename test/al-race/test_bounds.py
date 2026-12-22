@@ -16,6 +16,14 @@ def rot(rho, d):
     return C.local(rho, C.haar_unitary(d, RNG), C.haar_unitary(d, RNG))
 
 
+def stored(name):
+    """State and (checked upper end, weights, vectors) of an ensemble kept in runs/al-race/replay/."""
+    import replay
+    from alrace import upper
+    w, V, st, _, _ = replay.stored_ensemble(name)
+    return st, (upper.check(st, w, V), w, V)
+
+
 # ---------------------------------------------------------------- scalar functions
 
 @pytest.mark.parametrize("d", [2, 3, 5, 10, 20])
@@ -214,15 +222,9 @@ def test_chart_w0_two_qubits_below_exact():
 
 
 def test_chart_rank2_gold_with_upper_witness():
-    """Against the upper endpoint of the suite (skipped if the al-fast run is absent)."""
-    import os
-    from alrace import chart, suite, upper
-    wd = os.path.join(upper.ROOT, "scratch", "al-race", "upper", "random-d3-r2")
-    up = upper.load(wd) if os.path.exists(wd) else None
-    if up is None:
-        pytest.skip("no upper run for random-d3-r2")
-    spec = [s for s in suite.instances(3) if s["name"] == "random-d3-r2"][0]
-    st, _ = suite.build(spec)
+    """Against the upper endpoint of the stored ensemble."""
+    from alrace import chart
+    st, up = stored("random-d3-r2")
     r = chart.chart_bnb(st, ensemble=(up[1], up[2]), time_limit=30, tol=1e-4)
     assert r.value <= up[0]["U"] + 1e-9
     assert up[0]["U"] - r.value <= 2e-3
@@ -275,15 +277,10 @@ def test_phi_eta_extension_is_concave_minorant():
 
 
 def test_moment_floor_rank4_gold_and_valid():
-    """al-lower Statement 16 through alrace.moments: below U and gold on random-d3-r4 (skipped
-    if the al-fast run is absent)."""
-    from alrace import moments, upper
-    wd = os.path.join(upper.ROOT, "scratch", "al-race", "upper", "random-d3-r4")
-    up = upper.load(wd) if os.path.exists(wd) else None
-    if up is None:
-        pytest.skip("no upper run for random-d3-r4")
-    spec = [s for s in suite.instances(3) if s["name"] == "random-d3-r4"][0]
-    st, _ = suite.build(spec)
+    """al-lower Statement 16 through alrace.moments: below U and gold on random-d3-r4 (stored
+    ensemble)."""
+    from alrace import moments
+    st, up = stored("random-d3-r4")
     r = moments.moment_floor(st, (up[1], up[2]), degree=8, max_side=1500)
     assert r.value <= up[0]["U"] + 1e-9
     assert race.gold(r.value, up[0]["U"])
@@ -344,13 +341,8 @@ def test_white_noise_upper_above_rankone_lower():
 def test_copies_floor_rank4_matches_moment_floor_and_below_U():
     """al-copies through alrace.copies on random-d3-r4: below U, and with al-lower's nodes and
     the witness at the same copy number equal to bound 10 (two implementations of one bound)."""
-    from alrace import copies, moments, upper
-    wd = os.path.join(upper.ROOT, "scratch", "al-race", "upper", "random-d3-r4")
-    up = upper.load(wd) if os.path.exists(wd) else None
-    if up is None:
-        pytest.skip("no upper run for random-d3-r4")
-    spec = [s for s in suite.instances(3) if s["name"] == "random-d3-r4"][0]
-    st, _ = suite.build(spec)
+    from alrace import copies, moments
+    st, up = stored("random-d3-r4")
     ens = (up[1], up[2])
     S = moments.setup(st, ens)
     a = copies.copies_floor(st, ens, 8, 12, S=S, node_rule="propose")

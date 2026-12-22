@@ -4,7 +4,8 @@ Every bound is a pure function   bound(state, **options) -> Result
 with no global state. Result.value is a PROVED lower bound on E_F(rho) for the input matrix,
 up to the stated floating-point allowance (subtracted, never added); Result.record says which
 inequality, its source, its hypotheses, how floating point was handled, and the parameters
-needed to check it again. A number that is not proved is returned with kind="search" and is
+needed to check it again (large arrays, such as a field, go to
+Result.payload; src/al-race/replay.py stores and replays them). A number that is not proved is returned with kind="search" and is
 never used as L.
 
 Costs f. Unless a record says otherwise a bound holds only for f = entropy (E_F).
@@ -111,25 +112,52 @@ def cond(state: State, **kw):
 # ----------------------------------------------------------------------------------------------
 # 2. Chen-Albeverio-Fei
 
+def _cut_local_rank(state, m):
+    """rho projected onto the top-m eigenvectors of a reduced state of rank <= m, renormalised, and
+    a bound on half its trace distance to rho. Refuses m below both local ranks. A rank counts the
+    eigenvalues above the eigenvalue allowance."""
+    if isinstance(m, bool) or not isinstance(m, (int, np.integer)) or m < 1:
+        raise ValueError(f"caf: m must be a positive integer, got {m!r}")
+    dA, dB = state.dims
+    ranks = []
+    for side, marg in (("A", ptrace_B(state.rho, dA, dB)), ("B", ptrace_A(state.rho, dA, dB))):
+        w, V = X.eigh(X.herm(marg))
+        e = float(X.eig_err(marg))
+        ranks.append(int(np.sum(w > e)))
+        if ranks[-1] <= m:
+            P = V[:, -m:] @ V[:, -m:].conj().T
+            K = np.kron(P, np.eye(dB)) if side == "A" else np.kron(np.eye(dA), P)
+            rho = X.herm(K @ state.rho @ K)
+            tail = float(np.clip(w[:-m], 0, None).sum()) + len(w) * e
+            return rho / np.trace(rho).real, float(np.sqrt(tail))
+    raise ValueError(f"caf: m = {m} is below the local ranks {tuple(ranks)}")
+
+
 @_timed
 def caf(state: State, m=None, **kw):
     """Chen, Albeverio, Fei, PRL 95, 210501 (2005), Theorem, Eqs. (6)-(11)
-    (refs/chen-2005-eof-quant-ph-0511155): E_F(rho) >= co R_m(Lambda),
+    (refs/chen-2005-eof-lower-bound-quant-ph-0511155): E_F(rho) >= co R_m(Lambda),
     Lambda = max(||rho^Gamma||_1, ||R(rho)||_1), m = min(dA, dB), R_m as in scalar.py.
 
     Hypotheses: (H1) for pure psi with Schmidt probabilities mu, ||psi^Gamma||_1 = ||R(psi)||_1 =
     (sum sqrt mu)^2 (CAF Eq. (4)); (H2) both norms are convex; (H3) co R_m is convex and
-    nondecreasing on [1, m] (it is convex, >= 0 and vanishes at 1). We use the certified lower
+    nondecreasing on [1, m] (it is convex, >= 0 and vanishes at 1). We use the validated lower
     envelope of scalar.iso_envelope in place of co R_m, which needs neither the explicit form of
     CAF Eq. (12) (stated there as proved only for m = 2, 3) nor Terhal-Vollbrecht Lemma 2.
-    m may be smaller than min(dA, dB) when the state is supported on smaller local spaces (the
-    presolve passes the local ranks)."""
+    m may be smaller than min(dA, dB) only when a reduced state has rank <= m (then every pure
+    state in the support has at most m Schmidt probabilities); a smaller m is refused. The state is
+    then projected onto the top-m eigenvectors of that reduced state, and Winter's Cor. 4 is paid
+    for the weight t cut off (half trace distance <= sqrt t). The race never passes m."""
     dA, dB = state.dims
-    m = m or min(dA, dB)
-    l1, e1 = trace_norm_lower(ptrans_B(state.rho, dA, dB), hermitian=True)
-    l2, e2 = trace_norm_lower(realign(state.rho, dA, dB), hermitian=False)
+    rho, cut = state.rho, 0.0
+    if m is None:
+        m = min(dA, dB)
+    elif m < min(dA, dB):
+        rho, cut = _cut_local_rank(state, m)
+    l1, e1 = trace_norm_lower(ptrans_B(rho, dA, dB), hermitian=True)
+    l2, e2 = trace_norm_lower(realign(rho, dA, dB), hermitian=False)
     lam = max(l1, l2, 1.0)
-    v = S.iso_lower(m, lam)
+    v = max(S.iso_lower(m, lam) - winter_continuity(cut, min(dA, dB)), 0.0)
     return Result("caf", v, record=dict(
         statement="E_F >= co R_m(max(||rho^Gamma||_1, ||R(rho)||_1))",
         source="Chen-Albeverio-Fei PRL 95 210501 (2005), Theorem, Eqs. (6)-(11)",
@@ -182,7 +210,7 @@ def frame_search(Q, d, maximize=True, starts=6, iters=300, rng=None, seeds=()):
 
 
 @_timed
-def frame_iso(state: State, starts=6, rng=None, seeds=(), **kw):
+def frame_iso(state: State, starts=6, rng=None, seeds=(), V=None, **kw):
     """For every unitary V: E_F(rho) >= co R_d(d <Phi_V|rho|Phi_V>) (twirl over U x conj(U) after
     the local unitary V^dagger x 1; Terhal-Vollbrecht Lemma 1 with Eqs. (7)-(8), envelope as in
     caf). Dominated by caf, since d <Phi_V|rho|Phi_V> <= ||rho^Gamma||_1 (CAF text before Eq.(5)
@@ -191,7 +219,8 @@ def frame_iso(state: State, starts=6, rng=None, seeds=(), **kw):
     if dA != dB:
         raise ValueError("frame_iso needs dA == dB")
     d = dA
-    V = frame_search(state.rho, d, True, starts=starts, rng=rng, seeds=seeds)
+    if V is None:           # a given V (a replay) is priced as it is
+        V = frame_search(state.rho, d, True, starts=starts, rng=rng, seeds=seeds)
     v = _phi_v(V)
     F = float(np.real(v.conj() @ state.rho @ v))
     err = 4 * _unitarity_defect(V) + 8 * d * d * U * float(np.linalg.norm(state.rho))
@@ -205,7 +234,7 @@ def frame_iso(state: State, starts=6, rng=None, seeds=(), **kw):
 
 
 @_timed
-def frame_werner(state: State, starts=6, rng=None, seeds=(), **kw):
+def frame_werner(state: State, starts=6, rng=None, seeds=(), V=None, **kw):
     """For every unitary V: E_F(rho) >= eps2(max(0, -w)), w = tr(rho F_V),
     F_V = (V x 1) F (V^dag x 1) the swap rotated on A (Vollbrecht-Werner PRA 64, 062307, Eq. (56)
     with the pure-state inequality before it, applied to (V^dag x 1) rho (V x 1)).
@@ -216,7 +245,8 @@ def frame_werner(state: State, starts=6, rng=None, seeds=(), **kw):
         raise ValueError("frame_werner needs dA == dB")
     d = dA
     G = ptrans_B(state.rho, d, d)
-    V = frame_search(G, d, False, starts=starts, rng=rng, seeds=seeds)
+    if V is None:           # a given V (a replay) is priced as it is
+        V = frame_search(G, d, False, starts=starts, rng=rng, seeds=seeds)
     v = _phi_v(V)
     w = d * float(np.real(v.conj() @ G @ v))
     err = d * (4 * _unitarity_defect(V) + 8 * d * d * U * float(np.linalg.norm(G)))
@@ -351,9 +381,11 @@ def _twirl_werner(rho, V, d):
 @_timed
 def continuity(state: State, V_iso=None, V_wer=None, **kw):
     """E_F(rho) >= E_F(sigma) - Winter(eps) for sigma the aligned isotropic or Werner state
-    (whose E_F is the certified envelope value: caf for isotropic, eps2 for Werner, exact on
+    (whose E_F is the validated envelope value: caf for isotropic, eps2 for Werner, exact on
     those states) and eps >= (1/2)||rho - sigma||_1."""
     dA, dB = state.dims
+    if dA != dB:
+        raise ValueError("continuity needs dA == dB")
     d = dA
     best, rec = 0.0, {}
     for kind, V in (("iso", V_iso), ("werner", V_wer)):

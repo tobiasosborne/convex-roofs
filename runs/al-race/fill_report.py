@@ -29,6 +29,9 @@ def pareto(d):
 KEYS = {
     "pareto20": lambda: pareto(20),
     "counts": lambda: section("Gold and silver counts"),
+    "rest": lambda: section("What the counts rest on"),
+    "replay": lambda: section("Replay of the gold and silver rows"),
+    "copiesrace": lambda: section("The al-copies members in the race"),
     "d20": lambda: section("Raced interval per instance", "d = 20"),
     "growth": lambda: section("Ray-chart branch and bound"),
     "chartlong": lambda: section("Long ray-chart runs"),

@@ -1,6 +1,6 @@
 ## Raced interval per instance
 
-`U*`: a lower checked upper endpoint than the suite's default al-fast run: a larger al-fast run (runs/al-race/upper-rows.jsonl) or, for the perturbed symmetric states, the transported preparation of al-lower Statement 13 (runs/al-race/transport.jsonl). `U†`: from al-fast round 2 with the adaptive number of atoms, capped at 10 minutes (runs/al-race/upper-adaptive.jsonl). `U‡`: the prover's twirled preparation for a pure state with white noise (nodes/al-copies.md, after Statement 9). shared-d20-r400 takes U from the coder's stored 59-minute run, checked here (runs/al-race/check_shared.py).
+`U*`: a lower checked upper endpoint than the suite's default al-fast run: a larger al-fast run (runs/al-race/upper-rows.jsonl) or, for the perturbed symmetric states, the transported preparation of al-lower Statement 13 (runs/al-race/transport.jsonl). `U†`: from al-fast round 2 with the adaptive number of atoms, capped at 10 minutes (runs/al-race/upper-adaptive.jsonl). `U§`: from the ensemble rerun for the first review and kept in runs/al-race/replay/ (random-d5-r16 and random-d10-r16: rerun, not kept). `U‡`: the prover's twirled preparation for a pure state with white noise (nodes/al-copies.md, after Statement 9). shared-d20-r400 takes U from the coder's stored 59-minute run, checked here (runs/al-race/check_shared.py).
 
 
 ### d = 3
@@ -19,7 +19,7 @@
 | werner_pert-d3-e0.01 | 9 | 0.4483 | 0.4485 | – | 0.0000 | gold | frame_werner | 0.0000 (topk_2) |
 | iso_pert-d3-e0.1 | 9 | 0.3924 | 0.3994 | – | 0.0069 | gold | caf | 0.0000 (topk_2) |
 | werner_pert-d3-e0.1 | 9 | 0.2988 | 0.3025 | – | 0.0036 | gold | frame_werner | 0.0000 (topk_2) |
-| random-d3-r2 | 2 | 0.8403 | 0.8405 | – | 0.0001 | gold | chart_bnb | 0.0000 (topk_2) |
+| random-d3-r2 | 2 | 0.8403 | 0.8405§ | – | 0.0001 | gold | chart_bnb | 0.0000 (topk_2) |
 | random-d3-r4 | 4 | 0.5090 | 0.5185 | – | 0.0094 | gold | chart_bnb (1200 s) | 0.0000 (topk_2) |
 | random-d3-r8 | 8 | 0.0467 | 0.1373 | – | 0.0906 | silver | frame_werner | 0.0000 (topk_2) |
 | random-d3-r9 | 9 | 0.0142 | 0.0477 | – | 0.0335 | gold | log_product | 0.0000 (topk_2) |
@@ -53,7 +53,7 @@
 | random-d5-r2 | 2 | 1.4436 | 1.4438 | – | 0.0001 | gold | chart_bnb | 0.0000 (topk_4) |
 | random-d5-r4 | 4 | 1.3344 | 1.3595 | – | 0.0250 | gold | moment_floor | 0.0000 (topk_4) |
 | random-d5-r8 | 8 | 0.8752 | 0.9626* | – | 0.0873 | silver | copies_floor | 0.0000 (topk_4) |
-| random-d5-r16 | 16 | 0.1201 | 0.4793* | – | 0.3590 | – | log_product | 0.0000 (topk_4) |
+| random-d5-r16 | 16 | 0.2404 | 0.4793* | – | 0.2388 | – | copies_floor | 0.0000 (topk_4) |
 | random-d5-r25 | 25 | 0.0295 | 0.1256* | – | 0.0960 | silver | log_product | 0.0000 (topk_4) |
 | blocks-d5-a | 13 | 0.5954 | 0.5955 | 0.5955 | 0.0000 | gold | locc_blocks | 0.0000 (topk_4) |
 | blocks-d5-b | 9 | 0.5326 | 0.5327 | 0.5326 | 0.0000 | gold | locc_blocks | 0.0000 (topk_4) |
@@ -86,7 +86,7 @@
 | random-d10-r2 | 2 | 2.4922 | 2.4927 | – | 0.0003 | gold | chart_bnb | 0.0013 (tau_quad[4]) |
 | random-d10-r4 | 4 | 2.3736 | 2.4019 | – | 0.0282 | gold | moment_floor | 0.0012 (tau_quad[16]) |
 | random-d10-r8 | 8 | 2.2046 | 2.2853 | – | 0.0805 | silver | copies_floor | 0.0273 (topk_4) |
-| random-d10-r16 | 16 | 1.5522 | 2.0019* | – | 0.4496 | – | moment_floor (degree 4) | 0.0208 (topk_4) |
+| random-d10-r16 | 16 | 1.7256 | 2.0019§ | – | 0.2762 | – | copies_floor | 0.0208 (topk_4) |
 | random-d10-r32 | 32 | 0.6970 | 1.5478* | – | 0.8507 | – | copies_floor | 0.0110 (topk_4) |
 | random-d10-r64 | 64 | 0.1236 | 0.8298* | – | 0.7061 | – | log_product | 0.0050 (topk_4) |
 | random-d10-r100 | 100 | 0.0364 | 0.2907* | – | 0.2542 | – | log_product | 0.0018 (topk_4) |
@@ -111,26 +111,26 @@
 | iso_rot-d20-t0.9 | 400 | 3.8735 | 3.8736* | 3.8735 | 0.0000 | gold | frame_iso | 0.0015 (topk_4) |
 | werner_rot-d20-f-0.2 | 400 | 0.0814 | 0.0815* | 0.0815 | 0.0000 | gold | frame_werner | 0.0000 (topk_4) |
 | werner_rot-d20-f-0.6 | 400 | 0.4689 | 0.4690* | 0.4690 | 0.0000 | gold | frame_werner+ | 0.0000 (topk_4) |
-| werner_rot-d20-f-1.0 | 190 | 0.9999 | 1.0077 | 1.0000 | 0.0076 | gold | frame_werner | 0.0001 (topk_4) |
+| werner_rot-d20-f-1.0 | 190 | 0.9999 | 1.0001§ | 1.0000 | 0.0001 | gold | frame_werner | 0.0001 (topk_4) |
 | iso_pert-d20-e0.001 | 400 | 2.0762 | 2.0763* | – | 0.0000 | gold | caf | 0.0026 (topk_4) |
 | werner_pert-d20-e0.001 | 400 | 0.4674 | 0.4675* | – | 0.0000 | gold | frame_werner | 0.0000 (topk_4) |
 | iso_pert-d20-e0.01 | 400 | 2.0425 | 2.0434* | – | 0.0008 | gold | caf | 0.0027 (topk_4) |
-| werner_pert-d20-e0.01 | 400 | 0.4535 | 0.4554 | – | 0.0018 | gold | frame_werner | 0.0000 (topk_4) |
-| iso_pert-d20-e0.1 | 400 | 1.7062 | 1.7608 | – | 0.0545 | silver | caf | 0.0048 (topk_4) |
-| werner_pert-d20-e0.1 | 400 | 0.3215 | 0.3772 | – | 0.0556 | silver | frame_werner | 0.0006 (topk_4) |
-| random-d20-r2 | 2 | 3.6045 | 3.6051 | – | 0.0006 | gold | chart_bnb | 0.0011 (tau_quad[4]) |
+| werner_pert-d20-e0.01 | 400 | 0.4535 | 0.4553§ | – | 0.0018 | gold | frame_werner | 0.0000 (topk_4) |
+| iso_pert-d20-e0.1 | 400 | 1.7062 | 1.7605§ | – | 0.0541 | silver | caf | 0.0048 (topk_4) |
+| werner_pert-d20-e0.1 | 400 | 0.3215 | 0.3705§ | – | 0.0489 | gold | frame_werner | 0.0006 (topk_4) |
+| random-d20-r2 | 2 | 3.6045 | 3.6051§ | – | 0.0006 | gold | chart_bnb | 0.0011 (tau_quad[4]) |
 | random-d20-r4 | 4 | 3.4807 | 3.5029 | – | 0.0220 | gold | moment_floor | 0.0012 (tau_quad[16]) |
-| random-d20-r8 | 8 | 3.3690 | 3.4316 | – | 0.0625 | gold | copies_floor | 0.0402 (tau_quad[16]) |
-| random-d20-r16 | 16 | 3.0765 | 3.3211 | – | 0.2445 | silver | copies_floor | 0.1096 (topk_4) |
+| random-d20-r8 | 8 | 3.3700 | 3.4316§ | – | 0.0615 | gold | copies_floor (stored) | 0.0402 (tau_quad[16]) |
+| random-d20-r16 | 16 | 3.0808 | 3.3165§ | – | 0.2356 | silver | copies_floor (stored) | 0.1096 (topk_4) |
 | random-d20-r32 | 32 | 2.3808 | 3.1178† | – | 0.7369 | – | cubic_floor | 0.0344 (tau_quad[64]) |
 | random-d20-r64 | 64 | 1.3168 | 2.7851† | – | 1.4682 | – | copies_floor | 0.0786 (topk_4) |
 | random-d20-r400 | 400 | 0.0381 | 0.5616* | – | 0.5234 | – | log_product | 0.0120 (topk_4) |
-| blocks-d20-a | 200 | 1.3086 | 1.3098 | 1.3087 | 0.0011 | gold | locc_blocks | 0.0001 (topk_4) |
-| blocks-d20-b | 150 | 2.0122 | 2.0136 | 2.0122 | 0.0014 | gold | locc_blocks | 0.0002 (topk_4) |
+| blocks-d20-a | 200 | 1.3086 | 1.3093§ | 1.3087 | 0.0005 | gold | locc_blocks | 0.0001 (topk_4) |
+| blocks-d20-b | 150 | 2.0122 | 2.0126§ | 2.0122 | 0.0003 | gold | locc_blocks | 0.0002 (topk_4) |
 | filtered-d20-s0.3 | 400 | 1.9306 | 1.9764† | – | 0.0457 | gold | rankone | 0.0381 (topk_4) |
 | filtered-d20-s1.0 | 400 | 1.4977 | 1.6039 | – | 0.1061 | silver | rankone | 0.0402 (topk_4) |
-| ppt-d20 | 24 | 0.2068 | 0.2138 | – | 0.0068 | gold | locc_blocks | 0.0000 (topk_4) |
-| noise-d20-p0.2 | 400 | 0.4339 | 0.5517 | – | 0.1177 | silver | rankone | 0.0128 (topk_4) |
+| ppt-d20 | 24 | 0.2068 | 0.2138§ | – | 0.0068 | gold | locc_blocks | 0.0000 (topk_4) |
+| noise-d20-p0.2 | 400 | 0.4339 | 0.5517§ | – | 0.1177 | silver | rankone | 0.0128 (topk_4) |
 | noise-d20-p0.5 | 400 | 1.6113 | 1.6931† | – | 0.0817 | silver | rankone | 0.0492 (topk_4) |
 | noise-d20-p0.9 | 400 | 3.1559 | 3.1927† | – | 0.0367 | gold | rankone | 0.0921 (topk_4) |
 | thermal-d20-b0.5 | 400 | 0.0071 | 0.0493 | – | 0.0422 | gold | log_product | 0.0001 (topk_4) |
@@ -138,9 +138,9 @@
 | thermal-d20-b8.0 | 124 | 0.9507 | 1.4299† | – | 0.4791 | – | rankone | 0.0122 (tau_quad[64]) |
 | shared-d20-r400 | 400 | 0.0368 | 0.5575 | – | 0.5205 | – | log_product | – |
 
-## The al-copies members in the race (validated in double precision, under review)
+## The al-copies members in the race (validated in double precision)
 
-Per instance where a member ran: its proved value and seconds; the copies floor's degree, copies, node rule and loss at the atoms. Members stop once the instance is gold.
+Per instance where a member ran: its proved value and seconds; the copies floor's degree, copies, node rule and loss at the atoms. Members stop once the instance is gold. On random-d20-r8 and -r16 the value is that of the stored field, the other entries are those of the race.
 
 | Instance | Rank | U | copies_floor | degree / N / nodes | atom loss | s | cubic_floor | s | rankone | s |
 |---|---:|---:|---:|---|---:|---:|---:|---:|---:|---:|
@@ -148,7 +148,7 @@ Per instance where a member ran: its proved value and seconds; the copies floor'
 | noise-d3-p0.5 | 9 | 0.2070 | 0.0000 | 6 / 7 / propose | 0.0055 | 96 | – | 0 | 0.0000 | 1 |
 | noise-d3-p0.9 | 9 | 0.7515 | 0.0000 | 6 / 7 / propose | 0.0304 | 104 | – | 0 | 0.7218 | 10 |
 | random-d5-r8 | 8 | 0.9626 | 0.8752 | 6 / 8 / propose | 0.0395 | 65 | – | 0 | 0.0000 | 1 |
-| random-d5-r16 | 16 | 0.4793 | – | – | – | 0 | – | 0 | 0.0000 | 1 |
+| random-d5-r16 | 16 | 0.4793 | 0.2404 | 4 / 5 / propose | 0.0808 | 281 | – | 0 | 0.0000 | 1 |
 | random-d5-r25 | 25 | 0.1256 | 0.0000 | 2 / 3 / quadrature | 0.0821 | 4 | 0.0000 | 0 | 0.0000 | 1 |
 | filtered-d5-s0.3 | 25 | 0.8833 | 0.0000 | 2 / None / quadrature | 0.4321 | 0 | 0.0000 | 0 | 0.8314 | 9 |
 | filtered-d5-s1.0 | 25 | 0.4826 | 0.0000 | 2 / None / quadrature | 0.2621 | 0 | 0.0000 | 0 | 0.3186 | 9 |
@@ -157,7 +157,7 @@ Per instance where a member ran: its proved value and seconds; the copies floor'
 | thermal-d5-b2.0 | 25 | 0.5109 | 0.0000 | 2 / None / quadrature | 0.2329 | 0 | 0.0000 | 0 | 0.2827 | 11 |
 | thermal-d5-b8.0 | 17 | 0.7188 | 0.0000 | 2 / None / quadrature | 0.3108 | 0 | 0.0000 | 0 | 0.5820 | 17 |
 | random-d10-r8 | 8 | 2.2853 | 2.2046 | 6 / 8 / propose | 0.0381 | 90 | – | 0 | 0.0000 | 8 |
-| random-d10-r16 | 16 | 2.0019 | – | – | – | 0 | – | 0 | 0.0000 | 5 |
+| random-d10-r16 | 16 | 2.0019 | 1.7256 | 4 / 5 / propose | 0.1087 | 210 | – | 0 | 0.0000 | 5 |
 | random-d10-r32 | 32 | 1.5478 | 0.6970 | 2 / 3 / quadrature | 0.4789 | 29 | 0.0000 | 0 | 0.0000 | 2 |
 | random-d10-r64 | 64 | 0.8298 | 0.0000 | 2 / 2 / quadrature | 0.4311 | 21 | – | 0 | 0.0000 | 5 |
 | random-d10-r100 | 100 | 0.2907 | – | – | – | 0 | – | 0 | 0.0000 | 6 |
@@ -168,10 +168,10 @@ Per instance where a member ran: its proved value and seconds; the copies floor'
 | noise-d10-p0.9 | 100 | 2.3159 | – | – | – | 0 | – | 0 | 2.2790 | 21 |
 | thermal-d10-b2.0 | 100 | 0.6979 | – | – | – | 0 | – | 0 | 0.0000 | 3 |
 | thermal-d10-b8.0 | 37 | 0.9332 | 0.0000 | 2 / None / quadrature | 0.4186 | 0 | 0.0000 | 0 | 0.8860 | 33 |
-| iso_pert-d20-e0.1 | 400 | 1.7608 | – | – | – | 0 | – | 0 | 1.7043 | 67 |
-| werner_pert-d20-e0.1 | 400 | 0.3772 | – | – | – | 0 | – | 0 | 0.0000 | 11 |
-| random-d20-r8 | 8 | 3.4316 | 3.3690 | 6 / 8 / propose | 0.0364 | 92 | – | 0 | – | 0 |
-| random-d20-r16 | 16 | 3.3211 | 3.0765 | 4 / 5 / propose | 0.1081 | 269 | – | 0 | 0.0000 | 9 |
+| iso_pert-d20-e0.1 | 400 | 1.7605 | – | – | – | 0 | – | 0 | 1.7043 | 67 |
+| werner_pert-d20-e0.1 | 400 | 0.3705 | – | – | – | 0 | – | 0 | 0.0000 | 11 |
+| random-d20-r8 | 8 | 3.4316 | 3.3700 | 6 / 8 / propose | 0.0364 | 92 | – | 0 | – | 0 |
+| random-d20-r16 | 16 | 3.3165 | 3.0808 | 4 / 5 / propose | 0.1081 | 269 | – | 0 | 0.0000 | 9 |
 | random-d20-r32 | 32 | 3.1178 | 2.2839 | – | – | 43 | 2.3808 | 77 | 0.0000 | 8 |
 | random-d20-r64 | 64 | 2.7851 | 1.3168 | 2 / 2 / quadrature | 0.5289 | 9 | – | 0 | 0.0000 | 6 |
 | random-d20-r400 | 400 | 0.5616 | – | – | – | 0 | – | 0 | 0.0000 | 10 |
@@ -241,7 +241,7 @@ Ceiling: the prover's explicit D(rho || (1-p) rho + p I/n) >= the PPT relative e
 | random-d20-r2 | 2.9985 | 2.9985 | 4.9194 | 3.6051 |
 | random-d20-r4 | 2.1594 | 2.1291 | 4.3011 | 3.5029 |
 | random-d20-r8 | 1.2398 | 1.7964 | 3.5736 | 3.4316 |
-| random-d20-r16 | 1.4745 | 1.4318 | 2.9011 | 3.3211 |
+| random-d20-r16 | 1.4745 | 1.4318 | 2.9011 | 3.3165 |
 | random-d20-r32 | 1.0968 | 1.0511 | 2.2635 | 3.1178 |
 | random-d20-r64 | 0.7466 | 0.6974 | 1.6231 | 2.7851 |
 | random-d20-r400 | 0.0381 | 0.0381 | 0.2193 | 0.5616 |
@@ -254,12 +254,54 @@ Ceiling: the prover's explicit D(rho || (1-p) rho + p I/n) >= the PPT relative e
 
 ## Gold and silver counts
 
-| d | Instances | Gold | Silver (incl. gold) | Violations |
-|---:|---:|---:|---:|---:|
-| 3 | 26 | 24 | 26 | 0 |
-| 5 | 28 | 19 | 26 | 0 |
-| 10 | 30 | 21 | 25 | 0 |
-| 20 | 31 | 19 | 25 | 0 |
+| d | Instances | Gold | Silver or better | Violations | Gold with `L = 0` | Silver or better with `L = 0` | Gold without al-copies | Silver or better without al-copies |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 3 | 26 | 24 | 26 | 0 | 4 | 7 | 23 | 26 |
+| 5 | 28 | 19 | 26 | 0 | 1 | 5 | 19 | 25 |
+| 10 | 30 | 21 | 25 | 0 | 1 | 3 | 18 | 22 |
+| 20 | 31 | 20 | 25 | 0 | 1 | 2 | 17 | 20 |
+
+## What the counts rest on
+
+d = 3. Gold with L = 0: iso_rot-d3-t0.1, random-d3-r9, noise-d3-p0.2, thermal-d3-b0.5. Silver only, with L = 0: werner_rot-d3-f-0.2, random-d3-r8, filtered-d3-s1.0. Grade lower without al-copies: noise-d3-p0.9.
+
+d = 5. Gold with L = 0: thermal-d5-b0.5. Silver only, with L = 0: iso_rot-d5-t0.1, werner_rot-d5-f-0.2, random-d5-r25, noise-d5-p0.2. Grade lower without al-copies: noise-d5-p0.9.
+
+d = 10. Gold with L = 0: thermal-d10-b0.5. Silver only, with L = 0: iso_rot-d10-t0.1, werner_rot-d10-f-0.2. Grade lower without al-copies: filtered-d10-s0.3, filtered-d10-s1.0, noise-d10-p0.5, noise-d10-p0.9, thermal-d10-b8.0.
+
+d = 20. Gold with L = 0: thermal-d20-b0.5. Silver only, with L = 0: werner_rot-d20-f-0.2. Grade lower without al-copies: random-d20-r8, random-d20-r16, filtered-d20-s0.3, filtered-d20-s1.0, noise-d20-p0.2, noise-d20-p0.5, noise-d20-p0.9.
+
+## Replay of the gold and silver rows at d = 20
+
+| Instance | Replayed L | Replayed U | Grade | Table L minus replayed L | Replayed U minus table U | Upper end | Certificate | Seconds | kB |
+|---|---:|---:|:-:|---:|---:|---|---|---:|---:|
+| iso_rot-d20-t0.1 | 0.29400 | 0.29403 | gold | 0 | 0 | symmetric state itself | frame_iso | 0 | 13 |
+| iso_rot-d20-t0.5 | 2.07995 | 2.07997 | gold | 0 | 0 | symmetric state itself | frame_iso | 0 | 13 |
+| iso_rot-d20-t0.9 | 3.87353 | 3.87354 | gold | 0 | 0 | symmetric state itself | frame_iso | 0 | 13 |
+| werner_rot-d20-f-0.2 | 0.08146 | 0.08147 | gold | 0 | 0 | symmetric state itself | frame_werner | 0 | 13 |
+| werner_rot-d20-f-0.6 | 0.46899 | 0.46900 | gold | 0 | 0 | symmetric state itself | frame_werner+ | 0 | 13 |
+| werner_rot-d20-f-1.0 | 0.99999 | 1.00010 | gold | 0 | 0 | 760 atoms, mean off by 5e-15 | frame_werner | 0 | 596 |
+| iso_pert-d20-e0.001 | 2.07621 | 2.07624 | gold | 0 | 0 | transported template, 550 columns | caf | 3 | 7 |
+| werner_pert-d20-e0.001 | 0.46744 | 0.46748 | gold | 0 | 0 | transported template, 201400 columns | frame_werner | 36 | 13 |
+| iso_pert-d20-e0.01 | 2.04256 | 2.04338 | gold | 0 | 0 | transported template, 550 columns | caf | 0 | 7 |
+| werner_pert-d20-e0.01 | 0.45353 | 0.45529 | gold | 0 | 0 | 801 atoms, mean off by 6e-15 | frame_werner | 0 | 802 |
+| iso_pert-d20-e0.1 | 1.70629 | 1.76044 | silver | 0 | 0 | 800 atoms, mean off by 7e-15 | caf | 0 | 796 |
+| werner_pert-d20-e0.1 | 0.32152 | 0.37048 | gold | 0 | 0 | 801 atoms, mean off by 6e-15 | frame_werner | 0 | 802 |
+| random-d20-r2 | 3.60451 | 3.60509 | gold | 0 | 0 | 4 atoms, mean off by 3e-15 | chart_bnb | 2 | 26 |
+| random-d20-r4 | 3.48076 | 3.50281 | gold | 0 | 0 | 16 atoms, mean off by 4e-15 | moment_floor | 1 | 52 |
+| random-d20-r8 | 3.37008 | 3.43156 | gold | 0 | 0 | 64 atoms, mean off by 4e-15 | copies_floor | 37 | 108 |
+| random-d20-r16 | 3.08082 | 3.31641 | silver | 0 | 0 | 256 atoms, mean off by 5e-15 | copies_floor | 135 | 263 |
+| blocks-d20-a | 1.30868 | 1.30923 | gold | 0 | 0 | 800 atoms, mean off by 9e-15 | locc_blocks | 1 | 480 |
+| blocks-d20-b | 2.01222 | 2.01251 | gold | 0 | 0 | 800 atoms, mean off by 9e-15 | locc_blocks | 1 | 356 |
+| filtered-d20-s0.3 | 1.93063 | 1.97660 | gold | 0 | +0.00024 | 800 atoms, mean off by 5e-15 | rankone | 5 | 809 |
+| filtered-d20-s1.0 | 1.49770 | 1.61727 | silver | +0.00004 | +0.01338 | 801 atoms, mean off by 9e-15 | rankone | 5 | 809 |
+| ppt-d20 | 0.20688 | 0.21373 | gold | 0 | 0 | 96 atoms, mean off by 5e-15 | locc_blocks | 3 | 204 |
+| noise-d20-p0.2 | 0.43395 | 0.55165 | silver | 0 | 0 | 801 atoms, mean off by 7e-15 | rankone | 5 | 809 |
+| noise-d20-p0.5 | 1.61138 | 1.69331 | silver | 0 | +0.00021 | 800 atoms, mean off by 1e-14 | rankone | 4 | 808 |
+| noise-d20-p0.9 | 3.15576 | 3.19285 | gold | +0.00021 | +0.00017 | 801 atoms, mean off by 2e-14 | rankone | 5 | 809 |
+| thermal-d20-b0.5 | 0.00712 | 0.04930 | gold | 0 | +0.00002 | 801 atoms, mean off by 5e-15 | log_product | 2 | 836 |
+
+25 rows, 9.5 MB. Graded rows without a stored file: none. Rows whose replayed grade differs from the table's: none. Also stored, for the tests: random-d3-r2, random-d3-r4.
 
 ## Pareto frontier per class and size
 

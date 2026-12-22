@@ -1,4 +1,4 @@
-"""Rank two: a certified field on the Bloch sphere of the support (branching on rays).
+"""Rank two: a validated field on the Bloch sphere of the support (branching on rays).
 
 Setting. rho has support V = span(v1, v2) (after a cut paid for by Winter's continuity). A pure
 state of V is a point n of the unit sphere: |psi><psi| = Q(n) = (1 + n.sigma)/2 in the basis

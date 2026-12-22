@@ -1,9 +1,10 @@
-"""Question: what certified interval [L, U] does the raced portfolio give on each instance of the
+"""Question: what validated interval [L, U] does the raced portfolio give on each instance of the
 al-race suite, which member gives L, how long each member takes, and what floor the loss at the
 atoms puts under each family of entropy minorants?
 Command (light job; U must have been computed by run_upper.py first):
     bin/light -m 6 -- .venv/bin/python -u runs/al-race/run_race.py <time_limit_s> <d> [<d> ...]
-Writes runs/al-race/race-d<d>.jsonl (one JSON line per instance) with git revision and seeds
+Writes runs/al-race/race-d<d>.jsonl (one JSON line per instance; environment: TAG names the file, ONLY filters
+instances, HEAVY is the budget of the al-copies members, ENS the directory of the ensembles) with git revision and seeds
 (the instance seed is a hash of its name; see src/al-race/alrace/suite.py).
 """
 import json
@@ -21,6 +22,7 @@ rev = subprocess.run(["git", "-C", ROOT, "rev-parse", "--short", "HEAD"], captur
                      text=True).stdout.strip()
 TL = float(sys.argv[1])
 only = os.environ.get("ONLY")
+ENS = os.environ.get("ENS", os.path.join(ROOT, "scratch", "al-race"))   # directory of upper/ and upper-adaptive/
 HEAVY = float(os.environ.get("HEAVY", "0"))      # budget of the al-copies members, seconds
 
 for d in [int(x) for x in sys.argv[2:]]:
@@ -36,7 +38,7 @@ for d in [int(x) for x in sys.argv[2:]]:
         # al-fast round-2 run (upper-adaptive/), or the coder's stored run (upper/shared-*)
         ups = []
         for sub in ("upper", "upper-adaptive"):
-            u = upper.load(os.path.join(ROOT, "scratch", "al-race", sub, spec["name"]))
+            u = upper.load(os.path.join(ENS, sub, spec["name"]))
             if u:
                 ups.append((u[0]["U"], sub, u))
         up = min(ups, key=lambda t: t[0])[2] if ups else None
@@ -57,7 +59,7 @@ for d in [int(x) for x in sys.argv[2:]]:
                           heavy_time=HEAVY)
             rec.update(L=r["L"], by=r["by"], members=r["members"], times=r["times"],
                        history=r["history"], presolve=r["presolve"], rank=r["rank"],
-                       total_time=r["total_time"], record=r["record"], heavy=r.get("heavy"))
+                       total_time=r["total_time"], record=r["record"], heavy=r.get("heavy"), errors=r["errors"])
         except Exception:
             rec["error"] = traceback.format_exc()[-1500:]
         # validation: L never above the exact value nor above U

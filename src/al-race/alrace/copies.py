@@ -160,8 +160,8 @@ def copies_floor(state, ensemble, degree, N, refit_iters=0, packed_last=False, S
             cap, Lr = C["purity"].retune(Lsupp, nd, sp.qerr)
             rec.update(purity_cap=cap, retuned=Lr)
             Lsupp = max(Lsupp, Lr)
-        except (ValueError, ArithmeticError):
-            pass
+        except (ValueError, ArithmeticError) as e:
+            rec["retune_error"] = repr(e)[:200]
     L = max(0.0, Lsupp - S["allowance"])
     rec.update(levels=levels, side=best["side"], best_level=best["N"])
     return Result("copies_floor", L, time=time.perf_counter() - t0, record=dict(
@@ -169,11 +169,13 @@ def copies_floor(state, ensemble, degree, N, refit_iters=0, packed_last=False, S
                   "the quadrature nodes minus W (nodes/al-copies.md Statements 1, 3, 4; al-lower 16)",
         source="the prover's src/al-copies (nodes, cuts, operators, refit, stream, purity), imported",
         numerics="validated in double precision (shifted Cholesky with replayed residual); "
-                 "Winter Cor. 4 for the support cut", **rec))
+                 "Winter Cor. 4 for the support cut", **rec),
+        payload=dict(kind="poly", S=sp.v, W=w, nodes=np.array(nd, float), N=int(best["N"]),
+                     packed=bool(best.get("packed", False))))
 
 
 def cubic_floor(state, ensemble, S=None, rank=None):
-    """al-copies' odd-degree member: simple nodes 0 and B (a certified ceiling on the Schmidt
+    """al-copies' odd-degree member: simple nodes 0 and B (a validated ceiling on the Schmidt
     probabilities in the support), a double node u inside; the field refitted to the cubic by the
     prover's Sylvester rule; three copies."""
     t0 = time.perf_counter()

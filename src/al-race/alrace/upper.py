@@ -17,7 +17,7 @@ from .core import entanglement
 from .bounds import winter_continuity
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
-BIN = os.path.join(ROOT, "src", "al-fast", "target", "release", "al-fast")
+BIN = os.environ.get("AL_FAST_BIN") or os.path.join(ROOT, "src", "al-fast", "target", "release", "al-fast")
 
 
 def write_instance(state, path):

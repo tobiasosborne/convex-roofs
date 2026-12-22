@@ -4,8 +4,9 @@ presolve (local sectors) -> cheap closed-form bounds -> optimised members, time 
 member improving fastest -> stop at tolerance or time limit. Every number that becomes L is a
 proved bound (Result.kind == "proved"); searches only choose parameters.
 
-Output of `race`: dict with L, the bound that gave it, its record, the time of every member,
-and the incumbent history [(t, L, member)].
+Output of `race`: dict with L, the bound that gave it, its record and payload (the arrays a replay
+needs), the time of every member, the errors of the members that failed, and the incumbent history
+[(t, L, member)].
 """
 import time
 import numpy as np
@@ -97,7 +98,8 @@ def filter_caf(state, A, side="A"):
         r = X.herm(r / p)
         try:
             st = State(r, state.dims)
-        except Exception:
+        except ValueError as e:         # the outcome then counts as zero, which is a valid bound
+            rec.append((p, 0.0, repr(e)[:200]))
             continue
         v = B.caf(st).value
         tot += p * v
@@ -139,7 +141,7 @@ def race(state, U=None, time_limit=30.0, tol=1e-4, recurse=True, ensemble=None,
          moment_side=2000, heavy_time=0.0):
     t_start = time.perf_counter()
     rng = np.random.default_rng(2026)
-    hist, times, results = [], {}, {}
+    hist, times, results, errors = [], {}, {}, []
     best = B.Result("zero", 0.0, record=dict(statement="E_F >= 0"))
 
     def offer(name, r):
@@ -158,6 +160,9 @@ def race(state, U=None, time_limit=30.0, tol=1e-4, recurse=True, ensemble=None,
             return True
         return False
 
+    def failed(name, e):           # a member that fails is not the same as one that was not tried
+        errors.append(dict(member=name, error=repr(e)[:300]))
+
     def done():
         if U is not None and U - best.value <= tol * max(1.0, U):
             return True
@@ -172,7 +177,7 @@ def race(state, U=None, time_limit=30.0, tol=1e-4, recurse=True, ensemble=None,
     if recurse and nontrivial and depth == 0:
         # LOCC tree over the proposed sectors; each block raced with the cheap members
         t0 = time.perf_counter()
-        tot, parts = 0.0, []
+        tot, parts, certs = 0.0, [], []
         bens = None
         if ensemble is not None:
             from .presolve import block_ensembles
@@ -183,8 +188,9 @@ def race(state, U=None, time_limit=30.0, tol=1e-4, recurse=True, ensemble=None,
                 continue
             try:
                 sub = State(X.herm(b / p), (dk, dl))
-            except Exception:
+            except ValueError as e:
                 parts.append((p, (dk, dl), 0.0, "refused"))
+                failed(f"locc_blocks: block {ib}", e)
                 continue
             sub_ens = None
             if bens is not None and len(bens[ib][0]):
@@ -196,9 +202,13 @@ def race(state, U=None, time_limit=30.0, tol=1e-4, recurse=True, ensemble=None,
                       heavy_time=max(60.0, heavy_time * p) if heavy_time > 0 else 0.0)
             tot += p * rr["L"]
             parts.append((p, (dk, dl), rr["L"], rr["by"]))
+            certs.append((ib, dict(rr["payload"], by=rr["by"])))
+            errors.extend(dict(e, member=f"block {ib}: {e['member']}") for e in rr["errors"])
         r = B.Result("locc_blocks", tot * (1 - 1e-12), time=time.perf_counter() - t0, record=dict(
             statement="E_F >= sum_kl p_kl L(rho_kl) over a local projective measurement",
-            source="LOCC monotonicity (Vidal 2000); presolve sectors", parts=parts))
+            source="LOCC monotonicity (Vidal 2000); presolve sectors", parts=parts),
+            payload=dict(kind="blocks", UA=pre["UA"], UB=pre["UB"], secA=pre["secA"], secB=pre["secB"],
+                         pairs=pre["pairs"], blocks=certs))
         offer("locc_blocks", r)
 
     rank = numerical_rank(state)
@@ -213,7 +223,8 @@ def race(state, U=None, time_limit=30.0, tol=1e-4, recurse=True, ensemble=None,
                 r = fn(state, rank=rank)
             else:
                 r = fn(state)
-        except ValueError:
+        except (ValueError, ArithmeticError) as e:
+            failed(name, e)
             continue
         shared.update(r.payload)
         offer(name, r)
@@ -240,8 +251,8 @@ def race(state, U=None, time_limit=30.0, tol=1e-4, recurse=True, ensemble=None,
                 r = moments.moment_floor(state, ensemble, degree=degree, max_side=moment_side, S=S,
                                          screen_tol=None if U is None else max(U - best.value, allow))
                 offer("moment_floor", r)
-        except Exception:
-            pass
+        except Exception as e:
+            failed("moment_floor", e)
 
     # nodes/al-copies.md, with their own budget `heavy_time` (seconds, on top of time_limit):
     # (i) the copies floor (quadrature or al-lower nodes, refitted field, copies above the degree,
@@ -260,8 +271,9 @@ def race(state, U=None, time_limit=30.0, tol=1e-4, recurse=True, ensemble=None,
             from . import copies, moments
             try:
                 S = moments.setup(state, ensemble, rank)
-            except Exception:
+            except Exception as e:
                 S = None
+                failed("copies_floor (setup)", e)
             if S is not None:
                 for cfg in copies.race_plan(rank):
                     if solved() or heavy_left() < cfg["est"]:
@@ -272,21 +284,22 @@ def race(state, U=None, time_limit=30.0, tol=1e-4, recurse=True, ensemble=None,
                                                 screen_tol=None if U is None else U - best.value,
                                                 node_rule=cfg["nodes"])
                     except Exception as e:
+                        failed("copies_floor", e)
                         r = B.Result("copies_floor", 0.0, record=dict(error=str(e)[:300], **cfg))
                     r.record["config"] = cfg
                     offer("copies_floor", r)
                 if 17 <= rank <= 40 and not solved() and heavy_left() > 200:
                     try:
                         offer("cubic_floor", copies.cubic_floor(state, ensemble, S=S))
-                    except Exception:
-                        pass
+                    except Exception as e:
+                        failed("cubic_floor", e)
         if not solved() and heavy_left() > 30:
             from .rankone import rankone_lower
             try:
                 offer("rankone", rankone_lower(state, ensemble, fit_iters=12,
                                                time_limit=min(heavy_left(), 300.0), beat=best.value))
-            except Exception:
-                pass
+            except Exception as e:
+                failed("rankone", e)
 
     # small rank: exact branch and bound on the rays of the support (needs the upper witness)
     if ensemble is not None and 2 <= rank <= max_chart_rank and not done():
@@ -296,8 +309,8 @@ def race(state, U=None, time_limit=30.0, tol=1e-4, recurse=True, ensemble=None,
             r = chart_bnb(state, ensemble=ensemble, rank=rank, time_limit=min(left, chart_time),
                           tol=1e-5, target=-tol * max(1.0, U if U is not None else 1.0))
             offer("chart_bnb", r)
-        except Exception:
-            pass
+        except Exception as e:
+            failed("chart_bnb", e)
 
     # the logarithmic product test with an optimised Y (nodes/al-lower.md Statement 3)
     if dA == dB and dA * dB <= 500 and not done():
@@ -305,8 +318,8 @@ def race(state, U=None, time_limit=30.0, tol=1e-4, recurse=True, ensemble=None,
         left = max(1.0, time_limit - (time.perf_counter() - t_start))
         try:
             offer("log_product", log_product(state, iters=400, time_limit=min(left / 2, 60.0)))
-        except Exception:
-            pass
+        except Exception as e:
+            failed("log_product", e)
 
     if use_optimised:
         gens = {"filter_caf": gen_filter_caf(state, rng),
@@ -331,9 +344,9 @@ def race(state, U=None, time_limit=30.0, tol=1e-4, recurse=True, ensemble=None,
             rate[k] = 0.5 * (rate[k] if np.isfinite(rate[k]) else 0.0) + gain / max(r.time, 1e-4) \
                 + 1e-9 * (r.value >= best.value)
     heavy = {k: {kk: vv for kk, vv in results[k].record.items() if kk in
-                 ("config", "atom_loss", "best_level", "side", "degree", "node_rule", "B", "best", "levels")}
+                 ("config", "atom_loss", "best_level", "side", "degree", "node_rule", "B", "best", "levels", "fields_refused", "refusals", "retune_error")}
              for k in ("copies_floor", "cubic_floor", "rankone") if k in results}
-    return dict(L=best.value, by=best.name, record=best.record, times=times, history=hist, heavy=heavy,
+    return dict(L=best.value, by=best.name, record=best.record, payload=best.payload, errors=errors, times=times, history=hist, heavy=heavy,
                 members={k: v.value for k, v in results.items()}, presolve=dict(
                     secA=[len(s) for s in pre["secA"]], secB=[len(s) for s in pre["secB"]],
                     local_ranks=pre["local_ranks"], n_blocks=pre["n_blocks"]),

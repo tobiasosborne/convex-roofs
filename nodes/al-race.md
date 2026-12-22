@@ -2,42 +2,12 @@
 id: "al-race"
 title: "Lower bounds for the entanglement of formation, raced"
 status: "draft"
-depends: "[al-simplex]{.node}, [al-fast]{.node}, [al-lower]{.node}, [rf-continuity]{.node}"
+depends: "[al-simplex]{.node}, [al-fast]{.node}, [al-lower]{.node}, [al-copies]{.node}, [rf-continuity]{.node}"
 source: "nodes/al-race.md"
 ---
 
-**Status of this file (2026-12-10, staged report of the brief `waves/algorithm-01-lower.md`).**
-Built and validated:
-
-- the cheap closed-form members, the presolve and the race;
-- the suite at `d = 3, 5, 10, 20`;
-- the screen "loss at the atoms";
-- a branch and bound on the rays of the support, which gives gold at `d = 20` for rank two
-  and three, together with its growth curve in the rank;
-- the prover's polynomial floor (al-lower Statement 16) as a race member behind the screen,
-  run across the suite: gold to rank 4 at every size, silver at rank 8, open from rank 9; and,
-  per presolve block, gold for the bound-entangled class at every size;
-- the measurements asked for after `nodes/al-lower.md` (reduced-matrix tree, upper endpoint
-  against atoms, log product test against its ceiling, near-symmetric sweep).
-
-**Round 2 (2026-12-10, partial).** The prover's `nodes/al-copies.md` (under review) is in the
-race as three members: `copies_floor`, `cubic_floor` and `rankone` (bounds 11 and 12). The suite
-was raced again at all four sizes (`race-v2-d<d>.jsonl`), with these members inside the race on a
-separate budget (900 s per instance at `d = 20`, 600 s below). The race stops spending that budget
-at gold.
-
-What is in:
-
-- al-fast round 2 (adaptive atoms, 10-minute cap) for the flagged classes at `d = 20` only;
-- the coder's stored full-rank run, checked here, for the shared draw `shared-d20-r400`, which
-  is new in the suite;
-- the prover's twirled preparation as an upper end for the noise class.
-
-What is not in: see "Round 2: not done" under "For the advisor".
-
-Numbers are *validated in double precision* (see "The rounding rule"), not certified. Numbers
-that rest on `nodes/al-copies.md` are also *under review*. Lower endpoints are displayed rounded
-down, upper endpoints rounded up.
+Numbers are *validated in double precision* (see "The rounding rule"), not certified. Lower ends are
+displayed rounded down, upper ends rounded up. The history of this file is at its end.
 
 ## Statement
 
@@ -45,14 +15,159 @@ For a state `ρ` of two parties of `d` levels each, return an interval `[L, U]` 
 entanglement of formation `E_F(ρ)`. `U` is the cost of an explicit ensemble found by the Rust
 solver `al-fast`, rechecked here. `L` is the largest value among a portfolio of lower bounds,
 each a proved inequality evaluated with floating-point allowances subtracted. A number that is
-not proved is labelled "search" and never becomes `L`.
+not proved is labelled "search" and never becomes `L`. Bounds 11 and 12 rest on
+`nodes/al-copies.md`, accepted 2026-12-22.
 
 Words used below. A *pure state* `ψ` of the pair is a unit vector, read as a `d × d` matrix `Ψ`;
 its *reduced state* is `σ = ΨΨ†`, whose eigenvalues (the *Schmidt probabilities*) are the squares
 of the singular values of `Ψ`; its *entanglement* is the entropy `S(ψ)` of that probability
-vector, in bits. An *ensemble* of `ρ` is a list of weights `p_i` and pure states `ψ_i` with
+vector, in bits (`log₂` throughout). An *ensemble* of `ρ` is a list of weights `p_i` and pure states `ψ_i` with
 `Σ p_i ψ_iψ_i† = ρ`; its cost is `Σ p_i S(ψ_i)`, and `E_F(ρ)` is the least cost. The smallest
 example: two qubits, where `E_F` is known in closed form (Wootters).
+
+## The scoreboard
+
+<!-- TABLES:counts -->
+
+| d | Instances | Gold | Silver or better | Violations | Gold with `L = 0` | Silver or better with `L = 0` | Gold without al-copies | Silver or better without al-copies |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 3 | 26 | 24 | 26 | 0 | 4 | 7 | 23 | 26 |
+| 5 | 28 | 19 | 26 | 0 | 1 | 5 | 19 | 25 |
+| 10 | 30 | 21 | 25 | 0 | 1 | 3 | 18 | 22 |
+| 20 | 31 | 20 | 25 | 0 | 1 | 2 | 17 | 20 |
+
+<!-- /TABLES:counts -->
+
+A grade says only that the interval is short. Where `U` itself is small it is reached with `L = 0`; the
+two columns "with `L = 0`" count those instances. The last two columns leave out the members from
+al-copies and its upper end for white noise. By name:
+
+<!-- TABLES:rest -->
+
+d = 3. Gold with L = 0: iso_rot-d3-t0.1, random-d3-r9, noise-d3-p0.2, thermal-d3-b0.5. Silver only, with L = 0: werner_rot-d3-f-0.2, random-d3-r8, filtered-d3-s1.0. Grade lower without al-copies: noise-d3-p0.9.
+
+d = 5. Gold with L = 0: thermal-d5-b0.5. Silver only, with L = 0: iso_rot-d5-t0.1, werner_rot-d5-f-0.2, random-d5-r25, noise-d5-p0.2. Grade lower without al-copies: noise-d5-p0.9.
+
+d = 10. Gold with L = 0: thermal-d10-b0.5. Silver only, with L = 0: iso_rot-d10-t0.1, werner_rot-d10-f-0.2. Grade lower without al-copies: filtered-d10-s0.3, filtered-d10-s1.0, noise-d10-p0.5, noise-d10-p0.9, thermal-d10-b8.0.
+
+d = 20. Gold with L = 0: thermal-d20-b0.5. Silver only, with L = 0: werner_rot-d20-f-0.2. Grade lower without al-copies: random-d20-r8, random-d20-r16, filtered-d20-s0.3, filtered-d20-s1.0, noise-d20-p0.2, noise-d20-p0.5, noise-d20-p0.9.
+
+<!-- /TABLES:rest -->
+
+### At `d = 20`
+
+Gold: `U − L` is at most 0.05 bit or 2 % of `U`. Silver: at most 0.2 bit or 10 %. The marks on `U` and the
+names under "L from" are explained under "Results" and "The portfolio".
+
+<!-- TABLES:d20 -->
+
+| Instance | Rank | L | U | Exact | Gap | Grade | L from | Best floor (family) |
+|---|---:|---:|---:|---:|---:|:-:|---|---|
+| iso_rot-d20-t0.1 | 400 | 0.2940 | 0.2941* | 0.2940 | 0.0000 | gold | frame_iso | 0.0024 (topk_4) |
+| iso_rot-d20-t0.5 | 400 | 2.0799 | 2.0800* | 2.0800 | 0.0000 | gold | frame_iso | 0.0027 (topk_4) |
+| iso_rot-d20-t0.9 | 400 | 3.8735 | 3.8736* | 3.8735 | 0.0000 | gold | frame_iso | 0.0015 (topk_4) |
+| werner_rot-d20-f-0.2 | 400 | 0.0814 | 0.0815* | 0.0815 | 0.0000 | gold | frame_werner | 0.0000 (topk_4) |
+| werner_rot-d20-f-0.6 | 400 | 0.4689 | 0.4690* | 0.4690 | 0.0000 | gold | frame_werner+ | 0.0000 (topk_4) |
+| werner_rot-d20-f-1.0 | 190 | 0.9999 | 1.0001§ | 1.0000 | 0.0001 | gold | frame_werner | 0.0001 (topk_4) |
+| iso_pert-d20-e0.001 | 400 | 2.0762 | 2.0763* | – | 0.0000 | gold | caf | 0.0026 (topk_4) |
+| werner_pert-d20-e0.001 | 400 | 0.4674 | 0.4675* | – | 0.0000 | gold | frame_werner | 0.0000 (topk_4) |
+| iso_pert-d20-e0.01 | 400 | 2.0425 | 2.0434* | – | 0.0008 | gold | caf | 0.0027 (topk_4) |
+| werner_pert-d20-e0.01 | 400 | 0.4535 | 0.4553§ | – | 0.0018 | gold | frame_werner | 0.0000 (topk_4) |
+| iso_pert-d20-e0.1 | 400 | 1.7062 | 1.7605§ | – | 0.0541 | silver | caf | 0.0048 (topk_4) |
+| werner_pert-d20-e0.1 | 400 | 0.3215 | 0.3705§ | – | 0.0489 | gold | frame_werner | 0.0006 (topk_4) |
+| random-d20-r2 | 2 | 3.6045 | 3.6051§ | – | 0.0006 | gold | chart_bnb | 0.0011 (tau_quad[4]) |
+| random-d20-r4 | 4 | 3.4807 | 3.5029 | – | 0.0220 | gold | moment_floor | 0.0012 (tau_quad[16]) |
+| random-d20-r8 | 8 | 3.3700 | 3.4316§ | – | 0.0615 | gold | copies_floor (stored) | 0.0402 (tau_quad[16]) |
+| random-d20-r16 | 16 | 3.0808 | 3.3165§ | – | 0.2356 | silver | copies_floor (stored) | 0.1096 (topk_4) |
+| random-d20-r32 | 32 | 2.3808 | 3.1178† | – | 0.7369 | – | cubic_floor | 0.0344 (tau_quad[64]) |
+| random-d20-r64 | 64 | 1.3168 | 2.7851† | – | 1.4682 | – | copies_floor | 0.0786 (topk_4) |
+| random-d20-r400 | 400 | 0.0381 | 0.5616* | – | 0.5234 | – | log_product | 0.0120 (topk_4) |
+| blocks-d20-a | 200 | 1.3086 | 1.3093§ | 1.3087 | 0.0005 | gold | locc_blocks | 0.0001 (topk_4) |
+| blocks-d20-b | 150 | 2.0122 | 2.0126§ | 2.0122 | 0.0003 | gold | locc_blocks | 0.0002 (topk_4) |
+| filtered-d20-s0.3 | 400 | 1.9306 | 1.9764† | – | 0.0457 | gold | rankone | 0.0381 (topk_4) |
+| filtered-d20-s1.0 | 400 | 1.4977 | 1.6039 | – | 0.1061 | silver | rankone | 0.0402 (topk_4) |
+| ppt-d20 | 24 | 0.2068 | 0.2138§ | – | 0.0068 | gold | locc_blocks | 0.0000 (topk_4) |
+| noise-d20-p0.2 | 400 | 0.4339 | 0.5517§ | – | 0.1177 | silver | rankone | 0.0128 (topk_4) |
+| noise-d20-p0.5 | 400 | 1.6113 | 1.6931† | – | 0.0817 | silver | rankone | 0.0492 (topk_4) |
+| noise-d20-p0.9 | 400 | 3.1559 | 3.1927† | – | 0.0367 | gold | rankone | 0.0921 (topk_4) |
+| thermal-d20-b0.5 | 400 | 0.0071 | 0.0493 | – | 0.0422 | gold | log_product | 0.0001 (topk_4) |
+| thermal-d20-b2.0 | 400 | 0.3888 | 0.7973 | – | 0.4084 | – | log_product | 0.0026 (topk_4) |
+| thermal-d20-b8.0 | 124 | 0.9507 | 1.4299† | – | 0.4791 | – | rankone | 0.0122 (tau_quad[64]) |
+| shared-d20-r400 | 400 | 0.0368 | 0.5575 | – | 0.5205 | – | log_product | – |
+
+<!-- /TABLES:d20 -->
+
+31 instances at `d = 20`: 20 gold, 5 more silver, 6 wider; no violations. Round 2 had 19 gold and 6 more
+silver, round 1 had 16 gold and 20 silver or better of 30. The change since round 2 is `werner_pert-d20-e0.1`, from silver
+to gold. Its `L` is the same. Its `U` fell from 0.3772 to 0.3705 when it was solved again
+for the stored ensembles, with the flags of `run_upper_adaptive.py` (adaptive number of atoms), which round 2 had not used on this row. The gap is 0.0489 against the limit 0.05, so this gold is a narrow one.
+
+| Class at `d = 20` | Verdict | Open on which side |
+|---|---|---|
+| rotated isotropic, rotated Werner | gold (all six) | – |
+| near-symmetric, distance `ε` | gold for `ε ≤ 0.05`; at `ε = 0.1` silver for isotropic (gap 0.055) and gold for Werner (0.049); open at `ε = 0.2` | at `0.1`, not separated; `rankone` gives 1.7043 against CAF's 1.7062 on the isotropic one |
+| hidden blocks | gold | – |
+| random, rank 2, 4, 8 | gold (`chart_bnb`; `moment_floor`; `copies_floor`, rank 8: [3.3700, 3.4316], 1.8 % of `U`) | – |
+| random, rank 16 | silver (`copies_floor`, degree 4, 5 copies: [3.0808, 3.3165], 7.1 %) | lower: degree 4 loses 0.108 at the atoms |
+| random, rank 32 | wide ([2.3808, 3.1178†], `cubic_floor`) | lower mainly: the cubic loses 0.3 at the atoms; the prover's PPT band test is not imported |
+| random, rank 64 | wide ([1.3168, 2.7851†], degree 2 retuned) | lower: degree 2 loses 0.53 at the atoms |
+| random, full rank (ours and the shared draw) | wide ([0.0381, 0.5616], [0.0368, 0.5575]) | both: the lower side is capped by the PPT relative entropy; the shared draw's `U` is the coder's settled value |
+| local filter of an isotropic state | gold at `s = 0.3` ([1.9306, 1.9764†], `rankone`), silver at `s = 1` ([1.4977, 1.6039]) | lower at `s = 1` |
+| bound entangled (PPT tiles) | gold (`[0.2068, 0.2138]`) | – |
+| pure state plus white noise, signal weight `0.9, 0.5, 0.2` | gold ([3.1559, 3.1927†]), silver ([1.61138, 1.6931†], 4.8 %), silver ([0.4339, 0.5517], 0.118 bit) | lower at weight 0.5 and 0.2 |
+| thermal | gold at `β = 0.5`; wide at `β = 2` ([0.3888, 0.7973]) and `β = 8` ([0.9507, 1.4299†], `rankone`) | lower mainly |
+
+The noise row at signal weight 0.5 has `L = 1.61138` (1.6113 rounded down). An earlier message
+gave it as 1.6114.
+
+### Replay
+
+Both ends of every gold and silver row at `d = 20`, recomputed by `src/al-race/replay.py` from the stored
+files without a search (section "What was built"):
+
+<!-- TABLES:replay -->
+
+| Instance | Replayed L | Replayed U | Grade | Table L minus replayed L | Replayed U minus table U | Upper end | Certificate | Seconds | kB |
+|---|---:|---:|:-:|---:|---:|---|---|---:|---:|
+| iso_rot-d20-t0.1 | 0.29400 | 0.29403 | gold | 0 | 0 | symmetric state itself | frame_iso | 0 | 13 |
+| iso_rot-d20-t0.5 | 2.07995 | 2.07997 | gold | 0 | 0 | symmetric state itself | frame_iso | 0 | 13 |
+| iso_rot-d20-t0.9 | 3.87353 | 3.87354 | gold | 0 | 0 | symmetric state itself | frame_iso | 0 | 13 |
+| werner_rot-d20-f-0.2 | 0.08146 | 0.08147 | gold | 0 | 0 | symmetric state itself | frame_werner | 0 | 13 |
+| werner_rot-d20-f-0.6 | 0.46899 | 0.46900 | gold | 0 | 0 | symmetric state itself | frame_werner+ | 0 | 13 |
+| werner_rot-d20-f-1.0 | 0.99999 | 1.00010 | gold | 0 | 0 | 760 atoms, mean off by 5e-15 | frame_werner | 0 | 596 |
+| iso_pert-d20-e0.001 | 2.07621 | 2.07624 | gold | 0 | 0 | transported template, 550 columns | caf | 3 | 7 |
+| werner_pert-d20-e0.001 | 0.46744 | 0.46748 | gold | 0 | 0 | transported template, 201400 columns | frame_werner | 36 | 13 |
+| iso_pert-d20-e0.01 | 2.04256 | 2.04338 | gold | 0 | 0 | transported template, 550 columns | caf | 0 | 7 |
+| werner_pert-d20-e0.01 | 0.45353 | 0.45529 | gold | 0 | 0 | 801 atoms, mean off by 6e-15 | frame_werner | 0 | 802 |
+| iso_pert-d20-e0.1 | 1.70629 | 1.76044 | silver | 0 | 0 | 800 atoms, mean off by 7e-15 | caf | 0 | 796 |
+| werner_pert-d20-e0.1 | 0.32152 | 0.37048 | gold | 0 | 0 | 801 atoms, mean off by 6e-15 | frame_werner | 0 | 802 |
+| random-d20-r2 | 3.60451 | 3.60509 | gold | 0 | 0 | 4 atoms, mean off by 3e-15 | chart_bnb | 2 | 26 |
+| random-d20-r4 | 3.48076 | 3.50281 | gold | 0 | 0 | 16 atoms, mean off by 4e-15 | moment_floor | 1 | 52 |
+| random-d20-r8 | 3.37008 | 3.43156 | gold | 0 | 0 | 64 atoms, mean off by 4e-15 | copies_floor | 37 | 108 |
+| random-d20-r16 | 3.08082 | 3.31641 | silver | 0 | 0 | 256 atoms, mean off by 5e-15 | copies_floor | 135 | 263 |
+| blocks-d20-a | 1.30868 | 1.30923 | gold | 0 | 0 | 800 atoms, mean off by 9e-15 | locc_blocks | 1 | 480 |
+| blocks-d20-b | 2.01222 | 2.01251 | gold | 0 | 0 | 800 atoms, mean off by 9e-15 | locc_blocks | 1 | 356 |
+| filtered-d20-s0.3 | 1.93063 | 1.97660 | gold | 0 | +0.00024 | 800 atoms, mean off by 5e-15 | rankone | 5 | 809 |
+| filtered-d20-s1.0 | 1.49770 | 1.61727 | silver | +0.00004 | +0.01338 | 801 atoms, mean off by 9e-15 | rankone | 5 | 809 |
+| ppt-d20 | 0.20688 | 0.21373 | gold | 0 | 0 | 96 atoms, mean off by 5e-15 | locc_blocks | 3 | 204 |
+| noise-d20-p0.2 | 0.43395 | 0.55165 | silver | 0 | 0 | 801 atoms, mean off by 7e-15 | rankone | 5 | 809 |
+| noise-d20-p0.5 | 1.61138 | 1.69331 | silver | 0 | +0.00021 | 800 atoms, mean off by 1e-14 | rankone | 4 | 808 |
+| noise-d20-p0.9 | 3.15576 | 3.19285 | gold | +0.00021 | +0.00017 | 801 atoms, mean off by 2e-14 | rankone | 5 | 809 |
+| thermal-d20-b0.5 | 0.00712 | 0.04930 | gold | 0 | +0.00002 | 801 atoms, mean off by 5e-15 | log_product | 2 | 836 |
+
+25 rows, 9.5 MB. Graded rows without a stored file: none. Rows whose replayed grade differs from the table's: none. Also stored, for the tests: random-d3-r2, random-d3-r4.
+
+<!-- /TABLES:replay -->
+
+All 25 graded rows replay, and each replayed interval has the grade of the table. Two remarks.
+
+- *What the table has and the files have not.* On `filtered-d20-s1.0` the table's `U = 1.6039` is a run of round 1 whose
+  ensemble was not kept. Solving again gave 1.6173, also silver. On `filtered-d20-s0.3`, `noise-d20-p0.5`,
+  `noise-d20-p0.9` and `thermal-d20-b0.5` the stored `U` is higher than the table's by at most `2.5·10⁻⁴`, and on
+  `noise-d20-p0.9` and `filtered-d20-s1.0` the stored `L` is lower by at most `2.2·10⁻⁴`.
+- *What a replay shows.* It uses the same pricing code as the race, without the search. It shows that the
+  stored field and ensemble give these numbers. It is not a second implementation. The first reviewer wrote one for part of the rows
+  (`reviews/al-race.md`).
 
 ## What was built
 
@@ -70,25 +185,47 @@ example: two qubits, where `E_F` is known in closed form (Wootters).
 | `src/al-race/alrace/bnb.py` | two-copy region branching and copy cuts, a measurement (it does not work) |
 | `src/al-race/alrace/presolve.py` | local sectors and hidden blocks, as a local measurement |
 | `src/al-race/alrace/race.py` | the race |
+| `src/al-race/alrace/copies.py` | many copies: `copies_floor`, `cubic_floor` (bound 11) |
+| `src/al-race/alrace/rankone.py` | a dominant pure component (bound 12) |
+| `src/al-race/replay.py`, `make_replay.py`, `alrace/replayio.py` | recompute both ends of a stored row without a search; find and store the certificates |
 | `src/al-race/alrace/floors.py` | the loss at the atoms, per family of entropy minorants |
 | `src/al-race/alrace/upper.py` | runs `al-fast`, rebuilds the mean of its ensemble, rechecks `U` |
 | `src/al-race/alrace/suite.py` | the benchmark suite, rebuilt from seeds |
-| `test/al-race/test_bounds.py` | tests on instances with known answers, and the refusals |
+| `test/al-race/test_bounds.py`, `test_members.py` | tests on instances with known answers, the refusals, five replays |
 | `runs/al-race/run_upper.py`, `run_race.py` | upper endpoints and the race; outputs `upper.jsonl`, `race-v1-d<d>.jsonl` |
 | `runs/al-race/run_floors.py`, `run_caps.py`, `run_logprod.py` | floors, log-test ceilings, optimised log test |
 | `runs/al-race/run_growth.py`, `run_mtree.py`, `run_chart_long.py` | the growth curves of the two trees; long ray-chart runs |
 | `runs/al-race/run_upper_rows.py`, `run_sweep.py` | upper endpoint against atoms; the near-symmetric sweep |
-| `runs/al-race/make_tables.py` | every table below, into `runs/al-race/tables.md` |
+| `runs/al-race/run_rank16.py`, `run_checks.py` | the rank-16 plan at `d = 5, 10` (`rank16.jsonl`); two comparisons quoted below (`checks.jsonl`, `prover-cmp.jsonl`) |
+| `runs/al-race/replay/`, `replay.jsonl` | the stored certificates and ensembles, and what the replay returned |
+| `runs/al-race/make_tables.py` | every table of this node, into `runs/al-race/tables.md` |
 
 Every bound is a pure function `bound(state, **options) → Result(value, kind, time, record)`;
-the record names the inequality, its source, its hypotheses, the parameters needed to check it
-again, and how floating point was rounded.
+the record names the inequality, its source, its hypotheses and how floating point was rounded.
+The records of the race (`race-*.jsonl`) do not hold the field or the ensemble, so a row cannot be
+checked from them alone.
+
+**Replay.** For the gold and silver rows at `d = 20`, `runs/al-race/replay/<instance>.npz` holds what a
+check needs: the field in a stored basis of the support with the nodes and the number of copies, or
+the axes with `(b, c)`, or the local unitary; and the ensemble behind the upper end, or the axes and the
+parameter of its symmetric template. `src/al-race/replay.py` recomputes both ends from that file and
+the seed of the state, with no search. It uses the pricing code of the race, so it is a replay
+and not a second implementation. The certificates were found again for this purpose, on ensembles
+that were solved again, because the first ones were not kept. The table under "Replay" above gives the result.
+For the other rows (every row at `d = 3, 5, 10`, and the wide rows at `d = 20`) nothing is stored: a
+lower end from bounds 6, 7, 9, 10, 11 or 12 is checked by running the member again on an ensemble
+made by `make_replay.py ensemble`, `run_upper.py` or `run_upper_adaptive.py`. The solver may then return
+another ensemble than the one behind the table.
 
 **The rounding rule** (`xp.py`). A proved number here rests on LAPACK eigenvalues and singular
 values in binary64. We use the standard backward-error statement (the computed eigenvalues of a
 Hermitian `n × n` matrix `A` are the exact ones of `A + E`, `‖E‖₂ ≤ c n u ‖A‖₂`, `u = 2⁻⁵³`) with
-Weyl's inequality, and allow `8 n u ‖A‖_F` per eigenvalue. Every quantity is moved by its
-allowance in the direction that weakens the bound. This is an allowance, not interval
+Weyl's inequality, and allow `8 n u ‖A‖_F` per eigenvalue. Every eigenvalue and singular
+value is moved by its allowance in the direction that weakens the bound. Three things are not
+charged: the last evaluation of `ε₂` and of Wootters' formula (about `10⁻¹⁵`; the reviewer saw
+`frame_werner` exceed an exact value by `1.2·10⁻¹⁵`), the rounding of the outcome states in
+`locc_blocks`, `filter_caf` and `wootters_pairs` (about `10⁻⁷` bit by Winter's bound; an estimate), and the
+`10⁻¹⁰` by which `State` lets an input miss positivity. This is an allowance, not interval
 arithmetic. The numbers are *validated in double precision* (proved modulo the backward
 stability of LAPACK), not *certified* in the sense of `CLAUDE.md` rule 6. The member
 `prover_roof` and the final evaluation of `log_product` use the prover's interval scalars on
@@ -101,16 +238,19 @@ and its cost at `d = 20`.)
 
 ### 1. Conditional entropy
 
-`E_F(ρ) ≥ max(S(ρ_A) − S(ρ), S(ρ_B) − S(ρ), 0)`. *Proved.* For an ensemble `{p_i, ψ_i}`, the
-Holevo quantity of the ensemble on both parties is `S(ρ) − Σ p_i·0`; on `A` alone it is
-`S(ρ_A) − Σ p_i S(ψ_i)`; the Holevo quantity is a mutual information with a classical label and
-does not increase when `B` is discarded. Entropy only. Three eigendecompositions.
+`E_F(ρ) ≥ max(S(ρ_A) − S(ρ), S(ρ_B) − S(ρ), 0)`. *Proved.* The difference `S(ρ) − S(ρ_A)` (the
+conditional entropy) is a concave function of `ρ`; this is the strong subadditivity of the entropy.
+On a pure state it equals `−S(ψ)`. So for every ensemble `S(ρ) − S(ρ_A) ≥ −Σ p_i S(ψ_i)`. Entropy only.
+Three eigendecompositions.
 
 ### 2. Chen, Albeverio and Fei
 
 `E_F(ρ) ≥ co R_m(Λ)`, `Λ = max(‖ρ^Γ‖₁, ‖R(ρ)‖₁)`, `m = min(d_A, d_B)` (Chen, Albeverio, Fei,
-PRL 95, 210501 (2005), Theorem, Eqs. (6)–(11); `refs/chen-2005-eof-quant-ph-0511155`, read). Here
-`ρ^Γ` is the partial transpose, `R(ρ)` the realigned matrix (entry `(ab, a'b')` moved to
+PRL 95, 210501 (2005), Theorem, Eqs. (6)–(11); `refs/chen-2005-eof-lower-bound-quant-ph-0511155`, read). Here
+`ρ^Γ` is the partial transpose, `ρ` with the two indices of `B` exchanged: entry `(ab, a'b')` moves to
+`(ab', a'b)`. A product state stays positive. The Bell state `(|00⟩ + |11⟩)/√2` gets the eigenvalues
+`½, ½, ½, −½`, so its trace norm (the sum of their moduli) is 2. `co` is the largest convex function
+below a given one. `R(ρ)` is the realigned matrix (entry `(ab, a'b')` moved to
 `(aa', bb')`), and `R_m(λ)` the least entropy of a Schmidt probability vector `μ` on `m` entries
 with `(Σ√μ_i)² = λ`. The proof (CAF Eq. (10)): for a pure state both trace norms equal
 `(Σ√μ_i)²` (CAF Eq. (4)); both norms are convex; `co R_m` is convex and nondecreasing. Entropy
@@ -145,7 +285,7 @@ conditional entropy gives `0.1938` there (`test_caf_exact_on_rotated_isotropic`)
 For every unitary `V` on `A`, with `Φ_V = vec(V)/√d`:
 
 - isotropic frame: `E_F(ρ) ≥ co R_d(d⟨Φ_V|ρ|Φ_V⟩)` (Terhal–Vollbrecht Lemma 1, after the local
-  unitary). Dominated by bound 2, since `d⟨Φ_V|ρ|Φ_V⟩ = tr(ρ^Γ (dP_{Φ_V})^Γ) ≤ ‖ρ^Γ‖₁`, the
+  unitary; they average `ρ` over the local unitaries that fix `Φ`, a *twirl*, which cannot raise `E_F`). Dominated by bound 2, since `d⟨Φ_V|ρ|Φ_V⟩ = tr(ρ^Γ (dP_{Φ_V})^Γ) ≤ ‖ρ^Γ‖₁`, the
   partial transpose of `dP_{Φ_V}` being a rotated swap, of operator norm one. Kept only to
   measure that.
 - Werner frame: `E_F(ρ) ≥ ε₂(max(0, −w))`, `w = tr(ρ F_V)`, `F_V = (V⊗1)F(V†⊗1)` the swap rotated
@@ -167,7 +307,7 @@ rotated_werner`). The prover's `al-lower` Statement 2 says the same.
   `max_{a,b}|⟨ab|ψ⟩|² ≤ max ⟨ab|Π_V|ab⟩ = max ⟨a b̄|Π_V^Γ|a b̄⟩ ≤ λ_max(Π_V^Γ) =: h`, so its
   entropy is at least the least entropy of a probability vector with entries `≤ h`, which is
   that of `(h, …, h, 1 − kh)`, `k = ⌊1/h⌋` (a concave function on a polytope is least at a
-  vertex). Any Schur-concave `f`.
+  vertex). Any `f` that does not decrease when the probabilities are made more equal (*Schur-concave*).
 - `purity2`: `ψ ⊗ ψ` lies in the symmetric square of `V`, and `tr σ_A² = ⟨ψψ|F_A|ψψ⟩` with `F_A`
   the swap of the two `A` factors; so `tr σ_A² ≤ P := λ_max(F_A on Sym²V)` and
   `S(ψ) ≥ −log₂ tr σ_A² ≥ −log₂ P` (Jensen). Matrix elements:
@@ -187,7 +327,8 @@ overlap in the frame found by bound 3, whose `E_F` is the envelope (or `ε₂`) 
 
 ### 6. Local measurements: hidden blocks and two-qubit sectors
 
-`E_F` does not increase on average under a local measurement whose outcome is kept (Vidal,
+`E_F` does not increase on average under a local measurement whose outcome is kept (it is an
+*entanglement monotone*; Vidal,
 J. Mod. Opt. 47, 355 (2000), `refs/vidal-1998-entanglement-monotones-quant-ph-9807077`; Bennett
 et al., PRA 54, 3824 (1996)). So for complete local projections `{P_k}` on `A`, `{Q_l}` on `B`:
 `E_F(ρ) ≥ Σ p_kl E_F(ρ_kl)`, and any bound may be used for each block. It is an equality when
@@ -230,7 +371,7 @@ continued as a straight line to negative `y`). Then:
 
 1. `φ_η` is concave on the whole real line (the slope drops at `η`, from `log₂(1/η)` to
    `log₂(1/η) − 1/ln 2`, and each piece is concave), so `X ↦ tr φ_η(X)` is concave on Hermitian
-   matrices, and its perspective `F_η(X) = t·tr φ_η(X/t)` is concave and of degree one on
+   matrices, and the function `F_η(X) = t·tr φ_η(X/t)`, `t = tr X` (its *perspective*), is concave and of degree one on
    `{tr X > 0}`, with **no positivity condition**.
 2. On positive `X`, `φ_η ≤ −y log₂ y` on `[0, 1]` (a chord lies below a concave function), so
    `F_η(X) ≤ S_h(X)`; and `φ_η ≥ 0` on `[0, 1]`, so `F_η(X) ≥ 0`.
@@ -238,7 +379,18 @@ continued as a straight line to negative `y`). Then:
    `Y = σ(δδ†) ≥ 0`: `S_h(σ(Q)) ≥ F_η(σ(Q)) ≥ F_η(σ(L(δ)))`.
 4. `−tr(Wδδ†) ≥ −λ_max(W)₊ D²`.
 
-So the numerator is at least `[F_η(σ(L(δ))) − tr(W L(δ))] − λ_max(W)₊D²`. The bracket is
+So the numerator is at least `[F_η(σ(L(δ))) − tr(W L(δ))] − λ_max(W)₊D²`.
+
+*A smaller constant once something is known.* Steps 3 and 4 drop `F_η(σ(δδ†)) − tr(Wδδ†)`. Suppose
+`e(W) ≥ e₀` is already proved. For the unit vector `u = δ/|δ|` of the support,
+`S(u) − ⟨u|W|u⟩ ≥ e(W) ≥ e₀`. Also `F_η(σ(uu†)) ≥ S(u) − dη/(e ln 2)`, because `−y log₂ y − φ_η(y) = y log₂(η/y)` for
+`y < η`, which is at most `η/(e ln 2)`, and there are at most `d` eigenvalues (`d` the smaller local dimension). So the
+dropped term is at least `|δ|²(e₀ − dη/(e ln 2))`, and `λ_max(W)₊` may be replaced by
+`min(λ_max(W)₊, max(0, dη/(e ln 2) − e₀))`. At the start `e₀ = −λ_max(W)₊`, since `S ≥ 0`. Later `e₀` is the smallest lower bound
+over the boxes that still cover all rays, which is proved before it is used. This is `e_known` in
+`chart.py`.
+
+The bracket is
 concave in `δ`, so its minimum over the box is attained at one of the `2^{2r−2}` vertices. We
 need only `tr L(δ) > 0` at the vertices (affine, so then on the box). Divide by `|ψ̃|² ∈
 [(|ψ_0| − D)², (|ψ_0| + D)²]` with the sign taken into account. Each `η` gives a valid bound;
@@ -293,7 +445,8 @@ factorisation is subtracted. Equal local dimensions only. Cost at `d = 20`: a fe
 `E_F(ρ) ≥ tr(ρ log₂(I − Y^Γ))` for every `Y ≥ 0` with `I − Y^Γ > 0` (`nodes/al-lower.md`,
 Statement 3; on a product vector `Y^Γ` has the nonnegative expectation of `Y` on `a ⊗ b̄`). The
 right side is concave in `Y`. We maximise it by projected gradient ascent with backtracking
-(`logtest.py`; the gradient is the partial transpose of the Fréchet derivative of the logarithm
+(`logtest.py`; the gradient is the partial transpose of the matrix `Z` with
+`tr(ρ[log(T + E) − log T]) = tr(ZE)` to first order in `E`, the *Fréchet derivative* of the logarithm at `T`
 applied to `ρ`). The final `Y = ZZ†` is then evaluated by the prover's checked evaluator, so the
 number reported is the prover's evaluation of our `Y`.
 
@@ -341,27 +494,29 @@ different method, and as the exact limit when a polynomial's screen fails.
 ### 11. More copies, better nodes, a refitted field (`copies_floor`, `cubic_floor`; nodes/al-copies.md)
 
 The same bound as 10, `E_F ≥ tr(Wρ) + λ_min(lift_N(Σ c_n M_n) − W)`, with the prover's four
-improvements (`nodes/al-copies.md`, under review; we import `src/al-copies/` and edit nothing):
+improvements (`nodes/al-copies.md`, accepted; we import `src/al-copies/` and edit nothing):
 
 - *Nodes* (Statement 3). On a given preparation, the best polynomial of degree `2j` below
   `−x log₂ x` interpolates at the `j` Gaussian quadrature nodes of `x dμ`, where `μ` collects the
-  atoms' Schmidt probabilities. This minimises the loss at the atoms. It does not always win
+  atoms' Schmidt probabilities. (These are the `j` points whose weighted sum gives the integral
+  of every polynomial of degree below `2j` exactly.) This minimises the loss at the atoms. It does not always win
   after the eigenvalue step. On `random-d20-r4` at 16 copies, the quadrature nodes give 3.4036
-  and al-lower's fitted nodes 3.4810, with the same field. The race tries both.
+  and al-lower's fitted nodes 3.4808, with the same field (`runs/al-race/checks.jsonl`). The race tries both.
 - *Field* (Statement 4). For a fixed polynomial and copy number, the best field solves a concave
-  problem. The prover's proximal cutting planes propose fields; only a fresh shifted Cholesky
-  accepts one. Example: rank 8 at `d = 20` rises from 3.3548 to 3.3618 at 7 copies.
+  problem. The prover proposes fields by maximising the smallest of the tangent planes found so
+  far, minus a quadratic term that keeps the steps short (*proximal cutting planes*). Only a fresh
+  shifted Cholesky factorisation accepts one. Example: rank 8 at `d = 20` rises from 3.3548 to 3.3618 at 7 copies.
 - *Copies above the degree.* Raising `N` is monotone (compression to the symmetric space). The
   last copy can be priced without storing the lift: the packed block-column Cholesky (at rank
   16, side 15 504, 1 GB).
-- *Cubic and retuned quadratic.* At rank 17–40 the cubic interpolates at 0, a certified ceiling
+- *Cubic and retuned quadratic.* At rank 17–40 the cubic interpolates at 0, a validated ceiling
   `B` on the Schmidt probabilities in the support, and one double node. At degree 2, the price
   implies a cap on the average purity of every preparation, hence `E_F ≥ −log₂(cap)`.
 
 Ours: the support, the starting field (the upper witness), the atoms, the plan of degree and copy
 number by rank under a budget, and the screen. The two implementations of the same eigenvalue
-problem (ours of bound 10 through al-lower, this one through al-copies) agree to `7·10⁻⁶` on
-`random-d3-r4` at 12 copies. The difference is in the error terms each charges (test
+problem (ours of bound 10 through al-lower, this one through al-copies) agree to `6.9·10⁻⁶` on
+`random-d3-r4` at 12 copies (`runs/al-race/checks.jsonl`). The difference is in the error terms each charges (test
 `test_copies_floor_rank4_matches_moment_floor_and_below_U`).
 
 ### 12. A dominant pure component, priced over all pure states (`rankone`; nodes/al-copies.md Statement 9)
@@ -396,20 +551,19 @@ eigenvector (`≤ 10⁻¹⁴`). It improves `U` only at weak noise. At `e = 0.5,
 
 ### Agreement with the prover's implementation
 
-On all 84 instances at `d = 3, 5, 10`, the prover's reference (`src/al-lower/interface.py`)
-and ours were run on the same states (`scratch/al-race/prover-cmp.log`).
+The prover's reference (`src/al-lower/interface.py`), with its log product test switched off, and our bounds 1, 2 and 3
+were run on the same 84 states at `d = 3, 5, 10` (`runs/al-race/run_checks.py`, output `prover-cmp.jsonl`; the log of
+round 1 is lost, and these are new runs).
 
-- Where both use the same inequality (conditional entropy, trace norms, Werner axis), the
-  prover's value is below ours by at most `4·10⁻⁴` bit at `d = 10` (at `d = 3`, `3·10⁻⁵`). That
-  is its verified allowance for the factorisation of the input. The two never disagree by more
-  than the allowances.
-- Where the prover's log product test wins (random states of rank `≥ 8`, weak noise, warm
-  thermal states), our portfolio had nothing comparable until bound 9.
-- Where ours wins, it is by methods the reference does not have: hidden blocks, the two-copy
-  purity at low rank, the ray chart, filters.
+- Conditional entropy, partial transpose and realignment (59 instances): both use the same inequality. The
+  prover's value is below ours every time, by at most 1.03 times the allowance it charges for the factorisation of
+  the input. That allowance is at most `2.6·10⁻⁵`, `7.8·10⁻⁵` and `3.9·10⁻⁴` bit at `d = 3, 5, 10`.
+- Werner axis (24 instances): on 20 of them ours is larger by at most 1.14 times that allowance. On the other four
+  it is larger by more, because `frame_werner` searches for the local bases and the reference takes fixed ones:
+  `thermal-d5-b2.0` by 0.0254, `random-d3-r4` by 0.0183, `blocks-d10-a` by 0.0098, `blocks-d5-a` by 0.0007.
+- On `noise-d3-p0.2` the reference returns the trivial bound 0.
 
-Our `topk` floors agree with the prover's to four decimals (above). No value disagrees, so
-there is nothing to report to the reviewers.
+Our `topk` floors agree with the prover's to four decimals (next section).
 
 ## The screen: loss at the atoms
 
@@ -421,8 +575,8 @@ the field and the relaxation. With branching into regions `R_k` with minorants `
 holds with the largest `m_k(ψ_i)` among the regions containing `ψ_i`. One reduced state per atom:
 seconds. `floors.py` computes it for: `−log₂ q` (`q = tr σ²`); the best line `a − bq`;
 the least entropy at fixed purity `S_min(q)`; Muse's Idea 3 (a quadratic minorant tight at a
-reference state `τ`, one `τ` for all atoms); the Gibbs form with a `χ²` bound on the relative
-entropy; Muse's Idea 3 with `K` regions (one `τ` per cluster of atoms, each atom taking its best
+reference state `τ`, one `τ` for all atoms); the *Gibbs form*, `S(σ) = −tr σ log₂ τ − D(σ‖τ)` with the relative
+entropy `D` replaced by its upper bound `(tr(σ τ^{−1/2} σ τ^{−1/2}) − 1)/ln 2` (a `χ²` distance); Muse's Idea 3 with `K` regions (one `τ` per cluster of atoms, each atom taking its best
 region: the floor of an ideal branched bound); and the prover's tail minorant `topk_k`
 (`nodes/al-lower.md`, "What survives the atom test": keep the `k` largest Schmidt probabilities,
 replace the tail by its mass and purity). These are numerical floors, not bounds.
@@ -461,7 +615,7 @@ numbers in this section are search diagnostics without rounding allowances, not 
 | `noise-d3-p0.9` (0.751) | −0.006 | −0.149 | −0.181 | 0.004 |
 
 (Regions: k-means of the reduced states of the upper ensemble; `W` and multipliers fitted
-jointly by supergradient ascent. The floor column is `tau_quad[16]` of `floors.py`.) **The value falls as regions are added**, while the floor of
+jointly by steps along a slope of the concave function being maximised, a *supergradient*. The floor column is `tau_quad[16]` of `floors.py`.) **The value falls as regions are added**, while the floor of
 the minorant family falls to about `0.002` bit. Each region gets a reference state `τ` that is
 sharper on its own atoms. But the two-copy ground state is not confined to the region by
 one-body multipliers, and the sharper quadratic is much more negative away from `τ`. The error of
@@ -496,12 +650,12 @@ for (below). Its limit is the dimension `2r − 2` of the space of rays.
 
 | Member | Inequality and source | Hypotheses | Cost at `d = 20` (measured) | Costs `f` |
 |---|---|---|---|---|
-| `cond` | Holevo, bound 1 | none | three eigensolves, < 0.1 s | entropy |
+| `cond` | concavity of the conditional entropy, bound 1 | none | three eigensolves, < 0.1 s | entropy |
 | `caf` | Chen–Albeverio–Fei Theorem; envelope proved here (bound 2) | none | one 400×400 eigensolve and one SVD, < 1 s | entropy |
 | `frame_iso` | Terhal–Vollbrecht Lemma 1 after a local unitary | `d_A = d_B` | polar iterations, seconds; dominated by `caf` | entropy |
 | `frame_werner` | Vollbrecht–Werner Eq. (56) after a local unitary | `d_A = d_B` | polar iterations, seconds | entropy |
 | `subspace_overlap` | proved here (bound 4) | rank `< d_A d_B` | one 400×400 eigensolve | Schur-concave |
-| `purity2` | Jensen on the symmetric square (bound 4) | rank `r`, `r(r+1)/2 ≤ 2100` | `r = 64`: one dense 2080×2080 eigensolve, about 20 s | entropy |
+| `purity2` | Jensen on the symmetric square (bound 4) | rank `r`, `r(r+1)/2 ≤ 2100` | `r = 64`: one dense 2080×2080 eigensolve: 3.5 s in round 2, 10.6 s in round 1 | entropy |
 | `continuity` | Winter Cor. 4 from the aligned symmetric state | `d_A = d_B` | negligible after the frames | entropy |
 | `locc_blocks` | LOCC monotonicity (Vidal 2000) over presolve sectors | none (any measurement is valid) | presolve probes, < 1 s, then each block | any monotone |
 | `wootters_pairs` | Wootters Eqs. (9)–(10) on two-level sectors | none | `d²` 4×4 blocks | entropy |
@@ -510,9 +664,9 @@ for (below). Its limit is the dimension `2r − 2` of the space of rays.
 | `prover_roof` | `nodes/al-lower.md` Statements 2, 3 (bound 8) | `d_A = d_B`, `d² ≤ 500` | a few seconds | entropy |
 | `log_product` | `nodes/al-lower.md` Statement 3, optimised `Y` (bound 9) | `d_A = d_B` | 400×400 eigensolves per step; 10–60 s | entropy |
 | `moment_floor` | `nodes/al-lower.md` Statement 16 (bound 10); the copy architecture is Tóth–Moroder–Gühne Eq. (10) and van Cleemput–Gühne–Rico Eqs. (17), (22) | rank `r`, side `C(r+N−1, N)` with `N ≥` degree; `d_A = d_B` | one eigensolve of that side: rank 4 at degree 8, side 969, seconds | entropy (any `f` with a polynomial minorant) |
-| `copies_floor` | `nodes/al-copies.md` Statements 1, 3, 4 (bound 11; under review) | as bound 10; plan by rank | rank 4: 5–10 s; rank 8 (degree 6, 8 copies, refit, packed): about 240 s; rank 16 (degree 4, 5 copies, side 15 504): about 490 s, 1 GB | entropy (any `f` with a verified polynomial minorant) |
+| `copies_floor` | `nodes/al-copies.md` Statements 1, 3, 4 (bound 11) | as bound 10; plan by rank | rank 4: 5–10 s; rank 8 (degree 6, 8 copies, refit, packed): about 92 s; rank 16 (degree 4, 5 copies, side 15 504): about 270 s, 1 GB | entropy (any `f` with a verified polynomial minorant) |
 | `cubic_floor` | `nodes/al-copies.md`, "An odd degree" (bound 11) | rank 17–40; ceiling `B < 1` | rank 32: side 5 984 | entropy |
-| `rankone` | `nodes/al-copies.md` Statement 9, two local penalties (bound 12; under review) | `d_A = d_B ≤ 100`; any rank | `d = 20`: 2–3 minutes with the fit; `d = 5`: 20 s | entropy |
+| `rankone` | `nodes/al-copies.md` Statement 9, two local penalties (bound 12) | `d_A = d_B ≤ 100`; any rank | `d = 20`: 42–90 s with the fit, 6–11 s where the coarse grid stops it; `d = 5`: 9–17 s with the fit | entropy |
 
 Measured but not raced:
 
@@ -524,10 +678,11 @@ Measured but not raced:
 
 All tables are generated by `runs/al-race/make_tables.py` from the run records:
 
-- the race: `race-v1-d<d>.jsonl`;
+- the race: `race-v1-d<d>.jsonl`, `race-v1b-d<d>.jsonl`, `race-v2-d<d>.jsonl`, `rank16.jsonl`;
 - the screen: `floors-d<d>.jsonl`;
 - the trees: `growth.jsonl`, `mtree.jsonl`, `chart-long.jsonl`;
-- the upper endpoints: `upper.jsonl`, `upper-rows.jsonl`, `transport.jsonl`;
+- the upper endpoints: `upper.jsonl`, `upper-rows.jsonl`, `upper-adaptive.jsonl`, `transport.jsonl`;
+- the replay: `replay.jsonl`;
 - the later members and checks: `sweep.jsonl`, `caps.jsonl`, `logprod.jsonl`, `moments.jsonl`.
 
 The per-instance tables for all four sizes and the Pareto frontiers are in
@@ -545,9 +700,11 @@ How the numbers were put together:
 - The bound-entangled class was raced again (`race-v1b-d<d>.jsonl`) once the polynomial floor
   could run on each presolve block; "(rerun)" marks those rows.
 - `U` is the cost of the `al-fast` ensemble, recomputed and rechecked. The mean of the returned
-  ensemble is rebuilt and compared with the input in trace norm (the largest distance at
-  `d = 20` is `2·10⁻¹¹`), and Winter's modulus of that distance is added to `U` (at most `10⁻⁴`
-  bit).
+  ensemble is rebuilt and compared with the input in trace norm. Winter's modulus of that
+  distance is added to `U`: at most `1.1·10⁻⁴` bit in every run but the two large ones on
+  `random-d20-r400`, where the distance is `7.8·10⁻¹¹` and `6.6·10⁻¹¹` and `3.4·10⁻⁴` and `3.1·10⁻⁴` bit (rounded up) are added.
+- `U§` marks the cost of an ensemble solved again for the first review and, at `d = 20`, stored.
+  "(stored)" under "L from" marks a lower end that came out higher when its field was recomputed from that ensemble.
 - `U*` marks a lower checked cost: from a larger `al-fast` run, or, for the near-symmetric
   states, from the transported preparation of al-lower Statement 13 (the prover's
   `direct_upper`, column by column).
@@ -555,77 +712,10 @@ How the numbers were put together:
 Every value of every member was checked against `U` and any known exact value. There were no
 violations.
 
-<!-- TABLES:counts -->
-
-| d | Instances | Gold | Silver (incl. gold) | Violations |
-|---:|---:|---:|---:|---:|
-| 3 | 26 | 24 | 26 | 0 |
-| 5 | 28 | 19 | 26 | 0 |
-| 10 | 30 | 21 | 25 | 0 |
-| 20 | 31 | 19 | 25 | 0 |
-
-<!-- /TABLES:counts -->
-
-### At d = 20, per class
-
-<!-- TABLES:d20 -->
-
-| Instance | Rank | L | U | Exact | Gap | Grade | L from | Best floor (family) |
-|---|---:|---:|---:|---:|---:|:-:|---|---|
-| iso_rot-d20-t0.1 | 400 | 0.2940 | 0.2941* | 0.2940 | 0.0000 | gold | frame_iso | 0.0024 (topk_4) |
-| iso_rot-d20-t0.5 | 400 | 2.0799 | 2.0800* | 2.0800 | 0.0000 | gold | frame_iso | 0.0027 (topk_4) |
-| iso_rot-d20-t0.9 | 400 | 3.8735 | 3.8736* | 3.8735 | 0.0000 | gold | frame_iso | 0.0015 (topk_4) |
-| werner_rot-d20-f-0.2 | 400 | 0.0814 | 0.0815* | 0.0815 | 0.0000 | gold | frame_werner | 0.0000 (topk_4) |
-| werner_rot-d20-f-0.6 | 400 | 0.4689 | 0.4690* | 0.4690 | 0.0000 | gold | frame_werner+ | 0.0000 (topk_4) |
-| werner_rot-d20-f-1.0 | 190 | 0.9999 | 1.0077 | 1.0000 | 0.0076 | gold | frame_werner | 0.0001 (topk_4) |
-| iso_pert-d20-e0.001 | 400 | 2.0762 | 2.0763* | – | 0.0000 | gold | caf | 0.0026 (topk_4) |
-| werner_pert-d20-e0.001 | 400 | 0.4674 | 0.4675* | – | 0.0000 | gold | frame_werner | 0.0000 (topk_4) |
-| iso_pert-d20-e0.01 | 400 | 2.0425 | 2.0434* | – | 0.0008 | gold | caf | 0.0027 (topk_4) |
-| werner_pert-d20-e0.01 | 400 | 0.4535 | 0.4554 | – | 0.0018 | gold | frame_werner | 0.0000 (topk_4) |
-| iso_pert-d20-e0.1 | 400 | 1.7062 | 1.7608 | – | 0.0545 | silver | caf | 0.0048 (topk_4) |
-| werner_pert-d20-e0.1 | 400 | 0.3215 | 0.3772 | – | 0.0556 | silver | frame_werner | 0.0006 (topk_4) |
-| random-d20-r2 | 2 | 3.6045 | 3.6051 | – | 0.0006 | gold | chart_bnb | 0.0011 (tau_quad[4]) |
-| random-d20-r4 | 4 | 3.4807 | 3.5029 | – | 0.0220 | gold | moment_floor | 0.0012 (tau_quad[16]) |
-| random-d20-r8 | 8 | 3.3690 | 3.4316 | – | 0.0625 | gold | copies_floor | 0.0402 (tau_quad[16]) |
-| random-d20-r16 | 16 | 3.0765 | 3.3211 | – | 0.2445 | silver | copies_floor | 0.1096 (topk_4) |
-| random-d20-r32 | 32 | 2.3808 | 3.1178† | – | 0.7369 | – | cubic_floor | 0.0344 (tau_quad[64]) |
-| random-d20-r64 | 64 | 1.3168 | 2.7851† | – | 1.4682 | – | copies_floor | 0.0786 (topk_4) |
-| random-d20-r400 | 400 | 0.0381 | 0.5616* | – | 0.5234 | – | log_product | 0.0120 (topk_4) |
-| blocks-d20-a | 200 | 1.3086 | 1.3098 | 1.3087 | 0.0011 | gold | locc_blocks | 0.0001 (topk_4) |
-| blocks-d20-b | 150 | 2.0122 | 2.0136 | 2.0122 | 0.0014 | gold | locc_blocks | 0.0002 (topk_4) |
-| filtered-d20-s0.3 | 400 | 1.9306 | 1.9764† | – | 0.0457 | gold | rankone | 0.0381 (topk_4) |
-| filtered-d20-s1.0 | 400 | 1.4977 | 1.6039 | – | 0.1061 | silver | rankone | 0.0402 (topk_4) |
-| ppt-d20 | 24 | 0.2068 | 0.2138 | – | 0.0068 | gold | locc_blocks | 0.0000 (topk_4) |
-| noise-d20-p0.2 | 400 | 0.4339 | 0.5517 | – | 0.1177 | silver | rankone | 0.0128 (topk_4) |
-| noise-d20-p0.5 | 400 | 1.6113 | 1.6931† | – | 0.0817 | silver | rankone | 0.0492 (topk_4) |
-| noise-d20-p0.9 | 400 | 3.1559 | 3.1927† | – | 0.0367 | gold | rankone | 0.0921 (topk_4) |
-| thermal-d20-b0.5 | 400 | 0.0071 | 0.0493 | – | 0.0422 | gold | log_product | 0.0001 (topk_4) |
-| thermal-d20-b2.0 | 400 | 0.3888 | 0.7973 | – | 0.4084 | – | log_product | 0.0026 (topk_4) |
-| thermal-d20-b8.0 | 124 | 0.9507 | 1.4299† | – | 0.4791 | – | rankone | 0.0122 (tau_quad[64]) |
-| shared-d20-r400 | 400 | 0.0368 | 0.5575 | – | 0.5205 | – | log_product | – |
-
-<!-- /TABLES:d20 -->
-
-Round 2: 31 instances at `d = 20`, of which 19 are gold, 6 more are silver and 6 are wider; no violations.
-Round 1: 16 gold and 20 silver or better of 30.
-
-| Class at `d = 20` | Verdict | Open on which side |
-|---|---|---|
-| rotated isotropic, rotated Werner | gold (all six) | – |
-| near-symmetric, distance `ε` | gold for `ε ≤ 0.05`, silver at `ε = 0.1` (gaps 0.055, 0.056), open at `ε = 0.2` | at `0.1`, not separated; `rankone` gives 1.7043 against CAF's 1.7062 on the isotropic one |
-| hidden blocks | gold | – |
-| random, rank 2, 4, 8 | gold (`chart_bnb`; `moment_floor`; `copies_floor`, rank 8: [3.3690, 3.4316], 1.8 % of `U`) | – |
-| random, rank 16 | silver (`copies_floor`, degree 4, 5 copies: [3.0765, 3.3211], 7.4 %) | lower: degree 4 loses 0.108 at the atoms |
-| random, rank 32 | wide ([2.3808, 3.1178†], `cubic_floor`) | lower mainly: the cubic loses 0.3 at the atoms; the prover's PPT band test is not imported |
-| random, rank 64 | wide ([1.3168, 2.7851†], degree 2 retuned) | lower: degree 2 loses 0.53 at the atoms |
-| random, full rank (ours and the shared draw) | wide ([0.0381, 0.5616], [0.0368, 0.5575]) | both: the lower side is capped by the PPT relative entropy; the shared draw's `U` is the coder's settled value |
-| local filter of an isotropic state | gold at `s = 0.3` ([1.9306, 1.9764†], `rankone`), silver at `s = 1` ([1.4977, 1.6039]) | lower at `s = 1` |
-| bound entangled (PPT tiles) | gold (`[0.2068, 0.2138]`) | – |
-| pure state plus white noise, signal weight `0.9, 0.5, 0.2` | gold ([3.1559, 3.1927†]), silver ([1.61138, 1.6931†], 4.8 %), silver ([0.4339, 0.5517], 0.118 bit) | lower at weight 0.5 and 0.2 |
-| thermal | gold at `β = 0.5`; wide at `β = 2` ([0.3888, 0.7973]) and `β = 8` ([0.9507, 1.4299†], `rankone`) | lower mainly |
-
-The noise row at signal weight 0.5 has `L = 1.61138` (1.6113 rounded down). An earlier message
-gave it as 1.6114.
+*Failed members.* Since the first review the race writes the error of a member that fails into the record. The
+26 instances at `d = 3` were raced again this way (`race-check-d3.jsonl`): no member failed, every `L` agrees
+with round 2 to `2·10⁻¹¹`, and the grades are the same. The records at `d = 5, 10, 20` are older. There a member that is
+missing may have failed or may not have been tried.
 
 ### Pareto frontier at d = 20 (all sizes in `runs/al-race/tables.md`)
 
@@ -963,7 +1053,7 @@ Ceiling: the prover's explicit D(rho || (1-p) rho + p I/n) >= the PPT relative e
 | random-d20-r2 | 2.9985 | 2.9985 | 4.9194 | 3.6051 |
 | random-d20-r4 | 2.1594 | 2.1291 | 4.3011 | 3.5029 |
 | random-d20-r8 | 1.2398 | 1.7964 | 3.5736 | 3.4316 |
-| random-d20-r16 | 1.4745 | 1.4318 | 2.9011 | 3.3211 |
+| random-d20-r16 | 1.4745 | 1.4318 | 2.9011 | 3.3165 |
 | random-d20-r32 | 1.0968 | 1.0511 | 2.2635 | 3.1178 |
 | random-d20-r64 | 0.7466 | 0.6974 | 1.6231 | 2.7851 |
 | random-d20-r400 | 0.0381 | 0.0381 | 0.2193 | 0.5616 |
@@ -978,7 +1068,8 @@ Ceiling: the prover's explicit D(rho || (1-p) rho + p I/n) >= the PPT relative e
 
 ### Near-symmetric states at d = 20
 
-Mixtures `(1 − s)ρ_sym + sσ` with a full-rank Ginibre `σ`, at half trace distance `ε` from a
+Mixtures `(1 − s)ρ_sym + sσ` with `σ = GG†/tr GG†`, `G` a `d² × d²` matrix of independent complex Gaussian
+entries (a *Ginibre* matrix), at half trace distance `ε` from a
 rotated isotropic state (`t = 0.5`, `F ≈ 0.525`) or a rotated Werner state (`⟨F⟩ = −0.6`).
 `U` is from `al-fast`, `L` from the race.
 
@@ -1059,9 +1150,16 @@ rotated isotropic state (`t = 0.5`, `F ≈ 0.525`) or a rotated Werner state (`�
 ## Domain of validity
 
 - Square or rectangular local dimensions, with `d_A d_B ≤ 400` tested.
-- The frames, the prover's reference and the log test need `d_A = d_B` and refuse otherwise.
-- The input must be Hermitian, of trace one and positive to `10⁻¹⁰` (`State` refuses
-  otherwise; test `test_state_refuses_bad_input`).
+- The frames, the continuity bound, the prover's reference and the log test need `d_A = d_B` and refuse otherwise.
+- The dimensions must be positive integers, the entries finite, and the input Hermitian, of trace
+  one and positive to `10⁻¹⁰` (`State` refuses otherwise; tests `test_state_refuses_bad_input`,
+  `test_state_refuses_nan_and_bad_dims`).
+- `caf` takes a number `m` of Schmidt probabilities below `min(d_A, d_B)` only if a reduced state has rank at
+  most `m`, and refuses it otherwise. Before the first review it accepted any `m` and could return a false
+  value (0.9049 on a `3 × 3` isotropic state with `E_F ≤ 0.5557`). The race never passed `m`, so no number of
+  this node was affected.
+- A member that fails inside the race is recorded with its error (`errors` in the record). The
+  records of round 2 were made before that, so a member missing there may have failed or not been tried.
 - `purity2` refuses a symmetric square above a set size.
 - `chart_bnb` takes any rank, but its cost grows as measured above.
 - Every `U` rests on an `al-fast` ensemble rechecked here. Every `L` rests on LAPACK backward
@@ -1089,10 +1187,10 @@ rotated isotropic state (`t = 0.5`, `F ≈ 0.525`) or a rotated Werner state (`�
 5. **The near-symmetric edge is not mapped on the upper side beyond `ε = 0.1`.**
    - The transported preparation of al-lower Statement 13 is evaluated column by column with
      the prover's `direct_upper`. Its fitted template degrades with `ε`.
-   - At `ε = 0.1`, `al-fast` is better on the Werner side (0.3772 against 0.4382).
+   - At `ε = 0.1`, `al-fast` is better on the Werner side (0.3705 against 0.4382).
    - At `ε = 0.2` only the transported value was computed (no new heavy runs), so the 0.35-bit
      Werner gap there may be mostly on the upper side.
-   - Our widths at `ε = 0.1` (0.0545 isotropic, 0.0556 Werner) are below Reviewer G's 0.064
+   - Our widths at `ε = 0.1` (0.0542 isotropic, 0.0490 Werner) are below Reviewer G's 0.064
      and 0.117. Theirs are different draws, so this does not compare methods.
 6. **The member `chart_bnb` runs in NumPy** at about 4·10³ boxes per second at rank 4. A
    compiled kernel would gain perhaps ten times. That would move the rank-4 boundary, not the
@@ -1100,23 +1198,29 @@ rotated isotropic state (`t = 0.5`, `F ≈ 0.525`) or a rotated Werner state (`�
 7. **Round 2 raced every member inside the race** (`race-v2`), except two sets of values
    merged afterwards: the earlier separate runs (`moments.jsonl`, `logprod.jsonl`,
    `chart-long.jsonl`), and the adaptive `U`.
-8. **`nodes/al-lower.md` is accepted, so bound 10 rests on reviewed statements.**
-   `nodes/al-copies.md` (bounds 11 and 12, the twirled upper preparation) is under review.
+8. **What the counts rest on.** Bounds 10, 11 and 12 rest on `nodes/al-lower.md` and
+   `nodes/al-copies.md`, both accepted. Without the members from al-copies the counts (gold / silver
+   or better) are 23/26, 19/25, 18/22 and 17/20 at `d = 3, 5, 10, 20`.
+9. **What cannot be replayed.** Only the gold and silver rows at `d = 20` have stored certificates
+   (section "Replay"). For the other rows only the numbers and the seeds are kept, and a new run is needed: every
+   row at `d = 3, 5, 10` (the files of `random-d3-r2` and `random-d3-r4` are there for the tests) and the six wide rows at
+   `d = 20`. The table's `U = 1.6039` on `filtered-d20-s1.0` is not reproduced by the stored ensemble (1.6173).
 
 ## For the advisor
 
 ### Round 2 (partial): the scoreboard at `d = 20`
 
-31 instances: 30 from the suite plus the shared full-rank draw. **19 gold, 6 more silver, 6
-wide, no violation.** Round 1 had 16 gold and 20 silver or better of 30. Validated in double
-precision. The values from bounds 11 and 12 are also under review.
+31 instances: 30 from the suite plus the shared full-rank draw. **20 gold, 5 more silver, 6
+wide, no violation** (19 and 6 before the ensembles were solved again). Round 1 had 16 gold and 20 silver or better of 30. Validated in double
+precision.
 
 - *New gold:*
-  - random rank 8: `copies_floor`, degree 6, 8 copies, refitted field, [3.3690, 3.4316];
+  - random rank 8: `copies_floor`, degree 6, 8 copies, refitted field, [3.3700, 3.4316];
   - filtered `s = 0.3`: `rankone`, [1.9306, 1.9764†];
-  - noise at signal weight 0.9: `rankone`, [3.1559, 3.1927†].
+  - noise at signal weight 0.9: `rankone`, [3.1559, 3.1927†];
+  - Werner state perturbed by `ε = 0.1` (since the first review, by a better `U`): `frame_werner`, [0.3215, 0.3705].
 - *New silver:*
-  - random rank 16: [3.0765, 3.3211];
+  - random rank 16: [3.0808, 3.3165];
   - filtered `s = 1`: [1.4977, 1.6039];
   - noise at signal weight 0.5: [1.61138, 1.6931†];
   - noise at signal weight 0.2: [0.4339, 0.5517].
@@ -1129,7 +1233,7 @@ precision. The values from bounds 11 and 12 are also under review.
 - *Other sizes* (same race): `d = 10` 21 gold, 25 silver or better of 30; `d = 5` 19 and 26 of
   28; `d = 3` 24 and 26 of 26.
 - *Where `rankone` stops working:* heavy noise at small `d`. At `d = 3`, signal weight 0.5, it
-  gives 0.096 against CAF's 0.120. At `d = 10`, weight 0.2, it gives 0.1427 against
+  gives nothing; CAF gives 0.1015 and the Werner frame 0.1200. At `d = 10`, weight 0.2, it gives 0.1427 against
   `U = 0.2716`. It does not help on generic or thermal states with a flat spectrum.
 
 ### Round 2: not done
@@ -1145,16 +1249,22 @@ precision. The values from bounds 11 and 12 are also under review.
   - The prover's PPT band, star test and compressed corrections (`ppt.py`, `cuts.py`,
     `compress.py`) are not imported. These give their rank-64 value.
   - Neither is the matrix-free application for sides beyond 15 504.
-  - At `d = 5, 10` the rank-16 copies plan (estimated 700 s) did not fit the 600 s budget.
+  - At `d = 5, 10` the rank-16 copies plan was left out of the race on an estimate of 700 s. It was run
+    for the first review (`runs/al-race/rank16.jsonl`): `random-d5-r16` rises from 0.1201 to
+    0.2404 (`U = 0.4793`) in 281 s and `random-d10-r16` from 1.5522 to 1.7256 (`U = 2.0019`) in 210 s. The gaps
+    are 0.239 and 0.277, so both rows stay wide and no count changes. The degree-4 polynomial alone loses 0.081 and 0.109 at the atoms.
 - *Nodes.* The prover's quadrature nodes lost to al-lower's fitted nodes after the eigenvalue step
   on our rank-4 draw (rank 8 was run with the fitted nodes only). The race tries both at rank `≤ 6` and only the fitted nodes
   above; this was not studied further.
 
 ### The three most promising next bounds
 
-1. **The prover's PPT band and star tests at rank 32–64** (`src/al-copies/ppt.py`), with the
-   retuned quadratic. These are the measured route at those ranks; the cubic and plain
-   quadratic leave 0.3–0.5 bit at the atoms.
+1. **Degree 4 at rank 32.** The PPT band and star tests (`src/al-copies/ppt.py`) are not the route
+   there: on the prover's draw they give 1.882 and 1.877, and 2.073 and 2.070 after the purity retune
+   (`runs/al-copies/retuned.json`), below the cubic's 2.375 on the same draw (`nodes/al-copies.md`). On our state the cubic gives 2.3808. It loses 0.308 at the atoms of the ensemble with cost 3.1341, so this cubic can
+   reach at most 2.826 there. Silver needs 2.806. Degree 4 needs a matrix of side `C(35, 4) = 52 360`, which has not been
+   tried. At rank 64 the band is the best of the prover's tests (1.380 on that draw), and every
+   method of degree 2 stays wide there.
 2. **`rankone` with several dominant components, and for non-white noise** (the prover's round
    5, `waves/algorithm-01-round5.md`). This is the natural next step for the filtered, thermal
    and heavy-noise states, where one rank-one field is not enough.
@@ -1165,6 +1275,70 @@ precision. The values from bounds 11 and 12 are also under review.
 **Not recommended:** more two-copy region branching, the reduced-matrix tree at `d ≥ 3`, or
 optimising the log test further (all measured above).
 
+## On the circle
+
+Take `cos(θ/2)|00⟩ + sin(θ/2)|11⟩`. The states mixed from these form the disc with Bloch vector
+`(z, x)`. The cost on the circle is `f(θ) = h₂((1 + cos θ)/2)`, and the roof is
+`E_F = h₂((1 + √(1 − x²))/2)` (`nodes/rb-formation.md`, Statement 1). The race ends at once here:
+
+- Bound 2 is exact on the whole disc. The partial transpose has trace norm `1 + |x|`, and `co R₂` at that
+  value is the roof.
+- Bound 12 is exact inside the disc. With `ξ = b(|00⟩ ± |11⟩)` and equal penalties, the field is
+  `b²(1 ± sin θ)` minus a constant. With `b²` equal to the slope of the roof at `|x|` this is the tangent to the roof.
+- Bound 1 gives `h₂((1 + z)/2) − h₂((1 + r)/2)` with `r² = z² + x²`. It is exact on the circle and on the axis
+  `x = 0`, and lower elsewhere, by up to 0.202 bit.
+- The upper end is attained by the two points of the circle at the same height `x`.
+
+(Checked on 60 random points of the disc and, for the last number of bound 1, on a grid:
+`scratch/al-race-r2/fields.py`. Bound 2 as coded is below the roof by at most `10⁻⁵`, the step of its envelope.)
+On this disc the interval closes. The gaps in the tables come from larger systems.
+
+## Is this the natural form?
+
+Partly. All bounds but one are a single inequality,
+
+`E_F(ρ) ≥ tr(Wρ) + min over pure ψ of [S(ψ) − ⟨ψ|W|ψ⟩]`,
+
+with different fields `W` and different ways to bound the minimum from below.
+
+| Bound | Field `W` | Why the minimum is known |
+|---|---|---|
+| 1 | `log₂ ρ − log₂ ρ_A ⊗ 1` | at least 0: the relative entropy does not grow when `B` is discarded |
+| 2, 3 | `sZ^Γ − c` with `‖Z‖ ≤ 1` (or the same for `R`), or a rotated swap | at least 0: `(s, c)` is a tangent of the envelope |
+| 4 | a constant | the least entropy in the support |
+| 6 | `Σ P_kl W_kl P_kl` over the outcomes | at least 0, from the fields `W_kl` of the blocks |
+| 7 | from the upper ensemble | branch and bound on the rays |
+| 8, 9 | `log₂ T` | at least 0, by the test of `T` on product vectors (bound 8 also tries 1, 2 and 3) |
+| 10, 11 | from the upper ensemble, refitted | one eigenvalue on `N` copies |
+| 12 | `|ξ⟩⟨ξ|` minus local penalties | a maximum over Schmidt probability vectors |
+
+Bound 5, by continuity, stands apart. A better node would state the inequality once and list for each
+member its field and its price. The scoreboard would then belong with the data.
+
+Bound 12 has a shorter proof than two assignment problems. Let `Φ` be the matrix of `φ` in the chosen bases,
+`Φ = U√q V†`, and `D_ik = (|U_ik|² + |V_ik|²)/2`, a matrix with nonnegative entries whose rows and columns sum to one. Then
+`|Σ b_i Φ_ii| ≤ Σ b_i D_ik √q_k` for `b ≥ 0`, and the penalty is `Σ c_i D_ik q_k`. The resulting bound is convex in `D`, so its
+maximum over such matrices is at a permutation, and a permutation only relabels `q`. (The reviewer's proof;
+al-copies Statement 9 is the reviewed one.)
+
 ## References fetched
 
 None: every source used was already in `refs/`.
+
+## History of this file
+
+- *Round 1 (2026-12-10).* The closed-form members, the presolve and the race; the suite at
+  `d = 3, 5, 10, 20`; the screen by the loss at the atoms; the branch and bound on the rays of the support
+  and its growth curve; the polynomial floor of al-lower Statement 16; the measurements asked for after
+  `nodes/al-lower.md` (reduced-matrix tree, upper end against atoms, log product test against its
+  ceiling, near-symmetric sweep). Records `race-v1-d<d>.jsonl`, `race-v1b-d<d>.jsonl`.
+- *Round 2 (2026-12-10, partial).* The three members from `nodes/al-copies.md` (`copies_floor`,
+  `cubic_floor`, `rankone`) in the race, with a budget of their own (900 s per instance at `d = 20`, 600 s
+  below) that is no longer spent once an instance is gold. The adaptive al-fast for the flagged classes at `d = 20` only. The
+  shared draw `shared-d20-r400` with the coder's stored run. The prover's twirled preparation as an upper
+  end for the noise class. Records `race-v2-d<d>.jsonl`. What was left out: "Round 2: not done".
+- *After the first review (2026-12-22, `reviews/al-race.md`, answer in `reviews/al-race-response.md`).* Stored
+  certificates and ensembles for the gold and silver rows at `d = 20`, and their replay; the option `m` of `caf`
+  closed; errors recorded; wrong running times and the `rankone` figure at `d = 3` corrected from the records;
+  al-copies among the dependencies; the rank-16 plan at `d = 5, 10`; one grade raised by a better `U` (`werner_pert-d20-e0.1`); the sections on the circle and on the
+  natural form; the scoreboard moved to the front.

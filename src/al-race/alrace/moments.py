@@ -146,4 +146,6 @@ def moment_floor(state, ensemble, degree=8, orders=None, max_side=7000, seed=0, 
         statement="E_F >= tr(W rho) + lambda_min of the N-copy lift of sum_n c_n tr(sigma^n) - W "
                   "(nodes/al-lower.md Statement 16)",
         source="Statement 16; the prover's src/al-lower/moment_caps.py (imported)",
-        numerics="the prover's validated BLAS errors; Winter Cor. 4 for the support cut", **rec))
+        numerics="the prover's validated BLAS errors; Winter Cor. 4 for the support cut", **rec),
+        payload=dict(kind="poly", S=S["sp"].v, W=S["w"], nodes=np.array(nodes, float), N=int(best["order"]),
+                     packed=False))

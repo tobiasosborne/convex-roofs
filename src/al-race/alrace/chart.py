@@ -248,4 +248,5 @@ def chart_bnb(state, ensemble=None, W=None, time_limit=60.0, tol=1e-3, rank=None
                "Audenaert-Petz (Winter Lemma 1); Winter Cor. 4 for the support cut",
         numerics="entropy lowered by d*eta(allowance), positivity with margin, 1e-12 relative",
         rank=B.r, **{k: v for k, v in info.items() if k != "history"},
-        history=info["history"][-20:], costs="entropy (any concave degree-one f)"))
+        history=info["history"][-20:], costs="entropy (any concave degree-one f)"),
+        payload=dict(kind="chart", S=B.Vr, W=B.W))

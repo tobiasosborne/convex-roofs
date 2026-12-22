@@ -2,7 +2,7 @@
 
 1. The isotropic envelope. For a Schmidt probability vector mu on m entries put
    lam(mu) = (sum_i sqrt(mu_i))^2, a number in [1, m]. Let R_m(lam) = min{H(mu) : lam(mu) = lam}.
-   Terhal and Vollbrecht (PRL 85, 2625 (2000); refs/terhal-2000-isotropic-quant-ph-0005062,
+   Terhal and Vollbrecht (PRL 85, 2625 (2000); refs/terhal-2000-eof-isotropic-quant-ph-0005062,
    the paragraph after Lemma 1, Eqs. (13)-(17)) show by Lagrange multipliers that a minimiser has
    its nonzero entries in at most two values gamma >= delta, with multiplicities n, k, and give
    the two candidate solutions of Eq. (16). We take the minimum over ALL (n, k, sign) with

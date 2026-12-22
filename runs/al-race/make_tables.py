@@ -54,6 +54,21 @@ for c in rows("moments.jsonl"):
                     g = r["U"] - r["L"]; r["gap"] = g
                     r["gold"] = g <= 0.05 or g <= 0.02 * r["U"]
                     r["silver"] = g <= 0.2 or g <= 0.1 * r["U"]
+# the rank-16 plan of bound 11 at d = 5, 10, left out of round 2 (runs/al-race/run_rank16.py)
+for c in rows("rank16.jsonl"):
+    for r in race.get(c["d"], []):
+        if r["name"] == c["name"]:
+            r["members"]["copies_floor"] = max(c["L"], r["members"].get("copies_floor", 0.0))
+            r["times"]["copies_floor"] = c["time"]
+            r["heavy"] = dict(r.get("heavy") or {}, copies_floor=dict(c["record"], config=c["config"]))
+            if c["L"] > r["L"]:
+                r["L"], r["by"] = c["L"], "copies_floor"
+# lower ends of the stored certificates (runs/al-race/replay/), where they improve the race by more than rounding
+for c in rows("replay.jsonl"):
+    for r in race[20]:
+        if r["name"] == c["name"] and c["L"] > r["L"] + 1e-5:
+            r["L"], r["by"] = c["L"], f"{c['by']} (stored)"
+            r["members"][c["by"]] = max(c["L"], r["members"].get(c["by"], 0.0))
 # reruns of the race with the polynomial floor per presolve block (race-v1b-d*.jsonl):
 # a rerun record replaces the first-pass record when its L is higher
 for d in DS:
@@ -75,6 +90,12 @@ for r in rows("upper-adaptive.jsonl"):      # al-fast round 2, adaptive atoms, c
 for r in rows("transport.jsonl"):           # al-lower Statement 13, evaluated column by column
     if r["U_transport"] < best_up.get(r["name"], (float("inf"),))[0]:
         best_up[r["name"]] = (r["U_transport"], "transported preparation")
+for r in rows("replay.jsonl"):              # ensembles kept in runs/al-race/replay/, rerun for the review
+    if "atoms" in r["upper"] and r["U"] < best_up.get(r["name"], (float("inf"),))[0]:
+        best_up[r["name"]] = (r["U"], "stored ensemble")
+for c in rows("rank16.jsonl"):
+    if c["U"] < best_up.get(c["name"], (float("inf"),))[0]:
+        best_up[c["name"]] = (c["U"], "stored ensemble")
 for d in DS:
     for r in race[d]:
         if r["name"] in best_up and r.get("U") is not None and best_up[r["name"]][0] < r["U"]:
@@ -85,6 +106,9 @@ for d in DS:
                 r["gap"] = g
                 r["gold"] = g <= 0.05 or g <= 0.02 * r["U"]
                 r["silver"] = g <= 0.2 or g <= 0.1 * r["U"]
+        if "L" in r and r.get("U") is not None:      # the grade of the merged interval
+            g = r["gap"] = r["U"] - r["L"]
+            r["gold"], r["silver"] = g <= 0.05 or g <= 0.02 * r["U"], g <= 0.2 or g <= 0.1 * r["U"]
 # validation after every merge: L never above the (lowest checked) U nor above a known exact value
 for d in DS:
     for r in race[d]:
@@ -117,7 +141,8 @@ P("`U*`: a lower checked upper endpoint than the suite's default al-fast run: a 
   "(runs/al-race/upper-rows.jsonl) or, for the perturbed symmetric states, the transported "
   "preparation of al-lower Statement 13 (runs/al-race/transport.jsonl). "
   "`U†`: from al-fast round 2 with the adaptive number of atoms, capped at 10 minutes "
-  "(runs/al-race/upper-adaptive.jsonl). `U‡`: the prover's twirled preparation for a pure state "
+  "(runs/al-race/upper-adaptive.jsonl). `U§`: from the ensemble rerun for the first review and kept in "
+  "runs/al-race/replay/ (random-d5-r16 and random-d10-r16: rerun, not kept). `U‡`: the prover's twirled preparation for a pure state "
   "with white noise (nodes/al-copies.md, after Statement 9). shared-d20-r400 takes U from the "
   "coder's stored 59-minute run, checked here (runs/al-race/check_shared.py).\n")
 for d in DS:
@@ -138,15 +163,16 @@ for d in DS:
         bf = min(fams.items(), key=lambda kv: kv[1]) if fams else None
         src = r.get("U_source") or "upper"
         uf = r.get("U_from", "")
-        mark = ("†" if uf.startswith("al-fast round 2") else "*") if uf else ("‡" if src.startswith("twirled") else "")
+        mark = ("†" if uf.startswith("al-fast round 2") else "§" if uf == "stored ensemble" else "*") if uf else ("‡" if src.startswith("twirled") else "")
         P(f"| {r['name']} | {r.get('rank')} | {fL(L)} | {fU(U)}{mark} | {f(r.get('exact'))} | "
           f"{f(r.get('gap'))} | {grade} | {r.get('by')} | "
           + (f"{bf[1]:.4f} ({bf[0]})" if bf else "–") + " |")
 
 # 1a. the al-copies members inside the race
-P("\n## The al-copies members in the race (validated in double precision, under review)\n")
+P("\n## The al-copies members in the race (validated in double precision)\n")
 P("Per instance where a member ran: its proved value and seconds; the copies floor's degree, copies, "
-  "node rule and loss at the atoms. Members stop once the instance is gold.\n")
+  "node rule and loss at the atoms. Members stop once the instance is gold. "
+  "On random-d20-r8 and -r16 the value is that of the stored field, the other entries are those of the race.\n")
 P("| Instance | Rank | U | copies_floor | degree / N / nodes | atom loss | s | cubic_floor | s | rankone | s |")
 P("|---|---:|---:|---:|---|---:|---:|---:|---:|---:|---:|")
 for d in DS:
@@ -155,7 +181,7 @@ for d in DS:
         if not any(k in m for k in ("copies_floor", "cubic_floor", "rankone")):
             continue
         cf = (r.get("heavy") or {}).get("copies_floor") or \
-            ((r.get("record") or {}) if r.get("by") == "copies_floor" else {})
+            ((r.get("record") or {}) if str(r.get("by")).startswith("copies_floor") else {})
         cfg = cf.get("config") or {}
         cell = (f"{cfg.get('degree')} / {cf.get('best_level')} / {cfg.get('nodes')}" if cfg else "–")
         P(f"| {r['name']} | {r.get('rank')} | {fU(r.get('U'))} | {fL(m.get('copies_floor'))} | {cell} | "
@@ -191,15 +217,75 @@ for d in DS:
             P(f"| {r['name']} | {fL(m.get('log_product'))} | {fL(m.get('prover_roof'))} | "
               f"{fU(caps.get(r['name']))} | {fU(r.get('U'))} |")
 
-# 2. gold / silver counts
+# 2. gold / silver counts, and what they rest on
+COPIES = ("copies_floor", "cubic_floor", "rankone")          # members from nodes/al-copies.md
+v1 = {r["name"]: r.get("members", {}) for d in DS for tag in ("-v1", "-v1b") for r in rows(f"race{tag}-d{d}.jsonl")}
+alone = {}                                                   # lowest U that does not use al-copies
+for r in rows("upper.jsonl") + rows("upper-rows.jsonl") + rows("upper-adaptive.jsonl") + rows("rank16.jsonl"):
+    if r.get("U") is not None:
+        alone[r["name"]] = min(alone.get(r["name"], float("inf")), r["U"])
+for r in rows("transport.jsonl"):
+    alone[r["name"]] = min(alone.get(r["name"], float("inf")), r["U_transport"])
+for r in rows("replay.jsonl"):
+    alone[r["name"]] = min(alone.get(r["name"], float("inf")), r["U"])
+
+
+def grades(L, U):
+    g = U - L
+    return g <= 0.05 or g <= 0.02 * U, g <= 0.2 or g <= 0.1 * U
+
+
 P("\n## Gold and silver counts\n")
-P("| d | Instances | Gold | Silver (incl. gold) | Violations |")
-P("|---:|---:|---:|---:|---:|")
+P("| d | Instances | Gold | Silver or better | Violations | Gold with `L = 0` | Silver or better with `L = 0` | "
+  "Gold without al-copies | Silver or better without al-copies |")
+P("|---:|---:|---:|---:|---:|---:|---:|---:|---:|")
+lists = []
 for d in DS:
     rr = race[d]
     if rr:
+        zero = {r["name"]: grades(0.0, r["U"]) for r in rr}
+        wo = {}
+        for r in rr:
+            ms = dict(v1.get(r["name"], {}))
+            for k, v in r["members"].items():
+                ms[k] = max(v, ms.get(k, 0.0))
+            wo[r["name"]] = grades(max([0.0] + [v for k, v in ms.items() if k not in COPIES]),
+                                   alone.get(r["name"], r["U"]))
         P(f"| {d} | {len(rr)} | {sum(bool(r.get('gold')) for r in rr)} | "
-          f"{sum(bool(r.get('silver')) for r in rr)} | {sum(len(r.get('violations', [])) for r in rr)} |")
+          f"{sum(bool(r.get('silver')) for r in rr)} | {sum(len(r.get('violations', [])) for r in rr)} | "
+          f"{sum(g for g, _ in zero.values())} | {sum(q for _, q in zero.values())} | "
+          f"{sum(g for g, _ in wo.values())} | {sum(q for _, q in wo.values())} |")
+        lists.append(f"d = {d}. Gold with L = 0: {', '.join(n for n, (g, _) in zero.items() if g)}. Silver only, with L = 0: "
+                     f"{', '.join(n for n, (g, q) in zero.items() if q and not g) or 'none'}. Grade lower without al-copies: "
+                     f"{', '.join(r['name'] for r in rr if wo[r['name']] != (bool(r['gold']), bool(r['silver']))) or 'none'}.")
+P("\n## What the counts rest on\n")
+P("\n\n".join(lists))
+
+
+
+def dif(x):
+    return "0" if abs(x) < 5e-6 else f"{x:+.5f}"
+
+
+# 2b. the replay of the stored rows
+rp = rows("replay.jsonl")
+if rp:
+    P("\n## Replay of the gold and silver rows at d = 20\n")
+    P("| Instance | Replayed L | Replayed U | Grade | Table L minus replayed L | Replayed U minus table U | Upper end | Certificate | Seconds | kB |")
+    P("|---|---:|---:|:-:|---:|---:|---|---|---:|---:|")
+    tab = {r["name"]: r for r in race[20]}
+    small = [r["name"] for r in rp if r["name"] not in tab]      # the two files the tests use
+    rp = [r for r in rp if r["name"] in tab]
+    for n in [r["name"] for r in race[20]]:
+        for r in rp:
+            if r["name"] == n:
+                P(f"| {n} | {fL(r['L'], 5)} | {fU(r['U'], 5)} | {r['grade']} | {dif(tab[n]['L'] - r['L'])} | {dif(r['U'] - tab[n]['U'])} | {r['upper']} | "
+                  f"{r['by']} | {r['seconds_upper'] + r['seconds_lower']:.0f} | {r['bytes'] / 1e3:.0f} |")
+    graded = [r["name"] for r in race[20] if r["silver"]]
+    P(f"\n{len(rp)} rows, {sum(r['bytes'] for r in rp) / 1e6:.1f} MB. Graded rows without a stored file: "
+      f"{', '.join(n for n in graded if n not in {r['name'] for r in rp}) or 'none'}. Rows whose replayed grade differs from "
+      f"the table's: {', '.join(r['name'] for r in rp if (r['grade'] == 'gold') != bool(tab[r['name']]['gold'])) or 'none'}. "
+      f"Also stored, for the tests: {', '.join(small) or 'none'}.")
 
 # 3. per class: Pareto frontier of members (time, value), averaged over the class instances
 P("\n## Pareto frontier per class and size\n")

@@ -1,7 +1,8 @@
 """States of two parties and the operations every bound needs.
 
 A state is a dense Hermitian matrix rho of side dA*dB, index (a, b) -> a*dB + b. The class
-`State` checks the domain once (Hermitian, positive, trace one, to 1e-10) and refuses the rest.
+`State` checks the domain once (integer dimensions, finite entries, Hermitian, positive, trace one,
+the last three to 1e-10) and refuses the rest.
 """
 from dataclasses import dataclass, field
 import numpy as np
@@ -78,11 +79,17 @@ class State:
     meta: dict = field(default_factory=dict)
 
     def __post_init__(self):
-        dA, dB = self.dims
+        dims = tuple(self.dims)
+        if len(dims) != 2 or not all(isinstance(n, (int, np.integer)) and not isinstance(n, bool)
+                                     and n >= 1 for n in dims):
+            raise DomainError(f"dims must be two positive integers, got {self.dims!r}")
+        self.dims = dA, dB = int(dims[0]), int(dims[1])
         rho = np.asarray(self.rho, dtype=complex)
         N = dA * dB
         if rho.shape != (N, N):
             raise DomainError(f"rho has shape {rho.shape}, dims {self.dims} need {(N, N)}")
+        if not np.isfinite(rho).all():
+            raise DomainError("rho has an entry that is not finite")
         if np.linalg.norm(rho - rho.conj().T) > 1e-10:
             raise DomainError("rho is not Hermitian to 1e-10")
         if abs(np.trace(rho).real - 1) > 1e-10:

@@ -44,7 +44,7 @@ All delegates: Claude Opus 5.6 through `delegate_task`, shared checkout.
 | 10:13 | author: `qb-cooling`, revision after r1 (same worker) | high | all three majors accepted; the hypothesis is now as weak as the conjecture's; Statement 7 (circle) proved; 17 tests | draft; r2 sent; 10:23 |
 | 10:15 | author: `mc-free`, minors of the last round (same worker) | high | done; 51 passages marked †, 36 tests | draft, waits for another provider; 10:19 |
 | 10:17 | review `an-smoothed-ef` r1 (fresh reviewer; stays draft) | high | FIX NEEDED: one major of wording (which neighbourhood), seven minors, no formula wrong; all repairs were exact texts and are applied | stays draft; 10:23 |
-| 10:17 | author: `al-race`, revision after r1 (fresh worker) | high | running | |
+| 10:17 | author: `al-race`, revision after r1 (fresh worker) | high | five majors and eight minors adopted; 25 rows replay without a search; one grade changed (silver to gold, narrow); 55 tests | landed as draft; r2 sent; 11:13 |
 | 10:19 | review `qb-hull` r1 (vital; fresh reviewer; stays draft) | high | FIX NEEDED: no numbered statement false; one false sentence, a sharper bound for degree 5 and up, the survey misses curves of triangles; ten minors | sent to the author; 10:29 |
 | 10:21 | author: `fd-field`, the assembly of the central theorem (no new mathematics) | high | draft, four pages; one theorem in three parts, constants explicit, no mismatch between accepted nodes | draft; r1 sent; 10:30 |
 | 10:21 | author: `bo-holevo` and `bo-dictionary` | high | both drafts; the identity is known, 16 rows in the table, six of the session's rows did not survive as stated | drafts; r1 sent; 10:30 |
@@ -58,3 +58,4 @@ All delegates: Claude Opus 5.6 through `delegate_task`, shared checkout.
 | 10:47 | review `bo-twoqubit` and `bo-omega` r1 (fresh reviewer; stay drafts) | high | bo-twoqubit FIX NEEDED, two majors of wording and credit, no formula wrong; bo-omega ACCEPT; all repairs were exact texts and are applied | stay drafts; 10:51 |
 | 10:48 | review `bo-sectors` r1 (fresh reviewer; stays draft) | high | ACCEPT, ten minors, all applied; a shorter formula for the mean entropy, now also tested exactly | stays draft; 10:53 |
 | 10:54 | reading: prior work for the drafts of the day → `explore/prior-art/wave-07.md` | high | no central statement found in print; Rhie credited for the example in qb-hull; Sedykh 2003 and Hwang 1980 not obtained; 12 sources filed | texts applied; 11:00 |
+| 11:13 | review `al-race` r2 (same reviewer, final) | high | running | |
