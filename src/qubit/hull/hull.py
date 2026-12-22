@@ -7,6 +7,9 @@ families. Everything here is floating point: results are numerical, not certifie
 Domain: polynomials of degree 1 to 8 with finite real coefficients, not affine on the sphere (decided exactly).
 The searches use absolute tolerances. So tetrahedra, anatomy and roof also refuse a cost whose largest
 coefficient that is not affine (Cost.size) lies outside 1e-3 to 1e3: multiply such a cost by a number first.
+KNOWN FAULTS, not repaired (reviews/qb-hull.md, round 4, 2026-12-22): do not rely on roof() near the surface of the ball,
+where a returned lower end can exceed the roof; nor for costs written with large monomials that cancel on the sphere, where the
+values can be grossly wrong; a mean of about 1e-200 crashes; some fractional or huge exponents are accepted.
 Tests: nice -n 10 bin/light -- .venv/bin/python -B -m pytest -p no:cacheprovider test/qubit/hull
 """
 from fractions import Fraction

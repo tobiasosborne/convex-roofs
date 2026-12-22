@@ -3,7 +3,7 @@ title: "Short proofs about convex roofs"
 subtitle: "One definition and a dozen theorems, with short proofs"
 pagetitle: "Short proofs about roofs"
 docnumber: "CR 11"
-version: "0.8"
+version: "0.9"
 date: "2026-12-22 (notes; nothing here is accepted)"
 ---
 
@@ -87,10 +87,12 @@ multiple of $\sigma$ that leaves a positive matrix. The rank drops by one and th
 Repeat. ∎
 
 *Known.* The decomposition into states with two given means is in Léka and Petz (2013, proof of Theorem 3.1), who lower the
-rank step by step, and in Weis and Shirokov (arXiv:2003.14302, Corollary 11), by the argument about faces used here. The count $r$ follows from Fillmore's theorem on
-matrices of trace zero. For two arbitrary continuous functions the theorem is a corollary of Kumar and Wolf (arXiv:2607.23066, July 2026, Theorem 1): if $r$ is prime, then $r$ pure
-states suffice. A state of any rank can be regarded as a limit of states whose rank is the next prime, so fewer than $2r$ suffice. What we did not find in print is the proof
+rank step by step, and in Weis and Shirokov (arXiv:2003.14302, Corollary 11), by the argument about faces used here. The count $r$ is a corollary of Damm and Faßbender (arXiv:1910.08813, Proposition 13(b)). For two arbitrary continuous functions the theorem is a corollary of Kumar and Wolf (arXiv:2607.23066, July 2026, Theorem 1): if $r$ is prime, then $r$ pure
+states suffice. A state of any rank can be regarded as a limit of states whose rank is the next prime, so fewer than $2r$ suffice. For one function $r$ states always suffice (Yamabe and Yujobo, 1950). What we did not find in print is the proof
 above, the quaternionic case, and $r$ states when $r$ is not prime. A paper of Crabb and Jaworowski (2009) is still unread.
+
+*Lean.* For complex amplitudes the theorem is proved in Lean, with at most $r^2$ states and by a different argument: duality, the codimension three of the Hermitian matrices with a repeated eigenvalue, and Brouwer's theorem for the
+state of the largest eigenvalue (`nodes/ln-core.md`, Statement 8).
 
 ## Two urns
 
@@ -141,7 +143,7 @@ $f(v)=v\cdot Kv+k\cdot v$ on the sphere, $R_f(r)=f(r)+(1-|r|^2)\,\lambda_{\min}(
 T. J. Osborne's formula for mixtures of rank two (quant-ph/0203087, Theorem 1).
 
 *Two bosons on a qubit.* For $N=2$ there is one preparation with $\mathbb E\,\varphi(\langle A\rangle_\Psi)\le\langle\varphi(\bar A)\rangle_G$ for all $A$ and
-all $\varphi$ for which $\varphi$ and $\varphi''$ are convex, for example $x^4$ and $e^x$ (`ensemble.md`, Theorem 2). By the next theorem this cannot hold for every $N$.
+all $\varphi$ for which $\varphi$ and $\varphi''$ are convex, for example $x^4$ and $e^x$ (`ensemble.md`, Theorem 2). By the next theorem this cannot hold for every $N$. A proof that it fails for every $N\ge3$ is written and not refereed (`nodes/bk-chords.md`, Statement 5).
 
 **Only squares.** *Let $\varphi$ be convex on the line and grow at most exponentially. Suppose no bosons, in any number, get below the roof
 of $\sum_k\varphi(\langle A_k\rangle)$ when $\langle\bar A_k^2\rangle$ is replaced by $\langle\varphi(\bar A_k)\rangle$, for all finite families of
@@ -163,6 +165,8 @@ roof over complex amplitudes.
 *Known.* The nearest condensate is the idea of Jeronimo, Wu and Xu (arXiv:2608.02590). The rotation in step 2 replaces their
 estimate. The second inequality is a short corollary of their Lemma 3.3; we did not find it stated. Which covariance matrices occur in *Chords* is known (Fialkow and Nie, arXiv:0908.3230,
 Theorem 4.7). We did not find *One ensemble*, the equality in *Chords* and *Only squares* in print.
+
+*Lean.* The two inequalities, the gap, *One ensemble*, *Chords* and *Two bosons on a qubit* are proved in Lean (`nodes/ln-urns.md`). Nobody has yet compared the Lean statements with this text.
 
 ## Coins
 
@@ -186,7 +190,7 @@ of $\rho$ costs at least $E(s)$, and the two pure states above cost $E(s)$. ∎
 *The idea.* The entropy of a coin sequence is the entropy of its count plus the logarithm of a binomial
 coefficient, and the count is worth only $\log(N+1)$. The number $\log\binom NK$ is the entanglement that Alice and Bob share once $K$ is known,
 so formation is what bosons cannot avoid sharing. The same argument with Young diagrams is in the accepted node
-`rb-formation`; what is new here is only that they are not needed.
+`rb-formation`. *Known.* The bound with $\log(N+1)$ is a corollary of two known facts (Vidal, Dür and Cirac, quant-ph/0112131, Eqs. (16) and (19); Bennett and others, quant-ph/9511030, Eq. (8)). *Lean:* both bounds (`nodes/ln-density.md`; the statement is not yet compared with this text).
 
 ## Fidelity is the pairing
 
@@ -248,7 +252,10 @@ $2\max_p(\operatorname{Var}_p\ln\tfrac1p)^{1/2}$ nats, which exceeds $\ln m$ for
 $\delta\le1-1/m$, where by our reading of the proof $\delta$ may be $\sin A$. It is better than ours at large distance; ours is smaller up to $\sin A=0.50,\,0.73,\,0.77$ for
 $m=2,10,1000$. A bound without remainder, proportional
 to the angle and also proved along a great circle, is in Liu, Kanitschar, Arqand and Tan (arXiv:2210.04874, Theorem 1) for a conditional
-entropy. From it we infer one for $E_F$ with $2\log_2m$ in place of our constant, for $m\ge5$.
+entropy. From it we infer one for $E_F$ with $2\log_2m$ in place of our constant, for $m\ge5$. Tan and Tan (arXiv:2610.25299, October 2026, Corollary 2) improve it, and
+$(\log_2m+2)A$ follows from theirs. The slope between pure states is in Reeb and Wolf (arXiv:1304.0036, Theorem 8).
+
+*Since then.* The draft `nodes/bk-steep.md` has the least possible constant for every $m$ and a bound for $E_C$ whose constant depends only on the local dimension. Its first review asked for corrections, and not all are made.
 
 ## One pure state decides
 
@@ -368,7 +375,7 @@ version.
 - *Section 3 for all convex functions, $\sum_k\varphi_k(\langle A_k\rangle)$, instead of squares.* It passed about 2,600 random tests and is
   false. Take two bosons on a qubit in the state $(|{+}{-}\rangle+|{-}{+}\rangle)/\sqrt2$, the four observables $tX\pm Y$, $tX\pm Z$ and
   $\varphi=|\cdot|$. With replacement the mean cost is $4/\sqrt{1+t^2}$, which is small for large $t$. The roof is $2$ (`urns.md`). Small numbers of
-  bosons mislead: for $\varphi=x^4$ the first failure we found is at $N=80$, for $e^x$ at $N=2000$. For at most two observables it is
+  bosons mislead: for $\varphi=x^4$ our search found the first failure at $N=80$, for $e^x$ at $N=2000$, but the drafts `bk-urns` and `bk-chords` show failures from $N=8$ and $N=3$ on. For at most two observables it is
   true for every convex $\varphi$, by Section 2 and Jensen's inequality.
 - *Every average between the convex and the concave roof is reached with $r$ states.* Not for the cost $xyz$ at the centre of the Bloch ball.
 - *A random Gaussian preparation is within a constant factor of the best.* It can be infinitely worse. Against the
@@ -376,7 +383,7 @@ version.
 
 ## Open
 
-- In Section 3, which convex functions work at a fixed number $N\ge3$ of bosons, and how large is the error for the others? Is there a construction like the chords in
-  dimension three and more?
-- Section 2 with $r$ states: known for $r$ prime. No counterexample in 130 random cases for other $r$.
+- In Section 3, the largest number of bosons for a single cost such as $x^4$. In dimension three and more, is there one preparation with
+  $\operatorname{Var}_G(\bar A)\ge(1+\frac2N)\operatorname{Var}\langle A\rangle_\Psi$ for all $A$?
+- Section 2 with $r$ states: known for $r$ prime. For prime powers a proof is written and not refereed (`nodes/bk-rstates.md`). The first open case is $r=6$, where by the same draft seven states are enough.
 - Prior work: Crabb and Jaworowski (2009) for Section 2. The searches are in `explore/prior-art/wave-08.md`.
