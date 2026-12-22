@@ -1,12 +1,12 @@
 ---
 id: "bk-vertices"
 title: "Inscribed discs, four vertices, and sticks"
-status: "draft"
+status: "accepted"
 depends: "The dictionary, The rebit. [rb-setup]{.node}, Statement 1. [rf-duality]{.node}, *Nearest point (a lemma)* and Statement 1(c). [rf-flat]{.node}, Statement 1. For comparison: [rb-shape]{.node}, Statements 1, 2 and 9; [rb-closed]{.node}, Statement 3; [rb-formation]{.node}, Statement 1; [rf-flat]{.node}, Statement 2."
 source: "nodes/bk-vertices.md"
 ---
 
-This node collects short proofs of facts that are mostly known. For real amplitudes a cost is a function on a circle, and an affine function below it is a disc inside a convex set. The best preparation is read off where the best disc touches. Between two neighbouring touching points the third derivative of the cost has to turn from minus to plus. This alone gives the chords of the entropy. The last section is about costs $|\psi^{\mathsf T}T\psi|$ and does not use the circle.
+This node collects short proofs of facts that are mostly known. For real amplitudes a cost is a function on a circle, and an affine function below it is a disc inside a convex set. The best preparation is read off where the best disc touches. Between two neighbouring touching points the sum of the first and the third derivative of the cost has to turn from minus to plus. With a reflection this gives the chords of the entropy. The last section is about costs $|\psi^{\mathsf T}T\psi|$ and does not use the circle.
 
 ::: {.hyp #H1}
 
@@ -62,15 +62,12 @@ f_K=f+K,\qquad O=\{p\in\mathbb C:\ p\cdot p_\theta\le f_K(\theta)\ \text{for all
 $$
 $O$ is closed, bounded and convex. We call it an oval if it is not empty. It may have corners, and it may be a segment or a point. The *support function* of $O$ is $\theta\mapsto\max_{p\in O}p\cdot p_\theta$. It says how far $O$ reaches in the direction $p_\theta$. The closed disc with centre $b$ and radius $a\ge0$ has support function $a+b\cdot p_\theta$. Radius zero is allowed. Of course $R_{f_K}=R_f+K$.
 
-::: {.hyp #H2}
-
-$f+f''$ is bounded below, in this sense: there is a real $K$ with
+In part (b) below we need that $f+f''$ is bounded below by $-K$, in this sense:
 $$
 f_K(\theta+d)+f_K(\theta-d)\ \ge\ 2\cos d\ f_K(\theta)\qquad\text{for all }\theta\text{ and }0<d<\pi/2 .
 $$ {#eq-three}
 For $f$ with two continuous derivatives this says $f+f''+K\ge0$. (Let $D(d)$ be the left side minus the right side. If $f_K+f_K''\ge0$, then $D+D''\ge0$ and $D(0)=D'(0)=0$, so $D(d)=\int_0^d\sin(d-s)(D+D'')(s)\,ds\ge0$. Conversely $D(d)/d^2\to f_K+f_K''$ as $d\to0$.)
 
-:::
 
 ::: {.statement title="1. The roof is the largest inscribed disc"}
 
@@ -151,7 +148,7 @@ $\sin(s+t)f_K(\theta_0)\le\sin t\,f_K(\theta_0+s)+\sin s\,f_K(\theta_0-t)$. The 
 
 ::: pf
 
-Step $\langle1\rangle3$ is one direction of (b). For the other let $K$ satisfy @eq-three. At a pure state $p_\theta$, step $\langle1\rangle5$ gives a point $p\in O$, a disc of radius zero, with $p\cdot p_\theta=f_K(\theta)$, and step $\langle1\rangle1$ gives the bound. Let $|m|<1$ and let $y=a+b\cdot p$ be the best affine function of the lemma for $f_K$. If $a\ge0$, step $\langle1\rangle1$ finishes. Let $a<0$, and let $b'$ be the point of $O$ nearest to $b$. We claim $|b-b'|\le|a|$. Then the disc of radius zero at $b'$ gives $b'\cdot m\ge b\cdot m-|a|=y(m)$, which suffices. If the claim fails, put $p_\theta=(b-b')/|b-b'|$. By the nearest point lemma $p\cdot p_\theta\le b'\cdot p_\theta$ on $O$, so by step $\langle1\rangle5$ $f_K(\theta)=b'\cdot p_\theta=b\cdot p_\theta-|b-b'|<b\cdot p_\theta-|a|=y(\theta)$, against $y\le f_K$.
+Step $\langle1\rangle3$ is one direction of (b). For the other let $K$ satisfy @eq-three. At a pure state $p_\theta$, step $\langle1\rangle5$ gives a point $p\in O$, a disc of radius zero, with $p\cdot p_\theta=f_K(\theta)$, and step $\langle1\rangle1$ gives the bound. Let $|m|<1$ and let $y=a+b\cdot p$ be the best affine function of the lemma for $f_K$. If $a\ge0$, step $\langle1\rangle1$ finishes. Let $a<0$, and let $b'$ be the point of $O$ nearest to $b$. We claim $|b-b'|\le|a|$. Then the disc of radius zero at $b'$ gives $b'\cdot m\ge b\cdot m-|a|=y(m)$. By step $\langle1\rangle1$ this is then an equality, which is the claim. If the claim fails, put $p_\theta=(b-b')/|b-b'|$. By the nearest point lemma $p\cdot p_\theta\le b'\cdot p_\theta$ on $O$, so by step $\langle1\rangle5$ $f_K(\theta)=b'\cdot p_\theta=b\cdot p_\theta-|b-b'|<b\cdot p_\theta-|a|=y(\theta)$, against $y\le f_K$.
 
 :::
 :::
@@ -163,7 +160,7 @@ Step $\langle1\rangle3$ is one direction of (b). For the other let $K$ satisfy @
 
 ## Up and down
 
-::: {.hyp #H3}
+::: {.hyp #H2}
 
 $f$ has one continuous derivative. There is a finite set $E$ of angles, possibly empty, such that $f$ has three continuous derivatives outside $E$, and $f''$ tends to $+\infty$ or to $-\infty$ at each point of $E$ (the same from both sides). Write $\Delta=f'''+f'$, defined outside $E$.
 
@@ -173,7 +170,7 @@ The function $\Delta$ may vanish on whole arcs, so we fix the words. $\Delta$ *c
 
 ::: {.statement title="2. A vertex between neighbours, and four in all"}
 
-Assume [H1]{.usehyp} and [H3]{.usehyp}, and let $y\le f$ be affine.
+Assume [H1]{.usehyp} and [H2]{.usehyp}, and let $y\le f$ be affine.
 
 (a) Let $\alpha<\beta<\alpha+2\pi$ be two contacts of $y$. Either $f=y$ on all of $[\alpha,\beta]$, or $\Delta$ changes sign from minus to plus in $(\alpha,\beta)$. If there is no contact between $\alpha$ and $\beta$, the second case holds.
 
@@ -247,7 +244,7 @@ Steps $\langle1\rangle3$ and $\langle1\rangle4$.
 :::
 :::
 
-**The name.** Let $E$ be empty and $f_K+f_K''>0$. Then the boundary of the oval $O$ is the curve $f_K(\theta)p_\theta+f_K'(\theta)\,ip_\theta$, whose derivative is $(f_K+f_K'')\,ip_\theta$. So $f_K+f_K''$ is its radius of curvature and $\Delta$ is the derivative of this radius. A place where $\Delta$ changes sign is called a vertex of the oval, and (c) is the four vertex theorem.
+**The name.** Let $E$ be empty and $f_K+f_K''>0$. Then the boundary of the oval $O$ is the curve $f_K(\theta)p_\theta+f_K'(\theta)\,ip_\theta$, whose derivative is $(f_K+f_K'')\,ip_\theta$. So $f_K+f_K''$ is its radius of curvature (the radius of the circle that fits the boundary best at the point) and $\Delta$ is the derivative of this radius. A place where $\Delta$ changes sign is called a vertex of the oval, and (c) is the four vertex theorem.
 
 **On the circle: three costs.** For $f=\cos2\theta$, $\Delta=6\sin2\theta$. The contacts at the centre are $\pm\pi/2$. Going from $-\pi/2$ to $\pi/2$, $\Delta$ is negative and then positive, with the change at $0$. The other change from minus to plus is at $\pi$. There are four sign changes, so (c) is sharp. For $\cos3\theta$ the three contacts $\pi/3,\pi,5\pi/3$ give at least six by (b), and $\Delta=24\sin3\theta$ has six.
 
@@ -257,7 +254,7 @@ For $f=\max(0,\cos\theta)^4$, which has three continuous derivatives, the roof a
 
 ::: {.statement title="3. The entropy has only horizontal chords"}
 
-Let $S(\theta)=-p\ln p-(1-p)\ln(1-p)$ with $p=\cos^2(\theta/2)$, in nats, the entropy of the two outcomes of a $Z$ measurement on the pure rebit at angle $\theta$. It satisfies [H3]{.usehyp} with $E=\{0,\pi\}$, and
+Let $S(\theta)=-p\ln p-(1-p)\ln(1-p)$ with $p=\cos^2(\theta/2)$, in nats, the entropy of the two outcomes of a $Z$ measurement on the pure rebit at angle $\theta$. It satisfies [H2]{.usehyp} with $E=\{0,\pi\}$, and
 $$
 S'''+S'=-\cot\theta .
 $$
@@ -274,7 +271,7 @@ This formula is not a result of this node. It is [rb-closed]{.node}, Statement 3
 
 ::: {.step #p4-s1}
 
-$S$ satisfies [H3]{.usehyp}, and $\Delta=-\cot\theta$.
+$S$ satisfies [H2]{.usehyp}, and $\Delta=-\cot\theta$.
 
 ::: pf
 
@@ -321,7 +318,7 @@ Let $m_0=ix_0$, $|x_0|<1$. The reflection $\theta\mapsto\pi-\theta$, that is $z\
 
 ## Sticks
 
-::: {.hyp #H4}
+::: {.hyp #H3}
 
 $\rho$ is a density matrix of rank $r$ on $\mathbb C^d$, and $T$ is a complex symmetric $d\times d$ matrix, $T^{\mathsf T}=T$. The cost of a unit vector is $c(\psi)=|\psi^{\mathsf T}T\psi|$, with the transpose and not the adjoint. Write $\rho=VV^\dagger$, where $V$ has $n\ge r$ columns. Let $s_1\ge s_2\ge\dots\ge s_n\ge0$ be the singular values of the symmetric matrix $V^{\mathsf T}TV$ (the sticks), and
 $$
@@ -334,7 +331,7 @@ A finite preparation is a list of vectors $\psi_j$, not normalised, with $\sum_j
 
 ::: {.statement title="4. How nearly the sticks close (Uhlmann 2000; Wootters 1998 for two qubits)"}
 
-Assume [H4]{.usehyp}.
+Assume [H3]{.usehyp}.
 
 (a) $R_c(\rho)=\kappa$.
 
@@ -344,7 +341,9 @@ Assume [H4]{.usehyp}.
 
 :::
 
-*This is known.* (a) is Uhlmann's Theorem 1 with Eq. (7) for unitary $T$, and Proposition 4.1 of his 2010 review for every $T$. For two qubits (a) and (b) are Wootters'. (c) is Eq. (2.22) of Caves, Fuchs and Rungta, with their text before it. The node gives only a short proof.
+*The number of states.* If $\kappa=0$, more than $r$ states can be needed. For $T=I$ and $\rho=I/3$ on $\mathbb C^3$ the sticks are $\frac13,\frac13,\frac13$ and $\kappa=0$. A preparation with three states is an orthonormal basis $u_1,u_2,u_3$ with weights $\frac13$. If all costs are zero, the matrix $(u_j^{\mathsf T}u_k)$ is symmetric and unitary with zero diagonal. The product of its first two rows then has only one term, so one of the entries is zero, and in the same way for the other pairs of rows. This leaves a zero row, which is impossible. Audenaert, Verstraete and De Moor (Theorem 2, see below) have this for two qubits.
+
+*This is known.* (a) is Uhlmann's Theorem 1 with Eq. (7) for unitary $T$, and Proposition 4.1 of his 2010 review for every $T$. For two qubits (a) and (b) are Wootters'. (c) for $T=Y\otimes Y$ is Eq. (2.22) of Caves, Fuchs and Rungta, with their text before it, and their argument works for every real symmetric $T$. The node gives only a short proof.
 
 ::: proof
 
@@ -456,17 +455,17 @@ Real vectors do not allow the phases $e^{i\phi_k}$. The two sticks lie on a line
 ## Prior work
 
 - **Statement 1.** That an affine function is a disc and that inclusion of convex sets is comparison of support functions is standard. We did not find the sentence that a convex roof on the circle is a largest inscribed disc in print in one web search.
-- **Statement 2.** Ghomi, *Boundary torsion and convex caps of locally convex surfaces*, arXiv:1501.07626 (local copy `refs/ghomi-2015-boundary-torsion`). Lemma 2.2: for a partition of the circle into parts that do not separate one another, every free arc of a part contains a connected part, and the number $S$ of connected parts is at least $T+2$, with $T=\sum(\text{rank}-2)$ over the parts with three or more components. Corollary 2.4 applies this to the largest circles inside a closed curve. Every free arc of such a circle contains a point whose largest circle touches the curve in a connected set, and that circle is an osculating one. Eq. (7) counts the vertices, $V\ge2S\ge2(T+2)$. He credits (7) for convex curves to Bose (1932), its extension to simple closed curves to Haupt (1969), $S\ge2$ to H. Kneser (1922), the four vertices of convex curves to Mukhopadhyaya (1909) and of simple closed curves to A. Kneser (1912). He names Osserman (1985) for the relation between vertices and inscribed or circumscribed circles. We have not opened these older papers. By Statement 1, Statement 2 for the oval $O$ is contained in this, for one disc at a time. [rb-shape]{.node}, Statement 3, step $\langle1\rangle2$, has the argument of step $\langle1\rangle2$ above for trigonometric polynomials, and its Statement 2 has the count over all polygons. What this node adds is the treatment of arcs of contact and of points with infinite $f''$.
+- **Statement 2.** Ghomi, *Boundary torsion and convex caps of locally convex surfaces*, arXiv:1501.07626 (local copy `refs/ghomi-2015-boundary-torsion`). Lemma 2.2: for a partition of the circle into parts that do not separate one another, every free arc of a part contains a connected part, and the number $S$ of connected parts is at least $T+2$, with $T=\sum(\text{rank}-2)$ over the parts with three or more components. Corollary 2.4 applies this to the largest circles inside a closed curve. Every free arc of such a circle contains a point whose largest circle touches the curve in a connected set, and that circle is an osculating one. Eq. (7) counts the vertices, $V\ge2S\ge2(T+2)$. He credits (7) for convex curves to Bose (1932), its extension to simple closed curves to Haupt (1969), $S\ge2$ to H. Kneser (1922), the four vertices of convex curves to Mukhopadhyaya (1909) and of simple closed curves to A. Kneser (1912). He names Osserman (1985) for the relation between vertices and inscribed or circumscribed circles. We have not opened these older papers. By Statement 1, Statement 2 for the oval $O$ is contained in this, for one disc at a time. [rb-shape]{.node}, Statement 3, step $\langle1\rangle2$, has the argument of step $\langle1\rangle2$ above for trigonometric polynomials, and its Statement 2 has the count over all polygons. To [rb-shape]{.node} this node adds the treatment of arcs of contact and of points with infinite $f''$. Ghomi's count includes arcs of contact.
 - **Four sign changes, other proofs.** Tabachnikov, *A four vertex theorem for frieze patterns?*, arXiv:1805.12065, Section 1, proves (c) in a few lines for smooth support functions; see the end of this node. Petrunin and Zamora Barrera, *Moon in a puddle and the four-vertex theorem*, arXiv:2107.08455, Key lemma and Theorem 2, obtain two osculating circles that support the curve from inside and two from outside, with largest circles inside the curve as the tool.
 - **Statement 3.** The formula is that of the nodes named beside it.
-- **Statement 4.** Uhlmann, *Fidelity and concurrence of conjugated states*, arXiv:quant-ph/9909060: Eq. (7), Theorem 1 with Eq. (11), and the proof in Eqs. (20)–(26), with the same signs (rows of a Hadamard matrix) and the same phases. Corollary 3 gives an optimal preparation with at most $2^{k+1}$ members for $2^k<d\le2^{k+1}$. Uhlmann, *Roofs and Convexity*, arXiv:1108.3218, Proposition 4.1, Eq. (52), has general $T$. Wootters, arXiv:quant-ph/9709029: Eq. (10) for the value, Eqs. (12)–(13) for the diagonal form, the text after Eq. (18) for equal concurrence by successive rotations, Eqs. (19)–(22) for the lower bound, Eqs. (23)–(24) for $\kappa=0$. Caves, Fuchs and Rungta, arXiv:quant-ph/0009063, Eqs. (2.18)–(2.22), for real states. Step $\langle1\rangle6$ replaces the successive rotations by one trace.
-- **A point in Uhlmann's text.** His Corollary 4 says that the roof has constant cost on the states of an optimal preparation, and refers to the preparation of his Section IV. As we read it, the vectors there have equal $|\langle\varphi|\Theta\varphi\rangle|$ but in general different lengths, so the normalised states have different costs, as in the numbers above. The same applies to Eq. (60) of the 2010 review. The corollary itself is true, by (b).
+- **Statement 4.** Uhlmann, *Fidelity and concurrence of conjugated states*, arXiv:quant-ph/9909060: Eq. (7), Theorem 1 with Eq. (11), and the proof in Eqs. (20)–(26), with the same phases; his signs are the rows of one Hadamard matrix, ours are all sign vectors. Corollary 3 gives an optimal preparation with at most $2^{k+1}$ members for $2^k<d\le2^{k+1}$. Uhlmann, *Roofs and Convexity*, arXiv:1108.3218, Proposition 4.1, Eq. (52), has general $T$. Wootters, arXiv:quant-ph/9709029: Eq. (10) for the value, Eqs. (12)–(13) for the diagonal form, the text after Eq. (18) for equal concurrence by successive rotations, Eqs. (19)–(22) for the lower bound, Eqs. (23)–(24) for $\kappa=0$. Caves, Fuchs and Rungta, arXiv:quant-ph/0009063, Eqs. (2.18)–(2.22), for real states. Audenaert, Verstraete and De Moor, arXiv:quant-ph/0006128, Section E, derive the two-qubit formula from a theorem of Thompson on the diagonal of a complex symmetric matrix, give the least number of states, and get equal concurrences from a trace, which is the route of step $\langle1\rangle7$. Step $\langle1\rangle6$ is a standard fact on matrices of trace zero.
+- **A point in Uhlmann's text.** The sentence before his Corollary 4 says that the cost is constant on the pure states of an optimal preparation of his Section IV. As we read it, the vectors there have equal $|\langle\varphi|\Theta\varphi\rangle|$ but in general different lengths, so the normalised states have different costs, as in the numbers above. The same applies to Eq. (60) of the 2010 review. For the concurrence, (b) gives a preparation of every state by states of equal concurrence. We make no claim about his corollary beyond that.
 
 ::: check
 
 **Checked how.** All numbers are floating point, seed 20261222. From the repository root, for `PART` $=0,1,2,3$:
-`bin/light -- .venv/bin/python scratch/bk-costs-vertices/discs.py PART`, and
-`bin/light -- .venv/bin/python scratch/bk-costs-vertices/sticks.py`.
+`bin/light -- .venv/bin/python src/bk-vertices/discs.py PART`, and
+`bin/light -- .venv/bin/python src/bk-vertices/sticks.py`.
 
 - *Part 0.* @eq-chart is exact in computer algebra for the harmonics 0 to 5. $S'''+S'+\cot\theta$ is below $10^{-13}$ at three angles.
 - *Part 1.* 20 random trigonometric polynomials of degree 2 to 6, three states each with $|m|\le0.9$, smallest $K$ in @eq-three. The roof (linear program over laws on 3600 angles) and the best disc with $a\ge0$ differ by at most $2\cdot10^{-9}$. The distance of the centre from the drawn boundary of $O$ and the radius differ by at most $3\cdot10^{-5}$ (grid). The worked values for $\cos2\theta$ and $-|\sin\theta|$ are reproduced to the grid error.
@@ -482,7 +481,7 @@ Real vectors do not allow the phases $e^{i\phi_k}$. The two sticks lie on a line
 
 *Four sign changes.* If only (c) is wanted, and $f$ has three continuous derivatives, there is a shorter proof, given by Tabachnikov. Integrating by parts, $\int\Delta\,l\,d\theta=0$ for $l=1,\cos\theta,\sin\theta$. If $\Delta$ is not zero and has at most two sign changes, some affine $l$, not zero, has the same sign as $\Delta$ wherever $\Delta\ne0$, and then the integral is positive. So $\Delta$ has at least four sign changes or $f$ is affine. This proof does not say where the changes are, and roofs need (a), which does.
 
-*The entropy.* The argument of Statement 3 works for every cost under [H3]{.usehyp} that is not affine on any arc and has exactly four sign changes: all optimal laws of mixed states are unique and have two members. The reflection is needed only to find the direction of the chords.
+*The entropy.* The argument of Statement 3 works for every cost under [H2]{.usehyp} that is not affine on any arc and has exactly four sign changes: all optimal laws of mixed states are unique and have two members. The reflection is needed only to find the direction of the chords.
 
 *Sticks.* The formula says how nearly rods of lengths $s_k$ close up. Squaring removes signs, so random signs give the right mean for nothing. It might be stated without $V$, for the map $\psi\mapsto\overline{T\psi}$, as Uhlmann does. The form with $V$ needs no square root of $\rho$.
 

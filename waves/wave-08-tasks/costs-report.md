@@ -1,41 +1,50 @@
 # Track `costs`: report
 
-Orchestrator: Claude Opus 5.6. Started 2026-12-22. Last change: 2026-12-22, first landing.
-Nothing here is accepted unless a line says so.
+Orchestrator: Claude Opus 5.6. 2026-12-22, wound up at 18:20 on the user's order. A successor can start from "Next steps".
 
 ## State
 
-| Node | State | Next |
+| Node | Status | What it has |
 |---|---|---|
-| `bk-twocosts` | being written | node text, then one Sol and one Opus review |
-| `bk-pairing` | delegated (Opus high) | review |
-| `bk-vertices` | delegated (Opus high) | review |
+| `bk-vertices` | **accepted** (Opus r1 ACCEPT, no blocker, no major; minors applied) | Discs in an oval, a vertex between two contacts, four in all, the entropy, sticks. Mostly known, credited. |
+| `bk-twocosts` | draft, review by GPT-6.2 Sol running | One, two, four continuous functions constant at once (real, complex, quaternionic). First proof: lowest eigenvector and Brouwer, after the proof found by track `lean-core`. Second proof: half-spaces of pure states have no small holes; it gives a general form for compact sets. Failure for one function more at every mixed state. `r` states for mean values. |
+| `bk-rstates` | draft, **no reviewer has read it** | Goal 2, see below. |
+| `bk-pairing` | draft, **no reviewer has read it** | Roof by random vectors, filters, partners and root fidelity, polar theorem, slope at full rank, flow. Missing: slope and Hamilton-Jacobi equation at singular `rho`, costs with a kink, a numerical check of 6(b). |
 
 ## The open question (goal 2): do `r` pure states suffice for two continuous functions?
 
-Sketches by the orchestrator, no second reader yet. Equivalent form: does every continuous `g: CP^{r-1} -> R^2` take one value on some
-orthonormal basis of `C^r`? (Put `g(e) = (f_1, f_2)(sqrt(rho) e / |sqrt(rho) e|)`.)
+Proofs are written in full in `nodes/bk-rstates.md`. They are the orchestrator's and unreviewed, so read "proof written", not "proved".
 
-- **C. Yes when `r` is a prime power.** (sketch) Let `Fl_r` be the set of orthonormal bases up to phases, `W_r` the vectors of `R^r` with sum zero.
-  1. There is a continuous map from `r` labelled distinct points of `R^3` to `Fl_r` that respects relabelling. Elementary form (Atiyah 2000, source not
-     yet read): `y_j = x_j/|x_j|`; `t_ij = y_j` if `|x_j| >= |x_i|`, else the second point where the ray from `x_i` through `x_j` meets the sphere of radius `|x_i|`,
-     divided by `|x_i|`; `p_i` = product over `j != i` of the linear forms on `C^2` vanishing at the ray `t_ij`; then `V -> V (V^dagger V)^(-1/2)`.
-     Independence: order by `|x_i|`; if `m` is the last index with nonzero coefficient, `p_m` vanishes at `y_m` to lower order than all earlier `p_i`.
-  2. If `g` had no such basis, `e -> (g(e_i) - mean)_i` would map `Fl_r` to `W_r + W_r` without zero, respecting relabelling. Compose with 1.
-  3. Blagojevic and Ziegler, arXiv:1202.5504, Theorem 1.2 (read), `d = 3`: for `n` a prime power no such map from configurations in `R^3` exists.
-- **Consequence for every rank.** (sketch) A state of rank `r` is a mixture of at most `q` pure states on which both functions are constant, `q` the least prime
-  power `>= r`, so fewer than `2r`. Take `rho = V V^dagger` with `V` having `q` columns, extend `g` from `{|Ve| >= eps}` by Tietze, let `eps -> 0`.
-- **D. One expectation value and one continuous function: `r` states for every `r`.** (sketch) Induction over the prime factors of `r`, after Akopyan, Avvakumov and
-  Karasev, arXiv:1804.03057. Uses, for a prime `p`: an equivariant map `S^{2p-3} -> Fl_p` exists (K-theory of the regular representation), `Fl_p` has no odd
-  cohomology, and equivariant self-maps of a free sphere have degree 1 mod `p`. The same three facts prove C again for primes.
-- **Still open:** two arbitrary continuous functions, `r = 6, 10, 12, ...` with exactly `r` states. Characteristic classes cannot decide it: on the
-  Sylow subgroups of `S_r` the obstruction class vanishes.
+- One mean value and one continuous function: `r` states, for every rank `r`. (proof written)
+- Equal weights and one continuous function: every number `N >= r` of states. (proof written) Kumar and Wolf (arXiv:2607.23066, Cor. 4) have this for `N` prime and say they do not know whether the restriction is needed.
+- Two continuous functions: `r` states if `r` is a prime power; for every rank at most the least prime power `>= r`. (proof written; input Blagojević-Ziegler, arXiv:1202.5504, Thm 1.2, read)
+- **Open: two continuous functions, exactly `r` states, `r = 6, 10, 12, ...`.** Neither proof nor counterexample. Seven states are enough for `r = 6`. Both methods stop there, for reasons given in the node.
+- Known before: `r` prime (Kumar-Wolf, Thm 1), one function (Yamabe-Yujobo 1950).
 
-Checked numerically (`scratch/bk-costs/`): the map in step 1 on 3000 configurations for each `r = 2..7`, degenerate ones included; equal-value bases for random `g`, 12 of 12 for each `r = 2..7`.
+## Next steps for a successor
 
-## Prior work
+1. Review `bk-rstates` with two readers, one of them not an Opus. Look first at: the removal of the odd part of the Fock space in the lemma, the degree 0, and the separation step in the proof of Statement 2.
+2. Review `bk-pairing` (one reader). Settle the notation for root fidelity with `bk-steep`.
+3. `bk-twocosts`: finish the review (`reviews/bk-twocosts.md`).
+4. `r = 6`: decide whether a map from the bases of `C^6` to the nonzero vectors of `W_6 + W_6` that commutes with permutations exists. If not, the answer is yes for `r = 6`. If it does, the question needs another idea.
+5. The review of `bk-vertices` gives a proof of about five lines for steps 4 and 5 of Statement 1. Taking it would shorten the node; it is new text and needs a reader.
+6. No page of this track has been put through the renderer (`bin/roofs-pdf nodes` writes outside the track's paths).
 
-- **M. C. Crabb, J. Jaworowski, "Theorems of Kakutani and Dyson revisited", J. Fixed Point Theory Appl. 5 (2009) 227-236, doi:10.1007/s11784-008-0099-9:
-  not obtained.** Closed access, no open copy found. **Please get it.** Its abstract announces "a complex analogue". Nothing is said about priority for `r = 3`, or for C, before it is read.
-- S. Basu, B. Kundu, "The index of certain Stiefel manifolds", arXiv:2103.02500, Theorem 5.7 (read): `p` orthogonal vectors of `C^l` with equal values of
-  `f: S(C^l) -> R^m` when `l >= (floor(m/2)+1)(p-1)+1`, `p` an odd prime. For `m = 2` that is `l >= 2p-1`; functions need not ignore the phase. Our case is `l = p` with functions of the ray.
+## For the library
+
+M. C. Crabb, J. Jaworowski, "Theorems of Kakutani and Dyson revisited", J. Fixed Point Theory Appl. 5 (2009) 227-236, doi:10.1007/s11784-008-0099-9: **not obtained**, closed access. Its abstract announces "a complex analogue". Read it before `bk-rstates` is called anything but "not found in print". Also M. Atiyah, "The geometry of classical particles", Surveys Diff. Geom. 7 (2000) 1-15.
+
+## Proposed text for files of the lead
+
+`explore/book/BOOK.md`, "Two costs at once":
+- Replace the proof by the first proof of `bk-twocosts`, Statement 1 (about ten lines), and keep the present one as a remark for compact sets.
+- Under *Known*, replace the sentence "What we did not find in print is the proof above, the quaternionic case, and `r` states when `r` is not prime" by: "What we did not find in print is the proof above and the quaternionic case. For `r` a prime power that is not a prime, and for one expectation value and one continuous function at every `r`, a proof is written in `bk-rstates` and not yet reviewed."
+- In the list of open questions: "Two continuous costs with exactly `r` pure states: open when `r` is not a prime power; the first case is `r = 6`, where seven are enough."
+
+`dictionary.tex`: proposed entries stand at the end of `bk-vertices` (support function, oval) and of `bk-pairing`.
+
+## Reviews and delegates
+
+- `bk-vertices`: written by an Opus delegate, reviewed by a fresh Opus (`reviews/bk-vertices.md`).
+- `bk-pairing`: written by an Opus delegate.
+- `bk-twocosts`: written by the orchestrator, reviewer GPT-6.2 Sol. Running at this landing.
