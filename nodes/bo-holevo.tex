@@ -1,5 +1,5 @@
-\nodehead{bo-holevo}{The best signals at a fixed average input}{draft (not yet reviewed)}
-  {\texttt{rf-duality}, Statements~1, 3 and 5; \texttt{rf-continuity} (first statement);
+\nodehead{bo-holevo}{The best signals at a fixed average input}{draft}
+  {\texttt{rf-duality}, Statements~1, 3, 5 and~6; \texttt{rf-continuity} (first statement);
    \texttt{bo-schur}, Statement~2; \texttt{bo-formation}, Statement (Eq.~\eqref{eq:bof-limit});
    \texttt{bo-rate}, Statement ``Finite bounds at every state''; \texttt{rb-formation}, Statement~1 (example).
    Input \texttt{in-msw}: Matsumoto--Shimono--Winter (arXiv:quant-ph/0206148v4), Theorem~1, Eq.~(7), and its proof}
@@ -54,7 +54,9 @@ $\langle1\rangle1$.
 \begin{statement}[2. The same number as a limit of ground energies]
 Under \usehyp{H1}--\usehyp{H2}, let $L_N^S(\hat\rho)$ be the dictionary's Schur level: the least mean yield $\Tr(M_N\Gamma)$
 of $N$ bosons, each a whole pair $AB$ with orbitals in $J(\supp\rho)$, at one-particle state $\hat\rho$; the receiver reads the
-permutation type of the $N$ halves in $A$. Then for every $N\ge1$
+permutation type of the $N$ halves in $A$. (The type says how the $N$ halves behave when they are permuted: for a qubit $A$ it is their total spin. The yield is
+$1/N$ times $\log_2$ of the dimension of the space on which the permutations of that type act. For one pure state in all
+$N$ pairs, a \emph{condensate}, it is at most the entropy and tends to it: \texttt{bo-schur}, Statement~1.) Then for every $N\ge1$
 \begin{equation}\label{eq:boh-level}
  \chi_{\mathcal T}(\rho)\ \le\ S(\mathcal T(\rho))-L_N^S(\hat\rho)\ \le\ \chi_{\mathcal T}(\rho)+\varepsilon_N,
  \qquad \chi_{\mathcal T}(\rho)=S(\mathcal T(\rho))-\lim_{N\to\infty}L_N^S(\hat\rho),
@@ -83,12 +85,12 @@ maxima exist: $\chi_{\mathcal T}$ is continuous (see below), and the middle term
 \paragraph{When the average input has less than full rank.} Nothing in the statements changes, because every object lives on
 $\supp\rho$: signals outside it are excluded by the average, and the orbitals fill $J(\supp\rho)$, not all of $J(H)$. For a
 pure $\rho$ only one signal is allowed, $\EF(\hat\rho)=S(\mathcal T(\rho))$ and $\chi_{\mathcal T}(\rho)=0$. The bosons then have
-one feasible state, the condensate, and \eqref{eq:boh-level} still exceeds $0$ at finite $N$ by the amount by which its yield falls short
-of its entropy. $\chi_{\mathcal T}$ is continuous also where the rank drops, since $S$ is and $\EF$ is
-(\texttt{rf-continuity}). What can fail at such a $\rho$ is the certificate. By \texttt{rf-duality}, Statement~3,
-$\chi_{\mathcal T}(\rho)=\min_H\{S(\mathcal T(\rho))-\Tr(H\rho)\}$ over Hermitian $H$ on $\supp\rho$ with
-$\Tr(HP)\le S(\mathcal T(P))$ for its rays. With $H$ on a larger space the infimum is the same but need not be attained
-(\texttt{rf-duality}, Statement~6).
+one feasible state, the condensate, and the bound in \eqref{eq:boh-level} exceeds $0$ at finite $N$ by the amount by which its yield falls short of its
+entropy (nothing, if the output is pure). $\chi_{\mathcal T}$ is continuous also where the rank drops, since $S$ is and $\EF$ is
+(\texttt{rf-continuity}). At such a $\rho$ the certificate needs care. By \texttt{rf-duality}, Statement~3, $\chi_{\mathcal T}(\rho)=\min_W\{S(\mathcal T(\rho))-\Tr(W\rho)\}$ over Hermitian
+$W$ on $\supp\rho$ with $\Tr(WP)\le S(\mathcal T(P))$ for its rays. With $W$ on a larger space the infimum is the same
+(\texttt{rf-duality}, Statement~6). That statement shows by an example that it need not be attained for a general
+continuous cost. Whether it can fail to be attained for an output entropy was not examined.
 
 \paragraph{The smallest example, on the circle.} Let $H=\C^2$ and $J\ket i=\ket i_A\ket i_B$, with image
 $\operatorname{span}\{\ket{00},\ket{11}\}$. The environment copies the bit, and $\mathcal T$ deletes the off-diagonal entries
@@ -101,9 +103,10 @@ attained by the two ends of the horizontal chord through $m=z+\ii x$. At the cen
 gets through. On the rim nothing does. At $z=0$, $x=\tfrac12$ the value is
 $1-F(\tfrac12)=0.6454210973$ bits. The levels at $N=3,8,64,512$ give the upper bounds
 $0.96816950$, $0.86023114$, $0.70095120$, $0.65543799$; at $N=3$ this is one minus the closed form in the opening of
-\texttt{bo-formation}. At the pure input $x=1$, where $\chi_{\mathcal T}=0$, the bound at $N=3$ is still $\tfrac56$.
+\texttt{bo-formation}. On the circle the excess over $\chi_{\mathcal T}(\rho)$ is at most $N^{-1}\log_2\big((j_*+1)(N+1-j_*)\big)$,
+$j_*=\lfloor N/2\rfloor$ (\texttt{rb-formation}, Statement~3), which is smaller than $\varepsilon_N$. At the pure input $x=1$, where $\chi_{\mathcal T}=0$, the bound at $N=3$ is still $\tfrac56$.
 
-\paragraph{Check (numerical).} \texttt{test/bo-holevo/check\_bo-holevo.py} (command in its header, ten seconds) writes
+\paragraph{Check (numerical).} \texttt{test/bo-holevo/check\_bo-holevo.py} (command in its header, about ten seconds) writes
 \texttt{runs/bo-holevo/check.txt}, the source of the numbers above. For $18$ random channels from $\C^3$ to $\C^2$ with two-dimensional
 environment and average inputs of rank $1$, $2$, $3$, a direct search over pure ensembles agrees with
 \eqref{eq:boh-identity}, $\EF$ from Wootters' formula, to $2\cdot10^{-8}$; no random ensemble of mixed signals exceeds it by
@@ -115,12 +118,12 @@ Matsumoto, Shimono and Winter's Theorem~1, Eq.~(7), is the maximum of \eqref{eq:
 average is the last sentence of its proof, and is not displayed there. Shirokov (arXiv:quant-ph/0411091v1), Eqs.~(3), (5) and~(6), displays it
 with the convex hull of the output entropy in place of $\EF$, and notes that it is continuous and concave in finite
 dimension. With a purification of $\hat\rho$ on a reference $R$, \eqref{eq:boh-identity} is also Koashi and Winter's identity
-(\texttt{sh-reference}, ``The finite-block identity'', one copy): $\chi_{\mathcal T}(\rho)=J(A|R)$, the most that a measurement on $R$ can tell about the output. Statement~2
+(\texttt{sh-reference}, ``The finite-block identity'', one copy): $\chi_{\mathcal T}(\rho)=J(A|R)$ (the dictionary's $J$, not the isometry), the most that a measurement on $R$ can tell about the output. Statement~2
 is a substitution; it was not looked for in the literature.
 
 $\chi^*(\mathcal T)$ is the capacity for \emph{product} signals. The classical capacity is
-$\lim_n\chi^*(\mathcal T^{\otimes n})/n$ (Matsumoto--Shimono--Winter, \S2, the display after Eq.~(2), citing Holevo and
-Schumacher--Westmoreland; those papers were not read). It needs a second limit, over the number $n$ of channel uses. Here
+$\lim_n\chi^*(\mathcal T^{\otimes n})/n$ (Matsumoto--Shimono--Winter, \S2: Eq.~(1) for product signals, citing Holevo and Schumacher--Westmoreland, which were not
+read, and the display after Eq.~(2) for the limit). It needs a second limit, over the number $n$ of channel uses. Here
 $\varepsilon_N$ is useless at fixed $N$ as $n$ grows, because the dimensions in it are then $d_A^n$ and $d_B^n$. Nothing here
 says what a code or a decoder does to the bosons: they only carry the optimisation over signals.
 \end{remark}

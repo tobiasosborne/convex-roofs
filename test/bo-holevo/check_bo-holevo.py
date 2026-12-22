@@ -15,7 +15,7 @@ Everything is floating point: numerical, not certified.  Seed 20261222.
 
 Command (from the repository root):
   nice -n 10 bin/light -- .venv/bin/python -B test/bo-holevo/check_bo-holevo.py [--write]
-Prints; with --write also writes runs/bo-holevo/check.txt.  Runtime: about a minute or less.
+Prints; with --write also writes runs/bo-holevo/check.txt.  Runtime: about ten seconds.
 """
 import argparse
 import subprocess
