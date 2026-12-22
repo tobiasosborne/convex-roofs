@@ -35,10 +35,11 @@ All delegates: Claude Opus 5.6 through `delegate_task`, shared checkout.
 | 09:55 | review `qb-bosons` r1 | high | ACCEPT; the node stays draft (new proofs of the day by the same model); nine minors | minors applied; draft; 10:04 |
 | 09:56 | review `sh-series` r2 (final; same reviewer) | high | ACCEPT; two minors applied | accepted 10:00 |
 | 09:57 | review `al-noise` r2 (final; fresh reviewer) | high | ACCEPT; five minors applied; form (c) of Statement 4 and two rows marked † | accepted 10:07 |
-| 10:00 | review `mc-free`, both parts, last round (the Part 2 reviewer) | high | running | |
+| 10:00 | review `mc-free`, both parts, last round (the Part 2 reviewer) | high | ACCEPT; node stays draft; seven minors | minors sent to the author; 10:15 |
 | 10:04 | review `bo-locc` r2 (final; same reviewer) | high | ACCEPT except three passages, marked † | accepted 10:07 |
 | 10:06 | review `qb-cooling` r1 (fresh reviewer; stays draft) | high | FIX NEEDED, three majors, no statement false | sent to the author; 10:13 |
 | 10:08 | author: `an-smoothed-ef` (formation at the maximally mixed state, smoothed) | high | running | |
-| 10:08 | reader: the five unread `in-*` rows and `in-prior` | high | running | |
+| 10:08 | reader: the five unread `in-*` rows and `in-prior` | high | all five become inputs; two index entries corrected; 16 links repaired | landed 10:14 |
 | 10:11 | review `an-ldp` r1 (fresh reviewer; stays draft) | high | running | |
 | 10:13 | author: `qb-cooling`, revision after r1 (same worker) | high | running | |
+| 10:15 | author: `mc-free`, minors of the last round (same worker) | high | running | |

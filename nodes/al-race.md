@@ -119,7 +119,7 @@ only (another `f` needs its own `R`).
 *What we do not take from the source.* CAF's explicit formula, Eq. (12), is stated there as
 proved only for `m = 2, 3` ("we have strong evidence for its correctness for arbitrary m"), and
 the reduction `R = R_{1,m−1}` of Terhal and Vollbrecht (PRL 85, 2625 (2000), Lemma 2;
-`refs/terhal-2000-isotropic-quant-ph-0005062`) rests for `d = 3` on an unpublished proof (their
+`refs/terhal-2000-eof-isotropic-quant-ph-0005062`) rests for `d = 3` on an unpublished proof (their
 note [8]). We use neither. We take from Terhal–Vollbrecht only the Lagrange argument after
 Lemma 1 (Eqs. (13)–(16)): a minimiser has its nonzero entries in at most two values, solving a
 quadratic, Eq. (16). We take the minimum over *all* two-value candidates (every multiplicity

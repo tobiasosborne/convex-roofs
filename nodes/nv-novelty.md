@@ -533,7 +533,7 @@ Each folder holds `paper.pdf`, `paper.txt` (`pdftotext -layout`) and `abstract.t
 - `shirokov-2022-continuity-composite-2201.11477`
 - `shirokov-2024-average-output-entropy-2404.07978`
 - `shirokov-2026-moreau-yosida-eof-2609.30246`
-- `christandl-2006-one-and-a-half-finetti-quant-ph-0602130`
+- `christandl-2006-one-and-a-half-definetti-quant-ph-0602130`
 - `friesecke-2013-n-density-representability-1304.0679`
 - `lewin-2017-levy-lieb-semiclassical-1706.02199`
 - `hayashi-2002-concentration-exponents-quant-ph-0206097`
