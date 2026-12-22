@@ -24,7 +24,7 @@ in print and where.
 [`session/`](session/README.md). The session is the direction. It is not a result. What is
 established is what [`dag.md`](dag.md) marks `accepted`: a statement with a written proof or a
 tested code node that a second model, from another provider where possible, has reviewed. Nothing
-here has been refereed by a person. Counted from the status cells of `dag.md`: 60 `accepted`, 16 `draft`, 22 `open`, 15 `input`, 9 merged into other rows, and two others (`rb-numerics`, code, `done`; `sy-dh`, both candidates decided and the wish open).
+here has been refereed by a person. Counted from the status cells of `dag.md`: 61 `accepted`, 15 `draft`, 22 `open`, 15 `input`, 9 merged into other rows, and two others (`rb-numerics`, code, `done`; `sy-dh`, both candidates decided and the wish open).
 
 - **The rebit (one real qubit) is finished.** Pure states are a circle, states a disc, and the
   roof is the lower hull of a curve drawn over the circle. Twelve accepted nodes (`nodes/rb-*.md`),
@@ -36,14 +36,15 @@ here has been refereed by a person. Counted from the status cells of `dag.md`: 6
   nodes. It is a draft: only the model that wrote it has read it.
 - **The qubit** (pure states a sphere, states a ball): four nodes accepted; `qb-bosons`, `qb-hull` and `qb-cooling` are
   complete drafts, read so far only by the model that wrote them.
-- **The algorithm** (`nodes/al-*`): nine accepted nodes and one draft, `al-race`. Intervals for the
+- **The algorithm** (`nodes/al-*`): ten accepted nodes. Intervals for the
   entanglement of formation at local dimension 20 are validated in double precision, not
   certified; for a generic full-rank state the interval is still wide.
 - **Many copies as a lattice** (`nodes/mc-*.md`): eight accepted nodes and one draft.
 - **Reviews by one provider.** In wave 7 (2026-12-22, [`waves/wave-07.md`](waves/wave-07.md)) every worker and
   reviewer was Claude Opus 5.6, so nodes written by Opus 5.5 and accepted that day have a reviewer of the
   author's provider. Their rows in `dag.md` say so.
-- **Reports:** [`waves/wave-06-report.md`](waves/wave-06-report.md) (many copies),
+- **Reports:** [`waves/wave-07-report.md`](waves/wave-07-report.md) (22 December 2026),
+  [`waves/wave-06-report.md`](waves/wave-06-report.md) (many copies),
   [`waves/algorithm-01-report.md`](waves/algorithm-01-report.md) (the algorithm),
   [`waves/wave-05-report.md`](waves/wave-05-report.md) (the qubit, paused 2026-12-09).
 

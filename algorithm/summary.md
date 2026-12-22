@@ -141,8 +141,8 @@ The first five are in [al-lower]{.node}, **accepted**; the last is [al-copies]{.
 - **Cold thermal states** are gold.
 
 The lab's own suite of 31 inputs at this size, raced with every bound on a fixed time budget, has
-19 gold, 6 silver and 6 wide, and no bound of any member above an upper end or on the wrong side
-of a known value ([al-race]{.node}, not yet reviewed).
+20 gold, 5 silver and 6 wide, and no bound of any member above an upper end or on the wrong side
+of a known value ([al-race]{.node}).
 
 ![How far the intervals reach at local dimension 20: the width as a share of the upper end, with the gold line at 2 % and the silver line at 10 %. Left: random states by rank; filled points are from an accepted node. Right: 1, 2, 3, 4 and 8 pure states with white noise.](figures/frontier.svg){#fig-frontier}
 
@@ -224,7 +224,9 @@ two rounds: preparations and fields rebuilt with separate code and attacked with
 thermal rows at 0.90 and 0.50 rest on one formula that so far only the model that wrote it has read;
 without it the row at 0.90 is silver, not gold.
 
-**Under review.** [al-race]{.node}.
+[al-race]{.node}, two rounds: no interval found wrong. Both ends of the 25 gold and silver rows at local dimension 20 are stored and can be
+recomputed without a search. Without the bounds of [al-copies]{.node} the counts there are 17 gold and 20 silver or better of 31. The graded rows
+at the smaller sizes are not stored.
 
 **Arithmetic.** Interval ends are validated in double precision, rounded outward under a stated
 model of rounding error. That is not interval arithmetic throughout.

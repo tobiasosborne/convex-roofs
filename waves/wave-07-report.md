@@ -1,7 +1,7 @@
 # Wave 7: report
 
 22 December 2026. Orchestrator: Claude Opus 5.6. Brief: [`wave-07.md`](wave-07.md); dispatch log:
-[`wave-07-tasks/LOG.md`](wave-07-tasks/LOG.md). State of this text: 10:38, with work still running.
+[`wave-07-tasks/LOG.md`](wave-07-tasks/LOG.md). State of this text: 11:20, all work landed, nothing running.
 
 ## What the wave was
 
@@ -30,6 +30,7 @@ as "not yet accepted", or it was left out and stands as a proposal in the review
 | `al-copies` | r3 | – |
 | `bo-locc` | r1, r2 | † Statement 5 on a support, the exact example at `N = 3`, the circle; Statement 7, in the review |
 | `al-noise` | r2 | † form (c) of Statement 4 and the two thermal rows that rest on it |
+| `al-race` | r1, r2 | ‡ (the sign † was taken) six short passages, on none of which alone a grade rests; two of them are the reviewer's own text |
 
 ## Drafts with new proofs, for a reader of another provider
 
@@ -54,7 +55,7 @@ All were written by Opus 5.6 and read by another instance of it. None is accepte
 
 1. **A second provider for the drafts above and the marked passages in accepted nodes.** This is the largest debt of the wave. The
    order I would read them in: `fd-field`, `qb-hull` †, `qb-cooling` Statement 3, `an-ldp` Statement 2, `an-smoothed-ef`, `bo-locc` †,
-   `al-noise` †, `bo-sectors`, `qb-bosons`, `mc-free`, then `bo-twoqubit`, `bo-omega` and the two dictionary nodes.
+   `al-noise` †, `al-race` ‡ (the circle and the shorter proof of bound 12 first), `bo-sectors`, `qb-bosons`, `mc-free`, then `bo-twoqubit`, `bo-omega` and the two dictionary nodes.
 2. **`fd-field`, the form of the statement.** The reviewer would show only the simple constant `(1+1/√2)(r−1)k/N` and move the
    finer `ξ_{N,k}` to a remark. Not done; it is a question of taste in the headline theorem.
 3. **A prior result we had missed.** Jeronimo, Wu and Xu (arXiv:2608.02590), Theorem 4.1, bound the `k`-particle state of `N` bosons
@@ -73,6 +74,10 @@ All were written by Opus 5.6 and read by another instance of it. None is accepte
 8. **`al-noise`.** A rescaled search step would raise the lower end at ground weight 0.90 by about 0.0086 bit.
 9. **The session's table did not survive in six places** (`bo-dictionary`, last paragraph). The operation on bosons that row 11(b) used
    to ask for cannot exist exactly; an approximate version is open.
+
+10. **`al-race`.** The graded rows at `d = 3, 5, 10` have no stored certificates, and rank 16 at 5 copies has no second implementation.
+11. **Not started for lack of quota:** `bo-doublet`, the qubit documents (`qubit/summary.md`, `qb-table`), a new review of `co-level`, the
+    update of `nv-novelty`. **Not rebuilt:** the typeset documents in `print/out/`, which are older than this wave. Nothing was published.
 
 ## Machine
 

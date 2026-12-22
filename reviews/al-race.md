@@ -1,3 +1,94 @@
+# Review of al-race — round 2 (final)
+Reviewer: Claude Opus 5.6 (same family as the author of the revision; also the reviewer of round 1)
+Verdict: ACCEPT, with the seven repairs below (all minor, word for word; none needs another look)
+
+No statement is false and no interval I checked is wrong. All five majors of round 1 are repaired. The changed grade
+(`werner_pert-d20-e0.1`, gold) is confirmed at both ends by my own code. Line numbers refer to commit `1bee6df`.
+
+**Not independent.** I wrote two of the new passages myself in round 1: the circle paragraph and the shorter proof of bound 12.
+My "right" on those two is an author's recheck. They need a reader from another provider most.
+
+## Blockers
+None.
+
+## Major issues
+None. The five of round 1:
+
+1. *Replay*: repaired. Both ends of the 25 graded rows at `d = 20` are stored; the node says that nothing is stored for the other rows. The orchestrator ran the replay; I decoded one file with my own code.
+2. *Numbers against the records*: repaired. The new figures I looked up agree with `checks.jsonl`, `rank16.jsonl`, `prover-cmp.jsonl` and `race-check-d3.jsonl`.
+3. *What the counts rest on*: repaired. Dependency, columns and names are there.
+4. *Code*: repaired. `caf` refuses a small `m`; every handler in `race.py` records its error.
+5. *Circle, natural form, terms*: repaired.
+
+**The three points where the author says I was wrong: right on all three.**
+- *Largest allowance on `U`.* `upper-rows.jsonl` has `3.32·10⁻⁴` and `3.07·10⁻⁴` on `random-d20-r400`. I had looked only at `upper.jsonl` (`1.04·10⁻⁴`). The next largest is `1.09·10⁻⁴`, so the node's sentence is right.
+- *Bounds 1, 2, 4 and 6 belong to the single inequality.* Yes, by the fields given; checked by hand below. My list was too short.
+- *Rank-32 figures.* `runs/al-copies/retuned.json` has 1.88240 and 1.87724 as the values *before* the retune, 2.07346 and 2.07001 after. The conclusion is unchanged: the cubic gives 2.375 on that draw.
+
+## Minor issues and nits
+
+**R1. The sweep table contradicts the scoreboard.** Line 1092 still has `werner_pert`, `0.1`: 0.3772, gap 0.0556, *silver*; the scoreboard has 0.3705, 0.0489, *gold*.
+The table is generated from the older `sweep.jsonl`. Insert after line 1095 (`<!-- /TABLES:sweep -->`), followed by an empty line:
+
+> This table is the sweep as it was run, before the first review. At `ε = 0.1` the ensembles were solved again since: `U` is now
+> 0.3705 for the Werner state (gap 0.0489, gold) and 1.7605 for the isotropic one (gap 0.0541, silver). The scoreboard has these values.
+
+**R2. The minimum is over the support.** For bounds 1, 4, 7, 10 and 11 the minimum is known only over pure states in the support of `ρ`; `log₂ ρ` is not even
+defined outside it. This is enough, since every ensemble of `ρ` lives there. Line 1300: "min over pure ψ of" → "min over pure ψ in the support of ρ of". Line 1302: replace by
+
+> with different fields `W` and different ways to bound the minimum from below. Every ensemble of `ρ` consists of vectors in its support, so
+> the minimum is needed only there. Bounds 2, 3, 6, 8, 9 and 12 hold for every pure `ψ` when their fields are defined on the whole space.
+
+**R3. The field of bound 6 covers projections only**, but bound 6 includes the filter. Line 1309, first two cells:
+"`Σ P_kl W_kl P_kl` over the outcomes" → "`Σ K†W_K K` over the outcomes, `K` the local operator of the outcome (a projection for blocks)"; last cell: "the fields `W_kl` of the blocks" → "the fields `W_K` of the outcomes, each with minimum at least 0".
+
+**R4. The new step in `caf` is only in the code.** Line 1158, after "and refuses it otherwise.", add:
+
+> The state is then projected onto the `m` leading eigenvectors of that reduced state. If `t` is the weight cut off, half the trace distance
+> to the projected, renormalised state is at most `√t`, and Winter's bound for `√t` is subtracted.
+
+**R5. Evidence in an untracked file.** Line 1293 cites `scratch/al-race-r2/fields.py`. Copy that file to `runs/al-race/fields.py` and change the path there.
+Without this, the loss of evidence of round 1 is repeated.
+
+**R6. `algorithm/summary.md`, lines 143–145, is out of date.** Replace "19 gold, 6 silver and 6 wide" by "20 gold, 5 silver and 6 wide", and
+"([al-race]{.node}, not yet reviewed)" by "([al-race]{.node})". `README.md` line 39 and `summary/summary.tex` lines 506 and 717 call the node a draft; they follow the change of status.
+
+**R7. One nit in `caf`.** `m` is checked only when it is below `min(d_A, d_B)`, so `m = 4.5` at `d = 3` is not refused by name. Harmless: a larger `m` can only weaken the bound. Optional.
+
+## The new mathematics, for the mark †
+
+| Lines | Passage | Verdict |
+|---|---|---|
+| 241–244 | Bound 1 by concavity of `S(ρ) − S(ρ_A)` (rewritten in this revision) | Right. It equals `−S(ψ)` on pure states; concavity then gives `Σ p_i S(ψ_i) ≥ S(ρ_A) − S(ρ)`. |
+| 384–391 | The constant `dη/(e ln 2)` in bound 7 | Right. `y log₂(η/y)` is largest at `y = η/e`, with value `η/(e ln 2)`, and at most `d` eigenvalues contribute. `F_η` has degree one, so the factor `\|δ\|²` comes out. In `chart.py` `e₀` is the minimum over all live boxes, which cover every ray, so its use is not circular. |
+| 1157–1160, text R4; `bounds.py` 115–133 | `_cut_local_rank` | Right. On a purification the squared overlap with the projected, renormalised state is `1 − t`, so half the trace distance is at most `√t`. The projected state has local rank at most `m`, so `co R_m` applies. The allowance for `t` is in the code. 60 embedded two-qubit states: never above Wootters' value. |
+| 1278–1294 | On the circle | Right. `λ = 1 + 2√(p(1−p)) = 1 + \|x\|` gives the roof; the tangent has a finite slope for `\|x\| < 1`; my grid gives 0.20175 for the largest loss of bound 1. (My own text of round 1, edited.) |
+| 1296–1316 | The table of fields | Right with R2 and R3. *Bound 1*: `S(ψ) − ⟨W⟩ = D(ψ‖ρ) − D(ψ_A‖ρ_A) ≥ 0`, and `tr Wρ = S(ρ_A) − S(ρ)`. *Bound 2*: `⟨ψ\|Z^Γ\|ψ⟩ = tr(Zψ^Γ) ≤ (Σ√μ_i)²` and `s ≥ 0`. *Bound 4*: immediate. *Bound 6*: `S(ψ) ≥ Σ q_K S(ψ_K) ≥ Σ⟨ψ\|K†W_K K\|ψ⟩`. |
+| 1318–1322 | Shorter proof of bound 12 | Right. `\|U_ik V_ik\| ≤ (\|U_ik\|² + \|V_ik\|²)/2`; the square of a nonnegative linear form is convex in `D`; such a matrix is a mixture of permutations; a permutation relabels `q`, so the bound is also attained. (My own proof of round 1.) |
+
+Everything here was read by Opus 5.6 only, as author and as reviewer.
+
+## Sentences that claim more than the records show
+One: the sweep table (R1). "No violations" and "not a second implementation" are stated as the records allow. The comparison with
+the prover's reference (lines 552–566) agrees with `prover-cmp.jsonl`: largest ratio 1.016 on 59 instances, 1.13 on 20, larger on the four named.
+I found no other in the changed text.
+
+## Checked
+`nice -n 10 bin/light -- .venv/bin/python -B scratch/review-al-race/r2.py`. Only `suite.build` (the state) is the author's; decoder, frame, mean, cost, overlap, `ε₂` and Winter's bound are mine.
+
+| `werner_pert-d20-e0.1` | Mine | Node |
+|---|---|---|
+| `U`: 801 atoms, mean off by `7·10⁻¹⁵` in trace norm, cost 0.3704686, with Winter's allowance | 0.370481 | 0.37048 |
+| `L`: overlap `−0.469432` in the stored frame, made exactly unitary first | 0.321524 | 0.32152 |
+| Gap, limit 0.05 | 0.048956 | 0.0489 |
+
+The margin of 0.001 bit is far above every rounding here. The grade is gold.
+
+**Not checked in this round.** The other 24 stored files with my own decoder; the new `L` of random rank 8 and 16 (3.3700, 3.0808), which raise ends that keep their grade; the tests, the replay and the tables, which the orchestrator ran.
+Rank 16 at 5 copies, on which its silver grade rests, still has no second implementation. What round 1 lists as not checked stays so, apart from the comparison with the prover's reference.
+
+---
+
 # Review of al-race — round 1
 Reviewer: Claude Opus 5.6 (the author is Opus 5.5: same family)
 Verdict: FIX NEEDED

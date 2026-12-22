@@ -81,11 +81,11 @@ from a different provider. In wave~7 (22 December 2026) every worker and reviewe
 the user's decision, so for the nodes accepted that day and written by Opus~5.5 the reviewer is of the
 author's provider; the rows say so.
 
-On 22 December 2026 \texttt{dag.md} has, counted by status cells, 60
-\texttt{accepted} rows, 16 \texttt{draft}, 22 \texttt{open}, 15 \texttt{input}, 9 merged into other
+On 22 December 2026 \texttt{dag.md} has, counted by status cells, 61
+\texttt{accepted} rows, 15 \texttt{draft}, 22 \texttt{open}, 15 \texttt{input}, 9 merged into other
 rows, and two others (\texttt{rb-numerics}, code, \texttt{done}; \texttt{sy-dh}, both candidates
-decided and the wish open). The 60 accepted nodes are 27 of the general case (\texttt{fd-}, \texttt{rf-}, \texttt{bo-}, \texttt{sh-},
-\texttt{sy-}, \texttt{an-}), 9 of the algorithm (\texttt{al-}), 12 of the rebit (\texttt{rb-}), 4 of
+decided and the wish open). The 61 accepted nodes are 27 of the general case (\texttt{fd-}, \texttt{rf-}, \texttt{bo-}, \texttt{sh-},
+\texttt{sy-}, \texttt{an-}), 10 of the algorithm (\texttt{al-}), 12 of the rebit (\texttt{rb-}), 4 of
 the qubit (\texttt{qb-}) and 8 of many copies (\texttt{mc-}). One of the drafts, \texttt{sh-rates}, was
 rejected in its second round and restated as \texttt{sh-rates-2}, which is accepted. Nothing has been refereed by a person.
 
@@ -246,6 +246,9 @@ with 1, 5 and 20 per cent white noise. They are validated in double precision, n
 \item \texttt{al-noise}. States with a few dominant components and a noisy remainder, priced on the whole space at $d=20$. One
 random pure signal is gold with up to 20 per cent white or local noise, two components at 1 per cent. For the one random thermal state tried, the
 row at ground weight $0.90$ rests on a formula marked in the node as not yet accepted. Again double precision, one draw per row.
+\item \texttt{al-race}. All lower bounds of the strand run against each other on a fixed suite of states. At $d=20$ the interval is at most $0.05$ bit
+or 2 per cent wide for 20 of 31 states, and at most $0.2$ bit or 10 per cent for 25; without the bounds of \texttt{al-copies} these numbers are 17 and 20.
+The ends of the 25 are stored and can be recomputed. Double precision again. Some passages, on none of which alone a grade rests, are marked as not yet accepted.
 \end{itemize}
 
 \subsection*{Wave 5: verdicts on the wave-3 drafts}
@@ -256,10 +259,11 @@ equal to the cost on pure states that, in the touching sense, bends down in no d
 in at least one, in the interior of every face of rank at least two. For $d\ge3$ the full-rank states
 alone do not determine it; for a qubit they do. On the circle this is \texttt{rb-analysis},
 Statement~1.
-\item \texttt{bo-limits} (vital; Opus, reviewed by Astra in two rounds): the entanglement cost is
-$\lim_n\frac1n\lim_N L_N^S(\rho^{\otimes n})$, but read at a fixed number of bosons the Schur yield per
+\item \texttt{bo-limits} (vital; Opus, reviewed by Astra in two rounds): the entanglement cost
+is \linebreak[3]$\lim_n\frac1n\lim_N L_N^S(\rho^{\otimes n})$, but read at a fixed number of bosons the Schur yield per
 copy goes to zero; to recover the cost the bosons must be exponentially many in the number of copies.
-For entangled inputs the least workable exponent lies between $2E_C$ and $\log_2r+2\log_2\min(r_A,r_B)$;
+For entangled inputs the least workable exponent lies between $2E_C$ and
+$\log_2r+2\log_2\min(r_A,r_B)$;
 when $E_C=0$ every choice works. On the circle (real states on span$\{00,11\}$) about $4^n$ bosons
 suffice. Whether $2E_C$ is the exact exponent for mixed inputs is open.
 \item The sharpening of \texttt{bo-lastparticle} (Astra, reviewed by Opus): keeping the last particle,
@@ -503,7 +507,7 @@ table ``Nine matched draws''). The intervals are validated in double precision u
 rounding model, with code shared between search and replay; no independent checker exists, so
 they are numerical, not certified in the sense of rule~6 of \texttt{CLAUDE.md}.
 \end{itemize}
-\texttt{al-copies} and \texttt{al-noise} were accepted in wave~7 (above). Draft, not accepted: \texttt{al-race}. The algorithm's lower end has the
+\texttt{al-copies}, \texttt{al-noise} and \texttt{al-race} were accepted in wave~7 (above). The algorithm's lower end has the
 architecture of T\'oth, Moroder and G\"uhne (2015) and van Cleemput, G\"uhne and Rico (2026): a
 polynomial under the cost, priced on symmetric copies with the marginal fixed (``What is already
 known'').
@@ -714,7 +718,7 @@ bosonic--Shannon dictionary (\texttt{bo-dictionary}, a draft).
 
 \paragraph{The algorithm.} A proved interval of width within the user's ``gold'' standard for a
 generic full-rank state at $d=20$: the interval of \texttt{al-fast} above is far wider, and neither
-end is converged. Fast certification at rank in the hundreds (\texttt{al-simplex}); the draft \texttt{al-race}; an independent checker for the
+end is converged. Fast certification at rank in the hundreds (\texttt{al-simplex}); an independent checker for the
 validated intervals.
 
 \paragraph{Many copies.} Whether the flat state on a Haar-random support binds, that is whether

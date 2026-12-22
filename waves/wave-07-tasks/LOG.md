@@ -58,4 +58,4 @@ All delegates: Claude Opus 5.6 through `delegate_task`, shared checkout.
 | 10:47 | review `bo-twoqubit` and `bo-omega` r1 (fresh reviewer; stay drafts) | high | bo-twoqubit FIX NEEDED, two majors of wording and credit, no formula wrong; bo-omega ACCEPT; all repairs were exact texts and are applied | stay drafts; 10:51 |
 | 10:48 | review `bo-sectors` r1 (fresh reviewer; stays draft) | high | ACCEPT, ten minors, all applied; a shorter formula for the mean entropy, now also tested exactly | stays draft; 10:53 |
 | 10:54 | reading: prior work for the drafts of the day → `explore/prior-art/wave-07.md` | high | no central statement found in print; Rhie credited for the example in qb-hull; Sedykh 2003 and Hwang 1980 not obtained; 12 sources filed | texts applied; 11:00 |
-| 11:13 | review `al-race` r2 (same reviewer, final) | high | running | |
+| 11:13 | review `al-race` r2 (same reviewer, final) | high | ACCEPT; six minor repairs applied word for word, one optional not done; the changed grade confirmed with own code | accepted, passages marked ‡; 11:16 |

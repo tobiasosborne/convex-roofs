@@ -1,13 +1,19 @@
 ---
 id: "al-race"
 title: "Lower bounds for the entanglement of formation, raced"
-status: "draft"
+status: "accepted"
 depends: "[al-simplex]{.node}, [al-fast]{.node}, [al-lower]{.node}, [al-copies]{.node}, [rf-continuity]{.node}"
 source: "nodes/al-race.md"
 ---
 
 Numbers are *validated in double precision* (see "The rounding rule"), not certified. Lower ends are
 displayed rounded down, upper ends rounded up. The history of this file is at its end.
+
+*Status.* Accepted on 2026-12-22 after two rounds of review (`reviews/al-race.md`), except the passages marked ‡. Those were written on
+that day by Claude Opus 5.6, and no other model has read them: the argument for bound 1 in its present wording, the written
+argument for the smaller constant in bound 7, the projection in `caf`, the section on the circle, the table of fields and the shorter proof of
+bound 12. No grade rests on them alone. Bound 1 is a known inequality, and an earlier version of this file had another proof of it. The step in bound 7 was in the
+code since 2026-12-10 and gives the rank-2 rows; both reviews checked it. The race never uses the projection in `caf`.
 
 ## Statement
 
@@ -238,7 +244,7 @@ and its cost at `d = 20`.)
 
 ### 1. Conditional entropy
 
-`E_F(ρ) ≥ max(S(ρ_A) − S(ρ), S(ρ_B) − S(ρ), 0)`. *Proved.* The difference `S(ρ) − S(ρ_A)` (the
+`E_F(ρ) ≥ max(S(ρ_A) − S(ρ), S(ρ_B) − S(ρ), 0)`. *Proved.* ‡ The difference `S(ρ) − S(ρ_A)` (the
 conditional entropy) is a concave function of `ρ`; this is the strong subadditivity of the entropy.
 On a pure state it equals `−S(ψ)`. So for every ensemble `S(ρ) − S(ρ_A) ≥ −Σ p_i S(ψ_i)`. Entropy only.
 Three eigendecompositions.
@@ -381,7 +387,7 @@ continued as a straight line to negative `y`). Then:
 
 So the numerator is at least `[F_η(σ(L(δ))) − tr(W L(δ))] − λ_max(W)₊D²`.
 
-*A smaller constant once something is known.* Steps 3 and 4 drop `F_η(σ(δδ†)) − tr(Wδδ†)`. Suppose
+‡ *A smaller constant once something is known.* Steps 3 and 4 drop `F_η(σ(δδ†)) − tr(Wδδ†)`. Suppose
 `e(W) ≥ e₀` is already proved. For the unit vector `u = δ/|δ|` of the support,
 `S(u) − ⟨u|W|u⟩ ≥ e(W) ≥ e₀`. Also `F_η(σ(uu†)) ≥ S(u) − dη/(e ln 2)`, because `−y log₂ y − φ_η(y) = y log₂(η/y)` for
 `y < η`, which is at most `η/(e ln 2)`, and there are at most `d` eigenvalues (`d` the smaller local dimension). So the
@@ -1094,6 +1100,9 @@ rotated isotropic state (`t = 0.5`, `F ≈ 0.525`) or a rotated Werner state (`�
 
 <!-- /TABLES:sweep -->
 
+This table is the sweep as it was run, before the first review. At `ε = 0.1` the ensembles were solved again since: `U` is now
+0.3705 for the Werner state (gap 0.0489, gold) and 1.7605 for the isotropic one (gap 0.0541, silver). The scoreboard has these values.
+
 ### The screen per class (mean floor over the class instances)
 
 ::: {.compact-table}
@@ -1155,7 +1164,9 @@ rotated isotropic state (`t = 0.5`, `F ≈ 0.525`) or a rotated Werner state (`�
   one and positive to `10⁻¹⁰` (`State` refuses otherwise; tests `test_state_refuses_bad_input`,
   `test_state_refuses_nan_and_bad_dims`).
 - `caf` takes a number `m` of Schmidt probabilities below `min(d_A, d_B)` only if a reduced state has rank at
-  most `m`, and refuses it otherwise. Before the first review it accepted any `m` and could return a false
+  most `m`, and refuses it otherwise. ‡ The state is then projected onto the `m` leading eigenvectors of that reduced state. If `t` is the
+  weight cut off, half the trace distance to the projected, renormalised state is at most `√t`, and Winter's bound for `√t` is subtracted.
+  Before the first review it accepted any `m` and could return a false
   value (0.9049 on a `3 × 3` isotropic state with `E_F ≤ 0.5557`). The race never passed `m`, so no number of
   this node was affected.
 - A member that fails inside the race is recorded with its error (`errors` in the record). The
@@ -1277,7 +1288,7 @@ optimising the log test further (all measured above).
 
 ## On the circle
 
-Take `cos(θ/2)|00⟩ + sin(θ/2)|11⟩`. The states mixed from these form the disc with Bloch vector
+‡ Take `cos(θ/2)|00⟩ + sin(θ/2)|11⟩`. The states mixed from these form the disc with Bloch vector
 `(z, x)`. The cost on the circle is `f(θ) = h₂((1 + cos θ)/2)`, and the roof is
 `E_F = h₂((1 + √(1 − x²))/2)` (`nodes/rb-formation.md`, Statement 1). The race ends at once here:
 
@@ -1290,23 +1301,24 @@ Take `cos(θ/2)|00⟩ + sin(θ/2)|11⟩`. The states mixed from these form the d
 - The upper end is attained by the two points of the circle at the same height `x`.
 
 (Checked on 60 random points of the disc and, for the last number of bound 1, on a grid:
-`scratch/al-race-r2/fields.py`. Bound 2 as coded is below the roof by at most `10⁻⁵`, the step of its envelope.)
+`runs/al-race/fields.py`. Bound 2 as coded is below the roof by at most `10⁻⁵`, the step of its envelope.)
 On this disc the interval closes. The gaps in the tables come from larger systems.
 
 ## Is this the natural form?
 
-Partly. All bounds but one are a single inequality,
+‡ Partly. All bounds but one are a single inequality,
 
-`E_F(ρ) ≥ tr(Wρ) + min over pure ψ of [S(ψ) − ⟨ψ|W|ψ⟩]`,
+`E_F(ρ) ≥ tr(Wρ) + min over pure ψ in the support of ρ of [S(ψ) − ⟨ψ|W|ψ⟩]`,
 
-with different fields `W` and different ways to bound the minimum from below.
+with different fields `W` and different ways to bound the minimum from below. Every ensemble of `ρ` consists of vectors in its support, so
+the minimum is needed only there. Bounds 2, 3, 6, 8, 9 and 12 hold for every pure `ψ` when their fields are defined on the whole space.
 
 | Bound | Field `W` | Why the minimum is known |
 |---|---|---|
 | 1 | `log₂ ρ − log₂ ρ_A ⊗ 1` | at least 0: the relative entropy does not grow when `B` is discarded |
 | 2, 3 | `sZ^Γ − c` with `‖Z‖ ≤ 1` (or the same for `R`), or a rotated swap | at least 0: `(s, c)` is a tangent of the envelope |
 | 4 | a constant | the least entropy in the support |
-| 6 | `Σ P_kl W_kl P_kl` over the outcomes | at least 0, from the fields `W_kl` of the blocks |
+| 6 | `Σ K†W_K K` over the outcomes, `K` the local operator of the outcome (a projection for blocks) | at least 0, from the fields `W_K` of the outcomes, each with minimum at least 0 |
 | 7 | from the upper ensemble | branch and bound on the rays |
 | 8, 9 | `log₂ T` | at least 0, by the test of `T` on product vectors (bound 8 also tries 1, 2 and 3) |
 | 10, 11 | from the upper ensemble, refitted | one eigenvalue on `N` copies |
@@ -1315,7 +1327,7 @@ with different fields `W` and different ways to bound the minimum from below.
 Bound 5, by continuity, stands apart. A better node would state the inequality once and list for each
 member its field and its price. The scoreboard would then belong with the data.
 
-Bound 12 has a shorter proof than two assignment problems. Let `Φ` be the matrix of `φ` in the chosen bases,
+‡ Bound 12 has a shorter proof than two assignment problems. Let `Φ` be the matrix of `φ` in the chosen bases,
 `Φ = U√q V†`, and `D_ik = (|U_ik|² + |V_ik|²)/2`, a matrix with nonnegative entries whose rows and columns sum to one. Then
 `|Σ b_i Φ_ii| ≤ Σ b_i D_ik √q_k` for `b ≥ 0`, and the penalty is `Σ c_i D_ik q_k`. The resulting bound is convex in `D`, so its
 maximum over such matrices is at a permutation, and a permutation only relabels `q`. (The reviewer's proof;
@@ -1341,4 +1353,5 @@ None: every source used was already in `refs/`.
   certificates and ensembles for the gold and silver rows at `d = 20`, and their replay; the option `m` of `caf`
   closed; errors recorded; wrong running times and the `rankone` figure at `d = 3` corrected from the records;
   al-copies among the dependencies; the rank-16 plan at `d = 5, 10`; one grade raised by a better `U` (`werner_pert-d20-e0.1`); the sections on the circle and on the
-  natural form; the scoreboard moved to the front.
+  natural form; the scoreboard moved to the front. Accepted after the second review, whose repairs R1 to R6 are in the text. R7, a refusal of an `m`
+  that is not an integer and lies above the local dimension, is not done; such an `m` only weakens the bound.
