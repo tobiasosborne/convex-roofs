@@ -24,8 +24,9 @@ All delegates: Claude Opus 5.6 through `delegate_task`, shared checkout.
 | 09:44 | author: `qb-hull` (vital; stays draft) | high | running | |
 | 09:46 | review `bo-toeplitz` r2 (final; same reviewer) | high | ACCEPT (final) | accepted; five minors applied; 09:49 |
 | 09:46 | author: `al-copies`, ruling on the synthetic spectra, default run | high | running | |
-| 09:47 | review `al-entropic` r2 (final; same reviewer) | high | running | |
+| 09:47 | review `al-entropic` r2 (final; same reviewer) | high | ACCEPT (final) | accepted; five minors applied, example check added; 09:50 |
 | 09:47 | author: `qb-cooling` (stays draft) | high | running | |
 | 09:49 | author: `sh-series`, revision after r1 | high | running | |
 | 09:49 | author: `mc-free` Part 2, revision after r1 (same worker as Part 1) | high | running | |
 | 09:49 | review `an-curvature` r1 | high | running | |
+| 09:50 | review `an-ldp` r1 | high | running | |

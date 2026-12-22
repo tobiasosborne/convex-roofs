@@ -192,3 +192,98 @@ reach it.
 
 **Not checked.** The qutrit torus example of the attack; a proof of the conjecture; whether there is prior work on
 entropic regularisation under a mean constraint beyond the sources the node cites.
+
+## Round 2
+Reviewer: Claude Opus 5.6 (the round 1 reviewer), on commit `daeb6f4`
+Verdict: ACCEPT, on condition that minor 1 is applied before the status changes
+
+M1 is repaired and both examples are proved on the page. **Statements 1–5 would stand unchanged if both examples were
+deleted**: no statement or proof cites them. Only commentary and closing remarks do.
+
+One sentence is still false as written, and it comes from my own round 1 text (iv), not from the reviser. It sits in the
+closing remark, no statement uses it, and minor 1 gives the replacement, so I count it as minor.
+
+### Minor issues, with replacement text
+
+**1. Closing remark, lines 726–731: "For isolated contacts of one kind the first term is the rate"** is false when the gap
+rises more slowly than quadratically in some direction.
+
+*Counterexample.* `f = (z² − 1/4)² + y⁶` at `(√3/2, 0, 0)`. Its contacts are the four points `(±√3/2, 0, ±1/2)`, which the
+reflections of `x` and `z` carry into each other, and `R_f(ρ) = 0`.
+- The free energy is `(½ + 1/6) τ ln(1/τ) + O(τ) = ⅔ τ ln(1/τ) + O(τ)`.
+- The excess is `¾ τ ln(1/τ) + O(τ)`. The lower bound is that of the two-circle example, because `f` is at least that cost
+  and both roofs are 0. The upper bound uses the same trial law, on which `y⁶ = O(τ^{3/2})`.
+- Numerically, the local slopes at `τ = 10⁻¹¹` are 0.7500 and 0.6667 (`scratch/review-al-entropic/round2.py`, part A).
+
+Replace, from "For isolated contacts of one kind" to "(the two examples after Statement~4).", by:
+```
+For isolated contacts at all of which the gap rises linearly in every direction, or at all of which it
+rises quadratically in every direction, the first term is the rate ($2(r-1)\tau\ln\frac1\tau$ and
+$(r-1)\tau\ln\frac1\tau$); the second term is then the selection problem, and for quadratic rise the
+conjecture says it is solved by minimising a relative entropy over the optimal laws. When the kinds are
+mixed, or when the contacts form curves and the mean confines the law to part of them, the second term
+can also carry part of the rate (the two examples after Statement~4). So it can at isolated contacts where
+the gap rises more slowly than quadratically in some direction: for $f=(z^2-\tfrac14)^2+y^6$ at
+$(\sqrt3/2,0,0)$, with four contacts, the free energy is $\tfrac23\tau\ln\frac1\tau+O(\tau)$ and the excess
+$\tfrac34\tau\ln\frac1\tau+O(\tau)$, by the bounds of the two-circle example.
+```
+
+**2. "What is not established", line 652.** For the same reason, replace "When the contact set mixes kinds or contains
+curves, the rate is proved only in the two examples" by "When the contact set mixes kinds or contains curves, or the gap
+rises more slowly than quadratically in some direction at a contact, the rate is proved only in the examples".
+
+**3. Two-circle example: the free energy is stated without a reason.** After "The free energy is
+$\tfrac12\tau\ln(1/\tau)+O(\tau)$" insert: " (since $\tfrac14(\abs z-\tfrac12)^2\le f\le\tfrac94(\abs z-\tfrac12)^2$)".
+
+**4. Mixed example: "with $\tau$ small" hides the end point `s → 1`.** Replace by "with $\tau\le\min(1-s,\tfrac15)$; the
+constants in $O(\tau)$ then do not depend on $s$".
+
+**5. "References fetched"** omits Cor. 2.4, which the node cites. Add "Cor.~2.4 with Eqs.~(2.11)--(2.13)" to the list; I
+read it in round 1.
+
+### The two proofs, step by step
+
+**Two circles, rate ¾.**
+- *Pointwise bound.* The tangent bound on `R` is concavity in `q`; the square leaves `−τ/6`, a factor `e^{1/6}`.
+- *Integrals.* The `φ` integral is at most `½√(π/2) τ^{1/4} R^{−1/2}`. On `|z| ≤ ¾`, `R^{−1/2}` is bounded and the Gaussian
+  gives `√(8πτ)`. Beyond, `q² ≥ 1/64` and `(1−z²)^{−1/4}` is integrable. No limit is exchanged: these are inequalities at
+  each fixed `τ`, with constants free of `τ`.
+- *Trial law.* `R` is concave in `|z|`, so at `z₀ = ½` the mean of `x` is below `√3/2`. At `z₀ = ½ − C√τ` with `C > ¼` it is
+  above for small `τ`. So `z₀` exists by continuity. The density `πτ^{−3/4}` is constant on its support, so the entropy is
+  exactly `¾ ln(1/τ) + ln π`.
+- *Optimal law.* On the contacts `x ≤ √3/2`, with equality at two points only, so it is unique.
+
+**Mixed example, rate ½ + s/2.**
+- *Upper bound.* The mean is exact; the band costs `τ/3` and the cap at most `2τ` on average; the supports are disjoint
+  for `τ < ¼`; and `(m − s) τ ln(1/τ) = O(τ² ln(1/τ))`.
+- *Lower bound.* All three pieces are right, including the exponents `(1+s)/2` and `1 + (1+s)/2`. `τL ≤ 1/e` and
+  `τL² ≤ 4/e²` hold for all `τ < 1`, so the constant does not depend on `s`.
+- *`s → 0`.* Both proofs hold at `s = 0` and give ½.
+- *`s → 1`.* The trial law needs `m ≤ 1`, that is `τ ≤ 1 − s`. This is not an artefact: at fixed `τ` Statement 3(e)(ii) makes
+  the excess grow like `τ ln(1/(1−s))`, so no constant is uniform in `s` at fixed `τ`.
+- *Numerical, part B.* For `τ = 10⁻¹` to `10⁻¹⁰` (`τ ≤ 1/5`) and `s` from 0 up to `1 − τ`, the remainder divided by `τ` stays
+  between −0.162 and 1.386.
+
+### The wording elsewhere
+
+I read the head, the paragraphs after Statement 4, the conjecture remark, "What is not established", "On the circle", "On
+the sphere" and the closing remark, and searched the file for the old claim.
+- Apart from minors 1 and 2, nothing still says or implies it.
+- "Can fail" and "can also carry" say what is proved: the examples show failure at one boundary point and a share of the
+  rate in two cases. The reviser was right to weaken my "it is false".
+- The two pole masses are called numerical and not proved. The conjecture and the coefficient inside the hull are called
+  open. The qutrit torus is called not computed.
+- The added step in 3(c), the explicit circle bound, the example `z²(1−z)` and the gloss from Def. 4.1 are correct.
+
+### `examples.py`
+
+Worth moving to `test/al-entropic/`. It is independent of the other two checks, takes about 4 seconds, asserts both
+proved bounds against the computed `R_τ`, and is the only check of the two-circle example. My rerun reproduced
+`examples.out` exactly. Two changes when moving it: the pointwise inequalities, the slopes and the free-energy column are
+only printed, so assert them; and add the cost of minor 1.
+
+### Not checked
+
+The conjecture, the heuristic coefficient inside the hull, and the qutrit torus. Both examples have been read only by
+Opus 5.6 instances, and the ¾ rate and the cost of minor 1 are my own. If a reader from another provider has time, these
+half-page proofs are what to give them.

@@ -1,4 +1,4 @@
-\nodehead{al-entropic}{Cooling the smoothed roof}{draft}
+\nodehead{al-entropic}{Cooling the smoothed roof}{accepted}
   {\texttt{rf-duality}, Statement~1(c) (attained minimum, by at most $r^2+1$ rays) and
   Statement~3 with 3(a) (optimal witnesses with $e(H)=0$, contact criterion);
   \texttt{rf-continuity}, opening paragraph (uniform continuity on compact
@@ -395,7 +395,7 @@ quadratically, or the full number if it rises linearly.
 This is not a general rule, even when all contacts are alike. On a qubit take $f=(z^2-\tfrac14)^2$ at Bloch
 vector $(\sqrt3/2,0,0)$. The contacts are the two circles $z=\pm\tfrac12$, which the symmetries of $f$ carry
 into each other; $H=0$, $\roof_f=0$, and the only optimal law is half on each of
-$(\sqrt3/2,0,\pm\tfrac12)$. The free energy is $\tfrac12\tau\ln(1/\tau)+O(\tau)$, but
+$(\sqrt3/2,0,\pm\tfrac12)$. The free energy is $\tfrac12\tau\ln(1/\tau)+O(\tau)$ (since $\tfrac14(\abs z-\tfrac12)^2\le f\le\tfrac94(\abs z-\tfrac12)^2$), but
 \[
   \roof_\tau(\rho)-\roof_f(\rho)=\tfrac34\tau\ln\tfrac1\tau+O(\tau).
 \]
@@ -429,7 +429,7 @@ $\roof_f=0$, and every optimal law puts mass at least $s$ on the poles. Here
 while the free energy carries only $\tfrac12\tau\ln(1/\tau)$: the relative-entropy term carries
 $\tfrac s2\tau\ln(1/\tau)$, not $O(\tau)$, and the coefficient depends on $\rho$ and is not half an
 integer. Write
-$L=\ln(1/\tau)$, with $\tau$ small. \emph{Upper bound.} Mix the uniform law on $\abs z\le\sqrt\tau$, with
+$L=\ln(1/\tau)$, with $\tau\le\min(1-s,\tfrac15)$; the constants in $O(\tau)$ then do not depend on $s$. \emph{Upper bound.} Mix the uniform law on $\abs z\le\sqrt\tau$, with
 weight $1-m$, and
 the cap law at the north pole with $h^2=\tau$, with weight $m=s/(1-\tau)$. The mean is $(0,0,s)$ by
 Statement~1(b), and the cost is at most $2\tau$. The two supports are disjoint, with densities
@@ -637,9 +637,11 @@ $\roof_f=\FQ(\rho,\sigma_x)/4=0.2$ and the gap of the \texttt{rf-ratio} witness 
 $(y-0.2)^2+(z-0.4)^2$ (both checked; a grid dual programme of \texttt{rf-duality}, Statement~3, agrees
 to $1.3\cdot10^{-4}$). At $\tau=0.1,\dots,0.002$ it confirms the field bound of Statement~2(c) (the
 field is at most $0.21$ of it), the bounds of Statements~3(a), 3(e)(ii) and 4(b), and a local slope of
-$E/\tau$ tending to $1=r-1$ ($1.002$ at the last step). It also computes the mixed example after
-Statement~4, first with the full solver (no transverse field appears) and then, by the rotation
-symmetry, in one variable down to $\tau=10^{-7}$.
+$E/\tau$ tending to $1=r-1$ ($1.002$ at the last step). It also computes the mixed example after Statement~4, first with the full solver (no transverse field appears) and then, by the rotation
+symmetry, in one variable down to $\tau=10^{-7}$. A third script,
+\texttt{test/al-entropic/check\_al-entropic\_examples.py}, shares no code with the other two and checks the proved lower and
+upper bounds of both examples against the computed $\roof_\tau$ down to $\tau=10^{-12}$, and the rates $\tfrac34$ and
+$\tfrac12+\tfrac s2$ as local slopes.
 \begingroup
 \footnotesize\ttfamily\raggedright\obeylines
 \InputIfFileExists{runs/al-entropic/al-entropic-summary.txt}{}{%
@@ -649,8 +651,10 @@ symmetry, in one variable down to $\tau=10^{-7}$.
 
 \begin{remark}[What is not established]
 The conjecture of the preceding remark, and convergence of $p_\tau\nu$ when the optimal law is not
-unique, are open. When the contact set mixes kinds or contains curves, the rate is proved
-only in the two examples after Statement~4 and for the band of Statement~5(a). The general form is a
+unique, are open. When the contact set mixes kinds or contains curves, or the gap
+rises more slowly than quadratically in some direction at a contact, the rate is proved only in the examples after
+Statement~4 and in the closing remark, and for the band of Statement~5(a). Those examples were added in the review of this node; their
+proofs have been read by two instances of one model and by no other. No statement uses them. The general form is a
 heuristic, and the limits of the two pole masses in the mixed example are numerical. The rate constants in
 Statement~3(d) are sharp only in their leading term (Statement~3(e)(i)); the $O(\tau)$ terms are not
 optimised. Statement~4(c),(d) give the smooth rate only under the stated quadratic rise and isolated
@@ -717,18 +721,20 @@ are also proved in \texttt{al-entropic}, Statement~2. (5) $\kappa$ and $\omega_H
 
 \paragraph{References fetched.}
 G.~Carlier, P.~Pegon, L.~Tamanini, ``Convergence rate of general entropic optimal transport costs'',
-arXiv:2206.03347, in \texttt{refs/carlier-2022-entropic-ot-rate-2206.03347/}; read: Thm.~1.1,
-Prop.~3.1 with Eqs.~(3.2)--(3.4), Example~3.3, Prop.~3.4 with Eq.~(3.6), Remark~3.5; in wave~7 also Def.~4.1.
+arXiv:2206.03347, in \texttt{refs/carlier-2022-entropic-ot-rate-2206.03347/}; read: Thm.~1.1, Cor.~2.4 with Eqs.~(2.11)--(2.13), Prop.~3.1 with Eqs.~(3.2)--(3.4), Example~3.3, Prop.~3.4 with Eq.~(3.6), Remark~3.5; in wave~7 also Def.~4.1.
 
 \begin{remark}[Is this the natural form?]
 Statement~4(a) is the natural form. The excess is the free energy $-\tau\ln\int e^{-g_H/\tau}\dd\nu$ of
 the gap of an optimal witness, plus $\tau$ times the relative entropy from the minimiser to the
-Gibbs law of that gap. For isolated contacts of one kind the first term is the rate and depends only on
-how the gap rises near its zeros (linearly: $2(r-1)\tau\ln\frac1\tau$; quadratically:
-$(r-1)\tau\ln\frac1\tau$); the second
-term is the selection problem, and the conjecture says it is solved by minimising a relative entropy over
-the optimal laws. When the kinds are mixed, or when the contacts form curves and the mean confines the law
-to part of them, the second term can also carry part of the rate (the two examples after Statement~4). For
+Gibbs law of that gap. For isolated contacts at all of which the gap rises linearly in every direction, or at all of which it
+rises quadratically in every direction, the first term is the rate ($2(r-1)\tau\ln\frac1\tau$ and
+$(r-1)\tau\ln\frac1\tau$); the second term is then the selection problem, and for quadratic rise the
+conjecture says it is solved by minimising a relative entropy over the optimal laws. When the kinds are
+mixed, or when the contacts form curves and the mean confines the law to part of them, the second term
+can also carry part of the rate (the two examples after Statement~4). So it can at isolated contacts where
+the gap rises more slowly than quadratically in some direction: for $f=(z^2-\tfrac14)^2+y^6$ at
+$(\sqrt3/2,0,0)$, with four contacts, the free energy is $\tfrac23\tau\ln\frac1\tau+O(\tau)$ and the excess
+$\tfrac34\tau\ln\frac1\tau+O(\tau)$, by the bounds of the two-circle example. For
 mixed kinds the natural form is the circle's two-step selection of \texttt{rb-analysis}, Statement~4. The
 cap bound of Statement~3 is the crude, cost-only version of the same
 inequality, and its radius condition is the price of building a feasible law by uniform smearing.
