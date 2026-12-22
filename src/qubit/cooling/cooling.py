@@ -8,8 +8,8 @@ Three solvers that share only the Newton step:
   warm(cost, r, tau)          product rule on the whole sphere (Gauss-Legendre in the height,
                               equal steps in the azimuth), for tau down to about 1e-4;
   warm_patches(gap, r, tau, points)  sum of small patches around given isolated contacts,
-                              for tau from 1e-2 down to 1e-8 (the rest of the sphere is dropped, and
-                              the caller must know that `points` lists every zero of the gap);
+                              for tau from 1e-3 down to 1e-8 (the rest of the sphere is dropped, and
+                              the caller must know that the law has negligible mass there);
   warm_band(gap, r, tau, heights)  product rule on the whole sphere, refined around given heights.
 Cold limits:
   select_points(q, A, r)      minimise sum w log(w/A) over weights w >= 0 of mean r on the points q;
@@ -20,8 +20,9 @@ quadrature point. The law that a rule must resolve is the tilted one, exp((b.n -
   warm          evaluates log Z at the fitted slope on a second, rotated grid and raises Unresolved if the
                 price changes by more than 1e-9 + 1e-7 tau;
   warm_patches  needs disjoint patches: it raises Unresolved if the caps around two patches can overlap, or
-                if the gap or the fitted law is not negligible on the edge of a patch;
-  warm_band     fits again on a finer rule and raises Unresolved if the price, the mean gap or a second
+                if the gap or the fitted law is not negligible on the edge of a patch, or if the fitted law
+                has mass outside the patches on a coarse grid of the whole sphere;
+  warm_band     needs at least 16 azimuths; fits again on a finer rule, with the azimuths shifted, and raises Unresolved if the price, the mean gap or a second
                 moment changes. If the mean pulls the law away from the zeros of the gap, add the height at
                 which it then sits to `heights`.
 These are tests at sampled points. A feature of the cost that lies between the points is not seen.
@@ -137,7 +138,10 @@ def warm_patches(gap, r, tau, contacts, reach=9.0, n=241):
     weights of the patches and the mean of g/tau. A patch lies in the cap of angle reach * sqrt(2 tau)
     around its contact. Refuses contacts whose caps can overlap (their common mass would count twice), a
     well so wide that g/tau < 20 somewhere on the edge of its patch, and a mean that pulls the fitted law
-    to an edge (log density there less than 18 below its maximum): the mass cut off would not be negligible."""
+    to an edge (log density there less than 18 below its maximum): the mass cut off would not be negligible.
+    The rest of the sphere is then sampled on a grid of 400 x 800 points at the fitted slope: refuses if its mass
+    is more than 1e-7 of the mass in the patches. That grid has spacing about 0.008. A region outside the patches
+    that is narrower and carries mass is not seen; that there is none is for the caller to know."""
     r, tau = _mean(r), _temperature(tau)
     cap = reach * np.sqrt(2 * tau)
     if cap > 0.5:
@@ -171,6 +175,11 @@ def warm_patches(gap, r, tau, contacts, reach=9.0, n=241):
     e = P @ b - G
     if e.reshape(k, -1)[:, edge].max() > e.max() - 18:
         raise Unresolved("the fitted law reaches the edge of a patch: the mean is too far from the hull of the contacts")
+    Q, W = grid(400, 800)
+    out = np.all(Q @ contacts.T < np.cos(reach * np.sqrt(tau)), axis=1)
+    e = np.log(W[out]) - _values(gap, Q[out]) / tau + (Q[out] - r) @ b
+    if e.max() + np.log(np.exp(e - e.max()).sum()) > F + np.log(1e-7):
+        raise Unresolved("the fitted law has mass outside the patches")
     return dict(excess=-F, beta=b, weights=p.reshape(k, -1).sum(1), mean_gap=float(p @ G))
 
 
@@ -211,8 +220,10 @@ def select_points(q, A, r):
     return w, H
 
 
-def band_grid(heights, tau, nphi=256, order=24):
-    """Product rule on the whole sphere, refined geometrically in the height around `heights`."""
+def band_grid(heights, tau, nphi=256, order=24, shift=0.0):
+    """Product rule on the whole sphere, refined geometrically in the height around `heights`.
+
+    The azimuths are 2 pi (k + 1/2 + shift) / nphi."""
     tau = _temperature(tau)
     if not all(-1 <= h <= 1 for h in heights):
         raise ValueError("the heights must lie in [-1, 1]")
@@ -230,7 +241,7 @@ def band_grid(heights, tau, nphi=256, order=24):
     lo, hi = cuts[:-1, None], cuts[1:, None]
     z = ((lo + hi) / 2 + (hi - lo) / 2 * x).ravel()
     wz = ((hi - lo) / 2 * w).ravel() / 2
-    phi = 2 * np.pi * (np.arange(nphi) + 0.5) / nphi
+    phi = 2 * np.pi * (np.arange(nphi) + 0.5 + shift) / nphi
     s = np.sqrt(np.clip(1 - z**2, 0, None))
     P = np.stack([np.outer(s, np.cos(phi)), np.outer(s, np.sin(phi)), np.outer(z, np.ones(nphi))], -1).reshape(-1, 3)
     return P, np.repeat(wz / nphi, nphi)
@@ -240,12 +251,14 @@ def warm_band(gap, r, tau, heights, nphi=256, start=None):
     """The fitted law of a gap whose zeros lie on the latitudes `heights` (use +-1 for a pole).
 
     No point is dropped, since the tilt can put the law where the gap is large. The fit is repeated with 3/2
-    times as many points in each direction. Unresolved if the price over tau, the mean of g/tau or a second
+    times as many points in each direction and the azimuths shifted by 0.3 of a step. Unresolved if the price over tau, the mean of g/tau or a second
     moment of n then changes by more than 1e-6."""
     r, tau = _mean(r), _temperature(tau)
+    if int(nphi) != nphi or nphi < 16:
+        raise ValueError("at least 16 azimuths")
     fits = []
-    for m, order in ((nphi, 24), (3 * nphi // 2, 36)):
-        P, W = band_grid(heights, tau, m, order)
+    for m, order, shift in ((int(nphi), 24, 0.0), (3 * int(nphi) // 2, 36, 0.3)):
+        P, W = band_grid(heights, tau, m, order, shift)
         g = _values(gap, P) / tau
         b, F, p = newton(P, np.log(W) - g, r, start)
         fits.append(dict(excess=-F, beta=b, mean_gap=float(p @ g), points=P, prob=p))

@@ -278,3 +278,33 @@ def test_costs_that_are_not_finite_are_refused(bad):
 
     with pytest.raises(ValueError, match="finite"):
         c.warm(second, [0, 0, 0], 0.5, 60, 120)
+
+
+def test_patches_refuse_mass_elsewhere():
+    """A low broad minimum on the equator carries 98 percent of the mass and touches no patch (review round 4)."""
+    poles = [[0, 0, 1], [0, 0, -1]]
+    with pytest.raises(c.Unresolved):
+        c.warm_patches(lambda n: (1 - n[:, 2] ** 2) * (1e-4 + n[:, 2] ** 2), [0, 0, 0], 1e-4, poles)
+    s = c.warm_patches(lambda n: (1 - n[:, 2] ** 2) * (1e-2 + n[:, 2] ** 2) * 100, [0, 0, 0], 1e-4, poles)
+    x, w = np.polynomial.legendre.leggauss(4000)  # height (1+x)/2, one hemisphere
+    z = (1 + x) / 2
+    assert abs(s["excess"] + np.log((w / 2) @ np.exp(-(1 - z**2) * (1e-2 + z**2) * 1e6))) < 1e-6
+
+
+def test_band_azimuths():
+    """One meridian fits any mean on itself; a second rule must not repeat it (review round 4)."""
+    with pytest.raises(ValueError):
+        c.warm_band(lambda n: n[:, 2] ** 2, [-0.975, 0, 0], 0.1, [0], nphi=1)
+    from scipy.special import ive
+    x, w = np.polynomial.legendre.leggauss(200)
+    z, s = (1 + x) / 2, np.sqrt(1 - ((1 + x) / 2) ** 2)
+
+    def dual(b):  # log of the partition function, less b times the mean
+        e = np.exp(b * s - b) * ive(0, b * s) * np.exp(-(z**2) / 0.1)
+        return np.log(w @ e / 2) + b - 0.975 * b
+    from scipy.optimize import minimize_scalar
+    exact = -minimize_scalar(dual, bounds=(1, 200), method="bounded", options=dict(xatol=1e-9)).fun
+    assert abs(c.warm_band(lambda n: n[:, 2] ** 2, [-0.975, 0, 0], 0.1, [0])["excess"] - exact) < 1e-8
+    wavy = lambda n: n[:, 2] ** 2 * (1 + 0.9 * ((n[:, 0] + 1j * n[:, 1]) ** 24).imag)  # noqa: E731
+    with pytest.raises(c.Unresolved):
+        c.warm_band(wavy, [0, 0, 0], 1e-4, [0], nphi=16)

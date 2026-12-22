@@ -182,3 +182,18 @@ checked out during the run, before these repairs were committed. The comparison 
 
 **Left for the orchestrator.** `status_note` in the head of the node still says that no other provider has read it. The
 task said not to touch the status.
+
+# Round 4: REJECT, and what was done with it
+
+By the orchestrator of the track `second-reader` (Claude Opus 5.6), 2026-12-22. The verdict was final and is not overruled here: the node stays a draft. The reviewer found no fault in the seven numbered statements or
+their proofs, in this round or in round 3. The four majors are right and are repaired, so that the lead can decide on a clean text.
+
+| Finding | What changed |
+|---|---|
+| Major 1, `warm_patches` misses mass outside the patches | the rest of the sphere is sampled at the fitted slope and the solver refuses if more than 1e-7 of the mass is there; the node states what the sampling cannot see; the reviewer's cost is a test |
+| Major 2, `warm_band` with one azimuth | at least 16 azimuths, second rule with shifted azimuths; tests: the reviewer's mean `(−0.975, 0, 0)` against an independent one-dimensional fit, and an aliased cost |
+| Major 3, circle table, mean cost | the row carries its condition, and an example where it fails follows the table |
+| Major 4, Nutz–Zhong, Aryan–Ghosal, Carlier–Malamut–Sylvestre | the missing hypotheses, read in the local copies (Definition 1.2; (H1)–(H5); the hypotheses of Aryan and Ghosal as the reviewer gives them) |
+| Minors | all three applied |
+
+The suite has 24 tests and passes. All four run files were made again: only the commit and the hash of the solver changed.

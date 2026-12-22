@@ -1,7 +1,7 @@
 {
  "command": "src/qubit/cooling/attack.py curves",
- "commit": "9fe9803",
- "solver_sha256": "1262971afc0f920b5ccfa0d0c997535927c3d0cb89af1d00c2ea9c1d7d033fcf",
+ "commit": "9773559",
+ "solver_sha256": "8f86f049a9988cf7bc934baf199ebe6b84268195c4741db7d0672679d7bddf3a",
  "rows": [
   {
    "example": "non-planar curve",
