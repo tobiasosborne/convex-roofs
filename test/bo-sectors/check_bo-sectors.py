@@ -101,6 +101,22 @@ def t_nats(lam, b, harm=H):
 HF = np.concatenate([[0.0], np.cumsum(1.0 / np.arange(1, 200001))])
 
 
+def t_nats_box(lam, b):
+    """The form in Statement 3: weights p_j = law of the row that the next particle lengthens (exact)."""
+    N, a = sum(lam), len(lam)
+    M = N + a * b
+    v = [lam[i] + b - i for i in range(a)]
+    p = [F(v[j], M) for j in range(a)]
+    for j in range(a):
+        for i in range(a):
+            if i != j:
+                p[j] *= 1 + F(1, v[j] - v[i])
+    assert sum(p) == 1 and min(p) >= 0
+    for j in range(a):                      # a row that cannot grow has p_j = 0
+        assert (p[j] == 0) == (j > 0 and lam[j] == lam[j - 1])
+    return H(M) - F(a * (a - 1), 2 * M) - sum(p[j] * H(v[j]) for j in range(a))
+
+
 def hf(n):
     return HF[n]
 
@@ -353,6 +369,19 @@ def check_four():
         say(f"    {name}: {g2 - g1:.4f}, {want}")
 
 
+def check_box_form():
+    count = 0
+    for (a, b, top) in ((2, 2, 30), (2, 3, 20), (2, 5, 12), (3, 3, 9), (3, 4, 8), (4, 4, 6)):
+        for N in range(1, top + 1):
+            for lam in diagrams(N, a):
+                lam = tuple(lam) + (0,) * (a - len(lam))
+                assert t_nats_box(lam, b) == t_nats(lam, b)
+                count += 1
+    say(f"(4b) Statement 3: the form with the law of the next box equals the sum over subsets exactly in {count} sectors;")
+    say("     the weights are nonnegative, add to one, and vanish exactly for the rows that cannot grow")
+    say()
+
+
 # ---------------------------------------------------------------- circle
 def check_circle():
     say("(circle) real states cos(u/2)|00> + sin(u/2)|11>, u uniform")
@@ -395,7 +424,7 @@ def check_circle():
 
 if __name__ == "__main__":
     root = Path(__file__).resolve().parents[2]
-    for part in (check_one, check_two, check_three, check_four, check_circle):
+    for part in (check_one, check_two, check_three, check_four, check_box_form, check_circle):
         part()
     commit = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=root, capture_output=True, text=True).stdout.strip()
     head = ["# question: sector weights, the numbers of T_N(S) and M_N on a sector, and their distance (node bo-sectors)",

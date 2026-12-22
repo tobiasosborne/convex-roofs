@@ -1,7 +1,7 @@
 # question: sector weights, the numbers of T_N(S) and M_N on a sector, and their distance (node bo-sectors)
 # command (from the repository root): nice -n 10 bin/light -- .venv/bin/python -B test/bo-sectors/check_bo-sectors.py
 # parameters: in the lines below; no random numbers; 'exact' = rational arithmetic, the rest double precision
-# commit: 0008836 (this script is newer than that commit); python 3.12.3, numpy 2.3.5
+# commit: dd6771e (this script is newer than that commit); python 3.12.3, numpy 2.3.5
 # every assertion passed; output follows
 (1) exact
   2x2, N=1..10: one copy of U^A x U^B per type, no other pair of labels; Pr(type) = d/D_N; all exact
@@ -44,6 +44,9 @@
     3x3 staircase (3,2,1)/6: 0.9992, 1
     3x3 rectangle: 3.9985, 4
     3x4 one row: 6.0192, 6
+(4b) Statement 3: the form with the law of the next box equals the sum over subsets exactly in 541 sectors;
+     the weights are nonnegative, add to one, and vanish exactly for the rows that cannot grow
+
 (circle) real states cos(u/2)|00> + sin(u/2)|11>, u uniform
   N=2, j=0: circle 7/8, sphere of all two-qubit states 9/10
   N=2, j=1: circle 1/8, sphere of all two-qubit states 1/10
